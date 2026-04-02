@@ -1,0 +1,81 @@
+skill:
+  name: lute-skills-opt
+  version: "2.0.0"
+  structure_version: "1.0"
+  created_at: "2026-04-02"
+  updated_at: "2026-04-02"
+  description: "读取结构化评估报告，自动修复 + 人机协作优化，支持 Eval-Opt 联动循环"
+  
+directories:
+  scripts:
+    exists: true
+    count: 0
+    description: "可执行脚本"
+  references:
+    exists: true
+    count: 3
+    files:
+      - universal-skill-schema.md
+      - optimization-patterns.md
+      - human-collaboration-guide.md
+    description: "参考文档"
+  examples:
+    exists: true
+    count: 1
+    files:
+      - sample-optimization-report.md
+    description: "示例报告"
+  tests:
+    exists: true
+    count: 0
+    description: "测试用例"
+
+dependencies:
+  tools:
+    - name: validate-skill.py
+      path: scripts/validate-skill.py
+      required: true
+  skills:
+    - name: lute-skills-eval
+      relation: "前置依赖（方式2时自动调用）"
+      required: false
+      version_constraint: ">=2.0.0"
+      interface:
+        input: "skill-folder-path"
+        output: "evaluation-report.yaml"
+
+schema:
+  version: "1.1.0"
+  source: "universal-skill-schema"
+  path: "references/universal-skill-schema.md"
+  input:
+    format: "yaml"
+    interface_version: "2.0.0"
+    consumed_from: "lute-skills-eval"
+    required_keys:
+      - skill_info
+      - eval_info
+      - scores
+      - issues
+      - optimization_plan
+      - status
+
+compatibility:
+  claude:
+    status: "native"
+    tested: true
+  cursor:
+    status: "native"
+    tested: true
+  kimi:
+    status: "native"
+    tested: true
+    
+workflow:
+  input:
+    - evaluation-report.yaml
+    - skill-folder-path (with --auto-eval)
+  output:
+    - optimized-skill-folder
+    - optimization-report.md
+  previous_step: lute-skills-eval

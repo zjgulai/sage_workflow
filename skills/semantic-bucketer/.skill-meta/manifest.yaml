@@ -1,0 +1,28 @@
+skill:
+  name: semantic-bucketer
+  version: "1.0.0"
+  description: 语义分桶器，基于标签重叠度将知识单元分组
+  author: pdf2skills-project
+
+components:
+  main: SKILL.md
+  references:
+    - references/union-find.md
+    - references/bucket-refinement.md
+
+config:
+  threshold: 0.5
+  max_bucket_size: 32
+  refine_large: true
+  features: ["applicable_objects", "domain_tags", "logic_type"]
+
+tags:
+  - clustering
+  - bucketing
+  - union-find
+  - knowledge-organization
+
+qa:
+  iron_law_tested: false
+  evaluated_score: null
+  optimized: false

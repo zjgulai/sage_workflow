@@ -1,0 +1,34 @@
+skill:
+  name: knowledge-similarity-analyzer
+  version: "1.0.0"
+  description: 知识相似度分析器，从多维度计算知识单元的相似度
+  author: pdf2skills-project
+
+components:
+  main: SKILL.md
+  references:
+    - references/multi-dimensional-similarity.md
+    - references/embedding-models.md
+    - references/conflict-resolution.md
+
+embedded_skills:
+  - name: knowledge-conflict-resolver
+    description: 知识冲突解决器，内嵌于主 Skill
+
+config:
+  high_threshold: 0.7
+  low_threshold: 0.3
+  embedding_model: "Pro/BAAI/bge-m3"
+  batch_size: 32
+  resolve_conflicts: true
+
+tags:
+  - similarity-analysis
+  - embedding
+  - deduplication
+  - conflict-resolution
+
+qa:
+  iron_law_tested: false
+  evaluated_score: null
+  optimized: false

@@ -1,0 +1,30 @@
+skill:
+  name: anchor-based-text-splitter
+  version: "1.0.0"
+  description: 基于锚点的精确文本分割，支持 OCR 错误容错
+  author: pdf2skills-project
+
+components:
+  main: SKILL.md
+  references:
+    - references/levenshtein-distance.md
+  examples:
+    - examples/ocr-error-handling.md
+
+config:
+  fuzzy_threshold: 0.33
+  case_sensitive: false
+  allow_overlap: false
+  min_anchor_length: 5
+  max_anchor_length: 100
+
+tags:
+  - text-processing
+  - splitting
+  - fuzzy-matching
+  - ocr-tolerant
+
+qa:
+  iron_law_tested: false
+  evaluated_score: null
+  optimized: false

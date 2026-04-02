@@ -1,24 +1,16 @@
 # lute-skills-create
 
-`lute-skills-create` 是一个可复用的 Agent Skill，用于指导创建、评审、发布符合 [Agent Skills 开放标准](https://agentskills.io/specification) 的 Skills，适用于 Claude Code、Cursor 及兼容该标准的其他工具。
+`lute-skills-create` 是一个 Skill 生产力工具集，整合了技能创建（lute-skills-creator）、质量评估（lute-skills-eval）和优化（lute-skills-opt）的完整闭环。基于 Universal Skill Schema 标准，支持 Iron Law Testing 和 CSO 优化，适用于 Claude、Kimi、Cursor 及 GPT/MiniMax 桥接。
+
+## 核心组件
+
+| 组件 | 目录 | 功能 |
+|------|------|------|
+| lute-skills-creator | `skills/lute-skills-creator/` | 创建标准化 Skill（含 Iron Law Testing、CSO 优化） |
+| lute-skills-eval | `skills/lute-skills-eval/` | 六维度质量评估 |
+| lute-skills-opt | `skills/lute-skills-opt/` | 基于评估报告的自动优化 |
 
 ## 安装
-
-### OpenSkills
-
-安装：
-
-```bash
-npx openskills install zjgulai/Claude_Skills_Create_Skills
-```
-
-更新：
-
-```bash
-npx openskills update lute-skills-create
-```
-
-如果你的 OpenSkills 版本不支持 `update` 子命令，可重新执行 `install` 完成更新。
 
 ### Claude Code
 
@@ -46,50 +38,56 @@ cp -R lute-skills-create ~/.claude/skills/
 
 ### Cursor / 兼容工具
 
-如果通过 OpenSkills 安装，兼容工具通常会把该 Skill 安装到各自约定的 Skills 目录。若需手动安装，可将 `lute-skills-create/` 复制到对应工具的项目级或用户级 skills 目录。
+若需手动安装，可将 `skills/lute-skills-creator/`、`skills/lute-skills-eval/`、`skills/lute-skills-opt/` 复制到对应工具的项目级或用户级 skills 目录。
 
 ## 为什么当前仓库可直接安装
 
-本仓库采用“仓库根说明文件 + 单 Skill 目录”的发布结构：
+本仓库采用「仓库根说明文件 + Skills 目录」的结构：
 
 ```text
 .
 ├── README.md
 ├── LICENSE
 ├── .gitignore
-└── lute-skills-create/
-    ├── SKILL.md
-    ├── reference.md
-    ├── examples.md
-    └── scripts/
-        └── validate-skill.sh
+└── skills/
+    ├── lute-skills-creator/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   └── scripts/
+    ├── lute-skills-eval/
+    │   └── SKILL.md
+    └── lute-skills-opt/
+        └── SKILL.md
 ```
 
-其中 `lute-skills-create/` 目录名与 `SKILL.md` 中的 `name: lute-skills-create` 保持一致，这更符合 Agent Skills 规范，也更适合安装工具直接识别。
+每个 Skill 目录名与 `SKILL.md` 中的 `name` 字段保持一致，符合 Universal Skill Schema 规范。
 
 ## 使用
 
-本 Skill 适用于以下场景：
+本工具集适用于以下场景：
 
 - 创建新的 Agent Skill / Claude Skill
+- 评估 Skill 质量（六维度评分）
+- 优化 Skill 结构（自动修复 + 人机协作）
 - 修改 `SKILL.md`、frontmatter、安装说明
 - 将现有流程、规范或文档提炼为可复用 Skill
-- 检查 Skill 的可发现性、兼容性和发布质量
 
-主要命令与动作：
+主要命令：
 
-- 通过 slash command：`/lute-skills-create`
-- 运行校验脚本：`./lute-skills-create/scripts/validate-skill.sh`
-- 校验任意 Skill：`./lute-skills-create/scripts/validate-skill.sh /path/to/skill-dir`
+| 命令 | 功能 |
+|------|------|
+| `/lute-skills-creator` | 创建/优化 Skill（含 Iron Law Testing、CSO） |
+| `/lute-skills-eval /path/to/skill` | 评估 Skill 质量 |
+| `/lute-skills-opt /path/to/report` | 根据评估报告优化 |
 
 ## 发布检查
 
-在发布前，建议至少确认：
+在发布前，建议通过以下流程：
 
-- `lute-skills-create/SKILL.md` 中的 `name` 与目录名一致
-- `description` 包含明确触发条件
-- 主文件保持精简，参考内容放到 `reference.md`
-- 安装命令、目录结构、slash command 名称全部一致
+1. **创建**: 使用 `lute-skills-creator` 创建或修改 Skill
+2. **评估**: 运行 `lute-skills-eval /path/to/skill` 生成评估报告
+3. **优化**: 运行 `lute-skills-opt /path/to/report` 执行优化
+4. **验证**: 确保评分 >= 85 分且无 error 级别问题
 
 ## 许可证
 
