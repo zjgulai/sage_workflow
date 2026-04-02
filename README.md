@@ -1,93 +1,129 @@
-# lute-skills-create
+# lute_skills_starlink
 
-`lute-skills-create` 是一个 Skill 生产力工具集，整合了技能创建（lute-skills-creator）、质量评估（lute-skills-eval）和优化（lute-skills-opt）的完整闭环。基于 Universal Skill Schema 标准，支持 Iron Law Testing 和 CSO 优化，适用于 Claude、Kimi、Cursor 及 GPT/MiniMax 桥接。
+## English Summary
 
-## 核心组件
+`lute_skills_starlink` is an engineering-oriented repository for AI Agent Skills.
 
-| 组件 | 目录 | 功能 |
-|------|------|------|
-| lute-skills-creator | `skills/lute-skills-creator/` | 创建标准化 Skill（含 Iron Law Testing、CSO 优化） |
-| lute-skills-eval | `skills/lute-skills-eval/` | 六维度质量评估 |
-| lute-skills-opt | `skills/lute-skills-opt/` | 基于评估报告的自动优化 |
+It includes:
 
-## 安装
+- Production-ready skills in `skills/`
+- An incubation area in `under_review_skill/` for fast iteration
+- A structured skills index in `layout/`
+- Universal Skill Schema documentation in `docs/`
 
-### Claude Code
+The operating model is:
 
-项目级安装：
+1. Draft and test skills in `under_review_skill/`
+2. Run evaluation and optimization loops
+3. Promote qualified skills into `skills/` for release
 
-```bash
-mkdir -p .claude/skills
-cp -R lute-skills-create .claude/skills/
-```
+The current highlighted incubation skill is:
 
-用户级安装：
+- `under_review_skill/lute-llm-tech-research/` (daily practical research briefs for Cursor, Claude Code, and Claude Code Skills, with automation support)
 
-```bash
-mkdir -p ~/.claude/skills
-cp -R lute-skills-create ~/.claude/skills/
-```
+`lute_skills_starlink` 是一个面向 AI Agent Skill 工程化的仓库，包含：
 
-安装后可直接用：
+- 正式可发布的 Skills（`skills/`）
+- 预发布孵化区（`under_review_skill/`）
+- 结构化索引与同步脚本（`layout/`）
+- Universal Skill Schema 相关文档（`docs/`）
 
-```text
-/lute-skills-create
-```
+项目目标是把“Skill 创建 -> 评估 -> 优化 -> 发布”做成可持续迭代的闭环，同时允许在孵化区快速试跑新 skill。
 
-也可以让 agent 在你提到“创建 skill、写 SKILL、frontmatter、openskills、发布 skill”等需求时自动匹配调用。
-
-### Cursor / 兼容工具
-
-若需手动安装，可将 `skills/lute-skills-creator/`、`skills/lute-skills-eval/`、`skills/lute-skills-opt/` 复制到对应工具的项目级或用户级 skills 目录。
-
-## 为什么当前仓库可直接安装
-
-本仓库采用「仓库根说明文件 + Skills 目录」的结构：
+## 仓库结构
 
 ```text
-.
+lute_skills_starlink/
 ├── README.md
-├── LICENSE
-├── .gitignore
-└── skills/
-    ├── lute-skills-creator/
-    │   ├── SKILL.md
-    │   ├── references/
-    │   └── scripts/
-    ├── lute-skills-eval/
-    │   └── SKILL.md
-    └── lute-skills-opt/
-        └── SKILL.md
+├── CLAUDE.md
+├── docs/
+│   └── universal-skill-schema.md
+├── layout/
+│   ├── skills_structure.csv
+│   ├── README.md
+│   └── scripts/sync_skills.py
+├── skills/
+│   ├── lute-skills-creator/
+│   ├── lute-skills-eval/
+│   ├── lute-skills-opt/
+│   ├── semantic-document-chunker/
+│   ├── mece-knowledge-extractor/
+│   ├── taxonomy-normalizer/
+│   ├── semantic-density-analyzer/
+│   ├── semantic-bucketer/
+│   ├── knowledge-similarity-analyzer/
+│   └── anchor-based-text-splitter/
+└── under_review_skill/
+    ├── README.md
+    └── lute-llm-tech-research/
 ```
 
-每个 Skill 目录名与 `SKILL.md` 中的 `name` 字段保持一致，符合 Universal Skill Schema 规范。
+## 关键模块
 
-## 使用
+| 模块 | 路径 | 作用 |
+|------|------|------|
+| Skill 创建器 | `skills/lute-skills-creator/` | 创建和重构 Skill，包含模板、验证脚本、参考方法论 |
+| Skill 评估器 | `skills/lute-skills-eval/` | 基于六维度对 Skill 质量打分并生成评估输出 |
+| Skill 优化器 | `skills/lute-skills-opt/` | 根据评估结果给出优化策略与修复路径 |
+| 预发布孵化区 | `under_review_skill/` | 试跑新 skill、连续迭代、沉淀真实样本 |
+| 结构化索引 | `layout/` | 维护 `skills_structure.csv`，支持技能资产检索与映射 |
 
-本工具集适用于以下场景：
+## 正式区 vs 孵化区
 
-- 创建新的 Agent Skill / Claude Skill
-- 评估 Skill 质量（六维度评分）
-- 优化 Skill 结构（自动修复 + 人机协作）
-- 修改 `SKILL.md`、frontmatter、安装说明
-- 将现有流程、规范或文档提炼为可复用 Skill
+- `skills/`：正式发布区，强调规范化、可评估、可复用
+- `under_review_skill/`：预发布区，强调快速试验和连续迭代
 
-主要命令：
+建议流程：
 
-| 命令 | 功能 |
-|------|------|
-| `/lute-skills-creator` | 创建/优化 Skill（含 Iron Law Testing、CSO） |
-| `/lute-skills-eval /path/to/skill` | 评估 Skill 质量 |
-| `/lute-skills-opt /path/to/report` | 根据评估报告优化 |
+1. 在 `under_review_skill/` 创建和试跑新 skill
+2. 连续沉淀高质量内容样本
+3. 用 `lute-skills-eval` 做质量评估
+4. 用 `lute-skills-opt` 做针对性优化
+5. 达标后迁移到 `skills/` 正式发布
 
-## 发布检查
+## 当前孵化中的重点 Skill
 
-在发布前，建议通过以下流程：
+`under_review_skill/lute-llm-tech-research/`
 
-1. **创建**: 使用 `lute-skills-creator` 创建或修改 Skill
-2. **评估**: 运行 `lute-skills-eval /path/to/skill` 生成评估报告
-3. **优化**: 运行 `lute-skills-opt /path/to/report` 执行优化
-4. **验证**: 确保评分 >= 85 分且无 error 级别问题
+用途：
+
+- 每日跟踪 Cursor、Claude Code、Claude Code Skills 及相邻主题
+- 输出“值得学习、可立即实践”的 Markdown 总结
+- 支持 Cursor automation 每日自动产出
+
+相关文件：
+
+- `under_review_skill/lute-llm-tech-research/automation/cursor-automation-task-final.md`
+- `under_review_skill/lute-llm-tech-research/automation/cursor-automation-setup.md`
+- `under_review_skill/lute-llm-tech-research/test/`
+
+## 常用命令
+
+### 1) Skill 结构校验
+
+```bash
+python skills/lute-skills-creator/scripts/validate-skill.py ./path/to/skill
+```
+
+### 2) 结构化索引同步
+
+```bash
+python layout/scripts/sync_skills.py
+```
+
+### 3) 评估与优化（按需）
+
+```text
+/lute-skills-eval /path/to/skill
+/lute-skills-opt /path/to/report
+```
+
+## 维护原则
+
+- 目录名与 `SKILL.md` frontmatter 的 `name` 保持一致
+- `SKILL.md` 保持简洁，细节尽量放到 `references/`、`examples/`、`scripts/`
+- 孵化区的 `test/` 只存实际学习总结内容，不存评估报告
+- 发布前至少完成一次评估和一次优化闭环
 
 ## 许可证
 
