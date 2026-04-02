@@ -39,20 +39,44 @@ lute_skills_starlink/
 ├── docs/
 │   └── universal-skill-schema.md
 ├── layout/
-│   ├── skills_structure.csv
+│   ├── skills_structure.csv       # 24 skills 完整索引
 │   ├── README.md
 │   └── scripts/sync_skills.py
 ├── skills/
-│   ├── lute-skills-creator/
-│   ├── lute-skills-eval/
-│   ├── lute-skills-opt/
-│   ├── semantic-document-chunker/
-│   ├── mece-knowledge-extractor/
-│   ├── taxonomy-normalizer/
-│   ├── semantic-density-analyzer/
-│   ├── semantic-bucketer/
-│   ├── knowledge-similarity-analyzer/
-│   └── anchor-based-text-splitter/
+│   ├── CBEC_SKILLS_GRAPH.md          # 14 个跨境电商 Skills 关系图谱
+│   ├── KNOWLEDGE_ENGINEERING_GRAPH.md # 7 个知识工程 Skills 关系图谱
+│   ├── LUTE_CORE_SKILL_GRAPH.md       # 3 个 LUTE Core Skills 关系图谱
+│   │
+│   ├── CBEC Skills (14个)
+│   │   ├── cbec-ai-product-designer/
+│   │   ├── cbec-amazon-listing-expert/
+│   │   ├── cbec-bestseller-pattern-analyzer/
+│   │   ├── cbec-category-sourcing-report/
+│   │   ├── cbec-customer-voice-analyzer/
+│   │   ├── cbec-etsy-seo-optimizer/
+│   │   ├── cbec-jungle-scout-analyzer/
+│   │   ├── cbec-logo-designer/
+│   │   ├── cbec-market-insight-selector/
+│   │   ├── cbec-market-viability-auditor/
+│   │   ├── cbec-product-attribute-analyzer/
+│   │   ├── cbec-scenario-product-scout/
+│   │   ├── cbec-tech-pack-generator/
+│   │   └── cbec-trend-timing-analyzer/
+│   │
+│   ├── KEE Skills (7个)
+│   │   ├── kee-anchor-based-text-splitter/
+│   │   ├── kee-knowledge-similarity-analyzer/
+│   │   ├── kee-mece-knowledge-extractor/
+│   │   ├── kee-semantic-bucketer/
+│   │   ├── kee-semantic-density-analyzer/
+│   │   ├── kee-semantic-document-chunker/
+│   │   └── kee-taxonomy-normalizer/
+│   │
+│   └── LUTE Core Skills (3个)
+│       ├── lute-skills-creator/
+│       ├── lute-skills-eval/
+│       └── lute-skills-opt/
+│
 └── under_review_skill/
     ├── README.md
     └── lute-llm-tech-research/

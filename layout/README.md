@@ -4,10 +4,16 @@
 
 ## 用途
 
-`skills_structure.csv` 是所有 Skills 的 Cheetsheet（速查表），用于：
+`skills_structure.csv` 是所有 Skills 的 Cheetsheet（速查表），包含 24 个标准化 Skills，分为三大类别：
+
+- **跨境电商（CBEC）**: 14 个 Skills，覆盖选品、Listing、市场分析、产品设计等场景
+- **知识工程（KEE）**: 7 个 Skills，支持文档处理、知识提取、语义分析等能力
+- **LUTE Core**: 3 个 Skills，提供 Skill 创建、评估、优化的工程化闭环
+
+主要用途：
 
 1. **快速了解** - 一眼看出每个 skill 的功能、输入输出、适用场景
-2. ** skill 选型** - 根据业务需求和技术类型筛选合适的 skill
+2. **skill 选型** - 根据业务需求和技术类型筛选合适的 skill
 3. **关联分析** - 发现 skills 之间的依赖和协作关系
 4. **跨境电商映射** - 将技术能力映射到电商业务场景
 5. **维护管理** - 跟踪 skill 的复杂度、依赖、兼容性
@@ -49,42 +55,65 @@
 
 | 值 | 说明 | 典型 Skills |
 |----|------|------------|
-| 知识工程 | 知识提取、融合、管理 | mece-knowledge-extractor, taxonomy-normalizer |
-| 文档处理 | 文档分块、分割、转换 | semantic-document-chunker, anchor-based-text-splitter |
-| 数据分析 | 语义分析、密度分析、相似度 | semantic-density-analyzer, semantic-bucketer, knowledge-similarity-analyzer |
-| Skill管理 | 评估、优化、验证 | lute-skills-opt, lute-skills-eval |
-| 通用工具 | 基础工具类 | anchor-based-text-splitter |
+| 跨境电商 | 选品、Listing、市场分析、产品设计 | cbec-amazon-listing-expert, cbec-market-insight-selector, cbec-ai-product-designer |
+| 知识工程 | 知识提取、融合、管理 | kee-mece-knowledge-extractor, kee-taxonomy-normalizer, kee-semantic-bucketer |
+| 文档处理 | 文档分块、分割、转换 | kee-semantic-document-chunker, kee-anchor-based-text-splitter |
+| 数据分析 | 语义分析、密度分析、相似度 | kee-semantic-density-analyzer, kee-semantic-bucketer, kee-knowledge-similarity-analyzer |
+| Skill管理 | 评估、优化、验证、创建 | lute-skills-opt, lute-skills-eval, lute-skills-creator |
+| LUTE Core | Skill工程化核心工具链 | lute-skills-creator, lute-skills-eval, lute-skills-opt |
+| 通用工具 | 基础工具类 | kee-anchor-based-text-splitter |
 
 ### tech_type（技术类型）
 
 | 值 | 说明 | 典型 Skills |
 |----|------|------------|
-| Parser | 解析/提取类 | semantic-document-chunker, mece-knowledge-extractor |
-| Transformer | 转换/标准化类 | taxonomy-normalizer |
-| Analyzer | 分析/评估类 | semantic-density-analyzer, semantic-bucketer, knowledge-similarity-analyzer |
+| Parser | 解析/提取类 | kee-semantic-document-chunker, kee-mece-knowledge-extractor, kee-anchor-based-text-splitter |
+| Transformer | 转换/标准化类 | kee-taxonomy-normalizer |
+| Analyzer | 分析/评估类 | kee-semantic-density-analyzer, kee-semantic-bucketer, kee-knowledge-similarity-analyzer, lute-skills-eval |
 | Optimizer | 优化/改进类 | lute-skills-opt |
-| Utility | 工具类 | anchor-based-text-splitter |
+| Orchestrator | 编排/创建类 | lute-skills-creator |
+| ProductDesign | 产品设计类 | cbec-ai-product-designer, cbec-tech-pack-generator |
+| ListingOptimization | Listing优化类 | cbec-amazon-listing-expert, cbec-etsy-seo-optimizer |
+| MarketAnalysis | 市场分析类 | cbec-bestseller-pattern-analyzer, cbec-market-insight-selector, cbec-market-viability-auditor |
+| MarketReport | 市场报告类 | cbec-category-sourcing-report, cbec-jungle-scout-analyzer |
+| VoCAnalysis | 客户声音分析类 | cbec-customer-voice-analyzer |
+| SEOOptimization | SEO优化类 | cbec-etsy-seo-optimizer |
+| DataAnalysis | 数据分析类 | cbec-jungle-scout-analyzer, cbec-product-attribute-analyzer |
+| BrandDesign | 品牌设计类 | cbec-logo-designer |
+| ProductSelection | 选品类 | cbec-market-insight-selector, cbec-scenario-product-scout |
+| FeasibilityAudit | 可行性审计类 | cbec-market-viability-auditor |
+| AttributeAnalysis | 属性分析类 | cbec-product-attribute-analyzer |
+| ScenarioScout | 场景侦察类 | cbec-scenario-product-scout |
+| TechnicalDoc | 技术文档类 | cbec-tech-pack-generator |
+| TrendAnalysis | 趋势分析类 | cbec-trend-timing-analyzer |
+| Utility | 工具类 | kee-anchor-based-text-splitter |
 
 ### ecommerce_scenarios（跨境电商场景）
 
 | 值 | 说明 | 适用 Skills |
 |----|------|------------|
-| 商品知识库构建 | 从产品手册提取SKU知识 | semantic-document-chunker, mece-knowledge-extractor, taxonomy-normalizer |
-| 多语言内容处理 | 跨语言术语统一、翻译辅助 | semantic-document-chunker, taxonomy-normalizer, anchor-based-text-splitter |
-| 竞品分析 | 从竞品文档提取结构化信息 | mece-knowledge-extractor, semantic-density-analyzer, knowledge-similarity-analyzer |
-| 客服知识整理 | FAQ、SOP知识提取 | mece-knowledge-extractor, semantic-bucketer, knowledge-similarity-analyzer |
-| 市场报告分析 | 行业报告分块、密度分析 | semantic-density-analyzer, semantic-document-chunker |
-| Listing优化 | 产品描述标准化、关键词提取 | semantic-density-analyzer, taxonomy-normalizer |
-| 供应链文档处理 | 合同、规格书结构化 | anchor-based-text-splitter, semantic-document-chunker |
-| 合规文档管理 | 法规、认证文档知识库 | taxonomy-normalizer, mece-knowledge-extractor |
+| **选品决策** | 新品方向评估、渠道选择 | cbec-market-insight-selector, cbec-scenario-product-scout |
+| **市场分析** | 竞品分析、市场进入决策 | cbec-bestseller-pattern-analyzer, cbec-market-viability-auditor, cbec-jungle-scout-analyzer |
+| **Listing优化** | 撰写高转化产品文案 | cbec-amazon-listing-expert, cbec-customer-voice-analyzer |
+| **产品设计** | 生成设计方案、Tech Pack | cbec-ai-product-designer, cbec-tech-pack-generator |
+| **VoC分析** | 整合多平台用户声音 | cbec-customer-voice-analyzer |
+| **品牌策略** | Logo设计、视觉识别 | cbec-logo-designer, cbec-etsy-seo-optimizer |
+| **趋势时机** | 进入时点判断 | cbec-trend-timing-analyzer |
+| **商品知识库构建** | 从产品手册提取SKU知识 | kee-semantic-document-chunker, kee-mece-knowledge-extractor, kee-taxonomy-normalizer |
+| **多语言内容处理** | 跨语言术语统一、翻译辅助 | kee-semantic-document-chunker, kee-taxonomy-normalizer, kee-anchor-based-text-splitter |
+| **竞品分析** | 从竞品文档提取结构化信息 | kee-mece-knowledge-extractor, kee-semantic-density-analyzer, kee-knowledge-similarity-analyzer, cbec-bestseller-pattern-analyzer |
+| **客服知识整理** | FAQ、SOP知识提取 | kee-mece-knowledge-extractor, kee-semantic-bucketer, kee-knowledge-similarity-analyzer |
+| **市场报告分析** | 行业报告分块、密度分析 | kee-semantic-density-analyzer, kee-semantic-document-chunker, cbec-category-sourcing-report |
+| **供应链文档处理** | 合同、规格书结构化 | kee-anchor-based-text-splitter, kee-semantic-document-chunker |
+| **合规文档管理** | 法规、认证文档知识库 | kee-taxonomy-normalizer, kee-mece-knowledge-extractor |
 
 ### complexity（复杂度）
 
 | 值 | 说明 | 典型 Skills |
 |----|------|------------|
-| minimal | 简单工具，无需配置 | - |
-| standard | 标准复杂度，有明确步骤 | anchor-based-text-splitter, taxonomy-normalizer, semantic-bucketer |
-| complex | 复杂流程，多阶段处理 | semantic-document-chunker, mece-knowledge-extractor, semantic-density-analyzer, knowledge-similarity-analyzer, lute-skills-opt |
+| minimal | 简单工具，无需配置 | cbec-category-sourcing-report, cbec-tech-pack-generator |
+| standard | 标准复杂度，有明确步骤 | kee-anchor-based-text-splitter, kee-taxonomy-normalizer, kee-semantic-bucketer, cbec-market-viability-auditor, cbec-logo-designer, cbec-etsy-seo-optimizer, cbec-trend-timing-analyzer |
+| complex | 复杂流程，多阶段处理 | kee-semantic-document-chunker, kee-mece-knowledge-extractor, kee-semantic-density-analyzer, kee-knowledge-similarity-analyzer, lute-skills-creator, lute-skills-eval, lute-skills-opt, cbec-amazon-listing-expert, cbec-bestseller-pattern-analyzer, cbec-customer-voice-analyzer, cbec-market-insight-selector, cbec-product-attribute-analyzer |
 
 ## CSV 格式规范
 
@@ -134,8 +163,8 @@ with open('skills_structure.csv', 'r', encoding='utf-8') as f:
 ```csv
 # 筛选条件: business_domain = 文档处理
 tech_type,name,description,quick_tip
-Parser,semantic-document-chunker,智能文档分块...,直接传入Markdown内容...
-Utility,anchor-based-text-splitter,基于锚点的精确文本分割...,提供原文和锚点列表...
+Parser,kee-semantic-document-chunker,智能文档分块...,直接传入Markdown内容...
+Utility,kee-anchor-based-text-splitter,基于锚点的精确文本分割...,提供原文和锚点列表...
 ```
 
 ### 2. 查找适合商品知识库构建的 Skills
@@ -143,9 +172,9 @@ Utility,anchor-based-text-splitter,基于锚点的精确文本分割...,提供�
 ```csv
 # 筛选条件: ecommerce_scenarios 包含 "商品知识库构建"
 business_domain,name,ecommerce_scenarios
-知识工程,mece-knowledge-extractor,商品知识库构建:从手册提取SKU知识
-文档处理,semantic-document-chunker,商品知识库构建:将产品手册分块提取
-知识工程,taxonomy-normalizer,商品知识库构建:统一产品分类术语
+知识工程,kee-mece-knowledge-extractor,商品知识库构建:从手册提取SKU知识
+文档处理,kee-semantic-document-chunker,商品知识库构建:将产品手册分块提取
+知识工程,kee-taxonomy-normalizer,商品知识库构建:统一产品分类术语
 ```
 
 ### 3. 筛选兼容 Claude 的 Complex Skills
@@ -209,40 +238,91 @@ mece-knowledge-extractor,jieba/spacy/LLM API,传入分块后的文本列表...
 
 ```
 🔍 Scanning skills directory...
-Found 9 skill directories
-  ✅ semantic-document-chunker
-  ✅ anchor-based-text-splitter
-  ✅ semantic-density-analyzer
-  ...
+Found 24 skill directories
+  ✅ cbec-ai-product-designer
+  ✅ cbec-amazon-listing-expert
+  ✅ cbec-bestseller-pattern-analyzer
+  ✅ cbec-category-sourcing-report
+  ✅ cbec-customer-voice-analyzer
+  ✅ cbec-etsy-seo-optimizer
+  ✅ cbec-jungle-scout-analyzer
+  ✅ cbec-logo-designer
+  ✅ cbec-market-insight-selector
+  ✅ cbec-market-viability-auditor
+  ✅ cbec-product-attribute-analyzer
+  ✅ cbec-scenario-product-scout
+  ✅ cbec-tech-pack-generator
+  ✅ cbec-trend-timing-analyzer
+  ✅ kee-semantic-document-chunker
+  ✅ kee-mece-knowledge-extractor
+  ✅ kee-semantic-density-analyzer
+  ✅ kee-taxonomy-normalizer
+  ✅ kee-semantic-bucketer
+  ✅ kee-knowledge-similarity-analyzer
+  ✅ kee-anchor-based-text-splitter
+  ✅ lute-skills-creator
+  ✅ lute-skills-eval
+  ✅ lute-skills-opt
 
 📊 Summary:
-  Total skills: 9
-  New: 1
+  Total skills: 24
+  CBEC: 14
+  KEE: 7
+  LUTE: 3
+  New: 0
   Updated: 0
 
 💾 Saved to: /Users/pray/project/lute_skills_starlink/layout/skills_structure.csv
 
 📝 TODO items:
-  - 1 business_domain
-  - 1 tech_type
-  - 1 ecommerce_scenarios
-  - 1 quick_tip
+  - 0 business_domain
+  - 0 tech_type
+  - 0 ecommerce_scenarios
+  - 0 quick_tip
 
-💡 Run this script again after filling TODO fields to preserve them.
+✅ All fields are filled!
 ```
 
-## 当前 Skills 清单（9个）
+## 当前 Skills 清单（24个）
+
+### 跨境电商 Skills（14个）
 
 | 序号 | 名称 | 领域 | 类型 | 复杂度 |
 |-----|------|------|------|-------|
-| 1 | semantic-document-chunker | 文档处理 | Parser | complex |
-| 2 | anchor-based-text-splitter | 文档处理 | Utility | standard |
-| 3 | semantic-density-analyzer | 数据分析 | Analyzer | complex |
-| 4 | mece-knowledge-extractor | 知识工程 | Parser | complex |
-| 5 | taxonomy-normalizer | 知识工程 | Transformer | standard |
-| 6 | semantic-bucketer | 知识工程 | Analyzer | standard |
-| 7 | knowledge-similarity-analyzer | 知识工程 | Analyzer | complex |
-| 8 | lute-skills-opt | Skill管理 | Optimizer | complex |
+| 1 | cbec-ai-product-designer | 跨境电商 | ProductDesign | standard |
+| 2 | cbec-amazon-listing-expert | 跨境电商 | ListingOptimization | complex |
+| 3 | cbec-bestseller-pattern-analyzer | 跨境电商 | MarketAnalysis | complex |
+| 4 | cbec-category-sourcing-report | 跨境电商 | MarketReport | minimal |
+| 5 | cbec-customer-voice-analyzer | 跨境电商 | VoCAnalysis | complex |
+| 6 | cbec-etsy-seo-optimizer | 跨境电商 | SEOOptimization | standard |
+| 7 | cbec-jungle-scout-analyzer | 跨境电商 | DataAnalysis | standard |
+| 8 | cbec-logo-designer | 跨境电商 | BrandDesign | standard |
+| 9 | cbec-market-insight-selector | 跨境电商 | ProductSelection | complex |
+| 10 | cbec-market-viability-auditor | 跨境电商 | FeasibilityAudit | standard |
+| 11 | cbec-product-attribute-analyzer | 跨境电商 | AttributeAnalysis | standard |
+| 12 | cbec-scenario-product-scout | 跨境电商 | ScenarioScout | standard |
+| 13 | cbec-tech-pack-generator | 跨境电商 | TechnicalDoc | standard |
+| 14 | cbec-trend-timing-analyzer | 跨境电商 | TrendAnalysis | standard |
+
+### 知识工程 Skills（7个）
+
+| 序号 | 名称 | 领域 | 类型 | 复杂度 |
+|-----|------|------|------|-------|
+| 1 | kee-semantic-document-chunker | 文档处理 | Parser | complex |
+| 2 | kee-mece-knowledge-extractor | 知识工程 | Parser | complex |
+| 3 | kee-semantic-density-analyzer | 数据分析 | Analyzer | complex |
+| 4 | kee-taxonomy-normalizer | 知识工程 | Transformer | standard |
+| 5 | kee-semantic-bucketer | 知识工程 | Analyzer | standard |
+| 6 | kee-knowledge-similarity-analyzer | 知识工程 | Analyzer | complex |
+| 7 | kee-anchor-based-text-splitter | 文档处理 | Utility | standard |
+
+### LUTE Core Skills（3个）
+
+| 序号 | 名称 | 领域 | 类型 | 复杂度 |
+|-----|------|------|------|-------|
+| 1 | lute-skills-creator | Skill管理 | Orchestrator | complex |
+| 2 | lute-skills-eval | Skill管理 | Analyzer | complex |
+| 3 | lute-skills-opt | Skill管理 | Optimizer | complex |
 
 ---
 
