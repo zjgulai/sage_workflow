@@ -1,0 +1,23 @@
+name: scm-inventory-forecast-expert
+version: "1.0.0"
+description: Forecast inventory needs based on sales trends, seasonality, and lead times
+category: supply-chain
+complexity: standard
+workflows:
+  - supply-chain
+dependencies:
+  hard:
+    - da-claude-ecom
+  soft:
+    - scm-supplier-evaluation
+  provides:
+    - scm-supplier-evaluation
+  parallel: []
+author: lute-skills-creator
+license: MIT
+tags:
+  - inventory
+  - forecast
+  - demand-planning
+  - stock
+  - replenishment

@@ -1,0 +1,31 @@
+skill:
+  name: taxonomy-normalizer
+  version: "1.0.0"
+  description: 术语标准化器，统一多来源数据中的术语表达
+  author: pdf2skills-project
+
+components:
+  main: SKILL.md
+  references:
+    - references/normalization-strategies.md
+  examples:
+    - examples/multi-language.md
+
+config:
+  fields: ["applicable_objects", "domain_tags"]
+  strategies:
+    applicable_objects: "STRICT"
+    domain_tags: "FLEXIBLE"
+  language: "zh"
+  case_sensitive: false
+
+tags:
+  - normalization
+  - taxonomy
+  - data-integration
+  - multi-language
+
+qa:
+  iron_law_tested: false
+  evaluated_score: null
+  optimized: false

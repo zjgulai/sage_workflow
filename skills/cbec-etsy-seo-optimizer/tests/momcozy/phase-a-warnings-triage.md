@@ -1,0 +1,16 @@
+# Phase A Warning Triage - cbec-etsy-seo-optimizer
+
+- Timestamp: 2026-04-10T02:27:57
+- Validator score: 94
+- Actionable warnings: 0
+- Noise warnings: 3
+
+## Actionable
+
+- None
+
+## Noise
+
+- Empty directory: examples/. Consider adding .gitkeep if intentional.
+- .gitkeep: Missing shebang (e.g., #!/bin/bash)
+- .gitkeep: Not executable (run: chmod +x .gitkeep)

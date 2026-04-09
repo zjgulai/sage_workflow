@@ -1,0 +1,23 @@
+name: so-multi-platform-listing-generator
+version: "1.0.0"
+description: Generate optimized product listings for multiple e-commerce platforms from a single source
+category: sales-operations
+complexity: standard
+workflows:
+  - product-launch
+dependencies:
+  hard: []  # 无强依赖
+  soft:  # 软依赖
+    - so-amazon-listing-optimizer  # Amazon优化用于多平台适配
+    - bm-marketing-content-suite  # 内容用于多平台Listing
+  provides: []  # 下游无直接依赖
+  parallel: []  # 无可并行skill
+author: lute-skills-creator
+license: MIT
+tags:
+  - multi-platform
+  - listing
+  - cross-channel
+  - amazon
+  - shopify
+  - ebay

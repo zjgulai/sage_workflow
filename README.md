@@ -1,0 +1,154 @@
+# lute_skills_starlink
+
+## English Summary
+
+`lute_skills_starlink` is an engineering-oriented repository for AI Agent Skills.
+
+It includes:
+
+- Production-ready skills in `skills/`
+- An incubation area in `under_review_skill/` for fast iteration
+- A structured skills index in `layout/`
+- Universal Skill Schema documentation in `docs/`
+
+The operating model is:
+
+1. Draft and test skills in `under_review_skill/`
+2. Run evaluation and optimization loops
+3. Promote qualified skills into `skills/` for release
+
+The current highlighted incubation skill is:
+
+- `under_review_skill/lute-llm-tech-research/` (daily practical research briefs for Cursor, Claude Code, and Claude Code Skills, with automation support)
+
+`lute_skills_starlink` 是一个面向 AI Agent Skill 工程化的仓库，包含：
+
+- 正式可发布的 Skills（`skills/`）
+- 预发布孵化区（`under_review_skill/`）
+- 结构化索引与同步脚本（`layout/`）
+- Universal Skill Schema 相关文档（`docs/`）
+
+项目目标是把“Skill 创建 -> 评估 -> 优化 -> 发布”做成可持续迭代的闭环，同时允许在孵化区快速试跑新 skill。
+
+## 仓库结构
+
+```text
+lute_skills_starlink/
+├── README.md
+├── CLAUDE.md
+├── docs/
+│   └── universal-skill-schema.md
+├── layout/
+│   ├── skills_structure.csv       # 24 skills 完整索引
+│   ├── README.md
+│   └── scripts/sync_skills.py
+├── skills/
+│   ├── CBEC_SKILLS_GRAPH.md          # 14 个跨境电商 Skills 关系图谱
+│   ├── KNOWLEDGE_ENGINEERING_GRAPH.md # 7 个知识工程 Skills 关系图谱
+│   ├── LUTE_CORE_SKILL_GRAPH.md       # 3 个 LUTE Core Skills 关系图谱
+│   │
+│   ├── CBEC Skills (14个)
+│   │   ├── cbec-ai-product-designer/
+│   │   ├── cbec-amazon-listing-expert/
+│   │   ├── cbec-bestseller-pattern-analyzer/
+│   │   ├── cbec-category-sourcing-report/
+│   │   ├── cbec-customer-voice-analyzer/
+│   │   ├── cbec-etsy-seo-optimizer/
+│   │   ├── cbec-jungle-scout-analyzer/
+│   │   ├── cbec-logo-designer/
+│   │   ├── cbec-market-insight-selector/
+│   │   ├── cbec-market-viability-auditor/
+│   │   ├── cbec-product-attribute-analyzer/
+│   │   ├── cbec-scenario-product-scout/
+│   │   ├── cbec-tech-pack-generator/
+│   │   └── cbec-trend-timing-analyzer/
+│   │
+│   ├── KEE Skills (7个)
+│   │   ├── kee-anchor-based-text-splitter/
+│   │   ├── kee-knowledge-similarity-analyzer/
+│   │   ├── kee-mece-knowledge-extractor/
+│   │   ├── kee-semantic-bucketer/
+│   │   ├── kee-semantic-density-analyzer/
+│   │   ├── kee-semantic-document-chunker/
+│   │   └── kee-taxonomy-normalizer/
+│   │
+│   └── LUTE Core Skills (3个)
+│       ├── lute-skills-creator/
+│       ├── lute-skills-eval/
+│       └── lute-skills-opt/
+│
+└── under_review_skill/
+    ├── README.md
+    └── lute-llm-tech-research/
+```
+
+## 关键模块
+
+| 模块 | 路径 | 作用 |
+|------|------|------|
+| Skill 创建器 | `skills/lute-skills-creator/` | 创建和重构 Skill，包含模板、验证脚本、参考方法论 |
+| Skill 评估器 | `skills/lute-skills-eval/` | 基于六维度对 Skill 质量打分并生成评估输出 |
+| Skill 优化器 | `skills/lute-skills-opt/` | 根据评估结果给出优化策略与修复路径 |
+| 预发布孵化区 | `under_review_skill/` | 试跑新 skill、连续迭代、沉淀真实样本 |
+| 结构化索引 | `layout/` | 维护 `skills_structure.csv`，支持技能资产检索与映射 |
+
+## 正式区 vs 孵化区
+
+- `skills/`：正式发布区，强调规范化、可评估、可复用
+- `under_review_skill/`：预发布区，强调快速试验和连续迭代
+
+建议流程：
+
+1. 在 `under_review_skill/` 创建和试跑新 skill
+2. 连续沉淀高质量内容样本
+3. 用 `lute-skills-eval` 做质量评估
+4. 用 `lute-skills-opt` 做针对性优化
+5. 达标后迁移到 `skills/` 正式发布
+
+## 当前孵化中的重点 Skill
+
+`under_review_skill/lute-llm-tech-research/`
+
+用途：
+
+- 每日跟踪 Cursor、Claude Code、Claude Code Skills 及相邻主题
+- 输出“值得学习、可立即实践”的 Markdown 总结
+- 支持 Cursor automation 每日自动产出
+
+相关文件：
+
+- `under_review_skill/lute-llm-tech-research/automation/cursor-automation-task-final.md`
+- `under_review_skill/lute-llm-tech-research/automation/cursor-automation-setup.md`
+- `under_review_skill/lute-llm-tech-research/test/`
+
+## 常用命令
+
+### 1) Skill 结构校验
+
+```bash
+python skills/lute-skills-creator/scripts/validate-skill.py ./path/to/skill
+```
+
+### 2) 结构化索引同步
+
+```bash
+python layout/scripts/sync_skills.py
+```
+
+### 3) 评估与优化（按需）
+
+```text
+/lute-skills-eval /path/to/skill
+/lute-skills-opt /path/to/report
+```
+
+## 维护原则
+
+- 目录名与 `SKILL.md` frontmatter 的 `name` 保持一致
+- `SKILL.md` 保持简洁，细节尽量放到 `references/`、`examples/`、`scripts/`
+- 孵化区的 `test/` 只存实际学习总结内容，不存评估报告
+- 发布前至少完成一次评估和一次优化闭环
+
+## 许可证
+
+见 [LICENSE](LICENSE)。

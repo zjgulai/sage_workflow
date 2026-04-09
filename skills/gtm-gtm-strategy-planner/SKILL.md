@@ -1,0 +1,103 @@
+---
+name: gtm-gtm-strategy-planner
+description: |
+  Plan and execute Go-to-Market strategies for product launches and market expansion.
+  Use when user mentions "GTM strategy", "market entry", "product launch",
+  "go to market", or requests help with planning market entry and launch strategies.
+version: "1.0.0"
+complexity: "complex"
+compatibility:
+  claude: { status: "native" }
+  kimi: { status: "native" }
+  cursor: { status: "native" }
+  gpt: { status: "bridge" }
+  minimax: { status: "bridge" }
+---
+
+# GTM Strategy Planner
+
+Comprehensive Go-to-Market strategy planning for product launches and market expansion.
+
+## 适用场景
+
+- 新品上市规划
+- 新市场进入
+- 渠道策略制定
+- 定价策略
+- 上市物料准备
+
+## 使用方法
+
+1. 定义产品/市场
+2. 输入研究结果
+3. 获取GTM计划
+
+## 输入
+
+- 产品信息
+- 目标市场
+- 竞品分析
+- ICP画像
+- 预算范围
+
+## 输出
+
+- GTM策略文档
+- 渠道计划
+- 定价建议
+- 上市时间表
+- 物料清单
+- KPI指标
+
+## 示例
+
+### 输入
+```
+产品: 便携式蓝牙音箱
+目标市场: 美国
+预算: $50K
+```
+
+### 输出
+```
+## GTM策略计划
+
+### 市场进入策略
+- 渠道: Amazon首发 + DTC独立站
+- 定价: $49.99 (中端定位)
+- 首发: Q2开始
+
+### 上市时间表
+- M-4: Listing准备
+- M-2: 营销内容制作
+- M-1: KOL合作启动
+- M0: 正式上市
+- M+1: 广告全面投放
+
+### 预算分配
+- 广告: 60%
+- KOL: 25%
+- 内容: 15%
+
+### KPI
+- 首月销售: 1000件
+- ACoS: <30%
+- 评价数: 50+
+```
+
+## 注意事项
+
+- 策略需根据市场反馈调整
+- 预留测试预算
+- 关注合规要求
+
+## 相关Skills
+
+- [pp-product-research-matrix](./pp-product-research-matrix) - 选品数据
+- [gtm-icp-profiler](./gtm-icp-profiler) - 客户画像
+- [bm-marketing-content-suite](./bm-marketing-content-suite) - 物料准备
+
+## When Not to Use
+
+- 纯内容营销（使用marketing-content-suite）
+- 日常运营优化

@@ -1,0 +1,25 @@
+name: scm-supplier-evaluation
+version: "1.0.0"
+description: Evaluate and score suppliers based on quality, cost, delivery, and service criteria
+category: supply-chain
+complexity: standard
+workflows:
+  - product-launch
+  - supply-chain
+dependencies:
+  hard: []  # 无强依赖
+  soft:  # 软依赖
+    - scm-inventory-forecast-expert  # 需求预测用于评估供应能力
+    - pp-product-research-matrix  # 选品要求用于供应商筛选
+    - pp-competitor-intelligence  # 竞品要求用于供应商对标
+  provides:  # 输出供下游使用
+    - scm-inventory-forecast-expert  # 供应能力反馈用于库存规划
+  parallel: []  # 无可并行skill
+author: lute-skills-creator
+license: MIT
+tags:
+  - supplier
+  - evaluation
+  - vendor
+  - assessment
+  - sourcing

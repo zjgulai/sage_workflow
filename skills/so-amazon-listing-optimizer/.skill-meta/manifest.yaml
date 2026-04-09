@@ -1,0 +1,24 @@
+name: so-amazon-listing-optimizer
+version: "1.0.0"
+description: Optimize Amazon product listings for maximum conversion and search visibility
+category: sales-operations
+complexity: standard
+workflows:
+  - product-launch
+  - daily-operations
+dependencies:
+  hard: []
+  soft:
+    - da-voc-sentiment-analyzer
+    - pp-competitor-intelligence
+  provides:
+    - so-amazon-ppc-analyzer
+  parallel: []
+author: lute-skills-creator
+license: MIT
+tags:
+  - amazon
+  - listing
+  - optimization
+  - seo
+  - conversion

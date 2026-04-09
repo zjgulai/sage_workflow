@@ -1,0 +1,31 @@
+skill:
+  name: scm-main-hub
+  version: "2.0.0"
+  type: orchestrator
+  sub_skills:
+    - scm-inventory-forecaster
+    - scm-supplier-evaluator
+    - scm-logistics-optimizer
+  triggers:
+    - 供应链管理
+    - 供应链智能体
+    - scm
+    - 库存预测
+    - 供应商评估
+    - 物流优化
+  capabilities:
+    - 供应链整体规划
+    - 多角色协作协调
+    - 工作流编排
+    - 子Skill路由
+  output_formats:
+    - text
+    - markdown
+  complexity: complex
+  metadata:
+    last_updated: "2026-04-08"
+    author: jnMetaCode
+    source: https://github.com/jnMetaCode/agency-agents-zh
+    changelog: |
+      v2.0.0: 拆分为3个独立专家角色，主Skill转为协调器模式
+      v1.0.0: 单体供应链智能体矩阵
