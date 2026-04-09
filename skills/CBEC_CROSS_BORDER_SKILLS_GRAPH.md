@@ -576,3 +576,110 @@ routes:
 | 85-94 | good | 良好，达到发布标准 |
 | 70-84 | needs_optimization | 需要优化 |
 | <70 | needs_refactor | 需要重构 |
+
+
+---
+
+## 附录 C: Skill 代码-目录双向映射表
+
+> 单一事实源：code -> skill_dir -> capability
+
+| 代码 | 目录 | 能力描述 | 验证状态 |
+|------|------|----------|----------|
+| SAL | skills/so-amazon-listing-optimizer | Amazon Listing优化专家 | ✅ |
+| SCM | skills/so-amazon-competitor-monitor | Amazon竞品活动监控 | ✅ |
+| SPA | skills/so-amazon-ppc-analyzer | Amazon PPC广告分析 | ✅ |
+| SEP | skills/so-ecommerce-price-monitor | 跨平台价格监控 | ✅ |
+| SMG | skills/so-multi-platform-listing-generator | 多平台Listing生成 | ✅ |
+| DAS | skills/da-amazon-sorftime-research | Amazon Sorftime选品分析 | ✅ |
+| DCE | skills/da-claude-ecom | 电商数据复盘专家 | ✅ |
+| DSS | skills/da-social-sentiment-tracker | 社媒舆情追踪 | ✅ |
+| DVA | skills/da-voc-sentiment-analyzer | VOC评价情感分析 | ✅ |
+| PCI | skills/pp-competitor-intelligence | 竞品情报收集 | ✅ |
+| PJA | skills/pp-jtbd-analyzer | JTBD需求分析 | ✅ |
+| PRM | skills/pp-product-research-matrix | 选品矩阵分析 | ✅ |
+| BVE | skills/bm-brand-voice-extractor | 品牌语调提取 | ✅ |
+| BMC | skills/bm-marketing-content-suite | 营销内容套件 | ✅ |
+| BSG | skills/bm-seo-geo-optimizer | SEO/GEO优化 | ✅ |
+| BVA | skills/bm-viral-video-analyzer | 病毒视频分析 | ✅ |
+| SIF | skills/scm-inventory-forecast-expert | 库存预测专家 | ✅ |
+| SLT | skills/scm-logistics-tracker | 物流追踪 | ✅ |
+| SSE | skills/scm-supplier-evaluation | 供应商评估 | ✅ |
+| GSP | skills/gtm-gtm-strategy-planner | GTM策略规划 | ✅ |
+| GIP | skills/gtm-icp-profiler | 客户画像定义 | ✅ |
+| GOA | skills/gtm-outreach-automation | 外联自动化 | ✅ |
+
+**映射文件**: layout/skills_master_index.yaml
+
+---
+
+## 附录 D: 路由阈值配置
+
+> 每条路由条件附加 rule_id 与可量化阈值
+
+| 路由ID | 从 | 到 | 条件 | 阈值 | 优先级 | 回退策略 |
+|--------|----|-----|------|------|--------|----------|
+| CBEC_R001 | DAS | PRM | 选品意图 | >= 0.7 | 1 | 返回 DAS 重新分析 |
+| CBEC_R002 | PRM | PJA | 选品确认 | >= 0.75 | 2 | 返回 PRM 重新评估 |
+| CBEC_R003 | PJA | SAL | JTBD验证通过 | >= 0.8 | 3 | 返回 PJA 重新分析 |
+| CBEC_R004 | DVA | PJA | VOC分析完成 | >= 0.6 | 2 | 返回 DVA 重新分析 |
+| CBEC_R005 | PCI | PJA | 竞品情报就绪 | >= 0.65 | 2 | 返回 PCI 重新收集 |
+| CBEC_R006 | PRM | GSP | GTM上市意图 | >= 0.75 | 1 | 返回 PRM 完善数据 |
+| CBEC_R007 | GSP | GIP | GTM策略定义 | >= 0.8 | 2 | 返回 GSP 重新规划 |
+| CBEC_R008 | GIP | BVE | ICP画像完成 | >= 0.7 | 3 | 返回 GIP 重新画像 |
+| CBEC_R009 | GIP | BMC | ICP画像完成 | >= 0.75 | 3 | 返回 GIP 重新画像 |
+| CBEC_R010 | BVE | BMC | 品牌语调提取 | >= 0.7 | 4 | 返回 BVE 重新提取 |
+| CBEC_R011 | BMC | GOA | 内容套件就绪 | >= 0.8 | 5 | 返回 BMC 重新生成 |
+| CBEC_R012 | DCE | SPA | ACoS优化需求 | >= 0.6 | 2 | 返回 DCE 重新复盘 |
+| CBEC_R013 | SAL | SPA | Listing质量>0.7 | >= 0.65 | 3 | 返回 SAL 重新优化 |
+| CBEC_R014 | DVA | SAL | 痛点提取完成 | >= 0.6 | 2 | 返回 DVA 重新分析 |
+| CBEC_R015 | PCI | SAL | 竞品情报就绪 | >= 0.65 | 2 | 返回 PCI 重新收集 |
+| CBEC_R016 | DCE | SIF | 历史销售数据 | >= 0.8 | 1 | 返回 DCE (hard dep) |
+| CBEC_R017 | SIF | SSE | 供应商评估需求 | >= 0.7 | 2 | 返回 SIF 重新预测 |
+| CBEC_R018 | SSE | SIF | 供应能力反馈 | >= 0.65 | 2 | 返回 SSE 重新评估 |
+| CBEC_R019 | PRM | SSE | 产品要求定义 | >= 0.6 | 2 | 返回 PRM 重新规划 |
+
+**路由配置文件**: layout/routing_rules.yaml
+
+---
+
+## 附录 E: 冲突仲裁策略
+
+> 并行分支汇合点冲突原因码与仲裁策略
+
+| 冲突类型 | 原因码 | 描述 | 仲裁策略 | 处理优先级 |
+|----------|--------|------|----------|------------|
+| 数据冲突 | data_conflict | 数据来源不一致或缺失 | 优先使用最新数据 | P1 |
+| 优先级冲突 | priority_conflict | 多个下游Skill优先级冲突 | 按业务域优先级排序: GTM > 营销 > 产品 > 供应链 | P2 |
+| 时序冲突 | timing_conflict | 时间戳或版本冲突 | 时间戳优先，新版本覆盖 | P1 |
+| 资源冲突 | resource_conflict | 资源竞争 | 队列优先级，先入先出 | P3 |
+| 逻辑冲突 | logic_conflict | 逻辑判断结果不一致 | 共识投票，需人工介入 | P0 |
+
+### 冲突处理流程
+
+冲突检测
+    │
+    ├──→ 原因码识别 (data/priority/timing/resource/logic)
+    │
+    ├──→ 策略匹配 (查上表)
+    │
+    ├──→ 自动仲裁 (P1/P2/P3)
+    │       │
+    │       ├──→ 成功 ──→ 记录审计日志
+    │       │
+    │       └──→ 失败 ──→ 升级人工审核
+    │
+    └──→ 人工仲裁 (P0)
+            │
+            └──→ 记录审计日志 + 更新策略模板
+
+---
+
+**文档版本**: 1.1.0  
+**更新日期**: 2026-04-10  
+**Skills 数量**: 22  
+**Hub 数量**: 4  
+**关联关系**: 40+  
+**覆盖领域**: 销售运营 / 数据洞察 / 产品企划 / 品牌营销 / 供应链 / GTM推广  
+**路由规则**: 19 条  
+**冲突策略**: 5 种

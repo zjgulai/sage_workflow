@@ -1,0 +1,608 @@
+# Routing Rules Configuration
+# 统一路由规则配置：rule_id + threshold + fallback + conflict_codes
+
+version: "1.0.0"
+updated: "2026-04-10"
+
+# =============================================================================
+# Conflict Codes Definition (全局冲突类型)
+# =============================================================================
+conflict_codes:
+  - code: data_conflict
+    description: 数据不一致或数据缺失导致的冲突
+    arbitration: priority_latest  # 优先使用最新数据
+
+  - code: priority_conflict
+    description: 多个下游 Skill 优先级冲突
+    arbitration: domain_priority  # 按业务域优先级排序
+
+  - code: timing_conflict
+    description: 时序或时间戳相关的冲突
+    arbitration: timestamp_priority  # 时间戳优先
+
+  - code: resource_conflict
+    description: 资源竞争导致的冲突
+    arbitration: queue_priority  # 队列优先级
+
+  - code: logic_conflict
+    description: 逻辑判断结果不一致
+    arbitration: consensus_vote  # 共识投票
+
+# =============================================================================
+# CBEC Domain Routing Rules
+# =============================================================================
+cbec_routing:
+  # 选品工作流
+  - rule_id: CBEC_R001
+    from: DAS
+    to: PRM
+    condition: "user_intent == 'product_selection'"
+    threshold: 0.7
+    priority: 1
+    fallback: DAS
+    conflict_codes: [data_conflict, priority_conflict]
+    description: "Sorftime数据驱动选品矩阵分析"
+
+  - rule_id: CBEC_R002
+    from: PRM
+    to: PJA
+    condition: "selection_confirmed == true"
+    threshold: 0.75
+    priority: 2
+    fallback: PRM
+    conflict_codes: [data_conflict]
+    description: "选品确认后进入JTBD需求验证"
+
+  - rule_id: CBEC_R003
+    from: PJA
+    to: SAL
+    condition: "jtbd_validated == true"
+    threshold: 0.8
+    priority: 3
+    fallback: PJA
+    conflict_codes: [logic_conflict]
+    description: "JTBD验证通过后进入Listing优化"
+
+  - rule_id: CBEC_R004
+    from: DVA
+    to: PJA
+    condition: "voc_analysis_complete"
+    threshold: 0.6
+    priority: 2
+    fallback: DVA
+    conflict_codes: [data_conflict]
+    description: "VOC评价数据用于JTBD分析(并行)"
+
+  - rule_id: CBEC_R005
+    from: PCI
+    to: PJA
+    condition: "competitor_intel_ready"
+    threshold: 0.65
+    priority: 2
+    fallback: PCI
+    conflict_codes: [priority_conflict]
+    description: "竞品情报与需求分析并行"
+
+  # 上市工作流
+  - rule_id: CBEC_R006
+    from: PRM
+    to: GSP
+    condition: "user_intent == 'go_to_market'"
+    threshold: 0.75
+    priority: 1
+    fallback: PRM
+    conflict_codes: [data_conflict, timing_conflict]
+    description: "选品数据支撑GTM上市策略"
+
+  - rule_id: CBEC_R007
+    from: GSP
+    to: GIP
+    condition: "gtm_strategy_defined"
+    threshold: 0.8
+    priority: 2
+    fallback: GSP
+    conflict_codes: [logic_conflict]
+    description: "策略定义后创建ICP画像"
+
+  - rule_id: CBEC_R008
+    from: GIP
+    to: BVE
+    condition: "icp_profile_complete"
+    threshold: 0.7
+    priority: 3
+    fallback: GIP
+    conflict_codes: [priority_conflict]
+    description: "画像完成后提取品牌语调"
+
+  - rule_id: CBEC_R009
+    from: GIP
+    to: BMC
+    condition: "icp_profile_complete"
+    threshold: 0.75
+    priority: 3
+    fallback: GIP
+    conflict_codes: [priority_conflict]
+    description: "画像完成后生成营销内容"
+
+  - rule_id: CBEC_R010
+    from: BVE
+    to: BMC
+    condition: "brand_voice_extracted"
+    threshold: 0.7
+    priority: 4
+    fallback: BVE
+    conflict_codes: [data_conflict]
+    description: "品牌语调指导内容创作"
+
+  - rule_id: CBEC_R011
+    from: BMC
+    to: GOA
+    condition: "content_suite_ready"
+    threshold: 0.8
+    priority: 5
+    fallback: BMC
+    conflict_codes: [timing_conflict]
+    description: "内容准备完成启动外联"
+
+  # 日常运营工作流
+  - rule_id: CBEC_R012
+    from: DCE
+    to: SPA
+    condition: "acos_optimization_needed"
+    threshold: 0.6
+    priority: 2
+    fallback: DCE
+    conflict_codes: [data_conflict]
+    description: "销售数据支撑广告优化"
+
+  - rule_id: CBEC_R013
+    from: SAL
+    to: SPA
+    condition: "listing_quality_score > 0.7"
+    threshold: 0.65
+    priority: 3
+    fallback: SAL
+    conflict_codes: [logic_conflict]
+    description: "Listing质量影响广告表现"
+
+  - rule_id: CBEC_R014
+    from: DVA
+    to: SAL
+    condition: "pain_points_extracted"
+    threshold: 0.6
+    priority: 2
+    fallback: DVA
+    conflict_codes: [data_conflict]
+    description: "评价痛点用于卖点提炼"
+
+  - rule_id: CBEC_R015
+    from: PCI
+    to: SAL
+    condition: "competitor_intel_ready"
+    threshold: 0.65
+    priority: 2
+    fallback: PCI
+    conflict_codes: [priority_conflict]
+    description: "竞品情报用于差异化定位"
+
+  # 供应链工作流
+  - rule_id: CBEC_R016
+    from: DCE
+    to: SIF
+    condition: "historical_sales_available"
+    threshold: 0.8
+    priority: 1
+    fallback: DCE
+    conflict_codes: [data_conflict]
+    description: "历史销售数据是库存预测必需输入(hard dep)"
+
+  - rule_id: CBEC_R017
+    from: SIF
+    to: SSE
+    condition: "supplier_evaluation_needed"
+    threshold: 0.7
+    priority: 2
+    fallback: SIF
+    conflict_codes: [timing_conflict]
+    description: "供应能力影响库存规划"
+
+  - rule_id: CBEC_R018
+    from: SSE
+    to: SIF
+    condition: "supplier_capability_feedback"
+    threshold: 0.65
+    priority: 2
+    fallback: SSE
+    conflict_codes: [data_conflict]
+    description: "供应能力反馈闭环"
+
+  - rule_id: CBEC_R019
+    from: PRM
+    to: SSE
+    condition: "product_requirements_defined"
+    threshold: 0.6
+    priority: 2
+    fallback: PRM
+    conflict_codes: [priority_conflict]
+    description: "选品要求用于供应商筛选"
+
+# =============================================================================
+# ECOMMERCE Domain Routing Rules
+# =============================================================================
+ecommerce_routing:
+  # E-Commerce Hub 路由
+  - rule_id: ECOM_R001
+    from: EMH
+    to: EDR
+    condition: "user_intent == 'daily_report'"
+    threshold: 0.8
+    priority: 1
+    fallback: EMH
+    conflict_codes: [data_conflict, timing_conflict]
+    description: "EMH路由到日报生成"
+
+  - rule_id: ECOM_R002
+    from: EMH
+    to: EMR
+    condition: "user_intent == 'monthly_review'"
+    threshold: 0.8
+    priority: 1
+    fallback: EMH
+    conflict_codes: [data_conflict]
+    description: "EMH路由到月度复盘"
+
+  - rule_id: ECOM_R003
+    from: EMH
+    to: EQS
+    condition: "user_intent == 'quarterly_strategy'"
+    threshold: 0.85
+    priority: 1
+    fallback: EMH
+    conflict_codes: [data_conflict, priority_conflict]
+    description: "EMH路由到季度战略"
+
+  - rule_id: ECOM_R004
+    from: EMH
+    to: EPA
+    condition: "user_intent == 'promo_analysis'"
+    threshold: 0.75
+    priority: 1
+    fallback: EMH
+    conflict_codes: [timing_conflict]
+    description: "EMH路由到大促分析"
+
+  - rule_id: ECOM_R005
+    from: EMH
+    to: EPM
+    condition: "user_intent == 'price_monitor'"
+    threshold: 0.7
+    priority: 1
+    fallback: EMH
+    conflict_codes: [data_conflict]
+    description: "EMH路由到价格监控"
+
+  # Marketing Hub 路由
+  - rule_id: ECOM_R006
+    from: MMH
+    to: MAC
+    condition: "user_intent == 'ad_creative'"
+    threshold: 0.75
+    priority: 1
+    fallback: MMH
+    conflict_codes: [priority_conflict]
+    description: "MMH路由到广告创意"
+
+  - rule_id: ECOM_R007
+    from: MMH
+    to: MPA
+    condition: "user_intent == 'paid_ads'"
+    threshold: 0.8
+    priority: 1
+    fallback: MMH
+    conflict_codes: [data_conflict]
+    description: "MMH路由到付费广告"
+
+  - rule_id: ECOM_R008
+    from: MMH
+    to: MCW
+    condition: "user_intent == 'copywriting'"
+    threshold: 0.75
+    priority: 1
+    fallback: MMH
+    conflict_codes: [priority_conflict]
+    description: "MMH路由到文案写作"
+
+  - rule_id: ECOM_R009
+    from: MMH
+    to: MLS
+    condition: "user_intent == 'launch_strategy'"
+    threshold: 0.85
+    priority: 1
+    fallback: MMH
+    conflict_codes: [timing_conflict, priority_conflict]
+    description: "MMH路由到产品发布策略"
+
+  - rule_id: ECOM_R010
+    from: MLS
+    to: MAC
+    condition: "gtm_strategy_defined"
+    threshold: 0.8
+    priority: 2
+    fallback: MLS
+    conflict_codes: [logic_conflict]
+    description: "GTM策略指导创意方向"
+
+  - rule_id: ECOM_R011
+    from: MLS
+    to: MCW
+    condition: "gtm_strategy_defined"
+    threshold: 0.8
+    priority: 2
+    fallback: MLS
+    conflict_codes: [logic_conflict]
+    description: "GTM策略指导文案创作"
+
+  - rule_id: ECOM_R012
+    from: MAC
+    to: MPA
+    condition: "creative_assets_ready"
+    threshold: 0.85
+    priority: 3
+    fallback: MAC
+    conflict_codes: [timing_conflict]
+    description: "付费广告需要创意素材"
+
+  - rule_id: ECOM_R013
+    from: MCW
+    to: MES
+    condition: "copy_for_email"
+    threshold: 0.75
+    priority: 3
+    fallback: MCW
+    conflict_codes: [data_conflict]
+    description: "邮件需要文案内容"
+
+  - rule_id: ECOM_R014
+    from: STA
+    to: SCO
+    condition: "technical_audit_complete"
+    threshold: 0.7
+    priority: 2
+    fallback: STA
+    conflict_codes: [data_conflict]
+    description: "内容优化需基于技术诊断"
+
+  - rule_id: ECOM_R015
+    from: SCO
+    to: SGO_ECOM
+    condition: "content_optimized"
+    threshold: 0.75
+    priority: 3
+    fallback: SCO
+    conflict_codes: [logic_conflict]
+    description: "GEO优化需基于内容优化"
+
+  # SCM Hub 路由
+  - rule_id: ECOM_R016
+    from: SMH
+    to: SIF_ECOM
+    condition: "user_intent == 'inventory_forecast'"
+    threshold: 0.8
+    priority: 1
+    fallback: SMH
+    conflict_codes: [data_conflict]
+    description: "SMH路由到库存预测"
+
+  - rule_id: ECOM_R017
+    from: SMH
+    to: SSE_ECOM
+    condition: "user_intent == 'supplier_eval'"
+    threshold: 0.75
+    priority: 1
+    fallback: SMH
+    conflict_codes: [priority_conflict]
+    description: "SMH路由到供应商评估"
+
+  - rule_id: ECOM_R018
+    from: SIF_ECOM
+    to: SLO
+    condition: "forecast_complete"
+    threshold: 0.7
+    priority: 2
+    fallback: SIF_ECOM
+    conflict_codes: [timing_conflict]
+    description: "物流需要基于库存预测"
+
+  # CRO 优化链路
+  - rule_id: ECOM_R019
+    from: STA
+    to: MCO
+    condition: "cro_opportunity_identified"
+    threshold: 0.65
+    priority: 2
+    fallback: STA
+    conflict_codes: [logic_conflict]
+    description: "技术诊断发现CRO机会"
+
+  - rule_id: ECOM_R020
+    from: MCO
+    to: MCW
+    condition: "cro_strategy_defined"
+    threshold: 0.75
+    priority: 3
+    fallback: MCO
+    conflict_codes: [priority_conflict]
+    description: "CRO策略指导文案优化"
+
+# =============================================================================
+# Knowledge Engineering Domain Routing Rules
+# =============================================================================
+ke_routing:
+  # Phase 1: 预处理阶段
+  - rule_id: KE_R001
+    from: KE_SD_CHUNKER
+    to: KE_SD_ANALYZER
+    condition: "chunks_generated"
+    threshold: 0.7
+    priority: 1
+    fallback: KE_SD_CHUNKER
+    conflict_codes: [data_conflict]
+    description: "分块后进行密度分析"
+
+  - rule_id: KE_R002
+    from: KE_SD_CHUNKER
+    to: KE_ANCHOR_SPLITTER
+    condition: "chunk_size > 10000"
+    threshold: 0.8
+    priority: 1
+    fallback: KE_SD_CHUNKER
+    conflict_codes: [resource_conflict]
+    description: "超大块需要锚点分割"
+
+  - rule_id: KE_R003
+    from: KE_SD_ANALYZER
+    to: KE_MECE_EXTRACTOR
+    condition: "density_scores_ready"
+    threshold: 0.75
+    priority: 2
+    fallback: KE_SD_ANALYZER
+    conflict_codes: [data_conflict, priority_conflict]
+    description: "密度评分指导知识提取"
+
+  # Phase 2: 知识提取阶段
+  - rule_id: KE_R004
+    from: KE_MECE_EXTRACTOR
+    to: KE_TAXONOMY
+    condition: "skus_extracted"
+    threshold: 0.8
+    priority: 1
+    fallback: KE_MECE_EXTRACTOR
+    conflict_codes: [data_conflict]
+    description: "提取后进行术语标准化"
+
+  # Phase 3: 规范化阶段
+  - rule_id: KE_R005
+    from: KE_TAXONOMY
+    to: KE_SEM_BUCKETER
+    condition: "taxonomy_normalized"
+    threshold: 0.75
+    priority: 1
+    fallback: KE_TAXONOMY
+    conflict_codes: [logic_conflict]
+    description: "标准化后进行语义分桶"
+
+  # Phase 4: 组织阶段
+  - rule_id: KE_R006
+    from: KE_SEM_BUCKETER
+    to: KE_SIM_ANALYZER
+    condition: "buckets_formed"
+    threshold: 0.7
+    priority: 1
+    fallback: KE_SEM_BUCKETER
+    conflict_codes: [data_conflict, priority_conflict]
+    description: "分桶后进行相似度分析"
+
+  # 快速提取链路（跳过密度分析）
+  - rule_id: KE_R007
+    from: KE_SD_CHUNKER
+    to: KE_MECE_EXTRACTOR
+    condition: "quick_extraction_mode"
+    threshold: 0.6
+    priority: 2
+    fallback: KE_SD_CHUNKER
+    conflict_codes: [data_conflict]
+    description: "快速模式：跳过密度分析"
+
+  # 质量审计链路（仅桶内分析）
+  - rule_id: KE_R008
+    from: KE_SEM_BUCKETER
+    to: KE_SIM_ANALYZER
+    condition: "quality_audit_only"
+    threshold: 0.65
+    priority: 3
+    fallback: KE_SEM_BUCKETER
+    conflict_codes: [data_conflict, timing_conflict]
+    description: "仅做质量审计，不重新提取"
+
+# =============================================================================
+# Hub Node Standard Interfaces
+# =============================================================================
+hub_interfaces:
+  EMH:
+    input_schema:
+      user_intent: { type: string, required: true }
+      data_source: { type: enum, values: [csv, api, manual], default: csv }
+      time_range: { type: object, properties: { start: date, end: date } }
+      priority: { type: enum, values: [low, normal, high], default: normal }
+    output_schema:
+      routing_decision: { type: enum, values: [EDR, EMR, EQS, EPA, EPM] }
+      confidence: { type: float, range: [0.0, 1.0] }
+      fallback_available: { type: boolean }
+    degradation_rules:
+      - condition: "confidence < 0.5"
+        action: "request_clarification"
+        description: "返回用户澄清"
+      - condition: "data_source == 'unavailable'"
+        action: "use_cached_data"
+        description: "使用缓存数据"
+      - condition: "timeout > 30"
+        action: "simplified_mode"
+        description: "简化分析模式"
+
+  MMH:
+    input_schema:
+      user_intent: { type: string, required: true }
+      marketing_stage: { type: enum, values: [awareness, consideration, conversion, retention] }
+      budget_range: { type: object, properties: { min: number, max: number } }
+    output_schema:
+      routing_decision: { type: enum, values: [MAC, MPA, MCW, MES, MSC, MLS, MCE, MCA, MCO] }
+      confidence: { type: float, range: [0.0, 1.0] }
+      fallback_available: { type: boolean }
+    degradation_rules:
+      - condition: "confidence < 0.5"
+        action: "request_clarification"
+      - condition: "budget_range.max < 1000"
+        action: "low_budget_mode"
+        description: "低预算模式"
+
+  SMH:
+    input_schema:
+      user_intent: { type: string, required: true }
+      supply_chain_stage: { type: enum, values: [forecasting, procurement, logistics] }
+      urgency_level: { type: enum, values: [low, medium, high], default: medium }
+    output_schema:
+      routing_decision: { type: enum, values: [SIF_ECOM, SSE_ECOM, SLO] }
+      confidence: { type: float, range: [0.0, 1.0] }
+      fallback_available: { type: boolean }
+    degradation_rules:
+      - condition: "historical_data_unavailable"
+        action: "use_industry_benchmark"
+        description: "使用行业基准数据"
+
+  SEO:
+    input_schema:
+      user_intent: { type: string, required: true }
+      website_url: { type: string, format: url }
+      target_markets: { type: array, items: string }
+    output_schema:
+      routing_decision: { type: enum, values: [STA, SCO, SCA, SML, SGO_ECOM] }
+      confidence: { type: float, range: [0.0, 1.0] }
+      fallback_available: { type: boolean }
+    degradation_rules:
+      - condition: "website_unaccessible"
+        action: "use_cached_audit"
+        description: "使用上次审计结果"
+
+# =============================================================================
+# Statistics
+# =============================================================================
+stats:
+  total_rules: 47
+  by_domain:
+    CBEC: 19
+    ECOMMERCE: 20
+    KNOWLEDGE_ENGINEERING: 8
+  rule_types:
+    standard: 35
+    hub_routing: 8
+    quick_mode: 4

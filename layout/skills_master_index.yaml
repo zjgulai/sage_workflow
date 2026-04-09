@@ -1,0 +1,579 @@
+# Skills Master Index
+# 统一事实源：code -> skill_dir -> capability
+# 覆盖 CBEC / ECOMMERCE_OPERATION / KNOWLEDGE_ENGINEERING 三个图谱
+
+version: "1.0.0"
+updated: "2026-04-10"
+
+# =============================================================================
+# CBEC Cross-Border E-Commerce Skills (22 Skills)
+# =============================================================================
+cbec_skills:
+  SAL:
+    code: SAL
+    name: so-amazon-listing-optimizer
+    dir: skills/so-amazon-listing-optimizer
+    domain: CBEC
+    subdomain: 销售运营
+    capability: Amazon Listing优化专家
+    complexity: standard
+    score: 82
+
+  SCM:
+    code: SCM
+    name: so-amazon-competitor-monitor
+    dir: skills/so-amazon-competitor-monitor
+    domain: CBEC
+    subdomain: 销售运营
+    capability: Amazon竞品活动监控
+    complexity: standard
+    score: 82
+
+  SPA:
+    code: SPA
+    name: so-amazon-ppc-analyzer
+    dir: skills/so-amazon-ppc-analyzer
+    domain: CBEC
+    subdomain: 销售运营
+    capability: Amazon PPC广告分析
+    complexity: standard
+    score: 84
+
+  SEP:
+    code: SEP
+    name: so-ecommerce-price-monitor
+    dir: skills/so-ecommerce-price-monitor
+    domain: CBEC
+    subdomain: 销售运营
+    capability: 跨平台价格监控
+    complexity: minimal
+    score: 79
+
+  SMG:
+    code: SMG
+    name: so-multi-platform-listing-generator
+    dir: skills/so-multi-platform-listing-generator
+    domain: CBEC
+    subdomain: 销售运营
+    capability: 多平台Listing生成
+    complexity: standard
+    score: 80
+
+  DAS:
+    code: DAS
+    name: da-amazon-sorftime-research
+    dir: skills/da-amazon-sorftime-research
+    domain: CBEC
+    subdomain: 数据洞察
+    capability: Amazon Sorftime选品分析
+    complexity: complex
+    score: 88
+
+  DCE:
+    code: DCE
+    name: da-ecom-insights
+    dir: skills/da-ecom-insights
+    domain: CBEC
+    subdomain: 数据洞察
+    capability: 电商数据复盘专家
+    complexity: complex
+    score: 87
+
+  DSS:
+    code: DSS
+    name: da-social-sentiment-tracker
+    dir: skills/da-social-sentiment-tracker
+    domain: CBEC
+    subdomain: 数据洞察
+    capability: 社媒舆情追踪
+    complexity: standard
+    score: 89
+
+  DVA:
+    code: DVA
+    name: da-voc-sentiment-analyzer
+    dir: skills/da-voc-sentiment-analyzer
+    domain: CBEC
+    subdomain: 数据洞察
+    capability: VOC评价情感分析
+    complexity: standard
+    score: 88
+
+  PCI:
+    code: PCI
+    name: pp-competitor-intelligence
+    dir: skills/pp-competitor-intelligence
+    domain: CBEC
+    subdomain: 产品企划
+    capability: 竞品情报收集
+    complexity: standard
+    score: 80
+
+  PJA:
+    code: PJA
+    name: pp-jtbd-analyzer
+    dir: skills/pp-jtbd-analyzer
+    domain: CBEC
+    subdomain: 产品企划
+    capability: JTBD需求分析
+    complexity: complex
+    score: 88
+
+  PRM:
+    code: PRM
+    name: pp-product-research-matrix
+    dir: skills/pp-product-research-matrix
+    domain: CBEC
+    subdomain: 产品企划
+    capability: 选品矩阵分析
+    complexity: complex
+    score: 88
+
+  BVE:
+    code: BVE
+    name: bm-brand-voice-extractor
+    dir: skills/bm-brand-voice-extractor
+    domain: CBEC
+    subdomain: 品牌营销
+    capability: 品牌语调提取
+    complexity: standard
+    score: 86
+
+  BMC:
+    code: BMC
+    name: bm-marketing-content-suite
+    dir: skills/bm-marketing-content-suite
+    domain: CBEC
+    subdomain: 品牌营销
+    capability: 营销内容套件
+    complexity: standard
+    score: 85
+
+  BSG:
+    code: BSG
+    name: bm-seo-geo-optimizer
+    dir: skills/bm-seo-geo-optimizer
+    domain: CBEC
+    subdomain: 品牌营销
+    capability: SEO/GEO优化
+    complexity: standard
+    score: 87
+
+  BVA:
+    code: BVA
+    name: bm-viral-video-analyzer
+    dir: skills/bm-viral-video-analyzer
+    domain: CBEC
+    subdomain: 品牌营销
+    capability: 病毒视频分析
+    complexity: standard
+    score: 84
+
+  SIF:
+    code: SIF
+    name: scm-inventory-forecast-expert
+    dir: skills/scm-inventory-forecast-expert
+    domain: CBEC
+    subdomain: 供应链
+    capability: 库存预测专家
+    complexity: standard
+    score: 83
+
+  SLT:
+    code: SLT
+    name: scm-logistics-tracker
+    dir: skills/scm-logistics-tracker
+    domain: CBEC
+    subdomain: 供应链
+    capability: 物流追踪
+    complexity: minimal
+    score: 78
+
+  SSE:
+    code: SSE
+    name: scm-supplier-evaluation
+    dir: skills/scm-supplier-evaluation
+    domain: CBEC
+    subdomain: 供应链
+    capability: 供应商评估
+    complexity: standard
+    score: 82
+
+  GSP:
+    code: GSP
+    name: gtm-gtm-strategy-planner
+    dir: skills/gtm-gtm-strategy-planner
+    domain: CBEC
+    subdomain: GTM推广
+    capability: GTM策略规划
+    complexity: complex
+    score: 87
+
+  GIP:
+    code: GIP
+    name: gtm-icp-profiler
+    dir: skills/gtm-icp-profiler
+    domain: CBEC
+    subdomain: GTM推广
+    capability: 客户画像定义
+    complexity: standard
+    score: 86
+
+  GOA:
+    code: GOA
+    name: gtm-outreach-automation
+    dir: skills/gtm-outreach-automation
+    domain: CBEC
+    subdomain: GTM推广
+    capability: 外联自动化
+    complexity: standard
+    score: 83
+
+# =============================================================================
+# E-Commerce Operations Skills (28 Skills)
+# =============================================================================
+ecommerce_skills:
+  EMH:
+    code: EMH
+    name: ecom-main-hub
+    dir: skills/ecom-main-hub
+    domain: ECOMMERCE
+    subdomain: E-Commerce
+    capability: 电商数据分析主协调器
+    complexity: standard
+    is_hub: true
+
+  ECP:
+    code: ECP
+    name: ecom-csv-processor
+    dir: skills/ecom-csv-processor
+    domain: ECOMMERCE
+    subdomain: E-Commerce
+    capability: CSV数据预处理
+    complexity: minimal
+
+  EDR:
+    code: EDR
+    name: ecom-daily-report
+    dir: skills/ecom-daily-report
+    domain: ECOMMERCE
+    subdomain: E-Commerce
+    capability: 日报/周报生成
+    complexity: minimal
+
+  EMR:
+    code: EMR
+    name: ecom-monthly-review
+    dir: skills/ecom-monthly-review
+    domain: ECOMMERCE
+    subdomain: E-Commerce
+    capability: 月度复盘分析
+    complexity: standard
+
+  EQS:
+    code: EQS
+    name: ecom-quarterly-strategy
+    dir: skills/ecom-quarterly-strategy
+    domain: ECOMMERCE
+    subdomain: E-Commerce
+    capability: 季度战略分析
+    complexity: standard
+
+  EPA:
+    code: EPA
+    name: ecom-promo-analysis
+    dir: skills/ecom-promo-analysis
+    domain: ECOMMERCE
+    subdomain: E-Commerce
+    capability: 大促活动分析
+    complexity: standard
+
+  EPM:
+    code: EPM
+    name: ecom-platform-price-monitor
+    dir: skills/ecom-platform-price-monitor
+    domain: ECOMMERCE
+    subdomain: E-Commerce
+    capability: 平台价格监控
+    complexity: standard
+
+  MMH:
+    code: MMH
+    name: mkt-main-hub
+    dir: skills/mkt-main-hub
+    domain: ECOMMERCE
+    subdomain: Marketing
+    capability: 营销推广主协调器
+    complexity: complex
+    is_hub: true
+
+  MAC:
+    code: MAC
+    name: mkt-ad-creative
+    dir: skills/mkt-ad-creative
+    domain: ECOMMERCE
+    subdomain: Marketing
+    capability: 广告创意生成
+    complexity: standard
+
+  MPA:
+    code: MPA
+    name: mkt-paid-ads
+    dir: skills/mkt-paid-ads
+    domain: ECOMMERCE
+    subdomain: Marketing
+    capability: 付费广告优化
+    complexity: standard
+
+  MCW:
+    code: MCW
+    name: mkt-copywriting
+    dir: skills/mkt-copywriting
+    domain: ECOMMERCE
+    subdomain: Marketing
+    capability: 销售文案写作
+    complexity: standard
+
+  MES:
+    code: MES
+    name: mkt-email-sequence
+    dir: skills/mkt-email-sequence
+    domain: ECOMMERCE
+    subdomain: Marketing
+    capability: 邮件营销序列
+    complexity: standard
+
+  MCE:
+    code: MCE
+    name: mkt-cold-email
+    dir: skills/mkt-cold-email
+    domain: ECOMMERCE
+    subdomain: Marketing
+    capability: 冷邮件外联
+    complexity: standard
+
+  MSC:
+    code: MSC
+    name: mkt-social-content
+    dir: skills/mkt-social-content
+    domain: ECOMMERCE
+    subdomain: Marketing
+    capability: 社媒内容生成
+    complexity: standard
+
+  MLS:
+    code: MLS
+    name: mkt-launch-strategy
+    dir: skills/mkt-launch-strategy
+    domain: ECOMMERCE
+    subdomain: Marketing
+    capability: 产品发布策略
+    complexity: complex
+
+  MCA:
+    code: MCA
+    name: mkt-competitor-alternatives
+    dir: skills/mkt-competitor-alternatives
+    domain: ECOMMERCE
+    subdomain: Marketing
+    capability: 竞品差异化
+    complexity: standard
+
+  MCO:
+    code: MCO
+    name: mkt-cro-optimization
+    dir: skills/mkt-cro-optimization
+    domain: ECOMMERCE
+    subdomain: Marketing
+    capability: 转化率优化
+    complexity: standard
+
+  SMH:
+    code: SMH
+    name: scm-main-hub
+    dir: skills/scm-main-hub
+    domain: ECOMMERCE
+    subdomain: SCM
+    capability: 供应链主协调器
+    complexity: complex
+    is_hub: true
+
+  SIF_ECOM:
+    code: SIF
+    name: scm-inventory-forecaster
+    dir: skills/scm-inventory-forecaster
+    domain: ECOMMERCE
+    subdomain: SCM
+    capability: 库存预测
+    complexity: standard
+
+  SSE_ECOM:
+    code: SSE
+    name: scm-supplier-evaluator
+    dir: skills/scm-supplier-evaluator
+    domain: ECOMMERCE
+    subdomain: SCM
+    capability: 供应商评估
+    complexity: standard
+
+  SLO:
+    code: SLO
+    name: scm-logistics-optimizer
+    dir: skills/scm-logistics-optimizer
+    domain: ECOMMERCE
+    subdomain: SCM
+    capability: 物流优化
+    complexity: standard
+
+  SEO:
+    code: SEO
+    name: seo-main-hub
+    dir: skills/seo-main-hub
+    domain: ECOMMERCE
+    subdomain: SEO
+    capability: SEO主协调器
+    complexity: complex
+    is_hub: true
+
+  STA:
+    code: STA
+    name: seo-technical-audit
+    dir: skills/seo-technical-audit
+    domain: ECOMMERCE
+    subdomain: SEO
+    capability: 技术SEO审计
+    complexity: standard
+
+  SCO:
+    code: SCO
+    name: seo-content-optimizer
+    dir: skills/seo-content-optimizer
+    domain: ECOMMERCE
+    subdomain: SEO
+    capability: 内容SEO优化
+    complexity: standard
+
+  SCA:
+    code: SCA
+    name: seo-competitor-analyzer
+    dir: skills/seo-competitor-analyzer
+    domain: ECOMMERCE
+    subdomain: SEO
+    capability: 竞品SEO分析
+    complexity: standard
+
+  SML:
+    code: SML
+    name: seo-multilingual
+    dir: skills/seo-multilingual
+    domain: ECOMMERCE
+    subdomain: SEO
+    capability: 多语言SEO
+    complexity: complex
+
+  SGO_ECOM:
+    code: SGO
+    name: seo-geo-optimizer
+    dir: skills/seo-geo-optimizer
+    domain: ECOMMERCE
+    subdomain: SEO
+    capability: GEO/AI搜索优化
+    complexity: complex
+
+  LSM:
+    code: LSM
+    name: lute-skills-manage
+    dir: skills/lute-skills-manage
+    domain: ECOMMERCE
+    subdomain: Tool
+    capability: Skills项目管理
+    complexity: standard
+
+# =============================================================================
+# Knowledge Engineering Skills (7 Skills)
+# =============================================================================
+knowledge_engineering_skills:
+  KE_SD_CHUNKER:
+    code: KE_SD_CHUNKER
+    name: kee-semantic-document-chunker
+    dir: skills/kee-semantic-document-chunker
+    domain: KNOWLEDGE_ENGINEERING
+    subdomain: 预处理阶段
+    capability: 语义文档分块
+    complexity: complex
+    pipeline_phase: 1
+
+  KE_SD_ANALYZER:
+    code: KE_SD_ANALYZER
+    name: kee-semantic-density-analyzer
+    dir: skills/kee-semantic-density-analyzer
+    domain: KNOWLEDGE_ENGINEERING
+    subdomain: 质量评估阶段
+    capability: 语义密度分析
+    complexity: complex
+    pipeline_phase: 1
+
+  KE_MECE_EXTRACTOR:
+    code: KE_MECE_EXTRACTOR
+    name: kee-mece-knowledge-extractor
+    dir: skills/kee-mece-knowledge-extractor
+    domain: KNOWLEDGE_ENGINEERING
+    subdomain: 核心提取阶段
+    capability: MECE知识提取
+    complexity: complex
+    pipeline_phase: 2
+
+  KE_TAXONOMY:
+    code: KE_TAXONOMY
+    name: kee-taxonomy-normalizer
+    dir: skills/kee-taxonomy-normalizer
+    domain: KNOWLEDGE_ENGINEERING
+    subdomain: 规范化阶段
+    capability: 术语标准化
+    complexity: standard
+    pipeline_phase: 3
+
+  KE_SEM_BUCKETER:
+    code: KE_SEM_BUCKETER
+    name: kee-semantic-bucketer
+    dir: skills/kee-semantic-bucketer
+    domain: KNOWLEDGE_ENGINEERING
+    subdomain: 组织阶段
+    capability: 语义分桶
+    complexity: standard
+    pipeline_phase: 4
+
+  KE_SIM_ANALYZER:
+    code: KE_SIM_ANALYZER
+    name: kee-knowledge-similarity-analyzer
+    dir: skills/kee-knowledge-similarity-analyzer
+    domain: KNOWLEDGE_ENGINEERING
+    subdomain: 去重/冲突检测阶段
+    capability: 知识相似度分析
+    complexity: complex
+    pipeline_phase: 5
+
+  KE_ANCHOR_SPLITTER:
+    code: KE_ANCHOR_SPLITTER
+    name: kee-anchor-based-text-splitter
+    dir: skills/kee-anchor-based-text-splitter
+    domain: KNOWLEDGE_ENGINEERING
+    subdomain: 辅助分割工具
+    capability: 锚点文本分割
+    complexity: standard
+    pipeline_phase: 1
+
+# =============================================================================
+# 统计信息
+# =============================================================================
+stats:
+  total_skills: 57
+  by_domain:
+    CBEC: 22
+    ECOMMERCE: 28
+    KNOWLEDGE_ENGINEERING: 7
+  by_complexity:
+    minimal: 4
+    standard: 36
+    complex: 17
+  hub_nodes: 4

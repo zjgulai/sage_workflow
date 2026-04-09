@@ -1,13 +1,13 @@
 # Phase A Warning Triage - da-ecom-insights
 
-- Timestamp: 2026-04-10T02:27:57
-- Validator score: 94
-- Actionable warnings: 1
+- Timestamp: 2026-04-10T02:32:08
+- Validator score: 96
+- Actionable warnings: 0
 - Noise warnings: 2
 
 ## Actionable
 
-- Name contains reserved word 'claude'
+- None
 
 ## Noise
 

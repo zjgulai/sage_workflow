@@ -516,3 +516,207 @@ Skills 之间的关联是**业务关联**，而非**技术依赖**：
 **Hub 数量**: 4  
 **关联关系**: 40+  
 **覆盖领域**: E-Commerce / Marketing / SCM / SEO
+
+
+---
+
+## 13. Hub 节点标准接口
+
+> 为 Hub 节点增加标准输入输出接口与降级规则
+
+### 13.1 EMH (ecom-main-hub) 标准接口
+
+**输入接口**:
+```yaml
+input_schema:
+  user_intent: { type: string, required: true }
+  data_source: { type: enum, values: [csv, api, manual], default: csv }
+  time_range: { start: date, end: date }
+  priority: { type: enum, values: [low, normal, high], default: normal }
+```
+
+**输出接口**:
+```yaml
+output_schema:
+  routing_decision: { type: enum, values: [EDR, EMR, EQS, EPA, EPM] }
+  confidence: { type: float, range: [0.0, 1.0] }
+  fallback_available: { type: boolean }
+```
+
+**降级规则**:
+| 条件 | 降级策略 | 说明 |
+|------|----------|------|
+| confidence < 0.5 | request_clarification | 返回用户澄清意图 |
+| data_source unavailable | use_cached_data | 使用缓存数据 |
+| timeout > 30s | simplified_mode | 简化分析模式 |
+| csv_format_error | manual_entry_mode | 切换到手动输入 |
+
+---
+
+### 13.2 MMH (mkt-main-hub) 标准接口
+
+**输入接口**:
+```yaml
+input_schema:
+  user_intent: { type: string, required: true }
+  marketing_stage: { type: enum, values: [awareness, consideration, conversion, retention] }
+  budget_range: { min: number, max: number }
+  target_audience: { demographics: object, personas: array }
+```
+
+**输出接口**:
+```yaml
+output_schema:
+  routing_decision: { type: enum, values: [MAC, MPA, MCW, MES, MSC, MLS, MCE, MCA, MCO] }
+  confidence: { type: float, range: [0.0, 1.0] }
+  fallback_available: { type: boolean }
+  recommended_sequence: { type: array }
+```
+
+**降级规则**:
+| 条件 | 降级策略 | 说明 |
+|------|----------|------|
+| confidence < 0.5 | request_clarification | 返回用户澄清意图 |
+| budget_range.max < 1000 | low_budget_mode | 低预算模式(简化版) |
+| target_audience missing | generic_mode | 通用受众模式 |
+| creative_assets unavailable | text_only_mode | 仅文本模式 |
+
+---
+
+### 13.3 SMH (scm-main-hub) 标准接口
+
+**输入接口**:
+```yaml
+input_schema:
+  user_intent: { type: string, required: true }
+  supply_chain_stage: { type: enum, values: [forecasting, procurement, logistics] }
+  urgency_level: { type: enum, values: [low, medium, high], default: medium }
+  historical_data_range: { months: number }
+```
+
+**输出接口**:
+```yaml
+output_schema:
+  routing_decision: { type: enum, values: [SIF, SSE, SLO] }
+  confidence: { type: float, range: [0.0, 1.0] }
+  fallback_available: { type: boolean }
+  risk_level: { type: enum, values: [low, medium, high] }
+```
+
+**降级规则**:
+| 条件 | 降级策略 | 说明 |
+|------|----------|------|
+| historical_data unavailable | use_industry_benchmark | 使用行业基准数据 |
+| supplier_api timeout | use_cached_supplier_data | 使用缓存供应商数据 |
+| forecast_confidence < 0.6 | conservative_mode | 保守预测模式 |
+| logistics_tracking_error | static_estimate_mode | 静态估算模式 |
+
+---
+
+### 13.4 SEO (seo-main-hub) 标准接口
+
+**输入接口**:
+```yaml
+input_schema:
+  user_intent: { type: string, required: true }
+  website_url: { type: string, format: url }
+  target_markets: { type: array, items: string }
+  priority_keywords: { type: array, items: string }
+  competitor_urls: { type: array, items: string, optional: true }
+```
+
+**输出接口**:
+```yaml
+output_schema:
+  routing_decision: { type: enum, values: [STA, SCO, SCA, SML, SGO] }
+  confidence: { type: float, range: [0.0, 1.0] }
+  fallback_available: { type: boolean }
+  estimated_impact: { traffic: number, ranking: number }
+```
+
+**降级规则**:
+| 条件 | 降级策略 | 说明 |
+|------|----------|------|
+| website unaccessible | use_cached_audit | 使用上次审计结果 |
+| crawling blocked | manual_input_mode | 切换到手动输入 |
+| target_markets missing | single_market_mode | 单市场模式 |
+| priority_keywords empty | auto_extract_keywords | 自动提取关键词 |
+
+---
+
+## 14. 跨域链路回退路径
+
+> 补充跨域链路的回退路径和降级规则
+
+### 14.1 新品上市全链路 (New Product Launch)
+
+**主链路**: SCM准备 → GTM准备 → 营销准备 → 流量获取
+
+| 链路节点 | 失败条件 | 回退路径 | 降级策略 |
+|----------|----------|----------|----------|
+| SIF → GSP | 库存预测失败 | SIF → SSE → GSP | 先完成供应商评估再规划GTM |
+| GSP → GIP | 策略定义不清 | GSP → PRM → GSP | 返回选品重新评估 |
+| GIP → BMC | 画像创建失败 | GIP → generic_persona → BMC | 使用通用画像 |
+| BMC → SCO | 内容生成失败 | BMC → text_outline → SCO | 仅使用大纲优化 |
+
+### 14.2 大促活动全链路 (Promotion Campaign)
+
+**主链路**: 历史分析 → 备货规划 → 营销执行 → 物流准备 → 效果追踪
+
+| 链路节点 | 失败条件 | 回退路径 | 降级策略 |
+|----------|----------|----------|----------|
+| EPA → SIF | 历史数据不足 | EPA → industry_avg → SIF | 使用行业平均数据 |
+| SIF → MAC | 预测置信度低 | SIF → conservative → MAC | 保守备货，减少营销投入 |
+| MAC → MPA | 创意生成失败 | MAC → template_mode → MPA | 使用模板创意 |
+| MPA → SLO | 投放数据异常 | MPA → manual_review → SLO | 人工审核后继续 |
+
+### 14.3 转化率优化链路 (CRO Optimization)
+
+**主链路**: 技术诊断 → 内容优化 → CRO策略 → 文案优化
+
+| 链路节点 | 失败条件 | 回退路径 | 降级策略 |
+|----------|----------|----------|----------|
+| STA → SCO | 网站无法访问 | STA → cached_audit → SCO | 使用缓存审计结果 |
+| SCO → MCO | 内容优化失败 | SCO → partial_optimization → MCO | 部分优化继续 |
+| MCO → MCW | CRO策略冲突 | MCO → ab_test_default → MCW | 使用默认A/B方案 |
+
+---
+
+## 15. 更新后的依赖关系矩阵 (含 rule_id 与阈值)
+
+### 15.1 上游依赖关系（增强版）
+
+| Skill | 上游输入来源 | 输入类型 | rule_id | threshold | fallback |
+|-------|-------------|---------|---------|-----------|----------|
+| EDR | ECP | 预处理后的订单数据 | ECOM_R001 | 0.8 | ECP |
+| EMR | ECP | 预处理后的月度数据 | ECOM_R002 | 0.8 | ECP |
+| EQS | EMR, ECP | 月报+原始季度数据 | ECOM_R003 | 0.85 | EMR |
+| MPA | MAC, MLS | 广告创意、策略方向 | ECOM_R012 | 0.85 | MAC |
+| MCW | MAC, MES, MLS | 创意方向、邮件场景 | ECOM_R013 | 0.75 | MAC |
+| SLO | SIF, SSE | 预测结果、供应商位置 | ECOM_R018 | 0.7 | SIF |
+| SCO | STA, SCA | 技术审计结果、竞品分析 | ECOM_R014 | 0.7 | STA |
+| MCO | STA, SCO, MCW | 技术诊断、内容优化、文案 | ECOM_R019 | 0.65 | STA |
+
+### 15.2 下游路由关系（增强版）
+
+| Skill | 下游输出目标 | 输出内容 | rule_id | threshold |
+|-------|-------------|---------|---------|-----------|
+| EMH | EDR, EMR, EQS, EPA, EPM | Skill路由、工作流编排 | ECOM_R001~R005 | 0.75~0.85 |
+| ECP | EDR, EMR, EQS, EPA | 标准化CSV、数据质量报告 | - | - |
+| MMH | MAC, MPA, MCW, MES, MSC, MLS, MCE, MCA, MCO | Skill路由、营销策略 | ECOM_R006~R009 | 0.75~0.85 |
+| MAC | MPA, MSC, MCW | 广告创意素材 | ECOM_R012 | 0.85 |
+| SMH | SIF, SSE, SLO | Skill路由、供应链方案 | ECOM_R016~R018 | 0.7~0.8 |
+| SEO | STA, SCO, SCA, SML, SGO | Skill路由、SEO方案 | - | - |
+
+**完整路由配置**: `layout/routing_rules.yaml`  
+**冲突策略**: 参见 `skills/CBEC_CROSS_BORDER_SKILLS_GRAPH.md` 附录 E
+
+---
+
+**文档版本**: 1.1.0  
+**更新日期**: 2026-04-10  
+**Skills 数量**: 28  
+**Hub 数量**: 4  
+**关联关系**: 40+  
+**路由规则**: 20 条  
+**降级策略**: 16 种

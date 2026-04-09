@@ -629,3 +629,323 @@ Knowledge Engineering Pipeline          LUTE Core Skills
 **Skills 数量**: 7  
 **流水线阶段**: 5  
 **核心节点**: kee-mece-knowledge-extractor (知识提取), kee-knowledge-similarity-analyzer (质量保障)
+
+
+---
+
+## 11. 外置配置与参数化
+
+> 将 taxonomy 版本与相似度阈值外置到配置文件
+
+### 11.1 配置文件结构
+
+**配置文件**: `layout/ke_config.yaml`
+
+```yaml
+# Taxonomy 配置
+taxonomy:
+  version: "2024.04"
+  strict_mode:
+    threshold: 1.0  # 100% 精确匹配
+    fields: [applicable_objects]
+  flexible_mode:
+    threshold: 0.8  # 语义相似度 >= 0.8
+    fields: [domain_tags]
+
+# 相似度阈值配置
+similarity:
+  thresholds:
+    high: 0.7       # 高相似度
+    low: 0.3        # 低相似度
+  dimensions:
+    s_anchor: 0.4   # 场景相似度权重
+    s_logic: 0.4    # 执行逻辑相似度权重
+    s_outcome: 0.2  # 输出相似度权重
+
+# 分桶配置
+bucketing:
+  max_bucket_size: 32
+  min_overlap_ratio: 0.5
+```
+
+### 11.2 各阶段参数引用
+
+| 阶段 | Skill | 配置键 | 默认值 | 说明 |
+|------|-------|--------|--------|------|
+| Phase 3 | kee-taxonomy-normalizer | taxonomy.strict_mode.threshold | 1.0 | STRICT 模式阈值 |
+| Phase 3 | kee-taxonomy-normalizer | taxonomy.flexible_mode.threshold | 0.8 | FLEXIBLE 模式阈值 |
+| Phase 5 | kee-knowledge-similarity-analyzer | similarity.thresholds.high | 0.7 | 高相似度阈值 |
+| Phase 5 | kee-knowledge-similarity-analyzer | similarity.thresholds.low | 0.3 | 低相似度阈值 |
+| Phase 4 | kee-semantic-bucketer | bucketing.max_bucket_size | 32 | 最大桶大小 |
+| Phase 4 | kee-semantic-bucketer | bucketing.min_overlap_ratio | 0.5 | 最小重叠率 |
+
+### 11.3 运行时配置加载
+
+```python
+import yaml
+
+# 加载配置
+with open("layout/ke_config.yaml") as f:
+    config = yaml.safe_load(f)
+
+# 使用配置
+taxonomy_threshold = config["taxonomy"]["strict_mode"]["threshold"]
+similarity_high = config["similarity"]["thresholds"]["high"]
+```
+
+---
+
+## 12. 审计日志字段
+
+> 每个 Phase 输出增加审计日志字段，支持可追溯性和调试
+
+### 12.1 审计日志 Schema
+
+```yaml
+audit_log:
+  # 必需字段
+  timestamp: ISO8601          # 处理开始时间
+  phase: enum                 # 当前处理阶段
+  input_checksum: md5         # 输入数据 MD5 校验
+  output_checksum: md5        # 输出数据 MD5 校验
+  processing_time_ms: int     # 处理耗时（毫秒）
+  config_version: string      # 使用的配置版本
+  conflicts_detected: array   # 检测到的冲突类型
+  resolution_strategy: enum   # 冲突解决策略
+
+  # 可选字段
+  input_size_bytes: int       # 输入大小
+  output_size_bytes: int      # 输出大小
+  tokens_processed: int       # Token 数量
+  error_messages: array       # 错误信息
+  warning_messages: array     # 警告信息
+```
+
+### 12.2 各阶段审计日志示例
+
+**Phase 1: 预处理阶段 (kee-semantic-document-chunker)**
+```json
+{
+  "audit_log": {
+    "timestamp": "2026-04-10T14:30:00Z",
+    "phase": "chunking",
+    "input_checksum": "a1b2c3d4e5f6",
+    "output_checksum": "b2c3d4e5f6a7",
+    "processing_time_ms": 1250,
+    "config_version": "1.0.0",
+    "conflicts_detected": [],
+    "resolution_strategy": "keep",
+    "input_size_bytes": 102400,
+    "output_size_bytes": 102400,
+    "tokens_processed": 25000
+  }
+}
+```
+
+**Phase 5: 质量保障阶段 (kee-knowledge-similarity-analyzer)**
+```json
+{
+  "audit_log": {
+    "timestamp": "2026-04-10T14:35:00Z",
+    "phase": "similarity",
+    "input_checksum": "e5f6a7b8c9d0",
+    "output_checksum": "f6a7b8c9d0e1",
+    "processing_time_ms": 3200,
+    "config_version": "1.0.0",
+    "conflicts_detected": ["duplicate_detected", "conflict_detected"],
+    "resolution_strategy": "merge",
+    "input_size_bytes": 51200,
+    "output_size_bytes": 48000
+  }
+}
+```
+
+### 12.3 审计日志聚合
+
+**聚合文件**: `audit/ke_pipeline_{timestamp}.yaml`
+
+```yaml
+pipeline_id: "pipe_20240410_143000"
+start_time: "2026-04-10T14:30:00Z"
+end_time: "2026-04-10T14:40:00Z"
+total_processing_time_ms: 60000
+config_version: "1.0.0"
+
+phases:
+  - phase: "chunking"
+    skill: "kee-semantic-document-chunker"
+    processing_time_ms: 1250
+    status: "success"
+  - phase: "density"
+    skill: "kee-semantic-density-analyzer"
+    processing_time_ms: 2300
+    status: "success"
+  - phase: "extraction"
+    skill: "kee-mece-knowledge-extractor"
+    processing_time_ms: 15000
+    status: "success"
+  - phase: "normalization"
+    skill: "kee-taxonomy-normalizer"
+    processing_time_ms: 5000
+    status: "success"
+  - phase: "bucketing"
+    skill: "kee-semantic-bucketer"
+    processing_time_ms: 800
+    status: "success"
+  - phase: "similarity"
+    skill: "kee-knowledge-similarity-analyzer"
+    processing_time_ms: 3200
+    status: "success"
+
+conflicts_summary:
+  total_detected: 5
+  resolved: 4
+  manual_review: 1
+  by_type:
+    duplicate_detected: 3
+    conflict_detected: 2
+```
+
+---
+
+## 13. 桶冲突自动回写机制
+
+> 当检测到桶内冲突时，自动记录、回写或标记人工审核
+
+### 13.1 冲突检测与分类
+
+**触发条件**: kee-knowledge-similarity-analyzer 检测到桶内冲突
+
+| 冲突类型 | 检测条件 | 自动处理 | 人工审核 |
+|----------|----------|----------|----------|
+| DUPLICATE | s_anchor > 0.7 AND s_logic > 0.7 AND s_outcome > 0.7 | ✅ 自动合并 | ❌ |
+| TERMINOLOGY_VARIANT | 同义词/变体检测 | ✅ 更新 taxonomy | ❌ |
+| CONFLICT | 高场景 + 低输出 | ❌ | ✅ 标记人工 |
+| LOW_CONFIDENCE | confidence < 0.7 | ❌ | ✅ 标记人工 |
+| BUCKET_OVERFLOW | 桶大小 > 32 | ✅ 自动拆分 | ❌ |
+
+### 13.2 自动回写流程
+
+```
+冲突检测 (kee-knowledge-similarity-analyzer)
+    │
+    ├──→ 冲突分类 (DUPLICATE / CONFLICT / VARIANT / LOW_CONFIDENCE)
+    │
+    ├──→ 自动处理分支
+    │       │
+    │       ├──→ DUPLICATE ──→ 合并元数据 ──→ 更新 SKU
+    │       │                    │
+    │       │                    └──→ 写入: audit/auto_resolved/{timestamp}.yaml
+    │       │
+    │       ├──→ TERMINOLOGY_VARIANT ──→ 更新 taxonomy 映射
+    │       │                            │
+    │       │                            └──→ 写入: config/taxonomy_updates/{timestamp}.yaml
+    │       │
+    │       └──→ BUCKET_OVERFLOW ──→ 按子主题拆分桶
+    │                                   │
+    │                                   └──→ 写入: audit/bucket_splits/{timestamp}.yaml
+    │
+    └──→ 人工审核分支
+            │
+            ├──→ CONFLICT ──→ 标记待人工处理
+            │                    │
+            │                    ├──→ 写入: audit/conflicts/{timestamp}_{bucket_id}.yaml
+            │                    └──→ 生成人工审核任务
+            │
+            └──→ LOW_CONFIDENCE ──→ 标记低置信度
+                                     │
+                                     ├──→ 写入: audit/low_confidence/{timestamp}.yaml
+                                     └──→ 生成人工审核任务
+```
+
+### 13.3 回写文件格式
+
+**冲突记录文件**: `audit/conflicts/{timestamp}_{bucket_id}.yaml`
+
+```yaml
+conflict_id: "conf_20240410_143000_001"
+timestamp: "2026-04-10T14:30:00Z"
+bucket_id: "bucket_5"
+conflict_type: "CONFLICT"
+detected_by: "kee-knowledge-similarity-analyzer"
+
+involved_skus:
+  - uuid: "sku_uuid_1"
+    name: "流动比率计算"
+    source_ref: { chunk_id: "chunk_10", line: 100 }
+  - uuid: "sku_uuid_2"
+    name: "速动比率计算"
+    source_ref: { chunk_id: "chunk_15", line: 200 }
+
+similarity_scores:
+  s_anchor: 0.85
+  s_logic: 0.45
+  s_outcome: 0.30
+  relationship: "CONFLICT"
+
+resolution:
+  status: "pending_manual_review"
+  assigned_to: null
+  notes: "需要财务专家判断两个 SKU 是否应合并或保留分支"
+
+audit_trail:
+  - timestamp: "2026-04-10T14:30:00Z"
+    action: "conflict_detected"
+    by: "kee-knowledge-similarity-analyzer"
+```
+
+**自动解决记录**: `audit/auto_resolved/{timestamp}.yaml`
+
+```yaml
+resolution_id: "res_20240410_143000_001"
+timestamp: "2026-04-10T14:30:00Z"
+conflict_type: "DUPLICATE"
+auto_resolved: true
+
+merged_skus:
+  source_uuids: ["sku_uuid_3", "sku_uuid_4"]
+  target_uuid: "sku_uuid_3"
+  merged_fields: ["domain_tags", "source_ref"]
+
+similarity_scores:
+  s_anchor: 0.90
+  s_logic: 0.92
+  s_outcome: 0.88
+  confidence: 0.95
+```
+
+### 13.4 人工审核任务
+
+**审核任务文件**: `audit/review_tasks/pending_{timestamp}.yaml`
+
+```yaml
+task_id: "review_20240410_001"
+created_at: "2026-04-10T14:30:00Z"
+priority: "medium"
+status: "pending"
+
+description: "需要财务专家判断流动比率与速动比率 SKU 关系"
+conflict_refs:
+  - "audit/conflicts/20240410_143000_bucket_5.yaml"
+
+required_expertise: ["财务分析", "会计原则"]
+estimated_review_time: "15 minutes"
+
+actions_available:
+  - action: "merge"
+    description: "合并为一个 SKU，保留不同场景"
+  - action: "branch"
+    description: "创建分支逻辑"
+  - action: "keep_separate"
+    description: "保持独立，标记为相关"
+```
+
+---
+
+**文档版本**: 1.1.0  
+**更新日期**: 2026-04-10  
+**Skills 数量**: 7  
+**流水线阶段**: 5  
+**外置配置**: `layout/ke_config.yaml`  
+**审计日志**: 支持全阶段  
+**冲突回写**: 自动 + 人工双轨制

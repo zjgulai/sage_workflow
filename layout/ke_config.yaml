@@ -1,0 +1,269 @@
+# Knowledge Engineering Pipeline Configuration
+# 外置配置：taxonomy 版本、相似度阈值、桶配置、审计日志字段
+
+version: "1.0.0"
+updated: "2026-04-10"
+
+# =============================================================================
+# Taxonomy Configuration
+# =============================================================================
+taxonomy:
+  version: "2024.04"
+  description: "知识工程术语标准化配置"
+
+  # STRICT 模式：仅合并 100% 相同的值
+  strict_mode:
+    threshold: 1.0
+    description: "100% 精确匹配"
+    fields:
+      - applicable_objects
+      - prerequisites
+    matching_strategy: "exact"
+
+  # FLEXIBLE 模式：允许同义词、变体合并
+  flexible_mode:
+    threshold: 0.8
+    description: "语义相似度 >= 0.8 视为相同"
+    fields:
+      - domain_tags
+      - custom_attributes.tags
+    matching_strategy: "semantic_similarity"
+    synonym_mappings:
+      - canonical: "财务分析"
+        variants:
+          - "Financial Analysis"
+          - "financial analysis"
+          - "财务报表分析"
+          - "Financial Statements Analysis"
+      - canonical: "机器学习"
+        variants:
+          - "Machine Learning"
+          - "ML"
+          - "machine learning"
+
+  # 归一化缩减率目标
+  normalization_targets:
+    applicable_objects: 0.9  # 期望缩减 10%
+    domain_tags: 0.5        # 期望缩减 50%
+
+# =============================================================================
+# Similarity Analysis Configuration
+# =============================================================================
+similarity:
+  description: "多维度相似度分析配置"
+
+  # 维度权重
+  dimensions:
+    s_anchor:     # 场景相似度
+      weight: 0.4
+      description: "触发条件和使用场景的相似度"
+      calculation: "jaccard_similarity"
+    s_logic:      # 执行逻辑相似度
+      weight: 0.4
+      description: "执行步骤和逻辑的相似度"
+      calculation: "embedding_cosine"
+    s_outcome:    # 输出相似度
+      weight: 0.2
+      description: "输出结果和格式的相似度"
+      calculation: "structural_similarity"
+
+  # 关系分类阈值
+  thresholds:
+    high_similarity: 0.7   # 高于此值视为高度相似
+    low_similarity: 0.3    # 低于此值视为无关
+    medium_range: [0.3, 0.7]  # 中等相似度范围
+
+  # 关系分类规则
+  relationship_classification:
+    DUPLICATE:
+      condition: "s_anchor > 0.7 AND s_logic > 0.7 AND s_outcome > 0.7"
+      resolution: "merge"
+      description: "高场景 + 高逻辑 + 高输出 → 合并"
+    CONFLICT:
+      condition: "s_anchor > 0.7 AND s_outcome < 0.5"
+      resolution: "branch"
+      description: "高场景 + 低输出 → 创建分支"
+    INDEPENDENT:
+      condition: "s_anchor < 0.3"
+      resolution: "keep"
+      description: "低场景 → 无关，保留"
+    RELATED:
+      condition: "其他情况"
+      resolution: "keep"
+      description: "相关但可共存"
+
+# =============================================================================
+# Bucketing Configuration
+# =============================================================================
+bucketing:
+  description: "语义分桶配置"
+
+  # 分桶算法
+  algorithm: "union_find"  # 并查集算法
+
+  # 分桶阈值
+  min_overlap_ratio: 0.5   # 最小标签重叠率
+  max_bucket_size: 32      # 单个桶最大 SKU 数量
+
+  # 分桶质量指标
+  quality_metrics:
+    min_cohesion: 0.6      # 桶内最小凝聚力
+    max_divergence: 0.4    # 最大发散度
+
+  # 溢出处理
+  overflow_strategy: "split_by_subtopic"  # 按子主题拆分
+
+# =============================================================================
+# Audit Log Schema
+# =============================================================================
+audit_log:
+  description: "知识工程流水线审计日志字段定义"
+
+  required_fields:
+    - timestamp:          # ISO8601 格式时间戳
+        type: string
+        format: ISO8601
+        description: "处理开始时间"
+
+    - phase:              # 当前处理阶段
+        type: enum
+        values:
+          - chunking          # 文档分块
+          - density           # 密度分析
+          - extraction        # 知识提取
+          - normalization     # 术语标准化
+          - bucketing         # 语义分桶
+          - similarity        # 相似度分析
+        description: "当前处理阶段"
+
+    - input_checksum:     # 输入数据校验
+        type: string
+        format: md5
+        description: "输入数据的 MD5 校验值"
+
+    - output_checksum:    # 输出数据校验
+        type: string
+        format: md5
+        description: "输出数据的 MD5 校验值"
+
+    - processing_time_ms: # 处理耗时
+        type: integer
+        unit: milliseconds
+        description: "本阶段处理耗时（毫秒）"
+
+    - config_version:     # 配置版本
+        type: string
+        description: "使用的配置版本号"
+
+    - conflicts_detected: # 检测到的冲突
+        type: array
+        items:
+          type: enum
+          values:
+            - duplicate_detected     # 检测到重复
+            - conflict_detected      # 检测到冲突
+            - bucket_overflow        # 桶溢出
+            - normalization_failure  # 标准化失败
+        description: "检测到的冲突类型列表"
+
+    - resolution_strategy:  # 解决策略
+        type: enum
+        values:
+          - merge      # 合并
+          - branch     # 创建分支
+          - keep       # 保留
+          - discard    # 丢弃
+          - manual_review  # 人工审核
+        description: "冲突解决策略"
+
+  optional_fields:
+    - input_size_bytes:   # 输入大小
+        type: integer
+        description: "输入数据字节数"
+
+    - output_size_bytes:  # 输出大小
+        type: integer
+        description: "输出数据字节数"
+
+    - tokens_processed:   # Token 数量
+        type: integer
+        description: "处理的 Token 数量（估算）"
+
+    - error_messages:     # 错误信息
+        type: array
+        items: string
+        description: "处理过程中的错误信息"
+
+    - warning_messages:   # 警告信息
+        type: array
+        items: string
+        description: "处理过程中的警告信息"
+
+# =============================================================================
+# Bucket Conflict Resolution
+# =============================================================================
+bucket_conflict_resolution:
+  description: "桶冲突自动回写机制"
+
+  # 自动回写触发条件
+  auto_rewrite_conditions:
+    - condition: "conflict_type == 'DUPLICATE' AND confidence > 0.9"
+      action: "auto_merge_metadata"
+      description: "高置信度重复，自动合并元数据"
+
+    - condition: "conflict_type == 'TERMINOLOGY_VARIANT'"
+      action: "update_taxonomy_mapping"
+      description: "术语变体，更新同义词映射"
+
+  # 人工审核触发条件
+  manual_review_conditions:
+    - condition: "conflict_type == 'CONFLICT'"
+      action: "flag_for_review"
+      description: "逻辑冲突，需人工审核"
+
+    - condition: "confidence < 0.7"
+      action: "flag_for_review"
+      description: "低置信度，需人工审核"
+
+  # 回写文件路径模板
+  output_paths:
+    conflict_records: "audit/conflicts/{timestamp}_{bucket_id}.yaml"
+    resolved_skus: "output/resolved_skus/{timestamp}.json"
+    taxonomy_updates: "config/taxonomy_updates/{timestamp}.yaml"
+
+# =============================================================================
+# Performance Targets
+# =============================================================================
+performance:
+  description: "各阶段性能目标"
+
+  processing_speed:
+    chunking: "~1MB/s"           # 文档分块
+    density: "~100 chunks/s"     # 密度分析
+    extraction: "~1 chunk/3s"    # 知识提取
+    normalization: "~100 SKUs/s" # 术语标准化
+    bucketing: "~1000 SKUs/s"    # 语义分桶
+    similarity: "~50 pairs/s"    # 相似度分析
+
+  quality_gates:
+    chunk_boundary_accuracy: 0.95   # 分块边界准确率
+    density_r2: 0.7                 # 密度评分 R²
+    sku_completeness: 0.95          # SKU 字段完整率
+    terminology_reduction: [0.2, 0.5]  # 术语缩减率 20-50%
+    max_bucket_size: 32             # 最大桶大小
+    duplicate_detection_accuracy: 0.9  # 重复检测准确率
+    conflict_resolution_rate: 1.0   # 冲突解决率 100%
+
+# =============================================================================
+# Language-Specific Settings
+# =============================================================================
+language_settings:
+  zh:  # 中文
+    chars_per_token: 2.0
+    levenshtein_threshold: 0.33
+    mece_target_count: "1 SKU / 1500 tokens"
+
+  en:  # 英文
+    chars_per_token: 4.0
+    levenshtein_threshold: 0.33
+    mece_target_count: "1 SKU / 800 tokens"

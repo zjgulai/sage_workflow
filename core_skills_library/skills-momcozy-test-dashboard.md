@@ -1,18 +1,18 @@
 # Skills Momcozy Test Dashboard
 
-- Updated: 2026-04-10T02:28:00
+- Updated: 2026-04-10T02:32:11
 - Scope: business skills only (exclude lute-skills-* and templates)
 - Phase A total skills: **72**
 - Phase A pass: **72**
 - Phase A fail: **0**
 - Validator errors total: **0**
 - Python compile errors total: **0**
-- Actionable warnings total: **1**
+- Actionable warnings total: **0**
 - Noise warnings total: **200**
 
 ## Top Actionable Warnings
 
-- (1) Name contains reserved word 'claude'
+- None
 
 ## Failing Skills (Phase A)
 
@@ -24,11 +24,10 @@
 - `tests/momcozy/phase-a-summary.md`
 - `tests/momcozy/phase-a-warnings-triage.md`
 
-
 ## Phase B Snapshot
 
 - Total skills tested: **72**
-- PASS: **71**
-- PASS_WITH_WARNINGS: **1**
+- PASS: **72**
+- PASS_WITH_WARNINGS: **0**
 - FAIL: **0**
 - Artifacts per skill: `README.md`, `scenario-input.md`, `scenario-output.md`, `acceptance-checklist.md`
