@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""
+File History Manager 测试套件
+"""
+import os
+import sys
+import json
+import tempfile
+import shutil
+from pathlib import Path
+from datetime import datetime
+
+# 添加脚本目录到路径
+sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+
+import list_history
+import restore_file
+import backup_now
+
+
+class TestBackupRestore:
+    """备份与恢复功能测试"""
+
+    def setup_method(self):
+        """每个测试前的准备"""
+        # 创建临时目录
+        self.test_dir = Path(tempfile.mkdtemp())
+        self.test_file = self.test_dir / "test_file.py"
+
+        # 创建测试文件
+        self.test_file.write_text("# Original content\nprint('hello')\n")
+
+        # 设置备份目录为临时目录
+        self.original_backup_dir = list_history.FILE_HISTORY_DIR
+        list_history.FILE_HISTORY_DIR = self.test_dir / "backups"
+        list_history.METADATA_DIR = self.test_dir / "backups" / ".metadata"
+        restore_file.FILE_HISTORY_DIR = list_history.FILE_HISTORY_DIR
+        backup_now.FILE_HISTORY_DIR = list_history.FILE_HISTORY_DIR
+        backup_now.METADATA_DIR = list_history.METADATA_DIR
+
+    def teardown_method(self):
+        """每个测试后的清理"""
+        # 恢复原始备份目录
+        list_history.FILE_HISTORY_DIR = self.original_backup_dir
+        list_history.METADATA_DIR = self.original_backup_dir / ".metadata"
+
+        # 删除临时目录
+        shutil.rmtree(self.test_dir)
+
+    def test_backup_creates_file(self):
+        """测试备份创建文件"""
+        result = backup_now.backup_file(str(self.test_file))
+
+        assert result is True
+
+        # 检查备份目录是否创建
+        assert list_history.FILE_HISTORY_DIR.exists()
+
+        # 检查备份文件是否创建
+        backups = list(list_history.FILE_HISTORY_DIR.glob("*_test_file.py"))
+        assert len(backups) == 1
+
+    def test_list_history_shows_backup(self):
+        """测试列出历史显示备份"""
+        # 先创建一个备份
+        backup_now.backup_file(str(self.test_file))
+
+        # 捕获输出
+        import io
+        import contextlib
+
+        f = io.StringIO()
+        with contextlib.redirect_stdout(f):
+            list_history.list_file_history(str(self.test_file))
+
+        output = f.getvalue()
+        assert "test_file.py" in output
+        assert "共 1 个历史版本" in output
+
+    def test_restore_changes_content(self):
+        """测试恢复修改文件内容"""
+        # 创建初始备份
+        backup_now.backup_file(str(self.test_file))
+
+        # 修改文件
+        self.test_file.write_text("# Modified content\nprint('world')\n")
+
+        # 恢复到最新版本
+        result = restore_file.restore_file(
+            str(self.test_file),
+            version=None,
+            latest=True,
+            force=True
+        )
+
+        assert result is True
+
+        # 验证内容已恢复
+        content = self.test_file.read_text()
+        assert "Original content" in content
+        assert "Modified content" not in content
+
+    def test_restore_creates_bak(self):
+        """测试恢复前创建 .bak 备份"""
+        # 创建初始备份
+        backup_now.backup_file(str(self.test_file))
+
+        # 修改文件
+        self.test_file.write_text("# Modified\n")
+
+        # 恢复
+        restore_file.restore_file(
+            str(self.test_file),
+            latest=True,
+            force=True
+        )
+
+        # 验证 .bak 文件存在
+        bak_file = Path(str(self.test_file) + ".bak")
+        assert bak_file.exists()
+
+    def test_multiple_backups(self):
+        """测试多个备份版本"""
+        # 创建3个不同版本的备份
+        for i in range(3):
+            self.test_file.write_text(f"# Version {i + 1}\n")
+            backup_now.backup_file(str(self.test_file))
+
+        # 验证有3个备份文件
+        backups = list(list_history.FILE_HISTORY_DIR.glob("*_test_file.py"))
+        assert len(backups) == 3
+
+    def test_backup_nonexistent_file(self):
+        """测试备份不存在的文件失败"""
+        result = backup_now.backup_file("/nonexistent/path/file.py")
+        assert result is False
+
+    def test_get_file_hash_consistency(self):
+        """测试文件哈希一致性"""
+        hash1 = list_history.get_file_hash("/path/to/file.py")
+        hash2 = list_history.get_file_hash("/path/to/file.py")
+        assert hash1 == hash2
+
+        # 不同路径应该有不同的哈希
+        hash3 = list_history.get_file_hash("/path/to/other.py")
+        assert hash1 != hash3
+
+
+class TestEdgeCases:
+    """边界情况测试"""
+
+    def setup_method(self):
+        self.test_dir = Path(tempfile.mkdtemp())
+        self.original_backup_dir = list_history.FILE_HISTORY_DIR
+        list_history.FILE_HISTORY_DIR = self.test_dir / "backups"
+        restore_file.FILE_HISTORY_DIR = list_history.FILE_HISTORY_DIR
+
+    def teardown_method(self):
+        list_history.FILE_HISTORY_DIR = self.original_backup_dir
+        shutil.rmtree(self.test_dir)
+
+    def test_empty_file(self):
+        """测试空文件备份"""
+        empty_file = self.test_dir / "empty.py"
+        empty_file.write_text("")
+
+        result = backup_now.backup_file(str(empty_file))
+        assert result is True
+
+    def test_large_file(self):
+        """测试大文件备份"""
+        large_file = self.test_dir / "large.py"
+        large_file.write_text("x" * 100000)  # 100KB
+
+        result = backup_now.backup_file(str(large_file))
+        assert result is True
+
+    def test_special_characters_in_filename(self):
+        """测试特殊字符文件名"""
+        special_file = self.test_dir / "file-with_special.chars.py"
+        special_file.write_text("# test")
+
+        result = backup_now.backup_file(str(special_file))
+        assert result is True
+
+    def test_unicode_content(self):
+        """测试 Unicode 内容"""
+        unicode_file = self.test_dir / "unicode.py"
+        unicode_file.write_text("# 中文注释\nprint('你好')\n# 日本語\n")
+
+        result = backup_now.backup_file(str(unicode_file))
+        assert result is True
+
+
+if __name__ == "__main__":
+    import pytest
+
+    # 如果没有 pytest，使用简单测试
+    try:
+        pytest.main([__file__, "-v"])
+    except ImportError:
+        print("pytest not installed, running basic tests...")
+
+        test = TestBackupRestore()
+        test.setup_method()
+        try:
+            test.test_backup_creates_file()
+            print("✓ test_backup_creates_file passed")
+        except AssertionError as e:
+            print(f"✗ test_backup_creates_file failed: {e}")
+        finally:
+            test.teardown_method()
+
+        test.setup_method()
+        try:
+            test.test_restore_changes_content()
+            print("✓ test_restore_changes_content passed")
+        except AssertionError as e:
+            print(f"✗ test_restore_changes_content failed: {e}")
+        finally:
+            test.teardown_method()
+
+        print("\nBasic tests completed.")
