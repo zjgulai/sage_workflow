@@ -15,7 +15,7 @@
 | CSR | cbec-category-sourcing-report | 品类可行性报告 | minimal |
 | CVA | cbec-customer-voice-analyzer | 客户之声分析 | complex |
 | ESO | cbec-etsy-seo-optimizer | Etsy SEO 优化 | standard |
-| JSA | cbec-jungle-scout-analyzer | Jungle Scout 深度分析 | standard |
+| PDA | cbec-product-data-analyzer | 产品数据深度分析 | standard |
 | LOG | cbec-logo-designer | 品牌 Logo 设计 | standard |
 | MIS | cbec-market-insight-selector | 市场洞察选品 | complex |
 | MVA | cbec-market-viability-auditor | 市场可行性审计 | standard |
@@ -36,8 +36,8 @@
 ├─────────────────────────────────────────────────────────────────────┤
 │                                                                     │
 │   ┌──────────┐     ┌──────────┐     ┌──────────┐                   │
-│   │   JSA    │────→│   TTA    │────→│   SPS    │                   │
-│   │JS深度分析│     │趋势时机  │     │场景选品  │                   │
+│   │   PDA    │────→│   TTA    │────→│   SPS    │                   │
+│   │产品数据分析│    │趋势时机  │     │场景选品  │                   │
 │   └──────────┘     └────┬─────┘     └────┬─────┘                   │
 │                         │                │                         │
 │                         └────────┬───────┘                         │
@@ -93,9 +93,9 @@
             ┌───────────────────────┼───────────────────────┐
             ↓                       ↓                       ↓
     ┌──────────────┐      ┌──────────────┐      ┌──────────────┐
-    │     JSA      │      │     CVA      │      │     BPA      │
-    │ Jungle Scout │      │ 客户之声分析  │      │ 畅销款分析   │
-    │   数据输入   │      │  多平台反馈   │      │  竞品拆解    │
+    │     PDA      │      │     CVA      │      │     BPA      │
+    │  产品数据    │      │ 客户之声分析  │      │ 畅销款分析   │
+    │ 多源数据输入 │      │  多平台反馈   │      │  竞品拆解    │
     └──────┬───────┘      └──────┬───────┘      └──────┬───────┘
            │                     │                     │
            └─────────────────────┼─────────────────────┘
@@ -126,7 +126,7 @@
 
 | Skill | 上游输入来源 | 输入类型 |
 |-------|-------------|---------|
-| **MIS** | JSA, TTA, SPS, CVA, BPA | 市场数据、用户洞察、竞品分析 |
+| **MIS** | PDA, TTA, SPS, CVA, BPA | 市场数据、用户洞察、竞品分析 |
 | **MVA** | MIS, CVA | 选品方向、用户痛点证据 |
 | **APD** | MVA, PAA, CVA | 可行方向、属性需求、用户原话 |
 | **ALE** | MVA, CVA, BPA | 产品定位、用户语言、竞品标杆 |
@@ -134,7 +134,7 @@
 | **SPS** | TTA | 趋势微信号 |
 | **BPA** | - | 原始市场数据（独立输入）|
 | **CVA** | - | 原始用户反馈（独立输入）|
-| **JSA** | - | Jungle Scout 数据（独立输入）|
+| **PDA** | - | 产品数据（Jungle Scout / Helium 10 / CSV）|
 | **TTA** | - | 趋势数据（独立输入）|
 | **ESO** | - | Etsy 平台数据（独立输入）|
 | **LOG** | - | 品牌策略（独立输入）|
@@ -146,7 +146,7 @@
 | Skill | 下游输出目标 | 输出内容 |
 |-------|-------------|---------|
 | **BPA** | MIS, CVA, ALE | 遗憾空间、用户原话、Listing机会 |
-| **JSA** | MIS, MVA, SPS, APD | 方向探索、裁决依据、场景机会、产品形态 |
+| **PDA** | MIS, MVA, SPS, APD | 方向探索、裁决依据、场景机会、产品形态 |
 | **TTA** | SPS, MIS, ALE | 微趋势、细分方向、购买犹豫 |
 | **MIS** | MVA, CVA, ALE | 方向裁决、用户研究、转化表达 |
 | **MVA** | MIS, CVA, APD | 方向探索补充、用户痛点、产品设计 |
@@ -167,12 +167,12 @@
 ### 4.1 完整产品链路（From Insight to Launch）
 
 ```
-JSA/TTA → MIS → MVA → APD → TPG
+PDA/TTA → MIS → MVA → APD → TPG
 (数据)   (选品) (裁决) (设计) (工程)
 ```
 
 **链路说明**：
-1. **JSA/TTA** 提供市场数据和趋势信号
+1. **PDA/TTA** 提供市场数据和趋势信号
 2. **MIS** 整合洞察，输出选品方向
 3. **MVA** 裁决是否进入，确认可行性
 4. **APD** 基于可行方向设计产品概念
@@ -223,7 +223,7 @@ PAA → MIS/MVA → APD
 | MVA → APD | 设计依赖 | ⭐⭐⭐⭐⭐ | 产品设计的必要前置 |
 | APD → TPG | 工程依赖 | ⭐⭐⭐⭐⭐ | Tech Pack 需要产品设计输入 |
 | CVA → ALE | 文案依赖 | ⭐⭐⭐⭐⭐ | Listing 文案高度依赖用户原话 |
-| JSA → MIS | 数据依赖 | ⭐⭐⭐⭐ | JS 数据是市场洞察的主要来源 |
+| PDA → MIS | 数据依赖 | ⭐⭐⭐⭐ | 商品数据是市场洞察的主要来源 |
 | TTA → SPS | 信号依赖 | ⭐⭐⭐⭐ | 场景选品依赖趋势信号 |
 | BPA → MIS | 洞察依赖 | ⭐⭐⭐⭐ | 竞品分析补充市场洞察 |
 | BPA → ALE | 对标依赖 | ⭐⭐⭐ | Listing 优化参考竞品分析 |
@@ -271,7 +271,7 @@ Skills 之间的关联是**业务关联**，而非**技术依赖**：
 
 基于本 Graph，可以实现以下智能功能：
 
-1. **自动链路推荐**：用户启动 JSA 后，自动推荐后续可能的 Skills（MIS → MVA...）
+1. **自动链路推荐**：用户启动 PDA 后，自动推荐后续可能的 Skills（MIS → MVA...）
 2. **信息预填充**：上游 Skill 的输出自动作为下游 Skill 的输入提示
 3. **依赖检查**：在执行某 Skill 前，检查是否建议先执行上游 Skills
 4. **断点续传**：用户可以在链路任意节点继续，系统推荐后续 Skills
@@ -280,8 +280,8 @@ Skills 之间的关联是**业务关联**，而非**技术依赖**：
 
 ```yaml
 # 查询：从市场数据到产品落地的完整链路
-query: path from JSA to TPG
-result: [JSA, MIS, MVA, APD, TPG]
+query: path from PDA to TPG
+result: [PDA, MIS, MVA, APD, TPG]
 
 # 查询：哪些 Skills 可以直接产出可执行资产
 query: skills with no downstream

@@ -36,30 +36,50 @@ def validate_master_index():
     master_index = load_yaml(LAYOUT_DIR / "skills_master_index.yaml")
 
     all_skills = {}
+    graph_codes = {}
     errors = []
 
-    # 收集所有 skills
-    for domain, skills in master_index.items():
-        if domain.startswith('stats'):
+    # Full inventory keyed by skill name.
+    inventory = master_index.get("skills", {}) or {}
+    for name, info in inventory.items():
+        if not isinstance(info, dict):
+            errors.append(f"❌ skills.{name} 不是对象")
             continue
+        all_skills[name] = info
+        required_fields = ['name', 'dir', 'domain', 'capability', 'complexity']
+        for field in required_fields:
+            if field not in info:
+                errors.append(f"❌ skills.{name} 缺少必需字段: {field}")
+        skill_dir = PROJECT_ROOT / info.get('dir', '')
+        if info.get('dir') and not skill_dir.exists():
+            errors.append(f"❌ skills.{name} 目录不存在: {info.get('dir')}")
+
+    # Graph code sections are retained for routing and graph docs.
+    graph_sections = {'cbec_skills', 'ecommerce_skills', 'knowledge_engineering_skills'}
+    for section in graph_sections:
+        skills = master_index.get(section, {}) or {}
         if not isinstance(skills, dict):
+            errors.append(f"❌ {section} 不是对象")
             continue
         for code, info in skills.items():
-            all_skills[code] = info
+            graph_codes[code] = info
             # 验证必需字段
             required_fields = ['code', 'name', 'dir', 'domain', 'capability', 'complexity']
             for field in required_fields:
                 if field not in info:
-                    errors.append(f"❌ {code} 缺少必需字段: {field}")
+                    errors.append(f"❌ {section}.{code} 缺少必需字段: {field}")
+            if info.get('name') not in inventory:
+                errors.append(f"❌ {section}.{code} 引用未登记 skill: {info.get('name')}")
 
     print(f"   总计 Skills: {len(all_skills)}")
+    print(f"   图谱 Codes: {len(graph_codes)}")
 
     if errors:
         print("\n".join(errors))
-        return False, all_skills
+        return False, graph_codes, len(all_skills)
 
     print("✅ Master index 验证通过")
-    return True, all_skills
+    return True, graph_codes, len(all_skills)
 
 
 def validate_routing_rules(all_skills):
@@ -141,7 +161,7 @@ def main():
     print("=" * 60)
 
     # 1. 验证 master index
-    valid, all_skills = validate_master_index()
+    valid, all_skills, inventory_count = validate_master_index()
     if not valid:
         print("\n❌ Master index 验证失败")
         sys.exit(1)
@@ -168,7 +188,8 @@ def main():
     print("✅ 所有验证通过！")
     print("=" * 60)
     print(f"\n统计:")
-    print(f"  - Skills 总数: {len(all_skills)}")
+    print(f"  - Skills 总数: {inventory_count}")
+    print(f"  - 图谱 code 数: {len(all_skills)}")
     print(f"  - 图谱文件数: {len(graph_files)}")
 
 

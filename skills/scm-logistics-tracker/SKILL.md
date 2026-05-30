@@ -18,6 +18,8 @@ compatibility:
 
 Simple and efficient logistics tracking across multiple carriers.
 
+> 使用边界：它只做执行态物流追踪和异常可视化，不做路线规划、成本测算或承运商决策；这些任务交给 `scm-logistics-optimizer`。
+
 ## 适用场景
 
 - 物流状态追踪
@@ -70,9 +72,11 @@ Simple and efficient logistics tracking across multiple carriers.
 
 ## 相关Skills
 
-- [so-ecommerce-price-monitor](./so-ecommerce-price-monitor) - 物流成本对比
+- [so-ecommerce-price-monitor](../so-ecommerce-price-monitor) - 物流成本对比
+- [scm-logistics-optimizer](../scm-logistics-optimizer) - 物流方案设计与成本时效权衡
 
 ## When Not to Use
 
-- 复杂供应链管理（使用inventory-forecast-expert）
-- 供应商评估（使用supplier-evaluation）
+- 复杂供应链管理（使用 `scm-inventory-forecaster`）
+- 物流路线/承运商方案优化（使用 `scm-logistics-optimizer`）
+- 供应商评估（使用 `scm-supplier-evaluator`）

@@ -6,6 +6,8 @@
 
 查看 [SKILL.md](./SKILL.md) 获取完整使用指南。
 
+使用前先确认是否已有品牌/品类私有上下文；如有，优先同时读取 `references/` 中的业务材料。
+
 ## 文件结构
 
 ```
@@ -21,3 +23,9 @@ cbec-amazon-listing-expert/
 - Momcozy 跨境电商业务
 - Amazon / Shopify DTC 运营
 - 母婴品类产品开发
+
+## 使用边界
+
+- 适用于已知品牌语境、人群切片、竞品名单和品类说服链的高转化 Listing 设计
+- 默认把公开平台信息和私有业务上下文一起压成文案决策
+- 如果任务只是通用 Amazon Listing 改写，且没有私有上下文，改用 [so-amazon-listing-optimizer](../so-amazon-listing-optimizer)

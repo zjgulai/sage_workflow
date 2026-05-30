@@ -17,9 +17,10 @@ The operating model is:
 2. Run evaluation and optimization loops
 3. Promote qualified skills into `skills/` for release
 
-The current highlighted incubation skill is:
+Current incubation state:
 
-- `under_review_skill/lute-llm-tech-research/` (daily practical research briefs for Cursor, Claude Code, and Claude Code Skills, with automation support)
+- `under_review_skill/` is currently empty.
+- `skills/lute-llm-tech-research/` has been promoted to the formal skills area for daily practical research briefs about Cursor, Claude Code, Claude Code Skills, and adjacent workflows.
 
 `lute_skills_starlink` 是一个面向 AI Agent Skill 工程化的仓库，包含：
 
@@ -39,7 +40,7 @@ lute_skills_starlink/
 ├── docs/
 │   └── universal-skill-schema.md
 ├── layout/
-│   ├── skills_structure.csv       # 24 skills 完整索引
+│   ├── skills_structure.csv       # 78 skills 完整索引
 │   ├── README.md
 │   └── scripts/sync_skills.py
 ├── skills/
@@ -47,18 +48,18 @@ lute_skills_starlink/
 │   ├── KNOWLEDGE_ENGINEERING_GRAPH.md # 7 个知识工程 Skills 关系图谱
 │   ├── LUTE_CORE_SKILL_GRAPH.md       # 3 个 LUTE Core Skills 关系图谱
 │   │
-│   ├── CBEC Skills (14个)
+│   ├── CBEC Skills
 │   │   ├── cbec-ai-product-designer/
 │   │   ├── cbec-amazon-listing-expert/
 │   │   ├── cbec-bestseller-pattern-analyzer/
 │   │   ├── cbec-category-sourcing-report/
 │   │   ├── cbec-customer-voice-analyzer/
 │   │   ├── cbec-etsy-seo-optimizer/
-│   │   ├── cbec-jungle-scout-analyzer/
 │   │   ├── cbec-logo-designer/
 │   │   ├── cbec-market-insight-selector/
 │   │   ├── cbec-market-viability-auditor/
 │   │   ├── cbec-product-attribute-analyzer/
+│   │   ├── cbec-product-data-analyzer/
 │   │   ├── cbec-scenario-product-scout/
 │   │   ├── cbec-tech-pack-generator/
 │   │   └── cbec-trend-timing-analyzer/
@@ -72,14 +73,16 @@ lute_skills_starlink/
 │   │   ├── kee-semantic-document-chunker/
 │   │   └── kee-taxonomy-normalizer/
 │   │
-│   └── LUTE Core Skills (3个)
+│   └── LUTE Core Skills
 │       ├── lute-skills-creator/
+│       ├── lute-skills-doctor/
 │       ├── lute-skills-eval/
+│       ├── lute-skills-manage/
+│       ├── lute-llm-tech-research/
 │       └── lute-skills-opt/
 │
 └── under_review_skill/
-    ├── README.md
-    └── lute-llm-tech-research/
+    └── README.md
 ```
 
 ## 关键模块
@@ -87,8 +90,10 @@ lute_skills_starlink/
 | 模块 | 路径 | 作用 |
 |------|------|------|
 | Skill 创建器 | `skills/lute-skills-creator/` | 创建和重构 Skill，包含模板、验证脚本、参考方法论 |
+| Skill 结构医生 | `skills/lute-skills-doctor/` | 批量诊断目录、引用、占位目录和可自动修复项 |
 | Skill 评估器 | `skills/lute-skills-eval/` | 基于六维度对 Skill 质量打分并生成评估输出 |
 | Skill 优化器 | `skills/lute-skills-opt/` | 根据评估结果给出优化策略与修复路径 |
+| LLM 技术研究 | `skills/lute-llm-tech-research/` | 跟踪 Cursor、Claude Code、Skills、MCP 等实践变化并输出研究简报 |
 | 预发布孵化区 | `under_review_skill/` | 试跑新 skill、连续迭代、沉淀真实样本 |
 | 结构化索引 | `layout/` | 维护 `skills_structure.csv`，支持技能资产检索与映射 |
 
@@ -105,21 +110,13 @@ lute_skills_starlink/
 4. 用 `lute-skills-opt` 做针对性优化
 5. 达标后迁移到 `skills/` 正式发布
 
-## 当前孵化中的重点 Skill
+## 当前孵化状态
 
-`under_review_skill/lute-llm-tech-research/`
+当前没有仍停留在 `under_review_skill/` 的重点 Skill。
 
-用途：
+最近一次晋升：
 
-- 每日跟踪 Cursor、Claude Code、Claude Code Skills 及相邻主题
-- 输出“值得学习、可立即实践”的 Markdown 总结
-- 支持 Cursor automation 每日自动产出
-
-相关文件：
-
-- `under_review_skill/lute-llm-tech-research/automation/cursor-automation-task-final.md`
-- `under_review_skill/lute-llm-tech-research/automation/cursor-automation-setup.md`
-- `under_review_skill/lute-llm-tech-research/test/`
+- `skills/lute-llm-tech-research/`：每日跟踪 Cursor、Claude Code、Claude Code Skills 及相邻主题，输出“值得学习、可立即实践”的 Markdown 总结。
 
 ## 常用命令
 

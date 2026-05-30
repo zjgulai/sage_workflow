@@ -28,11 +28,11 @@
 | PRM | pp-product-research-matrix | 选品矩阵分析 | 产品企划 | complex | 88 |
 | BVE | bm-brand-voice-extractor | 品牌语调提取 | 品牌营销 | standard | 86 |
 | BMC | bm-marketing-content-suite | 营销内容套件 | 品牌营销 | standard | 85 |
-| BSG | bm-seo-geo-optimizer | SEO/GEO优化 | 品牌营销 | standard | 87 |
+| BSG | seo-geo-optimizer | GEO/AI搜索优化 | 品牌营销 | complex | 87 |
 | BVA | bm-viral-video-analyzer | 病毒视频分析 | 品牌营销 | standard | 84 |
-| SIF | scm-inventory-forecast-expert | 库存预测专家 | 供应链 | standard | 83 |
+| SIF | scm-inventory-forecaster | 库存预测专家 | 供应链 | standard | 83 |
 | SLT | scm-logistics-tracker | 物流追踪 | 供应链 | minimal | 78 |
-| SSE | scm-supplier-evaluation | 供应商评估 | 供应链 | standard | 82 |
+| SSE | scm-supplier-evaluator | 供应商评估 | 供应链 | standard | 82 |
 | GSP | gtm-gtm-strategy-planner | GTM策略规划 | GTM推广 | complex | 87 |
 | GIP | gtm-icp-profiler | 客户画像定义 | GTM推广 | standard | 86 |
 | GOA | gtm-outreach-automation | 外联自动化 | GTM推广 | standard | 83 |
@@ -291,7 +291,7 @@
 
 | 下游 Skill | 上游 Skill | 依赖类型 | 说明 |
 |-----------|-----------|---------|------|
-| scm-inventory-forecast-expert | da-ecom-insights | hard | 历史销售数据是库存预测的必需输入 |
+| scm-inventory-forecaster | da-ecom-insights | hard | 历史销售数据是库存预测的必需输入 |
 
 ---
 
@@ -352,13 +352,13 @@
 | bm-marketing-content-suite | bm-brand-voice-extractor | 语调用于内容生成 |
 | bm-marketing-content-suite | da-social-sentiment-tracker | 舆情洞察用于内容策划 |
 | bm-marketing-content-suite | gtm-gtm-strategy-planner | 上市策略用于内容规划 |
-| bm-seo-geo-optimizer | bm-marketing-content-suite | 内容用于SEO优化 |
-| bm-seo-geo-optimizer | bm-viral-video-analyzer | 视频用于搜索优化 |
+| seo-geo-optimizer | bm-marketing-content-suite | 内容用于SEO优化 |
+| seo-geo-optimizer | bm-viral-video-analyzer | 视频用于搜索优化 |
 | bm-viral-video-analyzer | bm-marketing-content-suite | 内容用于视频脚本 |
-| scm-inventory-forecast-expert | scm-supplier-evaluation | 供应能力影响库存规划 |
-| scm-supplier-evaluation | scm-inventory-forecast-expert | 需求预测用于评估供应能力 |
-| scm-supplier-evaluation | pp-product-research-matrix | 选品要求用于供应商筛选 |
-| scm-supplier-evaluation | pp-competitor-intelligence | 竞品要求用于供应商对标 |
+| scm-inventory-forecaster | scm-supplier-evaluator | 供应能力影响库存规划 |
+| scm-supplier-evaluator | scm-inventory-forecaster | 需求预测用于评估供应能力 |
+| scm-supplier-evaluator | pp-product-research-matrix | 选品要求用于供应商筛选 |
+| scm-supplier-evaluator | pp-competitor-intelligence | 竞品要求用于供应商对标 |
 | gtm-gtm-strategy-planner | pp-product-research-matrix | 选品数据支撑上市策略 |
 | gtm-gtm-strategy-planner | gtm-icp-profiler | 画像支撑策略 |
 | gtm-outreach-automation | gtm-icp-profiler | 画像用于外联定向 |
@@ -413,18 +413,18 @@
 │      └──→ gtm-outreach-automation (外联定向)                                  │
 │                                                                              │
 │  da-ecom-insights (销售复盘)                                                   │
-│      ├──→ scm-inventory-forecast-expert (库存预测)                            │
+│      ├──→ scm-inventory-forecaster (库存预测)                                │
 │      └──→ so-amazon-ppc-analyzer (广告优化)                                   │
 │                                                                              │
 │  bm-marketing-content-suite (内容套件)                                       │
 │      ├──→ bm-viral-video-analyzer (视频脚本)                                  │
-│      ├──→ bm-seo-geo-optimizer (SEO内容)                                      │
+│      ├──→ seo-geo-optimizer (SEO内容)                                         │
 │      └──→ gtm-outreach-automation (外联消息)                                  │
 │                                                                              │
 │  pp-product-research-matrix (选品矩阵)                                       │
 │      ├──→ da-amazon-sorftime-research (类目分析)                              │
 │      ├──→ gtm-gtm-strategy-planner (上市策略)                                 │
-│      └──→ scm-supplier-evaluation (供应商筛选)                                │
+│      └──→ scm-supplier-evaluator (供应商筛选)                                 │
 │                                                                              │
 │  so-ecommerce-price-monitor (价格监控)                                       │
 │      └──→ so-amazon-competitor-monitor (竞品监控)                             │
@@ -443,7 +443,7 @@
 │      └──→ so-amazon-ppc-analyzer (广告优化)                                   │
 │                                                                              │
 │  pp-competitor-intelligence (竞品情报)                                       │
-│      ├──→ scm-supplier-evaluation (供应商对标)                                │
+│      ├──→ scm-supplier-evaluator (供应商对标)                                 │
 │      └──→ so-amazon-listing-optimizer (差异化定位)                            │
 │                                                                              │
 │  so-amazon-competitor-monitor (竞品监控)                                     │
@@ -456,17 +456,17 @@
 │      └──→ bm-marketing-content-suite (内容生成)                               │
 │                                                                              │
 │  bm-viral-video-analyzer (视频分析)                                          │
-│      └──→ bm-seo-geo-optimizer (视频SEO)                                      │
+│      └──→ seo-geo-optimizer (视频SEO)                                         │
 │                                                                              │
 │  gtm-gtm-strategy-planner (GTM策略)                                          │
 │      ├──→ bm-marketing-content-suite (内容规划)                               │
 │      └──→ gtm-outreach-automation (渠道拓展)                                  │
 │                                                                              │
-│  scm-inventory-forecast-expert (库存预测)                                    │
-│      └──→ scm-supplier-evaluation (供应能力评估)                              │
+│  scm-inventory-forecaster (库存预测)                                          │
+│      └──→ scm-supplier-evaluator (供应能力评估)                               │
 │                                                                              │
-│  scm-supplier-evaluation (供应商评估)                                        │
-│      └──→ scm-inventory-forecast-expert (供应能力反馈)                        │
+│  scm-supplier-evaluator (供应商评估)                                          │
+│      └──→ scm-inventory-forecaster (供应能力反馈)                             │
 │                                                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -528,10 +528,10 @@ routes:
   # 供应链相关
   supply_chain:
     keywords: ["库存", "补货", "供应商", "物流", "forecast"]
-    entry: scm-inventory-forecast-expert
+    entry: scm-inventory-forecaster
     dependencies: [da-ecom-insights]
     next:
-      - skill: scm-supplier-evaluation
+      - skill: scm-supplier-evaluator
         condition: "需要评估/切换供应商"
       - skill: scm-logistics-tracker
         condition: "需要追踪物流状态"
@@ -600,11 +600,11 @@ routes:
 | PRM | skills/pp-product-research-matrix | 选品矩阵分析 | ✅ |
 | BVE | skills/bm-brand-voice-extractor | 品牌语调提取 | ✅ |
 | BMC | skills/bm-marketing-content-suite | 营销内容套件 | ✅ |
-| BSG | skills/bm-seo-geo-optimizer | SEO/GEO优化 | ✅ |
+| BSG | skills/seo-geo-optimizer | GEO/AI搜索优化 | ✅ |
 | BVA | skills/bm-viral-video-analyzer | 病毒视频分析 | ✅ |
-| SIF | skills/scm-inventory-forecast-expert | 库存预测专家 | ✅ |
+| SIF | skills/scm-inventory-forecaster | 库存预测专家 | ✅ |
 | SLT | skills/scm-logistics-tracker | 物流追踪 | ✅ |
-| SSE | skills/scm-supplier-evaluation | 供应商评估 | ✅ |
+| SSE | skills/scm-supplier-evaluator | 供应商评估 | ✅ |
 | GSP | skills/gtm-gtm-strategy-planner | GTM策略规划 | ✅ |
 | GIP | skills/gtm-icp-profiler | 客户画像定义 | ✅ |
 | GOA | skills/gtm-outreach-automation | 外联自动化 | ✅ |

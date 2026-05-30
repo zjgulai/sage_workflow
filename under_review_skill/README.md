@@ -36,7 +36,9 @@
 
 ## 当前孵化中的 skills
 
-- `lute-llm-tech-research`：围绕 Cursor、Claude Code、Claude Code Skills 及相邻主题，生成面向实践的最新研究简报
+当前为空。
+
+这表示当前没有仍停留在 `under_review_skill/`、尚未迁入 `skills/` 的预发布 Skill。
 
 ## 维护原则
 

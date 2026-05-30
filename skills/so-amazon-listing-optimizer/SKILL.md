@@ -18,6 +18,9 @@ compatibility:
 
 Optimize Amazon product listings to improve search ranking, click-through rate (CTR), and conversion rate (CVR).
 
+> 使用边界：这是通用、公开、可复用的 Amazon Listing 优化模板，不默认注入品牌私有上下文。
+> 如果任务依赖品牌语境、人群切片、品类叙事或私有业务材料，改用 `cbec-amazon-listing-expert`。
+
 ## 适用场景
 
 - 新品上架前的Listing撰写

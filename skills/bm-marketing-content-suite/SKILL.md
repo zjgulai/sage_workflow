@@ -90,7 +90,7 @@ Generate marketing content for multiple channels including ads, emails, social m
 
 - [bm-brand-voice-extractor](./bm-brand-voice-extractor) - 品牌语调定义
 - [bm-viral-video-analyzer](./bm-viral-video-analyzer) - 视频内容优化
-- [bm-seo-geo-optimizer](./bm-seo-geo-optimizer) - 搜索优化
+- [seo-geo-optimizer](./seo-geo-optimizer) - 搜索优化
 
 ## When Not to Use
 
