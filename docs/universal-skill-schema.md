@@ -34,11 +34,48 @@ skill-name/
 │   ├── templates/
 │   ├── fonts/
 │   └── images/
+├── eval-reports/         # 可选 - 评估报告输出
+│   └── *.yaml
 └── examples/             # 可选 - 使用示例
     └── *.md
 ```
 
 **注意**: 不再使用 `manifest.json`。所有元数据应放在 `SKILL.md` 的 YAML frontmatter 中。
+
+## 目录与文件规范（单一权威源 / Single Source of Truth）
+
+> 本表是项目内**唯一权威**的目录规范。CLAUDE.md、各 Skill 的 SKILL.md、validate-skill.py、lute-skills-eval/opt 必须引用本表，不得自行定义"必须/推荐"语义。
+
+### 文件分级
+
+| 路径 | 等级 | 含义 | 工具行为 |
+|------|------|------|----------|
+| `SKILL.md` | **必需 (required)** | 缺失 = 不是合法 Skill | validator 报 `error` |
+| `README.md` | **推荐 (recommended)** | 缺失不影响合法性，但发布前应补齐 | validator 报 `warning` |
+| `.skill-meta/manifest.yaml` | **推荐 (recommended)** | 为未来 MCP/打包集成准备 | validator 报 `info`（存在）/ `warning`（不存在） |
+| `references/` | **可选 (optional)** | complex 复杂度推荐有 | complex 缺失 = `warning`；其他 = `info` |
+| `examples/` | **可选 (optional)** | 高质量 Skill 推荐有 | 缺失 = `info` |
+| `scripts/` | **可选 (optional)** | 需要可执行能力时使用 | 缺失 = `info` |
+| `tests/` | **可选 (optional)** | Iron Law RED/GREEN 用例 | 缺失 = `info` |
+| `assets/` | **可选 (optional)** | 模板、字体、图片等资源 | 缺失 = `info` |
+| `eval-reports/` | **可选 (optional)** | 技能评估工具生成的报告 | 缺失 = `info` |
+
+### 等级语义
+
+- **required**：缺失 → validator `error` → 阻塞发布
+- **recommended**：缺失 → validator `warning` → 不阻塞，发布前修复
+- **optional**：缺失 → validator `info`（complex 级别的 `references/` 例外，升级为 warning）
+
+### 禁止的语义
+
+- ❌ 不允许把 `references/` / `examples/` / `scripts/` / `tests/` / `eval-reports/` 表述为"必须"或"required"
+- ❌ 不允许把 `README.md` 表述为"应当不存在"
+- ❌ 各 Skill 内部不得另行定义优先级矩阵；只能引用本表
+
+### 空目录处理
+
+- 若目录刻意保留（占位），用 `.gitkeep`
+- 但不要为了过验证而强行创建空目录；optional 缺失只是 `info`，不影响发布
 
 ## SKILL.md 规范
 
@@ -499,7 +536,7 @@ complexity: "standard"  # minimal | standard | complex
 - [ ] description 包含功能+触发条件
 - [ ] description 无 XML 标签
 - [ ] SKILL.md 存在且大小写正确
-- [ ] 无 README.md 在 skill 文件夹内
+- [ ] `README.md` 按推荐策略处理（缺失记 warning，发布前建议补齐）
 - [ ] references/ 中文件被 SKILL.md 引用
 - [ ] scripts/ 中脚本可执行
 
@@ -534,7 +571,7 @@ complexity: "standard"  # minimal | standard | complex
 - [ ] `name` 符合 kebab-case 规范
 - [ ] `description` 包含功能描述和触发条件
 - [ ] `complexity` 已声明且长度符合级别
-- [ ] 无 `README.md` 在 skill 文件夹内
+- [ ] `README.md` 按推荐策略处理（存在为 recommended，缺失不阻塞）
 - [ ] 无无效或占位文件
 
 ### 门槛 2: 内容质量
@@ -615,7 +652,7 @@ python tools/validate-skill.py ./skill-name/
 3. 使用第二人称（"你应该..."）
 4. 忽略错误处理
 5. 创建无明确用途的技能
-6. 在 skill 文件夹内放 README.md
+6. 把 `README.md` 当成禁止项，或为了“过验证”把它从 skill 根目录移走
 7. 使用 XML 标签在 frontmatter 中
 8. 忽略模型特定的限制
 

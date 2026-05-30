@@ -40,10 +40,13 @@ class SkillValidator:
     }
     
     # 建议的目录结构
-    ALLOWED_DIRS = {'scripts', 'references', 'assets', 'examples', 'tests', 'templates'}
+    ALLOWED_DIRS = {'scripts', 'references', 'assets', 'examples', 'tests', 'templates', 'eval-reports'}
 
-    # 必需目录（根据 Universal Skill Schema）
-    REQUIRED_DIRS = {'references', 'examples', 'scripts', 'tests'}
+    # 必需目录（根据 Universal Skill Schema - 仅 SKILL.md 是必需的）
+    REQUIRED_DIRS = set()  # 所有目录现在都是可选的
+
+    # 推荐目录（complex 级别推荐有 references/）
+    RECOMMENDED_DIRS = {'references'}  # complex 级别推荐
 
     # 必需文件
     REQUIRED_FILES = {'SKILL.md'}
@@ -108,12 +111,12 @@ class SkillValidator:
             self.add_error("structure", "SKILL.md not found (case-sensitive)")
             return
         
-        # 检查 README.md（推荐但非必需）
+        # 检查 README.md（按 Schema 单一权威源：recommended，缺失为 warning，存在为 info）
         readme_md = self.skill_path / "README.md"
         if readme_md.exists():
             self.add_info("structure", "README.md found (recommended)")
         else:
-            self.add_warning("structure", "README.md is recommended")
+            self.add_warning("structure", "README.md is recommended (per Universal Skill Schema)")
         
         # 检查 .skill-meta/ 目录（推荐）
         meta_dir = self.skill_path / ".skill-meta"
@@ -124,16 +127,18 @@ class SkillValidator:
         else:
             self.add_warning("structure", ".skill-meta/ is recommended for future MCP integration")
         
-        # 检查必需目录是否存在
-        for required_dir in self.REQUIRED_DIRS:
-            dir_path = self.skill_path / required_dir
+        # 检查推荐目录（特别是 complex 级别的 references/）
+        complexity = self.frontmatter.get('complexity', 'standard')
+        for recommended_dir in self.RECOMMENDED_DIRS:
+            dir_path = self.skill_path / recommended_dir
             if not dir_path.exists():
-                self.add_error("structure",
-                    f"Missing required directory: {required_dir}/")
+                if complexity == 'complex':
+                    self.add_warning("structure",
+                        f"Missing recommended directory for complex skill: {recommended_dir}/")
             elif not any(dir_path.iterdir()):
                 # 目录存在但为空，添加警告
                 self.add_warning("structure",
-                    f"Empty directory: {required_dir}/. Consider adding .gitkeep if intentional.")
+                    f"Empty directory: {recommended_dir}/. Consider adding .gitkeep if intentional.")
 
         # 检查是否有不允许的文件/目录
         for item in self.skill_path.iterdir():
@@ -213,11 +218,12 @@ class SkillValidator:
         if len(name) > 64:
             self.add_warning("name", f"Name is long ({len(name)} chars), consider shortening")
         
-        # 检查是否与目录名匹配
+        # 检查是否与目录名匹配（考虑 kebab-case 与 snake_case 的映射）
         dir_name = self.skill_path.name
-        if name != dir_name:
-            self.add_warning("name", 
-                f"Name '{name}' doesn't match directory name '{dir_name}'")
+        expected_from_dir = dir_name.replace('_', '-')
+        if name != dir_name and name != expected_from_dir:
+            self.add_warning("name",
+                f"Name '{name}' doesn't match directory name '{dir_name}' (expected '{expected_from_dir}')")
     
     def _validate_description(self, description: str):
         """Validate description field"""

@@ -73,7 +73,7 @@ compatibility:
 | name 格式错误 | 替换下划线为连字符 | `my_skill` → `my-skill` |
 | 缺少 version | 添加默认版本 | `version: "1.0.0"` |
 | 缺少 complexity | 根据长度自动判断 | body < 2000 → `minimal` |
-| 第二人称语态 | 移除"你应该" | "你应该运行" → "运行" |
+| 第二人称语态 | 改为祈使语态 | "运行命令" |
 | 目录缺失 | 创建目录 + .gitkeep | `mkdir examples/` |
 
 ### 3. 人机协作修复（Human Collaboration）
@@ -131,52 +131,11 @@ optimization_plan:  # 优化计划
 
 ### Step 3: 执行自动修复
 
-展示自动修复计划：
-
-```
-┌─────────────────────────────────────────────┐
-│ 自动修复计划                                 │
-├─────────────────────────────────────────────┤
-│ 评分: 72/100 → 预计 87/100 (+15)            │
-├─────────────────────────────────────────────┤
-│ Schema 合规性                               │
-│ [✓] S001 修复 name 格式                     │
-│ [✓] S002 添加 version                       │
-│ [✓] S003 添加 complexity                    │
-├─────────────────────────────────────────────┤
-│ 内容质量                                    │
-│ [✓] B001 修复写作语态（3处）                │
-├─────────────────────────────────────────────┤
-│ 目录结构                                    │
-│ [✓] D001 创建 examples/                     │
-│ [✓] D002 创建 scripts/                      │
-└─────────────────────────────────────────────┘
-
-确认执行? [Y/n] 
-```
+展示评分变化、修复批次、受影响文件和回退点。自动修复只处理确定性问题，例如 kebab-case、缺失版本号、祈使语态和安全目录迁移。
 
 ### Step 4: 人机协作确认
 
-展示需人工确认的问题：
-
-```
-┌─────────────────────────────────────────────┐
-│ 需人工确认                                   │
-├─────────────────────────────────────────────┤
-│ F001: 优化 description                      │
-├─────────────────────────────────────────────┤
-│ 当前:                                       │
-│ "处理 PDF 文档"                             │
-│                                             │
-│ 建议:                                       │
-│ "处理 PDF 文档的提取、转换和合并。当用户提及  │
-│  'PDF转Word'、'提取PDF'时使用"               │
-├─────────────────────────────────────────────┤
-│ [A] 接受建议                                │
-│ [M] 手动修改                                │
-│ [S] 跳过                                    │
-└─────────────────────────────────────────────┘
-```
+对 description、方法论审计、核心流程补强等判断型问题，先展示 diff 和取舍，再等待确认。未经确认不要替用户补业务事实或竞争壁垒。
 
 ### Step 5: 验证结果
 
@@ -188,61 +147,7 @@ optimization_plan:  # 优化计划
 
 ## 输入格式 / Input Format
 
-### YAML 评估报告结构
-
-```yaml
-skill_info:
-  name: "skill-name"
-  path: "/path/to/skill"
-  complexity: "standard"
-
-eval_info:
-  date: "2026-04-02"
-  version: "2.0.0"
-
-scores:
-  overall: 72
-  status: "needs_optimization"
-  threshold_check:
-    target: 85
-    passed: false
-  breakdown:
-    schema_compliance: { score: 80, weight: 20 }
-    frontmatter_quality: { score: 75, weight: 25 }
-    body_quality: { score: 70, weight: 30 }
-    methodology_audit: { score: 60, weight: 15 }
-    quality_gate: { score: 80, weight: 10 }
-    directory_structure: { score: 60, weight: 5 }
-
-issues:
-  schema_compliance:
-    - id: "S001"
-      severity: "error"
-      field: "name"
-      message: "name 包含下划线"
-      fix_type: "auto"
-      fix_action: "replace_underscore_with_dash"
-      
-  frontmatter_quality:
-    - id: "F001"
-      severity: "warning"
-      field: "description"
-      message: "description 触发词不足"
-      fix_type: "manual"
-      suggestion: "添加更多触发词覆盖"
-
-optimization_plan:
-  auto_fixable:
-    - id: "S001"
-      impact: "+3分"
-  manual_review:
-    - id: "F001"
-      impact: "+5分"
-      
-  expected_improvement:
-    after_auto_fix: 80
-    after_all_fixes: 92
-```
+评估报告至少包含 `skill_info`、`eval_info`、`scores`、`issues` 和 `optimization_plan`。每个 issue 必须能映射到 `auto_fixable` 或 `manual_review`，并标明影响分值、修复动作和风险。
 
 ## 输出格式 / Output Format
 
@@ -258,124 +163,78 @@ skill-name/
 
 ### 优化报告
 
-`optimization-report.md`:
-```markdown
-# Skill 优化报告: skill-name
-
-## 优化摘要
-- 原始评分: 72/100
-- 优化后评分: 87/100
-- 提升: +15分
-- 状态: 良好 → 可发布
-
-## 执行的修复
-
-### 自动修复
-| ID | 问题 | 操作 | 影响 |
-|----|------|------|------|
-| S001 | name 格式 | my_skill → my-skill | +3分 |
-| S002 | 缺少 version | 添加 1.0.0 | +2分 |
-| B001 | 写作语态 | 修复 3 处 | +4分 |
-
-### 人机协作
-| ID | 问题 | 操作 | 影响 |
-|----|------|------|------|
-| F001 | description | 添加触发词 | +6分 |
-
-## 验证结果
-- 所有 Schema 合规性问题已修复
-- 无新引入问题
-- 已达到发布标准（>=85分）
-```
+输出优化摘要、执行的修复、人工确认项、验证结果和剩余风险。报告应足够支持回溯，不重复粘贴完整 diff。
 
 ## 目录结构要求 / Directory Structure Requirements
 
-所有 Skill 必须包含以下标准目录结构，这是强制要求：
+**单一权威源**：所有目录的"必需 / 推荐 / 可选"语义以 `docs/universal-skill-schema.md` 的"目录与文件规范"章节为准。本 Skill 不再单独定义。
 
-### 必需文件
+### 文件分级（引用自 Schema）
 
-| 文件 | 说明 | 强制 |
+| 文件 | 等级 | 处理 |
 |------|------|------|
-| `README.md` | 快速开始指南、基本用法 | ✅ 必须 |
-| `SKILL.md` | Skill 详细文档（主体） | ✅ 必须 |
-| `.skill-meta/manifest.yaml` | Skill 元数据 | ✅ 必须 |
+| `SKILL.md` | required | 缺失阻塞发布 |
+| `README.md` | recommended | 缺失 → warning，发布前补齐 |
+| `.skill-meta/manifest.yaml` | recommended | 推荐为 MCP 准备 |
 
-### 必需目录
+### 目录分级（引用自 Schema）
 
-| 目录 | 说明 | 强制 |
+| 目录 | 等级 | 处理 |
 |------|------|------|
-| `references/` | 参考文档 | ✅ 必须 |
-| `examples/` | 使用示例 | ✅ 必须 |
-| `scripts/` | 脚本目录（可为空） | ✅ 必须 |
-| `tests/` | 测试相关 | ✅ 必须 |
+| `references/` | optional（complex 推荐） | complex 缺失 → warning；其他 → info |
+| `examples/` | optional | 缺失 → info |
+| `scripts/` | optional | 缺失 → info |
+| `tests/` | optional | 缺失 → info |
+| `assets/` | optional | 缺失 → info |
+| `eval-reports/` | optional | 缺失 → info |
 
-### 完整目录结构
+### 完整目录结构（参考形态）
 
 ```
 skill-name/
-├── README.md                 # 快速开始指南
-├── SKILL.md                  # Skill 详细文档
-├── .skill-meta/
-│   └── manifest.yaml         # Skill 元数据
-├── references/               # 参考文档
-│   ├── *.md
-│   └── ...
-├── examples/                 # 使用示例
-│   ├── *.md
-│   └── ...
-├── scripts/                  # 脚本目录（即使没有脚本也必须存在）
-│   └── .gitkeep             # 空目录时保留
-└── tests/                    # 测试相关
-    └── *.md
+├── README.md                 # recommended
+├── SKILL.md                  # required
+├── .skill-meta/manifest.yaml # recommended
+├── references/               # optional
+├── examples/                 # optional
+├── scripts/                  # optional
+├── tests/                    # optional
+└── eval-reports/             # optional
 ```
 
-### 自动修复规则
+### Opt 的修复策略
 
-当检测到目录结构缺失时，自动执行：
+当用户使用本 Skill 优化时：
 
-1. **创建缺失目录** - 使用 `mkdir -p` 创建所有必需目录
-2. **空目录处理** - 在空的 `scripts/`、`examples/`、`tests/` 目录中放置 `.gitkeep`
-3. **生成 README.md** - 如果不存在，从 SKILL.md 提取内容生成基础 README
-4. **验证清单** - 修复完成后验证所有必需项存在
+1. **required 缺失** → 报错，不能自动修复（除 SKILL.md 由用户提供）
+2. **recommended 缺失** → 询问用户是否补齐（不强制）
+3. **optional 缺失** → 仅在 complex Skill 缺 `references/` 时主动建议；其他不主动创建空目录
 
-### 目录结构规范化规则（强制）
+### 目录规范化规则
 
-**核心原则：除 `README.md` 和 `SKILL.md` 外，所有文件必须放在对应目录中**
+**核心原则**：除 `README.md` 和 `SKILL.md` 外，其他文件应放在对应目录中。但**不为了过验证而创建空目录**。
 
 #### 清理规则
-- 根目录只允许存在：`README.md`、`SKILL.md`、`.skill-meta/`、`references/`、`examples/`、`scripts/`、`tests/`
-- 其他文件一律移动到对应目录或删除
-- 辅助文档（决策规则、故障模式、参考资料等）→ 必须移至 `references/`
-- 示例文件 → 必须移至 `examples/`
-- 脚本文件 → 必须移至 `scripts/`
-
-#### 强制整理流程
-```
-Step 1: 扫描根目录，识别所有非标准文件
-Step 2: 分类文件类型（reference/example/script/test）
-Step 3: 创建缺失的必需目录
-Step 4: 移动文件到对应目录
-Step 5: 为所有空目录添加 .gitkeep
-Step 6: 更新 SKILL.md 和 README.md 中的文件路径引用
-Step 7: 验证最终结构符合规范
-```
+- 根目录推荐只存在：`README.md`、`SKILL.md`、`.skill-meta/`、以及实际有内容的子目录
+- 辅助文档（决策规则、故障模式、参考资料等）应移至 `references/`
+- 示例文件应移至 `examples/`
+- 脚本文件应移至 `scripts/`
 
 #### 路径更新要求
-- 移动文件后，必须同步更新 `SKILL.md` 中引用的文件路径
-- 必须同步更新 `README.md` 中引用的文件路径
+- 移动文件后，必须同步更新 `SKILL.md` 和 `README.md` 中引用的文件路径
 - 确保所有相对路径指向新位置
 
 ### 目录缺失错误代码
 
-| 错误码 | 问题 | 自动修复 |
-|--------|------|----------|
-| D001 | 缺少 `README.md` | ✅ 自动生成 |
-| D002 | 缺少 `SKILL.md` | ❌ 无法自动修复 |
-| D003 | 缺少 `.skill-meta/` | ✅ 自动创建 |
-| D004 | 缺少 `references/` | ✅ 自动创建 |
-| D005 | 缺少 `examples/` | ✅ 自动创建 |
-| D006 | 缺少 `scripts/` | ✅ 自动创建 |
-| D007 | 缺少 `tests/` | ✅ 自动创建 |
+| 错误码 | 问题 | 等级 | 自动修复 |
+|--------|------|------|----------|
+| D001 | 缺少 `README.md` | warning | ✅ 可自动生成（用户确认） |
+| D002 | 缺少 `SKILL.md` | error | ❌ 无法自动修复 |
+| D003 | 缺少 `.skill-meta/manifest.yaml` | warning | ✅ 可自动生成（用户确认） |
+| D004 | complex Skill 缺少 `references/` | warning | ✅ 可建议创建 |
+| D005 | 缺少 `examples/` | info | 仅在用户请求时创建 |
+| D006 | 缺少 `scripts/` | info | 仅在用户请求时创建 |
+| D007 | 缺少 `tests/` | info | 仅在用户请求时创建 |
 
 ## 优化模式库 / Optimization Patterns
 

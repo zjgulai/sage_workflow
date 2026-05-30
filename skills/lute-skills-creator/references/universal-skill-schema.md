@@ -34,6 +34,8 @@ skill-name/
 │   ├── templates/
 │   ├── fonts/
 │   └── images/
+├── eval-reports/         # 可选 - 评估报告输出
+│   └── *.yaml
 └── examples/             # 可选 - 使用示例
     └── *.md
 ```
@@ -499,7 +501,7 @@ complexity: "standard"  # minimal | standard | complex
 - [ ] description 包含功能+触发条件
 - [ ] description 无 XML 标签
 - [ ] SKILL.md 存在且大小写正确
-- [ ] 无 README.md 在 skill 文件夹内
+- [ ] `README.md` 按推荐策略处理（缺失记 warning，发布前建议补齐）
 - [ ] references/ 中文件被 SKILL.md 引用
 - [ ] scripts/ 中脚本可执行
 
@@ -534,7 +536,7 @@ complexity: "standard"  # minimal | standard | complex
 - [ ] `name` 符合 kebab-case 规范
 - [ ] `description` 包含功能描述和触发条件
 - [ ] `complexity` 已声明且长度符合级别
-- [ ] 无 `README.md` 在 skill 文件夹内
+- [ ] `README.md` 按推荐策略处理（存在为 recommended，缺失不阻塞）
 - [ ] 无无效或占位文件
 
 ### 门槛 2: 内容质量
@@ -615,7 +617,7 @@ python tools/validate-skill.py ./skill-name/
 3. 使用第二人称（"你应该..."）
 4. 忽略错误处理
 5. 创建无明确用途的技能
-6. 在 skill 文件夹内放 README.md
+6. 把 `README.md` 当成禁止项，或为了“过验证”把它从 skill 根目录移走
 7. 使用 XML 标签在 frontmatter 中
 8. 忽略模型特定的限制
 
