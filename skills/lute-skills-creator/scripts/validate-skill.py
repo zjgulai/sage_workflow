@@ -381,6 +381,8 @@ class SkillValidator:
                     if dir_name == 'scripts':
                         for script in files:
                             if script.is_file():
+                                if script.name == '.gitkeep':
+                                    continue
                                 self._validate_script(script)
     
     def _validate_script(self, script: Path):
