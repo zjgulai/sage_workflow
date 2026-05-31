@@ -44,3 +44,4 @@ source: human+ai
 |---|---|---|---|
 | 2026-05-31 | Coupon uplift modeling plan | `examples/coupon-uplift-modeling-plan-trial-20260531.md` | 通过：定义 treatment/control、uplift 标签、时间切分、增量指标、TopK 动作和非部署边界 |
 | 2026-05-31 | LTV regression modeling plan | `examples/ltv-regression-modeling-plan-trial-20260531.md` | 通过：定义 90 天毛利标签、回归目标、时间切分、MAE/RMSE/Top-decile capture、分层 ROI 和非 BI 报表边界 |
+| 2026-05-31 | VOC clustering boundary plan | `examples/voc-clustering-boundary-plan-trial-20260531.md` | 通过：区分无监督聚类与有标签预测，拒绝 GBDT 聚类误用，并定义聚类稳定性与下游预测接入条件 |
