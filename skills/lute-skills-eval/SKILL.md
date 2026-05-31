@@ -1,12 +1,12 @@
 ---
 name: lute-skills-eval
 description: |
-  基于 Universal Skill Schema 对 Skill 进行六维度深度评估，生成结构化评估报告。
+  基于 Universal Skill Schema 对 Skill 进行六维度深度评估，检查 routing quality、positive/negative loading 和 boundary cases，并生成结构化评估报告。
   当用户说"评估 skill"、"检查 skill 质量"、"分析 skill 结构"、
   "skill 评分"、"skill 哪里需要改进"、"schema 合规检查"时使用。
   触发词：评估 skill、skill 质量检查、skill 分析、skill 评分、
   skill 诊断、skill 审查、skill 评估报告、schema 检查。
-version: "2.0.0"
+version: "2.1.0"
 complexity: "complex"
 compatibility:
   claude: { status: "native" }
@@ -18,7 +18,7 @@ compatibility:
 
 # Lute Skills Eval - Skill 评估师 (Schema 标准版)
 
-基于 [Universal Skill Schema](references/universal-skill-schema.md) 对 Skill 进行六维度深度评估，生成标准化 YAML 评估报告。
+基于 [Universal Skill Schema](references/universal-skill-schema.md) 对 Skill 进行六维度深度评估，补充 loading/routing quality 检查，生成标准化 YAML 评估报告。
 
 ## 何时使用 / When to Use
 
@@ -27,6 +27,7 @@ compatibility:
 - 需要检查 Skill 符合 Universal Skill Schema 的程度
 - 需要在优化前进行诊断分析
 - 需要验证 Skill 是否达到发布标准（> 85分）
+- 需要检查 description 是否误触发、漏触发或缺少 negative loading cases
 
 ## 何时不该使用 / When Not to Use
 
@@ -77,6 +78,8 @@ compatibility:
 ```
 总分 = Σ(维度得分 × 维度权重)
 ```
+
+Frontmatter 质量和质量门槛必须检查 routing quality。缺少 positive loading、negative loading 或 boundary cases 时，不得给满分。详细模板见 `references/loading-routing-evaluation.md`。
 
 ### Step 3: 生成问题清单
 
@@ -158,6 +161,7 @@ compatibility:
 
 - `references/evaluation-guide.md` - 详细评估指南
 - `references/scoring-criteria.md` - 评分标准详解
+- `references/loading-routing-evaluation.md` - 加载触发、误触发和边界评估模板
 
 ## 版本历史 / Changelog
 
@@ -173,4 +177,4 @@ compatibility:
 
 ---
 
-**版本**: 2.0.0 | **Schema 版本**: 1.1.0 | **评估维度**: 六维度（内容导向）
+**版本**: 2.1.0 | **Schema 版本**: 1.1.0 | **评估维度**: 六维度（内容导向）+ routing quality

@@ -5,7 +5,7 @@ description: |
   当用户说"创建 skill"、"Iron Law 测试"、"CSO 优化"、"评估 skill 质量"、
   "优化 skill"或询问 Skill 类型、渐进式披露 (Progressive Disclosure) 时使用。
   触发词：创建 skill、Iron Law、CSO、skill 测试、skill 优化、skill 评估。
-version: "3.0.0"
+version: "3.1.0"
 complexity: "complex"
 compatibility:
   claude:
@@ -24,7 +24,7 @@ compatibility:
 
 # Lute Skills Creator - Skill 创建工具
 
-整合 Skill 创建（Iron Law Testing + CSO 优化）、质量评估（六维度）、自动优化的完整闭环。基于 Universal Skill Schema 标准，支持 Claude + Kimi + Cursor 核心联盟及 GPT/MiniMax 桥接。
+整合 Skill 创建（Iron Law Testing + CSO 优化）、设计边界、质量评估（六维度）、自动优化的完整闭环。基于 Universal Skill Schema 标准，支持 Claude + Kimi + Cursor 核心联盟及 GPT/MiniMax 桥接。
 
 ## 快速开始
 
@@ -68,6 +68,17 @@ RED → GREEN → REFACTOR → PUBLISH
 
 详细方法见 `references/cso-optimization.md`
 
+### 2.5 Skill 设计边界
+
+**核心规则**: 先证明行为会失败，再决定是否写 Skill。
+
+创建或评审 Skill 时，读取 `references/skill-design-boundaries.md`，检查：
+
+- 该能力是否真正改变 agent 行为，而不是普通文档。
+- description 是否是路由触发器，而不是功能摘要。
+- 正文是否只保留模型容易做错的判断、边界和 gotchas。
+- 是否补齐 positive loading、negative loading 和 boundary evals。
+
 ### 3. 渐进式披露 (Progressive Disclosure)
 ```
 Metadata (头部元数据) → SKILL.md (技能文档) → Resources (资源文件)
@@ -110,6 +121,7 @@ Metadata (头部元数据) → SKILL.md (技能文档) → Resources (资源文�
 - `references/step-by-step-guide.md` - 完整10步流程
 - `references/iron-law-testing.md` - Iron Law Testing (RED→GREEN→REFACTOR)
 - `references/cso-optimization.md` - CSO 优化与触发词技巧
+- `references/skill-design-boundaries.md` - Skill 设计边界、gotchas 与维护规则
 - `references/skill-types.md` - Skill 类型框架 (Technique/Pattern/Reference)
 - `references/best-practices.md` - 最佳实践汇总
 - `references/troubleshooting.md` - 常见问题解答
@@ -176,4 +188,4 @@ python scripts/convert-for-model.py ./my-skill --target minimax
 
 ---
 
-**文档版本**: 3.0.0 | **核心联盟**: Claude 🤝 Kimi 🤝 Cursor
+**文档版本**: 3.1.0 | **核心联盟**: Claude 🤝 Kimi 🤝 Cursor

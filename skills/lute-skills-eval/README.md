@@ -4,7 +4,7 @@
 
 ## 简介
 
-`lute-skills-eval` 是一个用于评估 Skill 质量的工具 Skill。基于 Universal Skill Schema v1.1.0 对给定的 Skill 进行**六维度深度评估**，生成结构化的 YAML 评估报告供优化工具使用。
+`lute-skills-eval` 是一个用于评估 Skill 质量的工具 Skill。基于 Universal Skill Schema v1.1.0 对给定的 Skill 进行**六维度深度评估**，并检查 loading/routing quality，生成结构化的 YAML 评估报告供优化工具使用。
 
 ## 核心特性
 
@@ -19,6 +19,7 @@
 - **结构化输出**: YAML 格式，供 `lute-skills-opt` 直接解析
 - **标准化评分**: 严格遵循 Universal Skill Schema v1.1.0
 - **联动优化**: 评估报告可直接作为优化工具的输入
+- **路由质量评估**: 检查 positive loading、negative loading、boundary cases 和 accessory-file-read cases
 
 ## 快速使用
 
@@ -62,7 +63,8 @@ lute-skills-eval/
 ├── scripts/                  # 可执行脚本
 ├── references/               # 参考文档
 │   ├── evaluation-guide.md   # 详细评估指南
-│   └── scoring-criteria.md   # 评分标准详解
+│   ├── scoring-criteria.md   # 评分标准详解
+│   └── loading-routing-evaluation.md # 加载与路由评估模板
 ├── examples/                 # 示例报告
 └── tests/                    # 测试用例
 ```
@@ -96,11 +98,15 @@ lute-skills-eval/
 
 ## 版本
 
-- 当前版本: 2.0.0
+- 当前版本: 2.1.0
 - 结构版本: 1.0
 - Schema 版本: 1.1.0
 
 ### 版本历史
+
+**v2.1.0** (2026-05-31):
+- 新增加载与路由质量评估模板
+- 明确 negative loading 和 boundary cases 对评分的影响
 
 **v2.0.0** (2026-04-02):
 - 重构为六维度评估体系

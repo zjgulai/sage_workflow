@@ -5,7 +5,7 @@
 ## 简介
 
 `lute-skills-creator` 是一个 Skill 生产力工具，整合了：
-- **Skill 创建**：Iron Law Testing + CSO 优化 + Universal Skill Schema 标准
+- **Skill 创建**：Iron Law Testing + CSO 优化 + 设计边界 + Universal Skill Schema 标准
 - **质量评估**：六维度深度评估（`lute-skills-eval`）
 - **自动优化**：基于评估报告的自动修复（`lute-skills-opt`）
 
@@ -15,6 +15,7 @@
 
 - **Iron Law Testing**：RED→GREEN→REFACTOR 严格测试流程
 - **CSO 优化**：可发现性优化，确保 Skill 正确触发
+- **设计边界审查**：判断何时该做 Skill、何时只是普通文档或提示词优化
 - **标准化创建流程**：10步完整流程，从需求分析到发布
 - **多复杂度支持**：minimal / standard / complex 三级模板
 - **跨平台兼容**：核心联盟 + GPT/MiniMax 桥接
@@ -50,6 +51,7 @@ lute-skills-creator/
 │   ├── step-by-step-guide.md    # 10步完整流程
 │   ├── iron-law-testing.md      # Iron Law 测试法
 │   ├── cso-optimization.md      # CSO 优化指南
+│   ├── skill-design-boundaries.md # 设计边界与 gotchas
 │   ├── skill-types.md           # Skill 类型框架
 │   ├── best-practices.md        # 最佳实践
 │   ├── troubleshooting.md       # 常见问题
@@ -80,6 +82,12 @@ RED → GREEN → REFACTOR → PUBLISH
 **description 描述触发条件，而非工作流**
 
 高质量的 description 包含：功能 + 时机 + 触发词
+
+### 2.5 设计边界
+
+**Skill 必须改变 agent 行为**
+
+创建前先证明没有该 Skill 时会失败；上线后变更 description 必须补 positive/negative loading evals。
 
 ### 3. 渐进式披露
 
@@ -154,9 +162,9 @@ Metadata → SKILL.md → Resources
 
 ## 版本
 
-- 当前版本: 3.0.0
+- 当前版本: 3.1.0
 - 结构版本: 1.0
-- 最后更新: 2026-04-02
+- 最后更新: 2026-05-31
 
 ## 参考资源
 
@@ -166,4 +174,4 @@ Metadata → SKILL.md → Resources
 
 ---
 
-**文档版本**: 3.0.0 | **核心联盟**: Claude 🤝 Kimi 🤝 Cursor
+**文档版本**: 3.1.0 | **核心联盟**: Claude 🤝 Kimi 🤝 Cursor
