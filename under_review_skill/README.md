@@ -36,9 +36,9 @@
 
 ## 当前孵化中的 skills
 
-当前为空。
-
-这表示当前没有仍停留在 `under_review_skill/`、尚未迁入 `skills/` 的预发布 Skill。
+| Skill | 状态 | 说明 |
+|---|---|---|
+| `company-research` | under_review | 公司级研究与尽调候选 Skill，验证 source tier、交叉验证、confidence、L1-L4 深度分级是否具备独立入库价值。 |
 
 ## 维护原则
 

@@ -71,7 +71,7 @@ source: human+ai
 |---|---|---|---|
 | B01 | 建立萃取矩阵与去重判断 | 本文件 | 进行中 |
 | B02 | 执行 C01 VOC 单帖洞察合并 | 更新既有 Skill references/examples/tests | 待执行 |
-| B03 | 执行 C02 company-research 候选入库 | `under_review_skill/company-research/` + RED cases | 待执行 |
+| B03 | 执行 C02 company-research 候选入库 | `under_review_skill/company-research/` + RED cases | 已完成：under_review 候选 |
 | B04 | 执行 C03/C04 市场与选品对照评估 | 合并补丁或候选 Skill | 待执行 |
 | B05 | 执行 C05/C06 评论分析合并 | 更新 VOC/Sentiment Skill | 待执行 |
 | B06 | 执行 C08 电商 ML 建模 advisor RED | 新候选 Skill 或拒绝入库记录 | 待执行 |
