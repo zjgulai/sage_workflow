@@ -6,7 +6,7 @@ description: |
   "VOC post mining", "social listening", "competitor review analysis", "Reddit post analysis",
   or provides a link for single-page content analysis.
   适用于 Reddit 帖子、论坛主题帖、商品评论页、社媒评论串等"单帖/单页分析"场景。
-version: "2.0.0"
+version: "2.1.0"
 complexity: "complex"
 compatibility:
   claude: { status: "native" }
@@ -16,7 +16,7 @@ compatibility:
   minimax: { status: "bridge" }
 ---
 
-# Single Post Intelligence Mining v2
+# Single Post Intelligence Mining v2.1
 
 ## 单一职责
 
@@ -67,7 +67,7 @@ compatibility:
 
 ## v2 核心升级
 
-相较于 v1，v2 增加了两项关键能力：
+相较于 v1，v2 增加了三项关键能力：
 
 ### 1. 帖子类型识别分支
 
@@ -90,6 +90,10 @@ v2 明确规定：
 - 单条具体故障反馈可能比多条笼统好评更有预测价值
 - 适配性问题往往先于系统性故障暴露
 - 早期正面评价往往反映初体验，不等于长期可靠性
+
+### 3. 业务动作对象补全
+
+输出业务动作时，必须覆盖内容 / 用户教育团队。单帖洞察如果只给产品、客服、市场、VOC 团队，会漏掉社区回应、FAQ、使用边界说明和风险教育这类可立即落地的动作。
 
 ## 核心方法论
 
@@ -281,6 +285,8 @@ v2 明确规定：
 - 对客服 / 售后团队的启发
 - 对市场 / 品牌团队的启发
 - 对 VOC / 社媒聆听团队的启发
+- 对内容 / 用户教育团队的启发
+- 是否需要纳入长期 VOC 标签或监控体系
 
 ## 工作原则
 
@@ -306,7 +312,7 @@ v2 明确规定：
 7. 最终存储结果示例
 8. 核心发现
 9. 反直觉洞察
-10. 业务动作建议
+10. 业务动作建议（产品 / 客服售后 / 市场品牌 / VOC社媒 / 内容用户教育）
 
 ## 必须结合的辅助文件
 
