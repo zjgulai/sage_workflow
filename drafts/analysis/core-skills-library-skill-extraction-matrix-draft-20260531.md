@@ -106,7 +106,7 @@ source: human+ai
 | ID | 入库方式 | 目标资产 | 提交 | 当前状态 |
 |---|---|---|---|---|
 | C01 | 合并增强 | `skills/voc-single-post-intelligence-mining/` | `70bc5cd` | 正式 Skill 已增强 |
-| C02 | 新候选 | `under_review_skill/company-research/` | `fb5d854` | 已完成 1 次真实公司研究试跑，待内容评估后决定晋升 |
+| C02 | 新候选 | `under_review_skill/company-research/` | `fb5d854` | 已完成真实公司研究试跑、RED case 试跑和内容评估，待正式迁移 |
 | C03 | 合并增强 | `skills/pp-competitor-intelligence/` | `2e45154` | 正式 Skill 已增强 |
 | C04 | 新候选 | `under_review_skill/cross-border-product-selection/` | `2e45154` | 已完成 1 次真实详情页试跑，待内容评估后决定晋升 |
 | C05/C06 | 合并增强 | `skills/da-voc-sentiment-analyzer/` | `2ae3325` | 正式 Skill 已增强 |
@@ -115,7 +115,8 @@ source: human+ai
 
 ## 8. 后续 Todo
 
-- 对 `company-research`、`cross-border-product-selection` 继续补内容评估，决定晋升、继续 under_review 或拒绝入库。
+- 对 `company-research` 执行正式迁移；迁移后重新运行发布校验。
+- 对 `cross-border-product-selection` 继续补内容评估，决定晋升、继续 under_review 或拒绝入库。
 - 对 `da-ecommerce-ml-modeling-advisor` 保留发布后复验记录；后续只在真实使用反馈出现时迭代。
 - 晋升正式 `skills/` 时必须同步 `layout/skills_structure.csv`、`layout/master_index.md` 和图谱一致性校验。
 - 未出现新的来源文档或明确失败证据前，不再重复萃取同一批 `core_skills_library/` 资料。

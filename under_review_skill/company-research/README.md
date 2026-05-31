@@ -40,3 +40,15 @@ source: human+ai
 | 日期 | 类型 | 输出 | 结果 |
 |---|---|---|---|
 | 2026-05-31 | L1 company profile | `examples/l1-nvidia-company-profile-trial-20260531.md` | 通过：T1 来源覆盖基础信息、财务、团队和风险；未越界到选品或通用竞品矩阵 |
+
+## RED Case 试跑记录
+
+| 日期 | 输出 | 结果 |
+|---|---|---|
+| 2026-06-01 | `tests/red-case-trial-20260601.md` | 通过：公司尽调正例触发，选品、竞品矩阵和公开数据不足的 L4 请求均按边界处理 |
+
+## 晋升前评估记录
+
+| 日期 | 报告 | 分数 | 结论 |
+|---|---|---:|---|
+| 2026-06-01 | `eval-reports/company-research-evaluation-report.yaml` | 91/100 | 通过：无 error、无 warning，达到正式发布门槛；下一步执行目录迁移、索引同步和发布后复验 |
