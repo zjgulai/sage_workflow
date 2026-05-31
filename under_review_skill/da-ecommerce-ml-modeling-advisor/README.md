@@ -43,3 +43,4 @@ source: human+ai
 | 日期 | 类型 | 输出 | 结果 |
 |---|---|---|---|
 | 2026-05-31 | Coupon uplift modeling plan | `examples/coupon-uplift-modeling-plan-trial-20260531.md` | 通过：定义 treatment/control、uplift 标签、时间切分、增量指标、TopK 动作和非部署边界 |
+| 2026-05-31 | LTV regression modeling plan | `examples/ltv-regression-modeling-plan-trial-20260531.md` | 通过：定义 90 天毛利标签、回归目标、时间切分、MAE/RMSE/Top-decile capture、分层 ROI 和非 BI 报表边界 |
