@@ -34,3 +34,9 @@ source: human+ai
 - 至少完成 3 个 RED cases 的人工试跑记录。
 - 至少有 1 个真实公司研究任务输出。
 - 明确没有被 `pp-competitor-intelligence`、`pp-product-research-matrix` 或 `cbec-market-viability-auditor` 覆盖。
+
+## 试跑记录
+
+| 日期 | 类型 | 输出 | 结果 |
+|---|---|---|---|
+| 2026-05-31 | L1 company profile | `examples/l1-nvidia-company-profile-trial-20260531.md` | 通过：T1 来源覆盖基础信息、财务、团队和风险；未越界到选品或通用竞品矩阵 |
