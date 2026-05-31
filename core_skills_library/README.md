@@ -1,0 +1,36 @@
+---
+title: Core Skills Library Index
+doc_type: knowledge
+module: core-skills-library
+topic: reference-boundary
+status: stable
+created: 2026-05-31
+updated: 2026-05-31
+owner: self
+source: human+ai
+---
+
+# Core Skills Library
+
+`core_skills_library/` is a reference library for strategy notes, external Skill samples, testing artifacts, and reusable methodology.
+
+It is not a routable Skill release area. Anything here must be reviewed, normalized, and promoted before entering `skills/`.
+
+## Current Areas
+
+| Path | Role | Status |
+|---|---|---|
+| `agent-skill-designer/` | External Skill design methodology and review templates | Reference |
+| `市场调研与分析库/` | Market research and review-analysis Skill samples | Reference, pending promotion review |
+| `算法模型库/` | Algorithm and model methodology notes | Reference |
+| `graph-testing/` | Historical graph workflow test artifacts | Legacy test archive |
+| `MOMCOZY-TEST-FIXTURES.md` | Virtual business fixtures for Skill testing | Legacy fixture |
+| `skills-momcozy-*` | Historical Momcozy Skill test inventory and dashboard | Legacy test archive |
+
+## Boundary Rules
+
+- Do not add entries here to `layout/skills_structure.csv` or routing graphs.
+- Do not treat `SKILL.md` files under this directory as active production Skills.
+- Promote only through `under_review_skill/` or `skills/` after schema, naming, doctor, and evaluation checks.
+- Put dated strategy notes and daily reports in `archive/docs/`, not in this root.
+- Keep private business context out of this repository unless explicitly sanitized and classified as a fixture.
