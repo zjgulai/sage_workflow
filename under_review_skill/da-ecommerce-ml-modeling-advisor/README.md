@@ -37,3 +37,9 @@ source: human+ai
 - RED cases 中的误触发边界稳定通过。
 - 输出模板能覆盖标签、特征、验证、解释、监控、动作六个核心部分。
 - 经过 `lute-skills-eval` 做内容评估后，再迁移到 `skills/`。
+
+## 试跑记录
+
+| 日期 | 类型 | 输出 | 结果 |
+|---|---|---|---|
+| 2026-05-31 | Coupon uplift modeling plan | `examples/coupon-uplift-modeling-plan-trial-20260531.md` | 通过：定义 treatment/control、uplift 标签、时间切分、增量指标、TopK 动作和非部署边界 |
