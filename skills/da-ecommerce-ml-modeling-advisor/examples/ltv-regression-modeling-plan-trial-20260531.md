@@ -3,9 +3,9 @@ title: LTV Regression Modeling Plan Trial
 doc_type: analysis
 module: da-ecommerce-ml-modeling-advisor
 topic: ltv-regression-modeling
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---

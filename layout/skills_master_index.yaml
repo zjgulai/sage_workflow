@@ -1,5 +1,5 @@
 version: 2.0.0
-updated: '2026-05-31'
+updated: '2026-06-01'
 source: layout/skills_structure.csv
 notes:
 - skills is the canonical full active inventory.
@@ -320,6 +320,23 @@ skills:
     - scm-inventory-forecaster
     - so-amazon-ppc-analyzer
     - da-voc-sentiment-analyzer
+  da-ecommerce-ml-modeling-advisor:
+    name: da-ecommerce-ml-modeling-advisor
+    dir: skills/da-ecommerce-ml-modeling-advisor
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: DataAnalytics
+    capability: 本 Skill 只负责把电商业务问题转化为可执行的 ML 建模方案：标签、样本窗口、特征、模型族、验证指标、解释性、监控和业务动作映射。
+    complexity: complex
+    ecommerce_scenarios: 数据洞察:预测与分群建模方案; 营销运营:优惠券响应与LTV建模; VOC策略:评论主题聚类与下游预测接入
+    quick_tip: 描述预测或分群业务问题和可用数据，自动输出标签、特征、模型、验证、解释、监控和动作映射方案
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - da-ecom-insights
+    - scm-inventory-forecaster
+    - pp-product-research-matrix
+    - da-voc-sentiment-analyzer
   da-social-sentiment-tracker:
     name: da-social-sentiment-tracker
     dir: skills/da-social-sentiment-tracker
@@ -351,6 +368,7 @@ skills:
     related_skills:
     - so-amazon-listing-optimizer
     - da-social-sentiment-tracker
+    - cbec-customer-voice-analyzer
   data-web-scrapy-designer:
     name: data-web-scrapy-designer
     dir: skills/data-web-scrapy-designer
@@ -641,8 +659,8 @@ skills:
     domain: SKILL_MANAGEMENT
     business_domain: Skill管理
     tech_type: Orchestrator
-    capability: 整合 Skill 创建（Iron Law Testing + CSO 优化）、质量评估（六维度）、自动优化的完整闭环。基于 Universal Skill Schema 标准，支持 Claude + Kimi +
-      Cursor 核心联盟及 GPT/MiniMax 桥接。
+    capability: 整合 Skill 创建（Iron Law Testing + CSO 优化）、设计边界、质量评估（六维度）、自动优化的完整闭环。基于 Universal Skill Schema 标准，支持 Claude + Kimi
+      + Cursor 核心联盟及 GPT/MiniMax 桥接。
     complexity: complex
     ecommerce_scenarios: Skill管理:创建和优化业务技能; 知识工程:将提取的知识封装为Skill; 团队协作:统一Skill创建标准
     quick_tip: 传入需求描述自动创建完整Skill结构并通过评估优化循环
@@ -674,7 +692,8 @@ skills:
     domain: SKILL_MANAGEMENT
     business_domain: Skill管理
     tech_type: Analyzer
-    capability: 基于 [Universal Skill Schema](references/universal-skill-schema.md) 对 Skill 进行六维度深度评估，生成标准化 YAML 评估报告。
+    capability: 基于 [Universal Skill Schema](references/universal-skill-schema.md) 对 Skill 进行六维度深度评估，补充 loading/routing quality
+      检查，生成标准化 YAML 评估报告。
     complexity: complex
     ecommerce_scenarios: 商品知识库构建:评估知识提取skill质量; 客服知识整理:评估客服流程skill; 市场报告分析:评估分析框架skill; Skill管理:skill质量评估和诊断
     quick_tip: 传入Skill目录路径自动生成六维度评估报告可用于指导优化
@@ -682,7 +701,6 @@ skills:
     dependencies: Python 3.8+
     related_skills:
     - lute-skills-opt
-    - lute-skills-eval
   lute-skills-manage:
     name: lute-skills-manage
     dir: skills/lute-skills-manage
@@ -1230,6 +1248,15 @@ cbec_skills:
     capability: 电商数据复盘专家
     complexity: complex
     score: 87
+  DML:
+    code: DML
+    name: da-ecommerce-ml-modeling-advisor
+    dir: skills/da-ecommerce-ml-modeling-advisor
+    domain: CBEC
+    subdomain: 数据洞察
+    capability: 电商ML建模方案顾问
+    complexity: complex
+    score: 93
   DSS:
     code: DSS
     name: da-social-sentiment-tracker
@@ -1659,8 +1686,8 @@ knowledge_engineering_skills:
     complexity: standard
     pipeline_phase: 1
 stats:
-  total_skills: 78
-  graph_code_entries: 57
+  total_skills: 79
+  graph_code_entries: 58
   by_business_domain:
     Skill管理: 5
     开发工具: 3
@@ -1668,9 +1695,9 @@ stats:
     数据洞察: 1
     文档处理: 2
     知识工程: 5
-    跨境电商: 61
+    跨境电商: 62
   by_complexity:
-    complex: 34
+    complex: 35
     minimal: 4
     standard: 40
   by_tech_type:
@@ -1681,7 +1708,7 @@ stats:
     BrandMarketing: 3
     BusinessAnalytics: 4
     DataAnalysis: 1
-    DataAnalytics: 2
+    DataAnalytics: 3
     DataProcessing: 1
     FeasibilityAudit: 1
     GTMPromotion: 2

@@ -3,9 +3,9 @@ title: VOC Clustering Boundary Plan Trial
 doc_type: analysis
 module: da-ecommerce-ml-modeling-advisor
 topic: voc-clustering-boundary
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---

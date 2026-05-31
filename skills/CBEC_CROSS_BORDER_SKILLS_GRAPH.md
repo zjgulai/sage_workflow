@@ -1,11 +1,11 @@
 # CBEC Cross-Border E-Commerce Skills Graph
 
-> 本文档描述了 22 个跨境电商核心 Skills 之间的业务关联关系和数据流向。
+> 本文档描述了 23 个跨境电商核心 Skills 之间的业务关联关系和数据流向。
 > 覆盖六大领域：销售运营、数据洞察、产品企划、品牌营销、供应链管理、GTM推广
 > 用于构建 Skills Graph，支持智能路由和链路推荐。
 > 
 > Version: 1.0.0  
-> Updated: 2026-04-10  
+> Updated: 2026-06-01
 > Author: lute-skills-creator
 
 ---
@@ -21,6 +21,7 @@
 | SMG | so-multi-platform-listing-generator | 多平台Listing生成 | 销售运营 | standard | 80 |
 | DAS | da-amazon-sorftime-research | Amazon Sorftime选品分析 | 数据洞察 | complex | 88 |
 | DCE | da-ecom-insights | 电商数据复盘专家 | 数据洞察 | complex | 87 |
+| DML | da-ecommerce-ml-modeling-advisor | 电商ML建模方案顾问 | 数据洞察 | complex | 93 |
 | DSS | da-social-sentiment-tracker | 社媒舆情追踪 | 数据洞察 | standard | 89 |
 | DVA | da-voc-sentiment-analyzer | VOC评价情感分析 | 数据洞察 | standard | 88 |
 | PCI | pp-competitor-intelligence | 竞品情报收集 | 产品企划 | standard | 80 |
@@ -51,7 +52,8 @@
                               │   数据洞察 (DA)   │
                               │  ┌────────────┐  │
                               │  │ DAS · DCE  │  │
-                              │  │ DSS · DVA  │  │
+                              │  │ DML · DSS  │  │
+                              │  │    DVA     │  │
                               │  └────────────┘  │
                               └────────┬─────────┘
                                        │
@@ -592,7 +594,8 @@ routes:
 | SEP | skills/so-ecommerce-price-monitor | 跨平台价格监控 | ✅ |
 | SMG | skills/so-multi-platform-listing-generator | 多平台Listing生成 | ✅ |
 | DAS | skills/da-amazon-sorftime-research | Amazon Sorftime选品分析 | ✅ |
-| DCE | skills/da-claude-ecom | 电商数据复盘专家 | ✅ |
+| DCE | skills/da-ecom-insights | 电商数据复盘专家 | ✅ |
+| DML | skills/da-ecommerce-ml-modeling-advisor | 电商ML建模方案顾问 | ✅ |
 | DSS | skills/da-social-sentiment-tracker | 社媒舆情追踪 | ✅ |
 | DVA | skills/da-voc-sentiment-analyzer | VOC评价情感分析 | ✅ |
 | PCI | skills/pp-competitor-intelligence | 竞品情报收集 | ✅ |

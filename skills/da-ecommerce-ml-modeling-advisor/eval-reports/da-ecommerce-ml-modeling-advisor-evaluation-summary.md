@@ -3,9 +3,9 @@ title: E-Commerce ML Modeling Advisor Evaluation Summary
 doc_type: analysis
 module: da-ecommerce-ml-modeling-advisor
 topic: evaluation-summary
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---
@@ -20,7 +20,7 @@ source: human+ai
 - 状态：good
 - error：0
 - warning：0
-- 建议：进入正式迁移步骤；本次评估不直接迁移目录
+- 结论：已作为正式迁移依据
 
 ## 评估依据
 
@@ -33,12 +33,12 @@ source: human+ai
 | 结构验证 | `skill-doctor --check`：0 error / 0 warning；`validate-skill --strict`：100/100 | 通过 |
 | 图谱校验 | `layout/scripts/validate_graph_consistency.py` 通过 | 通过 |
 
-## 剩余风险
+## 发布复验要求
 
-- 尚未迁移到 `skills/`，因此正式发布索引还未同步。
-- 迁移后必须重新运行 doctor、strict validate 和 graph consistency。
+- 正式迁移到 `skills/` 后，必须同步 `layout/skills_structure.csv`、`layout/skills_master_index.yaml` 和相关图谱。
+- 发布提交前必须重新运行 doctor、strict validate 和 graph consistency。
 - 本 Skill 只输出建模方案，不证明任何真实生产模型已经训练、上线或产生业务收益。
 
-## 下一步
+## 发布状态
 
-执行正式迁移：将候选目录移动到 `skills/da-ecommerce-ml-modeling-advisor/`，同步 `layout/skills_structure.csv`、`layout/master_index.md` 和相关图谱，再重新验证。
+已迁移到 `skills/da-ecommerce-ml-modeling-advisor/`，并进入正式发布复验流程。

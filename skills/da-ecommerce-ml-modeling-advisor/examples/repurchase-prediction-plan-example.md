@@ -3,9 +3,9 @@ title: Repurchase Prediction Modeling Plan Example
 doc_type: analysis
 module: da-ecommerce-ml-modeling-advisor
 topic: repurchase-prediction
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---

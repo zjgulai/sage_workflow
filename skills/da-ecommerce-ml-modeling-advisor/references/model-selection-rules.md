@@ -3,9 +3,9 @@ title: E-Commerce ML Model Selection Rules
 doc_type: knowledge
 module: da-ecommerce-ml-modeling-advisor
 topic: model-selection
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---

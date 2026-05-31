@@ -3,9 +3,9 @@ title: E-Commerce ML Modeling Advisor Duplicate Map
 doc_type: analysis
 module: da-ecommerce-ml-modeling-advisor
 topic: duplicate-map
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---
@@ -16,7 +16,7 @@ source: human+ai
 
 当前仓库没有完整覆盖“电商业务问题 -> 标签/特征/模型选择 -> 验证指标 -> 解释监控 -> 业务动作”的通用建模 advisor。
 
-因此本能力先进入 `under_review_skill/da-ecommerce-ml-modeling-advisor/`，不直接发布到正式 `skills/`。
+因此本能力已在完成 under_review 试跑和内容评估后发布到 `skills/da-ecommerce-ml-modeling-advisor/`。
 
 ## 相邻 Skill 边界
 

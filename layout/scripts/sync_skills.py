@@ -305,6 +305,12 @@ MANUAL_FIELD_OVERRIDES = {
         "ecommerce_scenarios": "Skill管理:批量扫描并修复目录结构; 资产治理:统一 Universal Skill Schema 目录; 发布前检查:迁移后修复路径与缺失文件",
         "quick_tip": "传入单个 Skill 或 skills 目录路径，先 dry-run 再批量修复结构问题",
     },
+    "da-ecommerce-ml-modeling-advisor": {
+        "business_domain": "跨境电商",
+        "tech_type": "DataAnalytics",
+        "ecommerce_scenarios": "数据洞察:预测与分群建模方案; 营销运营:优惠券响应与LTV建模; VOC策略:评论主题聚类与下游预测接入",
+        "quick_tip": "描述预测或分群业务问题和可用数据，自动输出标签、特征、模型、验证、解释、监控和动作映射方案",
+    },
 }
 
 
@@ -325,7 +331,12 @@ def clean_for_csv(value: str) -> str:
 
 def save_csv(csv_path: Path, skills: List[SkillInfo]) -> None:
     with open(csv_path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDNAMES, quoting=csv.QUOTE_MINIMAL)
+        writer = csv.DictWriter(
+            f,
+            fieldnames=FIELDNAMES,
+            quoting=csv.QUOTE_MINIMAL,
+            lineterminator="\n",
+        )
         writer.writeheader()
         for s in skills:
             writer.writerow({k: clean_for_csv(v) for k, v in asdict(s).items()})

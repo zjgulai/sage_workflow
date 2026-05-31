@@ -2,7 +2,7 @@
 name: da-ecommerce-ml-modeling-advisor
 description: |
   Use when the user needs to turn an e-commerce prediction, segmentation, recommendation, coupon targeting, churn, LTV, risk, VOC clustering, or repurchase problem into an ML modeling plan. Do not use for routine sales reports, inventory replenishment, product-market memos, or actually training/deploying models.
-version: "0.1.0-under-review"
+version: "0.1.0"
 complexity: "complex"
 compatibility:
   claude: { status: "native" }

@@ -5,7 +5,7 @@ module: core-skills-library
 topic: skill-extraction-ingestion
 status: draft
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---
@@ -16,7 +16,7 @@ source: human+ai
 
 从 `core_skills_library/` 中提取可复用的核心能力，判断是否应新建 Skill、合并到既有 Skill、归档为参考资料，或保留为待验证素材。
 
-本轮不直接发布新 Skill。原因是多个文档与现有 `skills/` 能力重叠，直接入库会制造重复能力、检索噪音和维护负担。
+本轮采用先去重、再试跑、后发布的路径。多数来源与现有 `skills/` 能力重叠，直接入库会制造重复能力、检索噪音和维护负担；C08 已在 under_review 试跑和评估通过后晋升为正式 Skill。
 
 ## 2. 范围
 
@@ -39,7 +39,7 @@ source: human+ai
 - 批量迁移 `core_skills_library/` 目录结构。
 - 删除或归档原始来源文件。
 - 直接把来源文档原样复制为 Skill。
-- 直接发布到 `skills/` 正式目录。
+- 未经 RED cases、真实试跑和内容评估，直接发布到 `skills/` 正式目录。
 
 ## 3. 判定标准
 
@@ -63,7 +63,7 @@ source: human+ai
 | C05 | `review-analyst-agent/SKILL.md` | 多 Agent 评论分析、情绪/投诉/赞誉/功能/行动建议拆解 | `cbec-customer-voice-analyzer`、`da-voc-sentiment-analyzer` 已覆盖 VOC 与情绪分析 | 不新建，合并增强 | `skills/da-voc-sentiment-analyzer/` | 已补 review intelligence mode、priority matrix、action plan 和 RED cases，并移除 `AskUserQuestion` 工具绑定 |
 | C06 | `review-summarizer/SKILL.md` | 多平台评论抓取、情绪统计、pros/cons、recurring themes | `da-voc-sentiment-analyzer` 已覆盖评论情绪和痛点分析 | 不新建，合并增强 | `skills/da-voc-sentiment-analyzer/` references/tests | 已补 aspect-based sentiment、top pros/cons、feature requests、recommendation signals |
 | C07 | `agent-skill-designer/` | Skill 设计、边界测试、加载测试、描述质量、反模式检查 | `lute-skills-creator`、`lute-skills-eval` 已覆盖 Skill 创建和评估 | 不新建 Skill，已拆分合并 | `skills/lute-skills-creator/`、`skills/lute-skills-eval/` | 已补设计边界、gotchas 维护规则、loading/routing eval 模板、negative loading 和 boundary cases |
-| C08 | `集成算法01-使用场景及原理实例.md`、`算法模型库/预测类/GBDT/` | 把集成学习、GBDT、业务预测、用户分群、复购/流失建模翻译成电商业务建模建议 | 现有数据分析 Skill 有零散模型术语，但没有完整业务建模 advisor | 候选新 Skill，已进入 `under_review_skill/` | `under_review_skill/da-ecommerce-ml-modeling-advisor/` | 已补 RED cases：复购预测、库存补货误触发、经营复盘误触发、训练部署边界、AUC-only 拒绝、VOC 聚类模型误用 |
+| C08 | `集成算法01-使用场景及原理实例.md`、`算法模型库/预测类/GBDT/` | 把集成学习、GBDT、业务预测、用户分群、复购/流失建模翻译成电商业务建模建议 | 现有数据分析 Skill 有零散模型术语，但没有完整业务建模 advisor | 新建发布，已完成 under_review 试跑和评估 | `skills/da-ecommerce-ml-modeling-advisor/` | 已补 RED cases：复购预测、库存补货误触发、经营复盘误触发、训练部署边界、AUC-only 拒绝、VOC 聚类模型误用 |
 
 ## 5. 执行顺序
 
@@ -74,7 +74,7 @@ source: human+ai
 | B03 | 执行 C02 company-research 候选入库 | `under_review_skill/company-research/` + RED cases | 已完成：under_review 候选 |
 | B04 | 执行 C03/C04 市场与选品对照评估 | 合并补丁或候选 Skill | 已完成：C03 合并增强，C04 under_review 候选 |
 | B05 | 执行 C05/C06 评论分析合并 | 更新 VOC/Sentiment Skill | 已完成：合并增强 `da-voc-sentiment-analyzer` |
-| B06 | 执行 C08 电商 ML 建模 advisor RED | 新候选 Skill 或拒绝入库记录 | 已完成：under_review 候选 |
+| B06 | 执行 C08 电商 ML 建模 advisor RED | 新候选 Skill 或拒绝入库记录 | 已完成：正式发布 |
 | B07 | 执行 C07 Skill 设计资料合并 | 更新 `lute-skills-creator`、`lute-skills-eval` | 已完成：拆分合并到 creator/eval |
 
 ## 6. 入库闭环 Todo
@@ -111,11 +111,11 @@ source: human+ai
 | C04 | 新候选 | `under_review_skill/cross-border-product-selection/` | `2e45154` | 已完成 1 次真实详情页试跑，待内容评估后决定晋升 |
 | C05/C06 | 合并增强 | `skills/da-voc-sentiment-analyzer/` | `2ae3325` | 正式 Skill 已增强 |
 | C07 | 拆分合并 | `skills/lute-skills-creator/`、`skills/lute-skills-eval/` | `b1d68a9` | 正式 Skill 已增强 |
-| C08 | 新候选 | `under_review_skill/da-ecommerce-ml-modeling-advisor/` | `4d4bb47` | 已完成 3 次真实建模试跑和内容评估，待正式迁移 |
+| C08 | 新建发布 | `skills/da-ecommerce-ml-modeling-advisor/` | `4d4bb47` | 正式 Skill 已发布，评估 93/100，索引和图谱已同步 |
 
 ## 8. 后续 Todo
 
 - 对 `company-research`、`cross-border-product-selection` 继续补内容评估，决定晋升、继续 under_review 或拒绝入库。
-- 对 `da-ecommerce-ml-modeling-advisor` 执行正式迁移；迁移后重新运行发布校验。
+- 对 `da-ecommerce-ml-modeling-advisor` 保留发布后复验记录；后续只在真实使用反馈出现时迭代。
 - 晋升正式 `skills/` 时必须同步 `layout/skills_structure.csv`、`layout/master_index.md` 和图谱一致性校验。
 - 未出现新的来源文档或明确失败证据前，不再重复萃取同一批 `core_skills_library/` 资料。
