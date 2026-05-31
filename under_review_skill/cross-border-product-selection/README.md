@@ -31,3 +31,9 @@ source: human+ai
 - 完成 `tests/red-cases.md` 的人工试跑记录。
 - 至少用一个真实公开页面或用户授权样本完成 JSON/CSV 输出。
 - 证明其不能被 `data-web-scrapy-designer` 或 `da-amazon-sorftime-research` 完全替代。
+
+## 试跑记录
+
+| 日期 | 类型 | 输出 | 结果 |
+|---|---|---|---|
+| 2026-05-31 | Public detail page SKU expansion | `examples/allbirds-tree-runner-detail-page-trial-20260531.md` | 通过：7 个尺码变体展开为 7 行；图片 URL 来自页面结构化数据并 HEAD 200；同时修正 schema 支持非 Amazon `product_id` |

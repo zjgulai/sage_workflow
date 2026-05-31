@@ -25,6 +25,7 @@ compatibility:
 适用于：
 
 - Amazon ASIN list、category page、ranking page 的 SKU 级商品采集。
+- 公开或用户授权的非 Amazon 商品 detail page SKU 级采集。
 - 详情页优先的数据补全，不能只依赖 listing page。
 - 变体、价格、图片、rating、reviews、selling points、specs 的结构化。
 - 输出 JSON 和 SKU-expanded CSV。
@@ -47,8 +48,8 @@ compatibility:
 
 ## 工作流
 
-1. 判断输入类型：keyword search、category/ranking page、explicit ASIN list。
-2. 从入口页提取候选 ASIN，并记录来源 URL。
+1. 判断输入类型：keyword search、category/ranking page、explicit ASIN list、explicit detail page URL。
+2. 从入口页提取候选 ASIN 或 platform product id，并记录来源 URL。
 3. 逐个进入 detail page，提取详情页字段。
 4. 展开 SKU variants，确保每个变体有独立 price、attributes 和 image evidence。
 5. 使用 `references/validation-gates.md` 校验。

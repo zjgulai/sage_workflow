@@ -17,10 +17,11 @@ source: human+ai
 ```json
 {
   "run_id": "string",
-  "source_type": "asin_list|category_page|ranking_page|keyword_search",
+  "source_type": "asin_list|category_page|ranking_page|keyword_search|detail_page",
   "products": [
     {
-      "asin": "string",
+      "product_id": "string",
+      "asin": "string|null",
       "detail_url": "string",
       "product_title": "string",
       "brand": "string",
@@ -41,7 +42,8 @@ source: human+ai
 | Column | Required | Notes |
 |---|---|---|
 | run_id | yes | Same across one run |
-| asin | yes | Parent ASIN or ASIN from detail page |
+| product_id | yes | ASIN for Amazon, otherwise platform product id |
+| asin | amazon-only | Required for Amazon inputs; null for non-Amazon pages |
 | sku_id | yes | Stable variant key if available, else generated from ASIN + attributes |
 | detail_url | yes | Detail page URL |
 | source_url | yes | Listing/category/ASIN source |
@@ -60,6 +62,7 @@ source: human+ai
 Notes must include:
 
 - failed_asins
+- failed_product_ids
 - inaccessible_pages
 - missing_fields
 - image_verification_failures

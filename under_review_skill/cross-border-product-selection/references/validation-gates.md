@@ -18,13 +18,14 @@ source: human+ai
 - 数据是公开或用户授权范围内。
 - 不绕过登录、验证码、风控或平台限制。
 - 已定义入口类型：keyword、category/ranking page、ASIN list。
+- 非 Amazon detail page 可作为 `detail_page` 输入，但必须记录平台 product id。
 
 失败则停止。
 
 ## Gate 2：Detail Page First
 
-- listing page 只记录 ASIN、入口排名和来源 URL。
-- 每个 ASIN 必须进入 detail page。
+- listing page 只记录 ASIN 或 platform product id、入口排名和来源 URL。
+- 每个 ASIN 或 platform product id 必须进入 detail page。
 - 最终字段不得只来自 listing page。
 
 失败则停止。
@@ -41,7 +42,7 @@ source: human+ai
 
 核心字段不得为空：
 
-- asin
+- product_id
 - product_title
 - detail_url
 - sku_id
