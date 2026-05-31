@@ -20,9 +20,10 @@ It is not a routable Skill release area. Anything here must be reviewed, normali
 
 | Path | Role | Status |
 |---|---|---|
-| `agent-skill-designer/` | External Skill design methodology and review templates | Reference |
-| `市场调研与分析库/` | Market research and review-analysis Skill samples | Reference, pending promotion review |
-| `算法模型库/` | Algorithm and model methodology notes | Reference |
+| `agent-skill-designer/` | External Skill design methodology and review templates | Reference; merged into `lute-skills-creator` and `lute-skills-eval` |
+| `市场调研与分析库/` | Market research and review-analysis Skill samples | Reference; extraction review completed in `drafts/analysis/core-skills-library-skill-extraction-matrix-draft-20260531.md` |
+| `算法模型库/` | Algorithm and model methodology notes | Reference; ML modeling advisor candidate created in `under_review_skill/` |
+
 ## Moved Areas
 
 | Former Path | Current Path | Reason |

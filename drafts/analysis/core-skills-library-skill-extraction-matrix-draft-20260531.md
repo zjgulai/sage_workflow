@@ -56,7 +56,7 @@ source: human+ai
 
 | ID | 来源 | 核心能力 | 现有重叠 | 判定 | 目标位置 | RED 证明点 |
 |---|---|---|---|---|---|---|
-| C01 | `reddit帖子到反直觉洞察工作流.md` | 从单个 Reddit 帖子抽取表层事实、深层动机、情绪冲突、反直觉洞察、业务建议 | `skills/voc-single-post-intelligence-mining/` 已覆盖单帖生态、证据分层、反直觉洞察、业务动作 | 不新建 Skill，合并增强 | `skills/voc-single-post-intelligence-mining/` 的 references、examples、tests | 现有 Skill 是否缺少来源文档中的固定输出结构和可评分样例 |
+| C01 | `reddit帖子到反直觉洞察工作流.md` | 从单个 Reddit 帖子抽取表层事实、深层动机、情绪冲突、反直觉洞察、业务建议 | `skills/voc-single-post-intelligence-mining/` 已覆盖单帖生态、证据分层、反直觉洞察、业务动作 | 不新建 Skill，已合并增强 | `skills/voc-single-post-intelligence-mining/` 的 references、examples、tests | 已补固定输出模板、decision rules、failure modes、examples，以及 3+ 反直觉洞察与业务动作要求 |
 | C02 | `company-research/` | 公司研究深度分层、来源分级、多源交叉验证、可信度标注、洞察格式化 | `pp-competitor-intelligence`、`pp-product-research-matrix` 有部分市场研究能力，但公司级尽调深度不足 | 候选新 Skill，先进入 `under_review_skill/` | `under_review_skill/company-research/` | 既有 Skill 是否无法按 L1-L4 深度、source tier、confidence、query matrix 产出公司研究报告 |
 | C03 | `competitive-landscape-analysis/` | 竞争格局建模、维度拆解、反向洞察、质量门槛 | `skills/pp-competitor-intelligence/` 已覆盖通用竞品情报 | 不新建，合并增强 | `skills/pp-competitor-intelligence/` | 已补竞争格局模式、深度等级、反向洞察、应做/不应做和 RED cases |
 | C04 | `cross-border-product-selection/SKILL.md` | Amazon 详情页优先、SKU 级展开、变体和图片校验、跨境选品证据结构化 | `data-web-scrapy-designer`、`da-amazon-sorftime-research`、`pp-product-research-matrix` 有采集或调研能力 | 候选新 Skill，先进入 `under_review_skill/` | `under_review_skill/cross-border-product-selection/` | 已补 detail-page-first、SKU expansion、image validation、hard gates 和 RED cases |
@@ -69,8 +69,8 @@ source: human+ai
 
 | 批次 | 工作项 | 输出 | 状态 |
 |---|---|---|---|
-| B01 | 建立萃取矩阵与去重判断 | 本文件 | 进行中 |
-| B02 | 执行 C01 VOC 单帖洞察合并 | 更新既有 Skill references/examples/tests | 待执行 |
+| B01 | 建立萃取矩阵与去重判断 | 本文件 | 已完成：矩阵和去重判断 |
+| B02 | 执行 C01 VOC 单帖洞察合并 | 更新既有 Skill references/examples/tests | 已完成：合并增强 `voc-single-post-intelligence-mining` |
 | B03 | 执行 C02 company-research 候选入库 | `under_review_skill/company-research/` + RED cases | 已完成：under_review 候选 |
 | B04 | 执行 C03/C04 市场与选品对照评估 | 合并补丁或候选 Skill | 已完成：C03 合并增强，C04 under_review 候选 |
 | B05 | 执行 C05/C06 评论分析合并 | 更新 VOC/Sentiment Skill | 已完成：合并增强 `da-voc-sentiment-analyzer` |
@@ -88,29 +88,34 @@ source: human+ai
 - 如需新建，先进入 `under_review_skill/<skill-name>/`，不直接进入 `skills/`。
 - 编写或更新 `SKILL.md`，确保 `description` 只表达触发条件，不塞长流程。
 - 补充必要的 `references/`、`examples/`、`tests/`，避免把长文档塞进主 Skill。
-- 运行 `python3 layout/scripts/skill_doctor.py --path <skill-path>`。
-- 运行 `python3 layout/scripts/validate_skills.py --strict --path <skill-path>`。
+- 运行 `python3 skills/lute-skills-doctor/scripts/skill-doctor.py <skill-path> --check`。
+- 运行 `python3 skills/lute-skills-creator/scripts/validate-skill.py <skill-path> --strict`。
 - 运行对应 eval，目标分数不低于 85 且无 schema error。
 - 对失败项执行一次 opt，不靠降低标准通过。
 - 用至少 1 个真实任务试跑，记录输入、输出、问题和修正。
 - 通过后再从 `under_review_skill/` 晋升到 `skills/`。
-- 运行 `python3 layout/scripts/sync_skills.py`。
-- 运行 `python3 layout/scripts/sync_master_index.py`。
+- 若变更正式 `skills/`，运行 `python3 layout/scripts/sync_skills.py`。
+- 若同步了正式 Skill 索引，运行 `python3 layout/scripts/sync_master_index.py`。
 - 运行 `python3 layout/scripts/validate_graph_consistency.py`。
 - 更新相关 README 或 docs，避免入口失效。
 - 对已萃取来源做保留、归档或标注处理，避免重复萃取。
 - 按逻辑批次提交，每个提交只表达一个入库决策。
 
-## 7. 下一步
+## 7. 本轮闭环结果
 
-优先执行 B02。理由是 C01 与现有 Skill 重叠最明确，风险最低，能先打通完整的“来源萃取 -> 合并增强 -> 校验 -> 提交”闭环。
+| ID | 入库方式 | 目标资产 | 提交 | 当前状态 |
+|---|---|---|---|---|
+| C01 | 合并增强 | `skills/voc-single-post-intelligence-mining/` | `70bc5cd` | 正式 Skill 已增强 |
+| C02 | 新候选 | `under_review_skill/company-research/` | `fb5d854` | 待真实任务试跑后决定晋升 |
+| C03 | 合并增强 | `skills/pp-competitor-intelligence/` | `2e45154` | 正式 Skill 已增强 |
+| C04 | 新候选 | `under_review_skill/cross-border-product-selection/` | `2e45154` | 待真实任务试跑后决定晋升 |
+| C05/C06 | 合并增强 | `skills/da-voc-sentiment-analyzer/` | `2ae3325` | 正式 Skill 已增强 |
+| C07 | 拆分合并 | `skills/lute-skills-creator/`、`skills/lute-skills-eval/` | `b1d68a9` | 正式 Skill 已增强 |
+| C08 | 新候选 | `under_review_skill/da-ecommerce-ml-modeling-advisor/` | `4d4bb47` | 待真实任务试跑后决定晋升 |
 
-B02 的最小 todo：
+## 8. 后续 Todo
 
-- 读取 `core_skills_library/reddit帖子到反直觉洞察工作流.md` 的完整结构。
-- 读取 `skills/voc-single-post-intelligence-mining/` 的 `SKILL.md`、references、examples、tests。
-- 建立逐项映射，识别只需补充的输出字段、评分标准和反直觉洞察样例。
-- 备份将修改的既有文件到 `~/.Codex/file-history/`。
-- 优先更新既有 reference 或 example，不扩大主 `SKILL.md`。
-- 执行 `skill_doctor`、`validate_skills --strict` 和可用 eval。
-- 若工具不可用，记录具体缺口，不用口头替代校验。
+- 对 3 个 under_review 候选执行真实任务试跑：`company-research`、`cross-border-product-selection`、`da-ecommerce-ml-modeling-advisor`。
+- 试跑后只做三种处理：晋升到 `skills/`、继续 under_review、或记录拒绝入库理由。
+- 晋升正式 `skills/` 时必须同步 `layout/skills_structure.csv`、`layout/master_index.md` 和图谱一致性校验。
+- 未出现新的来源文档或明确失败证据前，不再重复萃取同一批 `core_skills_library/` 资料。
