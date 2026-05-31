@@ -3,9 +3,9 @@ title: NVIDIA L1 Company Profile Trial
 doc_type: analysis
 module: company-research
 topic: l1-company-profile-trial
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---

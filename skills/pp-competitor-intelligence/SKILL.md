@@ -102,11 +102,11 @@ Comprehensive competitor research and analysis to inform strategic decisions.
 
 - [so-amazon-competitor-monitor](./so-amazon-competitor-monitor) - Amazon专项监控
 - [pp-product-research-matrix](./pp-product-research-matrix) - 选品决策
-- [company-research](../../under_review_skill/company-research) - 公司级尽调候选，不替代竞品矩阵
+- [company-research](../company-research) - 公司级尽调，不替代竞品矩阵
 
 ## When Not to Use
 
 - 需要实时价格监控（使用ecommerce-price-monitor）
-- 需要公司融资、估值、团队、诉讼尽调（使用 company-research）
-- 需要 SKU 级详情页采集与硬校验（使用 cross-border-product-selection 候选）
+- 需要公司融资、估值、团队、诉讼尽调（使用 `company-research`）
+- 需要 SKU 级详情页采集与硬校验（使用 `cross-border-product-selection` 候选）
 - 非法情报获取

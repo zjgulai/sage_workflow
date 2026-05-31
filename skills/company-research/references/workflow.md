@@ -3,9 +3,9 @@ title: Company Research Workflow
 doc_type: workflow
 module: company-research
 topic: seven-step-research
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---

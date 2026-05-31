@@ -3,7 +3,7 @@ title: Company Research RED Case Trial
 doc_type: analysis
 module: company-research
 topic: red-case-trial
-status: draft
+status: stable
 created: 2026-06-01
 updated: 2026-06-01
 owner: self

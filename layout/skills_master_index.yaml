@@ -289,6 +289,24 @@ skills:
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
     related_skills: []
+  company-research:
+    name: company-research
+    dir: skills/company-research
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: MarketResearch
+    capability: 本 Skill 只负责把一个公司级研究问题转化为可追溯、可交叉验证、带置信度和洞察的公司研究报告。
+    complexity: complex
+    ecommerce_scenarios: 公司尽调:融资估值团队治理风险研究; BD准备:source-backed公司画像; 竞品深挖:公司级风险和动态核实
+    quick_tip: 输入公司名、使用场景和L1-L4深度，自动输出带source tier、confidence和Notes的公司研究报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - pp-product-research-matrix
+    - cbec-market-viability-auditor
+    - pp-competitor-intelligence
+    - da-amazon-sorftime-research
+    - seo-competitor-analyzer
   da-amazon-sorftime-research:
     name: da-amazon-sorftime-research
     dir: skills/da-amazon-sorftime-research
@@ -1275,6 +1293,15 @@ cbec_skills:
     capability: VOC评价情感分析
     complexity: standard
     score: 88
+  CMR:
+    code: CMR
+    name: company-research
+    dir: skills/company-research
+    domain: CBEC
+    subdomain: 产品企划
+    capability: 公司级研究与尽调
+    complexity: complex
+    score: 91
   PCI:
     code: PCI
     name: pp-competitor-intelligence
@@ -1686,8 +1713,8 @@ knowledge_engineering_skills:
     complexity: standard
     pipeline_phase: 1
 stats:
-  total_skills: 79
-  graph_code_entries: 58
+  total_skills: 80
+  graph_code_entries: 59
   by_business_domain:
     Skill管理: 5
     开发工具: 3
@@ -1695,9 +1722,9 @@ stats:
     数据洞察: 1
     文档处理: 2
     知识工程: 5
-    跨境电商: 62
+    跨境电商: 63
   by_complexity:
-    complex: 35
+    complex: 36
     minimal: 4
     standard: 40
   by_tech_type:
@@ -1718,7 +1745,7 @@ stats:
     LogisticsOptimization: 1
     MarketAnalysis: 1
     MarketReport: 2
-    MarketResearch: 1
+    MarketResearch: 2
     Marketing: 9
     MultilingualSEO: 1
     Optimizer: 1

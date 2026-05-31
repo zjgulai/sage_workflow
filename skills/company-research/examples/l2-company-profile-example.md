@@ -3,9 +3,9 @@ title: Company Research L2 Example
 doc_type: analysis
 module: company-research
 topic: l2-company-profile-example
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---

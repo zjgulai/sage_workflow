@@ -311,6 +311,12 @@ MANUAL_FIELD_OVERRIDES = {
         "ecommerce_scenarios": "数据洞察:预测与分群建模方案; 营销运营:优惠券响应与LTV建模; VOC策略:评论主题聚类与下游预测接入",
         "quick_tip": "描述预测或分群业务问题和可用数据，自动输出标签、特征、模型、验证、解释、监控和动作映射方案",
     },
+    "company-research": {
+        "business_domain": "跨境电商",
+        "tech_type": "MarketResearch",
+        "ecommerce_scenarios": "公司尽调:融资估值团队治理风险研究; BD准备:source-backed公司画像; 竞品深挖:公司级风险和动态核实",
+        "quick_tip": "输入公司名、使用场景和L1-L4深度，自动输出带source tier、confidence和Notes的公司研究报告",
+    },
 }
 
 

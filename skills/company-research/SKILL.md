@@ -2,7 +2,7 @@
 name: company-research
 description: |
   Use when the user needs company-level research, due diligence, funding or valuation checks, investor/BD preparation, source-backed company profiles, or fact-checked analysis of a named company. Do not use for product selection, market-entry Go/No-Go, Amazon category research, SEO competitor research, or routine competitor matrices.
-version: "0.1.0-under-review"
+version: "0.1.0"
 complexity: "complex"
 compatibility:
   claude: { status: "native" }
@@ -64,7 +64,7 @@ compatibility:
 - L2 以上必须包含风险/负面查询，不能只采正面材料。
 - T4 来源只能作为线索，不能单独支撑结论。
 - 输出前必须按 `references/self-review.md` 自审。
-- under review 阶段至少通过 `tests/red-cases.md` 的压力场景后才允许考虑晋升。
+- 发布前已通过 `tests/red-cases.md` 的压力场景；后续拓宽触发边界时必须补充对应 RED case。
 
 ## 配套文件
 

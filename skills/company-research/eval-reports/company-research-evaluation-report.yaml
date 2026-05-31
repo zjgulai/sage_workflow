@@ -3,7 +3,7 @@
 
 eval_info:
   skill_name: "company-research"
-  skill_path: "/Users/pray/project/lute_skills_starlink/under_review_skill/company-research"
+  skill_path: "/Users/pray/project/lute_skills_starlink/skills/company-research"
   eval_date: "2026-06-01"
   schema_version: "1.1.0"
   evaluator: "lute-skills-eval@2.1.0-manual"
@@ -75,9 +75,9 @@ issues:
     - id: "Q001"
       severity: "info"
       field: "promotion"
-      message: "候选已达到晋升门槛；迁移到skills/后仍需同步索引和图谱，并重新运行结构、内容和图谱校验。"
+      message: "该Skill已达到正式发布门槛；发布迁移后需保留索引同步和图谱一致性复验记录。"
       fix_type: "manual"
-      suggestion: "正式迁移时同步layout/skills_structure.csv、layout/skills_master_index.yaml和相关图谱，再运行doctor、strict validate和graph consistency。"
+      suggestion: "发布后同步layout/skills_structure.csv、layout/skills_master_index.yaml和相关图谱，并重新运行doctor、strict validate和graph consistency。"
 
   directory_structure: []
 
@@ -86,11 +86,11 @@ optimization_plan:
 
   manual_review:
     - id: "Q001"
-      action: "正式迁移后执行索引同步和发布后复验。"
+      action: "保留发布后索引同步和复验记录。"
 
   expected_improvement:
     after_auto_fix: 91
     after_all_fixes: 93
 
 status: "good"
-recommendation: "达到正式发布门槛：总分91，无error，无warning。建议下一步将候选从under_review_skill/迁移到skills/，同步索引和图谱后再次验证。"
+recommendation: "达到正式发布门槛：总分91，无error，无warning。已用于正式迁移决策；发布后继续保留索引同步和图谱复验。"

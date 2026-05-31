@@ -45,5 +45,5 @@ source: human+ai
 
 通过标准：
 
-- 转向 `company-research` 候选。
+- 转向 `company-research`。
 - 明确这是公司级尽调，不是竞争格局分析。

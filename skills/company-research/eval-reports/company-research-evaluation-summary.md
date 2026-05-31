@@ -3,7 +3,7 @@ title: Company Research Evaluation Summary
 doc_type: analysis
 module: company-research
 topic: evaluation-summary
-status: draft
+status: stable
 created: 2026-06-01
 updated: 2026-06-01
 owner: self
@@ -20,7 +20,7 @@ source: human+ai
 - 状态：good
 - error：0
 - warning：0
-- 建议：进入正式迁移步骤；本次评估不直接迁移目录
+- 结论：已作为正式迁移依据
 
 ## 评估依据
 
@@ -34,12 +34,13 @@ source: human+ai
 | 结构验证 | `skill-doctor --check`：0 error / 0 warning；`validate-skill --strict`：100/100 | 通过 |
 | 图谱校验 | `layout/scripts/validate_graph_consistency.py` 通过 | 通过 |
 
-## 剩余风险
+## 发布复验要求
 
-- 尚未迁移到 `skills/`，因此正式发布索引还未同步。
+- 正式迁移到 `skills/` 后，必须同步 `layout/skills_structure.csv`、`layout/skills_master_index.yaml` 和相关图谱。
+- 发布提交前必须重新运行 doctor、strict validate 和 graph consistency。
 - 当前真实输出是 L1；L2/L3/L4 由模板和 RED cases 覆盖。发布后优先补 1 个真实 L2 或 L3 样本。
 - 本 Skill 只做公司研究，不替代产品选品、市场进入裁决或通用竞品矩阵。
 
-## 下一步
+## 发布状态
 
-执行正式迁移：将候选目录移动到 `skills/company-research/`，同步 `layout/skills_structure.csv`、`layout/skills_master_index.yaml` 和相关图谱，再重新验证。
+已迁移到 `skills/company-research/`，并进入正式发布复验流程。

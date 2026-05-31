@@ -3,9 +3,9 @@ title: Company Research RED Cases
 doc_type: analysis
 module: company-research
 topic: red-cases
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---

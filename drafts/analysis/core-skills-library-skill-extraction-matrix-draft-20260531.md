@@ -57,7 +57,7 @@ source: human+ai
 | ID | 来源 | 核心能力 | 现有重叠 | 判定 | 目标位置 | RED 证明点 |
 |---|---|---|---|---|---|---|
 | C01 | `reddit帖子到反直觉洞察工作流.md` | 从单个 Reddit 帖子抽取表层事实、深层动机、情绪冲突、反直觉洞察、业务建议 | `skills/voc-single-post-intelligence-mining/` 已覆盖单帖生态、证据分层、反直觉洞察、业务动作 | 不新建 Skill，已合并增强 | `skills/voc-single-post-intelligence-mining/` 的 references、examples、tests | 已补固定输出模板、decision rules、failure modes、examples，以及 3+ 反直觉洞察与业务动作要求 |
-| C02 | `company-research/` | 公司研究深度分层、来源分级、多源交叉验证、可信度标注、洞察格式化 | `pp-competitor-intelligence`、`pp-product-research-matrix` 有部分市场研究能力，但公司级尽调深度不足 | 候选新 Skill，先进入 `under_review_skill/` | `under_review_skill/company-research/` | 既有 Skill 是否无法按 L1-L4 深度、source tier、confidence、query matrix 产出公司研究报告 |
+| C02 | `company-research/` | 公司研究深度分层、来源分级、多源交叉验证、可信度标注、洞察格式化 | `pp-competitor-intelligence`、`pp-product-research-matrix` 有部分市场研究能力，但公司级尽调深度不足 | 新建发布，已完成 under_review 试跑和评估 | `skills/company-research/` | 既有 Skill 是否无法按 L1-L4 深度、source tier、confidence、query matrix 产出公司研究报告 |
 | C03 | `competitive-landscape-analysis/` | 竞争格局建模、维度拆解、反向洞察、质量门槛 | `skills/pp-competitor-intelligence/` 已覆盖通用竞品情报 | 不新建，合并增强 | `skills/pp-competitor-intelligence/` | 已补竞争格局模式、深度等级、反向洞察、应做/不应做和 RED cases |
 | C04 | `cross-border-product-selection/SKILL.md` | Amazon 详情页优先、SKU 级展开、变体和图片校验、跨境选品证据结构化 | `data-web-scrapy-designer`、`da-amazon-sorftime-research`、`pp-product-research-matrix` 有采集或调研能力 | 候选新 Skill，先进入 `under_review_skill/` | `under_review_skill/cross-border-product-selection/` | 已补 detail-page-first、SKU expansion、image validation、hard gates 和 RED cases |
 | C05 | `review-analyst-agent/SKILL.md` | 多 Agent 评论分析、情绪/投诉/赞誉/功能/行动建议拆解 | `cbec-customer-voice-analyzer`、`da-voc-sentiment-analyzer` 已覆盖 VOC 与情绪分析 | 不新建，合并增强 | `skills/da-voc-sentiment-analyzer/` | 已补 review intelligence mode、priority matrix、action plan 和 RED cases，并移除 `AskUserQuestion` 工具绑定 |
@@ -71,7 +71,7 @@ source: human+ai
 |---|---|---|---|
 | B01 | 建立萃取矩阵与去重判断 | 本文件 | 已完成：矩阵和去重判断 |
 | B02 | 执行 C01 VOC 单帖洞察合并 | 更新既有 Skill references/examples/tests | 已完成：合并增强 `voc-single-post-intelligence-mining` |
-| B03 | 执行 C02 company-research 候选入库 | `under_review_skill/company-research/` + RED cases | 已完成：under_review 候选 |
+| B03 | 执行 C02 company-research 候选入库 | `skills/company-research/` + RED cases | 已完成：正式发布 |
 | B04 | 执行 C03/C04 市场与选品对照评估 | 合并补丁或候选 Skill | 已完成：C03 合并增强，C04 under_review 候选 |
 | B05 | 执行 C05/C06 评论分析合并 | 更新 VOC/Sentiment Skill | 已完成：合并增强 `da-voc-sentiment-analyzer` |
 | B06 | 执行 C08 电商 ML 建模 advisor RED | 新候选 Skill 或拒绝入库记录 | 已完成：正式发布 |
@@ -106,7 +106,7 @@ source: human+ai
 | ID | 入库方式 | 目标资产 | 提交 | 当前状态 |
 |---|---|---|---|---|
 | C01 | 合并增强 | `skills/voc-single-post-intelligence-mining/` | `70bc5cd` | 正式 Skill 已增强 |
-| C02 | 新候选 | `under_review_skill/company-research/` | `fb5d854` | 已完成真实公司研究试跑、RED case 试跑和内容评估，待正式迁移 |
+| C02 | 新建发布 | `skills/company-research/` | `fb5d854` | 正式 Skill 已发布，评估 91/100，索引和图谱已同步 |
 | C03 | 合并增强 | `skills/pp-competitor-intelligence/` | `2e45154` | 正式 Skill 已增强 |
 | C04 | 新候选 | `under_review_skill/cross-border-product-selection/` | `2e45154` | 已完成 1 次真实详情页试跑，待内容评估后决定晋升 |
 | C05/C06 | 合并增强 | `skills/da-voc-sentiment-analyzer/` | `2ae3325` | 正式 Skill 已增强 |
@@ -115,7 +115,7 @@ source: human+ai
 
 ## 8. 后续 Todo
 
-- 对 `company-research` 执行正式迁移；迁移后重新运行发布校验。
+- 对 `company-research` 保留发布后复验记录；后续优先补 1 个真实 L2 或 L3 样本。
 - 对 `cross-border-product-selection` 继续补内容评估，决定晋升、继续 under_review 或拒绝入库。
 - 对 `da-ecommerce-ml-modeling-advisor` 保留发布后复验记录；后续只在真实使用反馈出现时迭代。
 - 晋升正式 `skills/` 时必须同步 `layout/skills_structure.csv`、`layout/master_index.md` 和图谱一致性校验。

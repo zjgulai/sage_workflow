@@ -3,9 +3,9 @@ title: Company Research Duplicate Map
 doc_type: analysis
 module: company-research
 topic: duplicate-map
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---
@@ -14,7 +14,7 @@ source: human+ai
 
 ## 判定
 
-`company-research` 可以作为 under review 候选 Skill，不直接合并进现有 Skill。
+`company-research` 已作为正式 Skill 发布，不合并进现有 Skill。
 
 ## 对照表
 

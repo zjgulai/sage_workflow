@@ -3,9 +3,9 @@ title: Company Research Output Template
 doc_type: workflow
 module: company-research
 topic: output-template
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---

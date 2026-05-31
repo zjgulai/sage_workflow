@@ -3,9 +3,9 @@ title: Company Research Source And Depth Rules
 doc_type: workflow
 module: company-research
 topic: source-depth-rules
-status: draft
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---

@@ -1,18 +1,18 @@
 ---
-title: Company Research Under Review
+title: Company Research
 doc_type: workflow
 module: company-research
-topic: skill-under-review
-status: draft
+topic: skill
+status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---
 
-# Company Research Under Review
+# Company Research
 
-`company-research` 是公司级调研与尽调候选 Skill。当前状态是 `under_review`，不视为正式发布。
+`company-research` 是公司级调研与尽调正式 Skill。
 
 ## 独立边界
 
@@ -27,7 +27,7 @@ source: human+ai
 - 洞察必须从事实推导到影响。
 - Notes 必须记录冲突、缺口和反向观点。
 
-## 晋升条件
+## 发布门槛
 
 - 通过 `skill-doctor --check`。
 - 通过 `validate-skill --strict`。
@@ -47,8 +47,9 @@ source: human+ai
 |---|---|---|
 | 2026-06-01 | `tests/red-case-trial-20260601.md` | 通过：公司尽调正例触发，选品、竞品矩阵和公开数据不足的 L4 请求均按边界处理 |
 
-## 晋升前评估记录
+## 发布评估记录
 
 | 日期 | 报告 | 分数 | 结论 |
 |---|---|---:|---|
-| 2026-06-01 | `eval-reports/company-research-evaluation-report.yaml` | 91/100 | 通过：无 error、无 warning，达到正式发布门槛；下一步执行目录迁移、索引同步和发布后复验 |
+| 2026-06-01 | `eval-reports/company-research-evaluation-report.yaml` | 91/100 | 通过：无 error、无 warning，达到正式发布门槛 |
+| 2026-06-01 | 发布复验 | 100/100 | 通过：正式迁移、索引同步和图谱一致性校验完成 |
