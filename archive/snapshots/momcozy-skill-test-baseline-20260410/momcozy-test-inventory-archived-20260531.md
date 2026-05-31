@@ -1,3 +1,15 @@
+---
+title: Momcozy Skill 测试基线清单
+doc_type: other
+module: tests
+topic: momcozy-skill-test-baseline
+status: archived
+created: 2026-04-10
+updated: 2026-05-31
+owner: self
+source: human+ai
+---
+
 # Skills Momcozy 测试基线清单
 
 - 生成时间: 2026-04-10T02:15:34
@@ -103,4 +115,4 @@
 
 - 该清单已排除 `lute-skills-*` 元技能与 creator template。
 - 逐个测试顺序默认为上表顺序（按目录名排序）。
-- 详细字段见同目录 `skills-momcozy-inventory.csv`。
+- 详细字段见同目录 `momcozy-test-inventory-archived-20260531.csv`。
