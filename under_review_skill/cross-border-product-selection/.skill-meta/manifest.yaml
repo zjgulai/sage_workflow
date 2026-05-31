@@ -1,0 +1,27 @@
+name: cross-border-product-selection
+version: "0.1.0-under-review"
+description: SKU-level cross-border product extraction and validation from public or authorized e-commerce product detail pages.
+category: product-research
+complexity: complex
+workflows:
+  - product-selection
+  - sku-data-extraction
+  - amazon-research
+dependencies:
+  hard: []
+  soft:
+    - data-web-scrapy-designer
+    - da-amazon-sorftime-research
+  provides:
+    - pp-product-research-matrix
+    - cbec-market-viability-auditor
+  parallel: []
+author: lute-skills-starlink
+license: MIT
+tags:
+  - cross-border-ecommerce
+  - product-selection
+  - amazon
+  - asin
+  - sku-expansion
+  - data-validation
