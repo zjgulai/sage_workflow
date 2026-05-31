@@ -6,6 +6,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is `lute-skills-create`, a Skill productivity toolkit for Claude Code that provides a complete closed-loop workflow for Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax.
 
+### Repo Layout (single source of truth)
+
+All top-level directories have authoritative positioning in `docs/repo-layout.md`. Key rules:
+
+- `skills/` — production-ready Skills only
+- `under_review_skill/` — incubation; promote to `skills/` after meeting README's promotion bar
+- `core_skills_library/` — strategy notes, methodology references, external skills awaiting review (not routable)
+- `docs/` — specs (Universal Skill Schema, naming, layout, deprecation)
+- `layout/` — governance artifacts (CSV, master_index, routing, sync scripts)
+- `archive/` — deprecated Skills (create as needed)
+
+Before adding a new file, consult the decision tree in `docs/repo-layout.md`.
+
 ### Core Components
 
 | Component | Path | Purpose |
@@ -16,20 +29,22 @@ This is `lute-skills-create`, a Skill productivity toolkit for Claude Code that 
 
 ## Skill Structure
 
-Each Skill follows the Universal Skill Schema:
+Each Skill follows the Universal Skill Schema. **目录规范的单一权威源是 `docs/universal-skill-schema.md` 的"目录与文件规范"章节**，本文不重复定义优先级，仅给出形态：
 
 ```
 skill-name/
-├── SKILL.md              # Required - Main skill definition with YAML frontmatter
-├── README.md             # Recommended - Quick start guide
+├── SKILL.md              # required
+├── README.md             # recommended
 ├── .skill-meta/
-│   └── manifest.yaml     # Metadata for future MCP integration
-├── references/           # Optional - Reference documents
-├── scripts/              # Optional - Executable scripts
-├── examples/             # Optional - Usage examples
-├── tests/                # Optional - Test cases
-└── assets/               # Optional - Templates, fonts, images
+│   └── manifest.yaml     # recommended
+├── references/           # optional (complex 级别推荐)
+├── scripts/              # optional
+├── examples/             # optional
+├── tests/                # optional
+└── assets/               # optional
 ```
+
+任何关于"必须/推荐/可选"的语义冲突，以 `docs/universal-skill-schema.md` 为准。
 
 ### SKILL.md Frontmatter Template
 
