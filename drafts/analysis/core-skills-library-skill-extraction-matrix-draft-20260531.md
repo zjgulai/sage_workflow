@@ -106,16 +106,16 @@ source: human+ai
 | ID | 入库方式 | 目标资产 | 提交 | 当前状态 |
 |---|---|---|---|---|
 | C01 | 合并增强 | `skills/voc-single-post-intelligence-mining/` | `70bc5cd` | 正式 Skill 已增强 |
-| C02 | 新候选 | `under_review_skill/company-research/` | `fb5d854` | 待真实任务试跑后决定晋升 |
+| C02 | 新候选 | `under_review_skill/company-research/` | `fb5d854` | 已完成 1 次真实公司研究试跑，待内容评估后决定晋升 |
 | C03 | 合并增强 | `skills/pp-competitor-intelligence/` | `2e45154` | 正式 Skill 已增强 |
-| C04 | 新候选 | `under_review_skill/cross-border-product-selection/` | `2e45154` | 待真实任务试跑后决定晋升 |
+| C04 | 新候选 | `under_review_skill/cross-border-product-selection/` | `2e45154` | 已完成 1 次真实详情页试跑，待内容评估后决定晋升 |
 | C05/C06 | 合并增强 | `skills/da-voc-sentiment-analyzer/` | `2ae3325` | 正式 Skill 已增强 |
 | C07 | 拆分合并 | `skills/lute-skills-creator/`、`skills/lute-skills-eval/` | `b1d68a9` | 正式 Skill 已增强 |
-| C08 | 新候选 | `under_review_skill/da-ecommerce-ml-modeling-advisor/` | `4d4bb47` | 待真实任务试跑后决定晋升 |
+| C08 | 新候选 | `under_review_skill/da-ecommerce-ml-modeling-advisor/` | `4d4bb47` | 已完成 3 次真实建模试跑和内容评估，待正式迁移 |
 
 ## 8. 后续 Todo
 
-- 对 3 个 under_review 候选执行真实任务试跑：`company-research`、`cross-border-product-selection`、`da-ecommerce-ml-modeling-advisor`。
-- 试跑后只做三种处理：晋升到 `skills/`、继续 under_review、或记录拒绝入库理由。
+- 对 `company-research`、`cross-border-product-selection` 继续补内容评估，决定晋升、继续 under_review 或拒绝入库。
+- 对 `da-ecommerce-ml-modeling-advisor` 执行正式迁移；迁移后重新运行发布校验。
 - 晋升正式 `skills/` 时必须同步 `layout/skills_structure.csv`、`layout/master_index.md` 和图谱一致性校验。
 - 未出现新的来源文档或明确失败证据前，不再重复萃取同一批 `core_skills_library/` 资料。
