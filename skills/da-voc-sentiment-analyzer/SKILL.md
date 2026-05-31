@@ -4,7 +4,7 @@ description: |
   Analyze customer reviews to extract pain points, sentiment patterns, and actionable insights.
   Use when user mentions "review analysis", "customer feedback", "pain point extraction",
   "sentiment analysis", "VOC", or requests help with understanding customer opinions from reviews.
-version: "1.0.0"
+version: "1.1.0"
 complexity: "standard"
 compatibility:
   claude: { status: "native" }
@@ -17,6 +17,21 @@ compatibility:
 # VOC Sentiment Analyzer
 
 Analyze Voice of Customer from product reviews to identify pain points, feature requests, and sentiment trends.
+
+## Review Intelligence Mode
+
+When the task involves large volumes of product or business reviews, use review intelligence mode instead of a shallow sentiment summary.
+
+This mode must produce:
+
+- Sentiment overview: positive / neutral / negative distribution, trend, and emotional intensity.
+- Aspect-based sentiment: sentiment by feature or theme, such as quality, shipping, battery, fit, comfort, app stability, support, or price.
+- Top complaints and top praise: ranked by frequency and severity, with representative quotes.
+- Feature requests: missing or desired capabilities separated from complaints.
+- Priority matrix: `critical`, `important`, `nice_to_have`.
+- Action plan: concrete recommendations with expected impact.
+
+Do not keep source-specific tool constraints such as `AskUserQuestion`. If inputs are incomplete, ask concise clarification questions using the available interaction channel, or proceed with explicit assumptions and mark gaps.
 
 ## 适用场景
 
@@ -43,8 +58,14 @@ Analyze Voice of Customer from product reviews to identify pain points, feature 
 - 情感分布统计
 - 痛点优先级排序
 - 高频正向评价
+- 高频负向评价和 top complaints
+- top praise / pros / cons
+- aspect-based sentiment
+- feature requests
+- priority matrix
 - 改进建议清单
 - 卖点提炼建议
+- action plan with expected impact
 
 ## 示例
 
@@ -84,13 +105,17 @@ Analyze Voice of Customer from product reviews to identify pain points, feature 
 - 数据量越大分析越准确（建议>100条）
 - 中英文评价需分开处理
 - 注意时效性（新旧评价权重）
+- 不把所有评论平均处理；同时看 frequency、severity、recency 和 representative quote
+- 评论采集和平台访问必须遵守公开或授权范围，不绕过登录、验证码或平台限制
 
 ## 相关Skills
 
 - [so-amazon-listing-optimizer](./so-amazon-listing-optimizer) - 将VOC用于Listing优化
 - [da-social-sentiment-tracker](./da-social-sentiment-tracker) - 站外舆情追踪
+- [cbec-customer-voice-analyzer](./cbec-customer-voice-analyzer) - 跨平台决策旅程和竞品 VoC 矩阵
 
 ## When Not to Use
 
 - 评价数量过少（<50条）
 - 需要实时舆情监控（本Skill基于批量数据）
+- 需要重建跨平台购买决策旅程（使用 cbec-customer-voice-analyzer）

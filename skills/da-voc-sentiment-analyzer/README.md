@@ -1,6 +1,6 @@
 # VOC Sentiment Analyzer
 
-用户评价情感分析工具
+用户评价情感与评论智能分析工具
 
 ## 快速开始
 
@@ -13,6 +13,11 @@
 # 痛点提取
 提取产品痛点
 评价内容: [评价数据]
+
+# 评论智能
+生成 review intelligence report
+评价数据: [CSV/文本]
+输出: sentiment / aspect sentiment / top complaints / top praise / feature requests / priority matrix
 ```
 
 ## 复杂度
@@ -21,4 +26,4 @@ Standard
 
 ## 版本
 
-v1.0.0
+v1.1.0 - 增加批量评论智能模式、aspect-based sentiment、feature requests、priority matrix 和 RED cases
