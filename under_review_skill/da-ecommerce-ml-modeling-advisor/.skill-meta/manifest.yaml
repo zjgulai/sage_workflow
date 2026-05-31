@@ -1,0 +1,32 @@
+name: da-ecommerce-ml-modeling-advisor
+version: "0.1.0-under-review"
+description: E-commerce ML modeling advisor for prediction, segmentation, GBDT, ensemble methods, validation metrics, explainability, monitoring, and business action mapping.
+category: data-insights
+complexity: complex
+workflows:
+  - ecommerce-ml-modeling
+  - predictive-analytics
+  - customer-segmentation
+dependencies:
+  hard: []
+  soft:
+    - da-ecom-insights
+    - da-voc-sentiment-analyzer
+    - scm-inventory-forecaster
+  provides:
+    - da-ecom-insights
+    - scm-inventory-forecaster
+    - cbec-market-viability-auditor
+  parallel: []
+author: lute-skills-starlink
+license: MIT
+tags:
+  - machine-learning
+  - ecommerce-analytics
+  - gbdt
+  - xgboost
+  - lightgbm
+  - customer-segmentation
+  - churn-prediction
+  - repurchase-prediction
+  - model-monitoring

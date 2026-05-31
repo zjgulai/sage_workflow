@@ -1,0 +1,39 @@
+---
+title: E-Commerce ML Modeling Advisor Under Review
+doc_type: workflow
+module: da-ecommerce-ml-modeling-advisor
+topic: skill-under-review
+status: draft
+created: 2026-05-31
+updated: 2026-05-31
+owner: self
+source: human+ai
+---
+
+# E-Commerce ML Modeling Advisor
+
+## 定位
+
+`da-ecommerce-ml-modeling-advisor` 是电商 ML 建模方案候选 Skill。
+
+它承接的问题不是“分析一份数据表”，而是“把业务预测或分群问题设计成可验证、可解释、可落地的建模方案”。
+
+## 候选来源
+
+- `core_skills_library/集成算法01-使用场景及原理实例.md`
+- `core_skills_library/算法模型库/预测类/GBDT/GBDT类算法模型原理与简介.md`
+- `core_skills_library/算法模型库/预测类/GBDT/GBDT类算法模型案例.md`
+
+## 验证重点
+
+- 是否能稳定区分建模 advisor 与 BI 复盘、库存预测、选品分析。
+- 是否能先定义标签和时间窗口，再选择模型。
+- 是否能把模型指标转换为业务动作，而不是停留在算法说明。
+- 是否能拒绝 AUC-only、随机切分误用、黑盒分数和未验证上线声明。
+
+## 晋升门槛
+
+- 至少完成 3 次真实业务建模方案试跑。
+- RED cases 中的误触发边界稳定通过。
+- 输出模板能覆盖标签、特征、验证、解释、监控、动作六个核心部分。
+- 经过 `lute-skills-eval` 做内容评估后，再迁移到 `skills/`。
