@@ -47,17 +47,17 @@ source: human+ai
 | `跨境电商_Claude_Skills_*战略摘要*.md` / `*日报*.md` | core_skills_library/ 根 | `archive/strategy-notes/` 或仓库外部 wiki |
 | `MOMCOZY-*.md` / `skills-momcozy-*.csv` | core_skills_library/ 根 | `private/momcozy/`（git-ignored）或独立私有仓库 |
 | `TabAI会话_*.md` | core_skills_library/ 根 | 删除或外部记录工具 |
-| `under_opt_skills/` | core_skills_library/ 下 | 与顶层 `under_review_skill/` 重复，**应合并** |
-| `*.DS_Store` | 多处 | 加入 `.gitignore`，全量清理 |
+| `under_opt_skills/` | core_skills_library/ 下 | 已核对无 tracked 文件；统一使用顶层 `under_review_skill/` |
+| `*.DS_Store` | 多处 | 已加入 `.gitignore`；当前无 tracked 或本地残留 |
 
 ### under_opt_skills/ 与 under_review_skill/ 合并
 
-仓库当前有**两个孵化区**，定位重复：
+仓库历史上出现过**两个孵化区**，定位重复：
 
 - `under_review_skill/`：明确文档，列出晋升门槛 ✅
-- `core_skills_library/under_opt_skills/`：无 README，仅有 `.DS_Store` ⚠️
+- `core_skills_library/under_opt_skills/`：已核对无 tracked 文件，若本地残留空目录，不进入 Git
 
-**建议**：删除 `core_skills_library/under_opt_skills/`，统一只用 `under_review_skill/`。
+**结论**：统一只用 `under_review_skill/`，不再向 `core_skills_library/under_opt_skills/` 写入内容。
 
 ## 私有上下文与公开 Skill 解耦原则
 
@@ -91,8 +91,8 @@ source: human+ai
 ## 待执行的清理项
 
 - [ ] 把 `core_skills_library/` 根下的运营笔记迁出（战略摘要、日报、Momcozy 库存等）
-- [ ] 合并 `core_skills_library/under_opt_skills/` 与 `under_review_skill/`
+- [x] 合并 `core_skills_library/under_opt_skills/` 与 `under_review_skill/`（无 tracked 内容，统一使用 `under_review_skill/`）
 - [ ] 评估 `core_skills_library/市场调研与分析库/` 下 4 个 SKILL，决定晋升或归档
 - [ ] 评估 `core_skills_library/agent-skill-designer/` 与 `lute-skills-creator` 是否合并
-- [ ] 把 `.DS_Store` 加入 `.gitignore` 并全量清理
+- [x] 把 `.DS_Store` 加入 `.gitignore` 并全量清理（当前无 tracked 或本地残留）
 - [ ] 把 `core_skills_library/graph-testing/` 迁到 `layout/graph-testing/`
