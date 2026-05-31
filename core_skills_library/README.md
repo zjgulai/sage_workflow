@@ -23,9 +23,14 @@ It is not a routable Skill release area. Anything here must be reviewed, normali
 | `agent-skill-designer/` | External Skill design methodology and review templates | Reference |
 | `市场调研与分析库/` | Market research and review-analysis Skill samples | Reference, pending promotion review |
 | `算法模型库/` | Algorithm and model methodology notes | Reference |
-| `graph-testing/` | Historical graph workflow test artifacts | Legacy test archive |
 | `MOMCOZY-TEST-FIXTURES.md` | Virtual business fixtures for Skill testing | Legacy fixture |
 | `skills-momcozy-*` | Historical Momcozy Skill test inventory and dashboard | Legacy test archive |
+
+## Moved Areas
+
+| Former Path | Current Path | Reason |
+|---|---|---|
+| `core_skills_library/graph-testing/` | `layout/graph-testing/` | Graph workflow test artifacts are Skills governance outputs, not reference-library content |
 
 ## Boundary Rules
 

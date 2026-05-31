@@ -1,3 +1,15 @@
+---
+title: Skills 结构化管理说明
+doc_type: workflow
+module: skills-governance
+topic: layout-management
+status: stable
+created: 2026-05-31
+updated: 2026-05-31
+owner: self
+source: human+ai
+---
+
 # Skills 结构化管理说明（layout）
 
 本文档说明 `layout/skills_structure.csv` 的用途、字段定义、同步流程和维护规范。
@@ -75,6 +87,7 @@
 
 ```text
 layout/
+├── graph-testing/             # 图谱跨链路测试产物和阶段报告
 ├── skills_structure.csv      # Skills 结构化总表（主数据）
 ├── skills_master_index.yaml  # 图谱主索引（code -> skill_dir -> capability）
 ├── routing_rules.yaml        # 路由规则配置

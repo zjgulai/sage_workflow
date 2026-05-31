@@ -36,7 +36,7 @@ source: human+ai
 | `core_skills_library/市场调研与分析库/` | 4 个 SKILL.md（competitive-landscape-analysis 等） | **外部参考 Skill** — 评估后决定是否晋升到 `skills/` |
 | `core_skills_library/算法模型库/` | GBDT 等算法原理 | **方法论参考** — 保留为 reference，不作 Skill |
 | `core_skills_library/agent-skill-designer/` | 另一套 skill 设计工具 | **方法论参考** — 与 `lute-skills-creator` 重叠，待决策合并或独立保留 |
-| `core_skills_library/graph-testing/` | Skill 图谱跨链路测试产物 | **测试报告** — 应迁到 `layout/graph-testing/` 或 `archive/` |
+| `core_skills_library/graph-testing/` | 已迁出到 `layout/graph-testing/` | **测试报告** — 作为 Skills 治理产物由 `layout/` 承载 |
 
 ### 应迁出（运营/数据噪声）
 
@@ -95,4 +95,4 @@ source: human+ai
 - [ ] 评估 `core_skills_library/市场调研与分析库/` 下 4 个 SKILL，决定晋升或归档
 - [ ] 评估 `core_skills_library/agent-skill-designer/` 与 `lute-skills-creator` 是否合并
 - [x] 把 `.DS_Store` 加入 `.gitignore` 并全量清理（当前无 tracked 或本地残留）
-- [ ] 把 `core_skills_library/graph-testing/` 迁到 `layout/graph-testing/`
+- [x] 把 `core_skills_library/graph-testing/` 迁到 `layout/graph-testing/`
