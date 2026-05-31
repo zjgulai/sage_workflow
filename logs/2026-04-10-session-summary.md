@@ -428,3 +428,138 @@ All passing validation: 100%
 
 **Session Addendum End**: 2026-04-10  
 **Status**: ✅ Graph Round 2 Completed
+
+
+---
+
+## Additional Session - Skills Graph 第二轮优化
+
+**Time**: 2026-04-10 Late Evening
+
+**Focus**: 基于优化方案文档，执行三个图谱的深度优化
+
+### 9. 优化方案分析
+
+**待优化图谱**:
+| 图谱 | Skills | 核心问题 |
+|------|--------|---------|
+| CBEC_CROSS_BORDER_SKILLS_GRAPH | 22 | 缺少路由阈值、冲突仲裁策略 |
+| ECOMMERCE_OPERATION_GRAPH | 28 | Hub 节点无标准接口、无降级规则 |
+| KNOWLEDGE_ENGINEERING_GRAPH | 7 | 阈值硬编码、缺少审计日志 |
+
+**优化方案共性需求**:
+1. 维护 `code -> skill_dir -> capability` 单一事实源
+2. 每条路由附加 `rule_id` + 可量化阈值
+3. 并行分支汇合点增加冲突原因码
+
+---
+
+### 10. 核心产出
+
+#### 10.1 基础架构文件
+
+| 文件 | 内容 | 规模 |
+|------|------|------|
+| `layout/skills_master_index.yaml` | 统一事实源 | 57 Skills |
+| `layout/routing_rules.yaml` | 路由规则配置 | 47 条规则 |
+| `layout/ke_config.yaml` | KE 外置配置 | taxonomy + 相似度 + 分桶 |
+
+#### 10.2 CBEC 图谱增强
+
+新增附录:
+- **附录 C**: Skill 代码-目录双向映射表 (22 个技能)
+- **附录 D**: 路由阈值配置 (19 条 rule_id + threshold + fallback)
+- **附录 E**: 冲突仲裁策略 (5 种冲突类型 + 仲裁策略 + 处理流程)
+
+冲突类型:
+- `data_conflict`: 数据冲突，优先使用最新数据
+- `priority_conflict`: 优先级冲突，按业务域排序
+- `timing_conflict`: 时序冲突，时间戳优先
+- `resource_conflict`: 资源冲突，队列优先级
+- `logic_conflict`: 逻辑冲突，需人工介入
+
+#### 10.3 ECOMMERCE 图谱增强
+
+新增章节:
+- **第13章**: Hub 节点标准接口
+  - EMH/MMH/SMH/SEO 四个 Hub 的标准输入/输出 Schema
+  - 16 种降级规则
+- **第14章**: 跨域链路回退路径
+  - 新品上市、大促活动、转化率优化三条主链路的回退策略
+- **第15章**: 增强版依赖关系矩阵
+  - 增加 rule_id、threshold、fallback 三列
+
+#### 10.4 KNOWLEDGE_ENGINEERING 图谱增强
+
+新增章节:
+- **第11章**: 外置配置与参数化
+  - taxonomy 版本与阈值外置到 `ke_config.yaml`
+  - 运行时配置加载示例
+- **第12章**: 审计日志字段
+  - 完整审计 Schema (必需字段 + 可选字段)
+  - 各阶段审计日志示例
+  - 聚合文件格式
+- **第13章**: 桶冲突自动回写机制
+  - 冲突检测与分类 (DUPLICATE/CONFLICT/VARIANT/LOW_CONFIDENCE/OVERFLOW)
+  - 自动回写流程图
+  - 回写文件格式定义
+
+---
+
+### 11. 验证与提交
+
+#### 11.1 验证脚本
+
+`layout/scripts/validate_graph_consistency.py`:
+- 验证 master index 结构
+- 验证路由规则引用完整性
+- 验证图谱引用一致性
+- 支持代码别名映射
+
+#### 11.2 验证结果
+
+```
+✅ Master index: 57 skills
+✅ Routing rules: 47 rules
+✅ CBEC graph: 22 codes
+✅ ECOMMERCE graph: 29 codes
+✅ KNOWLEDGE_ENGINEERING graph: verified
+```
+
+#### 11.3 Git 提交
+
+```
+commit 8a2eff7
+feat: 优化三个 Skills Graph，增加路由阈值与冲突仲裁机制
+
+- 新增 3 个配置文件
+- 优化 3 个图谱文件
+- 新增 1 个验证脚本
+- 删除 48 个临时文件
+
+391 files changed, 4394 insertions(+), 910 deletions(-)
+```
+
+---
+
+### 12. 优化成果总结
+
+| 优化项 | 优化前 | 优化后 |
+|--------|--------|--------|
+| 单一事实源 | 分散在3个图谱 | 统一 master index |
+| 路由规则 | 无 rule_id | 47 条带 rule_id |
+| 阈值配置 | 硬编码/缺失 | 全部可配置化 |
+| 冲突处理 | 无策略 | 5 种类型 + 仲裁流程 |
+| Hub 接口 | 无标准 | 4 Hub 标准 Schema |
+| 降级规则 | 无 | 16 种降级策略 |
+| 审计日志 | 无 | 完整 Schema |
+| 冲突回写 | 无 | 自动 + 人工双轨 |
+| 验证机制 | 无 | 自动化脚本 |
+
+---
+
+**Session End**: 2026-04-10
+
+**Status**: ✅ All optimizations completed and validated
+
+**GitHub**: https://github.com/zjgulai/lute_skills_starlink
