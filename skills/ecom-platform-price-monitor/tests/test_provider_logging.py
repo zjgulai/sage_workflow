@@ -115,6 +115,27 @@ class ProviderLoggingTests(unittest.TestCase):
         with self.assertRaises(BASE_PROVIDER.ProviderUnavailableError):
             ebay._fetch_via_api("ITEM1", "US")
 
+    def test_ebay_keyword_search_without_credentials_raises_provider_unavailable(self):
+        ebay = EBAY_PROVIDER.EbayProvider(make_config("ebay"))
+
+        with self.assertRaisesRegex(BASE_PROVIDER.ProviderUnavailableError, "not configured"):
+            ebay.search_by_keyword("wireless speaker")
+
+    def test_ebay_keyword_search_placeholder_raises_provider_unavailable(self):
+        config = BASE_PROVIDER.ProviderConfig(
+            name="ebay",
+            type=BASE_PROVIDER.ProviderType.API,
+            config={
+                "app_id": "app",
+                "cert_id": "cert",
+                "dev_id": "dev",
+            },
+        )
+        ebay = EBAY_PROVIDER.EbayProvider(config)
+
+        with self.assertRaisesRegex(BASE_PROVIDER.ProviderUnavailableError, "requires an implemented"):
+            ebay.search_by_keyword("wireless speaker")
+
     def test_unconfigured_marketplace_providers_do_not_write_stdout(self):
         amazon = AMAZON_PROVIDER.AmazonProvider(make_config("amazon"))
         ebay = EBAY_PROVIDER.EbayProvider(make_config("ebay"))

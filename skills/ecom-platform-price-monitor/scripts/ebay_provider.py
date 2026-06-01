@@ -98,12 +98,14 @@ class EbayProvider(BasePriceProvider):
             PriceData 列表
         """
         if not self._has_credentials():
-            LOGGER.warning("eBay API is not configured; keyword search skipped")
-            return []
+            raise ProviderUnavailableError(
+                "eBay API is not configured for keyword search. "
+                "Configure EBAY_APP_ID, EBAY_CERT_ID, and EBAY_DEV_ID."
+            )
 
-        # 实际实现使用 ebay-sdk-python 或 requests
-        LOGGER.info("Searching eBay for %s (limit: %s)", keyword, limit)
-        return []
+        raise ProviderUnavailableError(
+            "eBay keyword search requires an implemented eBay API client."
+        )
 
     def _has_credentials(self) -> bool:
         """检查 API 凭证"""
