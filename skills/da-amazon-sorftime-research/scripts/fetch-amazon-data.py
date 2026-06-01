@@ -215,9 +215,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             data = fetch_from_keepa(asins, args.config)
 
         elif args.source == 'web':
-            print("Note: Web scraping implementation required")
-            print("Ensure compliance with Amazon's terms of service")
-            data = []
+            raise DataFetchError("web source is not implemented; use csv, sp-api, or keepa")
 
         # 验证数据
         if args.validate:

@@ -3,7 +3,11 @@
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
+import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
@@ -49,6 +53,14 @@ class FakeRedditRequests:
 
 
 class SocialDataCollectorTests(unittest.TestCase):
+    def run_main(self, argv: list[str]) -> int:
+        original_argv = sys.argv
+        sys.argv = ["social-data-collector.py", *argv]
+        try:
+            return COLLECTOR.main()
+        finally:
+            sys.argv = original_argv
+
     def test_fetch_twitter_missing_token_raises_collector_error(self):
         with self.assertRaisesRegex(COLLECTOR.CollectorError, "TWITTER_BEARER_TOKEN not set"):
             COLLECTOR.fetch_twitter("brand", 7, "", requests_module=object())
@@ -152,6 +164,25 @@ class SocialDataCollectorTests(unittest.TestCase):
         self.assertEqual("r/ecommerce", rows[0]["mention"])
         self.assertEqual(8, rows[0]["engagement"])
         self.assertEqual("Great brand experience", rows[0]["content"])
+
+    def test_youtube_platform_returns_error_instead_of_empty_success(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "social.csv"
+            stdout = io.StringIO()
+
+            with contextlib.redirect_stdout(stdout):
+                exit_code = self.run_main([
+                    "--platform",
+                    "youtube",
+                    "--query",
+                    "brand",
+                    "--output",
+                    str(output),
+                ])
+
+            self.assertEqual(1, exit_code)
+            self.assertIn("YouTube API collection is not implemented", stdout.getvalue())
+            self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":

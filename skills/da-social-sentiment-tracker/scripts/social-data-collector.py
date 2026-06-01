@@ -171,6 +171,9 @@ def main():
     all_data = []
 
     try:
+        if args.platform == 'youtube':
+            raise CollectorError("YouTube API collection is not implemented; use exported CSV or manual import")
+
         if args.platform in ['twitter', 'all']:
             print("Fetching from Twitter...")
             bearer_token = os.getenv('TWITTER_BEARER_TOKEN')
@@ -192,9 +195,6 @@ def main():
     except CollectorError as exc:
         print(f"Error: {exc}")
         return 1
-
-    if args.platform == 'youtube':
-        print("YouTube API not yet implemented")
 
     save_to_csv(all_data, args.output)
 

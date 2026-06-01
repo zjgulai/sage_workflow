@@ -82,6 +82,17 @@ class AmazonDataToolTests(unittest.TestCase):
         self.assertEqual(1, exit_code)
         self.assertIn("--input required", stdout.getvalue())
 
+    def test_fetch_web_source_returns_error_code(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output = Path(tmpdir) / "out.csv"
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                exit_code = FETCH.main(["--source", "web", "--output", str(output)])
+
+        self.assertEqual(1, exit_code)
+        self.assertIn("web source is not implemented", stdout.getvalue())
+        self.assertFalse(output.exists())
+
     def test_keepa_requires_api_key_without_system_exit(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             config = Path(tmpdir) / "keepa.json"
