@@ -164,6 +164,45 @@ class TestBackupRestore:
         result = backup_now.backup_file("/nonexistent/path/file.py")
         assert result is False
 
+    def test_backup_does_not_swallow_unexpected_copy_errors(self):
+        """测试备份不吞掉实现缺陷类异常"""
+        original_copy2 = backup_now.shutil.copy2
+        backup_now.shutil.copy2 = lambda *args, **kwargs: (_ for _ in ()).throw(TypeError("programming bug"))
+        try:
+            try:
+                backup_now.backup_file(str(self.test_file))
+            except TypeError as exc:
+                assert "programming bug" in str(exc)
+            else:
+                raise AssertionError("TypeError should propagate")
+        finally:
+            backup_now.shutil.copy2 = original_copy2
+
+    def test_restore_does_not_swallow_unexpected_restore_errors(self):
+        """测试恢复不吞掉实现缺陷类异常"""
+        backup_now.backup_file(str(self.test_file))
+        self.test_file.write_text("# Modified\n")
+
+        original_copy2 = restore_file.shutil.copy2
+        calls = {"count": 0}
+
+        def fail_on_restore(*args, **kwargs):
+            calls["count"] += 1
+            if calls["count"] == 1:
+                return original_copy2(*args, **kwargs)
+            raise TypeError("programming bug")
+
+        restore_file.shutil.copy2 = fail_on_restore
+        try:
+            try:
+                restore_file.restore_file(str(self.test_file), latest=True, force=True)
+            except TypeError as exc:
+                assert "programming bug" in str(exc)
+            else:
+                raise AssertionError("TypeError should propagate")
+        finally:
+            restore_file.shutil.copy2 = original_copy2
+
     def test_get_file_hash_consistency(self):
         """测试文件哈希一致性"""
         hash1 = list_history.get_file_hash("/path/to/file.py")

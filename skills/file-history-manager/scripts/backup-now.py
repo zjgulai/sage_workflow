@@ -72,7 +72,7 @@ def backup_file(filepath: str) -> bool:
         print(f"   备份位置: {backup_path}")
         return True
 
-    except Exception as e:
+    except (OSError, shutil.Error) as e:
         print(f"❌ 备份失败: {e}")
         return False
 

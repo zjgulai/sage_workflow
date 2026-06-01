@@ -73,7 +73,7 @@ def show_diff(current: Path, backup: Path):
         for i, line in enumerate(backup_lines[:5], 1):
             print(f"   {i}: {line[:60]}{'...' if len(line) > 60 else ''}")
 
-    except Exception as e:
+    except OSError as e:
         print(f"⚠️  无法生成差异预览: {e}")
 
 
@@ -111,7 +111,7 @@ def restore_file(filepath: str, version: str = None, latest: bool = False, force
     try:
         shutil.copy2(target, bak_path)
         print(f"✅ 当前文件已备份: {bak_path}")
-    except Exception as e:
+    except (OSError, shutil.Error) as e:
         print(f"❌ 备份当前文件失败: {e}")
         return False
 
@@ -120,13 +120,13 @@ def restore_file(filepath: str, version: str = None, latest: bool = False, force
         shutil.copy2(backup, target)
         print(f"✅ 文件已恢复到: {backup.name}")
         return True
-    except Exception as e:
+    except (OSError, shutil.Error) as e:
         print(f"❌ 恢复失败: {e}")
         # 尝试回滚
         try:
             shutil.copy2(bak_path, target)
             print(f"⚠️  已回滚到恢复前状态")
-        except Exception as rollback_error:
+        except (OSError, shutil.Error) as rollback_error:
             print(f"❌ 回滚失败，请手动检查 {bak_path}: {rollback_error}")
         return False
 
