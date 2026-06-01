@@ -10,6 +10,10 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional, Dict, Any, List
 from enum import Enum
+import logging
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class DataSourceType(Enum):
@@ -81,7 +85,7 @@ class BaseSupplierDataSource(ABC):
                 self._cache[supplier_id] = data
                 return data
         except Exception as e:
-            print(f"Primary source {self.config.name} failed: {e}")
+            LOGGER.warning("Primary source %s failed: %s", self.config.name, e)
 
         # 尝试缓存回退
         if supplier_id in self._cache:
@@ -100,7 +104,7 @@ class BaseSupplierDataSource(ABC):
                     if data is not None:
                         return data
                 except Exception as e:
-                    print(f"Fallback source {source.config.name} failed: {e}")
+                    LOGGER.warning("Fallback source %s failed: %s", source.config.name, e)
                     continue
 
         return None

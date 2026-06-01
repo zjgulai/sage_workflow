@@ -5,6 +5,7 @@
 """
 
 from typing import Dict, Optional
+import logging
 import os
 import yaml
 from .base_source import BaseSupplierDataSource, DataSourceConfig, DataSourceType
@@ -12,6 +13,8 @@ from .alibaba_1688 import Alibaba1688Source, Alibaba1688ScraperSource
 from .enterprise_registry import EnterpriseRegistrySource, MockEnterpriseSource
 from .local_cache import SupplierCache
 
+
+LOGGER = logging.getLogger(__name__)
 
 # 全局数据源注册表
 _SOURCE_REGISTRY: Dict[str, type] = {
@@ -55,8 +58,11 @@ def get_data_source(name: str, config: Optional[DataSourceConfig] = None) -> Opt
 
     # 创建新实例
     if name not in _SOURCE_REGISTRY:
-        print(f"Unknown data source: {name}")
-        print(f"Available sources: {list(_SOURCE_REGISTRY.keys())}")
+        LOGGER.warning(
+            "Unknown data source %s. Available sources: %s",
+            name,
+            list(_SOURCE_REGISTRY.keys()),
+        )
         return None
 
     source_class = _SOURCE_REGISTRY[name]

@@ -9,8 +9,11 @@
 
 from typing import Optional, Dict, Any
 import os
-from datetime import datetime
+import logging
 from .base_source import BaseSupplierDataSource, SupplierData, DataSourceConfig, DataSourceType
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class EnterpriseRegistrySource(BaseSupplierDataSource):
@@ -55,14 +58,14 @@ class EnterpriseRegistrySource(BaseSupplierDataSource):
             try:
                 return self._fetch_via_tianyancha(company_name, **kwargs)
             except Exception as e:
-                print(f"Tianyancha fetch failed: {e}")
+                LOGGER.warning("Tianyancha fetch failed: %s", e)
 
         # 其次尝试企查查
         if self._has_qichacha():
             try:
                 return self._fetch_via_qichacha(company_name, **kwargs)
             except Exception as e:
-                print(f"Qichacha fetch failed: {e}")
+                LOGGER.warning("Qichacha fetch failed: %s", e)
 
         # 返回说明
         return self._create_no_api_response(company_name)
@@ -96,11 +99,12 @@ class EnterpriseRegistrySource(BaseSupplierDataSource):
 
     def _create_no_api_response(self, company_name: str) -> Optional[SupplierData]:
         """无 API 时的说明响应"""
-        print(f"企业工商信息 API 未配置。Company: {company_name}")
-        print("可选配置:")
-        print("  1. 天眼查: TIANYANCHA_TOKEN")
-        print("  2. 企查查: QICHACHA_KEY + QICHACHA_SECRET")
-        print("  3. 或使用 Mock 数据")
+        LOGGER.warning(
+            "Enterprise registry API is not configured for company %s. "
+            "Configure TIANYANCHA_TOKEN, or QICHACHA_KEY plus QICHACHA_SECRET, "
+            "or use mock data.",
+            company_name,
+        )
         return None
 
 

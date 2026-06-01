@@ -7,8 +7,11 @@
 
 from typing import Optional, Dict, Any
 import os
-from datetime import datetime
+import logging
 from .base_source import BaseSupplierDataSource, SupplierData, DataSourceConfig, DataSourceType
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class Alibaba1688Source(BaseSupplierDataSource):
@@ -50,7 +53,7 @@ class Alibaba1688Source(BaseSupplierDataSource):
             try:
                 return self._fetch_via_api(supplier_id, **kwargs)
             except Exception as e:
-                print(f"1688 API fetch failed: {e}")
+                LOGGER.warning("1688 API fetch failed: %s", e)
 
         # 返回说明信息
         return self._create_no_api_response(supplier_id)
@@ -71,11 +74,12 @@ class Alibaba1688Source(BaseSupplierDataSource):
 
     def _create_no_api_response(self, supplier_id: str) -> Optional[SupplierData]:
         """无 API 时的说明响应"""
-        print(f"1688 API 未配置。Supplier ID: {supplier_id}")
-        print("建议:")
-        print("1. 申请阿里巴巴开放平台 API 权限")
-        print("2. 配置 ALIBABA_API_KEY 和 ALIBABA_API_SECRET")
-        print("3. 或使用 Mock 数据进行测试")
+        LOGGER.warning(
+            "1688 API is not configured for supplier %s. "
+            "Apply for Alibaba Open Platform API access, configure "
+            "ALIBABA_API_KEY and ALIBABA_API_SECRET, or use mock data.",
+            supplier_id,
+        )
         return None
 
 
@@ -100,6 +104,5 @@ class Alibaba1688ScraperSource(BaseSupplierDataSource):
 
     def fetch_supplier_info(self, supplier_id: str, **kwargs) -> Optional[SupplierData]:
         """通过网页抓取获取"""
-        print("WARNING: 网页抓取存在合规风险")
-        print("建议优先使用官方 API")
+        LOGGER.warning("1688 scraping has compliance risk; prefer the official API")
         return None

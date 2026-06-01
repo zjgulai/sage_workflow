@@ -6,29 +6,42 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import sys
 import types
 import unittest
 from pathlib import Path
 from typing import Any
 
 
-BASE_SOURCE_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "references"
-    / "data_sources"
-    / "base_source.py"
-)
+DATA_SOURCES_DIR = Path(__file__).resolve().parents[1] / "references" / "data_sources"
+PACKAGE_NAME = "supplier_data_sources_under_test"
 
 
-def load_base_source_module() -> types.ModuleType:
-    spec = importlib.util.spec_from_file_location("supplier_base_source", BASE_SOURCE_PATH)
+def load_data_source_module(module_name: str) -> types.ModuleType:
+    if PACKAGE_NAME not in sys.modules:
+        package = types.ModuleType(PACKAGE_NAME)
+        package.__path__ = [str(DATA_SOURCES_DIR)]  # type: ignore[attr-defined]
+        sys.modules[PACKAGE_NAME] = package
+
+    full_name = f"{PACKAGE_NAME}.{module_name}"
+    if full_name in sys.modules:
+        return sys.modules[full_name]
+
+    spec = importlib.util.spec_from_file_location(
+        full_name,
+        DATA_SOURCES_DIR / f"{module_name}.py",
+    )
     module = importlib.util.module_from_spec(spec)
+    sys.modules[full_name] = module
     assert spec.loader is not None
     spec.loader.exec_module(module)
     return module
 
 
-BASE_SOURCE = load_base_source_module()
+BASE_SOURCE = load_data_source_module("base_source")
+ALIBABA_1688 = load_data_source_module("alibaba_1688")
+ENTERPRISE_REGISTRY = load_data_source_module("enterprise_registry")
+FACTORY = load_data_source_module("factory")
 
 
 class NullSource(BASE_SOURCE.BaseSupplierDataSource):
@@ -53,12 +66,34 @@ class BaseSourceFallbackTests(unittest.TestCase):
         primary = NullSource(make_config("primary"))
         fallback = FailingSource(make_config("fallback"))
 
-        output = io.StringIO()
-        with contextlib.redirect_stdout(output):
+        with self.assertLogs(f"{PACKAGE_NAME}.base_source", level="WARNING") as logs:
             result = primary.fetch_with_fallback("supplier-1", fallback_sources=[fallback])
 
         self.assertIsNone(result)
-        self.assertIn("Fallback source fallback failed: boom", output.getvalue())
+        self.assertIn("Fallback source fallback failed: boom", "\n".join(logs.output))
+
+    def test_unconfigured_api_sources_do_not_write_stdout(self):
+        alibaba = ALIBABA_1688.Alibaba1688Source(make_config("alibaba_1688"))
+        enterprise = ENTERPRISE_REGISTRY.EnterpriseRegistrySource(make_config("enterprise_registry"))
+
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            with self.assertLogs(f"{PACKAGE_NAME}.alibaba_1688", level="WARNING"):
+                self.assertIsNone(alibaba.fetch_supplier_info("supplier-1"))
+            with self.assertLogs(f"{PACKAGE_NAME}.enterprise_registry", level="WARNING"):
+                self.assertIsNone(enterprise.fetch_supplier_info("company-1"))
+
+        self.assertEqual("", stdout.getvalue())
+
+    def test_unknown_data_source_lookup_does_not_write_stdout(self):
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            with self.assertLogs(f"{PACKAGE_NAME}.factory", level="WARNING") as logs:
+                result = FACTORY.get_data_source("missing-source")
+
+        self.assertIsNone(result)
+        self.assertIn("Unknown data source missing-source", "\n".join(logs.output))
+        self.assertEqual("", stdout.getvalue())
 
 
 if __name__ == "__main__":
