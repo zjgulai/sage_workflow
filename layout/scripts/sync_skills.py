@@ -264,6 +264,8 @@ FIELDNAMES = [
     "complexity", "dependencies", "compatibility", "quick_tip",
 ]
 
+PRESERVED_MANUAL_FIELDS = ("business_domain", "tech_type", "ecommerce_scenarios", "quick_tip")
+
 RENAMED_SKILL_ALIASES = {
     "cbec-product-data-analyzer": ["cbec-jungle-scout-analyzer"],
 }
@@ -333,6 +335,38 @@ def load_existing_csv(csv_path: Path) -> Dict[str, dict]:
         return {row["name"]: row for row in csv.DictReader(f)}
 
 
+def build_existing_lookup(existing: Dict[str, dict]) -> Dict[str, dict]:
+    """Map current skill names and known historical aliases to their existing CSV rows."""
+    lookup = dict(existing)
+    for current_name, aliases in RENAMED_SKILL_ALIASES.items():
+        if current_name in lookup:
+            continue
+        for alias in aliases:
+            if alias in existing:
+                lookup[current_name] = existing[alias]
+                break
+    return lookup
+
+
+def apply_existing_manual_fields(info: SkillInfo, old: dict) -> None:
+    for field in PRESERVED_MANUAL_FIELDS:
+        old_val = old.get(field, "")
+        if old_val and old_val != "[TODO]":
+            setattr(info, field, old_val)
+
+
+def apply_manual_overrides(info: SkillInfo) -> None:
+    for field, value in MANUAL_FIELD_OVERRIDES.get(info.name, {}).items():
+        setattr(info, field, value)
+
+
+def count_todo_fields(skills: List[SkillInfo]) -> Dict[str, int]:
+    return {
+        field: sum(1 for skill in skills if getattr(skill, field) == "[TODO]")
+        for field in PRESERVED_MANUAL_FIELDS
+    }
+
+
 def clean_for_csv(value: str) -> str:
     if not value:
         return ""
@@ -389,6 +423,7 @@ def main() -> int:
     print(f"Found {len(skill_dirs)} skill directories")
 
     existing = load_existing_csv(csv_path)
+    existing_lookup = build_existing_lookup(existing)
     skills: List[SkillInfo] = []
     new_count = 0
     updated_count = 0
@@ -400,26 +435,14 @@ def main() -> int:
             skipped.append(skill_dir.name)
             continue
 
-        old = None
-        if info.name in existing:
-            old = existing[info.name]
-        else:
-            for alias in RENAMED_SKILL_ALIASES.get(info.name, []):
-                if alias in existing:
-                    old = existing[alias]
-                    break
-
+        old = existing_lookup.get(info.name)
         if old:
-            for field in ("business_domain", "tech_type", "ecommerce_scenarios", "quick_tip"):
-                old_val = old.get(field, "")
-                if old_val and old_val != "[TODO]":
-                    setattr(info, field, old_val)
+            apply_existing_manual_fields(info, old)
             updated_count += 1
         else:
             new_count += 1
 
-        for field, value in MANUAL_FIELD_OVERRIDES.get(info.name, {}).items():
-            setattr(info, field, value)
+        apply_manual_overrides(info)
 
         skills.append(info)
         print(f"  ✅ {info.name}  [{info.complexity or '?'}]  compat={info.compatibility or '∅'}")
@@ -429,11 +452,12 @@ def main() -> int:
         for name in skipped:
             print(f"  - {name}")
 
+    todo_counts = count_todo_fields(skills)
     print(f"\n📊 Summary: total={len(skills)}, new={new_count}, updated={updated_count}")
-    print(f"  TODOs: business_domain={sum(1 for s in skills if s.business_domain == '[TODO]')}, "
-          f"tech_type={sum(1 for s in skills if s.tech_type == '[TODO]')}, "
-          f"ecommerce_scenarios={sum(1 for s in skills if s.ecommerce_scenarios == '[TODO]')}, "
-          f"quick_tip={sum(1 for s in skills if s.quick_tip == '[TODO]')}")
+    print(f"  TODOs: business_domain={todo_counts['business_domain']}, "
+          f"tech_type={todo_counts['tech_type']}, "
+          f"ecommerce_scenarios={todo_counts['ecommerce_scenarios']}, "
+          f"quick_tip={todo_counts['quick_tip']}")
 
     if args.dry_run:
         print("\n💡 Dry-run mode: CSV not written.")

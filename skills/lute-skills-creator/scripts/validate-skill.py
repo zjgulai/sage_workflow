@@ -41,12 +41,14 @@ class SkillValidator:
     
     # 建议的目录结构
     ALLOWED_DIRS = {'scripts', 'references', 'assets', 'examples', 'tests', 'templates', 'eval-reports'}
+    ORDERED_ALLOWED_DIRS = tuple(sorted(ALLOWED_DIRS))
 
     # 必需目录（根据 Universal Skill Schema - 仅 SKILL.md 是必需的）
     REQUIRED_DIRS = set()  # 所有目录现在都是可选的
 
     # 推荐目录（complex 级别推荐有 references/）
     RECOMMENDED_DIRS = {'references'}  # complex 级别推荐
+    ORDERED_RECOMMENDED_DIRS = tuple(sorted(RECOMMENDED_DIRS))
 
     # 必需文件
     REQUIRED_FILES = {'SKILL.md'}
@@ -56,6 +58,13 @@ class SkillValidator:
 
     # 元数据目录
     META_DIR = '.skill-meta'
+    LOCAL_FILE_EXTENSIONS = r"(?:md|py|sh|js|json|yaml|yml|txt|csv|png|jpg|jpeg|gif|svg)"
+    REFERENCE_RE = re.compile(
+        rf'`(?P<backtick>[^`]+\.{LOCAL_FILE_EXTENSIONS})`|'
+        rf'\[(?P<bracket>[^\]]+\.{LOCAL_FILE_EXTENSIONS})\]|'
+        rf'(?<![\w./-])(?P<local>(?:references|scripts|examples|assets)/[\w\-./]+\.{LOCAL_FILE_EXTENSIONS})',
+        re.IGNORECASE,
+    )
     
     def __init__(self, skill_path: Path):
         self.skill_path = Path(skill_path)
@@ -144,7 +153,7 @@ class SkillValidator:
     def _validate_recommended_dirs(self):
         """Validate directory recommendations that depend on parsed frontmatter."""
         complexity = self.frontmatter.get('complexity', 'standard')
-        for recommended_dir in sorted(self.RECOMMENDED_DIRS):
+        for recommended_dir in self.ORDERED_RECOMMENDED_DIRS:
             dir_path = self.skill_path / recommended_dir
             if not dir_path.exists():
                 if complexity == 'complex':
@@ -345,19 +354,9 @@ class SkillValidator:
     
     def _extract_references(self):
         """Extract referenced files from body"""
-        local_file_extensions = r"(?:md|py|sh|js|json|yaml|yml|txt|csv|png|jpg|jpeg|gif|svg)"
-        # 匹配各种引用格式
-        patterns = [
-            r'`(?P<path>[^`]+\.(?:md|py|sh|js|json))`',  # `file.md`
-            r'\[(?P<path>[^\]]+\.(?:md|py|sh|js|json))\]',  # [file.md]
-            rf'(?<![\w./-])(?P<path>(?:references|scripts|examples|assets)/[\w\-./]+\.{local_file_extensions})',
-        ]
-
-        for pattern in patterns:
-            matches = re.finditer(pattern, self.body, re.IGNORECASE)
-            for match in matches:
-                ref = match.group('path').rstrip('.,;)')
-                self.referenced_files.add(ref)
+        for match in self.REFERENCE_RE.finditer(self.body):
+            ref = next(value for value in match.groupdict().values() if value)
+            self.referenced_files.add(ref.rstrip('.,;)'))
     
     def _validate_resources(self):
         """Validate resource files"""
@@ -373,7 +372,7 @@ class SkillValidator:
                             f"Referenced file not found: {ref}")
         
         # 检查各资源目录
-        for dir_name in sorted(self.ALLOWED_DIRS):
+        for dir_name in self.ORDERED_ALLOWED_DIRS:
             dir_path = self.skill_path / dir_name
             if dir_path.exists():
                 files = sorted(dir_path.iterdir())
