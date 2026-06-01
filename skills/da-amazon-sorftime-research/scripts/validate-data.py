@@ -7,10 +7,48 @@
 import argparse
 import csv
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
+from typing import Optional, Union
 
 
-def validate_csv(input_file):
+CsvPath = Union[str, Path]
+
+
+def row_text(row: dict[str, object], field: str) -> str:
+    value = row.get(field, "")
+    return "" if value is None else str(value).strip()
+
+
+def parse_decimal(row: dict[str, object], field: str, row_number: int, errors: list[str]) -> Optional[Decimal]:
+    value = row_text(row, field)
+    if not value:
+        errors.append(f"Row {row_number}: Missing required field '{field}'")
+        return None
+
+    try:
+        number = Decimal(value.replace(",", ""))
+    except InvalidOperation:
+        errors.append(f"Row {row_number}: Invalid {field} value")
+        return None
+
+    if not number.is_finite():
+        errors.append(f"Row {row_number}: Invalid {field} value")
+        return None
+
+    return number
+
+
+def validate_non_negative_int(row: dict[str, object], field: str, row_number: int, errors: list[str]) -> None:
+    number = parse_decimal(row, field, row_number, errors)
+    if number is None:
+        return
+
+    if not number.is_finite() or number != number.to_integral_value() or number < 0:
+        errors.append(f"Row {row_number}: Invalid {field} value")
+
+
+def validate_csv(input_file: CsvPath) -> tuple[list[str], list[str]]:
     """验证CSV文件"""
     errors = []
     warnings = []
@@ -19,6 +57,9 @@ def validate_csv(input_file):
 
     with open(input_file, 'r', encoding='utf-8') as f:
         reader = csv.DictReader(f)
+        if not reader.fieldnames:
+            errors.append("CSV header row is missing")
+            return errors, warnings
 
         # 检查必需字段
         missing_fields = set(required_fields) - set(reader.fieldnames)
@@ -28,38 +69,43 @@ def validate_csv(input_file):
         # 检查数据
         for i, row in enumerate(reader, 1):
             # ASIN格式检查
-            asin = row.get('asin', '')
-            if not asin.startswith('B'):
+            asin = row_text(row, 'asin')
+            if not asin:
+                errors.append(f"Row {i}: Missing required field 'asin'")
+            elif not asin.startswith('B'):
                 errors.append(f"Row {i}: Invalid ASIN format '{asin}'")
 
             # 价格检查
-            try:
-                price = float(row.get('price', 0))
+            price = parse_decimal(row, 'price', i, errors)
+            if price is not None:
                 if price <= 0:
                     warnings.append(f"Row {i}: Price is zero or negative")
-            except ValueError:
-                errors.append(f"Row {i}: Invalid price value")
 
             # 评分检查
-            try:
-                rating = float(row.get('rating', 0))
-                if not (1.0 <= rating <= 5.0):
+            rating = parse_decimal(row, 'rating', i, errors)
+            if rating is not None:
+                if not rating.is_finite() or not (Decimal('1.0') <= rating <= Decimal('5.0')):
                     warnings.append(f"Row {i}: Rating {rating} out of range")
-            except ValueError:
-                errors.append(f"Row {i}: Invalid rating value")
+
+            validate_non_negative_int(row, 'review_count', i, errors)
+            validate_non_negative_int(row, 'bsr', i, errors)
 
     return errors, warnings
 
 
-def main():
+def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description='Validate Amazon data CSV')
     parser.add_argument('--input', required=True, help='Input CSV file')
     parser.add_argument('--strict', action='store_true',
                         help='Treat warnings as errors')
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    errors, warnings = validate_csv(args.input)
+    try:
+        errors, warnings = validate_csv(args.input)
+    except (OSError, csv.Error) as exc:
+        print(f"Error: {exc}")
+        return 1
 
     print(f"\nValidation Results for: {args.input}")
     print("=" * 50)
