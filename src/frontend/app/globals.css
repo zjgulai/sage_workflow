@@ -609,3 +609,563 @@ button {
     width: 104px;
   }
 }
+
+.app-frame {
+  background:
+    radial-gradient(circle at 80% 0%, rgba(75, 163, 183, 0.18), transparent 28rem),
+    linear-gradient(135deg, #07101a 0%, #0b1420 54%, #152a3e 100%);
+  color: var(--trade-ivory);
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  background:
+    linear-gradient(180deg, rgba(244, 237, 220, 0.08), rgba(244, 237, 220, 0.02)),
+    rgba(7, 16, 26, 0.92);
+  border-right: 1px solid rgba(244, 237, 220, 0.16);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 26px;
+  position: sticky;
+  top: 0;
+}
+
+.app-brand {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+.app-brand span {
+  align-items: center;
+  background: var(--trade-ivory);
+  border-radius: 50%;
+  color: var(--ink-navy);
+  display: inline-grid;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  height: 42px;
+  place-items: center;
+  width: 42px;
+}
+
+.app-brand strong,
+.app-topbar h1,
+.recommendation-card h2,
+.risk-ledger-panel h2,
+.recent-run-table h2,
+.input-ledger h2,
+.rule-table h2,
+.catalog-card h2 {
+  font-family: "Fraunces", serif;
+}
+
+.app-sidebar nav {
+  display: grid;
+  gap: 10px;
+}
+
+.app-sidebar nav a {
+  border: 1px solid rgba(244, 237, 220, 0.12);
+  border-radius: 999px;
+  color: rgba(244, 237, 220, 0.76);
+  padding: 12px 14px;
+}
+
+.sidebar-ledger {
+  background: rgba(244, 237, 220, 0.08);
+  border: 1px solid rgba(244, 237, 220, 0.14);
+  border-radius: 22px;
+  margin-top: auto;
+  padding: 18px;
+}
+
+.sidebar-ledger span,
+.sync-badge span {
+  color: rgba(244, 237, 220, 0.62);
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sidebar-ledger strong,
+.sidebar-ledger small {
+  display: block;
+}
+
+.sidebar-ledger strong {
+  color: var(--route-cyan);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.sidebar-ledger small {
+  color: rgba(244, 237, 220, 0.66);
+  line-height: 1.45;
+}
+
+.app-main {
+  padding: 32px;
+}
+
+.app-topbar {
+  align-items: end;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  margin: 0 auto 30px;
+  max-width: 1180px;
+}
+
+.app-topbar h1 {
+  font-size: clamp(2.4rem, 5vw, 5.2rem);
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  margin: 8px 0 0;
+  max-width: 860px;
+}
+
+.sync-badge {
+  background: rgba(244, 237, 220, 0.1);
+  border: 1px solid rgba(244, 237, 220, 0.18);
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.sync-badge strong {
+  display: block;
+  margin-top: 8px;
+}
+
+.command-kpi-grid,
+.command-grid,
+.workflow-strip,
+.planner-grid,
+.catalog-layout {
+  margin: 0 auto;
+  max-width: 1180px;
+}
+
+.command-kpi-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.command-kpi-card,
+.recommendation-card,
+.risk-ledger-panel,
+.workflow-ticket,
+.recent-run-table,
+.planner-console,
+.node-card,
+.input-ledger,
+.rule-table,
+.workflow-switcher,
+.catalog-controls,
+.catalog-card {
+  border: 1px solid rgba(244, 237, 220, 0.16);
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.22);
+}
+
+.command-kpi-card {
+  background: rgba(244, 237, 220, 0.9);
+  border-radius: 24px;
+  color: var(--ink-navy);
+  padding: 22px;
+}
+
+.command-kpi-card span,
+.workflow-ticket span,
+.catalog-card span,
+.catalog-card em,
+.node-card span,
+.planner-verdict span {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.command-kpi-card strong {
+  display: block;
+  font-family: "Fraunces", serif;
+  font-size: 2.6rem;
+  line-height: 1;
+  margin: 16px 0 10px;
+}
+
+.command-kpi-card p,
+.recommendation-card p,
+.risk-ledger-panel li,
+.workflow-ticket p,
+.recent-run-table p,
+.planner-verdict p,
+.catalog-card p,
+.catalog-card dd {
+  line-height: 1.45;
+}
+
+.command-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1.2fr 0.8fr;
+  margin-top: 18px;
+}
+
+.recommendation-card,
+.risk-ledger-panel,
+.recent-run-table,
+.planner-console,
+.input-ledger,
+.rule-table,
+.workflow-switcher,
+.catalog-controls {
+  background: rgba(244, 237, 220, 0.9);
+  border-radius: 28px;
+  color: var(--ink-navy);
+  padding: 26px;
+}
+
+.recommendation-card h2,
+.risk-ledger-panel h2,
+.recent-run-table h2,
+.input-ledger h2,
+.rule-table h2 {
+  font-size: clamp(1.8rem, 3vw, 3.2rem);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin: 8px 0 16px;
+}
+
+.recommendation-card a {
+  background: var(--ink-navy);
+  border-radius: 999px;
+  color: var(--trade-ivory);
+  display: inline-flex;
+  font-weight: 700;
+  margin-top: 14px;
+  padding: 12px 16px;
+}
+
+.workflow-strip {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.workflow-ticket {
+  background: rgba(11, 20, 32, 0.76);
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 22px;
+  position: relative;
+}
+
+.workflow-ticket::before,
+.node-card::before {
+  border-radius: 999px;
+  content: "";
+  height: 8px;
+  left: 18px;
+  position: absolute;
+  right: 18px;
+  top: 14px;
+}
+
+.workflow-ticket h2 {
+  font-family: "Fraunces", serif;
+  font-size: 1.5rem;
+  line-height: 1;
+  margin: 28px 0 12px;
+}
+
+.recent-run-table {
+  margin: 18px auto 0;
+  max-width: 1180px;
+}
+
+.recent-run-table article {
+  align-items: center;
+  border-top: 1px solid rgba(17, 24, 39, 0.14);
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1.2fr 0.8fr 100px 1.4fr;
+  padding: 14px 0;
+}
+
+.recent-run-table em {
+  border: 1px solid rgba(17, 24, 39, 0.18);
+  border-radius: 999px;
+  font-style: normal;
+  justify-self: start;
+  padding: 6px 10px;
+}
+
+.planner-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.planner-console label,
+.catalog-controls label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.planner-console textarea,
+.catalog-controls input {
+  background: rgba(17, 24, 39, 0.08);
+  border: 1px solid rgba(17, 24, 39, 0.18);
+  border-radius: 18px;
+  color: var(--ink-navy);
+  font: inherit;
+  padding: 16px;
+  width: 100%;
+}
+
+.planner-verdict {
+  background: var(--ink-navy);
+  border-radius: 22px;
+  color: var(--trade-ivory);
+  margin-top: 16px;
+  padding: 20px;
+}
+
+.planner-verdict strong {
+  display: block;
+  font-family: "Fraunces", serif;
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-top: 10px;
+}
+
+.node-canvas {
+  display: grid;
+  gap: 14px;
+}
+
+.node-card {
+  background: rgba(244, 237, 220, 0.9);
+  border-radius: 22px;
+  color: var(--ink-navy);
+  padding: 30px 20px 20px;
+  position: relative;
+}
+
+.node-card strong {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1rem;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.node-card small {
+  color: var(--storm-gray);
+}
+
+.input-ledger,
+.rule-table,
+.workflow-switcher {
+  grid-column: span 1;
+}
+
+.input-ledger ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.rule-rows {
+  display: grid;
+  gap: 10px;
+}
+
+.rule-row {
+  align-items: center;
+  background: rgba(17, 24, 39, 0.07);
+  border-radius: 16px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 90px 100px minmax(0, 1fr) 88px;
+  padding: 12px;
+}
+
+.rule-row span,
+.rule-row small,
+.rule-row em {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.rule-row small {
+  overflow-wrap: anywhere;
+}
+
+.rule-row em {
+  color: var(--customs-red);
+  font-style: normal;
+}
+
+.workflow-switcher {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.workflow-switcher button,
+.domain-pills button {
+  background: transparent;
+  border: 1px solid rgba(17, 24, 39, 0.2);
+  border-radius: 999px;
+  color: var(--ink-navy);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 13px;
+}
+
+.workflow-switcher button.is-active,
+.domain-pills button.is-active {
+  background: var(--ink-navy);
+  color: var(--trade-ivory);
+}
+
+.catalog-layout {
+  display: grid;
+  gap: 18px;
+}
+
+.domain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.catalog-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.catalog-card {
+  background: rgba(244, 237, 220, 0.92);
+  border-radius: 26px;
+  color: var(--ink-navy);
+  padding: 24px;
+}
+
+.catalog-card div {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.catalog-card span {
+  color: var(--customs-red);
+}
+
+.catalog-card em {
+  border: 1px solid rgba(17, 24, 39, 0.2);
+  border-radius: 999px;
+  font-style: normal;
+  padding: 6px 10px;
+}
+
+.catalog-card h2 {
+  font-size: 2rem;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+
+.catalog-card dl {
+  display: grid;
+  gap: 6px 12px;
+  grid-template-columns: 70px minmax(0, 1fr);
+}
+
+.catalog-card dt {
+  color: var(--storm-gray);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.catalog-card dd {
+  margin: 0;
+}
+
+@media (max-width: 1040px) {
+  .app-frame {
+    grid-template-columns: 1fr;
+  }
+
+  .app-sidebar {
+    min-height: auto;
+    position: static;
+  }
+
+  .app-sidebar nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sidebar-ledger {
+    margin-top: 18px;
+  }
+
+  .command-kpi-grid,
+  .workflow-strip,
+  .planner-grid,
+  .catalog-grid,
+  .command-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .app-topbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-main,
+  .app-sidebar {
+    padding: 20px;
+  }
+
+  .app-sidebar nav,
+  .command-kpi-grid,
+  .workflow-strip,
+  .planner-grid,
+  .catalog-grid,
+  .command-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recent-run-table article,
+  .rule-row {
+    align-items: start;
+    grid-template-columns: 1fr;
+  }
+}

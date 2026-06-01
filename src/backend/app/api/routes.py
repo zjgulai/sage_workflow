@@ -9,10 +9,12 @@ from app.schemas.skill import (
     HealthResponse,
     RouteIntentRequest,
     RouteIntentResponse,
+    RoutingRulesResponse,
     SkillCatalogResponse,
     SkillSummary,
     WorkflowTemplate,
 )
+from app.services.routing_rules import RoutingRulesService
 from app.services.skill_index import SkillIndexService
 from app.services.workflows import WorkflowService
 
@@ -27,6 +29,11 @@ def get_skill_service() -> SkillIndexService:
 @lru_cache(maxsize=1)
 def get_workflow_service() -> WorkflowService:
     return WorkflowService(get_skill_service())
+
+
+@lru_cache(maxsize=1)
+def get_routing_rules_service() -> RoutingRulesService:
+    return RoutingRulesService(get_settings())
 
 
 @router.get("/health", response_model=HealthResponse)
@@ -66,6 +73,14 @@ async def list_workflows(
     service: WorkflowService = Depends(get_workflow_service),
 ) -> list[WorkflowTemplate]:
     return service.list_templates()
+
+
+@router.get("/routing-rules", response_model=RoutingRulesResponse)
+async def list_routing_rules(
+    route_group: str | None = Query(default=None),
+    service: RoutingRulesService = Depends(get_routing_rules_service),
+) -> RoutingRulesResponse:
+    return service.list_rules(route_group=route_group)
 
 
 @router.post("/route-intent", response_model=RouteIntentResponse)

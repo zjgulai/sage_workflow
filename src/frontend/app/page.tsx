@@ -91,7 +91,7 @@ export default function Home() {
               inventory risk, and skill graph knowledge into explainable next actions.
             </p>
             <div className="hero-actions">
-              <a className="primary-cta" href="#command">
+              <a className="primary-cta" href="/app">
                 Enter Command Center
               </a>
               <a className="secondary-cta" href="#workflows">

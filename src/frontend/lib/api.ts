@@ -27,6 +27,33 @@ export type WorkflowTemplate = {
   recommended_outputs: string[];
 };
 
+export type RouteRule = {
+  rule_id: string;
+  route_group: string;
+  from_code: string;
+  to_code: string;
+  condition: string;
+  threshold: number;
+  priority: number;
+  fallback: string;
+  conflict_codes: string[];
+  description: string;
+};
+
+export type ConflictCode = {
+  code: string;
+  description: string;
+  arbitration: string;
+};
+
+export type RoutingRulesResponse = {
+  version: string;
+  updated: string;
+  total: number;
+  conflict_codes: ConflictCode[];
+  rules: RouteRule[];
+};
+
 export type RouteIntentResponse = {
   workflow_id: string;
   confidence: number;
@@ -60,6 +87,11 @@ export function getSkills(): Promise<SkillCatalogResponse> {
 
 export function getWorkflows(): Promise<WorkflowTemplate[]> {
   return requestJson<WorkflowTemplate[]>("/api/workflows");
+}
+
+export function getRoutingRules(routeGroup?: string): Promise<RoutingRulesResponse> {
+  const query = routeGroup ? `?route_group=${encodeURIComponent(routeGroup)}` : "";
+  return requestJson<RoutingRulesResponse>(`/api/routing-rules${query}`);
 }
 
 export function routeIntent(intent: string): Promise<RouteIntentResponse> {

@@ -24,3 +24,12 @@ pnpm dev
 ```
 
 The frontend can run without the backend for the landing experience. Runtime API helpers use `NEXT_PUBLIC_API_BASE_URL`, defaulting to `http://localhost:8000`.
+
+## Routes
+
+- `/`: product landing page.
+- `/app`: command center for signals, recommended workflow, recent runs, and risk ledger.
+- `/app/workflows`: interactive workflow builder with deterministic intent preview.
+- `/app/skills`: searchable skill catalog preview.
+
+The `/app` routes use local build-safe data from `lib/workflow-data.ts` for the MVP interface. API helpers in `lib/api.ts` mirror the backend contracts for later live data binding.

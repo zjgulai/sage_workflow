@@ -38,6 +38,33 @@ class WorkflowTemplate(BaseModel):
     recommended_outputs: list[str]
 
 
+class ConflictCode(BaseModel):
+    code: str
+    description: str
+    arbitration: str
+
+
+class RouteRule(BaseModel):
+    rule_id: str
+    route_group: str
+    from_code: str
+    to_code: str
+    condition: str
+    threshold: float
+    priority: int
+    fallback: str
+    conflict_codes: list[str]
+    description: str
+
+
+class RoutingRulesResponse(BaseModel):
+    version: str
+    updated: str
+    total: int
+    conflict_codes: list[ConflictCode]
+    rules: list[RouteRule]
+
+
 class RouteIntentRequest(BaseModel):
     intent: str = Field(min_length=2, max_length=500)
 

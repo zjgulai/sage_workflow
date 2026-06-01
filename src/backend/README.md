@@ -28,3 +28,12 @@ The backend reads the repository root from `LUTE_SKILLS_ROOT` when set. Otherwis
 - `layout/routing_rules.yaml`
 
 MVP scope is read-only indexing and route explanation. It does not execute external marketplace APIs or run arbitrary skills.
+
+## API
+
+- `GET /api/health`: service and repository source paths.
+- `GET /api/skills`: searchable skill catalog from `layout/skills_structure.csv`.
+- `GET /api/skills/{name}`: skill detail by canonical directory name.
+- `GET /api/workflows`: four cross-border ecommerce workflow templates.
+- `GET /api/routing-rules`: normalized route rules from `layout/routing_rules.yaml`.
+- `POST /api/route-intent`: deterministic intent-to-workflow recommendation.
