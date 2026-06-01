@@ -23,6 +23,14 @@ class DataSourceType(Enum):
     LOCAL = "local"                # 本地缓存/文件
 
 
+class DataSourceError(RuntimeError):
+    """Expected operational failure from a supplier data source."""
+
+
+class DataSourceUnavailableError(DataSourceError):
+    """Data source cannot serve data because integration or credentials are unavailable."""
+
+
 @dataclass
 class SupplierData:
     """标准化供应商数据结构"""
@@ -84,7 +92,7 @@ class BaseSupplierDataSource(ABC):
             if data is not None:
                 self._cache[supplier_id] = data
                 return data
-        except Exception as e:
+        except DataSourceError as e:
             LOGGER.warning("Primary source %s failed: %s", self.config.name, e)
 
         # 尝试缓存回退
@@ -103,7 +111,7 @@ class BaseSupplierDataSource(ABC):
                     data = source.fetch_supplier_info(supplier_id, **kwargs)
                     if data is not None:
                         return data
-                except Exception as e:
+                except DataSourceError as e:
                     LOGGER.warning("Fallback source %s failed: %s", source.config.name, e)
                     continue
 

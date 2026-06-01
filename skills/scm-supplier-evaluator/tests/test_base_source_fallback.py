@@ -51,7 +51,7 @@ class NullSource(BASE_SOURCE.BaseSupplierDataSource):
 
 class FailingSource(BASE_SOURCE.BaseSupplierDataSource):
     def fetch_supplier_info(self, supplier_id: str, **kwargs: Any) -> None:
-        raise RuntimeError("boom")
+        raise BASE_SOURCE.DataSourceError("boom")
 
 
 def make_config(name: str) -> Any:
@@ -71,6 +71,36 @@ class BaseSourceFallbackTests(unittest.TestCase):
 
         self.assertIsNone(result)
         self.assertIn("Fallback source fallback failed: boom", "\n".join(logs.output))
+
+    def test_primary_exception_is_reported(self):
+        primary = FailingSource(make_config("primary"))
+
+        with self.assertLogs(f"{PACKAGE_NAME}.base_source", level="WARNING") as logs:
+            result = primary.fetch_with_fallback("supplier-1")
+
+        self.assertIsNone(result)
+        self.assertIn("Primary source primary failed: boom", "\n".join(logs.output))
+
+    def test_base_source_does_not_swallow_unexpected_exceptions(self):
+        class BuggySource(BASE_SOURCE.BaseSupplierDataSource):
+            def fetch_supplier_info(self, supplier_id: str, **kwargs: Any) -> None:
+                raise TypeError("programming bug")
+
+        source = BuggySource(make_config("buggy"))
+
+        with self.assertRaisesRegex(TypeError, "programming bug"):
+            source.fetch_with_fallback("supplier-1")
+
+    def test_unimplemented_api_placeholders_raise_data_source_unavailable(self):
+        alibaba = ALIBABA_1688.Alibaba1688Source(make_config("alibaba_1688"))
+        enterprise = ENTERPRISE_REGISTRY.EnterpriseRegistrySource(make_config("enterprise_registry"))
+
+        with self.assertRaises(BASE_SOURCE.DataSourceUnavailableError):
+            alibaba._fetch_via_api("supplier-1")
+        with self.assertRaises(BASE_SOURCE.DataSourceUnavailableError):
+            enterprise._fetch_via_tianyancha("company-1")
+        with self.assertRaises(BASE_SOURCE.DataSourceUnavailableError):
+            enterprise._fetch_via_qichacha("company-1")
 
     def test_unconfigured_api_sources_do_not_write_stdout(self):
         alibaba = ALIBABA_1688.Alibaba1688Source(make_config("alibaba_1688"))

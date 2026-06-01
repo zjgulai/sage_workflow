@@ -7,10 +7,17 @@
 - 企查查 API（需申请）
 """
 
-from typing import Optional, Dict, Any
+from typing import Optional
 import os
 import logging
-from .base_source import BaseSupplierDataSource, SupplierData, DataSourceConfig, DataSourceType
+from .base_source import (
+    BaseSupplierDataSource,
+    DataSourceConfig,
+    DataSourceError,
+    DataSourceType,
+    DataSourceUnavailableError,
+    SupplierData,
+)
 
 
 LOGGER = logging.getLogger(__name__)
@@ -57,14 +64,14 @@ class EnterpriseRegistrySource(BaseSupplierDataSource):
         if self._has_tianyancha():
             try:
                 return self._fetch_via_tianyancha(company_name, **kwargs)
-            except Exception as e:
+            except DataSourceError as e:
                 LOGGER.warning("Tianyancha fetch failed: %s", e)
 
         # 其次尝试企查查
         if self._has_qichacha():
             try:
                 return self._fetch_via_qichacha(company_name, **kwargs)
-            except Exception as e:
+            except DataSourceError as e:
                 LOGGER.warning("Qichacha fetch failed: %s", e)
 
         # 返回说明
@@ -83,7 +90,7 @@ class EnterpriseRegistrySource(BaseSupplierDataSource):
         """通过天眼查 API 获取"""
         # 实际实现使用天眼查开放平台 API
         # 文档：https://openapi.tianyancha.com/
-        raise NotImplementedError(
+        raise DataSourceUnavailableError(
             "天眼查 API 需要申请开放平台权限。\n"
             "或使用 Mock 数据进行测试。"
         )
@@ -92,7 +99,7 @@ class EnterpriseRegistrySource(BaseSupplierDataSource):
         """通过企查查 API 获取"""
         # 实际实现使用企查查 API
         # 文档：https://www.qcc.com/
-        raise NotImplementedError(
+        raise DataSourceUnavailableError(
             "企查查 API 需要申请权限。\n"
             "或使用 Mock 数据进行测试。"
         )

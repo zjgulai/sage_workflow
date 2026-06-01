@@ -5,10 +5,17 @@
 注意：1688 数据获取需要遵守平台规则
 """
 
-from typing import Optional, Dict, Any
+from typing import Optional
 import os
 import logging
-from .base_source import BaseSupplierDataSource, SupplierData, DataSourceConfig, DataSourceType
+from .base_source import (
+    BaseSupplierDataSource,
+    DataSourceConfig,
+    DataSourceError,
+    DataSourceType,
+    DataSourceUnavailableError,
+    SupplierData,
+)
 
 
 LOGGER = logging.getLogger(__name__)
@@ -52,7 +59,7 @@ class Alibaba1688Source(BaseSupplierDataSource):
         if self.config.config.get('use_api') and self._has_api_credentials():
             try:
                 return self._fetch_via_api(supplier_id, **kwargs)
-            except Exception as e:
+            except DataSourceError as e:
                 LOGGER.warning("1688 API fetch failed: %s", e)
 
         # 返回说明信息
@@ -67,7 +74,7 @@ class Alibaba1688Source(BaseSupplierDataSource):
         """通过 1688 API 获取"""
         # 实际实现需要使用阿里巴巴开放平台 SDK
         # 文档：https://open.1688.com/api/apiDoc.htm
-        raise NotImplementedError(
+        raise DataSourceUnavailableError(
             "1688 API 需要申请阿里巴巴开放平台权限。\n"
             "或使用 Mock 数据进行测试。"
         )
