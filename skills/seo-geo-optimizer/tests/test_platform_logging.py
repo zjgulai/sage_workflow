@@ -47,7 +47,7 @@ FACTORY = load_platform_module("factory")
 
 class FailingAdapter(BASE_PLATFORM.BasePlatformAdapter):
     def check_visibility(self, url: str, query: str, **kwargs: Any) -> Optional[object]:
-        raise RuntimeError("boom")
+        raise BASE_PLATFORM.PlatformError("boom")
 
     def is_available(self) -> bool:
         return True
@@ -79,6 +79,61 @@ class PlatformLoggingTests(unittest.TestCase):
 
         self.assertIsNone(result["google_sge"])
         self.assertIn("Error checking google_sge: boom", "\n".join(logs.output))
+
+    def test_checker_does_not_swallow_unexpected_adapter_exceptions(self):
+        class BuggyAdapter(BASE_PLATFORM.BasePlatformAdapter):
+            def check_visibility(self, url: str, query: str, **kwargs: Any) -> Optional[object]:
+                raise TypeError("programming bug")
+
+            def is_available(self) -> bool:
+                return True
+
+        checker = CHECKER.GEOChecker({"google_sge": BuggyAdapter(make_config("google_sge"))})
+
+        with self.assertRaisesRegex(TypeError, "programming bug"):
+            checker.check_all("https://example.com", "best baby monitor")
+
+    def test_coverage_summary_does_not_swallow_unexpected_exceptions(self):
+        class BuggyCoverageAdapter(BASE_PLATFORM.BasePlatformAdapter):
+            def check_visibility(self, url: str, query: str, **kwargs: Any) -> Optional[object]:
+                return None
+
+            def is_available(self) -> bool:
+                return True
+
+            def get_sge_coverage(self, url: str) -> dict[str, Any]:
+                raise TypeError("programming bug")
+
+        checker = CHECKER.GEOChecker({"google_sge": BuggyCoverageAdapter(make_config("google_sge"))})
+
+        with self.assertRaisesRegex(TypeError, "programming bug"):
+            checker.get_coverage_summary("https://example.com")
+
+    def test_coverage_summary_reports_expected_platform_errors(self):
+        class FailingCoverageAdapter(BASE_PLATFORM.BasePlatformAdapter):
+            def check_visibility(self, url: str, query: str, **kwargs: Any) -> Optional[object]:
+                return None
+
+            def is_available(self) -> bool:
+                return True
+
+            def get_sge_coverage(self, url: str) -> dict[str, Any]:
+                raise BASE_PLATFORM.PlatformError("service unavailable")
+
+        checker = CHECKER.GEOChecker({"google_sge": FailingCoverageAdapter(make_config("google_sge"))})
+
+        summary = checker.get_coverage_summary("https://example.com")
+
+        self.assertEqual("service unavailable", summary["platforms"]["google_sge"]["error"])
+
+    def test_unimplemented_platform_placeholders_raise_platform_unavailable(self):
+        google = GOOGLE_SGE.GoogleSGEAdapter(make_config("google_sge"))
+        bing = BING_COPILOT.BingCopilotAdapter(make_config("bing_copilot"))
+
+        with self.assertRaises(BASE_PLATFORM.PlatformUnavailableError):
+            google._fetch_via_search_console("https://example.com", "query")
+        with self.assertRaises(BASE_PLATFORM.PlatformUnavailableError):
+            bing._fetch_via_bing_api("https://example.com", "query")
 
     def test_unknown_platform_lookup_does_not_write_stdout(self):
         checker = CHECKER.GEOChecker({})

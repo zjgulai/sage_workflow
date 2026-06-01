@@ -8,7 +8,14 @@ Google SGE (Search Generative Experience) 适配器
 import os
 import logging
 from typing import Optional, Dict, Any
-from .base_platform import BasePlatformAdapter, VisibilityReport, PlatformConfig, PlatformType
+from .base_platform import (
+    BasePlatformAdapter,
+    PlatformConfig,
+    PlatformError,
+    PlatformType,
+    PlatformUnavailableError,
+    VisibilityReport,
+)
 
 
 LOGGER = logging.getLogger(__name__)
@@ -63,7 +70,7 @@ class GoogleSGEAdapter(BasePlatformAdapter):
             # 实际实现需要使用 Search Console API
             # 检查特定 URL 在特定查询中的表现
             return self._fetch_via_search_console(url, query, **kwargs)
-        except Exception as e:
+        except PlatformError as e:
             LOGGER.warning("Google SGE check failed: %s", e)
             return None
 
@@ -76,7 +83,7 @@ class GoogleSGEAdapter(BasePlatformAdapter):
         # service = build('webmasters', 'v3', credentials=credentials)
         # ... 查询数据 ...
 
-        raise NotImplementedError(
+        raise PlatformUnavailableError(
             "Google SGE 可见性检查需要 Search Console API 权限。\n"
             "或使用 Mock 数据进行测试。"
         )

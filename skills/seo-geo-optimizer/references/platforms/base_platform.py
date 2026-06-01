@@ -18,6 +18,14 @@ class PlatformType(Enum):
     PERPLEXITY = "perplexity"
 
 
+class PlatformError(RuntimeError):
+    """Expected operational failure from an AI search platform adapter."""
+
+
+class PlatformUnavailableError(PlatformError):
+    """Platform adapter cannot serve data because integration or credentials are unavailable."""
+
+
 @dataclass
 class VisibilityReport:
     """AI 搜索可见性报告"""

@@ -7,7 +7,7 @@ GEO 检查器
 import logging
 from typing import Dict, List, Optional, Any
 from datetime import datetime
-from .base_platform import BasePlatformAdapter, VisibilityReport
+from .base_platform import BasePlatformAdapter, PlatformError, VisibilityReport
 
 
 LOGGER = logging.getLogger(__name__)
@@ -43,7 +43,7 @@ class GEOChecker:
         for platform, adapter in self.adapters.items():
             try:
                 results[platform] = adapter.check_visibility(url, query, **kwargs)
-            except Exception as e:
+            except PlatformError as e:
                 LOGGER.warning("Error checking %s: %s", platform, e)
                 results[platform] = None
         return results
@@ -92,7 +92,7 @@ class GEOChecker:
                     coverage = {'note': 'Coverage not supported'}
 
                 summary['platforms'][platform] = coverage
-            except Exception as e:
+            except PlatformError as e:
                 summary['platforms'][platform] = {'error': str(e)}
 
         # 计算总体统计

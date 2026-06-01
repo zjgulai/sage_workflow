@@ -8,7 +8,14 @@ Bing Copilot 适配器
 import os
 import logging
 from typing import Optional, Dict, Any
-from .base_platform import BasePlatformAdapter, VisibilityReport, PlatformConfig, PlatformType
+from .base_platform import (
+    BasePlatformAdapter,
+    PlatformConfig,
+    PlatformError,
+    PlatformType,
+    PlatformUnavailableError,
+    VisibilityReport,
+)
 
 
 LOGGER = logging.getLogger(__name__)
@@ -59,7 +66,7 @@ class BingCopilotAdapter(BasePlatformAdapter):
 
         try:
             return self._fetch_via_bing_api(url, query, **kwargs)
-        except Exception as e:
+        except PlatformError as e:
             LOGGER.warning("Bing Copilot check failed: %s", e)
             return None
 
@@ -73,7 +80,7 @@ class BingCopilotAdapter(BasePlatformAdapter):
         # response = requests.get(endpoint, headers=headers, params=params)
         # ... 分析结果推断 Copilot 可见性 ...
 
-        raise NotImplementedError(
+        raise PlatformUnavailableError(
             "Bing Copilot 可见性检查需要 Bing Search API 权限。\n"
             "或使用 MockBingCopilotAdapter 进行测试。"
         )
