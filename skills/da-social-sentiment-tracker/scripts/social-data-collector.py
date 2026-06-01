@@ -12,17 +12,34 @@ import sys
 from datetime import datetime, timedelta
 
 
-def fetch_twitter(query, days, bearer_token):
-    """从Twitter API获取数据"""
+REQUEST_TIMEOUT = 30
+
+
+class CollectorError(RuntimeError):
+    """Raised when social data collection cannot continue safely."""
+
+
+def load_requests():
     try:
         import requests
     except ImportError:
-        print("Error: requests required. Install: pip install requests")
-        sys.exit(1)
+        raise CollectorError("requests required. Install: pip install requests")
+    return requests
+
+
+def parse_json_response(response, source):
+    try:
+        return response.json()
+    except ValueError as exc:
+        raise CollectorError(f"{source} returned invalid JSON") from exc
+
+
+def fetch_twitter(query, days, bearer_token, requests_module=None):
+    """从Twitter API获取数据"""
+    requests = requests_module or load_requests()
 
     if not bearer_token:
-        print("Error: TWITTER_BEARER_TOKEN not set")
-        sys.exit(1)
+        raise CollectorError("TWITTER_BEARER_TOKEN not set")
 
     headers = {"Authorization": f"Bearer {bearer_token}"}
 
@@ -38,63 +55,76 @@ def fetch_twitter(query, days, bearer_token):
         "tweet.fields": "created_at,public_metrics,author_id"
     }
 
-    response = requests.get(url, headers=headers, params=params)
+    try:
+        response = requests.get(url, headers=headers, params=params, timeout=REQUEST_TIMEOUT)
+    except Exception as exc:
+        raise CollectorError(f"Twitter API request failed: {exc}") from exc
 
     if response.status_code != 200:
-        print(f"Error: {response.status_code} - {response.text}")
-        sys.exit(1)
+        raise CollectorError(f"Twitter API error {response.status_code}: {response.text}")
 
-    data = response.json()
+    data = parse_json_response(response, "Twitter API")
 
     # 转换为标准格式
     results = []
     for tweet in data.get("data", []):
         metrics = tweet.get("public_metrics", {})
+        author_id = tweet.get("author_id", "")
         results.append({
             "platform": "twitter",
-            "date": tweet["created_at"][:10],
-            "mention": f"@{tweet['author_id']}",
-            "author": tweet["author_id"],
+            "date": tweet.get("created_at", "")[:10],
+            "mention": f"@{author_id}" if author_id else "",
+            "author": author_id,
             "sentiment": "",  # 需要后续分析
             "engagement": metrics.get("like_count", 0) + metrics.get("retweet_count", 0),
-            "content": tweet["text"][:200]  # 截断长文本
+            "content": tweet.get("text", "")[:200]  # 截断长文本
         })
 
     return results
 
 
-def fetch_reddit(subreddits, query, client_id, client_secret):
+def fetch_reddit(subreddits, query, client_id, client_secret, requests_module=None):
     """从Reddit API获取数据"""
-    try:
-        import requests
-    except ImportError:
-        print("Error: requests required. Install: pip install requests")
-        sys.exit(1)
+    requests = requests_module or load_requests()
 
     if not client_id or not client_secret:
-        print("Error: Reddit credentials not set")
-        sys.exit(1)
+        raise CollectorError("Reddit credentials not set")
 
     # Reddit OAuth
     auth = requests.auth.HTTPBasicAuth(client_id, client_secret)
     data = {"grant_type": "client_credentials"}
     headers = {"User-Agent": "SocialDataCollector/1.0"}
 
-    response = requests.post(
-        "https://www.reddit.com/api/v1/access_token",
-        auth=auth, data=data, headers=headers
-    )
+    try:
+        response = requests.post(
+            "https://www.reddit.com/api/v1/access_token",
+            auth=auth, data=data, headers=headers, timeout=REQUEST_TIMEOUT
+        )
+    except Exception as exc:
+        raise CollectorError(f"Reddit OAuth request failed: {exc}") from exc
 
-    token = response.json().get("access_token")
+    if response.status_code != 200:
+        raise CollectorError(f"Reddit OAuth error {response.status_code}: {response.text}")
+
+    token = parse_json_response(response, "Reddit OAuth").get("access_token")
+    if not token:
+        raise CollectorError("Reddit OAuth response missing access_token")
+
     headers["Authorization"] = f"Bearer {token}"
 
     results = []
-    for subreddit in subreddits.split(","):
+    for subreddit in [item.strip() for item in subreddits.split(",") if item.strip()]:
         url = f"https://oauth.reddit.com/r/{subreddit}/search"
         params = {"q": query, "limit": 100, "sort": "new"}
 
-        response = requests.get(url, headers=headers, params=params)
-        posts = response.json().get("data", {}).get("children", [])
+        try:
+            response = requests.get(url, headers=headers, params=params, timeout=REQUEST_TIMEOUT)
+        except Exception as exc:
+            raise CollectorError(f"Reddit search request failed for r/{subreddit}: {exc}") from exc
+        if response.status_code != 200:
+            raise CollectorError(f"Reddit search error {response.status_code} for r/{subreddit}: {response.text}")
+
+        posts = parse_json_response(response, "Reddit search").get("data", {}).get("children", [])
 
         for post in posts:
             p = post["data"]
@@ -140,24 +170,28 @@ def main():
 
     all_data = []
 
-    if args.platform in ['twitter', 'all']:
-        print("Fetching from Twitter...")
-        bearer_token = os.getenv('TWITTER_BEARER_TOKEN')
-        if bearer_token:
-            data = fetch_twitter(args.query, args.days, bearer_token)
-            all_data.extend(data)
-        else:
-            print("Warning: TWITTER_BEARER_TOKEN not set, skipping Twitter")
+    try:
+        if args.platform in ['twitter', 'all']:
+            print("Fetching from Twitter...")
+            bearer_token = os.getenv('TWITTER_BEARER_TOKEN')
+            if bearer_token:
+                data = fetch_twitter(args.query, args.days, bearer_token)
+                all_data.extend(data)
+            else:
+                print("Warning: TWITTER_BEARER_TOKEN not set, skipping Twitter")
 
-    if args.platform in ['reddit', 'all']:
-        print("Fetching from Reddit...")
-        client_id = os.getenv('REDDIT_CLIENT_ID')
-        client_secret = os.getenv('REDDIT_CLIENT_SECRET')
-        if client_id and client_secret and args.subreddit:
-            data = fetch_reddit(args.subreddit, args.query, client_id, client_secret)
-            all_data.extend(data)
-        else:
-            print("Warning: Reddit credentials or subreddit not set, skipping Reddit")
+        if args.platform in ['reddit', 'all']:
+            print("Fetching from Reddit...")
+            client_id = os.getenv('REDDIT_CLIENT_ID')
+            client_secret = os.getenv('REDDIT_CLIENT_SECRET')
+            if client_id and client_secret and args.subreddit:
+                data = fetch_reddit(args.subreddit, args.query, client_id, client_secret)
+                all_data.extend(data)
+            else:
+                print("Warning: Reddit credentials or subreddit not set, skipping Reddit")
+    except CollectorError as exc:
+        print(f"Error: {exc}")
+        return 1
 
     if args.platform == 'youtube':
         print("YouTube API not yet implemented")
@@ -165,7 +199,8 @@ def main():
     save_to_csv(all_data, args.output)
 
     print("\nNote: Sentiment field is empty. Use the skill to analyze sentiment.")
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
