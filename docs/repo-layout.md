@@ -5,7 +5,7 @@ module: repository-governance
 topic: repo-layout
 status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---
@@ -33,9 +33,9 @@ source: human+ai
 
 | 子目录 | 当前内容 | 建议定位 |
 |--------|----------|----------|
-| `core_skills_library/市场调研与分析库/` | 4 个 SKILL.md（competitive-landscape-analysis 等） | **外部参考 Skill** — 评估后决定是否晋升到 `skills/` |
-| `core_skills_library/算法模型库/` | GBDT 等算法原理 | **方法论参考** — 保留为 reference，不作 Skill |
-| `core_skills_library/agent-skill-designer/` | 另一套 skill 设计工具 | **方法论参考** — 与 `lute-skills-creator` 重叠，待决策合并或独立保留 |
+| `core_skills_library/市场调研与分析库/` | company-research、competitive-landscape-analysis、cross-border-product-selection、review analysis 样本 | **外部参考 Skill** — 本轮萃取已完成，保留为来源证据 |
+| `core_skills_library/算法模型库/` | GBDT 等算法原理 | **方法论参考** — 已萃取到 `skills/da-ecommerce-ml-modeling-advisor/`，原文保留为 reference |
+| `core_skills_library/agent-skill-designer/` | 另一套 skill 设计工具 | **方法论参考** — 已拆分合并到 `lute-skills-creator` 与 `lute-skills-eval` |
 | `core_skills_library/graph-testing/` | 已迁出到 `layout/graph-testing/` | **测试报告** — 作为 Skills 治理产物由 `layout/` 承载 |
 
 ### 应迁出（运营/数据噪声）
@@ -90,9 +90,9 @@ source: human+ai
 
 ## 待执行的清理项
 
-- [ ] 把 `core_skills_library/` 根下剩余非索引文档迁出或分类（当前剩余 Reddit 工作流、集成算法说明）
+- [x] 把 `core_skills_library/` 根下剩余非索引文档分类（Reddit 工作流和集成算法说明已纳入萃取矩阵，保留为 reference 来源证据）
 - [x] 合并 `core_skills_library/under_opt_skills/` 与 `under_review_skill/`（无 tracked 内容，统一使用 `under_review_skill/`）
-- [ ] 评估 `core_skills_library/市场调研与分析库/` 下 4 个 SKILL，决定晋升或归档
-- [ ] 评估 `core_skills_library/agent-skill-designer/` 与 `lute-skills-creator` 是否合并
+- [x] 评估 `core_skills_library/市场调研与分析库/` 下核心 Skill，决定晋升或合并
+- [x] 评估 `core_skills_library/agent-skill-designer/` 与 `lute-skills-creator` / `lute-skills-eval` 的合并边界
 - [x] 把 `.DS_Store` 加入 `.gitignore` 并全量清理（当前无 tracked 或本地残留）
 - [x] 把 `core_skills_library/graph-testing/` 迁到 `layout/graph-testing/`

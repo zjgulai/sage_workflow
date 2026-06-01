@@ -16,7 +16,7 @@ source: human+ai
 
 从 `core_skills_library/` 中提取可复用的核心能力，判断是否应新建 Skill、合并到既有 Skill、归档为参考资料，或保留为待验证素材。
 
-本轮采用先去重、再试跑、后发布的路径。多数来源与现有 `skills/` 能力重叠，直接入库会制造重复能力、检索噪音和维护负担；C02、C04、C08 已在 under_review 试跑和评估通过后晋升为正式 Skill。
+本轮采用先去重、再试跑、后发布的路径。多数来源与现有 `skills/` 能力重叠，直接入库会制造重复能力、检索噪音和维护负担；C02、C04、C08 已在 under_review 试跑和评估通过后晋升为正式 Skill。本轮纳入范围内无剩余未决核心 Skill。
 
 ## 2. 范围
 
@@ -106,17 +106,28 @@ source: human+ai
 | ID | 入库方式 | 目标资产 | 提交 | 当前状态 |
 |---|---|---|---|---|
 | C01 | 合并增强 | `skills/voc-single-post-intelligence-mining/` | `70bc5cd` | 正式 Skill 已增强 |
-| C02 | 新建发布 | `skills/company-research/` | `fb5d854` | 正式 Skill 已发布，评估 91/100，索引和图谱已同步 |
+| C02 | 新建发布 | `skills/company-research/` | `fb5d854` + `1a609b6` + `0303221` | 正式 Skill 已发布，评估 91/100，索引和图谱已同步 |
 | C03 | 合并增强 | `skills/pp-competitor-intelligence/` | `2e45154` | 正式 Skill 已增强 |
-| C04 | 新建发布 | `skills/cross-border-product-selection/` | `2e45154` + `4cbcd8d` + 本次迁移变更 | 正式 Skill 已发布，评估 92/100，索引和图谱已同步 |
+| C04 | 新建发布 | `skills/cross-border-product-selection/` | `2e45154` + `4cbcd8d` + `2bd05f3` | 正式 Skill 已发布，评估 92/100，索引和图谱已同步 |
 | C05/C06 | 合并增强 | `skills/da-voc-sentiment-analyzer/` | `2ae3325` | 正式 Skill 已增强 |
 | C07 | 拆分合并 | `skills/lute-skills-creator/`、`skills/lute-skills-eval/` | `b1d68a9` | 正式 Skill 已增强 |
-| C08 | 新建发布 | `skills/da-ecommerce-ml-modeling-advisor/` | `4d4bb47` | 正式 Skill 已发布，评估 93/100，索引和图谱已同步 |
+| C08 | 新建发布 | `skills/da-ecommerce-ml-modeling-advisor/` | `4d4bb47` + `9016635` + `37aba49` | 正式 Skill 已发布，评估 93/100，索引和图谱已同步 |
 
-## 8. 后续 Todo
+## 8. 发布后观察项
 
 - 对 `company-research` 保留发布后复验记录；后续优先补 1 个真实 L2 或 L3 样本。
 - 对 `cross-border-product-selection` 保留发布后复验记录；后续优先补 1 个公开或授权 Amazon ASIN 样本。
 - 对 `da-ecommerce-ml-modeling-advisor` 保留发布后复验记录；后续只在真实使用反馈出现时迭代。
-- 晋升正式 `skills/` 时必须同步 `layout/skills_structure.csv`、`layout/master_index.md` 和图谱一致性校验。
+- 晋升正式 `skills/` 时必须同步 `layout/skills_structure.csv`、`layout/skills_master_index.yaml` 和图谱一致性校验。
 - 未出现新的来源文档或明确失败证据前，不再重复萃取同一批 `core_skills_library/` 资料。
+
+## 9. 收尾审计
+
+| 检查项 | 结果 |
+|---|---|
+| `core_skills_library/` 纳入来源 | 9 类来源均已判定：3 个新建发布，4 类合并增强，0 个待决策 |
+| `under_review_skill/` 活跃候选 | 无活跃候选 |
+| 正式 Skill 索引 | `layout/skills_structure.csv` 已同步到 81 个 Skill |
+| 图谱索引 | `layout/skills_master_index.yaml` 已同步到 60 个 graph code |
+| 路由图谱 | `CPS -> PRM` 已接入 CBEC 选品工作流 |
+| 最终验证 | `skill-doctor`、`validate-skill --strict`、`validate_graph_consistency.py` 均通过 |
