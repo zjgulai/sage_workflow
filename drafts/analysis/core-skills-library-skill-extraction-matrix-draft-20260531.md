@@ -16,7 +16,7 @@ source: human+ai
 
 从 `core_skills_library/` 中提取可复用的核心能力，判断是否应新建 Skill、合并到既有 Skill、归档为参考资料，或保留为待验证素材。
 
-本轮采用先去重、再试跑、后发布的路径。多数来源与现有 `skills/` 能力重叠，直接入库会制造重复能力、检索噪音和维护负担；C08 已在 under_review 试跑和评估通过后晋升为正式 Skill。
+本轮采用先去重、再试跑、后发布的路径。多数来源与现有 `skills/` 能力重叠，直接入库会制造重复能力、检索噪音和维护负担；C02、C08 已在 under_review 试跑和评估通过后晋升为正式 Skill，C04 已完成晋升前评估并等待正式迁移。
 
 ## 2. 范围
 
@@ -59,7 +59,7 @@ source: human+ai
 | C01 | `reddit帖子到反直觉洞察工作流.md` | 从单个 Reddit 帖子抽取表层事实、深层动机、情绪冲突、反直觉洞察、业务建议 | `skills/voc-single-post-intelligence-mining/` 已覆盖单帖生态、证据分层、反直觉洞察、业务动作 | 不新建 Skill，已合并增强 | `skills/voc-single-post-intelligence-mining/` 的 references、examples、tests | 已补固定输出模板、decision rules、failure modes、examples，以及 3+ 反直觉洞察与业务动作要求 |
 | C02 | `company-research/` | 公司研究深度分层、来源分级、多源交叉验证、可信度标注、洞察格式化 | `pp-competitor-intelligence`、`pp-product-research-matrix` 有部分市场研究能力，但公司级尽调深度不足 | 新建发布，已完成 under_review 试跑和评估 | `skills/company-research/` | 既有 Skill 是否无法按 L1-L4 深度、source tier、confidence、query matrix 产出公司研究报告 |
 | C03 | `competitive-landscape-analysis/` | 竞争格局建模、维度拆解、反向洞察、质量门槛 | `skills/pp-competitor-intelligence/` 已覆盖通用竞品情报 | 不新建，合并增强 | `skills/pp-competitor-intelligence/` | 已补竞争格局模式、深度等级、反向洞察、应做/不应做和 RED cases |
-| C04 | `cross-border-product-selection/SKILL.md` | Amazon 详情页优先、SKU 级展开、变体和图片校验、跨境选品证据结构化 | `data-web-scrapy-designer`、`da-amazon-sorftime-research`、`pp-product-research-matrix` 有采集或调研能力 | 候选新 Skill，先进入 `under_review_skill/` | `under_review_skill/cross-border-product-selection/` | 已补 detail-page-first、SKU expansion、image validation、hard gates 和 RED cases |
+| C04 | `cross-border-product-selection/SKILL.md` | Amazon 详情页优先、SKU 级展开、变体和图片校验、跨境选品证据结构化 | `data-web-scrapy-designer`、`da-amazon-sorftime-research`、`pp-product-research-matrix` 有采集或调研能力 | 候选新 Skill，已完成晋升前评估 | `under_review_skill/cross-border-product-selection/` | 已补 detail-page-first、SKU expansion、image validation、hard gates、RED cases、真实详情页试跑和 92/100 内容评估 |
 | C05 | `review-analyst-agent/SKILL.md` | 多 Agent 评论分析、情绪/投诉/赞誉/功能/行动建议拆解 | `cbec-customer-voice-analyzer`、`da-voc-sentiment-analyzer` 已覆盖 VOC 与情绪分析 | 不新建，合并增强 | `skills/da-voc-sentiment-analyzer/` | 已补 review intelligence mode、priority matrix、action plan 和 RED cases，并移除 `AskUserQuestion` 工具绑定 |
 | C06 | `review-summarizer/SKILL.md` | 多平台评论抓取、情绪统计、pros/cons、recurring themes | `da-voc-sentiment-analyzer` 已覆盖评论情绪和痛点分析 | 不新建，合并增强 | `skills/da-voc-sentiment-analyzer/` references/tests | 已补 aspect-based sentiment、top pros/cons、feature requests、recommendation signals |
 | C07 | `agent-skill-designer/` | Skill 设计、边界测试、加载测试、描述质量、反模式检查 | `lute-skills-creator`、`lute-skills-eval` 已覆盖 Skill 创建和评估 | 不新建 Skill，已拆分合并 | `skills/lute-skills-creator/`、`skills/lute-skills-eval/` | 已补设计边界、gotchas 维护规则、loading/routing eval 模板、negative loading 和 boundary cases |
@@ -72,7 +72,7 @@ source: human+ai
 | B01 | 建立萃取矩阵与去重判断 | 本文件 | 已完成：矩阵和去重判断 |
 | B02 | 执行 C01 VOC 单帖洞察合并 | 更新既有 Skill references/examples/tests | 已完成：合并增强 `voc-single-post-intelligence-mining` |
 | B03 | 执行 C02 company-research 候选入库 | `skills/company-research/` + RED cases | 已完成：正式发布 |
-| B04 | 执行 C03/C04 市场与选品对照评估 | 合并补丁或候选 Skill | 已完成：C03 合并增强，C04 under_review 候选 |
+| B04 | 执行 C03/C04 市场与选品对照评估 | 合并补丁或候选 Skill | 已完成：C03 合并增强，C04 under_review 候选已完成晋升前评估 |
 | B05 | 执行 C05/C06 评论分析合并 | 更新 VOC/Sentiment Skill | 已完成：合并增强 `da-voc-sentiment-analyzer` |
 | B06 | 执行 C08 电商 ML 建模 advisor RED | 新候选 Skill 或拒绝入库记录 | 已完成：正式发布 |
 | B07 | 执行 C07 Skill 设计资料合并 | 更新 `lute-skills-creator`、`lute-skills-eval` | 已完成：拆分合并到 creator/eval |
@@ -108,7 +108,7 @@ source: human+ai
 | C01 | 合并增强 | `skills/voc-single-post-intelligence-mining/` | `70bc5cd` | 正式 Skill 已增强 |
 | C02 | 新建发布 | `skills/company-research/` | `fb5d854` | 正式 Skill 已发布，评估 91/100，索引和图谱已同步 |
 | C03 | 合并增强 | `skills/pp-competitor-intelligence/` | `2e45154` | 正式 Skill 已增强 |
-| C04 | 新候选 | `under_review_skill/cross-border-product-selection/` | `2e45154` | 已完成 1 次真实详情页试跑，待内容评估后决定晋升 |
+| C04 | 新候选 | `under_review_skill/cross-border-product-selection/` | `2e45154` + 本次评估变更 | 已完成真实详情页试跑、RED case 试跑和 92/100 内容评估，待正式迁移 |
 | C05/C06 | 合并增强 | `skills/da-voc-sentiment-analyzer/` | `2ae3325` | 正式 Skill 已增强 |
 | C07 | 拆分合并 | `skills/lute-skills-creator/`、`skills/lute-skills-eval/` | `b1d68a9` | 正式 Skill 已增强 |
 | C08 | 新建发布 | `skills/da-ecommerce-ml-modeling-advisor/` | `4d4bb47` | 正式 Skill 已发布，评估 93/100，索引和图谱已同步 |
@@ -116,7 +116,7 @@ source: human+ai
 ## 8. 后续 Todo
 
 - 对 `company-research` 保留发布后复验记录；后续优先补 1 个真实 L2 或 L3 样本。
-- 对 `cross-border-product-selection` 继续补内容评估，决定晋升、继续 under_review 或拒绝入库。
+- 对 `cross-border-product-selection` 执行正式迁移：移动到 `skills/`，同步 `layout/skills_structure.csv`、`layout/master_index.md` 和相关图谱，再跑发布后复验。
 - 对 `da-ecommerce-ml-modeling-advisor` 保留发布后复验记录；后续只在真实使用反馈出现时迭代。
 - 晋升正式 `skills/` 时必须同步 `layout/skills_structure.csv`、`layout/master_index.md` 和图谱一致性校验。
 - 未出现新的来源文档或明确失败证据前，不再重复萃取同一批 `core_skills_library/` 资料。
