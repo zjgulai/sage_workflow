@@ -8,8 +8,11 @@ Amazon 价格提供者
 
 from typing import Optional, Dict, Any, List
 import os
-from datetime import datetime
+import logging
 from .base_provider import BasePriceProvider, PriceData, ProviderConfig, ProviderType
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class AmazonProvider(BasePriceProvider):
@@ -64,7 +67,7 @@ class AmazonProvider(BasePriceProvider):
             try:
                 return self._fetch_via_api(product_id, marketplace)
             except Exception as e:
-                print(f"Amazon API fetch failed: {e}, trying alternative...")
+                LOGGER.warning("Amazon API fetch failed: %s; trying alternative", e)
 
         # API 失败或禁用时，返回说明信息
         return self._create_no_api_response(product_id, marketplace)
@@ -117,11 +120,12 @@ class AmazonProvider(BasePriceProvider):
         2. 或触发异步抓取任务
         3. 或使用 MockProvider 作为降级
         """
-        print(f"Amazon API 未配置或不可用。ASIN: {product_id}")
-        print("建议:")
-        print("1. 配置 AMAZON_ACCESS_KEY, AMAZON_SECRET_KEY, AMAZON_PARTNER_TAG")
-        print("2. 或使用 MockProvider 进行测试")
-        print("3. 或提供预抓取的价格数据文件")
+        LOGGER.warning(
+            "Amazon API is not configured or unavailable for ASIN %s. "
+            "Configure AMAZON_ACCESS_KEY, AMAZON_SECRET_KEY, AMAZON_PARTNER_TAG; "
+            "use MockProvider; or provide pre-fetched price data.",
+            product_id,
+        )
         return None
 
     def get_marketplace_url(self, asin: str, marketplace: str = None) -> str:
@@ -158,12 +162,11 @@ class AmazonScraperProvider(BasePriceProvider):
 
         Warning: 此方法存在法律和合规风险，仅作为最后手段
         """
-        print("WARNING: 网页抓取存在合规风险，建议优先使用官方 API")
-        print("如需抓取，请确保:")
-        print("1. 遵守 Amazon robots.txt")
-        print("2. 使用适当的请求间隔（>10秒）")
-        print("3. 使用代理轮换")
-        print("4. 仅用于个人/内部使用")
+        LOGGER.warning(
+            "Amazon scraping has compliance risk. Prefer the official API; "
+            "if scraping is used, obey robots.txt, use intervals >10 seconds, "
+            "rotate proxies, and restrict usage to personal/internal workflows."
+        )
 
         # 实际抓取逻辑需要自行实现
         # 建议使用 requests + BeautifulSoup 或 Playwright

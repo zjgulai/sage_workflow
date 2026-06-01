@@ -11,6 +11,10 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional, Dict, Any, List
 from enum import Enum
+import logging
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class ProviderType(Enum):
@@ -122,7 +126,7 @@ class BasePriceProvider(ABC):
                 self._cache[product_id] = data
                 return data
         except Exception as e:
-            print(f"Primary provider {self.config.name} failed: {e}")
+            LOGGER.warning("Primary provider %s failed: %s", self.config.name, e)
 
         # 尝试缓存回退
         if self.config.fallback_enabled and product_id in self._cache:
@@ -130,7 +134,7 @@ class BasePriceProvider(ABC):
             # 检查缓存是否过期
             age = (datetime.now() - cached.timestamp).total_seconds()
             if age < self.config.cache_ttl:
-                print(f"Using cached data for {product_id} (age: {age}s)")
+                LOGGER.info("Using cached data for %s (age: %.0fs)", product_id, age)
                 return cached
 
         # 尝试备用提供者
@@ -143,7 +147,7 @@ class BasePriceProvider(ABC):
                     if data is not None:
                         return data
                 except Exception as e:
-                    print(f"Fallback provider {provider.config.name} failed: {e}")
+                    LOGGER.warning("Fallback provider %s failed: %s", provider.config.name, e)
                     continue
 
         return None

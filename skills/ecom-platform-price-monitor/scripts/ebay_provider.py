@@ -8,8 +8,11 @@ eBay 价格提供者
 
 from typing import Optional, Dict, Any, List
 import os
-from datetime import datetime
+import logging
 from .base_provider import BasePriceProvider, PriceData, ProviderConfig, ProviderType
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class EbayProvider(BasePriceProvider):
@@ -65,7 +68,7 @@ class EbayProvider(BasePriceProvider):
         try:
             return self._fetch_via_api(product_id, site, **kwargs)
         except Exception as e:
-            print(f"eBay API fetch failed: {e}")
+            LOGGER.warning("eBay API fetch failed: %s", e)
             return None
 
     def fetch_prices(self, product_ids: List[str], **kwargs) -> Dict[str, Optional[PriceData]]:
@@ -88,11 +91,11 @@ class EbayProvider(BasePriceProvider):
             PriceData 列表
         """
         if not self._has_credentials():
-            print("eBay API 未配置")
+            LOGGER.warning("eBay API is not configured; keyword search skipped")
             return []
 
         # 实际实现使用 ebay-sdk-python 或 requests
-        print(f"搜索 eBay: {keyword} (限制: {limit})")
+        LOGGER.info("Searching eBay for %s (limit: %s)", keyword, limit)
         return []
 
     def _has_credentials(self) -> bool:
@@ -119,11 +122,11 @@ class EbayProvider(BasePriceProvider):
 
     def _create_no_api_response(self, product_id: str) -> Optional[PriceData]:
         """无 API 时的响应"""
-        print(f"eBay API 未配置。Item ID: {product_id}")
-        print("建议配置环境变量:")
-        print("  - EBAY_APP_ID")
-        print("  - EBAY_CERT_ID")
-        print("  - EBAY_DEV_ID")
+        LOGGER.warning(
+            "eBay API is not configured for item %s. "
+            "Configure EBAY_APP_ID, EBAY_CERT_ID, and EBAY_DEV_ID.",
+            product_id,
+        )
         return None
 
     def get_item_url(self, item_id: str, site: str = None) -> str:
