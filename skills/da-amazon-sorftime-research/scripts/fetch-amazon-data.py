@@ -119,11 +119,7 @@ def fetch_from_sp_api(category: Optional[str], config_file: Optional[CsvPath], b
         load_boto3()
     load_config(config_file)
 
-    # 这里实现SP-API调用逻辑
-    # 参考: https://developer-docs.amazon.com/sp-api/
-    print(f"Fetching from SP-API for category: {category}")
-    print("Note: Implement SP-API authentication and endpoints")
-    return []
+    raise DataFetchError("sp-api source is not implemented; use csv or keepa")
 
 
 def fetch_from_keepa(asins: list[str], config_file: Optional[CsvPath], requests_module: Any = None) -> list[Row]:
@@ -139,10 +135,7 @@ def fetch_from_keepa(asins: list[str], config_file: Optional[CsvPath], requests_
     if not api_key:
         raise DataFetchError("Keepa API key not found in config")
 
-    print(f"Fetching from Keepa for ASINs: {asins}")
-    # 实现Keepa API调用
-    # 参考: https://keepa.com/#!discuss/t/keepa-api/5
-    return []
+    raise DataFetchError("keepa source is not implemented; use csv")
 
 
 def validate_data(data: list[Row]) -> list[str]:

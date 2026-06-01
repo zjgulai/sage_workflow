@@ -101,6 +101,22 @@ class AmazonDataToolTests(unittest.TestCase):
             with self.assertRaisesRegex(FETCH.DataFetchError, "API key"):
                 FETCH.fetch_from_keepa(["B08N5WRWNW"], config, requests_module=object())
 
+    def test_sp_api_configured_source_raises_not_implemented(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            config = Path(tmpdir) / "sp-api.json"
+            config.write_text(json.dumps({"client_id": "client"}), encoding="utf-8")
+
+            with self.assertRaisesRegex(FETCH.DataFetchError, "sp-api source is not implemented"):
+                FETCH.fetch_from_sp_api("speakers", config, boto3_module=object())
+
+    def test_keepa_configured_source_raises_not_implemented(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            config = Path(tmpdir) / "keepa.json"
+            config.write_text(json.dumps({"api_key": "key"}), encoding="utf-8")
+
+            with self.assertRaisesRegex(FETCH.DataFetchError, "keepa source is not implemented"):
+                FETCH.fetch_from_keepa(["B08N5WRWNW"], config, requests_module=object())
+
     def test_fetch_validate_stops_before_saving_invalid_csv_data(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
