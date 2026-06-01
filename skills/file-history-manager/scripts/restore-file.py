@@ -8,20 +8,27 @@ import glob
 import hashlib
 import shutil
 from pathlib import Path
-from datetime import datetime
+from typing import Optional
 
-FILE_HISTORY_DIR = Path.home() / ".claude" / "file-history"
+HISTORY_DIR_ENV = "CLAUDE_FILE_HISTORY_DIR"
+FILE_HISTORY_DIR = Path(os.environ.get(HISTORY_DIR_ENV, Path.home() / ".claude" / "file-history")).expanduser()
+
+
+def normalize_filepath(filepath: str) -> str:
+    """Use canonical paths so restore finds backups created from relative paths."""
+    return str(Path(filepath).expanduser().resolve())
 
 
 def get_file_hash(filepath: str) -> str:
     """获取文件路径的哈希值"""
-    return hashlib.md5(filepath.encode()).hexdigest()[:12]
+    return hashlib.md5(normalize_filepath(filepath).encode()).hexdigest()[:12]
 
 
-def find_backup(filepath: str, version: str = None, latest: bool = False) -> Path:
+def find_backup(filepath: str, version: Optional[str] = None, latest: bool = False) -> Optional[Path]:
     """查找备份文件"""
-    file_hash = get_file_hash(filepath)
-    filename = os.path.basename(filepath)
+    normalized_path = normalize_filepath(filepath)
+    file_hash = get_file_hash(normalized_path)
+    filename = os.path.basename(normalized_path)
 
     pattern = f"{FILE_HISTORY_DIR}/*_{file_hash}_{filename}"
     backups = glob.glob(pattern)
@@ -33,6 +40,9 @@ def find_backup(filepath: str, version: str = None, latest: bool = False) -> Pat
 
     if latest:
         return Path(backups[0])
+
+    if version is None:
+        return None
 
     # 查找匹配的版本
     for backup in backups:
@@ -69,7 +79,7 @@ def show_diff(current: Path, backup: Path):
 
 def restore_file(filepath: str, version: str = None, latest: bool = False, force: bool = False):
     """恢复文件到指定版本"""
-    target = Path(filepath)
+    target = Path(filepath).expanduser()
 
     if not target.exists():
         print(f"❌ 文件不存在: {filepath}")
@@ -116,8 +126,8 @@ def restore_file(filepath: str, version: str = None, latest: bool = False, force
         try:
             shutil.copy2(bak_path, target)
             print(f"⚠️  已回滚到恢复前状态")
-        except:
-            pass
+        except Exception as rollback_error:
+            print(f"❌ 回滚失败，请手动检查 {bak_path}: {rollback_error}")
         return False
 
 

@@ -4,18 +4,25 @@
 """
 import os
 import sys
+import json
 import hashlib
 import shutil
 from pathlib import Path
 from datetime import datetime
 
-FILE_HISTORY_DIR = Path.home() / ".claude" / "file-history"
+HISTORY_DIR_ENV = "CLAUDE_FILE_HISTORY_DIR"
+FILE_HISTORY_DIR = Path(os.environ.get(HISTORY_DIR_ENV, Path.home() / ".claude" / "file-history")).expanduser()
 METADATA_DIR = FILE_HISTORY_DIR / ".metadata"
+
+
+def normalize_filepath(filepath: str) -> str:
+    """Use canonical paths so backup, listing, and restore share the same hash."""
+    return str(Path(filepath).expanduser().resolve())
 
 
 def get_file_hash(filepath: str) -> str:
     """获取文件路径的哈希值"""
-    return hashlib.md5(filepath.encode()).hexdigest()[:12]
+    return hashlib.md5(normalize_filepath(filepath).encode()).hexdigest()[:12]
 
 
 def ensure_dirs():
@@ -26,7 +33,7 @@ def ensure_dirs():
 
 def backup_file(filepath: str) -> bool:
     """备份单个文件"""
-    source = Path(filepath)
+    source = Path(filepath).expanduser()
 
     if not source.exists():
         print(f"❌ 文件不存在: {filepath}")
@@ -39,8 +46,9 @@ def backup_file(filepath: str) -> bool:
     ensure_dirs()
 
     # 生成备份文件名
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    file_hash = get_file_hash(str(source.absolute()))
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    original_path = normalize_filepath(str(source))
+    file_hash = get_file_hash(original_path)
     filename = source.name
 
     backup_name = f"{timestamp}_{file_hash}_{filename}"
@@ -51,7 +59,7 @@ def backup_file(filepath: str) -> bool:
 
         # 保存元数据
         meta = {
-            "original_path": str(source.absolute()),
+            "original_path": original_path,
             "backup_time": timestamp,
             "filename": filename,
             "size": source.stat().st_size,
@@ -88,13 +96,16 @@ def backup_directory(dirpath: str, pattern: str = "*"):
         ".md", ".txt", ".rs", ".go", ".java", ".rb"
     }
 
-    files = []
-    for ext in code_extensions:
-        files.extend(source_dir.rglob(f"*{ext}"))
+    if pattern == "*":
+        files = []
+        for ext in code_extensions:
+            files.extend(source_dir.rglob(f"*{ext}"))
+    else:
+        files = list(source_dir.rglob(pattern))
 
     # 排除常见忽略目录
     ignore_dirs = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build"}
-    files = [f for f in files if not any(d in str(f) for d in ignore_dirs)]
+    files = [f for f in files if not any(part in ignore_dirs for part in f.parts)]
 
     if not files:
         print(f"⚠️  未找到可备份的文件")

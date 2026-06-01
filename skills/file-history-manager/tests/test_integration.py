@@ -38,7 +38,8 @@ class TestIntegration:
         result = subprocess.run(
             [sys.executable, str(scripts_dir / "backup-now.py"), str(self.test_file)],
             capture_output=True,
-            text=True
+            text=True,
+            env=self.env,
         )
         assert result.returncode == 0, f"Backup failed: {result.stderr}"
         assert "已备份" in result.stdout
@@ -49,17 +50,21 @@ class TestIntegration:
         # Step 3: 再次备份
         subprocess.run(
             [sys.executable, str(scripts_dir / "backup-now.py"), str(self.test_file)],
-            capture_output=True
+            capture_output=True,
+            text=True,
+            env=self.env,
+            check=True,
         )
 
         # Step 4: 列出历史
         result = subprocess.run(
             [sys.executable, str(scripts_dir / "list-history.py"), str(self.test_file)],
             capture_output=True,
-            text=True
+            text=True,
+            env=self.env,
         )
         assert result.returncode == 0
-        assert "共 2 个历史版本" in result.stdout or "共 1 个历史版本" in result.stdout
+        assert "共 2 个历史版本" in result.stdout
 
     def test_cli_help(self):
         """测试 CLI 帮助信息"""
@@ -69,7 +74,8 @@ class TestIntegration:
         result = subprocess.run(
             [sys.executable, str(scripts_dir / "restore-file.py"), "--help"],
             capture_output=True,
-            text=True
+            text=True,
+            env=self.env,
         )
         assert result.returncode == 0
         assert "--file" in result.stdout

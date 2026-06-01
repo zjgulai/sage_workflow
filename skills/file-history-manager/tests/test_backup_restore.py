@@ -3,19 +3,25 @@
 File History Manager 测试套件
 """
 import os
-import sys
-import json
+import importlib.util
 import tempfile
 import shutil
 from pathlib import Path
-from datetime import datetime
 
-# 添加脚本目录到路径
-sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
 
-import list_history
-import restore_file
-import backup_now
+
+def load_script_module(script_name: str, module_name: str):
+    spec = importlib.util.spec_from_file_location(module_name, SCRIPTS_DIR / script_name)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+list_history = load_script_module("list-history.py", "list_history_under_test")
+restore_file = load_script_module("restore-file.py", "restore_file_under_test")
+backup_now = load_script_module("backup-now.py", "backup_now_under_test")
 
 
 class TestBackupRestore:
@@ -32,6 +38,9 @@ class TestBackupRestore:
 
         # 设置备份目录为临时目录
         self.original_backup_dir = list_history.FILE_HISTORY_DIR
+        self.original_restore_dir = restore_file.FILE_HISTORY_DIR
+        self.original_backup_now_dir = backup_now.FILE_HISTORY_DIR
+        self.original_backup_now_metadata_dir = backup_now.METADATA_DIR
         list_history.FILE_HISTORY_DIR = self.test_dir / "backups"
         list_history.METADATA_DIR = self.test_dir / "backups" / ".metadata"
         restore_file.FILE_HISTORY_DIR = list_history.FILE_HISTORY_DIR
@@ -43,6 +52,9 @@ class TestBackupRestore:
         # 恢复原始备份目录
         list_history.FILE_HISTORY_DIR = self.original_backup_dir
         list_history.METADATA_DIR = self.original_backup_dir / ".metadata"
+        restore_file.FILE_HISTORY_DIR = self.original_restore_dir
+        backup_now.FILE_HISTORY_DIR = self.original_backup_now_dir
+        backup_now.METADATA_DIR = self.original_backup_now_metadata_dir
 
         # 删除临时目录
         shutil.rmtree(self.test_dir)
@@ -130,6 +142,23 @@ class TestBackupRestore:
         backups = list(list_history.FILE_HISTORY_DIR.glob("*_test_file.py"))
         assert len(backups) == 3
 
+    def test_relative_path_uses_same_hash_as_absolute_path(self):
+        """测试相对路径备份后可通过绝对路径查询"""
+        old_cwd = Path.cwd()
+        os.chdir(self.test_dir)
+        try:
+            result = backup_now.backup_file(self.test_file.name)
+        finally:
+            os.chdir(old_cwd)
+
+        assert result is True
+
+        backups = list(list_history.FILE_HISTORY_DIR.glob("*_test_file.py"))
+        assert len(backups) == 1
+
+        backup = restore_file.find_backup(str(self.test_file), latest=True)
+        assert backup == backups[0]
+
     def test_backup_nonexistent_file(self):
         """测试备份不存在的文件失败"""
         result = backup_now.backup_file("/nonexistent/path/file.py")
@@ -152,11 +181,19 @@ class TestEdgeCases:
     def setup_method(self):
         self.test_dir = Path(tempfile.mkdtemp())
         self.original_backup_dir = list_history.FILE_HISTORY_DIR
+        self.original_restore_dir = restore_file.FILE_HISTORY_DIR
+        self.original_backup_now_dir = backup_now.FILE_HISTORY_DIR
+        self.original_backup_now_metadata_dir = backup_now.METADATA_DIR
         list_history.FILE_HISTORY_DIR = self.test_dir / "backups"
         restore_file.FILE_HISTORY_DIR = list_history.FILE_HISTORY_DIR
+        backup_now.FILE_HISTORY_DIR = list_history.FILE_HISTORY_DIR
+        backup_now.METADATA_DIR = list_history.FILE_HISTORY_DIR / ".metadata"
 
     def teardown_method(self):
         list_history.FILE_HISTORY_DIR = self.original_backup_dir
+        restore_file.FILE_HISTORY_DIR = self.original_restore_dir
+        backup_now.FILE_HISTORY_DIR = self.original_backup_now_dir
+        backup_now.METADATA_DIR = self.original_backup_now_metadata_dir
         shutil.rmtree(self.test_dir)
 
     def test_empty_file(self):
