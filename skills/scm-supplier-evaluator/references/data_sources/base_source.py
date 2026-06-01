@@ -100,6 +100,7 @@ class BaseSupplierDataSource(ABC):
                     if data is not None:
                         return data
                 except Exception as e:
+                    print(f"Fallback source {source.config.name} failed: {e}")
                     continue
 
         return None
