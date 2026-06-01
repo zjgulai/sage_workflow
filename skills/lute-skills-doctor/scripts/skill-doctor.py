@@ -131,11 +131,17 @@ class SkillDoctor:
 
     def _run_validator(self, skill_path: Path):
         """调用 validate-skill.py 获取问题"""
-        try:
-            validator_path = Path(__file__).resolve().parents[2] / "lute-skills-creator" / "scripts" / "validate-skill.py"
-            if not validator_path.exists():
-                return
+        validator_path = Path(__file__).resolve().parents[2] / "lute-skills-creator" / "scripts" / "validate-skill.py"
+        if not validator_path.exists():
+            self.issues.append(Issue(
+                "V_UNAVAILABLE",
+                "warning",
+                f"validate-skill.py 不存在: {validator_path}",
+                False,
+            ))
+            return
 
+        try:
             result = subprocess.run(
                 [sys.executable, str(validator_path), str(skill_path), "--json"],
                 capture_output=True,
@@ -144,6 +150,13 @@ class SkillDoctor:
             )
 
             if result.returncode != 0 and not result.stdout:
+                detail = result.stderr.strip() or f"exit code {result.returncode}"
+                self.issues.append(Issue(
+                    "V_RUN",
+                    "warning",
+                    f"validate-skill.py 执行失败: {detail}",
+                    False,
+                ))
                 return
 
             data = json.loads(result.stdout)
@@ -178,8 +191,27 @@ class SkillDoctor:
                 else:
                     self.issues.append(Issue("V_WARN", "warning", f"[{loc}] {msg}", False))
 
-        except (subprocess.TimeoutExpired, json.JSONDecodeError, Exception):
-            pass
+        except subprocess.TimeoutExpired:
+            self.issues.append(Issue(
+                "V_TIMEOUT",
+                "warning",
+                "validate-skill.py 执行超时",
+                False,
+            ))
+        except json.JSONDecodeError as exc:
+            self.issues.append(Issue(
+                "V_JSON",
+                "warning",
+                f"validate-skill.py 输出不是合法 JSON: {exc}",
+                False,
+            ))
+        except OSError as exc:
+            self.issues.append(Issue(
+                "V_RUN",
+                "warning",
+                f"validate-skill.py 无法执行: {exc}",
+                False,
+            ))
 
     def _detect_clutter(self, skill_path: Path):
         """检测根目录中的杂乱文件"""

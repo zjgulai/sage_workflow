@@ -92,6 +92,9 @@ class SkillValidator:
             # Frontmatter 验证
             self._validate_frontmatter()
 
+            # 依赖 frontmatter 的结构规则必须在解析后执行。
+            self._validate_recommended_dirs()
+
             # Body 验证
             self._validate_body()
 
@@ -127,19 +130,6 @@ class SkillValidator:
         else:
             self.add_warning("structure", ".skill-meta/ is recommended for future MCP integration")
         
-        # 检查推荐目录（特别是 complex 级别的 references/）
-        complexity = self.frontmatter.get('complexity', 'standard')
-        for recommended_dir in self.RECOMMENDED_DIRS:
-            dir_path = self.skill_path / recommended_dir
-            if not dir_path.exists():
-                if complexity == 'complex':
-                    self.add_warning("structure",
-                        f"Missing recommended directory for complex skill: {recommended_dir}/")
-            elif not any(dir_path.iterdir()):
-                # 目录存在但为空，添加警告
-                self.add_warning("structure",
-                    f"Empty directory: {recommended_dir}/. Consider adding .gitkeep if intentional.")
-
         # 检查是否有不允许的文件/目录
         for item in self.skill_path.iterdir():
             if item.name in ['SKILL.md', 'README.md']:
@@ -150,6 +140,19 @@ class SkillValidator:
                 self.add_warning("structure",
                     f"Unknown directory: {item.name}. "
                     f"Allowed: {', '.join(self.ALLOWED_DIRS)}")
+
+    def _validate_recommended_dirs(self):
+        """Validate directory recommendations that depend on parsed frontmatter."""
+        complexity = self.frontmatter.get('complexity', 'standard')
+        for recommended_dir in sorted(self.RECOMMENDED_DIRS):
+            dir_path = self.skill_path / recommended_dir
+            if not dir_path.exists():
+                if complexity == 'complex':
+                    self.add_warning("structure",
+                        f"Missing recommended directory for complex skill: {recommended_dir}/")
+            elif not any(dir_path.iterdir()):
+                self.add_warning("structure",
+                    f"Empty directory: {recommended_dir}/. Consider adding .gitkeep if intentional.")
     
     def _parse_skill_md(self):
         """Parse SKILL.md into frontmatter and body"""
@@ -342,26 +345,27 @@ class SkillValidator:
     
     def _extract_references(self):
         """Extract referenced files from body"""
+        local_file_extensions = r"(?:md|py|sh|js|json|yaml|yml|txt|csv|png|jpg|jpeg|gif|svg)"
         # 匹配各种引用格式
         patterns = [
-            r'`([^`]+\.(md|py|sh|js|json))`',  # `file.md`
-            r'\[([^\]]+\.(md|py|sh|js|json))\]',  # [file.md]
-            r'(references|scripts|examples|assets)/[\w\-./]+',  # paths
+            r'`(?P<path>[^`]+\.(?:md|py|sh|js|json))`',  # `file.md`
+            r'\[(?P<path>[^\]]+\.(?:md|py|sh|js|json))\]',  # [file.md]
+            rf'(?<![\w./-])(?P<path>(?:references|scripts|examples|assets)/[\w\-./]+\.{local_file_extensions})',
         ]
-        
+
         for pattern in patterns:
             matches = re.finditer(pattern, self.body, re.IGNORECASE)
             for match in matches:
-                ref = match.group(1) if match.groups() else match.group(0)
+                ref = match.group('path').rstrip('.,;)')
                 self.referenced_files.add(ref)
     
     def _validate_resources(self):
         """Validate resource files"""
         # 检查引用的文件是否存在
-        for ref in self.referenced_files:
+        for ref in sorted(self.referenced_files):
             # 解析路径
-            if '/' in ref:
-                parts = ref.split('/')
+            parts = Path(ref).parts
+            if len(parts) > 1:
                 if parts[0] in self.ALLOWED_DIRS:
                     file_path = self.skill_path / ref
                     if not file_path.exists():
@@ -369,10 +373,10 @@ class SkillValidator:
                             f"Referenced file not found: {ref}")
         
         # 检查各资源目录
-        for dir_name in self.ALLOWED_DIRS:
+        for dir_name in sorted(self.ALLOWED_DIRS):
             dir_path = self.skill_path / dir_name
             if dir_path.exists():
-                files = list(dir_path.iterdir())
+                files = sorted(dir_path.iterdir())
                 if files:
                     self.add_info("resources", 
                         f"{dir_name}/: {len(files)} file(s)")
