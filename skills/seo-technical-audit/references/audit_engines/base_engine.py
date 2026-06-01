@@ -10,6 +10,10 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Optional, Dict, Any, List
 from enum import Enum
+import logging
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class AuditType(Enum):
@@ -91,7 +95,7 @@ class BaseAuditEngine(ABC):
                 if report is not None:
                     return report
         except Exception as e:
-            print(f"Primary engine {self.config.name} failed: {e}")
+            LOGGER.warning("Primary engine %s failed: %s", self.config.name, e)
 
         # 尝试备用引擎
         if fallback_engines:
@@ -104,7 +108,7 @@ class BaseAuditEngine(ABC):
                         report.metadata = {'fallback_from': self.config.name}
                         return report
                 except Exception as e:
-                    print(f"Fallback engine {engine.config.name} failed: {e}")
+                    LOGGER.warning("Fallback engine %s failed: %s", engine.config.name, e)
                     continue
 
         return None

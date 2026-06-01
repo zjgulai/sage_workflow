@@ -5,6 +5,7 @@
 """
 
 from typing import Dict, Optional
+import logging
 import os
 import yaml
 from .base_engine import BaseAuditEngine, AuditConfig
@@ -12,6 +13,8 @@ from .lighthouse_engine import LighthouseEngine
 from .psi_engine import PageSpeedInsightsEngine
 from .custom_crawler import CustomCrawlerEngine
 
+
+LOGGER = logging.getLogger(__name__)
 
 # 全局引擎注册表
 _ENGINE_REGISTRY: Dict[str, type] = {
@@ -37,8 +40,11 @@ def get_audit_engine(name: str, config: Optional[AuditConfig] = None) -> Optiona
         return _ENGINE_INSTANCES[name]
 
     if name not in _ENGINE_REGISTRY:
-        print(f"Unknown audit engine: {name}")
-        print(f"Available engines: {list(_ENGINE_REGISTRY.keys())}")
+        LOGGER.warning(
+            "Unknown audit engine %s. Available engines: %s",
+            name,
+            list(_ENGINE_REGISTRY.keys()),
+        )
         return None
 
     engine_class = _ENGINE_REGISTRY[name]

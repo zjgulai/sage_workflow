@@ -7,10 +7,13 @@ PageSpeed Insights API 引擎
 
 import os
 import json
+import logging
 from typing import Optional, Dict, Any
-from datetime import datetime
 from urllib import request, parse
 from .base_engine import BaseAuditEngine, AuditReport, AuditConfig
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class PageSpeedInsightsEngine(BaseAuditEngine):
@@ -56,8 +59,7 @@ class PageSpeedInsightsEngine(BaseAuditEngine):
         """
         api_key = self.config.config.get('api_key')
         if not api_key:
-            print("PageSpeed Insights API Key not configured")
-            print("Set GOOGLE_PSI_API_KEY environment variable")
+            LOGGER.warning("PageSpeed Insights API key is not configured; set GOOGLE_PSI_API_KEY")
             return None
 
         strategy = kwargs.get('strategy', self.config.config.get('strategy', 'desktop'))
@@ -88,7 +90,7 @@ class PageSpeedInsightsEngine(BaseAuditEngine):
                 return self._parse_report(url, data)
 
         except Exception as e:
-            print(f"PSI API request failed: {e}")
+            LOGGER.warning("PSI API request failed: %s", e)
             return None
 
     def _parse_report(self, url: str, data: Dict) -> AuditReport:

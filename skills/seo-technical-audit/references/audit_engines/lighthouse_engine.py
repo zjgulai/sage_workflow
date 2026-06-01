@@ -7,10 +7,12 @@ Lighthouse 审计引擎
 
 import json
 import subprocess
-import os
+import logging
 from typing import Optional, Dict, Any
-from datetime import datetime
 from .base_engine import BaseAuditEngine, AuditReport, AuditConfig
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class LighthouseEngine(BaseAuditEngine):
@@ -59,7 +61,7 @@ class LighthouseEngine(BaseAuditEngine):
             AuditReport
         """
         if not self.is_available():
-            print("Lighthouse not available. Please install: npm install -g lighthouse")
+            LOGGER.warning("Lighthouse is not available; install with npm install -g lighthouse")
             return None
 
         preset = kwargs.get('preset', self.config.config.get('preset', 'desktop'))
@@ -88,7 +90,7 @@ class LighthouseEngine(BaseAuditEngine):
             )
 
             if result.returncode != 0:
-                print(f"Lighthouse audit failed: {result.stderr}")
+                LOGGER.warning("Lighthouse audit failed: %s", result.stderr)
                 return None
 
             # 解析结果
@@ -96,10 +98,10 @@ class LighthouseEngine(BaseAuditEngine):
             return self._parse_report(url, data)
 
         except subprocess.TimeoutExpired:
-            print(f"Lighthouse audit timeout after {self.config.timeout}s")
+            LOGGER.warning("Lighthouse audit timeout after %ss", self.config.timeout)
             return None
         except json.JSONDecodeError as e:
-            print(f"Failed to parse Lighthouse output: {e}")
+            LOGGER.warning("Failed to parse Lighthouse output: %s", e)
             return None
 
     def _parse_report(self, url: str, data: Dict) -> AuditReport:
