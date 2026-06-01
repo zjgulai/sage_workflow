@@ -25,6 +25,10 @@ class AuditType(Enum):
     PWA = "pwa"
 
 
+class AuditEngineError(RuntimeError):
+    """Expected operational failure from an SEO audit engine."""
+
+
 @dataclass
 class AuditReport:
     """标准化审计报告结构"""
@@ -94,7 +98,7 @@ class BaseAuditEngine(ABC):
                 report = self.audit(url, **kwargs)
                 if report is not None:
                     return report
-        except Exception as e:
+        except AuditEngineError as e:
             LOGGER.warning("Primary engine %s failed: %s", self.config.name, e)
 
         # 尝试备用引擎
@@ -107,7 +111,7 @@ class BaseAuditEngine(ABC):
                     if report is not None:
                         report.metadata = {'fallback_from': self.config.name}
                         return report
-                except Exception as e:
+                except AuditEngineError as e:
                     LOGGER.warning("Fallback engine %s failed: %s", engine.config.name, e)
                     continue
 

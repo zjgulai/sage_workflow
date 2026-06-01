@@ -9,7 +9,7 @@ import os
 import json
 import logging
 from typing import Optional, Dict, Any
-from urllib import request, parse
+from urllib import request, parse, error
 from .base_engine import BaseAuditEngine, AuditReport, AuditConfig
 
 
@@ -89,7 +89,7 @@ class PageSpeedInsightsEngine(BaseAuditEngine):
                 data = json.loads(response.read().decode('utf-8'))
                 return self._parse_report(url, data)
 
-        except Exception as e:
+        except (error.URLError, OSError, json.JSONDecodeError) as e:
             LOGGER.warning("PSI API request failed: %s", e)
             return None
 

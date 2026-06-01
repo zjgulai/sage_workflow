@@ -7,7 +7,7 @@
 
 from typing import Optional, Dict, Any, List
 from datetime import datetime
-from urllib import request, error, parse
+from urllib import request, error
 from .base_engine import BaseAuditEngine, AuditReport, AuditConfig
 
 
@@ -72,7 +72,7 @@ class CustomCrawlerEngine(BaseAuditEngine):
             return self._create_error_report(url, f"HTTP {e.code}: {e.reason}")
         except error.URLError as e:
             return self._create_error_report(url, f"URL Error: {e.reason}")
-        except Exception as e:
+        except OSError as e:
             return self._create_error_report(url, f"Error: {str(e)}")
 
     def _analyze_page(self, url: str, html: str, response, duration_ms: float) -> AuditReport:

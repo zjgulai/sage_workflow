@@ -41,12 +41,13 @@ def load_engine_module(module_name: str) -> types.ModuleType:
 BASE_ENGINE = load_engine_module("base_engine")
 PSI_ENGINE = load_engine_module("psi_engine")
 LIGHTHOUSE_ENGINE = load_engine_module("lighthouse_engine")
+CUSTOM_CRAWLER = load_engine_module("custom_crawler")
 FACTORY = load_engine_module("factory")
 
 
 class FailingEngine(BASE_ENGINE.BaseAuditEngine):
     def audit(self, url: str, **kwargs: Any) -> Optional[object]:
-        raise RuntimeError("boom")
+        raise BASE_ENGINE.AuditEngineError("boom")
 
     def is_available(self) -> bool:
         return True
@@ -67,6 +68,68 @@ class AuditEngineLoggingTests(unittest.TestCase):
         self.assertIsNone(result)
         self.assertIn("Primary engine primary failed: boom", "\n".join(logs.output))
         self.assertIn("Fallback engine fallback failed: boom", "\n".join(logs.output))
+
+    def test_base_engine_does_not_swallow_unexpected_exceptions(self):
+        class BuggyEngine(BASE_ENGINE.BaseAuditEngine):
+            def audit(self, url: str, **kwargs: Any) -> Optional[object]:
+                raise TypeError("programming bug")
+
+            def is_available(self) -> bool:
+                return True
+
+        engine = BuggyEngine(make_config("buggy"))
+
+        with self.assertRaisesRegex(TypeError, "programming bug"):
+            engine.audit_with_fallback("https://example.com")
+
+    def test_custom_crawler_does_not_swallow_unexpected_analysis_errors(self):
+        crawler = CUSTOM_CRAWLER.CustomCrawlerEngine(make_config("custom_crawler"))
+        crawler._analyze_page = lambda *args, **kwargs: (_ for _ in ()).throw(TypeError("programming bug"))
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, exc_type, exc, traceback):
+                return False
+
+            def read(self) -> bytes:
+                return b"<html></html>"
+
+        original_urlopen = CUSTOM_CRAWLER.request.urlopen
+        CUSTOM_CRAWLER.request.urlopen = lambda *args, **kwargs: FakeResponse()
+        try:
+            with self.assertRaisesRegex(TypeError, "programming bug"):
+                crawler.audit("https://example.com")
+        finally:
+            CUSTOM_CRAWLER.request.urlopen = original_urlopen
+
+    def test_psi_engine_does_not_swallow_unexpected_parse_errors(self):
+        psi = PSI_ENGINE.PageSpeedInsightsEngine(
+            BASE_ENGINE.AuditConfig(
+                name="pagespeed_insights",
+                config={"api_key": "token"},
+            )
+        )
+        psi._parse_report = lambda *args, **kwargs: (_ for _ in ()).throw(TypeError("programming bug"))
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, exc_type, exc, traceback):
+                return False
+
+            def read(self) -> bytes:
+                return b'{"lighthouseResult": {}}'
+
+        original_urlopen = PSI_ENGINE.request.urlopen
+        PSI_ENGINE.request.urlopen = lambda *args, **kwargs: FakeResponse()
+        try:
+            with self.assertRaisesRegex(TypeError, "programming bug"):
+                psi.audit("https://example.com")
+        finally:
+            PSI_ENGINE.request.urlopen = original_urlopen
 
     def test_unconfigured_remote_engines_do_not_write_stdout(self):
         psi = PSI_ENGINE.PageSpeedInsightsEngine(make_config("pagespeed_insights"))
