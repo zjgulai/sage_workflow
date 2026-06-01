@@ -9,7 +9,14 @@ eBay 价格提供者
 from typing import Optional, Dict, Any, List
 import os
 import logging
-from .base_provider import BasePriceProvider, PriceData, ProviderConfig, ProviderType
+from .base_provider import (
+    BasePriceProvider,
+    PriceData,
+    ProviderConfig,
+    ProviderError,
+    ProviderType,
+    ProviderUnavailableError,
+)
 
 
 LOGGER = logging.getLogger(__name__)
@@ -67,7 +74,7 @@ class EbayProvider(BasePriceProvider):
 
         try:
             return self._fetch_via_api(product_id, site, **kwargs)
-        except Exception as e:
+        except ProviderError as e:
             LOGGER.warning("eBay API fetch failed: %s", e)
             return None
 
@@ -115,7 +122,7 @@ class EbayProvider(BasePriceProvider):
         # response = api.execute('findItemsByKeywords', {'keywords': item_id})
         # ... 解析响应 ...
 
-        raise NotImplementedError(
+        raise ProviderUnavailableError(
             "eBay API 实现需要安装 ebaysdk 库并配置凭证。\n"
             "或使用 MockProvider 进行测试。"
         )

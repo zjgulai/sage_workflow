@@ -9,7 +9,14 @@ Amazon 价格提供者
 from typing import Optional, Dict, Any, List
 import os
 import logging
-from .base_provider import BasePriceProvider, PriceData, ProviderConfig, ProviderType
+from .base_provider import (
+    BasePriceProvider,
+    PriceData,
+    ProviderConfig,
+    ProviderError,
+    ProviderType,
+    ProviderUnavailableError,
+)
 
 
 LOGGER = logging.getLogger(__name__)
@@ -66,7 +73,7 @@ class AmazonProvider(BasePriceProvider):
         if use_api and self._has_api_credentials():
             try:
                 return self._fetch_via_api(product_id, marketplace)
-            except Exception as e:
+            except ProviderError as e:
                 LOGGER.warning("Amazon API fetch failed: %s; trying alternative", e)
 
         # API 失败或禁用时，返回说明信息
@@ -106,7 +113,7 @@ class AmazonProvider(BasePriceProvider):
         # item = api.get_items([product_id])[0]
         # return PriceData(...)
 
-        raise NotImplementedError(
+        raise ProviderUnavailableError(
             "PA API 实现需要安装 amazon-paapi 库并配置凭证。\n"
             "或使用 MockProvider 进行测试。"
         )

@@ -46,7 +46,7 @@ MONITOR = load_script_module("monitor")
 
 class FailingProvider(BASE_PROVIDER.BasePriceProvider):
     def fetch_price(self, product_id: str, **kwargs: Any) -> None:
-        raise RuntimeError("boom")
+        raise BASE_PROVIDER.ProviderError("boom")
 
     def fetch_prices(self, product_ids: List[str], **kwargs: Any) -> Dict[str, Optional[object]]:
         return {product_id: None for product_id in product_ids}
@@ -79,6 +79,41 @@ class ProviderLoggingTests(unittest.TestCase):
 
         self.assertIsNone(result)
         self.assertIn("Provider failing failed: boom", "\n".join(logs.output))
+
+    def test_base_provider_does_not_swallow_unexpected_exceptions(self):
+        class BuggyProvider(BASE_PROVIDER.BasePriceProvider):
+            def fetch_price(self, product_id: str, **kwargs: Any) -> None:
+                raise TypeError("programming bug")
+
+            def fetch_prices(self, product_ids: List[str], **kwargs: Any) -> Dict[str, Optional[object]]:
+                return {product_id: None for product_id in product_ids}
+
+        provider = BuggyProvider(make_config("buggy"))
+
+        with self.assertRaisesRegex(TypeError, "programming bug"):
+            provider.fetch_with_fallback("sku-1")
+
+    def test_monitor_does_not_swallow_unexpected_exceptions(self):
+        class BuggyProvider(BASE_PROVIDER.BasePriceProvider):
+            def fetch_price(self, product_id: str, **kwargs: Any) -> None:
+                raise TypeError("programming bug")
+
+            def fetch_prices(self, product_ids: List[str], **kwargs: Any) -> Dict[str, Optional[object]]:
+                return {product_id: None for product_id in product_ids}
+
+        monitor = MONITOR.PriceMonitor({"buggy": BuggyProvider(make_config("buggy"))})
+
+        with self.assertRaisesRegex(TypeError, "programming bug"):
+            monitor.fetch_price("sku-1")
+
+    def test_unimplemented_marketplace_placeholders_raise_provider_unavailable(self):
+        amazon = AMAZON_PROVIDER.AmazonProvider(make_config("amazon"))
+        ebay = EBAY_PROVIDER.EbayProvider(make_config("ebay"))
+
+        with self.assertRaises(BASE_PROVIDER.ProviderUnavailableError):
+            amazon._fetch_via_api("ASIN1", "US")
+        with self.assertRaises(BASE_PROVIDER.ProviderUnavailableError):
+            ebay._fetch_via_api("ITEM1", "US")
 
     def test_unconfigured_marketplace_providers_do_not_write_stdout(self):
         amazon = AMAZON_PROVIDER.AmazonProvider(make_config("amazon"))

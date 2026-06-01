@@ -25,6 +25,14 @@ class ProviderType(Enum):
     CACHE = "cache"       # 缓存回退
 
 
+class ProviderError(RuntimeError):
+    """Expected operational failure from a price provider."""
+
+
+class ProviderUnavailableError(ProviderError):
+    """Provider cannot serve data because integration or credentials are unavailable."""
+
+
 @dataclass
 class PriceData:
     """标准化价格数据结构"""
@@ -125,7 +133,7 @@ class BasePriceProvider(ABC):
             if data is not None:
                 self._cache[product_id] = data
                 return data
-        except Exception as e:
+        except ProviderError as e:
             LOGGER.warning("Primary provider %s failed: %s", self.config.name, e)
 
         # 尝试缓存回退
@@ -146,7 +154,7 @@ class BasePriceProvider(ABC):
                     data = provider.fetch_price(product_id, **kwargs)
                     if data is not None:
                         return data
-                except Exception as e:
+                except ProviderError as e:
                     LOGGER.warning("Fallback provider %s failed: %s", provider.config.name, e)
                     continue
 

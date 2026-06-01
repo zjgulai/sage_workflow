@@ -10,7 +10,7 @@ from typing import Dict, List, Optional, Any
 from datetime import datetime, timedelta
 import json
 import logging
-from .base_provider import BasePriceProvider, PriceData
+from .base_provider import BasePriceProvider, PriceData, ProviderError
 
 
 LOGGER = logging.getLogger(__name__)
@@ -79,7 +79,7 @@ class PriceMonitor:
                 if result:
                     self._record_price(product_id, result)
                     return result
-            except Exception as e:
+            except ProviderError as e:
                 LOGGER.warning("Provider %s failed: %s", name, e)
                 continue
 
