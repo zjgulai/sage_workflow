@@ -115,7 +115,7 @@ source: human+ai
 
 ## 8. 发布后观察项
 
-- 对 `company-research` 保留发布后复验记录；后续优先补 1 个真实 L2 或 L3 样本。
+- `company-research` 已补 1 个真实 L2 样本；后续只在真实使用反馈出现时补 L3/L4。
 - 对 `cross-border-product-selection` 保留发布后复验记录；后续优先补 1 个公开或授权 Amazon ASIN 样本。
 - 对 `da-ecommerce-ml-modeling-advisor` 保留发布后复验记录；后续只在真实使用反馈出现时迭代。
 - 晋升正式 `skills/` 时必须同步 `layout/skills_structure.csv`、`layout/skills_master_index.yaml` 和图谱一致性校验。

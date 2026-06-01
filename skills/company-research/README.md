@@ -40,6 +40,7 @@ source: human+ai
 | 日期 | 类型 | 输出 | 结果 |
 |---|---|---|---|
 | 2026-05-31 | L1 company profile | `examples/l1-nvidia-company-profile-trial-20260531.md` | 通过：T1 来源覆盖基础信息、财务、团队和风险；未越界到选品或通用竞品矩阵 |
+| 2026-06-01 | L2 strategic pivot profile | `examples/allbirds-l2-strategic-pivot-trial-20260601.md` | 通过：SEC/IR 和公开二手来源覆盖业务转型、资产出售、资金安排、治理、风险和近 12 月动态；Notes 标注股东会与交割刷新缺口 |
 
 ## RED Case 试跑记录
 

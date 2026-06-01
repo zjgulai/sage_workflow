@@ -26,7 +26,7 @@ source: human+ai
 
 | 门槛 | 证据 | 结论 |
 |---|---|---|
-| 真实公司研究输出 | `examples/l1-nvidia-company-profile-trial-20260531.md` | 通过 |
+| 真实公司研究输出 | `examples/l1-nvidia-company-profile-trial-20260531.md` + `examples/allbirds-l2-strategic-pivot-trial-20260601.md` | 通过 |
 | RED cases 人工试跑 | `tests/red-case-trial-20260601.md` 覆盖公司尽调正例、选品误触发、竞品矩阵误触发和 L4 公开数据降级 | 通过 |
 | Duplicate map | `references/duplicate-map.md` 明确与 `pp-competitor-intelligence`、`pp-product-research-matrix`、`cbec-market-viability-auditor`、`da-amazon-sorftime-research`、`seo-competitor-analyzer` 的边界 | 通过 |
 | 来源与深度规则 | `references/source-and-depth-rules.md` 定义 T1-T4 和 L1-L4 门槛 | 通过 |
@@ -38,7 +38,7 @@ source: human+ai
 
 - 正式迁移到 `skills/` 后，必须同步 `layout/skills_structure.csv`、`layout/skills_master_index.yaml` 和相关图谱。
 - 发布提交前必须重新运行 doctor、strict validate 和 graph consistency。
-- 当前真实输出是 L1；L2/L3/L4 由模板和 RED cases 覆盖。发布后优先补 1 个真实 L2 或 L3 样本。
+- 已补 1 个真实 L2 样本；后续只在真实使用反馈出现时补 L3/L4。
 - 本 Skill 只做公司研究，不替代产品选品、市场进入裁决或通用竞品矩阵。
 
 ## 发布状态
