@@ -6,9 +6,12 @@ Google SGE (Search Generative Experience) 适配器
 """
 
 import os
-from typing import Optional, Dict, Any, List
-from datetime import datetime
+import logging
+from typing import Optional, Dict, Any
 from .base_platform import BasePlatformAdapter, VisibilityReport, PlatformConfig, PlatformType
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class GoogleSGEAdapter(BasePlatformAdapter):
@@ -50,10 +53,10 @@ class GoogleSGEAdapter(BasePlatformAdapter):
         由于 SGE 没有官方 API，此方法返回模拟数据或基于 Search Console 的推断。
         """
         if not self.is_available():
-            print("Google Search Console API not configured")
-            print("Set one of:")
-            print("  - GOOGLE_SEARCH_CONSOLE_API_KEY")
-            print("  - GOOGLE_SERVICE_ACCOUNT_JSON")
+            LOGGER.warning(
+                "Google Search Console API is not configured; set "
+                "GOOGLE_SEARCH_CONSOLE_API_KEY or GOOGLE_SERVICE_ACCOUNT_JSON"
+            )
             return None
 
         try:
@@ -61,7 +64,7 @@ class GoogleSGEAdapter(BasePlatformAdapter):
             # 检查特定 URL 在特定查询中的表现
             return self._fetch_via_search_console(url, query, **kwargs)
         except Exception as e:
-            print(f"Google SGE check failed: {e}")
+            LOGGER.warning("Google SGE check failed: %s", e)
             return None
 
     def _fetch_via_search_console(self, url: str, query: str, **kwargs) -> VisibilityReport:

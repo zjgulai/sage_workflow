@@ -4,11 +4,14 @@
 管理所有 AI 搜索平台适配器的注册、创建和获取
 """
 
+import logging
 from typing import Dict, Optional, List
 from .base_platform import BasePlatformAdapter, PlatformConfig, PlatformType
 from .google_sge import GoogleSGEAdapter, MockGoogleSGEAdapter
 from .bing_copilot import BingCopilotAdapter, MockBingCopilotAdapter
 
+
+LOGGER = logging.getLogger(__name__)
 
 # 全局适配器注册表
 _ADAPTER_REGISTRY: Dict[str, type] = {
@@ -35,8 +38,11 @@ def get_platform_adapter(name: str, config: Optional[PlatformConfig] = None) -> 
         return _ADAPTER_INSTANCES[name]
 
     if name not in _ADAPTER_REGISTRY:
-        print(f"Unknown platform adapter: {name}")
-        print(f"Available adapters: {list(_ADAPTER_REGISTRY.keys())}")
+        LOGGER.warning(
+            "Unknown platform adapter %s. Available adapters: %s",
+            name,
+            list(_ADAPTER_REGISTRY.keys()),
+        )
         return None
 
     adapter_class = _ADAPTER_REGISTRY[name]

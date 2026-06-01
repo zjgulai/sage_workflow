@@ -6,9 +6,12 @@ Bing Copilot 适配器
 """
 
 import os
-from typing import Optional, Dict, Any, List
-from datetime import datetime
+import logging
+from typing import Optional, Dict, Any
 from .base_platform import BasePlatformAdapter, VisibilityReport, PlatformConfig, PlatformType
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class BingCopilotAdapter(BasePlatformAdapter):
@@ -49,16 +52,15 @@ class BingCopilotAdapter(BasePlatformAdapter):
         由于 Copilot 没有官方可见性 API，返回基于 Search API 的推断。
         """
         if not self.is_available():
-            print("Bing API not configured")
-            print("Set one of:")
-            print("  - BING_SEARCH_API_KEY")
-            print("  - BING_WEBMASTER_API_KEY")
+            LOGGER.warning(
+                "Bing API is not configured; set BING_SEARCH_API_KEY or BING_WEBMASTER_API_KEY"
+            )
             return None
 
         try:
             return self._fetch_via_bing_api(url, query, **kwargs)
         except Exception as e:
-            print(f"Bing Copilot check failed: {e}")
+            LOGGER.warning("Bing Copilot check failed: %s", e)
             return None
 
     def _fetch_via_bing_api(self, url: str, query: str, **kwargs) -> VisibilityReport:

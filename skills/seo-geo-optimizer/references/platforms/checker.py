@@ -4,9 +4,13 @@ GEO 检查器
 协调多个平台适配器，提供统一的 GEO 可见性检查接口
 """
 
+import logging
 from typing import Dict, List, Optional, Any
 from datetime import datetime
 from .base_platform import BasePlatformAdapter, VisibilityReport
+
+
+LOGGER = logging.getLogger(__name__)
 
 
 class GEOChecker:
@@ -40,7 +44,7 @@ class GEOChecker:
             try:
                 results[platform] = adapter.check_visibility(url, query, **kwargs)
             except Exception as e:
-                print(f"Error checking {platform}: {e}")
+                LOGGER.warning("Error checking %s: %s", platform, e)
                 results[platform] = None
         return results
 
@@ -58,7 +62,7 @@ class GEOChecker:
         """
         adapter = self.adapters.get(platform)
         if not adapter:
-            print(f"Unknown platform: {platform}")
+            LOGGER.warning("Unknown platform %s", platform)
             return None
         return adapter.check_visibility(url, query, **kwargs)
 
