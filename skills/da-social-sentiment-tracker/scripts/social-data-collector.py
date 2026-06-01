@@ -57,7 +57,7 @@ def fetch_twitter(query, days, bearer_token, requests_module=None):
 
     try:
         response = requests.get(url, headers=headers, params=params, timeout=REQUEST_TIMEOUT)
-    except Exception as exc:
+    except OSError as exc:
         raise CollectorError(f"Twitter API request failed: {exc}") from exc
 
     if response.status_code != 200:
@@ -100,7 +100,7 @@ def fetch_reddit(subreddits, query, client_id, client_secret, requests_module=No
             "https://www.reddit.com/api/v1/access_token",
             auth=auth, data=data, headers=headers, timeout=REQUEST_TIMEOUT
         )
-    except Exception as exc:
+    except OSError as exc:
         raise CollectorError(f"Reddit OAuth request failed: {exc}") from exc
 
     if response.status_code != 200:
@@ -119,7 +119,7 @@ def fetch_reddit(subreddits, query, client_id, client_secret, requests_module=No
 
         try:
             response = requests.get(url, headers=headers, params=params, timeout=REQUEST_TIMEOUT)
-        except Exception as exc:
+        except OSError as exc:
             raise CollectorError(f"Reddit search request failed for r/{subreddit}: {exc}") from exc
         if response.status_code != 200:
             raise CollectorError(f"Reddit search error {response.status_code} for r/{subreddit}: {response.text}")

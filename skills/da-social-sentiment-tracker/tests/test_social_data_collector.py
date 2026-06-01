@@ -70,6 +70,15 @@ class SocialDataCollectorTests(unittest.TestCase):
         with self.assertRaisesRegex(COLLECTOR.CollectorError, "Twitter API request failed"):
             COLLECTOR.fetch_twitter("brand", 7, "token", requests_module=fake_requests)
 
+    def test_fetch_twitter_unexpected_request_error_propagates(self):
+        def fail_get(*args: Any, **kwargs: Any) -> FakeResponse:
+            raise TypeError("programming bug")
+
+        fake_requests = types.SimpleNamespace(get=fail_get)
+
+        with self.assertRaisesRegex(TypeError, "programming bug"):
+            COLLECTOR.fetch_twitter("brand", 7, "token", requests_module=fake_requests)
+
     def test_fetch_reddit_missing_access_token_raises_collector_error(self):
         fake_requests = FakeRedditRequests(
             oauth_response=FakeResponse(200, {}),
@@ -86,6 +95,31 @@ class SocialDataCollectorTests(unittest.TestCase):
         )
 
         with self.assertRaisesRegex(COLLECTOR.CollectorError, "Reddit search error 500"):
+            COLLECTOR.fetch_reddit("ecommerce", "brand", "client", "secret", requests_module=fake_requests)
+
+    def test_fetch_reddit_unexpected_oauth_error_propagates(self):
+        def fail_post(*args: Any, **kwargs: Any) -> FakeResponse:
+            raise TypeError("programming bug")
+
+        fake_requests = types.SimpleNamespace(
+            auth=FakeRedditRequests.auth,
+            post=fail_post,
+        )
+
+        with self.assertRaisesRegex(TypeError, "programming bug"):
+            COLLECTOR.fetch_reddit("ecommerce", "brand", "client", "secret", requests_module=fake_requests)
+
+    def test_fetch_reddit_unexpected_search_error_propagates(self):
+        def fail_get(*args: Any, **kwargs: Any) -> FakeResponse:
+            raise TypeError("programming bug")
+
+        fake_requests = types.SimpleNamespace(
+            auth=FakeRedditRequests.auth,
+            post=lambda *args, **kwargs: FakeResponse(200, {"access_token": "token"}),
+            get=fail_get,
+        )
+
+        with self.assertRaisesRegex(TypeError, "programming bug"):
             COLLECTOR.fetch_reddit("ecommerce", "brand", "client", "secret", requests_module=fake_requests)
 
     def test_fetch_reddit_success_maps_posts_to_standard_rows(self):
