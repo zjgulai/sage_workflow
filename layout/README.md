@@ -5,7 +5,7 @@ module: skills-governance
 topic: layout-management
 status: stable
 created: 2026-05-31
-updated: 2026-05-31
+updated: 2026-06-01
 owner: self
 source: human+ai
 ---
@@ -16,7 +16,7 @@ source: human+ai
 
 ## 当前基线（已同步）
 
-- Skills 总数：**78**
+- Skills 总数：**81**
 - 数据来源：`skills/*/SKILL.md`（由 `layout/scripts/sync_skills.py` 解析）
 - 最近同步目标文件：`layout/skills_structure.csv`
 
@@ -26,7 +26,7 @@ source: human+ai
 
 | 业务领域 | 数量 |
 |---|---:|
-| 跨境电商 | 61 |
+| 跨境电商 | 64 |
 | Skill管理 | 5 |
 | 知识工程 | 5 |
 | 开发工具 | 3 |
@@ -38,9 +38,9 @@ source: human+ai
 
 | complexity | 数量 |
 |---|---:|
-| minimal | 4 |
 | standard | 40 |
-| complex | 34 |
+| complex | 37 |
+| minimal | 4 |
 
 ### 3) 技术类型 Top（按数量）
 
@@ -52,10 +52,11 @@ source: human+ai
 | SalesOperations | 5 |
 | BusinessAnalytics | 4 |
 | BrandMarketing | 3 |
+| DataAnalytics | 3 |
 | ProductPlanning | 3 |
-| DataAnalytics | 2 |
 | GTMPromotion | 2 |
 | MarketReport | 2 |
+| MarketResearch | 2 |
 | Parser | 2 |
 | SkillManagement | 2 |
 | TechnicalDoc | 2 |
@@ -74,11 +75,13 @@ source: human+ai
 | `seo-` / `seo` | 6 |
 | `scm-` / `scm` | 5 |
 | `so-` / `so` | 5 |
-| `da-` / `da` | 4 |
+| `da-` / `da` | 5 |
 | `bm-` / `bm` | 3 |
 | `gtm-` / `gtm` | 3 |
 | `pp-` / `pp` | 3 |
 | `com-` / `com` | 1 |
+| `company-` / `company` | 1 |
+| `cross-` / `cross` | 1 |
 | `data-` / `data` | 1 |
 | `file-` / `file` | 1 |
 | `voc-` / `voc` | 1 |

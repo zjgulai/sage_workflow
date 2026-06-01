@@ -1,6 +1,6 @@
 # CBEC Cross-Border E-Commerce Skills Graph
 
-> 本文档描述了 24 个跨境电商核心 Skills 之间的业务关联关系和数据流向。
+> 本文档描述了 25 个跨境电商核心 Skills 之间的业务关联关系和数据流向。
 > 覆盖六大领域：销售运营、数据洞察、产品企划、品牌营销、供应链管理、GTM推广
 > 用于构建 Skills Graph，支持智能路由和链路推荐。
 > 
@@ -25,6 +25,7 @@
 | DSS | da-social-sentiment-tracker | 社媒舆情追踪 | 数据洞察 | standard | 89 |
 | DVA | da-voc-sentiment-analyzer | VOC评价情感分析 | 数据洞察 | standard | 88 |
 | CMR | company-research | 公司级研究与尽调 | 产品企划 | complex | 91 |
+| CPS | cross-border-product-selection | SKU级详情页选品数据采集 | 产品企划 | complex | 92 |
 | PCI | pp-competitor-intelligence | 竞品情报收集 | 产品企划 | standard | 80 |
 | PJA | pp-jtbd-analyzer | JTBD需求分析 | 产品企划 | complex | 88 |
 | PRM | pp-product-research-matrix | 选品矩阵分析 | 产品企划 | complex | 88 |
@@ -64,8 +65,9 @@
          ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
          │  产品企划 (PP)   │  │  GTM推广 (GTM)  │  │  品牌营销 (BM)  │
          │  ┌───────────┐  │  │  ┌───────────┐  │  │  ┌───────────┐  │
-         │  │ CMR · PCI │  │  │  │ GSP · GIP │  │  │  │ BVE · BMC │  │
-         │  │ PJA · PRM │  │  │  │    GOA    │  │  │  │ BSG · BVA │  │
+         │  │ CPS · CMR │  │  │  │ GSP · GIP │  │  │  │ BVE · BMC │  │
+         │  │ PCI · PJA │  │  │  │    GOA    │  │  │  │ BSG · BVA │  │
+         │  │    PRM    │  │  │  │           │  │  │  │           │  │
          │  └───────────┘  │  │  └───────────┘  │  │  └───────────┘  │
          └────────┬────────┘  └────────┬────────┘  └────────┬────────┘
                   │                    │                    │
@@ -95,16 +97,16 @@
 │                           选品工作流 (Product Selection)                       │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│   市场数据          选品决策          需求验证          类目深化              │
+│   市场数据          SKU采集          选品决策          需求验证              │
 │      │                 │                 │               │                  │
 │      ▼                 ▼                 ▼               ▼                  │
 │  ┌───────┐       ┌─────────┐       ┌──────────┐    ┌──────────┐            │
-│  │  DAS  │──────→│   PRM   │──────→│   PJA    │    │   DAS    │            │
-│  │Sorftime│      │选品矩阵  │      │ JTBD分析 │    │类目深度  │            │
-│  │ 数据   │      │多维度评分│      │需求验证  │    │Top100分析 │            │
-│  └───┬───┘       └────┬────┘       └────┬─────┘    └──────────┘            │
-│      │                │                  │                                  │
-│      └────────────────┴──────────────────┘                                  │
+│  │  DAS  │       │   CPS   │──────→│   PRM    │───→│   PJA    │            │
+│  │Sorftime│      │SKU详情页 │      │选品矩阵  │    │ JTBD分析 │            │
+│  │ 数据   │      │硬校验CSV│      │多维度评分│    │需求验证  │            │
+│  └───┬───┘       └────┬────┘       └────┬─────┘    └────┬─────┘            │
+│      │                │                  │               │                  │
+│      └────────────────┴──────────────────┴───────────────┘                  │
 │                         │                                                   │
 │                         ▼                                                   │
 │                  ┌─────────────┐                                            │
@@ -115,6 +117,7 @@
 │                                                                              │
 │  依赖关系:                                                                   │
 │  • PRM ←(soft)─ DAS (Sorftime数据支撑选品)                                  │
+│  • PRM ←(soft)─ CPS (SKU级详情页数据支撑选品矩阵)                           │
 │  • PJA ←(soft)─ DVA (评价数据用于JTBD)                                      │
 │  • PJA ←(parallel)─ PCI (需求+竞争分析并行)                                  │
 │                                                                              │
@@ -123,6 +126,7 @@
 
 **工作流触发条件**: 
 - 用户提到 "选品分析"、"市场研究"、"产品机会" 或 "Sorftime数据分析"
+- 用户提到 "ASIN列表采集"、"SKU级CSV"、"详情页变体" 或 "图片URL校验"
 
 **下游路由**:
 - 选品通过 → 进入 [GTM策略规划](#32-上市工作流)
@@ -600,6 +604,7 @@ routes:
 | DSS | skills/da-social-sentiment-tracker | 社媒舆情追踪 | ✅ |
 | DVA | skills/da-voc-sentiment-analyzer | VOC评价情感分析 | ✅ |
 | CMR | skills/company-research | 公司级研究与尽调 | ✅ |
+| CPS | skills/cross-border-product-selection | SKU级详情页选品数据采集 | ✅ |
 | PCI | skills/pp-competitor-intelligence | 竞品情报收集 | ✅ |
 | PJA | skills/pp-jtbd-analyzer | JTBD需求分析 | ✅ |
 | PRM | skills/pp-product-research-matrix | 选品矩阵分析 | ✅ |
@@ -625,6 +630,7 @@ routes:
 | 路由ID | 从 | 到 | 条件 | 阈值 | 优先级 | 回退策略 |
 |--------|----|-----|------|------|--------|----------|
 | CBEC_R001 | DAS | PRM | 选品意图 | >= 0.7 | 1 | 返回 DAS 重新分析 |
+| CBEC_R020 | CPS | PRM | SKU级详情页数据完成 | >= 0.7 | 1 | 返回 CPS 重新校验 |
 | CBEC_R002 | PRM | PJA | 选品确认 | >= 0.75 | 2 | 返回 PRM 重新评估 |
 | CBEC_R003 | PJA | SAL | JTBD验证通过 | >= 0.8 | 3 | 返回 PJA 重新分析 |
 | CBEC_R004 | DVA | PJA | VOC分析完成 | >= 0.6 | 2 | 返回 DVA 重新分析 |

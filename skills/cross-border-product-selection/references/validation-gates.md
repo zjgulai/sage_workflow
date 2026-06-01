@@ -3,7 +3,7 @@ title: Cross Border Product Selection Validation Gates
 doc_type: workflow
 module: cross-border-product-selection
 topic: validation-gates
-status: draft
+status: stable
 created: 2026-05-31
 updated: 2026-05-31
 owner: self

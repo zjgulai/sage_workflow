@@ -307,6 +307,22 @@ skills:
     - pp-competitor-intelligence
     - da-amazon-sorftime-research
     - seo-competitor-analyzer
+  cross-border-product-selection:
+    name: cross-border-product-selection
+    dir: skills/cross-border-product-selection
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: ProductResearch
+    capability: 本 Skill 只负责把公开或用户授权的跨境电商商品页面转化为 SKU 级结构化数据，并用硬校验保证数据可用于选品分析。
+    complexity: complex
+    ecommerce_scenarios: 数据采集:ASIN/detail page生成SKU级JSON/CSV; 选品验证:variant价格图片和字段完整性校验; 数据治理:拒绝listing-only和mock填充
+    quick_tip: 输入ASIN列表、类目页或授权详情页，自动提取并校验SKU级选品数据
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills:
+    - da-amazon-sorftime-research
+    - pp-product-research-matrix
+    - cbec-market-viability-auditor
   da-amazon-sorftime-research:
     name: da-amazon-sorftime-research
     dir: skills/da-amazon-sorftime-research
@@ -1302,6 +1318,15 @@ cbec_skills:
     capability: 公司级研究与尽调
     complexity: complex
     score: 91
+  CPS:
+    code: CPS
+    name: cross-border-product-selection
+    dir: skills/cross-border-product-selection
+    domain: CBEC
+    subdomain: 产品企划
+    capability: SKU级详情页选品数据采集
+    complexity: complex
+    score: 92
   PCI:
     code: PCI
     name: pp-competitor-intelligence
@@ -1713,8 +1738,8 @@ knowledge_engineering_skills:
     complexity: standard
     pipeline_phase: 1
 stats:
-  total_skills: 80
-  graph_code_entries: 59
+  total_skills: 81
+  graph_code_entries: 60
   by_business_domain:
     Skill管理: 5
     开发工具: 3
@@ -1722,9 +1747,9 @@ stats:
     数据洞察: 1
     文档处理: 2
     知识工程: 5
-    跨境电商: 63
+    跨境电商: 64
   by_complexity:
-    complex: 36
+    complex: 37
     minimal: 4
     standard: 40
   by_tech_type:
@@ -1754,6 +1779,7 @@ stats:
     PriceIntelligence: 1
     ProductDesign: 1
     ProductPlanning: 3
+    ProductResearch: 1
     ProductSelection: 1
     SEOCompetitiveAnalysis: 1
     SEOContentOptimization: 1

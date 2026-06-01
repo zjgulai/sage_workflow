@@ -43,6 +43,16 @@ cbec_routing:
     conflict_codes: [data_conflict, priority_conflict]
     description: "Sorftime数据驱动选品矩阵分析"
 
+  - rule_id: CBEC_R020
+    from: CPS
+    to: PRM
+    condition: "sku_detail_data_validated == true"
+    threshold: 0.7
+    priority: 1
+    fallback: CPS
+    conflict_codes: [data_conflict]
+    description: "SKU级详情页数据支撑选品矩阵分析"
+
   - rule_id: CBEC_R002
     from: PRM
     to: PJA
@@ -597,9 +607,9 @@ hub_interfaces:
 # Statistics
 # =============================================================================
 stats:
-  total_rules: 47
+  total_rules: 48
   by_domain:
-    CBEC: 19
+    CBEC: 20
     ECOMMERCE: 20
     KNOWLEDGE_ENGINEERING: 8
   rule_types:

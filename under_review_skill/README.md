@@ -38,7 +38,7 @@
 
 | Skill | 状态 | 说明 |
 |---|---|---|
-| `cross-border-product-selection` | under_review | SKU 级跨境选品采集候选 Skill，验证 detail-page-first、variant 展开、图片 URL 校验和 JSON/CSV 硬校验是否具备独立入库价值。 |
+| _none_ | - | 当前没有仍在孵化中的 Skill。 |
 
 ## 维护原则
 

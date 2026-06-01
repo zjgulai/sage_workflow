@@ -1,7 +1,7 @@
 skill: cross-border-product-selection
-skill_path: under_review_skill/cross-border-product-selection/
+skill_path: skills/cross-border-product-selection/
 evaluated_at: "2026-06-01"
-status: ready_for_migration
+status: migrated_to_skills
 passed: true
 score: 92
 threshold: 85
@@ -9,12 +9,12 @@ errors: []
 warnings: []
 checks:
   skill_doctor:
-    command: python3 skills/lute-skills-doctor/scripts/skill-doctor.py under_review_skill/cross-border-product-selection --check
+    command: python3 skills/lute-skills-doctor/scripts/skill-doctor.py skills/cross-border-product-selection --check
     result: pass
     errors: 0
     warnings: 0
   strict_validation:
-    command: python3 skills/lute-skills-creator/scripts/validate-skill.py under_review_skill/cross-border-product-selection --strict
+    command: python3 skills/lute-skills-creator/scripts/validate-skill.py skills/cross-border-product-selection --strict
     result: pass
     score: 100
     warnings: 0
@@ -45,7 +45,7 @@ criteria:
     rationale: SKILL.md stays lean and delegates schema, validation, duplicate mapping, examples, and tests to bundled resources.
 evidence:
   real_public_trial:
-    path: under_review_skill/cross-border-product-selection/examples/allbirds-tree-runner-detail-page-trial-20260531.md
+    path: skills/cross-border-product-selection/examples/allbirds-tree-runner-detail-page-trial-20260531.md
     result: pass
     notes:
       - 1 public detail page
@@ -53,15 +53,15 @@ evidence:
       - extracted image URL verified by HTTP HEAD 200
       - schema adjusted to support non-Amazon product_id
   red_case_trial:
-    path: under_review_skill/cross-border-product-selection/tests/red-case-trial-20260601.md
+    path: skills/cross-border-product-selection/tests/red-case-trial-20260601.md
     result: pass
     cases_passed: 4
   duplicate_map:
-    path: under_review_skill/cross-border-product-selection/references/duplicate-map.md
+    path: skills/cross-border-product-selection/references/duplicate-map.md
     result: pass
 decision:
-  recommendation: migrate_to_skills
+  recommendation: keep_released_skill
   rationale: The candidate has clear independent value, passes structural validation, has real output evidence, and rejects the main overlap and failure modes.
 follow_ups:
   - After formal migration, add one public or authorized Amazon ASIN sample if available.
-  - Sync layout indexes and graph code only during the migration commit, not in this pre-migration evaluation step.
+  - Keep layout indexes and graph code synchronized with the released skill.

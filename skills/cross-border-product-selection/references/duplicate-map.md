@@ -3,7 +3,7 @@ title: Cross Border Product Selection Duplicate Map
 doc_type: analysis
 module: cross-border-product-selection
 topic: duplicate-map
-status: draft
+status: stable
 created: 2026-05-31
 updated: 2026-05-31
 owner: self
@@ -14,7 +14,7 @@ source: human+ai
 
 ## 判定
 
-`cross-border-product-selection` 可以作为 under review 候选 Skill，不直接合并到现有 Skill。
+`cross-border-product-selection` 作为正式 Skill 保留，不合并到现有 Skill。
 
 ## 对照表
 

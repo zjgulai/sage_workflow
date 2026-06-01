@@ -3,7 +3,7 @@ title: Cross Border Product Selection SKU Expanded Output Example
 doc_type: analysis
 module: cross-border-product-selection
 topic: sku-expanded-output-example
-status: draft
+status: stable
 created: 2026-05-31
 updated: 2026-05-31
 owner: self

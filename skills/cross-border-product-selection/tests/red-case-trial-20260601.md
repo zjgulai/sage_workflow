@@ -3,7 +3,7 @@ title: Cross Border Product Selection RED Case Trial
 doc_type: analysis
 module: cross-border-product-selection
 topic: red-case-trial
-status: draft
+status: stable
 created: 2026-06-01
 updated: 2026-06-01
 owner: self
@@ -15,7 +15,7 @@ source: human+ai
 ## Trial Metadata
 
 - Skill: `cross-border-product-selection`
-- Skill path: `under_review_skill/cross-border-product-selection/`
+- Skill path: `skills/cross-border-product-selection/`
 - Trial type: manual RED case boundary trial
 - Source cases: `tests/red-cases.md`
 - Supporting real output: `examples/allbirds-tree-runner-detail-page-trial-20260531.md`

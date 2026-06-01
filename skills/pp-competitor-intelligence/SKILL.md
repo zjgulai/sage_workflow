@@ -108,5 +108,5 @@ Comprehensive competitor research and analysis to inform strategic decisions.
 
 - 需要实时价格监控（使用ecommerce-price-monitor）
 - 需要公司融资、估值、团队、诉讼尽调（使用 `company-research`）
-- 需要 SKU 级详情页采集与硬校验（使用 `cross-border-product-selection` 候选）
+- 需要 SKU 级详情页采集与硬校验（使用 `cross-border-product-selection`）
 - 非法情报获取

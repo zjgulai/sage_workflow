@@ -317,6 +317,12 @@ MANUAL_FIELD_OVERRIDES = {
         "ecommerce_scenarios": "公司尽调:融资估值团队治理风险研究; BD准备:source-backed公司画像; 竞品深挖:公司级风险和动态核实",
         "quick_tip": "输入公司名、使用场景和L1-L4深度，自动输出带source tier、confidence和Notes的公司研究报告",
     },
+    "cross-border-product-selection": {
+        "business_domain": "跨境电商",
+        "tech_type": "ProductResearch",
+        "ecommerce_scenarios": "数据采集:ASIN/detail page生成SKU级JSON/CSV; 选品验证:variant价格图片和字段完整性校验; 数据治理:拒绝listing-only和mock填充",
+        "quick_tip": "输入ASIN列表、类目页或授权详情页，自动提取并校验SKU级选品数据",
+    },
 }
 
 

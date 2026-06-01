@@ -3,7 +3,7 @@ title: Allbirds Tree Runner Detail Page Trial
 doc_type: analysis
 module: cross-border-product-selection
 topic: detail-page-sku-trial
-status: draft
+status: stable
 created: 2026-05-31
 updated: 2026-05-31
 owner: self

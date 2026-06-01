@@ -1,8 +1,8 @@
 ---
 name: cross-border-product-selection
 description: |
-  Use when the user needs SKU-level cross-border e-commerce product data extraction or validation from public/authorized product detail pages, especially Amazon ASIN lists, category pages, ranking pages, variants, image URLs, prices, ratings, reviews, and JSON/CSV outputs. Do not use for generic scraping PRDs, Sorftime/CSV analysis, or market strategy without page-level extraction.
-version: "0.1.0-under-review"
+  This skill should be used when the user needs SKU-level cross-border e-commerce product data extraction or validation from public/authorized product detail pages, especially Amazon ASIN lists, category pages, ranking pages, variants, image URLs, prices, ratings, reviews, and JSON/CSV outputs. Do not use for generic scraping PRDs, Sorftime/CSV analysis, or market strategy without page-level extraction.
+version: "0.1.0"
 complexity: "complex"
 compatibility:
   claude: { status: "native" }
