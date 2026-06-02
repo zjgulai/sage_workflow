@@ -38,7 +38,7 @@
 
 | Skill | 状态 | 说明 |
 |---|---|---|
-| _none_ | - | 当前没有仍在孵化中的 Skill。 |
+| lute-skills-security-validator | review | Skill 安装、晋升、入库前的安全审计能力；源自 2026-06-02 跨境电商 AI skills 日报中的 SkillSpector 风险提示，先在孵化区验证。 |
 
 ## 维护原则
 

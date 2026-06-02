@@ -119,8 +119,10 @@ Layer 3: 结构化输出 → 按 7 大板块填充，引用 output-template.md
 ### Step 5: 输出与归档
 
 1. 生成 Markdown 简报
-2. 保存到 `core_skills_library/跨境电商_Claude_Skills_战略摘要_YYYYMMDD.md`
-3. 向用户汇报关键发现（Top 3 最热 Skills + 岗位动态摘要 + 风险提示）
+2. 默认保存到 `drafts/analysis/skills-intelligence-daily-YYYYMMDD/cross-border-claude-skills-daily-YYYYMMDD.md`
+3. 若用户确认该简报已经转为长期方法论或战略资产，再晋升到 `docs/knowledge/` 或其他正式目录
+4. `core_skills_library/` 仅作为既有核心资料和历史输入源读取，不再作为新日报默认落盘位置
+5. 向用户汇报关键发现（Top 3 最热 Skills + 岗位动态摘要 + 风险提示）
 
 ---
 
@@ -147,14 +149,15 @@ Layer 3: 结构化输出 → 按 7 大板块填充，引用 output-template.md
 ### 文件命名
 
 ```
-跨境电商_Claude_Skills_战略摘要_YYYYMMDD.md   # 日报
-跨境电商_Claude_Skills_周报_YYYYMMDD.md       # 周报
+cross-border-claude-skills-daily-YYYYMMDD.md       # 日报草稿
+cross-border-claude-skills-weekly-YYYYMMDD.md      # 周报草稿
+cross-border-claude-skills-strategy-stable.md      # 已确认的长期战略资产
 ```
 
 ### 落盘位置
 
 ```
-core_skills_library/
+drafts/analysis/skills-intelligence-daily-YYYYMMDD/
 ```
 
 ### 元信息要求
