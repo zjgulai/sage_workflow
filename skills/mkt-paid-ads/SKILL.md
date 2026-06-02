@@ -1,11 +1,11 @@
 ---
 name: mkt-paid-ads
 description: |
-  付费广告优化与策略制定。提供预算分配、出价策略、受众优化、投放分析。
-  Use when user needs paid advertising optimization, budget allocation, bidding strategy, or campaign analysis.
-  Use when user mentions "付费广告", "广告优化", "出价策略", "预算分配", "ROAS提升".
-  Do NOT use for ad creative copywriting (use mkt-ad-creative) or organic social media content.
-version: "1.0.0"
+  付费广告账户审计、预算分配、出价策略、受众优化和 ROAS 提升。本技能用于 Google Ads、
+  Meta Ads、TikTok Ads、YouTube、LinkedIn、Amazon Ads 等多平台投放诊断，尤其是用户提及
+  "广告审计"、"ads audit"、"ROAS提升"、"预算分配"、"出价策略"、"受众优化"、
+  "0-100健康评分" 或需要把广告账户问题转化为优先行动计划时。
+version: "1.0.1"
 complexity: "standard"
 compatibility:
   claude: { status: "native" }
@@ -13,6 +13,8 @@ compatibility:
   cursor: { status: "native" }
   gpt: { status: "bridge" }
   minimax: { status: "bridge" }
+source_signals:
+  - core_skills_library/跨境电商AI skills 日报20260602.md: claude-ads value extraction
 parent_skill: marketingskills
 related_skills:
   - mkt-ad-creative
@@ -38,7 +40,14 @@ output_deliverables:
   - 投放数据分析报告
 ---
 
+审计并优化多平台付费广告账户，把预算、出价、受众、素材和转化追踪问题转化为可执行的优先行动计划。
+
 ## 核心功能
+
+### 多平台广告账户审计
+- 按平台拆分 Google / Meta / TikTok / YouTube / LinkedIn / Amazon Ads 的账户结构、预算、转化追踪、素材、受众和搜索词问题
+- 输出 0-100 加权健康评分，评分只表达排查优先级，不包装为真实业务收益
+- 将问题拆成 P0 追踪口径错误、P1 浪费花费、P2 扩量机会、P3 素材和受众优化
 
 ### 预算分配策略
 - 多渠道预算分配模型
@@ -60,12 +69,22 @@ output_deliverables:
 - 数据异常诊断
 - 优化建议优先级
 
+## 审计工作流
+
+1. 先确认平台、目标、归因窗口、转化事件和数据周期。
+2. 先检查转化追踪和数据口径；追踪错误时停止 ROI 结论。
+3. 按平台扫描账户结构、预算分配、出价策略、受众、素材和落地页入口。
+4. 输出健康评分、证据截图/字段、风险等级和建议动作。
+5. 只提供建议，不直接自动改预算、出价、否定词或账户设置。
+
 ## When to Use
 
 - Optimize advertising budget allocation across channels
 - Develop bidding strategies for paid campaigns
 - Refine audience targeting for better ROAS
 - Analyze paid campaign performance data
+- Audit multi-platform ad accounts and produce a weighted health score
+- Convert paid media findings into a prioritized action queue
 
 ## When Not to Use
 
@@ -73,6 +92,7 @@ output_deliverables:
 - Do NOT use for organic social media content
 - Do NOT use for landing page optimization (use mkt-cro-optimization instead)
 - Do NOT use for email marketing
+- Do NOT use when the user expects automatic campaign execution without human approval
 
 ## Usage
 
@@ -94,8 +114,16 @@ Provide platform + competitive environment + target cost
 - Google: 35%（高意图流量）
 - TikTok: 25%（测试新渠道）
 
+**广告健康评分**:
+- Overall: 72/100
+- Tracking: 90/100
+- Budget waste: 58/100
+- Creative fatigue: 61/100
+- Priority action: 先修复高花费低转化广告组，再扩量高 ROAS 受众
+
 ## 注意事项
 
 1. **数据依赖**: 需要足够的历史数据支撑建议
 2. **平台差异**: 不同平台算法和最佳实践不同
 3. **持续优化**: 建议每周回顾数据并调整
+4. **人工确认**: 预算、出价、暂停和否定词操作必须由投放负责人确认后执行

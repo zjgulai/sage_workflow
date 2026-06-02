@@ -1,10 +1,11 @@
 ---
 name: gtm-outreach-automation
 description: |
-  Automate outreach campaigns for partnerships, influencer collaborations, and B2B lead generation.
-  Use when user mentions "outreach automation", "email sequence", "influencer outreach",
-  "partnership development", or requests help with scaling outreach efforts.
-version: "1.0.0"
+  设计 GTM 外联自动化、个性化邮件序列、LinkedIn/达人/渠道触达节奏和 B2B 潜客开发流程。
+  本技能用于 ICP -> prospect -> outreach -> cadence -> follow-up 全链路，用户提及
+  "outreach automation"、"email sequence"、"influencer outreach"、"sales cadence"、
+  "Klaviyo"、"Omnisend"、"Shopify CRM"、"partnership development" 或需要规模化触达时使用。
+version: "1.0.1"
 complexity: "standard"
 compatibility:
   claude: { status: "native" }
@@ -12,11 +13,13 @@ compatibility:
   cursor: { status: "native" }
   gpt: { status: "bridge" }
   minimax: { status: "bridge" }
+source_signals:
+  - core_skills_library/跨境电商AI skills 日报20260602.md: sales-skills value extraction
 ---
 
 # Outreach Automation
 
-Scale outreach campaigns for partnerships, influencer collaborations, and B2B lead generation.
+将目标客群、潜客研究、个性化内容和跟进节奏组合成可执行的 GTM 触达系统。
 
 ## 适用场景
 
@@ -25,13 +28,27 @@ Scale outreach campaigns for partnerships, influencer collaborations, and B2B le
 - 渠道合作拓展
 - 媒体关系建立
 - 联盟营销招募
+- Shopify / WooCommerce 店铺邮件或 SMS 自动化前期方案
+- 跨境品牌达人邀约、代理商拓展、B 端卖家冷启动
 
 ## 使用方法
 
-1. 定义目标人群
-2. 准备模板框架
-3. 个性化内容生成
-4. 跟踪效果
+1. 定义 ICP、目标名单来源和排除条件。
+2. 对目标做轻量研究，抽取个性化变量。
+3. 生成首封触达、跟进序列、回复处理和关闭归档话术。
+4. 设计 cadence：渠道、间隔、触发条件、停止条件。
+5. 输出效果追踪表，回看打开率、回复率、会议率、合作转化率。
+
+## 路由链路
+
+```text
+ICP 定义 -> 潜客筛选 -> 个性化触达 -> 多渠道 cadence -> 回复分流 -> 效果复盘
+```
+
+调用边界：
+- 需要画像建模时先接 `gtm-icp-profiler`。
+- 需要品牌内容素材时接 `bm-marketing-content-suite` 或 `mkt-ad-creative`。
+- 需要 CRM 自动化落地时，将本技能输出转化为 Klaviyo / Omnisend / HubSpot 流程配置草案。
 
 ## 输入
 
@@ -39,6 +56,8 @@ Scale outreach campaigns for partnerships, influencer collaborations, and B2B le
 - 合作提案
 - 邮件/消息模板
 - 个性化变量
+- ICP 条件与排除条件
+- 渠道限制与合规要求
 
 ## 输出
 
@@ -46,6 +65,8 @@ Scale outreach campaigns for partnerships, influencer collaborations, and B2B le
 - 跟进序列
 - 回复模板
 - 效果追踪表
+- cadence 表：Day、渠道、触发条件、停止条件
+- CRM 自动化流程草案（可选）
 
 ## 示例
 
@@ -80,6 +101,13 @@ Best,
 - Day 14: 关闭归档
 ```
 
+## 质量门槛
+
+- 每封触达都必须包含至少 1 个真实个性化变量，禁止纯模板群发。
+- 每条 cadence 必须包含停止条件，避免对已拒绝或已回复对象继续自动跟进。
+- 涉及邮件/SMS 时标注合规要求，例如退订入口、发送频率和隐私边界。
+- 不自动发送消息；只生成可审核的触达资产和执行表。
+
 ## 注意事项
 
 - 遵守反垃圾邮件法规
@@ -95,3 +123,4 @@ Best,
 
 - 纯品牌内容营销
 - 不需要个性化的群发
+- 已经进入销售预测或管道复盘阶段（转用 GTM/销售分析类 skill）

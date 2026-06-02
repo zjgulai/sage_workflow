@@ -36,7 +36,10 @@
 
 ## 当前孵化中的 skills
 
-- `lute-llm-tech-research`：围绕 Cursor、Claude Code、Claude Code Skills 及相邻主题，生成面向实践的最新研究简报
+| Skill | 状态 | 说明 |
+|---|---|---|
+| lute-llm-tech-research | review | 围绕 Cursor、Claude Code、Claude Code Skills 及相邻主题，生成面向实践的最新研究简报。 |
+| lute-skills-security-validator | review | Skill 安装、晋升、入库前的安全审计能力；源自 2026-06-02 跨境电商 AI skills 日报中的 SkillSpector 风险提示，先在孵化区验证。 |
 
 ## 维护原则
 
