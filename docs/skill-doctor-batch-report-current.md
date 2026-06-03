@@ -4,15 +4,15 @@ doc_type: analysis
 module: lute-skills-doctor
 topic: batch-structure-health
 status: stable
-created: 2026-05-31
-updated: 2026-05-31
+created: 2026-06-03
+updated: 2026-06-03
 owner: self
 source: ai
 ---
 
 # Skill Doctor 批量检测报告
 
-**扫描 Skill 总数**: 78
+**扫描 Skill 总数**: 81
 **问题汇总**: ❌ 0 error | ⚠️  0 warning | ℹ️  0 info
 **可自动修复**: 0 项（warning 0 / info 0）
 
@@ -37,8 +37,11 @@ source: ai
 | cbec-tech-pack-generator | 0 | 0 | 0 | 0 |
 | cbec-trend-timing-analyzer | 0 | 0 | 0 | 0 |
 | com-knowledge-extractor | 0 | 0 | 0 | 0 |
+| company-research | 0 | 0 | 0 | 0 |
+| cross-border-product-selection | 0 | 0 | 0 | 0 |
 | da-amazon-sorftime-research | 0 | 0 | 0 | 0 |
 | da-ecom-insights | 0 | 0 | 0 | 0 |
+| da-ecommerce-ml-modeling-advisor | 0 | 0 | 0 | 0 |
 | da-social-sentiment-tracker | 0 | 0 | 0 | 0 |
 | da-voc-sentiment-analyzer | 0 | 0 | 0 | 0 |
 | data-web-scrapy-designer | 0 | 0 | 0 | 0 |

@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 import csv
-from functools import cached_property
 
 from app.core.config import Settings
 from app.schemas.skill import SkillSummary
+
+FileSignature = tuple[int, int]
 
 
 def _split_list(value: str) -> list[str]:
@@ -18,14 +19,32 @@ def _split_list(value: str) -> list[str]:
 class SkillIndexService:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
+        self._skills_cache: list[SkillSummary] | None = None
+        self._skills_cache_signature: FileSignature | None = None
 
-    @cached_property
+    @property
     def skills(self) -> list[SkillSummary]:
-        if not self._settings.skills_structure_path.exists():
+        signature = self._skills_file_signature()
+        if (
+            self._skills_cache is None
+            or self._skills_cache_signature != signature
+        ):
+            self._skills_cache = self._load_skills()
+            self._skills_cache_signature = signature
+
+        return self._skills_cache
+
+    def _skills_file_signature(self) -> FileSignature:
+        try:
+            stat_result = self._settings.skills_structure_path.stat()
+        except FileNotFoundError as exc:
             raise FileNotFoundError(
                 f"Missing skills structure CSV: {self._settings.skills_structure_path}"
-            )
+            ) from exc
 
+        return stat_result.st_mtime_ns, stat_result.st_size
+
+    def _load_skills(self) -> list[SkillSummary]:
         with self._settings.skills_structure_path.open(
             newline="", encoding="utf-8"
         ) as csv_file:
@@ -42,7 +61,7 @@ class SkillIndexService:
         tech_type: str | None = None,
         complexity: str | None = None,
     ) -> list[SkillSummary]:
-        skills = self.skills
+        skills = list(self.skills)
 
         if q:
             query = q.casefold()

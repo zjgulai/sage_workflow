@@ -26,7 +26,7 @@ import re
 import sys
 from dataclasses import dataclass, asdict
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Set
 
 try:
     import yaml  # type: ignore
@@ -216,11 +216,29 @@ def extract_dependencies(body: str) -> str:
     return ", ".join(seen) if seen else "Python 3.8+"
 
 
-def extract_related_skills(body: str) -> str:
-    """提取相关 skill 引用。"""
-    refs = re.findall(r"\b((?:lute|cbec|kee|ecom|mkt|scm|seo|so|bm|da|gtm|pp|voc|file)-[\w\-]+)", body)
+def extract_related_skills(
+    body: str,
+    known_skill_names: Optional[Set[str]] = None,
+    current_skill_name: Optional[str] = None,
+) -> str:
+    """提取相关 skill 引用。
+
+    有仓库清单时只接受真实 skill 目录名，并排除当前 skill 自身，避免把输出文件名或自引用写入关系图。
+    """
+    search_body = extract_section(body, "相关Skills", "相关 Skills", "Related Skills")
+    if not search_body:
+        search_body = body
+
+    refs = re.findall(
+        r"\b((?:lute|cbec|kee|ecom|mkt|scm|seo|so|bm|da|gtm|pp|voc|file)-[\w\-]+)",
+        search_body,
+    )
     seen: List[str] = []
     for r in refs:
+        if known_skill_names is not None and r not in known_skill_names:
+            continue
+        if current_skill_name is not None and r == current_skill_name:
+            continue
         if r not in seen:
             seen.append(r)
     return ", ".join(seen[:8])
@@ -230,7 +248,7 @@ def extract_related_skills(body: str) -> str:
 # 解析单个 Skill
 # ---------------------------------------------------------------------------
 
-def parse_skill_md(skill_path: Path) -> Optional[SkillInfo]:
+def parse_skill_md(skill_path: Path, known_skill_names: Optional[Set[str]] = None) -> Optional[SkillInfo]:
     skill_file = skill_path / "SKILL.md"
     if not skill_file.exists():
         return None
@@ -249,7 +267,7 @@ def parse_skill_md(skill_path: Path) -> Optional[SkillInfo]:
     info.output = extract_output(body)
     info.use_cases = extract_use_cases(body)
     info.dependencies = extract_dependencies(body)
-    info.related_skills = extract_related_skills(body)
+    info.related_skills = extract_related_skills(body, known_skill_names, info.name)
 
     return info
 
@@ -420,6 +438,7 @@ def main() -> int:
         d for d in skills_dir.iterdir()
         if d.is_dir() and not d.name.startswith(".")
     )
+    known_skill_names = {d.name for d in skill_dirs}
     print(f"Found {len(skill_dirs)} skill directories")
 
     existing = load_existing_csv(csv_path)
@@ -430,7 +449,7 @@ def main() -> int:
     skipped: List[str] = []
 
     for skill_dir in skill_dirs:
-        info = parse_skill_md(skill_dir)
+        info = parse_skill_md(skill_dir, known_skill_names)
         if not info:
             skipped.append(skill_dir.name)
             continue

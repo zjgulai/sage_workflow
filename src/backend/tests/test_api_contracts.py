@@ -2,7 +2,10 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
+from app.core.config import get_settings
 from app.main import app
+from app.services.skill_index import SkillIndexService
+from app.services.workflows import WORKFLOW_TEMPLATES
 
 
 client = TestClient(app)
@@ -32,6 +35,19 @@ def test_route_intent_endpoint_routes_operations_intent() -> None:
 
     assert response.status_code == 200
     assert response.json()["workflow_id"] == "operations_optimization"
+
+
+def test_workflow_template_nodes_exist_in_skill_catalog() -> None:
+    skill_index = SkillIndexService(get_settings())
+    catalog_names = {skill.name for skill in skill_index.list_skills()}
+
+    missing_nodes = {
+        workflow.id: sorted(set(workflow.nodes) - catalog_names)
+        for workflow in WORKFLOW_TEMPLATES
+        if set(workflow.nodes) - catalog_names
+    }
+
+    assert missing_nodes == {}
 
 
 def test_routing_rules_endpoint_returns_cbec_rules() -> None:
