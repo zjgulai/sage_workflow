@@ -41,6 +41,54 @@ test("Skill 资产库支持搜索、筛选和选中详情", async ({ page }) => 
   await expect(page.locator(".catalog-insight")).toContainText("匹配结果");
 });
 
+test("视觉系统使用 Lute 配色并保持稳定字号层级", async ({ page }) => {
+  await page.goto("/");
+
+  const homeMetrics = await page.evaluate(() => {
+    const root = getComputedStyle(document.documentElement);
+    const body = getComputedStyle(document.body);
+    const hero = getComputedStyle(document.querySelector(".hero-copy h1") as HTMLElement);
+    const lede = getComputedStyle(document.querySelector(".hero-lede") as HTMLElement);
+    const eyebrow = getComputedStyle(document.querySelector(".eyebrow") as HTMLElement);
+    const signalMetric = getComputedStyle(document.querySelector(".signal-button strong") as HTMLElement);
+
+    return {
+      fortuneRed: root.getPropertyValue("--fortune-red").trim().toLowerCase(),
+      bgPage: root.getPropertyValue("--bg-page").trim().toLowerCase(),
+      fontFamily: body.fontFamily,
+      heroSize: Number.parseFloat(hero.fontSize),
+      ledeSize: Number.parseFloat(lede.fontSize),
+      eyebrowSize: Number.parseFloat(eyebrow.fontSize),
+      signalMetricSize: Number.parseFloat(signalMetric.fontSize)
+    };
+  });
+
+  expect(homeMetrics.fortuneRed).toBe("#d75c70");
+  expect(homeMetrics.bgPage).toBe("#fdf8f6");
+  expect(homeMetrics.fontFamily.toLowerCase()).not.toContain("noto serif");
+  expect(homeMetrics.fontFamily.toLowerCase()).not.toContain("songti");
+  expect(homeMetrics.heroSize).toBeGreaterThan(homeMetrics.ledeSize * 2);
+  expect(homeMetrics.ledeSize).toBeGreaterThan(homeMetrics.eyebrowSize);
+  expect(homeMetrics.signalMetricSize).toBeGreaterThan(homeMetrics.ledeSize);
+
+  await page.goto("/app");
+
+  const appMetrics = await page.evaluate(() => {
+    const title = getComputedStyle(document.querySelector(".app-topbar h1") as HTMLElement);
+    const kpi = getComputedStyle(document.querySelector(".command-kpi-card strong") as HTMLElement);
+    const body = getComputedStyle(document.querySelector(".command-kpi-card p") as HTMLElement);
+
+    return {
+      titleSize: Number.parseFloat(title.fontSize),
+      kpiSize: Number.parseFloat(kpi.fontSize),
+      bodySize: Number.parseFloat(body.fontSize)
+    };
+  });
+
+  expect(appMetrics.titleSize).toBeGreaterThan(appMetrics.kpiSize);
+  expect(appMetrics.kpiSize).toBeGreaterThan(appMetrics.bodySize);
+});
+
 test("核心页面在移动端没有横向溢出", async ({ page, isMobile }) => {
   test.skip(!isMobile, "移动端项目专用断言。");
 
