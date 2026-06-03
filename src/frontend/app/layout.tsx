@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Cross-Border Growth OS",
+  title: "Lute Starlink 跨境电商 Skill 知识图谱",
   description:
-    "AI workflow command center for cross-border ecommerce product, GTM, operations, and supply-chain decisions."
+    "面向跨境电商团队的 Skill 知识图谱、工作流路由和阶段性汇报工作台。",
+  icons: {
+    icon: "/favicon.svg"
+  }
 };
 
 export default function RootLayout({
@@ -13,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="zh-CN">
       <body>{children}</body>
     </html>
   );

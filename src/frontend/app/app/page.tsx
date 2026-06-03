@@ -1,22 +1,92 @@
+"use client";
+
 import { AppShell } from "@/components/app-shell";
-import { workflowPreviews } from "@/lib/workflow-data";
+import { getWorkflows, type WorkflowTemplate } from "@/lib/api";
+import { getWorkflowDisplay } from "@/lib/workflow-display";
+import { useEffect, useState } from "react";
+
+type WorkflowAccent = "gold" | "cyan" | "green" | "red";
+type ApiState = "loading" | "ready" | "error";
+
+const workflowAccents: Record<string, WorkflowAccent> = {
+  product_selection: "gold",
+  go_to_market: "cyan",
+  operations_optimization: "green",
+  supply_chain_control: "red"
+};
+
+const fallbackAccents: WorkflowAccent[] = ["gold", "cyan", "green", "red"];
 
 const commandSignals = [
-  ["Price drift", "+8.4%", "Margin guardrail breached on 3 competitor ASINs"],
-  ["PPC waste", "$12.7k", "Search term spend exceeds conversion threshold"],
-  ["Review velocity", "1.8x", "VOC volume justifies JTBD extraction"],
-  ["Stockout exposure", "21d", "Lead time risk crosses replenishment window"]
+  ["价格漂移", "+8.4%", "3 个竞品 ASIN 触发毛利护栏"],
+  ["PPC 浪费", "$12.7k", "搜索词花费超过转化阈值"],
+  ["评价增速", "1.8x", "VOC 样本量已满足需求提取"],
+  ["断货暴露", "21 天", "交期风险穿透补货窗口"]
+] as const;
+
+const riskLedger = [
+  "VOC 样本尚未完成 JTBD 证据分层，不能直接进入 Listing 承诺。",
+  "供应链交期偏移会削弱 Prime / FBA 交付承诺，需要先做库存带宽判断。",
+  "竞品价格漂移已经威胁贡献毛利，PPC 扩量前必须先做价格护栏。"
+] as const;
+
+const graphHealth = [
+  ["Skill 库", "81", "当前入库能力节点"],
+  ["图谱编码", "60", "工作流图谱编码"],
+  ["路由规则", "48", "可解释路由边"],
+  ["校验门", "0 错误", "Skill Doctor 当前报告"]
 ] as const;
 
 const recentRuns = [
-  ["Kitchen storage SKU", "Product Selection", "Hold", "VOC pain points incomplete"],
-  ["Pet grooming launch", "GTM", "Go", "ICP and brand voice ready"],
-  ["Amazon PPC cleanup", "Operations", "Action", "Negative keyword queue prepared"]
+  ["厨房收纳 SKU", "选品判断链", "Hold", "VOC 痛点证据不足"],
+  ["宠物护理新品", "上市增长链", "Go", "ICP 与品牌语调已完成"],
+  ["Amazon PPC 清理", "运营纠偏链", "Action", "否定词队列已生成"]
 ] as const;
 
+function getWorkflowAccent(workflowId: string, index: number): WorkflowAccent {
+  return workflowAccents[workflowId] ?? fallbackAccents[index % fallbackAccents.length];
+}
+
 export default function CommandCenterPage() {
+  const [workflows, setWorkflows] = useState<WorkflowTemplate[]>([]);
+  const [apiState, setApiState] = useState<ApiState>("loading");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    setApiState("loading");
+    getWorkflows()
+      .then((workflowData) => {
+        if (!active) {
+          return;
+        }
+        setWorkflows(workflowData);
+        setErrorMessage(null);
+        setApiState("ready");
+      })
+      .catch((error: unknown) => {
+        if (!active) {
+          return;
+        }
+        setWorkflows([]);
+        setErrorMessage(error instanceof Error ? error.message : "未知 API 错误");
+        setApiState("error");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const recommendedWorkflow =
+    workflows.find((workflow) => workflow.id === "operations_optimization") ?? workflows[0];
+  const recommendedDisplay = recommendedWorkflow
+    ? getWorkflowDisplay(recommendedWorkflow)
+    : null;
+
   return (
-    <AppShell eyebrow="Command center" title="Start from tension, route to execution.">
+    <AppShell eyebrow="跨境增长驾驶舱" title="先看业务张力，再进入 Skill 路由。">
       <section className="command-kpi-grid">
         {commandSignals.map(([label, value, body]) => (
           <article className="command-kpi-card" key={label}>
@@ -29,40 +99,68 @@ export default function CommandCenterPage() {
 
       <section className="command-grid">
         <article className="recommendation-card">
-          <p className="eyebrow">Recommended workflow</p>
-          <h2>Operations Optimization {">"} Listing {">"} PPC</h2>
+          <p className="eyebrow">推荐工作流</p>
+          <h2>{recommendedDisplay?.name ?? "正在读取工作流 API"}</h2>
           <p>
-            Current signal mix points to execution leakage, not product-market uncertainty.
-            Resolve listing quality and wasted spend before opening new GTM work.
+            {recommendedDisplay?.businessGoal ??
+              errorMessage ??
+              "系统正在读取 /api/workflows 后再给出推荐链路。"}
           </p>
-          <a href="/app/workflows">Open route builder</a>
+          <a href="/app/workflows">打开工作流编排</a>
         </article>
 
         <article className="risk-ledger-panel">
-          <p className="eyebrow">Risk ledger</p>
-          <h2>Three blockers before launch spend</h2>
+          <p className="eyebrow">风险账本</p>
+          <h2>进入投放或上新前，需要先关闭三类风险。</h2>
           <ol>
-            <li>VOC sample below confidence threshold for JTBD claim.</li>
-            <li>Lead-time delta weakens Prime delivery promise.</li>
-            <li>Competitor price drift threatens contribution margin.</li>
+            {riskLedger.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ol>
         </article>
       </section>
 
-      <section className="workflow-strip" aria-label="Workflow templates">
-        {workflowPreviews.map((workflow) => (
-          <article className={`workflow-ticket accent-${workflow.accent}`} key={workflow.id}>
-            <span>{workflow.domain}</span>
-            <h2>{workflow.name}</h2>
-            <p>{workflow.outputs.slice(0, 2).join(" / ")}</p>
+      <section className="graph-health-grid" aria-label="知识图谱健康度">
+        {graphHealth.map(([label, value, body]) => (
+          <article className="graph-health-card" key={label}>
+            <span>{label}</span>
+            <strong>{value}</strong>
+            <p>{body}</p>
           </article>
         ))}
       </section>
 
+      <section className="workflow-strip" aria-label="工作流模板">
+        {workflows.map((workflow, index) => {
+          const display = getWorkflowDisplay(workflow);
+          return (
+            <article className={`workflow-ticket accent-${getWorkflowAccent(workflow.id, index)}`} key={workflow.id}>
+              <span>{display.domain}</span>
+              <h2>{display.name}</h2>
+              <p>{display.outputs.slice(0, 2).join(" / ")}</p>
+            </article>
+          );
+        })}
+        {apiState === "loading" ? (
+          <article className="workflow-ticket accent-gold">
+            <span>API</span>
+            <h2>正在读取工作流模板</h2>
+            <p>/api/workflows</p>
+          </article>
+        ) : null}
+        {apiState === "error" ? (
+          <article className="workflow-ticket accent-red">
+            <span>API</span>
+            <h2>工作流 API 不可用</h2>
+            <p>{errorMessage}</p>
+          </article>
+        ) : null}
+      </section>
+
       <section className="recent-run-table">
         <div>
-          <p className="eyebrow">Recent runs</p>
-          <h2>Report actions, not vanity dashboards.</h2>
+          <p className="eyebrow">最近执行</p>
+          <h2>汇报行动，不汇报空洞看板。</h2>
         </div>
         {recentRuns.map(([name, workflow, verdict, reason]) => (
           <article key={name}>

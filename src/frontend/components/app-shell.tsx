@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const navItems = [
-  { href: "/", label: "Landing" },
-  { href: "/app", label: "Command" },
-  { href: "/app/workflows", label: "Workflows" },
-  { href: "/app/skills", label: "Skills" }
+  { href: "/", label: "总览" },
+  { href: "/app", label: "驾驶舱" },
+  { href: "/app/workflows", label: "工作流" },
+  { href: "/app/skills", label: "Skill 资产库" }
 ] as const;
 
 export function AppShell({
@@ -19,11 +19,12 @@ export function AppShell({
   return (
     <main className="app-frame">
       <aside className="app-sidebar">
-        <Link className="app-brand" href="/">
-          <span>CB</span>
-          <strong>Growth OS</strong>
+        <Link className="app-brand" href="/" aria-label="Lute Starlink">
+          <span>路</span>
+          <strong>Lute Starlink</strong>
+          <small>跨境 Skill 图谱</small>
         </Link>
-        <nav aria-label="Application navigation">
+        <nav aria-label="应用导航">
           {navItems.map((item) => (
             <Link href={item.href} key={item.href}>
               {item.label}
@@ -31,9 +32,9 @@ export function AppShell({
           ))}
         </nav>
         <div className="sidebar-ledger">
-          <span>Source of truth</span>
+          <span>当前事实源</span>
           <strong>layout/skills_structure.csv</strong>
-          <small>Routing rules stay read-only in MVP.</small>
+          <small>路由规则、Skill 入库和图谱关系保持只读展示。</small>
         </div>
       </aside>
 
@@ -44,7 +45,7 @@ export function AppShell({
             <h1>{title}</h1>
           </div>
           <div className="sync-badge">
-            <span>API contract</span>
+            <span>实时数据</span>
             <strong>FastAPI /api</strong>
           </div>
         </header>
