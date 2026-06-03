@@ -1,0 +1,11 @@
+source_id,source_path,source_type,usable_fact_or_signal,confidence,verification_method
+F01,README.md,repo_document,"Project is an AI Agent Skill engineering repository with formal skills, incubation area, structured layout index, and skill release workflow.",High,"Read repository README"
+F02,docs/product/product-prd-cross-border-growth-os-stable.md,product_document,"Cross-Border Growth OS is positioned as an AI workflow hub for cross-border ecommerce brand teams.",High,"Read stable PRD"
+F03,docs/architecture/architecture-cross-border-growth-os-stable.md,architecture_document,"Architecture separates frontend workflow experience from backend read-only parsing of layout and skills assets.",High,"Read stable architecture document"
+F04,docs/product/product-uiux-cross-border-growth-os-stable.md,design_document,"UI direction is global trade intelligence command center, not generic SaaS dashboard.",High,"Read stable UI/UX design spec"
+F05,layout/skills_structure.csv,structured_data,"Repository currently indexes 81 skills; 64 are marked business_domain=跨境电商.",High,"Parsed CSV with Python csv module"
+F06,layout/routing_rules.yaml,structured_data,"Routing rules contain 48 normalized rules across cbec_routing, ecommerce_routing, and ke_routing plus 5 conflict codes.",High,"Parsed YAML with Python yaml module"
+F07,src/backend/app/api/routes.py,backend_code,"Backend exposes health, skills, workflows, routing-rules, and route-intent API endpoints.",High,"Read FastAPI routes"
+F08,src/frontend/app,frontend_code,"Frontend currently implements landing, command center, workflow builder, and skill catalog routes.",High,"Read Next.js app files"
+F09,src/backend/tests/test_api_contracts.py,test_code,"API contract tests cover health, skills, route-intent, and cbec routing rules.",High,"Read tests and prior pytest output"
+F10,external_user_feedback,missing_source,"No real user interviews, funnel analytics, production telemetry, revenue data, or support tickets were provided.",High,"Confirmed absence in supplied prompt and local project files"
