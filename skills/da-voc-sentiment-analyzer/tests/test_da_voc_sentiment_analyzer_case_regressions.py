@@ -40,6 +40,19 @@ class DaVocSentimentAnalyzerCaseRegressionTest(unittest.TestCase):
         self.assertIn("Listing proof point", output)
         self.assertIn("真实 Amazon 或 Reddit 评论", output)
 
+    def test_golden_fixture_preserves_voc_matrix_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "da-voc-sentiment-analyzer")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("priority_score", fixture["required_output_fields"])
+        self.assertIn("evidence_quote_id", fixture["required_output_fields"])
+        self.assertTrue(any(item["name"] == "negative_share" for item in fixture["metric_formulas"]))
+        self.assertTrue(any("evidence_quote_id" in rule for rule in fixture["threshold_rules"]))
+        self.assertTrue(any("real amazon" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no live", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

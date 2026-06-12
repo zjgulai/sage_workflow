@@ -1738,6 +1738,46 @@ Batch 9-B 定向测试结果：
 
 说明：Batch 9-B 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明外部动作审批门禁被沉淀并可回归，不声明真实邮件/DM/CRM 发送、真实广告投放、真实承运商订舱、真实供应商批准、真实 PO 创建、真实 MAP 执法、真实平台改价、真实 PPC mutation 或真实经营收益。
 
+## 24. Batch 9-C：指标计算与路由契约 Golden Fixture 增强
+
+范围：选择 10 个 metric、calculation、routing、schema-heavy 的 Skill，覆盖电商 CSV、日报、月报、促销 ROI、季度策略、电商洞察、VOC 优先级、库存补货、产品评分和 ICP 分群。
+
+目标：
+
+- 为每个对象的正式 `tests/cases/{case-slug}/` 补充 `golden-fixture.json`。
+- 固定 `required_output_fields`、`metric_formulas`、`threshold_rules`、`failure_modes`、`forbidden_claims` 和 `evidence_boundary`。
+- 在 Python 回归测试中解析 golden fixture，锁定字段契约、计算公式、阈值规则、失败语义和证据边界。
+- 防止后续把结构化案例降级为只看关键词的回归，或把 fixture 计算误写成真实生产验证。
+
+执行状态：已完成。
+
+Batch 9-C 新增正式索引：
+
+- `docs/workflows/workflow-l3-quality-golden-fixture-batch9c-stable.md`
+
+Batch 9-C 覆盖对象：
+
+- `ecom-csv-processor`
+- `ecom-daily-report`
+- `ecom-monthly-review`
+- `ecom-promo-analysis`
+- `ecom-quarterly-strategy`
+- `da-ecom-insights`
+- `da-voc-sentiment-analyzer`
+- `scm-inventory-forecaster`
+- `pp-product-research-matrix`
+- `gtm-icp-profiler`
+
+Batch 9-C 定向测试结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 覆盖 Skill | 10 |
+| 新增 `golden-fixture.json` | 10 |
+| 定向 Python 回归测试 | 30 passed |
+
+说明：Batch 9-C 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明字段、公式、阈值、失败模式和禁止声明可回归，不声明真实订单读取、真实 CRM/ERP/BI 查询、真实 ROI 证明、真实库存验证、真实 VOC 采集、真实 ICP 激活、真实产品市场验证或真实经营收益。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。

@@ -45,6 +45,19 @@ class EcomDailyReportCaseAssetRegressionTests(unittest.TestCase):
         for marker in EXPECTED_OUTPUT_MARKERS:
             self.assertIn(marker, output)
 
+    def test_golden_fixture_preserves_kpi_contract(self) -> None:
+        fixture = json.loads((CASE_DIR / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], SKILL_NAME)
+        self.assertEqual(fixture["case_slug"], CASE_SLUG)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("aov", fixture["required_output_fields"])
+        self.assertIn("exception_queue", fixture["required_output_fields"])
+        self.assertTrue(any(item["name"] == "ad_spend_ratio" for item in fixture["metric_formulas"]))
+        self.assertTrue(any("zero-order" in mode for mode in fixture["failure_modes"]))
+        self.assertTrue(any("budget" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no warehouse", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -28,6 +28,19 @@ class ProductResearchMatrixCaseRegressionTest(unittest.TestCase):
         self.assertIn("Go", output)
         self.assertIn("评分", output)
 
+    def test_golden_fixture_preserves_weighted_scorecard_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "pp-product-research-matrix")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("weighted_score", fixture["required_output_fields"])
+        self.assertIn("decision_band", fixture["required_output_fields"])
+        self.assertTrue(any(item["name"] == "total_score" for item in fixture["metric_formulas"]))
+        self.assertTrue(any("total_score >= 80" in rule for rule in fixture["threshold_rules"]))
+        self.assertTrue(any("launch approval" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no market", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

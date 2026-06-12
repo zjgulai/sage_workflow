@@ -45,6 +45,19 @@ class EcomPromoAnalysisCaseAssetRegressionTests(unittest.TestCase):
         for marker in EXPECTED_OUTPUT_MARKERS:
             self.assertIn(marker, output)
 
+    def test_golden_fixture_preserves_roi_contract(self) -> None:
+        fixture = json.loads((CASE_DIR / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], SKILL_NAME)
+        self.assertEqual(fixture["case_slug"], CASE_SLUG)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("promo_roi", fixture["required_output_fields"])
+        self.assertIn("incremental_gross_profit", fixture["required_output_fields"])
+        self.assertTrue(any(item["name"] == "promo_roi" for item in fixture["metric_formulas"]))
+        self.assertTrue(any("promo_cost <= 0" in rule for rule in fixture["threshold_rules"]))
+        self.assertTrue(any("campaign" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no live", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

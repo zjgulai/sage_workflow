@@ -45,6 +45,19 @@ class EcomQuarterlyStrategyCaseAssetRegressionTests(unittest.TestCase):
         for marker in EXPECTED_OUTPUT_MARKERS:
             self.assertIn(marker, output)
 
+    def test_golden_fixture_preserves_strategy_contract(self) -> None:
+        fixture = json.loads((CASE_DIR / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], SKILL_NAME)
+        self.assertEqual(fixture["case_slug"], CASE_SLUG)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("target_attainment", fixture["required_output_fields"])
+        self.assertIn("guardrail_metrics", fixture["required_output_fields"])
+        self.assertTrue(any(item["name"] == "run_rate_gap" for item in fixture["metric_formulas"]))
+        self.assertTrue(any("owner or KPI" in rule for rule in fixture["threshold_rules"]))
+        self.assertTrue(any("leadership" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no executive", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

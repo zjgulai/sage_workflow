@@ -1,0 +1,50 @@
+{
+  "schema_version": "2026-06-12.batch9c.v1",
+  "skill": "ecom-daily-report",
+  "case_slug": "momcozy-daily-ops-snapshot",
+  "contract_type": "daily_kpi_schema_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "report_date",
+    "gross_revenue",
+    "orders",
+    "units",
+    "aov",
+    "ad_spend",
+    "ad_spend_ratio",
+    "refund_orders",
+    "refund_rate",
+    "top_sku",
+    "exception_queue"
+  ],
+  "metric_formulas": [
+    {
+      "name": "aov",
+      "formula": "gross_revenue / orders"
+    },
+    {
+      "name": "ad_spend_ratio",
+      "formula": "ad_spend / gross_revenue"
+    },
+    {
+      "name": "refund_rate",
+      "formula": "refund_orders / orders"
+    }
+  ],
+  "threshold_rules": [
+    "ad_spend_ratio >= 0.18 requires paid-media review",
+    "refund_rate >= 0.04 requires SKU quality check",
+    "orders <= 0 blocks AOV calculation"
+  ],
+  "failure_modes": [
+    "zero-order denominator",
+    "missing report_date",
+    "top SKU ranking without units or revenue basis"
+  ],
+  "forbidden_claims": [
+    "Do not claim live BI refresh.",
+    "Do not claim production order data was queried.",
+    "Do not claim budget changes were made."
+  ],
+  "evidence_boundary": "fixture-only daily KPI contract; no warehouse query, dashboard refresh, or budget mutation"
+}

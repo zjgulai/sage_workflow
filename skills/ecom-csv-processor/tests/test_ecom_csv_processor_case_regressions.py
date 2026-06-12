@@ -45,6 +45,20 @@ class EcomCsvProcessorCaseAssetRegressionTests(unittest.TestCase):
         for marker in EXPECTED_OUTPUT_MARKERS:
             self.assertIn(marker, output)
 
+    def test_golden_fixture_preserves_schema_contract(self) -> None:
+        fixture = json.loads((CASE_DIR / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], SKILL_NAME)
+        self.assertEqual(fixture["case_slug"], CASE_SLUG)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("net_revenue", fixture["required_output_fields"])
+        self.assertIn("quality_flag", fixture["required_output_fields"])
+        self.assertTrue(any(item["name"] == "net_revenue" for item in fixture["metric_formulas"]))
+        self.assertTrue(fixture["threshold_rules"])
+        self.assertTrue(fixture["failure_modes"])
+        self.assertTrue(any("production" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no live", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()
