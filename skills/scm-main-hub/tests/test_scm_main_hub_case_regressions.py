@@ -28,6 +28,19 @@ class ScmMainHubCaseRegressionTest(unittest.TestCase):
         self.assertIn("`scm-inventory-forecaster`", output)
         self.assertIn("Human approval", output)
 
+    def test_approval_gate_keeps_supply_chain_hub_contract(self) -> None:
+        gate = (self.case_dir / "approval-gate.md").read_text()
+
+        for marker in (
+            "## Required Approval Evidence",
+            "## Blocked Live Actions",
+            "## Evidence Boundary",
+            "carrier booking",
+            "联系供应商",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, gate)
+
 
 if __name__ == "__main__":
     unittest.main()

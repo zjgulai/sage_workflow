@@ -28,6 +28,19 @@ class LogisticsOptimizerCaseRegressionTest(unittest.TestCase):
         self.assertIn("220 kg", output)
         self.assertIn("P0 门禁", output)
 
+    def test_approval_gate_keeps_logistics_booking_contract(self) -> None:
+        gate = (self.case_dir / "approval-gate.md").read_text()
+
+        for marker in (
+            "## Required Approval Evidence",
+            "## Blocked Live Actions",
+            "## Evidence Boundary",
+            "booking",
+            "carrier update",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, gate)
+
 
 if __name__ == "__main__":
     unittest.main()

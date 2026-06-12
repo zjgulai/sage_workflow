@@ -28,6 +28,19 @@ class LogisticsTrackerCaseRegressionTest(unittest.TestCase):
         self.assertIn("P1：MZ2406-C", output)
         self.assertIn("Watch：MZ2406-A", output)
 
+    def test_approval_gate_keeps_exception_action_contract(self) -> None:
+        gate = (self.case_dir / "approval-gate.md").read_text()
+
+        for marker in (
+            "## Required Approval Evidence",
+            "## Blocked Live Actions",
+            "## Evidence Boundary",
+            "broker",
+            "FBA appointment",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, gate)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -40,6 +40,19 @@ class MktMainHubCaseRegressionTest(unittest.TestCase):
         self.assertIn("`mkt-email-sequence`", output)
         self.assertIn("不声称已经完成真实投放", output)
 
+    def test_approval_gate_keeps_marketing_hub_routing_contract(self) -> None:
+        gate = (self.case_dir / "approval-gate.md").read_text(encoding="utf-8")
+
+        for marker in (
+            "## Required Approval Evidence",
+            "## Blocked Live Actions",
+            "## Evidence Boundary",
+            "review queue",
+            "live action",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, gate)
+
 
 if __name__ == "__main__":
     unittest.main()

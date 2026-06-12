@@ -40,6 +40,19 @@ class GtmOutreachAutomationCaseRegressionTest(unittest.TestCase):
         self.assertIn("明确 no-send", output)
         self.assertIn("队列和模板", output)
 
+    def test_approval_gate_keeps_queue_no_send_contract(self) -> None:
+        gate = (self.case_dir / "approval-gate.md").read_text(encoding="utf-8")
+
+        for marker in (
+            "## Required Approval Evidence",
+            "## Blocked Live Actions",
+            "## Evidence Boundary",
+            "queue-no-send",
+            "CRM",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, gate)
+
 
 if __name__ == "__main__":
     unittest.main()

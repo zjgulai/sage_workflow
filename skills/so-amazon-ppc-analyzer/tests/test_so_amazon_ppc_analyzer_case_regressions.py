@@ -45,6 +45,19 @@ class SoAmazonPpcAnalyzerCaseAssetRegressionTests(unittest.TestCase):
         for marker in EXPECTED_OUTPUT_MARKERS:
             self.assertIn(marker, output)
 
+    def test_approval_gate_keeps_ppc_mutation_contract(self) -> None:
+        gate = (CASE_DIR / "approval-gate.md").read_text(encoding="utf-8")
+
+        for marker in (
+            "## Required Approval Evidence",
+            "## Blocked Live Actions",
+            "## Evidence Boundary",
+            "Growth owner approval",
+            "campaign mutation",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, gate)
+
 
 if __name__ == "__main__":
     unittest.main()

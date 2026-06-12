@@ -40,6 +40,19 @@ class MktLaunchStrategyCaseRegressionTest(unittest.TestCase):
         self.assertIn("No campaign success is claimed.", output)
         self.assertIn("Claim review is required before publishing assets.", output)
 
+    def test_approval_gate_keeps_launch_activation_contract(self) -> None:
+        gate = (self.case_dir / "approval-gate.md").read_text(encoding="utf-8")
+
+        for marker in (
+            "## Required Approval Evidence",
+            "## Blocked Live Actions",
+            "## Evidence Boundary",
+            "live spend",
+            "campaign activation",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, gate)
+
 
 if __name__ == "__main__":
     unittest.main()

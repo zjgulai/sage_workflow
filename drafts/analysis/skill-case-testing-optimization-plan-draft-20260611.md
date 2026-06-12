@@ -1699,6 +1699,45 @@ python3 -m pytest -q \
 
 说明：Batch 9-A 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明人工评审 rubric 和 fail-closed 门禁被沉淀并可回归，不声明真实品牌批准、真实法律审查、真实发送、真实发布、真实投放、真实平台表现或真实客户证据。
 
+## 23. Batch 9-B：外部动作类 L3 审批门禁增强
+
+范围：选择 10 个外部动作风险更高的非创意类 Skill，覆盖外联、launch、营销路由、供应链路由、物流、供应商准入、价格监控和 PPC 分析。
+
+目标：
+
+- 为每个对象的正式 `tests/cases/{case-slug}/` 补充 `approval-gate.md`。
+- 将外部发送、投放、订舱、供应商联系、PO 创建、改价、平台写入和账号 mutation 全部锁定为需要显式批准的阻断动作。
+- 在 Python 回归测试中检查审批证据、禁止真实动作和 `L2-fixture-or-dry-run` 证据边界，防止后续把案例测试误写成真实执行证据。
+
+执行状态：已完成。
+
+Batch 9-B 新增正式索引：
+
+- `docs/workflows/workflow-l3-quality-approval-gate-batch9b-stable.md`
+
+Batch 9-B 覆盖对象：
+
+- `gtm-outreach-automation`
+- `mkt-launch-strategy`
+- `mkt-main-hub`
+- `scm-main-hub`
+- `scm-logistics-optimizer`
+- `scm-logistics-tracker`
+- `scm-supplier-evaluator`
+- `ecom-platform-price-monitor`
+- `so-ecommerce-price-monitor`
+- `so-amazon-ppc-analyzer`
+
+Batch 9-B 定向测试结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 覆盖 Skill | 10 |
+| 新增 `approval-gate.md` | 10 |
+| 定向 Python 回归测试 | 30 passed |
+
+说明：Batch 9-B 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明外部动作审批门禁被沉淀并可回归，不声明真实邮件/DM/CRM 发送、真实广告投放、真实承运商订舱、真实供应商批准、真实 PO 创建、真实 MAP 执法、真实平台改价、真实 PPC mutation 或真实经营收益。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
