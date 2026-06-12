@@ -1,0 +1,38 @@
+{
+  "schema_version": "2026-06-12.batch9d.v1",
+  "skill": "kee-mece-knowledge-extractor",
+  "case_slug": "playbook-mece-sku-extraction",
+  "contract_type": "mece_extraction_traceability_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "sku_name",
+    "category",
+    "source_span",
+    "applicability",
+    "mutual_exclusion_basis",
+    "coverage_gap",
+    "unsupported_detail"
+  ],
+  "schema_requirements": [
+    "each extracted SKU must include source_span",
+    "mutual_exclusion_basis must explain non-overlap",
+    "coverage_gap must record missing failure-handling detail",
+    "unsupported_detail must not be promoted to fact"
+  ],
+  "threshold_rules": [
+    "missing source_span blocks extracted item",
+    "overlapping SKU requires split or merge rationale",
+    "unmentioned failure handling must remain coverage_gap"
+  ],
+  "failure_modes": [
+    "invented failure handling",
+    "overlapping SKU categories",
+    "source span missing from extracted item"
+  ],
+  "forbidden_claims": [
+    "Do not claim the playbook is complete.",
+    "Do not invent missing execution details.",
+    "Do not claim production knowledge base was updated."
+  ],
+  "evidence_boundary": "fixture-only MECE extraction contract; no production knowledge-base write or unsupported detail promotion"
+}

@@ -40,6 +40,18 @@ class SeoMultilingualCaseRegressionTest(unittest.TestCase):
         self.assertIn("self-canonical", output)
         self.assertIn("DE/FR 页面已经发布", output)
 
+    def test_golden_fixture_preserves_hreflang_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "seo-multilingual")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("x_default_url", fixture["required_output_fields"])
+        self.assertTrue(any("x-default" in requirement for requirement in fixture["schema_requirements"]))
+        self.assertTrue(any("cross-language canonical" in rule for rule in fixture["threshold_rules"]))
+        self.assertTrue(any("Google" in claim for claim in fixture["forbidden_claims"]))
+        self.assertIn("no cms", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -28,6 +28,18 @@ class SeoMainHubCaseRegressionTest(unittest.TestCase):
         self.assertIn("`seo-technical-audit`", output)
         self.assertIn("`seo-multilingual`", output)
 
+    def test_golden_fixture_preserves_routing_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "seo-main-hub")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertEqual(fixture["routing_sequence"][0], "seo-technical-audit")
+        self.assertIn("target_skill", fixture["required_output_fields"])
+        self.assertTrue(any("technical audit" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("Search Console" in claim for claim in fixture["forbidden_claims"]))
+        self.assertIn("no crawl", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

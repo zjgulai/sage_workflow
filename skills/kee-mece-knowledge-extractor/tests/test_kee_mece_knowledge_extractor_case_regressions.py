@@ -40,6 +40,18 @@ class KeeMeceKnowledgeExtractorCaseRegressionTest(unittest.TestCase):
         self.assertIn("source span", output)
         self.assertIn("不能补写为事实", output)
 
+    def test_golden_fixture_preserves_mece_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "kee-mece-knowledge-extractor")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("source_span", fixture["required_output_fields"])
+        self.assertTrue(any("source_span" in requirement for requirement in fixture["schema_requirements"]))
+        self.assertTrue(any("missing source_span" in rule for rule in fixture["threshold_rules"]))
+        self.assertTrue(any("invent" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no production", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

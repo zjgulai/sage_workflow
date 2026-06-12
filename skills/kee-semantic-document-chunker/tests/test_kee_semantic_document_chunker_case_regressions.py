@@ -40,6 +40,18 @@ class KeeSemanticDocumentChunkerCaseRegressionTest(unittest.TestCase):
         self.assertIn("source line range", output)
         self.assertIn("代码块中间", output)
 
+    def test_golden_fixture_preserves_chunk_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "kee-semantic-document-chunker")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("source_line_range", fixture["required_output_fields"])
+        self.assertTrue(any("parent_path" in requirement for requirement in fixture["schema_requirements"]))
+        self.assertTrue(any("target size" in rule for rule in fixture["threshold_rules"]))
+        self.assertTrue(any("vector db" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no production", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

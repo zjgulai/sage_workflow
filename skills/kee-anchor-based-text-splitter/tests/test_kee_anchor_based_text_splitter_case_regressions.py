@@ -40,6 +40,18 @@ class KeeAnchorBasedTextSplitterCaseRegressionTest(unittest.TestCase):
         self.assertIn("编辑距离", output)
         self.assertIn("重复锚点", output)
 
+    def test_golden_fixture_preserves_anchor_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "kee-anchor-based-text-splitter")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("edit_distance", fixture["required_output_fields"])
+        self.assertTrue(any("duplicate anchors" in requirement for requirement in fixture["schema_requirements"]))
+        self.assertTrue(any("confidence below" in rule for rule in fixture["threshold_rules"]))
+        self.assertTrue(any("ambiguous anchors" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no production", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

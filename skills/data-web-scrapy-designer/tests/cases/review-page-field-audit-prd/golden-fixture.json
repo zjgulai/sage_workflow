@@ -1,0 +1,38 @@
+{
+  "schema_version": "2026-06-12.batch9d.v1",
+  "skill": "data-web-scrapy-designer",
+  "case_slug": "review-page-field-audit-prd",
+  "contract_type": "scraper_field_schema_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "field_name",
+    "layer",
+    "required",
+    "source_selector_stability",
+    "privacy_risk",
+    "collection_decision",
+    "post_processing_boundary"
+  ],
+  "schema_requirements": [
+    "review_id, rating, review_text, review_date must be required",
+    "reviewer_profile_link must be excluded from V1",
+    "sentiment labels belong to post-processing, not collection",
+    "captured_at and source_url must exist at page layer"
+  ],
+  "threshold_rules": [
+    "high privacy risk blocks V1 collection",
+    "unstable selector requires optional or do_not_collect_v1",
+    "missing stable key blocks extraction schema"
+  ],
+  "failure_modes": [
+    "crawler code generated instead of PRD",
+    "bypass of login or CAPTCHA suggested",
+    "derived sentiment written into raw collection table"
+  ],
+  "forbidden_claims": [
+    "Do not claim a crawler was run.",
+    "Do not claim platform restrictions were bypassed.",
+    "Do not claim live reviews were collected."
+  ],
+  "evidence_boundary": "fixture-only scraper schema contract; no crawler execution, platform bypass, or live review collection"
+}

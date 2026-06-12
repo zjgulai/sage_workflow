@@ -40,6 +40,18 @@ class DataWebScrapyDesignerCaseRegressionTest(unittest.TestCase):
         self.assertIn("No crawler code is generated", output)
         self.assertIn("No bypass", output)
 
+    def test_golden_fixture_preserves_scraper_schema_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "data-web-scrapy-designer")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("privacy_risk", fixture["required_output_fields"])
+        self.assertTrue(any("review_id" in requirement for requirement in fixture["schema_requirements"]))
+        self.assertTrue(any("privacy risk" in rule for rule in fixture["threshold_rules"]))
+        self.assertTrue(any("crawler" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no crawler", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

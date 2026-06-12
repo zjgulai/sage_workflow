@@ -1,0 +1,38 @@
+{
+  "schema_version": "2026-06-12.batch9d.v1",
+  "skill": "seo-geo-optimizer",
+  "case_slug": "momcozy-ai-search-schema-coverage",
+  "contract_type": "geo_schema_coverage_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "answer_block",
+    "entity",
+    "schema_type",
+    "schema_field",
+    "source_claim",
+    "coverage_gap",
+    "publish_boundary"
+  ],
+  "schema_requirements": [
+    "Product schema must include name, brand, material, compatibility, offers",
+    "FAQPage schema must include question and acceptedAnswer",
+    "HowTo schema must include ordered steps",
+    "aggregateRating must be marked placeholder unless source evidence exists"
+  ],
+  "threshold_rules": [
+    "missing source_claim blocks schema field promotion",
+    "high-intent FAQ without answer requires content gap",
+    "schema draft requires CMS approval before publish"
+  ],
+  "failure_modes": [
+    "schema field has no source claim",
+    "aggregateRating treated as real rating",
+    "AI search visibility claimed from fixture output"
+  ],
+  "forbidden_claims": [
+    "Do not claim AI search visibility improved.",
+    "Do not claim schema was published.",
+    "Do not claim Search Console or platform data was read."
+  ],
+  "evidence_boundary": "fixture-only GEO schema contract; no AI search observation, CMS publish, or Search Console read"
+}

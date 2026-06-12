@@ -1,0 +1,38 @@
+{
+  "schema_version": "2026-06-12.batch9d.v1",
+  "skill": "com-knowledge-extractor",
+  "case_slug": "atomic-habits-behavior-transfer",
+  "contract_type": "knowledge_transfer_model_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "structural_truth",
+    "source_evidence",
+    "transferable_model",
+    "new_scenario_test",
+    "behavior_conversion",
+    "limitation",
+    "reuse_boundary"
+  ],
+  "schema_requirements": [
+    "each structural truth must cite source evidence",
+    "each transferable model must include a new scenario test",
+    "behavior conversion must include trigger and review",
+    "limitations must state source incompleteness"
+  ],
+  "threshold_rules": [
+    "model without source evidence is invalid",
+    "new scenario without test action is incomplete",
+    "full-book claim is blocked when only notes are provided"
+  ],
+  "failure_modes": [
+    "invented book-wide conclusion",
+    "transfer model detached from source notes",
+    "behavior plan lacks review criterion"
+  ],
+  "forbidden_claims": [
+    "Do not claim the full book was analyzed.",
+    "Do not claim customer behavior changed.",
+    "Do not claim the model is universally proven."
+  ],
+  "evidence_boundary": "fixture-only knowledge transfer contract; no full-source analysis, user outcome proof, or production knowledge-base write"
+}

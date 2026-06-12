@@ -1778,6 +1778,47 @@ Batch 9-C 定向测试结果：
 
 说明：Batch 9-C 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明字段、公式、阈值、失败模式和禁止声明可回归，不声明真实订单读取、真实 CRM/ERP/BI 查询、真实 ROI 证明、真实库存验证、真实 VOC 采集、真实 ICP 激活、真实产品市场验证或真实经营收益。
 
+## 25. Batch 9-D：SEO 与知识工程 Schema/Routing 契约增强
+
+范围：选择 10 个 SEO routing、technical audit、GEO schema、hreflang、scraper schema 和知识工程结构化输出类 Skill。
+
+目标：
+
+- 为每个对象的正式 `tests/cases/{case-slug}/` 补充 `golden-fixture.json`。
+- 固定 routing sequence、schema requirements、threshold rules、failure modes、forbidden claims 和 evidence boundary。
+- 为 `seo-technical-audit` 与 `seo-geo-optimizer` 新增案例资产回归测试，补齐此前只有引擎/平台日志测试、没有 case contract 测试的缺口。
+- 在 Python 回归测试中解析 golden fixture，锁定路由顺序、schema 规则、阈值规则、失败语义和证据边界。
+
+执行状态：已完成。
+
+Batch 9-D 新增正式索引：
+
+- `docs/workflows/workflow-l3-quality-schema-routing-batch9d-stable.md`
+
+Batch 9-D 覆盖对象：
+
+- `seo-main-hub`
+- `seo-technical-audit`
+- `seo-geo-optimizer`
+- `seo-multilingual`
+- `data-web-scrapy-designer`
+- `com-knowledge-extractor`
+- `kee-anchor-based-text-splitter`
+- `kee-semantic-document-chunker`
+- `kee-taxonomy-normalizer`
+- `kee-mece-knowledge-extractor`
+
+Batch 9-D 定向测试结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 覆盖 Skill | 10 |
+| 新增 `golden-fixture.json` | 10 |
+| 新增 case regression 测试文件 | 2 |
+| 定向 Python 回归测试 | 30 passed |
+
+说明：Batch 9-D 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明 SEO 路由、技术审计 schema、GEO schema、hreflang、爬虫字段 schema、知识迁移、锚点切分、语义分块、taxonomy 归一化和 MECE 提取契约可回归，不声明真实 crawl、Search Console 查询、CMS 发布、AI 搜索可见性、Google hreflang 识别、真实爬虫采集、生产知识库写入、向量库写入、分类体系迁移或检索质量提升。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
