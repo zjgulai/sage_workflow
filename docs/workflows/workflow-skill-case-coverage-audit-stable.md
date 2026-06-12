@@ -26,7 +26,7 @@ source: human+ai
 - With momcozy output: 0
 - With case tests: 81
 - With success cases: 81
-- With Python tests: 41
+- With Python tests: 51
 - Gate issues: 0
 
 ## 3. 覆盖等级
@@ -35,8 +35,8 @@ source: human+ai
 |---|---:|---|
 | L0 | 0 | 只有 Skill 目录或说明，缺少案例证据 |
 | L1 | 0 | 有统一模拟输出或旧场景输出 |
-| L2 | 40 | 有 `tests/cases` 与 success-case 闭环 |
-| L3 | 41 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
+| L2 | 30 | 有 `tests/cases` 与 success-case 闭环 |
+| L3 | 51 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
 | missing | 0 | 目录缺失或无法识别 |
 
 ## 4. 全量明细
@@ -62,13 +62,13 @@ source: human+ai
 | `cbec-tech-pack-generator` | L2 | 0 | 1 | 1 | 0 |
 | `cbec-trend-timing-analyzer` | L2 | 0 | 1 | 1 | 0 |
 | `com-knowledge-extractor` | L3 | 0 | 1 | 1 | 1 |
-| `company-research` | L2 | 0 | 1 | 1 | 0 |
-| `cross-border-product-selection` | L2 | 0 | 1 | 2 | 0 |
+| `company-research` | L3 | 0 | 1 | 1 | 1 |
+| `cross-border-product-selection` | L3 | 0 | 1 | 2 | 1 |
 | `da-amazon-sorftime-research` | L3 | 0 | 1 | 1 | 1 |
-| `da-ecom-insights` | L2 | 0 | 1 | 2 | 0 |
-| `da-ecommerce-ml-modeling-advisor` | L2 | 0 | 1 | 1 | 0 |
+| `da-ecom-insights` | L3 | 0 | 1 | 2 | 1 |
+| `da-ecommerce-ml-modeling-advisor` | L3 | 0 | 1 | 1 | 1 |
 | `da-social-sentiment-tracker` | L3 | 0 | 1 | 1 | 2 |
-| `da-voc-sentiment-analyzer` | L2 | 0 | 1 | 1 | 0 |
+| `da-voc-sentiment-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `data-web-scrapy-designer` | L3 | 0 | 1 | 1 | 1 |
 | `ecom-csv-processor` | L3 | 0 | 1 | 1 | 1 |
 | `ecom-daily-report` | L3 | 0 | 1 | 1 | 1 |
@@ -78,8 +78,8 @@ source: human+ai
 | `ecom-promo-analysis` | L3 | 0 | 1 | 1 | 1 |
 | `ecom-quarterly-strategy` | L3 | 0 | 1 | 1 | 1 |
 | `file-history-manager` | L3 | 0 | 1 | 1 | 2 |
-| `gtm-gtm-strategy-planner` | L2 | 0 | 1 | 1 | 0 |
-| `gtm-icp-profiler` | L2 | 0 | 1 | 1 | 0 |
+| `gtm-gtm-strategy-planner` | L3 | 0 | 1 | 1 | 1 |
+| `gtm-icp-profiler` | L3 | 0 | 1 | 1 | 1 |
 | `gtm-outreach-automation` | L2 | 0 | 1 | 1 | 0 |
 | `kee-anchor-based-text-splitter` | L3 | 0 | 1 | 1 | 1 |
 | `kee-knowledge-similarity-analyzer` | L3 | 0 | 1 | 1 | 1 |
@@ -112,18 +112,18 @@ source: human+ai
 | `scm-logistics-tracker` | L3 | 0 | 1 | 1 | 1 |
 | `scm-main-hub` | L3 | 0 | 1 | 1 | 1 |
 | `scm-supplier-evaluator` | L3 | 0 | 1 | 1 | 1 |
-| `seo-competitor-analyzer` | L2 | 0 | 1 | 1 | 0 |
+| `seo-competitor-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `seo-content-optimizer` | L3 | 0 | 1 | 1 | 1 |
 | `seo-geo-optimizer` | L3 | 0 | 1 | 1 | 1 |
 | `seo-main-hub` | L3 | 0 | 1 | 1 | 1 |
-| `seo-multilingual` | L2 | 0 | 1 | 1 | 0 |
+| `seo-multilingual` | L3 | 0 | 1 | 1 | 1 |
 | `seo-technical-audit` | L3 | 0 | 1 | 1 | 1 |
 | `so-amazon-competitor-monitor` | L3 | 0 | 1 | 1 | 1 |
 | `so-amazon-listing-optimizer` | L3 | 0 | 1 | 1 | 1 |
 | `so-amazon-ppc-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `so-ecommerce-price-monitor` | L3 | 0 | 1 | 1 | 1 |
 | `so-multi-platform-listing-generator` | L3 | 0 | 1 | 1 | 1 |
-| `voc-single-post-intelligence-mining` | L2 | 0 | 1 | 1 | 0 |
+| `voc-single-post-intelligence-mining` | L3 | 0 | 1 | 1 | 1 |
 
 ## 5. 下一轮升级队列
 
