@@ -1,0 +1,34 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "scm-logistics-tracker",
+  "case_slug": "momcozy-shipment-exception-triage",
+  "contract_type": "shipment_exception_triage_no_live_update_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "shipment_id",
+    "priority",
+    "exception_type",
+    "owner",
+    "action_queue",
+    "eta_risk",
+    "next_review_time",
+    "live_action_boundary"
+  ],
+  "contract_rules": [
+    "P0 customs hold must include material statement and broker sync action",
+    "P1 carrier delay must include FBA appointment and re-delivery slot check",
+    "watch shipments must include next review cadence",
+    "live_action_boundary must state no broker contact, FBA appointment change, or route replanning occurred"
+  ],
+  "failure_modes": [
+    "triage queue treated as broker update",
+    "carrier appointment changed from fixture output",
+    "tracking triage used to replan transportation route"
+  ],
+  "forbidden_claims": [
+    "Do not claim broker contact.",
+    "Do not claim FBA appointment change.",
+    "Do not claim route replanning or live tracking update."
+  ],
+  "evidence_boundary": "fixture-only shipment exception contract; no broker contact, FBA appointment change, route replanning, or live tracking proof"
+}

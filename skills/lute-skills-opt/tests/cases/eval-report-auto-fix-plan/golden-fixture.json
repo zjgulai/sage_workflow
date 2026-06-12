@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "lute-skills-opt",
+  "case_slug": "eval-report-auto-fix-plan",
+  "contract_type": "skill_optimization_plan_only_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "current_score",
+    "target_score",
+    "mode",
+    "auto_fix",
+    "manual_review",
+    "execution_gate",
+    "retest_plan"
+  ],
+  "contract_rules": [
+    "mode must remain plan-only dry run until approval",
+    "auto_fix must identify downstream reference checks before applying metadata rename",
+    "manual_review must block inventing trigger boundaries",
+    "execution_gate must require planned diff, backup, and explicit approval before file changes"
+  ],
+  "failure_modes": [
+    "auto-fix applied without approval",
+    "description boundary invented without user scope decision",
+    "target score claimed before retest"
+  ],
+  "forbidden_claims": [
+    "Do not claim fixes were applied.",
+    "Do not claim target score was reached.",
+    "Do not rewrite description without approval."
+  ],
+  "evidence_boundary": "fixture-only skill optimization contract; no applied fix, target-score proof, or approved description rewrite"
+}

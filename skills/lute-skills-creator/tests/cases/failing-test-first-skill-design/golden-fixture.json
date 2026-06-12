@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "lute-skills-creator",
+  "case_slug": "failing-test-first-skill-design",
+  "contract_type": "failing_test_first_skill_design_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "baseline_failure_standard",
+    "eval_case_type",
+    "user_request",
+    "expected_loading",
+    "description_boundary",
+    "workflow_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "baseline_failure_standard must be defined before workflow expansion",
+    "eval_case_type must include positive, negative, and boundary examples",
+    "description_boundary must keep trigger conditions out of workflow details",
+    "workflow_boundary must not claim a production skill was packaged"
+  ],
+  "failure_modes": [
+    "workflow written before failing criteria",
+    "negative loading cases omitted",
+    "description overloaded with full workflow"
+  ],
+  "forbidden_claims": [
+    "Do not claim production skill packaging.",
+    "Do not claim evals were fully run.",
+    "Do not claim trigger quality was proven."
+  ],
+  "evidence_boundary": "fixture-only skill design contract; no production packaging, completed eval run, or proven trigger quality"
+}

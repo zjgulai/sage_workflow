@@ -2021,7 +2021,51 @@ Batch 9-I 定向测试结果：
 
 说明：Batch 9-I 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明 Etsy SEO、情报信号、tech pack、公司调研、Sorftime 类目基线、ML 建模计划、社媒情绪、LLM 技术 source triage、SEO keyword gap 和 SEO 内容 brief 契约可回归，不声明真实 Etsy 排名、真实 SERP、真实 SEO 排名、流量、backlink、发布、平台审核、真实 Sorftime 查询、ASIN 抽样、评论采样、社媒监听、平台导出、生产告警、真实公司报告、live source verification、模型训练、模型表现、部署审批、当前技术研究状态、可制造性、样品通过、合规通过、成本可行或量产准备已经成立。
 
+## 31. Batch 9-J：系统管理与知识工程契约收口
+
+范围：选择剩余 11 个系统管理、知识工程、Skill 治理、物流追踪和供应链 Hub 长尾 Skill。
+
+目标：
+
+- 为每个对象的正式 `tests/cases/{case-slug}/` 补充 `golden-fixture.json`。
+- 固定 required output fields、contract rules、failure modes、forbidden claims 和 evidence boundary。
+- 在 Python 回归测试中解析 golden fixture，锁定备份/恢复、知识去重、语义分桶、密度热点、Skill 创建、结构修复、质量评估、跨项目管理、优化计划、物流异常和供应链 Hub 路由契约。
+- 防止后续把 fixture 输出误写成真实文件恢复、技能安装/发布、自动修复、生产优化、知识库写入、物流预约、FBA appointment change、库存调整、供应商批准、PO 创建或真实外部系统证据。
+- 将 `skills/*/tests/cases/*` 的 `golden-fixture.json` 缺口收口为 0。
+
+执行状态：已完成。
+
+Batch 9-J 新增正式索引：
+
+- `docs/workflows/workflow-l3-quality-system-knowledge-batch9j-stable.md`
+
+Batch 9-J 覆盖对象：
+
+- `file-history-manager`
+- `kee-knowledge-similarity-analyzer`
+- `kee-semantic-bucketer`
+- `kee-semantic-density-analyzer`
+- `lute-skills-creator`
+- `lute-skills-doctor`
+- `lute-skills-eval`
+- `lute-skills-manage`
+- `lute-skills-opt`
+- `scm-logistics-tracker`
+- `scm-main-hub`
+
+Batch 9-J 定向测试结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 覆盖 Skill | 11 |
+| 新增 `golden-fixture.json` | 11 |
+| 新增 case regression 文件 | 5 |
+| 定向 Python 回归测试 | 35 passed |
+| 剩余 `golden-fixture.json` 缺口 | 0 |
+
+说明：Batch 9-J 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明备份/恢复、知识去重、语义分桶、密度热点、Skill 创建、结构修复、质量评估、跨项目管理、优化计划、物流异常和供应链 Hub 路由契约可回归，不声明真实文件恢复、跨会话回滚、技能安装、技能发布、自动修复、自动优化、生产知识库写入、真实物流预约、承运商改约、FBA appointment change、库存调整、供应商操作、PO 创建或 live side effect 已经发生。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
-- L3 覆盖扩容已完成。后续治理应转向 schema/rubric 质量提升、生产只读证据采集或授权 live side effect 证据采集。
+- L3 覆盖扩容与 golden fixture 缺口收口已完成。后续治理应转向 schema/rubric 质量提升、生产只读证据采集或授权 live side effect 证据采集。

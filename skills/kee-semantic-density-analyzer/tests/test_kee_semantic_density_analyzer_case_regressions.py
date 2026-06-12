@@ -40,6 +40,17 @@ class KeeSemanticDensityAnalyzerCaseRegressionTest(unittest.TestCase):
         self.assertIn("逻辑密度", output)
         self.assertIn("dry-run", output)
 
+    def test_golden_fixture_preserves_semantic_density_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "kee-semantic-density-analyzer")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("calibration_boundary", fixture["required_output_fields"])
+        self.assertTrue(any("logic, entity, and structure" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("LLM-calibrated" in claim for claim in fixture["forbidden_claims"]))
+        self.assertIn("no llm calibration", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

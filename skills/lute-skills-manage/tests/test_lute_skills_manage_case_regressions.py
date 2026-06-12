@@ -40,6 +40,17 @@ class LuteSkillsManageCaseRegressionTest(unittest.TestCase):
         self.assertIn("Switching Policy", output)
         self.assertIn("configuration proposal", output)
 
+    def test_golden_fixture_preserves_skill_management_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "lute-skills-manage")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("switching_policy", fixture["required_output_fields"])
+        self.assertTrue(any("configuration proposal" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("production configuration" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no executed switch", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

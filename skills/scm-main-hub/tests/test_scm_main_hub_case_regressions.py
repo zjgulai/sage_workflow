@@ -41,6 +41,17 @@ class ScmMainHubCaseRegressionTest(unittest.TestCase):
         ):
             self.assertIn(marker, gate)
 
+    def test_golden_fixture_preserves_supply_chain_hub_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "scm-main-hub")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("dependency_order", fixture["required_output_fields"])
+        self.assertTrue(any("quantify demand" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("carrier booking change" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no order placement", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

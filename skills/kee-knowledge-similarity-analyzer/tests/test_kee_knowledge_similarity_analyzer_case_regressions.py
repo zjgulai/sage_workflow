@@ -40,6 +40,17 @@ class KeeKnowledgeSimilarityAnalyzerCaseRegressionTest(unittest.TestCase):
         self.assertIn("Outcome 冲突", output)
         self.assertIn("embedding API", output)
 
+    def test_golden_fixture_preserves_similarity_conflict_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "kee-knowledge-similarity-analyzer")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("manual_resolution", fixture["required_output_fields"])
+        self.assertTrue(any("manual resolution" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("real embedding API" in claim for claim in fixture["forbidden_claims"]))
+        self.assertIn("no real embedding api", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

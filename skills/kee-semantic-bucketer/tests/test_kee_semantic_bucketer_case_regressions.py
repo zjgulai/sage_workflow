@@ -40,6 +40,17 @@ class KeeSemanticBucketerCaseRegressionTest(unittest.TestCase):
         self.assertIn("`document-processing`", output)
         self.assertIn("Union-Find", output)
 
+    def test_golden_fixture_preserves_semantic_bucket_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "kee-semantic-bucketer")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("oversized_bucket", fixture["required_output_fields"])
+        self.assertTrue(any("recursive split" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("real vector clustering" in claim for claim in fixture["forbidden_claims"]))
+        self.assertIn("no real vector clustering", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()
