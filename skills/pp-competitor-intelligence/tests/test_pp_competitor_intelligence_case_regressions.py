@@ -28,6 +28,17 @@ class CompetitorIntelligenceCaseRegressionTest(unittest.TestCase):
         self.assertIn("定位空白", output)
         self.assertIn("反向洞察", output)
 
+    def test_golden_fixture_preserves_competitor_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "pp-competitor-intelligence")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("positioning_gap", fixture["required_output_fields"])
+        self.assertTrue(any("reverse_insight" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("market share" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no live scraping", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

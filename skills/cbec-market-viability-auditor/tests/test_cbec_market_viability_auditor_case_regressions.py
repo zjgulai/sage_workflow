@@ -40,6 +40,17 @@ class CbecMarketViabilityAuditorCaseRegressionTest(unittest.TestCase):
         self.assertIn("Go/Hold/No-Go 门禁", output)
         self.assertIn("投资批准", output)
 
+    def test_golden_fixture_preserves_market_gate_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "cbec-market-viability-auditor")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("gate_decision", fixture["required_output_fields"])
+        self.assertTrue(any("Go, Hold, or No-Go" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("investment approval" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no true market", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

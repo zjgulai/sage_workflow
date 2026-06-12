@@ -45,6 +45,17 @@ class SoAmazonListingOptimizerCaseAssetRegressionTests(unittest.TestCase):
         for marker in EXPECTED_OUTPUT_MARKERS:
             self.assertIn(marker, output)
 
+    def test_golden_fixture_preserves_listing_fix_contract(self) -> None:
+        fixture = json.loads((CASE_DIR / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], SKILL_NAME)
+        self.assertEqual(fixture["case_slug"], CASE_SLUG)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("listing_component", fixture["required_output_fields"])
+        self.assertTrue(any("first 80 characters" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("conversion lift" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no seller central", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

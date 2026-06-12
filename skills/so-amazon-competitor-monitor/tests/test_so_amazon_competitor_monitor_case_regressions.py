@@ -28,6 +28,17 @@ class AmazonCompetitorMonitorCaseRegressionTest(unittest.TestCase):
         self.assertIn("P0 价格/促销风险", output)
         self.assertIn("真实截图", output)
 
+    def test_golden_fixture_preserves_competitor_risk_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "so-amazon-competitor-monitor")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("risk_level", fixture["required_output_fields"])
+        self.assertTrue(any("P0" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("real ASIN" in claim for claim in fixture["forbidden_claims"]))
+        self.assertIn("no live asin", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

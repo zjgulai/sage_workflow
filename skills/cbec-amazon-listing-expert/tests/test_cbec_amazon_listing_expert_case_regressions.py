@@ -40,6 +40,17 @@ class CbecAmazonListingExpertCaseRegressionTest(unittest.TestCase):
         self.assertIn("verified adjustable modes", output)
         self.assertIn("No medical outcome claim", output)
 
+    def test_golden_fixture_preserves_psychology_chain_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "cbec-amazon-listing-expert")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("psychology_window", fixture["required_output_fields"])
+        self.assertTrue(any("buyer question" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("medical" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no seller central", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

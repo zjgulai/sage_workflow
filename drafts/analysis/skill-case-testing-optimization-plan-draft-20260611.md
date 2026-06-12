@@ -1819,6 +1819,46 @@ Batch 9-D 定向测试结果：
 
 说明：Batch 9-D 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明 SEO 路由、技术审计 schema、GEO schema、hreflang、爬虫字段 schema、知识迁移、锚点切分、语义分块、taxonomy 归一化和 MECE 提取契约可回归，不声明真实 crawl、Search Console 查询、CMS 发布、AI 搜索可见性、Google hreflang 识别、真实爬虫采集、生产知识库写入、向量库写入、分类体系迁移或检索质量提升。
 
+## 26. Batch 9-E：竞品 Listing 与产品研究契约增强
+
+范围：选择 10 个竞品、Listing、产品属性、产品数据、市场门禁和 sourcing 类 Skill。
+
+目标：
+
+- 为每个对象的正式 `tests/cases/{case-slug}/` 补充 `golden-fixture.json`。
+- 固定 required output fields、contract rules、failure modes、forbidden claims 和 evidence boundary。
+- 在 Python 回归测试中解析 golden fixture，锁定竞品卡片、风险分级、Listing 组件、平台适配、心理链路、Go/Hold/No-Go、属性 taxonomy、产品数据质量、bestseller gap 和 sourcing 询盘契约。
+- 防止后续把结构化案例降级为只检查少量文本关键词，或把 fixture 输出误写成真实竞品/平台/市场/供应链证据。
+
+执行状态：已完成。
+
+Batch 9-E 新增正式索引：
+
+- `docs/workflows/workflow-l3-quality-competitor-listing-batch9e-stable.md`
+
+Batch 9-E 覆盖对象：
+
+- `pp-competitor-intelligence`
+- `so-amazon-competitor-monitor`
+- `so-amazon-listing-optimizer`
+- `so-multi-platform-listing-generator`
+- `cbec-amazon-listing-expert`
+- `cbec-market-viability-auditor`
+- `cbec-product-attribute-analyzer`
+- `cbec-product-data-analyzer`
+- `cbec-bestseller-pattern-analyzer`
+- `cbec-category-sourcing-report`
+
+Batch 9-E 定向测试结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 覆盖 Skill | 10 |
+| 新增 `golden-fixture.json` | 10 |
+| 定向 Python 回归测试 | 30 passed |
+
+说明：Batch 9-E 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明竞品、Listing、产品属性、产品数据、市场门禁、bestseller gap 和 sourcing 询盘契约可回归，不声明真实竞品抓取、真实 ASIN 观察、真实平台截图、真实排名、真实市场份额、真实 Seller Central/Shopify/PIM/CMS 发布、真实供应商报价、真实样品测试、真实 landed cost、真实市场可行性、投资批准或 launch readiness。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
