@@ -26,7 +26,7 @@ source: human+ai
 - With momcozy output: 0
 - With case tests: 81
 - With success cases: 81
-- With Python tests: 61
+- With Python tests: 71
 - Gate issues: 0
 
 ## 3. 覆盖等级
@@ -35,8 +35,8 @@ source: human+ai
 |---|---:|---|
 | L0 | 0 | 只有 Skill 目录或说明，缺少案例证据 |
 | L1 | 0 | 有统一模拟输出或旧场景输出 |
-| L2 | 20 | 有 `tests/cases` 与 success-case 闭环 |
-| L3 | 61 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
+| L2 | 10 | 有 `tests/cases` 与 success-case 闭环 |
+| L3 | 71 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
 | missing | 0 | 目录缺失或无法识别 |
 
 ## 4. 全量明细
@@ -46,20 +46,20 @@ source: human+ai
 | `bm-brand-voice-extractor` | L2 | 0 | 1 | 1 | 0 |
 | `bm-marketing-content-suite` | L2 | 0 | 1 | 1 | 0 |
 | `bm-viral-video-analyzer` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-ai-product-designer` | L2 | 0 | 1 | 1 | 0 |
+| `cbec-ai-product-designer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-amazon-listing-expert` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-bestseller-pattern-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-category-sourcing-report` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-customer-voice-analyzer` | L3 | 0 | 1 | 1 | 1 |
-| `cbec-etsy-seo-optimizer` | L2 | 0 | 1 | 1 | 0 |
+| `cbec-etsy-seo-optimizer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-intelligence-radar` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-logo-designer` | L2 | 0 | 1 | 1 | 0 |
 | `cbec-market-insight-selector` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-market-viability-auditor` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-product-attribute-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-product-data-analyzer` | L3 | 0 | 1 | 1 | 1 |
-| `cbec-scenario-product-scout` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-tech-pack-generator` | L2 | 0 | 1 | 1 | 0 |
+| `cbec-scenario-product-scout` | L3 | 0 | 1 | 1 | 1 |
+| `cbec-tech-pack-generator` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-trend-timing-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `com-knowledge-extractor` | L3 | 0 | 1 | 1 | 1 |
 | `company-research` | L3 | 0 | 1 | 1 | 1 |
@@ -80,7 +80,7 @@ source: human+ai
 | `file-history-manager` | L3 | 0 | 1 | 1 | 2 |
 | `gtm-gtm-strategy-planner` | L3 | 0 | 1 | 1 | 1 |
 | `gtm-icp-profiler` | L3 | 0 | 1 | 1 | 1 |
-| `gtm-outreach-automation` | L2 | 0 | 1 | 1 | 0 |
+| `gtm-outreach-automation` | L3 | 0 | 1 | 1 | 1 |
 | `kee-anchor-based-text-splitter` | L3 | 0 | 1 | 1 | 1 |
 | `kee-knowledge-similarity-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `kee-mece-knowledge-extractor` | L3 | 0 | 1 | 1 | 1 |
@@ -88,7 +88,7 @@ source: human+ai
 | `kee-semantic-density-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `kee-semantic-document-chunker` | L3 | 0 | 1 | 1 | 1 |
 | `kee-taxonomy-normalizer` | L3 | 0 | 1 | 1 | 1 |
-| `lute-llm-tech-research` | L2 | 0 | 1 | 1 | 0 |
+| `lute-llm-tech-research` | L3 | 0 | 1 | 1 | 1 |
 | `lute-skills-creator` | L3 | 0 | 1 | 1 | 2 |
 | `lute-skills-doctor` | L3 | 0 | 1 | 1 | 1 |
 | `lute-skills-eval` | L3 | 0 | 1 | 1 | 1 |
@@ -96,12 +96,12 @@ source: human+ai
 | `lute-skills-opt` | L3 | 0 | 1 | 1 | 1 |
 | `mkt-ad-creative` | L2 | 0 | 1 | 1 | 0 |
 | `mkt-cold-email` | L2 | 0 | 1 | 1 | 0 |
-| `mkt-competitor-alternatives` | L2 | 0 | 1 | 1 | 0 |
+| `mkt-competitor-alternatives` | L3 | 0 | 1 | 1 | 1 |
 | `mkt-copywriting` | L2 | 0 | 1 | 1 | 0 |
-| `mkt-cro-optimization` | L2 | 0 | 1 | 1 | 0 |
+| `mkt-cro-optimization` | L3 | 0 | 1 | 1 | 1 |
 | `mkt-email-sequence` | L2 | 0 | 1 | 1 | 0 |
-| `mkt-launch-strategy` | L2 | 0 | 1 | 1 | 0 |
-| `mkt-main-hub` | L2 | 0 | 1 | 1 | 0 |
+| `mkt-launch-strategy` | L3 | 0 | 1 | 1 | 1 |
+| `mkt-main-hub` | L3 | 0 | 1 | 1 | 1 |
 | `mkt-paid-ads` | L2 | 0 | 1 | 1 | 0 |
 | `mkt-social-content` | L2 | 0 | 1 | 1 | 0 |
 | `pp-competitor-intelligence` | L3 | 0 | 1 | 1 | 1 |

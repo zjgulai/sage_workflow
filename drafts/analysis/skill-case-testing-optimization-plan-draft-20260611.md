@@ -1545,6 +1545,58 @@ Batch 8-E 执行后审计结果：
 
 说明：Batch 8-E 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和输出标记可回归，不声明真实 Amazon/Etsy/Shopify 数据读取、真实供应商询价、真实样品测试、真实 PIM 质量、真实市场进入、真实趋势验证或真实经营收益。
 
+## 20. Batch 8-F：边界可控营销与跨境工具案例资产 L3 回归提升
+
+范围：从剩余 L2 队列中选择 10 个仍能定义 no-send、no-live、source confidence、claim boundary 或 routing marker 的营销、GTM、跨境产品与研究类 Skill。
+
+目标：
+
+- 为每个对象补一个 Python 回归测试。
+- 校验 `validation.json` 中的 `skill`、`case_slug`、`result`、`evidence_grade`、`checks` 与 `success_case_path`。
+- 校验 `scenario-output.md` 中的关键业务、边界或证据标记。
+- 不把本地案例资产回归升级为真实发送、真实发布、真实投放、真实调研、真实平台结果或生产执行证据。
+
+执行状态：已完成。
+
+Batch 8-F 新增正式索引：
+
+- `docs/workflows/workflow-l3-case-asset-regressions-batch8f-stable.md`
+
+Batch 8-F 覆盖对象：
+
+- `gtm-outreach-automation`
+- `lute-llm-tech-research`
+- `cbec-etsy-seo-optimizer`
+- `cbec-tech-pack-generator`
+- `cbec-scenario-product-scout`
+- `cbec-ai-product-designer`
+- `mkt-cro-optimization`
+- `mkt-competitor-alternatives`
+- `mkt-launch-strategy`
+- `mkt-main-hub`
+
+Batch 8-F 执行后审计结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 正式 Skill 总数 | 81 |
+| 有 success-case 的 Skill | 81 |
+| 有 `tests/cases` 的 Skill | 81 |
+| 有 Python 回归测试的 Skill | 71 |
+| Gate issues | 0 |
+
+覆盖等级：
+
+| Level | 数量 |
+|---|---:|
+| L0 | 0 |
+| L1 | 0 |
+| L2 | 10 |
+| L3 | 71 |
+| missing | 0 |
+
+说明：Batch 8-F 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和输出标记可回归，不声明真实邮件/DM 发送、真实广告投放、真实 CMS 或 Listing 发布、真实 Etsy 排名、真实调研结论、真实产品可制造性、真实用户需求或真实经营收益。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
