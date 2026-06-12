@@ -46,6 +46,12 @@ jobs:
       - name: Run skill regression tests
         run: python -m pytest $(find skills -path '*/tests/test_*.py' -type f | sort)
 
+      - name: Audit skill case coverage
+        run: python layout/scripts/audit_skill_case_coverage.py --strict
+
+      - name: Audit skill document debt
+        run: python layout/scripts/audit_skill_document_debt.py --strict
+
       - name: Validate graph consistency
         run: python layout/scripts/validate_graph_consistency.py
 
