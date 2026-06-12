@@ -24,6 +24,14 @@ class Settings(BaseModel):
     def routing_rules_path(self) -> Path:
         return self.repository_root / "layout" / "routing_rules.yaml"
 
+    @property
+    def skills_master_index_path(self) -> Path:
+        return self.repository_root / "layout" / "skills_master_index.yaml"
+
+    @property
+    def skill_doctor_report_path(self) -> Path:
+        return self.repository_root / "docs" / "skill-doctor-batch-report-current.md"
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

@@ -14,6 +14,7 @@ from app.schemas.skill import (
     SkillSummary,
     WorkflowTemplate,
 )
+from app.services.project_health import ProjectHealthService
 from app.services.routing_rules import RoutingRulesService
 from app.services.skill_index import SkillIndexService
 from app.services.workflows import WorkflowService
@@ -37,12 +38,16 @@ def get_routing_rules_service() -> RoutingRulesService:
 
 
 @router.get("/health", response_model=HealthResponse)
-async def health(settings: Settings = Depends(get_settings)) -> HealthResponse:
-    return HealthResponse(
-        status="ok",
-        repository_root=str(settings.repository_root),
-        skills_structure_path=str(settings.skills_structure_path),
-    )
+async def health(
+    settings: Settings = Depends(get_settings),
+    skill_service: SkillIndexService = Depends(get_skill_service),
+    routing_rules_service: RoutingRulesService = Depends(get_routing_rules_service),
+) -> HealthResponse:
+    return ProjectHealthService(
+        settings=settings,
+        skill_index=skill_service,
+        routing_rules=routing_rules_service,
+    ).get_health()
 
 
 @router.get("/skills", response_model=SkillCatalogResponse)

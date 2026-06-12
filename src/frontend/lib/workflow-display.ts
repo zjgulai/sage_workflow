@@ -119,10 +119,34 @@ export function translateNextStep(step: string): string {
     return "启动工作流前，先复核缺失输入和证据边界。";
   }
 
+  if (step.startsWith("Clarify the business goal: ")) {
+    return "补充业务目标：选品、上市、运营纠偏或供应链控制。";
+  }
+
+  if (step === "Provide at least one platform, dataset, risk signal, or target output.") {
+    return "至少补充一个平台、数据集、风险信号或目标输出。";
+  }
+
+  if (step === "Choose one primary workflow family before routing.") {
+    return "先选择一个主工作流方向，再进行路由。";
+  }
+
+  if (step === "Split mixed goals into separate workflow runs when both are important.") {
+    return "如果多个目标都重要，拆成多个工作流分别处理。";
+  }
+
   return step;
 }
 
 export function translateRouteReason(reason: string): string {
+  if (reason.includes("did not match the current workflow keywords")) {
+    return "当前描述没有命中可用工作流关键词，系统不会给出伪确定推荐。";
+  }
+
+  if (reason.includes("matched multiple workflow families")) {
+    return "当前描述同时命中多个工作流方向，需要先确认主目标。";
+  }
+
   if (reason.includes("Marketplace Operations Chain")) {
     return "意图命中运营纠偏链；路由从当前已入库 Skill 出发，并把外部执行保持在 MVP 范围之外。";
   }

@@ -15,7 +15,12 @@ def test_health_endpoint() -> None:
     response = client.get("/api/health")
 
     assert response.status_code == 200
-    assert response.json()["status"] == "ok"
+    body = response.json()
+    assert body["status"] == "ok"
+    assert body["skills_count"] == 81
+    assert body["routing_rules_count"] == 48
+    assert body["graph_code_entries"] == 60
+    assert body["skill_doctor_error_count"] == 0
 
 
 def test_skills_endpoint_returns_catalog() -> None:
@@ -35,6 +40,34 @@ def test_route_intent_endpoint_routes_operations_intent() -> None:
 
     assert response.status_code == 200
     assert response.json()["workflow_id"] == "operations_optimization"
+    assert response.json()["status"] == "matched"
+
+
+def test_route_intent_endpoint_does_not_default_when_unmatched() -> None:
+    response = client.post(
+        "/api/route-intent",
+        json={"intent": "Need help planning the office seating chart"},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "unmatched"
+    assert body["workflow_id"] == ""
+    assert body["confidence"] < 0.3
+    assert body["entry_skills"] == []
+
+
+def test_route_intent_endpoint_marks_equal_matches_as_ambiguous() -> None:
+    response = client.post(
+        "/api/route-intent",
+        json={"intent": "Need PPC and inventory decisions"},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "ambiguous"
+    assert body["workflow_id"] == ""
+    assert body["entry_skills"] == []
 
 
 def test_workflow_template_nodes_exist_in_skill_catalog() -> None:

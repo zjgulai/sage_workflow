@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { getHealth, type HealthResponse } from "@/lib/api";
+import { useEffect, useState } from "react";
 
 type SignalAccent = "gold" | "cyan" | "green" | "red";
 
@@ -98,8 +99,36 @@ const reportStack = [
 
 export default function Home() {
   const [selectedSignalId, setSelectedSignalId] = useState(signalScenarios[0].id);
+  const [health, setHealth] = useState<HealthResponse | null>(null);
   const selectedSignal =
     signalScenarios.find((signal) => signal.id === selectedSignalId) ?? signalScenarios[0];
+  const sourceStats = health
+    ? [
+        `${health.skills_count} 个 Skill`,
+        `${health.graph_code_entries} 个图谱编码`,
+        `${health.routing_rules_count} 条路由规则`
+      ]
+    : ["读取中", "读取中", "读取中"];
+
+  useEffect(() => {
+    let active = true;
+
+    getHealth()
+      .then((healthData) => {
+        if (active) {
+          setHealth(healthData);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setHealth(null);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <main className="site-shell">
@@ -138,9 +167,9 @@ export default function Home() {
             </div>
             <div className="source-strip" aria-label="当前事实源">
               <span>事实源</span>
-              <strong>81 个 Skill</strong>
-              <strong>60 个图谱编码</strong>
-              <strong>48 条路由规则</strong>
+              {sourceStats.map((item, index) => (
+                <strong key={`${item}-${index}`}>{item}</strong>
+              ))}
             </div>
           </div>
 

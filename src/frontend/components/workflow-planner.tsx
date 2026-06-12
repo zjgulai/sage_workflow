@@ -121,11 +121,13 @@ export function WorkflowPlanner() {
     };
   }, [deferredIntent, workflows.length]);
 
-  const selectedWorkflowIndex = Math.max(
-    0,
-    workflows.findIndex((workflow) => workflow.id === routeResult?.workflow_id)
+  const selectedWorkflowIndex = workflows.findIndex(
+    (workflow) => workflow.id === routeResult?.workflow_id
   );
-  const selectedWorkflow = workflows[selectedWorkflowIndex];
+  const selectedWorkflow =
+    routeResult?.status === "matched" && selectedWorkflowIndex >= 0
+      ? workflows[selectedWorkflowIndex]
+      : undefined;
   const selectedWorkflowDisplay = selectedWorkflow
     ? getWorkflowDisplay(selectedWorkflow)
     : null;
@@ -135,8 +137,12 @@ export function WorkflowPlanner() {
   const translatedRequiredInputs = selectedWorkflow?.required_inputs.map(translatePhrase) ?? [];
   const routeProgress = [
     dataState === "ready" ? "事实源已读取" : "读取事实源",
-    routeState === "ready" ? "路由已返回" : "等待路由",
-    routeResult ? "证据账本已生成" : "生成证据账本"
+    routeState === "ready" && routeResult?.status === "matched"
+      ? "路由已返回"
+      : routeState === "ready"
+        ? "路由需确认"
+        : "等待路由",
+    routeResult?.status === "matched" ? "证据账本已生成" : "等待证据账本"
   ];
 
   return (
@@ -165,8 +171,20 @@ export function WorkflowPlanner() {
         />
         <div className="planner-verdict">
           <span>推荐路由</span>
-          <strong>{selectedWorkflowDisplay?.name ?? "等待 API 路由结果"}</strong>
-          <p>{selectedWorkflowDisplay?.businessGoal ?? errorMessage ?? "正在读取 /api/workflows 与 /api/route-intent。"}</p>
+          <strong>
+            {selectedWorkflowDisplay?.name ??
+              (routeResult?.status === "ambiguous"
+                ? "需要选择主工作流"
+                : routeResult?.status === "unmatched"
+                  ? "未找到可靠路由"
+                  : "等待 API 路由结果")}
+          </strong>
+          <p>
+            {selectedWorkflowDisplay?.businessGoal ??
+              (routeResult ? translateRouteReason(routeResult.reason) : null) ??
+              errorMessage ??
+              "正在读取 /api/workflows 与 /api/route-intent。"}
+          </p>
           {routeResult ? <small>置信度 {Math.round(routeResult.confidence * 100)}%</small> : null}
           {routeResult ? (
             <div className="route-reason">
@@ -201,6 +219,13 @@ export function WorkflowPlanner() {
             <em>{node}</em>
           </article>
         ))}
+        {routeState === "ready" && routeResult?.status !== "matched" ? (
+          <article className="node-card accent-gold">
+            <span>?</span>
+            <strong>{routeResult?.status === "ambiguous" ? "等待主目标" : "等待业务目标"}</strong>
+            <small>{routeResult ? translateRouteReason(routeResult.reason) : "需要补充描述"}</small>
+          </article>
+        ) : null}
         {dataState === "loading" ? (
           <article className="node-card accent-gold">
             <span>...</span>
@@ -211,7 +236,7 @@ export function WorkflowPlanner() {
       </section>
 
       <section className="input-ledger">
-        <h2>{routeState === "ready" ? "API 返回的下一步动作" : "缺失输入账本"}</h2>
+        <h2>{routeResult ? "API 返回的下一步动作" : "缺失输入账本"}</h2>
         {translatedRequiredInputs.length > 0 ? (
           <p className="ledger-summary">启动前需要 {translatedRequiredInputs.length} 类输入：{translatedRequiredInputs.join("、")}</p>
         ) : null}

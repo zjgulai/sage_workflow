@@ -19,7 +19,7 @@ The operating model is:
 
 Current incubation state:
 
-- `under_review_skill/` is currently empty.
+- `under_review_skill/lute-skills-security-validator/` is under review for pre-install, pre-ingestion, and pre-promotion Skill security audits.
 - `skills/lute-llm-tech-research/` has been promoted to the formal skills area for daily practical research briefs about Cursor, Claude Code, Claude Code Skills, and adjacent workflows.
 
 `lute_skills_starlink` 是一个面向 AI Agent Skill 工程化的仓库，包含：
@@ -29,7 +29,9 @@ Current incubation state:
 - 结构化索引与同步脚本（`layout/`）
 - Universal Skill Schema 相关文档（`docs/`）
 
-项目目标是把“Skill 创建 -> 评估 -> 优化 -> 发布”做成可持续迭代的闭环，同时允许在孵化区快速试跑新 skill。
+项目目标是把“Skill 创建 -> 评估 -> 优化 -> 发布”做成可持续迭代的闭环，并把结构化 Skill、图谱和路由规则产品化为 Cross-Border Growth OS。
+
+当前产品实现状态见 `docs/product/product-status-cross-border-growth-os-stable.md`。
 
 ## 仓库结构
 
@@ -40,12 +42,14 @@ lute_skills_starlink/
 ├── docs/
 │   └── universal-skill-schema.md
 ├── layout/
-│   ├── skills_structure.csv       # 78 skills 完整索引
+│   ├── skills_structure.csv       # 81 skills 完整索引
 │   ├── README.md
 │   └── scripts/sync_skills.py
 ├── skills/
-│   ├── CBEC_SKILLS_GRAPH.md          # 14 个跨境电商 Skills 关系图谱
-│   ├── KNOWLEDGE_ENGINEERING_GRAPH.md # 7 个知识工程 Skills 关系图谱
+│   ├── CBEC_CROSS_BORDER_SKILLS_GRAPH.md
+│   ├── CBEC_SKILLS_GRAPH.md
+│   ├── ECOMMERCE_OPERATION_GRAPH.md
+│   ├── KNOWLEDGE_ENGINEERING_GRAPH.md
 │   ├── LUTE_CORE_SKILL_GRAPH.md       # 3 个 LUTE Core Skills 关系图谱
 │   │
 │   ├── CBEC Skills
@@ -112,7 +116,9 @@ lute_skills_starlink/
 
 ## 当前孵化状态
 
-当前没有仍停留在 `under_review_skill/` 的重点 Skill。
+当前仍停留在 `under_review_skill/` 的重点 Skill：
+
+- `under_review_skill/lute-skills-security-validator/`：review 状态，用于第三方或内部 Skill 的安装前、入库前、晋升前安全审计。正式晋升前仍需补齐真实审计样例和 tests。
 
 最近一次晋升：
 
@@ -137,6 +143,18 @@ python layout/scripts/sync_skills.py
 ```text
 /lute-skills-eval /path/to/skill
 /lute-skills-opt /path/to/report
+```
+
+### 4) 当前质量门禁
+
+```bash
+(cd src/backend && uv run pytest)
+python3 -m pytest tests/layout
+python3 -m pytest $(find skills -path '*/tests/test_*.py' -type f | sort)
+python3 layout/scripts/validate_graph_consistency.py
+python3 layout/scripts/sync_skills.py --dry-run
+python3 layout/scripts/sync_master_index.py --dry-run
+(cd src/frontend && pnpm typecheck && pnpm build && pnpm test:e2e)
 ```
 
 ## 维护原则

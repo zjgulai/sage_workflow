@@ -1,7 +1,7 @@
 "use client";
 
 import { AppShell } from "@/components/app-shell";
-import { getWorkflows, type WorkflowTemplate } from "@/lib/api";
+import { getHealth, getWorkflows, type HealthResponse, type WorkflowTemplate } from "@/lib/api";
 import { getWorkflowDisplay } from "@/lib/workflow-display";
 import { useEffect, useState } from "react";
 
@@ -30,13 +30,6 @@ const riskLedger = [
   "竞品价格漂移已经威胁贡献毛利，PPC 扩量前必须先做价格护栏。"
 ] as const;
 
-const graphHealth = [
-  ["Skill 库", "81", "当前入库能力节点"],
-  ["图谱编码", "60", "工作流图谱编码"],
-  ["路由规则", "48", "可解释路由边"],
-  ["校验门", "0 错误", "Skill Doctor 当前报告"]
-] as const;
-
 const recentRuns = [
   ["厨房收纳 SKU", "选品判断链", "Hold", "VOC 痛点证据不足"],
   ["宠物护理新品", "上市增长链", "Go", "ICP 与品牌语调已完成"],
@@ -49,6 +42,7 @@ function getWorkflowAccent(workflowId: string, index: number): WorkflowAccent {
 
 export default function CommandCenterPage() {
   const [workflows, setWorkflows] = useState<WorkflowTemplate[]>([]);
+  const [health, setHealth] = useState<HealthResponse | null>(null);
   const [apiState, setApiState] = useState<ApiState>("loading");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -56,12 +50,13 @@ export default function CommandCenterPage() {
     let active = true;
 
     setApiState("loading");
-    getWorkflows()
-      .then((workflowData) => {
+    Promise.all([getWorkflows(), getHealth()])
+      .then(([workflowData, healthData]) => {
         if (!active) {
           return;
         }
         setWorkflows(workflowData);
+        setHealth(healthData);
         setErrorMessage(null);
         setApiState("ready");
       })
@@ -70,6 +65,7 @@ export default function CommandCenterPage() {
           return;
         }
         setWorkflows([]);
+        setHealth(null);
         setErrorMessage(error instanceof Error ? error.message : "未知 API 错误");
         setApiState("error");
       });
@@ -84,6 +80,19 @@ export default function CommandCenterPage() {
   const recommendedDisplay = recommendedWorkflow
     ? getWorkflowDisplay(recommendedWorkflow)
     : null;
+  const graphHealth = health
+    ? [
+        ["Skill 库", String(health.skills_count), "当前入库能力节点"],
+        ["图谱编码", String(health.graph_code_entries), "工作流图谱编码"],
+        ["路由规则", String(health.routing_rules_count), "可解释路由边"],
+        ["校验门", `${health.skill_doctor_error_count} 错误`, "Skill Doctor 当前报告"]
+      ]
+    : [
+        ["Skill 库", "...", "等待 /api/health"],
+        ["图谱编码", "...", "等待 /api/health"],
+        ["路由规则", "...", "等待 /api/health"],
+        ["校验门", apiState === "error" ? "API 错误" : "...", errorMessage ?? "等待 /api/health"]
+      ];
 
   return (
     <AppShell eyebrow="跨境增长驾驶舱" title="先看业务张力，再进入 Skill 路由。">

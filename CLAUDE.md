@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This is `lute-skills-create`, a Skill productivity toolkit for Claude Code that provides a complete closed-loop workflow for Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax.
+This is `lute_skills_starlink`, a mixed Skill engineering and product repository. It maintains a production Skill library, a structured layout index, routing rules, and a Cross-Border Growth OS frontend/backend MVP.
+
+The repository still supports the closed-loop workflow for Skill creation, quality evaluation, and optimization. It also exposes the structured Skill assets through a FastAPI backend and a Next.js frontend for catalog search, workflow routing, and product-facing demos.
 
 ### Repo Layout (single source of truth)
 
@@ -26,6 +28,25 @@ Before adding a new file, consult the decision tree in `docs/repo-layout.md`.
 | lute-skills-creator | `skills/lute-skills-creator/` | Create standardized Skills with Iron Law Testing and CSO optimization |
 | lute-skills-eval | `skills/lute-skills-eval/` | Six-dimension quality evaluation |
 | lute-skills-opt | `skills/lute-skills-opt/` | Automatic optimization based on evaluation reports |
+| Cross-Border Growth OS backend | `src/backend/` | Read-only Skill catalog, workflows, routing rules, and intent routing API |
+| Cross-Border Growth OS frontend | `src/frontend/` | Next.js app for product overview, command center, workflow planner, and Skill catalog |
+
+### Current Product Status
+
+Implemented:
+- `/`
+- `/app`
+- `/app/workflows`
+- `/app/skills`
+
+Not yet implemented:
+- `/app/run`
+- `/app/reports/:id`
+- uploads
+- `workflow_run`, `job`, and `report` persistence
+- real `SkillRunner` execution
+
+The authoritative product status document is `docs/product/product-status-cross-border-growth-os-stable.md`.
 
 ## Skill Structure
 
@@ -95,6 +116,18 @@ python skills/lute-skills-creator/scripts/convert-for-model.py ./path/to/skill -
 ```bash
 # Sync skills structure CSV
 python layout/scripts/sync_skills.py
+```
+
+### Quality Gates
+
+```bash
+(cd src/backend && uv run pytest)
+python3 -m pytest tests/layout
+python3 -m pytest $(find skills -path '*/tests/test_*.py' -type f | sort)
+python3 layout/scripts/validate_graph_consistency.py
+python3 layout/scripts/sync_skills.py --dry-run
+python3 layout/scripts/sync_master_index.py --dry-run
+(cd src/frontend && pnpm typecheck && pnpm build && pnpm test:e2e)
 ```
 
 ## Key Principles
@@ -171,6 +204,7 @@ Target: Score >= 85, no error issues.
 ## Important Files
 
 - `docs/universal-skill-schema.md` - Complete schema specification
+- `docs/product/product-status-cross-border-growth-os-stable.md` - Current product implementation status
 - `skills/lute-skills-creator/references/step-by-step-guide.md` - Detailed 10-step creation process
 - `skills/lute-skills-creator/references/iron-law-testing.md` - Iron Law methodology
 - `skills/lute-skills-creator/references/cso-optimization.md` - CSO optimization guide

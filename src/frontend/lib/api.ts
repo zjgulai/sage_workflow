@@ -12,6 +12,16 @@ export type SkillSummary = {
   quick_tip: string;
 };
 
+export type HealthResponse = {
+  status: string;
+  repository_root: string;
+  skills_structure_path: string;
+  skills_count: number;
+  routing_rules_count: number;
+  graph_code_entries: number;
+  skill_doctor_error_count: number;
+};
+
 export type SkillCatalogResponse = {
   total: number;
   skills: SkillSummary[];
@@ -55,6 +65,7 @@ export type RoutingRulesResponse = {
 };
 
 export type RouteIntentResponse = {
+  status: "matched" | "ambiguous" | "unmatched";
   workflow_id: string;
   confidence: number;
   reason: string;
@@ -83,6 +94,10 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function getSkills(limit = 250): Promise<SkillCatalogResponse> {
   return requestJson<SkillCatalogResponse>(`/api/skills?limit=${limit}`);
+}
+
+export function getHealth(): Promise<HealthResponse> {
+  return requestJson<HealthResponse>("/api/health");
 }
 
 export function getWorkflows(): Promise<WorkflowTemplate[]> {

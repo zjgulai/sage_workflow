@@ -167,15 +167,56 @@ class WorkflowService:
         return WORKFLOW_TEMPLATES
 
     def route_intent(self, intent: str) -> RouteIntentResponse:
-        workflow = self._match_workflow(intent)
+        scores = self._score_workflows(intent)
+        top_score = max(scores.values())
+        leading_ids = [
+            workflow_id for workflow_id, score in scores.items() if score == top_score
+        ]
+
+        if top_score == 0:
+            return RouteIntentResponse(
+                status="unmatched",
+                workflow_id="",
+                confidence=0.18,
+                reason=(
+                    "Intent did not match the current workflow keywords; no workflow "
+                    "route is reliable enough to recommend."
+                ),
+                entry_skills=[],
+                next_steps=[
+                    "Clarify the business goal: product selection, GTM launch, operations optimization, or supply chain control.",
+                    "Provide at least one platform, dataset, risk signal, or target output.",
+                    "Review missing inputs before creating a workflow run.",
+                ],
+            )
+
+        if len(leading_ids) > 1:
+            return RouteIntentResponse(
+                status="ambiguous",
+                workflow_id="",
+                confidence=0.42,
+                reason=(
+                    "Intent matched multiple workflow families with the same score; "
+                    "choose the primary business goal before routing."
+                ),
+                entry_skills=[],
+                next_steps=[
+                    "Choose one primary workflow family before routing.",
+                    "Split mixed goals into separate workflow runs when both are important.",
+                    "Review missing inputs before creating a workflow run.",
+                ],
+            )
+
+        workflow = self._workflow_by_id(leading_ids[0])
         available_nodes = [
             node for node in workflow.nodes if self._skill_index.get_skill(node) is not None
         ]
         entry_skills = available_nodes[:2] if available_nodes else workflow.nodes[:2]
 
         return RouteIntentResponse(
+            status="matched",
             workflow_id=workflow.id,
-            confidence=self._confidence(intent, workflow.id),
+            confidence=self._confidence(scores[workflow.id]),
             reason=(
                 f"Intent matched {workflow.name}; route starts from available repository "
                 "skills and keeps external execution out of MVP scope."
@@ -188,21 +229,17 @@ class WorkflowService:
             ],
         )
 
-    @staticmethod
-    def _match_workflow(intent: str) -> WorkflowTemplate:
+    def _score_workflows(self, intent: str) -> dict[str, int]:
         normalized_intent = intent.casefold()
-        scores = {
+        return {
             workflow_id: sum(1 for keyword in keywords if keyword in normalized_intent)
             for workflow_id, keywords in INTENT_KEYWORDS.items()
         }
-        selected_id = max(scores, key=lambda workflow_id: scores[workflow_id])
-        if scores[selected_id] == 0:
-            selected_id = "product_selection"
-        return next(workflow for workflow in WORKFLOW_TEMPLATES if workflow.id == selected_id)
 
     @staticmethod
-    def _confidence(intent: str, workflow_id: str) -> float:
-        normalized_intent = intent.casefold()
-        keywords = INTENT_KEYWORDS[workflow_id]
-        matches = sum(1 for keyword in keywords if keyword in normalized_intent)
-        return min(0.96, max(0.54, 0.56 + matches * 0.08))
+    def _workflow_by_id(workflow_id: str) -> WorkflowTemplate:
+        return next(workflow for workflow in WORKFLOW_TEMPLATES if workflow.id == workflow_id)
+
+    @staticmethod
+    def _confidence(matches: int) -> float:
+        return min(0.96, max(0.62, 0.58 + matches * 0.08))

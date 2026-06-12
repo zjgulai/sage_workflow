@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from functools import cached_property
 from typing import Any
 
 import yaml
@@ -10,20 +9,38 @@ from app.schemas.skill import ConflictCode, RouteRule, RoutingRulesResponse
 
 
 ROUTE_GROUP_KEYS = ("cbec_routing", "ecommerce_routing", "ke_routing")
+FileSignature = tuple[int, int]
 
 
 class RoutingRulesService:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
+        self._rules_cache: RoutingRulesResponse | None = None
+        self._rules_cache_signature: FileSignature | None = None
 
-    @cached_property
+    @property
     def rules_response(self) -> RoutingRulesResponse:
-        if not self._settings.routing_rules_path.exists():
+        signature = self._routing_rules_file_signature()
+        if self._rules_cache is None or self._rules_cache_signature != signature:
+            self._rules_cache = self._load_rules_response()
+            self._rules_cache_signature = signature
+
+        return self._rules_cache
+
+    def _routing_rules_file_signature(self) -> FileSignature:
+        try:
+            stat_result = self._settings.routing_rules_path.stat()
+        except FileNotFoundError as exc:
             raise FileNotFoundError(
                 f"Missing routing rules YAML: {self._settings.routing_rules_path}"
-            )
+            ) from exc
 
-        raw = yaml.safe_load(self._settings.routing_rules_path.read_text(encoding="utf-8"))
+        return stat_result.st_mtime_ns, stat_result.st_size
+
+    def _load_rules_response(self) -> RoutingRulesResponse:
+        raw = yaml.safe_load(
+            self._settings.routing_rules_path.read_text(encoding="utf-8")
+        ) or {}
         rules = [
             self._row_to_rule(route_group, item)
             for route_group in ROUTE_GROUP_KEYS

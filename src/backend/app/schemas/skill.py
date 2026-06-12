@@ -7,6 +7,10 @@ class HealthResponse(BaseModel):
     status: str
     repository_root: str
     skills_structure_path: str
+    skills_count: int
+    routing_rules_count: int
+    graph_code_entries: int
+    skill_doctor_error_count: int
 
 
 class SkillSummary(BaseModel):
@@ -70,6 +74,7 @@ class RouteIntentRequest(BaseModel):
 
 
 class RouteIntentResponse(BaseModel):
+    status: str
     workflow_id: str
     confidence: float = Field(ge=0.0, le=1.0)
     reason: str
