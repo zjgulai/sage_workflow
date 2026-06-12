@@ -1389,6 +1389,58 @@ Batch 8-B 执行后审计结果：
 
 说明：Batch 8-B 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和输出标记可回归，不声明真实订单读取、真实补货、真实物流订舱、真实 SEO 发布、真实竞品抓取、真实 Listing 发布或真实经营收益。
 
+## 17. Batch 8-C：知识工程与文档处理案例资产 L3 回归提升
+
+范围：从剩余 L2 队列中选择 10 个具备稳定 validation 字段、明确 success-case 链接和可断言结构标记的知识工程、文档处理、数据采集设计与 Skill 管理类 Skill。
+
+目标：
+
+- 为每个对象补一个 Python 回归测试。
+- 校验 `validation.json` 中的 `skill`、`case_slug`、`result`、`evidence_grade`、`checks` 与 `success_case_path`。
+- 校验 `scenario-output.md` 中的关键结构、边界或证据标记。
+- 不把本地案例资产回归升级为真实知识库、真实爬虫、真实向量库或生产执行证据。
+
+执行状态：已完成。
+
+Batch 8-C 新增正式索引：
+
+- `docs/workflows/workflow-l3-case-asset-regressions-batch8c-stable.md`
+
+Batch 8-C 覆盖对象：
+
+- `kee-anchor-based-text-splitter`
+- `kee-semantic-document-chunker`
+- `kee-taxonomy-normalizer`
+- `kee-knowledge-similarity-analyzer`
+- `kee-mece-knowledge-extractor`
+- `kee-semantic-bucketer`
+- `kee-semantic-density-analyzer`
+- `com-knowledge-extractor`
+- `data-web-scrapy-designer`
+- `lute-skills-manage`
+
+Batch 8-C 执行后审计结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 正式 Skill 总数 | 81 |
+| 有 success-case 的 Skill | 81 |
+| 有 `tests/cases` 的 Skill | 81 |
+| 有 Python 回归测试的 Skill | 41 |
+| Gate issues | 0 |
+
+覆盖等级：
+
+| Level | 数量 |
+|---|---:|
+| L0 | 0 |
+| L1 | 0 |
+| L2 | 40 |
+| L3 | 41 |
+| missing | 0 |
+
+说明：Batch 8-C 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和输出标记可回归，不声明真实知识库读取、真实文档切分、真实 embedding 调用、真实爬虫执行、真实项目级 Skill 切换或真实生产收益。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。

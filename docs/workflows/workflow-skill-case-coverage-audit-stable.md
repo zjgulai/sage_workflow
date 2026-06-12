@@ -26,7 +26,7 @@ source: human+ai
 - With momcozy output: 0
 - With case tests: 81
 - With success cases: 81
-- With Python tests: 31
+- With Python tests: 41
 - Gate issues: 0
 
 ## 3. 覆盖等级
@@ -35,8 +35,8 @@ source: human+ai
 |---|---:|---|
 | L0 | 0 | 只有 Skill 目录或说明，缺少案例证据 |
 | L1 | 0 | 有统一模拟输出或旧场景输出 |
-| L2 | 50 | 有 `tests/cases` 与 success-case 闭环 |
-| L3 | 31 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
+| L2 | 40 | 有 `tests/cases` 与 success-case 闭环 |
+| L3 | 41 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
 | missing | 0 | 目录缺失或无法识别 |
 
 ## 4. 全量明细
@@ -61,7 +61,7 @@ source: human+ai
 | `cbec-scenario-product-scout` | L2 | 0 | 1 | 1 | 0 |
 | `cbec-tech-pack-generator` | L2 | 0 | 1 | 1 | 0 |
 | `cbec-trend-timing-analyzer` | L2 | 0 | 1 | 1 | 0 |
-| `com-knowledge-extractor` | L2 | 0 | 1 | 1 | 0 |
+| `com-knowledge-extractor` | L3 | 0 | 1 | 1 | 1 |
 | `company-research` | L2 | 0 | 1 | 1 | 0 |
 | `cross-border-product-selection` | L2 | 0 | 1 | 2 | 0 |
 | `da-amazon-sorftime-research` | L3 | 0 | 1 | 1 | 1 |
@@ -69,7 +69,7 @@ source: human+ai
 | `da-ecommerce-ml-modeling-advisor` | L2 | 0 | 1 | 1 | 0 |
 | `da-social-sentiment-tracker` | L3 | 0 | 1 | 1 | 2 |
 | `da-voc-sentiment-analyzer` | L2 | 0 | 1 | 1 | 0 |
-| `data-web-scrapy-designer` | L2 | 0 | 1 | 1 | 0 |
+| `data-web-scrapy-designer` | L3 | 0 | 1 | 1 | 1 |
 | `ecom-csv-processor` | L3 | 0 | 1 | 1 | 1 |
 | `ecom-daily-report` | L3 | 0 | 1 | 1 | 1 |
 | `ecom-main-hub` | L3 | 0 | 1 | 1 | 1 |
@@ -81,18 +81,18 @@ source: human+ai
 | `gtm-gtm-strategy-planner` | L2 | 0 | 1 | 1 | 0 |
 | `gtm-icp-profiler` | L2 | 0 | 1 | 1 | 0 |
 | `gtm-outreach-automation` | L2 | 0 | 1 | 1 | 0 |
-| `kee-anchor-based-text-splitter` | L2 | 0 | 1 | 1 | 0 |
-| `kee-knowledge-similarity-analyzer` | L2 | 0 | 1 | 1 | 0 |
-| `kee-mece-knowledge-extractor` | L2 | 0 | 1 | 1 | 0 |
-| `kee-semantic-bucketer` | L2 | 0 | 1 | 1 | 0 |
-| `kee-semantic-density-analyzer` | L2 | 0 | 1 | 1 | 0 |
-| `kee-semantic-document-chunker` | L2 | 0 | 1 | 1 | 0 |
-| `kee-taxonomy-normalizer` | L2 | 0 | 1 | 1 | 0 |
+| `kee-anchor-based-text-splitter` | L3 | 0 | 1 | 1 | 1 |
+| `kee-knowledge-similarity-analyzer` | L3 | 0 | 1 | 1 | 1 |
+| `kee-mece-knowledge-extractor` | L3 | 0 | 1 | 1 | 1 |
+| `kee-semantic-bucketer` | L3 | 0 | 1 | 1 | 1 |
+| `kee-semantic-density-analyzer` | L3 | 0 | 1 | 1 | 1 |
+| `kee-semantic-document-chunker` | L3 | 0 | 1 | 1 | 1 |
+| `kee-taxonomy-normalizer` | L3 | 0 | 1 | 1 | 1 |
 | `lute-llm-tech-research` | L2 | 0 | 1 | 1 | 0 |
 | `lute-skills-creator` | L3 | 0 | 1 | 1 | 2 |
 | `lute-skills-doctor` | L3 | 0 | 1 | 1 | 1 |
 | `lute-skills-eval` | L3 | 0 | 1 | 1 | 1 |
-| `lute-skills-manage` | L2 | 0 | 1 | 1 | 0 |
+| `lute-skills-manage` | L3 | 0 | 1 | 1 | 1 |
 | `lute-skills-opt` | L3 | 0 | 1 | 1 | 1 |
 | `mkt-ad-creative` | L2 | 0 | 1 | 1 | 0 |
 | `mkt-cold-email` | L2 | 0 | 1 | 1 | 0 |
