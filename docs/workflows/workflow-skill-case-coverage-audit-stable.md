@@ -26,7 +26,7 @@ source: human+ai
 - With momcozy output: 0
 - With case tests: 81
 - With success cases: 81
-- With Python tests: 21
+- With Python tests: 31
 - Gate issues: 0
 
 ## 3. 覆盖等级
@@ -35,8 +35,8 @@ source: human+ai
 |---|---:|---|
 | L0 | 0 | 只有 Skill 目录或说明，缺少案例证据 |
 | L1 | 0 | 有统一模拟输出或旧场景输出 |
-| L2 | 60 | 有 `tests/cases` 与 success-case 闭环 |
-| L3 | 21 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
+| L2 | 50 | 有 `tests/cases` 与 success-case 闭环 |
+| L3 | 31 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
 | missing | 0 | 目录缺失或无法识别 |
 
 ## 4. 全量明细
@@ -104,25 +104,25 @@ source: human+ai
 | `mkt-main-hub` | L2 | 0 | 1 | 1 | 0 |
 | `mkt-paid-ads` | L2 | 0 | 1 | 1 | 0 |
 | `mkt-social-content` | L2 | 0 | 1 | 1 | 0 |
-| `pp-competitor-intelligence` | L2 | 0 | 1 | 1 | 0 |
-| `pp-jtbd-analyzer` | L2 | 0 | 1 | 1 | 0 |
-| `pp-product-research-matrix` | L2 | 0 | 1 | 1 | 0 |
-| `scm-inventory-forecaster` | L2 | 0 | 1 | 1 | 0 |
-| `scm-logistics-optimizer` | L2 | 0 | 1 | 1 | 0 |
-| `scm-logistics-tracker` | L2 | 0 | 1 | 1 | 0 |
-| `scm-main-hub` | L2 | 0 | 1 | 1 | 0 |
+| `pp-competitor-intelligence` | L3 | 0 | 1 | 1 | 1 |
+| `pp-jtbd-analyzer` | L3 | 0 | 1 | 1 | 1 |
+| `pp-product-research-matrix` | L3 | 0 | 1 | 1 | 1 |
+| `scm-inventory-forecaster` | L3 | 0 | 1 | 1 | 1 |
+| `scm-logistics-optimizer` | L3 | 0 | 1 | 1 | 1 |
+| `scm-logistics-tracker` | L3 | 0 | 1 | 1 | 1 |
+| `scm-main-hub` | L3 | 0 | 1 | 1 | 1 |
 | `scm-supplier-evaluator` | L3 | 0 | 1 | 1 | 1 |
 | `seo-competitor-analyzer` | L2 | 0 | 1 | 1 | 0 |
 | `seo-content-optimizer` | L3 | 0 | 1 | 1 | 1 |
 | `seo-geo-optimizer` | L3 | 0 | 1 | 1 | 1 |
-| `seo-main-hub` | L2 | 0 | 1 | 1 | 0 |
+| `seo-main-hub` | L3 | 0 | 1 | 1 | 1 |
 | `seo-multilingual` | L2 | 0 | 1 | 1 | 0 |
 | `seo-technical-audit` | L3 | 0 | 1 | 1 | 1 |
-| `so-amazon-competitor-monitor` | L2 | 0 | 1 | 1 | 0 |
+| `so-amazon-competitor-monitor` | L3 | 0 | 1 | 1 | 1 |
 | `so-amazon-listing-optimizer` | L3 | 0 | 1 | 1 | 1 |
 | `so-amazon-ppc-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `so-ecommerce-price-monitor` | L3 | 0 | 1 | 1 | 1 |
-| `so-multi-platform-listing-generator` | L2 | 0 | 1 | 1 | 0 |
+| `so-multi-platform-listing-generator` | L3 | 0 | 1 | 1 | 1 |
 | `voc-single-post-intelligence-mining` | L2 | 0 | 1 | 1 | 0 |
 
 ## 5. 下一轮升级队列

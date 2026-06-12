@@ -1337,7 +1337,59 @@ Batch 8-A 执行后审计结果：
 
 说明：Batch 8-A 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和输出标记可回归，不声明真实订单读取、真实广告账户操作、真实 SEO 排名、真实平台改价、真实 Listing 发布或真实经营收益。
 
+## 16. Batch 8-B：运营与供应链案例资产 L3 回归提升
+
+范围：从剩余 L2 队列中选择 10 个具备稳定 validation 字段、明确 success-case 链接和可断言输出标记的选品、供应链、SEO 路由与 Amazon 运营类 Skill。
+
+目标：
+
+- 为每个对象补一个 Python 回归测试。
+- 校验 `validation.json` 中的 `skill`、`case_slug`、`result`、`evidence_grade`、`checks` 与 `success_case_path`。
+- 校验 `scenario-output.md` 中的关键业务输出标记。
+- 不把本地案例资产回归升级为真实平台执行证据。
+
+执行状态：已完成。
+
+Batch 8-B 新增正式索引：
+
+- `docs/workflows/workflow-l3-case-asset-regressions-batch8b-stable.md`
+
+Batch 8-B 覆盖对象：
+
+- `pp-product-research-matrix`
+- `pp-jtbd-analyzer`
+- `pp-competitor-intelligence`
+- `scm-inventory-forecaster`
+- `scm-logistics-optimizer`
+- `scm-logistics-tracker`
+- `scm-main-hub`
+- `seo-main-hub`
+- `so-amazon-competitor-monitor`
+- `so-multi-platform-listing-generator`
+
+Batch 8-B 执行后审计结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 正式 Skill 总数 | 81 |
+| 有 success-case 的 Skill | 81 |
+| 有 `tests/cases` 的 Skill | 81 |
+| 有 Python 回归测试的 Skill | 31 |
+| Gate issues | 0 |
+
+覆盖等级：
+
+| Level | 数量 |
+|---|---:|
+| L0 | 0 |
+| L1 | 0 |
+| L2 | 50 |
+| L3 | 31 |
+| missing | 0 |
+
+说明：Batch 8-B 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和输出标记可回归，不声明真实订单读取、真实补货、真实物流订舱、真实 SEO 发布、真实竞品抓取、真实 Listing 发布或真实经营收益。
+
 当前工作树注意事项：
 
-- Phase 2 事实源收敛代码仍有未提交改动；不要和 Skill 案例治理资产混成一个提交。
-- 当前提交应按“治理文档/案例资产”和“产品代码”分开。
+- 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
+- 后续 L3 扩容继续保持 `L2-fixture-or-dry-run` 标签，除非存在生产只读或授权 live 证据。
