@@ -1597,7 +1597,59 @@ Batch 8-F 执行后审计结果：
 
 说明：Batch 8-F 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和输出标记可回归，不声明真实邮件/DM 发送、真实广告投放、真实 CMS 或 Listing 发布、真实 Etsy 排名、真实调研结论、真实产品可制造性、真实用户需求或真实经营收益。
 
+## 21. Batch 8-G：品牌创意与营销内容案例资产 L3 收口
+
+范围：处理剩余 10 个强主观品牌、创意、Logo、广告、邮件、文案和社媒内容类 Skill。由于这类对象的创意质量不能被简单 Python 断言替代，本批只将案例资产契约、claim guardrail、no-send、no-publish、approval 和 no-live-action 边界纳入回归。
+
+目标：
+
+- 为每个对象补一个 Python 回归测试。
+- 校验 `validation.json` 中的 `skill`、`case_slug`、`result`、`evidence_grade`、`checks` 与 `success_case_path`。
+- 校验 `scenario-output.md` 中的结构字段、边界声明、人工审核或禁止越级 claim 标记。
+- 不把本地案例资产回归升级为真实品牌批准、真实发布、真实发送、真实投放、真实平台表现或真实客户证据。
+
+执行状态：已完成。
+
+Batch 8-G 新增正式索引：
+
+- `docs/workflows/workflow-l3-case-asset-regressions-batch8g-stable.md`
+
+Batch 8-G 覆盖对象：
+
+- `bm-brand-voice-extractor`
+- `bm-marketing-content-suite`
+- `bm-viral-video-analyzer`
+- `cbec-logo-designer`
+- `mkt-ad-creative`
+- `mkt-cold-email`
+- `mkt-copywriting`
+- `mkt-email-sequence`
+- `mkt-paid-ads`
+- `mkt-social-content`
+
+Batch 8-G 执行后审计结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 正式 Skill 总数 | 81 |
+| 有 success-case 的 Skill | 81 |
+| 有 `tests/cases` 的 Skill | 81 |
+| 有 Python 回归测试的 Skill | 81 |
+| Gate issues | 0 |
+
+覆盖等级：
+
+| Level | 数量 |
+|---|---:|
+| L0 | 0 |
+| L1 | 0 |
+| L2 | 0 |
+| L3 | 81 |
+| missing | 0 |
+
+说明：Batch 8-G 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和边界标记可回归，不声明真实品牌评审、真实 Logo 商标可用、真实视频表现、真实广告账户创建、真实邮件发送、真实社媒发布、真实 UGC、真实投放结果或真实经营收益。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
-- 后续 L3 扩容继续保持 `L2-fixture-or-dry-run` 标签，除非存在生产只读或授权 live 证据。
+- L3 覆盖扩容已完成。后续治理应转向 schema/rubric 质量提升、生产只读证据采集或授权 live side effect 证据采集。

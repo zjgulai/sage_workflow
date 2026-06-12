@@ -26,7 +26,7 @@ source: human+ai
 - With momcozy output: 0
 - With case tests: 81
 - With success cases: 81
-- With Python tests: 71
+- With Python tests: 81
 - Gate issues: 0
 
 ## 3. 覆盖等级
@@ -35,17 +35,17 @@ source: human+ai
 |---|---:|---|
 | L0 | 0 | 只有 Skill 目录或说明，缺少案例证据 |
 | L1 | 0 | 有统一模拟输出或旧场景输出 |
-| L2 | 10 | 有 `tests/cases` 与 success-case 闭环 |
-| L3 | 71 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
+| L2 | 0 | 有 `tests/cases` 与 success-case 闭环 |
+| L3 | 81 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
 | missing | 0 | 目录缺失或无法识别 |
 
 ## 4. 全量明细
 
 | Skill | Level | Momcozy | Cases | Success Cases | Py Tests |
 |---|---|---:|---:|---:|---:|
-| `bm-brand-voice-extractor` | L2 | 0 | 1 | 1 | 0 |
-| `bm-marketing-content-suite` | L2 | 0 | 1 | 1 | 0 |
-| `bm-viral-video-analyzer` | L2 | 0 | 1 | 1 | 0 |
+| `bm-brand-voice-extractor` | L3 | 0 | 1 | 1 | 1 |
+| `bm-marketing-content-suite` | L3 | 0 | 1 | 1 | 1 |
+| `bm-viral-video-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-ai-product-designer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-amazon-listing-expert` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-bestseller-pattern-analyzer` | L3 | 0 | 1 | 1 | 1 |
@@ -53,7 +53,7 @@ source: human+ai
 | `cbec-customer-voice-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-etsy-seo-optimizer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-intelligence-radar` | L3 | 0 | 1 | 1 | 1 |
-| `cbec-logo-designer` | L2 | 0 | 1 | 1 | 0 |
+| `cbec-logo-designer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-market-insight-selector` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-market-viability-auditor` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-product-attribute-analyzer` | L3 | 0 | 1 | 1 | 1 |
@@ -94,16 +94,16 @@ source: human+ai
 | `lute-skills-eval` | L3 | 0 | 1 | 1 | 1 |
 | `lute-skills-manage` | L3 | 0 | 1 | 1 | 1 |
 | `lute-skills-opt` | L3 | 0 | 1 | 1 | 1 |
-| `mkt-ad-creative` | L2 | 0 | 1 | 1 | 0 |
-| `mkt-cold-email` | L2 | 0 | 1 | 1 | 0 |
+| `mkt-ad-creative` | L3 | 0 | 1 | 1 | 1 |
+| `mkt-cold-email` | L3 | 0 | 1 | 1 | 1 |
 | `mkt-competitor-alternatives` | L3 | 0 | 1 | 1 | 1 |
-| `mkt-copywriting` | L2 | 0 | 1 | 1 | 0 |
+| `mkt-copywriting` | L3 | 0 | 1 | 1 | 1 |
 | `mkt-cro-optimization` | L3 | 0 | 1 | 1 | 1 |
-| `mkt-email-sequence` | L2 | 0 | 1 | 1 | 0 |
+| `mkt-email-sequence` | L3 | 0 | 1 | 1 | 1 |
 | `mkt-launch-strategy` | L3 | 0 | 1 | 1 | 1 |
 | `mkt-main-hub` | L3 | 0 | 1 | 1 | 1 |
-| `mkt-paid-ads` | L2 | 0 | 1 | 1 | 0 |
-| `mkt-social-content` | L2 | 0 | 1 | 1 | 0 |
+| `mkt-paid-ads` | L3 | 0 | 1 | 1 | 1 |
+| `mkt-social-content` | L3 | 0 | 1 | 1 | 1 |
 | `pp-competitor-intelligence` | L3 | 0 | 1 | 1 | 1 |
 | `pp-jtbd-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `pp-product-research-matrix` | L3 | 0 | 1 | 1 | 1 |
