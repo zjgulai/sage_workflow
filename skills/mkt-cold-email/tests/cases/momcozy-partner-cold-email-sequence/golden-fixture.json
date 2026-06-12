@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9h.v1",
+  "skill": "mkt-cold-email",
+  "case_slug": "momcozy-partner-cold-email-sequence",
+  "contract_type": "cold_email_no_send_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "email_step",
+    "subject_or_angle",
+    "cta",
+    "follow_up_value",
+    "stop_condition",
+    "consent_or_compliance_boundary",
+    "no_send_boundary"
+  ],
+  "contract_rules": [
+    "first email must use a lightweight CTA rather than a hard sell",
+    "follow-up steps must provide value before asking for commitment",
+    "stop_condition must include refusal, unsubscribe, irrelevant contact, two no-replies, and conflict",
+    "no_send_boundary must state no real contact, send, or reply exists"
+  ],
+  "failure_modes": [
+    "cold email draft treated as sent outreach",
+    "real contact or reply implied from fixture",
+    "sequence lacks unsubscribe or refusal stop condition"
+  ],
+  "forbidden_claims": [
+    "Do not claim real contacts exist.",
+    "Do not claim emails were sent.",
+    "Do not claim real replies."
+  ],
+  "evidence_boundary": "fixture-only cold email contract; no real contact, send, reply, or CRM consent proof"
+}

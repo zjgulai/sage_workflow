@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9h.v1",
+  "skill": "scm-supplier-evaluator",
+  "case_slug": "momcozy-supplier-risk-admission-gate",
+  "contract_type": "supplier_admission_no_po_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "supplier",
+    "admission_decision",
+    "risk_reason",
+    "pilot_gate",
+    "required_evidence",
+    "approval_boundary",
+    "po_boundary"
+  ],
+  "contract_rules": [
+    "conditional approve must be limited to pilot and must not approve supplier for production",
+    "pilot_gate must include sample test, third-party audit, first-lot AQL, lead-time penalty, and certificate review",
+    "hold or reject decisions must name the missing evidence or risk reason",
+    "po_boundary must state no supplier approval or PO was created"
+  ],
+  "failure_modes": [
+    "simulated supplier profile treated as real supplier fact",
+    "conditional pilot approval upgraded to production approval",
+    "PO creation implied without authorized procurement evidence"
+  ],
+  "forbidden_claims": [
+    "Do not claim real supplier approval.",
+    "Do not claim PO creation.",
+    "Do not claim simulated supplier data is factual."
+  ],
+  "evidence_boundary": "fixture-only supplier admission contract; no real supplier approval, PO creation, or factual supplier proof"
+}

@@ -1939,6 +1939,46 @@ Batch 9-G 定向测试结果：
 
 说明：Batch 9-G 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明品牌语调、内容包、Hook 复盘、Logo handoff、广告创意、文案 claim review、邮件 no-send、Launch live spend、Hub 路由和社媒发布契约可回归，不声明品牌语调批准、Logo 商标可用、设计资产交付、真实广告账户、邮件平台、CMS、社媒账号、Launch campaign、真实平台数据、视频表现、广告投放、邮件发送、社媒发布、UGC、达人合作、转化提升或 campaign success 已经成立。
 
+## 29. Batch 9-H：运营执行边界契约增强
+
+范围：选择 10 个 GTM、触达、冷邮件、付费投放、电商路由、价格监控、Amazon PPC、物流和供应商准入类 Skill。
+
+目标：
+
+- 为每个对象的正式 `tests/cases/{case-slug}/` 补充 `golden-fixture.json`。
+- 固定 required output fields、contract rules、failure modes、forbidden claims 和 evidence boundary。
+- 在 Python 回归测试中解析 golden fixture，锁定 GTM 路线图、queue-no-send、冷邮件 no-send、广告预算 no-mutation、电商 Hub 路由、价格 no-reprice、Amazon PPC no-mutation、物流 no-booking 和供应商 no-PO 契约。
+- 防止后续把 dry-run 建议误写成真实发送、投放、改价、PPC mutation、订舱、供应商批准、PO 创建或真实经营证据。
+
+执行状态：已完成。
+
+Batch 9-H 新增正式索引：
+
+- `docs/workflows/workflow-l3-quality-operations-execution-batch9h-stable.md`
+
+Batch 9-H 覆盖对象：
+
+- `gtm-gtm-strategy-planner`
+- `gtm-outreach-automation`
+- `mkt-cold-email`
+- `mkt-paid-ads`
+- `ecom-main-hub`
+- `ecom-platform-price-monitor`
+- `so-amazon-ppc-analyzer`
+- `so-ecommerce-price-monitor`
+- `scm-logistics-optimizer`
+- `scm-supplier-evaluator`
+
+Batch 9-H 定向测试结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 覆盖 Skill | 10 |
+| 新增 `golden-fixture.json` | 10 |
+| 定向 Python 回归测试 | 38 passed |
+
+说明：Batch 9-H 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明 GTM 路线图、queue-no-send、冷邮件 no-send、广告预算 no-mutation、电商 Hub 路由、价格 no-reprice、Amazon PPC no-mutation、物流 no-booking 和供应商 no-PO 契约可回归，不声明 Amazon/DTC 需求、GTM 结果、真实触达、真实联系人、真实回复、真实广告账户、Seller Central、价格监控、MAP 执法、PPC mutation、预算调整、改价、平台抓取、承运商订舱、物流状态更新、供应商批准、PO 创建或供应商资料事实性已经成立。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。

@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9h.v1",
+  "skill": "ecom-platform-price-monitor",
+  "case_slug": "momcozy-platform-price-risk-alert",
+  "contract_type": "platform_price_risk_no_reprice_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "platform",
+    "price_signal",
+    "map_floor",
+    "risk_priority",
+    "source_verification",
+    "manual_review_action",
+    "reprice_boundary"
+  ],
+  "contract_rules": [
+    "P0 price risk must require source credibility and authorization checks",
+    "MAP floor comparison must not trigger automatic repricing",
+    "manual_review_action must precede any channel escalation",
+    "reprice_boundary must state no real price monitor or price change was executed"
+  ],
+  "failure_modes": [
+    "fixture price alert treated as live monitoring",
+    "automatic price change implied from MAP risk",
+    "unauthorized or counterfeit source treated as verified seller"
+  ],
+  "forbidden_claims": [
+    "Do not claim real price monitoring ran.",
+    "Do not claim a price change was made.",
+    "Do not claim seller authorization was verified."
+  ],
+  "evidence_boundary": "fixture-only platform price contract; no live monitoring, seller authorization, or price change proof"
+}

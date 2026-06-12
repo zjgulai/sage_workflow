@@ -58,6 +58,17 @@ class SoEcommercePriceMonitorCaseAssetRegressionTests(unittest.TestCase):
         ):
             self.assertIn(marker, gate)
 
+    def test_golden_fixture_preserves_cross_platform_price_watch_contract(self) -> None:
+        fixture = json.loads((CASE_DIR / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], SKILL_NAME)
+        self.assertEqual(fixture["case_slug"], CASE_SLUG)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("seller_authorization_check", fixture["required_output_fields"])
+        self.assertTrue(any("competitor average of 100" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("real platform prices" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no live price fetch", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

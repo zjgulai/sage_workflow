@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9h.v1",
+  "skill": "mkt-paid-ads",
+  "case_slug": "momcozy-ppc-budget-reallocation",
+  "contract_type": "paid_ads_budget_no_mutation_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "metric",
+    "calculation",
+    "campaign",
+    "decision",
+    "action",
+    "approval_requirement",
+    "mutation_boundary"
+  ],
+  "contract_rules": [
+    "blended ACOS and CPA must include explicit calculations",
+    "budget scale or reduction recommendations must require growth owner approval",
+    "claim-sensitive copy tests must require product-claim review",
+    "mutation_boundary must state no automated bid or budget update was made"
+  ],
+  "failure_modes": [
+    "budget recommendation treated as live campaign mutation",
+    "performance lift claimed without live account data",
+    "claim review skipped for quiet-use or cleaning claims"
+  ],
+  "forbidden_claims": [
+    "Do not claim automated budget update.",
+    "Do not claim real campaign mutation.",
+    "Do not claim performance lift."
+  ],
+  "evidence_boundary": "fixture-only paid ads budget contract; no live account mutation, automated update, or performance lift proof"
+}

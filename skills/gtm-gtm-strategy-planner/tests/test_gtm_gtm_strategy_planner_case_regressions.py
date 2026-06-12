@@ -40,6 +40,17 @@ class GtmGtmStrategyPlannerCaseRegressionTest(unittest.TestCase):
         self.assertIn("Amazon 用于搜索需求承接", output)
         self.assertIn("dry-run 假设", output)
 
+    def test_golden_fixture_preserves_gtm_roadmap_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "gtm-gtm-strategy-planner")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("assumption_label", fixture["required_output_fields"])
+        self.assertTrue(any("dry-run assumptions" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("campaign activation" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no real launch performance", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

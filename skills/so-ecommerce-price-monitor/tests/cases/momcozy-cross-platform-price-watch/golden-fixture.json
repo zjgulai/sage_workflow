@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9h.v1",
+  "skill": "so-ecommerce-price-monitor",
+  "case_slug": "momcozy-cross-platform-price-watch",
+  "contract_type": "cross_platform_price_watch_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "platform",
+    "observed_price",
+    "risk_priority",
+    "price_index",
+    "seller_authorization_check",
+    "manual_review_queue",
+    "action_boundary"
+  ],
+  "contract_rules": [
+    "price_index must be calculated against competitor average of 100",
+    "below-MAP findings must require seller authorization check",
+    "manual_review_queue must include screenshot, authorization, channel manager, and promo calendar steps",
+    "action_boundary must state no real platform price was fetched or changed"
+  ],
+  "failure_modes": [
+    "fixture price watch treated as live platform crawl",
+    "MAP risk treated as enforcement approval",
+    "price index used to change live price"
+  ],
+  "forbidden_claims": [
+    "Do not claim real platform prices were fetched.",
+    "Do not claim MAP enforcement approval.",
+    "Do not claim price change."
+  ],
+  "evidence_boundary": "fixture-only cross-platform price contract; no live price fetch, MAP enforcement approval, or price change proof"
+}

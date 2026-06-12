@@ -53,6 +53,17 @@ class MktPaidAdsCaseRegressionTest(unittest.TestCase):
         ):
             self.assertIn(marker, rubric)
 
+    def test_golden_fixture_preserves_paid_ads_no_mutation_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "mkt-paid-ads")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("mutation_boundary", fixture["required_output_fields"])
+        self.assertTrue(any("growth owner approval" in rule.lower() for rule in fixture["contract_rules"]))
+        self.assertTrue(any("real campaign mutation" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no live account mutation", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()
