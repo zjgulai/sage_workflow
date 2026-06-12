@@ -36,6 +36,10 @@ audit_skill_docs = load_module(
     "audit_skill_document_debt",
     REPO_ROOT / "layout/scripts/audit_skill_document_debt.py",
 )
+validate_golden_fixtures = load_module(
+    "validate_golden_fixtures",
+    REPO_ROOT / "layout/scripts/validate_golden_fixtures.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -323,6 +327,33 @@ def write_skill_catalog(root: Path, rows: list[dict[str, str]]) -> None:
     (layout_dir / "skills_structure.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def write_golden_fixture(path: Path, overrides: dict | None = None) -> None:
+    payload = {
+        "schema_version": "2026-06-12.batch9z.v1",
+        "skill": "demo-skill",
+        "case_slug": "demo-case",
+        "contract_type": "demo_contract",
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "required_output_fields": ["field_a", "field_b", "evidence_boundary"],
+        "contract_rules": ["fixture output must preserve evidence boundary"],
+        "failure_modes": [
+            "missing evidence boundary",
+            "claiming production execution",
+            "dropping required field",
+        ],
+        "forbidden_claims": [
+            "Do not claim production execution.",
+            "Do not claim customer approval.",
+            "Do not claim live side effects.",
+        ],
+        "evidence_boundary": "fixture-only demo contract; no production execution",
+    }
+    if overrides:
+        payload.update(overrides)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def test_audit_skill_case_coverage_reports_levels_and_zero_issues(tmp_path: Path) -> None:
     write_skill_catalog(
         tmp_path,
@@ -606,6 +637,134 @@ def test_audit_skill_document_debt_markdown_report_has_frontmatter() -> None:
     assert markdown.startswith("---\ntitle: Skill 文档债务与旧证据关系审计报告")
     assert "Blocking issues: 0" in markdown
     assert "Strict gate status: pass" in markdown
+
+
+def test_validate_golden_fixtures_accepts_repo_style_fixture(tmp_path: Path) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "demo-skill",
+                "description": "Demo skill",
+                "complexity": "complex",
+            }
+        ],
+    )
+    write_golden_fixture(
+        tmp_path / "skills/demo-skill/tests/cases/demo-case/golden-fixture.json",
+        {
+            "metric_formulas": [
+                {"name": "demo_ratio", "formula": "demo_count / total_count"}
+            ],
+            "threshold_rules": ["missing denominator blocks ratio calculation"],
+        },
+    )
+
+    report = validate_golden_fixtures.build_report(tmp_path)
+
+    assert report["total_skills"] == 1
+    assert report["case_dir_count"] == 1
+    assert report["golden_fixture_count"] == 1
+    assert report["valid_fixture_count"] == 1
+    assert report["schema_issue_count"] == 0
+    assert report["strict_gate_status"] == "pass"
+    assert report["evidence_grade_counts"] == {"L2-fixture-or-dry-run": 1}
+
+
+def test_validate_golden_fixtures_flags_missing_and_invalid_json(tmp_path: Path) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "missing-skill",
+                "description": "Missing fixture skill",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "invalid-skill",
+                "description": "Invalid fixture skill",
+                "complexity": "complex",
+            },
+        ],
+    )
+    (tmp_path / "skills/missing-skill/tests/cases/missing-case").mkdir(parents=True)
+    invalid_path = tmp_path / "skills/invalid-skill/tests/cases/invalid-case/golden-fixture.json"
+    invalid_path.parent.mkdir(parents=True)
+    invalid_path.write_text("{not-json}\n", encoding="utf-8")
+
+    report = validate_golden_fixtures.build_report(tmp_path)
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["case_dir_count"] == 2
+    assert report["missing_golden_fixture_count"] == 1
+    assert report["schema_issue_count"] == 2
+    assert report["strict_gate_status"] == "fail"
+    assert {"GF001", "GF002"}.issubset(codes)
+
+
+def test_validate_golden_fixtures_rejects_schema_drift(tmp_path: Path) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "demo-skill",
+                "description": "Demo skill",
+                "complexity": "complex",
+            }
+        ],
+    )
+    write_golden_fixture(
+        tmp_path / "skills/demo-skill/tests/cases/demo-case/golden-fixture.json",
+        {
+            "skill": "other-skill",
+            "case_slug": "other-case",
+            "contract_type": "demo",
+            "evidence_grade": "L4-authorized-live",
+            "evidence_boundary": "production proof claimed",
+            "forbidden_claims": ["Production execution happened."],
+            "unexpected_field": "drift",
+        },
+    )
+
+    report = validate_golden_fixtures.build_report(tmp_path)
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["valid_fixture_count"] == 0
+    assert report["strict_gate_status"] == "fail"
+    assert {"GF005", "GF006", "GF007", "GF008", "GF009", "GF016", "GF017"}.issubset(
+        codes
+    )
+
+
+def test_validate_golden_fixtures_markdown_report_has_frontmatter() -> None:
+    report = {
+        "total_skills": 0,
+        "case_dir_count": 0,
+        "golden_fixture_count": 0,
+        "valid_fixture_count": 0,
+        "missing_golden_fixture_count": 0,
+        "schema_issue_count": 0,
+        "strict_gate_status": "pass",
+        "expected_evidence_grade": "L2-fixture-or-dry-run",
+        "evidence_grade_counts": {},
+        "schema_version_counts": {},
+        "issues": [],
+        "fixtures": [],
+    }
+
+    markdown = validate_golden_fixtures.render_markdown(report, include_frontmatter=True)
+
+    assert markdown.startswith("---\ntitle: Golden Fixture Schema 门禁报告")
+    assert "Strict gate status: pass" in markdown
+    assert "证据等级：`L2-fixture-or-dry-run`" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:

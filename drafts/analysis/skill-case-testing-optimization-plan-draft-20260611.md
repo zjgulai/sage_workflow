@@ -2065,7 +2065,39 @@ Batch 9-J 定向测试结果：
 
 说明：Batch 9-J 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明备份/恢复、知识去重、语义分桶、密度热点、Skill 创建、结构修复、质量评估、跨项目管理、优化计划、物流异常和供应链 Hub 路由契约可回归，不声明真实文件恢复、跨会话回滚、技能安装、技能发布、自动修复、自动优化、生产知识库写入、真实物流预约、承运商改约、FBA appointment change、库存调整、供应商操作、PO 创建或 live side effect 已经发生。
 
+## 32. L3+：Golden Fixture Schema 全局门禁
+
+范围：覆盖全部 81 个正式 Skill 的 `tests/cases/*/golden-fixture.json`。
+
+目标：
+
+- 新增 `layout/scripts/validate_golden_fixtures.py`，把 golden fixture 完整性从分散 case regression 提升为全局门禁。
+- 校验 `skill` 与目录 skill 绑定，`case_slug` 与案例目录绑定。
+- 校验 required schema keys、allowed optional keys、rule list、metric formula、forbidden claim wording 和 evidence boundary。
+- 强制 `evidence_grade` 保持为 `L2-fixture-or-dry-run`，防止 fixture 输出被误晋升为生产只读证据、授权 live 证据或客户证据。
+- 在 `tests/layout/test_layout_scripts.py` 中补充 validator 单测，覆盖正常 fixture、缺失 fixture、invalid JSON 和 schema drift。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-golden-fixture-schema-validator-stable.md`
+
+L3+ 当前基线：
+
+| 指标 | 数量 |
+|---|---:|
+| Total skills | 81 |
+| Case directories | 81 |
+| Golden fixtures | 81 |
+| Valid fixtures | 81 |
+| Schema issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 37 passed |
+
+说明：该门禁仍是 `L2-fixture-or-dry-run` 证据。它证明本地 fixture schema 与证据边界合规，不声明生产只读探测、外部平台读取、真实客户证据、真实审批授权或 live side effect 已经发生。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
-- L3 覆盖扩容与 golden fixture 缺口收口已完成。后续治理应转向 schema/rubric 质量提升、生产只读证据采集或授权 live side effect 证据采集。
+- L3 覆盖扩容、golden fixture 缺口收口与 schema 全局门禁已完成。后续治理应转向生产只读证据采集或授权 live side effect 证据采集。
