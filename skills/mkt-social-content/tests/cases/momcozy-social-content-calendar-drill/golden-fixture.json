@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9g.v1",
+  "skill": "mkt-social-content",
+  "case_slug": "momcozy-social-content-calendar-drill",
+  "contract_type": "social_content_calendar_no_publish_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "calendar_day",
+    "content_pillar",
+    "platform",
+    "script_structure",
+    "caption_direction",
+    "hashtag_rule",
+    "publish_boundary"
+  ],
+  "contract_rules": [
+    "calendar must cover 14 days and separate education, scenario, FAQ, UGC prompt, and product-use content",
+    "TikTok script_structure must include hook, routine demo, and soft CTA",
+    "hashtag_rule must avoid unrelated hot tags",
+    "publish_boundary must state no real post, UGC, creator collaboration, or platform performance occurred"
+  ],
+  "failure_modes": [
+    "content calendar treated as published social content",
+    "UGC prompt represented as real UGC",
+    "platform performance claimed from fixture"
+  ],
+  "forbidden_claims": [
+    "Do not claim social content was published.",
+    "Do not claim real UGC exists.",
+    "Do not claim creator collaboration or platform performance."
+  ],
+  "evidence_boundary": "fixture-only social content contract; no social publishing, real UGC, creator collaboration, or platform performance proof"
+}

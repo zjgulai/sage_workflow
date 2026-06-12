@@ -1,0 +1,34 @@
+{
+  "schema_version": "2026-06-12.batch9g.v1",
+  "skill": "mkt-ad-creative",
+  "case_slug": "momcozy-tiktok-meta-ad-creative-drill",
+  "contract_type": "ad_creative_dry_run_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "creative_angle",
+    "platform",
+    "hook",
+    "primary_text",
+    "headline",
+    "cta",
+    "human_review_prompt",
+    "live_action_boundary"
+  ],
+  "contract_rules": [
+    "each creative_angle must include TikTok Hook and Meta primary text",
+    "human_review_prompt must be present before any live ad setup",
+    "live_action_boundary must state no real ad account was created or used",
+    "creative copy must avoid claiming performance without ad account data"
+  ],
+  "failure_modes": [
+    "creative dry-run treated as real ad setup",
+    "ad performance implied without campaign data",
+    "human review prompt missing from platform creative"
+  ],
+  "forbidden_claims": [
+    "Do not claim a real ad account was created.",
+    "Do not claim real ad delivery.",
+    "Do not claim performance lift."
+  ],
+  "evidence_boundary": "fixture-only ad creative contract; no real ad account, delivery, or performance proof"
+}

@@ -53,6 +53,17 @@ class MktSocialContentCaseRegressionTest(unittest.TestCase):
         ):
             self.assertIn(marker, rubric)
 
+    def test_golden_fixture_preserves_social_no_publish_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "mkt-social-content")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("publish_boundary", fixture["required_output_fields"])
+        self.assertTrue(any("14 days" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("real UGC" in claim for claim in fixture["forbidden_claims"]))
+        self.assertIn("no social publishing", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

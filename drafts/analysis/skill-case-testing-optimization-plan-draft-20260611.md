@@ -1899,6 +1899,46 @@ Batch 9-F 定向测试结果：
 
 说明：Batch 9-F 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明产品概念、渠道选择、微场景机会、趋势窗口、跨平台 VOC、SKU 抽取、JTBD、竞品替代页、CRO 实验计划和单帖 VOC 证据契约可回归，不声明真实消费者需求、购买意愿、市场窗口、渠道需求、DTC 转化、真实平台 VOC、真实 Reddit 或评论采集、真实访谈、产品可制造性、合规、成本可行性、CMS 发布、实验上线、转化提升或商标合规已经成立。
 
+## 28. Batch 9-G：品牌与营销内容契约增强
+
+范围：选择 10 个品牌语调、营销内容、短视频分析、Logo 简报、广告创意、产品页文案、邮件流、Launch 计划、营销 Hub 路由和社媒日历类 Skill。
+
+目标：
+
+- 为每个对象的正式 `tests/cases/{case-slug}/` 补充 `golden-fixture.json`。
+- 固定 required output fields、contract rules、failure modes、forbidden claims 和 evidence boundary。
+- 在 Python 回归测试中解析 golden fixture，锁定品牌语调、内容包、Hook 复盘、Logo handoff、广告创意、文案 claim review、邮件 no-send、Launch live spend、Hub 路由和社媒发布契约。
+- 防止后续把主观内容类案例降级为只检查少量文本关键词、review rubric 存在性，或把 fixture 输出误写成真实品牌批准、真实发布、真实发送、真实投放、真实 UGC、真实平台表现或真实 campaign success。
+
+执行状态：已完成。
+
+Batch 9-G 新增正式索引：
+
+- `docs/workflows/workflow-l3-quality-brand-marketing-batch9g-stable.md`
+
+Batch 9-G 覆盖对象：
+
+- `bm-brand-voice-extractor`
+- `bm-marketing-content-suite`
+- `bm-viral-video-analyzer`
+- `cbec-logo-designer`
+- `mkt-ad-creative`
+- `mkt-copywriting`
+- `mkt-email-sequence`
+- `mkt-launch-strategy`
+- `mkt-main-hub`
+- `mkt-social-content`
+
+Batch 9-G 定向测试结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 覆盖 Skill | 10 |
+| 新增 `golden-fixture.json` | 10 |
+| 定向 Python 回归测试 | 40 passed |
+
+说明：Batch 9-G 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明品牌语调、内容包、Hook 复盘、Logo handoff、广告创意、文案 claim review、邮件 no-send、Launch live spend、Hub 路由和社媒发布契约可回归，不声明品牌语调批准、Logo 商标可用、设计资产交付、真实广告账户、邮件平台、CMS、社媒账号、Launch campaign、真实平台数据、视频表现、广告投放、邮件发送、社媒发布、UGC、达人合作、转化提升或 campaign success 已经成立。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。

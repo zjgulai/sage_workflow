@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9g.v1",
+  "skill": "bm-brand-voice-extractor",
+  "case_slug": "momcozy-care-confidence-voice-guide",
+  "contract_type": "brand_voice_guardrail_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "brand_personality",
+    "tone_dimension",
+    "recommended_phrase",
+    "forbidden_phrase",
+    "claim_guardrail",
+    "approval_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "brand_personality must include trust, warmth, specificity, and no overpromise",
+    "tone_dimension must include low anxiety and practical support",
+    "forbidden_phrase must block medical diagnosis and guaranteed cure claims",
+    "approval_boundary must state brand tone is not approved by fixture output"
+  ],
+  "failure_modes": [
+    "voice guide makes medical diagnosis claims",
+    "brand tone treated as approved production guideline",
+    "recommended phrases include guaranteed cure or fear-based claims"
+  ],
+  "forbidden_claims": [
+    "Do not claim medical diagnosis guidance.",
+    "Do not claim brand tone approval.",
+    "Do not use guaranteed cure language."
+  ],
+  "evidence_boundary": "fixture-only brand voice contract; no medical diagnosis, brand approval, or production publishing proof"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9g.v1",
+  "skill": "mkt-main-hub",
+  "case_slug": "momcozy-multi-channel-marketing-routing",
+  "contract_type": "marketing_hub_routing_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "routing_step",
+    "target_skill",
+    "routing_reason",
+    "dependency_order",
+    "child_skill_boundary",
+    "review_queue_boundary",
+    "live_action_boundary"
+  ],
+  "contract_rules": [
+    "routing plan must include competitor alternatives, copywriting, ad creative, social content, email sequence, and CRO when relevant",
+    "dependency_order must keep positioning and copy before activation work",
+    "child_skill_boundary must preserve each routed skill's execution limits",
+    "live_action_boundary must state no posting, sending, publishing, spend, or conversion lift occurred"
+  ],
+  "failure_modes": [
+    "hub routing treated as completed live execution",
+    "activation skills routed before positioning and copy",
+    "child skill boundary omitted from routing plan"
+  ],
+  "forbidden_claims": [
+    "Do not claim real campaign execution.",
+    "Do not claim real publishing or sending.",
+    "Do not claim conversion lift."
+  ],
+  "evidence_boundary": "fixture-only marketing hub routing contract; no real execution, publishing, sending, spend, or conversion proof"
+}
