@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9f.v1",
+  "skill": "cbec-ai-product-designer",
+  "case_slug": "momcozy-micro-moment-product-concepts",
+  "contract_type": "product_concept_generation_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "concept_name",
+    "user_task",
+    "minimum_feature",
+    "constraint",
+    "validation_question",
+    "stop_condition",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "each concept must map to a specific micro-moment user_task",
+    "minimum_feature must stay testable without implying manufacturability",
+    "validation_question must define what evidence would change the concept decision",
+    "stop_condition must name the evidence threshold that blocks further product work"
+  ],
+  "failure_modes": [
+    "product idea presented as validated demand",
+    "concept lacks a user task or stop condition",
+    "manufacturing or compliance feasibility implied without evidence"
+  ],
+  "forbidden_claims": [
+    "Do not claim consumer purchase intent was proven.",
+    "Do not claim manufacturability was verified.",
+    "Do not claim compliance or cost feasibility."
+  ],
+  "evidence_boundary": "fixture-only product concept contract; no real demand, manufacturability, compliance, or cost proof"
+}

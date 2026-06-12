@@ -40,6 +40,17 @@ class CbecScenarioProductScoutCaseRegressionTest(unittest.TestCase):
         self.assertIn("最小验证动作", output)
         self.assertIn("输出不证明真实用户需求", output)
 
+    def test_golden_fixture_preserves_micro_scenario_opportunity_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "cbec-scenario-product-scout")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("minimum_validation_action", fixture["required_output_fields"])
+        self.assertTrue(any("abandon_condition" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("true user demand" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no true user demand", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

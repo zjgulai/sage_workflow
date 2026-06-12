@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9f.v1",
+  "skill": "cross-border-product-selection",
+  "case_slug": "authorized-page-sku-extraction",
+  "contract_type": "authorized_page_sku_extraction_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "entry_page_count",
+    "product_count",
+    "sku_row_count",
+    "failed_row_count",
+    "product_level_json",
+    "sku_expanded_csv",
+    "validation_report"
+  ],
+  "contract_rules": [
+    "SKU-expanded CSV must include one row per variant",
+    "unknown availability must remain unknown and must not be imputed",
+    "validation_report must separate pass, warning, and not claimed gates",
+    "source_url and image_url must come from the supplied fixture"
+  ],
+  "failure_modes": [
+    "live extraction claimed from fixture output",
+    "unknown availability imputed as in stock",
+    "SKU rows missing variant-level evidence"
+  ],
+  "forbidden_claims": [
+    "Do not claim live extraction was performed.",
+    "Do not claim marketplace access.",
+    "Do not impute unknown availability."
+  ],
+  "evidence_boundary": "fixture-only SKU extraction contract; no live extraction, marketplace access, or availability imputation"
+}

@@ -1859,6 +1859,46 @@ Batch 9-E 定向测试结果：
 
 说明：Batch 9-E 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明竞品、Listing、产品属性、产品数据、市场门禁、bestseller gap 和 sourcing 询盘契约可回归，不声明真实竞品抓取、真实 ASIN 观察、真实平台截图、真实排名、真实市场份额、真实 Seller Central/Shopify/PIM/CMS 发布、真实供应商报价、真实样品测试、真实 landed cost、真实市场可行性、投资批准或 launch readiness。
 
+## 27. Batch 9-F：产品趋势与客户声音契约增强
+
+范围：选择 10 个产品概念、市场洞察、趋势判断、VOC、JTBD、竞品替代和 CRO 类 Skill。
+
+目标：
+
+- 为每个对象的正式 `tests/cases/{case-slug}/` 补充 `golden-fixture.json`。
+- 固定 required output fields、contract rules、failure modes、forbidden claims 和 evidence boundary。
+- 在 Python 回归测试中解析 golden fixture，锁定产品概念、渠道选择、微场景机会、趋势窗口、跨平台 VOC、SKU 抽取、JTBD、竞品替代页、CRO 实验计划和单帖 VOC 证据契约。
+- 防止后续把产品洞察类案例降级为只检查少量文本关键词，或把 fixture 输出误写成真实需求、真实趋势、真实平台 VOC、真实实验结果或真实转化证据。
+
+执行状态：已完成。
+
+Batch 9-F 新增正式索引：
+
+- `docs/workflows/workflow-l3-quality-product-market-batch9f-stable.md`
+
+Batch 9-F 覆盖对象：
+
+- `cbec-ai-product-designer`
+- `cbec-market-insight-selector`
+- `cbec-scenario-product-scout`
+- `cbec-trend-timing-analyzer`
+- `cbec-customer-voice-analyzer`
+- `cross-border-product-selection`
+- `pp-jtbd-analyzer`
+- `mkt-competitor-alternatives`
+- `mkt-cro-optimization`
+- `voc-single-post-intelligence-mining`
+
+Batch 9-F 定向测试结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 覆盖 Skill | 10 |
+| 新增 `golden-fixture.json` | 10 |
+| 定向 Python 回归测试 | 30 passed |
+
+说明：Batch 9-F 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明产品概念、渠道选择、微场景机会、趋势窗口、跨平台 VOC、SKU 抽取、JTBD、竞品替代页、CRO 实验计划和单帖 VOC 证据契约可回归，不声明真实消费者需求、购买意愿、市场窗口、渠道需求、DTC 转化、真实平台 VOC、真实 Reddit 或评论采集、真实访谈、产品可制造性、合规、成本可行性、CMS 发布、实验上线、转化提升或商标合规已经成立。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。

@@ -40,6 +40,17 @@ class CbecCustomerVoiceAnalyzerCaseRegressionTest(unittest.TestCase):
         self.assertIn("Do not call this representative market research", output)
         self.assertIn("Do not claim live platform coverage", output)
 
+    def test_golden_fixture_preserves_cross_platform_voc_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "cbec-customer-voice-analyzer")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("sample_boundary", fixture["required_output_fields"])
+        self.assertTrue(any("not representative market research" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("sentiment percentages" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no representative research", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

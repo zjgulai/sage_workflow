@@ -40,6 +40,17 @@ class MktCroOptimizationCaseRegressionTest(unittest.TestCase):
         self.assertIn("只形成 CRO 方案", output)
         self.assertIn("不声明真实实验结果", output)
 
+    def test_golden_fixture_preserves_cro_experiment_plan_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "mkt-cro-optimization")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("experiment_hypothesis", fixture["required_output_fields"])
+        self.assertTrue(any("primary_metric" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("conversion lift" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no cms publish", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

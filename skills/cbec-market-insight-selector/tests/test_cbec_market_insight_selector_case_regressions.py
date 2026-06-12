@@ -40,6 +40,17 @@ class CbecMarketInsightSelectorCaseRegressionTest(unittest.TestCase):
         self.assertIn("Amazon has clearer existing demand", output)
         self.assertIn("This is not a Go decision by itself", output)
 
+    def test_golden_fixture_preserves_channel_choice_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "cbec-market-insight-selector")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("recommended_channel", fixture["required_output_fields"])
+        self.assertTrue(any("validation sequence" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("go decision" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no go decision", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

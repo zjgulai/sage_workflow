@@ -40,6 +40,17 @@ class CbecTrendTimingAnalyzerCaseRegressionTest(unittest.TestCase):
         self.assertIn("early validation", output)
         self.assertIn("真实趋势存在", output)
 
+    def test_golden_fixture_preserves_trend_entry_timing_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "cbec-trend-timing-analyzer")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("timing_window", fixture["required_output_fields"])
+        self.assertTrue(any("early validation" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("real trend" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no real trend", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -40,6 +40,17 @@ class VocSinglePostIntelligenceMiningCaseRegressionTest(unittest.TestCase):
         self.assertIn("反直觉洞察", output)
         self.assertIn("真实 Reddit", output)
 
+    def test_golden_fixture_preserves_single_post_voc_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "voc-single-post-intelligence-mining")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("counterintuitive_insight", fixture["required_output_fields"])
+        self.assertTrue(any("one supplied post" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("real reddit" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no market-wide coverage", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

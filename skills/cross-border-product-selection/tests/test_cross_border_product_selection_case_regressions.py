@@ -40,6 +40,17 @@ class CrossBorderProductSelectionCaseRegressionTest(unittest.TestCase):
         self.assertIn("Live extraction", output)
         self.assertIn("Fixture only", output)
 
+    def test_golden_fixture_preserves_sku_extraction_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "cross-border-product-selection")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("sku_expanded_csv", fixture["required_output_fields"])
+        self.assertTrue(any("unknown availability" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("live extraction" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no live extraction", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()
