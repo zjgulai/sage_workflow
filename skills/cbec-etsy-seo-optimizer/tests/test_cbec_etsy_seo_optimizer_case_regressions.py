@@ -40,6 +40,17 @@ class CbecEtsySeoOptimizerCaseRegressionTest(unittest.TestCase):
         self.assertIn("输出不证明 Etsy 排名", output)
         self.assertIn("L2-fixture-or-dry-run", output)
 
+    def test_golden_fixture_preserves_etsy_keyword_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "cbec-etsy-seo-optimizer")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("title_keyword", fixture["required_output_fields"])
+        self.assertTrue(any("keyword stuffing" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("Etsy ranking" in claim for claim in fixture["forbidden_claims"]))
+        self.assertIn("no etsy ranking", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

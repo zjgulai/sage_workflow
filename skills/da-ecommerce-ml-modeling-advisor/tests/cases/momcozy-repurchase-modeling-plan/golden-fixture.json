@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9i.v1",
+  "skill": "da-ecommerce-ml-modeling-advisor",
+  "case_slug": "momcozy-repurchase-modeling-plan",
+  "contract_type": "repurchase_modeling_plan_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "business_decision",
+    "modeling_task",
+    "observation_window",
+    "positive_label",
+    "leakage_exclusion",
+    "validation_metric",
+    "deployment_boundary"
+  ],
+  "contract_rules": [
+    "business_decision must require campaign approval before action",
+    "positive_label must use next-30-day purchase after prediction date",
+    "leakage_exclusion must block post-prediction orders, reviews, service events, and coupon usage",
+    "deployment_boundary must state no model performance or deployment is proven before training"
+  ],
+  "failure_modes": [
+    "model plan treated as trained model",
+    "post-prediction coupon usage allowed as a feature",
+    "campaign action triggered without approval or holdout design"
+  ],
+  "forbidden_claims": [
+    "Do not claim model performance before training.",
+    "Do not claim deployment approval.",
+    "Do not use post-prediction leakage features."
+  ],
+  "evidence_boundary": "fixture-only ML modeling plan contract; no trained model, performance proof, deployment approval, or campaign approval"
+}

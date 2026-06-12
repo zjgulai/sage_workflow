@@ -40,6 +40,17 @@ class CbecTechPackGeneratorCaseRegressionTest(unittest.TestCase):
         self.assertIn("QC checklist", output)
         self.assertIn("输出不证明可制造性", output)
 
+    def test_golden_fixture_preserves_tech_pack_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "cbec-tech-pack-generator")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("qc_checklist", fixture["required_output_fields"])
+        self.assertTrue(any("BOM" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("manufacturability" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no manufacturability", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

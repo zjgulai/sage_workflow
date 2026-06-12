@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9i.v1",
+  "skill": "lute-llm-tech-research",
+  "case_slug": "cursor-skills-source-triage-brief",
+  "contract_type": "llm_tech_source_triage_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "source_id",
+    "confidence",
+    "signal_status",
+    "practical_impact",
+    "suggested_experiment",
+    "citation_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "T1 official-doc fixture may be labeled usable fixture evidence",
+    "T2 discussion fixture must remain watch-and-test unless examples or benchmarks exist",
+    "T3 social post fixture must not be cited as proof",
+    "suggested_experiment must verify claims before standardization"
+  ],
+  "failure_modes": [
+    "social claim cited as proof",
+    "discussion pattern standardized without benchmark",
+    "fixture source triage presented as current tech research"
+  ],
+  "forbidden_claims": [
+    "Do not cite social claims as proof.",
+    "Do not claim benchmark validation.",
+    "Do not claim current research status."
+  ],
+  "evidence_boundary": "fixture-only LLM tech research contract; no current research status, benchmark validation, or proof from social claims"
+}

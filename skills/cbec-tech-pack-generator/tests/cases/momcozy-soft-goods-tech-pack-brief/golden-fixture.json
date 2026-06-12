@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9i.v1",
+  "skill": "cbec-tech-pack-generator",
+  "case_slug": "momcozy-soft-goods-tech-pack-brief",
+  "contract_type": "soft_goods_tech_pack_brief_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "tech_pack_section",
+    "bom_item",
+    "dimension_table",
+    "qc_checklist",
+    "supplier_question",
+    "confirmation_status",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "tech_pack_section must include overview, dimensions, material list, construction, packaging, and QC",
+    "BOM items must be labeled as pending confirmation when supplier evidence is missing",
+    "QC checklist must include stitching, zipper, odor, wash deformation, tolerance, and label durability",
+    "evidence_boundary must state no manufacturability, sample pass, compliance, cost, or mass-production readiness is proven"
+  ],
+  "failure_modes": [
+    "tech-pack brief treated as final manufacturing document",
+    "BOM item treated as confirmed supplier fact",
+    "sample pass or compliance claimed without evidence"
+  ],
+  "forbidden_claims": [
+    "Do not claim manufacturability.",
+    "Do not claim sample approval.",
+    "Do not claim cost or compliance readiness."
+  ],
+  "evidence_boundary": "fixture-only tech pack brief contract; no manufacturability, cost, sample pass, compliance, or mass-production proof"
+}

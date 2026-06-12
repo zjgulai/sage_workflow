@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9i.v1",
+  "skill": "company-research",
+  "case_slug": "simulated-company-partnership-brief",
+  "contract_type": "simulated_company_research_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "company_name",
+    "research_field",
+    "source_id",
+    "source_tier",
+    "confidence",
+    "partnership_fit",
+    "source_boundary"
+  ],
+  "contract_rules": [
+    "each research_field must include source_id, source_tier, and confidence",
+    "T4 or low-confidence concerns must not drive a decision alone",
+    "source_boundary must state this is not a real company report",
+    "real reports require at least two independent sources for key facts"
+  ],
+  "failure_modes": [
+    "simulated company treated as real company",
+    "single low-tier source used as decisive proof",
+    "live source verification implied without evidence"
+  ],
+  "forbidden_claims": [
+    "Do not claim this is a real company report.",
+    "Do not claim live source verification.",
+    "Do not claim partnership approval."
+  ],
+  "evidence_boundary": "fixture-only company research contract; no real company report, live source verification, or partnership approval proof"
+}

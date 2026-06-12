@@ -1979,6 +1979,48 @@ Batch 9-H 定向测试结果：
 
 说明：Batch 9-H 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明 GTM 路线图、queue-no-send、冷邮件 no-send、广告预算 no-mutation、电商 Hub 路由、价格 no-reprice、Amazon PPC no-mutation、物流 no-booking 和供应商 no-PO 契约可回归，不声明 Amazon/DTC 需求、GTM 结果、真实触达、真实联系人、真实回复、真实广告账户、Seller Central、价格监控、MAP 执法、PPC mutation、预算调整、改价、平台抓取、承运商订舱、物流状态更新、供应商批准、PO 创建或供应商资料事实性已经成立。
 
+## 30. Batch 9-I：SEO 调研与数据洞察契约增强
+
+范围：选择 10 个 SEO、情报、技术规格、公司调研、Amazon 类目研究、ML 建模、社媒情绪、LLM 技术研究和内容优化类 Skill。
+
+目标：
+
+- 为每个对象的正式 `tests/cases/{case-slug}/` 补充 `golden-fixture.json`。
+- 固定 required output fields、contract rules、failure modes、forbidden claims 和 evidence boundary。
+- 在 Python 回归测试中解析 golden fixture，锁定 Etsy SEO、情报信号、tech pack、公司调研、Sorftime 类目基线、ML 建模计划、社媒情绪、LLM 技术 source triage、SEO keyword gap 和 SEO 内容 brief 契约。
+- 为 `da-amazon-sorftime-research` 与 `da-social-sentiment-tracker` 新增 case regression，使其业务案例不再只依赖脚本级测试。
+- 防止后续把 fixture 输出误写成真实 Etsy/SEO/SERP 排名、真实 Sorftime 查询、真实 ASIN/评论采样、真实社媒监听、真实公司报告、真实模型训练或当前技术研究状态。
+
+执行状态：已完成。
+
+Batch 9-I 新增正式索引：
+
+- `docs/workflows/workflow-l3-quality-research-seo-data-batch9i-stable.md`
+
+Batch 9-I 覆盖对象：
+
+- `cbec-etsy-seo-optimizer`
+- `cbec-intelligence-radar`
+- `cbec-tech-pack-generator`
+- `company-research`
+- `da-amazon-sorftime-research`
+- `da-ecommerce-ml-modeling-advisor`
+- `da-social-sentiment-tracker`
+- `lute-llm-tech-research`
+- `seo-competitor-analyzer`
+- `seo-content-optimizer`
+
+Batch 9-I 定向测试结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 覆盖 Skill | 10 |
+| 新增 `golden-fixture.json` | 10 |
+| 新增 case regression 文件 | 2 |
+| 定向 Python 回归测试 | 30 passed |
+
+说明：Batch 9-I 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明 Etsy SEO、情报信号、tech pack、公司调研、Sorftime 类目基线、ML 建模计划、社媒情绪、LLM 技术 source triage、SEO keyword gap 和 SEO 内容 brief 契约可回归，不声明真实 Etsy 排名、真实 SERP、真实 SEO 排名、流量、backlink、发布、平台审核、真实 Sorftime 查询、ASIN 抽样、评论采样、社媒监听、平台导出、生产告警、真实公司报告、live source verification、模型训练、模型表现、部署审批、当前技术研究状态、可制造性、样品通过、合规通过、成本可行或量产准备已经成立。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。

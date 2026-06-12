@@ -40,6 +40,17 @@ class CbecIntelligenceRadarCaseRegressionTest(unittest.TestCase):
         self.assertIn("Top 3 Signals", output)
         self.assertIn("No signal should be described as `latest`", output)
 
+    def test_golden_fixture_preserves_intelligence_evidence_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "cbec-intelligence-radar")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("risk_note", fixture["required_output_fields"])
+        self.assertTrue(any("latest" in rule.lower() for rule in fixture["contract_rules"]))
+        self.assertTrue(any("live weekly" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no live weekly report", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

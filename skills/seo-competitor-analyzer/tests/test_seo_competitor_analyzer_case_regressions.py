@@ -40,6 +40,17 @@ class SeoCompetitorAnalyzerCaseRegressionTest(unittest.TestCase):
         self.assertIn("fixture leads", output)
         self.assertIn("No ranking, traffic, or backlink claim", output)
 
+    def test_golden_fixture_preserves_seo_competitor_contract(self) -> None:
+        fixture = json.loads((self.case_dir / "golden-fixture.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(fixture["skill"], "seo-competitor-analyzer")
+        self.assertEqual(fixture["case_slug"], self.case_slug)
+        self.assertEqual(fixture["evidence_grade"], "L2-fixture-or-dry-run")
+        self.assertIn("serp_boundary", fixture["required_output_fields"])
+        self.assertTrue(any("live SERP checks" in rule for rule in fixture["contract_rules"]))
+        self.assertTrue(any("backlink" in claim.lower() for claim in fixture["forbidden_claims"]))
+        self.assertIn("no live serp check", fixture["evidence_boundary"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

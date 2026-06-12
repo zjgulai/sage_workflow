@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9i.v1",
+  "skill": "cbec-intelligence-radar",
+  "case_slug": "claude-skills-weekly-signal-brief",
+  "contract_type": "weekly_signal_brief_evidence_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "evidence_label",
+    "signal_rank",
+    "signal_role",
+    "confidence",
+    "role_status",
+    "risk_note",
+    "next_watchlist"
+  ],
+  "contract_rules": [
+    "evidence_label must state L2-fixture-or-dry-run and not a live weekly report",
+    "low-confidence quantified impact claims must remain leads, not verified results",
+    "latest or currently trending labels are forbidden without live source verification",
+    "next_watchlist must name the smallest source check that could raise confidence"
+  ],
+  "failure_modes": [
+    "fixture signal described as latest market trend",
+    "low-confidence blog claim treated as verified impact",
+    "weekly brief presented as live market report"
+  ],
+  "forbidden_claims": [
+    "Do not claim latest or currently trending status.",
+    "Do not claim verified quantified impact.",
+    "Do not claim this is a live weekly market report."
+  ],
+  "evidence_boundary": "fixture-only intelligence radar contract; no live weekly report, latest trend, or verified impact proof"
+}
