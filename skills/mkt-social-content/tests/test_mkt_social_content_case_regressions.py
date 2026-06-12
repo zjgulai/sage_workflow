@@ -40,6 +40,19 @@ class MktSocialContentCaseRegressionTest(unittest.TestCase):
         self.assertIn("没有冒充真实发布", output)
         self.assertIn("真实 UGC", output)
 
+    def test_review_rubric_keeps_social_publish_gate_contract(self) -> None:
+        rubric = (self.case_dir / "review-rubric.md").read_text(encoding="utf-8")
+
+        for marker in (
+            "## Review Dimensions",
+            "## Fail-Closed Gates",
+            "## Evidence Boundary",
+            "真实 UGC",
+            "不能发布社媒内容",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, rubric)
+
 
 if __name__ == "__main__":
     unittest.main()

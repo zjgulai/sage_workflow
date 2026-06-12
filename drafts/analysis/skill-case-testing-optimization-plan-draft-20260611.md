@@ -1649,6 +1649,56 @@ Batch 8-G 执行后审计结果：
 
 说明：Batch 8-G 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和边界标记可回归，不声明真实品牌评审、真实 Logo 商标可用、真实视频表现、真实广告账户创建、真实邮件发送、真实社媒发布、真实 UGC、真实投放结果或真实经营收益。
 
+## 22. Batch 9-A：主观创意与外部动作类 L3 质量门禁增强
+
+范围：后 L3 阶段第一批质量增强，面向 10 个最容易被误读为“已发布、已投放、已发送、已批准”的品牌、创意、Logo、广告、邮件、文案和社媒类 Skill。
+
+目标：
+
+- 在每个案例目录新增 `review-rubric.md`。
+- rubric 固定 `Review Dimensions`、`Fail-Closed Gates` 和 `Evidence Boundary`。
+- 将对应 Python 回归测试从 2 个检查点升级到 3 个检查点，新增 rubric 契约检查。
+- 明确自动化测试只锁定评审门禁，不替代人类品牌、合规、法律或增长评审。
+
+执行状态：已完成。
+
+Batch 9-A 新增正式索引：
+
+- `docs/workflows/workflow-l3-quality-rubric-batch9a-stable.md`
+
+Batch 9-A 覆盖对象：
+
+- `bm-brand-voice-extractor`
+- `bm-marketing-content-suite`
+- `bm-viral-video-analyzer`
+- `cbec-logo-designer`
+- `mkt-ad-creative`
+- `mkt-cold-email`
+- `mkt-copywriting`
+- `mkt-email-sequence`
+- `mkt-paid-ads`
+- `mkt-social-content`
+
+Batch 9-A 定向测试结果：
+
+```bash
+python3 -m pytest -q \
+  skills/bm-brand-voice-extractor/tests/test_bm_brand_voice_extractor_case_regressions.py \
+  skills/bm-marketing-content-suite/tests/test_bm_marketing_content_suite_case_regressions.py \
+  skills/bm-viral-video-analyzer/tests/test_bm_viral_video_analyzer_case_regressions.py \
+  skills/cbec-logo-designer/tests/test_cbec_logo_designer_case_regressions.py \
+  skills/mkt-ad-creative/tests/test_mkt_ad_creative_case_regressions.py \
+  skills/mkt-cold-email/tests/test_mkt_cold_email_case_regressions.py \
+  skills/mkt-copywriting/tests/test_mkt_copywriting_case_regressions.py \
+  skills/mkt-email-sequence/tests/test_mkt_email_sequence_case_regressions.py \
+  skills/mkt-paid-ads/tests/test_mkt_paid_ads_case_regressions.py \
+  skills/mkt-social-content/tests/test_mkt_social_content_case_regressions.py
+```
+
+结果：`30 passed`。
+
+说明：Batch 9-A 的证据等级仍为 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明人工评审 rubric 和 fail-closed 门禁被沉淀并可回归，不声明真实品牌批准、真实法律审查、真实发送、真实发布、真实投放、真实平台表现或真实客户证据。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。

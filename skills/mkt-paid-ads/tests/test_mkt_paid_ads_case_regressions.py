@@ -40,6 +40,19 @@ class MktPaidAdsCaseRegressionTest(unittest.TestCase):
         self.assertIn("Growth owner approval required", output)
         self.assertIn("No automated bid or budget update is made", output)
 
+    def test_review_rubric_keeps_budget_mutation_gate_contract(self) -> None:
+        rubric = (self.case_dir / "review-rubric.md").read_text(encoding="utf-8")
+
+        for marker in (
+            "## Review Dimensions",
+            "## Fail-Closed Gates",
+            "## Evidence Boundary",
+            "Growth owner approval",
+            "campaign mutation",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, rubric)
+
 
 if __name__ == "__main__":
     unittest.main()

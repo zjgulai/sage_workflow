@@ -40,6 +40,19 @@ class MktEmailSequenceCaseRegressionTest(unittest.TestCase):
         self.assertIn("automation brief", output)
         self.assertIn("不声明邮件平台已配置", output)
 
+    def test_review_rubric_keeps_email_automation_gate_contract(self) -> None:
+        rubric = (self.case_dir / "review-rubric.md").read_text(encoding="utf-8")
+
+        for marker in (
+            "## Review Dimensions",
+            "## Fail-Closed Gates",
+            "## Evidence Boundary",
+            "CRM 同意记录",
+            "no-send",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, rubric)
+
 
 if __name__ == "__main__":
     unittest.main()

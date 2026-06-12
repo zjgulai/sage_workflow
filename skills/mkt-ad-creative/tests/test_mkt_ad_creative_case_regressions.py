@@ -40,6 +40,19 @@ class MktAdCreativeCaseRegressionTest(unittest.TestCase):
         self.assertIn("人工审核提示", output)
         self.assertIn("不声明真实广告账户已创建", output)
 
+    def test_review_rubric_keeps_ad_live_action_gate_contract(self) -> None:
+        rubric = (self.case_dir / "review-rubric.md").read_text(encoding="utf-8")
+
+        for marker in (
+            "## Review Dimensions",
+            "## Fail-Closed Gates",
+            "## Evidence Boundary",
+            "广告账户授权",
+            "真实投放",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, rubric)
+
 
 if __name__ == "__main__":
     unittest.main()

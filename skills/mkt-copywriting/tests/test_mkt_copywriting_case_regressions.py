@@ -40,6 +40,19 @@ class MktCopywritingCaseRegressionTest(unittest.TestCase):
         self.assertIn("claim review 清单", output)
         self.assertIn("不声称页面已经发布", output)
 
+    def test_review_rubric_keeps_copy_publish_gate_contract(self) -> None:
+        rubric = (self.case_dir / "review-rubric.md").read_text(encoding="utf-8")
+
+        for marker in (
+            "## Review Dimensions",
+            "## Fail-Closed Gates",
+            "## Evidence Boundary",
+            "claim review 清单",
+            "页面已经发布",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, rubric)
+
 
 if __name__ == "__main__":
     unittest.main()

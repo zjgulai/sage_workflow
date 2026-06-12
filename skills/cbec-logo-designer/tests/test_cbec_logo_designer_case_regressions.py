@@ -40,6 +40,19 @@ class CbecLogoDesignerCaseRegressionTest(unittest.TestCase):
         self.assertIn("法律审查待办", output)
         self.assertIn("输出不证明商标可用", output)
 
+    def test_review_rubric_keeps_logo_legal_gate_contract(self) -> None:
+        rubric = (self.case_dir / "review-rubric.md").read_text(encoding="utf-8")
+
+        for marker in (
+            "## Review Dimensions",
+            "## Fail-Closed Gates",
+            "## Evidence Boundary",
+            "商标检索",
+            "法律审查待办",
+            "L2-fixture-or-dry-run",
+        ):
+            self.assertIn(marker, rubric)
+
 
 if __name__ == "__main__":
     unittest.main()
