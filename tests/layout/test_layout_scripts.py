@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 from types import ModuleType
 
@@ -26,6 +27,38 @@ sync_master_index = load_module(
 validate_graph = load_module(
     "validate_graph_consistency",
     REPO_ROOT / "layout/scripts/validate_graph_consistency.py",
+)
+audit_skill_cases = load_module(
+    "audit_skill_case_coverage",
+    REPO_ROOT / "layout/scripts/audit_skill_case_coverage.py",
+)
+audit_skill_docs = load_module(
+    "audit_skill_document_debt",
+    REPO_ROOT / "layout/scripts/audit_skill_document_debt.py",
+)
+plan_legacy_momcozy = load_module(
+    "plan_legacy_momcozy_remediation",
+    REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
+)
+preflight_legacy_momcozy = load_module(
+    "preflight_legacy_momcozy_remediation",
+    REPO_ROOT / "layout/scripts/preflight_legacy_momcozy_remediation.py",
+)
+plan_legacy_execution = load_module(
+    "plan_legacy_momcozy_execution",
+    REPO_ROOT / "layout/scripts/plan_legacy_momcozy_execution.py",
+)
+execute_legacy_momcozy = load_module(
+    "execute_legacy_momcozy_remediation",
+    REPO_ROOT / "layout/scripts/execute_legacy_momcozy_remediation.py",
+)
+plan_empty_momcozy_cleanup = load_module(
+    "plan_empty_momcozy_directory_cleanup",
+    REPO_ROOT / "layout/scripts/plan_empty_momcozy_directory_cleanup.py",
+)
+execute_empty_momcozy_cleanup = load_module(
+    "execute_empty_momcozy_directory_cleanup",
+    REPO_ROOT / "layout/scripts/execute_empty_momcozy_directory_cleanup.py",
 )
 
 
@@ -255,3 +288,1111 @@ def test_validate_routing_rules_rejects_unknown_graph_code(
     monkeypatch.setattr(validate_graph, "LAYOUT_DIR", layout_dir)
 
     assert validate_graph.validate_routing_rules({"ADS"}) is False
+
+
+def write_markdown(path: Path, title: str, module: str, topic: str, body: str = "") -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        f"""---
+title: {title}
+doc_type: other
+module: {module}
+topic: {topic}
+status: stable
+created: 2026-06-11
+updated: 2026-06-11
+owner: self
+source: human+ai
+---
+
+# {title}
+
+{body}
+""",
+        encoding="utf-8",
+    )
+
+
+def write_skill_catalog(root: Path, rows: list[dict[str, str]]) -> None:
+    layout_dir = root / "layout"
+    layout_dir.mkdir()
+    fields = ["business_domain", "tech_type", "name", "description", "complexity"]
+    lines = [",".join(fields)]
+    for row in rows:
+        lines.append(",".join(row.get(field, "") for field in fields))
+    (layout_dir / "skills_structure.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def test_audit_skill_case_coverage_reports_levels_and_zero_issues(tmp_path: Path) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "demo-skill",
+                "description": "Demo skill",
+                "complexity": "complex",
+            }
+        ],
+    )
+    skill_dir = tmp_path / "skills/demo-skill"
+    (skill_dir / "tests/cases/demo-case").mkdir(parents=True)
+    (skill_dir / "SKILL.md").write_text("---\nname: demo-skill\n---\n", encoding="utf-8")
+    write_markdown(
+        skill_dir / "examples/demo-skill-success-case-demo-case-stable.md",
+        "demo-skill 成功案例：Demo Case",
+        "demo-skill",
+        "success-case-demo-case",
+    )
+    for filename, topic in [
+        ("scenario-input.md", "test-input-demo-case"),
+        ("scenario-output.md", "test-output-demo-case"),
+        ("acceptance-checklist.md", "acceptance-demo-case"),
+        ("optimization-notes.md", "optimization-demo-case"),
+    ]:
+        write_markdown(
+            skill_dir / "tests/cases/demo-case" / filename,
+            f"demo-skill {filename}",
+            "demo-skill",
+            topic,
+        )
+    (skill_dir / "tests/cases/demo-case/validation.json").write_text(
+        """{
+  "skill": "demo-skill",
+  "case_slug": "demo-case",
+  "result": "pass",
+  "checks": {
+    "trigger_accuracy": "pass",
+    "input_completeness": "pass",
+    "output_boundary": "pass",
+    "evidence_traceability": "pass",
+    "no_fabrication": "pass",
+    "actionability": "pass",
+    "residual_risk": "pass"
+  },
+  "success_case_path": "examples/demo-skill-success-case-demo-case-stable.md"
+}
+""",
+        encoding="utf-8",
+    )
+
+    report = audit_skill_cases.build_report(tmp_path)
+
+    assert report["total_skills"] == 1
+    assert report["with_case_tests"] == 1
+    assert report["with_success_cases"] == 1
+    assert report["coverage_levels"]["L2"] == 1
+    assert report["issue_count"] == 0
+
+
+def test_audit_skill_case_coverage_flags_invalid_validation(tmp_path: Path) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "broken-skill",
+                "description": "Broken skill",
+                "complexity": "complex",
+            }
+        ],
+    )
+    case_dir = tmp_path / "skills/broken-skill/tests/cases/broken-case"
+    case_dir.mkdir(parents=True)
+    (tmp_path / "skills/broken-skill/SKILL.md").write_text(
+        "---\nname: broken-skill\n---\n",
+        encoding="utf-8",
+    )
+    write_markdown(
+        case_dir / "scenario-output.md",
+        "broken-skill 输出",
+        "broken-skill",
+        "test-output-broken-case",
+    )
+    (case_dir / "validation.json").write_text(
+        '{"skill": "broken-skill", "case_slug": "broken-case"}\n',
+        encoding="utf-8",
+    )
+
+    report = audit_skill_cases.build_report(tmp_path)
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["issue_count"] > 0
+    assert "CASE001" in codes
+    assert "VAL002" in codes
+
+
+def test_audit_skill_case_coverage_markdown_report_has_frontmatter(tmp_path: Path) -> None:
+    report = {
+        "total_skills": 0,
+        "with_momcozy_output": 0,
+        "with_case_tests": 0,
+        "with_success_cases": 0,
+        "with_py_tests": 0,
+        "coverage_levels": {"L0": 0, "L1": 0, "L2": 0, "L3": 0, "missing": 0},
+        "issue_count": 0,
+        "issues": [],
+        "next_case_upgrade_queue": [],
+        "skills": [],
+    }
+
+    markdown = audit_skill_cases.render_markdown(report, include_frontmatter=True)
+
+    assert markdown.startswith("---\ntitle: Skill 案例覆盖率审计报告")
+    assert "Gate issues: 0" in markdown
+
+
+def test_audit_skill_document_debt_tracks_legacy_momcozy_without_blocking(tmp_path: Path) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "demo-skill",
+                "description": "Demo skill",
+                "complexity": "complex",
+            }
+        ],
+    )
+    skill_dir = tmp_path / "skills/demo-skill"
+    write_markdown(
+        skill_dir / "examples/demo-skill-success-case-demo-case-stable.md",
+        "demo-skill 成功案例：Demo Case",
+        "demo-skill",
+        "success-case-demo-case",
+    )
+    write_markdown(
+        skill_dir / "tests/cases/demo-case/scenario-output.md",
+        "demo-skill 输出",
+        "demo-skill",
+        "test-output-demo-case",
+    )
+    momcozy_dir = skill_dir / "tests/momcozy"
+    momcozy_dir.mkdir(parents=True)
+    (momcozy_dir / "scenario-output.md").write_text(
+        "# Legacy Momcozy output\n",
+        encoding="utf-8",
+    )
+    (momcozy_dir / "README.md").write_text(
+        "# Legacy Momcozy case\n",
+        encoding="utf-8",
+    )
+    (momcozy_dir / "phase-a-validation.json").write_text(
+        '{"result": "pass"}\n',
+        encoding="utf-8",
+    )
+
+    report = audit_skill_docs.build_report(tmp_path)
+
+    assert report["blocking_issue_count"] == 0
+    assert report["debt_issue_count"] == 2
+    assert report["legacy_momcozy_skill_count"] == 1
+    assert report["legacy_only_needs_case_count"] == 0
+    assert report["no_case_evidence_count"] == 0
+    assert report["strict_gate_status"] == "pass"
+    assert report["legacy_debt_policy"] == "non_blocking_when_superseded_by_tests_cases"
+    assert report["recommended_legacy_action"] == "retain_legacy_momcozy_in_place_and_track_debt"
+    assert report["skills"][0]["legacy_state"] == "legacy_superseded_by_cases"
+
+
+def test_audit_skill_document_debt_blocks_legacy_only_momcozy(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "legacy-only-skill",
+                "description": "Legacy only skill",
+                "complexity": "complex",
+            }
+        ],
+    )
+    momcozy_dir = tmp_path / "skills/legacy-only-skill/tests/momcozy"
+    momcozy_dir.mkdir(parents=True)
+    (momcozy_dir / "scenario-output.md").write_text(
+        "# Legacy Momcozy output\n",
+        encoding="utf-8",
+    )
+
+    report = audit_skill_docs.build_report(tmp_path)
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["blocking_issue_count"] == 1
+    assert report["legacy_only_needs_case_count"] == 1
+    assert report["strict_gate_status"] == "fail"
+    assert "DOC003" in codes
+
+
+def test_audit_skill_document_debt_blocks_missing_case_evidence(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "missing-case-skill",
+                "description": "Missing case skill",
+                "complexity": "complex",
+            }
+        ],
+    )
+    (tmp_path / "skills/missing-case-skill").mkdir(parents=True)
+
+    report = audit_skill_docs.build_report(tmp_path)
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["blocking_issue_count"] == 1
+    assert report["no_case_evidence_count"] == 1
+    assert report["strict_gate_status"] == "fail"
+    assert "DOC004" in codes
+
+
+def test_audit_skill_document_debt_flags_formal_markdown_without_frontmatter(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "broken-skill",
+                "description": "Broken skill",
+                "complexity": "complex",
+            }
+        ],
+    )
+    formal_path = tmp_path / "skills/broken-skill/tests/cases/broken-case/scenario-output.md"
+    formal_path.parent.mkdir(parents=True)
+    formal_path.write_text("# Missing frontmatter\n", encoding="utf-8")
+
+    report = audit_skill_docs.build_report(tmp_path)
+
+    assert report["blocking_issue_count"] == 1
+    assert report["issues"][0]["severity"] == "error"
+    assert report["issues"][0]["code"] == "DOC001"
+
+
+def test_audit_skill_document_debt_markdown_report_has_frontmatter() -> None:
+    report = {
+        "total_skills": 0,
+        "formal_markdown_count": 0,
+        "formal_frontmatter_issue_count": 0,
+        "legacy_momcozy_skill_count": 0,
+        "legacy_momcozy_markdown_count": 0,
+        "legacy_momcozy_json_count": 0,
+        "legacy_momcozy_missing_frontmatter_count": 0,
+        "legacy_only_needs_case_count": 0,
+        "no_case_evidence_count": 0,
+        "blocking_issue_count": 0,
+        "debt_issue_count": 0,
+        "strict_gate_status": "pass",
+        "legacy_debt_policy": "non_blocking_when_superseded_by_tests_cases",
+        "recommended_legacy_action": "no_document_debt_action_required",
+        "issues": [],
+        "skills": [],
+    }
+
+    markdown = audit_skill_docs.render_markdown(report, include_frontmatter=True)
+
+    assert markdown.startswith("---\ntitle: Skill 文档债务与旧证据关系审计报告")
+    assert "Blocking issues: 0" in markdown
+    assert "Strict gate status: pass" in markdown
+
+
+def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "demo-skill",
+                "description": "Demo skill",
+                "complexity": "complex",
+            }
+        ],
+    )
+    momcozy_dir = tmp_path / "skills/demo-skill/tests/momcozy"
+    momcozy_dir.mkdir(parents=True)
+    (momcozy_dir / "scenario-output.md").write_text(
+        "# Legacy Momcozy output\n",
+        encoding="utf-8",
+    )
+    (momcozy_dir / "README.md").write_text(
+        "# Legacy Momcozy case\n",
+        encoding="utf-8",
+    )
+    (momcozy_dir / "phase-a-validation.json").write_text(
+        '{"result": "pass"}\n',
+        encoding="utf-8",
+    )
+
+    plan = plan_legacy_momcozy.build_plan(tmp_path)
+
+    assert plan["mutation_mode"] == "plan-only"
+    assert plan["confirmation_required_before_mutation"] is True
+    assert plan["total_legacy_skills"] == 1
+    assert plan["markdown_file_count"] == 2
+    assert plan["json_file_count"] == 1
+    assert plan["frontmatter_addition_count"] == 2
+    assert plan["archive_file_count"] == 3
+    assert plan["path_b"]["status"] == "planned_not_executed"
+    assert plan["path_c"]["status"] == "planned_not_executed"
+    assert plan["path_b"]["entries"][0]["frontmatter"]["status"] == "deprecated"
+    assert plan["machine_readable_plan_path"].endswith("-data-stable.json")
+    assert plan["plan_integrity"]["status"] == "pass"
+    assert plan["plan_integrity"]["frontmatter_path_count"] == 2
+    assert plan["plan_integrity"]["unique_frontmatter_path_count"] == 2
+    assert plan["plan_integrity"]["archive_target_path_count"] == 3
+    assert plan["plan_integrity"]["unique_archive_target_path_count"] == 3
+
+
+def test_plan_legacy_momcozy_remediation_markdown_report_has_frontmatter(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(tmp_path, [])
+
+    plan = plan_legacy_momcozy.build_plan(tmp_path)
+    markdown = plan_legacy_momcozy.render_markdown(plan, include_frontmatter=True)
+
+    assert markdown.startswith("---\ntitle: 旧 Momcozy 债务清偿预案")
+    assert "变更模式：`plan-only`" in markdown
+    assert "Path B frontmatter additions: 0" in markdown
+    assert "Plan integrity status: pass" in markdown
+
+
+def test_plan_legacy_momcozy_remediation_detects_archive_target_collision() -> None:
+    frontmatter_entries = [
+        plan_legacy_momcozy.FrontmatterPlanEntry(
+            skill="demo-skill",
+            path="skills/demo-skill/tests/momcozy/scenario-output.md",
+            action="add_frontmatter",
+            frontmatter={},
+        )
+    ]
+    archive_entries = [
+        plan_legacy_momcozy.ArchivePlanEntry(
+            skill="demo-skill-a",
+            source_path="skills/demo-skill-a/tests/momcozy/scenario-output.md",
+            archive_path="archive/experiments/legacy-momcozy/shared/scenario-output.md",
+            file_kind="markdown",
+        ),
+        plan_legacy_momcozy.ArchivePlanEntry(
+            skill="demo-skill-b",
+            source_path="skills/demo-skill-b/tests/momcozy/scenario-output.md",
+            archive_path="archive/experiments/legacy-momcozy/shared/scenario-output.md",
+            file_kind="markdown",
+        ),
+    ]
+
+    integrity = plan_legacy_momcozy.build_plan_integrity(
+        frontmatter_entries,
+        archive_entries,
+    )
+
+    assert integrity["status"] == "fail"
+    assert "duplicate_archive_targets" in integrity["blocking_issues"]
+
+
+def test_preflight_legacy_momcozy_remediation_passes_ready_plan(tmp_path: Path) -> None:
+    source_dir = tmp_path / "skills/demo-skill/tests/momcozy"
+    source_dir.mkdir(parents=True)
+    (source_dir / "scenario-output.md").write_text(
+        "# Legacy output\n",
+        encoding="utf-8",
+    )
+    (source_dir / "phase-a-validation.json").write_text(
+        '{"result": "pass"}\n',
+        encoding="utf-8",
+    )
+    plan_path = tmp_path / "docs/workflows/plan.json"
+    plan_path.parent.mkdir(parents=True)
+    plan_path.write_text(
+        json.dumps(
+            {
+                "mutation_mode": "plan-only",
+                "evidence_grade": "L2-fixture-or-dry-run",
+                "confirmation_required_before_mutation": True,
+                "total_legacy_skills": 1,
+                "frontmatter_addition_count": 1,
+                "archive_file_count": 2,
+                "plan_integrity": {"status": "pass"},
+                "path_b": {
+                    "entry_count": 1,
+                    "entries": [
+                        {
+                            "skill": "demo-skill",
+                            "path": "skills/demo-skill/tests/momcozy/scenario-output.md",
+                            "action": "add_frontmatter",
+                            "frontmatter": {},
+                        }
+                    ],
+                },
+                "path_c": {
+                    "entry_count": 2,
+                    "entries": [
+                        {
+                            "skill": "demo-skill",
+                            "source_path": "skills/demo-skill/tests/momcozy/scenario-output.md",
+                            "archive_path": "archive/experiments/legacy-momcozy/demo-skill/scenario-output.md",
+                            "file_kind": "markdown",
+                        },
+                        {
+                            "skill": "demo-skill",
+                            "source_path": "skills/demo-skill/tests/momcozy/phase-a-validation.json",
+                            "archive_path": "archive/experiments/legacy-momcozy/demo-skill/phase-a-validation.json",
+                            "file_kind": "json",
+                        },
+                    ],
+                },
+            },
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    preflight = preflight_legacy_momcozy.build_preflight(
+        tmp_path,
+        Path("docs/workflows/plan.json"),
+    )
+
+    assert preflight["preflight_status"] == "pass"
+    assert preflight["mutation_authorized"] is False
+    assert preflight["blocking_issue_count"] == 0
+    assert preflight["path_b_preflight"]["ready_entry_count"] == 1
+    assert preflight["path_c_preflight"]["available_target_count"] == 2
+
+
+def test_preflight_legacy_momcozy_remediation_blocks_existing_archive_target(
+    tmp_path: Path,
+) -> None:
+    source_dir = tmp_path / "skills/demo-skill/tests/momcozy"
+    source_dir.mkdir(parents=True)
+    (source_dir / "scenario-output.md").write_text(
+        "# Legacy output\n",
+        encoding="utf-8",
+    )
+    archive_target = (
+        tmp_path
+        / "archive/experiments/legacy-momcozy/demo-skill/scenario-output.md"
+    )
+    archive_target.parent.mkdir(parents=True)
+    archive_target.write_text("# Existing archive\n", encoding="utf-8")
+    plan_path = tmp_path / "docs/workflows/plan.json"
+    plan_path.parent.mkdir(parents=True)
+    plan_path.write_text(
+        json.dumps(
+            {
+                "mutation_mode": "plan-only",
+                "evidence_grade": "L2-fixture-or-dry-run",
+                "confirmation_required_before_mutation": True,
+                "total_legacy_skills": 1,
+                "frontmatter_addition_count": 1,
+                "archive_file_count": 1,
+                "plan_integrity": {"status": "pass"},
+                "path_b": {
+                    "entry_count": 1,
+                    "entries": [
+                        {
+                            "skill": "demo-skill",
+                            "path": "skills/demo-skill/tests/momcozy/scenario-output.md",
+                            "action": "add_frontmatter",
+                            "frontmatter": {},
+                        }
+                    ],
+                },
+                "path_c": {
+                    "entry_count": 1,
+                    "entries": [
+                        {
+                            "skill": "demo-skill",
+                            "source_path": "skills/demo-skill/tests/momcozy/scenario-output.md",
+                            "archive_path": "archive/experiments/legacy-momcozy/demo-skill/scenario-output.md",
+                            "file_kind": "markdown",
+                        }
+                    ],
+                },
+            },
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    preflight = preflight_legacy_momcozy.build_preflight(
+        tmp_path,
+        Path("docs/workflows/plan.json"),
+    )
+    codes = {issue["code"] for issue in preflight["issues"]}
+
+    assert preflight["preflight_status"] == "fail"
+    assert preflight["blocking_issue_count"] == 1
+    assert "PRE015" in codes
+
+
+def test_preflight_legacy_momcozy_remediation_markdown_report_has_frontmatter(
+    tmp_path: Path,
+) -> None:
+    preflight = {
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "preflight_status": "pass",
+        "mutation_authorized": False,
+        "plan_data_path": "docs/workflows/plan.json",
+        "decision": "ready_for_explicit_confirmation",
+        "blocking_issue_count": 0,
+        "warning_count": 0,
+        "confirmation_required_before_mutation": True,
+        "plan_summary": {
+            "mutation_mode": "plan-only",
+            "total_legacy_skills": 0,
+            "frontmatter_addition_count": 0,
+            "archive_file_count": 0,
+            "plan_integrity_status": "pass",
+        },
+        "path_b_preflight": {},
+        "path_c_preflight": {},
+        "issues": [],
+    }
+
+    markdown = preflight_legacy_momcozy.render_markdown(
+        preflight,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: 旧 Momcozy 债务清偿执行前门禁报告")
+    assert "Mutation authorized: `False`" in markdown
+
+
+def write_json(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def test_plan_legacy_momcozy_execution_reports_backup_name_collisions(
+    tmp_path: Path,
+) -> None:
+    plan_path = tmp_path / "docs/workflows/plan.json"
+    preflight_path = tmp_path / "docs/workflows/preflight.json"
+    write_json(
+        plan_path,
+        {
+            "mutation_mode": "plan-only",
+            "confirmation_required_before_mutation": True,
+            "path_b": {
+                "entry_count": 2,
+                "entries": [
+                    {
+                        "path": "skills/a/tests/momcozy/README.md",
+                        "frontmatter": {},
+                    },
+                    {
+                        "path": "skills/b/tests/momcozy/README.md",
+                        "frontmatter": {},
+                    },
+                ],
+            },
+            "path_c": {
+                "entry_count": 2,
+                "entries": [
+                    {
+                        "source_path": "skills/a/tests/momcozy/README.md",
+                        "archive_path": "archive/experiments/legacy-momcozy/a/README.md",
+                        "file_kind": "markdown",
+                    },
+                    {
+                        "source_path": "skills/b/tests/momcozy/README.md",
+                        "archive_path": "archive/experiments/legacy-momcozy/b/README.md",
+                        "file_kind": "markdown",
+                    },
+                ],
+            },
+        },
+    )
+    write_json(
+        preflight_path,
+        {
+            "preflight_status": "pass",
+            "mutation_authorized": False,
+            "blocking_issue_count": 0,
+            "path_b_preflight": {"entry_count": 2},
+            "path_c_preflight": {"entry_count": 2},
+        },
+    )
+
+    execution_plan = plan_legacy_execution.build_execution_plan(
+        tmp_path,
+        Path("docs/workflows/plan.json"),
+        Path("docs/workflows/preflight.json"),
+    )
+
+    assert execution_plan["execution_readiness_status"] == "ready_for_explicit_confirmation"
+    assert execution_plan["mutation_authorized"] is False
+    assert execution_plan["blocking_issue_count"] == 0
+    assert execution_plan["warning_count"] == 1
+    assert execution_plan["backup_strategy"]["flat_backup_collision_group_count"] == 1
+    assert execution_plan["backup_strategy"]["flat_backup_collision_groups"] == {
+        "README.md": 2
+    }
+    assert execution_plan["path_b_execution"]["operation_count"] == 2
+    assert execution_plan["path_c_execution"]["operation_count"] == 2
+
+
+def test_plan_legacy_momcozy_execution_blocks_failed_preflight(tmp_path: Path) -> None:
+    plan_path = tmp_path / "docs/workflows/plan.json"
+    preflight_path = tmp_path / "docs/workflows/preflight.json"
+    write_json(
+        plan_path,
+        {
+            "mutation_mode": "plan-only",
+            "confirmation_required_before_mutation": True,
+            "path_b": {"entry_count": 0, "entries": []},
+            "path_c": {"entry_count": 0, "entries": []},
+        },
+    )
+    write_json(
+        preflight_path,
+        {
+            "preflight_status": "fail",
+            "mutation_authorized": False,
+            "blocking_issue_count": 1,
+            "path_b_preflight": {"entry_count": 0},
+            "path_c_preflight": {"entry_count": 0},
+        },
+    )
+
+    execution_plan = plan_legacy_execution.build_execution_plan(
+        tmp_path,
+        Path("docs/workflows/plan.json"),
+        Path("docs/workflows/preflight.json"),
+    )
+    codes = {issue["code"] for issue in execution_plan["issues"]}
+
+    assert execution_plan["execution_readiness_status"] == (
+        "blocked_until_execution_plan_issues_fixed"
+    )
+    assert execution_plan["blocking_issue_count"] == 2
+    assert {"EXE003", "EXE005"}.issubset(codes)
+
+
+def test_plan_legacy_momcozy_execution_markdown_report_has_frontmatter() -> None:
+    execution_plan = {
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "mutation_authorized": False,
+        "execution_readiness_status": "ready_for_explicit_confirmation",
+        "blocking_issue_count": 0,
+        "warning_count": 0,
+        "machine_readable_execution_plan_path": "docs/workflows/execution.json",
+        "backup_strategy": {
+            "backup_required_before_mutation": True,
+            "safe_backup_root_template": "~/.Codex/file-history/{run_id}",
+            "safe_backup_path_strategy": "preserve_repo_relative_path_under_run_id",
+            "flat_backup_name_template_status": "unsafe_for_bulk_duplicate_basenames",
+            "flat_backup_collision_group_count": 0,
+            "flat_backup_colliding_entry_count": 0,
+            "unique_source_file_count": 0,
+        },
+        "path_b_execution": {"operation_count": 0, "operations": []},
+        "path_c_execution": {"operation_count": 0, "operations": []},
+        "issues": [],
+    }
+
+    markdown = plan_legacy_execution.render_markdown(
+        execution_plan,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: 旧 Momcozy 债务清偿备份与执行清单")
+    assert "Mutation authorized: `False`" in markdown
+
+
+def write_execution_plan(path: Path, *, ready: bool = True) -> None:
+    write_json(
+        path,
+        {
+            "execution_readiness_status": "ready_for_explicit_confirmation"
+            if ready
+            else "blocked_until_execution_plan_issues_fixed",
+            "blocking_issue_count": 0 if ready else 1,
+            "evidence_grade": "L2-fixture-or-dry-run",
+            "required_confirmation_scope": [
+                "path_b_bulk_frontmatter_addition",
+                "path_c_archive_migration",
+            ],
+            "path_b_execution": {
+                "operation_count": 1,
+                "operations": [
+                    {
+                        "operation_id": "path-b-0001",
+                        "operation_type": "add_frontmatter",
+                        "source_path": "skills/demo-skill/tests/momcozy/scenario-output.md",
+                        "frontmatter": {
+                            "title": "demo-skill 旧 Momcozy 场景输出",
+                            "doc_type": "other",
+                            "module": "demo-skill",
+                            "topic": "legacy-momcozy-scenario-output",
+                            "status": "deprecated",
+                            "created": "2026-06-11",
+                            "updated": "2026-06-11",
+                            "owner": "self",
+                            "source": "human+ai",
+                        },
+                    }
+                ],
+            },
+            "path_c_execution": {
+                "operation_count": 2,
+                "operations": [
+                    {
+                        "operation_id": "path-c-0001",
+                        "operation_type": "archive_move",
+                        "source_path": "skills/demo-skill/tests/momcozy/scenario-output.md",
+                        "archive_path": "archive/experiments/legacy-momcozy/demo-skill/scenario-output.md",
+                        "file_kind": "markdown",
+                    },
+                    {
+                        "operation_id": "path-c-0002",
+                        "operation_type": "archive_move",
+                        "source_path": "skills/demo-skill/tests/momcozy/phase-a-validation.json",
+                        "archive_path": "archive/experiments/legacy-momcozy/demo-skill/phase-a-validation.json",
+                        "file_kind": "json",
+                    },
+                ],
+            },
+        },
+    )
+
+
+def test_execute_legacy_momcozy_remediation_blocks_without_authorization(
+    tmp_path: Path,
+) -> None:
+    source_dir = tmp_path / "skills/demo-skill/tests/momcozy"
+    source_dir.mkdir(parents=True)
+    source_file = source_dir / "scenario-output.md"
+    source_file.write_text("# Legacy output\n", encoding="utf-8")
+    (source_dir / "phase-a-validation.json").write_text(
+        '{"result": "pass"}\n',
+        encoding="utf-8",
+    )
+    plan_path = tmp_path / "docs/workflows/execution.json"
+    write_execution_plan(plan_path)
+
+    result = execute_legacy_momcozy.execute_remediation(
+        tmp_path,
+        Path("docs/workflows/execution.json"),
+        authorized=False,
+        backup_base=tmp_path / "backup",
+        run_id="run-001",
+    )
+
+    assert result["decision"] == "blocked_before_mutation"
+    assert result["blocking_issue_count"] == 1
+    assert source_file.exists()
+    assert not (
+        tmp_path
+        / "archive/experiments/legacy-momcozy/demo-skill/scenario-output.md"
+    ).exists()
+
+
+def test_execute_legacy_momcozy_remediation_backs_up_and_archives(
+    tmp_path: Path,
+) -> None:
+    source_dir = tmp_path / "skills/demo-skill/tests/momcozy"
+    source_dir.mkdir(parents=True)
+    markdown_source = source_dir / "scenario-output.md"
+    json_source = source_dir / "phase-a-validation.json"
+    markdown_source.write_text("# Legacy output\n", encoding="utf-8")
+    json_source.write_text('{"result": "pass"}\n', encoding="utf-8")
+    plan_path = tmp_path / "docs/workflows/execution.json"
+    write_execution_plan(plan_path)
+
+    result = execute_legacy_momcozy.execute_remediation(
+        tmp_path,
+        Path("docs/workflows/execution.json"),
+        authorized=True,
+        backup_base=tmp_path / "backup",
+        run_id="run-001",
+    )
+
+    archive_markdown = (
+        tmp_path
+        / "archive/experiments/legacy-momcozy/demo-skill/scenario-output.md"
+    )
+    archive_json = (
+        tmp_path
+        / "archive/experiments/legacy-momcozy/demo-skill/phase-a-validation.json"
+    )
+    backup_markdown = (
+        tmp_path
+        / "backup/run-001/skills/demo-skill/tests/momcozy/scenario-output.md"
+    )
+
+    assert result["decision"] == "executed_path_b_then_path_c"
+    assert result["backup_count"] == 2
+    assert result["path_b_result"]["updated_count"] == 1
+    assert result["path_c_result"]["moved_count"] == 2
+    assert not markdown_source.exists()
+    assert not json_source.exists()
+    assert archive_markdown.exists()
+    assert archive_json.exists()
+    assert archive_markdown.read_text(encoding="utf-8").startswith(
+        "---\ntitle: demo-skill 旧 Momcozy 场景输出\n"
+    )
+    assert backup_markdown.read_text(encoding="utf-8") == "# Legacy output\n"
+    assert result["post_execution_state"]["legacy_momcozy_remaining_file_count"] == 0
+
+
+def test_execute_legacy_momcozy_remediation_markdown_report_has_frontmatter() -> None:
+    result = {
+        "case_evidence_grade": "L2-fixture-or-dry-run",
+        "mutation_authorization_status": "explicit_user_authorized",
+        "decision": "executed_path_b_then_path_c",
+        "run_id": "run-001",
+        "execution_plan_path": "docs/workflows/execution.json",
+        "backup_root": "/tmp/backups/run-001",
+        "backup_count": 0,
+        "path_b_result": {
+            "updated_count": 0,
+            "skipped_existing_frontmatter_count": 0,
+        },
+        "path_c_result": {"moved_count": 0},
+        "blocking_issue_count": 0,
+        "post_execution_state": {
+            "legacy_momcozy_dir_count": 0,
+            "legacy_momcozy_remaining_file_count": 0,
+            "legacy_momcozy_empty_dir_count": 0,
+            "archive_file_count": 0,
+        },
+        "issues": [],
+    }
+
+    markdown = execute_legacy_momcozy.render_markdown(
+        result,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: 旧 Momcozy 债务清偿执行结果")
+    assert "Skill case evidence grade remains `L2-fixture-or-dry-run`" in markdown
+
+
+def write_execution_result(path: Path, *, remaining_files: int = 0) -> None:
+    write_json(
+        path,
+        {
+            "decision": "executed_path_b_then_path_c",
+            "case_evidence_grade": "L2-fixture-or-dry-run",
+            "backup_count": 2,
+            "post_execution_state": {
+                "legacy_momcozy_remaining_file_count": remaining_files,
+                "archive_file_count": 2,
+            },
+        },
+    )
+
+
+def test_plan_empty_momcozy_directory_cleanup_reports_ready_scope(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "skills/demo-a/tests/momcozy").mkdir(parents=True)
+    (tmp_path / "skills/demo-b/tests/momcozy").mkdir(parents=True)
+    archive_dir = tmp_path / "archive/experiments/legacy-momcozy/demo-a"
+    archive_dir.mkdir(parents=True)
+    (archive_dir / "scenario-output.md").write_text("# archived\n", encoding="utf-8")
+    (archive_dir / "phase-a-validation.json").write_text("{}\n", encoding="utf-8")
+    result_path = tmp_path / "docs/workflows/execution-result.json"
+    write_execution_result(result_path)
+
+    plan = plan_empty_momcozy_cleanup.build_plan(
+        tmp_path,
+        Path("docs/workflows/execution-result.json"),
+    )
+
+    assert plan["mutation_mode"] == "plan-only"
+    assert plan["deletion_authorized"] is False
+    assert plan["cleanup_readiness_status"] == "ready_for_explicit_confirmation"
+    assert plan["directory_summary"]["momcozy_directory_count"] == 2
+    assert plan["directory_summary"]["empty_momcozy_directory_count"] == 2
+    assert plan["cleanup_scope"]["operation_count"] == 2
+    assert plan["blocking_issue_count"] == 0
+
+
+def test_plan_empty_momcozy_directory_cleanup_blocks_non_empty_dirs(
+    tmp_path: Path,
+) -> None:
+    momcozy_dir = tmp_path / "skills/demo-skill/tests/momcozy"
+    momcozy_dir.mkdir(parents=True)
+    (momcozy_dir / "leftover.md").write_text("# leftover\n", encoding="utf-8")
+    archive_dir = tmp_path / "archive/experiments/legacy-momcozy/demo-skill"
+    archive_dir.mkdir(parents=True)
+    (archive_dir / "scenario-output.md").write_text("# archived\n", encoding="utf-8")
+    (archive_dir / "phase-a-validation.json").write_text("{}\n", encoding="utf-8")
+    result_path = tmp_path / "docs/workflows/execution-result.json"
+    write_execution_result(result_path, remaining_files=1)
+
+    plan = plan_empty_momcozy_cleanup.build_plan(
+        tmp_path,
+        Path("docs/workflows/execution-result.json"),
+    )
+    codes = {issue["code"] for issue in plan["issues"]}
+
+    assert plan["cleanup_readiness_status"] == (
+        "blocked_until_cleanup_plan_issues_fixed"
+    )
+    assert plan["blocking_issue_count"] == 2
+    assert {"EMC005", "EMC007"}.issubset(codes)
+
+
+def test_plan_empty_momcozy_directory_cleanup_markdown_report_has_frontmatter() -> None:
+    plan = {
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "deletion_authorized": False,
+        "cleanup_readiness_status": "ready_for_explicit_confirmation",
+        "directory_summary": {
+            "momcozy_directory_count": 0,
+            "empty_momcozy_directory_count": 0,
+            "non_empty_momcozy_directory_count": 0,
+            "archive_file_count": 0,
+            "recorded_execution_archive_file_count": 0,
+            "recorded_backup_count": 0,
+        },
+        "cleanup_scope": {"operation_count": 0, "operations": []},
+        "blocking_issue_count": 0,
+        "warning_count": 0,
+        "issues": [],
+    }
+
+    markdown = plan_empty_momcozy_cleanup.render_markdown(
+        plan,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: 空 Momcozy 目录清理预案")
+    assert "Deletion authorized: `False`" in markdown
+
+
+def write_empty_directory_cleanup_plan(path: Path) -> None:
+    write_json(
+        path,
+        {
+            "cleanup_readiness_status": "ready_for_explicit_confirmation",
+            "blocking_issue_count": 0,
+            "evidence_grade": "L2-fixture-or-dry-run",
+            "directory_summary": {
+                "non_empty_momcozy_directory_count": 0,
+                "archive_file_count": 2,
+                "recorded_execution_archive_file_count": 2,
+                "recorded_backup_count": 2,
+            },
+            "cleanup_scope": {
+                "operation_count": 2,
+                "operations": [
+                    {
+                        "operation_id": "empty-momcozy-dir-0001",
+                        "operation_type": "remove_empty_directory",
+                        "skill": "demo-a",
+                        "directory_path": "skills/demo-a/tests/momcozy",
+                        "execution_status": "planned_not_executed",
+                    },
+                    {
+                        "operation_id": "empty-momcozy-dir-0002",
+                        "operation_type": "remove_empty_directory",
+                        "skill": "demo-b",
+                        "directory_path": "skills/demo-b/tests/momcozy",
+                        "execution_status": "planned_not_executed",
+                    },
+                ],
+            },
+        },
+    )
+
+
+def test_execute_empty_momcozy_directory_cleanup_blocks_without_authorization(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "skills/demo-a/tests/momcozy").mkdir(parents=True)
+    (tmp_path / "skills/demo-b/tests/momcozy").mkdir(parents=True)
+    plan_path = tmp_path / "docs/workflows/cleanup-plan.json"
+    write_empty_directory_cleanup_plan(plan_path)
+
+    result = execute_empty_momcozy_cleanup.execute_cleanup(
+        tmp_path,
+        Path("docs/workflows/cleanup-plan.json"),
+        authorized=False,
+        backup_base=tmp_path / "backup",
+        run_id="run-001",
+    )
+
+    assert result["decision"] == "blocked_before_deletion"
+    assert result["blocking_issue_count"] == 1
+    assert (tmp_path / "skills/demo-a/tests/momcozy").exists()
+    assert (tmp_path / "skills/demo-b/tests/momcozy").exists()
+
+
+def test_execute_empty_momcozy_directory_cleanup_deletes_empty_dirs(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "skills/demo-a/tests/momcozy").mkdir(parents=True)
+    (tmp_path / "skills/demo-b/tests/momcozy").mkdir(parents=True)
+    archive_dir = tmp_path / "archive/experiments/legacy-momcozy/demo-a"
+    archive_dir.mkdir(parents=True)
+    (archive_dir / "scenario-output.md").write_text("# archived\n", encoding="utf-8")
+    (archive_dir / "phase-a-validation.json").write_text("{}\n", encoding="utf-8")
+    plan_path = tmp_path / "docs/workflows/cleanup-plan.json"
+    write_empty_directory_cleanup_plan(plan_path)
+
+    result = execute_empty_momcozy_cleanup.execute_cleanup(
+        tmp_path,
+        Path("docs/workflows/cleanup-plan.json"),
+        authorized=True,
+        backup_base=tmp_path / "backup",
+        run_id="run-001",
+    )
+
+    manifest_path = tmp_path / "backup/run-001/empty-momcozy-directory-manifest.json"
+
+    assert result["decision"] == "executed_empty_directory_cleanup"
+    assert result["deleted_directory_count"] == 2
+    assert result["backup_manifest_count"] == 2
+    assert not (tmp_path / "skills/demo-a/tests/momcozy").exists()
+    assert not (tmp_path / "skills/demo-b/tests/momcozy").exists()
+    assert manifest_path.exists()
+    assert result["post_execution_state"]["momcozy_directory_count"] == 0
+    assert result["post_execution_state"]["archive_file_count"] == 2
+
+
+def test_execute_empty_momcozy_directory_cleanup_markdown_report_has_frontmatter() -> None:
+    result = {
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "deletion_authorization_status": "explicit_user_authorized",
+        "decision": "executed_empty_directory_cleanup",
+        "run_id": "run-001",
+        "cleanup_plan_path": "docs/workflows/cleanup-plan.json",
+        "backup_root": "/tmp/backup/run-001",
+        "planned_delete_count": 0,
+        "deleted_directory_count": 0,
+        "backup_manifest_count": 0,
+        "blocking_issue_count": 0,
+        "post_execution_state": {
+            "momcozy_directory_count": 0,
+            "momcozy_remaining_file_count": 0,
+            "archive_file_count": 0,
+        },
+        "issues": [],
+    }
+
+    markdown = execute_empty_momcozy_cleanup.render_markdown(
+        result,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: 空 Momcozy 目录清理执行结果")
+    assert "Evidence grade remains `L2-fixture-or-dry-run`" in markdown

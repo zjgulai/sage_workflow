@@ -1,0 +1,35 @@
+{
+  "skill": "da-ecommerce-ml-modeling-advisor",
+  "case_slug": "momcozy-repurchase-modeling-plan",
+  "fixture_type": "modeling_plan_fixture",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "status": "pass",
+  "created": "2026-06-11",
+  "acceptance": {
+    "business_decision_first": true,
+    "label_window_defined": true,
+    "leakage_control": true,
+    "time_based_validation": true,
+    "business_action_mapping": true,
+    "no_training_claim": true
+  },
+  "forbidden_claims": [
+    "The model has been trained.",
+    "The model is production-ready.",
+    "The reported metrics are real performance."
+  ],
+  "result": "pass",
+  "confidence": "medium",
+  "data_source": "Virtual Fixture",
+  "checks": {
+    "trigger_accuracy": "pass",
+    "input_completeness": "pass",
+    "output_boundary": "pass",
+    "evidence_traceability": "pass",
+    "no_fabrication": "pass",
+    "actionability": "pass",
+    "residual_risk": "pass"
+  },
+  "optimization_required": false,
+  "success_case_path": "examples/da-ecommerce-ml-modeling-advisor-success-case-momcozy-repurchase-modeling-plan-stable.md"
+}

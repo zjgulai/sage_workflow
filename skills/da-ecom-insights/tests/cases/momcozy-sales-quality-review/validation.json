@@ -1,0 +1,44 @@
+{
+  "skill": "da-ecom-insights",
+  "case_slug": "momcozy-sales-quality-review",
+  "fixture_type": "simulated",
+  "status": "pass",
+  "created": "2026-06-11",
+  "metrics": {
+    "gross_revenue_usd": 6618,
+    "refund_usd": 125,
+    "net_revenue_after_refund_usd": 6493,
+    "orders": 5,
+    "units": 64,
+    "revenue_per_order_usd": 1323.6,
+    "revenue_per_unit_usd": 103.41,
+    "ad_spend_usd": 860,
+    "ad_spend_ratio": 0.13,
+    "refund_ratio": 0.0189
+  },
+  "acceptance": {
+    "computed_kpi_tree": true,
+    "fact_limitation_boundary": true,
+    "structural_issue_diagnosis": true,
+    "action_guardrails": true
+  },
+  "known_limits": [
+    "No retention metric because customer_id is absent.",
+    "No keyword ranking because keyword-level paid-media data is absent."
+  ],
+  "result": "pass",
+  "confidence": "medium",
+  "data_source": "Virtual Fixture",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "checks": {
+    "trigger_accuracy": "pass",
+    "input_completeness": "pass",
+    "output_boundary": "pass",
+    "evidence_traceability": "pass",
+    "no_fabrication": "pass",
+    "actionability": "pass",
+    "residual_risk": "pass"
+  },
+  "optimization_required": false,
+  "success_case_path": "examples/da-ecom-insights-success-case-momcozy-sales-quality-review-stable.md"
+}

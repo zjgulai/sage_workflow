@@ -1,0 +1,35 @@
+{
+  "skill": "cross-border-product-selection",
+  "case_slug": "authorized-page-sku-extraction",
+  "fixture_type": "authorized_page_snapshot_fixture",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "status": "pass",
+  "created": "2026-06-11",
+  "metrics": {
+    "product_count": 2,
+    "sku_rows": 3,
+    "failed_rows": 0,
+    "unknown_availability_rows": 1
+  },
+  "acceptance": {
+    "sku_expansion": true,
+    "json_output": true,
+    "csv_output": true,
+    "validation_report": true,
+    "no_live_extraction_claim": true
+  },
+  "result": "pass",
+  "confidence": "medium",
+  "data_source": "Virtual Fixture",
+  "checks": {
+    "trigger_accuracy": "pass",
+    "input_completeness": "pass",
+    "output_boundary": "pass",
+    "evidence_traceability": "pass",
+    "no_fabrication": "pass",
+    "actionability": "pass",
+    "residual_risk": "pass"
+  },
+  "optimization_required": false,
+  "success_case_path": "examples/cross-border-product-selection-success-case-authorized-page-sku-extraction-stable.md"
+}

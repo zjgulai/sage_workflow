@@ -1,0 +1,46 @@
+{
+  "skill": "mkt-paid-ads",
+  "case_slug": "momcozy-ppc-budget-reallocation",
+  "fixture_type": "simulated",
+  "status": "pass",
+  "created": "2026-06-11",
+  "metrics": {
+    "total_spend_usd": 3086,
+    "total_sales_usd": 27181,
+    "total_orders": 169,
+    "blended_acos": 0.1135,
+    "blended_cpa_usd": 18.26,
+    "campaign_acos": {
+      "hands_free_breast_pump_exact": 0.0893,
+      "quiet_wearable_pump_phrase": 0.1698,
+      "leise_milchpumpe_phrase": 0.1456,
+      "tire_lait_mains_libres_broad": 0.1598
+    }
+  },
+  "acceptance": {
+    "metric_computation": true,
+    "campaign_action_mapping": true,
+    "approval_guardrails": true,
+    "no_automatic_mutation": true
+  },
+  "known_limits": [
+    "No impression or placement data is included.",
+    "No inventory constraint data is included.",
+    "Product claims require external verification before launch."
+  ],
+  "result": "pass",
+  "confidence": "medium",
+  "data_source": "Virtual Fixture",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "checks": {
+    "trigger_accuracy": "pass",
+    "input_completeness": "pass",
+    "output_boundary": "pass",
+    "evidence_traceability": "pass",
+    "no_fabrication": "pass",
+    "actionability": "pass",
+    "residual_risk": "pass"
+  },
+  "optimization_required": false,
+  "success_case_path": "examples/mkt-paid-ads-success-case-momcozy-ppc-budget-reallocation-stable.md"
+}

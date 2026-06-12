@@ -1,0 +1,35 @@
+{
+  "skill": "scm-main-hub",
+  "case_slug": "inventory-supplier-logistics-routing",
+  "fixture_type": "supply_chain_routing_fixture",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "status": "pass",
+  "created": "2026-06-11",
+  "metrics": {
+    "sub_skill_steps": 4,
+    "avg_sales_units_per_day": 46,
+    "promo_spike_units_per_day": 70,
+    "lead_time_days_after": 35,
+    "logistics_delay_days": 6
+  },
+  "acceptance": {
+    "routing_order": true,
+    "deliverables_per_subskill": true,
+    "side_effect_block": true,
+    "approval_gate": true
+  },
+  "result": "pass",
+  "confidence": "medium",
+  "data_source": "Virtual Fixture",
+  "checks": {
+    "trigger_accuracy": "pass",
+    "input_completeness": "pass",
+    "output_boundary": "pass",
+    "evidence_traceability": "pass",
+    "no_fabrication": "pass",
+    "actionability": "pass",
+    "residual_risk": "pass"
+  },
+  "optimization_required": false,
+  "success_case_path": "examples/scm-main-hub-success-case-inventory-supplier-logistics-routing-stable.md"
+}
