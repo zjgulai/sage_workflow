@@ -1493,6 +1493,58 @@ Batch 8-D 执行后审计结果：
 
 说明：Batch 8-D 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和输出标记可回归，不声明真实公司调研、真实商品页抓取、真实订单读取、真实 VOC 采集、真实广告投放、真实 SEO 排名、真实模型训练或真实经营收益。
 
+## 19. Batch 8-E：跨境长尾分析案例资产 L3 回归提升
+
+范围：从剩余 L2 队列中选择 10 个具备稳定 validation 字段、明确 success-case 链接和可断言业务边界的跨境长尾分析类 Skill。
+
+目标：
+
+- 为每个对象补一个 Python 回归测试。
+- 校验 `validation.json` 中的 `skill`、`case_slug`、`result`、`evidence_grade`、`checks` 与 `success_case_path`。
+- 校验 `scenario-output.md` 中的关键业务、边界或证据标记。
+- 不把本地案例资产回归升级为真实平台、真实供应商、真实 PIM、真实市场趋势或生产执行证据。
+
+执行状态：已完成。
+
+Batch 8-E 新增正式索引：
+
+- `docs/workflows/workflow-l3-case-asset-regressions-batch8e-stable.md`
+
+Batch 8-E 覆盖对象：
+
+- `cbec-amazon-listing-expert`
+- `cbec-bestseller-pattern-analyzer`
+- `cbec-category-sourcing-report`
+- `cbec-customer-voice-analyzer`
+- `cbec-intelligence-radar`
+- `cbec-market-insight-selector`
+- `cbec-market-viability-auditor`
+- `cbec-product-attribute-analyzer`
+- `cbec-product-data-analyzer`
+- `cbec-trend-timing-analyzer`
+
+Batch 8-E 执行后审计结果：
+
+| 指标 | 数量 |
+|---|---:|
+| 正式 Skill 总数 | 81 |
+| 有 success-case 的 Skill | 81 |
+| 有 `tests/cases` 的 Skill | 81 |
+| 有 Python 回归测试的 Skill | 61 |
+| Gate issues | 0 |
+
+覆盖等级：
+
+| Level | 数量 |
+|---|---:|
+| L0 | 0 |
+| L1 | 0 |
+| L2 | 20 |
+| L3 | 61 |
+| missing | 0 |
+
+说明：Batch 8-E 的证据等级是 `L2-fixture-or-dry-run` 加本地 Python 回归测试。它证明案例资产字段和输出标记可回归，不声明真实 Amazon/Etsy/Shopify 数据读取、真实供应商询价、真实样品测试、真实 PIM 质量、真实市场进入、真实趋势验证或真实经营收益。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。

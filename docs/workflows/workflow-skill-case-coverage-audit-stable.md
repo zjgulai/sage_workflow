@@ -26,7 +26,7 @@ source: human+ai
 - With momcozy output: 0
 - With case tests: 81
 - With success cases: 81
-- With Python tests: 51
+- With Python tests: 61
 - Gate issues: 0
 
 ## 3. 覆盖等级
@@ -35,8 +35,8 @@ source: human+ai
 |---|---:|---|
 | L0 | 0 | 只有 Skill 目录或说明，缺少案例证据 |
 | L1 | 0 | 有统一模拟输出或旧场景输出 |
-| L2 | 30 | 有 `tests/cases` 与 success-case 闭环 |
-| L3 | 51 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
+| L2 | 20 | 有 `tests/cases` 与 success-case 闭环 |
+| L3 | 61 | 有 Python 回归测试；若无 `tests/cases`，仍需补人工案例 |
 | missing | 0 | 目录缺失或无法识别 |
 
 ## 4. 全量明细
@@ -47,20 +47,20 @@ source: human+ai
 | `bm-marketing-content-suite` | L2 | 0 | 1 | 1 | 0 |
 | `bm-viral-video-analyzer` | L2 | 0 | 1 | 1 | 0 |
 | `cbec-ai-product-designer` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-amazon-listing-expert` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-bestseller-pattern-analyzer` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-category-sourcing-report` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-customer-voice-analyzer` | L2 | 0 | 1 | 1 | 0 |
+| `cbec-amazon-listing-expert` | L3 | 0 | 1 | 1 | 1 |
+| `cbec-bestseller-pattern-analyzer` | L3 | 0 | 1 | 1 | 1 |
+| `cbec-category-sourcing-report` | L3 | 0 | 1 | 1 | 1 |
+| `cbec-customer-voice-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-etsy-seo-optimizer` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-intelligence-radar` | L2 | 0 | 1 | 1 | 0 |
+| `cbec-intelligence-radar` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-logo-designer` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-market-insight-selector` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-market-viability-auditor` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-product-attribute-analyzer` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-product-data-analyzer` | L2 | 0 | 1 | 1 | 0 |
+| `cbec-market-insight-selector` | L3 | 0 | 1 | 1 | 1 |
+| `cbec-market-viability-auditor` | L3 | 0 | 1 | 1 | 1 |
+| `cbec-product-attribute-analyzer` | L3 | 0 | 1 | 1 | 1 |
+| `cbec-product-data-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `cbec-scenario-product-scout` | L2 | 0 | 1 | 1 | 0 |
 | `cbec-tech-pack-generator` | L2 | 0 | 1 | 1 | 0 |
-| `cbec-trend-timing-analyzer` | L2 | 0 | 1 | 1 | 0 |
+| `cbec-trend-timing-analyzer` | L3 | 0 | 1 | 1 | 1 |
 | `com-knowledge-extractor` | L3 | 0 | 1 | 1 | 1 |
 | `company-research` | L3 | 0 | 1 | 1 | 1 |
 | `cross-border-product-selection` | L3 | 0 | 1 | 2 | 1 |
