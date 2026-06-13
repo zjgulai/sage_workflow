@@ -2436,3 +2436,47 @@ L3+ 当前策略结果：
 | layout 单测 | 62 passed |
 
 说明：Batch 3 当前仍是 `L2-fixture-or-dry-run` / `candidate-pool-only` 策略资产。它证明剩余 L3 候选的用户提供只读导出治理边界已经可复核，不声明任何用户导出已经提交、不声明外部生产系统已读取、不声明客户数据已采集、不声明任何对象已经晋升为 `L3-production-read-only`。
+
+## 41. L3+：Batch 3 用户提供导出 Manifest 门禁与模板
+
+范围：为 Batch 3 候选池补齐用户提供脱敏只读导出的 manifest validator 和示例模板。该步骤仍不读取真实导出文件正文，不连接外部平台，不验证客户数据，只验证 manifest 的结构、安全声明、候选池匹配和禁止动作确认。
+
+目标：
+
+- 新增 `layout/scripts/validate_l3_batch3_user_export_manifest.py`。
+- 支持生成 manifest JSON 模板和 Markdown 使用说明。
+- 支持 `--allow-template` 模式校验模板形状，但默认严格模式禁止模板占位值冒充真实 manifest。
+- 校验 `skill` 必须属于 Batch 3 candidate pool，`source_type` 必须属于该 Skill 允许的 `user_provided_sources`。
+- 校验 manifest 不得嵌入 `records`、`rows`、`content`、`raw_text`、`customer_data`、`credentials` 等源数据或敏感内容字段。
+- 校验 `network_access_required=False`、`external_system_read_performed=False`、`live_side_effect_performed=False`、`source_file_content_embedded=False` 和 `query_execution_performed_by_script=False`。
+- 在 `tests/layout/test_layout_scripts.py` 中补充模板模式通过、模板冒充真实 manifest 阻断、嵌入内容和未知候选阻断、Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-template-stable.md`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-template-data-stable.json`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-validator-stable.md`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-validator-data-stable.json`
+
+L3+ 当前门禁结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Validation mode | template-only |
+| Manifest template mode | True |
+| Candidate pool match | True |
+| Source type allowed for skill | True |
+| Source file content read | False |
+| Required key issues | 0 |
+| Schema issues | 0 |
+| Template placeholder issues | 0 |
+| Strategy issues | 0 |
+| Safety flag issues | 0 |
+| Forbidden content issues | 0 |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 66 passed |
+
+说明：该门禁通过只证明模板 manifest 的形状和安全声明可接受。真实用户导出仍必须提交非模板 manifest，并在后续 evidence package 中验证脱敏文件 manifest；不得把模板门禁通过写成真实生产读取、客户授权、客户数据采集或 `L3-production-read-only` 晋升。
