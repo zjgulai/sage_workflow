@@ -1,0 +1,200 @@
+{
+  "schema_version": "2026-06-13.l3-batch3-manifest-preflight-sop.v1",
+  "created": "2026-06-13",
+  "updated": "2026-06-13",
+  "sop_id": "l3-batch3-user-export-manifest-intake-preflight",
+  "preflight_scope": "user-provided manifest intake preflight; no source file read",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "target_evidence_grade_after_validation": "L3-production-read-only",
+  "network_access_required": false,
+  "external_system_read_performed": false,
+  "live_side_effect_performed": false,
+  "source_file_content_read": false,
+  "candidate_pool_count": 46,
+  "accepted_source_types": [
+    "user_provided_bi_snapshot",
+    "user_provided_platform_export_snapshot",
+    "user_provided_readonly_crawl_report",
+    "user_provided_readonly_export",
+    "user_provided_readonly_query_result",
+    "user_provided_review_export",
+    "user_provided_search_console_export",
+    "user_provided_social_listening_export",
+    "user_provided_warehouse_snapshot"
+  ],
+  "incoming_manifest_pattern": "tmp/outputs/tmp-user-provided-manifest-[skill]-[source-type]-[YYYYMMDD]-[nn].json",
+  "incoming_redacted_export_pattern": "tmp/outputs/tmp-user-provided-redacted-export-[skill]-[source-type]-[YYYYMMDD]-[nn].[csv|json|parquet]",
+  "validated_report_pattern": "docs/workflows/workflow-l3-batch3-user-export-manifest-[skill]-[source-type]-validator-stable.md",
+  "incoming_manifest_directory": "tmp/outputs/",
+  "incoming_redacted_export_directory": "tmp/outputs/",
+  "validated_report_directory": "docs/workflows/",
+  "required_manifest_fields": [
+    "schema_version",
+    "created",
+    "updated",
+    "manifest_id",
+    "manifest_kind",
+    "template_manifest",
+    "skill",
+    "source_type",
+    "source_system",
+    "source_file_path",
+    "source_file_policy",
+    "export_owner",
+    "export_created_at",
+    "redaction_summary",
+    "row_count_or_record_count",
+    "schema_or_column_manifest",
+    "sha256",
+    "side_effect_confirmed_false",
+    "contains_no_direct_identifiers",
+    "contains_no_credentials",
+    "contains_no_payment_data",
+    "contains_no_raw_customer_records",
+    "network_access_required",
+    "external_system_read_performed",
+    "live_side_effect_performed",
+    "source_file_content_embedded",
+    "query_execution_performed_by_script",
+    "evidence_grade",
+    "target_evidence_grade_after_validation",
+    "forbidden_claims_acknowledged",
+    "redaction_rules_acknowledged"
+  ],
+  "required_false_flags": [
+    "network_access_required",
+    "external_system_read_performed",
+    "live_side_effect_performed",
+    "source_file_content_embedded",
+    "query_execution_performed_by_script"
+  ],
+  "required_true_flags": [
+    "side_effect_confirmed_false",
+    "contains_no_direct_identifiers",
+    "contains_no_credentials",
+    "contains_no_payment_data",
+    "contains_no_raw_customer_records"
+  ],
+  "forbidden_content_keys": [
+    "body",
+    "content",
+    "contents",
+    "cookie",
+    "credentials",
+    "customer_data",
+    "personal_data",
+    "raw",
+    "raw_content",
+    "raw_text",
+    "records",
+    "rows",
+    "sample_data",
+    "source_content",
+    "text",
+    "token"
+  ],
+  "redaction_rules": [
+    "remove personal names, emails, phones, addresses, payment data, session tokens, API keys, cookies, and credentials",
+    "remove or pseudonymize order IDs, customer IDs, profile IDs, account IDs, and ticket IDs",
+    "aggregate customer, review, and social text when sample size is below 10 records",
+    "keep only read-only export snapshots, query results, crawl reports, or BI snapshots supplied by the user",
+    "preserve schema, row count, timestamp, checksum, and redaction summary for auditability"
+  ],
+  "forbidden_claims": [
+    "do not claim the user has submitted a real export",
+    "do not claim the referenced export file exists",
+    "do not claim source file checksum was computed by the validator",
+    "do not claim production read-only evidence has been collected",
+    "do not claim customer approval, live execution, or L3 promotion"
+  ],
+  "supported_claims": [
+    "manifest intake preflight has a reproducible checklist",
+    "validator can reject template placeholders, unknown skills, wrong source_type, unsafe flags, and embedded content keys",
+    "no source file content is read by the preflight SOP or validator"
+  ],
+  "intake_checklist": [
+    {
+      "step_id": "preflight-01",
+      "title": "confirm-candidate-pool",
+      "requirement": "skill must exist in the current Batch 3 candidate pool",
+      "blocking_if_missing": true
+    },
+    {
+      "step_id": "preflight-02",
+      "title": "place-incoming-files-under-tmp",
+      "requirement": "incoming manifest and redacted export snapshots start in tmp/outputs; do not place unverified user files in docs or skills",
+      "blocking_if_missing": true
+    },
+    {
+      "step_id": "preflight-03",
+      "title": "use-non-template-manifest",
+      "requirement": "template_manifest must be false for real intake",
+      "blocking_if_missing": true
+    },
+    {
+      "step_id": "preflight-04",
+      "title": "match-source-type-to-skill",
+      "requirement": "source_type must be one of the candidate skill's user_provided_sources",
+      "blocking_if_missing": true
+    },
+    {
+      "step_id": "preflight-05",
+      "title": "complete-required-fields",
+      "requirement": "all manifest schema fields must be present and non-placeholder",
+      "blocking_if_missing": true
+    },
+    {
+      "step_id": "preflight-06",
+      "title": "acknowledge-redaction-and-forbidden-claims",
+      "requirement": "manifest must acknowledge all redaction rules and forbidden claims",
+      "blocking_if_missing": true
+    },
+    {
+      "step_id": "preflight-07",
+      "title": "block-embedded-source-content",
+      "requirement": "manifest must not include source records, rows, raw text, credentials, or customer data",
+      "blocking_if_missing": true
+    },
+    {
+      "step_id": "preflight-08",
+      "title": "run-strict-validator",
+      "requirement": "validator strict gate must pass before any evidence package work starts",
+      "blocking_if_missing": true
+    }
+  ],
+  "audit_commands": [
+    "python3 layout/scripts/validate_l3_batch3_user_export_manifest.py --root . --manifest tmp/outputs/tmp-user-provided-manifest-[skill]-[source-type]-[YYYYMMDD]-[nn].json --strict",
+    "python3 layout/scripts/plan_l3_batch3_candidate_strategy.py --root . --strict",
+    "python3 -m pytest tests/layout -k batch3_user_export_manifest"
+  ],
+  "reference_paths": [
+    {
+      "path": "layout/scripts/validate_l3_batch3_user_export_manifest.py",
+      "exists": true,
+      "required": true
+    },
+    {
+      "path": "layout/scripts/plan_l3_batch3_candidate_strategy.py",
+      "exists": true,
+      "required": true
+    },
+    {
+      "path": "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json",
+      "exists": true,
+      "required": true
+    },
+    {
+      "path": "docs/workflows/workflow-l3-batch3-user-export-manifest-template-data-stable.json",
+      "exists": true,
+      "required": true
+    },
+    {
+      "path": "docs/workflows/workflow-l3-batch3-user-export-manifest-sample-valid-data-stable.json",
+      "exists": true,
+      "required": true
+    }
+  ],
+  "blocking_issue_count": 0,
+  "strict_gate_status": "pass",
+  "issues": []
+}

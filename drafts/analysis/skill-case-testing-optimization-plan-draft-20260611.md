@@ -2524,3 +2524,44 @@ L3+ 当前 sample 门禁结果：
 | layout 单测 | 69 passed |
 
 说明：该 sample 通过只证明“非模板 manifest 的最小合规形状”能被 validator 接受。它仍是 `L2-fixture-or-dry-run` 级治理夹具，不是用户真实导出，不是生产只读证据，不得声明任何对象已晋升为 `L3-production-read-only`。
+
+## 43. L3+：Batch 3 Manifest 接收前 Preflight SOP
+
+范围：在模板、sample 和 validator 之后，建立真实 manifest 接收前的一页 SOP。该 SOP 只定义用户提交前的命名、放置目录、脱敏声明、禁止字段和审计命令，不接收真实导出文件，不读取导出正文，不计算真实文件 checksum，不证明生产读取或客户授权。
+
+目标：
+
+- 新增 `layout/scripts/build_l3_batch3_manifest_preflight_sop.py`。
+- 从 Batch 3 strategy 和 manifest validator 常量生成 SOP，避免手写规则漂移。
+- 明确 incoming manifest 和 redacted export 在通过 validator 前只进入 `tmp/outputs/`。
+- 明确 validated report 才进入 `docs/workflows/`。
+- 固化 incoming manifest 命名公式：`tmp/outputs/tmp-user-provided-manifest-[skill]-[source-type]-[YYYYMMDD]-[nn].json`。
+- 固化 incoming redacted export 命名公式：`tmp/outputs/tmp-user-provided-redacted-export-[skill]-[source-type]-[YYYYMMDD]-[nn].[csv|json|parquet]`。
+- 固化禁止字段：`records`、`rows`、`content`、`raw_text`、`customer_data`、`credentials`、`token`、`cookie` 等。
+- 固化审计命令：manifest strict validator、Batch 3 strategy gate、layout manifest 测试子集。
+- 在 `tests/layout/test_layout_scripts.py` 中补充 SOP 通过路径、缺 reference path fail-closed 和 Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-batch3-manifest-preflight-sop-stable.md`
+- `docs/workflows/workflow-l3-batch3-manifest-preflight-sop-data-stable.json`
+
+L3+ 当前 SOP 门禁结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Candidate pool count | 46 |
+| Incoming manifest directory | `tmp/outputs/` |
+| Incoming redacted export directory | `tmp/outputs/` |
+| Validated report directory | `docs/workflows/` |
+| Source file content read | False |
+| Network access required | False |
+| External system read performed | False |
+| Live side effect performed | False |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 72 passed |
+
+说明：该 SOP 通过只证明“接收前流程、命名、目录和审计命令”已经可复核。它仍是 `L2-fixture-or-dry-run` 级治理资产，不代表用户已提交真实 manifest，不代表导出文件存在，不代表生产只读证据已采集，也不得声明任何对象已晋升为 `L3-production-read-only`。
