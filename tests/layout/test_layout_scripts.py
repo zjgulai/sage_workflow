@@ -72,6 +72,10 @@ build_l3_batch3_manifest_preflight_sop = load_module(
     "build_l3_batch3_manifest_preflight_sop",
     REPO_ROOT / "layout/scripts/build_l3_batch3_manifest_preflight_sop.py",
 )
+run_l3_batch3_manifest_intake_dry_run = load_module(
+    "run_l3_batch3_manifest_intake_dry_run",
+    REPO_ROOT / "layout/scripts/run_l3_batch3_manifest_intake_dry_run.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -2330,6 +2334,124 @@ def test_build_l3_batch3_manifest_preflight_sop_markdown_has_frontmatter() -> No
     assert "当前证据等级：`L2-fixture-or-dry-run`" in markdown
     assert "tmp/outputs/" in markdown
     assert "不接收真实导出文件" in markdown
+
+
+def test_run_l3_batch3_manifest_intake_dry_run_allows_empty_queue(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_manifest_preflight_assets(tmp_path, monkeypatch)
+
+    report = run_l3_batch3_manifest_intake_dry_run.build_report(tmp_path)
+
+    assert report["strict_gate_status"] == "pass"
+    assert report["intake_mode"] == "dry-run"
+    assert report["manifest_count"] == 0
+    assert report["empty_queue_allowed"] is True
+    assert report["source_file_content_read"] is False
+    assert report["file_move_performed"] is False
+    assert report["archive_performed"] is False
+    assert report["evidence_grade_promoted"] is False
+    assert report["blocking_issue_count"] == 0
+
+
+def test_run_l3_batch3_manifest_intake_dry_run_validates_matching_manifest(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_manifest_preflight_assets(tmp_path, monkeypatch)
+    manifest = validate_l3_batch3_user_export_manifest.build_sample_manifest(
+        skill="cbec-customer-voice-analyzer",
+        source_type="user_provided_platform_export_snapshot",
+    )
+    manifest_path = (
+        tmp_path
+        / "tmp/outputs/tmp-user-provided-manifest-cbec-customer-voice-analyzer-user_provided_platform_export_snapshot-20260613-01.json"
+    )
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    report = run_l3_batch3_manifest_intake_dry_run.build_report(tmp_path)
+    manifest_report = report["manifest_reports"][0]
+
+    assert report["strict_gate_status"] == "pass"
+    assert report["manifest_count"] == 1
+    assert report["valid_manifest_count"] == 1
+    assert report["failed_manifest_count"] == 0
+    assert manifest_report["manifest_skill"] == "cbec-customer-voice-analyzer"
+    assert manifest_report["strict_gate_status"] == "pass"
+    assert manifest_report["source_file_content_read"] is False
+
+
+def test_run_l3_batch3_manifest_intake_dry_run_fails_invalid_manifest(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_manifest_preflight_assets(tmp_path, monkeypatch)
+    manifest = validate_l3_batch3_user_export_manifest.build_sample_manifest(
+        skill="cbec-customer-voice-analyzer",
+        source_type="user_provided_search_console_export",
+    )
+    manifest_path = (
+        tmp_path
+        / "tmp/outputs/tmp-user-provided-manifest-cbec-customer-voice-analyzer-user_provided_search_console_export-20260613-01.json"
+    )
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    report = run_l3_batch3_manifest_intake_dry_run.build_report(tmp_path)
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["strict_gate_status"] == "fail"
+    assert report["manifest_count"] == 1
+    assert report["valid_manifest_count"] == 0
+    assert report["failed_manifest_count"] == 1
+    assert report["manifest_validator_issue_count"] > 0
+    assert "B3INTAKE003" in codes
+
+
+def test_run_l3_batch3_manifest_intake_dry_run_markdown_has_frontmatter() -> None:
+    report = {
+        "intake_mode": "dry-run",
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "manifest_glob": "tmp/outputs/tmp-user-provided-manifest-*.json",
+        "empty_queue_allowed": True,
+        "manifest_count": 0,
+        "valid_manifest_count": 0,
+        "failed_manifest_count": 0,
+        "manifest_validator_issue_count": 0,
+        "source_file_content_read": False,
+        "file_move_performed": False,
+        "archive_performed": False,
+        "evidence_grade_promoted": False,
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "preflight_sop_status": "pass",
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "audit_commands": [
+            "python3 layout/scripts/run_l3_batch3_manifest_intake_dry_run.py --root . --strict"
+        ],
+        "issues": [],
+        "manifest_reports": [],
+    }
+
+    markdown = run_l3_batch3_manifest_intake_dry_run.render_markdown(
+        report,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 Batch 3 Manifest Intake Dry-run 报告")
+    assert "Intake mode: `dry-run`" in markdown
+    assert "不移动文件" in markdown
+    assert "不读取导出正文" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:
