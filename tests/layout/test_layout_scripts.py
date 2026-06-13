@@ -68,6 +68,10 @@ validate_l3_batch3_user_export_manifest = load_module(
     "validate_l3_batch3_user_export_manifest",
     REPO_ROOT / "layout/scripts/validate_l3_batch3_user_export_manifest.py",
 )
+build_l3_batch3_manifest_preflight_sop = load_module(
+    "build_l3_batch3_manifest_preflight_sop",
+    REPO_ROOT / "layout/scripts/build_l3_batch3_manifest_preflight_sop.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -620,6 +624,40 @@ def write_sample_l3_batch3_strategy_assets(root: Path, monkeypatch) -> None:
             ),
             encoding="utf-8",
         )
+
+
+def write_sample_l3_batch3_manifest_preflight_assets(root: Path, monkeypatch) -> None:
+    write_sample_l3_batch3_strategy_assets(root, monkeypatch)
+    scripts_dir = root / "layout/scripts"
+    scripts_dir.mkdir(parents=True, exist_ok=True)
+    for script_name in [
+        "validate_l3_batch3_user_export_manifest.py",
+        "plan_l3_batch3_candidate_strategy.py",
+    ]:
+        (scripts_dir / script_name).write_text("# test reference path\n", encoding="utf-8")
+
+    output_dir = root / "docs/workflows"
+    strategy = plan_l3_batch3_strategy.build_strategy(root)
+    (output_dir / "workflow-l3-batch3-candidate-strategy-data-stable.json").write_text(
+        json.dumps(strategy, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    template = validate_l3_batch3_user_export_manifest.build_template(
+        skill="cbec-customer-voice-analyzer",
+        source_type="user_provided_platform_export_snapshot",
+    )
+    (output_dir / "workflow-l3-batch3-user-export-manifest-template-data-stable.json").write_text(
+        json.dumps(template, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    sample = validate_l3_batch3_user_export_manifest.build_sample_manifest(
+        skill="cbec-customer-voice-analyzer",
+        source_type="user_provided_platform_export_snapshot",
+    )
+    (output_dir / "workflow-l3-batch3-user-export-manifest-sample-valid-data-stable.json").write_text(
+        json.dumps(sample, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 def test_audit_skill_case_coverage_reports_levels_and_zero_issues(tmp_path: Path) -> None:
@@ -2205,6 +2243,93 @@ def test_validate_l3_batch3_user_export_manifest_sample_markdown_has_frontmatter
     assert "Template manifest: `False`" in markdown
     assert "不读取导出文件正文" in markdown
     assert "不得用于声明 `L3-production-read-only`" in markdown
+
+
+def test_build_l3_batch3_manifest_preflight_sop_reports_intake_rules(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_manifest_preflight_assets(tmp_path, monkeypatch)
+
+    sop = build_l3_batch3_manifest_preflight_sop.build_sop(tmp_path)
+
+    assert sop["strict_gate_status"] == "pass"
+    assert sop["evidence_grade"] == "L2-fixture-or-dry-run"
+    assert sop["candidate_pool_count"] == 3
+    assert sop["incoming_manifest_directory"] == "tmp/outputs/"
+    assert sop["validated_report_directory"] == "docs/workflows/"
+    assert sop["source_file_content_read"] is False
+    assert sop["network_access_required"] is False
+    assert sop["external_system_read_performed"] is False
+    assert sop["live_side_effect_performed"] is False
+    assert "template_manifest" in sop["required_manifest_fields"]
+    assert "source_file_content_embedded" in sop["required_false_flags"]
+    assert "side_effect_confirmed_false" in sop["required_true_flags"]
+    assert "records" in sop["forbidden_content_keys"]
+    assert sop["incoming_manifest_pattern"].startswith("tmp/outputs/")
+    assert any(
+        "validate_l3_batch3_user_export_manifest.py" in command
+        for command in sop["audit_commands"]
+    )
+
+
+def test_build_l3_batch3_manifest_preflight_sop_fails_closed_on_missing_reference(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_manifest_preflight_assets(tmp_path, monkeypatch)
+    (
+        tmp_path
+        / "docs/workflows/workflow-l3-batch3-user-export-manifest-template-data-stable.json"
+    ).unlink()
+
+    sop = build_l3_batch3_manifest_preflight_sop.build_sop(tmp_path)
+    codes = {issue["code"] for issue in sop["issues"]}
+
+    assert sop["strict_gate_status"] == "fail"
+    assert sop["blocking_issue_count"] == 1
+    assert "B3PRE002" in codes
+
+
+def test_build_l3_batch3_manifest_preflight_sop_markdown_has_frontmatter() -> None:
+    sop = {
+        "sop_id": "l3-batch3-user-export-manifest-intake-preflight",
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "candidate_pool_count": 0,
+        "incoming_manifest_directory": "tmp/outputs/",
+        "incoming_redacted_export_directory": "tmp/outputs/",
+        "validated_report_directory": "docs/workflows/",
+        "source_file_content_read": False,
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "intake_checklist": [],
+        "incoming_manifest_pattern": "tmp/outputs/tmp-user-provided-manifest-[skill].json",
+        "incoming_redacted_export_pattern": "tmp/outputs/tmp-user-provided-redacted-export-[skill].csv",
+        "validated_report_pattern": "docs/workflows/workflow-l3-batch3-user-export-manifest-[skill]-validator-stable.md",
+        "required_manifest_fields": ["template_manifest"],
+        "required_false_flags": ["source_file_content_embedded"],
+        "required_true_flags": ["side_effect_confirmed_false"],
+        "forbidden_content_keys": ["records"],
+        "supported_claims": ["manifest intake preflight has a reproducible checklist"],
+        "forbidden_claims": ["do not claim production read-only evidence has been collected"],
+        "audit_commands": [
+            "python3 layout/scripts/validate_l3_batch3_user_export_manifest.py --root . --manifest tmp/outputs/example.json --strict"
+        ],
+        "issues": [],
+    }
+
+    markdown = build_l3_batch3_manifest_preflight_sop.render_markdown(
+        sop,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 Batch 3 Manifest 接收前 Preflight SOP")
+    assert "当前证据等级：`L2-fixture-or-dry-run`" in markdown
+    assert "tmp/outputs/" in markdown
+    assert "不接收真实导出文件" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:
