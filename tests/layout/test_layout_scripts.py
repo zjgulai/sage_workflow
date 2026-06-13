@@ -64,6 +64,10 @@ plan_l3_batch3_strategy = load_module(
     "plan_l3_batch3_candidate_strategy",
     REPO_ROOT / "layout/scripts/plan_l3_batch3_candidate_strategy.py",
 )
+validate_l3_batch3_user_export_manifest = load_module(
+    "validate_l3_batch3_user_export_manifest",
+    REPO_ROOT / "layout/scripts/validate_l3_batch3_user_export_manifest.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -1983,6 +1987,150 @@ def test_plan_l3_batch3_strategy_markdown_has_frontmatter() -> None:
     assert "Strategy mode: `candidate-pool-only`" in markdown
     assert "用户提供脱敏只读导出" in markdown
     assert "不授权任何 live action" in markdown
+
+
+def test_validate_l3_batch3_user_export_manifest_accepts_template_mode(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_strategy_assets(tmp_path, monkeypatch)
+    template = validate_l3_batch3_user_export_manifest.build_template(
+        skill="cbec-customer-voice-analyzer",
+        source_type="user_provided_platform_export_snapshot",
+    )
+    manifest_path = (
+        tmp_path
+        / "docs/workflows/workflow-l3-batch3-user-export-manifest-template-data-stable.json"
+    )
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(template, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    report = validate_l3_batch3_user_export_manifest.build_report(
+        tmp_path,
+        manifest_path=manifest_path,
+        allow_template=True,
+    )
+
+    assert report["strict_gate_status"] == "pass"
+    assert report["validation_mode"] == "template-only"
+    assert report["manifest_template_mode"] is True
+    assert report["candidate_pool_match"] is True
+    assert report["source_type_allowed_for_skill"] is True
+    assert report["source_file_content_read"] is False
+    assert report["network_access_required"] is False
+    assert report["external_system_read_performed"] is False
+    assert report["live_side_effect_performed"] is False
+    assert report["blocking_issue_count"] == 0
+
+
+def test_validate_l3_batch3_user_export_manifest_rejects_template_as_real_manifest(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_strategy_assets(tmp_path, monkeypatch)
+    template = validate_l3_batch3_user_export_manifest.build_template(
+        skill="cbec-customer-voice-analyzer",
+        source_type="user_provided_platform_export_snapshot",
+    )
+    manifest_path = tmp_path / "docs/workflows/template.json"
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(template, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    report = validate_l3_batch3_user_export_manifest.build_report(
+        tmp_path,
+        manifest_path=manifest_path,
+    )
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["strict_gate_status"] == "fail"
+    assert report["template_placeholder_issue_count"] > 0
+    assert "B3MAN008" in codes
+
+
+def test_validate_l3_batch3_user_export_manifest_rejects_content_and_unknown_skill(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_strategy_assets(tmp_path, monkeypatch)
+    manifest = validate_l3_batch3_user_export_manifest.build_template(
+        skill="not-a-batch3-skill",
+        source_type="user_provided_platform_export_snapshot",
+    )
+    manifest.update(
+        {
+            "template_manifest": False,
+            "source_system": "platform-export",
+            "source_file_path": "tmp/outputs/redacted-platform-export.csv",
+            "redaction_summary": "Removed direct identifiers and credentials.",
+            "row_count_or_record_count": 25,
+            "sha256": "a" * 64,
+            "source_file_content_embedded": True,
+            "records": [{"email": "person@example.com"}],
+        }
+    )
+    manifest_path = tmp_path / "docs/workflows/bad-manifest.json"
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    report = validate_l3_batch3_user_export_manifest.build_report(
+        tmp_path,
+        manifest_path=manifest_path,
+    )
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["strict_gate_status"] == "fail"
+    assert report["forbidden_content_issue_count"] > 0
+    assert report["safety_flag_issue_count"] > 0
+    assert report["strategy_issue_count"] > 0
+    assert {"B3MAN006", "B3MAN010", "B3MAN013"}.issubset(codes)
+
+
+def test_validate_l3_batch3_user_export_manifest_markdown_has_frontmatter() -> None:
+    report = {
+        "validation_scope": "user-provided redacted export manifest-only gate",
+        "validated_manifest_path": "docs/workflows/manifest.json",
+        "validation_mode": "template-only",
+        "allow_template": True,
+        "manifest_template_mode": True,
+        "manifest_skill": "cbec-customer-voice-analyzer",
+        "manifest_source_type": "user_provided_platform_export_snapshot",
+        "candidate_pool_match": True,
+        "source_type_allowed_for_skill": True,
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "target_evidence_grade_after_validation": "L3-production-read-only",
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "source_file_content_read": False,
+        "required_key_issue_count": 0,
+        "schema_issue_count": 0,
+        "template_placeholder_issue_count": 0,
+        "strategy_issue_count": 0,
+        "safety_flag_issue_count": 0,
+        "forbidden_content_issue_count": 0,
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "issues": [],
+    }
+
+    markdown = validate_l3_batch3_user_export_manifest.render_markdown(
+        report,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 Batch 3 用户提供导出 Manifest 门禁报告")
+    assert "Validation mode: `template-only`" in markdown
+    assert "不读取导出文件正文" in markdown
+    assert "真实脱敏导出文件仍需单独 evidence package" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:
