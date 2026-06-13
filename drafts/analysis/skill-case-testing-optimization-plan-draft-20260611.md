@@ -2480,3 +2480,47 @@ L3+ 当前门禁结果：
 | layout 单测 | 66 passed |
 
 说明：该门禁通过只证明模板 manifest 的形状和安全声明可接受。真实用户导出仍必须提交非模板 manifest，并在后续 evidence package 中验证脱敏文件 manifest；不得把模板门禁通过写成真实生产读取、客户授权、客户数据采集或 `L3-production-read-only` 晋升。
+
+## 42. L3+：Batch 3 非模板 Manifest 最小合规夹具
+
+范围：在模板门禁之后，补齐一个非模板 manifest 的最小合规样例，并建立 pass/fail 双路径回归。该样例使用假脱敏文件路径和合法 sha256 字符串，只验证 manifest 结构，不读取导出文件正文，不证明文件存在，不证明真实用户导出已经提交。
+
+目标：
+
+- 扩展 `layout/scripts/validate_l3_batch3_user_export_manifest.py`，新增 `--sample-json` 与 `--sample-md`。
+- 新增 `build_sample_manifest()`，生成 `template_manifest=False` 的最小合规样例。
+- 样例使用 `tmp/outputs/tmp-user-provided-redacted-platform-export-20260613-01.csv` 作为假脱敏文件路径。
+- 样例使用合法 64 位小写 hex sha256 字符串，但 validator 不读取文件正文，也不计算真实文件 checksum。
+- 补充 pass 路径测试：最小非模板 sample 通过 strict manifest gate。
+- 补充 fail 路径测试：候选 Skill 匹配但 `source_type` 不属于该 Skill 允许来源时触发 `B3MAN011`。
+- 补充 sample Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-sample-valid-stable.md`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-sample-valid-data-stable.json`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-sample-validator-stable.md`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-sample-validator-data-stable.json`
+
+L3+ 当前 sample 门禁结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Validation mode | real-manifest |
+| Manifest template mode | False |
+| Candidate pool match | True |
+| Source type allowed for skill | True |
+| Source file content read | False |
+| Required key issues | 0 |
+| Schema issues | 0 |
+| Template placeholder issues | 0 |
+| Strategy issues | 0 |
+| Safety flag issues | 0 |
+| Forbidden content issues | 0 |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 69 passed |
+
+说明：该 sample 通过只证明“非模板 manifest 的最小合规形状”能被 validator 接受。它仍是 `L2-fixture-or-dry-run` 级治理夹具，不是用户真实导出，不是生产只读证据，不得声明任何对象已晋升为 `L3-production-read-only`。
