@@ -2565,3 +2565,44 @@ L3+ 当前 SOP 门禁结果：
 | layout 单测 | 72 passed |
 
 说明：该 SOP 通过只证明“接收前流程、命名、目录和审计命令”已经可复核。它仍是 `L2-fixture-or-dry-run` 级治理资产，不代表用户已提交真实 manifest，不代表导出文件存在，不代表生产只读证据已采集，也不得声明任何对象已晋升为 `L3-production-read-only`。
+
+## 44. L3+：Batch 3 Manifest Intake Dry-run 执行器
+
+范围：在 preflight SOP 之后，建立真实 manifest intake 的 dry-run 执行器。该执行器只扫描 `tmp/outputs/` 中匹配命名的 manifest JSON，并调用 manifest validator 生成 intake report；不移动文件，不归档，不读取导出正文，不计算真实导出 checksum，不提升证据等级。
+
+目标：
+
+- 新增 `layout/scripts/run_l3_batch3_manifest_intake_dry_run.py`。
+- 默认扫描 `tmp/outputs/tmp-user-provided-manifest-*.json`。
+- 空队列默认允许通过，用于没有真实 incoming manifest 时的接收链路健康检查。
+- 支持 `--fail-on-empty`，用于需要强制存在 incoming manifest 的执行场景。
+- 对每个 manifest 调用 `validate_l3_batch3_user_export_manifest.py` 的 `build_report()`，只汇总 manifest 级 validator 结果。
+- 固定 `source_file_content_read=False`、`file_move_performed=False`、`archive_performed=False`、`evidence_grade_promoted=False`。
+- 在 `tests/layout/test_layout_scripts.py` 中补充空队列通过、合法 manifest 通过、错误 source_type manifest 失败、Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md`
+- `docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json`
+
+L3+ 当前 dry-run 结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Intake mode | dry-run |
+| Manifest count | 0 |
+| Valid manifests | 0 |
+| Failed manifests | 0 |
+| Manifest validator issues | 0 |
+| Source file content read | False |
+| File move performed | False |
+| Archive performed | False |
+| Evidence grade promoted | False |
+| Preflight SOP status | pass |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 76 passed |
+
+说明：该 dry-run 报告通过只证明 intake 执行器、preflight SOP 和 manifest validator 的空队列链路可复核。当前没有真实 incoming manifest，不代表用户已提交文件，不代表导出文件存在，不代表生产只读证据已采集，也不得声明任何对象已晋升为 `L3-production-read-only`。
