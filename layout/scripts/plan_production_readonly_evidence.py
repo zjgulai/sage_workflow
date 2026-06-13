@@ -4,6 +4,7 @@
 import argparse
 import csv
 import json
+import re
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -186,8 +187,15 @@ def flatten_fixture_text(payloads: list[dict[str, Any]]) -> str:
     return " ".join(chunks).lower()
 
 
+def marker_present(text: str, marker: str) -> bool:
+    if marker.strip() != marker:
+        return marker in f" {text} "
+    pattern = rf"(?<![a-z0-9]){re.escape(marker)}(?![a-z0-9])"
+    return re.search(pattern, text) is not None
+
+
 def marker_hits(text: str, markers: dict[str, str]) -> list[str]:
-    hits = sorted({label for marker, label in markers.items() if marker in text})
+    hits = sorted({label for marker, label in markers.items() if marker_present(text, marker)})
     return hits
 
 
@@ -203,11 +211,11 @@ def readonly_sources_for(skill_name: str, row: dict[str, str], evidence_text: st
     ).lower()
     sources = {"local_skill_assets", "local_case_assets", "local_layout_catalog"}
     for marker, source in READONLY_SOURCE_MARKERS.items():
-        if marker in text:
+        if marker_present(text, marker):
             sources.add(source)
     if skill_name.startswith(("kee-", "lute-skills-", "lute-llm", "com-")):
         sources.update({"local_knowledge_assets", "local_layout_index"})
-    if any(term in text for term in ("amazon", "ecommerce", "seo", "shop", "platform")):
+    if any(marker_present(text, term) for term in ("amazon", "ecommerce", "seo", "shop", "platform")):
         sources.add("user_provided_platform_export_snapshot")
     return sorted(sources)
 

@@ -77,15 +77,16 @@ python3 layout/scripts/plan_production_readonly_evidence.py --root . --frontmatt
 | External system read performed | False |
 | Live side effect performed | False |
 
-layout 单测新增 4 个 plan-only 测试，覆盖：
+layout 单测新增 plan-only 测试，覆盖：
 
 - 三类分类均可被识别。
 - 预案输出保持 `plan-only`。
 - 脚本不要求网络、不执行外部读取、不产生 live side effect。
 - 缺失 golden fixture context 时 strict gate 失败。
 - Markdown 报告带正式 frontmatter。
+- marker 匹配使用词边界，避免 `bi` 误命中 `compatibility`、`business` 或 `ability`。
 
-验证结果：`41 passed`。
+当前验证结果：`45 passed`。
 
 ## 4. 分类规则
 

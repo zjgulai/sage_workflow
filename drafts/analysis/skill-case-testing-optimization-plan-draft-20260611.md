@@ -2136,7 +2136,50 @@ L3+ 当前验证结果：
 
 说明：该预案仍是 `L2-fixture-or-dry-run` 证据。它证明本地规划完整、分类明确、side effect 边界关闭，不声明生产只读探测、外部平台读取、真实客户证据、真实审批授权或 live side effect 已经发生。
 
+## 34. L3+：只读证据采集清单 Batch 1
+
+范围：从 56 个 `l3_candidate_readonly` 中选择低风险本地资产批次。
+
+目标：
+
+- 新增 `layout/scripts/plan_l3_readonly_evidence_collection.py`，生成 batch1 只读证据采集清单。
+- 默认只选择不依赖用户平台导出、且属于知识工程/Skill 治理前缀的本地对象。
+- 为每个对象列出 required source paths、optional source paths、minimum evidence fields、required checks 和 prohibited actions。
+- 明确输出 `collection_mode=plan-only`、`network_access_required=False`、`external_system_read_performed=False`、`live_side_effect_performed=False`。
+- 修正 `plan_production_readonly_evidence.py` 的 marker 匹配规则，避免 `bi` 子串误判为 BI 只读快照来源。
+- 在 `tests/layout/test_layout_scripts.py` 中补充采集清单单测和 marker 词边界回归测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-readonly-evidence-collection-batch1-stable.md`
+
+Batch 1 覆盖对象：
+
+- `kee-semantic-bucketer`
+- `kee-semantic-density-analyzer`
+- `lute-skills-eval`
+- `kee-mece-knowledge-extractor`
+- `kee-semantic-document-chunker`
+- `lute-skills-creator`
+- `lute-skills-doctor`
+- `kee-knowledge-similarity-analyzer`
+
+L3+ 当前验证结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Source L3 candidates | 56 |
+| Local low-risk candidates | 8 |
+| Selected skills | 8 |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 45 passed |
+
+说明：该清单仍是 `L2-fixture-or-dry-run` 证据。它证明采集计划完整、来源限定为本地仓库资产、side effect 边界关闭，不声明本地证据包已经生成，也不声明任何 Skill 已晋升为 `L3-production-read-only`。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
-- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁与生产只读证据预案已完成。后续治理应从 `l3_candidate_readonly` 中选择低风险批次，生成只读证据采集清单；授权 live side effect 必须单独建账。
+- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案与 Batch 1 采集清单已完成。后续治理应生成本地只读证据包；授权 live side effect 必须单独建账。

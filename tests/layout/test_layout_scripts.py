@@ -44,6 +44,10 @@ plan_readonly_evidence = load_module(
     "plan_production_readonly_evidence",
     REPO_ROOT / "layout/scripts/plan_production_readonly_evidence.py",
 )
+plan_l3_readonly_collection = load_module(
+    "plan_l3_readonly_evidence_collection",
+    REPO_ROOT / "layout/scripts/plan_l3_readonly_evidence_collection.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -356,6 +360,34 @@ def write_golden_fixture(path: Path, overrides: dict | None = None) -> None:
         payload.update(overrides)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def write_readonly_collection_case(root: Path, skill_name: str) -> None:
+    skill_dir = root / "skills" / skill_name
+    (skill_dir / "SKILL.md").parent.mkdir(parents=True, exist_ok=True)
+    (skill_dir / "SKILL.md").write_text(
+        f"---\nname: {skill_name}\ndescription: Analyze local skill assets.\n---\n",
+        encoding="utf-8",
+    )
+    case_dir = skill_dir / "tests/cases/demo-case"
+    write_golden_fixture(
+        case_dir / "golden-fixture.json",
+        {
+            "skill": skill_name,
+            "case_slug": "demo-case",
+            "evidence_boundary": "fixture-only local governance contract; no production write",
+        },
+    )
+    write_markdown(
+        case_dir / "scenario-output.md",
+        f"{skill_name} 输出",
+        skill_name,
+        "test-output-demo-case",
+    )
+    (case_dir / "validation.json").write_text(
+        '{"skill": "%s", "case_slug": "demo-case", "result": "pass"}\n' % skill_name,
+        encoding="utf-8",
+    )
 
 
 def test_audit_skill_case_coverage_reports_levels_and_zero_issues(tmp_path: Path) -> None:
@@ -881,6 +913,35 @@ def test_plan_production_readonly_evidence_is_plan_only(tmp_path: Path) -> None:
     )
 
 
+def test_plan_production_readonly_evidence_uses_token_marker_matching(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "demo-analyzer",
+                "description": "Analyze compatibility and business ability evidence",
+                "complexity": "complex",
+            }
+        ],
+    )
+    write_golden_fixture(
+        tmp_path / "skills/demo-analyzer/tests/cases/demo-case/golden-fixture.json",
+        {
+            "skill": "demo-analyzer",
+            "case_slug": "demo-case",
+            "evidence_boundary": "fixture-only analyzer contract; no production write",
+        },
+    )
+
+    plan = plan_readonly_evidence.build_plan(tmp_path)
+
+    assert "user_provided_bi_snapshot" not in plan["entries"][0]["readonly_sources"]
+
+
 def test_plan_production_readonly_evidence_blocks_missing_fixture_context(
     tmp_path: Path,
 ) -> None:
@@ -931,6 +992,113 @@ def test_plan_production_readonly_evidence_markdown_report_has_frontmatter() -> 
     assert markdown.startswith("---\ntitle: 生产只读证据采集预案")
     assert "Mutation mode: `plan-only`" in markdown
     assert "不连接外部系统" in markdown
+
+
+def test_plan_l3_readonly_collection_selects_local_low_risk_batch(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "知识工程",
+                "tech_type": "Knowledge",
+                "name": "kee-semantic-bucketer",
+                "description": "Bucket local skill governance tags",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "lute-skills-eval",
+                "description": "Evaluate local skill assets",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "品牌",
+                "tech_type": "Research",
+                "name": "bm-brand-voice-extractor",
+                "description": "Analyze local brand examples",
+                "complexity": "standard",
+            },
+        ],
+    )
+    for skill_name in [
+        "kee-semantic-bucketer",
+        "lute-skills-eval",
+        "bm-brand-voice-extractor",
+    ]:
+        write_readonly_collection_case(tmp_path, skill_name)
+
+    plan = plan_l3_readonly_collection.build_plan(tmp_path)
+    selected = [entry["skill"] for entry in plan["entries"]]
+
+    assert selected == ["kee-semantic-bucketer", "lute-skills-eval"]
+    assert plan["source_candidate_count"] == 3
+    assert plan["local_low_risk_candidate_count"] == 2
+    assert plan["selected_skill_count"] == 2
+    assert plan["collection_mode"] == "plan-only"
+    assert plan["network_access_required"] is False
+    assert plan["external_system_read_performed"] is False
+    assert plan["live_side_effect_performed"] is False
+    assert plan["strict_gate_status"] == "pass"
+
+
+def test_plan_l3_readonly_collection_requires_local_evidence_paths(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "知识工程",
+                "tech_type": "Knowledge",
+                "name": "kee-semantic-bucketer",
+                "description": "Bucket local skill governance tags",
+                "complexity": "complex",
+            }
+        ],
+    )
+    write_golden_fixture(
+        tmp_path / "skills/kee-semantic-bucketer/tests/cases/demo-case/golden-fixture.json",
+        {
+            "skill": "kee-semantic-bucketer",
+            "case_slug": "demo-case",
+            "evidence_boundary": "fixture-only local governance contract; no production write",
+        },
+    )
+
+    plan = plan_l3_readonly_collection.build_plan(tmp_path)
+    codes = {issue["code"] for issue in plan["issues"]}
+
+    assert plan["blocking_issue_count"] > 0
+    assert plan["strict_gate_status"] == "fail"
+    assert "L3RO003" in codes
+
+
+def test_plan_l3_readonly_collection_markdown_report_has_frontmatter() -> None:
+    plan = {
+        "current_evidence_grade": "L2-fixture-or-dry-run",
+        "source_candidate_count": 0,
+        "selected_skill_count": 0,
+        "collection_mode": "plan-only",
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "issues": [],
+        "entries": [],
+    }
+
+    markdown = plan_l3_readonly_collection.render_markdown(
+        plan,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 只读证据采集清单 Batch 1")
+    assert "Collection mode: `plan-only`" in markdown
+    assert "不得将对象声明为 L3" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:
