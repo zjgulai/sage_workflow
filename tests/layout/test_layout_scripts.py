@@ -60,6 +60,10 @@ build_l3_readonly_registry = load_module(
     "build_l3_readonly_evidence_registry",
     REPO_ROOT / "layout/scripts/build_l3_readonly_evidence_registry.py",
 )
+plan_l3_batch3_strategy = load_module(
+    "plan_l3_batch3_candidate_strategy",
+    REPO_ROOT / "layout/scripts/plan_l3_batch3_candidate_strategy.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -510,6 +514,102 @@ def write_sample_l3_readonly_registry_assets(root: Path, monkeypatch) -> None:
             encoding="utf-8",
         )
         (output_dir / f"workflow-l3-readonly-evidence-package-{batch_number}-stable.md").write_text(
+            collect_l3_readonly_package.render_markdown(
+                package,
+                include_frontmatter=True,
+            ),
+            encoding="utf-8",
+        )
+
+
+def write_sample_l3_batch3_strategy_assets(root: Path, monkeypatch) -> None:
+    write_skill_catalog(
+        root,
+        [
+            {
+                "business_domain": "知识工程",
+                "tech_type": "Knowledge",
+                "name": "kee-semantic-bucketer",
+                "description": "Bucket local skill governance tags",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "lute-skills-eval",
+                "description": "Evaluate local skill assets",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "品牌",
+                "tech_type": "Research",
+                "name": "bm-brand-voice-extractor",
+                "description": "Analyze local brand materials",
+                "complexity": "standard",
+            },
+            {
+                "business_domain": "跨境电商",
+                "tech_type": "MarketReport",
+                "name": "cbec-category-sourcing-report",
+                "description": "Generate local category sourcing report",
+                "complexity": "minimal",
+            },
+            {
+                "business_domain": "跨境电商",
+                "tech_type": "VOC",
+                "name": "cbec-customer-voice-analyzer",
+                "description": "Analyze ecommerce platform export and review export",
+                "complexity": "standard",
+            },
+            {
+                "business_domain": "GTM",
+                "tech_type": "Research",
+                "name": "gtm-icp-research",
+                "description": "Profile ICP from readonly export and query result",
+                "complexity": "standard",
+            },
+            {
+                "business_domain": "SEO",
+                "tech_type": "Audit",
+                "name": "seo-technical-audit",
+                "description": "Analyze SEO crawl report and search console export",
+                "complexity": "complex",
+            },
+        ],
+    )
+    (root / "layout/skills_master_index.yaml").write_text("{}\n", encoding="utf-8")
+    for skill_name in [
+        "kee-semantic-bucketer",
+        "lute-skills-eval",
+        "bm-brand-voice-extractor",
+        "cbec-category-sourcing-report",
+        "cbec-customer-voice-analyzer",
+        "gtm-icp-research",
+        "seo-technical-audit",
+    ]:
+        write_readonly_collection_case(root, skill_name)
+
+    monkeypatch.setattr(
+        collect_l3_readonly_package,
+        "repository_commit",
+        lambda package_root: "abc123",
+    )
+    output_dir = root / "docs/workflows"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for batch_id in ["local-assets-batch1", "local-assets-batch2"]:
+        package = collect_l3_readonly_package.build_package(root, batch_id=batch_id)
+        batch_number = "batch1" if batch_id == "local-assets-batch1" else "batch2"
+        (
+            output_dir
+            / f"workflow-l3-readonly-evidence-package-{batch_number}-data-stable.json"
+        ).write_text(
+            json.dumps(package, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        (
+            output_dir
+            / f"workflow-l3-readonly-evidence-package-{batch_number}-stable.md"
+        ).write_text(
             collect_l3_readonly_package.render_markdown(
                 package,
                 include_frontmatter=True,
@@ -1775,6 +1875,114 @@ def test_build_l3_readonly_evidence_registry_markdown_has_frontmatter() -> None:
     assert markdown.startswith("---\ntitle: L3 本地只读证据包 Registry")
     assert "Registry scope: `repository-local evidence package registry`" in markdown
     assert "不授权任何外部读取或 live action" in markdown
+
+
+def test_plan_l3_batch3_strategy_requires_user_provided_redacted_exports(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_strategy_assets(tmp_path, monkeypatch)
+
+    strategy = plan_l3_batch3_strategy.build_strategy(
+        tmp_path,
+        recommended_batch_size=2,
+    )
+    candidate_skills = {entry["skill"] for entry in strategy["candidate_pool"]}
+    recommended_skills = {
+        entry["skill"] for entry in strategy["recommended_batch3_candidates"]
+    }
+
+    assert strategy["strategy_mode"] == "candidate-pool-only"
+    assert strategy["current_evidence_grade"] == "L2-fixture-or-dry-run"
+    assert strategy["target_evidence_grade_after_redacted_export"] == (
+        "L3-production-read-only"
+    )
+    assert strategy["registry_package_count"] == 2
+    assert strategy["covered_skill_count"] == 4
+    assert strategy["remaining_l3_candidate_count"] == 3
+    assert strategy["pure_repository_local_remaining_count"] == 0
+    assert strategy["user_provided_candidate_count"] == 3
+    assert strategy["recommended_candidate_count"] == 2
+    assert strategy["network_access_required"] is False
+    assert strategy["external_system_read_performed"] is False
+    assert strategy["live_side_effect_performed"] is False
+    assert strategy["strict_gate_status"] == "pass"
+    assert "cbec-customer-voice-analyzer" in candidate_skills
+    assert "gtm-icp-research" in candidate_skills
+    assert "seo-technical-audit" in candidate_skills
+    assert recommended_skills.issubset(candidate_skills)
+    assert all(
+        entry["candidate_status"] == "requires_user_provided_redacted_export"
+        for entry in strategy["candidate_pool"]
+    )
+    assert strategy["source_type_counts"]["user_provided_review_export"] == 1
+    assert "side_effect_confirmed_false" in strategy["required_export_manifest_fields"]
+
+
+def test_plan_l3_batch3_strategy_fails_closed_without_registry(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "跨境电商",
+                "tech_type": "VOC",
+                "name": "cbec-customer-voice-analyzer",
+                "description": "Analyze ecommerce platform export and review export",
+                "complexity": "standard",
+            },
+        ],
+    )
+    write_readonly_collection_case(tmp_path, "cbec-customer-voice-analyzer")
+
+    strategy = plan_l3_batch3_strategy.build_strategy(tmp_path)
+    codes = {issue["code"] for issue in strategy["issues"]}
+
+    assert strategy["registry_package_count"] == 0
+    assert strategy["strict_gate_status"] == "fail"
+    assert strategy["blocking_issue_count"] >= 2
+    assert {"B3STRAT002", "B3STRAT003"}.issubset(codes)
+
+
+def test_plan_l3_batch3_strategy_markdown_has_frontmatter() -> None:
+    strategy = {
+        "strategy_id": "user-provided-readonly-batch3",
+        "strategy_mode": "candidate-pool-only",
+        "current_evidence_grade": "L2-fixture-or-dry-run",
+        "registry_package_count": 0,
+        "covered_skill_count": 0,
+        "source_l3_candidate_count": 0,
+        "remaining_l3_candidate_count": 0,
+        "pure_repository_local_remaining_count": 0,
+        "user_provided_candidate_count": 0,
+        "recommended_candidate_count": 0,
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "recommended_batch3_candidates": [],
+        "source_type_counts": {},
+        "live_action_counts": {},
+        "allowed_user_provided_sources": [
+            "user_provided_platform_export_snapshot",
+        ],
+        "required_export_manifest_fields": [
+            "side_effect_confirmed_false",
+        ],
+        "issues": [],
+    }
+
+    markdown = plan_l3_batch3_strategy.render_markdown(
+        strategy,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 Batch 3 用户提供只读导出候选池策略")
+    assert "Strategy mode: `candidate-pool-only`" in markdown
+    assert "用户提供脱敏只读导出" in markdown
+    assert "不授权任何 live action" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:
