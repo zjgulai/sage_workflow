@@ -40,6 +40,10 @@ validate_golden_fixtures = load_module(
     "validate_golden_fixtures",
     REPO_ROOT / "layout/scripts/validate_golden_fixtures.py",
 )
+plan_readonly_evidence = load_module(
+    "plan_production_readonly_evidence",
+    REPO_ROOT / "layout/scripts/plan_production_readonly_evidence.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -765,6 +769,168 @@ def test_validate_golden_fixtures_markdown_report_has_frontmatter() -> None:
     assert markdown.startswith("---\ntitle: Golden Fixture Schema 门禁报告")
     assert "Strict gate status: pass" in markdown
     assert "证据等级：`L2-fixture-or-dry-run`" in markdown
+
+
+def test_plan_production_readonly_evidence_classifies_all_categories(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "知识工程",
+                "tech_type": "Knowledge",
+                "name": "kee-semantic-bucketer",
+                "description": "Bucket local knowledge tags",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "营销",
+                "tech_type": "Marketing",
+                "name": "mkt-email-sequence",
+                "description": "Prepare email sequence",
+                "complexity": "standard",
+            },
+            {
+                "business_domain": "品牌",
+                "tech_type": "Design",
+                "name": "cbec-logo-designer",
+                "description": "Generate logo directions",
+                "complexity": "standard",
+            },
+        ],
+    )
+    write_golden_fixture(
+        tmp_path / "skills/kee-semantic-bucketer/tests/cases/demo-case/golden-fixture.json",
+        {
+            "skill": "kee-semantic-bucketer",
+            "case_slug": "demo-case",
+            "evidence_boundary": "fixture-only local knowledge contract; no production write",
+        },
+    )
+    write_golden_fixture(
+        tmp_path / "skills/mkt-email-sequence/tests/cases/demo-case/golden-fixture.json",
+        {
+            "skill": "mkt-email-sequence",
+            "case_slug": "demo-case",
+            "forbidden_claims": [
+                "Do not claim emails were sent.",
+                "Do not claim customer approval.",
+                "Do not claim live side effects.",
+            ],
+            "evidence_boundary": "fixture-only email contract; no external send",
+        },
+    )
+    write_golden_fixture(
+        tmp_path / "skills/cbec-logo-designer/tests/cases/demo-case/golden-fixture.json",
+        {
+            "skill": "cbec-logo-designer",
+            "case_slug": "demo-case",
+            "evidence_boundary": "fixture-only creative contract; no brand approval",
+        },
+    )
+
+    plan = plan_readonly_evidence.build_plan(tmp_path)
+    categories = {entry["skill"]: entry["category"] for entry in plan["entries"]}
+
+    assert plan["total_skills"] == 3
+    assert plan["classified_skill_count"] == 3
+    assert plan["category_counts"] == {
+        "l3_candidate_readonly": 1,
+        "l2_fixture_only": 1,
+        "l4_requires_authorization": 1,
+    }
+    assert categories["kee-semantic-bucketer"] == "l3_candidate_readonly"
+    assert categories["mkt-email-sequence"] == "l4_requires_authorization"
+    assert categories["cbec-logo-designer"] == "l2_fixture_only"
+    assert plan["blocking_issue_count"] == 0
+    assert plan["strict_gate_status"] == "pass"
+
+
+def test_plan_production_readonly_evidence_is_plan_only(tmp_path: Path) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "lute-skills-eval",
+                "description": "Evaluate local skill assets",
+                "complexity": "complex",
+            }
+        ],
+    )
+    write_golden_fixture(
+        tmp_path / "skills/lute-skills-eval/tests/cases/demo-case/golden-fixture.json",
+        {
+            "skill": "lute-skills-eval",
+            "case_slug": "demo-case",
+            "evidence_boundary": "fixture-only eval contract; no production write",
+        },
+    )
+
+    plan = plan_readonly_evidence.build_plan(tmp_path)
+
+    assert plan["evidence_grade"] == "L2-fixture-or-dry-run"
+    assert plan["mutation_mode"] == "plan-only"
+    assert plan["network_access_required"] is False
+    assert plan["external_system_read_performed"] is False
+    assert plan["live_side_effect_performed"] is False
+    assert plan["entries"][0]["proposed_max_grade_without_authorization"] == (
+        "L3-production-read-only"
+    )
+
+
+def test_plan_production_readonly_evidence_blocks_missing_fixture_context(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "数据分析",
+                "tech_type": "Audit",
+                "name": "demo-analyzer",
+                "description": "Analyze local exports",
+                "complexity": "complex",
+            }
+        ],
+    )
+    (tmp_path / "skills/demo-analyzer").mkdir(parents=True)
+
+    plan = plan_readonly_evidence.build_plan(tmp_path)
+    codes = {issue["code"] for issue in plan["issues"]}
+
+    assert plan["blocking_issue_count"] == 1
+    assert plan["strict_gate_status"] == "fail"
+    assert "PRO002" in codes
+
+
+def test_plan_production_readonly_evidence_markdown_report_has_frontmatter() -> None:
+    plan = {
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "mutation_mode": "plan-only",
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "total_skills": 0,
+        "classified_skill_count": 0,
+        "category_counts": {
+            "l3_candidate_readonly": 0,
+            "l2_fixture_only": 0,
+            "l4_requires_authorization": 0,
+        },
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "issues": [],
+        "entries": [],
+    }
+
+    markdown = plan_readonly_evidence.render_markdown(plan, include_frontmatter=True)
+
+    assert markdown.startswith("---\ntitle: 生产只读证据采集预案")
+    assert "Mutation mode: `plan-only`" in markdown
+    assert "不连接外部系统" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:

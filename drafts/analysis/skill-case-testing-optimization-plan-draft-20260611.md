@@ -2097,7 +2097,46 @@ L3+ 当前基线：
 
 说明：该门禁仍是 `L2-fixture-or-dry-run` 证据。它证明本地 fixture schema 与证据边界合规，不声明生产只读探测、外部平台读取、真实客户证据、真实审批授权或 live side effect 已经发生。
 
+## 33. L3+：生产只读证据采集预案
+
+范围：覆盖全部 81 个正式 Skill 的生产只读证据分类地图。
+
+目标：
+
+- 新增 `layout/scripts/plan_production_readonly_evidence.py`，只做 plan-only 分类，不连接外部系统。
+- 将每个 Skill 归入 `l3_candidate_readonly`、`l2_fixture_only` 或 `l4_requires_authorization`。
+- 显式输出 `network_access_required=False`、`external_system_read_performed=False`、`live_side_effect_performed=False`。
+- 为 L3 候选 Skill 标出只读证据来源和晋升条件。
+- 为 L4 风险 Skill 标出授权阻断项，避免发送、发布、改价、订舱、库存、供应商、恢复、审批或写入动作混入 L3。
+- 在 `tests/layout/test_layout_scripts.py` 中补充 plan-only 单测，覆盖三类分类、无 side effect、缺失 fixture context 阻断和 Markdown frontmatter。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-production-readonly-evidence-plan-stable.md`
+
+L3+ 当前分类基线：
+
+| 分类 | 数量 |
+|---|---:|
+| `l3_candidate_readonly` | 56 |
+| `l2_fixture_only` | 11 |
+| `l4_requires_authorization` | 14 |
+
+L3+ 当前验证结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Total skills | 81 |
+| Classified skills | 81 |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 41 passed |
+
+说明：该预案仍是 `L2-fixture-or-dry-run` 证据。它证明本地规划完整、分类明确、side effect 边界关闭，不声明生产只读探测、外部平台读取、真实客户证据、真实审批授权或 live side effect 已经发生。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
-- L3 覆盖扩容、golden fixture 缺口收口与 schema 全局门禁已完成。后续治理应转向生产只读证据采集或授权 live side effect 证据采集。
+- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁与生产只读证据预案已完成。后续治理应从 `l3_candidate_readonly` 中选择低风险批次，生成只读证据采集清单；授权 live side effect 必须单独建账。
