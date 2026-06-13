@@ -2302,7 +2302,52 @@ L3+ 当前验证结果：
 
 说明：该清单仍是 `L2-fixture-or-dry-run` 证据。它只证明 Batch 2 的本地只读采集计划完整、选择边界可复核、side effect 边界关闭；不声明 Batch 2 证据包已经生成，也不声明任何对象已经晋升为 `L3-production-read-only`。
 
+## 38. L3+：本地只读证据包 Batch 2
+
+范围：执行 Batch 2 清单中的 2 个非 `kee-/lute-skills-` 本地只读候选，只读取 repository-local artifacts。
+
+目标：
+
+- 扩展 `layout/scripts/collect_l3_readonly_evidence_package.py`，支持 `--batch-id local-assets-batch1|local-assets-batch2`。
+- 保持 Batch 1 默认证据包生成行为不变。
+- 生成 Batch 2 machine-readable JSON 证据包与正式 Markdown 摘要。
+- 记录 `source_path`、`evidence_type`、`repository_commit`、`sha256`、`size_bytes`、`source_scope`、`side_effect_confirmed_false` 和 `evidence_grade_label`。
+- 保持 `network_access_required=False`、`external_system_read_performed=False`、`live_side_effect_performed=False`。
+- 使用 `validate_l3_readonly_evidence_package.py --package ... --package-md ... --strict` 对 Batch 2 自定义路径进行校验。
+- 在 `tests/layout/test_layout_scripts.py` 中补充 Batch 2 证据包生成和 Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-readonly-evidence-package-batch2-stable.md`
+- `docs/workflows/workflow-l3-readonly-evidence-package-batch2-data-stable.json`
+
+Batch 2 证据包覆盖对象：
+
+- `bm-brand-voice-extractor`
+- `cbec-category-sourcing-report`
+
+L3+ 当前证据包结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Selected skills | 2 |
+| Artifact count | 20 |
+| Checked artifacts | 20 |
+| Required artifacts | 8 |
+| Optional artifacts | 12 |
+| Schema issues | 0 |
+| Checksum issues | 0 |
+| Missing artifacts | 0 |
+| Side effect issues | 0 |
+| Content policy issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 56 passed |
+
+说明：该证据包的证据等级为 `L3-production-read-only`，但范围严格限定为 `repository-local artifacts only`。它证明 Batch 2 本地仓库 artifact 在记录的 commit 下可读且 checksum 可复核，不声明外部生产系统、客户数据、平台账号、审批授权或 live side effect 已经发生。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
-- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案、Batch 1 采集清单、本地只读证据包、证据包校验门禁与 Batch 2 采集清单已完成。后续治理应为 Batch 2 生成本地只读证据包，或为授权 live side effect 单独建账。
+- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案、Batch 1 采集清单、本地只读证据包、证据包校验门禁、Batch 2 采集清单与 Batch 2 本地只读证据包已完成。后续治理应为 Batch 2 增加证据包校验报告，或为授权 live side effect 单独建账。

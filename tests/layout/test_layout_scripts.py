@@ -1316,6 +1316,7 @@ def test_collect_l3_readonly_evidence_package_records_artifact_manifests(
         for artifact in skill_package["artifacts"]
     ]
 
+    assert package["batch_id"] == "local-assets-batch1"
     assert package["evidence_grade"] == "L3-production-read-only"
     assert package["evidence_grade_scope"] == "repository-local artifacts only"
     assert package["selected_skill_count"] == 2
@@ -1328,6 +1329,81 @@ def test_collect_l3_readonly_evidence_package_records_artifact_manifests(
     assert package["strict_gate_status"] == "pass"
     assert all(artifact["repository_commit"] == "abc123" for artifact in artifacts)
     assert all(len(artifact["sha256"]) == 64 for artifact in artifacts)
+    assert all(artifact["side_effect_confirmed_false"] is True for artifact in artifacts)
+    assert all("content" not in artifact for artifact in artifacts)
+
+
+def test_collect_l3_readonly_evidence_package_batch2_records_non_prefix_manifests(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "知识工程",
+                "tech_type": "Knowledge",
+                "name": "kee-semantic-bucketer",
+                "description": "Bucket local skill governance tags",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "品牌",
+                "tech_type": "Research",
+                "name": "bm-brand-voice-extractor",
+                "description": "Analyze local brand materials",
+                "complexity": "standard",
+            },
+            {
+                "business_domain": "跨境电商",
+                "tech_type": "MarketReport",
+                "name": "cbec-category-sourcing-report",
+                "description": "Generate local category sourcing report",
+                "complexity": "minimal",
+            },
+            {
+                "business_domain": "SEO",
+                "tech_type": "Audit",
+                "name": "seo-technical-audit",
+                "description": "Analyze SEO platform crawl exports",
+                "complexity": "complex",
+            },
+        ],
+    )
+    (tmp_path / "layout/skills_master_index.yaml").write_text("{}\n", encoding="utf-8")
+    for skill_name in [
+        "kee-semantic-bucketer",
+        "bm-brand-voice-extractor",
+        "cbec-category-sourcing-report",
+        "seo-technical-audit",
+    ]:
+        write_readonly_collection_case(tmp_path, skill_name)
+
+    monkeypatch.setattr(
+        collect_l3_readonly_package,
+        "repository_commit",
+        lambda root: "abc123",
+    )
+
+    package = collect_l3_readonly_package.build_package(
+        tmp_path,
+        batch_id="local-assets-batch2",
+    )
+    selected = [skill_package["skill"] for skill_package in package["skill_packages"]]
+    artifacts = [
+        artifact
+        for skill_package in package["skill_packages"]
+        for artifact in skill_package["artifacts"]
+    ]
+
+    assert package["batch_id"] == "local-assets-batch2"
+    assert selected == ["bm-brand-voice-extractor", "cbec-category-sourcing-report"]
+    assert package["selected_skill_count"] == 2
+    assert package["required_artifact_count"] == 8
+    assert package["artifact_count"] >= 8
+    assert package["strict_gate_status"] == "pass"
+    assert {artifact["skill"] for artifact in artifacts} == set(selected)
+    assert all(artifact["repository_commit"] == "abc123" for artifact in artifacts)
     assert all(artifact["side_effect_confirmed_false"] is True for artifact in artifacts)
     assert all("content" not in artifact for artifact in artifacts)
 
@@ -1391,6 +1467,39 @@ def test_collect_l3_readonly_evidence_package_markdown_has_frontmatter() -> None
     assert markdown.startswith("---\ntitle: L3 本地只读证据包 Batch 1")
     assert "证据等级：`L3-production-read-only`" in markdown
     assert "source file contents are not embedded" in markdown
+
+
+def test_collect_l3_readonly_evidence_package_batch2_markdown_has_frontmatter() -> None:
+    package = {
+        "batch_id": "local-assets-batch2",
+        "evidence_grade": "L3-production-read-only",
+        "evidence_grade_scope": "repository-local artifacts only",
+        "repository_commit": "abc123",
+        "selected_skill_count": 0,
+        "artifact_count": 0,
+        "required_artifact_count": 0,
+        "optional_artifact_count": 0,
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "package_content_policy": "manifest-only; source file contents are not embedded",
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "issues": [],
+        "skill_packages": [],
+    }
+
+    markdown = collect_l3_readonly_package.render_markdown(
+        package,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 本地只读证据包 Batch 2")
+    assert "topic: l3-readonly-evidence-package-batch2" in markdown
+    assert "validate_l3_readonly_evidence_package.py" in markdown
+    assert "workflow-l3-readonly-evidence-package-batch2-data-stable.json" in markdown
+    assert "--batch-id local-assets-batch2 --strict" in markdown
+    assert "不读取用户提供的平台导出" in markdown
 
 
 def test_validate_l3_readonly_evidence_package_verifies_manifest_and_checksums(

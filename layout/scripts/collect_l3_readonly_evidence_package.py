@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect repository-local L3 read-only evidence manifests for Batch 1."""
+"""Collect repository-local L3 read-only evidence manifests."""
 
 import argparse
 import hashlib
@@ -106,6 +106,45 @@ def evidence_type_for(path: str) -> str:
     return "local_repository_artifact"
 
 
+def package_title(batch_id: str) -> str:
+    if batch_id == collection_plan.BATCH2_ID:
+        return "L3 本地只读证据包 Batch 2"
+    return "L3 本地只读证据包 Batch 1"
+
+
+def package_topic(batch_id: str) -> str:
+    if batch_id == collection_plan.BATCH2_ID:
+        return "l3-readonly-evidence-package-batch2"
+    return "l3-readonly-evidence-package-batch1"
+
+
+def package_json_report_path(batch_id: str) -> str:
+    if batch_id == collection_plan.BATCH2_ID:
+        return "docs/workflows/workflow-l3-readonly-evidence-package-batch2-data-stable.json"
+    return "docs/workflows/workflow-l3-readonly-evidence-package-batch1-data-stable.json"
+
+
+def package_markdown_report_path(batch_id: str) -> str:
+    if batch_id == collection_plan.BATCH2_ID:
+        return "docs/workflows/workflow-l3-readonly-evidence-package-batch2-stable.md"
+    return "docs/workflows/workflow-l3-readonly-evidence-package-batch1-stable.md"
+
+
+def batch_number_label(batch_id: str) -> str:
+    if batch_id == collection_plan.BATCH2_ID:
+        return "Batch 2"
+    return "Batch 1"
+
+
+def package_scope_note(batch_id: str) -> str:
+    if batch_id == collection_plan.BATCH2_ID:
+        return (
+            "本证据包执行 Batch 2 采集清单中的非 `kee-/lute-skills-` 本地只读候选；"
+            "只读取 repository-local artifacts，不读取用户提供的平台导出、生产账号、客户数据或外部系统。"
+        )
+    return "本证据包执行 Batch 1 采集清单中的本地知识工程/Skill 治理对象。"
+
+
 def collect_artifact(
     root: Path,
     *,
@@ -202,8 +241,17 @@ def collect_skill_package(
     )
 
 
-def build_package(root: Path, *, batch_size: int = collection_plan.DEFAULT_BATCH_SIZE) -> dict[str, Any]:
-    plan = collection_plan.build_plan(root, batch_size=batch_size)
+def build_package(
+    root: Path,
+    *,
+    batch_size: int = collection_plan.DEFAULT_BATCH_SIZE,
+    batch_id: str = collection_plan.DEFAULT_BATCH_ID,
+) -> dict[str, Any]:
+    plan = collection_plan.build_plan(
+        root,
+        batch_size=batch_size,
+        batch_id=batch_id,
+    )
     issues: list[EvidencePackageIssue] = []
     if plan["blocking_issue_count"] > 0:
         issues.append(
@@ -240,7 +288,7 @@ def build_package(root: Path, *, batch_size: int = collection_plan.DEFAULT_BATCH
         "schema_version": PACKAGE_SCHEMA_VERSION,
         "created": PACKAGE_DATE,
         "updated": PACKAGE_DATE,
-        "batch_id": collection_plan.BATCH_ID,
+        "batch_id": plan["batch_id"],
         "source_plan_schema_version": plan["schema_version"],
         "current_evidence_grade_before_collection": collection_plan.CURRENT_EVIDENCE_GRADE,
         "evidence_grade": EVIDENCE_GRADE,
@@ -269,14 +317,18 @@ def build_package(root: Path, *, batch_size: int = collection_plan.DEFAULT_BATCH
 
 
 def render_markdown(package: dict[str, Any], *, include_frontmatter: bool = False) -> str:
+    batch_id = package.get("batch_id", collection_plan.DEFAULT_BATCH_ID)
+    title = package_title(batch_id)
+    topic = package_topic(batch_id)
+    number_label = batch_number_label(batch_id)
     frontmatter = ""
     if include_frontmatter:
         frontmatter = (
             "---\n"
-            "title: L3 本地只读证据包 Batch 1\n"
+            f"title: {title}\n"
             "doc_type: workflow\n"
             "module: skills-governance\n"
-            "topic: l3-readonly-evidence-package-batch1\n"
+            f"topic: {topic}\n"
             "status: stable\n"
             f"created: {PACKAGE_DATE}\n"
             f"updated: {PACKAGE_DATE}\n"
@@ -301,12 +353,13 @@ def render_markdown(package: dict[str, Any], *, include_frontmatter: bool = Fals
 
     return (
         frontmatter
-        + "# L3 本地只读证据包 Batch 1\n\n"
+        + f"# {title}\n\n"
         + "## 1. 证据边界\n\n"
         + "本证据包由 `layout/scripts/collect_l3_readonly_evidence_package.py` 读取仓库本地文件生成。\n\n"
         + f"证据等级：`{package['evidence_grade']}`，范围：`{package['evidence_grade_scope']}`。\n\n"
-        + "本证据包只证明列出的 repository-local artifacts 在指定 commit 下可读且 checksum 可复核；不证明外部生产系统、客户数据、平台账号、审批授权或 live side effect。\n\n"
+        + f"{package_scope_note(batch_id)}本证据包只证明列出的 repository-local artifacts 在指定 commit 下可读且 checksum 可复核；不证明外部生产系统、客户数据、平台账号、审批授权或 live side effect。\n\n"
         + "## 2. 汇总指标\n\n"
+        + f"- Batch ID: `{batch_id}`\n"
         + f"- Repository commit: `{package['repository_commit']}`\n"
         + f"- Selected skills: {package['selected_skill_count']}\n"
         + f"- Artifact count: {package['artifact_count']}\n"
@@ -318,7 +371,7 @@ def render_markdown(package: dict[str, Any], *, include_frontmatter: bool = Fals
         + f"- Package content policy: `{package['package_content_policy']}`\n"
         + f"- Blocking issues: {package['blocking_issue_count']}\n"
         + f"- Strict gate status: {package['strict_gate_status']}\n\n"
-        + "## 3. Skill Packages\n\n"
+        + f"## 3. {number_label} Skill Packages\n\n"
         + "| Skill | Artifacts | Required | Optional | Evidence Grade |\n"
         + "|---|---:|---:|---:|---|\n"
         + f"{package_rows}\n\n"
@@ -326,8 +379,11 @@ def render_markdown(package: dict[str, Any], *, include_frontmatter: bool = Fals
         + f"{issue_rows}\n\n"
         + "## 5. 推荐质量门禁\n\n"
         + "```bash\n"
-        + "python3 layout/scripts/collect_l3_readonly_evidence_package.py --root . --strict\n"
-        + "python3 layout/scripts/plan_l3_readonly_evidence_collection.py --root . --strict\n"
+        + "python3 layout/scripts/validate_l3_readonly_evidence_package.py "
+        + f"--root . --package {package_json_report_path(batch_id)} "
+        + f"--package-md {package_markdown_report_path(batch_id)} --strict\n"
+        + f"python3 layout/scripts/collect_l3_readonly_evidence_package.py --root . --batch-id {batch_id} --strict\n"
+        + f"python3 layout/scripts/plan_l3_readonly_evidence_collection.py --root . --batch-id {batch_id} --strict\n"
         + "python3 -m pytest tests/layout\n"
         + "```\n\n"
         + "该门禁只验证 repository-local read-only evidence package；不授权任何外部读取或 live action。\n"
@@ -342,6 +398,11 @@ def write_text(path: Path, content: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument(
+        "--batch-id",
+        choices=collection_plan.SUPPORTED_BATCH_IDS,
+        default=collection_plan.DEFAULT_BATCH_ID,
+    )
     parser.add_argument("--batch-size", type=int, default=collection_plan.DEFAULT_BATCH_SIZE)
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--frontmatter", action="store_true")
@@ -351,7 +412,7 @@ def main() -> int:
     args = parser.parse_args()
 
     root = args.root.resolve()
-    package = build_package(root, batch_size=args.batch_size)
+    package = build_package(root, batch_size=args.batch_size, batch_id=args.batch_id)
     json_content = json.dumps(package, ensure_ascii=False, indent=2) + "\n"
     markdown_content = render_markdown(package, include_frontmatter=args.frontmatter)
 
