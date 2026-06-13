@@ -17,8 +17,8 @@ if str(SCRIPT_DIR) not in sys.path:
 import plan_l3_batch3_candidate_strategy as batch3_strategy  # noqa: E402
 
 
-MANIFEST_SCHEMA_VERSION = "2026-06-13.l3-batch3-user-export-manifest.v1"
-VALIDATOR_SCHEMA_VERSION = "2026-06-13.l3-batch3-user-export-manifest-validator.v1"
+MANIFEST_SCHEMA_VERSION = "2026-06-13.l3-batch3-user-export-manifest.v2"
+VALIDATOR_SCHEMA_VERSION = "2026-06-13.l3-batch3-user-export-manifest-validator.v2"
 VALIDATOR_DATE = "2026-06-13"
 VALIDATION_SCOPE = "user-provided redacted export manifest-only gate"
 MANIFEST_KIND = "user_provided_redacted_export_manifest"
@@ -46,6 +46,7 @@ MANIFEST_REQUIRED_KEYS = (
     "redaction_summary",
     "row_count_or_record_count",
     "schema_or_column_manifest",
+    "source_file_size_bytes",
     "sha256",
     "side_effect_confirmed_false",
     "contains_no_direct_identifiers",
@@ -183,6 +184,7 @@ def build_template(
             "example_dimension",
             "example_metric",
         ],
+        "source_file_size_bytes": 0,
         "sha256": "0" * 64,
         "side_effect_confirmed_false": True,
         "contains_no_direct_identifiers": True,
@@ -224,6 +226,7 @@ def build_sample_manifest(
                 "review_theme",
                 "mention_count",
             ],
+            "source_file_size_bytes": 256,
             "sha256": "0123456789abcdef" * 4,
         }
     )
@@ -415,6 +418,15 @@ def validate_top_level_contract(
             path=f"{path_label}.row_count_or_record_count",
             message="row_count_or_record_count must be a non-negative integer",
         )
+    if "source_file_size_bytes" in manifest and not is_non_negative_int(
+        manifest["source_file_size_bytes"]
+    ):
+        add_issue(
+            issues,
+            code="B3MAN007",
+            path=f"{path_label}.source_file_size_bytes",
+            message="source_file_size_bytes must be a non-negative integer",
+        )
     if "schema_or_column_manifest" in manifest and (
         not isinstance(manifest["schema_or_column_manifest"], list)
         or not manifest["schema_or_column_manifest"]
@@ -467,6 +479,13 @@ def validate_real_manifest_values(
             code="B3MAN008",
             path=f"{path_label}.row_count_or_record_count",
             message="real manifest must describe at least one redacted record",
+        )
+    if not is_positive_int(manifest.get("source_file_size_bytes")):
+        add_issue(
+            issues,
+            code="B3MAN008",
+            path=f"{path_label}.source_file_size_bytes",
+            message="real manifest must declare a positive redacted source file size",
         )
     if manifest.get("sha256") == "0" * 64:
         add_issue(
@@ -732,7 +751,7 @@ def render_template_markdown(template: dict[str, Any], *, include_frontmatter: b
         + "# L3 Batch 3 用户提供导出 Manifest 模板\n\n"
         + "## 1. 使用边界\n\n"
         + "该模板只描述用户后续应提交的脱敏只读导出 manifest。模板本身不是证据，不得用于声明 `L3-production-read-only`。\n\n"
-        + "模板中的 `template_manifest` 必须在真实提交前改为 `false`，并替换 `source_system`、`source_file_path`、`redaction_summary`、`row_count_or_record_count` 和 `sha256`。\n\n"
+        + "模板中的 `template_manifest` 必须在真实提交前改为 `false`，并替换 `source_system`、`source_file_path`、`redaction_summary`、`row_count_or_record_count`、`source_file_size_bytes` 和 `sha256`。\n\n"
         + "## 2. 默认示例\n\n"
         + f"- Skill: `{template['skill']}`\n"
         + f"- Source type: `{template['source_type']}`\n"

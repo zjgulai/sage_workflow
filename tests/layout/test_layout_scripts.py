@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -79,6 +80,10 @@ run_l3_batch3_manifest_intake_dry_run = load_module(
 plan_l3_batch3_manifest_evidence_package = load_module(
     "plan_l3_batch3_manifest_evidence_package",
     REPO_ROOT / "layout/scripts/plan_l3_batch3_manifest_evidence_package.py",
+)
+collect_l3_batch3_manifest_evidence_package = load_module(
+    "collect_l3_batch3_manifest_evidence_package",
+    REPO_ROOT / "layout/scripts/collect_l3_batch3_manifest_evidence_package.py",
 )
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
@@ -666,6 +671,69 @@ def write_sample_l3_batch3_manifest_preflight_assets(root: Path, monkeypatch) ->
         json.dumps(sample, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
+
+def write_l3_batch3_collector_case(
+    root: Path,
+    monkeypatch,
+    *,
+    source_exists: bool = True,
+    template_manifest: bool = False,
+    size_override: int | None = None,
+    sha_override: str | None = None,
+) -> tuple[Path, Path]:
+    write_sample_l3_batch3_manifest_preflight_assets(root, monkeypatch)
+    monkeypatch.setattr(
+        collect_l3_batch3_manifest_evidence_package,
+        "repository_commit",
+        lambda package_root: "abc123",
+    )
+
+    export_rel = (
+        "tmp/outputs/tmp-user-provided-redacted-export-cbec-customer-voice-analyzer-"
+        "user_provided_platform_export_snapshot-20260613-01.csv"
+    )
+    export_path = root / export_rel
+    export_content = (
+        "export_date,marketplace,review_theme,mention_count\n"
+        "2026-06-01,US,battery-life,4\n"
+        "2026-06-01,US,pump-noise,3\n"
+    )
+    export_bytes = export_content.encode("utf-8")
+    if source_exists:
+        export_path.parent.mkdir(parents=True, exist_ok=True)
+        export_path.write_text(export_content, encoding="utf-8")
+
+    if template_manifest:
+        manifest = validate_l3_batch3_user_export_manifest.build_template(
+            skill="cbec-customer-voice-analyzer",
+            source_type="user_provided_platform_export_snapshot",
+        )
+    else:
+        manifest = validate_l3_batch3_user_export_manifest.build_sample_manifest(
+            skill="cbec-customer-voice-analyzer",
+            source_type="user_provided_platform_export_snapshot",
+        )
+    manifest.update(
+        {
+            "source_file_path": export_rel,
+            "source_file_size_bytes": (
+                size_override if size_override is not None else len(export_bytes)
+            ),
+            "sha256": sha_override or hashlib.sha256(export_bytes).hexdigest(),
+        }
+    )
+
+    manifest_path = (
+        root
+        / "tmp/outputs/tmp-user-provided-manifest-cbec-customer-voice-analyzer-user_provided_platform_export_snapshot-20260613-01.json"
+    )
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return manifest_path, export_path
 
 
 def test_audit_skill_case_coverage_reports_levels_and_zero_issues(tmp_path: Path) -> None:
@@ -2579,6 +2647,160 @@ def test_plan_l3_batch3_manifest_evidence_package_markdown_has_frontmatter() -> 
     assert "Plan mode: `plan-only`" in markdown
     assert "不生成 evidence package" in markdown
     assert "不读取导出正文" in markdown
+
+
+def test_collect_l3_batch3_manifest_evidence_package_fixture_pass(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    manifest_path, export_path = write_l3_batch3_collector_case(tmp_path, monkeypatch)
+
+    package = collect_l3_batch3_manifest_evidence_package.build_package(
+        tmp_path,
+        manifest_path=manifest_path,
+        fixture_mode=True,
+    )
+
+    assert package["strict_gate_status"] == "pass"
+    assert package["collection_mode"] == "fixture-dry-run"
+    assert package["evidence_grade"] == "L2-fixture-or-dry-run"
+    assert package["manifest_validator_status"] == "pass"
+    assert package["source_file_size_bytes_declared"] == export_path.stat().st_size
+    assert package["source_file_size_bytes_observed"] == export_path.stat().st_size
+    assert package["source_file_sha256_declared"] == package["source_file_sha256_observed"]
+    assert package["source_file_bytes_read_for_checksum"] is True
+    assert package["source_file_content_embedded"] is False
+    assert package["file_move_performed"] is False
+    assert package["archive_performed"] is False
+    assert package["artifact_count"] == 2
+    assert all(artifact["content_embedded"] is False for artifact in package["artifacts"])
+
+
+def test_collect_l3_batch3_manifest_evidence_package_flags_checksum_mismatch(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    manifest_path, _ = write_l3_batch3_collector_case(
+        tmp_path,
+        monkeypatch,
+        sha_override="a" * 64,
+    )
+
+    package = collect_l3_batch3_manifest_evidence_package.build_package(
+        tmp_path,
+        manifest_path=manifest_path,
+        fixture_mode=True,
+    )
+    codes = {issue["code"] for issue in package["issues"]}
+
+    assert package["strict_gate_status"] == "fail"
+    assert "B3PKGCOL007" in codes
+
+
+def test_collect_l3_batch3_manifest_evidence_package_flags_size_mismatch(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    manifest_path, _ = write_l3_batch3_collector_case(
+        tmp_path,
+        monkeypatch,
+        size_override=1,
+    )
+
+    package = collect_l3_batch3_manifest_evidence_package.build_package(
+        tmp_path,
+        manifest_path=manifest_path,
+        fixture_mode=True,
+    )
+    codes = {issue["code"] for issue in package["issues"]}
+
+    assert package["strict_gate_status"] == "fail"
+    assert "B3PKGCOL006" in codes
+
+
+def test_collect_l3_batch3_manifest_evidence_package_flags_missing_export(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    manifest_path, _ = write_l3_batch3_collector_case(
+        tmp_path,
+        monkeypatch,
+        source_exists=False,
+    )
+
+    package = collect_l3_batch3_manifest_evidence_package.build_package(
+        tmp_path,
+        manifest_path=manifest_path,
+        fixture_mode=True,
+    )
+    codes = {issue["code"] for issue in package["issues"]}
+
+    assert package["strict_gate_status"] == "fail"
+    assert "B3PKGCOL004" in codes
+
+
+def test_collect_l3_batch3_manifest_evidence_package_rejects_template_manifest(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    manifest_path, _ = write_l3_batch3_collector_case(
+        tmp_path,
+        monkeypatch,
+        template_manifest=True,
+    )
+
+    package = collect_l3_batch3_manifest_evidence_package.build_package(
+        tmp_path,
+        manifest_path=manifest_path,
+        fixture_mode=True,
+    )
+    codes = {issue["code"] for issue in package["issues"]}
+
+    assert package["strict_gate_status"] == "fail"
+    assert {"B3PKGCOL001", "B3PKGCOL003"}.issubset(codes)
+
+
+def test_collect_l3_batch3_manifest_evidence_package_markdown_has_frontmatter() -> None:
+    package = {
+        "package_id": "l3-batch3-manifest-backed-evidence-package",
+        "collection_mode": "fixture-dry-run",
+        "fixture_mode": True,
+        "manifest_path": "tests/fixtures/manifest.json",
+        "manifest_validator_status": "pass",
+        "skill": "cbec-customer-voice-analyzer",
+        "source_type": "user_provided_platform_export_snapshot",
+        "source_file_path": "tests/fixtures/export.csv",
+        "source_file_size_bytes_declared": 10,
+        "source_file_size_bytes_observed": 10,
+        "source_file_sha256_declared": "a" * 64,
+        "source_file_sha256_observed": "a" * 64,
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "evidence_grade_scope": "fixture-local redacted export checksum only",
+        "source_file_bytes_read_for_checksum": True,
+        "source_file_content_embedded": False,
+        "file_move_performed": False,
+        "archive_performed": False,
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "artifact_count": 0,
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "issues": [],
+        "artifacts": [],
+    }
+
+    markdown = collect_l3_batch3_manifest_evidence_package.render_markdown(
+        package,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith(
+        "---\ntitle: L3 Batch 3 Manifest Evidence Package Collector 报告"
+    )
+    assert "Collection mode: `fixture-dry-run`" in markdown
+    assert "不嵌入 source file 正文" in markdown
+    assert "fixture 模式不得写成真实用户导出" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:
