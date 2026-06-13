@@ -2347,7 +2347,44 @@ L3+ 当前证据包结果：
 
 说明：该证据包的证据等级为 `L3-production-read-only`，但范围严格限定为 `repository-local artifacts only`。它证明 Batch 2 本地仓库 artifact 在记录的 commit 下可读且 checksum 可复核，不声明外部生产系统、客户数据、平台账号、审批授权或 live side effect 已经发生。
 
+## 39. L3+：本地只读证据包 Registry
+
+范围：集中登记 Batch 1/2 本地只读证据包，统一记录 JSON、Markdown、validator 命令、checksum、artifact 计数和证据边界。
+
+目标：
+
+- 新增 `layout/scripts/build_l3_readonly_evidence_registry.py`，扫描 `docs/workflows/workflow-l3-readonly-evidence-package-batch*-data-stable.json`。
+- 对每个 evidence package 调用 `validate_l3_readonly_evidence_package.py` 进行校验，不依赖手写登记。
+- 生成 registry JSON 与正式 Markdown 摘要。
+- registry 只记录 package manifest、package checksum、validator 命令、计数和 skill 名称，不嵌入源文件正文。
+- 保持 `network_access_required=False`、`external_system_read_performed=False`、`live_side_effect_performed=False`。
+- 在 `tests/layout/test_layout_scripts.py` 中补充 registry 通过路径、package drift fail-closed 和 Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-readonly-evidence-package-registry-stable.md`
+- `docs/workflows/workflow-l3-readonly-evidence-package-registry-data-stable.json`
+
+Registry 当前结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Package count | 2 |
+| Total selected skills | 10 |
+| Total artifacts | 135 |
+| Total checked artifacts | 135 |
+| Total required artifacts | 40 |
+| Total optional artifacts | 95 |
+| Package validation issues | 0 |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 59 passed |
+
+说明：该 registry 的证据等级仍严格限定为 `L3-production-read-only` / `repository-local artifacts only`。它只证明 Batch 1/2 evidence package 资产登记完整且逐包 validator 可复核，不声明外部生产系统、客户数据、平台账号、审批授权或 live side effect 已经发生。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
-- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案、Batch 1 采集清单、本地只读证据包、证据包校验门禁、Batch 2 采集清单与 Batch 2 本地只读证据包已完成。后续治理应为 Batch 2 增加证据包校验报告，或为授权 live side effect 单独建账。
+- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案、Batch 1 采集清单、本地只读证据包、证据包校验门禁、Batch 2 采集清单、Batch 2 本地只读证据包与 evidence package registry 已完成。后续治理应定义 Batch 3 候选池策略，或为授权 live side effect 单独建账。

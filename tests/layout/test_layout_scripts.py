@@ -56,6 +56,10 @@ validate_l3_readonly_package = load_module(
     "validate_l3_readonly_evidence_package",
     REPO_ROOT / "layout/scripts/validate_l3_readonly_evidence_package.py",
 )
+build_l3_readonly_registry = load_module(
+    "build_l3_readonly_evidence_registry",
+    REPO_ROOT / "layout/scripts/build_l3_readonly_evidence_registry.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -446,6 +450,72 @@ def write_sample_l3_readonly_package(root: Path, monkeypatch) -> tuple[dict, Pat
         encoding="utf-8",
     )
     return package, package_json_path, package_md_path
+
+
+def write_sample_l3_readonly_registry_assets(root: Path, monkeypatch) -> None:
+    write_skill_catalog(
+        root,
+        [
+            {
+                "business_domain": "知识工程",
+                "tech_type": "Knowledge",
+                "name": "kee-semantic-bucketer",
+                "description": "Bucket local skill governance tags",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "lute-skills-eval",
+                "description": "Evaluate local skill assets",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "品牌",
+                "tech_type": "Research",
+                "name": "bm-brand-voice-extractor",
+                "description": "Analyze local brand materials",
+                "complexity": "standard",
+            },
+            {
+                "business_domain": "跨境电商",
+                "tech_type": "MarketReport",
+                "name": "cbec-category-sourcing-report",
+                "description": "Generate local category sourcing report",
+                "complexity": "minimal",
+            },
+        ],
+    )
+    (root / "layout/skills_master_index.yaml").write_text("{}\n", encoding="utf-8")
+    for skill_name in [
+        "kee-semantic-bucketer",
+        "lute-skills-eval",
+        "bm-brand-voice-extractor",
+        "cbec-category-sourcing-report",
+    ]:
+        write_readonly_collection_case(root, skill_name)
+
+    monkeypatch.setattr(
+        collect_l3_readonly_package,
+        "repository_commit",
+        lambda package_root: "abc123",
+    )
+    output_dir = root / "docs/workflows"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for batch_id in ["local-assets-batch1", "local-assets-batch2"]:
+        package = collect_l3_readonly_package.build_package(root, batch_id=batch_id)
+        batch_number = "batch1" if batch_id == "local-assets-batch1" else "batch2"
+        (output_dir / f"workflow-l3-readonly-evidence-package-{batch_number}-data-stable.json").write_text(
+            json.dumps(package, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        (output_dir / f"workflow-l3-readonly-evidence-package-{batch_number}-stable.md").write_text(
+            collect_l3_readonly_package.render_markdown(
+                package,
+                include_frontmatter=True,
+            ),
+            encoding="utf-8",
+        )
 
 
 def test_audit_skill_case_coverage_reports_levels_and_zero_issues(tmp_path: Path) -> None:
@@ -1622,6 +1692,88 @@ def test_validate_l3_readonly_evidence_package_markdown_has_frontmatter() -> Non
 
     assert markdown.startswith("---\ntitle: L3 本地只读证据包校验报告")
     assert "Checked artifacts: 0" in markdown
+    assert "不授权任何外部读取或 live action" in markdown
+
+
+def test_build_l3_readonly_evidence_registry_tracks_packages_and_validator_commands(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_readonly_registry_assets(tmp_path, monkeypatch)
+
+    registry = build_l3_readonly_registry.build_registry(tmp_path)
+    packages = {entry["batch_id"]: entry for entry in registry["packages"]}
+
+    assert registry["package_count"] == 2
+    assert registry["batch_ids"] == ["local-assets-batch1", "local-assets-batch2"]
+    assert registry["total_selected_skill_count"] == 4
+    assert registry["total_artifact_count"] >= 16
+    assert registry["total_checked_artifact_count"] == registry["total_artifact_count"]
+    assert registry["package_validation_issue_count"] == 0
+    assert registry["blocking_issue_count"] == 0
+    assert registry["strict_gate_status"] == "pass"
+    assert packages["local-assets-batch1"]["validation_strict_gate_status"] == "pass"
+    assert packages["local-assets-batch2"]["validation_strict_gate_status"] == "pass"
+    assert "validate_l3_readonly_evidence_package.py" in packages["local-assets-batch2"][
+        "validator_command"
+    ]
+    assert packages["local-assets-batch2"]["package_json_sha256"]
+    assert packages["local-assets-batch2"]["package_markdown_sha256"]
+
+
+def test_build_l3_readonly_evidence_registry_fails_closed_on_package_drift(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_readonly_registry_assets(tmp_path, monkeypatch)
+    package_path = (
+        tmp_path
+        / "docs/workflows/workflow-l3-readonly-evidence-package-batch2-data-stable.json"
+    )
+    package = json.loads(package_path.read_text(encoding="utf-8"))
+    package["skill_packages"][0]["artifacts"][0]["sha256"] = "0" * 64
+    package_path.write_text(
+        json.dumps(package, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    registry = build_l3_readonly_registry.build_registry(tmp_path)
+    codes = {issue["code"] for issue in registry["issues"]}
+
+    assert registry["strict_gate_status"] == "fail"
+    assert registry["package_validation_issue_count"] > 0
+    assert registry["blocking_issue_count"] > 0
+    assert "L3REG002" in codes
+
+
+def test_build_l3_readonly_evidence_registry_markdown_has_frontmatter() -> None:
+    registry = {
+        "registry_scope": "repository-local evidence package registry",
+        "evidence_grade": "L3-production-read-only",
+        "evidence_grade_scope": "repository-local artifacts only",
+        "evidence_boundary": "repository-local artifacts only",
+        "package_count": 0,
+        "batch_ids": [],
+        "total_selected_skill_count": 0,
+        "total_artifact_count": 0,
+        "total_checked_artifact_count": 0,
+        "total_required_artifact_count": 0,
+        "total_optional_artifact_count": 0,
+        "package_validation_issue_count": 0,
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "registry_content_policy": "registry-only; source file contents are not embedded",
+        "issues": [],
+        "packages": [],
+    }
+
+    markdown = build_l3_readonly_registry.render_markdown(
+        registry,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 本地只读证据包 Registry")
+    assert "Registry scope: `repository-local evidence package registry`" in markdown
     assert "不授权任何外部读取或 live action" in markdown
 
 
