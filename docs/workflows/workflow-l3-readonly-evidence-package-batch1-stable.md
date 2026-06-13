@@ -54,6 +54,7 @@ source: human+ai
 ## 5. 推荐质量门禁
 
 ```bash
+python3 layout/scripts/validate_l3_readonly_evidence_package.py --root . --strict
 python3 layout/scripts/collect_l3_readonly_evidence_package.py --root . --strict
 python3 layout/scripts/plan_l3_readonly_evidence_collection.py --root . --strict
 python3 -m pytest tests/layout

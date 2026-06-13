@@ -2224,7 +2224,45 @@ L3+ 当前证据包结果：
 
 说明：该证据包的证据等级为 `L3-production-read-only`，但范围严格限定为 `repository-local artifacts only`。它证明本地仓库 artifact 在记录的 commit 下可读且 checksum 可复核，不声明外部生产系统、客户数据、平台账号、审批授权或 live side effect 已经发生。
 
+## 36. L3+：本地只读证据包校验门禁
+
+范围：校验 Batch 1 本地只读证据包的 schema、checksum、size、artifact existence、manifest-only 策略、side-effect 边界和 Markdown frontmatter。
+
+目标：
+
+- 新增 `layout/scripts/validate_l3_readonly_evidence_package.py`，读取正式 JSON 证据包和本地 artifact 进行可重复校验。
+- 校验 top-level package schema、skill package schema、artifact manifest schema 和禁止嵌入源文件正文的内容策略。
+- 校验 `network_access_required=False`、`external_system_read_performed=False`、`live_side_effect_performed=False`，并逐项校验 `side_effect_confirmed_false=True`。
+- 对每个 artifact 复核 repository-relative path、存在性、`sha256`、`size_bytes` 和 `evidence_type`。
+- 校验正式 Markdown 摘要具备项目要求的 frontmatter。
+- 在 `tests/layout/test_layout_scripts.py` 中补充 validator 通过路径、checksum 漂移、content/side-effect 违规和 Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-readonly-evidence-package-validator-stable.md`
+
+L3+ 当前校验结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Selected skills | 8 |
+| Artifact count | 115 |
+| Checked artifacts | 115 |
+| Required artifacts | 32 |
+| Optional artifacts | 83 |
+| Schema issues | 0 |
+| Checksum issues | 0 |
+| Missing artifacts | 0 |
+| Side effect issues | 0 |
+| Content policy issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 52 passed |
+
+说明：该门禁只验证 repository-local evidence package 是否仍可复核，不提升证据等级边界。它不声明外部生产系统、客户数据、平台账号、审批授权或 live side effect 已经发生。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
-- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案、Batch 1 采集清单与本地只读证据包已完成。后续治理应选择下一批 repository-local 对象，或为授权 live side effect 单独建账。
+- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案、Batch 1 采集清单、本地只读证据包与证据包校验门禁已完成。后续治理应选择下一批 repository-local 对象，或为授权 live side effect 单独建账。

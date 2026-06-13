@@ -52,6 +52,10 @@ collect_l3_readonly_package = load_module(
     "collect_l3_readonly_evidence_package",
     REPO_ROOT / "layout/scripts/collect_l3_readonly_evidence_package.py",
 )
+validate_l3_readonly_package = load_module(
+    "validate_l3_readonly_evidence_package",
+    REPO_ROOT / "layout/scripts/validate_l3_readonly_evidence_package.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -392,6 +396,56 @@ def write_readonly_collection_case(root: Path, skill_name: str) -> None:
         '{"skill": "%s", "case_slug": "demo-case", "result": "pass"}\n' % skill_name,
         encoding="utf-8",
     )
+
+
+def write_sample_l3_readonly_package(root: Path, monkeypatch) -> tuple[dict, Path, Path]:
+    write_skill_catalog(
+        root,
+        [
+            {
+                "business_domain": "知识工程",
+                "tech_type": "Knowledge",
+                "name": "kee-semantic-bucketer",
+                "description": "Bucket local skill governance tags",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "lute-skills-eval",
+                "description": "Evaluate local skill assets",
+                "complexity": "complex",
+            },
+        ],
+    )
+    (root / "layout/skills_master_index.yaml").write_text("{}\n", encoding="utf-8")
+    for skill_name in ["kee-semantic-bucketer", "lute-skills-eval"]:
+        write_readonly_collection_case(root, skill_name)
+
+    monkeypatch.setattr(
+        collect_l3_readonly_package,
+        "repository_commit",
+        lambda package_root: "abc123",
+    )
+    package = collect_l3_readonly_package.build_package(root)
+
+    package_json_path = (
+        root
+        / "docs/workflows/workflow-l3-readonly-evidence-package-batch1-data-stable.json"
+    )
+    package_md_path = (
+        root / "docs/workflows/workflow-l3-readonly-evidence-package-batch1-stable.md"
+    )
+    package_json_path.parent.mkdir(parents=True, exist_ok=True)
+    package_json_path.write_text(
+        json.dumps(package, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    package_md_path.write_text(
+        collect_l3_readonly_package.render_markdown(package, include_frontmatter=True),
+        encoding="utf-8",
+    )
+    return package, package_json_path, package_md_path
 
 
 def test_audit_skill_case_coverage_reports_levels_and_zero_issues(tmp_path: Path) -> None:
@@ -1220,6 +1274,129 @@ def test_collect_l3_readonly_evidence_package_markdown_has_frontmatter() -> None
     assert markdown.startswith("---\ntitle: L3 本地只读证据包 Batch 1")
     assert "证据等级：`L3-production-read-only`" in markdown
     assert "source file contents are not embedded" in markdown
+
+
+def test_validate_l3_readonly_evidence_package_verifies_manifest_and_checksums(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    package, package_json_path, package_md_path = write_sample_l3_readonly_package(
+        tmp_path,
+        monkeypatch,
+    )
+
+    report = validate_l3_readonly_package.build_report(
+        tmp_path,
+        package_path=package_json_path,
+        package_markdown_path=package_md_path,
+    )
+
+    assert report["validated_package_schema_version"] == package["schema_version"]
+    assert report["validated_package_commit"] == "abc123"
+    assert report["evidence_grade"] == "L3-production-read-only"
+    assert report["evidence_grade_scope"] == "repository-local artifacts only"
+    assert report["selected_skill_count"] == 2
+    assert report["artifact_count"] == package["artifact_count"]
+    assert report["checked_artifact_count"] == package["artifact_count"]
+    assert report["markdown_frontmatter_validated"] is True
+    assert report["network_access_required"] is False
+    assert report["external_system_read_performed"] is False
+    assert report["live_side_effect_performed"] is False
+    assert report["schema_issue_count"] == 0
+    assert report["strict_gate_status"] == "pass"
+
+
+def test_validate_l3_readonly_evidence_package_flags_checksum_drift(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    _, package_json_path, package_md_path = write_sample_l3_readonly_package(
+        tmp_path,
+        monkeypatch,
+    )
+    skill_path = tmp_path / "skills/kee-semantic-bucketer/SKILL.md"
+    skill_path.write_text(
+        skill_path.read_text(encoding="utf-8") + "\n# checksum drift\n",
+        encoding="utf-8",
+    )
+
+    report = validate_l3_readonly_package.build_report(
+        tmp_path,
+        package_path=package_json_path,
+        package_markdown_path=package_md_path,
+    )
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["strict_gate_status"] == "fail"
+    assert report["checksum_issue_count"] > 0
+    assert "L3PKGV030" in codes
+
+
+def test_validate_l3_readonly_evidence_package_rejects_content_and_side_effects(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    package, package_json_path, package_md_path = write_sample_l3_readonly_package(
+        tmp_path,
+        monkeypatch,
+    )
+    package["live_side_effect_performed"] = True
+    first_artifact = package["skill_packages"][0]["artifacts"][0]
+    first_artifact["side_effect_confirmed_false"] = False
+    first_artifact["content"] = "embedded source content"
+    package_json_path.write_text(
+        json.dumps(package, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    report = validate_l3_readonly_package.build_report(
+        tmp_path,
+        package_path=package_json_path,
+        package_markdown_path=package_md_path,
+    )
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["strict_gate_status"] == "fail"
+    assert report["side_effect_issue_count"] >= 2
+    assert report["content_policy_issue_count"] > 0
+    assert {"L3PKGV006", "L3PKGV023", "L3PKGV025"}.issubset(codes)
+
+
+def test_validate_l3_readonly_evidence_package_markdown_has_frontmatter() -> None:
+    report = {
+        "validation_scope": "repository-local manifest/schema/checksum/frontmatter gate",
+        "evidence_grade": "L3-production-read-only",
+        "evidence_grade_scope": "repository-local artifacts only",
+        "validated_package_path": "docs/workflows/package.json",
+        "validated_package_markdown_path": "docs/workflows/package.md",
+        "validated_package_schema_version": "2026-06-13.readonly-evidence-package.v1",
+        "validated_package_commit": "abc123",
+        "selected_skill_count": 0,
+        "artifact_count": 0,
+        "checked_artifact_count": 0,
+        "required_artifact_count": 0,
+        "optional_artifact_count": 0,
+        "markdown_frontmatter_validated": True,
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "schema_issue_count": 0,
+        "checksum_issue_count": 0,
+        "missing_artifact_count": 0,
+        "side_effect_issue_count": 0,
+        "content_policy_issue_count": 0,
+        "strict_gate_status": "pass",
+        "issues": [],
+    }
+
+    markdown = validate_l3_readonly_package.render_markdown(
+        report,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 本地只读证据包校验报告")
+    assert "Checked artifacts: 0" in markdown
+    assert "不授权任何外部读取或 live action" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:
