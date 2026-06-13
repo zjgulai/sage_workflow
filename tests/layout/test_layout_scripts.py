@@ -2094,6 +2094,66 @@ def test_validate_l3_batch3_user_export_manifest_rejects_content_and_unknown_ski
     assert {"B3MAN006", "B3MAN010", "B3MAN013"}.issubset(codes)
 
 
+def test_validate_l3_batch3_user_export_manifest_accepts_minimal_real_sample(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_strategy_assets(tmp_path, monkeypatch)
+    manifest = validate_l3_batch3_user_export_manifest.build_sample_manifest(
+        skill="cbec-customer-voice-analyzer",
+        source_type="user_provided_platform_export_snapshot",
+    )
+    manifest_path = tmp_path / "docs/workflows/sample-valid-manifest.json"
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    report = validate_l3_batch3_user_export_manifest.build_report(
+        tmp_path,
+        manifest_path=manifest_path,
+    )
+
+    assert report["strict_gate_status"] == "pass"
+    assert report["validation_mode"] == "real-manifest"
+    assert report["manifest_template_mode"] is False
+    assert report["candidate_pool_match"] is True
+    assert report["source_type_allowed_for_skill"] is True
+    assert report["source_file_content_read"] is False
+    assert report["template_placeholder_issue_count"] == 0
+    assert report["blocking_issue_count"] == 0
+
+
+def test_validate_l3_batch3_user_export_manifest_rejects_wrong_source_type(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_strategy_assets(tmp_path, monkeypatch)
+    manifest = validate_l3_batch3_user_export_manifest.build_sample_manifest(
+        skill="cbec-customer-voice-analyzer",
+        source_type="user_provided_search_console_export",
+    )
+    manifest_path = tmp_path / "docs/workflows/wrong-source-type-manifest.json"
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    report = validate_l3_batch3_user_export_manifest.build_report(
+        tmp_path,
+        manifest_path=manifest_path,
+    )
+    codes = {issue["code"] for issue in report["issues"]}
+
+    assert report["strict_gate_status"] == "fail"
+    assert report["candidate_pool_match"] is True
+    assert report["source_type_allowed_for_skill"] is False
+    assert report["strategy_issue_count"] == 1
+    assert "B3MAN011" in codes
+
+
 def test_validate_l3_batch3_user_export_manifest_markdown_has_frontmatter() -> None:
     report = {
         "validation_scope": "user-provided redacted export manifest-only gate",
@@ -2131,6 +2191,20 @@ def test_validate_l3_batch3_user_export_manifest_markdown_has_frontmatter() -> N
     assert "Validation mode: `template-only`" in markdown
     assert "不读取导出文件正文" in markdown
     assert "真实脱敏导出文件仍需单独 evidence package" in markdown
+
+
+def test_validate_l3_batch3_user_export_manifest_sample_markdown_has_frontmatter() -> None:
+    sample = validate_l3_batch3_user_export_manifest.build_sample_manifest()
+
+    markdown = validate_l3_batch3_user_export_manifest.render_sample_markdown(
+        sample,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 Batch 3 用户提供导出 Manifest 最小合规样例")
+    assert "Template manifest: `False`" in markdown
+    assert "不读取导出文件正文" in markdown
+    assert "不得用于声明 `L3-production-read-only`" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:

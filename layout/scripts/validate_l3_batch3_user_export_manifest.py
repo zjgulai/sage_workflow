@@ -25,6 +25,8 @@ MANIFEST_KIND = "user_provided_redacted_export_manifest"
 EXPECTED_SOURCE_FILE_POLICY = "manifest-only; source file contents are not embedded"
 DEFAULT_TEMPLATE_SKILL = "cbec-customer-voice-analyzer"
 DEFAULT_TEMPLATE_SOURCE_TYPE = "user_provided_platform_export_snapshot"
+DEFAULT_SAMPLE_SKILL = DEFAULT_TEMPLATE_SKILL
+DEFAULT_SAMPLE_SOURCE_TYPE = DEFAULT_TEMPLATE_SOURCE_TYPE
 SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
 
 MANIFEST_REQUIRED_KEYS = (
@@ -197,6 +199,35 @@ def build_template(
         "forbidden_claims_acknowledged": list(batch3_strategy.FORBIDDEN_CLAIMS),
         "redaction_rules_acknowledged": list(batch3_strategy.REDACTION_RULES),
     }
+
+
+def build_sample_manifest(
+    *,
+    skill: str = DEFAULT_SAMPLE_SKILL,
+    source_type: str = DEFAULT_SAMPLE_SOURCE_TYPE,
+) -> dict[str, Any]:
+    sample = build_template(skill=skill, source_type=source_type)
+    sample.update(
+        {
+            "manifest_id": "sample-minimal-redacted-platform-export-manifest",
+            "template_manifest": False,
+            "source_system": "redacted-platform-export-snapshot",
+            "source_file_path": "tmp/outputs/tmp-user-provided-redacted-platform-export-20260613-01.csv",
+            "redaction_summary": (
+                "Direct identifiers, credentials, payment data, and raw customer "
+                "records removed; this manifest does not embed source file content."
+            ),
+            "row_count_or_record_count": 12,
+            "schema_or_column_manifest": [
+                "export_date",
+                "marketplace",
+                "review_theme",
+                "mention_count",
+            ],
+            "sha256": "0123456789abcdef" * 4,
+        }
+    )
+    return sample
 
 
 def load_manifest(
@@ -619,6 +650,11 @@ def render_issue_rows(issues: list[dict[str, Any]]) -> str:
 
 def render_markdown(report: dict[str, Any], *, include_frontmatter: bool = False) -> str:
     frontmatter = ""
+    allow_template_flag = " --allow-template" if report["allow_template"] else ""
+    manifest_command = (
+        "python3 layout/scripts/validate_l3_batch3_user_export_manifest.py "
+        f"--root . --manifest {report['validated_manifest_path']}{allow_template_flag} --strict"
+    )
     if include_frontmatter:
         frontmatter = (
             "---\n"
@@ -667,7 +703,7 @@ def render_markdown(report: dict[str, Any], *, include_frontmatter: bool = False
         + f"{render_issue_rows(report['issues'])}\n\n"
         + "## 4. 推荐质量门禁\n\n"
         + "```bash\n"
-        + "python3 layout/scripts/validate_l3_batch3_user_export_manifest.py --root . --manifest docs/workflows/workflow-l3-batch3-user-export-manifest-template-data-stable.json --allow-template --strict\n"
+        + f"{manifest_command}\n"
         + "python3 layout/scripts/plan_l3_batch3_candidate_strategy.py --root . --strict\n"
         + "python3 -m pytest tests/layout\n"
         + "```\n\n"
@@ -712,6 +748,44 @@ def render_template_markdown(template: dict[str, Any], *, include_frontmatter: b
     )
 
 
+def render_sample_markdown(sample: dict[str, Any], *, include_frontmatter: bool = False) -> str:
+    frontmatter = ""
+    if include_frontmatter:
+        frontmatter = (
+            "---\n"
+            "title: L3 Batch 3 用户提供导出 Manifest 最小合规样例\n"
+            "doc_type: workflow\n"
+            "module: skills-governance\n"
+            "topic: l3-batch3-user-export-manifest-sample-valid\n"
+            "status: stable\n"
+            f"created: {VALIDATOR_DATE}\n"
+            f"updated: {VALIDATOR_DATE}\n"
+            "owner: self\n"
+            "source: human+ai\n"
+            "---\n\n"
+        )
+    return (
+        frontmatter
+        + "# L3 Batch 3 用户提供导出 Manifest 最小合规样例\n\n"
+        + "## 1. 使用边界\n\n"
+        + "该样例是非模板 manifest 的最小合规形态，用于验证 pass 路径。它使用假脱敏文件路径和合法 sha256 字符串，不读取导出文件正文，不证明该文件存在，也不得用于声明 `L3-production-read-only`。\n\n"
+        + "## 2. 样例字段\n\n"
+        + f"- Skill: `{sample['skill']}`\n"
+        + f"- Source type: `{sample['source_type']}`\n"
+        + f"- Template manifest: `{sample['template_manifest']}`\n"
+        + f"- Source file path: `{sample['source_file_path']}`\n"
+        + f"- Evidence grade: `{sample['evidence_grade']}`\n"
+        + f"- Target after validation: `{sample['target_evidence_grade_after_validation']}`\n"
+        + f"- Source file policy: `{sample['source_file_policy']}`\n\n"
+        + "## 3. 样例文件\n\n"
+        + "`docs/workflows/workflow-l3-batch3-user-export-manifest-sample-valid-data-stable.json`\n\n"
+        + "## 4. Validator\n\n"
+        + "```bash\n"
+        + "python3 layout/scripts/validate_l3_batch3_user_export_manifest.py --root . --manifest docs/workflows/workflow-l3-batch3-user-export-manifest-sample-valid-data-stable.json --strict\n"
+        + "```\n"
+    )
+
+
 def write_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
@@ -726,6 +800,10 @@ def main() -> int:
     parser.add_argument("--template-md", action="store_true")
     parser.add_argument("--template-skill", default=DEFAULT_TEMPLATE_SKILL)
     parser.add_argument("--template-source-type", default=DEFAULT_TEMPLATE_SOURCE_TYPE)
+    parser.add_argument("--sample-json", action="store_true")
+    parser.add_argument("--sample-md", action="store_true")
+    parser.add_argument("--sample-skill", default=DEFAULT_SAMPLE_SKILL)
+    parser.add_argument("--sample-source-type", default=DEFAULT_SAMPLE_SOURCE_TYPE)
     parser.add_argument("--frontmatter", action="store_true")
     parser.add_argument("--output-json", type=Path)
     parser.add_argument("--output-md", type=Path)
@@ -736,6 +814,10 @@ def main() -> int:
     template = build_template(
         skill=args.template_skill,
         source_type=args.template_source_type,
+    )
+    sample = build_sample_manifest(
+        skill=args.sample_skill,
+        source_type=args.sample_source_type,
     )
 
     if args.template_json:
@@ -760,8 +842,33 @@ def main() -> int:
             print(output, end="")
         return 0
 
+    if args.sample_json:
+        output = json.dumps(sample, ensure_ascii=False, indent=2) + "\n"
+        if args.output_json:
+            output_json = args.output_json
+            if not output_json.is_absolute():
+                output_json = root / output_json
+            write_text(output_json, output)
+        else:
+            print(output, end="")
+        return 0
+
+    if args.sample_md:
+        output = render_sample_markdown(sample, include_frontmatter=args.frontmatter)
+        if args.output_md:
+            output_md = args.output_md
+            if not output_md.is_absolute():
+                output_md = root / output_md
+            write_text(output_md, output)
+        else:
+            print(output, end="")
+        return 0
+
     if args.manifest is None:
-        parser.error("--manifest is required unless --template-json or --template-md is used")
+        parser.error(
+            "--manifest is required unless --template-json, --template-md, "
+            "--sample-json, or --sample-md is used"
+        )
 
     report = build_report(
         root,
