@@ -2652,3 +2652,64 @@ L3+ 当前 evidence package 预案结果：
 | layout 单测 | 80 passed |
 
 说明：该 evidence package 预案通过只证明“manifest dry-run 后的本地证据包采集计划”可复核。当前没有真实 incoming manifest，没有生成 evidence package，没有读取导出正文，没有访问外部系统，也不得声明任何对象已晋升为 `L3-production-read-only`。
+
+## 46. L3+：Batch 3 Manifest Evidence Package Collector Fixture
+
+范围：在 evidence package 预案之后，建立可执行的 manifest-backed collector fixture。该 collector 读取本地 fixture manifest 和脱敏聚合 CSV 的 bytes，仅用于校验 `source_file_size_bytes` 与 `sha256`；不嵌入 source file 正文，不移动文件，不归档，不连接外部系统，不证明客户授权或真实生产读取。
+
+目标：
+
+- 将 Batch 3 manifest schema 升级到 `2026-06-13.l3-batch3-user-export-manifest.v2`。
+- 新增 manifest 必填字段 `source_file_size_bytes`，让 collector 能校验文件大小声明。
+- 新增 `layout/scripts/collect_l3_batch3_manifest_evidence_package.py`。
+- 新增正式测试 fixture：
+  - `tests/fixtures/l3-batch3-manifest-evidence-package/l3-batch3-redacted-export-fixture-20260613-01.csv`
+  - `tests/fixtures/l3-batch3-manifest-evidence-package/l3-batch3-redacted-export-manifest-fixture-20260613-01.json`
+- collector 先调用 manifest validator，validator 不通过时 fail-closed。
+- collector 拒绝 template manifest、缺失 export、size mismatch、checksum mismatch。
+- collector 输出 package JSON/Markdown，只记录 metadata、size、sha256 和 provenance，不嵌入正文。
+- 在 `tests/layout/test_layout_scripts.py` 中补充 fixture pass、checksum mismatch、size mismatch、missing export、template manifest、Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-batch3-manifest-evidence-package-collector-stable.md`
+- `docs/workflows/workflow-l3-batch3-manifest-evidence-package-collector-data-stable.json`
+
+L3+ 同步更新索引：
+
+- `docs/workflows/workflow-l3-batch3-candidate-strategy-stable.md`
+- `docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-template-stable.md`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-template-data-stable.json`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-validator-data-stable.json`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-sample-valid-data-stable.json`
+- `docs/workflows/workflow-l3-batch3-user-export-manifest-sample-validator-data-stable.json`
+- `docs/workflows/workflow-l3-batch3-manifest-preflight-sop-stable.md`
+- `docs/workflows/workflow-l3-batch3-manifest-preflight-sop-data-stable.json`
+
+L3+ 当前 collector fixture 结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Collection mode | `fixture-dry-run` |
+| Fixture mode | True |
+| Evidence grade | `L2-fixture-or-dry-run` |
+| Manifest validator status | pass |
+| Source file size declared | 138 |
+| Source file size observed | 138 |
+| Source file bytes read for checksum | True |
+| Source file content embedded | False |
+| File move performed | False |
+| Archive performed | False |
+| Network access required | False |
+| External system read performed | False |
+| Live side effect performed | False |
+| Artifact count | 2 |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| Batch 3 manifest/evidence package 专项测试 | 17 passed |
+| layout 单测 | 86 passed |
+
+说明：该 collector fixture 通过只证明“collector 能对本地 fixture manifest + 脱敏聚合 fixture 文件执行 size/sha256 校验”。它不是用户真实导出，不是生产只读证据，不代表用户已授权，不得声明任何对象已晋升为 `L3-production-read-only`。真实 L3 仍需用户提供非 fixture 的脱敏 export 和 manifest，并显式授权执行本地 package collection。

@@ -16,7 +16,7 @@ source: human+ai
 
 该模板只描述用户后续应提交的脱敏只读导出 manifest。模板本身不是证据，不得用于声明 `L3-production-read-only`。
 
-模板中的 `template_manifest` 必须在真实提交前改为 `false`，并替换 `source_system`、`source_file_path`、`redaction_summary`、`row_count_or_record_count` 和 `sha256`。
+模板中的 `template_manifest` 必须在真实提交前改为 `false`，并替换 `source_system`、`source_file_path`、`redaction_summary`、`row_count_or_record_count`、`source_file_size_bytes` 和 `sha256`。
 
 ## 2. 默认示例
 

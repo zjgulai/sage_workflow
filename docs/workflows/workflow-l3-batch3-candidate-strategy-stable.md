@@ -85,7 +85,7 @@ source: human+ai
 
 允许的用户提供来源：`user_provided_bi_snapshot`, `user_provided_platform_export_snapshot`, `user_provided_readonly_crawl_report`, `user_provided_readonly_export`, `user_provided_readonly_query_result`, `user_provided_review_export`, `user_provided_search_console_export`, `user_provided_social_listening_export`, `user_provided_warehouse_snapshot`。
 
-必须随导出提交的 manifest 字段：`source_type`, `source_system`, `export_owner`, `export_created_at`, `redaction_summary`, `row_count_or_record_count`, `schema_or_column_manifest`, `sha256`, `side_effect_confirmed_false`, `contains_no_direct_identifiers`。
+必须随导出提交的 manifest 字段：`source_type`, `source_system`, `export_owner`, `export_created_at`, `redaction_summary`, `row_count_or_record_count`, `schema_or_column_manifest`, `source_file_size_bytes`, `sha256`, `side_effect_confirmed_false`, `contains_no_direct_identifiers`。
 
 禁止来源包括未脱敏客户记录、凭证/session、由脚本执行的平台登录或生产查询、可变更操作日志和任何 live side effect 证据冒充 L3。
 
