@@ -2606,3 +2606,49 @@ L3+ 当前 dry-run 结果：
 | layout 单测 | 76 passed |
 
 说明：该 dry-run 报告通过只证明 intake 执行器、preflight SOP 和 manifest validator 的空队列链路可复核。当前没有真实 incoming manifest，不代表用户已提交文件，不代表导出文件存在，不代表生产只读证据已采集，也不得声明任何对象已晋升为 `L3-production-read-only`。
+
+## 45. L3+：Batch 3 Manifest Evidence Package 预案
+
+范围：在 manifest intake dry-run 之后，建立 repository-local evidence package 的 plan-only 预案。该预案只定义 dry-run 通过后如何进入 evidence package collection；不生成 evidence package，不读取导出正文，不移动 incoming 文件，不归档，不连接外部系统，不证明生产读取或客户授权。
+
+目标：
+
+- 新增 `layout/scripts/plan_l3_batch3_manifest_evidence_package.py`。
+- 复用 `run_l3_batch3_manifest_intake_dry_run.py` 的 intake 结果，避免 evidence package 预案绕过 manifest validator。
+- 空队列默认允许通过，用于当前无真实 incoming manifest 时的链路健康检查。
+- 合法 manifest 只进入 package candidate 预案，不自动生成证据包。
+- 无效 manifest 会阻断 package plan，并保留 validator failure code。
+- package collection 的后续边界限定为本地已脱敏 artifact 的 checksum、size 和 provenance，不嵌入 source file 内容。
+- 固定 `source_file_content_read=False`、`source_file_content_embedded=False`、`file_move_performed=False`、`archive_performed=False`、`package_generation_performed=False`、`evidence_grade_promoted=False`。
+- 在 `tests/layout/test_layout_scripts.py` 中补充空队列通过、合法 manifest candidate、无效 manifest 阻断、Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-batch3-manifest-evidence-package-plan-stable.md`
+- `docs/workflows/workflow-l3-batch3-manifest-evidence-package-plan-data-stable.json`
+
+L3+ 当前 evidence package 预案结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Plan mode | `plan-only` |
+| Intake manifest count | 0 |
+| Valid manifests | 0 |
+| Failed manifests | 0 |
+| Package candidates | 0 |
+| Source file content read | False |
+| Source file content embedded | False |
+| File move performed | False |
+| Archive performed | False |
+| Package generation performed | False |
+| Evidence grade promoted | False |
+| Network access required | False |
+| External system read performed | False |
+| Live side effect performed | False |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 80 passed |
+
+说明：该 evidence package 预案通过只证明“manifest dry-run 后的本地证据包采集计划”可复核。当前没有真实 incoming manifest，没有生成 evidence package，没有读取导出正文，没有访问外部系统，也不得声明任何对象已晋升为 `L3-production-read-only`。
