@@ -48,6 +48,10 @@ plan_l3_readonly_collection = load_module(
     "plan_l3_readonly_evidence_collection",
     REPO_ROOT / "layout/scripts/plan_l3_readonly_evidence_collection.py",
 )
+collect_l3_readonly_package = load_module(
+    "collect_l3_readonly_evidence_package",
+    REPO_ROOT / "layout/scripts/collect_l3_readonly_evidence_package.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -1099,6 +1103,123 @@ def test_plan_l3_readonly_collection_markdown_report_has_frontmatter() -> None:
     assert markdown.startswith("---\ntitle: L3 只读证据采集清单 Batch 1")
     assert "Collection mode: `plan-only`" in markdown
     assert "不得将对象声明为 L3" in markdown
+
+
+def test_collect_l3_readonly_evidence_package_records_artifact_manifests(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "知识工程",
+                "tech_type": "Knowledge",
+                "name": "kee-semantic-bucketer",
+                "description": "Bucket local skill governance tags",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "lute-skills-eval",
+                "description": "Evaluate local skill assets",
+                "complexity": "complex",
+            },
+        ],
+    )
+    (tmp_path / "layout/skills_master_index.yaml").write_text("{}\n", encoding="utf-8")
+    for skill_name in ["kee-semantic-bucketer", "lute-skills-eval"]:
+        write_readonly_collection_case(tmp_path, skill_name)
+
+    monkeypatch.setattr(
+        collect_l3_readonly_package,
+        "repository_commit",
+        lambda root: "abc123",
+    )
+
+    package = collect_l3_readonly_package.build_package(tmp_path)
+    artifacts = [
+        artifact
+        for skill_package in package["skill_packages"]
+        for artifact in skill_package["artifacts"]
+    ]
+
+    assert package["evidence_grade"] == "L3-production-read-only"
+    assert package["evidence_grade_scope"] == "repository-local artifacts only"
+    assert package["selected_skill_count"] == 2
+    assert package["required_artifact_count"] == 8
+    assert package["artifact_count"] >= 8
+    assert package["network_access_required"] is False
+    assert package["external_system_read_performed"] is False
+    assert package["live_side_effect_performed"] is False
+    assert package["package_content_policy"].startswith("manifest-only")
+    assert package["strict_gate_status"] == "pass"
+    assert all(artifact["repository_commit"] == "abc123" for artifact in artifacts)
+    assert all(len(artifact["sha256"]) == 64 for artifact in artifacts)
+    assert all(artifact["side_effect_confirmed_false"] is True for artifact in artifacts)
+    assert all("content" not in artifact for artifact in artifacts)
+
+
+def test_collect_l3_readonly_evidence_package_blocks_failed_source_plan(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "知识工程",
+                "tech_type": "Knowledge",
+                "name": "kee-semantic-bucketer",
+                "description": "Bucket local skill governance tags",
+                "complexity": "complex",
+            }
+        ],
+    )
+    write_readonly_collection_case(tmp_path, "kee-semantic-bucketer")
+    (tmp_path / "skills/kee-semantic-bucketer/tests/cases/demo-case/validation.json").unlink()
+    monkeypatch.setattr(
+        collect_l3_readonly_package,
+        "repository_commit",
+        lambda root: "abc123",
+    )
+
+    package = collect_l3_readonly_package.build_package(tmp_path)
+    codes = {issue["code"] for issue in package["issues"]}
+
+    assert package["blocking_issue_count"] == 1
+    assert package["strict_gate_status"] == "fail"
+    assert "L3PKG001" in codes
+
+
+def test_collect_l3_readonly_evidence_package_markdown_has_frontmatter() -> None:
+    package = {
+        "evidence_grade": "L3-production-read-only",
+        "evidence_grade_scope": "repository-local artifacts only",
+        "repository_commit": "abc123",
+        "selected_skill_count": 0,
+        "artifact_count": 0,
+        "required_artifact_count": 0,
+        "optional_artifact_count": 0,
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "package_content_policy": "manifest-only; source file contents are not embedded",
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "issues": [],
+        "skill_packages": [],
+    }
+
+    markdown = collect_l3_readonly_package.render_markdown(
+        package,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 本地只读证据包 Batch 1")
+    assert "证据等级：`L3-production-read-only`" in markdown
+    assert "source file contents are not embedded" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:

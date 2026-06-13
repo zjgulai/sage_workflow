@@ -2179,7 +2179,52 @@ L3+ 当前验证结果：
 
 说明：该清单仍是 `L2-fixture-or-dry-run` 证据。它证明采集计划完整、来源限定为本地仓库资产、side effect 边界关闭，不声明本地证据包已经生成，也不声明任何 Skill 已晋升为 `L3-production-read-only`。
 
+## 35. L3+：本地只读证据包 Batch 1
+
+范围：执行 Batch 1 清单中的 8 个本地知识工程/Skill 治理对象，只读取 repository-local artifacts。
+
+目标：
+
+- 新增 `layout/scripts/collect_l3_readonly_evidence_package.py`，根据 Batch 1 清单生成本地只读证据包。
+- 读取本地文件并记录 `source_path`、`evidence_type`、`collected_at`、`collector`、`repository_commit`、`sha256`、`size_bytes`、`side_effect_confirmed_false` 和 `evidence_grade_label`。
+- 生成 machine-readable JSON 证据包与正式 Markdown 摘要。
+- 保持 `network_access_required=False`、`external_system_read_performed=False`、`live_side_effect_performed=False`。
+- 证据包只保存 manifest，不嵌入源文件正文，降低敏感信息扩散风险。
+- 在 `tests/layout/test_layout_scripts.py` 中补充证据包生成、source plan 阻断传递和 Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-readonly-evidence-package-batch1-stable.md`
+- `docs/workflows/workflow-l3-readonly-evidence-package-batch1-data-stable.json`
+
+Batch 1 证据包覆盖对象：
+
+- `kee-semantic-bucketer`
+- `kee-semantic-density-analyzer`
+- `lute-skills-eval`
+- `kee-mece-knowledge-extractor`
+- `kee-semantic-document-chunker`
+- `lute-skills-creator`
+- `lute-skills-doctor`
+- `kee-knowledge-similarity-analyzer`
+
+L3+ 当前证据包结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Selected skills | 8 |
+| Artifact count | 115 |
+| Required artifacts | 32 |
+| Optional artifacts | 83 |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 48 passed |
+
+说明：该证据包的证据等级为 `L3-production-read-only`，但范围严格限定为 `repository-local artifacts only`。它证明本地仓库 artifact 在记录的 commit 下可读且 checksum 可复核，不声明外部生产系统、客户数据、平台账号、审批授权或 live side effect 已经发生。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
-- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案与 Batch 1 采集清单已完成。后续治理应生成本地只读证据包；授权 live side effect 必须单独建账。
+- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案、Batch 1 采集清单与本地只读证据包已完成。后续治理应选择下一批 repository-local 对象，或为授权 live side effect 单独建账。
