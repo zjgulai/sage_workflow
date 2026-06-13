@@ -76,6 +76,10 @@ run_l3_batch3_manifest_intake_dry_run = load_module(
     "run_l3_batch3_manifest_intake_dry_run",
     REPO_ROOT / "layout/scripts/run_l3_batch3_manifest_intake_dry_run.py",
 )
+plan_l3_batch3_manifest_evidence_package = load_module(
+    "plan_l3_batch3_manifest_evidence_package",
+    REPO_ROOT / "layout/scripts/plan_l3_batch3_manifest_evidence_package.py",
+)
 plan_legacy_momcozy = load_module(
     "plan_legacy_momcozy_remediation",
     REPO_ROOT / "layout/scripts/plan_legacy_momcozy_remediation.py",
@@ -2451,6 +2455,129 @@ def test_run_l3_batch3_manifest_intake_dry_run_markdown_has_frontmatter() -> Non
     assert markdown.startswith("---\ntitle: L3 Batch 3 Manifest Intake Dry-run 报告")
     assert "Intake mode: `dry-run`" in markdown
     assert "不移动文件" in markdown
+    assert "不读取导出正文" in markdown
+
+
+def test_plan_l3_batch3_manifest_evidence_package_allows_empty_queue(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_manifest_preflight_assets(tmp_path, monkeypatch)
+
+    plan = plan_l3_batch3_manifest_evidence_package.build_plan(tmp_path)
+
+    assert plan["strict_gate_status"] == "pass"
+    assert plan["plan_mode"] == "plan-only"
+    assert plan["intake_manifest_count"] == 0
+    assert plan["package_candidate_count"] == 0
+    assert plan["source_file_content_read"] is False
+    assert plan["file_move_performed"] is False
+    assert plan["archive_performed"] is False
+    assert plan["package_generation_performed"] is False
+    assert plan["evidence_grade_promoted"] is False
+
+
+def test_plan_l3_batch3_manifest_evidence_package_plans_valid_manifest_candidate(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_manifest_preflight_assets(tmp_path, monkeypatch)
+    manifest = validate_l3_batch3_user_export_manifest.build_sample_manifest(
+        skill="cbec-customer-voice-analyzer",
+        source_type="user_provided_platform_export_snapshot",
+    )
+    manifest_path = (
+        tmp_path
+        / "tmp/outputs/tmp-user-provided-manifest-cbec-customer-voice-analyzer-user_provided_platform_export_snapshot-20260613-01.json"
+    )
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    plan = plan_l3_batch3_manifest_evidence_package.build_plan(tmp_path)
+    candidate = plan["package_candidates"][0]
+
+    assert plan["strict_gate_status"] == "pass"
+    assert plan["intake_manifest_count"] == 1
+    assert plan["valid_manifest_count"] == 1
+    assert plan["package_candidate_count"] == 1
+    assert candidate["skill"] == "cbec-customer-voice-analyzer"
+    assert candidate["source_type"] == "user_provided_platform_export_snapshot"
+    assert candidate["referenced_redacted_export_path"].startswith("tmp/outputs/")
+    assert candidate["package_readiness"] == (
+        "ready_for_package_collection_after_explicit_confirmation"
+    )
+    assert manifest_path.relative_to(tmp_path).as_posix() in candidate[
+        "required_package_artifacts"
+    ]
+    assert plan["package_generation_performed"] is False
+    assert plan["source_file_content_read"] is False
+
+
+def test_plan_l3_batch3_manifest_evidence_package_blocks_invalid_manifest(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    write_sample_l3_batch3_manifest_preflight_assets(tmp_path, monkeypatch)
+    manifest = validate_l3_batch3_user_export_manifest.build_sample_manifest(
+        skill="cbec-customer-voice-analyzer",
+        source_type="user_provided_search_console_export",
+    )
+    manifest_path = (
+        tmp_path
+        / "tmp/outputs/tmp-user-provided-manifest-cbec-customer-voice-analyzer-user_provided_search_console_export-20260613-01.json"
+    )
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    plan = plan_l3_batch3_manifest_evidence_package.build_plan(tmp_path)
+    codes = {issue["code"] for issue in plan["issues"]}
+
+    assert plan["strict_gate_status"] == "fail"
+    assert plan["failed_manifest_count"] == 1
+    assert plan["package_candidate_count"] == 0
+    assert {"B3PKGPLAN001", "B3PKGPLAN002"}.issubset(codes)
+
+
+def test_plan_l3_batch3_manifest_evidence_package_markdown_has_frontmatter() -> None:
+    plan = {
+        "plan_id": "l3-batch3-manifest-backed-evidence-package-plan",
+        "plan_mode": "plan-only",
+        "current_evidence_grade": "L2-fixture-or-dry-run",
+        "manifest_glob": "tmp/outputs/tmp-user-provided-manifest-*.json",
+        "intake_dry_run_status": "pass",
+        "intake_manifest_count": 0,
+        "valid_manifest_count": 0,
+        "failed_manifest_count": 0,
+        "package_candidate_count": 0,
+        "source_file_content_read": False,
+        "source_file_content_embedded": False,
+        "file_move_performed": False,
+        "archive_performed": False,
+        "package_generation_performed": False,
+        "evidence_grade_promoted": False,
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "package_candidates": [],
+        "issues": [],
+    }
+
+    markdown = plan_l3_batch3_manifest_evidence_package.render_markdown(
+        plan,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 Batch 3 Manifest Evidence Package 预案")
+    assert "Plan mode: `plan-only`" in markdown
+    assert "不生成 evidence package" in markdown
     assert "不读取导出正文" in markdown
 
 
