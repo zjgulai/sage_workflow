@@ -1094,12 +1094,91 @@ def test_plan_l3_readonly_collection_selects_local_low_risk_batch(
     assert selected == ["kee-semantic-bucketer", "lute-skills-eval"]
     assert plan["source_candidate_count"] == 3
     assert plan["local_low_risk_candidate_count"] == 2
+    assert plan["eligible_candidate_count"] == 2
+    assert plan["excluded_prefix_candidate_count"] == 0
+    assert plan["batch_id"] == "local-assets-batch1"
     assert plan["selected_skill_count"] == 2
     assert plan["collection_mode"] == "plan-only"
     assert plan["network_access_required"] is False
     assert plan["external_system_read_performed"] is False
     assert plan["live_side_effect_performed"] is False
     assert plan["strict_gate_status"] == "pass"
+
+
+def test_plan_l3_readonly_collection_batch2_selects_non_prefix_local_only_batch(
+    tmp_path: Path,
+) -> None:
+    write_skill_catalog(
+        tmp_path,
+        [
+            {
+                "business_domain": "知识工程",
+                "tech_type": "Knowledge",
+                "name": "kee-semantic-bucketer",
+                "description": "Bucket local skill governance tags",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "Skill管理",
+                "tech_type": "Audit",
+                "name": "lute-skills-eval",
+                "description": "Evaluate local skill assets",
+                "complexity": "complex",
+            },
+            {
+                "business_domain": "品牌",
+                "tech_type": "Research",
+                "name": "bm-brand-voice-extractor",
+                "description": "Analyze local brand materials",
+                "complexity": "standard",
+            },
+            {
+                "business_domain": "跨境电商",
+                "tech_type": "MarketReport",
+                "name": "cbec-category-sourcing-report",
+                "description": "Generate local category sourcing report",
+                "complexity": "minimal",
+            },
+            {
+                "business_domain": "SEO",
+                "tech_type": "Audit",
+                "name": "seo-technical-audit",
+                "description": "Analyze SEO platform crawl exports",
+                "complexity": "complex",
+            },
+        ],
+    )
+    for skill_name in [
+        "kee-semantic-bucketer",
+        "lute-skills-eval",
+        "bm-brand-voice-extractor",
+        "cbec-category-sourcing-report",
+        "seo-technical-audit",
+    ]:
+        write_readonly_collection_case(tmp_path, skill_name)
+
+    plan = plan_l3_readonly_collection.build_plan(
+        tmp_path,
+        batch_id="local-assets-batch2",
+    )
+    selected = [entry["skill"] for entry in plan["entries"]]
+    exclusions = {
+        item["skill"]: item["reason"] for item in plan["excluded_l3_candidates"]
+    }
+
+    assert selected == ["bm-brand-voice-extractor", "cbec-category-sourcing-report"]
+    assert plan["batch_id"] == "local-assets-batch2"
+    assert plan["source_candidate_count"] == 5
+    assert plan["eligible_candidate_count"] == 2
+    assert plan["local_low_risk_candidate_count"] == 2
+    assert plan["excluded_prefix_candidate_count"] == 2
+    assert plan["excluded_user_provided_candidate_count"] == 1
+    assert plan["batch_underfill_allowed"] is True
+    assert plan["selected_skill_count"] == 2
+    assert plan["strict_gate_status"] == "pass"
+    assert exclusions["kee-semantic-bucketer"] == "excluded_batch1_prefix"
+    assert exclusions["lute-skills-eval"] == "excluded_batch1_prefix"
+    assert exclusions["seo-technical-audit"] == "excluded_user_provided_source"
 
 
 def test_plan_l3_readonly_collection_requires_local_evidence_paths(
@@ -1136,15 +1215,21 @@ def test_plan_l3_readonly_collection_requires_local_evidence_paths(
 
 def test_plan_l3_readonly_collection_markdown_report_has_frontmatter() -> None:
     plan = {
+        "batch_id": "local-assets-batch1",
         "current_evidence_grade": "L2-fixture-or-dry-run",
         "source_candidate_count": 0,
+        "eligible_candidate_count": 0,
+        "excluded_user_provided_candidate_count": 0,
+        "excluded_prefix_candidate_count": 0,
         "selected_skill_count": 0,
         "collection_mode": "plan-only",
+        "batch_underfill_allowed": True,
         "network_access_required": False,
         "external_system_read_performed": False,
         "live_side_effect_performed": False,
         "blocking_issue_count": 0,
         "strict_gate_status": "pass",
+        "selection_policy": "local-only",
         "issues": [],
         "entries": [],
     }
@@ -1157,6 +1242,38 @@ def test_plan_l3_readonly_collection_markdown_report_has_frontmatter() -> None:
     assert markdown.startswith("---\ntitle: L3 只读证据采集清单 Batch 1")
     assert "Collection mode: `plan-only`" in markdown
     assert "不得将对象声明为 L3" in markdown
+
+
+def test_plan_l3_readonly_collection_batch2_markdown_report_has_frontmatter() -> None:
+    plan = {
+        "batch_id": "local-assets-batch2",
+        "current_evidence_grade": "L2-fixture-or-dry-run",
+        "source_candidate_count": 0,
+        "eligible_candidate_count": 0,
+        "excluded_user_provided_candidate_count": 0,
+        "excluded_prefix_candidate_count": 0,
+        "selected_skill_count": 0,
+        "collection_mode": "plan-only",
+        "batch_underfill_allowed": True,
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "selection_policy": "local-only non-prefix",
+        "issues": [],
+        "entries": [],
+    }
+
+    markdown = plan_l3_readonly_collection.render_markdown(
+        plan,
+        include_frontmatter=True,
+    )
+
+    assert markdown.startswith("---\ntitle: L3 只读证据采集清单 Batch 2")
+    assert "topic: l3-readonly-evidence-collection-batch2" in markdown
+    assert "--batch-id local-assets-batch2 --strict" in markdown
+    assert "不得依赖用户提供的平台导出" in markdown
 
 
 def test_collect_l3_readonly_evidence_package_records_artifact_manifests(

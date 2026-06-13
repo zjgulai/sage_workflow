@@ -2262,7 +2262,47 @@ L3+ 当前校验结果：
 
 说明：该门禁只验证 repository-local evidence package 是否仍可复核，不提升证据等级边界。它不声明外部生产系统、客户数据、平台账号、审批授权或 live side effect 已经发生。
 
+## 37. L3+：只读证据采集清单 Batch 2
+
+范围：扩展非 `kee-/lute-skills-` 的 repository-local 候选选择策略，只生成采集清单，不生成证据包。
+
+目标：
+
+- 扩展 `layout/scripts/plan_l3_readonly_evidence_collection.py`，支持 `--batch-id local-assets-batch1|local-assets-batch2`。
+- 保持 Batch 1 默认行为不变，继续覆盖 `kee-/lute-skills-` 本地治理对象。
+- 新增 Batch 2 策略：只选择 `l3_candidate_readonly`、无 `user_provided*` 来源、非 `kee-/lute-skills-` 前缀的对象。
+- Batch 2 按 live-action 风险、skill-family priority 和 skill name 排序。
+- 保持 `collection_mode=plan-only`、`network_access_required=False`、`external_system_read_performed=False`、`live_side_effect_performed=False`。
+- 允许 Batch 2 小批次通过。当前严格边界下只有 2 个合格对象，不因凑满 8 个而放宽到用户提供的平台导出、生产账号、客户数据或外部系统读取。
+- 在 `tests/layout/test_layout_scripts.py` 中补充 Batch 2 选择策略、排除规则和 Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-readonly-evidence-collection-batch2-stable.md`
+
+Batch 2 覆盖对象：
+
+- `bm-brand-voice-extractor`
+- `cbec-category-sourcing-report`
+
+L3+ 当前验证结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Source L3 candidates | 56 |
+| Eligible candidates | 2 |
+| Excluded user-provided candidates | 43 |
+| Excluded prefix candidates | 11 |
+| Selected skills | 2 |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 54 passed |
+
+说明：该清单仍是 `L2-fixture-or-dry-run` 证据。它只证明 Batch 2 的本地只读采集计划完整、选择边界可复核、side effect 边界关闭；不声明 Batch 2 证据包已经生成，也不声明任何对象已经晋升为 `L3-production-read-only`。
+
 当前工作树注意事项：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
-- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案、Batch 1 采集清单、本地只读证据包与证据包校验门禁已完成。后续治理应选择下一批 repository-local 对象，或为授权 live side effect 单独建账。
+- L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案、Batch 1 采集清单、本地只读证据包、证据包校验门禁与 Batch 2 采集清单已完成。后续治理应为 Batch 2 生成本地只读证据包，或为授权 live side effect 单独建账。
