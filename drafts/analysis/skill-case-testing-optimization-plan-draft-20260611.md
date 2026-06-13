@@ -5,7 +5,7 @@ module: skills-governance
 topic: skill-case-testing-optimization
 status: draft
 created: 2026-06-11
-updated: 2026-06-12
+updated: 2026-06-13
 owner: self
 source: human+ai
 ---
@@ -2388,3 +2388,51 @@ Registry 当前结果：
 
 - 当前工作树应继续按原子提交拆分：归档/CI 治理、Skill 案例资产、产品代码分别提交。
 - L3 覆盖扩容、golden fixture 缺口收口、schema 全局门禁、生产只读证据预案、Batch 1 采集清单、本地只读证据包、证据包校验门禁、Batch 2 采集清单、Batch 2 本地只读证据包与 evidence package registry 已完成。后续治理应定义 Batch 3 候选池策略，或为授权 live side effect 单独建账。
+
+## 40. L3+：Batch 3 用户提供只读导出候选池策略
+
+范围：在 Batch 1/2 repository-local 证据包完成并登记后，定义剩余 L3 候选的 Batch 3 策略。该批次不生成 L3 证据包，只建立用户提供脱敏只读导出的候选池、验收字段、脱敏要求和禁止动作。
+
+目标：
+
+- 新增 `layout/scripts/plan_l3_batch3_candidate_strategy.py`，读取 `plan_production_readonly_evidence.py` 与 `build_l3_readonly_evidence_registry.py` 的结果。
+- 自动扣除 Batch 1/2 已登记覆盖对象，识别剩余 L3 候选。
+- 强制 Batch 3 只进入 `candidate-pool-only` 策略状态，不读取外部系统、不连接平台账号、不接收未脱敏客户数据、不执行 live side effect。
+- 对每个候选记录 `user_provided_sources`、`redaction_profile`、`required_export_manifest_fields`、`prohibited_actions` 和 `forbidden_claims`。
+- 当 registry 缺失或仍存在 pure repository-local 候选时 fail closed，防止绕过本地证据链条直接进入用户数据治理。
+- 在 `tests/layout/test_layout_scripts.py` 中补充 Batch 3 策略通过路径、缺 registry fail-closed 和 Markdown frontmatter 测试。
+
+执行状态：已完成。
+
+L3+ 新增正式索引：
+
+- `docs/workflows/workflow-l3-batch3-candidate-strategy-stable.md`
+- `docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json`
+
+Batch 3 推荐首批候选：
+
+- `cbec-customer-voice-analyzer`
+- `mkt-competitor-alternatives`
+- `seo-competitor-analyzer`
+- `cbec-product-attribute-analyzer`
+- `gtm-icp-profiler`
+- `pp-jtbd-analyzer`
+- `seo-technical-audit`
+- `da-social-sentiment-tracker`
+
+L3+ 当前策略结果：
+
+| 指标 | 数量 |
+|---|---:|
+| Registry package count | 2 |
+| Covered skills | 10 |
+| Source L3 candidates | 56 |
+| Remaining L3 candidates | 46 |
+| Pure repository-local remaining | 0 |
+| User-provided candidates | 46 |
+| Recommended candidate count | 8 |
+| Blocking issues | 0 |
+| Strict gate status | pass |
+| layout 单测 | 62 passed |
+
+说明：Batch 3 当前仍是 `L2-fixture-or-dry-run` / `candidate-pool-only` 策略资产。它证明剩余 L3 候选的用户提供只读导出治理边界已经可复核，不声明任何用户导出已经提交、不声明外部生产系统已读取、不声明客户数据已采集、不声明任何对象已经晋升为 `L3-production-read-only`。
