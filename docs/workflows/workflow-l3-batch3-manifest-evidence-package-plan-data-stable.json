@@ -20,12 +20,365 @@
   "package_generation_performed": false,
   "evidence_grade_promoted": false,
   "intake_dry_run_status": "pass",
-  "intake_manifest_count": 0,
-  "valid_manifest_count": 0,
+  "intake_manifest_count": 8,
+  "valid_manifest_count": 8,
   "failed_manifest_count": 0,
-  "package_candidate_count": 0,
+  "package_candidate_count": 8,
   "blocking_issue_count": 0,
   "strict_gate_status": "pass",
   "issues": [],
-  "package_candidates": []
+  "package_candidates": [
+    {
+      "skill": "cbec-customer-voice-analyzer",
+      "source_type": "user_provided_platform_export_snapshot",
+      "manifest_path": "tmp/outputs/tmp-user-provided-manifest-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-20260614-01.json",
+      "referenced_redacted_export_path": "tmp/outputs/tmp-user-provided-redacted-export-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-20260614-01.csv",
+      "package_readiness": "ready_for_package_collection_after_explicit_confirmation",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_package_collection": "L3-production-read-only",
+      "evidence_grade_scope_after_collection": "repository-local manifest and redacted export artifacts only",
+      "package_content_policy": "manifest-only; source file contents are not embedded",
+      "required_package_artifacts": [
+        "tmp/outputs/tmp-user-provided-manifest-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-20260614-01.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "future_checksum_targets": [
+        "tmp/outputs/tmp-user-provided-manifest-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-20260614-01.json",
+        "tmp/outputs/tmp-user-provided-redacted-export-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-20260614-01.csv",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query",
+        "no file movement during planning",
+        "no archive during planning",
+        "no source file content embedding",
+        "no live side effect"
+      ],
+      "required_preconditions": [
+        "manifest intake dry-run strict gate is pass",
+        "manifest validator strict gate is pass",
+        "explicit user confirmation is required before package collection",
+        "redacted export snapshot remains local and read-only",
+        "future package records checksum and size without embedding source file content"
+      ]
+    },
+    {
+      "skill": "cbec-product-attribute-analyzer",
+      "source_type": "user_provided_platform_export_snapshot",
+      "manifest_path": "tmp/outputs/tmp-user-provided-manifest-cbec-product-attribute-analyzer-user_provided_platform_export_snapshot-20260614-01.json",
+      "referenced_redacted_export_path": "tmp/outputs/tmp-user-provided-redacted-export-cbec-product-attribute-analyzer-user_provided_platform_export_snapshot-20260614-01.csv",
+      "package_readiness": "ready_for_package_collection_after_explicit_confirmation",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_package_collection": "L3-production-read-only",
+      "evidence_grade_scope_after_collection": "repository-local manifest and redacted export artifacts only",
+      "package_content_policy": "manifest-only; source file contents are not embedded",
+      "required_package_artifacts": [
+        "tmp/outputs/tmp-user-provided-manifest-cbec-product-attribute-analyzer-user_provided_platform_export_snapshot-20260614-01.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-cbec-product-attribute-analyzer-user-provided-platform-export-snapshot-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-cbec-product-attribute-analyzer-user-provided-platform-export-snapshot-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "future_checksum_targets": [
+        "tmp/outputs/tmp-user-provided-manifest-cbec-product-attribute-analyzer-user_provided_platform_export_snapshot-20260614-01.json",
+        "tmp/outputs/tmp-user-provided-redacted-export-cbec-product-attribute-analyzer-user_provided_platform_export_snapshot-20260614-01.csv",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-cbec-product-attribute-analyzer-user-provided-platform-export-snapshot-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-cbec-product-attribute-analyzer-user-provided-platform-export-snapshot-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query",
+        "no file movement during planning",
+        "no archive during planning",
+        "no source file content embedding",
+        "no live side effect"
+      ],
+      "required_preconditions": [
+        "manifest intake dry-run strict gate is pass",
+        "manifest validator strict gate is pass",
+        "explicit user confirmation is required before package collection",
+        "redacted export snapshot remains local and read-only",
+        "future package records checksum and size without embedding source file content"
+      ]
+    },
+    {
+      "skill": "da-social-sentiment-tracker",
+      "source_type": "user_provided_social_listening_export",
+      "manifest_path": "tmp/outputs/tmp-user-provided-manifest-da-social-sentiment-tracker-user_provided_social_listening_export-20260614-01.json",
+      "referenced_redacted_export_path": "tmp/outputs/tmp-user-provided-redacted-export-da-social-sentiment-tracker-user_provided_social_listening_export-20260614-01.csv",
+      "package_readiness": "ready_for_package_collection_after_explicit_confirmation",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_package_collection": "L3-production-read-only",
+      "evidence_grade_scope_after_collection": "repository-local manifest and redacted export artifacts only",
+      "package_content_policy": "manifest-only; source file contents are not embedded",
+      "required_package_artifacts": [
+        "tmp/outputs/tmp-user-provided-manifest-da-social-sentiment-tracker-user_provided_social_listening_export-20260614-01.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-da-social-sentiment-tracker-user-provided-social-listening-export-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-da-social-sentiment-tracker-user-provided-social-listening-export-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "future_checksum_targets": [
+        "tmp/outputs/tmp-user-provided-manifest-da-social-sentiment-tracker-user_provided_social_listening_export-20260614-01.json",
+        "tmp/outputs/tmp-user-provided-redacted-export-da-social-sentiment-tracker-user_provided_social_listening_export-20260614-01.csv",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-da-social-sentiment-tracker-user-provided-social-listening-export-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-da-social-sentiment-tracker-user-provided-social-listening-export-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query",
+        "no file movement during planning",
+        "no archive during planning",
+        "no source file content embedding",
+        "no live side effect"
+      ],
+      "required_preconditions": [
+        "manifest intake dry-run strict gate is pass",
+        "manifest validator strict gate is pass",
+        "explicit user confirmation is required before package collection",
+        "redacted export snapshot remains local and read-only",
+        "future package records checksum and size without embedding source file content"
+      ]
+    },
+    {
+      "skill": "gtm-icp-profiler",
+      "source_type": "user_provided_readonly_query_result",
+      "manifest_path": "tmp/outputs/tmp-user-provided-manifest-gtm-icp-profiler-user_provided_readonly_query_result-20260614-01.json",
+      "referenced_redacted_export_path": "tmp/outputs/tmp-user-provided-redacted-export-gtm-icp-profiler-user_provided_readonly_query_result-20260614-01.csv",
+      "package_readiness": "ready_for_package_collection_after_explicit_confirmation",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_package_collection": "L3-production-read-only",
+      "evidence_grade_scope_after_collection": "repository-local manifest and redacted export artifacts only",
+      "package_content_policy": "manifest-only; source file contents are not embedded",
+      "required_package_artifacts": [
+        "tmp/outputs/tmp-user-provided-manifest-gtm-icp-profiler-user_provided_readonly_query_result-20260614-01.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-gtm-icp-profiler-user-provided-readonly-query-result-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-gtm-icp-profiler-user-provided-readonly-query-result-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "future_checksum_targets": [
+        "tmp/outputs/tmp-user-provided-manifest-gtm-icp-profiler-user_provided_readonly_query_result-20260614-01.json",
+        "tmp/outputs/tmp-user-provided-redacted-export-gtm-icp-profiler-user_provided_readonly_query_result-20260614-01.csv",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-gtm-icp-profiler-user-provided-readonly-query-result-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-gtm-icp-profiler-user-provided-readonly-query-result-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query",
+        "no file movement during planning",
+        "no archive during planning",
+        "no source file content embedding",
+        "no live side effect"
+      ],
+      "required_preconditions": [
+        "manifest intake dry-run strict gate is pass",
+        "manifest validator strict gate is pass",
+        "explicit user confirmation is required before package collection",
+        "redacted export snapshot remains local and read-only",
+        "future package records checksum and size without embedding source file content"
+      ]
+    },
+    {
+      "skill": "mkt-competitor-alternatives",
+      "source_type": "user_provided_platform_export_snapshot",
+      "manifest_path": "tmp/outputs/tmp-user-provided-manifest-mkt-competitor-alternatives-user_provided_platform_export_snapshot-20260614-01.json",
+      "referenced_redacted_export_path": "tmp/outputs/tmp-user-provided-redacted-export-mkt-competitor-alternatives-user_provided_platform_export_snapshot-20260614-01.csv",
+      "package_readiness": "ready_for_package_collection_after_explicit_confirmation",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_package_collection": "L3-production-read-only",
+      "evidence_grade_scope_after_collection": "repository-local manifest and redacted export artifacts only",
+      "package_content_policy": "manifest-only; source file contents are not embedded",
+      "required_package_artifacts": [
+        "tmp/outputs/tmp-user-provided-manifest-mkt-competitor-alternatives-user_provided_platform_export_snapshot-20260614-01.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-mkt-competitor-alternatives-user-provided-platform-export-snapshot-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-mkt-competitor-alternatives-user-provided-platform-export-snapshot-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "future_checksum_targets": [
+        "tmp/outputs/tmp-user-provided-manifest-mkt-competitor-alternatives-user_provided_platform_export_snapshot-20260614-01.json",
+        "tmp/outputs/tmp-user-provided-redacted-export-mkt-competitor-alternatives-user_provided_platform_export_snapshot-20260614-01.csv",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-mkt-competitor-alternatives-user-provided-platform-export-snapshot-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-mkt-competitor-alternatives-user-provided-platform-export-snapshot-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query",
+        "no file movement during planning",
+        "no archive during planning",
+        "no source file content embedding",
+        "no live side effect"
+      ],
+      "required_preconditions": [
+        "manifest intake dry-run strict gate is pass",
+        "manifest validator strict gate is pass",
+        "explicit user confirmation is required before package collection",
+        "redacted export snapshot remains local and read-only",
+        "future package records checksum and size without embedding source file content"
+      ]
+    },
+    {
+      "skill": "pp-jtbd-analyzer",
+      "source_type": "user_provided_social_listening_export",
+      "manifest_path": "tmp/outputs/tmp-user-provided-manifest-pp-jtbd-analyzer-user_provided_social_listening_export-20260614-01.json",
+      "referenced_redacted_export_path": "tmp/outputs/tmp-user-provided-redacted-export-pp-jtbd-analyzer-user_provided_social_listening_export-20260614-01.csv",
+      "package_readiness": "ready_for_package_collection_after_explicit_confirmation",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_package_collection": "L3-production-read-only",
+      "evidence_grade_scope_after_collection": "repository-local manifest and redacted export artifacts only",
+      "package_content_policy": "manifest-only; source file contents are not embedded",
+      "required_package_artifacts": [
+        "tmp/outputs/tmp-user-provided-manifest-pp-jtbd-analyzer-user_provided_social_listening_export-20260614-01.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-pp-jtbd-analyzer-user-provided-social-listening-export-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-pp-jtbd-analyzer-user-provided-social-listening-export-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "future_checksum_targets": [
+        "tmp/outputs/tmp-user-provided-manifest-pp-jtbd-analyzer-user_provided_social_listening_export-20260614-01.json",
+        "tmp/outputs/tmp-user-provided-redacted-export-pp-jtbd-analyzer-user_provided_social_listening_export-20260614-01.csv",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-pp-jtbd-analyzer-user-provided-social-listening-export-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-pp-jtbd-analyzer-user-provided-social-listening-export-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query",
+        "no file movement during planning",
+        "no archive during planning",
+        "no source file content embedding",
+        "no live side effect"
+      ],
+      "required_preconditions": [
+        "manifest intake dry-run strict gate is pass",
+        "manifest validator strict gate is pass",
+        "explicit user confirmation is required before package collection",
+        "redacted export snapshot remains local and read-only",
+        "future package records checksum and size without embedding source file content"
+      ]
+    },
+    {
+      "skill": "seo-competitor-analyzer",
+      "source_type": "user_provided_platform_export_snapshot",
+      "manifest_path": "tmp/outputs/tmp-user-provided-manifest-seo-competitor-analyzer-user_provided_platform_export_snapshot-20260614-01.json",
+      "referenced_redacted_export_path": "tmp/outputs/tmp-user-provided-redacted-export-seo-competitor-analyzer-user_provided_platform_export_snapshot-20260614-01.csv",
+      "package_readiness": "ready_for_package_collection_after_explicit_confirmation",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_package_collection": "L3-production-read-only",
+      "evidence_grade_scope_after_collection": "repository-local manifest and redacted export artifacts only",
+      "package_content_policy": "manifest-only; source file contents are not embedded",
+      "required_package_artifacts": [
+        "tmp/outputs/tmp-user-provided-manifest-seo-competitor-analyzer-user_provided_platform_export_snapshot-20260614-01.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-seo-competitor-analyzer-user-provided-platform-export-snapshot-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-seo-competitor-analyzer-user-provided-platform-export-snapshot-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "future_checksum_targets": [
+        "tmp/outputs/tmp-user-provided-manifest-seo-competitor-analyzer-user_provided_platform_export_snapshot-20260614-01.json",
+        "tmp/outputs/tmp-user-provided-redacted-export-seo-competitor-analyzer-user_provided_platform_export_snapshot-20260614-01.csv",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-seo-competitor-analyzer-user-provided-platform-export-snapshot-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-seo-competitor-analyzer-user-provided-platform-export-snapshot-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query",
+        "no file movement during planning",
+        "no archive during planning",
+        "no source file content embedding",
+        "no live side effect"
+      ],
+      "required_preconditions": [
+        "manifest intake dry-run strict gate is pass",
+        "manifest validator strict gate is pass",
+        "explicit user confirmation is required before package collection",
+        "redacted export snapshot remains local and read-only",
+        "future package records checksum and size without embedding source file content"
+      ]
+    },
+    {
+      "skill": "seo-technical-audit",
+      "source_type": "user_provided_readonly_crawl_report",
+      "manifest_path": "tmp/outputs/tmp-user-provided-manifest-seo-technical-audit-user_provided_readonly_crawl_report-20260614-01.json",
+      "referenced_redacted_export_path": "tmp/outputs/tmp-user-provided-redacted-export-seo-technical-audit-user_provided_readonly_crawl_report-20260614-01.csv",
+      "package_readiness": "ready_for_package_collection_after_explicit_confirmation",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_package_collection": "L3-production-read-only",
+      "evidence_grade_scope_after_collection": "repository-local manifest and redacted export artifacts only",
+      "package_content_policy": "manifest-only; source file contents are not embedded",
+      "required_package_artifacts": [
+        "tmp/outputs/tmp-user-provided-manifest-seo-technical-audit-user_provided_readonly_crawl_report-20260614-01.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-seo-technical-audit-user-provided-readonly-crawl-report-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-seo-technical-audit-user-provided-readonly-crawl-report-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "future_checksum_targets": [
+        "tmp/outputs/tmp-user-provided-manifest-seo-technical-audit-user_provided_readonly_crawl_report-20260614-01.json",
+        "tmp/outputs/tmp-user-provided-redacted-export-seo-technical-audit-user_provided_readonly_crawl_report-20260614-01.csv",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-seo-technical-audit-user-provided-readonly-crawl-report-validator-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-user-export-manifest-seo-technical-audit-user-provided-readonly-crawl-report-validator-stable.md",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-data-stable.json",
+        "docs/workflows/workflow-l3-batch3-manifest-intake-dry-run-stable.md",
+        "docs/workflows/workflow-l3-batch3-candidate-strategy-data-stable.json"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query",
+        "no file movement during planning",
+        "no archive during planning",
+        "no source file content embedding",
+        "no live side effect"
+      ],
+      "required_preconditions": [
+        "manifest intake dry-run strict gate is pass",
+        "manifest validator strict gate is pass",
+        "explicit user confirmation is required before package collection",
+        "redacted export snapshot remains local and read-only",
+        "future package records checksum and size without embedding source file content"
+      ]
+    }
+  ]
 }

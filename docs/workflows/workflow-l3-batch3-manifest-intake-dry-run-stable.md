@@ -25,8 +25,8 @@ source: human+ai
 - Intake mode: `dry-run`
 - Manifest glob: `tmp/outputs/tmp-user-provided-manifest-*.json`
 - Empty queue allowed: `True`
-- Manifest count: 0
-- Valid manifests: 0
+- Manifest count: 8
+- Valid manifests: 8
 - Failed manifests: 0
 - Manifest validator issues: 0
 - Source file content read: `False`
@@ -44,7 +44,14 @@ source: human+ai
 
 | Manifest | Skill | Source Type | Status | Issues |
 |---|---|---|---|---:|
-| none | none | none | none | 0 |
+| `tmp/outputs/tmp-user-provided-manifest-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-20260614-01.json` | `cbec-customer-voice-analyzer` | `user_provided_platform_export_snapshot` | `pass` | 0 |
+| `tmp/outputs/tmp-user-provided-manifest-cbec-product-attribute-analyzer-user_provided_platform_export_snapshot-20260614-01.json` | `cbec-product-attribute-analyzer` | `user_provided_platform_export_snapshot` | `pass` | 0 |
+| `tmp/outputs/tmp-user-provided-manifest-da-social-sentiment-tracker-user_provided_social_listening_export-20260614-01.json` | `da-social-sentiment-tracker` | `user_provided_social_listening_export` | `pass` | 0 |
+| `tmp/outputs/tmp-user-provided-manifest-gtm-icp-profiler-user_provided_readonly_query_result-20260614-01.json` | `gtm-icp-profiler` | `user_provided_readonly_query_result` | `pass` | 0 |
+| `tmp/outputs/tmp-user-provided-manifest-mkt-competitor-alternatives-user_provided_platform_export_snapshot-20260614-01.json` | `mkt-competitor-alternatives` | `user_provided_platform_export_snapshot` | `pass` | 0 |
+| `tmp/outputs/tmp-user-provided-manifest-pp-jtbd-analyzer-user_provided_social_listening_export-20260614-01.json` | `pp-jtbd-analyzer` | `user_provided_social_listening_export` | `pass` | 0 |
+| `tmp/outputs/tmp-user-provided-manifest-seo-competitor-analyzer-user_provided_platform_export_snapshot-20260614-01.json` | `seo-competitor-analyzer` | `user_provided_platform_export_snapshot` | `pass` | 0 |
+| `tmp/outputs/tmp-user-provided-manifest-seo-technical-audit-user_provided_readonly_crawl_report-20260614-01.json` | `seo-technical-audit` | `user_provided_readonly_crawl_report` | `pass` | 0 |
 
 ## 4. Audit Commands
 

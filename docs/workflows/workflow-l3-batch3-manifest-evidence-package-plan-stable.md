@@ -26,10 +26,10 @@ source: human+ai
 - Plan mode: `plan-only`
 - Manifest glob: `tmp/outputs/tmp-user-provided-manifest-*.json`
 - Intake dry-run status: `pass`
-- Intake manifest count: 0
-- Valid manifests: 0
+- Intake manifest count: 8
+- Valid manifests: 8
 - Failed manifests: 0
-- Package candidates: 0
+- Package candidates: 8
 - Source file content read: `False`
 - Source file content embedded: `False`
 - File move performed: `False`
@@ -46,7 +46,14 @@ source: human+ai
 
 | Skill | Source Type | Manifest | Readiness |
 |---|---|---|---|
-| none | none | none | none |
+| `cbec-customer-voice-analyzer` | `user_provided_platform_export_snapshot` | `tmp/outputs/tmp-user-provided-manifest-cbec-customer-voice-analyzer-user-provided-platform-export-snapshot-20260614-01.json` | `ready_for_package_collection_after_explicit_confirmation` |
+| `cbec-product-attribute-analyzer` | `user_provided_platform_export_snapshot` | `tmp/outputs/tmp-user-provided-manifest-cbec-product-attribute-analyzer-user_provided_platform_export_snapshot-20260614-01.json` | `ready_for_package_collection_after_explicit_confirmation` |
+| `da-social-sentiment-tracker` | `user_provided_social_listening_export` | `tmp/outputs/tmp-user-provided-manifest-da-social-sentiment-tracker-user_provided_social_listening_export-20260614-01.json` | `ready_for_package_collection_after_explicit_confirmation` |
+| `gtm-icp-profiler` | `user_provided_readonly_query_result` | `tmp/outputs/tmp-user-provided-manifest-gtm-icp-profiler-user_provided_readonly_query_result-20260614-01.json` | `ready_for_package_collection_after_explicit_confirmation` |
+| `mkt-competitor-alternatives` | `user_provided_platform_export_snapshot` | `tmp/outputs/tmp-user-provided-manifest-mkt-competitor-alternatives-user_provided_platform_export_snapshot-20260614-01.json` | `ready_for_package_collection_after_explicit_confirmation` |
+| `pp-jtbd-analyzer` | `user_provided_social_listening_export` | `tmp/outputs/tmp-user-provided-manifest-pp-jtbd-analyzer-user_provided_social_listening_export-20260614-01.json` | `ready_for_package_collection_after_explicit_confirmation` |
+| `seo-competitor-analyzer` | `user_provided_platform_export_snapshot` | `tmp/outputs/tmp-user-provided-manifest-seo-competitor-analyzer-user_provided_platform_export_snapshot-20260614-01.json` | `ready_for_package_collection_after_explicit_confirmation` |
+| `seo-technical-audit` | `user_provided_readonly_crawl_report` | `tmp/outputs/tmp-user-provided-manifest-seo-technical-audit-user_provided_readonly_crawl_report-20260614-01.json` | `ready_for_package_collection_after_explicit_confirmation` |
 
 ## 4. 后续 Package Collection 前置条件
 
