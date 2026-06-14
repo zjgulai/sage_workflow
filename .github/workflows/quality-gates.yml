@@ -44,7 +44,10 @@ jobs:
         run: python -m pytest tests/layout
 
       - name: Run skill regression tests
-        run: python -m pytest $(find skills -path '*/tests/test_*.py' -type f | sort)
+        run: |
+          find skills -path '*/tests/test_*.py' -type f -print0 \
+            | sort -z \
+            | xargs -0 python -m pytest
 
       - name: Audit skill case coverage
         run: python layout/scripts/audit_skill_case_coverage.py --strict

@@ -46,6 +46,7 @@ Not yet implemented:
 - `workflow_run`, `job`, and `report` persistence
 - real `SkillRunner` execution
 
+The authoritative project current-state index is `docs/workflows/workflow-project-current-state-index-stable.md`.
 The authoritative product status document is `docs/product/product-status-cross-border-growth-os-stable.md`.
 
 ## Skill Structure
@@ -123,7 +124,9 @@ python layout/scripts/sync_skills.py
 ```bash
 (cd src/backend && uv run pytest)
 python3 -m pytest tests/layout
-python3 -m pytest $(find skills -path '*/tests/test_*.py' -type f | sort)
+find skills -path '*/tests/test_*.py' -type f -print0 \
+  | sort -z \
+  | xargs -0 python3 -m pytest
 python3 layout/scripts/validate_graph_consistency.py
 python3 layout/scripts/sync_skills.py --dry-run
 python3 layout/scripts/sync_master_index.py --dry-run
@@ -204,6 +207,7 @@ Target: Score >= 85, no error issues.
 ## Important Files
 
 - `docs/universal-skill-schema.md` - Complete schema specification
+- `docs/workflows/workflow-project-current-state-index-stable.md` - Current project status, evidence boundary, quality baseline, and next execution order
 - `docs/product/product-status-cross-border-growth-os-stable.md` - Current product implementation status
 - `skills/lute-skills-creator/references/step-by-step-guide.md` - Detailed 10-step creation process
 - `skills/lute-skills-creator/references/iron-law-testing.md` - Iron Law methodology

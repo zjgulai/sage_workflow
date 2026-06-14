@@ -31,6 +31,7 @@ Current incubation state:
 
 项目目标是把“Skill 创建 -> 评估 -> 优化 -> 发布”做成可持续迭代的闭环，并把结构化 Skill、图谱和路由规则产品化为 Cross-Border Growth OS。
 
+当前项目级状态索引见 `docs/workflows/workflow-project-current-state-index-stable.md`。
 当前产品实现状态见 `docs/product/product-status-cross-border-growth-os-stable.md`。
 
 ## 仓库结构
@@ -150,7 +151,9 @@ python layout/scripts/sync_skills.py
 ```bash
 (cd src/backend && uv run pytest)
 python3 -m pytest tests/layout
-python3 -m pytest $(find skills -path '*/tests/test_*.py' -type f | sort)
+find skills -path '*/tests/test_*.py' -type f -print0 \
+  | sort -z \
+  | xargs -0 python3 -m pytest
 python3 layout/scripts/validate_graph_consistency.py
 python3 layout/scripts/sync_skills.py --dry-run
 python3 layout/scripts/sync_master_index.py --dry-run
