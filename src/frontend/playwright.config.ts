@@ -7,7 +7,7 @@ export default defineConfig({
     timeout: 10_000
   },
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: "http://127.0.0.1:3100",
     trace: "on-first-retry"
   },
   webServer: [
@@ -18,20 +18,20 @@ export default defineConfig({
       url: "http://127.0.0.1:8001/api/health"
     },
     {
-      command: "NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8001 pnpm dev",
+      command: "NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8001 ./node_modules/.bin/next dev --hostname 127.0.0.1 --port 3100",
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
-      url: "http://localhost:3000"
+      url: "http://127.0.0.1:3100"
     }
   ],
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] }
+      use: { ...devices["Desktop Chrome"], channel: "chromium" }
     },
     {
       name: "mobile-chrome",
-      use: { ...devices["Pixel 7"] }
+      use: { ...devices["Pixel 7"], channel: "chromium" }
     }
   ]
 });
