@@ -2799,8 +2799,56 @@ def test_collect_l3_batch3_manifest_evidence_package_markdown_has_frontmatter() 
         "---\ntitle: L3 Batch 3 Manifest Evidence Package Collector 报告"
     )
     assert "Collection mode: `fixture-dry-run`" in markdown
+    assert (
+        "collect_l3_batch3_manifest_evidence_package.py --root . --manifest "
+        "tests/fixtures/manifest.json --fixture-mode --strict"
+    ) in markdown
     assert "不嵌入 source file 正文" in markdown
     assert "fixture 模式不得写成真实用户导出" in markdown
+
+
+def test_collect_l3_batch3_manifest_evidence_package_real_markdown_command_omits_fixture_mode() -> None:
+    package = {
+        "package_id": "l3-batch3-manifest-backed-evidence-package",
+        "collection_mode": "manifest-backed-local",
+        "fixture_mode": False,
+        "manifest_path": "tmp/outputs/manifest.json",
+        "manifest_validator_status": "pass",
+        "skill": "cbec-product-attribute-analyzer",
+        "source_type": "user_provided_platform_export_snapshot",
+        "source_file_path": "tmp/outputs/export.csv",
+        "source_file_size_bytes_declared": 10,
+        "source_file_size_bytes_observed": 10,
+        "source_file_sha256_declared": "a" * 64,
+        "source_file_sha256_observed": "a" * 64,
+        "evidence_grade": "L3-production-read-only",
+        "evidence_grade_scope": "repository-local user-provided redacted export artifact only",
+        "source_file_bytes_read_for_checksum": True,
+        "source_file_content_embedded": False,
+        "file_move_performed": False,
+        "archive_performed": False,
+        "network_access_required": False,
+        "external_system_read_performed": False,
+        "live_side_effect_performed": False,
+        "artifact_count": 0,
+        "blocking_issue_count": 0,
+        "strict_gate_status": "pass",
+        "issues": [],
+        "artifacts": [],
+    }
+
+    markdown = collect_l3_batch3_manifest_evidence_package.render_markdown(
+        package,
+        include_frontmatter=True,
+    )
+
+    assert "Collection mode: `manifest-backed-local`" in markdown
+    assert (
+        "collect_l3_batch3_manifest_evidence_package.py --root . --manifest "
+        "tmp/outputs/manifest.json --strict"
+    ) in markdown
+    assert "--fixture-mode --strict" not in markdown
+    assert "manifest-backed-local 模式只支持 repository-local artifact 证据" in markdown
 
 
 def test_plan_legacy_momcozy_remediation_is_plan_only(tmp_path: Path) -> None:

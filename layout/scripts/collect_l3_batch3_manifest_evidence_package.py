@@ -310,6 +310,23 @@ def render_issue_rows(issues: list[dict[str, Any]]) -> str:
     )
 
 
+def render_collection_command(package: dict[str, Any]) -> str:
+    fixture_mode_flag = " --fixture-mode" if package["fixture_mode"] else ""
+    return (
+        "python3 layout/scripts/collect_l3_batch3_manifest_evidence_package.py "
+        f"--root . --manifest {package['manifest_path']}{fixture_mode_flag} --strict"
+    )
+
+
+def render_gate_boundary_note(package: dict[str, Any]) -> str:
+    if package["fixture_mode"]:
+        return "fixture 模式不得写成真实用户导出、生产读取或 L3 晋升。"
+    return (
+        "manifest-backed-local 模式只支持 repository-local artifact 证据；"
+        "不得写成外部系统读取、客户授权或 live side effect。"
+    )
+
+
 def render_markdown(package: dict[str, Any], *, include_frontmatter: bool = False) -> str:
     frontmatter = ""
     if include_frontmatter:
@@ -365,13 +382,13 @@ def render_markdown(package: dict[str, Any], *, include_frontmatter: bool = Fals
         + f"{render_issue_rows(package['issues'])}\n\n"
         + "## 5. 推荐质量门禁\n\n"
         + "```bash\n"
-        + "python3 layout/scripts/collect_l3_batch3_manifest_evidence_package.py --root . --manifest "
-        + f"{package['manifest_path']} --fixture-mode --strict\n"
+        + f"{render_collection_command(package)}\n"
         + "python3 layout/scripts/validate_l3_batch3_user_export_manifest.py --root . --manifest "
         + f"{package['manifest_path']} --strict\n"
         + "python3 -m pytest tests/layout -k batch3_manifest_evidence_package\n"
         + "```\n\n"
-        + "该门禁只验证 manifest-backed local evidence package collector；fixture 模式不得写成真实用户导出、生产读取或 L3 晋升。\n"
+        + "该门禁只验证 manifest-backed local evidence package collector；"
+        + f"{render_gate_boundary_note(package)}\n"
     )
 
 
