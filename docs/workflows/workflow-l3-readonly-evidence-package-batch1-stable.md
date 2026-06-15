@@ -23,11 +23,11 @@ source: human+ai
 ## 2. 汇总指标
 
 - Batch ID: `local-assets-batch1`
-- Repository commit: `e91b61ad1636c333c0ece93657f0952cd87a8a65`
-- Selected skills: 6
-- Artifact count: 85
-- Required artifacts: 24
-- Optional artifacts: 61
+- Repository commit: `e3e29a02731dd767969f8708b385649f4ac4cded`
+- Selected skills: 7
+- Artifact count: 99
+- Required artifacts: 28
+- Optional artifacts: 71
 - Network access required: `False`
 - External system read performed: `False`
 - Live side effect performed: `False`
@@ -44,6 +44,7 @@ source: human+ai
 | `kee-mece-knowledge-extractor` | 13 | 4 | 9 | `L3-production-read-only` |
 | `kee-semantic-document-chunker` | 13 | 4 | 9 | `L3-production-read-only` |
 | `lute-skills-creator` | 21 | 4 | 17 | `L3-production-read-only` |
+| `lute-skills-doctor` | 14 | 4 | 10 | `L3-production-read-only` |
 | `kee-knowledge-similarity-analyzer` | 13 | 4 | 9 | `L3-production-read-only` |
 
 ## 4. Gate Issues
