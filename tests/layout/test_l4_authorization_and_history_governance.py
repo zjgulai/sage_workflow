@@ -35,7 +35,7 @@ def test_l4_authorization_boundary_data_contract() -> None:
     assert payload["strict_gate_status"] == "pass"
     assert payload["live_side_effect_performed"] is False
     assert payload["external_system_read_performed"] is False
-    assert payload["l4_skill_count"] == 16
+    assert payload["l4_skill_count"] == 14
     assert "human_confirm_decision" in payload["required_authorization_record_fields"]
     assert "external_send" in payload["blocked_action_counts"]
 
@@ -55,8 +55,8 @@ def test_historical_skill_name_governance_keeps_open_actions_visible() -> None:
     assert payload["mutation_performed"] is False
     assert payload["file_move_performed"] is False
     assert payload["file_delete_performed"] is False
-    assert payload["open_action_count"] == 4
-    assert statuses["cbec-jungle-scout-analyzer"] == "blocked_missing_preferred_skill"
-    assert statuses["bm-seo-geo-optimizer"] == "pending_archive_after_reference_update"
-    assert statuses["scm-inventory-forecast-expert"] == "pending_archive_after_reference_update"
-    assert statuses["scm-supplier-evaluation"] == "pending_archive_after_reference_update"
+    assert payload["open_action_count"] == 0
+    assert statuses["cbec-jungle-scout-analyzer"] == "archived"
+    assert statuses["bm-seo-geo-optimizer"] == "archived"
+    assert statuses["scm-inventory-forecast-expert"] == "archived"
+    assert statuses["scm-supplier-evaluation"] == "archived"

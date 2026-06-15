@@ -26,7 +26,7 @@ Batch ID: `l4-authorization-boundary-batch3`。
 
 ## 2. 汇总指标
 
-- L4 skills: 16
+- L4 skills: 14
 - Network access required: `False`
 - External system read performed: `False`
 - Live side effect performed: `False`
@@ -38,16 +38,16 @@ Batch ID: `l4-authorization-boundary-batch3`。
 | Blocked Action | Skill Count |
 |---|---:|
 | `ad_account_mutation` | 1 |
-| `approval_required` | 8 |
+| `approval_required` | 7 |
 | `budget_or_campaign_mutation` | 3 |
 | `carrier_or_logistics_mutation` | 2 |
 | `external_send` | 3 |
 | `file_restore_or_recovery_mutation` | 2 |
-| `inventory_or_erp_mutation` | 6 |
+| `inventory_or_erp_mutation` | 4 |
 | `price_or_repricing_mutation` | 3 |
-| `production_write` | 4 |
+| `production_write` | 3 |
 | `publish_or_cms_mutation` | 3 |
-| `supplier_or_purchase_order_mutation` | 6 |
+| `supplier_or_purchase_order_mutation` | 4 |
 
 ## 4. L4 Skill Entries
 
@@ -61,11 +61,9 @@ Batch ID: `l4-authorization-boundary-batch3`。
 | `mkt-launch-strategy` | `approval_required, budget_or_campaign_mutation, publish_or_cms_mutation` | `L3-production-read-only-preflight-only` |
 | `mkt-paid-ads` | `approval_required, budget_or_campaign_mutation, production_write` | `L3-production-read-only-preflight-only` |
 | `mkt-social-content` | `production_write, publish_or_cms_mutation` | `L3-production-read-only-preflight-only` |
-| `scm-inventory-forecast-expert` | `inventory_or_erp_mutation, production_write, supplier_or_purchase_order_mutation` | `L3-production-read-only-preflight-only` |
 | `scm-inventory-forecaster` | `approval_required, inventory_or_erp_mutation, supplier_or_purchase_order_mutation` | `L3-production-read-only-preflight-only` |
 | `scm-logistics-optimizer` | `carrier_or_logistics_mutation, inventory_or_erp_mutation, supplier_or_purchase_order_mutation` | `L3-production-read-only-preflight-only` |
 | `scm-logistics-tracker` | `carrier_or_logistics_mutation, inventory_or_erp_mutation, price_or_repricing_mutation, supplier_or_purchase_order_mutation` | `L3-production-read-only-preflight-only` |
-| `scm-supplier-evaluation` | `approval_required, inventory_or_erp_mutation, supplier_or_purchase_order_mutation` | `L3-production-read-only-preflight-only` |
 | `scm-supplier-evaluator` | `approval_required, inventory_or_erp_mutation, supplier_or_purchase_order_mutation` | `L3-production-read-only-preflight-only` |
 | `so-amazon-ppc-analyzer` | `ad_account_mutation, approval_required, budget_or_campaign_mutation, production_write` | `L3-production-read-only-preflight-only` |
 | `so-ecommerce-price-monitor` | `approval_required, price_or_repricing_mutation` | `L3-production-read-only-preflight-only` |

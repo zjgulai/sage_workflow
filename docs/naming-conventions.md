@@ -140,9 +140,9 @@ scm-inventory-forecast-expert
 
 | 当前名称 | 问题 | 建议名 | 处理路径 |
 |----------|------|--------|----------|
-| `scm-supplier-evaluation` | 与 `scm-supplier-evaluator` 同义重复 | 归档 | `archive/2026-05/` |
-| `scm-inventory-forecast-expert` | `-expert` + 与 forecaster 重复 | 归档 | `archive/2026-05/` |
-| `bm-seo-geo-optimizer` | 与 `seo-geo-optimizer` 重复 | 归档 | `archive/2026-05/` |
+| `scm-supplier-evaluation` | 与 `scm-supplier-evaluator` 同义重复 | 已归档 | `archive/2026-06/` |
+| `scm-inventory-forecast-expert` | `-expert` + 与 forecaster 重复 | 已归档 | `archive/2026-06/` |
+| `bm-seo-geo-optimizer` | 与 `seo-geo-optimizer` 重复 | 已归档 | `archive/2026-06/` |
 | `cbec-jungle-scout-analyzer` | 绑定第三方工具名 | 已重命名 `cbec-product-data-analyzer` | `skills/cbec-product-data-analyzer/` |
 | `scm-logistics-tracker` + `scm-logistics-optimizer` | 容易误判为重复 | 双 Skill 保留：tracker=状态追踪，optimizer=方案优化 | 见 deprecation 第 4 节 |
 | `so-amazon-listing-optimizer` + `cbec-amazon-listing-expert` | 通用模板与私有上下文版易混淆 | 双 Skill 保留，按上下文路由 | 见 deprecation 第 5 节 |

@@ -54,7 +54,7 @@ lute_skills_starlink/
 │   │   ├── cbec-category-sourcing-report/
 │   │   ├── cbec-customer-voice-analyzer/
 │   │   ├── cbec-etsy-seo-optimizer/
-│   │   ├── cbec-jungle-scout-analyzer/
+│   │   ├── cbec-product-data-analyzer/
 │   │   ├── cbec-logo-designer/
 │   │   ├── cbec-market-insight-selector/
 │   │   ├── cbec-market-viability-auditor/

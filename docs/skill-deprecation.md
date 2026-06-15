@@ -28,23 +28,23 @@ source: human+ai
 | 路径 | 状态 | 说明 |
 |------|------|------|
 | `skills/scm-supplier-evaluator/` | ✅ 保留 | 中文完整版，含 1688 调查/验厂/准入决策；声明 `parent_skill: scm-main-hub` |
-| `skills/scm-supplier-evaluation/` | 待迁移 | 英文模板占位（短 description），当前 main 仍在活跃区，需单独迁移 PR 归档 |
+| `archive/2026-06/scm-supplier-evaluation/` | 已归档 | 英文模板占位（短 description），已由 `scm-supplier-evaluator` 承接活跃能力 |
 
-**状态**：2026-06-15 核验仍在 `skills/` 活跃区；不得继续标记为已归档。下一步需先更新引用，再在独立迁移 PR 中移入 `archive/`。
+**状态**：2026-06-15 已在 PR-3 迁移到 `archive/2026-06/`，活跃 catalog 不再登记该旧名。
 
 ### 2. SCM 库存预测（合并保留 `scm-inventory-forecaster`）
 
 | 路径 | 状态 | 说明 |
 |------|------|------|
 | `skills/scm-inventory-forecaster/` | ✅ 保留 | 中文完整版，含安全库存/补货/大促备货 |
-| `skills/scm-inventory-forecast-expert/` | 待迁移 | 英文模板占位，当前 main 仍在活跃区，需单独迁移 PR 归档 |
+| `archive/2026-06/scm-inventory-forecast-expert/` | 已归档 | 英文模板占位，已由 `scm-inventory-forecaster` 承接活跃能力 |
 
 ### 3. SEO/GEO 优化（合并保留 `seo-geo-optimizer`）
 
 | 路径 | 状态 | 说明 |
 |------|------|------|
 | `skills/seo-geo-optimizer/` | ✅ 保留 | v2.0.0 解耦版，含多平台适配器 |
-| `skills/bm-seo-geo-optimizer/` | 待迁移 | v1.0.0 英文模板占位，当前 main 仍在活跃区，需单独迁移 PR 归档 |
+| `archive/2026-06/bm-seo-geo-optimizer/` | 已归档 | v1.0.0 英文模板占位，已由 `seo-geo-optimizer` 承接活跃能力 |
 
 ### 4. SCM 物流跟踪/优化（双 Skill 保留）
 
@@ -76,16 +76,16 @@ source: human+ai
 
 | 路径 | 状态 | 说明 |
 |------|------|------|
-| `skills/cbec-product-data-analyzer/` | 缺失 | 通用产品数据分析名；当前 main 未找到该活跃目录，不能直接归档旧名 |
-| `skills/cbec-jungle-scout-analyzer/` | 待迁移 | 旧名过度绑定第三方工具，当前 main 仍在活跃区 |
+| `skills/cbec-product-data-analyzer/` | ✅ 保留 | 通用产品数据分析名，支持 Jungle Scout / Helium 10 / Sorftime / CSV 等数据源 |
+| `archive/2026-06/cbec-jungle-scout-analyzer/` | 已归档 | 旧名过度绑定第三方工具，已保留历史资产 |
 
 **结论**：Skill 名称表达能力，不表达数据供应商。具体工具适配写在 description 与 `references/` 中。
 
-**状态**：2026-06-15 核验发现推荐保留名 `cbec-product-data-analyzer` 不在当前 main 活跃区。下一步需先恢复或创建通用产品数据分析 skill，再处理旧名归档。
+**状态**：2026-06-15 已恢复 `cbec-product-data-analyzer`，并将 `cbec-jungle-scout-analyzer` 迁移到 `archive/2026-06/`。
 
 ## 处理流程（建议）
 
-1. **归档而非删除**：创建 `archive/2026-05/` 目录，把建议归档的 Skill 移入
+1. **归档而非删除**：创建月份归档目录，把建议归档的 Skill 移入
 2. **更新引用**：检查 `layout/skills_master_index.yaml`、`layout/routing_rules.yaml` 中是否引用了被归档的 Skill
 3. **同步 CSV**：归档后运行 `python3 layout/scripts/sync_skills.py`，确认 CSV 行数减少
 4. **README 更新**：已把 `layout/README.md` 的 Skills 总数同步为当前最终数字
@@ -103,7 +103,7 @@ source: human+ai
 - [x] 完成本轮人工 review，并确认第二批边界项保留策略
 - [x] 执行第一批归档移动
 - [x] 同步第一批 master_index 与 CSV
-- [ ] 完成剩余命名修复与索引收口
+- [x] 完成剩余命名修复与索引收口
 - [x] 2026-06-15 校正历史命名状态口径：上述 4 个历史命名项仍需后续迁移，不得标记为已归档
-- [ ] 在独立迁移 PR 中处理 `bm-seo-geo-optimizer`、`scm-inventory-forecast-expert`、`scm-supplier-evaluation`
-- [ ] 先恢复或创建 `cbec-product-data-analyzer`，再处理 `cbec-jungle-scout-analyzer`
+- [x] 在独立迁移 PR 中处理 `bm-seo-geo-optimizer`、`scm-inventory-forecast-expert`、`scm-supplier-evaluation`
+- [x] 先恢复或创建 `cbec-product-data-analyzer`，再处理 `cbec-jungle-scout-analyzer`
