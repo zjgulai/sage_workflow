@@ -1,13 +1,1133 @@
-# Skills Master Index
-# 统一事实源：code -> skill_dir -> capability
-# 覆盖 CBEC / ECOMMERCE_OPERATION / KNOWLEDGE_ENGINEERING 三个图谱
-
-version: "1.0.0"
-updated: "2026-04-10"
-
-# =============================================================================
-# CBEC Cross-Border E-Commerce Skills (22 Skills)
-# =============================================================================
+version: 2.0.0
+updated: '2026-06-15'
+source: layout/skills_structure.csv
+notes:
+- skills is the canonical full active inventory.
+- graph code sections are retained for routing_rules.yaml and graph document compatibility.
+skills:
+  bm-brand-voice-extractor:
+    name: bm-brand-voice-extractor
+    dir: skills/bm-brand-voice-extractor
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: BrandMarketing
+    capability: Analyze existing brand content to extract and formalize brand voice guidelines for consistent communication.
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:品牌语调与内容风格
+    quick_tip: 提供品牌内容样本自动获取品牌语调指南
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - bm-marketing-content-suite
+    - gtm-icp-profiler
+  bm-marketing-content-suite:
+    name: bm-marketing-content-suite
+    dir: skills/bm-marketing-content-suite
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: BrandMarketing
+    capability: Generate marketing content for multiple channels including ads； emails； social media； and landing pages.
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:多平台营销内容生成
+    quick_tip: 定义产品和渠道自动获取全套营销内容
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - bm-brand-voice-extractor
+    - bm-viral-video-analyzer
+    - bm-seo-geo-optimizer
+  bm-seo-geo-optimizer:
+    name: bm-seo-geo-optimizer
+    dir: skills/bm-seo-geo-optimizer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: BrandMarketing
+    capability: Optimize content for traditional search engines (SEO) and AI generative engines (GEO).
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:SEO与GEO搜索优化
+    quick_tip: 提供内容和关键词自动获取优化建议
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - bm-marketing-content-suite
+    - bm-viral-video-analyzer
+  bm-viral-video-analyzer:
+    name: bm-viral-video-analyzer
+    dir: skills/bm-viral-video-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: BrandMarketing
+    capability: Analyze video content patterns and optimize scripts/structure for maximum viral potential and engagement.
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:病毒视频与短视频优化
+    quick_tip: 提供视频主题和平台自动获取优化建议
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - bm-marketing-content-suite
+    - bm-seo-geo-optimizer
+  cbec-ai-product-designer:
+    name: cbec-ai-product-designer
+    dir: skills/cbec-ai-product-designer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: ProductDesign
+    capability: 本 Skill 的唯一职责：把"一个产品想法"转成 **围绕真实使用微时刻的三套设计概念**。
+    complexity: standard
+    ecommerce_scenarios: 产品设计:生成Entry/Premium/Innovative三档方案; 市场验证:评估产品可行性; 品牌策略:Momcozy专属设计
+    quick_tip: 传入产品需求和目标人群自动生成三档设计方案
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-tech-pack-generator
+  cbec-amazon-listing-expert:
+    name: cbec-amazon-listing-expert
+    dir: skills/cbec-amazon-listing-expert
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: ListingOptimization
+    capability: 本 Skill 的唯一职责：把一个 Amazon Listing 从“信息说明书”升级成“心理说服链”。
+    complexity: complex
+    ecommerce_scenarios: Listing优化:撰写高转化产品文案; 竞品分析:对标Elvie/Willow/Medela; 品牌策略:Momcozy差异化定位
+    quick_tip: 传入产品信息和目标人群自动生成完整Listing方案
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-customer-voice-analyzer
+    - cbec-market-viability-auditor
+    - cbec-trend-timing-analyzer
+    - cbec-ai-product-designer
+  cbec-bestseller-pattern-analyzer:
+    name: cbec-bestseller-pattern-analyzer
+    dir: skills/cbec-bestseller-pattern-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: MarketAnalysis
+    capability: 本 Skill 的唯一职责：不是教你“像头部一样做”，而是找出 **头部做了什么、为什么有效、哪些已经开始失效、以及它们没做但用户仍在要什么**。
+    complexity: complex
+    ecommerce_scenarios: 竞品分析:拆解Elvie/Willow等头部品牌; 市场机会:识别未被满足的用户需求; 产品策略:制定差异化进攻方向
+    quick_tip: 传入品类和畅销款样本自动生成差异化窗口报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-customer-voice-analyzer
+    - cbec-market-insight-selector
+    - cbec-amazon-listing-expert
+  cbec-category-sourcing-report:
+    name: cbec-category-sourcing-report
+    dir: skills/cbec-category-sourcing-report
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: MarketReport
+    capability: 收到品类关键词后，按以下五个模块顺序输出报告。**每个模块必须通过对应的 Gate 验证后才能输出，否则按降级规则处理。​**
+    complexity: minimal
+    ecommerce_scenarios: 选品决策:评估品类进入可行性; 供应链规划:OEM/ODM/供应商评估; 投资评估:市场规模与进入门槛分析
+    quick_tip: 传入品类关键词自动生成完整可行性报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  cbec-customer-voice-analyzer:
+    name: cbec-customer-voice-analyzer
+    dir: skills/cbec-customer-voice-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: VoCAnalysis
+    capability: 本 Skill 的唯一职责：把零散反馈变成“用户决策旅程 + 可执行动作”。
+    complexity: complex
+    ecommerce_scenarios: VoC分析:整合多平台用户声音; Listing优化:提取用户原话作为文案素材; 改品方向:识别用户痛点指导产品迭代
+    quick_tip: 传入多平台反馈数据自动整合为可执行洞察
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-amazon-listing-expert
+    - cbec-ai-product-designer
+    - cbec-market-viability-auditor
+    - cbec-market-insight-selector
+  cbec-etsy-seo-optimizer:
+    name: cbec-etsy-seo-optimizer
+    dir: skills/cbec-etsy-seo-optimizer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SEOOptimization
+    capability: 本 Skill 的唯一职责：让 Etsy 不只是一个“小平台 SEO 位”，而是 **Momcozy 品牌体验的低门槛入口**。
+    complexity: standard
+    ecommerce_scenarios: Etsy运营:优化Listing提升搜索排名; 品牌策略:将Etsy作为品牌入口; 多渠道协同:Etsy+Pinterest流量联动
+    quick_tip: 传入产品信息自动制定Etsy Listing角色和SEO策略
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  cbec-jungle-scout-analyzer:
+    name: cbec-jungle-scout-analyzer
+    dir: skills/cbec-jungle-scout-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: DataAnalysis
+    capability: 本 Skill 的唯一职责：把 Jungle Scout 数据从“数据管线”升级成 **决策备忘录**。
+    complexity: standard
+    ecommerce_scenarios: 市场分析:基于JS数据深度分析; 进入决策:Go/No-Go裁决支持; 情景模拟:不同进入策略对比
+    quick_tip: 传入JS数据自动生成决策备忘录和情景模拟
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills:
+    - cbec-market-insight-selector
+    - cbec-market-viability-auditor
+    - cbec-scenario-product-scout
+    - cbec-ai-product-designer
+  cbec-logo-designer:
+    name: cbec-logo-designer
+    dir: skills/cbec-logo-designer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: BrandDesign
+    capability: 本 Skill 的唯一职责：设计 **能在竞争环境里被一眼认出并记住的 Logo 方向**。
+    complexity: standard
+    ecommerce_scenarios: 品牌设计:Logo和视觉识别; 品牌策略:占据认知空白; 竞品对标:区别于Elvie/Medela/Willow
+    quick_tip: 传入品牌定位自动设计3套Logo方向
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  cbec-market-insight-selector:
+    name: cbec-market-insight-selector
+    dir: skills/cbec-market-insight-selector
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: ProductSelection
+    capability: 本 Skill 的唯一职责：帮助 Momcozy 判断“这个方向值不值得做，以及应该按什么模式做”。
+    complexity: complex
+    ecommerce_scenarios: 选品决策:评估新品方向; 渠道策略:Amazon vs DTC选择; 市场洞察:发现Momcozy专属机会
+    quick_tip: 传入市场数据自动评估选品方向和渠道策略
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-market-viability-auditor
+    - cbec-amazon-listing-expert
+    - cbec-customer-voice-analyzer
+  cbec-market-viability-auditor:
+    name: cbec-market-viability-auditor
+    dir: skills/cbec-market-viability-auditor
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: FeasibilityAudit
+    capability: 本 Skill 的唯一职责：做 **进入前裁决**。
+    complexity: standard
+    ecommerce_scenarios: 进入决策:Go/No-Go裁决; 风险评估:合规/履约/品牌压制; 时机判断:12个月生命周期定位
+    quick_tip: 传入选品方向自动做可行性审计和裁决
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-market-insight-selector
+    - cbec-customer-voice-analyzer
+    - cbec-ai-product-designer
+  cbec-product-attribute-analyzer:
+    name: cbec-product-attribute-analyzer
+    dir: skills/cbec-product-attribute-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: AttributeAnalysis
+    capability: 本 Skill 的唯一职责：找出 **哪些属性组合正在赢，哪些看似空白但未必值得做，哪些才是 Momcozy 应该认真验证的结构机会**。
+    complexity: standard
+    ecommerce_scenarios: 属性分析:识别高价值属性组合; 空白机会:发现未被满足的需求; 产品定位:指导属性选择和定价
+    quick_tip: 传入ASIN样本自动分析属性组合和机会
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-market-viability-auditor
+    - cbec-market-insight-selector
+    - cbec-ai-product-designer
+  cbec-scenario-product-scout:
+    name: cbec-scenario-product-scout
+    dir: skills/cbec-scenario-product-scout
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: ScenarioScout
+    capability: 本 Skill 的唯一职责：找出 **用户在什么生活瞬间最容易出现新需求**，并把这些瞬间转成可验证的产品方向。
+    complexity: standard
+    ecommerce_scenarios: 场景选品:从生活场景发现需求; 创新机会:反直觉时刻挖掘; 用户旅程:身份迁移节点分析
+    quick_tip: 传入身份迁移节点自动发现场景机会
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  cbec-tech-pack-generator:
+    name: cbec-tech-pack-generator
+    dir: skills/cbec-tech-pack-generator
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: TechnicalDoc
+    capability: 本 Skill 的唯一职责：把产品资料整理成 **工厂能看、能问、能发现问题** 的技术包。
+    complexity: standard
+    ecommerce_scenarios: Tech Pack:生成工厂技术文档; 制造准备:DFM审查和风险提示; 合规管理:母婴品类合规检查
+    quick_tip: 传入产品设计规格自动生成完整Tech Pack
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  cbec-trend-timing-analyzer:
+    name: cbec-trend-timing-analyzer
+    dir: skills/cbec-trend-timing-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: TrendAnalysis
+    capability: 本 Skill 的唯一职责：判断 **现在是不是正确时点**。
+    complexity: standard
+    ecommerce_scenarios: 趋势分析:判断品类生命周期位置; 时机决策:确定最佳进入时点; 竞争预警:识别竞品动作信号
+    quick_tip: 传入品类和趋势数据自动判断进入时机
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-scenario-product-scout
+    - cbec-market-insight-selector
+    - cbec-amazon-listing-expert
+  da-amazon-sorftime-research:
+    name: da-amazon-sorftime-research
+    dir: skills/da-amazon-sorftime-research
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: MarketResearch
+    capability: Comprehensive Amazon category research and product selection analysis using Sorftime data.
+    complexity: complex
+    ecommerce_scenarios: 数据洞察:类目研究与选品数据分析
+    quick_tip: 上传 Sorftime 导出或竞品 CSV，自动输出类目机会与风险清单
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills:
+    - pp-product-research-matrix
+    - pp-jtbd-analyzer
+  da-ecom-insights:
+    name: da-ecom-insights
+    dir: skills/da-ecom-insights
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: DataAnalytics
+    capability: Generate comprehensive business review reports from order/sales CSV data.
+    complexity: complex
+    ecommerce_scenarios: 数据洞察:销售数据复盘与KPI分析
+    quick_tip: 上传订单CSV文件自动获取完整复盘报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - scm-inventory-forecast-expert
+    - so-amazon-ppc-analyzer
+    - da-voc-sentiment-analyzer
+  da-social-sentiment-tracker:
+    name: da-social-sentiment-tracker
+    dir: skills/da-social-sentiment-tracker
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SocialListening
+    capability: Monitor brand sentiment and mentions across social media platforms including Twitter/X； Reddit； Instagram；
+      and more.
+    complexity: standard
+    ecommerce_scenarios: 数据洞察:社媒舆情监测与情感跟踪
+    quick_tip: 输入社媒导出数据，自动生成声量趋势与负面议题预警
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - da-voc-sentiment-analyzer
+    - bm-marketing-content-suite
+  da-voc-sentiment-analyzer:
+    name: da-voc-sentiment-analyzer
+    dir: skills/da-voc-sentiment-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: DataAnalytics
+    capability: Analyze Voice of Customer from product reviews to identify pain points； feature requests； and sentiment trends.
+    complexity: standard
+    ecommerce_scenarios: 数据洞察:VOC评价情感分析
+    quick_tip: 上传评价数据CSV自动获取情感分析报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - so-amazon-listing-optimizer
+    - da-social-sentiment-tracker
+  ecom-csv-processor:
+    name: ecom-csv-processor
+    dir: skills/ecom-csv-processor
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: DataProcessing
+    capability: '**数据质量报告**:'
+    complexity: standard
+    ecommerce_scenarios: 电商运营:订单数据清洗与字段标准化
+    quick_tip: 上传原始订单 CSV，自动完成字段映射清洗并输出质量报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  ecom-daily-report:
+    name: ecom-daily-report
+    dir: skills/ecom-daily-report
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: BusinessAnalytics
+    capability: '**日报摘要模板**:'
+    complexity: minimal
+    ecommerce_scenarios: 电商运营:日报周报自动生成与异常预警
+    quick_tip: 输入近 1-7 天订单数据，自动生成日报/周报与异常提醒
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - ecom-monthly-review
+    - ecom-quarterly-strategy
+  ecom-main-hub:
+    name: ecom-main-hub
+    dir: skills/ecom-main-hub
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: '`ecom-main-hub` 是电商数据分析技能包的主协调器，负责统筹以下5个专业数据分析子Skill：'
+    complexity: standard
+    ecommerce_scenarios: 电商运营:多报表技能编排与任务路由
+    quick_tip: 描述分析目标后由 Hub 自动路由到日报/月报/季度/大促子技能
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - ecom-daily-report
+    - ecom-csv-processor
+    - ecom-monthly-review
+    - ecom-quarterly-strategy
+    - ecom-promo-analysis
+  ecom-monthly-review:
+    name: ecom-monthly-review
+    dir: skills/ecom-monthly-review
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: BusinessAnalytics
+    capability: '**月度复盘报告结构**:'
+    complexity: standard
+    ecommerce_scenarios: 电商运营:月度复盘与KPI诊断
+    quick_tip: 上传月度订单数据，自动输出 KPI 复盘与问题诊断
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - ecom-daily-report
+    - ecom-quarterly-strategy
+  ecom-platform-price-monitor:
+    name: ecom-platform-price-monitor
+    dir: skills/ecom-platform-price-monitor
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: PriceIntelligence
+    capability: 本 Skill 采用**数据提供者模式**解耦外部依赖：
+    complexity: complex
+    ecommerce_scenarios: 电商运营:跨平台价格监控与竞品预警
+    quick_tip: 输入平台链接或 SKU 列表，自动跟踪价格变化并预警
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills: []
+  ecom-promo-analysis:
+    name: ecom-promo-analysis
+    dir: skills/ecom-promo-analysis
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: BusinessAnalytics
+    capability: '**大促活动复盘报告结构**:'
+    complexity: standard
+    ecommerce_scenarios: 电商运营:大促ROI与转化复盘
+    quick_tip: 上传活动期数据，自动输出 ROI、转化漏斗和优化建议
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - ecom-daily-report
+    - ecom-monthly-review
+  ecom-quarterly-strategy:
+    name: ecom-quarterly-strategy
+    dir: skills/ecom-quarterly-strategy
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: BusinessAnalytics
+    capability: '**季度战略报告结构**:'
+    complexity: standard
+    ecommerce_scenarios: 电商运营:季度战略复盘与规划
+    quick_tip: 输入 90 天数据，自动输出季度战略复盘与下季动作
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - ecom-daily-report
+    - ecom-monthly-review
+  file-history-manager:
+    name: file-history-manager
+    dir: skills/file-history-manager
+    domain: DEVTOOLS
+    business_domain: 开发工具
+    tech_type: Utility
+    capability: '**关键词触发**：'
+    complexity: standard
+    ecommerce_scenarios: 研发效率:文件历史回退与备份管理
+    quick_tip: 先执行 /history 查看版本，再用 /restore 回退到目标时间点
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  gtm-gtm-strategy-planner:
+    name: gtm-gtm-strategy-planner
+    dir: skills/gtm-gtm-strategy-planner
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: GTMStrategy
+    capability: Comprehensive Go-to-Market strategy planning for product launches and market expansion.
+    complexity: complex
+    ecommerce_scenarios: GTM推广:上市策略与渠道规划
+    quick_tip: 输入产品与目标市场，自动生成分阶段 GTM 路线图
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - pp-product-research-matrix
+    - gtm-icp-profiler
+    - bm-marketing-content-suite
+  gtm-icp-profiler:
+    name: gtm-icp-profiler
+    dir: skills/gtm-icp-profiler
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: GTMPromotion
+    capability: Define detailed Ideal Customer Profiles to guide marketing； sales； and product decisions.
+    complexity: standard
+    ecommerce_scenarios: GTM推广:客户画像与ICP定义
+    quick_tip: 输入产品信息自动获取ICP画像
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - gtm-gtm-strategy-planner
+    - bm-marketing-content-suite
+    - bm-brand-voice-extractor
+  gtm-outreach-automation:
+    name: gtm-outreach-automation
+    dir: skills/gtm-outreach-automation
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: GTMPromotion
+    capability: Scale outreach campaigns for partnerships； influencer collaborations； and B2B lead generation.
+    complexity: standard
+    ecommerce_scenarios: GTM推广:外联自动化与渠道拓展
+    quick_tip: 定义目标人群自动获取个性化外联消息
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - gtm-icp-profiler
+    - bm-marketing-content-suite
+  kee-anchor-based-text-splitter:
+    name: kee-anchor-based-text-splitter
+    dir: skills/kee-anchor-based-text-splitter
+    domain: DOCUMENT_PROCESSING
+    business_domain: 文档处理
+    tech_type: Utility
+    capability: 基于用户提供的锚点（原文中的标记片段），在原文中精确定位并分割文本。使用 Levenshtein 距离进行模糊匹配，支持 OCR 识别错误的容错处理。
+    complexity: complex
+    ecommerce_scenarios: 供应链文档处理:精确分割合同/规格书章节; OCR文档处理:容错分割扫描文档; 多语言内容处理:精确定位跨语言锚点
+    quick_tip: 提供原文和锚点列表自动精确定位并分割支持OCR错误容错
+    compatibility: Claude/Kimi/Cursor/GPT/MiniMax
+    dependencies: LLM API
+    related_skills: []
+  kee-knowledge-similarity-analyzer:
+    name: kee-knowledge-similarity-analyzer
+    dir: skills/kee-knowledge-similarity-analyzer
+    domain: KNOWLEDGE_ENGINEERING
+    business_domain: 知识工程
+    tech_type: Analyzer
+    capability: 从 Anchor（应用场景）、Logic（执行逻辑）、Outcome（输出结果）三个维度计算知识单元（SKU）的相似度，识别重复、冲突、独立关系。
+    complexity: complex
+    ecommerce_scenarios: 商品知识库构建:检测产品知识重复和冲突; 竞品分析:识别竞品信息中的相似点差异点; 客服知识整理:检测FAQ重复问题
+    quick_tip: 传入已分桶的SKU列表自动识别重复和冲突关系
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills: []
+  kee-mece-knowledge-extractor:
+    name: kee-mece-knowledge-extractor
+    dir: skills/kee-mece-knowledge-extractor
+    domain: KNOWLEDGE_ENGINEERING
+    business_domain: 知识工程
+    tech_type: Parser
+    capability: 从文本中提取结构化知识单元（SKU），遵循 MECE 原则（互斥且完备）。支持 Core + Flex 双区 Schema，既保证结构一致性，又允许领域特定扩展。
+    complexity: complex
+    ecommerce_scenarios: 商品知识库构建:从手册提取SKU知识; 竞品分析:提取竞品文档结构化信息; 客服知识整理:FAQ/SOP知识提取
+    quick_tip: 传入分块后的文本列表自动按密度调整提取数量
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills: []
+  kee-semantic-bucketer:
+    name: kee-semantic-bucketer
+    dir: skills/kee-semantic-bucketer
+    domain: KNOWLEDGE_ENGINEERING
+    business_domain: 知识工程
+    tech_type: Analyzer
+    capability: 基于标签重叠度将知识单元（SKU）分组，使用 Union-Find 算法高效处理传递关系。支持自适应阈值和大桶递归细分。
+    complexity: complex
+    ecommerce_scenarios: 商品知识库构建:按标签自动分组产品知识; 竞品分析:组织竞品信息到逻辑分组; 客服知识整理:FAQ按主题分桶
+    quick_tip: 设置threshold和max_bucket_size自动将SKU按标签重叠度分组
+    compatibility: Claude/Kimi/Cursor/GPT/MiniMax
+    dependencies: Python 3.8+
+    related_skills: []
+  kee-semantic-density-analyzer:
+    name: kee-semantic-density-analyzer
+    dir: skills/kee-semantic-density-analyzer
+    domain: DATA_ANALYTICS
+    business_domain: 数据分析
+    tech_type: Analyzer
+    capability: 评估文本的知识密度，识别高价值内容。结合传统 NLP 特征（逻辑、实体、结构密度）与 LLM 校准，生成可解释的密度评分。
+    complexity: complex
+    ecommerce_scenarios: 市场报告分析:评估行业报告密度定位关键内容; Listing优化:识别高价值产品描述段落; 竞品分析:筛选竞品文档中的核心信息
+    quick_tip: 传入文本块列表启用calibrate=True获得更准确的密度评分
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills: []
+  kee-semantic-document-chunker:
+    name: kee-semantic-document-chunker
+    dir: skills/kee-semantic-document-chunker
+    domain: DOCUMENT_PROCESSING
+    business_domain: 文档处理
+    tech_type: Parser
+    capability: 智能分析文档结构，基于标题层级和语义边界将长文档分割为保持完整性的文本块。支持两阶段分块策略：先按章节粗分，再递归细分超大块。
+    complexity: complex
+    ecommerce_scenarios: 商品知识库构建:将产品手册分块提取; 多语言内容处理:支持中英文文档分块
+    quick_tip: 直接传入Markdown内容和最大tokens配置即可自动分块
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills: []
+  kee-taxonomy-normalizer:
+    name: kee-taxonomy-normalizer
+    dir: skills/kee-taxonomy-normalizer
+    domain: KNOWLEDGE_ENGINEERING
+    business_domain: 知识工程
+    tech_type: Transformer
+    capability: 统一多来源数据中的术语表达，解决"财务分析"、"financial analysis"、"Financial Analysis"实际指同一概念的问题。支持严格/灵活两种标准化策略。
+    complexity: complex
+    ecommerce_scenarios: 多语言内容处理:中英文术语统一; 商品知识库构建:统一产品分类术语; 合规文档管理:法规术语标准化
+    quick_tip: 配置fields和strategies策略自动识别同义词并生成映射表
+    compatibility: Claude/Kimi/Cursor/GPT/MiniMax
+    dependencies: LLM API
+    related_skills: []
+  lute-skills-creator:
+    name: lute-skills-creator
+    dir: skills/lute-skills-creator
+    domain: SKILL_MANAGEMENT
+    business_domain: Skill管理
+    tech_type: Orchestrator
+    capability: 整合 Skill 创建（Iron Law Testing + CSO 优化）、质量评估（六维度）、自动优化的完整闭环。基于 Universal Skill Schema 标准，支持 Claude + Kimi +
+      Cursor 核心联盟及 GPT/MiniMax 桥接。
+    complexity: complex
+    ecommerce_scenarios: Skill管理:创建和优化业务技能; 知识工程:将提取的知识封装为Skill; 团队协作:统一Skill创建标准
+    quick_tip: 传入需求描述自动创建完整Skill结构并通过评估优化循环
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - lute-skills-eval
+    - lute-skills-opt
+  lute-skills-eval:
+    name: lute-skills-eval
+    dir: skills/lute-skills-eval
+    domain: SKILL_MANAGEMENT
+    business_domain: Skill管理
+    tech_type: Analyzer
+    capability: 基于 [Universal Skill Schema](references/universal-skill-schema.md) 对 Skill 进行六维度深度评估，生成标准化 YAML 评估报告。
+    complexity: complex
+    ecommerce_scenarios: 商品知识库构建:评估知识提取skill质量; 客服知识整理:评估客服流程skill; 市场报告分析:评估分析框架skill; Skill管理:skill质量评估和诊断
+    quick_tip: 传入Skill目录路径自动生成六维度评估报告可用于指导优化
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - lute-skills-opt
+  lute-skills-manage:
+    name: lute-skills-manage
+    dir: skills/lute-skills-manage
+    domain: SKILL_MANAGEMENT
+    business_domain: Skill管理
+    tech_type: SkillManagement
+    capability: '1. **解决范围**: 本Skill解决的是编排问题，不解决单个Skill质量问题'
+    complexity: standard
+    ecommerce_scenarios: Skill管理:项目级技能启停与切换
+    quick_tip: 按项目维护技能清单，一键切换避免上下文污染
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  lute-skills-opt:
+    name: lute-skills-opt
+    dir: skills/lute-skills-opt
+    domain: SKILL_MANAGEMENT
+    business_domain: Skill管理
+    tech_type: Optimizer
+    capability: 读取 `lute-skills-eval` 生成的结构化 YAML 评估报告，通过**自动修复 + 人机协作**方式执行优化，输出优化后的 Skill。
+    complexity: complex
+    ecommerce_scenarios: 商品知识库构建:优化提取知识的skill; 客服知识整理:改进客服流程skill; 市场报告分析:优化分析框架skill
+    quick_tip: 传入评估报告或skill目录路径自动执行优化循环直至达到目标分数
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - lute-skills-eval
+  mkt-ad-creative:
+    name: mkt-ad-creative
+    dir: skills/mkt-ad-creative
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Marketing
+    capability: '**输入**: 蓝牙耳机，目标受众25-35岁上班族，投放Facebook'
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:广告创意与A/B文案生成
+    quick_tip: 输入产品卖点和受众，自动生成多平台广告创意版本
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - mkt-copywriting
+    - mkt-email-sequence
+    - mkt-social-content
+    - mkt-paid-ads
+  mkt-cold-email:
+    name: mkt-cold-email
+    dir: skills/mkt-cold-email
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Marketing
+    capability: '**冷邮件模板**:'
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:B2B冷邮件外联与跟进
+    quick_tip: 输入目标客户画像，自动生成首封+跟进冷邮件序列
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - mkt-email-sequence
+  mkt-competitor-alternatives:
+    name: mkt-competitor-alternatives
+    dir: skills/mkt-competitor-alternatives
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Marketing
+    capability: '**竞品对比矩阵（简化）**:'
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:竞品替代与差异化定位
+    quick_tip: 输入竞品名单，自动输出替代矩阵与差异化话术
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  mkt-copywriting:
+    name: mkt-copywriting
+    dir: skills/mkt-copywriting
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Marketing
+    capability: '**Landing Page首屏文案**:'
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:销售页与品牌文案创作
+    quick_tip: 输入页面目标与人群，自动产出高转化营销文案
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - mkt-ad-creative
+    - mkt-email-sequence
+    - mkt-social-content
+  mkt-cro-optimization:
+    name: mkt-cro-optimization
+    dir: skills/mkt-cro-optimization
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Marketing
+    capability: '**着陆页优化清单**:'
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:转化漏斗优化与实验设计
+    quick_tip: 提供漏斗数据与页面链接，自动生成 CRO 实验优先级
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - mkt-paid-ads
+  mkt-email-sequence:
+    name: mkt-email-sequence
+    dir: skills/mkt-email-sequence
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Marketing
+    capability: '**弃购挽回序列（3封）**:'
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:邮件自动化序列设计
+    quick_tip: 输入生命周期阶段，自动生成欢迎/召回/促销邮件序列
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - mkt-cold-email
+  mkt-launch-strategy:
+    name: mkt-launch-strategy
+    dir: skills/mkt-launch-strategy
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Marketing
+    capability: '**GTM时间线示例**:'
+    complexity: complex
+    ecommerce_scenarios: 品牌营销:产品发布与增长实验
+    quick_tip: 输入发布时间与预算，自动生成冷启动和分发节奏
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - mkt-cro-optimization
+  mkt-main-hub:
+    name: mkt-main-hub
+    dir: skills/mkt-main-hub
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: '`mkt-main-hub` 是营销技能包的主协调器，负责统筹以下9个专业营销子Skill：'
+    complexity: complex
+    ecommerce_scenarios: 品牌营销:多渠道营销技能编排
+    quick_tip: 先描述营销目标，Hub 自动编排创意/投放/邮件/社媒任务
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - mkt-ad-creative
+    - mkt-paid-ads
+    - mkt-social-content
+    - mkt-email-sequence
+    - mkt-cold-email
+    - mkt-launch-strategy
+    - mkt-copywriting
+    - mkt-competitor-alternatives
+  mkt-paid-ads:
+    name: mkt-paid-ads
+    dir: skills/mkt-paid-ads
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Marketing
+    capability: '**预算分配建议**:'
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:付费广告预算与投放优化
+    quick_tip: 输入预算与渠道现状，自动给出分配与出价优化建议
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - mkt-ad-creative
+    - mkt-cro-optimization
+  mkt-social-content:
+    name: mkt-social-content
+    dir: skills/mkt-social-content
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Marketing
+    capability: '**TikTok脚本示例**:'
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:多平台社媒内容批量生成
+    quick_tip: 输入主题与平台，自动生成多平台适配内容日历
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - mkt-ad-creative
+    - mkt-copywriting
+  pp-competitor-intelligence:
+    name: pp-competitor-intelligence
+    dir: skills/pp-competitor-intelligence
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: ProductPlanning
+    capability: Comprehensive competitor research and analysis to inform strategic decisions.
+    complexity: standard
+    ecommerce_scenarios: 产品企划:竞品情报与竞争分析
+    quick_tip: 提供竞品列表自动获取情报分析报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - so-amazon-competitor-monitor
+    - pp-product-research-matrix
+  pp-jtbd-analyzer:
+    name: pp-jtbd-analyzer
+    dir: skills/pp-jtbd-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: ProductPlanning
+    capability: Apply Jobs-to-be-Done framework to analyze customer needs； uncover purchase motivations； and identify product
+      opportunities.
+    complexity: complex
+    ecommerce_scenarios: 产品企划:JTBD需求分析
+    quick_tip: 输入产品类别和用户数据自动获取JTBD分析报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - da-voc-sentiment-analyzer
+    - pp-product-research-matrix
+    - so-amazon-listing-optimizer
+  pp-product-research-matrix:
+    name: pp-product-research-matrix
+    dir: skills/pp-product-research-matrix
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: ProductPlanning
+    capability: Systematic product selection analysis using multi-dimensional evaluation matrices.
+    complexity: complex
+    ecommerce_scenarios: 产品企划:选品矩阵决策
+    quick_tip: 输入候选品类和市场数据自动获取选品矩阵分析
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - da-amazon-sorftime-research
+    - pp-jtbd-analyzer
+    - pp-competitor-intelligence
+  scm-inventory-forecast-expert:
+    name: scm-inventory-forecast-expert
+    dir: skills/scm-inventory-forecast-expert
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SupplyChain
+    capability: Predict inventory requirements based on historical sales data； seasonality patterns； and lead times.
+    complexity: standard
+    ecommerce_scenarios: 供应链管理:库存预测与需求规划
+    quick_tip: 提供历史销售数据自动获取补货计划
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - da-ecom-insights
+    - scm-supplier-evaluation
+  scm-inventory-forecaster:
+    name: scm-inventory-forecaster
+    dir: skills/scm-inventory-forecaster
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: InventoryForecast
+    capability: '**补货建议报告**:'
+    complexity: standard
+    ecommerce_scenarios: 供应链管理:需求预测与补货规划
+    quick_tip: 上传历史销量与交期，自动输出补货点和安全库存
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  scm-logistics-optimizer:
+    name: scm-logistics-optimizer
+    dir: skills/scm-logistics-optimizer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: LogisticsOptimization
+    capability: '**物流优化方案**:'
+    complexity: standard
+    ecommerce_scenarios: 供应链管理:物流路径优化与成本控制
+    quick_tip: 输入路线与承运商报价，自动计算时效/成本最优方案
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  scm-logistics-tracker:
+    name: scm-logistics-tracker
+    dir: skills/scm-logistics-tracker
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SupplyChain
+    capability: Simple and efficient logistics tracking across multiple carriers.
+    complexity: minimal
+    ecommerce_scenarios: 供应链管理:物流追踪与承运商监控
+    quick_tip: 提供物流单号和承运商自动获取追踪信息
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - so-ecommerce-price-monitor
+  scm-main-hub:
+    name: scm-main-hub
+    dir: skills/scm-main-hub
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: '`scm-main-hub` 是中文版供应链智能体矩阵的主协调器，负责统筹以下3个供应链专家角色：'
+    complexity: complex
+    ecommerce_scenarios: 供应链管理:库存/供应商/物流协同编排
+    quick_tip: 输入供应链目标，自动路由库存预测/供应商评估/物流优化
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - scm-inventory-forecaster
+    - scm-supplier-evaluator
+    - scm-logistics-optimizer
+  scm-supplier-evaluation:
+    name: scm-supplier-evaluation
+    dir: skills/scm-supplier-evaluation
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SupplyChain
+    capability: Assess suppliers across multiple dimensions to make informed sourcing decisions.
+    complexity: standard
+    ecommerce_scenarios: 供应链管理:供应商评估与选择
+    quick_tip: 收集供应商信息自动获取评估报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - scm-inventory-forecast-expert
+    - pp-product-research-matrix
+  scm-supplier-evaluator:
+    name: scm-supplier-evaluator
+    dir: skills/scm-supplier-evaluator
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SupplierEvaluation
+    capability: '**供应商评估报告**:'
+    complexity: standard
+    ecommerce_scenarios: 供应链管理:供应商尽调与准入评估
+    quick_tip: 输入供应商资料，自动输出风险评级与准入建议
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  seo-competitor-analyzer:
+    name: seo-competitor-analyzer
+    dir: skills/seo-competitor-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SEOCompetitiveAnalysis
+    capability: '**竞品SEO分析报告**:'
+    complexity: complex
+    ecommerce_scenarios: 品牌营销:竞品SEO策略分析
+    quick_tip: 输入竞品域名，自动输出关键词与外链差距清单
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  seo-content-optimizer:
+    name: seo-content-optimizer
+    dir: skills/seo-content-optimizer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SEOContentOptimization
+    capability: '**页面内容优化报告**:'
+    complexity: standard
+    ecommerce_scenarios: 品牌营销:页面内容SEO优化
+    quick_tip: 输入页面内容与目标词，自动生成 Title/Meta/结构优化建议
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  seo-geo-optimizer:
+    name: seo-geo-optimizer
+    dir: skills/seo-geo-optimizer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: AIGEO
+    capability: 本 Skill 采用**多平台适配器架构**解耦外部依赖：
+    complexity: complex
+    ecommerce_scenarios: 品牌营销:GEO与AI搜索可见性优化
+    quick_tip: 输入产品页 URL，自动输出 AI 搜索与 Schema 优化建议
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills: []
+  seo-main-hub:
+    name: seo-main-hub
+    dir: skills/seo-main-hub
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: '`seo-main-hub` 是跨境电商SEO与GEO优化的主协调器，负责统筹以下5个专业SEO模块：'
+    complexity: complex
+    ecommerce_scenarios: 品牌营销:技术SEO+内容SEO+GEO编排
+    quick_tip: 先描述 SEO 目标，Hub 自动拆分技术/内容/GEO 执行路径
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - seo-technical-audit
+    - seo-content-optimizer
+    - seo-competitor-analyzer
+    - seo-multilingual
+    - seo-geo-optimizer
+  seo-multilingual:
+    name: seo-multilingual
+    dir: skills/seo-multilingual
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: MultilingualSEO
+    capability: '**多语言SEO配置方案**:'
+    complexity: complex
+    ecommerce_scenarios: 品牌营销:多语言SEO国际化优化
+    quick_tip: 输入国家站点与语言，自动生成 hreflang 与国际化 SEO 方案
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: []
+  seo-technical-audit:
+    name: seo-technical-audit
+    dir: skills/seo-technical-audit
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: TechnicalSEOAudit
+    capability: 本 Skill 采用**多引擎架构**解耦外部依赖：
+    complexity: complex
+    ecommerce_scenarios: 品牌营销:技术SEO审计与修复建议
+    quick_tip: 输入站点 URL，自动输出技术 SEO 审计与修复优先级
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills: []
+  so-amazon-competitor-monitor:
+    name: so-amazon-competitor-monitor
+    dir: skills/so-amazon-competitor-monitor
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SalesOperations
+    capability: Track and analyze competitor activities on Amazon to stay competitive and respond quickly to market changes.
+    complexity: standard
+    ecommerce_scenarios: 销售运营:竞品监控与价格追踪
+    quick_tip: 提供竞品ASIN列表自动获取监控分析报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - so-ecommerce-price-monitor
+    - pp-competitor-intelligence
+  so-amazon-listing-optimizer:
+    name: so-amazon-listing-optimizer
+    dir: skills/so-amazon-listing-optimizer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SalesOperations
+    capability: Optimize Amazon product listings to improve search ranking； click-through rate (CTR)； and conversion rate
+      (CVR).
+    complexity: standard
+    ecommerce_scenarios: 销售运营:Listing优化与A9算法
+    quick_tip: 传入产品信息和关键词自动生成优化后的完整Listing
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - da-voc-sentiment-analyzer
+    - pp-competitor-intelligence
+    - so-amazon-ppc-analyzer
+  so-amazon-ppc-analyzer:
+    name: so-amazon-ppc-analyzer
+    dir: skills/so-amazon-ppc-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SalesOperations
+    capability: Analyze Amazon PPC campaigns to identify waste； optimize bids； and improve advertising performance.
+    complexity: standard
+    ecommerce_scenarios: 销售运营:PPC广告优化与竞价策略
+    quick_tip: 上传搜索词报告CSV自动获取优化建议
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - da-ecom-insights
+    - so-amazon-listing-optimizer
+  so-ecommerce-price-monitor:
+    name: so-ecommerce-price-monitor
+    dir: skills/so-ecommerce-price-monitor
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SalesOperations
+    capability: Simple and effective price monitoring across multiple e-commerce platforms.
+    complexity: minimal
+    ecommerce_scenarios: 销售运营:跨平台价格监控
+    quick_tip: 输入产品链接或ASIN自动获取价格分析报告
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - so-amazon-competitor-monitor
+  so-multi-platform-listing-generator:
+    name: so-multi-platform-listing-generator
+    dir: skills/so-multi-platform-listing-generator
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: SalesOperations
+    capability: Generate platform-optimized product listings for Amazon； Shopify； eBay； Walmart； and more from a single product
+      description.
+    complexity: standard
+    ecommerce_scenarios: 销售运营:多平台Listing生成
+    quick_tip: 提供产品核心信息自动获取各平台优化版本
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - so-amazon-listing-optimizer
+    - bm-marketing-content-suite
+  voc-single-post-intelligence-mining:
+    name: voc-single-post-intelligence-mining
+    dir: skills/voc-single-post-intelligence-mining
+    domain: DATA_INSIGHTS
+    business_domain: 数据洞察
+    tech_type: VoCMining
+    capability: 本 Skill 只负责把"单篇帖子及其评论串"转化为一套可复用、可存储、可解释、可行动的信息资产。
+    complexity: complex
+    ecommerce_scenarios: 数据洞察:单帖深度洞察与反直觉发现
+    quick_tip: 输入单条帖子与评论上下文，自动提炼可执行洞察
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - da-voc-sentiment-analyzer
+    - da-social-sentiment-tracker
+    - pp-jtbd-analyzer
+    - pp-competitor-intelligence
+    - bm-brand-voice-extractor
 cbec_skills:
   SAL:
     code: SAL
@@ -18,7 +1138,6 @@ cbec_skills:
     capability: Amazon Listing优化专家
     complexity: standard
     score: 82
-
   SCM:
     code: SCM
     name: so-amazon-competitor-monitor
@@ -28,7 +1147,6 @@ cbec_skills:
     capability: Amazon竞品活动监控
     complexity: standard
     score: 82
-
   SPA:
     code: SPA
     name: so-amazon-ppc-analyzer
@@ -38,7 +1156,6 @@ cbec_skills:
     capability: Amazon PPC广告分析
     complexity: standard
     score: 84
-
   SEP:
     code: SEP
     name: so-ecommerce-price-monitor
@@ -48,7 +1165,6 @@ cbec_skills:
     capability: 跨平台价格监控
     complexity: minimal
     score: 79
-
   SMG:
     code: SMG
     name: so-multi-platform-listing-generator
@@ -58,7 +1174,6 @@ cbec_skills:
     capability: 多平台Listing生成
     complexity: standard
     score: 80
-
   DAS:
     code: DAS
     name: da-amazon-sorftime-research
@@ -68,7 +1183,6 @@ cbec_skills:
     capability: Amazon Sorftime选品分析
     complexity: complex
     score: 88
-
   DCE:
     code: DCE
     name: da-ecom-insights
@@ -78,7 +1192,6 @@ cbec_skills:
     capability: 电商数据复盘专家
     complexity: complex
     score: 87
-
   DSS:
     code: DSS
     name: da-social-sentiment-tracker
@@ -88,7 +1201,6 @@ cbec_skills:
     capability: 社媒舆情追踪
     complexity: standard
     score: 89
-
   DVA:
     code: DVA
     name: da-voc-sentiment-analyzer
@@ -98,7 +1210,6 @@ cbec_skills:
     capability: VOC评价情感分析
     complexity: standard
     score: 88
-
   PCI:
     code: PCI
     name: pp-competitor-intelligence
@@ -108,7 +1219,6 @@ cbec_skills:
     capability: 竞品情报收集
     complexity: standard
     score: 80
-
   PJA:
     code: PJA
     name: pp-jtbd-analyzer
@@ -118,7 +1228,6 @@ cbec_skills:
     capability: JTBD需求分析
     complexity: complex
     score: 88
-
   PRM:
     code: PRM
     name: pp-product-research-matrix
@@ -128,7 +1237,6 @@ cbec_skills:
     capability: 选品矩阵分析
     complexity: complex
     score: 88
-
   BVE:
     code: BVE
     name: bm-brand-voice-extractor
@@ -138,7 +1246,6 @@ cbec_skills:
     capability: 品牌语调提取
     complexity: standard
     score: 86
-
   BMC:
     code: BMC
     name: bm-marketing-content-suite
@@ -148,7 +1255,6 @@ cbec_skills:
     capability: 营销内容套件
     complexity: standard
     score: 85
-
   BSG:
     code: BSG
     name: bm-seo-geo-optimizer
@@ -158,7 +1264,6 @@ cbec_skills:
     capability: SEO/GEO优化
     complexity: standard
     score: 87
-
   BVA:
     code: BVA
     name: bm-viral-video-analyzer
@@ -168,7 +1273,6 @@ cbec_skills:
     capability: 病毒视频分析
     complexity: standard
     score: 84
-
   SIF:
     code: SIF
     name: scm-inventory-forecast-expert
@@ -178,7 +1282,6 @@ cbec_skills:
     capability: 库存预测专家
     complexity: standard
     score: 83
-
   SLT:
     code: SLT
     name: scm-logistics-tracker
@@ -188,7 +1291,6 @@ cbec_skills:
     capability: 物流追踪
     complexity: minimal
     score: 78
-
   SSE:
     code: SSE
     name: scm-supplier-evaluation
@@ -198,7 +1300,6 @@ cbec_skills:
     capability: 供应商评估
     complexity: standard
     score: 82
-
   GSP:
     code: GSP
     name: gtm-gtm-strategy-planner
@@ -208,7 +1309,6 @@ cbec_skills:
     capability: GTM策略规划
     complexity: complex
     score: 87
-
   GIP:
     code: GIP
     name: gtm-icp-profiler
@@ -218,7 +1318,6 @@ cbec_skills:
     capability: 客户画像定义
     complexity: standard
     score: 86
-
   GOA:
     code: GOA
     name: gtm-outreach-automation
@@ -228,10 +1327,6 @@ cbec_skills:
     capability: 外联自动化
     complexity: standard
     score: 83
-
-# =============================================================================
-# E-Commerce Operations Skills (28 Skills)
-# =============================================================================
 ecommerce_skills:
   EMH:
     code: EMH
@@ -242,7 +1337,6 @@ ecommerce_skills:
     capability: 电商数据分析主协调器
     complexity: standard
     is_hub: true
-
   ECP:
     code: ECP
     name: ecom-csv-processor
@@ -251,7 +1345,6 @@ ecommerce_skills:
     subdomain: E-Commerce
     capability: CSV数据预处理
     complexity: minimal
-
   EDR:
     code: EDR
     name: ecom-daily-report
@@ -260,7 +1353,6 @@ ecommerce_skills:
     subdomain: E-Commerce
     capability: 日报/周报生成
     complexity: minimal
-
   EMR:
     code: EMR
     name: ecom-monthly-review
@@ -269,7 +1361,6 @@ ecommerce_skills:
     subdomain: E-Commerce
     capability: 月度复盘分析
     complexity: standard
-
   EQS:
     code: EQS
     name: ecom-quarterly-strategy
@@ -278,7 +1369,6 @@ ecommerce_skills:
     subdomain: E-Commerce
     capability: 季度战略分析
     complexity: standard
-
   EPA:
     code: EPA
     name: ecom-promo-analysis
@@ -287,7 +1377,6 @@ ecommerce_skills:
     subdomain: E-Commerce
     capability: 大促活动分析
     complexity: standard
-
   EPM:
     code: EPM
     name: ecom-platform-price-monitor
@@ -296,7 +1385,6 @@ ecommerce_skills:
     subdomain: E-Commerce
     capability: 平台价格监控
     complexity: standard
-
   MMH:
     code: MMH
     name: mkt-main-hub
@@ -306,7 +1394,6 @@ ecommerce_skills:
     capability: 营销推广主协调器
     complexity: complex
     is_hub: true
-
   MAC:
     code: MAC
     name: mkt-ad-creative
@@ -315,7 +1402,6 @@ ecommerce_skills:
     subdomain: Marketing
     capability: 广告创意生成
     complexity: standard
-
   MPA:
     code: MPA
     name: mkt-paid-ads
@@ -324,7 +1410,6 @@ ecommerce_skills:
     subdomain: Marketing
     capability: 付费广告优化
     complexity: standard
-
   MCW:
     code: MCW
     name: mkt-copywriting
@@ -333,7 +1418,6 @@ ecommerce_skills:
     subdomain: Marketing
     capability: 销售文案写作
     complexity: standard
-
   MES:
     code: MES
     name: mkt-email-sequence
@@ -342,7 +1426,6 @@ ecommerce_skills:
     subdomain: Marketing
     capability: 邮件营销序列
     complexity: standard
-
   MCE:
     code: MCE
     name: mkt-cold-email
@@ -351,7 +1434,6 @@ ecommerce_skills:
     subdomain: Marketing
     capability: 冷邮件外联
     complexity: standard
-
   MSC:
     code: MSC
     name: mkt-social-content
@@ -360,7 +1442,6 @@ ecommerce_skills:
     subdomain: Marketing
     capability: 社媒内容生成
     complexity: standard
-
   MLS:
     code: MLS
     name: mkt-launch-strategy
@@ -369,7 +1450,6 @@ ecommerce_skills:
     subdomain: Marketing
     capability: 产品发布策略
     complexity: complex
-
   MCA:
     code: MCA
     name: mkt-competitor-alternatives
@@ -378,7 +1458,6 @@ ecommerce_skills:
     subdomain: Marketing
     capability: 竞品差异化
     complexity: standard
-
   MCO:
     code: MCO
     name: mkt-cro-optimization
@@ -387,7 +1466,6 @@ ecommerce_skills:
     subdomain: Marketing
     capability: 转化率优化
     complexity: standard
-
   SMH:
     code: SMH
     name: scm-main-hub
@@ -397,7 +1475,6 @@ ecommerce_skills:
     capability: 供应链主协调器
     complexity: complex
     is_hub: true
-
   SIF_ECOM:
     code: SIF
     name: scm-inventory-forecaster
@@ -406,7 +1483,6 @@ ecommerce_skills:
     subdomain: SCM
     capability: 库存预测
     complexity: standard
-
   SSE_ECOM:
     code: SSE
     name: scm-supplier-evaluator
@@ -415,7 +1491,6 @@ ecommerce_skills:
     subdomain: SCM
     capability: 供应商评估
     complexity: standard
-
   SLO:
     code: SLO
     name: scm-logistics-optimizer
@@ -424,7 +1499,6 @@ ecommerce_skills:
     subdomain: SCM
     capability: 物流优化
     complexity: standard
-
   SEO:
     code: SEO
     name: seo-main-hub
@@ -434,7 +1508,6 @@ ecommerce_skills:
     capability: SEO主协调器
     complexity: complex
     is_hub: true
-
   STA:
     code: STA
     name: seo-technical-audit
@@ -443,7 +1516,6 @@ ecommerce_skills:
     subdomain: SEO
     capability: 技术SEO审计
     complexity: standard
-
   SCO:
     code: SCO
     name: seo-content-optimizer
@@ -452,7 +1524,6 @@ ecommerce_skills:
     subdomain: SEO
     capability: 内容SEO优化
     complexity: standard
-
   SCA:
     code: SCA
     name: seo-competitor-analyzer
@@ -461,7 +1532,6 @@ ecommerce_skills:
     subdomain: SEO
     capability: 竞品SEO分析
     complexity: standard
-
   SML:
     code: SML
     name: seo-multilingual
@@ -470,7 +1540,6 @@ ecommerce_skills:
     subdomain: SEO
     capability: 多语言SEO
     complexity: complex
-
   SGO_ECOM:
     code: SGO
     name: seo-geo-optimizer
@@ -479,7 +1548,6 @@ ecommerce_skills:
     subdomain: SEO
     capability: GEO/AI搜索优化
     complexity: complex
-
   LSM:
     code: LSM
     name: lute-skills-manage
@@ -488,10 +1556,6 @@ ecommerce_skills:
     subdomain: Tool
     capability: Skills项目管理
     complexity: standard
-
-# =============================================================================
-# Knowledge Engineering Skills (7 Skills)
-# =============================================================================
 knowledge_engineering_skills:
   KE_SD_CHUNKER:
     code: KE_SD_CHUNKER
@@ -502,7 +1566,6 @@ knowledge_engineering_skills:
     capability: 语义文档分块
     complexity: complex
     pipeline_phase: 1
-
   KE_SD_ANALYZER:
     code: KE_SD_ANALYZER
     name: kee-semantic-density-analyzer
@@ -512,7 +1575,6 @@ knowledge_engineering_skills:
     capability: 语义密度分析
     complexity: complex
     pipeline_phase: 1
-
   KE_MECE_EXTRACTOR:
     code: KE_MECE_EXTRACTOR
     name: kee-mece-knowledge-extractor
@@ -522,7 +1584,6 @@ knowledge_engineering_skills:
     capability: MECE知识提取
     complexity: complex
     pipeline_phase: 2
-
   KE_TAXONOMY:
     code: KE_TAXONOMY
     name: kee-taxonomy-normalizer
@@ -532,7 +1593,6 @@ knowledge_engineering_skills:
     capability: 术语标准化
     complexity: standard
     pipeline_phase: 3
-
   KE_SEM_BUCKETER:
     code: KE_SEM_BUCKETER
     name: kee-semantic-bucketer
@@ -542,7 +1602,6 @@ knowledge_engineering_skills:
     capability: 语义分桶
     complexity: standard
     pipeline_phase: 4
-
   KE_SIM_ANALYZER:
     code: KE_SIM_ANALYZER
     name: kee-knowledge-similarity-analyzer
@@ -552,7 +1611,6 @@ knowledge_engineering_skills:
     capability: 知识相似度分析
     complexity: complex
     pipeline_phase: 5
-
   KE_ANCHOR_SPLITTER:
     code: KE_ANCHOR_SPLITTER
     name: kee-anchor-based-text-splitter
@@ -562,18 +1620,62 @@ knowledge_engineering_skills:
     capability: 锚点文本分割
     complexity: standard
     pipeline_phase: 1
-
-# =============================================================================
-# 统计信息
-# =============================================================================
 stats:
-  total_skills: 57
-  by_domain:
-    CBEC: 22
-    ECOMMERCE: 28
-    KNOWLEDGE_ENGINEERING: 7
+  total_skills: 76
+  graph_code_entries: 57
+  by_business_domain:
+    Skill管理: 4
+    开发工具: 1
+    数据分析: 1
+    数据洞察: 1
+    文档处理: 2
+    知识工程: 4
+    跨境电商: 63
   by_complexity:
+    complex: 29
     minimal: 4
-    standard: 36
-    complex: 17
-  hub_nodes: 4
+    standard: 43
+  by_tech_type:
+    AIGEO: 1
+    Analyzer: 4
+    AttributeAnalysis: 1
+    BrandDesign: 1
+    BrandMarketing: 4
+    BusinessAnalytics: 4
+    DataAnalysis: 1
+    DataAnalytics: 2
+    DataProcessing: 1
+    FeasibilityAudit: 1
+    GTMPromotion: 2
+    GTMStrategy: 1
+    InventoryForecast: 1
+    ListingOptimization: 1
+    LogisticsOptimization: 1
+    MarketAnalysis: 1
+    MarketReport: 1
+    MarketResearch: 1
+    Marketing: 9
+    MultilingualSEO: 1
+    Optimizer: 1
+    Orchestrator: 5
+    Parser: 2
+    PriceIntelligence: 1
+    ProductDesign: 1
+    ProductPlanning: 3
+    ProductSelection: 1
+    SEOCompetitiveAnalysis: 1
+    SEOContentOptimization: 1
+    SEOOptimization: 1
+    SalesOperations: 5
+    ScenarioScout: 1
+    SkillManagement: 1
+    SocialListening: 1
+    SupplierEvaluation: 1
+    SupplyChain: 3
+    TechnicalDoc: 1
+    TechnicalSEOAudit: 1
+    Transformer: 1
+    TrendAnalysis: 1
+    Utility: 2
+    VoCAnalysis: 1
+    VoCMining: 1
