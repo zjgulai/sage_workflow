@@ -1,0 +1,38 @@
+{
+  "schema_version": "2026-06-15.legacy-compat.v1",
+  "skill": "scm-inventory-forecast-expert",
+  "case_slug": "momcozy-reorder-band-safety-stock-drill",
+  "contract_type": "inventory_forecast_readonly_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "sku",
+    "forecast_period",
+    "baseline_demand",
+    "lead_time_days",
+    "safety_stock_units",
+    "reorder_band",
+    "blocked_live_action"
+  ],
+  "contract_rules": [
+    "forecast values must identify the local fixture or user-provided snapshot",
+    "recommended reorder quantities must remain planning output",
+    "inventory or ERP write actions must be listed as blocked live actions",
+    "stockout risk labels must not imply live warehouse confirmation"
+  ],
+  "threshold_rules": [
+    "missing lead_time_days blocks reorder-date recommendation",
+    "missing current inventory snapshot blocks stockout timing claim",
+    "ERP mutation requires explicit L4 authorization"
+  ],
+  "failure_modes": [
+    "fixture forecast treated as live ERP inventory",
+    "reorder recommendation executed as purchase or ERP action",
+    "stockout date claimed without current stock snapshot"
+  ],
+  "forbidden_claims": [
+    "Do not claim live inventory was read.",
+    "Do not claim ERP was updated.",
+    "Do not claim replenishment was ordered."
+  ],
+  "evidence_boundary": "fixture-only inventory forecast contract for legacy active skill name; inventory, ERP, purchase-order, and supplier mutations are blocked live actions"
+}

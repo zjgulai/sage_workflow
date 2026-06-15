@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9f.v1",
+  "skill": "mkt-cro-optimization",
+  "case_slug": "momcozy-landing-page-cro-audit",
+  "contract_type": "cro_experiment_plan_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "priority",
+    "friction_point",
+    "recommendation",
+    "experiment_hypothesis",
+    "primary_metric",
+    "implementation_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "each P0 or P1 recommendation must map to a friction_point",
+    "experiment_hypothesis must include a primary_metric",
+    "implementation_boundary must state no CMS or experiment change was made",
+    "scenario output must not declare real experiment results"
+  ],
+  "failure_modes": [
+    "CRO recommendation treated as implemented change",
+    "experiment result claimed without test data",
+    "priority lacks user friction rationale"
+  ],
+  "forbidden_claims": [
+    "Do not claim a real experiment result.",
+    "Do not claim CMS changes were published.",
+    "Do not claim conversion lift."
+  ],
+  "evidence_boundary": "fixture-only CRO experiment plan contract; no CMS publish, real experiment result, or conversion lift proof"
+}

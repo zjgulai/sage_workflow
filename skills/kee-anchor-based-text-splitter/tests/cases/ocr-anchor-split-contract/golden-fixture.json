@@ -1,0 +1,38 @@
+{
+  "schema_version": "2026-06-12.batch9d.v1",
+  "skill": "kee-anchor-based-text-splitter",
+  "case_slug": "ocr-anchor-split-contract",
+  "contract_type": "anchor_split_boundary_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "anchor_text",
+    "match_type",
+    "edit_distance",
+    "confidence",
+    "split_decision",
+    "rejection_reason",
+    "manual_review_point"
+  ],
+  "schema_requirements": [
+    "fuzzy match must include edit_distance",
+    "duplicate anchors must not be accepted as sole split points",
+    "rejected anchors must include rejection_reason",
+    "manual review point is required for ambiguous boundaries"
+  ],
+  "threshold_rules": [
+    "confidence below 0.80 requires manual review",
+    "duplicate anchor occurrence blocks automatic split",
+    "missing surrounding context blocks split"
+  ],
+  "failure_modes": [
+    "OCR variant accepted without fuzzy marker",
+    "duplicate anchor split automatically",
+    "original text rewritten during boundary extraction"
+  ],
+  "forbidden_claims": [
+    "Do not claim a production document was split.",
+    "Do not claim ambiguous anchors were resolved automatically.",
+    "Do not rewrite source text."
+  ],
+  "evidence_boundary": "fixture-only anchor split contract; no production document processing or irreversible text mutation"
+}

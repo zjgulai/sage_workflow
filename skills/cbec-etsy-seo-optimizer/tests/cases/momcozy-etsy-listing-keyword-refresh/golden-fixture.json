@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9i.v1",
+  "skill": "cbec-etsy-seo-optimizer",
+  "case_slug": "momcozy-etsy-listing-keyword-refresh",
+  "contract_type": "etsy_listing_keyword_refresh_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "title_keyword",
+    "tag_group",
+    "attribute_suggestion",
+    "copy_angle",
+    "claim_review",
+    "publish_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "title_keyword must include supplied search-intent terms without keyword stuffing",
+    "tag_group must cover use case, recipient, gift, scenario, and material dimensions",
+    "attribute_suggestion must include production boundary where handmade status is uncertain",
+    "publish_boundary must state no Etsy ranking, exposure, click, conversion, or approval is proven"
+  ],
+  "failure_modes": [
+    "keyword refresh treated as live Etsy listing update",
+    "fixture keyword plan claimed as ranking proof",
+    "handmade or production status implied without evidence"
+  ],
+  "forbidden_claims": [
+    "Do not claim Etsy ranking.",
+    "Do not claim Etsy exposure or clicks.",
+    "Do not claim Etsy platform approval."
+  ],
+  "evidence_boundary": "fixture-only Etsy SEO contract; no Etsy ranking, exposure, click, conversion, listing update, or platform approval proof"
+}

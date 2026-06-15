@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9f.v1",
+  "skill": "mkt-competitor-alternatives",
+  "case_slug": "momcozy-competitor-alternative-positioning",
+  "contract_type": "competitor_alternative_positioning_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "comparison_dimension",
+    "positioning_statement",
+    "alternative_page_section",
+    "claim_risk",
+    "evidence_gap",
+    "trademark_guardrail",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "positioning_statement must avoid absolute superiority claims",
+    "trademark_guardrail must prohibit confusing or infringing competitor usage",
+    "claim_risk must be named for every comparison dimension",
+    "evidence_gap must state simulated competitor summaries are not market research"
+  ],
+  "failure_modes": [
+    "alternative page claims competitor defects without evidence",
+    "comparison copy creates trademark confusion",
+    "simulated competitor summary treated as market research"
+  ],
+  "forbidden_claims": [
+    "Do not claim unverified competitor defects.",
+    "Do not use confusing trademark positioning.",
+    "Do not claim real market research."
+  ],
+  "evidence_boundary": "fixture-only competitor alternative contract; no verified competitor defect, trademark clearance, or real market research"
+}

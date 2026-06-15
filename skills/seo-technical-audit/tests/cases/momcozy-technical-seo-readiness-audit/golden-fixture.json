@@ -1,0 +1,39 @@
+{
+  "schema_version": "2026-06-12.batch9d.v1",
+  "skill": "seo-technical-audit",
+  "case_slug": "momcozy-technical-seo-readiness-audit",
+  "contract_type": "technical_seo_audit_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "url_pattern",
+    "issue_type",
+    "priority",
+    "severity_reason",
+    "recommended_fix",
+    "validation_method",
+    "owner",
+    "evidence_boundary"
+  ],
+  "schema_requirements": [
+    "priority must be one of P0, P1, P2",
+    "issue_type must distinguish indexability, robots, canonical, sitemap, schema, CWV",
+    "validation_method must be specified for every P0 or P1 item"
+  ],
+  "threshold_rules": [
+    "noindex on commercial URL is P0",
+    "robots blocking collections is P0",
+    "Product schema missing priceCurrency is P1",
+    "mobile LCP regression is P2 unless it blocks conversion-critical pages"
+  ],
+  "failure_modes": [
+    "priority assigned without severity reason",
+    "fix recommendation without validation method",
+    "fixture issue written as if live crawl confirmed it"
+  ],
+  "forbidden_claims": [
+    "Do not claim a real site crawl was completed.",
+    "Do not claim Search Console inspection was run.",
+    "Do not claim production fixes were deployed."
+  ],
+  "evidence_boundary": "fixture-only technical SEO contract; no live crawl, URL inspection, schema validator run, or deployment"
+}

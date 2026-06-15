@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "scm-main-hub",
+  "case_slug": "inventory-supplier-logistics-routing",
+  "contract_type": "supply_chain_hub_routing_no_action_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "order",
+    "sub_skill",
+    "reason",
+    "deliverable",
+    "dependency_order",
+    "approval_boundary",
+    "live_action_boundary"
+  ],
+  "contract_rules": [
+    "routing must quantify demand and stockout window before supplier or logistics decisions",
+    "supplier evaluation must precede logistics mitigation when lead-time drift affects replenishment",
+    "logistics tracker must handle exception follow-up after route options are defined",
+    "live_action_boundary must state no order, carrier booking, supplier contact, or external action occurred"
+  ],
+  "failure_modes": [
+    "routing plan treated as placed order",
+    "supplier contacted from fixture routing",
+    "carrier booking changed without approval"
+  ],
+  "forbidden_claims": [
+    "Do not claim order placement.",
+    "Do not claim carrier booking change.",
+    "Do not claim supplier contact or external action."
+  ],
+  "evidence_boundary": "fixture-only supply chain hub contract; no order placement, carrier booking change, supplier contact, or external action proof"
+}

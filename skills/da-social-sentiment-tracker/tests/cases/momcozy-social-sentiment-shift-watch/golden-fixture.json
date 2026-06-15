@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9i.v1",
+  "skill": "da-social-sentiment-tracker",
+  "case_slug": "momcozy-social-sentiment-shift-watch",
+  "contract_type": "social_sentiment_shift_watch_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "sentiment_summary",
+    "platform_signal",
+    "risk_theme",
+    "severity",
+    "owner",
+    "next_evidence",
+    "monitoring_boundary"
+  ],
+  "contract_rules": [
+    "platform_signal must separate TikTok volume from Reddit negative-density observations",
+    "risk_theme must map to FAQ or product-page repair when supported by fixture",
+    "next_evidence must require real social export or listening-tool data",
+    "monitoring_boundary must state no real platform monitoring ran"
+  ],
+  "failure_modes": [
+    "fixture sentiment summary treated as live social monitoring",
+    "trend persistence claimed without export or listening-tool data",
+    "risk queue presented as production alert"
+  ],
+  "forbidden_claims": [
+    "Do not claim real platform monitoring ran.",
+    "Do not claim trend persistence.",
+    "Do not claim production social alert."
+  ],
+  "evidence_boundary": "fixture-only social sentiment contract; no live platform monitoring, social export, trend persistence, or production alert proof"
+}

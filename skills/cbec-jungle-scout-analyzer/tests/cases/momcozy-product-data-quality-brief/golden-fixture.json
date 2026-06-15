@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-15.legacy-compat.v1",
+  "skill": "cbec-jungle-scout-analyzer",
+  "case_slug": "momcozy-product-data-quality-brief",
+  "contract_type": "market_data_decision_memo_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "market_question",
+    "source_snapshot",
+    "metric_name",
+    "metric_value",
+    "decision_implication",
+    "scenario_assumption",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "market metrics must be tied to a named source snapshot",
+    "scenario assumptions must be separated from observed values",
+    "Momcozy private-data gaps must be marked as missing context",
+    "recommendations must remain decision-memo output and avoid marketplace actions"
+  ],
+  "failure_modes": [
+    "fixture metrics treated as live Jungle Scout API data",
+    "scenario assumption presented as observed market fact",
+    "entry recommendation lacks source boundary"
+  ],
+  "forbidden_claims": [
+    "Do not claim Jungle Scout was queried.",
+    "Do not claim Amazon market data is current.",
+    "Do not claim a launch or sourcing decision was executed."
+  ],
+  "evidence_boundary": "fixture-only Jungle Scout style decision memo contract for legacy active skill name; no live API read, Amazon account access, sourcing action, or launch execution"
+}

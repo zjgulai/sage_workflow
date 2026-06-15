@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9i.v1",
+  "skill": "da-amazon-sorftime-research",
+  "case_slug": "momcozy-sorftime-category-baseline",
+  "contract_type": "sorftime_category_baseline_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "category_concentration",
+    "entry_risk",
+    "opportunity_theme",
+    "negative_review_theme",
+    "next_evidence",
+    "sorftime_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "category concentration must be framed as fixture judgment, not live Sorftime output",
+    "opportunity_theme must avoid pure low-price commodity expansion when fixture says differentiation is required",
+    "negative_review_theme must map to the supplied fixture evidence",
+    "next_evidence must require real Sorftime export, ASIN sampling, and review proof"
+  ],
+  "failure_modes": [
+    "fixture category baseline treated as real Sorftime query",
+    "opportunity theme presented as validated Amazon opportunity",
+    "review pain point claimed without ASIN or review evidence"
+  ],
+  "forbidden_claims": [
+    "Do not claim real Sorftime query.",
+    "Do not claim validated category opportunity.",
+    "Do not claim ASIN or review evidence was sampled."
+  ],
+  "evidence_boundary": "fixture-only Sorftime research contract; no real Sorftime query, ASIN sampling, review proof, or validated opportunity"
+}

@@ -20,6 +20,9 @@ from typing import Dict, List, Optional, Tuple
 import yaml
 
 
+CONVERSION_INPUT_ERRORS = (OSError, UnicodeError, yaml.YAMLError)
+
+
 class SkillConverter:
     """Convert Universal Skill to target platform format"""
     
@@ -237,9 +240,10 @@ def main():
     
     # Determine output path
     output_dir = args.output or args.skill_path / "adapters"
-    output_dir.mkdir(parents=True, exist_ok=True)
     
     try:
+        output_dir.mkdir(parents=True, exist_ok=True)
+
         # Load and convert
         converter = SkillConverter(args.skill_path)
         skill_name = converter.frontmatter.get('name', args.skill_path.name)
@@ -288,7 +292,7 @@ def main():
         
         return 0
         
-    except Exception as e:
+    except CONVERSION_INPUT_ERRORS as e:
         print(f"❌ Conversion failed: {e}")
         import traceback
         traceback.print_exc()

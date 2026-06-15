@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "lute-skills-doctor",
+  "case_slug": "malformed-skill-structure-repair",
+  "contract_type": "skill_doctor_dry_run_repair_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "issue_code",
+    "validator_warning",
+    "dry_run_fix",
+    "prohibited_fix",
+    "recheck_command",
+    "manual_followup",
+    "execution_boundary"
+  ],
+  "contract_rules": [
+    "issue_code must preserve D004 and V_WARN style diagnostics",
+    "dry_run_fix may suggest creating references directory",
+    "prohibited_fix must block fabricating missing reference content",
+    "execution_boundary must state no repair is applied without approval"
+  ],
+  "failure_modes": [
+    "missing reference content invented",
+    "dry-run recommendation treated as applied repair",
+    "validator execution failure hidden"
+  ],
+  "forbidden_claims": [
+    "Do not claim repair was applied.",
+    "Do not fabricate missing reference content.",
+    "Do not claim validator success after dry-run only."
+  ],
+  "evidence_boundary": "fixture-only skill doctor contract; no applied repair, fabricated reference, or validator success proof"
+}

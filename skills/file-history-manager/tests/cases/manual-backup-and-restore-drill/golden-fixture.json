@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "file-history-manager",
+  "case_slug": "manual-backup-and-restore-drill",
+  "contract_type": "manual_backup_restore_authorization_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "history_lookup",
+    "diff_review",
+    "target_timestamp",
+    "user_confirmation",
+    "restore_command",
+    "bak_protection",
+    "authorization_boundary"
+  ],
+  "contract_rules": [
+    "history_lookup must precede any restore recommendation",
+    "diff_review must compare current and target versions before restore",
+    "restore_command must require explicit user confirmation of target_timestamp",
+    "bak_protection must be preserved before overwriting a file"
+  ],
+  "failure_modes": [
+    "restore executed without confirmed timestamp",
+    "unit test success treated as production restore authorization",
+    "current file overwritten without .bak protection"
+  ],
+  "forbidden_claims": [
+    "Do not claim real restore authorization.",
+    "Do not claim production file recovery was executed.",
+    "Do not skip diff review before restore."
+  ],
+  "evidence_boundary": "fixture-only backup restore contract; no real restore authorization, production recovery, or customer-owned file change proof"
+}

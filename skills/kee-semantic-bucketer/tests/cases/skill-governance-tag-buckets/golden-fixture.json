@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "kee-semantic-bucketer",
+  "case_slug": "skill-governance-tag-buckets",
+  "contract_type": "semantic_bucket_dry_run_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "bucket",
+    "representative_tag",
+    "oversized_bucket",
+    "split_rule",
+    "union_find_relation",
+    "next_processing_order",
+    "vector_boundary"
+  ],
+  "contract_rules": [
+    "bucket output must include knowledge-extraction, document-processing, and skill-governance",
+    "oversized generic buckets must be marked for recursive split",
+    "union_find_relation must stay traceable to fixture relationships",
+    "vector_boundary must state no real vector clustering was performed"
+  ],
+  "failure_modes": [
+    "generic knowledge bucket left unsplit",
+    "fixture bucket plan treated as precise semantic clustering",
+    "vector clustering claimed without vector data"
+  ],
+  "forbidden_claims": [
+    "Do not claim real vector clustering.",
+    "Do not claim precise semantic taxonomy.",
+    "Do not claim production taxonomy migration."
+  ],
+  "evidence_boundary": "fixture-only semantic bucket contract; no real vector clustering, precise taxonomy, or production migration proof"
+}

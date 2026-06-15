@@ -1,0 +1,49 @@
+{
+  "schema_version": "2026-06-12.batch9c.v1",
+  "skill": "da-ecom-insights",
+  "case_slug": "momcozy-sales-quality-review",
+  "contract_type": "ecommerce_insight_metric_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "gross_revenue",
+    "units",
+    "refund_amount",
+    "refund_ratio",
+    "ad_spend",
+    "ad_spend_ratio",
+    "sku_contribution",
+    "channel_contribution",
+    "diagnosis",
+    "guardrail"
+  ],
+  "metric_formulas": [
+    {
+      "name": "refund_ratio",
+      "formula": "refund_amount / gross_revenue"
+    },
+    {
+      "name": "ad_spend_ratio",
+      "formula": "ad_spend / gross_revenue"
+    },
+    {
+      "name": "sku_contribution",
+      "formula": "sku_revenue / gross_revenue"
+    }
+  ],
+  "threshold_rules": [
+    "gross_revenue <= 0 blocks ratio metrics",
+    "refund_ratio >= 0.08 requires quality diagnosis",
+    "ad_spend_ratio >= 0.20 requires paid efficiency warning"
+  ],
+  "failure_modes": [
+    "refund amount uses order count denominator",
+    "ad spend and revenue windows mismatch",
+    "SKU contribution omits long-tail residual"
+  ],
+  "forbidden_claims": [
+    "Do not claim automated budget change.",
+    "Do not claim live BI query.",
+    "Do not claim causal diagnosis beyond fixture evidence."
+  ],
+  "evidence_boundary": "fixture-only ecommerce insight contract; no production query, causal proof, or budget mutation"
+}

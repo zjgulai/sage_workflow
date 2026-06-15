@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "kee-semantic-density-analyzer",
+  "case_slug": "knowledge-density-hotspot-map",
+  "contract_type": "semantic_density_hotspot_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "fragment",
+    "density_label",
+    "logic_density",
+    "entity_density",
+    "structure_density",
+    "extraction_priority",
+    "calibration_boundary"
+  ],
+  "contract_rules": [
+    "density_label must reflect logic, entity, and structure density factors",
+    "high-density fragments may be prioritized for extraction",
+    "low-density fragments must not be over-promoted beyond summary or context",
+    "calibration_boundary must state no LLM calibration was executed"
+  ],
+  "failure_modes": [
+    "dry-run density score treated as calibrated LLM score",
+    "low-density fragment promoted to extraction target",
+    "production extraction claimed from fixture score"
+  ],
+  "forbidden_claims": [
+    "Do not claim LLM-calibrated scoring.",
+    "Do not claim production extraction.",
+    "Do not claim customer-data analysis."
+  ],
+  "evidence_boundary": "fixture-only semantic density contract; no LLM calibration, production extraction, or customer-data analysis proof"
+}

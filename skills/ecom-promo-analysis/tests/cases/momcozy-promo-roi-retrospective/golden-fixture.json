@@ -1,0 +1,49 @@
+{
+  "schema_version": "2026-06-12.batch9c.v1",
+  "skill": "ecom-promo-analysis",
+  "case_slug": "momcozy-promo-roi-retrospective",
+  "contract_type": "promo_roi_formula_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "promo_window",
+    "baseline_revenue",
+    "promo_revenue",
+    "incremental_revenue",
+    "gross_margin_rate",
+    "incremental_gross_profit",
+    "promo_cost",
+    "promo_roi",
+    "stage_breakdown",
+    "next_test_guardrails"
+  ],
+  "metric_formulas": [
+    {
+      "name": "incremental_revenue",
+      "formula": "promo_revenue - baseline_revenue"
+    },
+    {
+      "name": "incremental_gross_profit",
+      "formula": "incremental_revenue * gross_margin_rate"
+    },
+    {
+      "name": "promo_roi",
+      "formula": "(incremental_gross_profit - promo_cost) / promo_cost"
+    }
+  ],
+  "threshold_rules": [
+    "promo_cost <= 0 blocks ROI calculation",
+    "promo_roi < 0 requires stop-or-redesign recommendation",
+    "incremental_revenue <= 0 requires no-scale decision"
+  ],
+  "failure_modes": [
+    "baseline period missing",
+    "margin basis not specified",
+    "promo cost excludes discount funding"
+  ],
+  "forbidden_claims": [
+    "Do not claim actual campaign incrementality was proven.",
+    "Do not claim budget was changed.",
+    "Do not claim future promo performance is guaranteed."
+  ],
+  "evidence_boundary": "fixture-only promo ROI contract; no live ad spend, discount change, or causal proof"
+}

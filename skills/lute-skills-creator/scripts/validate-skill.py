@@ -40,10 +40,15 @@ class SkillValidator:
     }
     
     # 建议的目录结构
-    ALLOWED_DIRS = {'scripts', 'references', 'assets', 'examples', 'tests', 'templates'}
+    ALLOWED_DIRS = {'scripts', 'references', 'assets', 'examples', 'tests', 'templates', 'eval-reports'}
+    ORDERED_ALLOWED_DIRS = tuple(sorted(ALLOWED_DIRS))
 
-    # 必需目录（根据 Universal Skill Schema）
-    REQUIRED_DIRS = {'references', 'examples', 'scripts', 'tests'}
+    # 必需目录（根据 Universal Skill Schema - 仅 SKILL.md 是必需的）
+    REQUIRED_DIRS = set()  # 所有目录现在都是可选的
+
+    # 推荐目录（complex 级别推荐有 references/）
+    RECOMMENDED_DIRS = {'references'}  # complex 级别推荐
+    ORDERED_RECOMMENDED_DIRS = tuple(sorted(RECOMMENDED_DIRS))
 
     # 必需文件
     REQUIRED_FILES = {'SKILL.md'}
@@ -53,6 +58,13 @@ class SkillValidator:
 
     # 元数据目录
     META_DIR = '.skill-meta'
+    LOCAL_FILE_EXTENSIONS = r"(?:md|py|sh|js|json|yaml|yml|txt|csv|png|jpg|jpeg|gif|svg)"
+    REFERENCE_RE = re.compile(
+        rf'`(?P<backtick>[^`]+\.{LOCAL_FILE_EXTENSIONS})`|'
+        rf'\[(?P<bracket>[^\]]+\.{LOCAL_FILE_EXTENSIONS})\]|'
+        rf'(?<![\w./-])(?P<local>(?:references|scripts|examples|assets)/[\w\-./]+\.{LOCAL_FILE_EXTENSIONS})',
+        re.IGNORECASE,
+    )
     
     def __init__(self, skill_path: Path):
         self.skill_path = Path(skill_path)
@@ -89,6 +101,9 @@ class SkillValidator:
             # Frontmatter 验证
             self._validate_frontmatter()
 
+            # 依赖 frontmatter 的结构规则必须在解析后执行。
+            self._validate_recommended_dirs()
+
             # Body 验证
             self._validate_body()
 
@@ -108,12 +123,12 @@ class SkillValidator:
             self.add_error("structure", "SKILL.md not found (case-sensitive)")
             return
         
-        # 检查 README.md（推荐但非必需）
+        # 检查 README.md（按 Schema 单一权威源：recommended，缺失为 warning，存在为 info）
         readme_md = self.skill_path / "README.md"
         if readme_md.exists():
             self.add_info("structure", "README.md found (recommended)")
         else:
-            self.add_warning("structure", "README.md is recommended")
+            self.add_warning("structure", "README.md is recommended (per Universal Skill Schema)")
         
         # 检查 .skill-meta/ 目录（推荐）
         meta_dir = self.skill_path / ".skill-meta"
@@ -124,17 +139,6 @@ class SkillValidator:
         else:
             self.add_warning("structure", ".skill-meta/ is recommended for future MCP integration")
         
-        # 检查必需目录是否存在
-        for required_dir in self.REQUIRED_DIRS:
-            dir_path = self.skill_path / required_dir
-            if not dir_path.exists():
-                self.add_error("structure",
-                    f"Missing required directory: {required_dir}/")
-            elif not any(dir_path.iterdir()):
-                # 目录存在但为空，添加警告
-                self.add_warning("structure",
-                    f"Empty directory: {required_dir}/. Consider adding .gitkeep if intentional.")
-
         # 检查是否有不允许的文件/目录
         for item in self.skill_path.iterdir():
             if item.name in ['SKILL.md', 'README.md']:
@@ -145,6 +149,19 @@ class SkillValidator:
                 self.add_warning("structure",
                     f"Unknown directory: {item.name}. "
                     f"Allowed: {', '.join(self.ALLOWED_DIRS)}")
+
+    def _validate_recommended_dirs(self):
+        """Validate directory recommendations that depend on parsed frontmatter."""
+        complexity = self.frontmatter.get('complexity', 'standard')
+        for recommended_dir in self.ORDERED_RECOMMENDED_DIRS:
+            dir_path = self.skill_path / recommended_dir
+            if not dir_path.exists():
+                if complexity == 'complex':
+                    self.add_warning("structure",
+                        f"Missing recommended directory for complex skill: {recommended_dir}/")
+            elif not any(dir_path.iterdir()):
+                self.add_warning("structure",
+                    f"Empty directory: {recommended_dir}/. Consider adding .gitkeep if intentional.")
     
     def _parse_skill_md(self):
         """Parse SKILL.md into frontmatter and body"""
@@ -213,11 +230,12 @@ class SkillValidator:
         if len(name) > 64:
             self.add_warning("name", f"Name is long ({len(name)} chars), consider shortening")
         
-        # 检查是否与目录名匹配
+        # 检查是否与目录名匹配（考虑 kebab-case 与 snake_case 的映射）
         dir_name = self.skill_path.name
-        if name != dir_name:
-            self.add_warning("name", 
-                f"Name '{name}' doesn't match directory name '{dir_name}'")
+        expected_from_dir = dir_name.replace('_', '-')
+        if name != dir_name and name != expected_from_dir:
+            self.add_warning("name",
+                f"Name '{name}' doesn't match directory name '{dir_name}' (expected '{expected_from_dir}')")
     
     def _validate_description(self, description: str):
         """Validate description field"""
@@ -336,26 +354,17 @@ class SkillValidator:
     
     def _extract_references(self):
         """Extract referenced files from body"""
-        # 匹配各种引用格式
-        patterns = [
-            r'`([^`]+\.(md|py|sh|js|json))`',  # `file.md`
-            r'\[([^\]]+\.(md|py|sh|js|json))\]',  # [file.md]
-            r'(references|scripts|examples|assets)/[\w\-./]+',  # paths
-        ]
-        
-        for pattern in patterns:
-            matches = re.finditer(pattern, self.body, re.IGNORECASE)
-            for match in matches:
-                ref = match.group(1) if match.groups() else match.group(0)
-                self.referenced_files.add(ref)
+        for match in self.REFERENCE_RE.finditer(self.body):
+            ref = next(value for value in match.groupdict().values() if value)
+            self.referenced_files.add(ref.rstrip('.,;)'))
     
     def _validate_resources(self):
         """Validate resource files"""
         # 检查引用的文件是否存在
-        for ref in self.referenced_files:
+        for ref in sorted(self.referenced_files):
             # 解析路径
-            if '/' in ref:
-                parts = ref.split('/')
+            parts = Path(ref).parts
+            if len(parts) > 1:
                 if parts[0] in self.ALLOWED_DIRS:
                     file_path = self.skill_path / ref
                     if not file_path.exists():
@@ -363,10 +372,10 @@ class SkillValidator:
                             f"Referenced file not found: {ref}")
         
         # 检查各资源目录
-        for dir_name in self.ALLOWED_DIRS:
+        for dir_name in self.ORDERED_ALLOWED_DIRS:
             dir_path = self.skill_path / dir_name
             if dir_path.exists():
-                files = list(dir_path.iterdir())
+                files = sorted(dir_path.iterdir())
                 if files:
                     self.add_info("resources", 
                         f"{dir_name}/: {len(files)} file(s)")
@@ -375,6 +384,8 @@ class SkillValidator:
                     if dir_name == 'scripts':
                         for script in files:
                             if script.is_file():
+                                if script.name == '.gitkeep':
+                                    continue
                                 self._validate_script(script)
     
     def _validate_script(self, script: Path):

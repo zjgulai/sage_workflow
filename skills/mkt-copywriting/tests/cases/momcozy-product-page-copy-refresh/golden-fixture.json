@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9g.v1",
+  "skill": "mkt-copywriting",
+  "case_slug": "momcozy-product-page-copy-refresh",
+  "contract_type": "product_page_copy_claim_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "hero_headline",
+    "copy_framework",
+    "benefit_cluster",
+    "cta",
+    "claim_review_checklist",
+    "publish_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "hero_headline must preserve the night routine positioning",
+    "copy_framework must avoid fear-based marketing",
+    "claim_review_checklist must be required before publishing",
+    "publish_boundary must state no page was published and no conversion lift was proven"
+  ],
+  "failure_modes": [
+    "copy treated as published product page",
+    "conversion lift claimed without experiment data",
+    "claim review checklist missing before product benefit copy"
+  ],
+  "forbidden_claims": [
+    "Do not claim the page was published.",
+    "Do not claim conversion lift.",
+    "Do not use fear-based medical claims."
+  ],
+  "evidence_boundary": "fixture-only copywriting contract; no page publishing, conversion lift, or medical claim proof"
+}

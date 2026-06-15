@@ -1,0 +1,34 @@
+{
+  "schema_version": "2026-06-12.batch9e.v1",
+  "skill": "so-amazon-competitor-monitor",
+  "case_slug": "momcozy-amazon-competitor-risk-watch",
+  "contract_type": "amazon_competitor_risk_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "asin",
+    "change_type",
+    "risk_level",
+    "risk_reason",
+    "evidence_artifact",
+    "timestamp_required",
+    "response_queue",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "price and coupon changes must map to P0 when margin or MAP risk is present",
+    "listing claim overlap must map to content differentiation review",
+    "every risk item must require screenshot or timestamp evidence before escalation",
+    "price, content, and review trend risks must remain separate"
+  ],
+  "failure_modes": [
+    "all competitor changes attributed to one cause",
+    "missing screenshot or timestamp",
+    "fixture ASIN treated as live Amazon observation"
+  ],
+  "forbidden_claims": [
+    "Do not claim real ASIN data was scraped.",
+    "Do not claim ranking movement was verified.",
+    "Do not claim a price response was executed."
+  ],
+  "evidence_boundary": "fixture-only Amazon competitor risk contract; no live ASIN scrape, ranking proof, or price response"
+}
