@@ -1,10 +1,22 @@
+---
+title: Skills 结构化管理说明
+doc_type: workflow
+module: skills-governance
+topic: layout-management
+status: stable
+created: 2026-05-31
+updated: 2026-06-01
+owner: self
+source: human+ai
+---
+
 # Skills 结构化管理说明（layout）
 
 本文档说明 `layout/skills_structure.csv` 的用途、字段定义、同步流程和维护规范。
 
 ## 当前基线（已同步）
 
-- Skills 总数：**76**
+- Skills 总数：**81**
 - 数据来源：`skills/*/SKILL.md`（由 `layout/scripts/sync_skills.py` 解析）
 - 最近同步目标文件：`layout/skills_structure.csv`
 
@@ -14,11 +26,11 @@
 
 | 业务领域 | 数量 |
 |---|---:|
-| 跨境电商 | 63 |
-| Skill管理 | 4 |
-| 知识工程 | 4 |
+| 跨境电商 | 64 |
+| Skill管理 | 5 |
+| 知识工程 | 5 |
+| 开发工具 | 3 |
 | 文档处理 | 2 |
-| 开发工具 | 1 |
 | 数据分析 | 1 |
 | 数据洞察 | 1 |
 
@@ -26,43 +38,51 @@
 
 | complexity | 数量 |
 |---|---:|
+| standard | 40 |
+| complex | 37 |
 | minimal | 4 |
-| standard | 43 |
-| complex | 29 |
 
 ### 3) 技术类型 Top（按数量）
 
 | tech_type | 数量 |
 |---|---:|
 | Marketing | 9 |
+| Analyzer | 5 |
 | Orchestrator | 5 |
 | SalesOperations | 5 |
-| Analyzer | 4 |
-| BrandMarketing | 4 |
 | BusinessAnalytics | 4 |
+| BrandMarketing | 3 |
+| DataAnalytics | 3 |
 | ProductPlanning | 3 |
-| SupplyChain | 3 |
-| DataAnalytics | 2 |
 | GTMPromotion | 2 |
+| MarketReport | 2 |
+| MarketResearch | 2 |
 | Parser | 2 |
+| SkillManagement | 2 |
+| TechnicalDoc | 2 |
+| TrendAnalysis | 2 |
 | Utility | 2 |
 
 ### 4) Skill 命名前缀分布
 
 | 前缀 | 数量 |
 |---|---:|
-| `cbec-` / `cbec` | 14 |
+| `cbec-` / `cbec` | 15 |
 | `mkt-` / `mkt` | 10 |
 | `ecom-` / `ecom` | 7 |
 | `kee-` / `kee` | 7 |
-| `scm-` / `scm` | 7 |
+| `lute-` / `lute` | 6 |
 | `seo-` / `seo` | 6 |
+| `scm-` / `scm` | 5 |
 | `so-` / `so` | 5 |
-| `bm-` / `bm` | 4 |
-| `da-` / `da` | 4 |
-| `lute-` / `lute` | 4 |
+| `da-` / `da` | 5 |
+| `bm-` / `bm` | 3 |
 | `gtm-` / `gtm` | 3 |
 | `pp-` / `pp` | 3 |
+| `com-` / `com` | 1 |
+| `company-` / `company` | 1 |
+| `cross-` / `cross` | 1 |
+| `data-` / `data` | 1 |
 | `file-` / `file` | 1 |
 | `voc-` / `voc` | 1 |
 
@@ -70,13 +90,16 @@
 
 ```text
 layout/
+├── graph-testing/             # 图谱跨链路测试产物和阶段报告
 ├── skills_structure.csv      # Skills 结构化总表（主数据）
 ├── skills_master_index.yaml  # 图谱主索引（code -> skill_dir -> capability）
 ├── routing_rules.yaml        # 路由规则配置
 ├── ke_config.yaml            # 知识工程配置
 ├── README.md                 # 本文档
 └── scripts/
-    └── sync_skills.py        # 自动同步脚本
+    ├── sync_skills.py        # 自动同步 CSV
+    ├── sync_master_index.py  # 从 CSV 生成全量 master index
+    └── validate_graph_consistency.py # 校验索引、路由与图谱引用
 ```
 
 ## `skills_structure.csv` 字段定义（14列）
@@ -107,20 +130,27 @@ cd /Users/pray/project/lute_skills_starlink/layout
 python3 scripts/sync_skills.py
 ```
 
-2. 人工校验重点字段：
+2. 同步全量 master index：
+
+```bash
+python3 scripts/sync_master_index.py
+```
+
+3. 人工校验重点字段：
    - `business_domain`
    - `tech_type`
    - `ecommerce_scenarios`
    - `quick_tip`
 
-3. 如有目录重命名（例如 skill 改名），同步检查并更新：
+4. 如有目录重命名（例如 skill 改名），同步检查并更新：
    - `layout/skills_master_index.yaml`
    - `layout/routing_rules.yaml`（若有引用）
 
-4. 回归检查建议：
+5. 回归检查建议：
    - 确认 `name` 与 `skills/<dir>` 一致
    - 不存在失效目录引用
    - CSV 不含 `[TODO]`（生产态建议）
+   - `python3 scripts/validate_graph_consistency.py` 通过
 
 ## 常见问题
 
