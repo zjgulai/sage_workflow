@@ -1,0 +1,88 @@
+{
+  "schema_version": "2026-06-15.historical-skill-name-governance.v1",
+  "created": "2026-06-15",
+  "updated": "2026-06-15",
+  "governance_scope": "plan-only historical skill-name governance; no file move or deletion",
+  "mutation_performed": false,
+  "file_move_performed": false,
+  "file_delete_performed": false,
+  "mapping_count": 4,
+  "open_action_count": 4,
+  "status_counts": {
+    "blocked_missing_preferred_skill": 1,
+    "pending_archive_after_reference_update": 3
+  },
+  "blocking_issue_count": 0,
+  "strict_gate_status": "pass",
+  "issues": [],
+  "entries": [
+    {
+      "legacy_skill": "bm-seo-geo-optimizer",
+      "preferred_skill": "seo-geo-optimizer",
+      "decision": "archive legacy template after references point to preferred skill",
+      "legacy_active": true,
+      "preferred_active": true,
+      "legacy_archive_present": false,
+      "legacy_catalog_references": 3,
+      "preferred_catalog_references": 5,
+      "reference_paths": [
+        "docs/skill-deprecation.md",
+        "layout/skills_master_index.yaml",
+        "layout/skills_structure.csv"
+      ],
+      "governance_status": "pending_archive_after_reference_update",
+      "next_action": "update catalog and related references, then move the legacy skill to archive in a separate migration PR"
+    },
+    {
+      "legacy_skill": "cbec-jungle-scout-analyzer",
+      "preferred_skill": "cbec-product-data-analyzer",
+      "decision": "restore or create preferred generic product-data skill before retiring vendor-bound legacy name",
+      "legacy_active": true,
+      "preferred_active": false,
+      "legacy_archive_present": false,
+      "legacy_catalog_references": 1,
+      "preferred_catalog_references": 0,
+      "reference_paths": [
+        "docs/skill-deprecation.md",
+        "layout/skills_master_index.yaml",
+        "layout/skills_structure.csv"
+      ],
+      "governance_status": "blocked_missing_preferred_skill",
+      "next_action": "restore or create the preferred skill before retiring the legacy active skill"
+    },
+    {
+      "legacy_skill": "scm-inventory-forecast-expert",
+      "preferred_skill": "scm-inventory-forecaster",
+      "decision": "archive legacy template after references point to preferred skill",
+      "legacy_active": true,
+      "preferred_active": true,
+      "legacy_archive_present": false,
+      "legacy_catalog_references": 3,
+      "preferred_catalog_references": 2,
+      "reference_paths": [
+        "docs/skill-deprecation.md",
+        "layout/skills_master_index.yaml",
+        "layout/skills_structure.csv"
+      ],
+      "governance_status": "pending_archive_after_reference_update",
+      "next_action": "update catalog and related references, then move the legacy skill to archive in a separate migration PR"
+    },
+    {
+      "legacy_skill": "scm-supplier-evaluation",
+      "preferred_skill": "scm-supplier-evaluator",
+      "decision": "archive legacy template after references point to preferred skill",
+      "legacy_active": true,
+      "preferred_active": true,
+      "legacy_archive_present": false,
+      "legacy_catalog_references": 2,
+      "preferred_catalog_references": 2,
+      "reference_paths": [
+        "docs/skill-deprecation.md",
+        "layout/skills_master_index.yaml",
+        "layout/skills_structure.csv"
+      ],
+      "governance_status": "pending_archive_after_reference_update",
+      "next_action": "update catalog and related references, then move the legacy skill to archive in a separate migration PR"
+    }
+  ]
+}
