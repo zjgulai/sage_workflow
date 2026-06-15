@@ -83,7 +83,7 @@ Analyze video content patterns and optimize scripts/structure for maximum viral 
 ## 相关Skills
 
 - [bm-marketing-content-suite](./bm-marketing-content-suite) - 全渠道内容
-- [bm-seo-geo-optimizer](./bm-seo-geo-optimizer) - 视频SEO
+- [seo-geo-optimizer](./seo-geo-optimizer) - 视频SEO
 
 ## When Not to Use
 

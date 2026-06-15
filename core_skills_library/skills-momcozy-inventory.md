@@ -28,7 +28,7 @@
 |---:|---|---|---|---|---|---|
 | 1 | `bm-brand-voice-extractor` | `bm` | `no` | `-` | `unknown` | `no-script` |
 | 2 | `bm-marketing-content-suite` | `bm` | `no` | `-` | `unknown` | `no-script` |
-| 3 | `bm-seo-geo-optimizer` | `bm` | `no` | `-` | `yes` | `no-script;needs-api` |
+| 3 | `seo-geo-optimizer` | `bm` | `no` | `-` | `yes` | `no-script;needs-api` |
 | 4 | `bm-viral-video-analyzer` | `bm` | `no` | `-` | `unknown` | `no-script` |
 | 5 | `cbec-ai-product-designer` | `cbec` | `no` | `-` | `unknown` | `no-script;high-token` |
 | 6 | `cbec-amazon-listing-expert` | `cbec` | `no` | `-` | `yes` | `no-script;needs-api;high-token` |
@@ -36,7 +36,7 @@
 | 8 | `cbec-category-sourcing-report` | `cbec` | `no` | `-` | `unknown` | `no-script;high-token` |
 | 9 | `cbec-customer-voice-analyzer` | `cbec` | `no` | `-` | `unknown` | `no-script;high-token` |
 | 10 | `cbec-etsy-seo-optimizer` | `cbec` | `no` | `-` | `yes` | `no-script;needs-api;high-token` |
-| 11 | `cbec-jungle-scout-analyzer` | `cbec` | `no` | `-` | `unknown` | `no-script;high-token` |
+| 11 | `cbec-product-data-analyzer` | `cbec` | `no` | `-` | `unknown` | `no-script;high-token` |
 | 12 | `cbec-logo-designer` | `cbec` | `no` | `-` | `unknown` | `no-script;high-token` |
 | 13 | `cbec-market-insight-selector` | `cbec` | `no` | `-` | `unknown` | `no-script;high-token` |
 | 14 | `cbec-market-viability-auditor` | `cbec` | `no` | `-` | `unknown` | `no-script;high-token` |
@@ -79,12 +79,12 @@
 | 51 | `pp-competitor-intelligence` | `pp` | `no` | `-` | `unknown` | `no-script` |
 | 52 | `pp-jtbd-analyzer` | `pp` | `no` | `-` | `unknown` | `no-script` |
 | 53 | `pp-product-research-matrix` | `pp` | `no` | `-` | `unknown` | `no-script` |
-| 54 | `scm-inventory-forecast-expert` | `scm` | `no` | `-` | `unknown` | `no-script` |
+| 54 | `scm-inventory-forecaster` | `scm` | `no` | `-` | `unknown` | `no-script` |
 | 55 | `scm-inventory-forecaster` | `scm` | `no` | `-` | `unknown` | `no-script` |
 | 56 | `scm-logistics-optimizer` | `scm` | `no` | `-` | `yes` | `no-script;needs-api` |
 | 57 | `scm-logistics-tracker` | `scm` | `no` | `-` | `yes` | `no-script;needs-api` |
 | 58 | `scm-main-hub` | `scm` | `yes` | `-` | `unknown` | `hub;no-script` |
-| 59 | `scm-supplier-evaluation` | `scm` | `no` | `-` | `yes` | `no-script;needs-api` |
+| 59 | `scm-supplier-evaluator` | `scm` | `no` | `-` | `yes` | `no-script;needs-api` |
 | 60 | `scm-supplier-evaluator` | `scm` | `no` | `-` | `yes` | `no-script;needs-api` |
 | 61 | `seo-competitor-analyzer` | `seo` | `no` | `-` | `yes` | `no-script;needs-api` |
 | 62 | `seo-content-optimizer` | `seo` | `no` | `-` | `yes` | `no-script;needs-api` |

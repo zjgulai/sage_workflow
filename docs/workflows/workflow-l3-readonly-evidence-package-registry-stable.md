@@ -28,11 +28,11 @@ Registry scope: `repository-local evidence package registry`。
 
 - Package count: 2
 - Batch IDs: `local-assets-batch1, local-assets-batch2`
-- Total selected skills: 8
-- Total artifacts: 105
-- Total checked artifacts: 105
-- Total required artifacts: 32
-- Total optional artifacts: 73
+- Total selected skills: 9
+- Total artifacts: 119
+- Total checked artifacts: 119
+- Total required artifacts: 36
+- Total optional artifacts: 83
 - Package validation issues: 0
 - Blocking issues: 0
 - Strict gate status: pass
@@ -42,7 +42,7 @@ Registry scope: `repository-local evidence package registry`。
 
 | Batch | JSON | Markdown | Skills | Artifacts | Checked | Validation |
 |---|---|---|---:|---:|---:|---|
-| `local-assets-batch1` | `docs/workflows/workflow-l3-readonly-evidence-package-batch1-data-stable.json` | `docs/workflows/workflow-l3-readonly-evidence-package-batch1-stable.md` | 6 | 85 | 85 | `pass` |
+| `local-assets-batch1` | `docs/workflows/workflow-l3-readonly-evidence-package-batch1-data-stable.json` | `docs/workflows/workflow-l3-readonly-evidence-package-batch1-stable.md` | 7 | 99 | 99 | `pass` |
 | `local-assets-batch2` | `docs/workflows/workflow-l3-readonly-evidence-package-batch2-data-stable.json` | `docs/workflows/workflow-l3-readonly-evidence-package-batch2-stable.md` | 2 | 20 | 20 | `pass` |
 
 ## 4. Validator Commands

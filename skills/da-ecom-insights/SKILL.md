@@ -84,7 +84,7 @@ CSV文件: orders_2026_q1.csv
 
 ## 相关Skills
 
-- [scm-inventory-forecast-expert](./scm-inventory-forecast-expert) - 基于销售预测库存
+- [scm-inventory-forecaster](./scm-inventory-forecaster) - 基于销售预测库存
 - [so-amazon-ppc-analyzer](./so-amazon-ppc-analyzer) - 广告表现分析
 - [da-voc-sentiment-analyzer](./da-voc-sentiment-analyzer) - 用户评价分析
 

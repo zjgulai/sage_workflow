@@ -35,22 +35,7 @@ skills:
     related_skills:
     - bm-brand-voice-extractor
     - bm-viral-video-analyzer
-    - bm-seo-geo-optimizer
-  bm-seo-geo-optimizer:
-    name: bm-seo-geo-optimizer
-    dir: skills/bm-seo-geo-optimizer
-    domain: CBEC
-    business_domain: 跨境电商
-    tech_type: BrandMarketing
-    capability: Optimize content for traditional search engines (SEO) and AI generative engines (GEO).
-    complexity: standard
-    ecommerce_scenarios: 品牌营销:SEO与GEO搜索优化
-    quick_tip: 提供内容和关键词自动获取优化建议
-    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
-    dependencies: Python 3.8+
-    related_skills:
-    - bm-marketing-content-suite
-    - bm-viral-video-analyzer
+    - seo-geo-optimizer
   bm-viral-video-analyzer:
     name: bm-viral-video-analyzer
     dir: skills/bm-viral-video-analyzer
@@ -65,7 +50,7 @@ skills:
     dependencies: Python 3.8+
     related_skills:
     - bm-marketing-content-suite
-    - bm-seo-geo-optimizer
+    - seo-geo-optimizer
   cbec-ai-product-designer:
     name: cbec-ai-product-designer
     dir: skills/cbec-ai-product-designer
@@ -156,23 +141,6 @@ skills:
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
     related_skills: []
-  cbec-jungle-scout-analyzer:
-    name: cbec-jungle-scout-analyzer
-    dir: skills/cbec-jungle-scout-analyzer
-    domain: CBEC
-    business_domain: 跨境电商
-    tech_type: DataAnalysis
-    capability: 本 Skill 的唯一职责：把 Jungle Scout 数据从“数据管线”升级成 **决策备忘录**。
-    complexity: standard
-    ecommerce_scenarios: 市场分析:基于JS数据深度分析; 进入决策:Go/No-Go裁决支持; 情景模拟:不同进入策略对比
-    quick_tip: 传入JS数据自动生成决策备忘录和情景模拟
-    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
-    dependencies: LLM API
-    related_skills:
-    - cbec-market-insight-selector
-    - cbec-market-viability-auditor
-    - cbec-scenario-product-scout
-    - cbec-ai-product-designer
   cbec-logo-designer:
     name: cbec-logo-designer
     dir: skills/cbec-logo-designer
@@ -233,6 +201,23 @@ skills:
     related_skills:
     - cbec-market-viability-auditor
     - cbec-market-insight-selector
+    - cbec-ai-product-designer
+  cbec-product-data-analyzer:
+    name: cbec-product-data-analyzer
+    dir: skills/cbec-product-data-analyzer
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: DataAnalysis
+    capability: 本 Skill 的唯一职责：把产品与市场数据从“数据管线”升级成 **决策备忘录**。
+    complexity: standard
+    ecommerce_scenarios: 市场分析:基于多源商品数据深度分析; 进入决策:Go/No-Go裁决支持; 情景模拟:不同进入策略对比
+    quick_tip: 传入 Jungle Scout / Helium 10 / Sorftime / CSV 数据自动生成决策备忘录和情景模拟
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: LLM API
+    related_skills:
+    - cbec-market-insight-selector
+    - cbec-market-viability-auditor
+    - cbec-scenario-product-scout
     - cbec-ai-product-designer
   cbec-scenario-product-scout:
     name: cbec-scenario-product-scout
@@ -304,7 +289,7 @@ skills:
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
     related_skills:
-    - scm-inventory-forecast-expert
+    - scm-inventory-forecaster
     - so-amazon-ppc-analyzer
     - da-voc-sentiment-analyzer
   da-social-sentiment-tracker:
@@ -609,6 +594,22 @@ skills:
     related_skills:
     - lute-skills-eval
     - lute-skills-opt
+  lute-skills-doctor:
+    name: lute-skills-doctor
+    dir: skills/lute-skills-doctor
+    domain: SKILL_MANAGEMENT
+    business_domain: Skill管理
+    tech_type: SkillManagement
+    capability: 本 Skill 的唯一职责：检测 Skill 目录结构问题并执行自动修复，确保 Skill 符合 Universal Skill Schema 规范。
+    complexity: complex
+    ecommerce_scenarios: Skill管理:批量扫描并修复目录结构; 资产治理:统一 Universal Skill Schema 目录; 发布前检查:迁移后修复路径与缺失文件
+    quick_tip: 传入单个 Skill 或 skills 目录路径，先 dry-run 再批量修复结构问题
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills:
+    - lute-skills-eval
+    - lute-skills-opt
+    - lute-skills-creator
   lute-skills-eval:
     name: lute-skills-eval
     dir: skills/lute-skills-eval
@@ -851,21 +852,6 @@ skills:
     - da-amazon-sorftime-research
     - pp-jtbd-analyzer
     - pp-competitor-intelligence
-  scm-inventory-forecast-expert:
-    name: scm-inventory-forecast-expert
-    dir: skills/scm-inventory-forecast-expert
-    domain: CBEC
-    business_domain: 跨境电商
-    tech_type: SupplyChain
-    capability: Predict inventory requirements based on historical sales data； seasonality patterns； and lead times.
-    complexity: standard
-    ecommerce_scenarios: 供应链管理:库存预测与需求规划
-    quick_tip: 提供历史销售数据自动获取补货计划
-    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
-    dependencies: Python 3.8+
-    related_skills:
-    - da-ecom-insights
-    - scm-supplier-evaluation
   scm-inventory-forecaster:
     name: scm-inventory-forecaster
     dir: skills/scm-inventory-forecaster
@@ -922,21 +908,6 @@ skills:
     - scm-inventory-forecaster
     - scm-supplier-evaluator
     - scm-logistics-optimizer
-  scm-supplier-evaluation:
-    name: scm-supplier-evaluation
-    dir: skills/scm-supplier-evaluation
-    domain: CBEC
-    business_domain: 跨境电商
-    tech_type: SupplyChain
-    capability: Assess suppliers across multiple dimensions to make informed sourcing decisions.
-    complexity: standard
-    ecommerce_scenarios: 供应链管理:供应商评估与选择
-    quick_tip: 收集供应商信息自动获取评估报告
-    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
-    dependencies: Python 3.8+
-    related_skills:
-    - scm-inventory-forecast-expert
-    - pp-product-research-matrix
   scm-supplier-evaluator:
     name: scm-supplier-evaluator
     dir: skills/scm-supplier-evaluator
@@ -1210,6 +1181,15 @@ cbec_skills:
     capability: VOC评价情感分析
     complexity: standard
     score: 88
+  JSA:
+    code: JSA
+    name: cbec-product-data-analyzer
+    dir: skills/cbec-product-data-analyzer
+    domain: CBEC
+    subdomain: 数据洞察
+    capability: 产品数据深度分析
+    complexity: standard
+    score: 87
   PCI:
     code: PCI
     name: pp-competitor-intelligence
@@ -1257,12 +1237,12 @@ cbec_skills:
     score: 85
   BSG:
     code: BSG
-    name: bm-seo-geo-optimizer
-    dir: skills/bm-seo-geo-optimizer
+    name: seo-geo-optimizer
+    dir: skills/seo-geo-optimizer
     domain: CBEC
     subdomain: 品牌营销
     capability: SEO/GEO优化
-    complexity: standard
+    complexity: complex
     score: 87
   BVA:
     code: BVA
@@ -1273,15 +1253,6 @@ cbec_skills:
     capability: 病毒视频分析
     complexity: standard
     score: 84
-  SIF:
-    code: SIF
-    name: scm-inventory-forecast-expert
-    dir: skills/scm-inventory-forecast-expert
-    domain: CBEC
-    subdomain: 供应链
-    capability: 库存预测专家
-    complexity: standard
-    score: 83
   SLT:
     code: SLT
     name: scm-logistics-tracker
@@ -1291,10 +1262,19 @@ cbec_skills:
     capability: 物流追踪
     complexity: minimal
     score: 78
+  SIF:
+    code: SIF
+    name: scm-inventory-forecaster
+    dir: skills/scm-inventory-forecaster
+    domain: CBEC
+    subdomain: 供应链
+    capability: 库存预测专家
+    complexity: standard
+    score: 83
   SSE:
     code: SSE
-    name: scm-supplier-evaluation
-    dir: skills/scm-supplier-evaluation
+    name: scm-supplier-evaluator
+    dir: skills/scm-supplier-evaluator
     domain: CBEC
     subdomain: 供应链
     capability: 供应商评估
@@ -1621,26 +1601,26 @@ knowledge_engineering_skills:
     complexity: standard
     pipeline_phase: 1
 stats:
-  total_skills: 76
-  graph_code_entries: 57
+  total_skills: 74
+  graph_code_entries: 58
   by_business_domain:
-    Skill管理: 4
+    Skill管理: 5
     开发工具: 1
     数据分析: 1
     数据洞察: 1
     文档处理: 2
     知识工程: 4
-    跨境电商: 63
+    跨境电商: 60
   by_complexity:
-    complex: 29
+    complex: 30
     minimal: 4
-    standard: 43
+    standard: 40
   by_tech_type:
     AIGEO: 1
     Analyzer: 4
     AttributeAnalysis: 1
     BrandDesign: 1
-    BrandMarketing: 4
+    BrandMarketing: 3
     BusinessAnalytics: 4
     DataAnalysis: 1
     DataAnalytics: 2
@@ -1668,10 +1648,10 @@ stats:
     SEOOptimization: 1
     SalesOperations: 5
     ScenarioScout: 1
-    SkillManagement: 1
+    SkillManagement: 2
     SocialListening: 1
     SupplierEvaluation: 1
-    SupplyChain: 3
+    SupplyChain: 1
     TechnicalDoc: 1
     TechnicalSEOAudit: 1
     Transformer: 1

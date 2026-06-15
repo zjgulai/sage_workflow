@@ -23,7 +23,7 @@ source: human+ai
 ## 2. 汇总指标
 
 - Batch ID: `local-assets-batch2`
-- Repository commit: `e91b61ad1636c333c0ece93657f0952cd87a8a65`
+- Repository commit: `e3e29a02731dd767969f8708b385649f4ac4cded`
 - Selected skills: 2
 - Artifact count: 20
 - Required artifacts: 8

@@ -15,7 +15,7 @@
 | CSR | cbec-category-sourcing-report | 品类可行性报告 | minimal |
 | CVA | cbec-customer-voice-analyzer | 客户之声分析 | complex |
 | ESO | cbec-etsy-seo-optimizer | Etsy SEO 优化 | standard |
-| JSA | cbec-jungle-scout-analyzer | Jungle Scout 深度分析 | standard |
+| JSA | cbec-product-data-analyzer | 产品数据深度分析 | standard |
 | LOG | cbec-logo-designer | 品牌 Logo 设计 | standard |
 | MIS | cbec-market-insight-selector | 市场洞察选品 | complex |
 | MVA | cbec-market-viability-auditor | 市场可行性审计 | standard |
@@ -37,7 +37,7 @@
 │                                                                     │
 │   ┌──────────┐     ┌──────────┐     ┌──────────┐                   │
 │   │   JSA    │────→│   TTA    │────→│   SPS    │                   │
-│   │JS深度分析│     │趋势时机  │     │场景选品  │                   │
+│   │产品数据  │     │趋势时机  │     │场景选品  │                   │
 │   └──────────┘     └────┬─────┘     └────┬─────┘                   │
 │                         │                │                         │
 │                         └────────┬───────┘                         │

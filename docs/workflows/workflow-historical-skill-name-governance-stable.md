@@ -21,7 +21,7 @@ source: human+ai
 ## 2. 汇总指标
 
 - Mapping count: 4
-- Open action count: 4
+- Open action count: 0
 - Mutation performed: `False`
 - File move performed: `False`
 - File delete performed: `False`
@@ -32,17 +32,16 @@ source: human+ai
 
 | Status | Count |
 |---|---:|
-| `blocked_missing_preferred_skill` | 1 |
-| `pending_archive_after_reference_update` | 3 |
+| `archived` | 4 |
 
 ## 4. Mapping Entries
 
 | Legacy Skill | Preferred Skill | Status | Legacy Active | Preferred Active |
 |---|---|---|---:|---:|
-| `bm-seo-geo-optimizer` | `seo-geo-optimizer` | `pending_archive_after_reference_update` | True | True |
-| `cbec-jungle-scout-analyzer` | `cbec-product-data-analyzer` | `blocked_missing_preferred_skill` | True | False |
-| `scm-inventory-forecast-expert` | `scm-inventory-forecaster` | `pending_archive_after_reference_update` | True | True |
-| `scm-supplier-evaluation` | `scm-supplier-evaluator` | `pending_archive_after_reference_update` | True | True |
+| `bm-seo-geo-optimizer` | `seo-geo-optimizer` | `archived` | False | True |
+| `cbec-jungle-scout-analyzer` | `cbec-product-data-analyzer` | `archived` | False | True |
+| `scm-inventory-forecast-expert` | `scm-inventory-forecaster` | `archived` | False | True |
+| `scm-supplier-evaluation` | `scm-supplier-evaluator` | `archived` | False | True |
 
 ## 5. Gate Issues
 

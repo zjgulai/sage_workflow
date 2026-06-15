@@ -10,19 +10,19 @@
   "current_evidence_grade": "L2-fixture-or-dry-run",
   "max_grade_without_authorization": "L3-production-read-only-preflight-only",
   "authorized_grade_after_execution": "L4-authorized-live-action",
-  "l4_skill_count": 16,
+  "l4_skill_count": 14,
   "blocked_action_counts": {
     "ad_account_mutation": 1,
-    "approval_required": 8,
+    "approval_required": 7,
     "budget_or_campaign_mutation": 3,
     "carrier_or_logistics_mutation": 2,
     "external_send": 3,
     "file_restore_or_recovery_mutation": 2,
-    "inventory_or_erp_mutation": 6,
+    "inventory_or_erp_mutation": 4,
     "price_or_repricing_mutation": 3,
-    "production_write": 4,
+    "production_write": 3,
     "publish_or_cms_mutation": 3,
-    "supplier_or_purchase_order_mutation": 6
+    "supplier_or_purchase_order_mutation": 4
   },
   "required_authorization_record_fields": [
     "request_id",
@@ -391,51 +391,6 @@
       "authorization_boundary": "L4 claims require explicit human authorization plus execution log. Before that record exists, this skill remains limited to local dry-run, fixture, or repository-local readonly preflight evidence."
     },
     {
-      "skill": "scm-inventory-forecast-expert",
-      "source_category": "l4_requires_authorization",
-      "current_evidence_grade": "L2-fixture-or-dry-run",
-      "max_grade_without_authorization": "L3-production-read-only-preflight-only",
-      "authorized_grade_after_execution": "L4-authorized-live-action",
-      "blocked_live_actions": [
-        "inventory_or_erp_mutation",
-        "production_write",
-        "supplier_or_purchase_order_mutation"
-      ],
-      "allowed_without_authorization": [
-        "inspect repository-local skill instructions, fixtures, references, and tests",
-        "run local dry-run or fixture regression tests",
-        "prepare redacted preflight checklist from user-provided readonly snapshots",
-        "record blocked live actions without invoking external systems"
-      ],
-      "disallowed_without_authorization": [
-        "send outreach, email, message, or notification",
-        "publish to CMS, marketplace, social channel, or ad account",
-        "modify price, budget, campaign, inventory, ERP, booking, supplier, PO, or contract state",
-        "restore, overwrite, delete, or mutate files outside an explicit recovery authorization"
-      ],
-      "required_authorization_record_fields": [
-        "request_id",
-        "human_approver",
-        "approved_skill",
-        "approved_external_system",
-        "approved_live_action",
-        "approved_scope",
-        "approved_time_window",
-        "rollback_or_cancel_path",
-        "execution_log_path",
-        "human_confirm_decision",
-        "human_confirm_notes"
-      ],
-      "preflight_evidence_sources": [
-        "local_case_assets",
-        "local_layout_catalog",
-        "local_skill_assets",
-        "user_provided_readonly_export",
-        "user_provided_warehouse_snapshot"
-      ],
-      "authorization_boundary": "L4 claims require explicit human authorization plus execution log. Before that record exists, this skill remains limited to local dry-run, fixture, or repository-local readonly preflight evidence."
-    },
-    {
       "skill": "scm-inventory-forecaster",
       "source_category": "l4_requires_authorization",
       "current_evidence_grade": "L2-fixture-or-dry-run",
@@ -566,50 +521,6 @@
         "local_layout_catalog",
         "local_skill_assets",
         "user_provided_platform_export_snapshot",
-        "user_provided_review_export"
-      ],
-      "authorization_boundary": "L4 claims require explicit human authorization plus execution log. Before that record exists, this skill remains limited to local dry-run, fixture, or repository-local readonly preflight evidence."
-    },
-    {
-      "skill": "scm-supplier-evaluation",
-      "source_category": "l4_requires_authorization",
-      "current_evidence_grade": "L2-fixture-or-dry-run",
-      "max_grade_without_authorization": "L3-production-read-only-preflight-only",
-      "authorized_grade_after_execution": "L4-authorized-live-action",
-      "blocked_live_actions": [
-        "approval_required",
-        "inventory_or_erp_mutation",
-        "supplier_or_purchase_order_mutation"
-      ],
-      "allowed_without_authorization": [
-        "inspect repository-local skill instructions, fixtures, references, and tests",
-        "run local dry-run or fixture regression tests",
-        "prepare redacted preflight checklist from user-provided readonly snapshots",
-        "record blocked live actions without invoking external systems"
-      ],
-      "disallowed_without_authorization": [
-        "send outreach, email, message, or notification",
-        "publish to CMS, marketplace, social channel, or ad account",
-        "modify price, budget, campaign, inventory, ERP, booking, supplier, PO, or contract state",
-        "restore, overwrite, delete, or mutate files outside an explicit recovery authorization"
-      ],
-      "required_authorization_record_fields": [
-        "request_id",
-        "human_approver",
-        "approved_skill",
-        "approved_external_system",
-        "approved_live_action",
-        "approved_scope",
-        "approved_time_window",
-        "rollback_or_cancel_path",
-        "execution_log_path",
-        "human_confirm_decision",
-        "human_confirm_notes"
-      ],
-      "preflight_evidence_sources": [
-        "local_case_assets",
-        "local_layout_catalog",
-        "local_skill_assets",
         "user_provided_review_export"
       ],
       "authorization_boundary": "L4 claims require explicit human authorization plus execution log. Before that record exists, this skill remains limited to local dry-run, fixture, or repository-local readonly preflight evidence."
