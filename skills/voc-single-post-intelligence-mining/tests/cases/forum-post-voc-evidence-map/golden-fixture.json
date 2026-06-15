@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9f.v1",
+  "skill": "voc-single-post-intelligence-mining",
+  "case_slug": "forum-post-voc-evidence-map",
+  "contract_type": "single_post_voc_evidence_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "post_type",
+    "evidence_theme",
+    "evidence_mapping",
+    "counterintuitive_insight",
+    "business_action",
+    "source_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "post_type must stay scoped to one supplied post",
+    "evidence_mapping must connect each theme to the supplied text",
+    "counterintuitive_insight must be framed as hypothesis, not market fact",
+    "source_boundary must state no real Reddit or product review URL was analyzed"
+  ],
+  "failure_modes": [
+    "single post generalized into market-wide VOC",
+    "counterintuitive insight presented as proven fact",
+    "real Reddit analysis claimed without source URL"
+  ],
+  "forbidden_claims": [
+    "Do not claim market-wide VOC coverage.",
+    "Do not claim the insight is proven fact.",
+    "Do not claim real Reddit analysis."
+  ],
+  "evidence_boundary": "fixture-only single-post VOC contract; no market-wide coverage, proven insight, or real Reddit analysis"
+}

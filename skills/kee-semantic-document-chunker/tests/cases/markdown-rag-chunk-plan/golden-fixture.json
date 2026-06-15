@@ -1,0 +1,38 @@
+{
+  "schema_version": "2026-06-12.batch9d.v1",
+  "skill": "kee-semantic-document-chunker",
+  "case_slug": "markdown-rag-chunk-plan",
+  "contract_type": "semantic_chunk_boundary_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "chunk_id",
+    "parent_path",
+    "heading_level",
+    "source_line_range",
+    "chunk_boundary_reason",
+    "oversize_action",
+    "non_split_region"
+  ],
+  "schema_requirements": [
+    "every chunk must preserve parent_path",
+    "source_line_range is required for traceability",
+    "oversize H2 sections must be recursively split by H3 when safe",
+    "tables and code blocks must be marked non_split_region"
+  ],
+  "threshold_rules": [
+    "chunk exceeding target size requires oversize_action",
+    "missing parent_path blocks RAG ingestion",
+    "table or code block mid-split is invalid"
+  ],
+  "failure_modes": [
+    "chunk loses heading ancestry",
+    "source line range omitted",
+    "code block split in the middle"
+  ],
+  "forbidden_claims": [
+    "Do not claim a 100k token production document was processed.",
+    "Do not claim vector DB ingestion occurred.",
+    "Do not claim retrieval quality improved."
+  ],
+  "evidence_boundary": "fixture-only chunking contract; no production corpus processing, embedding write, or retrieval evaluation"
+}

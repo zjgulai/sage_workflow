@@ -1,0 +1,34 @@
+{
+  "schema_version": "2026-06-12.batch9e.v1",
+  "skill": "pp-competitor-intelligence",
+  "case_slug": "momcozy-competitor-briefing-card-drill",
+  "contract_type": "competitor_briefing_card_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "competitor_name",
+    "analysis_depth",
+    "positioning_axis",
+    "positioning_gap",
+    "reverse_insight",
+    "response_action",
+    "evidence_source",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "each competitor card must include positioning_axis and evidence_source",
+    "positioning_gap must map to a distinct response_action",
+    "reverse_insight must include an avoid recommendation",
+    "analysis_depth must be explicitly labeled as fixture-based"
+  ],
+  "failure_modes": [
+    "simulated competitor summary treated as public research",
+    "positioning gap lacks evidence source",
+    "response action directly copies competitor claims"
+  ],
+  "forbidden_claims": [
+    "Do not claim real competitor scraping was performed.",
+    "Do not claim market share was verified.",
+    "Do not claim a competitive response was executed."
+  ],
+  "evidence_boundary": "fixture-only competitor brief contract; no live scraping, market-share proof, or competitive action"
+}

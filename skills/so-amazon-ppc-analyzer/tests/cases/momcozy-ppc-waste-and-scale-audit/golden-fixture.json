@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9h.v1",
+  "skill": "so-amazon-ppc-analyzer",
+  "case_slug": "momcozy-ppc-waste-and-scale-audit",
+  "contract_type": "amazon_ppc_audit_no_mutation_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "account_health_score",
+    "priority",
+    "search_term",
+    "recommendation",
+    "manual_review_requirement",
+    "budget_shift",
+    "mutation_boundary"
+  ],
+  "contract_rules": [
+    "negative keyword candidates must require manual match-type review",
+    "scale candidates must remain queued until authorized account data is supplied",
+    "budget_shift must be a recommendation, not a live account change",
+    "mutation_boundary must state no Amazon PPC mutation was executed"
+  ],
+  "failure_modes": [
+    "PPC audit treated as live account update",
+    "negative keywords added without manual review",
+    "budget shift claimed as executed"
+  ],
+  "forbidden_claims": [
+    "Do not claim Amazon PPC mutation.",
+    "Do not claim negative keywords were added.",
+    "Do not claim budget was shifted."
+  ],
+  "evidence_boundary": "fixture-only Amazon PPC audit contract; no live account mutation, negative keyword update, or budget shift proof"
+}

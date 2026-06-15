@@ -1,0 +1,50 @@
+{
+  "schema_version": "2026-06-12.batch9c.v1",
+  "skill": "gtm-icp-profiler",
+  "case_slug": "momcozy-postpartum-icp-segmentation",
+  "contract_type": "icp_segmentation_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "segment_name",
+    "pain_intensity",
+    "purchase_trigger",
+    "channel_access",
+    "willingness_to_pay",
+    "fit_score",
+    "priority_tier",
+    "excluded_segment",
+    "evidence_gap",
+    "activation_boundary"
+  ],
+  "metric_formulas": [
+    {
+      "name": "fit_score",
+      "formula": "pain_intensity + channel_access + willingness_to_pay"
+    },
+    {
+      "name": "priority_tier",
+      "formula": "tier_from_fit_score_threshold"
+    },
+    {
+      "name": "exclusion_rate",
+      "formula": "excluded_segments / total_segments"
+    }
+  ],
+  "threshold_rules": [
+    "fit_score >= 8 maps to primary ICP",
+    "fit_score >= 5 and < 8 maps to secondary ICP",
+    "fit_score < 5 maps to exclude or hold",
+    "missing CRM data requires evidence_gap"
+  ],
+  "failure_modes": [
+    "persona label without scoring basis",
+    "primary ICP selected without exclusion rationale",
+    "CRM claim without CRM evidence"
+  ],
+  "forbidden_claims": [
+    "Do not claim CRM data was queried.",
+    "Do not claim audience activation.",
+    "Do not claim conversion lift."
+  ],
+  "evidence_boundary": "fixture-only ICP contract; no CRM read, audience upload, or activation result"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9g.v1",
+  "skill": "mkt-email-sequence",
+  "case_slug": "momcozy-post-purchase-retention-flow",
+  "contract_type": "email_sequence_no_send_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "email_number",
+    "send_day",
+    "trigger",
+    "copy_summary",
+    "ab_hypothesis",
+    "consent_boundary",
+    "no_send_boundary"
+  ],
+  "contract_rules": [
+    "each email must include send_day and trigger",
+    "copy_summary must avoid pressure selling and unsupported claims",
+    "consent_boundary must require CRM consent evidence before send",
+    "no_send_boundary must state no email platform was configured or sent"
+  ],
+  "failure_modes": [
+    "automation brief treated as configured flow",
+    "email send implied without CRM consent evidence",
+    "post-purchase sequence lacks no-send boundary"
+  ],
+  "forbidden_claims": [
+    "Do not claim the email platform was configured.",
+    "Do not claim emails were sent.",
+    "Do not claim CRM consent evidence exists."
+  ],
+  "evidence_boundary": "fixture-only email sequence contract; no CRM consent, platform configuration, or email send proof"
+}

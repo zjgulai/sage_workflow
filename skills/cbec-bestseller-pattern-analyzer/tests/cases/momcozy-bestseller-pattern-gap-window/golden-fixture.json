@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9e.v1",
+  "skill": "cbec-bestseller-pattern-analyzer",
+  "case_slug": "momcozy-bestseller-pattern-gap-window",
+  "contract_type": "bestseller_pattern_gap_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "pattern",
+    "pattern_evidence",
+    "gap_window",
+    "avoid_item",
+    "validation_step",
+    "source_required",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "bestseller pattern must separate compatibility, learning cost, visible benefit, and bundle signal",
+    "gap_window must avoid pure low-price entry when brand trust risk exists",
+    "avoid_item must include why the direction is unsafe",
+    "validation_step must require real ASIN sample before promotion"
+  ],
+  "failure_modes": [
+    "fixture pattern treated as real bestseller behavior",
+    "gap window lacks validation step",
+    "avoid item omitted"
+  ],
+  "forbidden_claims": [
+    "Do not claim real Amazon bestseller behavior.",
+    "Do not claim category opportunity is proven.",
+    "Do not claim launch readiness."
+  ],
+  "evidence_boundary": "fixture-only bestseller pattern contract; no live Amazon sample, category proof, or launch readiness"
+}

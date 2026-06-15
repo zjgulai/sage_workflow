@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9f.v1",
+  "skill": "pp-jtbd-analyzer",
+  "case_slug": "momcozy-feeding-routine-jtbd-map",
+  "contract_type": "jtbd_map_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "functional_job",
+    "emotional_job",
+    "social_job",
+    "alternative_solution",
+    "opportunity_priority",
+    "validation_question",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "functional_job, emotional_job, and social_job must be distinct",
+    "opportunity_priority must not upgrade persona assumptions into facts",
+    "validation_question must describe what interview or VOC evidence is needed",
+    "alternative_solution must be included before recommending product opportunities"
+  ],
+  "failure_modes": [
+    "persona assumption treated as verified fact",
+    "JTBD types collapsed into one generic job",
+    "product opportunity recommended without alternative solution"
+  ],
+  "forbidden_claims": [
+    "Do not claim the persona assumption is proven.",
+    "Do not claim validated customer demand.",
+    "Do not claim interview evidence exists."
+  ],
+  "evidence_boundary": "fixture-only JTBD map contract; no proven persona, validated demand, or interview evidence"
+}

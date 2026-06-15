@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "lute-skills-manage",
+  "case_slug": "cross-project-skill-grouping-plan",
+  "contract_type": "cross_project_skill_grouping_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "project",
+    "skill_set",
+    "exclude",
+    "switching_policy",
+    "active_set",
+    "guardrail",
+    "execution_boundary"
+  ],
+  "contract_rules": [
+    "project skill sets must separate cross-border growth, skill governance, and frontend build contexts",
+    "switching_policy must map situation to active_set and reason",
+    "guardrail must route single-skill quality problems to eval or optimization",
+    "execution_boundary must state this is a configuration proposal, not an executed switch"
+  ],
+  "failure_modes": [
+    "proposal treated as active configuration change",
+    "single-skill quality issue hidden through global exclusion",
+    "global excludes expanded instead of project-level boundaries"
+  ],
+  "forbidden_claims": [
+    "Do not claim project skill set was switched.",
+    "Do not claim production configuration was updated.",
+    "Do not hide quality issues with broad excludes."
+  ],
+  "evidence_boundary": "fixture-only skill management contract; no executed switch, production config update, or global exclusion approval"
+}

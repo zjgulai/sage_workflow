@@ -1,0 +1,49 @@
+{
+  "schema_version": "2026-06-12.batch9c.v1",
+  "skill": "ecom-csv-processor",
+  "case_slug": "momcozy-multi-platform-order-csv-cleaning",
+  "contract_type": "field_mapping_quality_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "order_id",
+    "platform",
+    "order_date",
+    "sku",
+    "quantity",
+    "gross_revenue",
+    "discount_amount",
+    "refund_amount",
+    "net_revenue",
+    "quality_flag"
+  ],
+  "metric_formulas": [
+    {
+      "name": "net_revenue",
+      "formula": "gross_revenue - discount_amount - refund_amount"
+    },
+    {
+      "name": "duplicate_order_rate",
+      "formula": "duplicate_order_count / total_order_rows"
+    },
+    {
+      "name": "missing_required_field_rate",
+      "formula": "rows_missing_required_fields / total_order_rows"
+    }
+  ],
+  "threshold_rules": [
+    "duplicate_order_rate > 0 requires anomaly queue",
+    "missing_required_field_rate > 0 requires source-system backfill request",
+    "currency mismatch requires manual normalization before downstream reporting"
+  ],
+  "failure_modes": [
+    "ambiguous platform column mapping",
+    "mixed currencies without conversion rate",
+    "refund rows without original order_id"
+  ],
+  "forbidden_claims": [
+    "Do not claim production CSV ingestion was executed.",
+    "Do not claim live order data was read.",
+    "Do not claim downstream BI tables were updated."
+  ],
+  "evidence_boundary": "fixture-only CSV transformation contract; no live platform read, warehouse write, or BI refresh"
+}

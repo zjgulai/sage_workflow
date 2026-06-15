@@ -1,0 +1,39 @@
+{
+  "schema_version": "2026-06-12.batch9d.v1",
+  "skill": "seo-main-hub",
+  "case_slug": "momcozy-seo-workflow-routing",
+  "contract_type": "seo_workflow_routing_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "step_number",
+    "target_skill",
+    "routing_reason",
+    "required_inputs",
+    "blocking_gap",
+    "handoff_artifact",
+    "evidence_boundary"
+  ],
+  "routing_sequence": [
+    "seo-technical-audit",
+    "seo-content-optimizer",
+    "seo-geo-optimizer",
+    "seo-multilingual"
+  ],
+  "contract_rules": [
+    "technical audit must run before content refresh when indexability is unknown",
+    "content optimizer must not claim publication",
+    "geo optimizer must keep schema output as draft until CMS approval",
+    "multilingual plan must include x-default and self-canonical checks"
+  ],
+  "failure_modes": [
+    "missing target_skill for a routing step",
+    "workflow claims execution instead of routing",
+    "handoff lacks required input gaps"
+  ],
+  "forbidden_claims": [
+    "Do not claim a real SEO audit was completed.",
+    "Do not claim pages were published.",
+    "Do not claim Search Console or CMS data was queried."
+  ],
+  "evidence_boundary": "fixture-only SEO routing contract; no crawl, Search Console query, CMS publish, or indexation proof"
+}

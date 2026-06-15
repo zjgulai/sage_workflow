@@ -1,0 +1,38 @@
+{
+  "schema_version": "2026-06-12.batch9d.v1",
+  "skill": "seo-multilingual",
+  "case_slug": "momcozy-us-de-fr-hreflang-plan",
+  "contract_type": "hreflang_locale_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "locale",
+    "url",
+    "hreflang",
+    "canonical_url",
+    "x_default_url",
+    "localization_check",
+    "publish_boundary"
+  ],
+  "schema_requirements": [
+    "each locale must include a self-referencing hreflang",
+    "hreflang matrix must include en-US, de-DE, fr-FR, and x-default",
+    "canonical_url must not point all locales to the US page",
+    "x_default_url must be explicitly justified"
+  ],
+  "threshold_rules": [
+    "missing reciprocal hreflang blocks publish recommendation",
+    "cross-language canonical conflict is P0",
+    "localized price or shipping copy missing requires launch hold"
+  ],
+  "failure_modes": [
+    "non-reciprocal hreflang pairs",
+    "locale page claimed published from fixture",
+    "machine translation QA omitted"
+  ],
+  "forbidden_claims": [
+    "Do not claim DE or FR pages were published.",
+    "Do not claim Google recognized hreflang.",
+    "Do not claim localization QA was completed."
+  ],
+  "evidence_boundary": "fixture-only hreflang contract; no CMS publish, Google validation, or localization QA signoff"
+}

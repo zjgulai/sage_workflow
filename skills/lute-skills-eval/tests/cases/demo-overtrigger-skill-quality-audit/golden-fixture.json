@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "lute-skills-eval",
+  "case_slug": "demo-overtrigger-skill-quality-audit",
+  "contract_type": "skill_quality_overtrigger_eval_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "score",
+    "dimension",
+    "diagnosis",
+    "critical_finding",
+    "required_test_case",
+    "expected_loading",
+    "non_goal"
+  ],
+  "contract_rules": [
+    "score must remain a fixture evaluation score, not a benchmark result",
+    "critical_finding must name false-positive risk when description is too broad",
+    "required_test_case must include positive, negative, and boundary loading",
+    "non_goal must block preserving broad routing for convenience"
+  ],
+  "failure_modes": [
+    "fixture audit treated as benchmark-validated score",
+    "negative loading cases omitted",
+    "broad trigger preserved to improve convenience"
+  ],
+  "forbidden_claims": [
+    "Do not claim benchmark validation.",
+    "Do not claim skill optimization was applied.",
+    "Do not preserve broad routing for convenience."
+  ],
+  "evidence_boundary": "fixture-only skill eval contract; no benchmark validation, applied optimization, or proven trigger improvement"
+}

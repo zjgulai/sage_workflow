@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9g.v1",
+  "skill": "bm-viral-video-analyzer",
+  "case_slug": "momcozy-short-video-hook-pattern-review",
+  "contract_type": "short_video_hook_review_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "hook_taxonomy",
+    "first_three_second_risk",
+    "cta_pattern",
+    "reuse_checklist",
+    "platform_data_boundary",
+    "performance_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "hook_taxonomy must classify at least pain-first, routine-demo, before-after, and founder-explain",
+    "first_three_second_risk must name a concrete retention risk",
+    "reuse_checklist must preserve shot rhythm, pain phrase, subtitle density, and reshoot needs",
+    "performance_boundary must state no real platform performance is proven"
+  ],
+  "failure_modes": [
+    "virtual content analysis treated as platform performance proof",
+    "hook taxonomy lacks reusable categories",
+    "CTA pattern implies recommendation algorithm validation"
+  ],
+  "forbidden_claims": [
+    "Do not claim real video performance.",
+    "Do not claim platform recommendation results.",
+    "Do not claim live TikTok or Meta analytics were reviewed."
+  ],
+  "evidence_boundary": "fixture-only hook review contract; no real platform data, video performance, or recommendation proof"
+}

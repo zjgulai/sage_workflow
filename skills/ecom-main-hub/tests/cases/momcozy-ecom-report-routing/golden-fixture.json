@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9h.v1",
+  "skill": "ecom-main-hub",
+  "case_slug": "momcozy-ecom-report-routing",
+  "contract_type": "ecommerce_hub_routing_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "routing_step",
+    "target_skill",
+    "routing_reason",
+    "time_window",
+    "optional_route",
+    "excluded_route",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "routing plan must send field normalization to ecom-csv-processor",
+    "1-7 day monitoring windows must route to ecom-daily-report",
+    "promo tags and cost details may add ecom-promo-analysis",
+    "excluded_route must block monthly or quarterly review when the period is too short"
+  ],
+  "failure_modes": [
+    "hub routing treated as processed order data",
+    "monthly review selected for a 1-7 day window",
+    "real operating conclusion claimed from fixture routing"
+  ],
+  "forbidden_claims": [
+    "Do not claim real order files were processed.",
+    "Do not claim real business conclusions.",
+    "Do not claim downstream reports were generated."
+  ],
+  "evidence_boundary": "fixture-only ecommerce routing contract; no real order processing, downstream report, or business conclusion proof"
+}

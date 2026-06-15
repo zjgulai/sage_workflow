@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9h.v1",
+  "skill": "scm-logistics-optimizer",
+  "case_slug": "momcozy-cross-border-routing-plan",
+  "contract_type": "cross_border_logistics_no_booking_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "route_split",
+    "mode",
+    "weight",
+    "inventory_purpose",
+    "p0_gate",
+    "handoff_skill",
+    "booking_boundary"
+  ],
+  "contract_rules": [
+    "route_split must separate air replenishment from LCL cost optimization",
+    "P0 gate must require HS code, material declaration, FBA carton label, and importer information",
+    "handoff_skill must route tracking exceptions to scm-logistics-tracker",
+    "booking_boundary must state no carrier booking or carrier update was made"
+  ],
+  "failure_modes": [
+    "routing plan treated as carrier booking",
+    "missing HS code or importer gate before shipment",
+    "tracking exception handled by optimizer instead of tracker"
+  ],
+  "forbidden_claims": [
+    "Do not claim carrier booking.",
+    "Do not claim shipment was updated.",
+    "Do not claim real-time tracking status."
+  ],
+  "evidence_boundary": "fixture-only logistics routing contract; no carrier booking, shipment update, or real-time tracking proof"
+}

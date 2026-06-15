@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9e.v1",
+  "skill": "cbec-amazon-listing-expert",
+  "case_slug": "momcozy-listing-psychology-chain",
+  "contract_type": "listing_psychology_chain_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "psychology_window",
+    "buyer_question",
+    "listing_job",
+    "asset_direction",
+    "verified_feature",
+    "claim_guardrail",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "every buyer question must map to a listing job",
+    "verified_feature must be distinguished from claim hypothesis",
+    "medical or certification claims require explicit source evidence",
+    "conversion lift claims are blocked"
+  ],
+  "failure_modes": [
+    "psychology window lacks listing asset direction",
+    "unverified battery or medical claim",
+    "claim guardrail missing from rewritten asset"
+  ],
+  "forbidden_claims": [
+    "Do not claim medical outcomes.",
+    "Do not claim certification without evidence.",
+    "Do not claim conversion lift."
+  ],
+  "evidence_boundary": "fixture-only listing psychology contract; no Seller Central publish, certification proof, or conversion evidence"
+}

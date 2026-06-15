@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9j.v1",
+  "skill": "kee-knowledge-similarity-analyzer",
+  "case_slug": "duplicate-conflict-sku-map",
+  "contract_type": "knowledge_similarity_conflict_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "item_pair",
+    "anchor_similarity",
+    "logic_similarity",
+    "outcome_conflict",
+    "relationship_decision",
+    "manual_resolution",
+    "embedding_boundary"
+  ],
+  "contract_rules": [
+    "high anchor similarity with outcome conflict must require manual resolution before merge",
+    "independent relationships must be stated separately from duplicate candidates",
+    "embedding_boundary must state no real embedding API was called",
+    "relationship_decision must not auto-merge conflicting records"
+  ],
+  "failure_modes": [
+    "conflicting SKU notes auto-merged",
+    "fixture similarity treated as embedding result",
+    "manual conflict resolution skipped"
+  ],
+  "forbidden_claims": [
+    "Do not claim real embedding API usage.",
+    "Do not claim automatic merge approval.",
+    "Do not claim production deduplication."
+  ],
+  "evidence_boundary": "fixture-only similarity contract; no real embedding API, automatic merge, or production deduplication proof"
+}

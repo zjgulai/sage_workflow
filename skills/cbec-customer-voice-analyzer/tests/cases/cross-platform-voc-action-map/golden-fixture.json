@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9f.v1",
+  "skill": "cbec-customer-voice-analyzer",
+  "case_slug": "cross-platform-voc-action-map",
+  "contract_type": "cross_platform_voc_action_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "journey_stage",
+    "user_anxiety",
+    "evidence_snippet",
+    "action_area",
+    "recommendation",
+    "sample_boundary",
+    "platform_boundary"
+  ],
+  "contract_rules": [
+    "each journey_stage must map one user_anxiety to one evidence_snippet",
+    "action_area recommendations must not infer sentiment percentages from five snippets",
+    "sample_boundary must state the input is not representative market research",
+    "platform_boundary must state no live platform coverage was performed"
+  ],
+  "failure_modes": [
+    "five snippets treated as representative market research",
+    "sentiment percentages inferred from small sample",
+    "live platform coverage implied without access logs"
+  ],
+  "forbidden_claims": [
+    "Do not call this representative market research.",
+    "Do not infer sentiment percentages.",
+    "Do not claim live platform coverage."
+  ],
+  "evidence_boundary": "fixture-only VOC action contract; no representative research, sentiment percentage, or live platform coverage proof"
+}

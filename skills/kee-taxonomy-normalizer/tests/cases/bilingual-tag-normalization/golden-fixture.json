@@ -1,0 +1,38 @@
+{
+  "schema_version": "2026-06-12.batch9d.v1",
+  "skill": "kee-taxonomy-normalizer",
+  "case_slug": "bilingual-tag-normalization",
+  "contract_type": "taxonomy_normalization_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "raw_tag",
+    "canonical_term",
+    "alias",
+    "normalization_mode",
+    "merge_decision",
+    "rejection_reason",
+    "manual_review_item"
+  ],
+  "schema_requirements": [
+    "flexible mode may merge domain_tags into financial-analysis",
+    "strict mode must keep Amazon Seller and Amazon Vendor separate",
+    "rejected merges must include rejection_reason",
+    "alias map must preserve original language labels"
+  ],
+  "threshold_rules": [
+    "strict mode blocks role-level merge",
+    "ambiguous bilingual tag requires manual review",
+    "canonical term must be stable lowercase kebab-case"
+  ],
+  "failure_modes": [
+    "near-synonyms merged without mode",
+    "language-specific meaning lost",
+    "canonical term generated with unstable casing"
+  ],
+  "forbidden_claims": [
+    "Do not claim production taxonomy was migrated.",
+    "Do not claim all multilingual tags are equivalent.",
+    "Do not delete source aliases."
+  ],
+  "evidence_boundary": "fixture-only taxonomy contract; no production taxonomy migration, alias deletion, or downstream reindex"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "2026-06-12.batch9c.v1",
+  "skill": "scm-inventory-forecaster",
+  "case_slug": "momcozy-reorder-band-safety-stock-drill",
+  "contract_type": "inventory_reorder_formula_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "sku",
+    "avg_daily_demand",
+    "lead_time_days",
+    "lead_time_demand",
+    "safety_stock",
+    "reorder_point",
+    "on_hand_units",
+    "days_of_cover",
+    "risk_band",
+    "reorder_recommendation"
+  ],
+  "metric_formulas": [
+    {
+      "name": "lead_time_demand",
+      "formula": "avg_daily_demand * lead_time_days"
+    },
+    {
+      "name": "reorder_point",
+      "formula": "lead_time_demand + safety_stock"
+    },
+    {
+      "name": "days_of_cover",
+      "formula": "on_hand_units / avg_daily_demand"
+    }
+  ],
+  "threshold_rules": [
+    "on_hand_units <= reorder_point requires yellow or red risk band",
+    "avg_daily_demand <= 0 blocks days_of_cover calculation",
+    "lead_time_days missing requires no auto-reorder recommendation"
+  ],
+  "failure_modes": [
+    "lead time not matched to supplier lane",
+    "safety stock omitted from reorder point",
+    "reorder recommendation without approval boundary"
+  ],
+  "forbidden_claims": [
+    "Do not claim live ERP inventory was read.",
+    "Do not claim purchase order creation.",
+    "Do not claim supplier order was approved."
+  ],
+  "evidence_boundary": "fixture-only inventory formula contract; no ERP read, PO creation, or supplier approval"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9e.v1",
+  "skill": "so-multi-platform-listing-generator",
+  "case_slug": "momcozy-amazon-shopify-listing-adaptation",
+  "contract_type": "multi_platform_listing_adaptation_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "platform",
+    "asset_component",
+    "adaptation_rule",
+    "platform_constraint",
+    "claim_guardrail",
+    "publish_check",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "Amazon output must include keyword density and 5 bullets",
+    "Shopify output must include routine modules, FAQ, and soft CTA",
+    "platform differences must be explicit",
+    "publish_check must include claim review, images, inventory, and price"
+  ],
+  "failure_modes": [
+    "same copy reused across Amazon and Shopify without adaptation",
+    "claim guardrail omitted",
+    "listing status described as published"
+  ],
+  "forbidden_claims": [
+    "Do not claim Amazon or Shopify listing was published.",
+    "Do not claim platform review approval.",
+    "Do not claim conversion improvement."
+  ],
+  "evidence_boundary": "fixture-only cross-platform listing contract; no Seller Central or Shopify publish, review approval, or conversion proof"
+}

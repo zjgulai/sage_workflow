@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9h.v1",
+  "skill": "gtm-outreach-automation",
+  "case_slug": "momcozy-creator-outreach-cadence",
+  "contract_type": "creator_outreach_queue_no_send_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "prospect_filter",
+    "cadence_step",
+    "channel",
+    "stop_condition",
+    "tracking_field",
+    "approval_evidence",
+    "queue_no_send_boundary"
+  ],
+  "contract_rules": [
+    "cadence must include Day 0 Email, Day 3 DM, Day 7 follow-up, and Day 14 close-loop",
+    "stop_condition must include rejection, unsubscribe, irrelevant prospect, and collaboration conflict",
+    "approval_evidence must require CRM or outreach-system authorization before send",
+    "queue_no_send_boundary must state only queue and templates are produced"
+  ],
+  "failure_modes": [
+    "outreach queue treated as sent messages",
+    "creator contact used without authorization",
+    "stop condition missing for unsubscribe or refusal"
+  ],
+  "forbidden_claims": [
+    "Do not claim outreach was sent.",
+    "Do not claim CRM authorization exists.",
+    "Do not claim real creator response."
+  ],
+  "evidence_boundary": "fixture-only outreach contract; no CRM authorization, external send, or creator response proof"
+}

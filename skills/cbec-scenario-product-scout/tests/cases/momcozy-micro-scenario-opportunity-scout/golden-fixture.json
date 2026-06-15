@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9f.v1",
+  "skill": "cbec-scenario-product-scout",
+  "case_slug": "momcozy-micro-scenario-opportunity-scout",
+  "contract_type": "micro_scenario_opportunity_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "opportunity_name",
+    "priority",
+    "scenario",
+    "pain_point",
+    "evidence_gap",
+    "minimum_validation_action",
+    "abandon_condition"
+  ],
+  "contract_rules": [
+    "P0 opportunity must include evidence_gap and minimum_validation_action",
+    "priority must not imply true demand without external evidence",
+    "each opportunity must include abandon_condition",
+    "scenario must stay anchored to the supplied micro-scenario fixture"
+  ],
+  "failure_modes": [
+    "opportunity ranking treated as market validation",
+    "P0 item lacks minimum validation action",
+    "product opportunity lacks abandon condition"
+  ],
+  "forbidden_claims": [
+    "Do not claim true user demand.",
+    "Do not claim purchase willingness.",
+    "Do not claim product opportunity has been validated."
+  ],
+  "evidence_boundary": "fixture-only micro-scenario opportunity contract; no true user demand, purchase intent, or product validation proof"
+}
