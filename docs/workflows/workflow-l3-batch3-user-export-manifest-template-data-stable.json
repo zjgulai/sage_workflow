@@ -1,0 +1,49 @@
+{
+  "schema_version": "2026-06-13.l3-batch3-user-export-manifest.v2",
+  "created": "2026-06-13",
+  "updated": "2026-06-13",
+  "manifest_id": "example-redacted-export-manifest",
+  "manifest_kind": "user_provided_redacted_export_manifest",
+  "template_manifest": true,
+  "skill": "cbec-customer-voice-analyzer",
+  "source_type": "user_provided_platform_export_snapshot",
+  "source_system": "example-source-system",
+  "source_file_path": "tmp/outputs/tmp-user-provided-redacted-export-YYYYMMDD-01.csv",
+  "source_file_policy": "manifest-only; source file contents are not embedded",
+  "export_owner": "self",
+  "export_created_at": "2026-06-13T00:00:00Z",
+  "redaction_summary": "template only; replace with real redaction summary before validation",
+  "row_count_or_record_count": 0,
+  "schema_or_column_manifest": [
+    "example_date",
+    "example_dimension",
+    "example_metric"
+  ],
+  "source_file_size_bytes": 0,
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "side_effect_confirmed_false": true,
+  "contains_no_direct_identifiers": true,
+  "contains_no_credentials": true,
+  "contains_no_payment_data": true,
+  "contains_no_raw_customer_records": true,
+  "network_access_required": false,
+  "external_system_read_performed": false,
+  "live_side_effect_performed": false,
+  "source_file_content_embedded": false,
+  "query_execution_performed_by_script": false,
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "target_evidence_grade_after_validation": "L3-production-read-only",
+  "forbidden_claims_acknowledged": [
+    "do not claim live production execution",
+    "do not claim customer approval or business authorization",
+    "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+    "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+  ],
+  "redaction_rules_acknowledged": [
+    "remove personal names, emails, phones, addresses, payment data, session tokens, API keys, cookies, and credentials",
+    "remove or pseudonymize order IDs, customer IDs, profile IDs, account IDs, and ticket IDs",
+    "aggregate customer, review, and social text when sample size is below 10 records",
+    "keep only read-only export snapshots, query results, crawl reports, or BI snapshots supplied by the user",
+    "preserve schema, row count, timestamp, checksum, and redaction summary for auditability"
+  ]
+}
