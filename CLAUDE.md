@@ -1,170 +1,70 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file gives repo-specific guidance for agents working in `lute_skills_starlink`.
 
-## Repository Overview
+## Repository Role
 
-This is `lute-skills-create`, a Skill productivity toolkit for Claude Code that provides a complete closed-loop workflow for Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax.
+`lute_skills_starlink` is a Skill governance repository. It manages active skills, incubation skills, layout indexes, graph references, evidence packages, and workflow gates.
 
-### Core Components
+Current verified baseline:
 
-| Component | Path | Purpose |
-|-----------|------|---------|
-| lute-skills-creator | `skills/lute-skills-creator/` | Create standardized Skills with Iron Law Testing and CSO optimization |
-| lute-skills-eval | `skills/lute-skills-eval/` | Six-dimension quality evaluation |
-| lute-skills-opt | `skills/lute-skills-opt/` | Automatic optimization based on evaluation reports |
+- Remote baseline: `origin/main` commit `05b068d363c424da1038c2da00849b6953d75412`
+- Active skills: 74
+- Layout source of truth: `layout/skills_structure.csv`
+- Open task register: `docs/workflows/workflow-project-open-task-register-stable.md`
 
-## Skill Structure
+## Key Directories
 
-Each Skill follows the Universal Skill Schema:
+| Path | Purpose |
+|---|---|
+| `skills/` | Active production skill directories |
+| `under_review_skill/` | Incubation area |
+| `layout/` | CSV source of truth, master index, routing rules, graph validators |
+| `docs/workflows/` | Stable workflow plans, evidence package reports, and governance registers |
+| `archive/` | Historical or deprecated assets |
+| `tests/layout/` | Repository-level governance smoke tests |
 
-```
-skill-name/
-├── SKILL.md              # Required - Main skill definition with YAML frontmatter
-├── README.md             # Recommended - Quick start guide
-├── .skill-meta/
-│   └── manifest.yaml     # Metadata for future MCP integration
-├── references/           # Optional - Reference documents
-├── scripts/              # Optional - Executable scripts
-├── examples/             # Optional - Usage examples
-├── tests/                # Optional - Test cases
-└── assets/               # Optional - Templates, fonts, images
-```
+## Required Verification
 
-### SKILL.md Frontmatter Template
-
-```yaml
----
-name: skill-name-in-kebab-case
-description: |
-  [Function description] + [When to use] + [Trigger words]
-  Use when user mentions "keyword1", "keyword2", or requests "specific action".
-version: "1.0.0"
-complexity: "standard"  # minimal | standard | complex
-compatibility:
-  claude: { status: "native" }
-  kimi: { status: "native" }
-  cursor: { status: "native" }
-  gpt: { status: "bridge", limitations: ["Progressive Disclosure needs simulation"] }
-  minimax: { status: "bridge", limitations: ["Chinese optimization needed"] }
----
-```
-
-## Common Commands
-
-### Skill Validation
+Use these gates before claiming repository-level changes are complete:
 
 ```bash
-# Validate a skill structure
-python skills/lute-skills-creator/scripts/validate-skill.py ./path/to/skill
-
-# With strict mode (warnings as errors)
-python skills/lute-skills-creator/scripts/validate-skill.py ./path/to/skill --strict
-
-# JSON output for automation
-python skills/lute-skills-creator/scripts/validate-skill.py ./path/to/skill --json
+python3 -m pytest tests/layout --maxfail=1
+python3 -m py_compile layout/scripts/*.py tests/layout/*.py
+python3 layout/scripts/sync_skills.py --repo-root . --dry-run
+python3 layout/scripts/sync_master_index.py --repo-root . --dry-run
+python3 layout/scripts/validate_graph_consistency.py
 ```
 
-### Model Conversion
+For evidence-governance changes, also run the relevant strict gate:
 
 ```bash
-# Convert skill for GPT format
-python skills/lute-skills-creator/scripts/convert-for-model.py ./path/to/skill --target gpt
-
-# Convert skill for MiniMax format
-python skills/lute-skills-creator/scripts/convert-for-model.py ./path/to/skill --target minimax
+python3 layout/scripts/plan_production_readonly_evidence.py --root . --strict
+python3 layout/scripts/build_l3_readonly_evidence_registry.py --root . --strict
+python3 layout/scripts/plan_l3_batch3_candidate_strategy.py --root . --strict
+python3 layout/scripts/build_l3_batch3_manifest_preflight_sop.py --root . --strict
+python3 layout/scripts/plan_l4_authorization_boundary.py --root . --strict
+python3 layout/scripts/plan_historical_skill_name_governance.py --root . --strict
 ```
 
-### Skill Management
+## Evidence Rules
 
-```bash
-# Sync skills structure CSV
-python layout/scripts/sync_skills.py
-```
+- `L2-fixture-or-dry-run` is not production proof.
+- Batch3 manifest-only validation does not prove the referenced export exists.
+- Fixture collector output is not a true user export and must not be promoted to `L3-production-read-only`.
+- L4 claims require explicit authorization plus execution logs.
+- Do not claim provider calls, external system reads, live sends, production writes, or customer approval unless a fresh artifact proves that exact action.
 
-## Key Principles
+## Git / PR Guidance
 
-### 1. Iron Law Testing (RED → GREEN → REFACTOR → PUBLISH)
+- Do not work in the main checkout if it is dirty or diverged. Create an isolated worktree from `origin/main`.
+- Use narrow PRs for reviewable changes.
+- Keep PR #2 as a historical draft/index branch unless a fresh triage proves a residual change should be extracted.
+- If GitHub connector actions return `404`, use `gh` fallback.
 
-Before creating a Skill, verify that agents fail without it:
-- **RED**: Establish baseline failure without the Skill
-- **GREEN**: Minimum fix to make it work
-- **REFACTOR**: Harden the closed-loop
-- **PUBLISH**: Release after passing tests
+## Documentation Guidance
 
-### 2. CSO (Context-Sensitive Optimization)
-
-Description should describe **trigger conditions**, not workflow:
-- ✅ Good: "Process PDF extraction. Use when user mentions 'PDF to Word', 'extract PDF text'."
-- ❌ Bad: "You can use this skill to process PDFs"
-
-### 3. Progressive Disclosure
-
-```
-Metadata (YAML frontmatter) → SKILL.md Body → Resources
-(Always loaded)            → (On trigger)  → (On demand)
-```
-
-### 4. Complexity Levels
-
-| Level | Max Length | References | Use Case |
-|-------|------------|------------|----------|
-| minimal | < 2000 chars | Not needed | Simple tasks |
-| standard | < 4000 chars | Optional | Most skills |
-| complex | < 8000 chars | Recommended | Complex workflows |
-
-## Quality Gates (Publishing Requirements)
-
-Before publishing, ensure:
-- [ ] `name` is kebab-case (lowercase, hyphens, no underscores)
-- [ ] `description` contains function + trigger conditions + trigger words
-- [ ] `complexity` is declared and length is compliant
-- [ ] No XML tags (`< >`) in description
-- [ ] Uses imperative voice (no "you should")
-- [ ] Score >= 85 from `lute-skills-eval`
-- [ ] No error-level issues from validation
-
-## Skill Types
-
-| Type | Definition | Test Strategy |
-|------|------------|---------------|
-| **Technique** | Clear step-by-step method | New scenario execution tests |
-| **Pattern** | Thinking framework or decision model | Attribution tests |
-| **Reference** | Searchable knowledge base | Retrieval + application tests |
-
-## Architecture Notes
-
-### Skill Creation Workflow
-1. **Phase 0**: Methodology audit (homogenization detection + competitive moat assessment)
-2. **Phase 1**: Requirements analysis (use cases, trigger words, skill type)
-3. **Phase 2**: Architecture design (complexity level selection)
-4. **Phase 3**: Iron Law RED (verify failure without skill)
-5. **Phase 4**: Write SKILL.md (frontmatter + body)
-6. **Phase 5**: Iron Law GREEN (minimum fix)
-7. **Phase 6**: Add resources (scripts/, references/, examples/)
-8. **Phase 7**: Validation
-9. **Phase 8**: Iron Law REFACTOR (stress testing)
-10. **Phase 9**: Evaluation → Optimization loop
-
-### Eval-Opt Loop
-```
-lute-skills-eval → YAML report → lute-skills-opt → Auto-fix + Human review → Re-eval
-```
-
-Target: Score >= 85, no error issues.
-
-## Important Files
-
-- `docs/universal-skill-schema.md` - Complete schema specification
-- `skills/lute-skills-creator/references/step-by-step-guide.md` - Detailed 10-step creation process
-- `skills/lute-skills-creator/references/iron-law-testing.md` - Iron Law methodology
-- `skills/lute-skills-creator/references/cso-optimization.md` - CSO optimization guide
-- `layout/skills_structure.csv` - Skills cheetsheet with all skills metadata
-
-## Writing Style Rules
-
-1. **Use imperative voice**: "Run the script" not "You should run the script"
-2. **Be specific in descriptions**: Include trigger words and conditions
-3. **No second person**: Avoid "you", "your", "you should", "you can"
-4. **Keep SKILL.md concise**: Move detailed content to `references/`
-5. **Include When Not to Use**: Prevents over-triggering
+- New stable Markdown belongs in `docs/workflows/` and needs YAML frontmatter.
+- Prefer updating existing entry docs over adding parallel plans.
+- Mark historical metrics as historical; do not present old counts as current.
+- Keep docs-only, fixture-only, read-only, live side effect, and approval boundaries explicit.
