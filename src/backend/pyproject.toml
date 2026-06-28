@@ -1,0 +1,17 @@
+[project]
+name = "cross-border-growth-os-backend"
+version = "0.1.0"
+description = "FastAPI backend for Cross-Border Growth OS skill catalog and workflow routing."
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115.0",
+  "httpx>=0.27.0",
+  "pydantic>=2.8.0",
+  "pyyaml>=6.0.2",
+  "pytest>=8.3.0",
+  "uvicorn[standard]>=0.30.0"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
