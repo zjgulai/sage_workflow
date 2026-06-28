@@ -1,154 +1,98 @@
 # lute_skills_starlink
 
-## English Summary
+`lute_skills_starlink` is a governance and delivery repository for AI Agent Skills. It keeps production skills, incubation skills, layout indexes, graph maps, evidence packages, and workflow gates in one auditable tree.
 
-`lute_skills_starlink` is an engineering-oriented repository for AI Agent Skills.
+中文定位：这是一个面向 AI Agent Skill 工程化的治理仓库，核心目标是把“Skill 创建 -> 案例测试 -> 证据分级 -> 图谱索引 -> 发布治理”做成可持续迭代的闭环。
 
-It includes:
+## Current State
 
-- Production-ready skills in `skills/`
-- An incubation area in `under_review_skill/` for fast iteration
-- A structured skills index in `layout/`
-- Universal Skill Schema documentation in `docs/`
+Verified on `origin/main` commit `05b068d363c424da1038c2da00849b6953d75412` on 2026-06-28.
 
-The operating model is:
+| Area | Current fact |
+|---|---:|
+| Active skills under `skills/` | 74 |
+| Skills with `tests/cases/*/golden-fixture.json` | 74 |
+| Skills without executable `tests/test_*.py` regression files | 62 |
+| Skills without `examples/*.md` success-case docs | 59 |
+| L3 repository-local evidence packages | 2 |
+| L3 repository-local covered skills | 9 |
+| Batch3 user-provided read-only candidates | 40 |
+| L4 authorization-boundary skills | 14 |
+| L2 fixture-only skills | 11 |
+| Historical skill-name open actions | 0 |
+| Open GitHub PRs | 1 draft index PR: #2 |
 
-1. Draft and test skills in `under_review_skill/`
-2. Run evaluation and optimization loops
-3. Promote qualified skills into `skills/` for release
+Latest task inventory: [`docs/workflows/workflow-project-open-task-register-stable.md`](docs/workflows/workflow-project-open-task-register-stable.md).
 
-The current highlighted incubation skill is:
-
-- `under_review_skill/lute-llm-tech-research/` (daily practical research briefs for Cursor, Claude Code, and Claude Code Skills, with automation support)
-
-`lute_skills_starlink` 是一个面向 AI Agent Skill 工程化的仓库，包含：
-
-- 正式可发布的 Skills（`skills/`）
-- 预发布孵化区（`under_review_skill/`）
-- 结构化索引与同步脚本（`layout/`）
-- Universal Skill Schema 相关文档（`docs/`）
-
-项目目标是把“Skill 创建 -> 评估 -> 优化 -> 发布”做成可持续迭代的闭环，同时允许在孵化区快速试跑新 skill。
-
-## 仓库结构
+## Repository Structure
 
 ```text
 lute_skills_starlink/
 ├── README.md
 ├── CLAUDE.md
 ├── docs/
-│   └── universal-skill-schema.md
+│   ├── universal-skill-schema.md
+│   ├── repo-layout.md
+│   ├── naming-conventions.md
+│   ├── skill-deprecation.md
+│   └── workflows/
 ├── layout/
-│   ├── skills_structure.csv       # 24 skills 完整索引
+│   ├── skills_structure.csv
+│   ├── skills_master_index.yaml
+│   ├── routing_rules.yaml
 │   ├── README.md
-│   └── scripts/sync_skills.py
+│   └── scripts/
 ├── skills/
-│   ├── CBEC_SKILLS_GRAPH.md          # 14 个跨境电商 Skills 关系图谱
-│   ├── KNOWLEDGE_ENGINEERING_GRAPH.md # 7 个知识工程 Skills 关系图谱
-│   ├── LUTE_CORE_SKILL_GRAPH.md       # 3 个 LUTE Core Skills 关系图谱
-│   │
-│   ├── CBEC Skills (14个)
-│   │   ├── cbec-ai-product-designer/
-│   │   ├── cbec-amazon-listing-expert/
-│   │   ├── cbec-bestseller-pattern-analyzer/
-│   │   ├── cbec-category-sourcing-report/
-│   │   ├── cbec-customer-voice-analyzer/
-│   │   ├── cbec-etsy-seo-optimizer/
-│   │   ├── cbec-product-data-analyzer/
-│   │   ├── cbec-logo-designer/
-│   │   ├── cbec-market-insight-selector/
-│   │   ├── cbec-market-viability-auditor/
-│   │   ├── cbec-product-attribute-analyzer/
-│   │   ├── cbec-scenario-product-scout/
-│   │   ├── cbec-tech-pack-generator/
-│   │   └── cbec-trend-timing-analyzer/
-│   │
-│   ├── KEE Skills (7个)
-│   │   ├── kee-anchor-based-text-splitter/
-│   │   ├── kee-knowledge-similarity-analyzer/
-│   │   ├── kee-mece-knowledge-extractor/
-│   │   ├── kee-semantic-bucketer/
-│   │   ├── kee-semantic-density-analyzer/
-│   │   ├── kee-semantic-document-chunker/
-│   │   └── kee-taxonomy-normalizer/
-│   │
-│   └── LUTE Core Skills (3个)
-│       ├── lute-skills-creator/
-│       ├── lute-skills-eval/
-│       └── lute-skills-opt/
-│
-└── under_review_skill/
-    ├── README.md
-    └── lute-llm-tech-research/
+├── under_review_skill/
+└── tests/
 ```
 
-## 关键模块
+## Main Workflows
 
-| 模块 | 路径 | 作用 |
-|------|------|------|
-| Skill 创建器 | `skills/lute-skills-creator/` | 创建和重构 Skill，包含模板、验证脚本、参考方法论 |
-| Skill 评估器 | `skills/lute-skills-eval/` | 基于六维度对 Skill 质量打分并生成评估输出 |
-| Skill 优化器 | `skills/lute-skills-opt/` | 根据评估结果给出优化策略与修复路径 |
-| 预发布孵化区 | `under_review_skill/` | 试跑新 skill、连续迭代、沉淀真实样本 |
-| 结构化索引 | `layout/` | 维护 `skills_structure.csv`，支持技能资产检索与映射 |
+| Workflow | Source |
+|---|---|
+| Skill source-of-truth sync | `layout/scripts/sync_skills.py` |
+| Master index sync | `layout/scripts/sync_master_index.py` |
+| Graph consistency validation | `layout/scripts/validate_graph_consistency.py` |
+| L3 production-read-only planning | `layout/scripts/plan_production_readonly_evidence.py` |
+| L3 evidence package registry | `layout/scripts/build_l3_readonly_evidence_registry.py` |
+| Batch3 manifest-backed intake governance | `layout/scripts/validate_l3_batch3_user_export_manifest.py` and related Batch3 scripts |
+| L4 authorization boundary planning | `layout/scripts/plan_l4_authorization_boundary.py` |
+| Historical skill-name governance | `layout/scripts/plan_historical_skill_name_governance.py` |
 
-## 正式区 vs 孵化区
+## Evidence Boundary
 
-- `skills/`：正式发布区，强调规范化、可评估、可复用
-- `under_review_skill/`：预发布区，强调快速试验和连续迭代
+Evidence labels are literal:
 
-建议流程：
+- `L2-fixture-or-dry-run`: controlled fixture or dry-run only.
+- `L3-production-read-only`: repository-local or production read-only evidence, no mutation.
+- `L4-authorized-live-action`: requires explicit human authorization plus logged live side effect.
 
-1. 在 `under_review_skill/` 创建和试跑新 skill
-2. 连续沉淀高质量内容样本
-3. 用 `lute-skills-eval` 做质量评估
-4. 用 `lute-skills-opt` 做针对性优化
-5. 达标后迁移到 `skills/` 正式发布
+Do not describe fixture, dry-run, manifest-only, or repository-local package results as customer approval, provider calls, platform reads, production writes, live sends, or business outcome proof.
 
-## 当前孵化中的重点 Skill
-
-`under_review_skill/lute-llm-tech-research/`
-
-用途：
-
-- 每日跟踪 Cursor、Claude Code、Claude Code Skills 及相邻主题
-- 输出“值得学习、可立即实践”的 Markdown 总结
-- 支持 Cursor automation 每日自动产出
-
-相关文件：
-
-- `under_review_skill/lute-llm-tech-research/automation/cursor-automation-task-final.md`
-- `under_review_skill/lute-llm-tech-research/automation/cursor-automation-setup.md`
-- `under_review_skill/lute-llm-tech-research/test/`
-
-## 常用命令
-
-### 1) Skill 结构校验
+## Common Commands
 
 ```bash
-python skills/lute-skills-creator/scripts/validate-skill.py ./path/to/skill
+python3 -m pytest tests/layout --maxfail=1
+python3 -m py_compile layout/scripts/*.py tests/layout/*.py
+python3 layout/scripts/sync_skills.py --repo-root . --dry-run
+python3 layout/scripts/sync_master_index.py --repo-root . --dry-run
+python3 layout/scripts/validate_graph_consistency.py
+python3 layout/scripts/plan_production_readonly_evidence.py --root . --strict
+python3 layout/scripts/build_l3_readonly_evidence_registry.py --root . --strict
+python3 layout/scripts/plan_l4_authorization_boundary.py --root . --strict
+python3 layout/scripts/plan_historical_skill_name_governance.py --root . --strict
 ```
 
-### 2) 结构化索引同步
+## Maintenance Principles
 
-```bash
-python layout/scripts/sync_skills.py
-```
+- Treat `layout/skills_structure.csv` as the visible source of truth for active skills.
+- Prefer updating existing docs over creating parallel status notes.
+- Keep drafts under `drafts/`, temporary outputs under `tmp/`, and historical assets under `archive/`.
+- New formal Markdown documents need YAML frontmatter.
+- Keep generated evidence package metadata commit-bound: commit code/docs changes first, then regenerate package JSON/MD and registries.
+- Keep broad historical draft PRs as index PRs; extract reviewable changes into narrow PRs before merging.
 
-### 3) 评估与优化（按需）
+## License
 
-```text
-/lute-skills-eval /path/to/skill
-/lute-skills-opt /path/to/report
-```
-
-## 维护原则
-
-- 目录名与 `SKILL.md` frontmatter 的 `name` 保持一致
-- `SKILL.md` 保持简洁，细节尽量放到 `references/`、`examples/`、`scripts/`
-- 孵化区的 `test/` 只存实际学习总结内容，不存评估报告
-- 发布前至少完成一次评估和一次优化闭环
-
-## 许可证
-
-见 [LICENSE](LICENSE)。
+See [LICENSE](LICENSE).

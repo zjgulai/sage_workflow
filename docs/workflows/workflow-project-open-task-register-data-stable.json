@@ -1,0 +1,161 @@
+{
+  "schema_version": "2026-06-28.project-open-task-register.v1",
+  "created": "2026-06-28",
+  "updated": "2026-06-28",
+  "register_id": "lute-skills-starlink-open-task-register",
+  "repository_commit": "05b068d363c424da1038c2da00849b6953d75412",
+  "evidence_grade": "L2-fixture-or-dry-run plus repository-local documentation audit",
+  "network_access_required": false,
+  "external_system_read_performed": false,
+  "live_side_effect_performed": false,
+  "github_read_performed": true,
+  "github_pr_close_performed": true,
+  "open_github_pr_count": 1,
+  "closed_historical_draft_index_pr_count": 1,
+  "open_github_issue_count": 0,
+  "pr2_residual_triage": {
+    "triage_doc": "docs/workflows/workflow-pr2-residual-triage-stable.md",
+    "triage_data": "docs/workflows/workflow-pr2-residual-triage-data-stable.json",
+    "source_pr": "https://github.com/zjgulai/lute_skills_starlink/pull/2",
+    "state_after_close": "CLOSED",
+    "closed_at": "2026-06-28T06:05:14Z",
+    "source_branch_deleted": false,
+    "residual_changed_files": 2036,
+    "residual_insertions": 127715,
+    "residual_deletions": 4054
+  },
+  "baseline_verification": {
+    "tests_layout": "17 passed",
+    "py_compile": "pass",
+    "sync_skills_dry_run": "74 skill dirs",
+    "sync_master_index_dry_run": "skills=74, graph_code_entries=58",
+    "graph_consistency": "pass"
+  },
+  "current_snapshot": {
+    "active_skill_count": 74,
+    "skills_with_fixture_cases": 74,
+    "skills_without_executable_regression_tests": 62,
+    "skills_without_example_docs": 59,
+    "l3_repository_local_package_count": 2,
+    "l3_repository_local_covered_skill_count": 9,
+    "l3_repository_local_artifact_count": 119,
+    "batch3_user_provided_candidate_count": 40,
+    "batch3_recommended_candidate_count": 8,
+    "l4_authorization_boundary_skill_count": 14,
+    "l2_fixture_only_skill_count": 11,
+    "historical_skill_name_open_action_count": 0
+  },
+  "task_groups": [
+    {
+      "id": "T1",
+      "title": "Entry documentation state sync",
+      "status": "started_in_this_change",
+      "evidence_grade": "L2-repository-local-doc-audit",
+      "problem": "README, CLAUDE, and layout README contained stale counts and older operating model language.",
+      "next_action": "Keep entry docs linked to this register and rerun baseline gates after edits.",
+      "blocked_by": []
+    },
+    {
+      "id": "T2",
+      "title": "PR #2 historical draft/index triage",
+      "status": "completed_closed_historical_index_pr",
+      "evidence_grade": "L1-github-metadata-read plus github-pr-close-action",
+      "problem": "PR #2 remained open as a broad draft index branch, was conflicting, and still contained a 2036-file residual diff after prior narrow extractions.",
+      "next_action": "Keep PR #2 closed. Continue valuable residuals through T9 and T10 only.",
+      "blocked_by": []
+    },
+    {
+      "id": "T3",
+      "title": "Executable skill regression coverage",
+      "status": "pending_batch_execution",
+      "evidence_grade": "L2-fixture-inventory",
+      "problem": "All 74 skills have fixture cases, but 62 skills still lack executable tests/test_*.py regression files.",
+      "next_action": "Create deterministic regression tests in batches, prioritizing Batch3 recommended and L4 boundary skills.",
+      "blocked_by": []
+    },
+    {
+      "id": "T4",
+      "title": "Success-case example documentation coverage",
+      "status": "pending_batch_execution",
+      "evidence_grade": "L2-fixture-inventory",
+      "problem": "59 skills still lack examples/*.md success-case documentation.",
+      "next_action": "Generate stable example docs from existing tests/cases outputs without upgrading evidence beyond L2.",
+      "blocked_by": []
+    },
+    {
+      "id": "T5",
+      "title": "Batch3 user-provided read-only export intake",
+      "status": "blocked_waiting_for_user_redacted_exports",
+      "evidence_grade": "L2-fixture-or-dry-run",
+      "problem": "40 Batch3 candidates need user-provided redacted read-only export manifests before any L3 production-read-only claim.",
+      "next_action": "Use manifest template and validator on incoming tmp/outputs manifests; do not read or embed source export content before validation.",
+      "blocked_by": [
+        "user-provided redacted export manifests"
+      ]
+    },
+    {
+      "id": "T6",
+      "title": "L4 authorization boundary execution",
+      "status": "blocked_waiting_for_authorization",
+      "evidence_grade": "L2-fixture-or-dry-run",
+      "problem": "14 skills involve send, publish, pricing, inventory, supplier, logistics, ad account, restore, or production write risks.",
+      "next_action": "Keep these skills capped below L4 until explicit human authorization records and execution logs exist.",
+      "blocked_by": [
+        "human authorization",
+        "live execution logs"
+      ]
+    },
+    {
+      "id": "T7",
+      "title": "L2 fixture-only skill promotion strategy",
+      "status": "pending_design",
+      "evidence_grade": "L2-fixture-or-dry-run",
+      "problem": "11 creative, generative, or metadata-limited skills cannot be proven by read-only observation alone.",
+      "next_action": "Define separate quality rubrics or synthetic evaluation gates without claiming L3 production-read-only.",
+      "blocked_by": []
+    },
+    {
+      "id": "T8",
+      "title": "Legacy tests/momcozy directory consolidation",
+      "status": "pending_review",
+      "evidence_grade": "L2-repository-local-inventory",
+      "problem": "68 skills still retain visible legacy tests/momcozy assets alongside normalized tests/cases fixtures.",
+      "next_action": "Decide whether each legacy folder remains useful as historical scenario material or should move to archive/experiments after backup and explicit confirmation.",
+      "blocked_by": [
+        "directory migration confirmation"
+      ]
+    },
+    {
+      "id": "T9",
+      "title": "Remote CI quality gate extraction",
+      "status": "pending_extraction",
+      "evidence_grade": "L1-github-metadata-read",
+      "problem": "Recent PRs report no GitHub check rollup even though local gates pass. A broader draft branch contains additional workflow material that is not yet safely extracted.",
+      "next_action": "Review and extract only .github/workflows/quality-gates.yml into a narrow CI PR if it still matches current repository gates.",
+      "blocked_by": []
+    },
+    {
+      "id": "T10",
+      "title": "Product app prototype extraction decision",
+      "status": "pending_product_code_review",
+      "evidence_grade": "L1-local-diff-inventory",
+      "problem": "PR #2 still contains src/backend and src/frontend prototype product code, but it is mixed with historical governance assets and cannot be merged through the stale broad PR.",
+      "next_action": "Review src/backend and src/frontend against the current product direction, then either extract a product-code PR or archive the prototype decision.",
+      "blocked_by": []
+    }
+  ],
+  "recommended_execution_order": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10"
+  ],
+  "strict_gate_status": "pass",
+  "blocking_issue_count": 0
+}

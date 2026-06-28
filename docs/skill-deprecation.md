@@ -5,7 +5,7 @@ module: skills-governance
 topic: skill-deprecation
 status: stable
 created: 2026-05-31
-updated: 2026-06-15
+updated: 2026-06-28
 owner: self
 source: human+ai
 ---
@@ -104,6 +104,7 @@ source: human+ai
 - [x] 执行第一批归档移动
 - [x] 同步第一批 master_index 与 CSV
 - [x] 完成剩余命名修复与索引收口
-- [x] 2026-06-15 校正历史命名状态口径：上述 4 个历史命名项仍需后续迁移，不得标记为已归档
+- [x] 2026-06-15 校正历史命名状态口径：上述 4 个历史命名项当时仍需后续迁移，不得提前标记为已归档
 - [x] 在独立迁移 PR 中处理 `bm-seo-geo-optimizer`、`scm-inventory-forecast-expert`、`scm-supplier-evaluation`
 - [x] 先恢复或创建 `cbec-product-data-analyzer`，再处理 `cbec-jungle-scout-analyzer`
+- [x] 2026-06-28 复核 `workflow-historical-skill-name-governance-data-stable.json`：`open_action_count=0`，历史命名治理当前无开放动作

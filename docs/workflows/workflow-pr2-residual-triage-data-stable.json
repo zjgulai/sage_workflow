@@ -1,0 +1,103 @@
+{
+  "schema_version": "2026-06-28.pr2-residual-triage.v1",
+  "created": "2026-06-28",
+  "updated": "2026-06-28",
+  "triage_id": "pr2-historical-draft-index-closeout",
+  "repository": "zjgulai/lute_skills_starlink",
+  "source_pr": {
+    "number": 2,
+    "title": "[codex] 收口 Skill L3 证据链与前端一致性治理",
+    "url": "https://github.com/zjgulai/lute_skills_starlink/pull/2",
+    "base_ref": "main",
+    "head_ref": "codex/frontend-ux-e2e-consistency",
+    "state_before_close": "OPEN",
+    "state_after_close": "CLOSED",
+    "is_draft": true,
+    "mergeable_before_close": "CONFLICTING",
+    "closed_at": "2026-06-28T06:05:14Z",
+    "source_branch_deleted": false
+  },
+  "residual_diff_against_origin_main": {
+    "files_changed": 2036,
+    "insertions": 127715,
+    "deletions": 4054,
+    "change_type_counts": {
+      "added": 1327,
+      "deleted": 187,
+      "modified": 83,
+      "renamed_or_copied": 439
+    },
+    "top_level_clusters": [
+      {
+        "path": "skills",
+        "changed_file_count": 1166
+      },
+      {
+        "path": "archive",
+        "changed_file_count": 547
+      },
+      {
+        "path": "docs",
+        "changed_file_count": 99
+      },
+      {
+        "path": "layout",
+        "changed_file_count": 74
+      },
+      {
+        "path": "drafts",
+        "changed_file_count": 43
+      },
+      {
+        "path": "src",
+        "changed_file_count": 39
+      }
+    ],
+    "notable_extractable_residuals": [
+      {
+        "path": ".github/workflows/quality-gates.yml",
+        "category": "ci",
+        "recommended_task": "T9"
+      },
+      {
+        "path": "src/backend",
+        "category": "product-code-prototype",
+        "recommended_task": "T10"
+      },
+      {
+        "path": "src/frontend",
+        "category": "product-code-prototype",
+        "recommended_task": "T10"
+      }
+    ],
+    "sampled_deletion_pattern": "legacy skills/*/tests/momcozy assets and one obsolete cbec-jungle-scout-analyzer skill tree appear in the deletion set; these require separate migration/review, not broad PR merge"
+  },
+  "decision": {
+    "outcome": "closed_historical_draft_index_pr",
+    "direct_merge_allowed": false,
+    "reason": "The residual PR is still draft, conflicting, and far too broad for atomic review after previous narrow extractions. Valuable residuals are tracked as separate follow-up tasks instead of being merged through PR #2.",
+    "follow_up_tasks": [
+      "T9: extract CI quality gate material as a narrow reviewable PR",
+      "T10: review and decide whether to extract product app prototype code as a separate product-code branch"
+    ]
+  },
+  "evidence_boundary": {
+    "grade": "L1-github-metadata-read plus github-pr-close-action",
+    "github_read_performed": true,
+    "github_pr_close_performed": true,
+    "provider_call_performed": false,
+    "production_read_performed": false,
+    "production_write_performed": false,
+    "customer_live_side_effect_performed": false,
+    "source_branch_deleted": false
+  },
+  "verification_commands": [
+    "git fetch origin --prune",
+    "gh pr view 2 --json number,title,state,isDraft,url,baseRefName,headRefName,mergeable,updatedAt,statusCheckRollup",
+    "git diff --shortstat origin/main...origin/codex/frontend-ux-e2e-consistency",
+    "git diff --name-status origin/main...origin/codex/frontend-ux-e2e-consistency",
+    "gh pr close 2 --comment <closeout comment>",
+    "gh pr view 2 --json number,state,isDraft,closedAt,url,headRefName,mergeable"
+  ],
+  "strict_gate_status": "pass"
+}
