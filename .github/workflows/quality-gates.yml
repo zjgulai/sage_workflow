@@ -1,0 +1,102 @@
+name: Quality Gates
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "codex/**"
+      - "cursor/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-gates:
+    name: Python layout and stable skill regressions
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest pyyaml
+
+      - name: Compile layout scripts and tests
+        run: python -m py_compile layout/scripts/*.py tests/layout/*.py
+
+      - name: Run layout tests
+        run: python -m pytest tests/layout --maxfail=1
+
+      - name: Run stable skill case regression tests
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          test_files = sorted(str(path) for path in Path("skills").glob("*/tests/test_*case_regressions.py"))
+          if not test_files:
+              print("No stable skill case regression tests found.")
+              raise SystemExit(0)
+
+          subprocess.check_call([sys.executable, "-m", "pytest", *test_files])
+          PY
+
+  governance-gates:
+    name: Governance evidence gates
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest pyyaml
+
+      - name: Check skill CSV sync
+        run: python layout/scripts/sync_skills.py --repo-root . --dry-run
+
+      - name: Check master index sync
+        run: python layout/scripts/sync_master_index.py --repo-root . --dry-run
+
+      - name: Validate graph consistency
+        run: python layout/scripts/validate_graph_consistency.py
+
+      - name: Plan production read-only evidence boundary
+        run: python layout/scripts/plan_production_readonly_evidence.py --root . --strict
+
+      - name: Build L3 read-only evidence registry
+        run: python layout/scripts/build_l3_readonly_evidence_registry.py --root . --strict
+
+      - name: Plan Batch3 user-provided export candidates
+        run: python layout/scripts/plan_l3_batch3_candidate_strategy.py --root . --strict
+
+      - name: Plan L4 authorization boundary
+        run: python layout/scripts/plan_l4_authorization_boundary.py --root . --strict
+
+      - name: Plan historical skill-name governance
+        run: python layout/scripts/plan_historical_skill_name_governance.py --root . --strict
