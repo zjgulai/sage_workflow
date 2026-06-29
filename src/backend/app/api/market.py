@@ -4,6 +4,7 @@ Skill Market API — publish, browse, install third-party Skills.
 import os
 import shutil
 from pathlib import Path
+import re
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
@@ -70,12 +71,21 @@ def install_skill_real(skill_id: str):
     if not skill:
         raise HTTPException(404, "Skill not found in market")
 
+    # Validate skill name format (kebab-case, alphanumeric + hyphens only)
+    if not re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$', skill["name"]):
+        raise HTTPException(400, f"Invalid skill name format: {skill['name']}")
+
     try:
         from app.core.config import get_settings
-        target_dir = get_settings().repository_root / "skills" / skill["name"]
+        skills_root = get_settings().repository_root / "skills"
     except Exception:
-        # Fallback: derive from current file location
-        target_dir = Path(__file__).resolve().parent.parent.parent.parent.parent / "skills" / skill["name"]
+        skills_root = Path(__file__).resolve().parent.parent.parent.parent.parent / "skills"
+
+    target_dir = (skills_root / skill["name"]).resolve()
+
+    # Path traversal protection: ensure target is within skills/ directory
+    if not str(target_dir).startswith(str(skills_root.resolve())):
+        raise HTTPException(400, "Invalid skill path")
 
     if target_dir.exists():
         return {"success": True, "data": {"status": "already_installed", "name": skill["name"], "path": str(target_dir)}}
@@ -109,7 +119,12 @@ compatibility:
 - Market ID: {skill["id"]}
 - Installed: {datetime.now().isoformat()}
 '''
-    (target_dir / "SKILL.md").write_text(skill_md, encoding="utf-8")
+    skill_md_path = target_dir / "SKILL.md"
+    skill_md_path.write_text(skill_md, encoding="utf-8")
+    if skill_md_path.stat().st_size > 65536:  # 64KB limit
+        import shutil
+        shutil.rmtree(target_dir)
+        raise HTTPException(400, "SKILL.md exceeds maximum size of 64KB")
     (scripts_dir / "__init__.py").touch()
 
     return {"success": True, "data": {"installed": skill["name"], "version": skill["version"], "path": str(target_dir), "message": f"Skill '{skill['name']}' installed to skills/ directory"}}

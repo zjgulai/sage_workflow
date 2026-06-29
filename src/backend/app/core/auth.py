@@ -13,7 +13,11 @@ from app.core.database import get_db
 
 import os
 
-SECRET_KEY = os.environ.get("LUTE_SECRET_KEY", "lute-starlink-dev-key-change-in-production")
+SECRET_KEY = os.environ.get("LUTE_SECRET_KEY", "")
+if not SECRET_KEY:
+    import warnings
+    warnings.warn("LUTE_SECRET_KEY not set — using insecure default. Set LUTE_SECRET_KEY in production.")
+    SECRET_KEY = "lute-starlink-dev-key-change-in-production"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 480  # 8 hours
 

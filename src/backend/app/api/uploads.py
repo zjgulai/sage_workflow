@@ -38,7 +38,11 @@ async def upload_file(
         raise HTTPException(404, "Workspace not found")
 
     os.makedirs(UPLOAD_DIR, exist_ok=True)
-    file_path = os.path.join(UPLOAD_DIR, f"{workspace_id}_{file.filename}")
+    import uuid as _uuid, re as _re
+    safe_name = _re.sub(r'[^a-zA-Z0-9._-]', '_', file.filename or "upload")
+    file_path = os.path.join(UPLOAD_DIR, f"{_uuid.uuid4().hex[:8]}_{workspace_id}_{safe_name}")
+    if not Path(file_path).resolve().is_relative_to(Path(UPLOAD_DIR).resolve()):
+        raise HTTPException(400, "Invalid file path")
 
     # Validate file size before writing
     content = await file.read()

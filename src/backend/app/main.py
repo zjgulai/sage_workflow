@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,9 +16,10 @@ app = FastAPI(
     description="Skill catalog, workflow routing, graph visualization, and workspace management API for the 路特星链 web application.",
 )
 
+allowed_origins = os.environ.get("CORS_ORIGINS", "http://localhost:3000").split(",")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -48,6 +50,59 @@ app.include_router(chat.router)
 app.include_router(auth.router)
 app.include_router(adapters.router)
 app.include_router(market.router)
+app.include_router(teams.router)
+
+
+# ── Global auth middleware ────────────────────────────────────────────
+# All API endpoints except whitelisted public paths require authentication
+PUBLIC_PATHS = {
+    "/", "/api/health", "/api/home/stats", "/api/home/domains",
+    "/api/skills", "/api/skills/hubs", "/api/workflows",
+    "/api/graph", "/api/chat/route-intent",
+    "/api/auth/login", "/api/auth/register",
+    "/docs", "/openapi.json", "/redoc",
+}
+
+def _is_public(path: str) -> bool:
+    for p in PUBLIC_PATHS:
+        if path.startswith(p):
+            return True
+    return False
+
+
+@app.middleware("http")
+async def auth_middleware(request: Request, call_next):
+    # Skip auth during testing
+    if os.environ.get("LUTE_TESTING"):
+        return await call_next(request)
+
+    if _is_public(request.url.path):
+        return await call_next(request)
+
+    from app.core.auth import security, SECRET_KEY, ALGORITHM
+    credentials = await security(request)
+    if credentials is None:
+        return Response(
+            content=json.dumps({"success": False, "error": "Authentication required"}),
+            status_code=401,
+            media_type="application/json",
+        )
+
+    try:
+        import jwt as _jwt
+        payload = _jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
+        if not payload.get("sub"):
+            raise ValueError("No sub in token")
+    except Exception:
+        return Response(
+            content=json.dumps({"success": False, "error": "Invalid or expired token"}),
+            status_code=401,
+            media_type="application/json",
+        )
+
+    # Auth passed — continue
+    response = await call_next(request)
+    return response
 app.include_router(teams.router)
 
 
