@@ -1,6 +1,10 @@
 """
 Skill Market API — publish, browse, install third-party Skills.
 """
+import os
+import shutil
+from pathlib import Path
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from app.core.database import get_db
@@ -60,12 +64,55 @@ def list_market_skills(
     }
 
 @router.post("/install/{skill_id}")
-def install_skill(skill_id: str):
-    """Mock install a skill from the market."""
+def install_skill_real(skill_id: str):
+    """Install a skill from the market into the local skills/ directory."""
     skill = next((s for s in MOCK_PUBLISHED_SKILLS if s["id"] == skill_id), None)
     if not skill:
         raise HTTPException(404, "Skill not found in market")
-    return {"success": True, "data": {"installed": skill["name"], "version": skill["version"], "message": f"Skill '{skill['name']}' installed successfully"}}
+
+    try:
+        from app.core.config import get_settings
+        target_dir = get_settings().repository_root / "skills" / skill["name"]
+    except Exception:
+        # Fallback: derive from current file location
+        target_dir = Path(__file__).resolve().parent.parent.parent.parent.parent / "skills" / skill["name"]
+
+    if target_dir.exists():
+        return {"success": True, "data": {"status": "already_installed", "name": skill["name"], "path": str(target_dir)}}
+
+    # Create minimal skill structure
+    target_dir.mkdir(parents=True, exist_ok=True)
+    scripts_dir = target_dir / "scripts"
+    scripts_dir.mkdir(exist_ok=True)
+
+    # Write SKILL.md
+    from datetime import datetime
+    skill_md = f'''---
+name: {skill["name"]}
+description: |
+  {skill["description"]}
+  Installed from Skill Market by {skill["author"]}.
+version: "{skill["version"]}"
+complexity: "standard"
+compatibility:
+  claude: {{ status: "native" }}
+  cursor: {{ status: "native" }}
+  kimi: {{ status: "native" }}
+---
+
+# {skill["name"]}
+
+{skill["description"]}
+
+## Source
+- Author: {skill["author"]}
+- Market ID: {skill["id"]}
+- Installed: {datetime.now().isoformat()}
+'''
+    (target_dir / "SKILL.md").write_text(skill_md, encoding="utf-8")
+    (scripts_dir / "__init__.py").touch()
+
+    return {"success": True, "data": {"installed": skill["name"], "version": skill["version"], "path": str(target_dir), "message": f"Skill '{skill['name']}' installed to skills/ directory"}}
 
 @router.post("/publish")
 def publish_skill(

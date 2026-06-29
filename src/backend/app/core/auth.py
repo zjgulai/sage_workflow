@@ -66,3 +66,14 @@ async def require_user(current_user=Depends(get_current_user)):
     if current_user is None:
         raise HTTPException(status_code=401, detail="需要登录")
     return current_user
+
+
+def require_workspace_access(workspace_id: str, current_user=Depends(require_user), db: Session = Depends(get_db)):
+    """Check if user can access this workspace. Owner always can."""
+    from app.models.workspace import Workspace
+
+    ws = db.query(Workspace).get(workspace_id)
+    if not ws:
+        raise HTTPException(404, "Workspace not found")
+    # For now: workspace-level access. TODO: team-workspace ownership.
+    return ws

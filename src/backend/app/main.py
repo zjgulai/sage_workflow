@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
-from app.api import adapters, auth, chat, home, skills, workflows, graph, uploads, workspaces, reports, market
+from app.api import adapters, auth, chat, home, skills, workflows, graph, uploads, workspaces, reports, market, teams
 from app.core.database import init_db
 
 app = FastAPI(
@@ -48,6 +48,7 @@ app.include_router(chat.router)
 app.include_router(auth.router)
 app.include_router(adapters.router)
 app.include_router(market.router)
+app.include_router(teams.router)
 
 
 @app.on_event("startup")

@@ -2,6 +2,7 @@
 import { useState, useCallback } from "react";
 import { Topbar } from "./Topbar";
 import { Sidebar } from "./Sidebar";
+import { GlobalSearch } from "./GlobalSearch";
 // Initialize client-side error logging
 import "@/lib/error-logger";
 
@@ -19,6 +20,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Topbar onToggleSidebar={toggleSidebar} />
+      <GlobalSearch />
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div className="sidebar-overlay" onClick={closeSidebar} aria-hidden="true" />

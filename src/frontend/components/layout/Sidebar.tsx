@@ -24,6 +24,24 @@ export function Sidebar({ open, onNavigate }: { open?: boolean; onNavigate?: () 
             ))}
           </div>
         </div>
+
+        <div className="sb-section">
+          <p className="sb-label">快捷操作</p>
+          <div className="sb-links">
+            <Link href="/catalog?domain=Skill管理" className={pathname.includes("catalog") && pathname.includes("Skill") ? "active" : ""}>
+              <span className="sbl-text">创建 Skill</span>
+            </Link>
+            <Link href="/diagnostic" className={pathname === "/diagnostic" ? "active" : ""}>
+              <span className="sbl-text">评估 Skill</span>
+            </Link>
+            <Link href="/run" className={pathname === "/run" ? "active" : ""}>
+              <span className="sbl-text">执行工作流</span>
+            </Link>
+            <Link href="/market" className={pathname === "/market" ? "active" : ""}>
+              <span className="sbl-text">Skill 市场</span>
+            </Link>
+          </div>
+        </div>
       </div>
     </aside>
   );

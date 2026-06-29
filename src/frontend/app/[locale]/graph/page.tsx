@@ -337,6 +337,19 @@ export default function GraphPage() {
     setContextMenu(null);
   }, []);
 
+  const handleDeleteNode = useCallback((nodeId: string) => {
+    if (!svgRef.current) return;
+    const svg = d3.select(svgRef.current);
+    svg.selectAll<SVGGElement, any>("g.node").filter(d => d.id === nodeId).remove();
+    svg.selectAll<SVGLineElement, any>("line").filter((d: any) => {
+      const src = typeof d.source === "object" ? d.source.id : d.source;
+      const tgt = typeof d.target === "object" ? d.target.id : d.target;
+      return src === nodeId || tgt === nodeId;
+    }).remove();
+    if (selectedNode?.id === nodeId) setSelectedNode(null);
+    setContextMenu(null);
+  }, [selectedNode]);
+
   const handleResetLayout = useCallback(() => {
     localStorage.removeItem(LAYOUT_KEY); localStorage.removeItem(PINNED_KEY);
     window.location.reload();
@@ -501,6 +514,12 @@ export default function GraphPage() {
               📌 固定位置
             </button>
           )}
+          <button onClick={() => handleDeleteNode(contextMenu.node.id)}
+            style={{ display: "block", width: "100%", textAlign: "left", padding: "8px 12px", fontSize: 12, color: "#DC2626", cursor: "pointer", background: "none", border: "none", borderRadius: 4, borderTop: "1px solid var(--line)" }}
+            onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "var(--bg)"}
+            onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "transparent"}>
+            🗑️ 从图谱中移除
+          </button>
         </div>
       )}
 
