@@ -1,0 +1,420 @@
+from __future__ import annotations
+
+import copy
+import io
+import csv
+from pathlib import Path
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.orm import Session
+
+from app.core.database import get_db
+from app.core.config import get_settings
+from app.models.workspace import Workspace, WorkflowRun, Job, Report
+from app.schemas.workspace import (
+    WorkspaceCreate,
+    WorkspaceUpdate,
+    WorkspaceResponse,
+    WorkflowRunCreate,
+    WorkflowRunResponse,
+)
+from app.services.routing import RoutingService
+
+router = APIRouter(prefix="/api/workspaces", tags=["Workspaces"])
+
+# ── Workspace CRUD ────────────────────────────────────────────────────────────
+
+
+@router.post("/", response_model=dict)
+def create_workspace(body: WorkspaceCreate, db: Session = Depends(get_db)):
+    """Create a new workspace."""
+    ws = Workspace(name=body.name)
+    db.add(ws)
+    db.commit()
+    db.refresh(ws)
+    return {"success": True, "data": ws}
+
+
+@router.get("/", response_model=dict)
+def list_workspaces(db: Session = Depends(get_db)):
+    """List all workspaces with run counts."""
+    workspaces = db.query(Workspace).order_by(Workspace.updated_at.desc()).all()
+    data = []
+    for ws in workspaces:
+        data.append(
+            WorkspaceResponse(
+                id=ws.id,
+                name=ws.name,
+                created_at=ws.created_at,
+                updated_at=ws.updated_at,
+                run_count=len(ws.runs),
+            ).model_dump()
+        )
+    return {"success": True, "data": data}
+
+
+@router.get("/{workspace_id}", response_model=dict)
+def get_workspace(workspace_id: str, db: Session = Depends(get_db)):
+    """Get workspace with its runs."""
+    ws = db.get(Workspace, workspace_id)
+    if not ws:
+        raise HTTPException(404, "Workspace not found")
+
+    runs = [
+        WorkflowRunResponse(
+            id=r.id,
+            workspace_id=r.workspace_id,
+            template_id=r.template_id,
+            goal=r.goal,
+            status=r.status,
+            created_at=r.created_at,
+            updated_at=r.updated_at,
+            job_count=len(r.jobs),
+        ).model_dump()
+        for r in ws.runs
+    ]
+
+    return {
+        "success": True,
+        "data": {
+            "id": ws.id,
+            "name": ws.name,
+            "created_at": ws.created_at.isoformat(),
+            "updated_at": ws.updated_at.isoformat(),
+            "runs": runs,
+            "uploads": [
+                {
+                    "id": u.id,
+                    "filename": u.filename,
+                    "content_type": u.content_type,
+                    "file_size": u.file_size,
+                    "created_at": u.created_at.isoformat(),
+                }
+                for u in ws.uploads
+            ],
+        },
+    }
+
+
+@router.patch("/{workspace_id}", response_model=dict)
+def update_workspace(
+    workspace_id: str, body: WorkspaceUpdate, db: Session = Depends(get_db)
+):
+    """Update workspace name."""
+    ws = db.get(Workspace, workspace_id)
+    if not ws:
+        raise HTTPException(404, "Workspace not found")
+    if body.name is not None:
+        ws.name = body.name
+    db.commit()
+    db.refresh(ws)
+    return {"success": True, "data": ws}
+
+
+@router.delete("/{workspace_id}", response_model=dict)
+def delete_workspace(workspace_id: str, db: Session = Depends(get_db)):
+    """Delete a workspace and all associated data."""
+    ws = db.get(Workspace, workspace_id)
+    if not ws:
+        raise HTTPException(404, "Workspace not found")
+    db.delete(ws)
+    db.commit()
+    return {"success": True, "data": {"deleted": workspace_id}}
+
+
+# ── Workflow Run CRUD ────────────────────────────────────────────────────────
+
+
+@router.post("/runs", response_model=dict)
+def create_workflow_run(body: WorkflowRunCreate, db: Session = Depends(get_db)):
+    """Create a new workflow run with auto-generated jobs from template."""
+    ws = db.get(Workspace, body.workspace_id)
+    if not ws:
+        raise HTTPException(404, "Workspace not found")
+
+    run = WorkflowRun(
+        workspace_id=body.workspace_id,
+        template_id=body.template_id,
+        goal=body.goal,
+        status="draft",
+    )
+    db.add(run)
+    db.flush()  # Get run.id before creating jobs
+
+    # Load workflow template from routing service and create jobs
+    rs = RoutingService(get_settings())
+    wf = rs.get_workflow(body.template_id)
+    if wf:
+        for skill_name in wf.get("skills", []):
+            job = Job(
+                workflow_run_id=run.id,
+                skill_name=skill_name,
+                status="pending",
+                input_payload={"goal": body.goal},
+            )
+            db.add(job)
+
+    db.commit()
+    db.refresh(run)
+    return {"success": True, "data": run}
+
+
+@router.get("/runs/{run_id}", response_model=dict)
+def get_workflow_run(run_id: str, db: Session = Depends(get_db)):
+    """Get workflow run details with jobs."""
+    run = db.get(WorkflowRun, run_id)
+    if not run:
+        raise HTTPException(404, "WorkflowRun not found")
+
+    jobs = [
+        {
+            "id": j.id,
+            "skill_name": j.skill_name,
+            "status": j.status,
+            "input_payload": j.input_payload,
+            "output_payload": j.output_payload,
+            "error_message": j.error_message,
+            "created_at": j.created_at.isoformat(),
+        }
+        for j in run.jobs
+    ]
+
+    return {
+        "success": True,
+        "data": {
+            "id": run.id,
+            "workspace_id": run.workspace_id,
+            "template_id": run.template_id,
+            "goal": run.goal,
+            "status": run.status,
+            "created_at": run.created_at.isoformat(),
+            "updated_at": run.updated_at.isoformat(),
+            "jobs": jobs,
+        },
+    }
+
+
+@router.patch("/runs/{run_id}/status", response_model=dict)
+def update_run_status(
+    run_id: str,
+    status: str = Query(..., description="New status: draft|running|completed|failed"),
+    db: Session = Depends(get_db),
+):
+    """Update workflow run status."""
+    valid_statuses = {"draft", "running", "completed", "failed"}
+    if status not in valid_statuses:
+        raise HTTPException(400, f"Invalid status. Must be one of: {valid_statuses}")
+
+    run = db.get(WorkflowRun, run_id)
+    if not run:
+        raise HTTPException(404, "WorkflowRun not found")
+
+    run.status = status
+    db.commit()
+    db.refresh(run)
+    return {"success": True, "data": run}
+
+
+@router.post("/runs/{run_id}/execute", response_model=dict)
+def execute_workflow(
+    run_id: str,
+    real: bool = Query(False, description="Use real script execution (default: simulated)"),
+    db: Session = Depends(get_db),
+):
+    """Execute all jobs in a workflow run (simulated or real)."""
+    run = db.get(WorkflowRun, run_id)
+    if not run:
+        raise HTTPException(404, "WorkflowRun not found")
+
+    # Set run to running
+    run.status = "running"
+
+    # Load template to know skill sequence
+    rs = RoutingService(get_settings())
+    wf = rs.get_workflow(run.template_id)
+
+    if not wf:
+        run.status = "failed"
+        db.commit()
+        raise HTTPException(400, f"Unknown template: {run.template_id}")
+
+    skill_names = wf.get("skills", [])
+    results = []
+    execution_mode = "real" if real else "simulated"
+
+    if real:
+        # ── REAL EXECUTION ─────────────────────────────────────────
+        from app.services.skill_runner import get_runner
+
+        runner = get_runner()
+
+        # Gather upload data as input context
+        workspace = db.get(Workspace, run.workspace_id)
+        upload_context = {}
+        if workspace and workspace.uploads:
+            for u in workspace.uploads:
+                try:
+                    upload_path = Path(u.storage_path)
+                    if upload_path.exists():
+                        content = upload_path.read_text(encoding="utf-8", errors="replace")
+                        reader = csv.DictReader(io.StringIO(content))
+                        sample_rows = [dict(row) for row in list(reader)[:5]]
+                        upload_context[u.filename] = {
+                            "row_count": u.row_count,
+                            "columns": u.parsed_schema.get("columns", []),
+                            "sample": sample_rows,
+                        }
+                except Exception:
+                    pass
+
+        combined_input = {
+            "goal": run.goal,
+            "template_id": run.template_id,
+            "workflow_name": wf["name"],
+            "uploads": upload_context,
+        }
+
+        # Execute each skill in sequence
+        chain_results = runner.execute_chain(skill_names, combined_input, timeout_seconds=60.0)
+
+        for idx, (skill_name, exec_result) in enumerate(zip(skill_names, chain_results)):
+            # Update job record
+            job = (
+                db.query(Job)
+                .filter(Job.workflow_run_id == run_id, Job.skill_name == skill_name)
+                .first()
+            )
+            if not job:
+                job = Job(
+                    workflow_run_id=run_id,
+                    skill_name=skill_name,
+                )
+                db.add(job)
+                db.flush()
+
+            job.status = exec_result.status
+            job.input_payload = combined_input
+            job.output_payload = exec_result.output
+            if exec_result.error:
+                job.error_message = exec_result.error
+
+            results.append({
+                "skill": skill_name,
+                "status": exec_result.status,
+                "exit_code": exec_result.exit_code,
+                "output_summary": _summarize_output(exec_result.output),
+                "duration_ms": exec_result.duration_ms,
+                "error": exec_result.error[:300] if exec_result.error else "",
+            })
+
+        # Determine overall status
+        all_completed = all(r["status"] == "completed" for r in results)
+        run.status = "completed" if all_completed else "failed"
+
+    else:
+        # ── SIMULATED EXECUTION (existing logic) ───────────────────
+        for idx, skill_name in enumerate(skill_names):
+            job = (
+                db.query(Job)
+                .filter(Job.workflow_run_id == run_id, Job.skill_name == skill_name)
+                .first()
+            )
+            if not job:
+                job = Job(
+                    workflow_run_id=run_id,
+                    skill_name=skill_name,
+                )
+                db.add(job)
+                db.flush()
+
+            job.status = "completed"
+            job.input_payload = {"goal": run.goal, "skill": skill_name}
+            job.output_payload = {
+                "status": "ok",
+                "summary": f"Simulated execution of {skill_name}",
+                "key_findings": [f"Finding {i+1} for {skill_name}" for i in range(3)],
+            }
+            results.append({
+                "skill": skill_name,
+                "status": "completed",
+                "output_summary": f"Simulated output for {skill_name}",
+            })
+
+        run.status = "completed"
+
+    # ── Generate report skeleton ───────────────────────────────────
+    existing_report = (
+        db.query(Report).filter(Report.workflow_run_id == run_id).first()
+    )
+    if not existing_report:
+        # Build evidence and actions from real results
+        evidence = {
+            "template_id": run.template_id,
+            "workflow_name": wf["name"],
+            "jobs": skill_names,
+            "execution_mode": execution_mode,
+        }
+        actions = []
+        for r in results:
+            status_label = "✅" if r["status"] == "completed" else "❌" if r["status"] == "failed" else "⏸️"
+            actions.append({
+                "action": f"{status_label} {r['skill']}: {r.get('output_summary', '')[:80]}",
+                "skill": r["skill"],
+                "status": r["status"],
+            })
+
+        # Determine verdict based on results
+        completed_count = sum(1 for r in results if r["status"] == "completed")
+        failed_count = sum(1 for r in results if r["status"] == "failed")
+        if completed_count == len(results):
+            verdict = "go"
+            score = 85.0
+        elif failed_count > 0:
+            verdict = "no_go"
+            score = 25.0
+        else:
+            verdict = "hold"
+            score = 50.0
+
+        report = Report(
+            workflow_run_id=run_id,
+            title=f"{wf['name']} · 分析报告",
+            summary=f"基于 {run.template_id} 工作流的{execution_mode}执行分析报告。涉及 {len(skill_names)} 个 Skill，{completed_count} 成功，{failed_count} 失败。",
+            verdict=verdict,
+            score=score,
+            evidence=evidence,
+            actions=actions,
+            next_recommendations=[
+                "查看各 Skill 输出详情",
+                "确认行动项优先级",
+            ] + ([f"排查失败 Skill: {[r['skill'] for r in results if r['status']=='failed']}"] if failed_count > 0 else []),
+        )
+        db.add(report)
+
+    db.commit()
+    db.refresh(run)
+
+    return {
+        "success": True,
+        "data": {
+            "run_id": run.id,
+            "status": run.status,
+            "execution_mode": execution_mode,
+            "results": results,
+        },
+    }
+
+
+def _summarize_output(output: dict) -> str:
+    """从 Skill 输出中提取简短摘要。"""
+    if not output:
+        return ""
+    for key in ("summary", "message", "result", "raw_output"):
+        val = output.get(key)
+        if val and isinstance(val, str):
+            return val[:100]
+    # Take first string value
+    for val in output.values():
+        if isinstance(val, str) and val.strip():
+            return val.strip()[:100]
+    return str(list(output.keys())) if output else ""

@@ -24,6 +24,18 @@ class Settings(BaseModel):
     def routing_rules_path(self) -> Path:
         return self.repository_root / "layout" / "routing_rules.yaml"
 
+    @property
+    def master_index_path(self) -> Path:
+        return self.repository_root / "layout" / "skills_master_index.yaml"
+
+    @property
+    def graph_node_map_path(self) -> Path:
+        return self.repository_root / "layout" / "graph-testing" / "graph-node-map.csv"
+
+    @property
+    def graph_edge_map_path(self) -> Path:
+        return self.repository_root / "layout" / "graph-testing" / "graph-edge-map-normalized.csv"
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

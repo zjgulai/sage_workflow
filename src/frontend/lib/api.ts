@@ -1,102 +1,97 @@
-export type SkillSummary = {
-  name: string;
-  business_domain: string;
-  tech_type: string;
-  description: string;
-  core_function: string;
-  input: string;
-  output: string;
-  related_skills: string[];
-  ecommerce_scenarios: string[];
-  complexity: string;
-  quick_tip: string;
-};
+import { Skill, Workflow, GraphData, DomainInfo, HomeStats, Workspace, WorkflowRun, JobDetail, ReportData, UploadResult, RouteIntentResult } from './types';
 
-export type SkillCatalogResponse = {
-  total: number;
-  skills: SkillSummary[];
-};
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
-export type WorkflowTemplate = {
-  id: string;
-  name: string;
-  domain: string;
-  business_goal: string;
-  required_inputs: string[];
-  nodes: string[];
-  recommended_outputs: string[];
-};
-
-export type RouteRule = {
-  rule_id: string;
-  route_group: string;
-  from_code: string;
-  to_code: string;
-  condition: string;
-  threshold: number;
-  priority: number;
-  fallback: string;
-  conflict_codes: string[];
-  description: string;
-};
-
-export type ConflictCode = {
-  code: string;
-  description: string;
-  arbitration: string;
-};
-
-export type RoutingRulesResponse = {
-  version: string;
-  updated: string;
-  total: number;
-  conflict_codes: ConflictCode[];
-  rules: RouteRule[];
-};
-
-export type RouteIntentResponse = {
-  workflow_id: string;
-  confidence: number;
-  reason: string;
-  entry_skills: string[];
-  next_steps: string[];
-};
-
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
-
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...init?.headers
-    }
-  });
-
-  if (!response.ok) {
-    throw new Error(`API request failed: ${response.status} ${response.statusText}`);
+async function fetchAPI<T>(path: string, params?: Record<string, string>, init?: RequestInit): Promise<T> {
+  const url = new URL(path, API_BASE);
+  if (params) {
+    Object.entries(params).forEach(([k, v]) => {
+      if (v) url.searchParams.set(k, v);
+    });
   }
-
-  return (await response.json()) as T;
+  const res = await fetch(url.toString(), init);
+  if (!res.ok) throw new Error(`API ${path} failed: ${res.status}`);
+  return res.json();
 }
 
-export function getSkills(): Promise<SkillCatalogResponse> {
-  return requestJson<SkillCatalogResponse>("/api/skills");
-}
+export const api = {
+  // Home
+  getHomeStats: () => fetchAPI<{ data: HomeStats }>('/api/home/stats'),
+  getHomeDomains: () => fetchAPI<{ data: DomainInfo[] }>('/api/home/domains'),
 
-export function getWorkflows(): Promise<WorkflowTemplate[]> {
-  return requestJson<WorkflowTemplate[]>("/api/workflows");
-}
+  // Skills
+  getSkills: (params?: {
+    search?: string; domain?: string; tech_type?: string;
+    complexity?: string; page?: number; page_size?: number; sort?: string;
+  }) => fetchAPI<{ data: Skill[]; meta: any }>('/api/skills', params as any),
 
-export function getRoutingRules(routeGroup?: string): Promise<RoutingRulesResponse> {
-  const query = routeGroup ? `?route_group=${encodeURIComponent(routeGroup)}` : "";
-  return requestJson<RoutingRulesResponse>(`/api/routing-rules${query}`);
-}
+  getSkill: (name: string) => fetchAPI<{ data: Skill }>(`/api/skills/${encodeURIComponent(name)}`),
 
-export function routeIntent(intent: string): Promise<RouteIntentResponse> {
-  return requestJson<RouteIntentResponse>("/api/route-intent", {
-    method: "POST",
-    body: JSON.stringify({ intent })
-  });
-}
+  getHubs: () => fetchAPI<{ data: Skill[] }>('/api/skills/hubs'),
+
+  getSkillRoutes: (name: string) =>
+    fetchAPI<{ data: { as_from: any[]; as_to: any[] } }>(`/api/skills/${encodeURIComponent(name)}/routes`),
+
+  // Workflows
+  getWorkflows: () => fetchAPI<{ data: Workflow[] }>('/api/workflows'),
+  getWorkflow: (id: string) => fetchAPI<{ data: Workflow }>(`/api/workflows/${id}`),
+
+  // Graph
+  getGraph: (domain?: string) =>
+    fetchAPI<{ data: GraphData }>('/api/graph', domain ? { domain } : undefined),
+
+  // Workspaces
+  createWorkspace: (name: string) =>
+    fetchAPI<{ success: boolean; data: Workspace }>('/api/workspaces', undefined, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name }),
+    }),
+
+  getWorkspace: (id: string) =>
+    fetchAPI<{ success: boolean; data: Workspace & { runs: WorkflowRun[] } }>(`/api/workspaces/${id}`),
+
+  // Workflow Runs
+  createWorkflowRun: (data: { workspace_id: string; template_id: string; goal: string }) =>
+    fetchAPI<{ success: boolean; data: WorkflowRun }>('/api/workflow-runs', undefined, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    }),
+
+  getWorkflowRun: (id: string) =>
+    fetchAPI<{ success: boolean; data: WorkflowRun & { jobs: JobDetail[] } }>(`/api/workflow-runs/${id}`),
+
+  executeWorkflowRun: (id: string) =>
+    fetchAPI<{ success: boolean; data: WorkflowRun }>(`/api/workflow-runs/${id}/execute`, undefined, {
+      method: 'POST',
+    }),
+
+  // Uploads
+  uploadFile: async (workspaceId: string, file: File): Promise<UploadResult> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('workspace_id', workspaceId);
+    const res = await fetch(`${API_BASE}/api/uploads/?workspace_id=${workspaceId}`, {
+      method: 'POST',
+      body: formData,
+    });
+    if (!res.ok) throw new Error(`Upload failed: ${res.status}`);
+    return res.json();
+  },
+
+  // Reports
+  getReport: (id: string) =>
+    fetchAPI<{ success: boolean; data: ReportData }>(`/api/reports/${id}`),
+
+  createReport: (runId: string) =>
+    fetchAPI<{ success: boolean; data: ReportData }>('/api/reports/', undefined, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ run_id: runId }),
+    }),
+
+  // Chat / Route Intent
+  getChatRoute: (query: string) =>
+    fetchAPI<{ success: boolean; data: RouteIntentResult }>(`/api/chat/route-intent?query=${encodeURIComponent(query)}`),
+};

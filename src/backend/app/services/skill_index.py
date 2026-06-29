@@ -3,14 +3,35 @@ from __future__ import annotations
 import csv
 from functools import cached_property
 
+import yaml
+
 from app.core.config import Settings
-from app.schemas.skill import SkillSummary
+from app.schemas.models import (
+    ComplexityStat,
+    DomainInfo,
+    DomainSkill,
+    DomainStat,
+    HomeStats,
+    SkillSummary,
+)
+
+
+DOMAIN_COLORS = {
+    "跨境电商": "#059669",
+    "知识工程": "#1E40AF",
+    "Skill管理": "#7C3AED",
+    "开发工具": "#64748B",
+    "文档处理": "#D97706",
+    "数据分析": "#0891B2",
+    "数据洞察": "#B68A35",
+}
+
+ORCHESTRATOR_TYPES = {"Orchestrator"}
 
 
 def _split_list(value: str) -> list[str]:
     if not value:
         return []
-
     normalized = value.replace("；", ";").replace("|", ";")
     return [item.strip() for item in normalized.split(";") if item.strip()]
 
@@ -18,6 +39,8 @@ def _split_list(value: str) -> list[str]:
 class SkillIndexService:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
+
+    # ── Raw data loading ──────────────────────────────────────────────────
 
     @cached_property
     def skills(self) -> list[SkillSummary]:
@@ -36,55 +59,158 @@ class SkillIndexService:
                 if row.get("name", "").strip()
             ]
 
+    @cached_property
+    def _master_index(self) -> dict:
+        if not self._settings.master_index_path.exists():
+            return {}
+        with self._settings.master_index_path.open(encoding="utf-8") as f:
+            return yaml.safe_load(f) or {}
+
+    # ── Skill lookup ──────────────────────────────────────────────────────
+
     def list_skills(
         self,
-        q: str | None = None,
+        search: str | None = None,
+        domain: str | None = None,
         tech_type: str | None = None,
         complexity: str | None = None,
+        page: int = 1,
+        page_size: int = 100,  # default: return all 81 skills
+        sort: str = "name",
+        order: str = "asc",
     ) -> list[SkillSummary]:
-        skills = self.skills
+        skills = list(self.skills)
 
-        if q:
-            query = q.casefold()
+        if search:
+            q = search.casefold()
             skills = [
-                skill
-                for skill in skills
-                if query
+                s
+                for s in skills
+                if q
                 in " ".join(
-                    [
-                        skill.name,
-                        skill.description,
-                        skill.core_function,
-                        skill.quick_tip,
-                        skill.tech_type,
-                    ]
+                    [s.name, s.description, s.core_function, s.quick_tip, s.tech_type]
                 ).casefold()
             ]
 
+        if domain:
+            nd = domain.casefold()
+            skills = [s for s in skills if s.business_domain.casefold() == nd]
+
         if tech_type:
-            normalized_type = tech_type.casefold()
-            skills = [
-                skill
-                for skill in skills
-                if skill.tech_type.casefold() == normalized_type
-            ]
+            nt = tech_type.casefold()
+            skills = [s for s in skills if s.tech_type.casefold() == nt]
 
         if complexity:
-            normalized_complexity = complexity.casefold()
-            skills = [
-                skill
-                for skill in skills
-                if skill.complexity.casefold() == normalized_complexity
-            ]
+            nc = complexity.casefold()
+            skills = [s for s in skills if s.complexity.casefold() == nc]
 
-        return skills
+        reverse = order.casefold() == "desc"
+        if sort == "name":
+            skills.sort(key=lambda s: s.name, reverse=reverse)
+        elif sort == "complexity":
+            skills.sort(key=lambda s: s.complexity, reverse=reverse)
+        elif sort == "tech_type":
+            skills.sort(key=lambda s: s.tech_type, reverse=reverse)
+        elif sort == "business_domain":
+            skills.sort(key=lambda s: s.business_domain, reverse=reverse)
+
+        start = (page - 1) * page_size
+        return skills[start : start + page_size]
 
     def get_skill(self, name: str) -> SkillSummary | None:
-        normalized_name = name.casefold()
+        normalized = name.casefold()
         return next(
-            (skill for skill in self.skills if skill.name.casefold() == normalized_name),
-            None,
+            (s for s in self.skills if s.name.casefold() == normalized), None
         )
+
+    # ── Domain aggregation ────────────────────────────────────────────────
+
+    def get_domains(self) -> list[DomainInfo]:
+        domains: dict[str, list[SkillSummary]] = {}
+        for skill in self.skills:
+            domains.setdefault(skill.business_domain, []).append(skill)
+
+        result = []
+        for name, skills in sorted(domains.items()):
+            hub = next(
+                (s.name for s in skills if s.tech_type in ORCHESTRATOR_TYPES),
+                None,
+            )
+            result.append(
+                DomainInfo(
+                    name=name,
+                    count=len(skills),
+                    skills=[
+                        DomainSkill(
+                            name=s.name,
+                            tech_type=s.tech_type,
+                            complexity=s.complexity,
+                        )
+                        for s in skills
+                    ],
+                    hub=hub,
+                    color=DOMAIN_COLORS.get(name, "#64748B"),
+                )
+            )
+        return result
+
+    def get_stats(self) -> HomeStats:
+        total_skills = len(self.skills)
+        hubs = [s for s in self.skills if s.tech_type in ORCHESTRATOR_TYPES]
+        total_hubs = len(hubs)
+
+        # Domain counts
+        domain_counts: dict[str, int] = {}
+        for s in self.skills:
+            domain_counts[s.business_domain] = (
+                domain_counts.get(s.business_domain, 0) + 1
+            )
+        by_domain = sorted(
+            [DomainStat(name=n, count=c) for n, c in domain_counts.items()],
+            key=lambda d: d.count,
+            reverse=True,
+        )
+
+        # Complexity counts
+        complexity_counts: dict[str, int] = {}
+        for s in self.skills:
+            complexity_counts[s.complexity] = (
+                complexity_counts.get(s.complexity, 0) + 1
+            )
+        by_complexity = [
+            ComplexityStat(level=lvl, count=cnt)
+            for lvl, cnt in sorted(complexity_counts.items())
+        ]
+
+        return HomeStats(
+            total_skills=total_skills,
+            total_hubs=total_hubs,
+            total_routes=self._count_routes(),
+            total_workflows=self._count_workflows(),
+            by_domain=by_domain,
+            by_complexity=by_complexity,
+        )
+
+    def get_hubs(self) -> list[SkillSummary]:
+        return [s for s in self.skills if s.tech_type in ORCHESTRATOR_TYPES]
+
+    # ── Helpers ───────────────────────────────────────────────────────────
+
+    def _count_routes(self) -> int:
+        if not self._settings.routing_rules_path.exists():
+            return 0
+        raw = yaml.safe_load(
+            self._settings.routing_rules_path.read_text(encoding="utf-8")
+        )
+        total = 0
+        for group_key in ("cbec_routing", "ecommerce_routing", "ke_routing"):
+            total += len(raw.get(group_key, []))
+        return total
+
+    @staticmethod
+    def _count_workflows() -> int:
+        from app.services.routing import WORKFLOWS
+        return len(WORKFLOWS)
 
     @staticmethod
     def _row_to_skill(row: dict[str, str]) -> SkillSummary:
@@ -96,8 +222,11 @@ class SkillIndexService:
             core_function=row.get("core_function", "").strip(),
             input=row.get("input", "").strip(),
             output=row.get("output", "").strip(),
+            use_cases=row.get("use_cases", "").strip(),
             related_skills=_split_list(row.get("related_skills", "")),
-            ecommerce_scenarios=_split_list(row.get("ecommerce_scenarios", "")),
+            ecommerce_scenarios=row.get("ecommerce_scenarios", "").strip(),
             complexity=row.get("complexity", "").strip(),
+            dependencies=row.get("dependencies", "").strip(),
+            compatibility=row.get("compatibility", "").strip(),
             quick_tip=row.get("quick_tip", "").strip(),
         )

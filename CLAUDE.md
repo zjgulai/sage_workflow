@@ -4,17 +4,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This is `lute-skills-create`, a Skill productivity toolkit for Claude Code that provides a complete closed-loop workflow for Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax.
+This is **路特星链 (lute-skills-create)**, a Skill productivity toolkit for Claude Code that provides a complete closed-loop workflow for Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax.
+
+**Current Scale**:
+- **Script Engine**: 81/81 executable skills, 250 Python files, 46K+ lines
+- **Backend**: FastAPI with 30 Python files, 33 endpoints, SQLite persistence, SkillRunner engine
+- **Frontend**: Next.js 15, 12 pages (App Router), D3 force graph, recharts, custom CSS design system
+- **Deployment**: Docker Compose (backend + frontend)
 
 ### Repo Layout (single source of truth)
 
 All top-level directories have authoritative positioning in `docs/repo-layout.md`. Key rules:
 
-- `skills/` — production-ready Skills only
+- `skills/` — production-ready Skills only (81 executable)
+- `_shared/` — shared pipeline modules imported across skill scripts
 - `under_review_skill/` — incubation; promote to `skills/` after meeting README's promotion bar
 - `core_skills_library/` — strategy notes, methodology references, external skills awaiting review (not routable)
 - `docs/` — specs (Universal Skill Schema, naming, layout, deprecation)
+- `assets/` — architecture diagrams and visual resources
 - `layout/` — governance artifacts (CSV, master_index, routing, sync scripts)
+- `data/` — SQLite database file (runtime persistence)
+- `src/` — application source code:
+  - `src/backend/` — FastAPI backend (Python)
+  - `src/frontend/` — Next.js 15 frontend (TypeScript)
 - `archive/` — deprecated Skills (create as needed)
 
 Before adding a new file, consult the decision tree in `docs/repo-layout.md`.
@@ -27,9 +39,25 @@ Before adding a new file, consult the decision tree in `docs/repo-layout.md`.
 | lute-skills-eval | `skills/lute-skills-eval/` | Six-dimension quality evaluation |
 | lute-skills-opt | `skills/lute-skills-opt/` | Automatic optimization based on evaluation reports |
 
+### Infrastructure Components
+
+| Component | Path | Tech | Purpose |
+|-----------|------|------|---------|
+| Backend API | `src/backend/` | FastAPI + SQLAlchemy | 33 REST endpoints, SQLite persistence, adapter layer |
+| Frontend | `src/frontend/` | Next.js 15 App Router | 12 pages, D3 graph, custom CSS design system |
+| Docker | `docker-compose.yml` | Docker Compose | Production deployment (backend + frontend) |
+
+## Script Engine
+
+Each executable skill in `skills/<name>/scripts/` follows one of two patterns:
+- **`run.py`**: LLM pipeline wrapper (most skills) — reads `_shared/llm_pipeline.py`
+- **`core.py`**: Data processing logic — standalone Python module
+
+Shared modules in `skills/_shared/`: `csv_utils.py`, `file_utils.py`, `json_utils.py`, `llm_pipeline.py`, `logging.py`, `excel_utils.py`, `dataframe_utils.py`
+
 ## Skill Structure
 
-Each Skill follows the Universal Skill Schema. **目录规范的单一权威源是 `docs/universal-skill-schema.md` 的"目录与文件规范"章节**，本文不重复定义优先级，仅给出形态：
+Each Skill follows the Universal Skill Schema. The single authoritative source for directory/file specs is `docs/universal-skill-schema.md`.
 
 ```
 skill-name/
@@ -37,32 +65,11 @@ skill-name/
 ├── README.md             # recommended
 ├── .skill-meta/
 │   └── manifest.yaml     # recommended
-├── references/           # optional (complex 级别推荐)
-├── scripts/              # optional
+├── references/           # optional (complex level recommended)
+├── scripts/              # optional — present for 81 executable skills
 ├── examples/             # optional
 ├── tests/                # optional
 └── assets/               # optional
-```
-
-任何关于"必须/推荐/可选"的语义冲突，以 `docs/universal-skill-schema.md` 为准。
-
-### SKILL.md Frontmatter Template
-
-```yaml
----
-name: skill-name-in-kebab-case
-description: |
-  [Function description] + [When to use] + [Trigger words]
-  Use when user mentions "keyword1", "keyword2", or requests "specific action".
-version: "1.0.0"
-complexity: "standard"  # minimal | standard | complex
-compatibility:
-  claude: { status: "native" }
-  kimi: { status: "native" }
-  cursor: { status: "native" }
-  gpt: { status: "bridge", limitations: ["Progressive Disclosure needs simulation"] }
-  minimax: { status: "bridge", limitations: ["Chinese optimization needed"] }
----
 ```
 
 ## Common Commands
@@ -97,6 +104,19 @@ python skills/lute-skills-creator/scripts/convert-for-model.py ./path/to/skill -
 python layout/scripts/sync_skills.py
 ```
 
+### Backend (development)
+
+```bash
+# Start backend server
+cd src/backend && python -m uvicorn app.main:app --reload
+
+# Start frontend dev server
+cd src/frontend && npm run dev
+
+# Full stack with Docker
+docker compose up --build
+```
+
 ## Key Principles
 
 ### 1. Iron Law Testing (RED → GREEN → REFACTOR → PUBLISH)
@@ -110,8 +130,8 @@ Before creating a Skill, verify that agents fail without it:
 ### 2. CSO (Context-Sensitive Optimization)
 
 Description should describe **trigger conditions**, not workflow:
-- ✅ Good: "Process PDF extraction. Use when user mentions 'PDF to Word', 'extract PDF text'."
-- ❌ Bad: "You can use this skill to process PDFs"
+- Good: "Process PDF extraction. Use when user mentions 'PDF to Word', 'extract PDF text'."
+- Bad: "You can use this skill to process PDFs"
 
 ### 3. Progressive Disclosure
 
@@ -168,13 +188,39 @@ lute-skills-eval → YAML report → lute-skills-opt → Auto-fix + Human review
 
 Target: Score >= 85, no error issues.
 
+### Backend Architecture
+```
+FastAPI app (port 8000)
+├── app/main.py              # Router registration + CORS + startup
+├── app/api/                 # 9 route modules (30 endpoints)
+├── app/services/            # SkillIndex, Routing, GraphData, SkillRunner
+├── app/models/              # SQLAlchemy ORM (5 models)
+├── app/schemas/             # Pydantic request/response schemas
+├── app/adapters/            # External API adapters (Amazon, Reddit, YouTube)
+└── app/core/                # Config, database init
+```
+
+### Frontend Architecture
+```
+Next.js 15 App Router (port 3000)
+├── app/                     # 12 pages (page.tsx)
+├── components/layout/       # AppShell, Topbar, Sidebar
+├── lib/                     # api.ts, types.ts, constants.ts, hooks.ts
+└── app/globals.css          # CSS variables + design system
+```
+
+See `docs/architecture/` for detailed architecture documents.
+
 ## Important Files
 
-- `docs/universal-skill-schema.md` - Complete schema specification
-- `skills/lute-skills-creator/references/step-by-step-guide.md` - Detailed 10-step creation process
-- `skills/lute-skills-creator/references/iron-law-testing.md` - Iron Law methodology
-- `skills/lute-skills-creator/references/cso-optimization.md` - CSO optimization guide
-- `layout/skills_structure.csv` - Skills cheetsheet with all skills metadata
+- `docs/universal-skill-schema.md` — Complete schema specification
+- `docs/architecture/architecture-frontend.md` — Frontend architecture
+- `docs/architecture/architecture-api.md` — API contract documentation
+- `skills/lute-skills-creator/references/step-by-step-guide.md` — Detailed 10-step creation process
+- `skills/lute-skills-creator/references/iron-law-testing.md` — Iron Law methodology
+- `skills/lute-skills-creator/references/cso-optimization.md` — CSO optimization guide
+- `layout/skills_structure.csv` — Skills cheatsheet with all skills metadata
+- `docker-compose.yml` — Full-stack deployment config
 
 ## Writing Style Rules
 

@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          cd src/backend
+          pip install -r requirements.txt
+
+      - name: Syntax check all Python files
+        run: |
+          python3 -c "
+          import py_compile, os
+          errors = []
+          for root, _, files in os.walk('skills'):
+              for f in files:
+                  if f.endswith('.py'):
+                      p = os.path.join(root, f)
+                      try: py_compile.compile(p, doraise=True)
+                      except py_compile.PyCompileError as e: errors.append(f'{p}: {e}')
+          for root, _, files in os.walk('src/backend'):
+              for f in files:
+                  if f.endswith('.py'):
+                      p = os.path.join(root, f)
+                      try: py_compile.compile(p, doraise=True)
+                      except py_compile.PyCompileError as e: errors.append(f'{p}: {e}')
+          if errors:
+              print(f'{len(errors)} compile errors:')
+              for e in errors: print(f'  {e}')
+              exit(1)
+          print('All Python files pass syntax check')
+          "
+
+      - name: Run backend tests
+        run: |
+          cd src/backend
+          PYTHONPATH=. python3 -m pytest tests/ -v --tb=short
+
+      - name: Run shared module tests
+        run: |
+          PYTHONPATH=. python3 skills/_shared/test_shared.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: |
+          cd src/frontend
+          npm ci
+
+      - name: TypeScript check
+        run: |
+          cd src/frontend
+          npx tsc --noEmit 2>&1 | head -50
+          # Don't fail on TS errors yet — just report
+        continue-on-error: true
+
+      - name: Build check
+        run: |
+          cd src/frontend
+          npm run build 2>&1 | tail -20

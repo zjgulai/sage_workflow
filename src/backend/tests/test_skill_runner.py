@@ -1,0 +1,92 @@
+"""Tests for SkillRunner execution engine."""
+import pytest
+from app.services.skill_runner import SkillRunner, ExecutionResult
+
+SKILLS_ROOT = "/Users/pray/project/lute_skills_starlink/skills" if __import__("os").path.isdir("/Users/pray/project/lute_skills_starlink/skills") else "/sessions/great-lucid-goodall/mnt/lute_skills_starlink/skills"  # absolute path
+
+
+@pytest.fixture
+def runner():
+    return SkillRunner(skills_root=SKILLS_ROOT)
+
+
+def test_execute_existing_deterministic_skill(runner):
+    result = runner.execute("kee-anchor-based-text-splitter", {
+        "content": "C1: Intro. C2: Methods.",
+        "anchors": [{"text": "C1:"}, {"text": "C2:"}],
+    })
+    assert result.status == "completed"
+    assert "chunks" in result.output or "result" in result.output
+
+
+def test_execute_skill_not_found(runner):
+    result = runner.execute("nonexistent-skill", {})
+    assert result.status == "skipped"
+
+
+def test_execute_semantic_bucketer(runner):
+    result = runner.execute("kee-semantic-bucketer", {
+        "skus": [
+            {"id": "1", "tags": ["电商", "选品"]},
+            {"id": "2", "tags": ["电商", "选品", "Listing"]},
+            {"id": "3", "tags": ["供应链", "库存"]},
+        ],
+        "threshold": 0.3,
+    })
+    assert result.status == "completed"
+
+
+def test_execute_cross_border_selection(runner):
+    result = runner.execute("cross-border-product-selection", {
+        "asin_list": ["B0EXAMPLE1", "B0EXAMPLE2"],
+    })
+    assert result.status == "completed"
+
+
+def test_execute_chain(runner):
+    results = runner.execute_chain(
+        ["kee-anchor-based-text-splitter", "kee-semantic-bucketer"],
+        {
+            "content": "C1: A. C2: B.",
+            "anchors": [{"text": "C1:"}, {"text": "C2:"}],
+            "skus": [{"id": "1", "tags": ["A", "B"]}],
+        },
+    )
+    assert len(results) == 2
+    assert results[0].status == "completed"
+
+
+def test_execution_result_to_dict():
+    r = ExecutionResult(skill_name="test", status="completed", output={"result": "ok"}, duration_ms=100.0)
+    d = r.to_dict()
+    assert d["skill_name"] == "test"
+    assert d["status"] == "completed"
+    assert d["output"] == {"result": "ok"}
+    assert d["duration_ms"] == 100.0
+
+
+def test_execute_voc_sentiment(runner):
+    result = runner.execute("da-voc-sentiment-analyzer", {
+        "reviews": [
+            {"text": "产品质量很好", "rating": 5},
+            {"text": "物流太慢", "rating": 2},
+            {"text": "一般般", "rating": 3},
+        ],
+    })
+    assert result.status == "completed"
+
+
+def test_execute_supplier_evaluator(runner):
+    result = runner.execute("scm-supplier-evaluator", {
+        "supplier": {
+            "name": "Test Factory",
+            "quality_capability": 8,
+            "production_capacity": 7,
+            "price_competitiveness": 6,
+            "delivery_reliability": 8,
+            "certification_compliance": 7,
+            "financial_stability": 6,
+            "communication": 5,
+        },
+    })
+    assert result.status == "completed"

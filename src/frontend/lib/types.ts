@@ -1,0 +1,179 @@
+export interface Skill {
+  name: string;
+  business_domain: string;
+  tech_type: string;
+  description: string;
+  core_function: string;
+  complexity: 'minimal' | 'standard' | 'complex';
+  compatibility: Record<string, string>;
+  quick_tip: string;
+  ecommerce_scenarios: string;
+  related_skills: string[];
+  input?: string;
+  output?: string;
+  use_cases?: string;
+  dependencies?: string;
+  domain_color?: string;
+  routes_as_from?: RouteRule[];
+  routes_as_to?: RouteRule[];
+}
+
+export interface RouteRule {
+  rule_id: string;
+  from_skill: string;
+  to_skill: string;
+  condition: string;
+  threshold: number;
+  priority: number;
+  fallback: string;
+  conflict_codes: string[];
+  description: string;
+}
+
+export interface Workflow {
+  id: string;
+  name: string;
+  description: string;
+  domain: string;
+  icon: string;
+  color: string;
+  entry_skill: string;
+  skills: string[];
+  route_rule_ids: string[];
+  nodes: WorkflowNode[];
+  edges: WorkflowEdge[];
+}
+
+export interface WorkflowNode {
+  id: string;
+  skill_name: string;
+  role: string;
+  domain: string;
+  complexity: string;
+}
+
+export interface WorkflowEdge {
+  source: string;
+  target: string;
+  rule_id: string;
+  type: 'hard' | 'soft';
+  condition: string;
+  threshold: number;
+}
+
+export interface GraphNode {
+  id: string;
+  name: string;
+  domain: string;
+  tech_type: string;
+  complexity: string;
+  in_degree: number;
+  out_degree: number;
+}
+
+export interface GraphEdge {
+  source: string;
+  target: string;
+  type: string;
+  rule_id?: string;
+}
+
+export interface GraphData {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+}
+
+export interface DomainInfo {
+  name: string;
+  count: number;
+  skills: { name: string; tech_type: string }[];
+  hub: string | null;
+  color: string;
+}
+
+export interface HomeStats {
+  total_skills: number;
+  total_hubs: number;
+  total_routes: number;
+  total_workflows: number;
+  by_domain: { name: string; count: number }[];
+  by_complexity: { level: string; count: number }[];
+}
+
+export interface ApiResponse<T> {
+  data: T;
+  meta?: {
+    total: number;
+    page: number;
+    page_size: number;
+  };
+}
+
+export interface Workspace {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  run_count: number;
+}
+
+export interface WorkflowRun {
+  id: string;
+  workspace_id: string;
+  template_id: string;
+  goal: string;
+  status: 'draft' | 'running' | 'completed' | 'failed';
+  created_at: string;
+  updated_at: string;
+  job_count: number;
+}
+
+export interface JobDetail {
+  id: string;
+  workflow_run_id: string;
+  skill_name: string;
+  status: 'pending' | 'running' | 'completed' | 'failed';
+  input_payload: Record<string, any>;
+  output_payload: Record<string, any>;
+  error_message: string;
+  created_at: string;
+}
+
+export interface UploadInfo {
+  id: string;
+  workspace_id: string;
+  filename: string;
+  content_type: string;
+  file_size: number;
+  row_count: number;
+  created_at: string;
+}
+
+export interface ReportData {
+  id: string;
+  workflow_run_id: string;
+  title: string;
+  summary: string;
+  verdict: 'go' | 'hold' | 'no_go';
+  score: number;
+  evidence: Record<string, any>;
+  actions: Array<{ action: string; skill: string; status: string }>;
+  next_recommendations: string[];
+  created_at: string;
+}
+
+export interface UploadResult {
+  success: boolean;
+  data: { id: string; filename: string; row_count: number; columns: string[] };
+}
+
+export interface RouteIntentResult {
+  detected_category: string;
+  confidence: number;
+  recommended_workflow: string | null;
+  suggested_skills: Array<{ name: string; quick_tip: string; business_domain: string }>;
+  reasoning: string;
+  matched_keywords: string[];
+}
+
+// API_BASE is defined in api.ts — use that or NEXT_PUBLIC_API_URL env var
