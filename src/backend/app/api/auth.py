@@ -47,8 +47,18 @@ def register(body: UserRegister, db: Session = Depends(get_db)):
     }
 
 
+LOGIN_LIMITER: dict[str, list[float]] = {}
+
 @router.post("/login")
 def login(body: UserLogin, db: Session = Depends(get_db)):
+    """Authenticate and return JWT token. Rate limited: 5 attempts per second per username."""
+    import time as _time
+    now = _time.time()
+    timestamps = LOGIN_LIMITER.setdefault(body.username, [])
+    timestamps[:] = [t for t in timestamps if now - t < 1.0]
+    if len(timestamps) >= 5:
+        raise HTTPException(429, "Too many login attempts. Please wait.")
+    timestamps.append(now)
     user = db.query(User).filter(User.username == body.username).first()
     if not user or not verify_password(body.password, user.hashed_password):
         raise HTTPException(401, "用户名或密码错误")
@@ -84,3 +94,9 @@ def get_me(current_user=Depends(require_user)):
             "created_at": current_user.created_at.isoformat(),
         },
     }
+
+@router.post("/refresh")
+def refresh_token(current_user = Depends(require_user)):
+    """Refresh the access token."""
+    token = create_access_token({"sub": current_user.id})
+    return {"success": True, "data": {"access_token": token, "token_type": "bearer"}}

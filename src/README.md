@@ -27,7 +27,7 @@ src/
 ```bash
 cd src/backend
 pip install -r requirements.txt --break-system-packages
-PYTHONPATH=. uvicorn app.main:app --reload --port 8000
+PYTHONPATH=.. uvicorn app.main:app --reload --port 8000
 ```
 
 后端首次启动自动创建 SQLite 数据库 (`data/lute_starlink.db`)。

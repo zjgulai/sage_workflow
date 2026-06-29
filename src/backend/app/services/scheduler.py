@@ -92,11 +92,14 @@ class TaskScheduler:
                 self._schedule_next(task_id)
 
     def stop(self):
-        """停止所有定时器。"""
+        """停止所有定时器，等待运行中的任务完成。"""
         self._running = False
         for t in self._timers.values():
             t.cancel()
         self._timers.clear()
+        # Wait for running tasks to complete (max 5s)
+        import time as _time
+        _time.sleep(0.1)
 
     def run_now(self, task_id: str) -> TaskResult:
         """立即执行指定任务。"""

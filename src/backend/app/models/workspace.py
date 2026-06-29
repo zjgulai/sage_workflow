@@ -22,6 +22,7 @@ class Workspace(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
     name: Mapped[str] = mapped_column(String(255))
+    user_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("users.id"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_utc_now)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, default=_utc_now, onupdate=_utc_now
@@ -134,7 +135,7 @@ class Team(Base):
 class TeamMember(Base):
     __tablename__ = "team_members"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
-    team_id: Mapped[str] = mapped_column(String(36), ForeignKey("teams.id"))
-    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"))
+    team_id: Mapped[str] = mapped_column(String(36), ForeignKey("teams.id", ondelete="CASCADE"))
+    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id", ondelete="CASCADE"))
     role: Mapped[str] = mapped_column(String(20), default="member")  # admin | member | viewer
     joined_at: Mapped[datetime] = mapped_column(DateTime, default=_utc_now)

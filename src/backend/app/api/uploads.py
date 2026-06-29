@@ -64,8 +64,9 @@ async def upload_file(
         rows = list(reader)
         row_count = len(rows)
         parsed_schema = {"columns": reader.fieldnames or []}
-    except Exception:
-        pass
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).warning(f"CSV parse failed for {upload.id}: {e}")
 
     upload = Upload(
         workspace_id=workspace_id,

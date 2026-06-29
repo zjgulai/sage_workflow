@@ -48,11 +48,7 @@ class RateLimiter:
 general_limiter = RateLimiter(requests_per_minute=60, burst=10)
 
 
-import os
-
 async def rate_limit_dependency(request: Request):
-    if os.environ.get("LUTE_TESTING"):
-        return
     client_ip = request.client.host if request.client else "unknown"
     if not general_limiter.is_allowed(client_ip):
         raise HTTPException(429, "Too many requests. Please slow down.")
