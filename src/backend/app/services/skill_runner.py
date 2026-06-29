@@ -111,15 +111,9 @@ class SkillRunner:
             if callable(fn):
                 return fn
 
-        # 2. Pipeline/report functions with specific prefixes (sorted by name match quality)
-        PIPELINE_KEYWORDS = [
-            "generate_", "process_", "run_pipeline", "compute_",
-            "split_document", "bucket_", "analyze_", "calculate_",
-            "forecast_", "chunk_", "extract_", "rank_", "score_",
-            "parse_", "validate_", "detect_",
-        ]
-        pipeline_candidates = []
-        other_candidates = []
+        # 2. Single-parameter functions (safest — just pass input_data)
+        single_param_candidates = []
+        multi_param_candidates = []
         for name in sorted(dir(module)):
             if name.startswith("_"):
                 continue
@@ -131,23 +125,33 @@ class SkillRunner:
                 params = [p for p in sig.parameters.keys() if p not in ("self", "cls")]
                 if not params:
                     continue
-                score = len(set(params) & set(input_data.keys()))
-                if any(name.startswith(kw) for kw in PIPELINE_KEYWORDS):
-                    pipeline_candidates.append((score, len(params), name, obj))
+                required_count = sum(
+                    1 for p in sig.parameters.values()
+                    if p.name not in ("self", "cls") and p.default is inspect.Parameter.empty
+                )
+                overlap = len(set(params) & set(input_data.keys()))
+                # Scoring: prioritize single-param > high-overlap > low-required
+                pref_score = (
+                    100 if len(params) == 1 else  # single-param = best
+                    overlap * 10 - required_count   # more overlap, fewer required
+                )
+                candidate = (pref_score, overlap, -required_count, len(params), name, obj)
+                if len(params) == 1:
+                    single_param_candidates.append(candidate)
                 else:
-                    other_candidates.append((score, len(params), name, obj))
+                    multi_param_candidates.append(candidate)
             except (ValueError, TypeError):
                 continue
 
-        # Pick best pipeline candidate (highest param overlap, then most params)
-        if pipeline_candidates:
-            pipeline_candidates.sort(key=lambda x: (-x[0], -x[1]))
-            return pipeline_candidates[0][3]
+        # Single-param functions are always safe — prefer them
+        if single_param_candidates:
+            single_param_candidates.sort(key=lambda x: -x[0])
+            return single_param_candidates[0][5]
 
-        # Fallback: pick best other candidate
-        if other_candidates:
-            other_candidates.sort(key=lambda x: (-x[0], -x[1]))
-            return other_candidates[0][3]
+        # Multi-param: prefer highest overlap, lowest required args
+        if multi_param_candidates:
+            multi_param_candidates.sort(key=lambda x: (-x[0], x[2]))
+            return multi_param_candidates[0][5]
 
         return None
 
@@ -180,6 +184,18 @@ class SkillRunner:
                 skill_name=skill_name,
                 status="skipped",
                 error=f"Skill directory not found: {skill_name}/scripts/",
+                duration_ms=(time.time() - t0) * 1000,
+            )
+
+        # Step 1.5: Security audit — block critical patterns before loading
+        from app.services.skill_sandbox import audit_skill
+
+        _audit = audit_skill(skill_name, skill_dir)
+        if _audit.blocked:
+            return ExecutionResult(
+                skill_name=skill_name,
+                status="blocked",
+                error=f"Security audit failed: {len(_audit.findings)} critical issues found",
                 duration_ms=(time.time() - t0) * 1000,
             )
 

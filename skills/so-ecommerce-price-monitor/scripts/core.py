@@ -518,3 +518,12 @@ def generate_price_report(price_data: dict, config: dict) -> dict:
         "recommendations": recommendations,
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     }
+
+
+def process(params: dict) -> dict:
+    """Unified entry point for SkillRunner."""
+    if "platform_data" in params:
+        return aggregate_prices(params.get("product_id", "unknown"), params["platform_data"])
+    if "price_data" in params:
+        return generate_price_report(params["price_data"], {})
+    return {"error": "Missing required params"}

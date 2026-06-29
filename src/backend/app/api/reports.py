@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from urllib.parse import quote
+
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -68,3 +71,24 @@ def create_report(
     db.commit()
     db.refresh(report)
     return {"success": True, "data": report}
+
+
+@router.get("/{report_id}/pdf")
+def download_report_pdf(report_id: str, db: Session = Depends(get_db)):
+    """Download report as PDF."""
+    report = db.get(Report, report_id)
+    if not report:
+        raise HTTPException(404, "Report not found")
+
+    from app.services.pdf_exporter import export_report_to_pdf
+
+    pdf_bytes = export_report_to_pdf(report)
+
+    filename = f"report_{report.title[:20]}.pdf"
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f"attachment; filename*=UTF-8''{quote(filename)}"
+        },
+    )

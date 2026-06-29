@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { HomeStats, DomainInfo, Skill } from "@/lib/types";
@@ -34,6 +35,7 @@ export default function Home() {
   const [domains, setDomains] = useState<DomainInfo[]>([]);
   const [activeTab, setActiveTab] = useState("biz");
   const [loading, setLoading] = useState(true);
+  const t = useTranslations("home");
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -53,7 +55,7 @@ export default function Home() {
       {/* Hero */}
       <section className="hero">
         <span className="hero-badge">
-          {error ? "⚠️ 无法连接后端服务" : loading ? "加载中..." : `${stats?.total_skills ?? 81} Skills · ${stats?.total_hubs ?? 5} Hubs · ${stats?.total_routes ?? 48} 路由规则`}
+          {error ? "⚠️ 无法连接后端服务" : loading ? "加载中..." : t("hero_badge", {skills: stats?.total_skills ?? 81, hubs: stats?.total_hubs ?? 5, routes: stats?.total_routes ?? 48})}
         </span>
         <h1>让每一个业务问题上链解决</h1>
         <p className="lead">

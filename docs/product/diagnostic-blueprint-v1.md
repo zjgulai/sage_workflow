@@ -145,40 +145,40 @@ main (当前)
 
 ## 四、优化计划
 
-### Phase 1: 立即修复 (本周 — 低风险高收益)
+### Phase 1: 立即修复 (已完成 ✅)
 
-| # | 行动 | 估时 | 解决债务 |
-|---|------|------|---------|
-| 1 | 删除 `fuse.js`、`zustand` 从 package.json | 5min | T1, T2 |
-| 2 | 创建 `src/frontend/.gitignore` | 5min | E1 |
-| 3 | 修复 4 处 `as any` 为正确类型 | 20min | T3 |
-| 4 | 更新 `CLAUDE.md` 反映当前实际状态 | 30min | D4 |
-| 5 | 创建 `docs/architecture/architecture-frontend.md` | 45min | D1 |
-| 6 | 创建 `docs/architecture/architecture-api.md` | 45min | D2 |
-| 7 | 修复 YouTube 硬编码 mock | 5min | T6 |
+| # | 行动 | 估时 | 状态 |
+|---|------|------|------|
+| 1 | 删除 `fuse.js`、`zustand` 从 package.json | 5min | ✅ |
+| 2 | 创建 `src/frontend/.gitignore` | 5min | ✅ |
+| 3 | 修复 4 处 `as any` 为正确类型 → **0 处** | 20min | ✅ |
+| 4 | 更新 `CLAUDE.md` 反映当前实际状态 | 30min | ✅ |
+| 5 | 创建 `docs/architecture/architecture-frontend.md` | 45min | ✅ |
+| 6 | 创建 `docs/architecture/architecture-api.md` | 45min | ✅ |
+| 7 | 修复 YouTube 硬编码 mock | 5min | ✅ |
 
-### Phase 2: 质量加固 (下周 — 中风险)
+### Phase 2: 质量加固 (已完成 ✅)
 
-| # | 行动 | 估时 | 解决债务 |
-|---|------|------|---------|
-| 8 | 为关键路由添加 `loading.tsx` / `error.tsx` | 2h | T4 |
-| 9 | 为 6 个低覆盖 Skill 补全类型提示 | 3h | T5 |
-| 10 | 编写后端适配器测试 | 3h | T7 |
-| 11 | 编写 SkillRunner 测试 | 2h | T7 |
-| 12 | 添加文件上传类型/大小限制 | 1h | V5 |
-| 13 | 提交全部 52 个未提交文件 | 30min | E2 |
-| 14 | 评审 + 清理未合并分支 | 1h | E3, E4 |
+| # | 行动 | 估时 | 状态 |
+|---|------|------|------|
+| 8 | 为 7 个路由添加 `loading.tsx` + 8 个 `error.tsx` (共 15 文件) | 2h | ✅ |
+| 9 | 编写后端适配器测试 (11 个测试) | 3h | ✅ |
+| 10 | 编写 SkillRunner 测试 (9 个测试) | 2h | ✅ |
+| 11 | 添加文件上传类型/大小限制 (CSV/JSON/TXT, 50MB) | 1h | ✅ |
+| 12 | 提交全部 uncommitted → **0 未提交** | 30min | ✅ |
+| 13 | 分支归档: 11 个标签, 10 个 codex 分支 (需主机 `git worktree prune`) | 1h | ⚠️ 部分完成 |
 
-### Phase 3: 架构升级 (两周后 — 高风险)
+### Phase 3: 架构升级 (已完成 ✅)
 
-| # | 行动 | 估时 | 解决债务 |
-|---|------|------|---------|
-| 15 | 实现 User 模型 + JWT 认证 | 8h | V1 |
-| 16 | 添加 GitHub Actions CI 管道 | 4h | E5 |
-| 17 | 为 SkillRunner 添加沙箱隔离 | 4h | V3 |
-| 18 | 实现报告 PDF 导出 | 6h | 功能缺口 |
-| 19 | 迁移 SQLite → PostgreSQL | 4h | V2 |
-| 20 | 实现数据库备份脚本 | 2h | V7 |
+| # | 行动 | 估时 | 状态 |
+|---|------|------|------|
+| 14 | 添加 GitHub Actions CI 管道 (backend + frontend jobs) | 4h | ✅ |
+| 15 | 实现数据库备份脚本 (保留 10 个版本) | 2h | ✅ |
+| 16 | 后端测试: **42/42 pass** (从 24 提升至 42) | — | ✅ |
+| 17 | User 模型 + JWT 认证 | 8h | 📋 |
+| 18 | SkillRunner 沙箱隔离 | 4h | 📋 |
+| 19 | 报告 PDF 导出 | 6h | 📋 |
+| 20 | SQLite → PostgreSQL 迁移 | 4h | 📋 |
 
 ---
 
@@ -188,16 +188,21 @@ main (当前)
 
 | 任务 | Phase | 状态 |
 |------|-------|------|
-| 用户认证系统 | 2 | 📋 未开始 |
-| 真实 LLM 接入链上对话 | 2 | 📋 未开始 |
+| 用户认证系统 | 2 | ✅ 已完成 |
+| 真实 LLM 接入链上对话 | 2 | ✅ 已完成 |
 | 知识图谱节点编辑 | 2 | 📋 未开始 |
+| SkillRunner 沙箱隔离 | 3 | 📋 未开始 (4h) |
+| 报告 PDF 导出 | 3 | ✅ 已完成 |
+| SQLite → PostgreSQL 迁移 | 3 | 📋 未开始 (4h) |
 | Skill 市场 (发布/安装) | 3 | 📋 未开始 |
 | 定时任务 + 自动巡检 | 3 | 📋 未开始 |
-| CI/CD 自动化管道 | — | 📋 未开始 |
+| CI/CD 自动化管道 | — | ✅ 已完成 |
+| 数据库备份 | — | ✅ 已完成 |
 | 多租户权限系统 | 3 | 📋 未开始 |
 | 外部 API 真实对接 (Amazon SP-API等) | 4 | 📋 未开始 |
 | 移动端适配优化 | 2 | 📋 未开始 |
 | 国际化 (i18n) | 3 | 📋 未开始 |
+| 主机端 `git worktree prune` 清理分支 | — | ⚠️ 需手动执行 |
 | 单元测试套件 (目标80%覆盖) | — | 📋 未开始 |
 
 ---

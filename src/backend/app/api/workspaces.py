@@ -19,6 +19,7 @@ from app.schemas.workspace import (
     WorkflowRunResponse,
 )
 from app.services.routing import RoutingService
+from app.services.skill_sandbox import audit_skill as _audit_skill
 
 router = APIRouter(prefix="/api/workspaces", tags=["Workspaces"])
 
@@ -403,6 +404,21 @@ def execute_workflow(
             "results": results,
         },
     }
+
+
+@router.get("/security/audit/{skill_name}")
+def audit_skill_security(skill_name: str):
+    """Run security audit on a Skill's scripts."""
+    from pathlib import Path
+
+    skills_root = get_settings().repository_root / "skills"
+    scripts_dir = skills_root / skill_name / "scripts"
+
+    if not scripts_dir.exists():
+        raise HTTPException(404, f"Skill not found: {skill_name}")
+
+    result = _audit_skill(skill_name, scripts_dir)
+    return {"success": True, "data": result.to_dict()}
 
 
 def _summarize_output(output: dict) -> str:

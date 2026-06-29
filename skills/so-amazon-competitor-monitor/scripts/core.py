@@ -435,3 +435,26 @@ def generate_competitor_monitor_report(data: dict, config: dict) -> dict:
         "priority_alerts": priority_alerts,
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     }
+
+
+def process(params: dict) -> dict:
+    """Unified entry point for SkillRunner."""
+    if "previous" in params and "current" in params:
+        return {"price_changes": _simple_price_changes(params["current"], params["previous"])}
+    return generate_competitor_monitor_report(params, {})
+
+def _simple_price_changes(current: dict, previous: dict) -> list[dict]:
+    """Simple price change detection for dicts of {sku: price}."""
+    changes = []
+    for sku, price in current.items():
+        prev_price = previous.get(sku)
+        if prev_price is None:
+            changes.append({"sku": sku, "change": "new", "current": price, "severity": "info"})
+        elif isinstance(price, (int, float)) and isinstance(prev_price, (int, float)):
+            pct = (price - prev_price) / prev_price
+            severity = "critical" if abs(pct) > 0.10 else "warning" if abs(pct) > 0.05 else "info"
+            changes.append({"sku": sku, "from": prev_price, "to": price, "change_pct": round(pct*100, 1), "severity": severity})
+    for sku in previous:
+        if sku not in current:
+            changes.append({"sku": sku, "change": "removed", "previous": previous[sku], "severity": "warning"})
+    return changes

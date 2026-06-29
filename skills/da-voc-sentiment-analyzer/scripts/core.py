@@ -22,6 +22,8 @@ from datetime import datetime
 from io import StringIO
 from typing import Any, Optional
 
+import pandas as pd
+
 from skills._shared.data_validator import (
     generate_quality_report as shared_quality_report,
     check_sample_size,
@@ -917,3 +919,11 @@ def _format_voc_report_text(report: dict[str, Any]) -> str:
 
     lines.append("=" * 60)
     return "\n".join(lines)
+
+
+def process(params: dict) -> dict:
+    """Unified entry point for SkillRunner."""
+    reviews = params.get("reviews", params.get("reviews_data", []))
+    if isinstance(reviews, str):
+        reviews = parse_reviews(reviews)
+    return generate_voc_report(reviews, params)

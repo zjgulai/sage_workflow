@@ -9,7 +9,16 @@ async function fetchAPI<T>(path: string, params?: Record<string, string>, init?:
       if (v) url.searchParams.set(k, v);
     });
   }
-  const res = await fetch(url.toString(), init);
+  const token = typeof window !== 'undefined' ? localStorage.getItem('lute_token') : null;
+  const headers: Record<string, string> = { ...((init?.headers as Record<string, string>) || {}) 
+  // Market
+  getMarketSkills: (search?: string, domain?: string) =>
+    fetchAPI<{ success: boolean; data: any[]; meta: any }>('/api/market/skills', { search: search || "", domain: domain || "" }),
+
+  installSkill: (skillId: string) =>
+    fetchAPI<{ success: boolean; data: any }>(`/api/market/install/${encodeURIComponent(skillId)}`, undefined, { method: 'POST' }),
+};  if (token) headers['Authorization'] = `Bearer ${token}`;
+  const res = await fetch(url.toString(), { ...init, headers });
   if (!res.ok) throw new Error(`API ${path} failed: ${res.status}`);
   return res.json();
 }
@@ -62,8 +71,8 @@ export const api = {
   getWorkflowRun: (id: string) =>
     fetchAPI<{ success: boolean; data: WorkflowRun & { jobs: JobDetail[] } }>(`/api/workflow-runs/${id}`),
 
-  executeWorkflowRun: (id: string) =>
-    fetchAPI<{ success: boolean; data: WorkflowRun }>(`/api/workflow-runs/${id}/execute`, undefined, {
+  executeWorkflowRun: (id: string, real: boolean = false) =>
+    fetchAPI<{ success: boolean; data: WorkflowRun }>(`/api/workflow-runs/${id}/execute?real=${real}`, undefined, {
       method: 'POST',
     }),
 
@@ -93,5 +102,32 @@ export const api = {
 
   // Chat / Route Intent
   getChatRoute: (query: string) =>
-    fetchAPI<{ success: boolean; data: RouteIntentResult }>(`/api/chat/route-intent?query=${encodeURIComponent(query)}`),
+    fetchAPI<{ success: boolean; data: RouteIntentResult }>(`/api/chat/route-intent?query=${encodeURIComponent(query)}&use_llm=true`),
+
+  // Auth
+  login: (username: string, password: string) =>
+    fetchAPI<{ success: boolean; data: { access_token: string; token_type: string; user: Record<string, unknown> } }>(
+      '/api/auth/login', undefined, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      }),
+
+  register: (data: { username: string; password: string; email?: string; display_name?: string }) =>
+    fetchAPI<{ success: boolean; data: { access_token: string; token_type: string; user: Record<string, unknown> } }>(
+      '/api/auth/register', undefined, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+
+  getMe: () =>
+    fetchAPI<{ success: boolean; data: Record<string, unknown> }>('/api/auth/me'),
+
+  // Market
+  getMarketSkills: (search?: string, domain?: string) =>
+    fetchAPI<{ success: boolean; data: any[]; meta: any }>('/api/market/skills', { search: search || "", domain: domain || "" }),
+
+  installSkill: (skillId: string) =>
+    fetchAPI<{ success: boolean; data: any }>(`/api/market/install/${encodeURIComponent(skillId)}`, undefined, { method: 'POST' }),
 };

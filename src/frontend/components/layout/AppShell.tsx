@@ -2,6 +2,8 @@
 import { useState, useCallback } from "react";
 import { Topbar } from "./Topbar";
 import { Sidebar } from "./Sidebar";
+// Initialize client-side error logging
+import "@/lib/error-logger";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);

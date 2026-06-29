@@ -36,6 +36,14 @@ class Settings(BaseModel):
     def graph_edge_map_path(self) -> Path:
         return self.repository_root / "layout" / "graph-testing" / "graph-edge-map-normalized.csv"
 
+    @property
+    def database_url(self) -> str:
+        return os.environ.get("DATABASE_URL", f"sqlite:///{self.repository_root}/data/lute_starlink.db")
+
+    @property
+    def is_postgres(self) -> bool:
+        return self.database_url.startswith("postgresql")
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

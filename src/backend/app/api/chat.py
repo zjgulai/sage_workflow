@@ -74,13 +74,60 @@ INTENT_PATTERNS = [
 
 
 @router.get("/route-intent")
-def route_intent(query: str = Query(..., description="User's business request")):
+def route_intent(
+    query: str = Query(..., description="User's business request"),
+    use_llm: bool = Query(False, description="Use LLM for routing"),
+):
     """
     Analyze user intent and recommend matching workflow + skills.
 
-    Simple keyword matching -- no LLM API call needed.
+    Tries LLM-based routing first when use_llm=True, falls back to keyword matching.
     Returns: {detected_category, confidence, recommended_workflow, suggested_skills, reasoning}
     """
+    # Try LLM first if requested
+    if use_llm:
+        from app.services.routing import route_intent_with_llm
+
+        llm_result = route_intent_with_llm(query)
+        if llm_result:
+            # Enrich with skill details
+            si = SkillIndexService(get_settings())
+            skill_details = []
+            for sname in llm_result.get("skills", [])[:6]:
+                try:
+                    s = si.get_skill(sname)
+                    if s:
+                        skill_details.append({
+                            "name": sname,
+                            "quick_tip": s.quick_tip,
+                            "business_domain": s.business_domain,
+                        })
+                    else:
+                        skill_details.append({
+                            "name": sname,
+                            "quick_tip": "",
+                            "business_domain": "",
+                        })
+                except Exception:
+                    skill_details.append({"name": sname, "quick_tip": "", "business_domain": ""})
+
+            return {
+                "success": True,
+                "data": {
+                    "detected_category": llm_result.get("category", "通用"),
+                    "confidence": llm_result.get("confidence", 0.8),
+                    "recommended_workflow": llm_result.get("workflow_id"),
+                    "suggested_skills": skill_details or [
+                        {"name": s, "quick_tip": "", "business_domain": ""}
+                        for s in llm_result.get("skills", [])[:6]
+                    ],
+                    "reasoning": llm_result.get("reasoning", ""),
+                    "matched_keywords": [],
+                    "source": "llm",
+                },
+            }
+
+    # Fall through to keyword matching (existing logic)
     query_lower = query.lower()
 
     # Score each pattern
@@ -106,6 +153,7 @@ def route_intent(query: str = Query(..., description="User's business request"))
                     "'帮我优化广告投放的ROAS'。"
                 ),
                 "related_domains": [],
+                "source": "keyword",
             },
         }
 
@@ -158,5 +206,6 @@ def route_intent(query: str = Query(..., description="User's business request"))
             "suggested_skills": skill_details,
             "reasoning": reasoning,
             "matched_keywords": matched_kw[:8],
+            "source": "keyword",
         },
     }

@@ -164,6 +164,75 @@ def _build_code_to_name() -> dict[str, str]:
 CODE_TO_NAME = _build_code_to_name()
 
 
+def route_intent_with_llm(query: str) -> dict | None:
+    """Use LLM to analyze user intent and recommend skills/workflows.
+
+    Returns a dict with keys: category, workflow_id, reasoning, confidence, skills
+    or None if LLM is unavailable.
+    """
+    try:
+        import sys
+        import os
+
+        # Attempt to import the shared LLM pipeline from the skills directory
+        skills_shared = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.dirname(__file__))),
+            "skills",
+            "_shared",
+        )
+        if skills_shared not in sys.path:
+            sys.path.insert(0, skills_shared)
+
+        # NOTE: LLMPipeline and PromptTemplate are expected to be importable
+        # from the _shared directory of the skills/ tree. If they are not
+        # available at runtime this function returns None, causing the caller
+        # to fall through to keyword-based routing.
+        from skills._shared.llm_pipeline import (  # type: ignore[import-untyped]
+            LLMPipeline,
+            PromptTemplate,
+        )
+
+        template = PromptTemplate(
+            system="你是路特星链的AI助手。分析用户的业务需求，推荐最合适的Skill和工作流。",
+            user="""用户需求: {query}
+
+可用的工作流:
+1. product-selection (选品决策链) - 品类分析、选品矩阵、JTBD验证、Go/No-Go裁决
+2. gtm-launch (上市增长链) - GTM策略、ICP画像、品牌语调、内容生成、外联
+3. operations-optimization (运营优化链) - 销售复盘、Listing优化、PPC审计、竞品监控
+4. supply-chain (供应链控制链) - 库存预测、供应商评估、物流优化
+
+请以JSON格式返回:
+{{"category":"选品决策","workflow_id":"product-selection","reasoning":"...","confidence":0.85,"skills":["skill-name-1","skill-name-2"]}}
+
+只返回JSON，不要其他内容。""",
+            output_format="json",
+            output_schema={
+                "type": "object",
+                "properties": {
+                    "category": {"type": "string"},
+                    "workflow_id": {"type": "string"},
+                    "reasoning": {"type": "string"},
+                    "confidence": {"type": "number"},
+                    "skills": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["category", "reasoning", "confidence"],
+            },
+        )
+
+        pipeline = LLMPipeline()
+        if not pipeline.api_key:
+            return None  # No API key, fall through to keyword matching
+
+        messages = template.render(query=query)
+        result = pipeline.run(messages, template=template)
+        if result.success and result.parsed_json:
+            return result.parsed_json
+    except Exception:
+        pass
+    return None
+
+
 class RoutingService:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings

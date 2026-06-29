@@ -444,3 +444,15 @@ def generate_normalization_report(
             "strategy": strategy,
         },
     }
+
+
+def process(params: dict) -> dict:
+    """Unified entry point for SkillRunner."""
+    skus = params.get("skus", [])
+    fields = params.get("fields", "name")
+    if isinstance(fields, str):
+        fields = [fields]
+    terms = collect_terms(skus, fields)
+    normalized = normalize_case(list(terms.values())[0] if terms else [])
+    equivs = detect_equivalents(normalized, params.get("strategy", "flexible"))
+    return {"terms": terms, "normalized": normalized, "equivalents": equivs, "total_terms": len(normalized)}

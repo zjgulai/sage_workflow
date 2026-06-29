@@ -616,3 +616,11 @@ def split_document(
         "verification": verification,
         "config": resolved_config,
     }
+
+
+def process(params: dict) -> dict:
+    """Unified entry point for SkillRunner."""
+    content = params.get("content", "")
+    anchors = params.get("anchors", [])
+    threshold = params.get("threshold", 0.3)
+    return split_document(content, anchors, {"threshold": threshold})

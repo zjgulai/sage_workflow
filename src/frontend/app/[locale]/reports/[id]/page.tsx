@@ -245,6 +245,35 @@ export default function ReportDetail() {
           </ul>
         )}
       </div>
+
+      {/* Download & Print Buttons */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          marginTop: 24,
+          paddingTop: 20,
+          borderTop: "1px solid var(--line)",
+        }}
+      >
+        <a
+          href={`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/api/reports/${id}/pdf`}
+          target="_blank"
+          rel="noopener"
+          className="btn-primary"
+          style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+        >
+          📥 下载 PDF 报告
+        </a>
+        <button
+          onClick={() => window.print()}
+          className="btn-secondary"
+          style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+        >
+          🖨️ 打印报告
+        </button>
+      </div>
     </div>
   );
 }

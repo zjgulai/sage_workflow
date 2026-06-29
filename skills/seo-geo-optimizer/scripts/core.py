@@ -661,3 +661,26 @@ def generate_geo_optimization_plan(
             "recommendations_count": len(content_recommendations),
         },
     }
+
+
+def process(params: dict) -> dict:
+    """Unified entry point for SkillRunner."""
+    if "product" in params:
+        product = dict(params["product"])
+        # Normalize fields to match generate_product_schema expectations
+        if "offers" not in product:
+            product["offers"] = {
+                "price": product.pop("price", 0),
+                "priceCurrency": product.pop("currency", "USD"),
+                "availability": "https://schema.org/InStock"
+            }
+        if isinstance(product.get("brand"), str):
+            product["brand"] = {"name": product["brand"]}
+        if "url" not in product:
+            product["url"] = product.get("image", "")
+        schema_json = generate_product_schema(product)
+        return {"schema": schema_json, "type": "Product"}
+    if "faqs" in params:
+        schema_json = generate_faq_schema(params["faqs"])
+        return {"schema": schema_json, "type": "FAQPage"}
+    return {"error": "Missing required params (product or faqs)"}

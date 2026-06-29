@@ -91,6 +91,7 @@ export default function RunPage() {
   const [executing, setExecuting] = useState(false);
   const [error, setError] = useState("");
   const [loadingWf, setLoadingWf] = useState(true);
+  const [jobResults, setJobResults] = useState<any[]>([]);
 
   // Fetch workflows on mount
   useEffect(() => {
@@ -114,6 +115,11 @@ export default function RunPage() {
         if (wfRun.status === "completed" || wfRun.status === "failed") {
           setExecuting(false);
           clearInterval(timer);
+          // Fetch job results on completion
+          if (wfRun.status === "completed") {
+            const jobs = (res.data as any)?.jobs || [];
+            setJobResults(jobs);
+          }
         }
       } catch {
         clearInterval(timer);
@@ -211,6 +217,7 @@ export default function RunPage() {
     if (!workspaceId || !selectedWfId || !goal.trim()) return;
     setError("");
     setExecuting(true);
+    setJobResults([]);
     try {
       const createRes = await api.createWorkflowRun({
         workspace_id: workspaceId,
@@ -222,9 +229,16 @@ export default function RunPage() {
       setRunStatus("draft");
       setCurrentStep(4);
 
-      // Execute
-      const execRes = await api.executeWorkflowRun(newRunId);
+      // Execute with real=true
+      const execRes = await api.executeWorkflowRun(newRunId, true);
       setRunStatus(execRes.data.status);
+
+      // After execution completes, fetch job details
+      if (execRes.data.status === "completed") {
+        const detailRes = await api.getWorkflowRun(newRunId);
+        const jobs = (detailRes as any).data?.jobs || [];
+        setJobResults(jobs);
+      }
     } catch {
       setError("执行工作流失败");
       setExecuting(false);
@@ -544,7 +558,65 @@ export default function RunPage() {
         </div>
       )}
 
-      {/* Step 4: Execution Status */}
+      {/* Step 4: Job Results */}
+      {jobResults.length > 0 && (
+        <div className="detail-section" style={{ marginTop: 16 }}>
+          <h3>执行结果</h3>
+          <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+            {jobResults.map((job: any, i: number) => (
+              <div
+                key={i}
+                style={{
+                  padding: "10px 14px",
+                  borderRadius: "var(--r-md)",
+                  border: "1px solid var(--line)",
+                  background:
+                    job.status === "completed"
+                      ? "#ECFDF5"
+                      : job.status === "failed"
+                      ? "#FEF2F2"
+                      : "var(--bg)",
+                  fontSize: 13,
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
+                  <strong>{job.skill_name}</strong>
+                  <span
+                    style={{
+                      fontSize: 11,
+                      color: job.status === "completed" ? "var(--signal-green)" : "var(--customs-red)",
+                    }}
+                  >
+                    {job.status === "completed" ? "完成" : job.status === "failed" ? "失败" : "待执行"}
+                  </span>
+                </div>
+                {job.output_payload && Object.keys(job.output_payload).length > 0 && (
+                  <details style={{ cursor: "pointer", fontSize: 12, color: "var(--muted)" }}>
+                    <summary>查看输出</summary>
+                    <pre
+                      style={{
+                        marginTop: 6,
+                        padding: "8px 10px",
+                        background: "var(--panel-2)",
+                        borderRadius: "var(--r-sm)",
+                        fontSize: 11,
+                        overflow: "auto",
+                        maxHeight: 200,
+                        whiteSpace: "pre-wrap",
+                      }}
+                    >
+                      {JSON.stringify(job.output_payload, null, 2).slice(0, 500)}
+                      {JSON.stringify(job.output_payload, null, 2).length > 500 ? "\n\n... (截断)" : ""}
+                    </pre>
+                  </details>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Step 5: Execution Status */}
       {runId && (
         <div className="detail-section">
           <h3>Step 4: 执行状态</h3>
