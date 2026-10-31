@@ -60,7 +60,7 @@ GET /api/skills?search=breast&domain=%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86&page=1
 
 | Method | Path | Description | Query Params |
 |--------|------|-------------|--------------|
-| GET | `/api/chat/route-intent` | Keyword-based intent detection | `query` |
+| GET | `/api/chat/route-intent` | Context-first Candidate routing; general content-only input fails closed with clarification | `query`, `use_llm`, `workflow_context=general|voc-comment-analysis` |
 
 ### Adapters (prefix: `/api/adapters`, tags: Adapters)
 
@@ -106,6 +106,39 @@ GET /api/skills?search=breast&domain=%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86&page=1
 |--------|------|-------------|
 | GET | `/api/reports/{report_id}` | Get report by ID |
 | POST | `/api/reports/` | Generate report skeleton for a run |
+| GET | `/api/reports/{report_id}/pdf` | Download report as PDF |
+
+### Workspaces — Security (prefix: `/api/workspaces`)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/workspaces/security/audit/{skill_name}` | Run security audit on a Skill's scripts |
+
+### Auth (prefix: `/api/auth`, tags: Auth)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/auth/register` | Register a new user account |
+| POST | `/api/auth/login` | Authenticate and return JWT token (rate limited: 5 attempts) |
+| GET | `/api/auth/me` | Get current authenticated user |
+| POST | `/api/auth/refresh` | Refresh the access token |
+
+### Market (prefix: `/api/market`, tags: Market)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/market/skills` | Browse published skills in the market |
+| POST | `/api/market/install/{skill_id}` | Install a skill from the market into the local `skills/` directory |
+| POST | `/api/market/publish` | Publish a skill to the market |
+
+### Teams (prefix: `/api/teams`, tags: Teams)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/teams/` | Create team |
+| GET | `/api/teams/` | List teams |
+| POST | `/api/teams/{team_id}/members` | Add team member |
+| GET | `/api/teams/{team_id}/members` | List team members |
 
 ### Health
 
@@ -113,13 +146,17 @@ GET /api/skills?search=breast&domain=%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86&page=1
 |--------|------|-------------|
 | GET | `/` | Root health check: `{service, status}` |
 
-**Total**: 30 explicit endpoints + 1 startup event.
+**Total**: 49 explicit endpoints + 1 startup event.
 
 ## Authentication (Current)
 
-**None.** CORS is wide-open. No API keys, sessions, or middleware.
+**JWT-based auth** on `/api/auth/*` (register/login/me/refresh); global middleware (`app/main.py` `auth_middleware`) enforces token validation except whitelisted public paths. `LUTE_TESTING` env bypasses auth in tests (see `app/main.py` + `tests/conftest.py`).
 
-**Planned**: JWT-based auth for /workspaces, /uploads, and /reports endpoints.
+**Public whitelist** (`app/main.py` `PUBLIC_EXACT_PATHS` + `PUBLIC_PREFIXES`):
+- Exact: `/`, `/api/health`, `/api/home/stats`, `/api/home/domains`, `/api/skills`, `/api/skills/hubs`, `/api/workflows`, `/api/graph`, `/api/chat/route-intent`, `/api/auth/login`, `/api/auth/register`, `/api/market/skills`, `/docs`, `/openapi.json`, `/redoc`
+- Prefix: `/api/skills/`, `/api/workflows/`, `/docs/`, `/redoc/`
+
+**Known gap**: missing `LUTE_SECRET_KEY` falls back to an in-repo development default with a warning instead of failing startup — deployment must set this variable explicitly (adversarial audit F2).
 
 ## Error Handling
 
