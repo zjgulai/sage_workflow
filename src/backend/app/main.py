@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,7 +17,7 @@ app = FastAPI(
     description="Skill catalog, workflow routing, graph visualization, and workspace management API for the 路特星链 web application.",
 )
 
-allowed_origins = os.environ.get("CORS_ORIGINS", "http://localhost:3000").split(",")
+allowed_origins = os.environ.get("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
@@ -67,19 +68,22 @@ app.include_router(teams.router)
 
 # ── Global auth middleware ────────────────────────────────────────────
 # All API endpoints except whitelisted public paths require authentication
-PUBLIC_PATHS = {
+PUBLIC_EXACT_PATHS = {
     "/", "/api/health", "/api/home/stats", "/api/home/domains",
     "/api/skills", "/api/skills/hubs", "/api/workflows",
     "/api/graph", "/api/chat/route-intent",
-    "/api/auth/login", "/api/auth/register",
+    "/api/auth/login", "/api/auth/register", "/api/market/skills",
     "/docs", "/openapi.json", "/redoc",
 }
+PUBLIC_PREFIXES = (
+    "/api/skills/",
+    "/api/workflows/",
+    "/docs/",
+    "/redoc/",
+)
 
 def _is_public(path: str) -> bool:
-    for p in PUBLIC_PATHS:
-        if path.startswith(p):
-            return True
-    return False
+    return path in PUBLIC_EXACT_PATHS or any(path.startswith(prefix) for prefix in PUBLIC_PREFIXES)
 
 
 @app.middleware("http")
@@ -92,7 +96,14 @@ async def auth_middleware(request: Request, call_next):
         return await call_next(request)
 
     from app.core.auth import security, SECRET_KEY, ALGORITHM
-    credentials = await security(request)
+    try:
+        credentials = await security(request)
+    except HTTPException as exc:
+        return Response(
+            content=json.dumps({"success": False, "error": exc.detail}),
+            status_code=exc.status_code,
+            media_type="application/json",
+        )
     if credentials is None:
         return Response(
             content=json.dumps({"success": False, "error": "Authentication required"}),

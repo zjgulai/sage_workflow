@@ -1,12 +1,48 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Query
+from functools import lru_cache
+from typing import Literal
+
+from fastapi import APIRouter, Depends, Query
 
 from app.core.config import get_settings
+from app.services.contextual_routing import ContextualRoutingService
 from app.services.routing import RoutingService
 from app.services.skill_index import SkillIndexService
 
 router = APIRouter(prefix="/api/chat", tags=["Chat"])
+
+
+@lru_cache(maxsize=1)
+def get_contextual_routing_service() -> ContextualRoutingService:
+    return ContextualRoutingService(get_settings())
+
+
+CONTEXT_SKILL_CATEGORIES = {
+    "cbec-customer-voice-analyzer": "跨平台客户之声",
+    "da-voc-sentiment-analyzer": "批量评论分析",
+    "voc-single-post-intelligence-mining": "VOC 单评论分析",
+    "da-social-sentiment-tracker": "长期社媒舆情",
+}
+
+
+def skill_details(names: list[str]) -> list[dict[str, str]]:
+    service = SkillIndexService(get_settings())
+    details: list[dict[str, str]] = []
+    for name in names[:6]:
+        try:
+            skill = service.get_skill(name)
+            details.append(
+                {
+                    "name": name,
+                    "quick_tip": skill.quick_tip if skill else "",
+                    "business_domain": skill.business_domain if skill else "",
+                }
+            )
+        except (OSError, ValueError):
+            details.append({"name": name, "quick_tip": "", "business_domain": ""})
+    return details
+
 
 # Intent patterns: keyword -> workflow mapping
 INTENT_PATTERNS = [
@@ -75,49 +111,90 @@ INTENT_PATTERNS = [
 
 @router.get("/route-intent")
 def route_intent(
-    query: str = Query(..., description="User's business request"),
+    query: str = Query(..., min_length=1, description="User's business request"),
     use_llm: bool = Query(False, description="Use LLM for routing"),
+    workflow_context: Literal["general", "voc-comment-analysis"] = Query(
+        "general",
+        description="Explicit interaction context; general fails closed for content-only input",
+    ),
+    context_service: ContextualRoutingService = Depends(
+        get_contextual_routing_service
+    ),
 ):
     """
     Analyze user intent and recommend matching workflow + skills.
 
-    Tries LLM-based routing first when use_llm=True, falls back to keyword matching.
+    Applies explicit interaction context first. Only an explicit general-chat
+    request may continue to LLM or keyword routing.
     Returns: {detected_category, confidence, recommended_workflow, suggested_skills, reasoning}
     """
-    # Try LLM first if requested
+    context_decision = context_service.decide(query, workflow_context)
+    if context_decision.action == "clarify":
+        question = context_decision.clarification_question or "请补充你的任务意图。"
+        return {
+            "success": True,
+            "data": {
+                "decision": "clarify",
+                "needs_clarification": True,
+                "clarification_question": question,
+                "interaction_context": workflow_context,
+                "runtime_stage": context_decision.runtime_stage,
+                "detected_category": "待确认意图",
+                "confidence": 0.0,
+                "recommended_workflow": None,
+                "suggested_skills": [],
+                "reasoning": question,
+                "matched_keywords": list(context_decision.matched_signals),
+                "source": "context_policy",
+            },
+        }
+    if context_decision.action == "route" and context_decision.selected_skill:
+        selected_skill = context_decision.selected_skill
+        reasoning = (
+            "已匹配明确的 VOC 子场景信号。"
+            if context_decision.reason == "explicit_context_signal"
+            else "已选择 VOC 评论分析模式，裸内容按单条评论分析处理。"
+        )
+        return {
+            "success": True,
+            "data": {
+                "decision": "route",
+                "needs_clarification": False,
+                "clarification_question": None,
+                "interaction_context": workflow_context,
+                "runtime_stage": context_decision.runtime_stage,
+                "detected_category": CONTEXT_SKILL_CATEGORIES.get(
+                    selected_skill, "VOC 评论分析"
+                ),
+                "confidence": 1.0,
+                "recommended_workflow": None,
+                "suggested_skills": skill_details([selected_skill]),
+                "reasoning": reasoning,
+                "matched_keywords": list(context_decision.matched_signals),
+                "source": "context_policy",
+            },
+        }
+
+    # Only explicit general-chat requests may reach LLM/keyword routing.
     if use_llm:
         from app.services.routing import route_intent_with_llm
 
         llm_result = route_intent_with_llm(query)
         if llm_result:
-            # Enrich with skill details
-            si = SkillIndexService(get_settings())
-            skill_details = []
-            for sname in llm_result.get("skills", [])[:6]:
-                try:
-                    s = si.get_skill(sname)
-                    if s:
-                        skill_details.append({
-                            "name": sname,
-                            "quick_tip": s.quick_tip,
-                            "business_domain": s.business_domain,
-                        })
-                    else:
-                        skill_details.append({
-                            "name": sname,
-                            "quick_tip": "",
-                            "business_domain": "",
-                        })
-                except Exception:
-                    skill_details.append({"name": sname, "quick_tip": "", "business_domain": ""})
+            details = skill_details(list(llm_result.get("skills", [])))
 
             return {
                 "success": True,
                 "data": {
+                    "decision": "route",
+                    "needs_clarification": False,
+                    "clarification_question": None,
+                    "interaction_context": workflow_context,
+                    "runtime_stage": "catalog",
                     "detected_category": llm_result.get("category", "通用"),
                     "confidence": llm_result.get("confidence", 0.8),
                     "recommended_workflow": llm_result.get("workflow_id"),
-                    "suggested_skills": skill_details or [
+                    "suggested_skills": details or [
                         {"name": s, "quick_tip": "", "business_domain": ""}
                         for s in llm_result.get("skills", [])[:6]
                     ],
@@ -144,14 +221,20 @@ def route_intent(
             "success": True,
             "data": {
                 "detected_category": "通用",
+                "decision": "clarify",
+                "needs_clarification": True,
+                "clarification_question": "请补充你希望系统执行的动作和期望输出。",
+                "interaction_context": workflow_context,
+                "runtime_stage": "catalog",
                 "confidence": 0.0,
                 "recommended_workflow": None,
                 "suggested_skills": [],
                 "reasoning": (
-                    "未匹配到特定业务场景。请提供更多细节，例如："
+                    "未匹配到特定业务场景。请补充你希望系统执行的动作和期望输出，例如："
                     "'我想分析母婴品类在Amazon上的选品机会' 或 "
                     "'帮我优化广告投放的ROAS'。"
                 ),
+                "matched_keywords": [],
                 "related_domains": [],
                 "source": "keyword",
             },
@@ -170,26 +253,7 @@ def route_intent(
     elif pattern.get("skill_hint"):
         suggested_skills = [pattern["skill_hint"]]
 
-    # Attach detail for each suggested skill
-    si = SkillIndexService(get_settings())
-    skill_details = []
-    for sname in suggested_skills:
-        try:
-            s = si.get_skill(sname)
-            if s:
-                skill_details.append({
-                    "name": sname,
-                    "quick_tip": s.quick_tip,
-                    "business_domain": s.business_domain,
-                })
-            else:
-                skill_details.append({
-                    "name": sname,
-                    "quick_tip": "",
-                    "business_domain": "",
-                })
-        except Exception:
-            skill_details.append({"name": sname, "quick_tip": "", "business_domain": ""})
+    details = skill_details(suggested_skills)
 
     # Build reasoning
     matched_kw = [kw for kw in pattern["keywords"] if kw.lower() in query_lower]
@@ -200,10 +264,15 @@ def route_intent(
     return {
         "success": True,
         "data": {
+            "decision": "route",
+            "needs_clarification": False,
+            "clarification_question": None,
+            "interaction_context": workflow_context,
+            "runtime_stage": "catalog",
             "detected_category": pattern["category"],
             "confidence": round(confidence, 2),
             "recommended_workflow": pattern.get("workflow_id"),
-            "suggested_skills": skill_details,
+            "suggested_skills": details,
             "reasoning": reasoning,
             "matched_keywords": matched_kw[:8],
             "source": "keyword",

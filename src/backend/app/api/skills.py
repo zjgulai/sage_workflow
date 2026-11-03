@@ -44,7 +44,13 @@ async def list_skills(
         sort=sort,
         order=order,
     )
-    return SkillCatalogResponse(total=len(skills), skills=skills)
+    total = service.count_skills(
+        search=search,
+        domain=domain,
+        tech_type=tech_type,
+        complexity=complexity,
+    )
+    return SkillCatalogResponse(total=total, skills=skills)
 
 
 @router.get("/skills/hubs", response_model=list[SkillSummary])

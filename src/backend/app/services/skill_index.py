@@ -79,6 +79,43 @@ class SkillIndexService:
         sort: str = "name",
         order: str = "asc",
     ) -> list[SkillSummary]:
+        skills = self._filtered_skills(
+            search=search,
+            domain=domain,
+            tech_type=tech_type,
+            complexity=complexity,
+            sort=sort,
+            order=order,
+        )
+
+        start = (page - 1) * page_size
+        return skills[start : start + page_size]
+
+    def count_skills(
+        self,
+        search: str | None = None,
+        domain: str | None = None,
+        tech_type: str | None = None,
+        complexity: str | None = None,
+    ) -> int:
+        return len(
+            self._filtered_skills(
+                search=search,
+                domain=domain,
+                tech_type=tech_type,
+                complexity=complexity,
+            )
+        )
+
+    def _filtered_skills(
+        self,
+        search: str | None = None,
+        domain: str | None = None,
+        tech_type: str | None = None,
+        complexity: str | None = None,
+        sort: str = "name",
+        order: str = "asc",
+    ) -> list[SkillSummary]:
         skills = list(self.skills)
 
         if search:
@@ -114,8 +151,7 @@ class SkillIndexService:
         elif sort == "business_domain":
             skills.sort(key=lambda s: s.business_domain, reverse=reverse)
 
-        start = (page - 1) * page_size
-        return skills[start : start + page_size]
+        return skills
 
     def get_skill(self, name: str) -> SkillSummary | None:
         normalized = name.casefold()

@@ -8,6 +8,7 @@ Prints PASS/FAIL per test with final tally.
 """
 
 import importlib
+import importlib.util
 import sys
 import os
 import json

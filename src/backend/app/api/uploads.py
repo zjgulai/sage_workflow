@@ -3,17 +3,19 @@ from __future__ import annotations
 import csv
 import io
 import os
+from pathlib import Path
 
 from fastapi import APIRouter, UploadFile, File, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.core.database import get_db
 from app.models.workspace import Upload, Workspace
 from app.schemas.workspace import UploadResponse
 
 router = APIRouter(prefix="/api/uploads", tags=["Uploads"])
 
-UPLOAD_DIR = "data/uploads"
+UPLOAD_DIR = get_settings().repository_root / "data" / "uploads"
 
 
 @router.post("/", response_model=dict)
@@ -37,11 +39,11 @@ async def upload_file(
     if not ws:
         raise HTTPException(404, "Workspace not found")
 
-    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     import uuid as _uuid, re as _re
     safe_name = _re.sub(r'[^a-zA-Z0-9._-]', '_', file.filename or "upload")
-    file_path = os.path.join(UPLOAD_DIR, f"{_uuid.uuid4().hex[:8]}_{workspace_id}_{safe_name}")
-    if not Path(file_path).resolve().is_relative_to(Path(UPLOAD_DIR).resolve()):
+    file_path = UPLOAD_DIR / f"{_uuid.uuid4().hex[:8]}_{workspace_id}_{safe_name}"
+    if not file_path.resolve().is_relative_to(UPLOAD_DIR.resolve()):
         raise HTTPException(400, "Invalid file path")
 
     # Validate file size before writing
@@ -52,7 +54,7 @@ async def upload_file(
             400,
             f"文件过大 ({len(content) / 1024 / 1024:.1f}MB)，限制 50MB",
         )
-    with open(file_path, "wb") as f:
+    with file_path.open("wb") as f:
         f.write(content)
 
     # Parse CSV to count rows and infer schema
@@ -66,13 +68,13 @@ async def upload_file(
         parsed_schema = {"columns": reader.fieldnames or []}
     except Exception as e:
         import logging
-        logging.getLogger(__name__).warning(f"CSV parse failed for {upload.id}: {e}")
+        logging.getLogger(__name__).warning("CSV parse failed for %s: %s", file.filename, e)
 
     upload = Upload(
         workspace_id=workspace_id,
         filename=file.filename,
         content_type=file.content_type or "text/csv",
-        storage_path=file_path,
+        storage_path=str(file_path),
         file_size=len(content),
         row_count=row_count,
         parsed_schema=parsed_schema,

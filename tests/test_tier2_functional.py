@@ -9,10 +9,13 @@ Usage:
 
 import sys, os, traceback
 import importlib.util
+from pathlib import Path
 import pandas as pd
 import numpy as np
 
-ROOT = "/sessions/great-lucid-goodall/mnt/lute_skills_starlink"
+__test__ = False
+
+ROOT = str(Path(__file__).resolve().parents[1])
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 

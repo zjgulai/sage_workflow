@@ -1,11 +1,10 @@
-version: '3.8'
 services:
   backend:
     build:
       context: .
       dockerfile: Dockerfile.backend
     ports:
-      - "8000:8000"
+      - "18000:8000"
     volumes:
       - ./layout:/app/layout:ro
       - ./skills:/app/skills:ro
@@ -17,9 +16,11 @@ services:
     build:
       context: ./src/frontend
       dockerfile: Dockerfile.frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:18000
     ports:
       - "3000:3000"
     environment:
-      - NEXT_PUBLIC_API_URL=http://backend:8000
+      - NEXT_PUBLIC_API_URL=http://localhost:18000
     depends_on:
       - backend

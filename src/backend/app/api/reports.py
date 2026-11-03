@@ -21,7 +21,10 @@ def get_report(report_id: str, db: Session = Depends(get_db)):
     report = db.get(Report, report_id)
     if not report:
         raise HTTPException(404, "Report not found")
-    return {"success": True, "data": report}
+    return {
+        "success": True,
+        "data": ReportResponse.model_validate(report).model_dump(mode="json"),
+    }
 
 
 @router.post("/", response_model=dict)
@@ -37,7 +40,10 @@ def create_report(
     # Check if report already exists
     existing = db.query(Report).filter(Report.workflow_run_id == run_id).first()
     if existing:
-        return {"success": True, "data": existing}
+        return {
+            "success": True,
+            "data": ReportResponse.model_validate(existing).model_dump(mode="json"),
+        }
 
     # Generate skeleton from template
     rs = RoutingService(get_settings())
@@ -70,7 +76,10 @@ def create_report(
     db.add(report)
     db.commit()
     db.refresh(report)
-    return {"success": True, "data": report}
+    return {
+        "success": True,
+        "data": ReportResponse.model_validate(report).model_dump(mode="json"),
+    }
 
 
 @router.get("/{report_id}/pdf")

@@ -33,7 +33,14 @@ def create_workspace(body: WorkspaceCreate, db: Session = Depends(get_db)):
     db.add(ws)
     db.commit()
     db.refresh(ws)
-    return {"success": True, "data": ws}
+    data = WorkspaceResponse(
+        id=ws.id,
+        name=ws.name,
+        created_at=ws.created_at,
+        updated_at=ws.updated_at,
+        run_count=0,
+    ).model_dump(mode="json")
+    return {"success": True, "data": data}
 
 
 @router.get("/", response_model=dict)
@@ -109,7 +116,14 @@ def update_workspace(
         ws.name = body.name
     db.commit()
     db.refresh(ws)
-    return {"success": True, "data": ws}
+    data = WorkspaceResponse(
+        id=ws.id,
+        name=ws.name,
+        created_at=ws.created_at,
+        updated_at=ws.updated_at,
+        run_count=len(ws.runs),
+    ).model_dump(mode="json")
+    return {"success": True, "data": data}
 
 
 @router.delete("/{workspace_id}", response_model=dict)
@@ -157,7 +171,17 @@ def create_workflow_run(body: WorkflowRunCreate, db: Session = Depends(get_db)):
 
     db.commit()
     db.refresh(run)
-    return {"success": True, "data": run}
+    data = WorkflowRunResponse(
+        id=run.id,
+        workspace_id=run.workspace_id,
+        template_id=run.template_id,
+        goal=run.goal,
+        status=run.status,
+        created_at=run.created_at,
+        updated_at=run.updated_at,
+        job_count=len(run.jobs),
+    ).model_dump(mode="json")
+    return {"success": True, "data": data}
 
 
 @router.get("/runs/{run_id}", response_model=dict)
@@ -213,7 +237,17 @@ def update_run_status(
     run.status = status
     db.commit()
     db.refresh(run)
-    return {"success": True, "data": run}
+    data = WorkflowRunResponse(
+        id=run.id,
+        workspace_id=run.workspace_id,
+        template_id=run.template_id,
+        goal=run.goal,
+        status=run.status,
+        created_at=run.created_at,
+        updated_at=run.updated_at,
+        job_count=len(run.jobs),
+    ).model_dump(mode="json")
+    return {"success": True, "data": data}
 
 
 @router.post("/runs/{run_id}/execute", response_model=dict)
@@ -251,34 +285,36 @@ def execute_workflow(
 
         # Gather upload data as input context
         workspace = db.get(Workspace, run.workspace_id)
-        upload_context = {}
-        if workspace and workspace.uploads:
-            for u in workspace.uploads:
-                try:
-                    upload_path = Path(u.storage_path)
-                    if upload_path.exists():
-                        content = upload_path.read_text(encoding="utf-8", errors="replace")
-                        reader = csv.DictReader(io.StringIO(content))
-                        sample_rows = [dict(row) for row in list(reader)[:5]]
-                        upload_context[u.filename] = {
-                            "row_count": u.row_count,
-                            "columns": u.parsed_schema.get("columns", []),
-                            "sample": sample_rows,
-                        }
-                except Exception:
-                    pass
+        upload_context, uploaded_files, primary_upload = _build_upload_context(workspace)
+        execution_skill_names = _real_execution_skill_names(
+            run.template_id,
+            skill_names,
+            has_primary_upload=primary_upload is not None,
+        )
 
         combined_input = {
             "goal": run.goal,
             "template_id": run.template_id,
             "workflow_name": wf["name"],
             "uploads": upload_context,
+            "uploaded_files": uploaded_files,
         }
+        if primary_upload:
+            combined_input.update({
+                "input_path": primary_upload["path"],
+                "file_path": primary_upload["path"],
+                "primary_csv_path": primary_upload["path"],
+                "filename": primary_upload["filename"],
+            })
 
         # Execute each skill in sequence
-        chain_results = runner.execute_chain(skill_names, combined_input, timeout_seconds=60.0)
+        chain_results = runner.execute_chain(
+            execution_skill_names,
+            combined_input,
+            timeout_seconds=60.0,
+        )
 
-        for idx, (skill_name, exec_result) in enumerate(zip(skill_names, chain_results)):
+        for idx, (skill_name, exec_result) in enumerate(zip(execution_skill_names, chain_results)):
             # Update job record
             job = (
                 db.query(Job)
@@ -308,9 +344,38 @@ def execute_workflow(
                 "error": exec_result.error[:300] if exec_result.error else "",
             })
 
+        deferred_skills = [name for name in skill_names if name not in execution_skill_names]
+        for skill_name in deferred_skills:
+            job = (
+                db.query(Job)
+                .filter(Job.workflow_run_id == run_id, Job.skill_name == skill_name)
+                .first()
+            )
+            if not job:
+                job = Job(workflow_run_id=run_id, skill_name=skill_name)
+                db.add(job)
+                db.flush()
+
+            job.status = "skipped"
+            job.input_payload = combined_input
+            job.output_payload = {
+                "summary": "Deferred: this local real-data loop only executes file-backed deterministic skills.",
+                "reason": "not_local_csv_executable",
+                "execution_mode": execution_mode,
+            }
+            results.append({
+                "skill": skill_name,
+                "status": "skipped",
+                "exit_code": 0,
+                "output_summary": job.output_payload["summary"],
+                "duration_ms": 0.0,
+                "error": "",
+            })
+
         # Determine overall status
-        all_completed = all(r["status"] == "completed" for r in results)
-        run.status = "completed" if all_completed else "failed"
+        blocking_count = sum(1 for r in results if r["status"] in {"failed", "blocked"})
+        completed_count = sum(1 for r in results if r["status"] == "completed")
+        run.status = "failed" if blocking_count > 0 or completed_count == 0 else "completed"
 
     else:
         # ── SIMULATED EXECUTION (existing logic) ───────────────────
@@ -353,6 +418,8 @@ def execute_workflow(
             "template_id": run.template_id,
             "workflow_name": wf["name"],
             "jobs": skill_names,
+            "executed_jobs": [r["skill"] for r in results if r["status"] == "completed"],
+            "deferred_jobs": [r["skill"] for r in results if r["status"] == "skipped"],
             "execution_mode": execution_mode,
         }
         actions = []
@@ -366,8 +433,8 @@ def execute_workflow(
 
         # Determine verdict based on results
         completed_count = sum(1 for r in results if r["status"] == "completed")
-        failed_count = sum(1 for r in results if r["status"] == "failed")
-        if completed_count == len(results):
+        failed_count = sum(1 for r in results if r["status"] in {"failed", "blocked"})
+        if failed_count == 0 and completed_count > 0:
             verdict = "go"
             score = 85.0
         elif failed_count > 0:
@@ -434,3 +501,54 @@ def _summarize_output(output: dict) -> str:
         if isinstance(val, str) and val.strip():
             return val.strip()[:100]
     return str(list(output.keys())) if output else ""
+
+
+def _build_upload_context(workspace: Workspace | None) -> tuple[dict, list[dict], dict | None]:
+    """Build JSON-safe upload context plus a primary file path for Skill execution."""
+    upload_context: dict = {}
+    uploaded_files: list[dict] = []
+    primary_upload: dict | None = None
+
+    if not workspace or not workspace.uploads:
+        return upload_context, uploaded_files, primary_upload
+
+    for u in workspace.uploads:
+        upload_path = Path(u.storage_path)
+        if not upload_path.exists():
+            continue
+
+        sample_rows = []
+        try:
+            content = upload_path.read_text(encoding="utf-8", errors="replace")
+            reader = csv.DictReader(io.StringIO(content))
+            sample_rows = [dict(row) for row in list(reader)[:5]]
+        except Exception:
+            sample_rows = []
+
+        entry = {
+            "id": u.id,
+            "filename": u.filename,
+            "path": str(upload_path),
+            "row_count": u.row_count,
+            "columns": (u.parsed_schema or {}).get("columns", []),
+            "sample": sample_rows,
+        }
+        upload_context[u.filename] = entry
+        uploaded_files.append(entry)
+        if primary_upload is None and upload_path.suffix.lower() == ".csv":
+            primary_upload = entry
+
+    if primary_upload is None and uploaded_files:
+        primary_upload = uploaded_files[0]
+    return upload_context, uploaded_files, primary_upload
+
+
+def _real_execution_skill_names(
+    template_id: str,
+    template_skills: list[str],
+    has_primary_upload: bool,
+) -> list[str]:
+    """Select deterministic local skills for a real-data workflow run."""
+    if template_id == "operations-optimization" and has_primary_upload:
+        return ["ecom-csv-processor", "da-ecom-insights"]
+    return template_skills

@@ -37,6 +37,14 @@ class Settings(BaseModel):
         return self.repository_root / "layout" / "graph-testing" / "graph-edge-map-normalized.csv"
 
     @property
+    def skill_runtime_registry_path(self) -> Path:
+        return self.repository_root / "layout" / "skill_runtime_registry.yaml"
+
+    @property
+    def discovery_contexts_path(self) -> Path:
+        return self.repository_root / "layout" / "discovery_contexts.yaml"
+
+    @property
     def database_url(self) -> str:
         return os.environ.get("DATABASE_URL", f"sqlite:///{self.repository_root}/data/lute_starlink.db")
 

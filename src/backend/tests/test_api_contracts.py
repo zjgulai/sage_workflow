@@ -1,7 +1,11 @@
 from __future__ import annotations
 
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
+from app.core.database import Base, get_db
 from app.main import app
 
 
@@ -38,6 +42,14 @@ def test_skills_endpoint_returns_all() -> None:
     body = response.json()
     assert body["total"] >= 1
     assert len(body["skills"]) >= 1
+
+
+def test_skills_endpoint_total_is_unpaginated_count() -> None:
+    response = client.get("/api/skills", params={"page": 1, "page_size": 5})
+    assert response.status_code == 200
+    body = response.json()
+    assert len(body["skills"]) == 5
+    assert body["total"] > len(body["skills"])
 
 
 def test_skills_endpoint_with_search() -> None:
@@ -104,3 +116,91 @@ def test_graph_endpoint_filter_by_domain() -> None:
     assert response.status_code == 200
     body = response.json()
     assert isinstance(body["nodes"], list)
+
+
+def test_operations_workflow_real_execution_consumes_uploaded_csv() -> None:
+    engine = create_engine(
+        "sqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    testing_session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    Base.metadata.create_all(bind=engine)
+
+    def override_get_db():
+        db = testing_session()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    app.dependency_overrides[get_db] = override_get_db
+    workspace_id = None
+    csv_text = "\n".join([
+        "Name,Created at,Lineitem name,Lineitem sku,Lineitem quantity,Total,Email",
+        "#1001,2026-06-01 10:00:00,Breast Pump Pro,BP-PRO,1,129.99,a@example.com",
+        "#1002,2026-06-02 11:30:00,Nursing Bra,NB-01,2,59.98,b@example.com",
+        "#1003,2026-06-02 14:10:00,Breast Pump Pro,BP-PRO,1,129.99,a@example.com",
+    ])
+
+    try:
+        ws_response = client.post("/api/workspaces/", json={"name": "Loop 2 CSV fixture"})
+        assert ws_response.status_code == 200
+        workspace_id = ws_response.json()["data"]["id"]
+
+        upload_response = client.post(
+            "/api/uploads/",
+            params={"workspace_id": workspace_id},
+            files={"file": ("shopify-orders.csv", csv_text, "text/csv")},
+        )
+        assert upload_response.status_code == 200
+        assert upload_response.json()["data"]["row_count"] == 3
+
+        run_response = client.post(
+            "/api/workspaces/runs",
+            json={
+                "workspace_id": workspace_id,
+                "template_id": "operations-optimization",
+                "goal": "Analyze Shopify order CSV and produce operations actions",
+            },
+        )
+        assert run_response.status_code == 200
+        run_id = run_response.json()["data"]["id"]
+
+        execute_response = client.post(
+            f"/api/workspaces/runs/{run_id}/execute",
+            params={"real": "true"},
+        )
+        assert execute_response.status_code == 200
+        execute_data = execute_response.json()["data"]
+        assert execute_data["status"] == "completed"
+        assert execute_data["execution_mode"] == "real"
+
+        result_by_skill = {item["skill"]: item for item in execute_data["results"]}
+        assert result_by_skill["ecom-csv-processor"]["status"] == "completed"
+        assert result_by_skill["da-ecom-insights"]["status"] == "completed"
+        assert result_by_skill["so-amazon-listing-optimizer"]["status"] == "skipped"
+
+        detail_response = client.get(f"/api/workspaces/runs/{run_id}")
+        assert detail_response.status_code == 200
+        jobs = {
+            item["skill_name"]: item
+            for item in detail_response.json()["data"]["jobs"]
+        }
+        assert jobs["ecom-csv-processor"]["output_payload"]["row_count"] == 3
+        assert (
+            jobs["da-ecom-insights"]["output_payload"]["kpi_tree"]["polar_star"]["total_orders"]
+            == 3
+        )
+
+        report_response = client.post("/api/reports/", params={"run_id": run_id})
+        assert report_response.status_code == 200
+        report = report_response.json()["data"]
+        assert report["evidence"]["execution_mode"] == "real"
+        assert "ecom-csv-processor" in report["evidence"]["executed_jobs"]
+        assert "da-ecom-insights" in report["evidence"]["executed_jobs"]
+        assert "so-amazon-listing-optimizer" in report["evidence"]["deferred_jobs"]
+    finally:
+        if workspace_id:
+            client.delete(f"/api/workspaces/{workspace_id}")
+        app.dependency_overrides.pop(get_db, None)

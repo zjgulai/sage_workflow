@@ -1,13 +1,20 @@
 FROM python:3.12-slim
 WORKDIR /app
+ARG PIP_INDEX_URL=""
 COPY src/backend/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN if [ -n "$PIP_INDEX_URL" ]; then \
+      pip install --no-cache-dir -i "$PIP_INDEX_URL" -r requirements.txt; \
+    else \
+      pip install --no-cache-dir -r requirements.txt; \
+    fi
 COPY src/backend/ ./src/backend/
 COPY layout/ ./layout/
 COPY skills/ ./skills/
 COPY docs/ ./docs/
 WORKDIR /app/src/backend
-RUN adduser --system --no-create-home appuser
+RUN adduser --system --no-create-home appuser \
+    && mkdir -p /app/data \
+    && chown -R appuser:nogroup /app/data
 USER appuser
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

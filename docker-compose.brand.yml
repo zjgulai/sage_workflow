@@ -1,0 +1,63 @@
+name: lute-starlink-brand
+
+services:
+  backend:
+    container_name: lute_starlink_backend
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        PIP_INDEX_URL: https://mirrors.cloud.tencent.com/pypi/simple
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LUTE_SKILLS_ROOT: /app
+      CORS_ORIGINS: https://brand.luteos.com,https://brand.lute-tlz-dddd.top
+    volumes:
+      - lute_starlink_data:/app/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          python -c 'import json, urllib.request; data=json.load(urllib.request.urlopen("http://127.0.0.1:8000/api/health", timeout=5)); raise SystemExit(0 if data.get("status") == "healthy" else 1)'
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - lighthouse_ai_video_net
+
+  frontend:
+    container_name: lute_starlink_frontend
+    build:
+      context: ./src/frontend
+      dockerfile: Dockerfile.frontend
+      args:
+        NEXT_PUBLIC_API_URL: ""
+        NPM_CONFIG_REGISTRY: https://registry.npmmirror.com
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: ""
+      BACKEND_INTERNAL_URL: http://lute_starlink_backend:8000
+    depends_on:
+      - backend
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          node -e 'fetch("http://127.0.0.1:3000/zh").then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))'
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - lighthouse_ai_video_net
+
+networks:
+  lighthouse_ai_video_net:
+    external: true
+
+volumes:
+  lute_starlink_data:
