@@ -50,12 +50,7 @@ class RegistryError(ValueError):
     """Raised when canonical inventory sources cannot be reconciled."""
 
 
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(64 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+from _common import sha256_file
 
 
 def split_frontmatter(content: str, source: Path) -> tuple[dict[str, Any], str]:

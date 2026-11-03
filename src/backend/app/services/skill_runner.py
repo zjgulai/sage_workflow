@@ -2,41 +2,38 @@
 SkillRunner — 真实脚本执行引擎 (Real Execution Engine)
 
 通过 importlib 动态加载 skills/*/scripts/core.py 模块并调用其核心函数，
-实现工作流中的 Job 真实执行。
-
-执行策略:
-- 优先: importlib 加载 core.py, 调用 process() 或 run() 函数
-- 降级: importlib 加载 run.py, 调用 main()
-- 兜底: 标记为 pending
-
-用法:
-    runner = SkillRunner()
-    result = runner.execute("ecom-csv-processor", {"file_path": "/tmp/data.csv"})
+实现工作流中的 Job 真实执行，并支持基于 layout/skill_runtime_registry.yaml 的
+Fail-Closed 运行时策略与 Typed Contract 门禁校验 (S5 Runtime Governance)。
 """
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import sys
 import time
 import traceback
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional, Callable
+from typing import Any, Callable, Optional
+
+import yaml
+
 
 @dataclass
 class ExecutionResult:
     """一次 Skill 脚本执行的结果。"""
     skill_name: str
-    status: str          # 'completed' | 'failed' | 'skipped' | 'pending'
+    status: str          # 'completed' | 'failed' | 'skipped' | 'pending' | 'blocked'
     exit_code: int = 0
     output: dict = field(default_factory=dict)
     error: str = ""
     duration_ms: float = 0.0
     source_module: str = ""
+    policy_verdict: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
-        return {
+        payload = {
             "skill_name": self.skill_name,
             "status": self.status,
             "output": self.output,
@@ -44,6 +41,9 @@ class ExecutionResult:
             "duration_ms": round(self.duration_ms, 1),
             "source_module": self.source_module,
         }
+        if self.policy_verdict:
+            payload["policy_verdict"] = self.policy_verdict
+        return payload
 
 
 class SkillRunner:
@@ -52,27 +52,266 @@ class SkillRunner:
 
     执行流程:
     1. 根据 skill_name 定位 skills/{name}/scripts/ 目录
-    2. 查找 core.py → 动态导入模块
-    3. 查找核心函数 (process / run / main / generate_xxx)
+    1.2. (可选或自动) 校验 skill_runtime_registry.yaml 的 contract 与 runtime policy 门禁
+    1.5. 执行静态 AST 安全审计 (skill_sandbox.audit_skill)
+    2. 查找 core.py / run.py → 动态导入模块
+    3. 查找核心函数 (process / run / main)
     4. 调用函数，传入 input_data
-    5. 返回 ExecutionResult
+    5. 校验 output_schema (若已声明 typed contract) 并返回 ExecutionResult
     """
 
-    # 核心函数发现顺序 (按优先级)
     DISPATCH_FUNCTIONS = [
-        "process",           # process(data) -> dict
-        "run_pipeline",      # custom names
-        "run",               # run(data) -> dict
-        "main",              # main() -> dict
+        "process",
+        "run_pipeline",
+        "run",
+        "main",
     ]
 
-    def __init__(self, skills_root: str = None):
+    REQUIRED_POLICY_FIELDS = (
+        "allowed_tools",
+        "risk_level",
+        "side_effects",
+        "approval_required",
+        "network_access",
+    )
+
+    def __init__(self, skills_root: str = None, registry_path: str | Path | None = None):
         if skills_root:
             self._skills_root = Path(skills_root)
         else:
             backend_dir = Path(__file__).resolve().parent.parent
             repo_root = backend_dir.parent.parent
             self._skills_root = repo_root.parent / "skills"
+
+        if registry_path:
+            self._registry_path = Path(registry_path)
+        else:
+            project_root = (
+                self._skills_root.parent
+                if self._skills_root.name == "skills"
+                else self._skills_root
+            )
+            self._registry_path = project_root / "layout" / "skill_runtime_registry.yaml"
+        self._registry_cache: Optional[dict[str, Any]] = None
+
+    # ── Runtime Registry 加载与 Fail-Closed 门禁 ─────────────────────
+
+    def _load_runtime_registry(self) -> dict[str, Any]:
+        if self._registry_cache is not None:
+            return self._registry_cache
+        if not self._registry_path.is_file():
+            return {}
+        try:
+            loaded = yaml.safe_load(self._registry_path.read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            return {}
+        if isinstance(loaded, dict):
+            self._registry_cache = loaded
+            return loaded
+        return {}
+
+    def _get_registry_entry(self, skill_name: str) -> Optional[dict[str, Any]]:
+        registry = self._load_runtime_registry()
+        skills = registry.get("skills")
+        if not isinstance(skills, dict):
+            return None
+        entry = skills.get(skill_name)
+        return entry if isinstance(entry, dict) else None
+
+    @staticmethod
+    def _has_complete_policy(entry: Optional[dict[str, Any]]) -> bool:
+        if not isinstance(entry, dict):
+            return False
+        runtime = entry.get("runtime")
+        if not isinstance(runtime, dict):
+            return False
+        sources = runtime.get("declaration_sources")
+        if not isinstance(sources, dict):
+            return False
+        return all(
+            field in sources and sources.get(field) != "default_fail_closed"
+            for field in SkillRunner.REQUIRED_POLICY_FIELDS
+        )
+
+    def validate_runtime_policy(
+        self,
+        skill_name: str,
+        input_data: dict,
+        *,
+        approval_granted: bool = False,
+        granted_tools: Optional[set[str]] = None,
+        allow_network: bool = False,
+        allow_side_effects: Optional[set[str]] = None,
+    ) -> tuple[bool, str, dict[str, Any]]:
+        """
+        Deterministically enforce Runtime Registry contract & policy gates before import/dispatch.
+        Fail-closed on unknown skill, unclassified risk, unknown network/side-effects,
+        missing approval, unauthorized tools, skill_sha256 drift, or input_schema violation.
+        """
+        entry = self._get_registry_entry(skill_name)
+        if entry is None:
+            return (
+                False,
+                f"Runtime Registry gate blocked: unknown skill '{skill_name}' not in skill_runtime_registry.yaml",
+                {"gate": "skill_runtime_registry", "reason": "unknown_skill"},
+            )
+
+        if entry.get("status") != "active":
+            return (
+                False,
+                f"Runtime Registry gate blocked: skill '{skill_name}' status is '{entry.get('status')}'",
+                {"gate": "skill_runtime_registry", "reason": "inactive_skill"},
+            )
+
+        # Provenance & version/digest integrity check
+        provenance = entry.get("provenance") if isinstance(entry.get("provenance"), dict) else {}
+        expected_sha = provenance.get("skill_sha256")
+        skill_md_path = self._skills_root / skill_name / "SKILL.md"
+        if expected_sha and skill_md_path.is_file():
+            actual_sha = hashlib.sha256(skill_md_path.read_bytes()).hexdigest()
+            if actual_sha != expected_sha:
+                return (
+                    False,
+                    f"Runtime Registry gate blocked: SKILL.md digest drift for '{skill_name}'",
+                    {"gate": "provenance", "reason": "skill_sha256_drift"},
+                )
+
+        runtime = entry.get("runtime") if isinstance(entry.get("runtime"), dict) else {}
+        declaration_sources = (
+            runtime.get("declaration_sources")
+            if isinstance(runtime.get("declaration_sources"), dict)
+            else {}
+        )
+
+        for field_name in self.REQUIRED_POLICY_FIELDS:
+            if declaration_sources.get(field_name) in (None, "default_fail_closed"):
+                return (
+                    False,
+                    f"Runtime Registry gate blocked: '{skill_name}' policy '{field_name}' is default_fail_closed",
+                    {"gate": field_name, "reason": "default_fail_closed"},
+                )
+
+        if not runtime.get("executable", False) or not runtime.get("entrypoint"):
+            return (
+                False,
+                f"Runtime Registry gate blocked: '{skill_name}' has no executable entrypoint",
+                {"gate": "entrypoint", "reason": "not_executable"},
+            )
+
+        risk_level = runtime.get("risk_level")
+        if risk_level in (None, "unclassified", "unknown"):
+            return (
+                False,
+                f"Runtime Registry gate blocked: '{skill_name}' risk_level is unclassified",
+                {"gate": "risk_level", "reason": "risk_unclassified"},
+            )
+
+        side_effects = runtime.get("side_effects")
+        if not isinstance(side_effects, list) or not side_effects or "unknown" in side_effects:
+            return (
+                False,
+                f"Runtime Registry gate blocked: '{skill_name}' side_effects is unknown",
+                {"gate": "side_effects", "reason": "side_effects_unknown"},
+            )
+
+        approval_required = runtime.get("approval_required")
+        if not isinstance(approval_required, bool):
+            return (
+                False,
+                f"Runtime Registry gate blocked: '{skill_name}' approval_required is not explicitly declared",
+                {"gate": "approval_required", "reason": "approval_unknown"},
+            )
+        if approval_required and not approval_granted:
+            return (
+                False,
+                f"Runtime Registry gate blocked: '{skill_name}' requires explicit approval (approval_required=true)",
+                {"gate": "approval_required", "reason": "approval_missing"},
+            )
+
+        network_access = runtime.get("network_access")
+        if network_access in (None, "unknown"):
+            return (
+                False,
+                f"Runtime Registry gate blocked: '{skill_name}' network_access is unknown",
+                {"gate": "network_access", "reason": "network_unknown"},
+            )
+        if network_access != "denied" and not allow_network:
+            return (
+                False,
+                f"Runtime Registry gate blocked: '{skill_name}' requires network_access='{network_access}'",
+                {"gate": "network_access", "reason": "network_access_denied"},
+            )
+
+        allowed_tools = runtime.get("allowed_tools")
+        if not isinstance(allowed_tools, list):
+            return (
+                False,
+                f"Runtime Registry gate blocked: '{skill_name}' allowed_tools must be a list",
+                {"gate": "allowed_tools", "reason": "invalid_allowed_tools"},
+            )
+        if allowed_tools:
+            permitted_tools = granted_tools if granted_tools is not None else set()
+            unauthorized = sorted(set(allowed_tools) - permitted_tools)
+            if unauthorized:
+                return (
+                    False,
+                    f"Runtime Registry gate blocked: '{skill_name}' requests unauthorized tools {unauthorized}",
+                    {"gate": "allowed_tools", "reason": "unauthorized_tools", "unauthorized_tools": unauthorized},
+                )
+
+        non_none_effects = [eff for eff in side_effects if eff != "none"]
+        if non_none_effects:
+            permitted_effects = allow_side_effects if allow_side_effects is not None else set()
+            unapproved_effects = sorted(set(non_none_effects) - permitted_effects)
+            if unapproved_effects:
+                return (
+                    False,
+                    f"Runtime Registry gate blocked: '{skill_name}' side_effects {unapproved_effects} not authorized",
+                    {"gate": "side_effects", "reason": "unauthorized_side_effects", "side_effects": unapproved_effects},
+                )
+
+        # Contract & input_schema validation
+        contract = entry.get("contract") if isinstance(entry.get("contract"), dict) else {}
+        if contract.get("status") != "typed" or not isinstance(contract.get("input_schema"), dict):
+            return (
+                False,
+                f"Runtime Registry gate blocked: '{skill_name}' requires typed contract before enforced execution",
+                {"gate": "contract", "reason": "typed_contract_missing"},
+            )
+
+        self._ensure_path()
+        from skills._shared.json_schema_validator import (
+            UnsupportedSchemaError,
+            validate_json_schema,
+        )
+
+        try:
+            issues = validate_json_schema(input_data, contract["input_schema"])
+        except UnsupportedSchemaError as exc:
+            return (
+                False,
+                f"Runtime Registry gate blocked: invalid input_schema for '{skill_name}': {exc}",
+                {"gate": "input_schema", "reason": "unsupported_schema"},
+            )
+        if issues:
+            return (
+                False,
+                f"Runtime Registry gate blocked: input_data violates input_schema for '{skill_name}': {'; '.join(issues[:3])}",
+                {"gate": "input_schema", "reason": "input_contract_violation", "issues": issues},
+            )
+
+        return (
+            True,
+            "",
+            {
+                "gate": "passed",
+                "risk_level": risk_level,
+                "network_access": network_access,
+                "approval_required": approval_required,
+                "allowed_tools": list(allowed_tools),
+                "side_effects": list(side_effects),
+            },
+        )
 
     # ── 入口查找 ────────────────────────────────────────────────────
 
@@ -105,13 +344,11 @@ class SkillRunner:
         input_data = input_data or {}
         import inspect
 
-        # 1. Named dispatch functions: process, run_pipeline, run, main
         for name in self.DISPATCH_FUNCTIONS:
             fn = getattr(module, name, None)
             if callable(fn):
                 return fn
 
-        # 2. Single-parameter functions (safest — just pass input_data)
         single_param_candidates = []
         multi_param_candidates = []
         for name in sorted(dir(module)):
@@ -130,10 +367,9 @@ class SkillRunner:
                     if p.name not in ("self", "cls") and p.default is inspect.Parameter.empty
                 )
                 overlap = len(set(params) & set(input_data.keys()))
-                # Scoring: prioritize single-param > high-overlap > low-required
                 pref_score = (
-                    100 if len(params) == 1 else  # single-param = best
-                    overlap * 10 - required_count   # more overlap, fewer required
+                    100 if len(params) == 1 else
+                    overlap * 10 - required_count
                 )
                 candidate = (pref_score, overlap, -required_count, len(params), name, obj)
                 if len(params) == 1:
@@ -143,12 +379,10 @@ class SkillRunner:
             except (ValueError, TypeError):
                 continue
 
-        # Single-param functions are always safe — prefer them
         if single_param_candidates:
             single_param_candidates.sort(key=lambda x: -x[0])
             return single_param_candidates[0][5]
 
-        # Multi-param: prefer highest overlap, lowest required args
         if multi_param_candidates:
             multi_param_candidates.sort(key=lambda x: (-x[0], x[2]))
             return multi_param_candidates[0][5]
@@ -162,20 +396,46 @@ class SkillRunner:
         skill_name: str,
         input_data: dict = None,
         timeout_seconds: float = 60.0,
+        *,
+        enforce_registry: Optional[bool] = None,
+        approval_granted: bool = False,
+        granted_tools: Optional[set[str]] = None,
+        allow_network: bool = False,
+        allow_side_effects: Optional[set[str]] = None,
     ) -> ExecutionResult:
         """
         执行一个 Skill 的脚本。
-
-        Args:
-            skill_name: Skill 名称
-            input_data: 输入数据字典
-            timeout_seconds: (保留参数, importlib 模式不需要)
-
-        Returns:
-            ExecutionResult
+        当 enforce_registry=True 或该 Skill 在 Runtime Registry 中已完成显式策略声明时，
+        在模块导入与函数调度前强制执行 contract/policy 门禁。
         """
         input_data = input_data or {}
         t0 = time.time()
+
+        entry = self._get_registry_entry(skill_name)
+        should_enforce = (
+            enforce_registry
+            if enforce_registry is not None
+            else self._has_complete_policy(entry)
+        )
+
+        policy_verdict: dict[str, Any] = {}
+        if should_enforce:
+            allowed, err_msg, policy_verdict = self.validate_runtime_policy(
+                skill_name,
+                input_data,
+                approval_granted=approval_granted,
+                granted_tools=granted_tools,
+                allow_network=allow_network,
+                allow_side_effects=allow_side_effects,
+            )
+            if not allowed:
+                return ExecutionResult(
+                    skill_name=skill_name,
+                    status="blocked",
+                    error=err_msg,
+                    duration_ms=(time.time() - t0) * 1000,
+                    policy_verdict=policy_verdict,
+                )
 
         # Step 1: 查找 Skill 目录
         skill_dir = self._find_skill_dir(skill_name)
@@ -185,6 +445,7 @@ class SkillRunner:
                 status="skipped",
                 error=f"Skill directory not found: {skill_name}/scripts/",
                 duration_ms=(time.time() - t0) * 1000,
+                policy_verdict=policy_verdict,
             )
 
         # Step 1.5: Security audit — block critical patterns before loading
@@ -197,6 +458,7 @@ class SkillRunner:
                 status="blocked",
                 error=f"Security audit failed: {len(_audit.findings)} critical issues found",
                 duration_ms=(time.time() - t0) * 1000,
+                policy_verdict=policy_verdict,
             )
 
         # Step 2: 尝试加载 core.py 或 run.py
@@ -217,6 +479,7 @@ class SkillRunner:
                 status="pending",
                 error=f"No loadable module found in {skill_dir}",
                 duration_ms=(time.time() - t0) * 1000,
+                policy_verdict=policy_verdict,
             )
 
         # Step 3: 查找调度函数
@@ -225,9 +488,10 @@ class SkillRunner:
             return ExecutionResult(
                 skill_name=skill_name,
                 status="pending",
-                error=f"No dispatch function found in module",
+                error="No dispatch function found in module",
                 duration_ms=(time.time() - t0) * 1000,
                 source_module=source,
+                policy_verdict=policy_verdict,
             )
 
         # Step 4: 调用函数 — 智能参数匹配
@@ -241,7 +505,6 @@ class SkillRunner:
                 if p.default is not inspect.Parameter.empty and p.default is not inspect.Signature.empty
             }
 
-            # Build call kwargs: match input_data keys to function param names
             call_kwargs = {}
             for param_name in params:
                 if param_name in input_data:
@@ -249,11 +512,9 @@ class SkillRunner:
                 elif param_name in defaults:
                     call_kwargs[param_name] = defaults[param_name]
 
-            # If no direct param match, pass input_data as first positional arg
             if not call_kwargs and params:
                 first = params[0]
                 call_kwargs = {first: input_data}
-                # Fill remaining with defaults
                 for pn in params[1:]:
                     if pn in defaults:
                         call_kwargs[pn] = defaults[pn]
@@ -271,12 +532,43 @@ class SkillRunner:
                 error=f"{type(e).__name__}: {str(e)[:500]}\n{traceback.format_exc()[-200:]}",
                 duration_ms=duration,
                 source_module=source,
+                policy_verdict=policy_verdict,
             )
 
         duration = (time.time() - t0) * 1000
 
-        # Step 5: 格式化输出
+        # Step 5: 格式化输出 & 校验 output_schema (若启用了 Registry 门禁)
         output = self._normalize_output(result)
+
+        if should_enforce and isinstance(entry, dict):
+            contract = entry.get("contract") if isinstance(entry.get("contract"), dict) else {}
+            output_schema = contract.get("output_schema")
+            if isinstance(output_schema, dict):
+                from skills._shared.json_schema_validator import (
+                    UnsupportedSchemaError,
+                    validate_json_schema,
+                )
+
+                try:
+                    out_issues = validate_json_schema(output, output_schema)
+                except UnsupportedSchemaError as exc:
+                    return ExecutionResult(
+                        skill_name=skill_name,
+                        status="blocked",
+                        error=f"Runtime Registry gate blocked: invalid output_schema for '{skill_name}': {exc}",
+                        duration_ms=duration,
+                        source_module=source,
+                        policy_verdict={**policy_verdict, "gate": "output_schema", "reason": "unsupported_schema"},
+                    )
+                if out_issues:
+                    return ExecutionResult(
+                        skill_name=skill_name,
+                        status="blocked",
+                        error=f"Runtime Registry gate blocked: output violates output_schema for '{skill_name}': {'; '.join(out_issues[:3])}",
+                        duration_ms=duration,
+                        source_module=source,
+                        policy_verdict={**policy_verdict, "gate": "output_schema", "reason": "output_contract_violation", "issues": out_issues},
+                    )
 
         return ExecutionResult(
             skill_name=skill_name,
@@ -284,6 +576,7 @@ class SkillRunner:
             output=output,
             duration_ms=duration,
             source_module=source,
+            policy_verdict=policy_verdict,
         )
 
     def _normalize_output(self, result) -> dict:
@@ -309,6 +602,12 @@ class SkillRunner:
         skill_names: list[str],
         input_data: dict = None,
         timeout_seconds: float = 60.0,
+        *,
+        enforce_registry: Optional[bool] = None,
+        approval_granted: bool = False,
+        granted_tools: Optional[set[str]] = None,
+        allow_network: bool = False,
+        allow_side_effects: Optional[set[str]] = None,
     ) -> list[ExecutionResult]:
         """
         按顺序执行一组 Skill (链式执行)。
@@ -318,7 +617,16 @@ class SkillRunner:
         current_input = input_data or {}
 
         for name in skill_names:
-            result = self.execute(name, current_input, timeout_seconds)
+            result = self.execute(
+                name,
+                current_input,
+                timeout_seconds,
+                enforce_registry=enforce_registry,
+                approval_granted=approval_granted,
+                granted_tools=granted_tools,
+                allow_network=allow_network,
+                allow_side_effects=allow_side_effects,
+            )
             results.append(result)
 
             if result.status == "completed" and result.output:
@@ -334,6 +642,7 @@ class SkillRunner:
 # ── 单例 ────────────────────────────────────────────────────────
 
 _runner_instance: Optional[SkillRunner] = None
+
 
 def get_runner() -> SkillRunner:
     global _runner_instance

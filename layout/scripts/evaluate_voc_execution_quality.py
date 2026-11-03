@@ -56,22 +56,11 @@ class ExecutionEvaluationError(ValueError):
     """Raised when fixture evidence is malformed or cannot be reproduced."""
 
 
+from _common import load_yaml_dict, sha256_file
+
+
 def load_yaml(path: Path) -> dict[str, Any]:
-    try:
-        value = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    except yaml.YAMLError as exc:
-        raise ExecutionEvaluationError(f"{path}: invalid YAML: {exc}") from exc
-    if not isinstance(value, dict):
-        raise ExecutionEvaluationError(f"{path}: top level must be an object")
-    return value
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(65536), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return load_yaml_dict(path, ExecutionEvaluationError)
 
 
 def load_frontmatter(skill_dir: Path) -> dict[str, Any]:

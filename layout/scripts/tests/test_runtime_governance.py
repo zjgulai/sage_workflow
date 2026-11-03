@@ -1209,16 +1209,16 @@ class SkillGraphScaleAssessmentTests(unittest.TestCase):
             scales["S2"]["next_gate"],
         )
         self.assertEqual(scales["S4"]["facts"]["pilot_route_row_count"], 0)
-        self.assertEqual(scales["S5"]["status"], "blocked")
+        self.assertEqual(scales["S5"]["status"], "partial")
         self.assertIn(
             "src/backend/app/services/contextual_routing.py",
             scales["S5"]["facts"]["runtime_registry_consumers"],
         )
-        self.assertEqual(
-            scales["S5"]["facts"]["runtime_registry_execution_enforcers"],
-            [],
-        )
         self.assertIn(
+            "src/backend/app/services/skill_runner.py",
+            scales["S5"]["facts"]["runtime_registry_execution_enforcers"],
+        )
+        self.assertNotIn(
             "registry_not_enforced_at_runtime",
             {blocker["code"] for blocker in scales["S5"]["blockers"]},
         )

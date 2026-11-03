@@ -36,14 +36,11 @@ class ScaleAssessmentError(ValueError):
     """Raised when an assessment source is missing or malformed."""
 
 
+from _common import load_yaml_dict, sha256_file
+
+
 def load_yaml(path: Path) -> dict[str, Any]:
-    try:
-        value = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    except yaml.YAMLError as exc:
-        raise ScaleAssessmentError(f"{path}: invalid YAML: {exc}") from exc
-    if not isinstance(value, dict):
-        raise ScaleAssessmentError(f"{path}: top level must be an object")
-    return value
+    return load_yaml_dict(path, ScaleAssessmentError)
 
 
 def load_csv(path: Path) -> list[dict[str, str]]:
@@ -60,14 +57,6 @@ def string_list(value: Any) -> list[str]:
     if not isinstance(value, list):
         return []
     return [item for item in value if isinstance(item, str) and item]
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(65536), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def source_digest_mismatches(

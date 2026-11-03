@@ -93,12 +93,11 @@ GRAPH_CODE_TOKEN_RE = re.compile(r"\b[A-Z][A-Z0-9_]{1,30}\b")
 SKILL_NAME_TOKEN_RE = re.compile(r"\b[a-z][a-z0-9]+(?:-[a-z0-9]+)+\b")
 
 
+from _common import load_yaml_dict, sha256_file
+
+
 def load_yaml(filepath: Path) -> dict[str, Any]:
-    with filepath.open("r", encoding="utf-8") as f:
-        value = yaml.safe_load(f) or {}
-    if not isinstance(value, dict):
-        raise ValueError(f"{filepath} 顶层必须是对象")
-    return value
+    return load_yaml_dict(filepath, ValueError, "顶层必须是对象")
 
 
 def load_csv(filepath: Path) -> list[dict[str, str]]:
@@ -107,14 +106,6 @@ def load_csv(filepath: Path) -> list[dict[str, str]]:
             {key: (value or "").strip() for key, value in row.items()}
             for row in csv.DictReader(stream)
         ]
-
-
-def sha256_file(filepath: Path) -> str:
-    digest = hashlib.sha256()
-    with filepath.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(64 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def missing_fields(info: dict[str, Any], required_fields: tuple[str, ...]) -> list[str]:

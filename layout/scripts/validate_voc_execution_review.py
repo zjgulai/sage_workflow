@@ -172,14 +172,11 @@ class ReviewValidationError(ValueError):
     """Raised when review evidence is malformed, stale, or over-promoted."""
 
 
+from _common import load_yaml_dict, sha256_file
+
+
 def load_yaml(path: Path) -> dict[str, Any]:
-    try:
-        value = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    except yaml.YAMLError as exc:
-        raise ReviewValidationError(f"{path}: invalid YAML: {exc}") from exc
-    if not isinstance(value, dict):
-        raise ReviewValidationError(f"{path}: top level must be an object")
-    return value
+    return load_yaml_dict(path, ReviewValidationError)
 
 
 def load_markdown_frontmatter(path: Path) -> tuple[dict[str, Any], str]:
@@ -194,14 +191,6 @@ def load_markdown_frontmatter(path: Path) -> tuple[dict[str, Any], str]:
     if not isinstance(frontmatter, dict):
         raise ReviewValidationError(f"{path}: frontmatter must be an object")
     return frontmatter, parts[2]
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(65536), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def sha256_text(value: str) -> str:

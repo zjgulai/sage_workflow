@@ -45,14 +45,11 @@ class BenchmarkError(ValueError):
     """Raised when benchmark inputs are incomplete or internally inconsistent."""
 
 
+from _common import load_yaml_dict, sha256_file
+
+
 def load_yaml(path: Path) -> dict[str, Any]:
-    try:
-        value = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    except yaml.YAMLError as exc:
-        raise BenchmarkError(f"{path}: invalid YAML: {exc}") from exc
-    if not isinstance(value, dict):
-        raise BenchmarkError(f"{path}: top level must be an object")
-    return value
+    return load_yaml_dict(path, BenchmarkError)
 
 
 def normalize_text(value: Any) -> str:
@@ -72,14 +69,6 @@ def marker_matches(normalized_text: str, marker: str) -> bool:
 def object_field(mapping: dict[str, Any], key: str) -> dict[str, Any]:
     value = mapping.get(key)
     return value if isinstance(value, dict) else {}
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(65536), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def valid_iso_date(value: Any) -> bool:

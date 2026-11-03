@@ -90,3 +90,94 @@ def test_execute_supplier_evaluator(runner):
         },
     })
     assert result.status == "completed"
+
+
+# ── S5 Runtime Registry Enforcement & Negative Authorization Tests ─────────
+
+
+def test_registry_enforces_unknown_skill_blocked(runner):
+    result = runner.execute("nonexistent-skill", {}, enforce_registry=True)
+    assert result.status == "blocked"
+    assert result.policy_verdict["reason"] == "unknown_skill"
+
+
+def test_registry_enforces_unclassified_default_fail_closed_skill_blocked(runner):
+    # bm-brand-voice-extractor has default_fail_closed runtime declarations
+    result = runner.execute("bm-brand-voice-extractor", {}, enforce_registry=True)
+    assert result.status == "blocked"
+    assert result.policy_verdict["reason"] == "default_fail_closed"
+
+
+def test_registry_enforces_approval_missing_blocked(runner):
+    # da-social-sentiment-tracker has complete policy with approval_required=True
+    result = runner.execute("da-social-sentiment-tracker", {"records": []})
+    assert result.status == "blocked"
+    assert result.policy_verdict["reason"] == "approval_missing"
+
+
+def test_registry_enforces_network_access_denied_blocked(runner):
+    # Even with approval_granted=True, restricted network requires allow_network=True
+    result = runner.execute(
+        "da-social-sentiment-tracker",
+        {"records": []},
+        approval_granted=True,
+    )
+    assert result.status == "blocked"
+    assert result.policy_verdict["reason"] == "network_access_denied"
+
+
+def test_registry_enforces_unauthorized_tools_blocked(runner):
+    # With approval and network allowed, missing granted_tools must block
+    result = runner.execute(
+        "da-social-sentiment-tracker",
+        {"records": []},
+        approval_granted=True,
+        allow_network=True,
+        granted_tools={"filesystem.read"},
+    )
+    assert result.status == "blocked"
+    assert result.policy_verdict["reason"] == "unauthorized_tools"
+
+
+def test_registry_enforces_unauthorized_side_effects_blocked(runner):
+    result = runner.execute(
+        "da-social-sentiment-tracker",
+        {"records": []},
+        approval_granted=True,
+        allow_network=True,
+        granted_tools={
+            "filesystem.read",
+            "filesystem.write",
+            "http.reddit-api",
+            "http.twitter-api",
+        },
+        allow_side_effects={"local_file_write"},
+    )
+    assert result.status == "blocked"
+    assert result.policy_verdict["reason"] == "unauthorized_side_effects"
+
+
+def test_registry_enforces_input_schema_violation_blocked(runner):
+    # da-voc-sentiment-analyzer is low risk, no approval, no network, but requires 'reviews'
+    result = runner.execute("da-voc-sentiment-analyzer", {"wrong_field": 123})
+    assert result.status == "blocked"
+    assert result.policy_verdict["reason"] == "input_contract_violation"
+
+
+def test_registry_enforces_skill_sha256_drift_blocked(tmp_path):
+    import yaml
+    from pathlib import Path
+
+    reg_path = Path(SKILLS_ROOT).parent / "layout" / "skill_runtime_registry.yaml"
+    data = yaml.safe_load(reg_path.read_text(encoding="utf-8"))
+    data["skills"]["da-voc-sentiment-analyzer"]["provenance"]["skill_sha256"] = "0" * 64
+    custom_reg = tmp_path / "skill_runtime_registry.yaml"
+    custom_reg.write_text(yaml.safe_dump(data), encoding="utf-8")
+
+    drifted_runner = SkillRunner(skills_root=SKILLS_ROOT, registry_path=custom_reg)
+    result = drifted_runner.execute(
+        "da-voc-sentiment-analyzer",
+        {"reviews": [{"text": "good", "rating": 5}]},
+    )
+    assert result.status == "blocked"
+    assert result.policy_verdict["reason"] == "skill_sha256_drift"
