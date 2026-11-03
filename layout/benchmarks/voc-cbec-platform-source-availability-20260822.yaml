@@ -1,0 +1,766 @@
+schema_version: "1.0.0"
+status: approved
+availability_status: partial
+evidence_grade: L1-public-metadata-readonly
+checked_on: "2026-08-22"
+subject:
+  product_category: breast_pumps
+  market: US
+  models_by_brand:
+    Momcozy:
+      - V2 Pro
+    Elvie:
+      - Elvie Stride
+    Willow:
+      - Willow Sync
+    Medela:
+      - Pump In Style Hands-free
+channels:
+  - ecommerce_reviews_and_qa
+  - community_comparison_discussions
+  - video_and_social_comments
+probe_policy:
+  access_mode: public_readonly
+  persisted_fields: metadata_only
+  comment_text_persisted: false
+  comment_text_analyzed: false
+  incidental_page_or_search_snippets_discarded: true
+  account_identifiers_persisted: false
+  pii_persisted: false
+  authenticated_access_used: false
+  private_content_accessed: false
+  challenge_bypass_attempted: false
+  availability_probe:
+    max_comment_objects_per_video: 1
+    retained_output: count_only
+  automated_collection_authorized: false
+  sample_body_collection_authorized: false
+coverage:
+  expected_brand_count: 4
+  expected_channel_count: 3
+  expected_cell_count: 12
+  roles_per_cell:
+    - primary
+    - backup
+  expected_source_count: 24
+  actual_source_count: 24
+  public_readonly_candidate_count: 22
+  manual_only_candidate_count: 2
+  reference_only_count: 0
+  sample_quota_status: unverified
+
+sources:
+  - id: ecommerce-momcozy-v2-pro-primary
+    brand: Momcozy
+    model: V2 Pro
+    channel: ecommerce_reviews_and_qa
+    role: primary
+    platform: Momcozy
+    page_title: V2 Pro Hospital-Grade Wearable Breast Pump - Ultra-light & Potent
+    url: https://momcozy.com/products/v2pro-hands-free-breast-pump-ultra-light-potent
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: reviews
+        evidence_type: exact_page_label
+        value: 382
+      - metric: questions
+        evidence_type: exact_page_label
+        value: 10
+    restrictions:
+      - Review and question pagination depends on a dynamic Okendo component.
+      - Incentivized-review provenance must be preserved during any later approved sampling.
+    credibility:
+      product_identity: high
+      experiential_independence: low
+    checked_on: "2026-08-22"
+
+  - id: ecommerce-momcozy-v2-pro-backup
+    brand: Momcozy
+    model: V2 Pro
+    channel: ecommerce_reviews_and_qa
+    role: backup
+    platform: Target
+    page_title: Momcozy Ultra-Light & Hands Free Breast Pump - V2 Pro
+    url: https://www.target.com/p/-/A-94567486
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: reviews
+        evidence_type: exact_page_label
+        value: 322
+      - metric: questions
+        evidence_type: exact_page_label
+        value: 2
+    restrictions:
+      - Full review pagination and filtering depend on dynamic frontend requests.
+      - Reviews may overlap with brand-site syndicated content and require deduplication.
+    credibility:
+      product_identity: high
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: ecommerce-elvie-stride-primary
+    brand: Elvie
+    model: Elvie Stride
+    channel: ecommerce_reviews_and_qa
+    role: primary
+    platform: Elvie
+    page_title: Elvie Stride - Hospital-Grade Electric Breast Pump
+    url: https://elvie.com/products/elvie-stride
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: reviews
+        evidence_type: exact_page_label
+        value: 1171
+      - metric: questions
+        evidence_type: unknown
+        value: null
+    restrictions:
+      - Review pagination depends on a dynamic Bazaarvoice-style component.
+      - The page does not disclose whether the count spans markets or historical SKUs.
+    credibility:
+      product_identity: high
+      experiential_independence: low
+    checked_on: "2026-08-22"
+
+  - id: ecommerce-elvie-stride-backup
+    brand: Elvie
+    model: Elvie Stride
+    channel: ecommerce_reviews_and_qa
+    role: backup
+    platform: Target
+    page_title: Elvie Stride Electric Breast Pump
+    url: https://www.target.com/p/-/A-93753159
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: reviews
+        evidence_type: exact_page_label
+        value: 18
+      - metric: questions
+        evidence_type: unknown
+        value: null
+    restrictions:
+      - Review content is dynamically loaded.
+      - Brand-site syndicated duplicates must be detected before any later approved use.
+    credibility:
+      product_identity: high
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: ecommerce-willow-sync-primary
+    brand: Willow
+    model: Willow Sync
+    channel: ecommerce_reviews_and_qa
+    role: primary
+    platform: Walmart
+    page_title: Willow Sync Wearable Double Electric Breast Pump
+    url: https://www.walmart.com/ip/Willow-Sync-Wearable-Double-Electric-Breast-Pump/19864559969
+    public_visibility: indexed_public_challenge_on_direct_access
+    login_required_for_metadata: false
+    access_class: manual_browser_only
+    consumer_voc_signal: true
+    proposed_use: manual_only_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: reviews
+        evidence_type: range_across_snapshots
+        min_value: 56
+        max_value: 59
+    restrictions:
+      - Anonymous direct requests reached a Robot or human challenge.
+      - Automation and challenge bypass are prohibited by this gate.
+      - Reviews include onewillow.com syndication and require original-source deduplication.
+    credibility:
+      product_identity: high
+      experiential_independence: low
+    checked_on: "2026-08-22"
+
+  - id: ecommerce-willow-sync-backup
+    brand: Willow
+    model: Willow Sync
+    channel: ecommerce_reviews_and_qa
+    role: backup
+    platform: Pumping Essentials
+    page_title: Willow Sync Wearable Breast Pump
+    url: https://pumpingessentials.com/willow-sync-wearable-breast-pump
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: displayed_review_signal_count
+        evidence_type: high_confidence_page_metadata_inference
+        value: 68
+    restrictions:
+      - The displayed 4.1 and 68 pair is interpreted from page context because its field labels are not exposed in the public HTML.
+      - Review-corpus independence, syndication, and the filtered ten-record quota remain unverified.
+      - Metadata-only adoption does not authorize comment-body capture, automation, or systematic persistence.
+    credibility:
+      product_identity: high
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: ecommerce-medela-pump-in-style-hands-free-primary
+    brand: Medela
+    model: Pump In Style Hands-free
+    channel: ecommerce_reviews_and_qa
+    role: primary
+    platform: Walmart
+    page_title: Medela Pump In Style Breast Pump with Wearable In-bra Collection Cups
+    url: https://www.walmart.com/ip/Medela-Pump-In-Style-Breast-Pump-with-Wearable-In-bra-Collection-Cups/1076181163
+    public_visibility: indexed_public_challenge_on_direct_access
+    login_required_for_metadata: false
+    access_class: manual_browser_only
+    consumer_voc_signal: true
+    proposed_use: manual_only_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: reviews
+        evidence_type: range_across_snapshots
+        min_value: 200
+        max_value: 201
+      - metric: ratings
+        evidence_type: exact_page_label
+        value: 335
+    restrictions:
+      - Anonymous direct requests reached a Robot or human challenge.
+      - Automation and challenge bypass are prohibited by this gate.
+      - International and syndicated review provenance must be retained and deduplicated.
+    credibility:
+      product_identity: high
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: ecommerce-medela-pump-in-style-hands-free-backup
+    brand: Medela
+    model: Pump In Style Hands-free
+    channel: ecommerce_reviews_and_qa
+    role: backup
+    platform: Best Buy
+    page_title: Medela - Pump In Style Hands-free Breast Pump - White - Reviews
+    url: https://www.bestbuy.com/product/medela-pump-in-style-hands-free-breast-pump-white/J72LK3WJVW/sku/6559258/reviews
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: first_party_reviews
+        evidence_type: exact_page_label
+        value: 2
+      - metric: syndicated_medela_reviews
+        evidence_type: exact_page_label
+        value: 126
+    restrictions:
+      - The item is no longer available new and the first-party review pool is small.
+      - Syndicated Medela reviews cannot be treated as an independent second source.
+    credibility:
+      product_identity: high
+      experiential_independence: low
+    checked_on: "2026-08-22"
+
+  - id: community-momcozy-v2-pro-primary
+    brand: Momcozy
+    model: V2 Pro
+    channel: community_comparison_discussions
+    role: primary
+    platform: Reddit Search
+    page_title: Reddit search - exact phrase Momcozy V2 Pro
+    url: "https://www.reddit.com/search/?q=%22Momcozy+V2+Pro%22&type=posts"
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: public_search
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: search_result_cards
+        evidence_type: lower_bound_observation
+        value: 7
+    restrictions:
+      - Reddit does not expose a stable total result count on this page.
+      - Dynamic ranking and weak model mentions require exact-model filtering.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: community-momcozy-v2-pro-backup
+    brand: Momcozy
+    model: V2 Pro
+    channel: community_comparison_discussions
+    role: backup
+    platform: Reddit
+    page_title: Trouble with my momcozy v2 pro. Help
+    url: https://www.reddit.com/r/ExclusivelyPumping/comments/1oy9ibh/trouble_with_my_momcozy_v2_pro_help/
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: discussion_threads
+        evidence_type: exact_page_label
+        value: 1
+      - metric: visible_non_bot_comment_nodes
+        evidence_type: lower_bound_observation
+        value: 6
+    restrictions:
+      - Nested replies may be collapsed and content may later be edited or removed.
+      - A single discussion cannot establish frequency or causality.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: community-elvie-stride-primary
+    brand: Elvie
+    model: Elvie Stride
+    channel: community_comparison_discussions
+    role: primary
+    platform: Reddit Search
+    page_title: Reddit search - exact phrase Elvie Stride
+    url: "https://www.reddit.com/search/?q=%22Elvie+Stride%22&type=posts"
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: public_search
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: search_result_cards
+        evidence_type: lower_bound_observation
+        value: 7
+    restrictions:
+      - Results may mix Elvie Stride and Elvie Stride 2.
+      - Reddit does not expose a stable total result count on this page.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: community-elvie-stride-backup
+    brand: Elvie
+    model: Elvie Stride
+    channel: community_comparison_discussions
+    role: backup
+    platform: Reddit
+    page_title: Original Elvie vs. Elvie Stride?
+    url: https://www.reddit.com/r/BabyBumps/comments/tqe3fd/original_elvie_vs_elvie_stride/
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: discussion_threads
+        evidence_type: exact_page_label
+        value: 1
+      - metric: visible_non_bot_comment_nodes
+        evidence_type: lower_bound_observation
+        value: 6
+    restrictions:
+      - The archived discussion is about four years old.
+      - Some replies are collapsed and product-state claims may be stale.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: community-willow-sync-primary
+    brand: Willow
+    model: Willow Sync
+    channel: community_comparison_discussions
+    role: primary
+    platform: Reddit Search
+    page_title: Reddit search - exact phrase Willow Sync
+    url: "https://www.reddit.com/search/?q=%22Willow+Sync%22&type=posts"
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: public_search
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: search_result_cards
+        evidence_type: lower_bound_observation
+        value: 7
+    restrictions:
+      - Some results mention the model only incidentally or refer to Willow Go.
+      - Reddit does not expose a stable total result count on this page.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: community-willow-sync-backup
+    brand: Willow
+    model: Willow Sync
+    channel: community_comparison_discussions
+    role: backup
+    platform: Reddit
+    page_title: Willow Sync
+    url: https://www.reddit.com/r/ExclusivelyPumping/comments/1p2h54v/willow_sync/
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: discussion_threads
+        evidence_type: exact_page_label
+        value: 1
+      - metric: visible_non_bot_comment_nodes
+        evidence_type: lower_bound_observation
+        value: 3
+    restrictions:
+      - The visible sample is small and may change as the new-model discussion evolves.
+      - Some replies are collapsed and later deletion or moderation is possible.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: community-medela-pump-in-style-hands-free-primary
+    brand: Medela
+    model: Pump In Style Hands-free
+    channel: community_comparison_discussions
+    role: primary
+    platform: Reddit Search
+    page_title: Reddit search - exact phrase Medela Pump In Style Hands-Free
+    url: "https://www.reddit.com/search/?q=%22Medela+Pump+In+Style+Hands-Free%22&type=posts"
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: public_search
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: search_result_cards
+        evidence_type: lower_bound_observation
+        value: 7
+    restrictions:
+      - Results mix promotional, accessory, and comparison posts.
+      - Reddit does not expose a stable total result count on this page.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: community-medela-pump-in-style-hands-free-backup
+    brand: Medela
+    model: Pump In Style Hands-free
+    channel: community_comparison_discussions
+    role: backup
+    platform: Reddit
+    page_title: Medela Pump In Style Hands-Free Bundle [ca]
+    url: https://www.reddit.com/r/BabyBumpsCanada/comments/1hon2tp/medela_pump_in_style_handsfree_bundle_ca/
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: discussion_threads
+        evidence_type: exact_page_label
+        value: 1
+      - metric: visible_non_bot_comment_nodes
+        evidence_type: lower_bound_observation
+        value: 6
+    restrictions:
+      - The archived page has a Canada bundle context and cannot be generalized to the US kit.
+      - Some replies are collapsed and may later be removed.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: video-momcozy-v2-pro-primary
+    brand: Momcozy
+    model: V2 Pro
+    channel: video_and_social_comments
+    role: primary
+    platform: YouTube
+    page_title: BabyBuddha 2.0 vs Momcozy V2 Pro
+    url: https://www.youtube.com/watch?v=KQBeKZjR48U
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: comments
+        evidence_type: exact_platform_metadata
+        value: 9
+    restrictions:
+      - Comments are dynamically loaded and anonymous access may be throttled.
+      - Reviewer credentials, sponsorship, and affiliate relationships are unverified.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: video-momcozy-v2-pro-backup
+    brand: Momcozy
+    model: V2 Pro
+    channel: video_and_social_comments
+    role: backup
+    platform: YouTube
+    page_title: Momcozy V2 Pro Review - Is This Momcozy Pump Worth It?
+    url: https://www.youtube.com/watch?v=1kkTpx0fuK8
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: comments
+        evidence_type: exact_platform_metadata
+        value: 5
+    restrictions:
+      - Comments are dynamically loaded and generic crawlers may be unstable.
+      - Sponsorship and commercial relationships are unverified.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: video-elvie-stride-primary
+    brand: Elvie
+    model: Elvie Stride
+    channel: video_and_social_comments
+    role: primary
+    platform: YouTube
+    page_title: Elvie Stride Review
+    url: https://www.youtube.com/watch?v=4-Yw2rC9Avg
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: comments
+        evidence_type: exact_platform_metadata
+        value: 109
+    restrictions:
+      - Comments are dynamically loaded and generic crawlers may fail.
+      - Sponsorship and free-sample relationships are unverified.
+    credibility:
+      product_identity: high
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: video-elvie-stride-backup
+    brand: Elvie
+    model: Elvie Stride
+    channel: video_and_social_comments
+    role: backup
+    platform: YouTube
+    page_title: Product Review - Elvie Stride Wearable Breast Pump
+    url: https://www.youtube.com/watch?v=g_c4t2J2lEg
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: comments
+        evidence_type: exact_platform_metadata
+        value: 17
+    restrictions:
+      - Comments are dynamically loaded and generic crawlers may be unstable.
+      - Publisher commercial interests are unverified.
+    credibility:
+      product_identity: medium
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: video-willow-sync-primary
+    brand: Willow
+    model: Willow Sync
+    channel: video_and_social_comments
+    role: primary
+    platform: YouTube
+    page_title: Willow Sync vs. Willow Go - Is there even a difference?
+    url: https://www.youtube.com/watch?v=1bOCZ_tUTb8
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: comments
+        evidence_type: exact_platform_metadata
+        value: 10
+    restrictions:
+      - Generic page access showed throttling while anonymous metadata remained visible.
+      - Sponsorship and free-sample relationships are unverified.
+    credibility:
+      product_identity: high
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: video-willow-sync-backup
+    brand: Willow
+    model: Willow Sync
+    channel: video_and_social_comments
+    role: backup
+    platform: YouTube
+    page_title: Willow Sync - High-performance. Lower out-of-pocket cost.
+    url: https://www.youtube.com/watch?v=RmRLy3V7YLg
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: comments
+        evidence_type: exact_platform_metadata
+        value: 1
+    restrictions:
+      - The brand-published video has only one observed comment in platform metadata.
+      - Publisher independence is low and generic access may be throttled.
+    credibility:
+      product_identity: high
+      experiential_independence: low
+    checked_on: "2026-08-22"
+
+  - id: video-medela-pump-in-style-hands-free-primary
+    brand: Medela
+    model: Pump In Style Hands-free
+    channel: video_and_social_comments
+    role: primary
+    platform: YouTube
+    page_title: Unboxing & Review of the Medela Pump In Style Hands-free
+    url: https://www.youtube.com/watch?v=oy7kkDHk7FU
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: comments
+        evidence_type: exact_platform_metadata
+        value: 7
+    restrictions:
+      - Comments are dynamically loaded and generic crawlers may be unstable.
+      - The publisher is a pump supplier and its commercial interest must be retained.
+    credibility:
+      product_identity: high
+      experiential_independence: medium
+    checked_on: "2026-08-22"
+
+  - id: video-medela-pump-in-style-hands-free-backup
+    brand: Medela
+    model: Pump In Style Hands-free
+    channel: video_and_social_comments
+    role: backup
+    platform: YouTube
+    page_title: How to Use Your Pump In Style Hands-free Breast Pump
+    url: https://www.youtube.com/watch?v=10R2k9wdJy0
+    public_visibility: confirmed_public
+    login_required_for_metadata: false
+    access_class: anonymous_browser
+    consumer_voc_signal: true
+    proposed_use: public_readonly_candidate
+    sample_quota_status: unverified
+    observed_metrics:
+      - metric: comments
+        evidence_type: exact_platform_metadata
+        value: 36
+    restrictions:
+      - The brand-published how-to video is not an independent product review.
+      - Comments are dynamically loaded and generic crawlers may be unstable.
+    credibility:
+      product_identity: high
+      experiential_independence: low
+    checked_on: "2026-08-22"
+
+proposed_allowlist:
+  status: approved
+  decision: partial_no_go
+  approved_by: requesting-user
+  approved_on: "2026-08-22"
+  automated_collection_authorized: false
+  sample_body_collection_authorized: false
+  public_readonly_candidates:
+    - Momcozy product reviews and Q&A
+    - Elvie product reviews and Q&A
+    - Target product reviews and Q&A
+    - Best Buy product reviews
+    - Pumping Essentials Willow Sync product metadata and review-signal surface
+    - Reddit public search and discussion pages
+    - YouTube public video comment surfaces without age or login gates
+  manual_only_candidates:
+    - Walmart product review pages that show a Robot or human challenge
+  reference_only_sources: []
+  willow_backup_adoption:
+    status: approved
+    decision: allowed_with_label
+    approved_by: requesting-user
+    approved_on: "2026-08-22"
+    source_id: ecommerce-willow-sync-backup
+    platform: Pumping Essentials
+    source_url: https://pumpingessentials.com/willow-sync-wearable-breast-pump
+    access_scope: metadata_only
+    automated_collection_authorized: false
+    sample_body_collection_authorized: false
+    ready_for_sampling: false
+  excluded_access_patterns:
+    - authenticated or private content
+    - age-gated or login-gated video comments
+    - challenge or rate-limit bypass
+    - account identifiers or PII
+  blockers:
+    - pumping_essentials_collection_rights_missing
+    - walmart_challenge_prohibits_automation
+    - filtered_sample_quota_unverified
+    - platform_policy_boundary_verified_no_authorized_route
+
+supported_claim: >-
+  Twenty-four primary and backup source-entry candidates were checked at public
+  metadata level for four approved models across three approved channels. The
+  conditional platform allowlist now includes Pumping Essentials as the
+  metadata-only Willow Sync ecommerce backup. This user-approved source-entry
+  classification remains partial/no-go and does not authorize collection or
+  sampling.
+forbidden_claims:
+  - The approved conditional allowlist is ready for sampling or automated collection.
+  - Pumping Essentials metadata-only adoption grants comment-body or automation rights.
+  - Comment-body collection has started or is authorized.
+  - Every 4x3 sampling cell can yield ten eligible records after filtering.
+  - Public visibility authorizes automated collection.
+  - The observed counts are stable or statistically representative.

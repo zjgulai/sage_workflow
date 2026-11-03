@@ -8,6 +8,7 @@
 """
 
 from __future__ import annotations
+from collections.abc import Sized
 from typing import Optional
 from dataclasses import dataclass, field
 
@@ -255,7 +256,7 @@ def merge_multi_platform_dfs(
 # Sample Size Check
 # ═══════════════════════════════════════════════════════
 
-def check_sample_size(df: 'pd.DataFrame', min_rows: int = 30) -> dict:
+def check_sample_size(df: Sized, min_rows: int = 30) -> dict:
     """
     检查数据样本是否足够进行统计推断。
 

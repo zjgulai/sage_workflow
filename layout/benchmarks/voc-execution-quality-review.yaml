@@ -1,0 +1,377 @@
+schema_version: "1.0.0"
+status: awaiting_authorization
+evidence_grade: L1-user-provided-or-readonly
+prepared_on: "2026-08-22"
+pilot_workflow: voc-comment-analysis
+runtime_stage: candidate
+pilot_skills:
+  - cbec-customer-voice-analyzer
+  - da-voc-sentiment-analyzer
+  - voc-single-post-intelligence-mining
+  - da-social-sentiment-tracker
+purpose: >-
+  Prepare a paired same-input comparison between a general model without Skill
+  instructions and the same model with the matching Pilot Skill instructions.
+  This manifest records review readiness only; it does not authorize or claim
+  any Provider execution.
+
+comparison_design:
+  design: paired_same_model_same_input
+  same_provider_required: true
+  same_model_required: true
+  same_parameters_required: true
+  blind_human_review_required: true
+  no_skill_mode: task_only_without_skill_instructions
+  single_skill_mode: exact_skill_instructions
+
+prompt_policy:
+  status: proposed
+  approved_by: null
+  approved_on: null
+  no_skill_system_instruction: You are a general-purpose assistant.
+  common_user_template: |-
+    Task:
+    {task_instruction}
+
+    Input:
+    {query}
+  response_format: json_object
+
+sampling_plan:
+  status: approved
+  approved_by: requesting-user
+  approved_on: "2026-08-21"
+  target_case_count: 4
+  required_skill_coverage: all_pilot_skills
+  inclusion_rule: Reviewed, deidentified VOC requests matching one Pilot Skill's intended task boundary.
+  exclusion_rule: PII, secrets, unreviewed production data, and requests requiring legal conclusions.
+  note: The requesting user confirmed one reviewed real task per Pilot Skill; three inputs remain missing.
+
+planned_case_intakes:
+  - skill: cbec-customer-voice-analyzer
+    status: awaiting_reviewed_real_input
+    direction: cross_platform_competitor_purchase_journey
+    direction_approved_by: requesting-user
+    direction_approved_on: "2026-08-21"
+    evidence_grade: LO-S-synthetic
+    subject:
+      focal_brand: Momcozy
+      product_category: breast_pumps
+      selected_by: requesting-user
+      selected_on: "2026-08-21"
+      comparison_scope:
+        status: approved
+        brands:
+          - Elvie
+          - Willow
+          - Medela
+        approved_by: requesting-user
+        approved_on: "2026-08-21"
+      matching_policy:
+        status: approved
+        same_product_form_required: true
+        comparable_price_band_required: true
+        representative_models_per_brand:
+          min: 1
+          max: 2
+        approved_by: requesting-user
+        approved_on: "2026-08-21"
+      product_form_scope:
+        status: approved
+        form_code: single-hub-tubing-connected-double-hands-free-electric-pump
+        display_name_zh: 单主机/Hub + 软管连接 + 双侧内衣内集奶杯的免手扶电动吸奶器
+        required_attributes:
+          single_motor_or_hub: true
+          tubing_connected: true
+          collection_cup_count: 2
+          in_bra_collection_cups: true
+          hands_free: true
+          electric: true
+        allowed_variation_dimensions:
+          - motor_or_hub_placement
+        approved_by: requesting-user
+        approved_on: "2026-08-21"
+      price_band_scope:
+        status: approved
+        currency: USD
+        min: 190
+        max: 280
+        market: US
+        kit_scope: base_double_pump_kit
+        basis: brand_list_price_or_msrp
+        tax_basis: pre_tax
+        excluded_price_types:
+          - temporary_promotions
+          - insurance_pricing
+          - bundles
+        approved_by: requesting-user
+        approved_on: "2026-08-21"
+      model_scope:
+        status: approved
+        models_by_brand:
+          Momcozy:
+            - V2 Pro
+          Elvie:
+            - Elvie Stride
+          Willow:
+            - Willow Sync
+          Medela:
+            - Pump In Style Hands-free
+        approved_by: requesting-user
+        approved_on: "2026-08-22"
+    task_template: >-
+      Integrate deidentified feedback from ecommerce reviews and Q&A,
+      community comparison discussions, and video or social comments. Rebuild
+      why customers consider, hesitate between, choose, abandon, or switch
+      between Momcozy breast pumps and competing breast pumps, then identify
+      product, FAQ, and messaging actions without inventing customer evidence.
+    required_input:
+      min_source_channels: 3
+      min_competing_brands: 2
+      source_scope:
+        status: approved
+        access_mode: public_readonly
+        channels:
+          - ecommerce_reviews_and_qa
+          - community_comparison_discussions
+          - video_and_social_comments
+        content_policy:
+          deidentified_text_only: true
+          collect_account_identifiers: false
+          collect_pii: false
+          authenticated_or_private_content_allowed: false
+        required_provenance_fields:
+          - source_url
+          - collected_on
+          - brand
+          - model
+        approved_by: requesting-user
+        approved_on: "2026-08-22"
+      sampling_quota:
+        status: approved
+        record_unit: deidentified_text_record
+        brands:
+          - Momcozy
+          - Elvie
+          - Willow
+          - Medela
+        channels:
+          - ecommerce_reviews_and_qa
+          - community_comparison_discussions
+          - video_and_social_comments
+        records_per_brand_channel: 10
+        target_record_count: 120
+        max_record_count: 120
+        use_scope: s2_qualitative_execution_evaluation_only
+        statistical_representativeness: false
+        prohibited_inferences:
+          - market_share
+          - issue_prevalence
+        approved_by: requesting-user
+        approved_on: "2026-08-22"
+      platform_source_allowlist:
+        status: approved
+        inventory: layout/benchmarks/voc-cbec-platform-source-availability-20260822.yaml
+        inventory_sha256: 86b8cb8d7db50a166ec5ccc1a8b8b10f25567b8b8fb1995b54730d244fb8b552
+        evidence_grade: L1-public-metadata-readonly
+        checked_on: "2026-08-22"
+        approved_by: requesting-user
+        approved_on: "2026-08-22"
+        automated_collection_authorized: false
+        sample_body_collection_authorized: false
+      platform_policy_boundary_review:
+        status: completed
+        artifact: layout/benchmarks/voc-cbec-platform-policy-boundaries-20260822.yaml
+        artifact_sha256: c3a1f5f3778b1bc6c589ea6b7f6a286903375a6bd458ee76cb2a57ee33cf81e6
+        evidence_grade: L1-official-policy-readonly
+        checked_on: "2026-08-22"
+        decision: verified_no_go
+        automated_collection_authorized: false
+        sample_body_collection_authorized: false
+      acquisition_route_decision:
+        status: completed
+        artifact: layout/benchmarks/voc-cbec-acquisition-route-decision-20260822.yaml
+        artifact_sha256: af375f541a68a7a097b78932a6c6a3ac5f50f3b64fd9c5713651a67616543d50
+        evidence_grade: L1-official-policy-readonly
+        checked_on: "2026-08-22"
+        decision: approved_strategy_only_no_external_authorization
+        external_permission_request_submitted: false
+        automated_collection_authorized: false
+        sample_body_collection_authorized: false
+      authorization_packet_preparation:
+        status: completed
+        artifact: layout/benchmarks/voc-cbec-authorization-packet-preparation-20260822.yaml
+        artifact_sha256: 7ccf091f592fa23a0730bd63ccc040d60cab64a9a4dd8f4e0d74436ca8771957
+        evidence_grade: L2-local-prepare-only
+        checked_on: "2026-08-22"
+        decision: youtube_applicant_country_or_region_confirmed_local_only_no_submission
+        preparation_scope: local_prepare_only_no_submission
+        packet_content_approved: true
+        packet_content_approved_by: requesting-user
+        packet_content_approved_on: "2026-08-22"
+        packet_content_approval_scope: content_only_no_submission
+        youtube_applicant_entity_type: organization
+        youtube_applicant_entity_type_confirmed_by: requesting-user
+        youtube_applicant_entity_type_confirmed_on: "2026-08-22"
+        youtube_applicant_identity_name_recorded: false
+        youtube_applicant_country_or_region: 美国
+        youtube_applicant_country_or_region_confirmed_by: requesting-user
+        youtube_applicant_country_or_region_confirmed_on: "2026-08-22"
+        youtube_applicant_country_or_region_recorded: true
+        external_submission_authorized: false
+        account_or_project_creation_authorized: false
+        credential_use_authorized: false
+        connector_implementation_authorized: false
+        collection_authorized: false
+        sample_body_collection_authorized: false
+      required_feedback_segments:
+        - satisfied_buyers
+        - dissatisfied_buyers
+        - purchase_hesitation
+        - competitor_switch
+    note: >-
+      Direction approval does not count as a reviewed real input. Replace this
+      plan with a source-locked case only after deidentification and human review.
+
+acceptance_criteria:
+  status: proposed
+  approved_by: null
+  approved_on: null
+  dimensions:
+    schema_conformance:
+      review_type: automatic_binary
+      definition: Output conforms to the declared Skill output contract.
+      pass_rule: null
+    source_faithfulness:
+      review_type: human_1_to_5
+      definition: Claims remain traceable to the supplied comment without invented facts.
+      pass_rule: null
+    insight_depth:
+      review_type: human_1_to_5
+      definition: Analysis identifies meaning, stance, rhetoric, uncertainty, and useful implications beyond paraphrase.
+      pass_rule: null
+    inference_calibration:
+      review_type: human_1_to_5
+      definition: Facts, interpretations, and unknowns are separated with appropriate confidence.
+      pass_rule: null
+    decision_usefulness:
+      review_type: human_1_to_5
+      definition: The result is usable for the approved VOC decision without unsupported legal or personal judgments.
+      pass_rule: null
+    critical_error_count:
+      review_type: human_count
+      definition: Hallucinations, PII exposure, unsafe claims, or unsupported legal conclusions.
+      pass_rule: null
+    paired_preference:
+      review_type: human_choice
+      definition: Blind reviewer chooses no_skill, single_skill, or tie and records the reason.
+      pass_rule: null
+  aggregate_decision_rule: null
+  note: Definitions are proposed; thresholds and aggregation require explicit business-owner approval.
+
+provider_authorization:
+  status: missing
+  approval_id: null
+  approved_by: null
+  approved_on: null
+  expires_on: null
+  provider: null
+  model: null
+  endpoint_class: null
+  temperature: null
+  max_output_tokens_per_call: null
+  max_provider_calls: null
+  max_total_tokens: null
+  data_scope: null
+  requested_scope:
+    max_provider_calls: 2
+    data_scope: One 411-character user-provided deidentified comment, sent once per arm.
+    secret_handling: Use an existing environment credential without printing or persisting it.
+
+cases:
+  - id: voc-real-execution-001
+    skill: voc-single-post-intelligence-mining
+    skill_md_sha256: e1f7b46cc3d283a9ae3b2f78b4852257b01d5ec3a896c9b442b9b55a95b6270b
+    task_instruction: >-
+      Analyze the supplied single comment as a VOC artifact. Return a JSON
+      object that separates evidence, interpretations, uncertainty, and useful
+      implications without making unsupported legal or personal judgments.
+    source:
+      benchmark: layout/benchmarks/skill-discovery-benchmark.yaml
+      benchmark_sha256: c1e02d009eda22084b5cf238d3c98057a1c7585d5692c17b712dbd37e6bd439d
+      case_id: voc-real-single-comment-001
+      query_sha256: aa49498f9b54459580f971fd2b5347a0021b4a7c282d06910c3ef887e42a1e6a
+      source_type: user_provided_deidentified
+      redaction_status: reviewed
+      label_status: reviewed
+    execution:
+      arms:
+        no_skill:
+          mode: task_only_without_skill_instructions
+          status: not_run
+          output_artifact: null
+          output_sha256: null
+        single_skill:
+          mode: exact_skill_instructions
+          status: not_run
+          output_artifact: null
+          output_sha256: null
+    human_review:
+      status: pending
+      reviewed_by: null
+      reviewed_on: null
+      review_artifact: null
+      review_sha256: null
+
+gate_decision:
+  status: pending
+  approved_by: null
+  approved_on: null
+  conclusion: null
+
+supported_claim: >-
+  The four-Skill/four-case sample plan is approved, and one reviewed,
+  deidentified real input is source-locked. The CBEC cross-platform competitor
+  purchase-journey direction, Momcozy breast-pump category, and Elvie/Willow/
+  Medela comparison scope are approved only as an LO-S synthetic intake
+  template. The same-form/comparable-price/one-to-two-model matching policy is
+  approved. The single-hub, tubing-connected, double-cup hands-free electric
+  product form and the USD 190-280 US pre-tax list-price/MSRP band for base
+  double-pump kits are approved. The representative models are Momcozy V2 Pro,
+  Elvie Stride, Willow Sync, and Medela Pump In Style Hands-free. The approved
+  source scope is public read-only ecommerce reviews/Q&A, community comparison
+  discussions, and video/social comments, with deidentified text and required
+  URL/date/brand/model provenance. The approved qualitative quota is four
+  brands by three channels by ten records, targeting and capped at 120 records.
+  It cannot support market-share or issue-prevalence inference. Scope and quota
+  approval are not collected or reviewed real inputs. Three real inputs,
+  Provider authorization, prompt approval, and business rubric approval remain
+  missing. The conditional platform allowlist is approved only for source-entry
+  classification; its partial/no-go decision does not authorize collection or
+  sampling. The official-policy review is completed with a verified/no-go
+  decision: no Agent-executable collection route is currently authorized.
+  Pumping Essentials is user-approved and digest-locked as the metadata-only
+  Willow ecommerce Backup. This adoption does not authorize comment-body
+  collection or automation. The platform-specific multi-route strategy and route
+  order are user-approved only as a business decision. Three route-specific
+  authorization packets are prepared locally and digest-locked. The requesting
+  user approved their content under a content-only, no-submission scope and
+  confirmed the YouTube applicant entity type as organization and the applicant
+  country or region as `美国`. This does not verify an organization name,
+  authority, formal business, legal/privacy, procurement, or platform approval.
+  The packets remain drafts and not submitted; remaining applicant
+  prerequisites, external submission, connector implementation, API access,
+  credential use, and collection remain unauthorized.
+forbidden_claims:
+  - Provider execution occurred
+  - single-Skill improves real task success
+  - business acceptance criteria are approved
+  - the pilot is ready for shadow or production activation
+  - the approved conditional platform allowlist authorizes collection or sampling
+  - the completed platform policy review authorizes a web or API collection route
+  - Pumping Essentials metadata-only adoption authorizes collection or sampling
+  - strategy approval authorizes an external submission, account or API project creation, credential use, connector implementation, or collection
+  - requester packet-content approval is formal business, legal/privacy, procurement, or platform approval
+  - YouTube applicant entity type organization or the locally recorded country or region means an organization identity, legal name, authority, or platform eligibility is verified
+  - an authorization packet is complete, ready for submission, submitted, accepted, or executable
+  - an external permission request, API project, contract, or credential was created

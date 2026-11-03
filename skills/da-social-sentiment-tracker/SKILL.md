@@ -4,7 +4,7 @@ description: |
   Track and analyze brand sentiment across social media platforms.
   Use when user mentions "social listening", "brand monitoring", "social sentiment",
   "reputation tracking", or requests help with monitoring brand perception on social media.
-version: "1.0.0"
+version: "1.0.2"
 complexity: "standard"
 compatibility:
   claude: { status: "native" }
@@ -12,6 +12,87 @@ compatibility:
   cursor: { status: "native" }
   gpt: { status: "bridge" }
   minimax: { status: "bridge" }
+triggers:
+  keywords:
+    - "品牌舆情"
+    - "社媒舆情"
+    - "声量趋势"
+    - "社媒声量"
+    - "reputation tracking"
+  phrases:
+    - "监控品牌舆情"
+    - "长期舆情跟踪"
+    - "social listening"
+  contexts:
+    - "指定品牌关键词、社媒平台和时间范围的监测"
+    - "跨社交平台的品牌声誉与风险追踪"
+when_not_to_use:
+  - "单帖及评论串"
+  - "单页分析"
+  - "Amazon 评论批量分析"
+  - "跨平台购买决策旅程"
+input_schema:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: object
+  additionalProperties: false
+  required: [output]
+  properties:
+    input:
+      type: string
+      minLength: 1
+      description: 本地监听工具导出 CSV 路径。
+    output:
+      type: string
+      minLength: 1
+      description: 标准化 CSV 输出路径。
+    format:
+      type: string
+      enum: [brandwatch, sprout, hootsuite, mention, brand24]
+    platform:
+      type: string
+      enum: [twitter, reddit, all]
+      description: canonical run.py 中仅生成本地 mock 数据；真实 API 采集由受限辅助脚本执行。
+    query: { type: string }
+    subreddit: { type: string }
+    days: { type: integer, minimum: 1, default: 7 }
+    verbose: { type: boolean, default: false }
+  anyOf:
+    - required: [input, format]
+    - required: [platform]
+output_schema:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: object
+  additionalProperties: false
+  required: [output_file, records]
+  properties:
+    output_file: { type: string, minLength: 1 }
+    records:
+      type: array
+      items:
+        type: object
+        additionalProperties: false
+        required: [platform, date, mention, author, sentiment, engagement, content]
+        properties:
+          platform: { type: string }
+          date: { type: string }
+          mention: { type: string }
+          author: { type: string }
+          sentiment: { type: string, enum: [positive, neutral, negative, ""] }
+          engagement: { type: integer, minimum: 0 }
+          content: { type: string }
+    report_text: { type: string }
+runtime:
+  allowed_tools:
+    - filesystem.read
+    - filesystem.write
+    - http.reddit-api
+    - http.twitter-api
+  risk_level: medium
+  side_effects:
+    - external_network_request
+    - local_file_write
+  approval_required: true
+  network_access: restricted
 ---
 
 # Social Sentiment Tracker

@@ -207,7 +207,7 @@ def label_decision_stage(feedback: dict | list[dict]) -> list[dict]:
                 stage_scores[stage] = score
 
         if stage_scores:
-            best_stage = max(stage_scores, key=stage_scores.get)
+            best_stage = max(stage_scores, key=lambda stage: stage_scores[stage])
             enriched["stage"] = best_stage
             enriched["stage_details"] = {
                 "primary_stage": best_stage,
@@ -321,8 +321,15 @@ def build_competitor_voc_matrix(
             brand: matrix.get((brand, theme), {}).get("avg_sentiment", 0)
             for brand in brands
         }
-        all_negative = all(s < 0 for s in brand_sents.values() if matrix.get((brand, theme)))
-        if all_negative and any(matrix.get((brand, theme)) for brand in brands):
+        mentioned_sentiments = [
+            sentiment
+            for brand, sentiment in brand_sents.items()
+            if matrix.get((brand, theme))
+        ]
+        all_negative = bool(mentioned_sentiments) and all(
+            sentiment < 0 for sentiment in mentioned_sentiments
+        )
+        if all_negative:
             common_pains.append({
                 "theme": theme,
                 "brand_sentiments": brand_sents,
@@ -576,9 +583,9 @@ def generate_voc_report(feedback: dict | list[dict], config: dict | None = None)
             "records": records,
         }
     else:
-        records = []
+        raise ValueError("feedback must be an array or source-to-array object")
 
-    sample_check = check_sample_size({"data": records}, min_rows=30)
+    sample_check = check_sample_size(records, min_rows=30)
 
     # Step 2: Label stages
     labeled = label_decision_stage(records)
@@ -622,3 +629,78 @@ def generate_voc_report(feedback: dict | list[dict], config: dict | None = None)
             "min_occurrence": min_occurrence,
         },
     }
+
+
+def _validate_feedback_record(record: object, location: str) -> None:
+    if not isinstance(record, dict):
+        raise ValueError(f"{location} must be an object")
+    text = record.get("text")
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError(f"{location}.text must be a non-empty string")
+    if "rating" in record:
+        rating = record["rating"]
+        if isinstance(rating, bool) or not isinstance(rating, (int, float)):
+            raise ValueError(f"{location}.rating must be a number")
+        if not 0 <= rating <= 10:
+            raise ValueError(f"{location}.rating must be between 0 and 10")
+    for field in ("date", "brand", "author"):
+        if field in record and not isinstance(record[field], str):
+            raise ValueError(f"{location}.{field} must be a string")
+
+
+def _validate_process_input(params: object) -> tuple[dict | list[dict], dict]:
+    if not isinstance(params, dict):
+        raise ValueError("input must be an object")
+    unknown = sorted(set(params) - {"feedback", "config"})
+    if unknown:
+        raise ValueError(f"unsupported input fields: {', '.join(unknown)}")
+    if "feedback" not in params:
+        raise ValueError("feedback is required")
+
+    feedback = params["feedback"]
+    if isinstance(feedback, list):
+        for index, record in enumerate(feedback):
+            _validate_feedback_record(record, f"feedback[{index}]")
+    elif isinstance(feedback, dict):
+        for source, records in feedback.items():
+            if not isinstance(records, list):
+                raise ValueError(f"feedback.{source} must be an array")
+            for index, record in enumerate(records):
+                _validate_feedback_record(record, f"feedback.{source}[{index}]")
+    else:
+        raise ValueError("feedback must be an array or source-to-array object")
+
+    config = params.get("config", {})
+    if not isinstance(config, dict):
+        raise ValueError("config must be an object")
+    unknown_config = sorted(set(config) - {"brands", "themes", "min_occurrence"})
+    if unknown_config:
+        raise ValueError(
+            f"unsupported config fields: {', '.join(unknown_config)}"
+        )
+    for field in ("brands", "themes"):
+        if field not in config:
+            continue
+        values = config[field]
+        if (
+            not isinstance(values, list)
+            or not values
+            or any(not isinstance(value, str) or not value for value in values)
+        ):
+            raise ValueError(f"config.{field} must be a non-empty string array")
+    if "min_occurrence" in config:
+        min_occurrence = config["min_occurrence"]
+        if (
+            isinstance(min_occurrence, bool)
+            or not isinstance(min_occurrence, int)
+            or min_occurrence < 1
+        ):
+            raise ValueError("config.min_occurrence must be an integer >= 1")
+
+    return feedback, config
+
+
+def process(params: dict) -> dict:
+    """Validate the typed contract and run the deterministic VoC pipeline."""
+    feedback, config = _validate_process_input(params)
+    return generate_voc_report(feedback, config)

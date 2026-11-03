@@ -1,0 +1,87 @@
+version: 1.0.0
+intent_markers:
+  - 分析
+  - 帮我
+  - 请
+  - 如何
+  - 怎么
+  - 推荐
+  - 生成
+  - 优化
+  - 监控
+  - 评估
+  - 找出
+  - 总结
+  - 提取
+  - 对比
+  - 预测
+  - 创建
+  - 制定
+  - 研究
+  - 识别
+  - 诊断
+  - 整合
+  - analyze
+  - analyse
+  - help
+  - please
+  - recommend
+  - generate
+  - optimize
+  - monitor
+  - evaluate
+  - summarize
+  - extract
+  - compare
+  - predict
+  - create
+  - build
+  - find
+  - identify
+  - review
+  - assess
+  - integrate
+contexts:
+  general:
+    runtime_stage: catalog
+    content_only_action: clarify
+    clarification_question: 你希望我对这段内容做什么，例如分析观点、总结、提取证据，还是执行其他任务？
+  voc-comment-analysis:
+    runtime_stage: candidate
+    content_only_action: route_default
+    default_skill: voc-single-post-intelligence-mining
+    primary_skills:
+      - cbec-customer-voice-analyzer
+      - da-voc-sentiment-analyzer
+      - voc-single-post-intelligence-mining
+      - da-social-sentiment-tracker
+    skill_signals:
+      cbec-customer-voice-analyzer:
+        - 跨平台
+        - 购买决策旅程
+        - 犹豫和迁移
+        - cross-platform
+        - purchase journey
+      da-voc-sentiment-analyzer:
+        - 批量评论
+        - amazon 评论
+        - 评论数据
+        - bulk reviews
+        - review dataset
+      voc-single-post-intelligence-mining:
+        - 单帖
+        - 单条评论
+        - 评论串
+        - 单页
+        - reddit 帖子
+        - this comment
+        - this post
+        - single post
+      da-social-sentiment-tracker:
+        - 长期舆情
+        - 品牌舆情
+        - 声量趋势
+        - 社媒监控
+        - long-term monitoring
+        - brand monitoring
+        - social listening

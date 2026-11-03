@@ -56,7 +56,7 @@ Reddit 帖子链接：https://reddit.com/r/.../dont-buy-momcozy-m5
 
 ### 版本
 
-v2.1.0 - 补全内容/用户教育团队动作与长期 VOC 沉淀判断
+v2.1.2 - 增加 no-network CLI contract tests 与本地输入/输出边界验证
 
 ## 评估状态
 

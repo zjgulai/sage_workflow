@@ -88,7 +88,7 @@ description: |
   [功能描述] + [触发条件]
   
   本技能用于...当用户提及"关键词1"、"关键词2"或请求"具体操作"时使用。
-version: "1.0.0"                    # 可选但推荐
+version: "1.0.0"                    # 必需；Skill 版本
 author:                             # 可选
   name: "Author Name"
   email: "author@example.com"
@@ -101,6 +101,18 @@ triggers:                           # 结构化触发条件
   keywords: ["关键词1", "关键词2"]
   phrases: ["具体操作1", "具体操作2"]
   contexts: ["场景1", "场景2"]
+when_not_to_use:                    # 可选；负向触发边界
+  - "邻近但不属于本 Skill 的任务"
+input_schema:                       # 可选；JSON Schema 对象
+  type: object
+output_schema:                      # 可选；JSON Schema 对象
+  type: object
+runtime:                            # 可选；缺失时按 fail-closed 处理
+  allowed_tools: []                 # 工具标识白名单；空列表表示未授权工具
+  risk_level: low                   # low | medium | high | critical
+  side_effects: [none]              # 必须显式列出；未知时不要写成 none
+  approval_required: false          # boolean
+  network_access: denied            # denied | restricted | allowed
 ---
 ```
 
@@ -289,6 +301,53 @@ complexity: "standard"  # minimal | standard | complex
 结构化的触发条件，用于自动化验证和优化。
 
 注意：从 description 自动提取 triggers 的工具正在开发中。在此之前，可以手动维护以确保准确性。
+
+#### when_not_to_use / negative_triggers（可选）
+
+声明容易混淆但不应触发本 Skill 的任务。优先使用 `when_not_to_use`；`negative_triggers` 仅作为兼容字段。负向样本必须进入 trigger/search benchmark，不能只写在正文中。
+
+#### input_schema / output_schema（可选，Agent 激活前必需）
+
+两个字段均使用内嵌 JSON Schema 对象。只有输入、输出 schema 同时存在时，Runtime Registry 才把 contract 标记为 `typed`；CSV 中的自然语言输入输出只会标记为 `summary_only`。
+
+本仓库的 deterministic contract tests 使用 `skills/_shared/json_schema_validator.py` 做字段级校验。该工具不是完整 JSON Schema 引擎，只支持当前 Pilot 已使用并有测试覆盖的 `$ref`（仅本地）、`$defs`、`type`、`properties`、`required`、`additionalProperties`、`items`、`minItems`、`minLength`、`minimum`、`maximum`、`enum`、`const`、`oneOf` 与 `anyOf`。出现未知关键字、远程引用或非法 schema 时必须 fail-closed；增加新关键字前先扩展 validator 与负向测试。测试侧通过不等于 Runtime dispatch 已强制执行 contract。
+
+#### runtime（可选，执行型 Agent 激活前必需）
+
+| 字段 | 类型 | 允许值/语义 |
+|---|---|---|
+| `allowed_tools` | string[] | 精确工具白名单；空列表不是通配符 |
+| `risk_level` | string | `low` / `medium` / `high` / `critical` |
+| `side_effects` | string[] | 明确列出副作用；纯只读可写 `[none]` |
+| `approval_required` | boolean | 是否必须在执行前获得人工批准 |
+| `network_access` | string | `denied` / `restricted` / `allowed` |
+
+缺失声明由 Registry 编译器保留为：
+
+```yaml
+allowed_tools: []
+risk_level: unclassified
+side_effects: [unknown]
+approval_required: null
+network_access: unknown
+declaration_sources:
+  allowed_tools: default_fail_closed
+  risk_level: default_fail_closed
+  side_effects: default_fail_closed
+  approval_required: default_fail_closed
+  network_access: default_fail_closed
+```
+
+`declaration_sources` 是 Registry 的生成字段，不写入作者声明。它记录每个 policy 值来自 `runtime.<field>`、兼容的历史 frontmatter 字段，还是 `default_fail_closed`，从而区分作者显式写出的空工具白名单与编译器因缺失声明产生的默认空列表。
+
+这些默认值表示“尚未分类”，绝不等价于低风险、无副作用或已授权。`typed contract`、风险分类和权限策略未完成前，可以进入 catalog/搜索候选，但不能据此宣称已具备安全的 Agent 自动执行能力。
+
+Runtime Registry 由以下命令生成，禁止直接编辑生成文件：
+
+```bash
+python3 layout/scripts/sync_runtime_registry.py
+python3 layout/scripts/sync_runtime_registry.py --check
+```
 
 ### Markdown Body（必需）
 
@@ -583,8 +642,11 @@ complexity: "standard"  # minimal | standard | complex
 
 ### 门槛 3: 验证通过
 ```bash
-python tools/validate-skill.py ./skill-name/
+python skills/lute-skills-creator/scripts/validate-skill.py ./skill-name/
 ```
+
+本项目使用扩展 frontmatter（包括 `version`、`complexity`、`compatibility`、`triggers`、`when_not_to_use`）。只支持 Codex 基础字段的通用 `quick_validate.py` 会拒绝这些合法扩展，不能替代上述项目 validator。
+
 - [ ] 无 ERROR
 - [ ] WARNING 已审查并处理
 - [ ] 质量评分 ≥ 90 分

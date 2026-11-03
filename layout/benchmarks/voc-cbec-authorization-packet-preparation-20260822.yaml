@@ -1,0 +1,229 @@
+schema_version: "1.0.0"
+status: completed
+decision: youtube_applicant_country_or_region_confirmed_local_only_no_submission
+evidence_grade: L2-local-prepare-only
+checked_on: "2026-08-22"
+
+authorization:
+  approved_by: requesting-user
+  approved_on: "2026-08-22"
+  scope: youtube_applicant_country_or_region_capture_only_no_submission
+  packet_drafting_authorized: true
+  packet_content_approved: true
+  packet_content_approved_by: requesting-user
+  packet_content_approved_on: "2026-08-22"
+  content_approval_evidence_grade: L1-user-confirmed
+  formal_business_approval_recorded: false
+  legal_privacy_approval_recorded: false
+  procurement_approval_recorded: false
+  external_submission_authorized: false
+  account_or_project_creation_authorized: false
+  credential_use_authorized: false
+  connector_implementation_authorized: false
+  collection_authorized: false
+  sample_body_collection_authorized: false
+
+local_prerequisite_capture:
+  status: completed
+  route_id: youtube_official_data_api
+  field: applicant_country_or_region
+  value: 美国
+  confirmed_by: requesting-user
+  confirmed_on: "2026-08-22"
+  evidence_grade: L1-user-confirmed
+  applicant_entity_type: organization
+  identity_name_recorded: false
+  country_or_region_recorded: true
+  external_side_effect_authorized: false
+
+external_activity:
+  external_permission_request_submitted: false
+  platform_api_called: false
+  account_or_project_created: false
+  credentials_requested_or_used: false
+  connector_implemented: false
+  comment_body_opened: false
+  comment_body_persisted: false
+  comment_body_analyzed: false
+
+evidence_input:
+  acquisition_route_decision:
+    artifact: layout/benchmarks/voc-cbec-acquisition-route-decision-20260822.yaml
+    artifact_sha256: af375f541a68a7a097b78932a6c6a3ac5f50f3b64fd9c5713651a67616543d50
+    evidence_grade: L1-official-policy-readonly
+    checked_on: "2026-08-22"
+    decision: approved_strategy_only_no_external_authorization
+    route_strategy: platform_specific_multi_route
+    approval_scope: route_selection_and_order_only
+
+subject:
+  product_category: breast_pumps
+  market: US
+  business_use: commercial_voc_research
+  focal_brand: Momcozy
+  comparison_brands:
+    - Elvie
+    - Willow
+    - Medela
+  models_by_brand:
+    Momcozy: V2 Pro
+    Elvie: Elvie Stride
+    Willow: Willow Sync
+    Medela: Pump In Style Hands-free
+  proposed_channel_record_cap: 40
+  proposed_total_record_cap: 120
+  statistical_representativeness: false
+
+summary:
+  packet_count: 3
+  prepared_packet_count: 3
+  requester_content_reviewed_packet_count: 3
+  requester_content_approved_packet_count: 3
+  formal_business_approved_packet_count: 0
+  legal_privacy_approved_packet_count: 0
+  procurement_approved_packet_count: 0
+  youtube_applicant_entity_type_confirmed: true
+  youtube_applicant_identity_name_recorded: false
+  youtube_applicant_country_or_region: 美国
+  youtube_applicant_country_or_region_confirmed: true
+  youtube_applicant_country_or_region_recorded: true
+  external_submission_count: 0
+  current_agent_executable_route_count: 0
+  ready_for_external_submission: false
+  ready_for_sampling: false
+
+packets:
+  - packet_id: youtube-official-data-api
+    route_id: youtube_official_data_api
+    channel: video_and_social_comments
+    artifact: docs/architecture/voc-cbec-authorization-packets/youtube-official-data-api-packet.md
+    artifact_sha256: 7bf5478f5d984db24c9161dd4d9259cfe211c8394dc11a3debfdc361ed1d05c0
+    document_status: draft
+    packet_review_status: approved_content_only_by_requesting_user
+    content_approved_by: requesting-user
+    content_approved_on: "2026-08-22"
+    content_approval_scope: content_only_no_submission
+    applicant_entity_type: organization
+    applicant_entity_type_confirmed_by: requesting-user
+    applicant_entity_type_confirmed_on: "2026-08-22"
+    applicant_identity_name_recorded: false
+    applicant_country_or_region: 美国
+    applicant_country_or_region_confirmed_by: requesting-user
+    applicant_country_or_region_confirmed_on: "2026-08-22"
+    applicant_country_or_region_recorded: true
+    submission_status: not_submitted
+    organization_identity: null
+    business_owner: null
+    legal_approver: null
+    submission_endpoint: null
+    external_submission_authorized: false
+    account_or_project_creation_authorized: false
+    credential_use_authorized: false
+    connector_implementation_authorized: false
+    collection_authorized: false
+    sample_body_collection_authorized: false
+    ready_for_external_submission: false
+    ready_for_sampling: false
+
+  - packet_id: reddit-commercial-data-api
+    route_id: reddit_commercial_data_api
+    channel: community_comparison_discussions
+    artifact: docs/architecture/voc-cbec-authorization-packets/reddit-commercial-data-api-packet.md
+    artifact_sha256: aab1748d39c4fd24b72fd38ae750ea34a7713d88055a3e5cdce11013b5542bb1
+    document_status: draft
+    packet_review_status: approved_content_only_by_requesting_user
+    content_approved_by: requesting-user
+    content_approved_on: "2026-08-22"
+    content_approval_scope: content_only_no_submission
+    submission_status: not_submitted
+    organization_identity: null
+    business_owner: null
+    legal_approver: null
+    submission_endpoint: null
+    external_submission_authorized: false
+    account_or_project_creation_authorized: false
+    credential_use_authorized: false
+    connector_implementation_authorized: false
+    collection_authorized: false
+    sample_body_collection_authorized: false
+    ready_for_external_submission: false
+    ready_for_sampling: false
+
+  - packet_id: ecommerce-rights-license
+    route_id: ecommerce_written_permission_or_verified_license
+    channel: ecommerce_reviews_and_qa
+    artifact: docs/architecture/voc-cbec-authorization-packets/ecommerce-rights-license-packet.md
+    artifact_sha256: f056d9e155d56a311d2fe4a8413e3090401a3b30cadf344493640ba869862742
+    document_status: draft
+    packet_review_status: approved_content_only_by_requesting_user
+    content_approved_by: requesting-user
+    content_approved_on: "2026-08-22"
+    content_approval_scope: content_only_no_submission
+    submission_status: not_submitted
+    organization_identity: null
+    business_owner: null
+    legal_approver: null
+    submission_endpoint: null
+    external_submission_authorized: false
+    account_or_project_creation_authorized: false
+    credential_use_authorized: false
+    connector_implementation_authorized: false
+    collection_authorized: false
+    sample_body_collection_authorized: false
+    ready_for_external_submission: false
+    ready_for_sampling: false
+
+shared_controls:
+  - public_or_official_route_only_after_separate_permission
+  - deidentified_text_only_after_separate_sampling_approval
+  - no_account_identifiers_or_pii
+  - source_url_date_brand_model_provenance
+  - per_platform_retention_and_deletion_controls
+  - source_specific_rate_limit_and_call_budget
+  - fail_closed_on_permission_scope_or_control_drift
+  - no_statistical_market_share_or_issue_prevalence_claims
+
+blockers:
+  - formal_business_legal_and_procurement_approvals_are_missing
+  - organization_identity_and_approvers_are_missing
+  - official_submission_endpoints_have_not_been_reverified
+  - no_external_submission_is_authorized
+  - no_platform_permission_contract_or_amendment_is_verified
+  - no_platform_credentials_or_retention_deletion_controls_are_verified
+  - sampling_protocol_is_not_approved
+
+next_gate:
+  decision_required:
+    - confirm_youtube_applicant_organization_legal_name
+  decision_scope: local_prerequisite_capture_only_no_submission
+  route_id: youtube_official_data_api
+  field_scope:
+    - organization_identity
+  applicant_entity_type: organization
+  applicant_country_or_region: 美国
+  user_input_required: true
+  applicant_country_or_region_recorded: true
+  identity_name_recorded: false
+  external_side_effect_authorized: false
+  account_or_project_creation_authorized: false
+  credential_use_authorized: false
+  connector_implementation_authorized: false
+  collection_authorized: false
+  comment_body_sampling_authorized: false
+
+supported_claim: >-
+  The requesting user reviewed and approved the content of all three locally
+  prepared packets under a content-only, no-submission scope and confirmed the
+  YouTube applicant entity type as organization and recorded the applicant
+  country or region as `美国`. No organization name, owner, contact, or
+  submission endpoint was recorded. The packets remain drafts and not
+  submitted; formal business, legal/privacy and procurement approvals are not
+  recorded. No account, API project, credential, connector, platform call, or
+  comment-body sampling was authorized or performed.
+forbidden_claims:
+  - Applicant entity type organization or the locally recorded country or region means the organization identity, legal name, authority, or platform eligibility is verified.
+  - Requester content approval means formal business, legal/privacy, procurement, or platform approval.
+  - A packet is complete or ready for external submission.
+  - A packet was submitted or accepted by a platform, source owner, or provider.
+  - An account, API project, OAuth client, credential, contract, or licensed provider exists.
+  - Any route is Agent-executable or ready for comment-body sampling.

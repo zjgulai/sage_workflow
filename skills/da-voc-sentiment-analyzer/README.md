@@ -26,4 +26,4 @@ Standard
 
 ## 版本
 
-v1.1.0 - 增加批量评论智能模式、aspect-based sentiment、feature requests、priority matrix 和 RED cases
+v1.1.2 - 增加 typed input validation 与 deterministic contract tests

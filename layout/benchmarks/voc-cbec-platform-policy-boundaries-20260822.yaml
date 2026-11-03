@@ -1,0 +1,438 @@
+schema_version: "1.0.0"
+status: completed
+decision: verified_no_go
+evidence_grade: L1-official-policy-readonly
+checked_on: "2026-08-22"
+subject:
+  product_category: breast_pumps
+  market: US
+  business_use: commercial_voc_research
+  source_inventory: layout/benchmarks/voc-cbec-platform-source-availability-20260822.yaml
+  source_inventory_sha256: 86b8cb8d7db50a166ec5ccc1a8b8b10f25567b8b8fb1995b54730d244fb8b552
+
+research_boundary:
+  official_policy_sources_only: true
+  public_metadata_only: true
+  comment_body_opened: false
+  comment_body_persisted: false
+  comment_body_analyzed: false
+  incidental_page_or_search_snippets_discarded: true
+  account_identifiers_persisted: false
+  pii_persisted: false
+  authenticated_access_used: false
+  private_content_accessed: false
+  challenge_bypass_attempted: false
+  platform_api_called: false
+  automated_collection_authorized: false
+  sample_body_collection_authorized: false
+
+classification_definitions:
+  executable: >-
+    An Agent may use the route now without another platform permission,
+    credential, contract, or user gate.
+  manual_reference_only: >-
+    A human may make a bounded public-page visibility or metadata check; the
+    result does not authorize systematic persistence or comment-body capture.
+  conditional_api_not_authorized: >-
+    An official API route exists, but the current repository has no verified
+    permission, credentials, use-case approval, or retention controls for it.
+  prohibited_or_not_authorized: >-
+    The platform terms prohibit the route or the available first-party policy
+    does not grant permission; fail closed until written authorization exists.
+
+decision_summary:
+  platform_profile_count: 9
+  source_inventory_platform_profile_count: 8
+  non_inventory_reference_profile_count: 1
+  agent_executable_profile_count: 0
+  manual_reference_only_profile_count: 9
+  automated_web_collection_authorized_profile_count: 0
+  conditional_api_candidate_profile_count: 3
+  body_sampling_ready_profile_count: 0
+  terms_verified_profile_count: 9
+  robots_verified_profile_count: 5
+  robots_unavailable_profile_count: 4
+  platform_terms_status: verified
+  robots_status: partial
+  rate_limit_status: conditional_api_routes_only
+  willow_backup_status: approved_metadata_only_no_collection_rights
+
+platform_profiles:
+  - id: momcozy
+    scope: source_inventory_platform
+    platforms:
+      - Momcozy
+    domains:
+      - momcozy.com
+    terms:
+      url: https://momcozy.com/pages/terms-conditions
+      status: verified_current
+      last_updated: "2026-06-22"
+      automation_boundary: automated_scraping_prohibited
+    robots:
+      url: https://momcozy.com/robots.txt
+      status: unavailable_current
+      path_signal: unknown
+      authorizes_use: false
+    rate_limit:
+      status: no_public_numeric_limit
+      applies_to_authorized_route_only: true
+    access_matrix:
+      current_agent_execution: blocked
+      manual_public_metadata_check: manual_reference_only
+      manual_comment_body_capture: not_authorized
+      automated_web_collection: prohibited
+      official_api_collection: not_identified
+      sample_body_collection: not_authorized
+      sampling_ready: false
+    blockers:
+      - written_permission_missing
+      - public_review_api_not_identified
+      - robots_currently_unavailable
+
+  - id: elvie
+    scope: source_inventory_platform
+    platforms:
+      - Elvie
+    domains:
+      - elvie.com
+    terms:
+      url: https://elvie.com/pages/terms-and-conditions
+      status: verified_current
+      last_updated: "2025-07-01"
+      automation_boundary: automated_and_non_automated_scraping_prohibited
+    robots:
+      url: https://elvie.com/robots.txt
+      status: unavailable_current
+      path_signal: unknown
+      authorizes_use: false
+    rate_limit:
+      status: qualitative_human_browser_rate_only
+      applies_to_authorized_route_only: true
+    access_matrix:
+      current_agent_execution: blocked
+      manual_public_metadata_check: manual_reference_only
+      manual_comment_body_capture: not_authorized
+      automated_web_collection: prohibited
+      official_api_collection: not_identified
+      sample_body_collection: not_authorized
+      sampling_ready: false
+    blockers:
+      - commercial_use_permission_missing
+      - public_review_api_not_identified
+      - robots_currently_unavailable
+      - applicable_contracting_entity_needs_confirmation
+
+  - id: target
+    scope: source_inventory_platform
+    platforms:
+      - Target
+    domains:
+      - target.com
+    terms:
+      url: https://www.target.com/c/terms-conditions/-/N-4sr7l
+      status: verified_current
+      last_updated: "2026-04-15"
+      automation_boundary: data_extraction_scraping_and_systematic_storage_prohibited
+    robots:
+      url: https://www.target.com/robots.txt
+      status: verified_current
+      path_signal: product_pages_not_blanket_disallowed_review_routes_disallowed
+      authorizes_use: false
+    rate_limit:
+      status: no_public_review_api_limit_identified
+      applies_to_authorized_route_only: true
+    access_matrix:
+      current_agent_execution: blocked
+      manual_public_metadata_check: manual_reference_only
+      manual_comment_body_capture: not_authorized
+      automated_web_collection: prohibited
+      official_api_collection: conditional_target_approval_not_authorized
+      sample_body_collection: not_authorized
+      sampling_ready: false
+    blockers:
+      - target_approval_missing
+      - commercial_systematic_storage_not_authorized
+
+  - id: best-buy
+    scope: source_inventory_platform
+    platforms:
+      - Best Buy
+    domains:
+      - bestbuy.com
+    terms:
+      url: https://www.bestbuy.com/site/help-topics/terms-and-conditions/pcmcat204400050067.c?id=pcmcat204400050067
+      status: verified_current
+      last_updated: "2025-10-01"
+      automation_boundary: webpage_copying_and_scraping_prohibited
+    robots:
+      url: https://www.bestbuy.com/robots.txt
+      status: verified_current
+      path_signal: api_and_submission_routes_disallowed_review_sitemap_published
+      authorizes_use: false
+    rate_limit:
+      status: conditional_api_limit_only
+      applies_to_authorized_route_only: true
+      policy_url: https://developers.bestbuy.com/legal
+      published_limit: 50000_calls_per_day_and_5_calls_per_second
+    access_matrix:
+      current_agent_execution: blocked
+      manual_public_metadata_check: manual_reference_only
+      manual_comment_body_capture: not_authorized
+      automated_web_collection: prohibited
+      official_api_collection: conditional_not_authorized
+      sample_body_collection: not_authorized
+      sampling_ready: false
+    blockers:
+      - developer_key_and_current_contract_missing
+      - competitor_retail_analysis_not_authorized
+      - api_policy_last_updated_2021_requires_reconfirmation
+
+  - id: walmart
+    scope: source_inventory_platform
+    platforms:
+      - Walmart
+    domains:
+      - walmart.com
+    terms:
+      url: https://www.walmart.com/help/article/walmart-com-terms-of-use/3b75080af40340d6bbd596f116fae5a0
+      status: verified_current
+      last_updated: "2026-06-23"
+      automation_boundary: manual_or_automated_retrieval_requires_written_consent
+    robots:
+      url: https://www.walmart.com/robots.txt
+      status: verified_current
+      path_signal: product_review_routes_allowed_api_routes_disallowed
+      authorizes_use: false
+    rate_limit:
+      status: marketplace_api_only_not_consumer_review_permission
+      applies_to_authorized_route_only: true
+      policy_url: https://developer.walmart.com/us-marketplace/docs/rate-limiting
+    access_matrix:
+      current_agent_execution: blocked
+      manual_public_metadata_check: manual_challenge_reference_only
+      manual_comment_body_capture: not_authorized
+      automated_web_collection: prohibited
+      official_api_collection: marketplace_scope_not_applicable
+      sample_body_collection: not_authorized
+      sampling_ready: false
+    blockers:
+      - express_written_consent_missing
+      - robot_or_human_challenge_present
+      - marketplace_api_does_not_authorize_public_consumer_reviews
+
+  - id: willow
+    scope: replaced_inventory_reference
+    platforms:
+      - Willow
+    domains:
+      - onewillow.com
+    terms:
+      url: https://onewillow.com/pages/terms-of-service
+      status: verified_current
+      last_updated: "2025-07-21"
+      automation_boundary: automated_and_non_automated_scraping_prohibited
+    robots:
+      url: https://onewillow.com/robots.txt
+      status: unavailable_current
+      path_signal: unknown
+      authorizes_use: false
+    rate_limit:
+      status: qualitative_human_browser_rate_only
+      applies_to_authorized_route_only: true
+    access_matrix:
+      current_agent_execution: blocked
+      manual_public_metadata_check: manual_reference_only
+      manual_comment_body_capture: not_authorized
+      automated_web_collection: prohibited
+      official_api_collection: not_identified
+      sample_body_collection: not_authorized
+      sampling_ready: false
+    blockers:
+      - commercial_use_permission_missing
+      - public_review_api_not_identified
+      - robots_currently_unavailable
+
+  - id: reddit
+    scope: source_inventory_platform
+    platforms:
+      - Reddit
+      - Reddit Search
+    domains:
+      - reddit.com
+      - redditinc.com
+    terms:
+      url: https://redditinc.com/policies/user-agreement
+      status: verified_current
+      last_updated: "2026-05-26"
+      automation_boundary: scraping_requires_prior_written_consent
+    robots:
+      url: https://www.reddit.com/robots.txt
+      status: verified_current
+      path_signal: search_api_json_and_comment_variants_disallowed
+      authorizes_use: false
+    rate_limit:
+      status: conditional_api_limit_only
+      applies_to_authorized_route_only: true
+      policy_url: https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki
+      published_limit: 100_queries_per_minute_per_oauth_client_id
+    access_matrix:
+      current_agent_execution: blocked
+      manual_public_metadata_check: manual_reference_only
+      manual_comment_body_capture: not_authorized
+      automated_web_collection: prohibited
+      official_api_collection: conditional_not_authorized
+      sample_body_collection: not_authorized
+      sampling_ready: false
+    blockers:
+      - commercial_permission_or_contract_missing
+      - approved_api_use_case_and_oauth_client_missing
+      - deletion_sync_and_retention_controls_missing
+
+  - id: youtube
+    scope: source_inventory_platform
+    platforms:
+      - YouTube
+    domains:
+      - youtube.com
+      - developers.google.com
+    terms:
+      url: https://developers.google.com/youtube/terms/developer-policies
+      status: verified_current
+      last_updated: "2026-06-24"
+      automation_boundary: webpage_and_indirect_scraping_prohibited
+    robots:
+      url: https://www.youtube.com/robots.txt
+      status: verified_current
+      path_signal: comment_results_api_live_chat_and_youtubei_routes_disallowed
+      authorizes_use: false
+    rate_limit:
+      status: conditional_api_limit_only
+      applies_to_authorized_route_only: true
+      policy_url: https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits
+      published_limit: 10000_units_per_day_default
+    access_matrix:
+      current_agent_execution: blocked
+      manual_public_metadata_check: manual_reference_only
+      manual_comment_body_capture: not_authorized
+      automated_web_collection: prohibited
+      official_api_collection: conditional_not_authorized
+      sample_body_collection: not_authorized
+      sampling_ready: false
+    blockers:
+      - cloud_project_api_credentials_and_quota_governance_missing
+      - analytics_and_reporting_amendment_not_verified
+      - refresh_deletion_and_derived_metric_retention_controls_missing
+
+  - id: pumping-essentials
+    scope: source_inventory_platform
+    platforms:
+      - Pumping Essentials
+    domains:
+      - pumpingessentials.com
+    terms:
+      url: https://pumpingessentials.com/terms-and-conditions
+      status: verified_current
+      last_updated: "2025-12-04"
+      automation_boundary: no_automation_permission_identified
+    robots:
+      url: https://pumpingessentials.com/robots.txt
+      status: unavailable_current
+      path_signal: http_405
+      authorizes_use: false
+    rate_limit:
+      status: no_public_limit_or_authorized_route_identified
+      applies_to_authorized_route_only: true
+    access_matrix:
+      current_agent_execution: blocked
+      manual_public_metadata_check: manual_reference_only
+      manual_comment_body_capture: not_authorized
+      automated_web_collection: not_authorized
+      official_api_collection: not_identified
+      sample_body_collection: not_authorized
+      sampling_ready: false
+    blockers:
+      - automation_permission_not_identified
+      - robots_currently_unavailable
+      - review_syndication_and_filtered_quota_unverified
+      - comment_body_collection_rights_missing
+
+willow_backup_search:
+  status: approved_metadata_only_no_collection_rights
+  selected_candidate:
+    platform: Pumping Essentials
+    operator: Aeroflow Inc.
+    page_title: Willow Sync Wearable Breast Pump
+    url: https://pumpingessentials.com/willow-sync-wearable-breast-pump
+    exact_model: Willow Sync
+    manufacturer_part_number: PEG25
+    anonymous_public_page: true
+    login_or_challenge_observed: false
+    reviews_and_questions_section_observed: true
+    displayed_metric_pair: 4.1_and_68
+    metric_interpretation:
+      rating_value: 4.1
+      review_signal_count: 68
+      evidence_type: high_confidence_page_metadata_inference
+    raw_pool_status: likely_sufficient_for_ten_candidates
+    filtered_quota_status: unverified
+    experiential_independence: medium
+    syndication_status: unverified
+    proposed_use: metadata_allowlist_backup
+    adoption_status: approved_metadata_only
+    approved_by: requesting-user
+    approved_on: "2026-08-22"
+    source_inventory_id: ecommerce-willow-sync-backup
+    replaces_existing_inventory_source: true
+    automated_collection_authorized: false
+    sample_body_collection_authorized: false
+  excluded_alternatives:
+    - platform: Military Pumps / 1 Natural Way
+      url: https://www.militarypumps.com/products/willow-sync
+      reason: only_four_visible_ratings_below_raw_quota
+    - platform: Byram Baby
+      reason: exact_product_page_without_consumer_review_count
+    - platform: BreastPumps.com
+      reason: exact_product_page_without_consumer_review_count
+    - platform: Edgepark
+      reason: exact_product_page_without_consumer_review_count
+    - platform: Acelleron
+      reason: exact_product_page_without_consumer_review_count
+
+operational_matrix:
+  current_agent_executable_routes: []
+  manual_reference_only_routes:
+    - bounded public-page visibility and policy checks
+    - bounded non-body metadata checks without login or challenge bypass
+  conditional_api_routes_not_authorized:
+    - Best Buy Developer API
+    - Reddit Data API
+    - YouTube Data API v3
+  prohibited_or_not_authorized_routes:
+    - webpage scraping or DOM/network extraction
+    - manual or automated comment-body capture for the current commercial VOC use
+    - login, age gate, private content, rate-limit, or challenge bypass
+    - third-party scraped datasets used to bypass first-party platform restrictions
+
+blockers:
+  - all_web_automation_prohibited_or_not_authorized
+  - no_platform_comment_body_route_authorized
+  - reddit_commercial_api_permission_missing
+  - youtube_api_credentials_compliance_and_analytics_amendment_missing
+  - best_buy_api_competitor_use_not_authorized
+  - pumping_essentials_collection_rights_missing
+  - filtered_sample_quota_unverified
+  - sampling_protocol_not_approved
+
+supported_claim: >-
+  Official policy and robots evidence was checked without opening or persisting
+  comment bodies. No current Agent-executable collection route is authorized.
+  Pumping Essentials has replaced the Willow product reference as the approved
+  metadata-only Willow Sync ecommerce backup. That adoption does not grant
+  collection rights or authorize sampling.
+forbidden_claims:
+  - Public visibility or robots allowance authorizes automated collection.
+  - Any platform comment-body source is ready for Agent execution.
+  - Pumping Essentials metadata-only adoption authorizes systematic persistence or comment-body capture.
+  - Sixty-eight displayed review signals guarantee ten eligible records after filtering.
+  - A Provider, platform API, login, or challenge bypass was used in this gate.

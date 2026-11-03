@@ -8,12 +8,37 @@ Orchestrates the full data pipeline:
 
 import argparse
 import csv
-import json
+import importlib.util
 import sys
+import types
+from pathlib import Path
 from typing import Optional
 
-from format_converter import convert_file
-from social_data_collector import fetch_twitter, fetch_reddit, save_to_csv, CollectorError
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+
+
+def _load_sibling_module(filename: str, module_name: str) -> types.ModuleType:
+    spec = importlib.util.spec_from_file_location(module_name, SCRIPT_DIR / filename)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load sibling module: {filename}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+_FORMAT_CONVERTER = _load_sibling_module(
+    "format-converter.py", "da_social_format_converter"
+)
+_SOCIAL_COLLECTOR = _load_sibling_module(
+    "social-data-collector.py", "da_social_data_collector"
+)
+convert_file = _FORMAT_CONVERTER.convert_file
+fetch_twitter = _SOCIAL_COLLECTOR.fetch_twitter
+fetch_reddit = _SOCIAL_COLLECTOR.fetch_reddit
+save_to_csv = _SOCIAL_COLLECTOR.save_to_csv
+CollectorError = _SOCIAL_COLLECTOR.CollectorError
 
 
 STD_FIELDS = ['platform', 'date', 'mention', 'author', 'sentiment', 'engagement', 'content']
@@ -27,6 +52,13 @@ def analyze_sentiment(data: list[dict], verbose: bool) -> list[dict]:
                    'disappointed', 'horrible', 'negative', 'ugly', 'broken']
 
     for row in data:
+        engagement = row.get('engagement', 0)
+        try:
+            row['engagement'] = int(engagement or 0)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"invalid engagement value: {engagement!r}") from exc
+        for field in ('platform', 'date', 'mention', 'author', 'content'):
+            row[field] = str(row.get(field, ''))
         content = row.get('content', '').lower()
         if row.get('sentiment'):
             continue  # preserve existing sentiment
@@ -50,22 +82,23 @@ def analyze_sentiment(data: list[dict], verbose: bool) -> list[dict]:
     return data
 
 
-def print_report(data: list[dict], output_file: str, verbose: bool) -> None:
-    """Print a human-readable report."""
+def format_report(data: list[dict], output_file: str, verbose: bool) -> str:
+    """Build a human-readable report without performing output I/O."""
     if not data:
-        print("No records collected.")
-        return
+        return "No records collected."
 
     platforms = {}
     for r in data:
         p = r.get('platform', 'unknown')
         platforms.setdefault(p, []).append(r)
 
-    print(f"\nSocial Sentiment Report")
-    print("=" * 50)
-    print(f"Source:      {output_file}")
-    print(f"Records:     {len(data)}")
-    print(f"Platforms:   {', '.join(sorted(platforms.keys())) or 'none'}")
+    lines = [
+        "Social Sentiment Report",
+        "=" * 50,
+        f"Source:      {output_file}",
+        f"Records:     {len(data)}",
+        f"Platforms:   {', '.join(sorted(platforms.keys())) or 'none'}",
+    ]
 
     for platform, rows in sorted(platforms.items()):
         sentiments = [r.get('sentiment', '') for r in rows]
@@ -73,31 +106,45 @@ def print_report(data: list[dict], output_file: str, verbose: bool) -> None:
         neg = sentiments.count('negative')
         total_eng = sum(int(r.get('engagement', 0) or 0) for r in rows)
         avg_eng = total_eng / len(rows) if rows else 0
-        print(f"\n  {platform}:")
-        print(f"    Posts:     {len(rows)}")
-        print(f"    Positive:  {pos}")
-        print(f"    Negative:  {neg}")
-        print(f"    Neutral:   {sentiments.count('neutral')}")
-        print(f"    Avg Eng:   {avg_eng:.1f}")
+        lines.extend([
+            "",
+            f"  {platform}:",
+            f"    Posts:     {len(rows)}",
+            f"    Positive:  {pos}",
+            f"    Negative:  {neg}",
+            f"    Neutral:   {sentiments.count('neutral')}",
+            f"    Avg Eng:   {avg_eng:.1f}",
+        ])
 
     if verbose and data:
-        print(f"\n  Top posts by engagement:")
+        lines.extend(["", "  Top posts by engagement:"])
         sorted_data = sorted(data, key=lambda r: int(r.get('engagement', 0) or 0), reverse=True)
         for r in sorted_data[:5]:
-            print(f"    [{r.get('platform','?'):8s}] {r.get('engagement',0):>5d}  "
-                  f"({r.get('sentiment','?'):8s}) {r.get('content','')[:60]}")
+            lines.append(
+                f"    [{r.get('platform','?'):8s}] {r.get('engagement',0):>5d}  "
+                f"({r.get('sentiment','?'):8s}) {r.get('content','')[:60]}"
+            )
+
+    return "\n".join(lines)
+
+
+def print_report(data: list[dict], output_file: str, verbose: bool) -> str:
+    """Print and return the human-readable report."""
+    report = format_report(data, output_file, verbose)
+    print(report)
+    return report
 
 
 def run_pipeline(
     input_file: Optional[str],
     output_file: str,
     source_format: Optional[str],
-    platform: str,
-    query: str,
+    platform: Optional[str],
+    query: Optional[str],
     subreddit: Optional[str],
     days: int,
     verbose: bool,
-) -> int:
+) -> dict[str, object]:
     """Run convert -> collect (mock) -> analyze -> output."""
 
     collected = []
@@ -121,7 +168,6 @@ def run_pipeline(
             print(f"[1/4] Collecting mock data via {platform}")
 
         mock_records = []
-        query_text = query or "social sentiment"
         platform_lower = platform.lower()
 
         if platform_lower in ('twitter', 'all'):
@@ -165,8 +211,7 @@ def run_pipeline(
             print(f"  Generated {len(collected)} mock records.")
 
     else:
-        print("Error: either --input/--format or --platform is required")
-        return 1
+        raise ValueError("either input/format or platform is required")
 
     # Step 3: Analyze sentiment
     if verbose:
@@ -184,9 +229,13 @@ def run_pipeline(
     if verbose:
         print("[4/4] Generating report")
 
-    print_report(collected, output_file, verbose)
+    report_text = print_report(collected, output_file, verbose)
 
-    return 0
+    return {
+        "output_file": output_file,
+        "records": collected,
+        "report_text": report_text,
+    }
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -209,16 +258,21 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     args = parser.parse_args(argv)
 
-    return run_pipeline(
-        input_file=args.input,
-        output_file=args.output,
-        source_format=args.format,
-        platform=args.platform,
-        query=args.query,
-        subreddit=args.subreddit,
-        days=args.days,
-        verbose=args.verbose,
-    )
+    try:
+        run_pipeline(
+            input_file=args.input,
+            output_file=args.output,
+            source_format=args.format,
+            platform=args.platform,
+            query=args.query,
+            subreddit=args.subreddit,
+            days=args.days,
+            verbose=args.verbose,
+        )
+    except (CollectorError, ValueError) as exc:
+        print(f"Error: {exc}")
+        return 1
+    return 0
 
 
 if __name__ == '__main__':

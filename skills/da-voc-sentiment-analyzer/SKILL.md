@@ -4,7 +4,7 @@ description: |
   Analyze customer reviews to extract pain points, sentiment patterns, and actionable insights.
   Use when user mentions "review analysis", "customer feedback", "pain point extraction",
   "sentiment analysis", "VOC", or requests help with understanding customer opinions from reviews.
-version: "1.1.0"
+version: "1.1.2"
 complexity: "standard"
 compatibility:
   claude: { status: "native" }
@@ -12,6 +12,86 @@ compatibility:
   cursor: { status: "native" }
   gpt: { status: "bridge" }
   minimax: { status: "bridge" }
+triggers:
+  keywords:
+    - "批量评论"
+    - "Amazon 评论"
+    - "评价情感"
+    - "功能需求"
+    - "行动优先级"
+  phrases:
+    - "评论痛点与卖点"
+    - "aspect-based sentiment"
+    - "top complaints"
+  contexts:
+    - "单平台产品评价的批量分析"
+    - "评论数据中的投诉、优点与功能需求"
+when_not_to_use:
+  - "跨平台决策旅程"
+  - "犹豫和迁移"
+  - "单帖及评论串"
+  - "长期社媒舆情监控"
+input_schema:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: object
+  additionalProperties: false
+  required: [reviews]
+  properties:
+    reviews:
+      description: 规范化评价数组，或可由 parse_reviews 解析的 CSV/JSON 文本。
+      oneOf:
+        - type: string
+          minLength: 1
+        - type: array
+          items:
+            $ref: "#/$defs/review_record"
+    aspect_keywords:
+      type: object
+      additionalProperties:
+        type: array
+        items: { type: string, minLength: 1 }
+    top_n: { type: integer, minimum: 1 }
+    min_reviews: { type: integer, minimum: 1 }
+  $defs:
+    review_record:
+      type: object
+      additionalProperties: true
+      required: [text]
+      properties:
+        text: { type: string, minLength: 1 }
+        rating: { type: number }
+        date: { type: string }
+        product_id: { type: string }
+output_schema:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: object
+  additionalProperties: false
+  required:
+    - metadata
+    - data_quality
+    - sample_check
+    - sentiment_distribution
+    - aspect_analysis
+    - pain_points_and_praise
+    - priority_matrix
+    - action_plan
+    - report_text
+  properties:
+    metadata: { type: object }
+    data_quality: { type: object }
+    sample_check: { type: object }
+    sentiment_distribution: { type: object }
+    aspect_analysis: { type: object }
+    pain_points_and_praise: { type: object }
+    priority_matrix: { type: array, items: { type: object } }
+    action_plan: { type: array, items: { type: object } }
+    report_text: { type: string }
+runtime:
+  allowed_tools: []
+  risk_level: low
+  side_effects: [none]
+  approval_required: false
+  network_access: denied
 ---
 
 # VOC Sentiment Analyzer

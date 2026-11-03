@@ -1,0 +1,87 @@
+schema_version: "1.0.0"
+status: fixture_diagnostic
+evidence_grade: L2-fixture-or-dry-run
+evaluated_on: "2026-08-21"
+pilot_workflow: voc-comment-analysis
+runtime_stage: candidate
+baseline:
+  id: no-skill-pass-through
+  description: Return the fixture input unchanged under raw_input without loading Skill instructions or code.
+  supported_claim: Structural comparison only; this is not a general-model or human baseline.
+  forbidden_claims:
+    - real task-success improvement
+    - production quality
+    - business value
+cases:
+  - id: cbec-voc-contract-001
+    skill: cbec-customer-voice-analyzer
+    input:
+      feedback:
+        - text: I love the comfort but the pump is noisy.
+          rating: 4
+          brand: Momcozy
+        - text: Elvie is quieter but too expensive for me.
+          rating: 3
+          brand: Elvie
+      config:
+        brands: [Momcozy, Elvie]
+        themes: [comfort, noise, price]
+        min_occurrence: 1
+    assertions:
+      - path: summary.total_samples
+        operator: equals
+        value: 2
+      - path: labeled_feedback
+        operator: min_items
+        value: 2
+  - id: da-voc-contract-001
+    skill: da-voc-sentiment-analyzer
+    input:
+      reviews:
+        - text: Excellent battery life and comfort.
+          rating: 5
+        - text: Battery failed after one week.
+          rating: 1
+      top_n: 3
+      min_reviews: 1
+    assertions:
+      - path: metadata.total_reviews
+        operator: equals
+        value: 2
+      - path: report_text
+        operator: min_length
+        value: 1
+  - id: single-post-contract-001
+    skill: voc-single-post-intelligence-mining
+    input:
+      input: A complaint post and its comments about a noisy motor.
+      model: fixture-model
+      format: json
+    runner_fixture:
+      parsed_json:
+        post_type: complaint
+        insights:
+          - finding: The noisy motor is the primary complaint.
+    assertions:
+      - path: post_type
+        operator: equals
+        value: complaint
+      - path: insights
+        operator: min_items
+        value: 1
+  - id: social-sentiment-contract-001
+    skill: da-social-sentiment-tracker
+    input:
+      output: "<temporary>/social.csv"
+      platform: reddit
+      query: fixture-brand
+      subreddit: voc
+      days: 7
+      verbose: false
+    assertions:
+      - path: records
+        operator: min_items
+        value: 3
+      - path: report_text
+        operator: min_length
+        value: 1

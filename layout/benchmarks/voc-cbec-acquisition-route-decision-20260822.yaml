@@ -1,0 +1,359 @@
+schema_version: "1.0.0"
+status: completed
+decision: approved_strategy_only_no_external_authorization
+evidence_grade: L1-official-policy-readonly
+checked_on: "2026-08-22"
+
+subject:
+  product_category: breast_pumps
+  market: US
+  business_use: commercial_voc_research
+  approved_channels:
+    - ecommerce_reviews_and_qa
+    - community_comparison_discussions
+    - video_and_social_comments
+
+research_boundary:
+  official_policy_sources_only: true
+  public_metadata_only: true
+  comment_body_opened: false
+  comment_body_persisted: false
+  comment_body_analyzed: false
+  incidental_page_or_search_snippets_discarded: true
+  account_identifiers_persisted: false
+  pii_persisted: false
+  authenticated_access_used: false
+  private_content_accessed: false
+  challenge_bypass_attempted: false
+  platform_api_called: false
+  external_permission_request_submitted: false
+  account_or_project_created: false
+  credentials_requested_or_used: false
+  automated_collection_authorized: false
+  sample_body_collection_authorized: false
+
+evidence_inputs:
+  source_inventory:
+    artifact: layout/benchmarks/voc-cbec-platform-source-availability-20260822.yaml
+    artifact_sha256: 86b8cb8d7db50a166ec5ccc1a8b8b10f25567b8b8fb1995b54730d244fb8b552
+    evidence_grade: L1-public-metadata-readonly
+  platform_policy_boundary:
+    artifact: layout/benchmarks/voc-cbec-platform-policy-boundaries-20260822.yaml
+    artifact_sha256: c3a1f5f3778b1bc6c589ea6b7f6a286903375a6bd458ee76cb2a57ee33cf81e6
+    evidence_grade: L1-official-policy-readonly
+
+decision_summary:
+  willow_backup_recommendation: adopt_metadata_only
+  willow_backup_approval_status: approved_metadata_only
+  acquisition_strategy_recommendation: platform_specific_multi_route
+  acquisition_strategy_approval_status: approved_strategy_only
+  approved_channel_count: 3
+  proposed_route_count: 3
+  single_route_covers_all_channels: false
+  current_agent_executable_route_count: 0
+  external_request_submitted_count: 0
+  collection_route_enabled_count: 0
+  ready_for_sampling: false
+
+willow_backup_decision:
+  platform: Pumping Essentials
+  operator: Aeroflow Inc.
+  source_url: https://pumpingessentials.com/willow-sync-wearable-breast-pump
+  exact_trigger_tuple:
+    brand: Willow
+    model: Willow Sync
+    channel: ecommerce_reviews_and_qa
+    role: backup
+    access_scope: metadata_only
+  manufacturer_part_number: PEG25
+  displayed_metric_pair: 4.1_and_68
+  reviews_and_questions_section_observed: true
+  recommendation: adopt_metadata_only
+  approval_status: approved_metadata_only
+  approved_by: requesting-user
+  approved_on: "2026-08-22"
+  recommended_inventory_action: replace_willow_reference_only_backup
+  current_inventory_mutated: true
+  inventory_source_id: ecommerce-willow-sync-backup
+  decision_class: allowed_with_label
+  evidence_grade: L1-public-metadata-readonly
+  access_class: manual_browser_metadata_only
+  operator_independence: confirmed_independent_retailer
+  review_corpus_independence: unverified
+  raw_pool_status: likely_sufficient_for_ten_candidates
+  filtered_quota_status: unverified
+  syndication_status: unverified
+  terms_automation_permission: not_granted
+  robots_status: unavailable_http_405
+  official_review_api_status: not_identified
+  metadata_probe_allowed: true
+  collection_route_enabled: false
+  automated_collection_authorized: false
+  sample_body_collection_authorized: false
+  ready_for_sampling: false
+  scale_readiness: blocked
+  blockers:
+    - review_count_field_labels_are_inferred_from_page_context
+    - review_corpus_independence_and_syndication_unverified
+    - filtered_ten_record_quota_unverified
+    - automation_permission_and_official_review_api_missing
+
+route_strategy:
+  recommendation: platform_specific_multi_route
+  approval_status: approved_strategy_only
+  approved_by: requesting-user
+  approved_on: "2026-08-22"
+  approval_scope: route_selection_and_order_only
+  single_connector_strategy_rejected: true
+  rationale: >-
+    The three approved channels are governed by different operators and use
+    rights. YouTube has a conditional official analytics route, Reddit requires
+    a commercial permission and contract, and no verified common ecommerce
+    review API covers the approved product-source inventory.
+  recommended_sequence:
+    - youtube_official_data_api
+    - reddit_commercial_data_api
+    - ecommerce_written_permission_or_verified_license
+  parallelizable_preparation:
+    - reddit_commercial_use_case_packet
+    - ecommerce_source_rights_matrix
+  current_agent_executable_routes: []
+  external_submission_authorized: false
+  connector_implementation_authorized: false
+  collection_authorized: false
+
+routes:
+  - id: youtube_official_data_api
+    channel: video_and_social_comments
+    platform_scope:
+      - YouTube
+    route_type: official_api_with_analytics_amendment
+    recommendation: prioritize_first
+    policy_fit: explicit_conditional_comment_nlp_use_case
+    current_state: blocked_pending_platform_and_internal_controls
+    current_agent_execution: blocked
+    external_request_status: not_submitted
+    permission_status: missing_or_unverified
+    credential_status: missing_or_unverified
+    required_controls:
+      - google_cloud_project_and_youtube_data_api_v3_credentials
+      - analytics_and_reporting_amendment_acceptance
+      - api_compliance_and_quota_governance
+      - thirty_day_comment_text_refresh_or_deletion
+      - thirty_six_month_maximum_for_approved_derived_metrics
+      - protected_attribute_inference_prohibition
+    confirmed_capabilities:
+      - comment_threads_list_one_quota_unit_per_call
+      - up_to_one_hundred_comment_threads_per_page
+      - comment_nlp_is_an_acceptable_analytics_example_after_amendment
+    maintenance_cost: medium_high
+    collection_route_enabled: false
+    automated_collection_authorized: false
+    sample_body_collection_authorized: false
+    ready_for_sampling: false
+
+  - id: reddit_commercial_data_api
+    channel: community_comparison_discussions
+    platform_scope:
+      - Reddit
+    route_type: commercial_permission_contract_and_approved_api_use_case
+    recommendation: pursue_second_and_prepare_in_parallel
+    policy_fit: commercial_use_requires_permission_and_contract
+    current_state: blocked_pending_commercial_license
+    current_agent_execution: blocked
+    external_request_status: not_submitted
+    permission_status: missing
+    credential_status: missing_or_unverified
+    required_controls:
+      - explicit_written_commercial_approval_and_contract
+      - approved_voc_nlp_and_retention_use_case
+      - registered_oauth_client_token_and_identifiable_user_agent
+      - removal_and_deletion_synchronization
+      - approved_scope_and_rate_limit_enforcement
+      - sensitive_attribute_inference_and_reidentification_prohibition
+    confirmed_capabilities:
+      - approved_developers_may_access_reddit_data_programmatically
+      - eligible_free_access_has_a_published_oauth_client_rate_limit
+    maintenance_cost: high
+    collection_route_enabled: false
+    automated_collection_authorized: false
+    sample_body_collection_authorized: false
+    ready_for_sampling: false
+
+  - id: ecommerce_written_permission_or_verified_license
+    channel: ecommerce_reviews_and_qa
+    platform_scope:
+      - Momcozy
+      - Elvie
+      - Target
+      - Walmart
+      - Best Buy
+      - Pumping Essentials
+    route_type: source_specific_written_permission_or_auditable_licensed_provider
+    recommendation: prepare_rights_matrix_before_any_provider_selection
+    policy_fit: no_verified_common_official_review_api
+    current_state: blocked_pending_rights_evidence
+    current_agent_execution: blocked
+    external_request_status: not_submitted
+    permission_status: missing
+    credential_status: not_applicable_until_route_selected
+    required_controls:
+      - source_owner_or_platform_written_permission_for_commercial_voc
+      - exact_product_and_review_field_scope
+      - auditable_upstream_rights_for_any_licensed_provider
+      - retention_deletion_attribution_and_syndication_terms
+      - sku_model_provenance_and_cross_source_deduplication
+    rejected_shortcuts:
+      - webpage_scraping_based_only_on_public_visibility_or_robots
+      - generic_marketplace_api_without_consumer_review_rights
+      - third_party_scraped_dataset_without_auditable_platform_rights
+      - best_buy_api_for_competitor_retail_analysis_under_current_terms
+    maintenance_cost: very_high
+    collection_route_enabled: false
+    automated_collection_authorized: false
+    sample_body_collection_authorized: false
+    ready_for_sampling: false
+
+agent_scale_assessment:
+  trigger_side:
+    result: partial
+    supported_behavior: >-
+      The Willow backup is approved only for the exact
+      Willow/Willow Sync/ecommerce/backup/metadata tuple. Any request for
+      bodies, batching, sampling, or scale must still fail closed.
+    blocker: collection_rights_missing
+  search_side:
+    result: partial
+    supported_behavior: >-
+      Search resolved the candidate into a digest-locked metadata-only source
+      record, but discovery and allowlist adoption do not confer collection rights.
+    blocker: metadata_adoption_does_not_confer_collection_rights
+  execution_scale:
+    result: blocked
+    supported_behavior: >-
+      The 120-record qualitative plan requires three platform-specific route
+      classes and separate retention and deletion controls; no route is enabled.
+    blocker: no_platform_route_is_currently_authorized
+  business_value_inference: >-
+    A platform-specific strategy has higher setup and maintenance cost than one
+    connector, but it reduces policy concentration risk and preserves channel
+    diversity if each route later receives explicit approval.
+
+official_sources:
+  - id: pumping_essentials_product
+    title: Willow Sync Wearable Breast Pump
+    url: https://pumpingessentials.com/willow-sync-wearable-breast-pump
+    verified_on: "2026-08-22"
+    supports:
+      - exact_model_and_peg25
+      - displayed_4_1_and_68
+      - reviews_and_questions_surface
+  - id: pumping_essentials_terms
+    title: Pumping Essentials Terms and Conditions
+    url: https://pumpingessentials.com/terms-and-conditions
+    last_updated: "2025-12-04"
+    verified_on: "2026-08-22"
+    supports:
+      - aeroflow_operator_identity
+      - no_automation_permission_identified
+  - id: youtube_developer_policies
+    title: YouTube API Services Developer Policies
+    url: https://developers.google.com/youtube/terms/developer-policies
+    last_updated: "2026-06-24"
+    verified_on: "2026-08-22"
+    supports:
+      - scraping_prohibited
+      - api_data_refresh_and_deletion_controls
+  - id: youtube_derived_metrics
+    title: Additional policies for derived metrics and data storage
+    url: https://developers.google.com/youtube/terms/derived-metrics-policy
+    last_updated: "2026-06-01"
+    verified_on: "2026-08-22"
+    supports:
+      - conditional_comment_nlp
+      - thirty_six_month_derived_metric_limit
+      - thirty_day_comment_text_rule
+  - id: youtube_comment_threads
+    title: CommentThreads list
+    url: https://developers.google.com/youtube/v3/docs/commentThreads/list
+    last_updated: "2026-06-01"
+    verified_on: "2026-08-22"
+    supports:
+      - one_unit_per_call
+      - one_to_one_hundred_results_per_page
+  - id: youtube_quota_compliance
+    title: Quota and Compliance Audits
+    url: https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits
+    last_updated: "2026-06-24"
+    verified_on: "2026-08-22"
+    supports:
+      - ten_thousand_default_daily_units
+      - audit_for_additional_quota
+  - id: reddit_access
+    title: Developer Platform and Accessing Reddit Data
+    url: https://support.reddithelp.com/hc/en-us/articles/14945211791892-Developer-Platform-Accessing-Reddit-Data
+    last_updated: "2026-05-28"
+    verified_on: "2026-08-22"
+    supports:
+      - commercial_permission_and_contract_required
+  - id: reddit_data_api_terms
+    title: Reddit Data API Terms
+    url: https://redditinc.com/policies/data-api-terms
+    last_updated: "2026-07-20"
+    verified_on: "2026-08-22"
+    supports:
+      - approved_use_case_scope
+      - oauth_access_info
+      - commercial_separate_agreement
+      - deletion_on_termination
+  - id: reddit_responsible_builder
+    title: Reddit Responsible Builder Policy
+    url: https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy
+    last_updated: "2026-06-05"
+    verified_on: "2026-08-22"
+    supports:
+      - explicit_api_approval_required
+      - written_commercial_approval_required
+      - app_transparency_and_sensitive_inference_controls
+  - id: reddit_data_api_wiki
+    title: Reddit Data API Wiki
+    url: https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki
+    last_updated: "2026-05-11"
+    verified_on: "2026-08-22"
+    supports:
+      - oauth_and_user_agent_requirements
+      - published_eligible_access_rate_limit
+      - deletion_synchronization
+
+blockers:
+  - no_external_permission_request_has_been_submitted
+  - no_platform_permission_contract_or_analytics_amendment_is_verified
+  - no_platform_credentials_or_retention_deletion_controls_are_verified
+  - filtered_ten_record_quota_per_cell_remains_unverified
+  - sampling_protocol_is_not_approved
+
+next_gate:
+  decision_required:
+    - approve_or_reject_local_prepare_only_authorization_packets
+  recommended_decision:
+    preparation_scope: local_prepare_only_no_submission
+    packet_order:
+      - youtube_official_data_api
+      - reddit_commercial_data_api
+      - ecommerce_written_permission_or_verified_license
+  external_side_effect_authorized: false
+  comment_body_sampling_authorized: false
+
+supported_claim: >-
+  Pumping Essentials is user-approved and digest-locked as the metadata-only
+  Willow Sync ecommerce backup. The platform-specific multi-route acquisition
+  strategy and its route order are user-approved at strategy-only scope. No
+  external submission, connector implementation, or collection route is authorized.
+forbidden_claims:
+  - Pumping Essentials metadata-only adoption authorizes comment-body collection or automation.
+  - The displayed sixty-eight signals are ten eligible or independent records.
+  - One API or permission covers all three approved VOC channels.
+  - YouTube or Reddit API access, amendment, contract, or credentials are approved.
+  - An ecommerce licensed provider has been selected or its upstream rights verified.
+  - Strategy approval authorizes an external submission, account or API project creation, credential use, connector implementation, or collection.
+  - A permission request was submitted or a comment body was opened in this gate.

@@ -3,7 +3,7 @@ name: cbec-customer-voice-analyzer
 description: |
   整合多平台用户反馈（Amazon评论、Reddit、TikTok、YouTube、Facebook等），生成可执行的改品、文案和竞品策略洞察。当用户提及"VoC"、"客户之声"、"评论分析"、"用户痛点"、"竞品反馈"、"改品方向"或需要跨平台用户声音分析时使用。
   触发词：VoC、客户之声、评论分析、用户痛点、竞品反馈、改品方向。
-version: "1.0.0"
+version: "1.0.2"
 complexity: "complex"
 compatibility:
   claude: { status: "native" }
@@ -11,6 +11,93 @@ compatibility:
   cursor: { status: "native" }
   gpt: { status: "bridge" }
   minimax: { status: "bridge" }
+triggers:
+  keywords:
+    - "跨平台 VOC"
+    - "跨平台用户反馈"
+    - "客户之声"
+    - "竞品反馈"
+    - "犹豫和迁移"
+  phrases:
+    - "重建用户为什么"
+    - "跨平台评论分析"
+    - "购买决策旅程"
+  contexts:
+    - "整合 Amazon、Reddit、TikTok、YouTube 等多平台反馈"
+    - "竞品 VoC 矩阵与购买决策旅程"
+when_not_to_use:
+  - "单帖及评论串"
+  - "Reddit 对比帖"
+  - "单页分析"
+  - "单平台批量评论情感统计"
+  - "长期社媒舆情监控"
+input_schema:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: object
+  additionalProperties: false
+  required: [feedback]
+  properties:
+    feedback:
+      description: 扁平反馈列表，或按平台名分组的反馈列表映射。
+      oneOf:
+        - type: array
+          items:
+            $ref: "#/$defs/feedback_record"
+        - type: object
+          additionalProperties:
+            type: array
+            items:
+              $ref: "#/$defs/feedback_record"
+    config:
+      type: object
+      additionalProperties: false
+      properties:
+        brands:
+          type: array
+          minItems: 1
+          items: { type: string, minLength: 1 }
+        themes:
+          type: array
+          minItems: 1
+          items: { type: string, minLength: 1 }
+        min_occurrence: { type: integer, minimum: 1 }
+  $defs:
+    feedback_record:
+      type: object
+      additionalProperties: true
+      required: [text]
+      properties:
+        text: { type: string, minLength: 1 }
+        rating: { type: number, minimum: 0, maximum: 10 }
+        date: { type: string }
+        brand: { type: string }
+        author: { type: string }
+output_schema:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: object
+  additionalProperties: false
+  required:
+    - aggregation
+    - labeled_feedback
+    - competitor_voc_matrix
+    - pain_patterns
+    - routing
+    - summary
+    - config_used
+  properties:
+    aggregation: { type: object }
+    labeled_feedback: { type: array, items: { type: object } }
+    competitor_voc_matrix: { type: object }
+    pain_patterns: { type: array, items: { type: object } }
+    routing: { type: object }
+    summary: { type: object }
+    config_used: { type: object }
+runtime:
+  allowed_tools: []
+  risk_level: low
+  side_effects: [none]
+  approval_required: false
+  network_access: denied
 ---
 
 # 客户之声分析器

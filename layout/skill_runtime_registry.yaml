@@ -1,0 +1,5471 @@
+version: 1.1.0
+generated_by: layout/scripts/sync_runtime_registry.py
+sources:
+  identity: skills/*/SKILL.md
+  classification: layout/skills_structure.csv
+  routing: layout/routing_rules.yaml
+  graph: layout/graph-testing/*.csv
+  digests:
+    layout/skills_structure.csv: 0c3f9e07c19301d861ca9a7616e89702b866eb994067ba6f0adfc17b39a80501
+    layout/routing_rules.yaml: 080f520dd8f859b9432f746c4a8cc8a79b4c9b144e98f19cdb49dad93c3dcd54
+    layout/graph-testing/graph-node-map.csv: 82aba4a0c771c7801fdbf2d76acf1db5b2c054e03d263ff3f02b84fcb9ce6217
+    layout/graph-testing/graph-edge-map-normalized.csv: ba5f44d947e7984280e90e4de1d040dd63a42614889198457893447403714e61
+    layout/graph-testing/graph-route-map.csv: f665f22f880372bf5e95605b886156f89b6828918ca548c62b472bfd4eaa7f6a
+policy_defaults:
+  risk_level: unclassified
+  allowed_tools: []
+  side_effects:
+  - unknown
+  network_access: unknown
+  typed_contract_required_for_activation: true
+  note: Unknown declarations are never interpreted as permission.
+stats:
+  total_skills: 81
+  with_structured_triggers: 4
+  with_negative_triggers: 4
+  with_typed_contracts: 4
+  with_runtime_entrypoints: 72
+  with_classified_risk: 4
+  with_explicit_side_effects: 4
+  with_complete_policy_declarations: 4
+  with_consistent_manifests: 61
+  with_automated_tests: 12
+  with_eval_reports: 21
+  with_unresolved_relationships: 0
+  by_domain:
+    Skill管理: 5
+    开发工具: 3
+    数据分析: 1
+    数据洞察: 1
+    文档处理: 2
+    知识工程: 5
+    跨境电商: 64
+skills:
+  bm-brand-voice-extractor:
+    name: bm-brand-voice-extractor
+    version: 1.0.0
+    status: active
+    description: Extract and define brand voice guidelines from existing content and brand materials. Use when user mentions
+      "brand voice", "tone of voice", "brand guidelines", "brand personality", or requests help with defining consistent brand
+      communication style.
+    classification:
+      domain: 跨境电商
+      tech_type: BrandMarketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 品牌营销:品牌语调与内容风格
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 品牌内容样本（网站/社媒/广告） | 品牌定位描述 | 目标受众
+      output_summary: 品牌人格画像 | 语调特征（4维度） | 用词规范
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - bm-marketing-content-suite
+      - gtm-icp-profiler
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/bm-brand-voice-extractor
+      skill_file: skills/bm-brand-voice-extractor/SKILL.md
+      skill_sha256: 38c4edaf5b02b2122a0fb5d1041f317c45c57a539a4a85e736e8ea0f10a15fb6
+      manifest_file: skills/bm-brand-voice-extractor/.skill-meta/manifest.yaml
+      manifest_name: bm-brand-voice-extractor
+      manifest_version: 1.0.0
+      declared_source: null
+  bm-marketing-content-suite:
+    name: bm-marketing-content-suite
+    version: 1.0.0
+    status: active
+    description: Generate comprehensive marketing content across multiple channels and formats. Use when user mentions "marketing
+      content", "copywriting", "ad creative", "content calendar", or requests help with creating marketing materials for campaigns.
+    classification:
+      domain: 跨境电商
+      tech_type: BrandMarketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 品牌营销:多平台营销内容生成
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 产品/品牌信息 | 目标受众画像 | 渠道列表
+      output_summary: 广告文案（多版本A/B测试） | 社媒帖子（各平台适配） | 邮件序列
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - bm-brand-voice-extractor
+      - bm-viral-video-analyzer
+      - seo-geo-optimizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/bm-marketing-content-suite
+      skill_file: skills/bm-marketing-content-suite/SKILL.md
+      skill_sha256: 2f05bfc68e8cfc6080b56418f16021601937e9e251e9eae91f351783cd5e5e4b
+      manifest_file: skills/bm-marketing-content-suite/.skill-meta/manifest.yaml
+      manifest_name: bm-marketing-content-suite
+      manifest_version: 1.0.0
+      declared_source: null
+  bm-viral-video-analyzer:
+    name: bm-viral-video-analyzer
+    version: 1.0.0
+    status: active
+    description: Analyze and optimize video content for viral potential and engagement. Use when user mentions "video optimization",
+      "viral content", "video script", "TikTok strategy", "video engagement", or requests help with creating high-performing
+      video content.
+    classification:
+      domain: 跨境电商
+      tech_type: BrandMarketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 品牌营销:病毒视频与短视频优化
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 视频脚本/主题 | 目标平台（TikTok/YouTube/Instagram等） | 参考视频链接（可选）
+      output_summary: 脚本优化建议 | 结构优化（黄金3秒/高潮/CTA） | 标题/封面建议
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - bm-marketing-content-suite
+      - seo-geo-optimizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/bm-viral-video-analyzer
+      skill_file: skills/bm-viral-video-analyzer/SKILL.md
+      skill_sha256: 743b4c62b7804442287ad2dd6e5065270375ba805ca41f9d56f01da2b2040393
+      manifest_file: skills/bm-viral-video-analyzer/.skill-meta/manifest.yaml
+      manifest_name: bm-viral-video-analyzer
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-ai-product-designer:
+    name: cbec-ai-product-designer
+    version: 1.0.0
+    status: active
+    description: 为 Momcozy 生成围绕真实微时刻、单手交互、隐蔽佩戴的新品概念方案。当用户提及"产品概念设计"、"工业设计方向"、"概念图"、"三档方案"、"产品提案"、"Momcozy新品设计"或需要母婴产品创新设计时使用。
+      触发词：产品概念设计、工业设计方向、概念图、三档方案、产品提案、Momcozy新品设计。
+    classification:
+      domain: 跨境电商
+      tech_type: ProductDesign
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 产品设计:生成Entry/Premium/Innovative三档方案; 市场验证:评估产品可行性; 品牌策略:Momcozy专属设计
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-tech-pack-generator
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/cbec-ai-product-designer
+      skill_file: skills/cbec-ai-product-designer/SKILL.md
+      skill_sha256: 278356848d9b5359185a41e973b22311708317321bca30162a1c9523c5acd44c
+      manifest_file: skills/cbec-ai-product-designer/.skill-meta/manifest.yaml
+      manifest_name: cbec-ai-product-designer
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-amazon-listing-expert:
+    name: cbec-amazon-listing-expert
+    version: 1.0.0
+    status: active
+    description: 为 Amazon 母婴产品创建或重写 Listing，围绕购买心理、决策中断点和品牌优势提升转化。当用户提及"Amazon Listing"、"五点描述"、"主图"、"A+"、"EBC"、"转化优化"、"详情页重写"、"Bullet
+      Points"或需要优化亚马逊产品页面时使用。 触发词：Amazon Listing、五点描述、主图、A+页面、EBC、转化优化、详情页重写、Bullet Points。
+    classification:
+      domain: 跨境电商
+      tech_type: ListingOptimization
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: Listing优化:撰写高转化产品文案; 竞品分析:对标Elvie/Willow/Medela; 品牌策略:Momcozy差异化定位
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-customer-voice-analyzer
+      - cbec-market-viability-auditor
+      - cbec-trend-timing-analyzer
+      - so-amazon-listing-optimizer
+      - cbec-ai-product-designer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 1
+      script_files: 2
+    provenance:
+      skill_dir: skills/cbec-amazon-listing-expert
+      skill_file: skills/cbec-amazon-listing-expert/SKILL.md
+      skill_sha256: 49f8ffc49e3fa158307a2082283d6859b77b9fd63aaa04a1354486a3f5b86cd1
+      manifest_file: skills/cbec-amazon-listing-expert/.skill-meta/manifest.yaml
+      manifest_name: cbec-amazon-listing-expert
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-bestseller-pattern-analyzer:
+    name: cbec-bestseller-pattern-analyzer
+    version: 1.0.0
+    status: active
+    description: 拆解 Amazon 畅销款，找出头部套路、有效规律和未解决的遗憾空间，生成差异化窗口报告。当用户提及"畅销款分析"、"Best Seller解码"、"竞品规律"、"爆款拆解"、"定价带分析"、"图片规律"或需要深度分析竞争对手成功模式时使用。
+      触发词：畅销款分析、Best Seller解码、竞品规律、爆款拆解、定价带分析、图片规律。
+    classification:
+      domain: 跨境电商
+      tech_type: MarketAnalysis
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 竞品分析:拆解Elvie/Willow等头部品牌; 市场机会:识别未被满足的用户需求; 产品策略:制定差异化进攻方向
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-customer-voice-analyzer
+      - cbec-market-insight-selector
+      - cbec-amazon-listing-expert
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/cbec-bestseller-pattern-analyzer
+      skill_file: skills/cbec-bestseller-pattern-analyzer/SKILL.md
+      skill_sha256: 953b177beb4b3336350437d8044b0aa8fc919452923c78051c221cca6f1f271d
+      manifest_file: skills/cbec-bestseller-pattern-analyzer/.skill-meta/manifest.yaml
+      manifest_name: cbec-bestseller-pattern-analyzer
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-category-sourcing-report:
+    name: cbec-category-sourcing-report
+    version: 1.0.0
+    status: active
+    description: 生成跨境电商品类的完整商业可行性报告，涵盖全球趋势、价格段、用户痛点和供应链评估。当用户提及"可行性报告"、"品类分析"、"选品报告"、"供应链评估"、"跨境选品"或需要全面的品类市场分析时使用。 触发词：可行性报告、品类分析、选品报告、供应链评估、跨境选品。
+    classification:
+      domain: 跨境电商
+      tech_type: MarketReport
+      complexity: minimal
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 选品决策:评估品类进入可行性; 供应链规划:OEM/ODM/供应商评估; 投资评估:市场规模与进入门槛分析
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 品类关键词 | 市场数据源 | 供应商样本
+      output_summary: 品类可行性报告 | 价格段分析 | 供应链评估
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/cbec-category-sourcing-report
+      skill_file: skills/cbec-category-sourcing-report/SKILL.md
+      skill_sha256: 0efd322579aea1c30d127842ccec110e4354c278e704560ebe2f273029f203dd
+      manifest_file: skills/cbec-category-sourcing-report/.skill-meta/manifest.yaml
+      manifest_name: cbec-category-sourcing-report
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-customer-voice-analyzer:
+    name: cbec-customer-voice-analyzer
+    version: 1.0.2
+    status: active
+    description: 整合多平台用户反馈（Amazon评论、Reddit、TikTok、YouTube、Facebook等），生成可执行的改品、文案和竞品策略洞察。当用户提及"VoC"、"客户之声"、"评论分析"、"用户痛点"、"竞品反馈"、"改品方向"或需要跨平台用户声音分析时使用。
+      触发词：VoC、客户之声、评论分析、用户痛点、竞品反馈、改品方向。
+    classification:
+      domain: 跨境电商
+      tech_type: VoCAnalysis
+      complexity: complex
+    discovery:
+      triggers:
+        keywords:
+        - 跨平台 VOC
+        - 跨平台用户反馈
+        - 客户之声
+        - 竞品反馈
+        - 犹豫和迁移
+        phrases:
+        - 重建用户为什么
+        - 跨平台评论分析
+        - 购买决策旅程
+        contexts:
+        - 整合 Amazon、Reddit、TikTok、YouTube 等多平台反馈
+        - 竞品 VoC 矩阵与购买决策旅程
+      negative_triggers:
+      - 单帖及评论串
+      - Reddit 对比帖
+      - 单页分析
+      - 单平台批量评论情感统计
+      - 长期社媒舆情监控
+      use_cases: ''
+      business_scenarios: VoC分析:整合多平台用户声音; Listing优化:提取用户原话作为文案素材; 改品方向:识别用户痛点指导产品迭代
+    contract:
+      status: typed
+      input_schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        additionalProperties: false
+        required:
+        - feedback
+        properties:
+          feedback:
+            description: 扁平反馈列表，或按平台名分组的反馈列表映射。
+            oneOf:
+            - type: array
+              items:
+                $ref: '#/$defs/feedback_record'
+            - type: object
+              additionalProperties:
+                type: array
+                items:
+                  $ref: '#/$defs/feedback_record'
+          config:
+            type: object
+            additionalProperties: false
+            properties:
+              brands:
+                type: array
+                minItems: 1
+                items:
+                  type: string
+                  minLength: 1
+              themes:
+                type: array
+                minItems: 1
+                items:
+                  type: string
+                  minLength: 1
+              min_occurrence:
+                type: integer
+                minimum: 1
+        $defs:
+          feedback_record:
+            type: object
+            additionalProperties: true
+            required:
+            - text
+            properties:
+              text:
+                type: string
+                minLength: 1
+              rating:
+                type: number
+                minimum: 0
+                maximum: 10
+              date:
+                type: string
+              brand:
+                type: string
+              author:
+                type: string
+      output_schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        additionalProperties: false
+        required:
+        - aggregation
+        - labeled_feedback
+        - competitor_voc_matrix
+        - pain_patterns
+        - routing
+        - summary
+        - config_used
+        properties:
+          aggregation:
+            type: object
+          labeled_feedback:
+            type: array
+            items:
+              type: object
+          competitor_voc_matrix:
+            type: object
+          pain_patterns:
+            type: array
+            items:
+              type: object
+          routing:
+            type: object
+          summary:
+            type: object
+          config_used:
+            type: object
+      input_summary: 多平台用户反馈 (Amazon/Reddit/TikTok) | 品牌列表
+      output_summary: 用户决策旅程 | 竞品VOC矩阵 | 改品方向
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: low
+      side_effects:
+      - none
+      approval_required: false
+      network_access: denied
+      declaration_sources:
+        allowed_tools: runtime.allowed_tools
+        risk_level: runtime.risk_level
+        side_effects: runtime.side_effects
+        approval_required: runtime.approval_required
+        network_access: runtime.network_access
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-amazon-listing-expert
+      - cbec-ai-product-designer
+      - cbec-market-viability-auditor
+      - cbec-market-insight-selector
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 1
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/cbec-customer-voice-analyzer
+      skill_file: skills/cbec-customer-voice-analyzer/SKILL.md
+      skill_sha256: 5dabea630a87cff039ddfe14f1378acf4fe61579fe1751ae2ceb379e5367a3c5
+      manifest_file: skills/cbec-customer-voice-analyzer/.skill-meta/manifest.yaml
+      manifest_name: cbec-customer-voice-analyzer
+      manifest_version: 1.0.2
+      declared_source: null
+  cbec-etsy-seo-optimizer:
+    name: cbec-etsy-seo-optimizer
+    version: 1.0.0
+    status: active
+    description: 优化 Etsy Listing，将 Etsy 作为 Momcozy 品牌入口、定制化试验场和 Pinterest 协同流量通道。当用户提及"Etsy SEO"、"Etsy关键词"、"Etsy优化"、"Etsy标签"、"eRank"、"Etsy
+      Listing"或需要在 Etsy 平台开展品牌业务时使用。 触发词：Etsy SEO、Etsy关键词、Etsy优化、Etsy标签、eRank、Etsy Listing。
+    classification:
+      domain: 跨境电商
+      tech_type: SEOOptimization
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: Etsy运营:优化Listing提升搜索排名; 品牌策略:将Etsy作为品牌入口; 多渠道协同:Etsy+Pinterest流量联动
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - seo-geo-optimizer
+      - cbec-amazon-listing-expert
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 1
+      script_files: 2
+    provenance:
+      skill_dir: skills/cbec-etsy-seo-optimizer
+      skill_file: skills/cbec-etsy-seo-optimizer/SKILL.md
+      skill_sha256: 9fe9921a8336559c9a2b3c49375f65e1faa1809e011dec936495307d64fd8027
+      manifest_file: skills/cbec-etsy-seo-optimizer/.skill-meta/manifest.yaml
+      manifest_name: cbec-etsy-seo-optimizer
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-intelligence-radar:
+    name: cbec-intelligence-radar
+    version: 1.0.0
+    status: active
+    description: 生成跨境电商领域 Claude Skills 每日/每周情报简报。按标准化流程搜索、分类、整理最新 Skills 动态。 当用户提及"每日简报"、"情报雷达"、"Skills 动态"、"跨境电商新闻"、"今日最热
+      Skills"、 "Claude Skills 情报"或需要收集 Claude Skills 在跨境电商领域的最新进展时使用。 触发词：每日简报、情报雷达、Skills 动态、跨境电商新闻、今日最热 Skills、Claude Skills
+      情报。
+    classification:
+      domain: 跨境电商
+      tech_type: MarketReport
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要生成每日或每周 Claude Skills 跨境电商情报简报 | 需要追踪特定岗位方向（销售运营 / 数据洞察 / 产品企划 / 品牌营销 / 供应链 / GTM）的最新 Skills 动态 | 需要了解"今日最热"Skills
+        及其热度原因
+      business_scenarios: 行业情报:追踪跨境电商 Claude Skills 动态; 岗位研究:按销售/供应链/数据岗位生成简报; 社区运营:每日/每周情报播报
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 搜索关键词 | 日期范围 | 岗位方向
+      output_summary: 结构化情报简报 | 角色分类 | 热度评分
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - lute-skills-eval
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 4
+      script_files: 3
+    provenance:
+      skill_dir: skills/cbec-intelligence-radar
+      skill_file: skills/cbec-intelligence-radar/SKILL.md
+      skill_sha256: 0e2e305b11ab5e3862ef5124543720f888ce9531c85225e695954272f1a65d9e
+      manifest_file: skills/cbec-intelligence-radar/.skill-meta/manifest.yaml
+      manifest_name: cbec-intelligence-radar
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-logo-designer:
+    name: cbec-logo-designer
+    version: 1.0.0
+    status: active
+    description: 为 Momcozy 或子品牌设计 Logo，确保在竞品视觉中占据认知空白、提高记忆度和品牌识别。当用户提及"Logo设计"、"品牌标志"、"视觉识别"、"子品牌标志"、"品牌符号"或需要母婴品牌视觉设计时使用。
+      触发词：Logo设计、品牌标志、视觉识别、子品牌标志、品牌符号。
+    classification:
+      domain: 跨境电商
+      tech_type: BrandDesign
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 品牌设计:Logo和视觉识别; 品牌策略:占据认知空白; 竞品对标:区别于Elvie/Medela/Willow
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - bm-brand-voice-extractor
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 1
+      script_files: 2
+    provenance:
+      skill_dir: skills/cbec-logo-designer
+      skill_file: skills/cbec-logo-designer/SKILL.md
+      skill_sha256: 39b6c36c217588e605a259e764460e891d8daf8be4df1548f1143aa4eacdef6b
+      manifest_file: skills/cbec-logo-designer/.skill-meta/manifest.yaml
+      manifest_name: cbec-logo-designer
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-market-insight-selector:
+    name: cbec-market-insight-selector
+    version: 1.0.0
+    status: active
+    description: 为 Momcozy 在 Amazon 与 Shopify DTC 之间做新品方向判断，考虑品牌协同、复购潜力、渠道打法和竞争空白。当用户提及"选品"、"市场洞察"、"市场机会"、"产品方向"、"新品规划"或需要战略级选品决策时使用。
+      触发词：选品、市场洞察、市场机会、产品方向、新品规划、趋势判断。
+    classification:
+      domain: 跨境电商
+      tech_type: ProductSelection
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 选品决策:评估新品方向; 渠道策略:Amazon vs DTC选择; 市场洞察:发现Momcozy专属机会
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-market-viability-auditor
+      - cbec-amazon-listing-expert
+      - cbec-customer-voice-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/cbec-market-insight-selector
+      skill_file: skills/cbec-market-insight-selector/SKILL.md
+      skill_sha256: 96dfa13267d6a963b70a31ad32ef474d9fda4c641a828a084feaf1c90cc00df0
+      manifest_file: skills/cbec-market-insight-selector/.skill-meta/manifest.yaml
+      manifest_name: cbec-market-insight-selector
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-market-viability-auditor:
+    name: cbec-market-viability-auditor
+    version: 1.0.0
+    status: active
+    description: 判断新品方向是否值得 Momcozy 进入，在风险、利润、品类生命周期和品牌能力匹配之间做严格裁决。当用户提及"可行性分析"、"Go/No-Go"、"风险筛查"、"市场可行性"、"产品评估"或需要投资决策判断时使用。
+      触发词：可行性分析、Go/No-Go、风险筛查、市场可行性、产品评估。
+    classification:
+      domain: 跨境电商
+      tech_type: FeasibilityAudit
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 进入决策:Go/No-Go裁决; 风险评估:合规/履约/品牌压制; 时机判断:12个月生命周期定位
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 选品方向数据 | 市场数据 | 品牌能力
+      output_summary: Go/No-Go裁决 | 风险等级 | 进入建议
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-market-insight-selector
+      - cbec-customer-voice-analyzer
+      - cbec-ai-product-designer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 1
+      script_files: 2
+    provenance:
+      skill_dir: skills/cbec-market-viability-auditor
+      skill_file: skills/cbec-market-viability-auditor/SKILL.md
+      skill_sha256: e11b3128948b715d858c01358474784df01078e6e8963738fe20ee1931c63fa7
+      manifest_file: skills/cbec-market-viability-auditor/.skill-meta/manifest.yaml
+      manifest_name: cbec-market-viability-auditor
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-product-attribute-analyzer:
+    name: cbec-product-attribute-analyzer
+    version: 1.0.0
+    status: active
+    description: 分析品类中哪些属性组合真正贡献销量，判断空白组合是伪机会还是真需求机会。当用户提及"属性分析"、"品类画像"、"属性组合"、"销量加权"、"市场结构"或需要产品结构机会分析时使用。 触发词：属性分析、品类画像、属性组合、销量加权、市场结构。
+    classification:
+      domain: 跨境电商
+      tech_type: AttributeAnalysis
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 属性分析:识别高价值属性组合; 空白机会:发现未被满足的需求; 产品定位:指导属性选择和定价
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: ASIN样本列表 | 属性维度定义
+      output_summary: 属性组合分析 | 销量加权份额 | 空白机会
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-market-viability-auditor
+      - cbec-market-insight-selector
+      - cbec-ai-product-designer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/cbec-product-attribute-analyzer
+      skill_file: skills/cbec-product-attribute-analyzer/SKILL.md
+      skill_sha256: fdf6c44cfe363f7ee7fd353c9fc075f5e4e1f3945e4f958207b1ed8784f838ad
+      manifest_file: skills/cbec-product-attribute-analyzer/.skill-meta/manifest.yaml
+      manifest_name: cbec-product-attribute-analyzer
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-product-data-analyzer:
+    name: cbec-product-data-analyzer
+    version: 1.0.0
+    status: active
+    description: 基于产品与市场数据生成深度分析报告，提供面向 Momcozy 的进入决策、情景模拟和优先动作备忘录。当用户提及"Jungle Scout分析"、"Helium 10分析"、"Sorftime分析"、"竞品CSV分析"、"市场规模分析"、"品类深挖"、"选品研判"、"竞争分析"或需要数据驱动的市场决策时使用。
+      触发词：Jungle Scout分析、Helium 10分析、Sorftime分析、竞品CSV分析、市场规模分析、品类深挖、选品研判、竞争分析。
+    classification:
+      domain: 跨境电商
+      tech_type: DataAnalysis
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 市场分析:基于多源商品数据深度分析; 进入决策:Go/No-Go裁决支持; 情景模拟:不同进入策略对比
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-market-insight-selector
+      - cbec-market-viability-auditor
+      - cbec-scenario-product-scout
+      - cbec-ai-product-designer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 1
+      script_files: 3
+    provenance:
+      skill_dir: skills/cbec-product-data-analyzer
+      skill_file: skills/cbec-product-data-analyzer/SKILL.md
+      skill_sha256: f91342b890a6e3d7730b63b7fc9bb4475ae06df366b20f90ba2bb1c16ecfda3c
+      manifest_file: skills/cbec-product-data-analyzer/.skill-meta/manifest.yaml
+      manifest_name: cbec-product-data-analyzer
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-scenario-product-scout:
+    name: cbec-scenario-product-scout
+    version: 1.0.0
+    status: active
+    description: 从真实生活场景、身份迁移和反直觉时刻中发现 Momcozy 新产品机会。当用户提及"场景选品"、"产品发现"、"场景机会"、"礼品机会"、"生活方式场景"或需要创新产品机会探索时使用。 触发词：场景选品、产品发现、场景机会、礼品机会、生活方式场景。
+    classification:
+      domain: 跨境电商
+      tech_type: ScenarioScout
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 场景选品:从生活场景发现需求; 创新机会:反直觉时刻挖掘; 用户旅程:身份迁移节点分析
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-product-attribute-analyzer
+      - cbec-market-insight-selector
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 1
+      script_files: 2
+    provenance:
+      skill_dir: skills/cbec-scenario-product-scout
+      skill_file: skills/cbec-scenario-product-scout/SKILL.md
+      skill_sha256: 4aa3ee40f774a4804b83a5b19a02b6d4c0648f857c3a8a8312cd0a11472c92ed
+      manifest_file: skills/cbec-scenario-product-scout/.skill-meta/manifest.yaml
+      manifest_name: cbec-scenario-product-scout
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-tech-pack-generator:
+    name: cbec-tech-pack-generator
+    version: 1.0.0
+    status: active
+    description: 生成可与工厂沟通的 Tech Pack，提前暴露制造风险、装配问题与母婴品类合规关注点。当用户提及"tech pack"、"工艺图"、"技术图纸"、"规格图"、"BOM"、"装配图"或需要产品制造技术文档时使用。
+      触发词：tech pack、工艺图、技术图纸、规格图、BOM、装配图。
+    classification:
+      domain: 跨境电商
+      tech_type: TechnicalDoc
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: Tech Pack:生成工厂技术文档; 制造准备:DFM审查和风险提示; 合规管理:母婴品类合规检查
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/cbec-tech-pack-generator
+      skill_file: skills/cbec-tech-pack-generator/SKILL.md
+      skill_sha256: e74e80aa00ad01a5a6b99d77eabbbe066e0cb6b6d65814bf19b4a282da62ab2f
+      manifest_file: skills/cbec-tech-pack-generator/.skill-meta/manifest.yaml
+      manifest_name: cbec-tech-pack-generator
+      manifest_version: 1.0.0
+      declared_source: null
+  cbec-trend-timing-analyzer:
+    name: cbec-trend-timing-analyzer
+    version: 1.0.0
+    status: active
+    description: 判断品类或子趋势应该立即进入、延后观察还是避免跟进，结合公开趋势与 Momcozy 私有先行指标。当用户提及"趋势阶段"、"入场时机"、"生命周期"、"什么时候进入"、"趋势分析"或需要时机判断决策时使用。 触发词：趋势阶段、入场时机、生命周期、什么时候进入、趋势分析。
+    classification:
+      domain: 跨境电商
+      tech_type: TrendAnalysis
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 趋势分析:判断品类生命周期位置; 时机决策:确定最佳进入时点; 竞争预警:识别竞品动作信号
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 趋势信号 (公开+私有) | 品类数据
+      output_summary: 入场时机判断 | 子趋势分析 | 渠道建议
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-scenario-product-scout
+      - cbec-market-insight-selector
+      - cbec-amazon-listing-expert
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 1
+      script_files: 3
+    provenance:
+      skill_dir: skills/cbec-trend-timing-analyzer
+      skill_file: skills/cbec-trend-timing-analyzer/SKILL.md
+      skill_sha256: af8ed03c28e05fd25823aa2d9f3ae553c2347fd9912508a9753dddd2a81489c9
+      manifest_file: skills/cbec-trend-timing-analyzer/.skill-meta/manifest.yaml
+      manifest_name: cbec-trend-timing-analyzer
+      manifest_version: 1.0.0
+      declared_source: null
+  com-knowledge-extractor:
+    name: com-knowledge-extractor
+    version: 1.0.0
+    status: active
+    description: 深度书籍分析与知识萃取，实现从信息输入到行为转化的完整闭环。 当用户提及"深度阅读一本书"、"萃取书中知识"、"整理读书笔记"、 "分析这本书的核心论点"、"如何把书里的内容用起来"、"这本书值得读吗"、 "提炼书中精华"、"深度消化一本书"、"建立思维模型"时使用。
+      适用场景：阅读后的深度消化、构建个人思维模型库、判断书籍价值、准备分享输出。 不适用场景：简单的书籍摘要生成、快速浏览式阅读、寻找书籍娱乐性评价。
+    classification:
+      domain: 知识工程
+      tech_type: Analyzer
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 读完一本书后需要深度消化，而非简单摘抄 | 需要将书中知识转化为可操作的行为系统 | 构建个人思维模型库，积累可复用的认知框架
+      business_scenarios: 知识沉淀:深度书籍分析与模型萃取; 学习系统:把书中方法转成行动清单; 内容创作:生成读书分享与框架输出
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - kee-mece-knowledge-extractor
+      - kee-semantic-density-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 2
+      script_files: 2
+    provenance:
+      skill_dir: skills/com-knowledge-extractor
+      skill_file: skills/com-knowledge-extractor/SKILL.md
+      skill_sha256: 13d3e7ce72e936ed56647ea45432c0f4cb29909244d155e270b1300562c2c5db
+      manifest_file: skills/com-knowledge-extractor/.skill-meta/manifest.yaml
+      manifest_name: com-knowledge-extractor
+      manifest_version: 1.0.0
+      declared_source: null
+  company-research:
+    name: company-research
+    version: 0.1.0
+    status: active
+    description: Use when the user needs company-level research, due diligence, funding or valuation checks, investor/BD preparation,
+      source-backed company profiles, or fact-checked analysis of a named company. Do not use for product selection, market-entry
+      Go/No-Go, Amazon category research, SEO competitor research, or routine competitor matrices.
+    classification:
+      domain: 跨境电商
+      tech_type: MarketResearch
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 公司尽调:融资估值团队治理风险研究; BD准备:source-backed公司画像; 竞品深挖:公司级风险和动态核实
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - pp-product-research-matrix
+      - cbec-market-viability-auditor
+      - pp-competitor-intelligence
+      - da-amazon-sorftime-research
+      - seo-competitor-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 2
+      reference_files: 5
+      script_files: 2
+    provenance:
+      skill_dir: skills/company-research
+      skill_file: skills/company-research/SKILL.md
+      skill_sha256: 06193303da5f2dc65c1f54af451a3d618a6abe3040e2a68691ff56ed188891b4
+      manifest_file: skills/company-research/.skill-meta/manifest.yaml
+      manifest_name: company-research
+      manifest_version: 0.1.0
+      declared_source: null
+  cross-border-product-selection:
+    name: cross-border-product-selection
+    version: 0.1.0
+    status: active
+    description: This skill should be used when the user needs SKU-level cross-border e-commerce product data extraction or
+      validation from public/authorized product detail pages, especially Amazon ASIN lists, category pages, ranking pages,
+      variants, image URLs, prices, ratings, reviews, and JSON/CSV outputs. Do not use for generic scraping PRDs, Sorftime/CSV
+      analysis, or market strategy without page-level extraction.
+    classification:
+      domain: 跨境电商
+      tech_type: ProductResearch
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 数据采集:ASIN/detail page生成SKU级JSON/CSV; 选品验证:variant价格图片和字段完整性校验; 数据治理:拒绝listing-only和mock填充
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - da-amazon-sorftime-research
+      - pp-product-research-matrix
+      - cbec-market-viability-auditor
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 2
+      reference_files: 3
+      script_files: 3
+    provenance:
+      skill_dir: skills/cross-border-product-selection
+      skill_file: skills/cross-border-product-selection/SKILL.md
+      skill_sha256: 53b5796b0616da125d8c7f18e5c29b96ef05ad06f7e7419045e7f57900b6672c
+      manifest_file: skills/cross-border-product-selection/.skill-meta/manifest.yaml
+      manifest_name: cross-border-product-selection
+      manifest_version: 0.1.0
+      declared_source: null
+  da-amazon-sorftime-research:
+    name: da-amazon-sorftime-research
+    version: 1.0.0
+    status: active
+    description: Conduct in-depth Amazon category and product research using Sorftime data. Use when user mentions "product
+      research", "category analysis", "Amazon market research", "supply-demand analysis", "Sorftime", or requests help with
+      Amazon product selection and validation.
+    classification:
+      domain: 跨境电商
+      tech_type: MarketResearch
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 数据洞察:类目研究与选品数据分析
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: '**Sorftime数据**: 类目导出文件 | **CSV数据**: 标准格式竞品数据（支持独立使用） | **SP-API配置**: API凭证（可选）'
+      output_summary: 类目分析报告 | 供需关系评估 | 竞品逐个分析
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - pp-product-research-matrix
+      - pp-jtbd-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 1
+      eval_report_files: 1
+      reference_files: 2
+      script_files: 3
+    provenance:
+      skill_dir: skills/da-amazon-sorftime-research
+      skill_file: skills/da-amazon-sorftime-research/SKILL.md
+      skill_sha256: ac902649c512de658cd96202609bc35848a718494c3617e8c62b066ab2a4affe
+      manifest_file: skills/da-amazon-sorftime-research/.skill-meta/manifest.yaml
+      manifest_name: da-amazon-sorftime-research
+      manifest_version: 1.0.0
+      declared_source: null
+  da-ecom-insights:
+    name: da-ecom-insights
+    version: 1.0.1
+    status: active
+    description: 从电商订单/销售 CSV 生成经营复盘、KPI 树拆解和行动建议。本技能用于跨境电商销售复盘、 GMV/转化率/AOV/复购率分析、30d/90d/365d 业务 review、REVIEW.md 报告生成、
+      retention 追问、红绿异常信号标注，以及用户提及 "sales review"、"business report"、 "KPI breakdown"、"/ecom review" 或需要用真实数据做电商经营诊断时。
+    classification:
+      domain: 跨境电商
+      tech_type: DataAnalytics
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 数据洞察:销售数据复盘与KPI分析
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 订单CSV文件 | 分析周期 | 目标KPI基准
+      output_summary: REVIEW.md完整报告 | KPI分解树 | 红绿信号标注
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - scm-inventory-forecaster
+      - so-amazon-ppc-analyzer
+      - da-voc-sentiment-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/da-ecom-insights
+      skill_file: skills/da-ecom-insights/SKILL.md
+      skill_sha256: 408029b2b3dbdd70f82549afcd369fe1ffe0fbe49426f429abc0dbd0e395c753
+      manifest_file: skills/da-ecom-insights/.skill-meta/manifest.yaml
+      manifest_name: da-claude-ecom
+      manifest_version: 1.0.0
+      declared_source: null
+  da-ecommerce-ml-modeling-advisor:
+    name: da-ecommerce-ml-modeling-advisor
+    version: 0.1.0
+    status: active
+    description: Use when the user needs to turn an e-commerce prediction, segmentation, recommendation, coupon targeting,
+      churn, LTV, risk, VOC clustering, or repurchase problem into an ML modeling plan. Do not use for routine sales reports,
+      inventory replenishment, product-market memos, or actually training/deploying models.
+    classification:
+      domain: 跨境电商
+      tech_type: DataAnalytics
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 数据洞察:预测与分群建模方案; 营销运营:优惠券响应与LTV建模; VOC策略:评论主题聚类与下游预测接入
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - da-ecom-insights
+      - scm-inventory-forecaster
+      - pp-product-research-matrix
+      - da-voc-sentiment-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 2
+      reference_files: 3
+      script_files: 2
+    provenance:
+      skill_dir: skills/da-ecommerce-ml-modeling-advisor
+      skill_file: skills/da-ecommerce-ml-modeling-advisor/SKILL.md
+      skill_sha256: 8f25a5ac14d420eea298044de4b0c67729d5a193f32e3edfb56d011304fea67a
+      manifest_file: skills/da-ecommerce-ml-modeling-advisor/.skill-meta/manifest.yaml
+      manifest_name: da-ecommerce-ml-modeling-advisor
+      manifest_version: 0.1.0
+      declared_source: null
+  da-social-sentiment-tracker:
+    name: da-social-sentiment-tracker
+    version: 1.0.2
+    status: active
+    description: Track and analyze brand sentiment across social media platforms. Use when user mentions "social listening",
+      "brand monitoring", "social sentiment", "reputation tracking", or requests help with monitoring brand perception on
+      social media.
+    classification:
+      domain: 跨境电商
+      tech_type: SocialListening
+      complexity: standard
+    discovery:
+      triggers:
+        keywords:
+        - 品牌舆情
+        - 社媒舆情
+        - 声量趋势
+        - 社媒声量
+        - reputation tracking
+        phrases:
+        - 监控品牌舆情
+        - 长期舆情跟踪
+        - social listening
+        contexts:
+        - 指定品牌关键词、社媒平台和时间范围的监测
+        - 跨社交平台的品牌声誉与风险追踪
+      negative_triggers:
+      - 单帖及评论串
+      - 单页分析
+      - Amazon 评论批量分析
+      - 跨平台购买决策旅程
+      use_cases: ''
+      business_scenarios: 数据洞察:社媒舆情监测与情感跟踪
+    contract:
+      status: typed
+      input_schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        additionalProperties: false
+        required:
+        - output
+        properties:
+          input:
+            type: string
+            minLength: 1
+            description: 本地监听工具导出 CSV 路径。
+          output:
+            type: string
+            minLength: 1
+            description: 标准化 CSV 输出路径。
+          format:
+            type: string
+            enum:
+            - brandwatch
+            - sprout
+            - hootsuite
+            - mention
+            - brand24
+          platform:
+            type: string
+            enum:
+            - twitter
+            - reddit
+            - all
+            description: canonical run.py 中仅生成本地 mock 数据；真实 API 采集由受限辅助脚本执行。
+          query:
+            type: string
+          subreddit:
+            type: string
+          days:
+            type: integer
+            minimum: 1
+            default: 7
+          verbose:
+            type: boolean
+            default: false
+        anyOf:
+        - required:
+          - input
+          - format
+        - required:
+          - platform
+      output_schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        additionalProperties: false
+        required:
+        - output_file
+        - records
+        properties:
+          output_file:
+            type: string
+            minLength: 1
+          records:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required:
+              - platform
+              - date
+              - mention
+              - author
+              - sentiment
+              - engagement
+              - content
+              properties:
+                platform:
+                  type: string
+                date:
+                  type: string
+                mention:
+                  type: string
+                author:
+                  type: string
+                sentiment:
+                  type: string
+                  enum:
+                  - positive
+                  - neutral
+                  - negative
+                  - ''
+                engagement:
+                  type: integer
+                  minimum: 0
+                content:
+                  type: string
+          report_text:
+            type: string
+      input_summary: '**监听工具导出**: Brandwatch/Sprout/Hootsuite等导出文件 | **API数据**: Twitter/Reddit API获取的数据 | **手动录入**: 标准格式CSV（支持独立使用）'
+      output_summary: 声量趋势图 | 情感分析分布 | 热门话题识别
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools:
+      - filesystem.read
+      - filesystem.write
+      - http.reddit-api
+      - http.twitter-api
+      risk_level: medium
+      side_effects:
+      - external_network_request
+      - local_file_write
+      approval_required: true
+      network_access: restricted
+      declaration_sources:
+        allowed_tools: runtime.allowed_tools
+        risk_level: runtime.risk_level
+        side_effects: runtime.side_effects
+        approval_required: runtime.approval_required
+        network_access: runtime.network_access
+    relationships:
+      parent_skill: null
+      related_skills:
+      - da-voc-sentiment-analyzer
+      - bm-marketing-content-suite
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 3
+      eval_report_files: 2
+      reference_files: 2
+      script_files: 3
+    provenance:
+      skill_dir: skills/da-social-sentiment-tracker
+      skill_file: skills/da-social-sentiment-tracker/SKILL.md
+      skill_sha256: dc258f2b68c0fbd473673cc2908d4c09ffb89212b6a4b3c8a6f7deee501ec2cc
+      manifest_file: skills/da-social-sentiment-tracker/.skill-meta/manifest.yaml
+      manifest_name: da-social-sentiment-tracker
+      manifest_version: 1.0.2
+      declared_source: null
+  da-voc-sentiment-analyzer:
+    name: da-voc-sentiment-analyzer
+    version: 1.1.2
+    status: active
+    description: Analyze customer reviews to extract pain points, sentiment patterns, and actionable insights. Use when user
+      mentions "review analysis", "customer feedback", "pain point extraction", "sentiment analysis", "VOC", or requests help
+      with understanding customer opinions from reviews.
+    classification:
+      domain: 跨境电商
+      tech_type: DataAnalytics
+      complexity: standard
+    discovery:
+      triggers:
+        keywords:
+        - 批量评论
+        - Amazon 评论
+        - 评价情感
+        - 功能需求
+        - 行动优先级
+        phrases:
+        - 评论痛点与卖点
+        - aspect-based sentiment
+        - top complaints
+        contexts:
+        - 单平台产品评价的批量分析
+        - 评论数据中的投诉、优点与功能需求
+      negative_triggers:
+      - 跨平台决策旅程
+      - 犹豫和迁移
+      - 单帖及评论串
+      - 长期社媒舆情监控
+      use_cases: ''
+      business_scenarios: 数据洞察:VOC评价情感分析
+    contract:
+      status: typed
+      input_schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        additionalProperties: false
+        required:
+        - reviews
+        properties:
+          reviews:
+            description: 规范化评价数组，或可由 parse_reviews 解析的 CSV/JSON 文本。
+            oneOf:
+            - type: string
+              minLength: 1
+            - type: array
+              items:
+                $ref: '#/$defs/review_record'
+          aspect_keywords:
+            type: object
+            additionalProperties:
+              type: array
+              items:
+                type: string
+                minLength: 1
+          top_n:
+            type: integer
+            minimum: 1
+          min_reviews:
+            type: integer
+            minimum: 1
+        $defs:
+          review_record:
+            type: object
+            additionalProperties: true
+            required:
+            - text
+            properties:
+              text:
+                type: string
+                minLength: 1
+              rating:
+                type: number
+              date:
+                type: string
+              product_id:
+                type: string
+      output_schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        additionalProperties: false
+        required:
+        - metadata
+        - data_quality
+        - sample_check
+        - sentiment_distribution
+        - aspect_analysis
+        - pain_points_and_praise
+        - priority_matrix
+        - action_plan
+        - report_text
+        properties:
+          metadata:
+            type: object
+          data_quality:
+            type: object
+          sample_check:
+            type: object
+          sentiment_distribution:
+            type: object
+          aspect_analysis:
+            type: object
+          pain_points_and_praise:
+            type: object
+          priority_matrix:
+            type: array
+            items:
+              type: object
+          action_plan:
+            type: array
+            items:
+              type: object
+          report_text:
+            type: string
+      input_summary: 产品评价数据（CSV或文本） | 分析维度要求 | 对比产品评价（可选）
+      output_summary: 情感分布统计 | 痛点优先级排序 | 高频正向评价
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: low
+      side_effects:
+      - none
+      approval_required: false
+      network_access: denied
+      declaration_sources:
+        allowed_tools: runtime.allowed_tools
+        risk_level: runtime.risk_level
+        side_effects: runtime.side_effects
+        approval_required: runtime.approval_required
+        network_access: runtime.network_access
+    relationships:
+      parent_skill: null
+      related_skills:
+      - so-amazon-listing-optimizer
+      - da-social-sentiment-tracker
+      - cbec-customer-voice-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 1
+      eval_report_files: 2
+      reference_files: 1
+      script_files: 3
+    provenance:
+      skill_dir: skills/da-voc-sentiment-analyzer
+      skill_file: skills/da-voc-sentiment-analyzer/SKILL.md
+      skill_sha256: db6f3933a3dc663fc9370e98acc2715e96f849b1559b20672419b739a15ddc04
+      manifest_file: skills/da-voc-sentiment-analyzer/.skill-meta/manifest.yaml
+      manifest_name: da-voc-sentiment-analyzer
+      manifest_version: 1.1.2
+      declared_source: null
+  data-web-scrapy-designer:
+    name: data-web-scrapy-designer
+    version: 1.0.0
+    status: active
+    description: 基于真实网页样本审计，设计低维护成本的数据采集方案。 当用户提及"网页采集方案"、"字段设计"、"指标字典"、"网页自动化"、 "采集PRD"、"评论页采集"、"页面字段分析"、"数据审计"时使用。 适用场景：评论页、商品详情页、帖子页、列表页的数据采集设计。
+    classification:
+      domain: 开发工具
+      tech_type: TechnicalDoc
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 数据采集:评论页/商品页字段审计与方案设计; 监控建设:为后续看板定义指标字典; 自动化开发:生成网页采集 PRD 与字段规范
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cross-border-product-selection
+      - ecom-csv-processor
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 3
+      script_files: 2
+    provenance:
+      skill_dir: skills/data-web-scrapy-designer
+      skill_file: skills/data-web-scrapy-designer/SKILL.md
+      skill_sha256: 5c729a28bd3c0ed7f16328c931c6602fc6a11b1bb853efa58b206d6b33ceeab1
+      manifest_file: skills/data-web-scrapy-designer/.skill-meta/manifest.yaml
+      manifest_name: data-web-scrapy-designer
+      manifest_version: 1.0.0
+      declared_source: null
+  ecom-csv-processor:
+    name: ecom-csv-processor
+    version: 1.1.0
+    status: active
+    description: 电商订单CSV数据预处理。字段映射、数据清洗、格式标准化、异常检测，为下游分析准备干净数据。 使用当用户需要处理原始订单CSV、字段映射转换、数据清洗标准化时。 不适用场景：非电商订单数据、非CSV格式文件、实时数据流处理。
+      触发关键词：CSV处理、数据清洗、字段映射、数据标准化、订单预处理、订单数据清洗、淘宝CSV处理、京东数据导入
+    classification:
+      domain: 跨境电商
+      tech_type: DataProcessing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 处理原始电商订单CSV文件，需要标准化字段格式 | 合并多个平台（淘宝/京东/拼多多等）的订单数据 | 清洗数据：去重、检测异常值、处理缺失值
+      business_scenarios: 电商运营:订单数据清洗与字段标准化
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 原始订单CSV文件 | 平台选择 (可选)
+      output_summary: 标准化CSV文件 | 数据质量报告
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: ecom-main-hub
+      related_skills:
+      - ecom-daily-report
+      - ecom-monthly-review
+      - ecom-promo-analysis
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/ecom-csv-processor
+      skill_file: skills/ecom-csv-processor/SKILL.md
+      skill_sha256: 6e588f5b4f78c1a4cd9de29d6e7ebacbb9a83cec16fd9958d2f249fb670afe90
+      manifest_file: skills/ecom-csv-processor/.skill-meta/manifest.yaml
+      manifest_name: ecom-csv-processor
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/takechanman1228/claude-ecom
+        author: takechanman1228
+  ecom-daily-report:
+    name: ecom-daily-report
+    version: 1.1.0
+    status: active
+    description: 电商日报/周报自动生成。输入1-7天订单CSV，输出日常经营报告、异常预警、关键指标追踪。 使用当用户需要生成每日/每周经营报告、监控日常销售异常、追踪关键运营指标时。 不适用场景：超过7天的数据、月度/季度复盘、非电商销售数据。
+      触发关键词：电商日报、周报生成、日常复盘、销售监控、经营日报、每日销售报告、周度经营复盘、晨会数据、销售异常预警
+    classification:
+      domain: 跨境电商
+      tech_type: BusinessAnalytics
+      complexity: minimal
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要生成每日/每周电商经营报告 | 监控日常销售异常波动（销售额、订单量、客单价） | 追踪关键运营指标（转化率、TOP SKU等）
+      business_scenarios: 电商运营:日报周报自动生成与异常预警
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 标准化订单CSV | 目标日期
+      output_summary: 日报摘要 | KPI数据 | 异常预警
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: ecom-main-hub
+      related_skills:
+      - ecom-csv-processor
+      - ecom-monthly-review
+      - ecom-quarterly-strategy
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/ecom-daily-report
+      skill_file: skills/ecom-daily-report/SKILL.md
+      skill_sha256: b727a4edf63d0573964afc669e6c1d85b1265169f7f7cddf15fdef48feee4aac
+      manifest_file: skills/ecom-daily-report/.skill-meta/manifest.yaml
+      manifest_name: ecom-daily-report
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/takechanman1228/claude-ecom
+        author: takechanman1228
+  ecom-main-hub:
+    name: ecom-main-hub
+    version: 2.0.0
+    status: active
+    description: 电商数据分析技能包主协调器。整合日报/周报、月度复盘、季度战略、大促分析、CSV处理等电商数据技能。 使用当用户需要分析电商订单数据、生成经营报告、不确定调用哪个具体数据分析Skill时。 不适用场景：单一明确分析需求（直接调用子Skill）、非电商数据分析。
+      触发关键词：电商分析、订单CSV分析、经营复盘、数据报告、电商数据、数据分析技能包、电商主控、Skill路由
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要分析电商订单数据但不确定调用哪个具体子Skill | 需要生成经营报告（日报/月报/季度报告） | 需要协调多个子Skill完成复杂分析任务
+      business_scenarios: 电商运营:多报表技能编排与任务路由
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - ecom-daily-report
+      - ecom-csv-processor
+      - ecom-monthly-review
+      - ecom-quarterly-strategy
+      - ecom-promo-analysis
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/ecom-main-hub
+      skill_file: skills/ecom-main-hub/SKILL.md
+      skill_sha256: 6768601e82f7333f0b3de2b15ca149166bc26c8de249659e52c880b81cbd6a9e
+      manifest_file: skills/ecom-main-hub/.skill-meta/manifest.yaml
+      manifest_name: ecom-main-hub
+      manifest_version: 2.0.0
+      declared_source:
+        github: https://github.com/takechanman1228/claude-ecom
+        author: takechanman1228
+  ecom-monthly-review:
+    name: ecom-monthly-review
+    version: 1.1.0
+    status: active
+    description: 电商月度复盘分析。输入30天订单CSV，输出月度KPI报告、趋势分析、环比对比、问题诊断。 使用当用户需要进行月度经营复盘、分析月度销售趋势、评估KPI完成情况时。 不适用场景：少于7天或超过90天的数据、仅需简单统计无需分析、非电商订单数据。
+      触发关键词：月度复盘、月报分析、KPI诊断、月度总结、环比分析、月度经营报告、月度KPI、月度销售分析、月度运营会议
+    classification:
+      domain: 跨境电商
+      tech_type: BusinessAnalytics
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要进行月度电商经营复盘 | 分析月度销售趋势和增长驱动因素 | 评估KPI完成情况（销售额、订单量、客单价等）
+      business_scenarios: 电商运营:月度复盘与KPI诊断
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 标准化订单CSV (30天) | KPI目标
+      output_summary: 月度KPI报告 | 趋势分析 | 环比对比
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: ecom-main-hub
+      related_skills:
+      - ecom-daily-report
+      - ecom-quarterly-strategy
+      - ecom-csv-processor
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/ecom-monthly-review
+      skill_file: skills/ecom-monthly-review/SKILL.md
+      skill_sha256: 9b0adaf647d08464cf603b7f5af4957b9bc07e7b3deaa75479a7c8cf0f440311
+      manifest_file: skills/ecom-monthly-review/.skill-meta/manifest.yaml
+      manifest_name: ecom-monthly-review
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/takechanman1228/claude-ecom
+        author: takechanman1228
+  ecom-platform-price-monitor:
+    name: ecom-platform-price-monitor
+    version: 2.0.0
+    status: active
+    description: 电商价格监控与竞争情报Skill。监控Amazon、eBay、AliExpress等平台价格变化，支持预警、历史追踪和重定价数据输出。 使用当用户需要监控竞品价格、跟踪促销动态、进行价格情报分析或自动化重定价策略时。
+      不适用场景：非电商平台价格监控、需要实时秒级更新、无API凭证且不接受Mock数据。 触发关键词：价格监控、竞品价格追踪、Amazon价格预警、eBay比价、AliExpress监控、重定价策略、竞品监控、价格情报、动态定价
+    classification:
+      domain: 跨境电商
+      tech_type: PriceIntelligence
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要监控Amazon、eBay、AliExpress等平台的竞品价格 | 跟踪竞品促销动态和上新情况 | 进行价格情报分析和竞争态势评估
+      business_scenarios: 电商运营:跨平台价格监控与竞品预警
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: false
+      manifest_consistent: false
+      automated_test_files: 1
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 6
+    provenance:
+      skill_dir: skills/ecom-platform-price-monitor
+      skill_file: skills/ecom-platform-price-monitor/SKILL.md
+      skill_sha256: 686e637a4466695f6fe087df023d3ff09787a138a245eabda7f94499e78e4e43
+      manifest_file: null
+      manifest_name: null
+      manifest_version: null
+      declared_source:
+        github: https://github.com/openclaw/skills/tree/main/skills/g4dr/ecommerce-price-monitor
+        author: g4dr
+        parent_org: openclaw
+  ecom-promo-analysis:
+    name: ecom-promo-analysis
+    version: 1.1.0
+    status: active
+    description: 电商大促活动效果分析。输入活动期订单CSV，输出活动效果评估、ROI分析、流量转化分析、优化建议。 使用当用户需要评估大促活动效果、分析活动ROI、优化促销策略时。 不适用场景：日常销售分析（无活动标记）、非促销期数据、缺少成本数据无法计算ROI。
+      触发关键词：大促分析、活动复盘、ROI分析、促销效果、活动数据、双11分析、618复盘、活动效果评估、促销ROI、大促复盘
+    classification:
+      domain: 跨境电商
+      tech_type: BusinessAnalytics
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要评估大促活动效果（双11、618、38女王节等） | 分析活动ROI和投入产出比 | 优化促销策略和资源配置
+      business_scenarios: 电商运营:大促ROI与转化复盘
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 活动期订单CSV | 活动期间定义 | 预算数据
+      output_summary: 活动ROI报告 | 转化漏斗 | 优化建议
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: ecom-main-hub
+      related_skills:
+      - ecom-csv-processor
+      - ecom-monthly-review
+      - ecom-daily-report
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/ecom-promo-analysis
+      skill_file: skills/ecom-promo-analysis/SKILL.md
+      skill_sha256: 9e5a8f6ae722c4db60f78f55df21e6bcfb569af603c795fc063e657b2e72887e
+      manifest_file: skills/ecom-promo-analysis/.skill-meta/manifest.yaml
+      manifest_name: ecom-promo-analysis
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/takechanman1228/claude-ecom
+        author: takechanman1228
+  ecom-quarterly-strategy:
+    name: ecom-quarterly-strategy
+    version: 1.1.0
+    status: active
+    description: 电商季度战略分析。输入90天订单CSV，输出季度经营复盘、战略建议、年度对比、长期趋势洞察。 使用当用户需要进行季度经营总结、制定下季度战略、年度规划复盘时。 不适用场景：少于30天的数据、仅需简单统计、非战略规划场景。
+      触发关键词：季度复盘、战略分析、季度总结、年度对比、长期趋势、季度经营复盘、季度战略报告、年度规划、季度KPI、战略建议
+    classification:
+      domain: 跨境电商
+      tech_type: BusinessAnalytics
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要进行季度电商经营总结和复盘 | 制定下季度战略规划 | 年度规划中期评估和调整
+      business_scenarios: 电商运营:季度战略复盘与规划
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 标准化订单CSV (90天) | 年度目标
+      output_summary: 季度战略报告 | 年度预测 | 增长建议
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: ecom-main-hub
+      related_skills:
+      - ecom-monthly-review
+      - ecom-promo-analysis
+      - ecom-csv-processor
+      - ecom-daily-report
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/ecom-quarterly-strategy
+      skill_file: skills/ecom-quarterly-strategy/SKILL.md
+      skill_sha256: 7ace0936c5b4d2037f5cd715112deb471537187e491ad42668c99716b78601bb
+      manifest_file: skills/ecom-quarterly-strategy/.skill-meta/manifest.yaml
+      manifest_name: ecom-quarterly-strategy
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/takechanman1228/claude-ecom
+        author: takechanman1228
+  file-history-manager:
+    name: file-history-manager
+    version: 1.0.0
+    status: active
+    description: 管理 Claude Code 文件历史备份与回退。自动追踪文件变更、查看历史版本、 恢复到指定版本。Use when user mentions "恢复文件", "找回历史版本", "回退到之前", "/restore",
+      "/history", "备份列表", 或需要查看/恢复文件历史。
+    classification:
+      domain: 开发工具
+      tech_type: Utility
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要回退到文件的某个历史版本 | 误删除或误覆盖文件需要找回 | 想查看文件变更历史
+      business_scenarios: 研发效率:文件历史回退与备份管理
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied:
+        file-history: file-history-manager
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 2
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/file-history-manager
+      skill_file: skills/file-history-manager/SKILL.md
+      skill_sha256: d2716d561aaa52f801267157035d8637c2daa94b6069e8caaa5fd0acb9b48703
+      manifest_file: skills/file-history-manager/.skill-meta/manifest.yaml
+      manifest_name: file-history-manager
+      manifest_version: 1.0.0
+      declared_source: null
+  gtm-gtm-strategy-planner:
+    name: gtm-gtm-strategy-planner
+    version: 1.0.0
+    status: active
+    description: Plan and execute Go-to-Market strategies for product launches and market expansion. Use when user mentions
+      "GTM strategy", "market entry", "product launch", "go to market", or requests help with planning market entry and launch
+      strategies.
+    classification:
+      domain: 跨境电商
+      tech_type: GTMStrategy
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: GTM推广:上市策略与渠道规划
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 产品信息 | 目标市场 | 竞品分析
+      output_summary: GTM策略文档 | 渠道计划 | 定价建议
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - pp-product-research-matrix
+      - gtm-icp-profiler
+      - bm-marketing-content-suite
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/gtm-gtm-strategy-planner
+      skill_file: skills/gtm-gtm-strategy-planner/SKILL.md
+      skill_sha256: ec50edf20e3351653335e7a6d75dbbe1896aaa8d9de00e50a468bfe65eace31b
+      manifest_file: skills/gtm-gtm-strategy-planner/.skill-meta/manifest.yaml
+      manifest_name: gtm-gtm-strategy-planner
+      manifest_version: 1.0.0
+      declared_source: null
+  gtm-icp-profiler:
+    name: gtm-icp-profiler
+    version: 1.0.0
+    status: active
+    description: Define and profile Ideal Customer Personas for targeted marketing and product development. Use when user
+      mentions "customer persona", "ICP", "target audience", "buyer profile", "customer avatar", or requests help with understanding
+      who to target and how to reach them.
+    classification:
+      domain: 跨境电商
+      tech_type: GTMPromotion
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: GTM推广:客户画像与ICP定义
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 产品/服务信息 | 现有客户数据 | 市场调研数据
+      output_summary: ICP画像卡片 | 人口统计特征 | 行为特征
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - gtm-gtm-strategy-planner
+      - bm-marketing-content-suite
+      - bm-brand-voice-extractor
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/gtm-icp-profiler
+      skill_file: skills/gtm-icp-profiler/SKILL.md
+      skill_sha256: 958cf26caf21bbe2ae9a3b8ae714232ee28ba435587b37eb08bbc769faefed2c
+      manifest_file: skills/gtm-icp-profiler/.skill-meta/manifest.yaml
+      manifest_name: gtm-icp-profiler
+      manifest_version: 1.0.0
+      declared_source: null
+  gtm-outreach-automation:
+    name: gtm-outreach-automation
+    version: 1.0.1
+    status: active
+    description: 设计 GTM 外联自动化、个性化邮件序列、LinkedIn/达人/渠道触达节奏和 B2B 潜客开发流程。 本技能用于 ICP -> prospect -> outreach -> cadence -> follow-up
+      全链路，用户提及 "outreach automation"、"email sequence"、"influencer outreach"、"sales cadence"、 "Klaviyo"、"Omnisend"、"Shopify
+      CRM"、"partnership development" 或需要规模化触达时使用。
+    classification:
+      domain: 跨境电商
+      tech_type: GTMPromotion
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: GTM推广:外联自动化与渠道拓展
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 目标列表（KOL/企业/媒体） | 合作提案 | 邮件/消息模板
+      output_summary: 个性化 outreach 消息 | 跟进序列 | 回复模板
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - gtm-icp-profiler
+      - bm-marketing-content-suite
+      - mkt-ad-creative
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/gtm-outreach-automation
+      skill_file: skills/gtm-outreach-automation/SKILL.md
+      skill_sha256: c488347707f0dc46fff8fa1b742295a68ee6ab2ed97dfe80aad857f7e8aa9c30
+      manifest_file: skills/gtm-outreach-automation/.skill-meta/manifest.yaml
+      manifest_name: gtm-outreach-automation
+      manifest_version: 1.0.0
+      declared_source: null
+  kee-anchor-based-text-splitter:
+    name: kee-anchor-based-text-splitter
+    version: 1.0.0
+    status: active
+    description: 基于锚点的精确文本分割，使用模糊匹配定位锚点位置，支持 OCR 错误容错。 当用户需要精确分割文本、处理 OCR 后的文档、基于标记点拆分内容、 需要保持原文完整性时使用。 触发词：锚点分割、文本分割、模糊匹配、精确切分、OCR容错。
+    classification:
+      domain: 文档处理
+      tech_type: Utility
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要根据标记点精确分割文本 | 处理 OCR 后的文档（可能存在识别错误） | 实现"锚点标记 → 精确分割"的工作流程
+      business_scenarios: 供应链文档处理:精确分割合同/规格书章节; OCR文档处理:容错分割扫描文档; 多语言内容处理:精确定位跨语言锚点
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: '```python { "content": str； # 原文内容 "anchors": [ # 锚点列表 { "text": str； # 锚点文本'
+      output_summary: '```python { "chunks": [ # 分割后的文本块 { "index": int； # 块序号 "content": str； # 块内容'
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 1
+      script_files: 3
+    provenance:
+      skill_dir: skills/kee-anchor-based-text-splitter
+      skill_file: skills/kee-anchor-based-text-splitter/SKILL.md
+      skill_sha256: 09ae5f21d2e7fc531e561bea4655f181d2ecbc23155eea3ca48e0489c2ac019f
+      manifest_file: skills/kee-anchor-based-text-splitter/.skill-meta/manifest.yaml
+      manifest_name: anchor-based-text-splitter
+      manifest_version: 1.0.0
+      declared_source: null
+  kee-knowledge-similarity-analyzer:
+    name: kee-knowledge-similarity-analyzer
+    version: 1.0.0
+    status: active
+    description: 知识相似度分析器，从多维度计算知识单元的相似度。 支持 Anchor（场景）、Logic（执行）、Outcome（结果）三维评估， 识别重复、冲突、独立关系。 当用户需要去重知识库、检测冲突、合并相似知识、 建立知识关联时使用。
+      触发词：知识相似度、重复检测、冲突检测、多维相似度、SKU对比。
+    classification:
+      domain: 知识工程
+      tech_type: Analyzer
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 知识库去重与合并 | 检测知识冲突（同场景不同输出） | 建立知识单元间的关联
+      business_scenarios: 商品知识库构建:检测产品知识重复和冲突; 竞品分析:识别竞品信息中的相似点差异点; 客服知识整理:检测FAQ重复问题
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: '```python { "skus": list[dict]； # SKU 列表（通常已分桶） "buckets": list[dict]； # 桶信息（可选，限制比较范围） "config": {
+        "high_threshold'
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 3
+      script_files: 3
+    provenance:
+      skill_dir: skills/kee-knowledge-similarity-analyzer
+      skill_file: skills/kee-knowledge-similarity-analyzer/SKILL.md
+      skill_sha256: dfcb36f02a9ee3ba5338ef545454c6e2648530f8ae042cb435b89aa28b2edbe9
+      manifest_file: skills/kee-knowledge-similarity-analyzer/.skill-meta/manifest.yaml
+      manifest_name: knowledge-similarity-analyzer
+      manifest_version: 1.0.0
+      declared_source: null
+  kee-mece-knowledge-extractor:
+    name: kee-mece-knowledge-extractor
+    version: 1.0.0
+    status: active
+    description: MECE 原则知识提取器，从文本中提取结构化知识单元（SKU）。 遵循互斥且完备（Mutually Exclusive, Collectively Exhaustive）原则， 确保知识单元不重叠、不遗漏。当用户需要从文档提取结构化知识、
+      构建知识库、准备 RAG 训练数据时使用。 触发词：MECE提取、知识提取、SKU提取、结构化知识、知识单元。
+    classification:
+      domain: 知识工程
+      tech_type: Parser
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 从专业书籍/论文提取结构化知识 | 构建可复用的知识单元库 | 为 AI Agent 准备知识基础
+      business_scenarios: 商品知识库构建:从手册提取SKU知识; 竞品分析:提取竞品文档结构化信息; 客服知识整理:FAQ/SOP知识提取
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: '```python { "chunks": [ # 文本块列表 { "id": str； "content": str； "book_index": int； # 在'
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 3
+      script_files: 3
+    provenance:
+      skill_dir: skills/kee-mece-knowledge-extractor
+      skill_file: skills/kee-mece-knowledge-extractor/SKILL.md
+      skill_sha256: 448bbf3220b56864a4a03ee057fb70884e6367767cd9ae8cfe5bd2876d8d9966
+      manifest_file: skills/kee-mece-knowledge-extractor/.skill-meta/manifest.yaml
+      manifest_name: mece-knowledge-extractor
+      manifest_version: 1.0.0
+      declared_source: null
+  kee-semantic-bucketer:
+    name: kee-semantic-bucketer
+    version: 1.0.0
+    status: active
+    description: 语义分桶器，基于标签重叠度将知识单元分组。 使用 Union-Find 算法处理传递关系，支持大桶递归细分。 当用户需要组织大量知识单元、发现知识聚类、 准备批量处理时使用。 触发词：语义分桶、知识分组、自动聚类、标签分组、bucketing。
+    classification:
+      domain: 知识工程
+      tech_type: Analyzer
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 大量 SKU 需要组织为逻辑分组 | 准备批量处理（如 Skill 生成） | 发现知识聚类模式
+      business_scenarios: 商品知识库构建:按标签自动分组产品知识; 竞品分析:组织竞品信息到逻辑分组; 客服知识整理:FAQ按主题分桶
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: '```python { "skus": list[dict]； # SKU 列表 "config": { "threshold": float； # 重叠度阈值 (0-1)，默认 0.5 "max_bucket_size":'
+      output_summary: '```python { "buckets": [ { "bucket_id": str； "sku_uuids": list[str]； "size": int； "shared_'
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 2
+      script_files: 3
+    provenance:
+      skill_dir: skills/kee-semantic-bucketer
+      skill_file: skills/kee-semantic-bucketer/SKILL.md
+      skill_sha256: 92d9c4a48f627491c92729cf9fc01d27d963bdcff367e37d2f1dcb7ef5ebf8c8
+      manifest_file: skills/kee-semantic-bucketer/.skill-meta/manifest.yaml
+      manifest_name: semantic-bucketer
+      manifest_version: 1.0.0
+      declared_source: null
+  kee-semantic-density-analyzer:
+    name: kee-semantic-density-analyzer
+    version: 1.0.0
+    status: active
+    description: 语义密度分析器，评估文本的知识密度。结合传统 NLP 特征提取与 LLM 校准， 识别高价值内容区域。当用户需要评估文档质量、识别知识热点、 筛选高质量内容、优化 RAG 检索时使用。 触发词：语义密度、知识密度、内容评估、NLP分析、密度评分、热力图。
+    classification:
+      domain: 数据分析
+      tech_type: Analyzer
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 评估文档不同部分的知识密度 | 构建 RAG 系统时筛选高价值内容 | 生成知识热力图可视化
+      business_scenarios: 市场报告分析:评估行业报告密度定位关键内容; Listing优化:识别高价值产品描述段落; 竞品分析:筛选竞品文档中的核心信息
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: '```python { "chunks": [ # 文本块列表 { "id": str； "content": str； "metadata": dict #'
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 3
+      script_files: 3
+    provenance:
+      skill_dir: skills/kee-semantic-density-analyzer
+      skill_file: skills/kee-semantic-density-analyzer/SKILL.md
+      skill_sha256: db42506f0e111132e8069299a6d415cb2f488a18fdf6222de32d001d5bb19b8f
+      manifest_file: skills/kee-semantic-density-analyzer/.skill-meta/manifest.yaml
+      manifest_name: semantic-density-analyzer
+      manifest_version: 1.0.0
+      declared_source: null
+  kee-semantic-document-chunker:
+    name: kee-semantic-document-chunker
+    version: 1.0.0
+    status: active
+    description: 智能文档分块，保持语义边界，生成层次化的文本块结构。 当用户需要对长文档进行语义感知的分块、处理 Markdown 文档、 保持章节和段落完整性、构建 RAG 知识库时使用。 触发词：文档分块、语义分块、智能分块、markdown分块、章节拆分、文本分块。
+    classification:
+      domain: 文档处理
+      tech_type: Parser
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 处理长文档（> 10；000 tokens）需要分割为可处理的块 | 构建 RAG 知识库，需要保持语义边界 | 分析 Markdown 格式的书籍、论文、技术文档
+      business_scenarios: 商品知识库构建:将产品手册分块提取; 多语言内容处理:支持中英文文档分块
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: '```python { "content": str； # Markdown 格式文档内容 "config": { "max_tokens": int； # 默认 8000 "max_ite'
+      output_summary: '```python { "chunks": [ { "id": str； # chunk_0001 "book_index": int； # 0； 1； 2； ...'
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 3
+      script_files: 3
+    provenance:
+      skill_dir: skills/kee-semantic-document-chunker
+      skill_file: skills/kee-semantic-document-chunker/SKILL.md
+      skill_sha256: 7c5c5a0874df71bab3172f201ab7f57179c0e2185800387d17831d3c4850f14c
+      manifest_file: skills/kee-semantic-document-chunker/.skill-meta/manifest.yaml
+      manifest_name: semantic-document-chunker
+      manifest_version: 1.0.0
+      declared_source: null
+  kee-taxonomy-normalizer:
+    name: kee-taxonomy-normalizer
+    version: 1.0.0
+    status: active
+    description: 术语标准化器，统一多来源数据中的术语表达。 支持严格模式（仅合并完全相同的概念）和灵活模式（合并同义词、语言变体）。 当用户需要整合多来源知识、统一术语表达、解决同义词问题、 构建受控词表时使用。 触发词：术语标准化、标签归一化、同义词合并、受控词表、taxonomy。
+    classification:
+      domain: 知识工程
+      tech_type: Transformer
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 整合多来源知识库时的术语统一 | 解决同义词、变体词问题 | 构建领域受控词表（Controlled Vocabulary）
+      business_scenarios: 多语言内容处理:中英文术语统一; 商品知识库构建:统一产品分类术语; 合规文档管理:法规术语标准化
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: '```python { "skus": [ # SKU 列表 { "metadata": {...}； "context": { "applicable_ob'
+      output_summary: '```python { "mappings": { # 标准化映射表 "field_name": { "原始术语": "标准术语"； ... } }； "statis'
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 1
+      script_files: 3
+    provenance:
+      skill_dir: skills/kee-taxonomy-normalizer
+      skill_file: skills/kee-taxonomy-normalizer/SKILL.md
+      skill_sha256: fec677830f7c9def96f44bda805190b53e63457ce950abcf8b784ae5ec8016f4
+      manifest_file: skills/kee-taxonomy-normalizer/.skill-meta/manifest.yaml
+      manifest_name: taxonomy-normalizer
+      manifest_version: 1.0.0
+      declared_source: null
+  lute-llm-tech-research:
+    name: lute-llm-tech-research
+    version: 1.0.0
+    status: active
+    description: 跟踪 Cursor、Claude Code、Claude Code Skills 及相邻主题的最新实践，输出面向实操的 Markdown 研究简报。 当用户需要最新用法、日报周报、专题追踪、信号去噪或多来源交叉验证时使用；优先官方站点、文档、GitHub
+      和官方账号，社区与公众号只作补充，不作唯一结论依据。
+    classification:
+      domain: 开发工具
+      tech_type: TrendAnalysis
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要查看最近 24 小时、7 天或自定义窗口内的新功能、新技巧、新工作流 | 需要追踪 `Cursor`、`Claude Code`、`Claude Code Skills` 的最新使用方法 | 需要延展到 `MCP`、`Agents`、`Rules`、`Workflows`
+        等相邻主题
+      business_scenarios: 研发效率:跟踪 Cursor/Claude Code 最新工作流; Tooling研究:汇总 MCP/Agents/Rules 变化; 团队启发:生成日报周报与实操建议
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-intelligence-radar
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 6
+      script_files: 2
+    provenance:
+      skill_dir: skills/lute-llm-tech-research
+      skill_file: skills/lute-llm-tech-research/SKILL.md
+      skill_sha256: f330dc9f5980be4676ceb63f609fe0faa39da61070bbb41abf96976d5bfb2f29
+      manifest_file: skills/lute-llm-tech-research/.skill-meta/manifest.yaml
+      manifest_name: lute-llm-tech-research
+      manifest_version: 1.0.0
+      declared_source: null
+  lute-skills-creator:
+    name: lute-skills-creator
+    version: 3.1.0
+    status: active
+    description: 创建生产级 Agent Skill，整合 Iron Law Testing、CSO 优化、Universal Skill Schema 标准。 当用户说"创建 skill"、"Iron Law 测试"、"CSO
+      优化"、"评估 skill 质量"、 "优化 skill"或询问 Skill 类型、渐进式披露 (Progressive Disclosure) 时使用。 触发词：创建 skill、Iron Law、CSO、skill 测试、skill
+      优化、skill 评估。
+    classification:
+      domain: Skill管理
+      tech_type: Orchestrator
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: Skill管理:创建和优化业务技能; 知识工程:将提取的知识封装为Skill; 团队协作:统一Skill创建标准
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - lute-skills-eval
+      - lute-skills-opt
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 2
+      eval_report_files: 0
+      reference_files: 9
+      script_files: 2
+    provenance:
+      skill_dir: skills/lute-skills-creator
+      skill_file: skills/lute-skills-creator/SKILL.md
+      skill_sha256: 0930f9d52840c70e09984b8bed256ca19e77cf49fce7f575e8c2592ce579a5d8
+      manifest_file: skills/lute-skills-creator/.skill-meta/manifest.yaml
+      manifest_name: lute-skills-creator
+      manifest_version: 3.1.0
+      declared_source: null
+  lute-skills-doctor:
+    name: lute-skills-doctor
+    version: 1.0.0
+    status: active
+    description: 检测 Skill 目录结构问题并执行自动修复，支持单 Skill 和批量模式。 当用户提及"修复 skill 结构"、"skill 目录整理"、"批量修复 skills"、 "skill 结构检测"、"整理 skill
+      目录"、"修复目录结构"或发现 Skill 目录 存在文件乱放、目录缺失、路径引用失效时使用。 触发词：修复 skill 结构、skill 目录整理、批量修复 skills、skill 结构检测、 整理 skill 目录、修复目录结构、skill-doctor。
+    classification:
+      domain: Skill管理
+      tech_type: SkillManagement
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要检测单个 Skill 的目录结构问题 | 需要批量检测 `skills/` 目录下全部 Skill 的结构问题 | 发现 Skill 根目录存在杂乱文件需要整理
+      business_scenarios: Skill管理:批量扫描并修复目录结构; 资产治理:统一 Universal Skill Schema 目录; 发布前检查:迁移后修复路径与缺失文件
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - lute-skills-eval
+      - lute-skills-opt
+      - lute-skills-creator
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 1
+      eval_report_files: 0
+      reference_files: 3
+      script_files: 1
+    provenance:
+      skill_dir: skills/lute-skills-doctor
+      skill_file: skills/lute-skills-doctor/SKILL.md
+      skill_sha256: fd87fd095de87cec9b0229d5397c3d4c18291723dd0b827931516f6a3c1fffc5
+      manifest_file: skills/lute-skills-doctor/.skill-meta/manifest.yaml
+      manifest_name: lute-skills-doctor
+      manifest_version: 1.0.0
+      declared_source: null
+  lute-skills-eval:
+    name: lute-skills-eval
+    version: 2.1.0
+    status: active
+    description: 基于 Universal Skill Schema 对 Skill 进行六维度深度评估，检查 routing quality、positive/negative loading 和 boundary cases，并生成结构化评估报告。
+      当用户说"评估 skill"、"检查 skill 质量"、"分析 skill 结构"、 "skill 评分"、"skill 哪里需要改进"、"schema 合规检查"时使用。 触发词：评估 skill、skill 质量检查、skill
+      分析、skill 评分、 skill 诊断、skill 审查、skill 评估报告、schema 检查。
+    classification:
+      domain: Skill管理
+      tech_type: Analyzer
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 需要评估 Skill 质量并获取改进建议 | 需要生成标准化的 Skill 评估报告 | 需要检查 Skill 符合 Universal Skill Schema 的程度
+      business_scenarios: 商品知识库构建:评估知识提取skill质量; 客服知识整理:评估客服流程skill; 市场报告分析:评估分析框架skill; Skill管理:skill质量评估和诊断
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: 批量报告包含：评分分布统计、问题聚合（按类型）、优先修复队列。 详见 `references/batch-evaluation.md`。
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - lute-skills-opt
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 5
+      script_files: 1
+    provenance:
+      skill_dir: skills/lute-skills-eval
+      skill_file: skills/lute-skills-eval/SKILL.md
+      skill_sha256: 3578a4199f6d3e2a18d08e76f1f64eca453572dfcc7863cb63a7912346c5efd7
+      manifest_file: skills/lute-skills-eval/.skill-meta/manifest.yaml
+      manifest_name: lute-skills-eval
+      manifest_version: 2.1.0
+      declared_source: null
+  lute-skills-manage:
+    name: lute-skills-manage
+    version: 1.0.0
+    status: active
+    description: Claude Skills项目管理器。把不同项目的Claude Skills做成可切换、可按项目启停的统一管理器，解决100+Skills后的上下文污染和切换麻烦问题。 使用当用户安装了大量Skills、需要按项目切换Skill组合、防止上下文污染或降低Skill误触发时。
+      不适用场景：Skills数量少于10个、无需项目切换、单个Skill质量问题。 触发关键词：Skill管理、项目级Skill编排、上下文治理、批量启停、Skill切换、降噪管理、Skills整理、项目配置、Skill分组、上下文隔离
+    classification:
+      domain: Skill管理
+      tech_type: SkillManagement
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 安装了10个以上Skills，需要统一管理 | 需要按项目切换不同的Skill组合 | 遇到上下文污染问题（无关Skill频繁触发）
+      business_scenarios: Skill管理:项目级技能启停与切换
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - lute-skills-creator
+      - lute-skills-eval
+      - lute-skills-opt
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/lute-skills-manage
+      skill_file: skills/lute-skills-manage/SKILL.md
+      skill_sha256: adf49bca456ee34624068d3cbf82d0c70d0217c593731b8dcac2117d58b347d8
+      manifest_file: skills/lute-skills-manage/.skill-meta/manifest.yaml
+      manifest_name: lute-skills-manage
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/xingkongliang/skills-manager
+        author: xingkongliang
+  lute-skills-opt:
+    name: lute-skills-opt
+    version: 2.0.0
+    status: active
+    description: 读取 lute-skills-eval 生成的结构化评估报告，执行自动修复和人机协作优化。 当用户说"优化 skill"、"改进 skill"、"修复 skill 问题"、 "根据评估报告优化"、"提升 skill
+      评分"时使用。 触发词：优化 skill、改进 skill、修复 skill、skill 优化、 skill 提升、skill 重构、执行优化。
+    classification:
+      domain: Skill管理
+      tech_type: Optimizer
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: 已有 `lute-skills-eval` 生成的 YAML 评估报告，需要执行优化 | 需要提升 Skill 评分（目标 >= 85分） | 需要自动修复 Schema 合规性问题
+      business_scenarios: 商品知识库构建:优化提取知识的skill; 客服知识整理:改进客服流程skill; 市场报告分析:优化分析框架skill
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - lute-skills-eval
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 7
+      script_files: 1
+    provenance:
+      skill_dir: skills/lute-skills-opt
+      skill_file: skills/lute-skills-opt/SKILL.md
+      skill_sha256: e3f8819020d3986d82f3842f76d868d46f96bfa7e640ca8c575f13605dac49d5
+      manifest_file: skills/lute-skills-opt/.skill-meta/manifest.yaml
+      manifest_name: lute-skills-opt
+      manifest_version: 2.0.0
+      declared_source: null
+  mkt-ad-creative:
+    name: mkt-ad-creative
+    version: 1.0.0
+    status: active
+    description: 生成广告创意文案与创意概念。提供投放文案、多版本A/B测试文案、广告标题优化。 Use when user needs Facebook/Google/TikTok ad copy, creative concept
+      brainstorming, or multi-version test copy. Use when user mentions "广告文案", "投放文案", "创意概念", "A/B测试文案", "广告标题". Do NOT
+      use for non-marketing content creation or general copywriting tasks better suited for mkt-copywriting.
+    classification:
+      domain: 跨境电商
+      tech_type: Marketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: Generate ad copy for Facebook； Google； TikTok； and other platforms | Create multiple variations for A/B testing
+        | Develop creative concepts for ad campaigns
+      business_scenarios: 品牌营销:广告创意与A/B文案生成
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: mkt-main-hub
+      related_skills:
+      - mkt-paid-ads
+      - mkt-copywriting
+      - mkt-launch-strategy
+      - mkt-email-sequence
+      - mkt-social-content
+      aliases_applied:
+        marketingskills: mkt-main-hub
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/mkt-ad-creative
+      skill_file: skills/mkt-ad-creative/SKILL.md
+      skill_sha256: fa4dcb4d705a668a3f24f64d03d6c017c474c2574684554934b19da543322c8b
+      manifest_file: skills/mkt-ad-creative/.skill-meta/manifest.yaml
+      manifest_name: mkt-ad-creative
+      manifest_version: 1.0.0
+      declared_source: null
+  mkt-cold-email:
+    name: mkt-cold-email
+    version: 1.0.0
+    status: active
+    description: 冷邮件外联与跟进策略。提供B2B外联邮件、销售开发邮件、合作伙伴邀约、跟进序列设计。 Use when user needs B2B cold outreach, sales development emails,
+      or partnership invitations. Use when user mentions "冷邮件", "B2B外联", "销售开发", "cold outreach", "跟进邮件". Do NOT use for marketing
+      email sequences (use mkt-email-sequence) or customer support emails.
+    classification:
+      domain: 跨境电商
+      tech_type: Marketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: Create personalized cold emails for B2B outreach | Design follow-up sequences for sales development | Handle
+        responses to cold outreach
+      business_scenarios: 品牌营销:B2B冷邮件外联与跟进
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: mkt-main-hub
+      related_skills:
+      - mkt-email-sequence
+      - mkt-copywriting
+      - mkt-launch-strategy
+      aliases_applied:
+        marketingskills: mkt-main-hub
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/mkt-cold-email
+      skill_file: skills/mkt-cold-email/SKILL.md
+      skill_sha256: 60c66e7d25955c8d681ac01330df644766ef9a9df033e30152310dbb32a58647
+      manifest_file: skills/mkt-cold-email/.skill-meta/manifest.yaml
+      manifest_name: mkt-cold-email
+      manifest_version: 1.0.0
+      declared_source: null
+  mkt-competitor-alternatives:
+    name: mkt-competitor-alternatives
+    version: 1.0.0
+    status: active
+    description: 竞品替代方案与差异化定位。提供竞品分析、替代方案矩阵、差异化定位策略、竞争话术。 Use when user needs competitor analysis, differentiation strategy,
+      or competitive positioning. Use when user mentions "竞品分析", "竞品替代", "差异化定位", "竞争对比", "alternative-to". Do NOT use for
+      general market research or product strategy without competitive focus.
+    classification:
+      domain: 跨境电商
+      tech_type: Marketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: Analyze competitors and create comparison matrices | Develop differentiation positioning strategies | Create
+        "alternative-to" landing page content
+      business_scenarios: 品牌营销:竞品替代与差异化定位
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: mkt-main-hub
+      related_skills:
+      - mkt-copywriting
+      - mkt-launch-strategy
+      - mkt-ad-creative
+      - pp-competitor-intelligence
+      - mkt-cro-optimization
+      aliases_applied:
+        marketingskills: mkt-main-hub
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/mkt-competitor-alternatives
+      skill_file: skills/mkt-competitor-alternatives/SKILL.md
+      skill_sha256: f37d3fd81161b9c6ce6444792b3f4e7fb862d6c4e933be5202469bef49b1b655
+      manifest_file: skills/mkt-competitor-alternatives/.skill-meta/manifest.yaml
+      manifest_name: mkt-competitor-alternatives
+      manifest_version: 1.0.0
+      declared_source: null
+  mkt-copywriting:
+    name: mkt-copywriting
+    version: 1.0.0
+    status: active
+    description: 营销文案写作。提供销售文案、品牌故事、产品描述、Landing Page文案等营销内容创作。 Use when user needs sales copy, brand storytelling, product
+      descriptions, or landing page content. Use when user mentions "文案写作", "销售文案", "品牌故事", "产品描述", "landing page文案". Do NOT
+      use for ad creative concepts (use mkt-ad-creative) or email sequences (use mkt-email-sequence).
+    classification:
+      domain: 跨境电商
+      tech_type: Marketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: Write sales copy for landing pages and sales materials | Create brand stories and origin narratives | Develop
+        product descriptions for e-commerce
+      business_scenarios: 品牌营销:销售页与品牌文案创作
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: mkt-main-hub
+      related_skills:
+      - mkt-ad-creative
+      - mkt-email-sequence
+      - mkt-social-content
+      - mkt-cro-optimization
+      aliases_applied:
+        marketingskills: mkt-main-hub
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/mkt-copywriting
+      skill_file: skills/mkt-copywriting/SKILL.md
+      skill_sha256: 4c4dbb724b92febca8b3ceb8a3c2b9257280a9abf96beb1a42cff204269adb56
+      manifest_file: skills/mkt-copywriting/.skill-meta/manifest.yaml
+      manifest_name: mkt-copywriting
+      manifest_version: 1.0.0
+      declared_source: null
+  mkt-cro-optimization:
+    name: mkt-cro-optimization
+    version: 1.0.0
+    status: active
+    description: 转化率优化（CRO）。提供着陆页优化、转化漏斗分析、A/B测试方案、用户行为优化建议。 Use when user needs conversion rate optimization, landing page
+      improvements, or funnel analysis. Use when user mentions "CRO优化", "转化率提升", "着陆页优化", "转化漏斗", "A/B测试". Do NOT use for
+      traffic acquisition or ad campaign management (use mkt-paid-ads).
+    classification:
+      domain: 跨境电商
+      tech_type: Marketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: Optimize landing pages for higher conversion rates | Analyze conversion funnels and identify drop-off points
+        | Design A/B tests for CRO experiments
+      business_scenarios: 品牌营销:转化漏斗优化与实验设计
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: mkt-main-hub
+      related_skills:
+      - mkt-copywriting
+      - mkt-paid-ads
+      - mkt-launch-strategy
+      aliases_applied:
+        marketingskills: mkt-main-hub
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/mkt-cro-optimization
+      skill_file: skills/mkt-cro-optimization/SKILL.md
+      skill_sha256: 84b7cdbb853500bfa8a500305e70c9f34257c9f6c43c43badf64ca9bbdf2f6f0
+      manifest_file: skills/mkt-cro-optimization/.skill-meta/manifest.yaml
+      manifest_name: mkt-cro-optimization
+      manifest_version: 1.0.0
+      declared_source: null
+  mkt-email-sequence:
+    name: mkt-email-sequence
+    version: 1.0.0
+    status: active
+    description: 邮件营销序列自动化。提供欢迎序列、弃购挽回、复购激活、节日促销等邮件序列设计。 Use when user needs automated email sequences, welcome flows, cart
+      abandonment recovery, or re-engagement campaigns. Use when user mentions "邮件序列", "欢迎邮件", "弃购挽回", "复购激活", "邮件营销自动化".
+      Do NOT use for cold outreach emails (use mkt-cold-email) or one-off transactional emails.
+    classification:
+      domain: 跨境电商
+      tech_type: Marketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: Design automated welcome email sequences for new customers | Create cart abandonment recovery flows | Develop
+        re-engagement campaigns for inactive customers
+      business_scenarios: 品牌营销:邮件自动化序列设计
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: mkt-main-hub
+      related_skills:
+      - mkt-cold-email
+      - mkt-copywriting
+      - mkt-launch-strategy
+      aliases_applied:
+        marketingskills: mkt-main-hub
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/mkt-email-sequence
+      skill_file: skills/mkt-email-sequence/SKILL.md
+      skill_sha256: a71469850dc828da048ebf841ca493b33b22b9b0fbd4dbecdb550d5f304450b3
+      manifest_file: skills/mkt-email-sequence/.skill-meta/manifest.yaml
+      manifest_name: mkt-email-sequence
+      manifest_version: 1.0.0
+      declared_source: null
+  mkt-launch-strategy:
+    name: mkt-launch-strategy
+    version: 1.0.0
+    status: active
+    description: 产品发布策略与增长实验设计。提供GTM方案、冷启动策略、渠道分发、增长实验设计。 Use when user needs go-to-market strategy, product launch planning,
+      or growth experiment design. Use when user mentions "产品发布", "GTM策略", "冷启动", "增长实验", "launch plan". Do NOT use for ongoing
+      marketing operations or routine campaign management.
+    classification:
+      domain: 跨境电商
+      tech_type: Marketing
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: Plan go-to-market strategy for new product launches | Design cold start strategies for acquiring initial
+        users | Develop growth experiments and testing frameworks
+      business_scenarios: 品牌营销:产品发布与增长实验
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: mkt-main-hub
+      related_skills:
+      - mkt-ad-creative
+      - mkt-social-content
+      - mkt-email-sequence
+      - mkt-copywriting
+      - mkt-cro-optimization
+      aliases_applied:
+        marketingskills: mkt-main-hub
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/mkt-launch-strategy
+      skill_file: skills/mkt-launch-strategy/SKILL.md
+      skill_sha256: 8154896ad2301c62e7addf2e3a7ae0346741cbcb7fe846632a7928c9107adf37
+      manifest_file: skills/mkt-launch-strategy/.skill-meta/manifest.yaml
+      manifest_name: mkt-launch-strategy
+      manifest_version: 1.0.0
+      declared_source: null
+  mkt-main-hub:
+    name: mkt-main-hub
+    version: 2.0.0
+    status: active
+    description: 营销技能包主协调器，整合广告创意、付费优化、社媒内容、邮件营销、增长策略等营销技能。 Use when user needs coordinated marketing support across multiple
+      channels or is unsure which specific marketing skill to use. Use when user mentions "营销技能包", "营销自动化", "全渠道营销", "营销工作流".
+      Do NOT use when user has a specific, single-skill need (route to specific sub-skills instead).
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: Coordinate multi-channel marketing campaigns requiring multiple skills | Route users to appropriate sub-skills
+        when needs are unclear | Orchestrate complex marketing workflows across different channels
+      business_scenarios: 品牌营销:多渠道营销技能编排
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - mkt-ad-creative
+      - mkt-paid-ads
+      - mkt-social-content
+      - mkt-email-sequence
+      - mkt-cold-email
+      - mkt-launch-strategy
+      - mkt-copywriting
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/mkt-main-hub
+      skill_file: skills/mkt-main-hub/SKILL.md
+      skill_sha256: 46535d5fcf3e7b2c9137f451757025b06059048e87063155085006909331fdcb
+      manifest_file: skills/mkt-main-hub/.skill-meta/manifest.yaml
+      manifest_name: mkt-main-hub
+      manifest_version: 2.0.0
+      declared_source:
+        github: https://github.com/coreyhaines31/marketingskills
+        author: coreyhaines31
+  mkt-paid-ads:
+    name: mkt-paid-ads
+    version: 1.0.1
+    status: active
+    description: 付费广告账户审计、预算分配、出价策略、受众优化和 ROAS 提升。本技能用于 Google Ads、 Meta Ads、TikTok Ads、YouTube、LinkedIn、Amazon Ads 等多平台投放诊断，尤其是用户提及
+      "广告审计"、"ads audit"、"ROAS提升"、"预算分配"、"出价策略"、"受众优化"、 "0-100健康评分" 或需要把广告账户问题转化为优先行动计划时。
+    classification:
+      domain: 跨境电商
+      tech_type: Marketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: Optimize advertising budget allocation across channels | Develop bidding strategies for paid campaigns |
+        Refine audience targeting for better ROAS
+      business_scenarios: 品牌营销:付费广告预算与投放优化
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 平台广告数据 | 投放预算 | 目标ROAS
+      output_summary: 广告健康评分 | 预算分配方案 | 受众推荐
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: mkt-main-hub
+      related_skills:
+      - mkt-ad-creative
+      - mkt-cro-optimization
+      - mkt-launch-strategy
+      aliases_applied:
+        marketingskills: mkt-main-hub
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/mkt-paid-ads
+      skill_file: skills/mkt-paid-ads/SKILL.md
+      skill_sha256: bf0885b83241ca6182709a636d72d24beb13ac5793070492ebb369861d9449b1
+      manifest_file: skills/mkt-paid-ads/.skill-meta/manifest.yaml
+      manifest_name: mkt-paid-ads
+      manifest_version: 1.0.0
+      declared_source: null
+  mkt-social-content:
+    name: mkt-social-content
+    version: 1.0.0
+    status: active
+    description: 社交媒体内容批量生成。支持Instagram、Facebook、LinkedIn、Twitter/X、TikTok多平台内容创作。 Use when user needs social media content
+      creation, content calendars, or short video scripts for organic social. Use when user mentions "社媒内容", "Instagram帖子",
+      "TikTok脚本", "内容日历", "社媒运营". Do NOT use for paid ad creative (use mkt-ad-creative) or email marketing content.
+    classification:
+      domain: 跨境电商
+      tech_type: Marketing
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: Create organic social media content for Instagram； Facebook； LinkedIn； Twitter/X | Develop content calendars
+        for social media planning | Write short video scripts for TikTok/Reels
+      business_scenarios: 品牌营销:多平台社媒内容批量生成
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: mkt-main-hub
+      related_skills:
+      - mkt-ad-creative
+      - mkt-copywriting
+      - mkt-launch-strategy
+      aliases_applied:
+        marketingskills: mkt-main-hub
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/mkt-social-content
+      skill_file: skills/mkt-social-content/SKILL.md
+      skill_sha256: 78539144661ea9f02e2d0725e98b8b9cbc17e1dfa8ed69fb41dd0ed2ad08cc99
+      manifest_file: skills/mkt-social-content/.skill-meta/manifest.yaml
+      manifest_name: mkt-social-content
+      manifest_version: 1.0.0
+      declared_source: null
+  pp-competitor-intelligence:
+    name: pp-competitor-intelligence
+    version: 1.1.0
+    status: active
+    description: Gather and analyze competitive intelligence from multiple sources. Use when user mentions "competitor analysis",
+      "competitive research", "market intelligence", "competitor strategy", or requests help with understanding competitor
+      positioning and tactics.
+    classification:
+      domain: 跨境电商
+      tech_type: ProductPlanning
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 产品企划:竞品情报与竞争分析
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 竞品列表 | 情报来源（网站/报告/评价） | 分析维度要求
+      output_summary: 竞品档案卡片 | 能力对比矩阵 | 策略洞察
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - so-amazon-competitor-monitor
+      - pp-product-research-matrix
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 1
+      script_files: 2
+    provenance:
+      skill_dir: skills/pp-competitor-intelligence
+      skill_file: skills/pp-competitor-intelligence/SKILL.md
+      skill_sha256: 6dc1f66f9dce7be0451d91f224e60cd3d58ad99b1a1c86352bdf5644df61a21c
+      manifest_file: skills/pp-competitor-intelligence/.skill-meta/manifest.yaml
+      manifest_name: pp-competitor-intelligence
+      manifest_version: 1.1.0
+      declared_source: null
+  pp-jtbd-analyzer:
+    name: pp-jtbd-analyzer
+    version: 1.0.1
+    status: active
+    description: 用 Jobs-to-be-Done 框架分析用户任务、购买动机、痛点和产品机会。本技能用于真实评价、 访谈、VOC、竞品数据，也可在早期选品阶段做 AI persona / concept-test 假设生成。
+      当用户提及 "customer needs"、"job to be done"、"user research"、"concept test"、 "AI persona"、"选品概念测试"、"痛点聚类" 或需要理解用户为什么购买时使用。
+    classification:
+      domain: 跨境电商
+      tech_type: ProductPlanning
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 产品企划:JTBD需求分析
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 产品类别 | 用户评价数据 | 用户访谈记录（可选）
+      output_summary: 用户任务清单（Jobs） | 痛点与收益分析 | 情境触发因素
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - da-voc-sentiment-analyzer
+      - pp-product-research-matrix
+      - so-amazon-listing-optimizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/pp-jtbd-analyzer
+      skill_file: skills/pp-jtbd-analyzer/SKILL.md
+      skill_sha256: 376b9055932eb99e23ebbbb9d0d018e14200a7f56743be2163237504f2a4cad4
+      manifest_file: skills/pp-jtbd-analyzer/.skill-meta/manifest.yaml
+      manifest_name: pp-jtbd-analyzer
+      manifest_version: 1.0.0
+      declared_source: null
+  pp-product-research-matrix:
+    name: pp-product-research-matrix
+    version: 1.0.0
+    status: active
+    description: Create and analyze product selection matrices for data-driven product decisions. Use when user mentions "product
+      selection", "market matrix", "opportunity analysis", "demand-supply analysis", or requests help with systematic product
+      research and evaluation.
+    classification:
+      domain: 跨境电商
+      tech_type: ProductPlanning
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 产品企划:选品矩阵决策
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 候选品类列表 | 市场数据（需求/供给/竞争） | 评估权重偏好
+      output_summary: 选品方向报告 | 多维度评分矩阵 | 风险收益分析
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - da-amazon-sorftime-research
+      - pp-jtbd-analyzer
+      - pp-competitor-intelligence
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/pp-product-research-matrix
+      skill_file: skills/pp-product-research-matrix/SKILL.md
+      skill_sha256: 223218acc08c5e22af7068f43b7167185eb971d25b97c111c750b380fb63f663
+      manifest_file: skills/pp-product-research-matrix/.skill-meta/manifest.yaml
+      manifest_name: pp-product-research-matrix
+      manifest_version: 1.0.0
+      declared_source: null
+  scm-inventory-forecaster:
+    name: scm-inventory-forecaster
+    version: 1.0.0
+    status: active
+    description: 库存预测专家：需求预测、安全库存计算、大促备货规划。基于历史销量趋势、季节性波动进行智能预测。 使用当用户需要进行库存预测、计算安全库存、制定补货计划或大促备货规划时。 触发关键词：库存预测、安全库存、补货计划、备货规划、需求预测、库存预警
+    classification:
+      domain: 跨境电商
+      tech_type: InventoryForecast
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 供应链管理:需求预测与补货规划
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 历史销量数据 | 交期 | 服务级别
+      output_summary: 需求预测 | 安全库存量 | 补货点 | EOQ
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: scm-main-hub
+      related_skills:
+      - scm-supplier-evaluator
+      - scm-logistics-optimizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/scm-inventory-forecaster
+      skill_file: skills/scm-inventory-forecaster/SKILL.md
+      skill_sha256: 34cc31c5d988133f5e32ac115ccb71f12a9bfff631afc441e7d07f93961e7380
+      manifest_file: skills/scm-inventory-forecaster/.skill-meta/manifest.yaml
+      manifest_name: scm-inventory-forecaster
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/jnMetaCode/agency-agents-zh
+        author: jnMetaCode
+  scm-logistics-optimizer:
+    name: scm-logistics-optimizer
+    version: 1.0.0
+    status: active
+    description: 物流路线专家：运输路径优化、成本时效平衡、承运商选择。提供最优物流方案与成本测算。 使用当用户需要优化物流成本、选择承运商、规划运输路线或评估物流时效时。 触发关键词：物流优化、运输路线、成本测算、承运商选择、物流方案、关务合规
+    classification:
+      domain: 跨境电商
+      tech_type: LogisticsOptimization
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 供应链管理:物流路径优化与成本控制
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: scm-main-hub
+      related_skills:
+      - scm-inventory-forecaster
+      - scm-supplier-evaluator
+      - scm-logistics-tracker
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/scm-logistics-optimizer
+      skill_file: skills/scm-logistics-optimizer/SKILL.md
+      skill_sha256: 5bc96f83c1890a198534f4996502c8b26ef1a0fba384579ad1082ccad4f4a3c6
+      manifest_file: skills/scm-logistics-optimizer/.skill-meta/manifest.yaml
+      manifest_name: scm-logistics-optimizer
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/jnMetaCode/agency-agents-zh
+        author: jnMetaCode
+  scm-logistics-tracker:
+    name: scm-logistics-tracker
+    version: 1.0.0
+    status: active
+    description: Track and monitor logistics shipments across multiple carriers and routes. Use when user mentions "shipment
+      tracking", "logistics monitoring", "delivery status", "freight tracking", or requests help with tracking packages and
+      shipments.
+    classification:
+      domain: 跨境电商
+      tech_type: SupplyChain
+      complexity: minimal
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 供应链管理:物流追踪与承运商监控
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 物流单号 | 承运商名称 | 发货/目的地
+      output_summary: 物流状态更新 | 预计到达时间 | 异常提醒
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - scm-logistics-optimizer
+      - so-ecommerce-price-monitor
+      - scm-inventory-forecaster
+      - scm-supplier-evaluator
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/scm-logistics-tracker
+      skill_file: skills/scm-logistics-tracker/SKILL.md
+      skill_sha256: 5e64bb60927660697180f7af846589970197878c33bf1d06a4a1cee9d59fafb2
+      manifest_file: skills/scm-logistics-tracker/.skill-meta/manifest.yaml
+      manifest_name: scm-logistics-tracker
+      manifest_version: 1.0.0
+      declared_source: null
+  scm-main-hub:
+    name: scm-main-hub
+    version: 2.0.0
+    status: active
+    description: 中文版供应链智能体矩阵主协调器。整合库存预测专家、供应商评估专家、物流路线专家三个角色，覆盖补货决策、供应商准入、物流优化核心场景。 使用当用户需要进行供应链管理、库存预测、供应商评估、物流优化或多角色协作时。
+      触发关键词：供应链管理、供应链智能体、库存预测、供应商评估、物流优化、scm
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 供应链管理:库存/供应商/物流协同编排
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - scm-inventory-forecaster
+      - scm-supplier-evaluator
+      - scm-logistics-optimizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/scm-main-hub
+      skill_file: skills/scm-main-hub/SKILL.md
+      skill_sha256: a27e911912b208a6734f15f7ff11681c12869c9b0652bd670b8276e4cd5130e8
+      manifest_file: skills/scm-main-hub/.skill-meta/manifest.yaml
+      manifest_name: scm-main-hub
+      manifest_version: 2.0.0
+      declared_source:
+        github: https://github.com/jnMetaCode/agency-agents-zh
+        author: jnMetaCode
+  scm-supplier-evaluator:
+    name: scm-supplier-evaluator
+    version: 1.0.0
+    status: active
+    description: 供应商评估专家：1688背景调查、验厂评估、准入决策支持。提供供应商画像、风险评估与准入建议。 使用当用户需要进行新供应商准入评估、1688店铺调查、供应商风险排雷或验厂准备时。 触发关键词：供应商评估、1688调查、供应商准入、验厂评估、供应商背景调查、供应商风险
+    classification:
+      domain: 跨境电商
+      tech_type: SupplierEvaluation
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 供应链管理:供应商尽调与准入评估
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 供应商资料 | 评分维度权重
+      output_summary: 供应商评分 | 风险评级 | 准入建议
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: scm-main-hub
+      related_skills:
+      - scm-inventory-forecaster
+      - scm-logistics-optimizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 1
+      eval_report_files: 0
+      reference_files: 6
+      script_files: 3
+    provenance:
+      skill_dir: skills/scm-supplier-evaluator
+      skill_file: skills/scm-supplier-evaluator/SKILL.md
+      skill_sha256: 5df8ce8a13bdcccf103bc20a4541dcd391763542be2bf0bd68887eed4eea77b3
+      manifest_file: skills/scm-supplier-evaluator/.skill-meta/manifest.yaml
+      manifest_name: scm-supplier-evaluator
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/jnMetaCode/agency-agents-zh
+        author: jnMetaCode
+  seo-competitor-analyzer:
+    name: seo-competitor-analyzer
+    version: 1.0.0
+    status: active
+    description: 竞品SEO分析工具。提供竞品页面抓取、SEO策略对比、关键词差距分析、反向链接洞察等竞争情报。 使用当用户需要分析竞品SEO策略、发现关键词机会、制定超越策略时。 触发关键词：竞品SEO分析、关键词差距、反向链接分析、竞品监控、SEO竞争情报
+    classification:
+      domain: 跨境电商
+      tech_type: SEOCompetitiveAnalysis
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 品牌营销:竞品SEO策略分析
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 自身关键词 | 竞品域名 | 分析维度
+      output_summary: 关键词缺口 | 页面特征对比 | 反向链接机会
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: seo-main-hub
+      related_skills:
+      - seo-content-optimizer
+      - seo-technical-audit
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/seo-competitor-analyzer
+      skill_file: skills/seo-competitor-analyzer/SKILL.md
+      skill_sha256: 77e71700711fd0c9608c994adcb37cbe06cd6e9b3625c7af971fb38ffe0c1dfa
+      manifest_file: skills/seo-competitor-analyzer/.skill-meta/manifest.yaml
+      manifest_name: seo-competitor-analyzer
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/AgriciDaniel/claude-seo
+        author: AgriciDaniel
+  seo-content-optimizer:
+    name: seo-content-optimizer
+    version: 1.0.0
+    status: active
+    description: 页面内容SEO优化工具。提供关键词密度分析、内容质量评估、Title/Meta优化、内部链接策略等页面级优化建议。 使用当用户需要优化商品页/文章页SEO、提升关键词排名、改善页面内容质量时。 触发关键词：内容SEO优化、关键词密度分析、Title优化、Meta描述、内部链接、内容质量评估
+    classification:
+      domain: 跨境电商
+      tech_type: SEOContentOptimization
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 品牌营销:页面内容SEO优化
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: seo-main-hub
+      related_skills:
+      - seo-technical-audit
+      - seo-competitor-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/seo-content-optimizer
+      skill_file: skills/seo-content-optimizer/SKILL.md
+      skill_sha256: b0ca9dfb7308bc451f6cfc46afe4a18824b44316864a7811b8f0fbd3ab339b03
+      manifest_file: skills/seo-content-optimizer/.skill-meta/manifest.yaml
+      manifest_name: seo-content-optimizer
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/AgriciDaniel/claude-seo
+        author: AgriciDaniel
+  seo-geo-optimizer:
+    name: seo-geo-optimizer
+    version: 2.0.0
+    status: active
+    description: GEO/AI搜索优化工具（解耦版）。提供AI搜索结果占位、Product Schema优化、AI Shopping可见性提升、结构化数据生成等AI时代SEO方案。 支持多平台适配器架构：Google SGE、Bing
+      Copilot，内置结构化数据生成器。 使用当用户需要优化AI搜索可见性、提升AI推荐位展示、适应LLM驱动的搜索时代时。 触发关键词：GEO优化、AI搜索优化、Product Schema、AI Shopping、结构化数据、LLM可见性
+    classification:
+      domain: 跨境电商
+      tech_type: AIGEO
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 品牌营销:GEO与AI搜索可见性优化
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 产品信息 | 页面URL | FAQ列表
+      output_summary: 结构化数据JSON-LD | AI可见性检查 | 优化建议
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: seo-main-hub
+      related_skills:
+      - seo-technical-audit
+      - seo-content-optimizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 1
+      eval_report_files: 0
+      reference_files: 14
+      script_files: 3
+    provenance:
+      skill_dir: skills/seo-geo-optimizer
+      skill_file: skills/seo-geo-optimizer/SKILL.md
+      skill_sha256: 01fdbc52f0a3ca87f75d37c72ef047d61b0a0e150093b1fffd6489deccd49b58
+      manifest_file: skills/seo-geo-optimizer/.skill-meta/manifest.yaml
+      manifest_name: seo-geo-optimizer
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/AgriciDaniel/claude-seo
+        author: AgriciDaniel
+  seo-main-hub:
+    name: seo-main-hub
+    version: 2.0.0
+    status: active
+    description: 跨境电商SEO与GEO优化主协调器。整合技术SEO审计、内容优化、竞品分析、多语言SEO、AI搜索优化五大模块，提供完整的SEO优化方案。 使用当用户需要全方位SEO优化、不确定调用哪个具体SEO模块或多模块协同工作时。
+      触发关键词：SEO优化、SEO主控、SEO方案、SEO整合、网站优化、搜索优化
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 品牌营销:技术SEO+内容SEO+GEO编排
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - seo-technical-audit
+      - seo-content-optimizer
+      - seo-competitor-analyzer
+      - seo-multilingual
+      - seo-geo-optimizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 2
+    provenance:
+      skill_dir: skills/seo-main-hub
+      skill_file: skills/seo-main-hub/SKILL.md
+      skill_sha256: ca34e4337e198389e87ecc1bfa7ca2e350010f16af92fd4f46872df2ea48f831
+      manifest_file: skills/seo-main-hub/.skill-meta/manifest.yaml
+      manifest_name: seo-main-hub
+      manifest_version: 2.0.0
+      declared_source:
+        github: https://github.com/AgriciDaniel/claude-seo
+        author: AgriciDaniel
+  seo-multilingual:
+    name: seo-multilingual
+    version: 1.0.0
+    status: active
+    description: 多语言SEO优化工具。提供hreflang标签配置、多语言站点架构、地域定向优化、跨境SEO策略等国际化优化方案。 使用当用户需要搭建多语言网站、优化跨境电商SEO、解决地域排名问题时。 触发关键词：多语言SEO、hreflang配置、国际化SEO、跨境SEO、地域定向、多语言站点
+    classification:
+      domain: 跨境电商
+      tech_type: MultilingualSEO
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 品牌营销:多语言SEO国际化优化
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: seo-main-hub
+      related_skills:
+      - seo-technical-audit
+      - seo-content-optimizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/seo-multilingual
+      skill_file: skills/seo-multilingual/SKILL.md
+      skill_sha256: 7bae6f461f09598f089125e3ab215322c842c7f08383cbdb280afb3b6cfbb3ea
+      manifest_file: skills/seo-multilingual/.skill-meta/manifest.yaml
+      manifest_name: seo-multilingual
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/AgriciDaniel/claude-seo
+        author: AgriciDaniel
+  seo-technical-audit:
+    name: seo-technical-audit
+    version: 2.0.0
+    status: active
+    description: 技术SEO审计工具（解耦版）。支持多种审计引擎：Lighthouse、PageSpeed Insights API、自定义爬虫。提供网站结构分析、页面速度检测、移动端适配检查、索引状态诊断等技术优化建议。 使用当用户需要诊断网站技术SEO问题、优化网站性能、提升搜索引擎抓取效率时。
+      触发关键词：技术SEO审计、网站结构分析、页面速度优化、移动适配检查、索引诊断
+    classification:
+      domain: 跨境电商
+      tech_type: TechnicalSEOAudit
+      complexity: complex
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 品牌营销:技术SEO审计与修复建议
+    contract:
+      status: unclassified
+      input_schema: null
+      output_schema: null
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: seo-main-hub
+      related_skills:
+      - seo-content-optimizer
+      - seo-geo-optimizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 1
+      eval_report_files: 0
+      reference_files: 6
+      script_files: 3
+    provenance:
+      skill_dir: skills/seo-technical-audit
+      skill_file: skills/seo-technical-audit/SKILL.md
+      skill_sha256: b89e483d38b037d2cb507b29df0485f9eaca4a55445e78358e39846b8d671db8
+      manifest_file: skills/seo-technical-audit/.skill-meta/manifest.yaml
+      manifest_name: seo-technical-audit
+      manifest_version: 1.0.0
+      declared_source:
+        github: https://github.com/AgriciDaniel/claude-seo
+        author: AgriciDaniel
+  so-amazon-competitor-monitor:
+    name: so-amazon-competitor-monitor
+    version: 1.0.0
+    status: active
+    description: Monitor Amazon competitor activities including price changes, promotions, and listing updates. Use when user
+      mentions "competitor tracking", "price monitoring", "ASIN analysis", "competitive intelligence", or requests help with
+      monitoring rival sellers on Amazon.
+    classification:
+      domain: 跨境电商
+      tech_type: SalesOperations
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 销售运营:竞品监控与价格追踪
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 竞品ASIN列表 | 监控频率要求 | 关注的维度（价格/评价/排名/促销）
+      output_summary: 竞品价格变动报告 | 促销活动汇总 | 评价变化趋势
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - so-ecommerce-price-monitor
+      - pp-competitor-intelligence
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/so-amazon-competitor-monitor
+      skill_file: skills/so-amazon-competitor-monitor/SKILL.md
+      skill_sha256: 1fd7f4b087ba193502fdce759cb66617a25e57d1f8dd2bb5a359e2b4974fe763
+      manifest_file: skills/so-amazon-competitor-monitor/.skill-meta/manifest.yaml
+      manifest_name: so-amazon-competitor-monitor
+      manifest_version: 1.0.0
+      declared_source: null
+  so-amazon-listing-optimizer:
+    name: so-amazon-listing-optimizer
+    version: 1.0.0
+    status: active
+    description: Optimize Amazon product listings for maximum conversion and search visibility. Use when user mentions "optimize
+      listing", "improve Amazon listing", "listing copy", "product title optimization", or requests help with Amazon SEO and
+      conversion optimization.
+    classification:
+      domain: 跨境电商
+      tech_type: SalesOperations
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 销售运营:Listing优化与A9算法
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 产品名称和基本信息 | 目标关键词列表 | 竞品ASIN（可选）
+      output_summary: 优化后的产品标题（200字符以内，符合Amazon规范） | 五行卖点（Bullet Points），每点突出一个核心价值 | 产品描述（A+ Content建议）
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-amazon-listing-expert
+      - da-voc-sentiment-analyzer
+      - pp-competitor-intelligence
+      - so-amazon-ppc-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/so-amazon-listing-optimizer
+      skill_file: skills/so-amazon-listing-optimizer/SKILL.md
+      skill_sha256: 86463573f8fe945a4bfd5bb40bb21ac8e8a29423abd711eea09cfcfd2e41f1cc
+      manifest_file: skills/so-amazon-listing-optimizer/.skill-meta/manifest.yaml
+      manifest_name: so-amazon-listing-optimizer
+      manifest_version: 1.0.0
+      declared_source: null
+  so-amazon-ppc-analyzer:
+    name: so-amazon-ppc-analyzer
+    version: 1.0.1
+    status: active
+    description: 诊断和优化 Amazon PPC / Amazon Ads 广告活动，降低 ACoS、提升 ROAS 并识别浪费花费。 本技能用于 Amazon SP/SB/SD 分层审计、搜索词报告分析、否定词建议、预算重分配、
+      0-100 广告健康评分，以及用户提及 "PPC analysis"、"ACoS too high"、 "Sponsored Products"、"Amazon Ads audit"、"ROAS improvement" 或亚马逊广告账户问题时。
+    classification:
+      domain: 跨境电商
+      tech_type: SalesOperations
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 销售运营:PPC广告优化与竞价策略
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 搜索词报告CSV（Search Term Report） | 广告活动报告 | Targeting 报告
+      output_summary: 浪费花费识别报告 | 高绩效关键词清单 | 否定关键词建议
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - da-ecom-insights
+      - so-amazon-listing-optimizer
+      - mkt-paid-ads
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/so-amazon-ppc-analyzer
+      skill_file: skills/so-amazon-ppc-analyzer/SKILL.md
+      skill_sha256: 0553755e328a255bcee48cf921c81135b657bab5d0e2dbf30abd479369248637
+      manifest_file: skills/so-amazon-ppc-analyzer/.skill-meta/manifest.yaml
+      manifest_name: so-amazon-ppc-analyzer
+      manifest_version: 1.0.0
+      declared_source: null
+  so-ecommerce-price-monitor:
+    name: so-ecommerce-price-monitor
+    version: 1.0.0
+    status: active
+    description: Monitor and analyze pricing across multiple e-commerce platforms for competitive positioning. Use when user
+      mentions "price monitoring", "competitive pricing", "price comparison", "dynamic pricing", or requests help with tracking
+      prices across Amazon, Shopify, eBay, etc.
+    classification:
+      domain: 跨境电商
+      tech_type: SalesOperations
+      complexity: minimal
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 销售运营:跨平台价格监控
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 产品标识（ASIN/SKU/链接） | 目标平台列表 | 监控周期
+      output_summary: 各平台价格对比表 | 价格趋势图 | 定价建议
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - so-amazon-competitor-monitor
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/so-ecommerce-price-monitor
+      skill_file: skills/so-ecommerce-price-monitor/SKILL.md
+      skill_sha256: d6a7845612b1e0644e7f7bbaa53aeafaad2f11c20469d3eb90bbd6a2cfdc593d
+      manifest_file: skills/so-ecommerce-price-monitor/.skill-meta/manifest.yaml
+      manifest_name: so-ecommerce-price-monitor
+      manifest_version: 1.0.0
+      declared_source: null
+  so-multi-platform-listing-generator:
+    name: so-multi-platform-listing-generator
+    version: 1.0.0
+    status: active
+    description: Generate optimized product listings for multiple e-commerce platforms from a single source. Use when user
+      mentions "cross-platform listing", "generate listings for Amazon and Shopify", "multi-channel listing", or requests
+      help with adapting product content for different platforms.
+    classification:
+      domain: 跨境电商
+      tech_type: SalesOperations
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers: []
+      use_cases: ''
+      business_scenarios: 销售运营:多平台Listing生成
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 产品名称和描述 | 产品图片和规格 | 目标平台列表
+      output_summary: Amazon优化版（标题、卖点、描述） | Shopify优化版（产品页文案） | eBay优化版
+    runtime:
+      entrypoint: scripts/core.py
+      executable: true
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - so-amazon-listing-optimizer
+      - bm-marketing-content-suite
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 1
+      reference_files: 0
+      script_files: 3
+    provenance:
+      skill_dir: skills/so-multi-platform-listing-generator
+      skill_file: skills/so-multi-platform-listing-generator/SKILL.md
+      skill_sha256: d2b7cbf7cf18b992ec3e48ffa99508237d1ec45cec29958f7e89111cca7523cf
+      manifest_file: skills/so-multi-platform-listing-generator/.skill-meta/manifest.yaml
+      manifest_name: so-multi-platform-listing-generator
+      manifest_version: 1.0.0
+      declared_source: null
+  voc-single-post-intelligence-mining:
+    name: voc-single-post-intelligence-mining
+    version: 2.1.2
+    status: active
+    description: Single post intelligence mining for Reddit, forums, and social media comments. Use when user mentions "single
+      post analysis", "post insights", "comment analysis", "VOC post mining", "social listening", "competitor review analysis",
+      "Reddit post analysis", or provides a link for single-page content analysis. 适用于 Reddit 帖子、论坛主题帖、商品评论页、社媒评论串等"单帖/单页分析"场景。
+    classification:
+      domain: 数据洞察
+      tech_type: VoCMining
+      complexity: complex
+    discovery:
+      triggers:
+        keywords:
+        - 单帖
+        - 评论串
+        - Reddit 帖子
+        - 单页分析
+        phrases:
+        - 分析这个 Reddit 单帖
+        - 分析这个 Reddit 对比帖
+        - single post analysis
+        contexts:
+        - 单个帖子及其评论生态
+        - 单个商品评论页面
+      negative_triggers:
+      - 批量评论
+      - 长期舆情监控
+      - 声量趋势
+      - 跨平台决策旅程
+      use_cases: ''
+      business_scenarios: 数据洞察:单帖深度洞察与反直觉发现
+    contract:
+      status: typed
+      input_schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        additionalProperties: false
+        required:
+        - input
+        properties:
+          input:
+            type: string
+            minLength: 1
+            description: 单帖正文、评论串文本，或本地 JSON/text 文件路径。
+          model:
+            type: string
+            minLength: 1
+            default: gpt-4o
+          format:
+            type: string
+            const: json
+            default: json
+          output:
+            type: string
+            minLength: 1
+            description: 可选的本地 JSON 输出路径。
+      output_schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        additionalProperties: true
+        description: 默认 JSON 模式下的 provider 生成对象；激活前仍需补字段级 validator。
+        properties:
+          result:
+            type: string
+          page_overview:
+            type: object
+          post_type:
+            type: string
+          evidence:
+            type: array
+            items:
+              type: object
+          insights:
+            type: array
+            items:
+              type: object
+          recommendations:
+            type: array
+            items:
+              type: object
+      input_summary: ''
+      output_summary: ''
+    runtime:
+      entrypoint: scripts/run.py
+      executable: true
+      allowed_tools:
+      - filesystem.read
+      - filesystem.write
+      - llm.openai-compatible
+      risk_level: medium
+      side_effects:
+      - external_provider_request
+      - local_file_write
+      approval_required: true
+      network_access: restricted
+      declaration_sources:
+        allowed_tools: runtime.allowed_tools
+        risk_level: runtime.risk_level
+        side_effects: runtime.side_effects
+        approval_required: runtime.approval_required
+        network_access: runtime.network_access
+    relationships:
+      parent_skill: null
+      related_skills:
+      - da-voc-sentiment-analyzer
+      - da-social-sentiment-tracker
+      - pp-jtbd-analyzer
+      - pp-competitor-intelligence
+      - bm-brand-voice-extractor
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 1
+      eval_report_files: 1
+      reference_files: 4
+      script_files: 2
+    provenance:
+      skill_dir: skills/voc-single-post-intelligence-mining
+      skill_file: skills/voc-single-post-intelligence-mining/SKILL.md
+      skill_sha256: e1f7b46cc3d283a9ae3b2f78b4852257b01d5ec3a896c9b442b9b55a95b6270b
+      manifest_file: skills/voc-single-post-intelligence-mining/.skill-meta/manifest.yaml
+      manifest_name: voc-single-post-intelligence-mining
+      manifest_version: 2.1.2
+      declared_source: null

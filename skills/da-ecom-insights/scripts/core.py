@@ -17,6 +17,7 @@ from __future__ import annotations
 import copy
 import logging
 from datetime import datetime, timedelta
+from pathlib import Path
 from typing import Any, Optional
 
 import pandas as pd
@@ -749,6 +750,125 @@ def generate_review_report(
     report["review_markdown"] = _format_review_markdown(report)
 
     return report
+
+
+def _normalize_order_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Normalize common cross-border order CSV fields for review analysis."""
+    result = df.rename(columns={
+        "Name": "order_id",
+        "Created at": "order_date",
+        "Lineitem name": "product_name",
+        "Lineitem sku": "product_id",
+        "Lineitem quantity": "quantity",
+        "Total": "order_amount",
+        "Email": "customer_id",
+        "order_amount": "order_amount",
+        "amount": "order_amount",
+        "sku_name": "product_name",
+        "sku_id": "product_id",
+    }).copy()
+
+    if "order_date" in result.columns:
+        result["order_date"] = pd.to_datetime(result["order_date"], errors="coerce")
+    if "order_amount" in result.columns:
+        result["order_amount"] = (
+            result["order_amount"]
+            .astype(str)
+            .str.replace(r"[¥￥$,]", "", regex=True)
+        )
+        result["order_amount"] = pd.to_numeric(result["order_amount"], errors="coerce").fillna(0.0)
+    if "quantity" in result.columns:
+        result["quantity"] = pd.to_numeric(result["quantity"], errors="coerce").fillna(1).astype(int)
+    if "customer_id" not in result.columns:
+        result["customer_id"] = "unknown"
+    if "is_refunded" not in result.columns:
+        result["is_refunded"] = False
+
+    required = {"order_date", "order_amount"}
+    missing = sorted(required - set(result.columns))
+    if missing:
+        raise ValueError(f"Missing required order fields: {', '.join(missing)}")
+    result = result[result["order_date"].notna()].copy()
+    if result.empty:
+        raise ValueError("No valid order rows after parsing order_date")
+    return result
+
+
+def _infer_period(df: pd.DataFrame, period_start: str | None, period_end: str | None) -> tuple[str, str]:
+    dates = pd.to_datetime(df["order_date"], errors="coerce").dropna()
+    if dates.empty:
+        raise ValueError("Cannot infer period without valid order_date values")
+    start = period_start or str(dates.min().date())
+    end = period_end or str(dates.max().date())
+    return start, end
+
+
+def _json_safe(value: Any) -> Any:
+    """Convert pandas/numpy values to JSON-safe Python primitives."""
+    if isinstance(value, dict):
+        return {str(k): _json_safe(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_json_safe(v) for v in value]
+    if isinstance(value, tuple):
+        return [_json_safe(v) for v in value]
+    if isinstance(value, pd.Timestamp):
+        return value.isoformat()
+    if hasattr(value, "item"):
+        try:
+            return value.item()
+        except Exception:
+            pass
+    try:
+        if pd.isna(value):
+            return None
+    except Exception:
+        pass
+    return value
+
+
+def process(
+    input_path: str | Path | None = None,
+    file_path: str | Path | None = None,
+    period_start: str | None = None,
+    period_end: str | None = None,
+    window_days: int = 30,
+    top_n: int = 5,
+    encoding: str = "utf-8",
+    **_: object,
+) -> dict[str, Any]:
+    """SkillRunner-compatible entrypoint for uploaded order CSV files."""
+    source_path = input_path or file_path
+    if not source_path:
+        raise ValueError("input_path or file_path is required")
+
+    df = pd.read_csv(source_path, encoding=encoding)
+    normalized = _normalize_order_columns(df)
+    inferred_start, inferred_end = _infer_period(normalized, period_start, period_end)
+    report = generate_review_report(
+        normalized,
+        period_start=inferred_start,
+        period_end=inferred_end,
+        config={"window_days": window_days, "top_n": top_n},
+    )
+    safe_report = _json_safe(report)
+    polar_star = safe_report.get("kpi_tree", {}).get("polar_star", {})
+    actions = safe_report.get("action_plan", [])
+    signals = safe_report.get("signals", [])
+
+    return {
+        "summary": (
+            f"Business review generated: {polar_star.get('total_orders', 0)} orders, "
+            f"revenue={polar_star.get('revenue', 0)}"
+        ),
+        "input_path": str(source_path),
+        "period": f"{inferred_start} ~ {inferred_end}",
+        "row_count": int(len(normalized)),
+        "kpi_tree": safe_report.get("kpi_tree", {}),
+        "signals": signals,
+        "action_plan": actions,
+        "data_quality": safe_report.get("data_quality", {}),
+        "review_markdown": safe_report.get("review_markdown", ""),
+    }
 
 
 # ═══════════════════════════════════════════════════════════

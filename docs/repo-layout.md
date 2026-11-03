@@ -5,7 +5,7 @@ module: repository-governance
 topic: repo-layout
 status: stable
 created: 2026-05-31
-updated: 2026-06-01
+updated: 2026-08-21
 owner: self
 source: human+ai
 ---
@@ -18,11 +18,11 @@ source: human+ai
 
 | 目录 | 定位 | 准入门槛 | 退出/晋升 |
 |------|------|----------|----------|
-| `skills/` | **正式发布区** — 通过质量门槛、可被路由调用的生产级 Skill | `lute-skills-eval` ≥ 85；无 error；遵循 Universal Skill Schema | 不再维护时移到 `archive/` |
+| `skills/` | **正式 Skill catalog** — 内容层已发布；不自动等于 Agent runtime 已激活 | 内容发布遵循 Universal Skill Schema；Agent 自动执行另需 contract/policy/eval 门禁 | 不再维护时移到 `archive/`；通过 runtime gate 后进入 Activated 投影 |
 | `under_review_skill/` | **预发布孵化区** — 真实任务连续试跑、迭代描述/示例 | 至少有 SKILL.md；试跑过 ≥ 1 个真实任务 | 满足 README 中的"晋升门槛"后迁入 `skills/` |
 | `core_skills_library/` | **战略与方法论资料库** — 见下文细则 | 不作为可路由 Skill | 仅人工查阅；定期归档 |
 | `docs/` | **规范与设计文档** — Schema、命名、布局、deprecation 等 | 不放运营产物 | 与代码同 PR 更新 |
-| `layout/` | **Skills 治理产物** — CSV 总表、master_index、routing_rules、sync 脚本 | 仅工具自动维护或人工小幅修订 | 由 `sync_skills.py` 维护 |
+| `layout/` | **Skills 治理产物** — CSV 总表、master index、Runtime Registry、routing、sync/validate 脚本 | 权威源可人工小幅修订；生成物禁止手改 | 依次由 `sync_skills.py`、`sync_master_index.py`、`sync_graph_runtime_maps.py`、`sync_runtime_registry.py` 维护 |
 | `archive/` | **归档区**（按需创建） — 弃用 Skill 的安全留底 | 见 `docs/skill-deprecation.md` | 不再恢复 |
 
 ## core_skills_library/ 细则
@@ -87,6 +87,14 @@ source: human+ai
                             └─ 否 → 是运营笔记 / 私有数据？
                                     └─ 不应入主仓库；放 archive/ 或 git-ignored
 ```
+
+## layout/ 生成物边界
+
+- `layout/skill_runtime_registry.yaml`：由 `layout/scripts/sync_runtime_registry.py` 生成。
+- `layout/discovery_contexts.yaml`：人工维护的 interaction-context discovery policy；只决定澄清或 Candidate 路由，不授予执行权限。
+- `layout/graph-testing/graph-edge-map-normalized.csv`：由 `layout/scripts/sync_graph_runtime_maps.py` 根据原始 edge map 生成。
+- `layout/graph-testing/graph-node-map.csv`：graph membership overlay；同步器只做显式 alias 归一化和 inventory 覆盖，失活/重复引用直接阻断，未明确归属进入 `CATALOG_UNASSIGNED`，不推测依赖边。
+- 修改 Skill identity、classification、graph 或 runtime 声明后，运行 `layout/scripts/validate_graph_consistency.py` 与 `layout/scripts/tests/` 回归测试。
 
 ## 待执行的清理项
 

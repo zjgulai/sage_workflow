@@ -1,0 +1,85 @@
+version: 1.2.0
+status: active
+purpose: 评估 Agent 在真实业务请求中的 Skill 触发、搜索召回与误触发风险
+registry: layout/skill_runtime_registry.yaml
+pilot:
+  workflow: voc-comment-analysis
+  selection_status: user_confirmed
+  selected_on: "2026-08-21"
+  runtime_stage: candidate
+  primary_skills:
+    - cbec-customer-voice-analyzer
+    - da-voc-sentiment-analyzer
+    - voc-single-post-intelligence-mining
+    - da-social-sentiment-tracker
+scales:
+  - single_skill
+  - multi_skill
+  - agent_workflow
+metrics:
+  - recall_at_k
+  - precision_at_k
+  - forbidden_any_hit_at_k
+  - forbidden_recall_at_k
+  - zero_result_rate
+  - route_skill_recall_at_k
+default_top_k: 5
+decision_thresholds:
+  status: unset
+  note: 阈值必须在真实任务样本和业务误触发成本确认后设置，不使用拍脑袋目标。
+evidence_policy:
+  active_allowed_source_types:
+    - user_provided_deidentified
+    - production_readonly_deidentified
+  fixture_source_types:
+    - repository_fixture
+    - synthetic
+  rule: active 只允许经过脱敏复核和标签复核的真实请求；fixture/synthetic 只能用于诊断，不能证明业务效果。
+case_schema:
+  required:
+    - id
+    - query
+    - scale
+    - expected_skills
+    - forbidden_skills
+    - source
+    - source_type
+    - interaction_context
+    - redaction_status
+    - label_status
+  fields:
+    id: 稳定且唯一的样本 ID
+    query: 脱敏后的真实用户原始请求
+    scale: single_skill（1个目标）| multi_skill（2个以上无序目标）| agent_workflow（2个以上有序目标）
+    expected_skills: 人工确认的目标 Skill；数量必须符合 scale
+    forbidden_skills: 明确不应触发的近邻 Skill，可为空列表
+    source: 样本来源与时间窗口，不写入 PII 或 secret
+    source_type: user_provided_deidentified | production_readonly_deidentified | repository_fixture | synthetic
+    interaction_context: general | voc-comment-analysis；决定裸内容是先澄清还是使用已选工作流默认路由
+    source_sha256: repository_fixture 必需；锁定仓库来源文件，防止静默漂移
+    redaction_status: not_needed | pending | reviewed；真实请求进入 active 前必须 reviewed
+    label_status: draft | reviewed；进入 active 前必须 reviewed
+    reviewed_by: label_status=reviewed 时必需；使用稳定角色或 owner 标识
+    reviewed_on: label_status=reviewed 时必需；ISO 日期
+    business_value: 可选；high | medium | low
+    expected_route: agent_workflow 必需；顺序由人工确认，集合必须与 expected_skills 一致
+    notes: 可选；标注歧义、前置条件和人工判断依据
+cases:
+  - id: voc-real-single-comment-001
+    query: >-
+      The original court's decision here is frankly quite shocking. I do wonder sometimes how on earth some judges got to be appointed, as while I accept that average intelligence is not a high bar, and half the country is below this level, I don't expect that half to be capable of completing a law degree never mind being appointed as a judge - and yet here we are with a number of blithering idiots deciding cases.
+    scale: single_skill
+    expected_skills:
+      - voc-single-post-intelligence-mining
+    forbidden_skills:
+      - cbec-customer-voice-analyzer
+      - da-voc-sentiment-analyzer
+      - da-social-sentiment-tracker
+    source: user-provided intake 2026-08-21
+    source_type: user_provided_deidentified
+    interaction_context: voc-comment-analysis
+    redaction_status: reviewed
+    label_status: reviewed
+    reviewed_by: pilot-owner
+    reviewed_on: "2026-08-21"
+    notes: 用户确认该原文可作为已脱敏真实请求保存，并按“深度分析单一评论”解释；不是批量评价、跨平台决策旅程或长期舆情监测。

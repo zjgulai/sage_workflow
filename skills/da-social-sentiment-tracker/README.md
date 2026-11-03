@@ -21,4 +21,4 @@ Standard
 
 ## 版本
 
-v1.0.0
+v1.0.2 - 修复 canonical CLI 的 sibling module 加载与结构化输出，并增加 deterministic contract tests

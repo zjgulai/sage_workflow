@@ -922,8 +922,54 @@ def _format_voc_report_text(report: dict[str, Any]) -> str:
 
 
 def process(params: dict) -> dict:
-    """Unified entry point for SkillRunner."""
-    reviews = params.get("reviews", params.get("reviews_data", []))
+    """Validate the typed contract and run the deterministic VOC pipeline."""
+    if not isinstance(params, dict):
+        raise ValueError("input must be an object")
+    allowed_fields = {"reviews", "aspect_keywords", "top_n", "min_reviews"}
+    unknown = sorted(set(params) - allowed_fields)
+    if unknown:
+        raise ValueError(f"unsupported input fields: {', '.join(unknown)}")
+    if "reviews" not in params:
+        raise ValueError("reviews is required")
+
+    reviews = params["reviews"]
     if isinstance(reviews, str):
+        if not reviews.strip():
+            raise ValueError("reviews must not be empty")
         reviews = parse_reviews(reviews)
+    elif isinstance(reviews, list):
+        for index, review in enumerate(reviews):
+            if not isinstance(review, dict):
+                raise ValueError(f"reviews[{index}] must be an object")
+            text = review.get("text")
+            if not isinstance(text, str) or not text.strip():
+                raise ValueError(f"reviews[{index}].text must be a non-empty string")
+            if "rating" in review:
+                rating = review["rating"]
+                if isinstance(rating, bool) or not isinstance(rating, (int, float)):
+                    raise ValueError(f"reviews[{index}].rating must be a number")
+            for field in ("date", "product_id"):
+                if field in review and not isinstance(review[field], str):
+                    raise ValueError(f"reviews[{index}].{field} must be a string")
+    else:
+        raise ValueError("reviews must be a string or array")
+
+    aspect_keywords = params.get("aspect_keywords")
+    if aspect_keywords is not None:
+        if not isinstance(aspect_keywords, dict):
+            raise ValueError("aspect_keywords must be an object")
+        for aspect, keywords in aspect_keywords.items():
+            if not isinstance(keywords, list) or any(
+                not isinstance(keyword, str) or not keyword for keyword in keywords
+            ):
+                raise ValueError(
+                    f"aspect_keywords.{aspect} must be a string array"
+                )
+    for field in ("top_n", "min_reviews"):
+        if field not in params:
+            continue
+        value = params[field]
+        if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+            raise ValueError(f"{field} must be an integer >= 1")
+
     return generate_voc_report(reviews, params)

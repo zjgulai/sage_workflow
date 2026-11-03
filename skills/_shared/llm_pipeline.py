@@ -58,7 +58,7 @@ class PromptTemplate:
     max_tokens: int = 4096
     temperature: float = 0.3
 
-    def render(self, **kwargs) -> dict:
+    def render(self, **kwargs) -> list[dict]:
         """渲染为 API 调用的 messages 格式。"""
         messages = []
         if self.system:

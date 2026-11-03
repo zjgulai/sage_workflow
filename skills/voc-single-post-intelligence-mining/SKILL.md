@@ -6,7 +6,7 @@ description: |
   "VOC post mining", "social listening", "competitor review analysis", "Reddit post analysis",
   or provides a link for single-page content analysis.
   适用于 Reddit 帖子、论坛主题帖、商品评论页、社媒评论串等"单帖/单页分析"场景。
-version: "2.1.0"
+version: "2.1.2"
 complexity: "complex"
 compatibility:
   claude: { status: "native" }
@@ -14,6 +14,63 @@ compatibility:
   cursor: { status: "native" }
   gpt: { status: "bridge" }
   minimax: { status: "bridge" }
+triggers:
+  keywords:
+    - "单帖"
+    - "评论串"
+    - "Reddit 帖子"
+    - "单页分析"
+  phrases:
+    - "分析这个 Reddit 单帖"
+    - "分析这个 Reddit 对比帖"
+    - "single post analysis"
+  contexts:
+    - "单个帖子及其评论生态"
+    - "单个商品评论页面"
+when_not_to_use:
+  - "批量评论"
+  - "长期舆情监控"
+  - "声量趋势"
+  - "跨平台决策旅程"
+input_schema:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: object
+  additionalProperties: false
+  required: [input]
+  properties:
+    input:
+      type: string
+      minLength: 1
+      description: 单帖正文、评论串文本，或本地 JSON/text 文件路径。
+    model: { type: string, minLength: 1, default: gpt-4o }
+    format: { type: string, const: json, default: json }
+    output:
+      type: string
+      minLength: 1
+      description: 可选的本地 JSON 输出路径。
+output_schema:
+  $schema: "https://json-schema.org/draft/2020-12/schema"
+  type: object
+  additionalProperties: true
+  description: 默认 JSON 模式下的 provider 生成对象；激活前仍需补字段级 validator。
+  properties:
+    result: { type: string }
+    page_overview: { type: object }
+    post_type: { type: string }
+    evidence: { type: array, items: { type: object } }
+    insights: { type: array, items: { type: object } }
+    recommendations: { type: array, items: { type: object } }
+runtime:
+  allowed_tools:
+    - filesystem.read
+    - filesystem.write
+    - llm.openai-compatible
+  risk_level: medium
+  side_effects:
+    - external_provider_request
+    - local_file_write
+  approval_required: true
+  network_access: restricted
 ---
 
 # Single Post Intelligence Mining v2.1

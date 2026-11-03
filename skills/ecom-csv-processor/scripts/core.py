@@ -371,7 +371,7 @@ def _parse_date_flexible(series: pd.Series) -> pd.Series:
     - Unix 时间戳 (秒/毫秒)
     """
     # 尝试标准解析
-    parsed = pd.to_datetime(series, errors="coerce", infer_datetime_format=True)
+    parsed = pd.to_datetime(series, errors="coerce")
 
     # 如果大量解析失败, 尝试其他常见格式
     if parsed.isna().sum() > len(series) * 0.5:
@@ -758,3 +758,76 @@ def process_csv(
         logger.info("输出文件: %s (%d 行)", output_path, len(output_df))
 
     return {"report": report, "data": df}
+
+
+def _json_safe(value):
+    """Convert pandas/numpy values to JSON-safe Python primitives."""
+    if isinstance(value, dict):
+        return {str(k): _json_safe(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_json_safe(v) for v in value]
+    if isinstance(value, tuple):
+        return [_json_safe(v) for v in value]
+    if isinstance(value, pd.Timestamp):
+        return value.isoformat()
+    if hasattr(value, "item"):
+        try:
+            return value.item()
+        except Exception:
+            pass
+    try:
+        if pd.isna(value):
+            return None
+    except Exception:
+        pass
+    return value
+
+
+def process(
+    input_path: str | Path | None = None,
+    file_path: str | Path | None = None,
+    output_path: Optional[str | Path] = None,
+    platform: Optional[str] = None,
+    field_map: Optional[dict[str, str]] = None,
+    encoding: Optional[str] = None,
+    dedup_key: str = "order_id",
+    remove_duplicates: bool = True,
+    **_: object,
+) -> dict:
+    """
+    SkillRunner-compatible entrypoint.
+
+    Returns only JSON-safe data so workflow jobs can persist the output.
+    """
+    source_path = input_path or file_path
+    if not source_path:
+        raise ValueError("input_path or file_path is required")
+
+    result = process_csv(
+        input_path=source_path,
+        output_path=output_path,
+        platform=platform,
+        field_map=field_map,
+        encoding=encoding,
+        dedup_key=dedup_key,
+        remove_duplicates=remove_duplicates,
+    )
+    df = result["data"]
+    report = _json_safe(result["report"])
+    preview_df = df.head(5).where(pd.notnull(df), None)
+    preview = _json_safe(preview_df.to_dict(orient="records"))
+
+    valid_pct = report.get("valid_pct")
+    anomaly_rows = report.get("anomaly_rows", 0)
+    return {
+        "summary": (
+            f"CSV processed: {len(df)} rows, "
+            f"valid_pct={valid_pct}, anomaly_rows={anomaly_rows}"
+        ),
+        "input_path": str(source_path),
+        "output_path": str(output_path) if output_path else "",
+        "row_count": int(len(df)),
+        "columns": [str(c) for c in df.columns if not str(c).startswith("_")],
+        "report": report,
+        "preview": preview,
+    }
