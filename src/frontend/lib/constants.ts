@@ -1,21 +1,21 @@
 export const DOMAIN_COLORS: Record<string, string> = {
-  '跨境电商': '#059669',
-  '知识工程': '#1E40AF',
-  'Skill管理': '#7C3AED',
-  '开发工具': '#64748B',
-  '文档处理': '#D97706',
-  '数据分析': '#0891B2',
-  '数据洞察': '#B68A35',
+  '跨境电商': '#0D6E4F',
+  '知识工程': '#0F766E',
+  'Skill管理': '#15803D',
+  '开发工具': '#4B6358',
+  '文档处理': '#B45309',
+  '数据分析': '#0E7490',
+  '数据洞察': '#4D7C0F',
 };
 
 export const DOMAIN_ICONS: Record<string, string> = {
-  '跨境电商': '🌏',
-  '知识工程': '🧠',
-  'Skill管理': '⚙️',
-  '开发工具': '🛠️',
-  '文档处理': '📄',
-  '数据分析': '📊',
-  '数据洞察': '💡',
+  '跨境电商': 'CB',
+  '知识工程': 'KE',
+  'Skill管理': 'SK',
+  '开发工具': 'DV',
+  '文档处理': 'DC',
+  '数据分析': 'DA',
+  '数据洞察': 'IN',
 };
 
 export const COMPLEXITY_LABELS: Record<string, string> = {

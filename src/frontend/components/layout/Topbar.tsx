@@ -1,16 +1,23 @@
 "use client";
-import { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { usePathname, useRouter } from "next/navigation";
+import { LogOut, Menu, Search, Waypoints, X } from "lucide-react";
+import { MAIN_NAV_ITEMS } from "@/lib/constants";
+import { withLocale, withoutLocale } from "@/lib/locale-path";
 
-export function Topbar({ onToggleSidebar }: { onToggleSidebar?: () => void }) {
+export function Topbar() {
   const [search, setSearch] = useState("");
   const [user, setUser] = useState<any>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
   const locale = useLocale();
   const t = useTranslations("common");
-  const pathname = usePathname();
+  const currentPath = withoutLocale(pathname);
+  const localized = (href: string) => withLocale(locale, href);
 
   useEffect(() => {
     try {
@@ -19,10 +26,21 @@ export function Topbar({ onToggleSidebar }: { onToggleSidebar?: () => void }) {
     } catch {}
   }, []);
 
-  const handleSearch = (e: React.KeyboardEvent) => {
+  const isActive = (href: string) => {
+    if (href === "/") return currentPath === "/";
+    return currentPath === href || currentPath.startsWith(`${href}/`);
+  };
+
+  const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && search.trim()) {
-      router.push(`/catalog?search=${encodeURIComponent(search.trim())}`);
+      router.push(localized(`/catalog?search=${encodeURIComponent(search.trim())}`));
+      setMenuOpen(false);
     }
+  };
+
+  const switchLocale = (newLocale: string) => {
+    router.push(withLocale(newLocale, currentPath));
+    setMenuOpen(false);
   };
 
   const handleLogout = () => {
@@ -31,64 +49,94 @@ export function Topbar({ onToggleSidebar }: { onToggleSidebar?: () => void }) {
     setUser(null);
   };
 
-  const switchLocale = (newLocale: string) => {
-    // Remove current locale prefix and add new one
-    const pathWithoutLocale = pathname.replace(/^\/(zh|en)/, "") || "/";
-    const newPath = `/${newLocale}${pathWithoutLocale}`;
-    router.push(newPath);
-  };
-
   return (
     <header className="topbar">
-      <button className="hamburger" onClick={onToggleSidebar} aria-label={t("nav.toggle") || "Menu"} aria-expanded={false}>
-        <span></span><span></span><span></span>
-      </button>
-      <Link href="/" className="brand">
-        <span className="brand-icon">⭐</span>
-        <span className="brand-name">路特星链</span>
-      </Link>
-      <div className="topbar-right">
-        <button
-          className="topbar-lang-btn"
-          onClick={() => switchLocale(locale === "zh" ? "en" : "zh")}
-          style={{
-            padding: "4px 8px",
-            background: "var(--bg)",
-            border: "1px solid var(--line)",
-            borderRadius: "var(--r-md)",
-            fontSize: 12,
-            cursor: "pointer",
-            fontWeight: 600,
-            color: "var(--ink-2)",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {locale === "zh" ? "EN" : "中文"}
-        </button>
-        <input
-          className="topbar-search"
-          placeholder="搜索 Skill / 能力..."
-          aria-label="搜索"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          onKeyDown={handleSearch}
-        />
-        <Link href="/catalog" className="topbar-cta">星链广场 →</Link>
-        <div style={{ marginLeft: 4, display: "flex", alignItems: "center" }}>
+      <div className="topbar-inner">
+        <Link href={localized("/")} className="brand" onClick={() => setMenuOpen(false)}>
+          <span className="brand-mark" aria-hidden="true">
+            <Waypoints size={17} strokeWidth={2.1} />
+          </span>
+          <span className="brand-name">路特星链</span>
+        </Link>
+
+        <nav className="topbar-nav" aria-label="主导航">
+          {MAIN_NAV_ITEMS.map((item) => (
+            <Link key={item.href} href={localized(item.href)} className={isActive(item.href) ? "active" : ""}>
+              {item.label}
+            </Link>
+          ))}
+          <Link href={localized("/market")} className={isActive("/market") ? "active" : ""}>
+            市场
+          </Link>
+        </nav>
+
+        <div className="topbar-actions">
+          <label className="topbar-search-wrap">
+            <Search size={14} strokeWidth={2} aria-hidden="true" />
+            <input
+              className="topbar-search"
+              placeholder="搜索 Skill 或按 Cmd+K"
+              aria-label="搜索 Skill 或工作流"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={handleSearch}
+            />
+          </label>
+          <Link href={localized("/run")} className="topbar-cta">
+            运行工作流
+          </Link>
+          <button
+            className="topbar-lang-btn"
+            onClick={() => switchLocale(locale === "zh" ? "en" : "zh")}
+            type="button"
+          >
+            {locale === "zh" ? "EN" : "中文"}
+          </button>
           {user ? (
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ fontSize: 12, color: "var(--ink-2)" }}>{user.display_name || user.username}</span>
-              <button onClick={handleLogout} style={{ fontSize: 11, color: "var(--muted)", background: "none", border: "none", cursor: "pointer" }}>
-                {t("logout")}
-              </button>
-            </div>
+            <button className="topbar-user-btn" onClick={handleLogout} type="button" title={t("logout")}>
+              <span>{user.display_name || user.username}</span>
+              <LogOut size={14} strokeWidth={2} aria-hidden="true" />
+            </button>
           ) : (
-            <Link href="/login" style={{ fontSize: 12, color: "var(--accent)", fontWeight: 600 }}>
+            <Link href={localized("/login")} className="topbar-login-link">
               {t("login")}
             </Link>
           )}
+          <button
+            className="topbar-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+            type="button"
+            aria-label={menuOpen ? "关闭导航" : "打开导航"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={18} strokeWidth={2} /> : <Menu size={18} strokeWidth={2} />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <div className="mobile-nav-panel">
+          <div className="mobile-nav-grid">
+            {MAIN_NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={localized(item.href)}
+                className={isActive(item.href) ? "active" : ""}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href={localized("/market")}
+              className={isActive("/market") ? "active" : ""}
+              onClick={() => setMenuOpen(false)}
+            >
+              Skill 市场
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

@@ -2,65 +2,26 @@
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { useLocale } from "next-intl";
+import { ArrowLeft, Download, Printer } from "lucide-react";
 import { api } from "@/lib/api";
 import { ReportData } from "@/lib/types";
+import { withLocale } from "@/lib/locale-path";
 
-const VERDICT_LABEL: Record<string, string> = { go: "GO", hold: "HOLD", no_go: "NO-GO" };
-const VERDICT_BG: Record<string, string> = {
-  go: "#059669",
-  hold: "#D97706",
-  no_go: "#DC2626",
+const VERDICT_LABEL: Record<string, string> = {
+  go: "GO · 准予推进",
+  hold: "HOLD · 暂缓复核",
+  no_go: "NO-GO · 建议终止",
 };
-
-function ScoreBadge({ score }: { score: number }) {
-  const color = score >= 75 ? "var(--signal-green)" : score >= 50 ? "var(--brass-gold)" : "var(--customs-red)";
-  return (
-    <span
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: 48,
-        height: 48,
-        borderRadius: "var(--r-full)",
-        background: color + "15",
-        color,
-        fontWeight: 900,
-        fontSize: 20,
-        lineHeight: 1,
-      }}
-    >
-      {score}
-    </span>
-  );
-}
-
-function ActionDot({ status }: { status: string }) {
-  const dotColor =
-    status === "completed" ? "var(--signal-green)"
-      : status === "failed" ? "var(--customs-red)"
-      : "var(--storm-gray)";
-  return (
-    <span
-      style={{
-        display: "inline-block",
-        width: 8,
-        height: 8,
-        borderRadius: "var(--r-full)",
-        background: dotColor,
-        marginRight: 8,
-        flexShrink: 0,
-      }}
-    />
-  );
-}
 
 export default function ReportDetail() {
   const params = useParams();
+  const locale = useLocale();
   const id = params.id as string;
   const [report, setReport] = useState<ReportData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     api
@@ -88,192 +49,131 @@ export default function ReportDetail() {
   if (error || !report) {
     return (
       <div className="empty-state">
-        <h3>{error ? "无法加载报告" : "报告未找到"}</h3>
-        <p>请确认报告 ID 是否正确，或返回重试。</p>
+        <h2>{error ? "无法加载报告" : "报告未找到"}</h2>
+        <p>请确认报告 ID 是否正确，或返回执行工作台重试。</p>
       </div>
     );
   }
 
+  const handleDownloadPdf = async () => {
+    setDownloading(true);
+    try {
+      const blob = await api.downloadReportPdf(id);
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `lute-report-${id}.pdf`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   return (
     <div>
-      <div className="detail-header">
-        <Link href="/run" className="back-link">
-          ← 返回执行工作台
-        </Link>
-        <h1 style={{ fontSize: 28, fontWeight: 900, letterSpacing: "-.02em", marginTop: 4 }}>
-          {report.title}
-        </h1>
-        <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 4 }}>
-          生成时间: {new Date(report.created_at).toLocaleString("zh-CN")}
-        </p>
-      </div>
-
-      {/* Executive Verdict */}
-      <div className="detail-section" style={{ marginBottom: 18 }}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginBottom: 14,
-          }}
-        >
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 10,
-              padding: "6px 16px",
-              borderRadius: "var(--r-xl)",
-              background: VERDICT_BG[report.verdict] + "15",
-              border: `2px solid ${VERDICT_BG[report.verdict]}`,
-            }}
+      <div className="detail-header report-top-bar">
+        <div>
+          <Link href={withLocale(locale, "/run")} className="back-link">
+            <ArrowLeft size={14} />返回执行工作台
+          </Link>
+          <h1>{report.title}</h1>
+          <p className="report-timestamp tabular-nums">
+            生成时间: {new Date(report.created_at).toLocaleString("zh-CN")} · 报告 ID: <span className="mono-id">{id}</span>
+          </p>
+        </div>
+        <div className="report-top-actions">
+          <button
+            type="button"
+            onClick={handleDownloadPdf}
+            disabled={downloading}
+            className="btn-primary"
           >
-            <span
-              style={{
-                fontWeight: 900,
-                fontSize: 22,
-                letterSpacing: "1px",
-                color: VERDICT_BG[report.verdict],
-              }}
-            >
-              {VERDICT_LABEL[report.verdict]}
-            </span>
-          </div>
-          <ScoreBadge score={report.score} />
+            <Download size={15} />
+            {downloading ? "生成 PDF 中..." : "下载 PDF 报告"}
+          </button>
+          <button type="button" onClick={() => window.print()} className="btn-secondary">
+            <Printer size={15} />打印报告
+          </button>
         </div>
-        <p style={{ fontSize: 14, color: "var(--ink-2)", lineHeight: 1.7, whiteSpace: "pre-wrap" }}>
-          {report.summary}
-        </p>
       </div>
 
-      {/* Action Queue + Evidence */}
-      <div className="detail-grid">
-        <div className="detail-section">
-          <h3>Action Queue ({report.actions.length})</h3>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            {report.actions.length === 0 && (
-              <p style={{ color: "var(--muted)", fontSize: 13 }}>暂无 Action</p>
-            )}
-            {report.actions.map((a, i) => (
-              <div
-                key={i}
-                style={{
-                  display: "flex",
-                  alignItems: "flex-start",
-                  padding: "8px 10px",
-                  background: "var(--bg)",
-                  borderRadius: "var(--r-md)",
-                  border: "1px solid var(--line)",
-                }}
-              >
-                <ActionDot status={a.status} />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 600, fontSize: 13 }}>{a.action}</div>
-                  <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 2 }}>
-                    Skill: {a.skill}
-                  </div>
-                </div>
-                <span className="tag">{a.status}</span>
-              </div>
-            ))}
+      <section className="verdict-banner">
+        <div className="verdict-banner-head">
+          <span className={`verdict-stamp ${report.verdict}`}>
+            {VERDICT_LABEL[report.verdict] || report.verdict}
+          </span>
+          <div className="verdict-score-box">
+            <span>综合健康评分</span>
+            <strong className="tabular-nums">{report.score}</strong>
           </div>
         </div>
+        <p className="verdict-summary">{report.summary}</p>
+      </section>
 
-        <div className="detail-section">
-          <h3>Evidence</h3>
-          {Object.keys(report.evidence).length === 0 ? (
-            <p style={{ color: "var(--muted)", fontSize: 13 }}>暂无证据数据</p>
+      <div className="detail-grid">
+        <section className="detail-section">
+          <div className="section-title-row">
+            <h2>行动队列 (Action Queue)</h2>
+            <span className="tabular-nums">{report.actions.length} 项</span>
+          </div>
+          {report.actions.length === 0 ? (
+            <p className="text-muted">暂无行动项</p>
           ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              {Object.entries(report.evidence).slice(0, 12).map(([key, val]) => (
-                <div
-                  key={key}
-                  style={{
-                    display: "flex",
-                    gap: 8,
-                    padding: "4px 0",
-                    fontSize: 13,
-                    borderBottom: "1px solid var(--line)",
-                  }}
-                >
-                  <span style={{ fontWeight: 600, color: "var(--ink)", minWidth: 100, flexShrink: 0 }}>
-                    {key}
-                  </span>
-                  <span style={{ color: "var(--ink-2)", wordBreak: "break-word" }}>
-                    {typeof val === "object" ? JSON.stringify(val) : String(val)}
-                  </span>
+            <div className="report-action-list">
+              {report.actions.map((a, i) => (
+                <div key={i} className="report-action-row">
+                  <span className={`status-dot ${a.status}`} />
+                  <div className="report-action-main">
+                    <strong>{a.action}</strong>
+                    <span className="mono-id">{a.skill}</span>
+                  </div>
+                  <span className="tag">{a.status}</span>
                 </div>
               ))}
             </div>
           )}
+        </section>
+
+        <section className="detail-section">
+          <div className="section-title-row">
+            <h2>支撑证据链 (Evidence Ledger)</h2>
+            <span className="tabular-nums">{Object.keys(report.evidence).length} 项字段</span>
+          </div>
+          {Object.keys(report.evidence).length === 0 ? (
+            <p className="text-muted">暂无证据数据</p>
+          ) : (
+            <div className="report-evidence-table">
+              {Object.entries(report.evidence)
+                .slice(0, 12)
+                .map(([key, val]) => (
+                  <div key={key} className="report-evidence-row">
+                    <span className="mono-id">{key}</span>
+                    <p>{typeof val === "object" ? JSON.stringify(val) : String(val)}</p>
+                  </div>
+                ))}
+            </div>
+          )}
+        </section>
+      </div>
+
+      <section className="detail-section" style={{ marginTop: 18 }}>
+        <div className="section-title-row">
+          <h2>后续行动建议 (Next Recommendations)</h2>
+          <span className="tabular-nums">{report.next_recommendations.length} 条建议</span>
         </div>
-      </div>
-
-      {/* Next Recommendations */}
-      <div className="detail-section" style={{ marginTop: 18 }}>
-        <h3>Next Recommendations</h3>
         {report.next_recommendations.length === 0 ? (
-          <p style={{ color: "var(--muted)", fontSize: 13 }}>暂无建议</p>
+          <p className="text-muted">暂无后续建议</p>
         ) : (
-          <ul style={{ listStyle: "none", padding: 0 }}>
+          <ol className="report-rec-list">
             {report.next_recommendations.map((r, i) => (
-              <li
-                key={i}
-                style={{
-                  padding: "6px 0 6px 16px",
-                  position: "relative",
-                  fontSize: 13,
-                  color: "var(--ink-2)",
-                  lineHeight: 1.6,
-                }}
-              >
-                <span
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: 8,
-                    color: "var(--accent)",
-                    fontWeight: 900,
-                  }}
-                >
-                  &bull;
-                </span>
-                {r}
-              </li>
+              <li key={i}>{r}</li>
             ))}
-          </ul>
+          </ol>
         )}
-      </div>
-
-      {/* Download & Print Buttons */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 10,
-          marginTop: 24,
-          paddingTop: 20,
-          borderTop: "1px solid var(--line)",
-        }}
-      >
-        <a
-          href={`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/api/reports/${id}/pdf`}
-          target="_blank"
-          rel="noopener"
-          className="btn-primary"
-          style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
-        >
-          📥 下载 PDF 报告
-        </a>
-        <button
-          onClick={() => window.print()}
-          className="btn-secondary"
-          style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
-        >
-          🖨️ 打印报告
-        </button>
-      </div>
+      </section>
     </div>
   );
 }

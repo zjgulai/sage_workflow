@@ -1,229 +1,340 @@
 "use client";
-import { useState, useEffect } from "react";
-import { useTranslations } from "next-intl";
-import Link from "next/link";
-import { api } from "@/lib/api";
-import { HomeStats, DomainInfo, Skill } from "@/lib/types";
-import { DOMAIN_COLORS, DOMAIN_ICONS } from "@/lib/constants";
 
-const QUICK_PILLS = [
-  { label: "选品决策", color: "#059669", href: "/workflows/product-selection" },
-  { label: "上市增长", color: "#B68A35", href: "/workflows/gtm-launch" },
-  { label: "运营优化", color: "#0891B2", href: "/workflows/operations-optimization" },
-  { label: "供应链", color: "#1E40AF", href: "/workflows/supply-chain" },
-  { label: "Skill 创建", color: "#111827", href: "/catalog" },
-  { label: "知识工程", color: "#64748B", href: "/catalog?domain=知识工程" },
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useLocale } from "next-intl";
+import type { LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  FileText,
+  GitBranch,
+  Network,
+  Play,
+  Search,
+  UploadCloud,
+  Waypoints,
+} from "lucide-react";
+import { api } from "@/lib/api";
+import { DomainInfo, HomeStats } from "@/lib/types";
+import { DOMAIN_COLORS } from "@/lib/constants";
+import { withLocale } from "@/lib/locale-path";
+
+type ProductCard = {
+  title: string;
+  description: string;
+  href: string;
+  cta: string;
+  Icon: LucideIcon;
+};
+
+const PRODUCT_CARDS: ProductCard[] = [
+  {
+    title: "星链广场",
+    description: "按业务域、技术类型和复杂度检索生产级 Skill 与输入输出契约。",
+    href: "/catalog",
+    cta: "浏览 Skill",
+    Icon: Search,
+  },
+  {
+    title: "业务连廊",
+    description: "将选品、上市增长、运营优化和供应链组织成可验证的标准决策链路。",
+    href: "/workflows",
+    cta: "查看链路",
+    Icon: GitBranch,
+  },
+  {
+    title: "执行工作台",
+    description: "创建工作区、上传业务 CSV、触发 SkillRunner 并沉淀可复查报告。",
+    href: "/run",
+    cta: "开始执行",
+    Icon: Play,
+  },
+  {
+    title: "知识图谱",
+    description: "探查 84 个图谱节点、Hub 编排器与路由规则之间的真实依赖拓扑。",
+    href: "/graph",
+    cta: "打开图谱",
+    Icon: Network,
+  },
 ];
 
-const BIZ_CARDS = [
-  { href: "/workflows/operations-optimization", icon: "PL", color: "#0891B2", title: "提升广告 ROI / 归因准确性", tag: "广告优化", desc: "识别无效预算、纠正渠道归因偏差、实现数据驱动的广告优化", skill: "so-amazon-ppc-analyzer" },
-  { href: "/workflows/supply-chain", icon: "SC", color: "#1E40AF", title: "FBA 库存健康 / 头程优化", tag: "FBA 运营", desc: "长库龄清仓 + 头程路线成本优化 + 旺季备货计划", skill: "scm-inventory-forecaster" },
-  { href: "/catalog/cbec-customer-voice-analyzer", icon: "VP", color: "#7C3AED", title: "竞品差评 → 新品机会挖掘", tag: "VOC 分析", desc: "竞品 1-3 星差评是最好的免费 R&D，新品成功率大幅提升", skill: "cbec-customer-voice-analyzer" },
-  { href: "/catalog/da-voc-sentiment-analyzer", icon: "VO", color: "#B68A35", title: "分析用户评价 / 发现产品痛点", tag: "评价分析", desc: "多语言 VOC 挖掘、差评根因归类、产品改进信号提取", skill: "da-voc-sentiment-analyzer" },
-  { href: "/workflows/product-selection", icon: "NP", color: "#059669", title: "评估新品 / 新市场机会", tag: "选品扫描", desc: "市场规模估算、竞品情报采集、选品可行性综合评分", skill: "pp-product-research-matrix" },
-  { href: "/catalog/cbec-category-sourcing-report", icon: "CR", color: "#D97706", title: "品类可行性分析 / 选品报告", tag: "品类报告", desc: "全球趋势、价格段、用户痛点和供应链评估一站式报告", skill: "cbec-category-sourcing-report" },
-  { href: "/catalog/da-ecom-insights", icon: "AN", color: "#059669", title: "电商销售复盘 / KPI 诊断", tag: "经营分析", desc: "从订单 CSV 到 KPI 树拆解、红绿信号标注、行动建议", skill: "da-ecom-insights" },
-  { href: "/catalog/scm-supplier-evaluator", icon: "SE", color: "#1E40AF", title: "供应商评估 / 1688 调查", tag: "供应商管理", desc: "供应商画像、风险评估、验厂准备和准入决策支持", skill: "scm-supplier-evaluator" },
-  { href: "/catalog/cbec-market-viability-auditor", icon: "MV", color: "#DC2626", title: "新品 Go/No-Go 裁决", tag: "可行性审计", desc: "在风险、利润、品类生命周期和品牌匹配之间做严格裁决", skill: "cbec-market-viability-auditor" },
-  { href: "/catalog/lute-skills-creator", icon: "LC", color: "#7C3AED", title: "创建新的 Agent Skill", tag: "Skill 工程", desc: "Iron Law Testing + CSO 优化，10 步创建生产级 Skill", skill: "lute-skills-creator" },
-  { href: "/catalog/kee-semantic-document-chunker", icon: "KD", color: "#1E40AF", title: "长文档智能分块 / 知识提取", tag: "知识工程", desc: "语义感知的文档分块，保持章节和段落完整性", skill: "kee-semantic-document-chunker" },
-  { href: "/catalog/ecom-csv-processor", icon: "EP", color: "#0891B2", title: "订单 CSV 清洗 / 标准化", tag: "数据处理", desc: "字段映射、数据清洗、异常检测，为下游分析准备干净数据", skill: "ecom-csv-processor" },
+const SCENARIOS = [
+  "竞品差评转新品机会",
+  "FBA 库存和头程优化",
+  "广告 ROAS 和归因复盘",
+  "长文档知识结构化抽取",
+];
+
+const EXECUTION_NODES = [
+  {
+    step: "01",
+    title: "解析业务问题与上下文",
+    body: "按通用澄清或 VOC 候选策略，将自然语言目标拆解为结构化输入契约。",
+  },
+  {
+    step: "02",
+    title: "路由受控 Skill 链路",
+    body: "基于 Runtime Registry 匹配 Hub 编排器、依赖节点与准入阈值。",
+  },
+  {
+    step: "03",
+    title: "输出可审计裁决报告",
+    body: "完整保留 Go / Hold / No-Go 裁决、证据字典与后续行动队列。",
+  },
+];
+
+const FALLBACK_DOMAINS: DomainInfo[] = [
+  { name: "跨境电商", count: 64, skills: [], hub: "ecom-main-hub", color: "#0D6E4F" },
+  { name: "知识工程", count: 5, skills: [], hub: "kee-knowledge-hub", color: "#0F766E" },
+  { name: "Skill管理", count: 5, skills: [], hub: "lute-skills-creator", color: "#15803D" },
+  { name: "开发工具", count: 3, skills: [], hub: null, color: "#4B6358" },
+  { name: "文档处理", count: 2, skills: [], hub: null, color: "#B45309" },
+  { name: "数据分析", count: 2, skills: [], hub: "da-ecom-insights", color: "#0E7490" },
 ];
 
 export default function Home() {
   const [stats, setStats] = useState<HomeStats | null>(null);
   const [domains, setDomains] = useState<DomainInfo[]>([]);
-  const [activeTab, setActiveTab] = useState("biz");
   const [loading, setLoading] = useState(true);
-  const t = useTranslations("home");
-  const [error, setError] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const locale = useLocale();
+  const localized = (href: string) => withLocale(locale, href);
 
   useEffect(() => {
+    let mounted = true;
     async function load() {
       try {
-        const [s, d] = await Promise.all([api.getHomeStats(), api.getHomeDomains()]);
-        setStats(s.data);
-        setDomains(d.data);
-      } catch (e) { console.error("Failed to load home data", e); setError(true); }
-      finally { setLoading(false); }
+        const [statsResp, domainsResp] = await Promise.all([
+          api.getHomeStats(),
+          api.getHomeDomains(),
+        ]);
+        if (!mounted) return;
+        setStats(statsResp.data);
+        setDomains(domainsResp.data);
+      } catch (e) {
+        if (mounted) setHasError(true);
+        console.error("Home data unavailable", e);
+      } finally {
+        if (mounted) setLoading(false);
+      }
     }
     load();
+    return () => {
+      mounted = false;
+    };
   }, []);
 
+  const proof = useMemo(
+    () => [
+      { label: "生产级 Skills", value: stats?.total_skills ?? 81 },
+      { label: "Hub 编排器", value: stats?.total_hubs ?? 5 },
+      { label: "路由规则", value: stats?.total_routes ?? 48 },
+      { label: "标准工作流", value: stats?.total_workflows ?? 4 },
+    ],
+    [stats]
+  );
+
+  const capabilityDomains = (domains.length ? domains : FALLBACK_DOMAINS).slice(0, 6);
+
   return (
-    <>
-      {/* Hero */}
-      <section className="hero">
-        <span className="hero-badge">
-          {error ? "⚠️ 无法连接后端服务" : loading ? "加载中..." : t("hero_badge", {skills: stats?.total_skills ?? 81, hubs: stats?.total_hubs ?? 5, routes: stats?.total_routes ?? 48})}
-        </span>
-        <h1>让每一个业务问题上链解决</h1>
-        <p className="lead">
-          路特星链是 AI Agent Skill 操作系统。从选品决策到供应链控制，从品牌营销到知识工程——
-          每一个业务问题都有一条可追溯、可验证、可优化的 Skill 链路。不是数据看板，不是文件目录，是让业务自动运转的决策引擎。
-        </p>
-        <div className="hero-ctas">
-          <Link href="/catalog" className="btn-primary">探索星链广场 →</Link>
-          <Link href="/workflows" className="btn-secondary">查看业务连廊 →</Link>
-        </div>
-        <div className="hero-pills">
-          {QUICK_PILLS.map((p) => (
-            <Link key={p.label} href={p.href} className="pill" style={{ borderColor: p.color + "40", color: p.color, background: p.color + "10" }}>
-              {p.label}
+    <div className="landing-page">
+      <section className="landing-container landing-hero">
+        <div className="hero-copy">
+          <h1 className="hero-headline">
+            <span>让业务问题直接</span>
+            <span>进入可执行链路</span>
+          </h1>
+          <p className="hero-lead">
+            从真实业务目标与数据文件出发，经 Fail-Closed 运行时注册表匹配 Skill 链路，执行脚本、沉淀证据并交付可复查的裁决报告。
+          </p>
+          <div className="hero-actions">
+            <Link href={localized("/run")} className="btn-primary">
+              开始执行
             </Link>
-          ))}
+            <Link href={localized("/catalog")} className="btn-secondary">
+              浏览星链广场
+            </Link>
+          </div>
+          <div className="hero-proof" aria-label="平台规模">
+            {proof.map((item) => (
+              <div key={item.label} className="proof-item">
+                <span className="proof-value tabular-nums">
+                  {loading ? "—" : item.value}
+                </span>
+                <span className="proof-label">{item.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Role Tabs */}
-        <div className="hero-tabs">
-          <button className={`tab-btn ${activeTab === "biz" ? "active" : ""}`} onClick={() => setActiveTab("biz")}>业务负责人 / 运营</button>
-          <button className={`tab-btn ${activeTab === "creator" ? "active" : ""}`} onClick={() => setActiveTab("creator")}>Skill 创建者</button>
-          <button className={`tab-btn ${activeTab === "tech" ? "active" : ""}`} onClick={() => setActiveTab("tech")}>技术决策层</button>
+        <aside className="hero-console" aria-label="路特星链执行链路控制台">
+          <div className="console-header">
+            <span className="console-title">
+              <Waypoints size={15} strokeWidth={2} />
+              Runtime Control Plane
+            </span>
+            <span className={`console-status ${hasError ? "offline" : "online"}`}>
+              <span className="status-dot" />
+              {hasError ? "本地快照模式" : "实时索引已连接"}
+            </span>
+          </div>
+
+          <div className="console-steps">
+            <div className="console-step">
+              <span className="console-step-icon">
+                <UploadCloud size={16} strokeWidth={2} />
+              </span>
+              <div className="console-step-body">
+                <strong>接入业务数据与目标</strong>
+                <p>支持订单 CSV、竞品评论、Sorftime 导出表与长文档输入校验。</p>
+              </div>
+              <span className="mono-tag">INGEST</span>
+            </div>
+            <div className="console-step">
+              <span className="console-step-icon">
+                <Waypoints size={16} strokeWidth={2} />
+              </span>
+              <div className="console-step-body">
+                <strong>编译路由与契约门禁</strong>
+                <p>按 Catalog → Candidate → Activated 三层门禁匹配可执行链路。</p>
+              </div>
+              <span className="mono-tag">ROUTE</span>
+            </div>
+            <div className="console-step">
+              <span className="console-step-icon">
+                <FileText size={16} strokeWidth={2} />
+              </span>
+              <div className="console-step-body">
+                <strong>产出证据链与裁决报告</strong>
+                <p>每个结论绑定执行脚本、置信度评分与可导出的 PDF 报告。</p>
+              </div>
+              <span className="mono-tag">VERDICT</span>
+            </div>
+          </div>
+
+          <div className="console-specs">
+            <div>
+              <span>Schema 标准</span>
+              <strong className="mono-id">Universal v1.1</strong>
+            </div>
+            <div>
+              <span>路由策略</span>
+              <strong>Fail-Closed</strong>
+            </div>
+            <div>
+              <span>兼容联盟</span>
+              <strong>Claude · Kimi · Cursor</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section className="landing-container landing-section">
+        <div className="section-heading">
+          <h2>从一个业务问题，到一份可交付的裁决报告</h2>
+          <p>拒绝黑盒对话，把每一次业务判断拆解为明确输入、受控执行与可追溯证据。</p>
+        </div>
+        <div className="workflow-showcase">
+          <div className="scenario-panel">
+            <h3>面向高频跨境与知识工程场景</h3>
+            <p>直接从具体业务挑战切入，自动匹配领域 Hub 与下游分析器。</p>
+            <div className="scenario-list">
+              {SCENARIOS.map((scenario) => (
+                <Link key={scenario} href={localized("/chat")} className="scenario-item">
+                  <span>{scenario}</span>
+                  <ArrowRight size={14} />
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div className="execution-strip">
+            {EXECUTION_NODES.map((node) => (
+              <div key={node.title} className="execution-node">
+                <span className="execution-step-num tabular-nums">{node.step}</span>
+                <strong>{node.title}</strong>
+                <p>{node.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Tab Content */}
-      <div className={`tab-panel ${activeTab === "biz" ? "active" : ""}`}>
-        <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 4 }}>从业务问题出发</h2>
-        <p style={{ color: "var(--muted)", marginBottom: 16, fontSize: 13 }}>选择你正在面对的挑战，直达对应的 Skill 路径与工作流。</p>
-        <div className="biz-grid">
-          {BIZ_CARDS.map((card) => (
-            <Link key={card.title} href={card.href} className="biz-card">
-              <div className="biz-card-header">
-                <span className="biz-icon" style={{ background: card.color }}>{card.icon}</span>
-                <div className="biz-body">
-                  <div>
-                    <strong>{card.title}</strong>
-                    <span className="biz-tag">{card.tag}</span>
-                  </div>
-                  <p>{card.desc}</p>
+      <section className="landing-container landing-section">
+        <div className="section-heading">
+          <h2>四大核心工作区，覆盖完整操作路径</h2>
+          <p>发现能力、编排链路、执行任务、探查图谱，形成完整工程闭环。</p>
+        </div>
+        <div className="product-rail">
+          {PRODUCT_CARDS.map(({ title, description, href, cta, Icon }) => (
+            <Link key={title} href={localized(href)} className="product-card">
+              <div className="product-card-top">
+                <span className="product-icon">
+                  <Icon size={18} strokeWidth={2} />
+                </span>
+                <h3>{title}</h3>
+              </div>
+              <p>{description}</p>
+              <span className="link-arrow">
+                {cta}
+                <ArrowRight size={14} strokeWidth={2.1} />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="landing-container landing-section">
+        <div className="section-heading">
+          <h2>业务能力域矩阵</h2>
+          <p>每个业务域由专属 Hub 编排器或独立标准化算子支撑，按需组合调用。</p>
+        </div>
+        <div className="capability-bento">
+          {capabilityDomains.map((domain) => {
+            const dotColor = DOMAIN_COLORS[domain.name] || "var(--accent)";
+            return (
+              <Link
+                key={domain.name}
+                href={localized(`/catalog?domain=${encodeURIComponent(domain.name)}`)}
+                className="capability-card"
+              >
+                <div className="capability-card-top">
+                  <span className="domain-dot" style={{ background: dotColor }} />
+                  <h3>{domain.name}</h3>
+                  <span className="capability-count tabular-nums">{domain.count} Skills</span>
                 </div>
-              </div>
+                <p>
+                  {domain.hub
+                    ? "由领域 Hub 统筹调度上下游分析与执行节点。"
+                    : "标准化原子能力域，支持跨链路独立嵌入与组合调用。"}
+                </p>
+                <div className="capability-card-foot">
+                  <span className="mono-id">{domain.hub || "standalone-domain"}</span>
+                  <span className="link-arrow-sm">
+                    查看域目录 <ArrowRight size={13} />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="landing-container landing-section">
+        <div className="final-cta">
+          <div>
+            <h2>把下一次业务判断，交给一条可复查的 Skill 链路</h2>
+            <p>从上传数据到生成报告，将分散的 Agent 提示词沉淀为可验证、可治理的工程资产。</p>
+          </div>
+          <div className="section-actions">
+            <Link href={localized("/run")} className="btn-primary">
+              运行工作流
             </Link>
-          ))}
-        </div>
-      </div>
-
-      <div className={`tab-panel ${activeTab === "creator" ? "active" : ""}`}>
-        <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 4 }}>Skill 创建者视角</h2>
-        <p style={{ color: "var(--muted)", marginBottom: 16, fontSize: 13 }}>
-          从需求分析到评估优化，完整的 10 步 Skill 创建闭环。基于 Universal Skill Schema 标准。
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 14 }}>
-          {[
-            { phase: "Phase 0", title: "方法论审计", desc: "同质化检测 + 竞争壁垒评估，确保 Skill 值得存在" },
-            { phase: "Phase 1-3", title: "Iron Law RED", desc: "验证没有该 Skill 时 agent 会失败，建立基线" },
-            { phase: "Phase 4-6", title: "实现 + GREEN", desc: "编写 SKILL.md + 最小修复 + 资源文件" },
-            { phase: "Phase 7-8", title: "验证 + REFACTOR", desc: "运行 validate-skill.py + 压力测试 + 加固闭环" },
-            { phase: "Phase 9", title: "评估优化循环", desc: "lute-skills-eval → lute-skills-opt → 评分 >= 85" },
-            { phase: "Phase 10", title: "发布 + 桥接", desc: "转换为 GPT/MiniMax 格式，打包发布" },
-          ].map((p) => (
-            <div key={p.title} className="detail-section">
-              <span className="tag" style={{ marginBottom: 8, display: "inline-block" }}>{p.phase}</span>
-              <h3>{p.title}</h3>
-              <p style={{ fontSize: 13, color: "var(--muted)" }}>{p.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className={`tab-panel ${activeTab === "tech" ? "active" : ""}`}>
-        <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 4 }}>AI 能力建设路线图</h2>
-        <p style={{ color: "var(--muted)", marginBottom: 16, fontSize: 13 }}>三阶段演进路径，从基础能力到生态化。</p>
-        <div>
-          <div className="roadmap-phase" style={{ borderLeft: "4px solid var(--phase-1)" }}>
-            <h3>Phase 1: 基础能力 ✅</h3>
-            <div className="roadmap-items">
-              <div className="roadmap-item"><span className="icon">✅</span> 81 个生产级 Skill 入库</div>
-              <div className="roadmap-item"><span className="icon">✅</span> 全部 Skill 可执行脚本化 (249 文件, 46K+ 行)</div>
-              <div className="roadmap-item"><span className="icon">✅</span> 5 大 Hub 编排器 + 48 条路由规则</div>
-              <div className="roadmap-item"><span className="icon">✅</span> Universal Skill Schema v1.1.0 + 六维评估 + 自动优化</div>
-              <div className="roadmap-item"><span className="icon">✅</span> 71 节点知识图谱 + Iron Law Testing 标准化</div>
-            </div>
-          </div>
-          <div className="roadmap-phase" style={{ borderLeft: "4px solid var(--phase-2)" }}>
-            <h3>Phase 2: 产品化 🔨</h3>
-            <div className="roadmap-items">
-              <div className="roadmap-item"><span className="icon">🔨</span> 路特星链 Web 平台 (进行中)</div>
-              <div className="roadmap-item"><span className="icon">📋</span> SkillRunner 执行引擎</div>
-              <div className="roadmap-item"><span className="icon">📋</span> Workspace + WorkflowRun 数据持久化</div>
-              <div className="roadmap-item"><span className="icon">📋</span> 链上对话 (意图路由 + Skill 推荐)</div>
-            </div>
-          </div>
-          <div className="roadmap-phase" style={{ borderLeft: "4px solid var(--phase-3)" }}>
-            <h3>Phase 3: 生态化</h3>
-            <div className="roadmap-items">
-              <div className="roadmap-item"><span className="icon">📋</span> 外部 API 适配器 (Amazon / Reddit / YouTube)</div>
-              <div className="roadmap-item"><span className="icon">📋</span> 多租户 + 团队协作 + Skill 市场</div>
-              <div className="roadmap-item"><span className="icon">📋</span> 自动触发 (定时巡检 + 异常自动执行)</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Six Domains */}
-      <h2 style={{ fontSize: 20, fontWeight: 800, margin: "28px 0 4px" }}>六大能力域</h2>
-      <p style={{ color: "var(--muted)", marginBottom: 16, fontSize: 13 }}>
-        每个域由对应的 Hub 编排器统一调度，形成完整的业务决策链路。
-      </p>
-      <div className="domain-grid">
-        {loading ? (
-          [1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="domain-card">
-              <div className="skeleton" style={{ width: 40, height: 40, marginBottom: 12 }} />
-              <div className="skeleton" style={{ width: "60%", height: 18, marginBottom: 4 }} />
-              <div className="skeleton" style={{ width: "40%", height: 28, marginBottom: 8 }} />
-              <div className="skeleton" style={{ width: "80%", height: 14 }} />
-            </div>
-          ))
-        ) : domains.length === 0 ? (
-          <div className="empty-state" style={{ gridColumn: "1/-1" }}>
-            <h3>无法加载领域数据</h3>
-            <p>请确认后端服务已启动 (http://localhost:8000)</p>
-          </div>
-            </div>
-          ))
-        ) : (
-          domains.map((d) => (
-            <Link key={d.name} href={`/catalog?domain=${encodeURIComponent(d.name)}`} className="domain-card">
-              <div className="domain-card-icon" style={{ background: (d.color || "#64748B") + "15", color: d.color }}>
-                {DOMAIN_ICONS[d.name] || "📦"}
-              </div>
-              <h3>{d.name}</h3>
-              <div className="count" style={{ color: d.color }}>{d.count}</div>
-              <div className="hub-name">{d.hub ? `编排: ${d.hub}` : `${d.count} 个独立 Skill`}</div>
-              <div className="skill-tags">
-                {d.skills.slice(0, 3).map((s) => (
-                  <span key={s.name} className="tag">{s.name}</span>
-                ))}
-                {d.skills.length > 3 && <span className="tag">+{d.skills.length - 3}</span>}
-              </div>
+            <Link href={localized("/graph")} className="btn-secondary">
+              查看知识图谱
             </Link>
-          ))
-        )}
-      </div>
-
-      {/* Stats Row */}
-      {!loading && !error && stats && (
-        <div className="stats-row">
-          <div className="stat-card">
-            <div className="val">{stats.total_skills}</div>
-            <div className="label">生产级 Skills</div>
-          </div>
-          <div className="stat-card">
-            <div className="val">{stats.total_hubs}</div>
-            <div className="label">Hub 编排器</div>
-          </div>
-          <div className="stat-card">
-            <div className="val">{stats.total_routes}</div>
-            <div className="label">智能路由规则</div>
-          </div>
-          <div className="stat-card">
-            <div className="val">{stats.total_workflows}</div>
-            <div className="label">核心工作流</div>
           </div>
         </div>
-      )}
-    </>
+      </section>
+    </div>
   );
 }

@@ -1,15 +1,29 @@
 "use client";
 import { useState, useEffect, useCallback, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { ArrowRight, ChevronDown, SlidersHorizontal, Waypoints, X } from "lucide-react";
 import { api } from "@/lib/api";
 import { Skill } from "@/lib/types";
 import { useDebounce } from "@/lib/hooks";
 import { DOMAIN_COLORS, COMPLEXITY_LABELS, TECH_TYPE_LABELS } from "@/lib/constants";
+import { useLocale } from "next-intl";
+import { withLocale } from "@/lib/locale-path";
+import { compatibilitySummary } from "@/lib/skill-format";
+
+const PAGE_SIZE = 24;
+const DOMAIN_FILTERS = ["", "跨境电商", "知识工程", "Skill管理", "开发工具", "文档处理", "数据分析", "数据洞察"];
+const TECH_TYPE_FILTERS = ["", "Orchestrator", "Analyzer", "Marketing", "DataAnalytics", "BusinessAnalytics", "MarketResearch", "ProductPlanning", "SalesOperations", "SEOOptimization"];
+const COMPLEXITY_FILTERS = ["", "minimal", "standard", "complex"];
+
+function parsePage(value: string | null): number {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 1;
+}
 
 function CatalogContent() {
+  const locale = useLocale();
   const searchParams = useSearchParams();
-  const router = useRouter();
 
   const [skills, setSkills] = useState<Skill[]>([]);
   const [hubs, setHubs] = useState<Skill[]>([]);
@@ -19,144 +33,282 @@ function CatalogContent() {
   const [domain, setDomain] = useState(searchParams.get("domain") || "");
   const [techType, setTechType] = useState("");
   const [complexity, setComplexity] = useState("");
-  const [meta, setMeta] = useState({ total: 0, page: 1, page_size: 20 });
+  const [page, setPage] = useState(parsePage(searchParams.get("page")));
+  const [meta, setMeta] = useState({ total: 0, page: 1, page_size: PAGE_SIZE });
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
       const [sResp, h] = await Promise.all([
-        api.getSkills({ search: debouncedSearch || undefined, domain: domain || undefined, tech_type: techType || undefined, complexity: complexity || undefined }),
+        api.getSkills({
+          search: debouncedSearch || undefined,
+          domain: domain || undefined,
+          tech_type: techType || undefined,
+          complexity: complexity || undefined,
+          page,
+          page_size: PAGE_SIZE,
+        }),
         api.getHubs(),
       ]);
+      const nextMeta = sResp.meta || { total: sResp.data.length, page, page_size: PAGE_SIZE };
+      const nextTotalPages = Math.max(1, Math.ceil(nextMeta.total / PAGE_SIZE));
+      if (nextMeta.total > 0 && page > nextTotalPages) {
+        setPage(nextTotalPages);
+        return;
+      }
       setSkills(sResp.data);
       setHubs(h.data);
-      setMeta(sResp.meta || { total: sResp.data.length, page: 1, page_size: 20 });
-    } catch (e) { console.error(e); }
-    finally { setLoading(false); }
-  }, [debouncedSearch, domain, techType, complexity]);
+      setMeta(nextMeta);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  }, [debouncedSearch, domain, techType, complexity, page]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
-  const clearFilters = () => { setSearch(""); setDomain(""); setTechType(""); setComplexity(""); };
-
-  const iconColor = (d: string, t: string) => {
-    if (t === "Orchestrator") return "#7C3AED";
-    return DOMAIN_COLORS[d] || "#64748B";
+  const clearFilters = () => {
+    setSearch("");
+    setDomain("");
+    setTechType("");
+    setComplexity("");
+    setPage(1);
   };
+
+  const updatePage = (nextPage: number) => {
+    const totalPages = Math.max(1, Math.ceil(meta.total / PAGE_SIZE));
+    const boundedPage = Math.min(Math.max(nextPage, 1), totalPages);
+    setPage(boundedPage);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const totalPages = Math.max(1, Math.ceil(meta.total / PAGE_SIZE));
+  const currentStart = meta.total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const currentEnd = meta.total === 0 ? 0 : Math.min((page - 1) * PAGE_SIZE + skills.length, meta.total);
+  const visiblePages = Array.from({ length: totalPages }, (_, index) => index + 1);
+  const activeFilterCount = [domain, techType, complexity].filter(Boolean).length + (search ? 1 : 0);
+  const filterSummary = [
+    search ? `关键词: ${search}` : "",
+    domain ? `领域: ${domain}` : "",
+    techType ? `类型: ${TECH_TYPE_LABELS[techType] || techType}` : "",
+    complexity ? `复杂度: ${COMPLEXITY_LABELS[complexity] || complexity}` : "",
+  ].filter(Boolean);
+
+  const domainDotColor = (d: string) => DOMAIN_COLORS[d] || "var(--accent)";
+  const localized = (href: string) => withLocale(locale, href);
 
   return (
     <>
       <div className="page-header">
         <h1>星链广场</h1>
-        <p className="lead">81 个生产级 Agent Skill，按业务域、技术类型、复杂度可搜索筛选。每个 Skill 都是可执行的业务能力单元。</p>
+        <p className="lead">
+          按业务域、技术类型与复杂度检索生产级 Agent Skill，查阅每个能力的触发条件与输入输出契约。
+        </p>
       </div>
 
-      {/* Filters */}
-      <div className="filter-bar">
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="搜索 Skill 名称 / 描述 / 触发词..."
-        />
-        {["", "跨境电商", "知识工程", "Skill管理", "开发工具", "文档处理", "数据分析", "数据洞察"].map((d) => (
-          <button key={d || "all-domain"} className={`filter-pill ${domain === d ? "active" : ""}`} onClick={() => setDomain(d)}>
-            {d || "全部域"}
+      <div className="catalog-filter-shell">
+        <div className="catalog-filter-main">
+          <input
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+            placeholder="搜索 Skill 名称 / 描述 / 触发词..."
+            aria-label="搜索 Skill"
+          />
+          <button
+            type="button"
+            className="filter-toggle"
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen((open) => !open)}
+          >
+            <SlidersHorizontal size={15} />
+            筛选
+            {activeFilterCount > 0 && <span className="filter-count tabular-nums">{activeFilterCount}</span>}
+            <ChevronDown size={14} className={filtersOpen ? "filter-chevron open" : "filter-chevron"} />
           </button>
-        ))}
-        <span style={{ color: "var(--line)", margin: "0 4px" }}>|</span>
-        {["", "Orchestrator", "Analyzer", "Marketing", "DataAnalytics", "BusinessAnalytics", "MarketResearch", "ProductPlanning", "SalesOperations", "SEOOptimization"].map((t) => (
-          <button key={t || "all-tech"} className={`filter-pill ${techType === t ? "active" : ""}`} onClick={() => setTechType(t)} style={{ fontSize: 11 }}>
-            {t ? (TECH_TYPE_LABELS[t] || t) : "全部类型"}
-          </button>
-        ))}
-        <span style={{ color: "var(--line)", margin: "0 4px" }}>|</span>
-        {["", "minimal", "standard", "complex"].map((c) => (
-          <button key={c || "all-comp"} className={`filter-pill ${complexity === c ? "active" : ""}`} onClick={() => setComplexity(c)}>
-            {c ? COMPLEXITY_LABELS[c] || c : "全部复杂度"}
-          </button>
-        ))}
-        {(search || domain || techType || complexity) && (
-          <button onClick={clearFilters} style={{ fontSize: 12, color: "var(--accent)", background: "none", border: "none", cursor: "pointer", marginLeft: "auto" }}>
-            清除筛选 ({meta.total})
-          </button>
+          {activeFilterCount > 0 && (
+            <button type="button" onClick={clearFilters} className="filter-clear">
+              <X size={14} />清除
+            </button>
+          )}
+        </div>
+        <div className="catalog-filter-summary">
+          {filterSummary.length > 0 ? filterSummary.join(" · ") : "显示全部生产级 Skill，可展开多维筛选面板按域或类型收窄。"}
+          <span className="tabular-nums">共 {meta.total} 个结果</span>
+        </div>
+        {filtersOpen && (
+          <div className="catalog-filter-panel">
+            <div className="filter-group">
+              <div className="filter-group-title">业务域</div>
+              <div className="filter-pill-row">
+                {DOMAIN_FILTERS.map((d) => (
+                  <button
+                    key={d || "all-domain"}
+                    type="button"
+                    className={`filter-pill ${domain === d ? "active" : ""}`}
+                    onClick={() => {
+                      setDomain(d);
+                      setPage(1);
+                    }}
+                  >
+                    {d || "全部域"}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="filter-group">
+              <div className="filter-group-title">技术类型</div>
+              <div className="filter-pill-row">
+                {TECH_TYPE_FILTERS.map((t) => (
+                  <button
+                    key={t || "all-tech"}
+                    type="button"
+                    className={`filter-pill ${techType === t ? "active" : ""}`}
+                    onClick={() => {
+                      setTechType(t);
+                      setPage(1);
+                    }}
+                  >
+                    {t ? TECH_TYPE_LABELS[t] || t : "全部类型"}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="filter-group">
+              <div className="filter-group-title">复杂度</div>
+              <div className="filter-pill-row">
+                {COMPLEXITY_FILTERS.map((c) => (
+                  <button
+                    key={c || "all-comp"}
+                    type="button"
+                    className={`filter-pill ${complexity === c ? "active" : ""}`}
+                    onClick={() => {
+                      setComplexity(c);
+                      setPage(1);
+                    }}
+                  >
+                    {c ? COMPLEXITY_LABELS[c] || c : "全部复杂度"}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         )}
       </div>
 
-      {/* Hub Section */}
       {!domain && !techType && !search && hubs.length > 0 && (
-        <>
-          <h3 style={{ fontSize: 16, fontWeight: 800, margin: "20px 0 12px", color: "var(--accent)" }}>Hub 编排器</h3>
+        <section className="hub-section">
+          <div className="section-title-row">
+            <h2>
+              <Waypoints size={15} />
+              Hub 领域编排器
+            </h2>
+            <span>负责拆解复杂目标并调度下游子 Skill</span>
+          </div>
           <div className="hub-grid">
             {hubs.map((hub) => (
-              <Link key={hub.name} href={`/catalog/${hub.name}`} className="hub-card">
-                <h4>{hub.name}</h4>
-                <p className="desc">{hub.quick_tip || hub.core_function}</p>
-                <div className="stats">
-                  {hub.related_skills && <span>管理 {hub.related_skills.length} 个子 Skill</span>}
+              <Link key={hub.name} href={localized(`/catalog/${hub.name}`)} className="hub-card">
+                <div className="hub-card-top">
+                  <span className="mono-id">{hub.name}</span>
                   <span className="tag">{hub.business_domain}</span>
+                </div>
+                <p className="desc">{hub.quick_tip || hub.core_function}</p>
+                <div className="hub-card-foot">
+                  <span className="tabular-nums">
+                    编排 {hub.related_skills ? hub.related_skills.length : 0} 个关联节点
+                  </span>
+                  <ArrowRight size={13} />
                 </div>
               </Link>
             ))}
           </div>
-        </>
+        </section>
       )}
 
-      {/* Skill Cards */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "16px 0 12px" }}>
-        <h3 style={{ fontSize: 16, fontWeight: 800 }}>
-          {domain || techType || search ? `筛选结果: ${meta.total} 个 Skill` : `全部 Skills (${meta.total})`}
-        </h3>
+      <div className="catalog-section-bar">
+        <h2>
+          {domain || techType || search ? `筛选结果 (${meta.total})` : `全部生产级 Skills (${meta.total})`}
+        </h2>
+        <span className="tabular-nums">
+          显示 {currentStart}–{currentEnd} · 第 {page}/{totalPages} 页
+        </span>
       </div>
 
       {loading ? (
         <div className="skill-grid">
           {Array.from({ length: 9 }).map((_, i) => (
             <div key={i} className="skill-card">
-              <div className="skeleton" style={{ width: 36, height: 36 }} />
-              <div className="skeleton" style={{ width: "70%", height: 18 }} />
-              <div className="skeleton" style={{ width: "100%", height: 28 }} />
+              <div className="skeleton" style={{ width: "45%", height: 14 }} />
+              <div className="skeleton" style={{ width: "75%", height: 18 }} />
+              <div className="skeleton" style={{ width: "100%", height: 32 }} />
               <div className="skeleton" style={{ width: "60%", height: 14 }} />
             </div>
           ))}
         </div>
       ) : skills.length === 0 ? (
         <div className="empty-state">
-          <h3>未找到匹配的 Skill</h3>
-          <p>试试其他关键词或筛选条件</p>
-          <button onClick={clearFilters} className="btn-primary" style={{ marginTop: 12 }}>清除所有筛选</button>
+          <h2>未找到匹配的 Skill</h2>
+          <p>请尝试调整关键词或清除筛选条件。</p>
+          <div className="error-state-actions">
+            <button onClick={clearFilters} className="btn-primary" type="button">
+              清除所有筛选
+            </button>
+          </div>
         </div>
       ) : (
         <div className="skill-grid">
           {skills.map((skill) => (
-            <Link key={skill.name} href={`/catalog/${skill.name}`} className="skill-card">
-              <div className="skill-card-header">
-                <div className="skill-card-icon" style={{ background: iconColor(skill.business_domain, skill.tech_type) }}>
-                  {skill.name.slice(0, 2).toUpperCase()}
-                </div>
-                <div>
-                  <h4>{skill.name}</h4>
-                  <div style={{ display: "flex", gap: 4, marginTop: 2 }}>
-                    <span className="tag">{skill.business_domain}</span>
-                    <span className="tag">{COMPLEXITY_LABELS[skill.complexity] || skill.complexity}</span>
-                  </div>
-                </div>
-              </div>
-              <p className="desc">{skill.quick_tip || skill.core_function || skill.description}</p>
-              <div className="meta">
-                <span>{skill.tech_type}</span>
-                {skill.related_skills && skill.related_skills.length > 0 && (
-                  <span>关联: {skill.related_skills.length} 个</span>
-                )}
-              </div>
-              <div className="footer">
-                <span style={{ fontSize: 11, color: "var(--muted)" }}>
-                  {skill.compatibility ? Object.keys(skill.compatibility).filter(k => skill.compatibility[k] === "native").join(" · ") : ""}
+            <Link key={skill.name} href={localized(`/catalog/${skill.name}`)} className="skill-card">
+              <div className="skill-card-meta-top">
+                <span className="skill-domain-indicator">
+                  <span className="domain-dot" style={{ background: domainDotColor(skill.business_domain) }} />
+                  {skill.business_domain}
                 </span>
-                <span style={{ fontSize: 12, fontWeight: 700, color: "var(--accent)" }}>详情 →</span>
+                <span className="tag">{COMPLEXITY_LABELS[skill.complexity] || skill.complexity}</span>
+              </div>
+              <h3 className="mono-id">{skill.name}</h3>
+              <p className="desc">{skill.quick_tip || skill.core_function || skill.description}</p>
+              <div className="footer">
+                <span className="skill-foot-meta">
+                  {TECH_TYPE_LABELS[skill.tech_type] || skill.tech_type} · {compatibilitySummary(skill.compatibility)}
+                </span>
+                <span className="link-arrow-sm">
+                  详情 <ArrowRight size={13} />
+                </span>
               </div>
             </Link>
           ))}
         </div>
+      )}
+
+      {!loading && meta.total > PAGE_SIZE && (
+        <nav className="pagination" aria-label="Skill 分页">
+          <button type="button" className="page-button" onClick={() => updatePage(page - 1)} disabled={page === 1}>
+            上一页
+          </button>
+          {visiblePages.map((pageNumber) => (
+            <button
+              key={pageNumber}
+              type="button"
+              className={`page-button tabular-nums ${pageNumber === page ? "active" : ""}`}
+              onClick={() => updatePage(pageNumber)}
+              aria-current={pageNumber === page ? "page" : undefined}
+            >
+              {pageNumber}
+            </button>
+          ))}
+          <button type="button" className="page-button" onClick={() => updatePage(page + 1)} disabled={page === totalPages}>
+            下一页
+          </button>
+        </nav>
       )}
     </>
   );
@@ -164,7 +316,7 @@ function CatalogContent() {
 
 export default function Catalog() {
   return (
-    <Suspense fallback={<div className="empty-state"><h3>加载中...</h3></div>}>
+    <Suspense fallback={<div className="empty-state"><h2>加载中...</h2></div>}>
       <CatalogContent />
     </Suspense>
   );

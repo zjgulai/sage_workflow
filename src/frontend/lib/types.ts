@@ -1,3 +1,5 @@
+export type SkillCompatibility = string | string[] | Record<string, string>;
+
 export interface Skill {
   name: string;
   business_domain: string;
@@ -5,7 +7,7 @@ export interface Skill {
   description: string;
   core_function: string;
   complexity: 'minimal' | 'standard' | 'complex';
-  compatibility: Record<string, string>;
+  compatibility: SkillCompatibility;
   quick_tip: string;
   ecommerce_scenarios: string;
   related_skills: string[];
@@ -46,19 +48,21 @@ export interface Workflow {
 
 export interface WorkflowNode {
   id: string;
-  skill_name: string;
-  role: string;
-  domain: string;
-  complexity: string;
+  skill?: string;
+  skill_name?: string;
+  description?: string;
+  role?: string;
+  domain?: string;
+  complexity?: string;
 }
 
 export interface WorkflowEdge {
   source: string;
   target: string;
   rule_id: string;
-  type: 'hard' | 'soft';
+  type?: 'hard' | 'soft';
   condition: string;
-  threshold: number;
+  threshold?: number;
 }
 
 export interface GraphNode {
@@ -167,13 +171,21 @@ export interface UploadResult {
   data: { id: string; filename: string; row_count: number; columns: string[] };
 }
 
+export type ChatContextMode = "general" | "voc-comment-analysis";
+
 export interface RouteIntentResult {
+  decision: "route" | "clarify";
+  needs_clarification: boolean;
+  clarification_question: string | null;
+  interaction_context: ChatContextMode;
+  runtime_stage: "catalog" | "candidate" | "activated";
   detected_category: string;
   confidence: number;
   recommended_workflow: string | null;
   suggested_skills: Array<{ name: string; quick_tip: string; business_domain: string }>;
   reasoning: string;
   matched_keywords: string[];
+  source: "context_policy" | "llm" | "keyword";
 }
 
-// API_BASE is defined in api.ts — use that or NEXT_PUBLIC_API_URL env var
+// API_BASE is defined in api.ts - use that or NEXT_PUBLIC_API_URL env var

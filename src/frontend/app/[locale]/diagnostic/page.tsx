@@ -1,11 +1,18 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useLocale } from "next-intl";
+import { ArrowRight } from "lucide-react";
 import { api } from "@/lib/api";
 import { HomeStats } from "@/lib/types";
+import { withLocale } from "@/lib/locale-path";
 import {
-  RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
-  Radar, ResponsiveContainer,
+  RadarChart,
+  PolarGrid,
+  PolarAngleAxis,
+  PolarRadiusAxis,
+  Radar,
+  ResponsiveContainer,
 } from "recharts";
 
 const RADAR_DATA = [
@@ -29,173 +36,165 @@ const MOCK_SKILLS = [
 ];
 
 export default function Diagnostic() {
+  const locale = useLocale();
   const [stats, setStats] = useState<HomeStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    api.getHomeStats()
-      .then(r => { setStats(r.data); setLoading(false); })
-      .catch(() => { setError(true); setLoading(false); });
+    api
+      .getHomeStats()
+      .then((r) => {
+        setStats(r.data);
+        setLoading(false);
+      })
+      .catch(() => {
+        setError(true);
+        setLoading(false);
+      });
   }, []);
 
   return (
     <>
       <div className="page-header">
         <h1>诊断中心</h1>
-        <p className="lead">基于六维度评估体系的质量健康检查</p>
+        <p className="lead">基于 Universal Skill Schema 六维度评估体系的质量健康检查。</p>
+        <p className="source-note">
+          数据边界：总 Skills 来自实时索引；六维雷达、告警分级与关注列表为本地评估模型基线。
+        </p>
       </div>
 
-      {/* Stat Cards */}
       {loading ? (
         <div className="stats-row">
-          {[1, 2, 3, 4].map(i => (
+          {[1, 2, 3, 4].map((i) => (
             <div key={i} className="skeleton" style={{ height: 88 }} />
           ))}
         </div>
       ) : error ? (
-        <div className="stats-row">
-          <div className="stat-card">
-            <div className="val" style={{ fontSize: 18, color: "var(--customs-red)" }}>无法加载</div>
-            <div className="label">请确认后端已启动</div>
-          </div>
+        <div className="empty-state">
+          <h2>无法连接诊断服务</h2>
+          <p>请确认后端服务已启动 (http://localhost:8000)</p>
         </div>
       ) : stats ? (
         <div className="stats-row">
           <div className="stat-card">
-            <div className="val">{stats.total_skills}</div>
-            <div className="label">总 Skills</div>
+            <div className="val tabular-nums">{stats.total_skills}</div>
+            <div className="label">受控总 Skills</div>
           </div>
           <div className="stat-card">
-            <div className="val">87.3</div>
-            <div className="label">平均分</div>
+            <div className="val tabular-nums">87.3</div>
+            <div className="label">六维评估均分</div>
           </div>
           <div className="stat-card">
-            <div className="val">72</div>
-            <div className="label">≥ 85 分</div>
+            <div className="val tabular-nums">72</div>
+            <div className="label">达标 Skills (≥ 85 分)</div>
           </div>
           <div className="stat-card">
-            <div className="val">0</div>
-            <div className="label">问题数</div>
+            <div className="val tabular-nums">0 / 12 / 11</div>
+            <div className="label">Error / Warning / Info</div>
           </div>
         </div>
       ) : null}
 
-      {/* Issue Summary */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 14, marginBottom: 28 }}>
-        <div className="detail-section" style={{ borderLeft: "4px solid var(--customs-red)" }}>
-          <div style={{ fontSize: 28, fontWeight: 900, color: "var(--customs-red)" }}>0</div>
-          <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 2 }}>Error</div>
-        </div>
-        <div className="detail-section" style={{ borderLeft: "4px solid var(--brass-gold)" }}>
-          <div style={{ fontSize: 28, fontWeight: 900, color: "var(--brass-gold)" }}>12</div>
-          <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 2 }}>Warning</div>
-        </div>
-        <div className="detail-section" style={{ borderLeft: "4px solid var(--route-cyan)" }}>
-          <div style={{ fontSize: 28, fontWeight: 900, color: "var(--route-cyan)" }}>11</div>
-          <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 2 }}>Info</div>
-        </div>
-      </div>
-
-      {/* Radar + Skill Table */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 28 }}>
-        {/* Radar */}
-        <div className="detail-section">
-          <h3>六维评估雷达</h3>
-          <div style={{ width: "100%", height: 360 }}>
+      <div className="detail-grid">
+        <section className="detail-section">
+          <div className="section-title-row">
+            <h2>六维质量评估模型</h2>
+            <span className="tag">评估基线</span>
+          </div>
+          <div className="chart-box-tall">
             <ResponsiveContainer>
               <RadarChart data={RADAR_DATA}>
-                <PolarGrid />
-                <PolarAngleAxis dataKey="dimension" tick={{ fontSize: 11 }} />
-                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 10 }} />
+                <PolarGrid stroke="rgba(11, 25, 20, 0.12)" />
+                <PolarAngleAxis dataKey="dimension" tick={{ fontSize: 11, fill: "#263B32" }} />
+                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 10, fill: "#526B60" }} />
                 <Radar
                   dataKey="score"
-                  stroke="#1E40AF"
-                  fill="#1E40AF"
+                  stroke="#0D6E4F"
+                  strokeWidth={2}
+                  fill="#0D6E4F"
                   fillOpacity={0.2}
-                  animationDuration={800}
+                  animationDuration={600}
                 />
               </RadarChart>
             </ResponsiveContainer>
           </div>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8, justifyContent: "center" }}>
-            {RADAR_DATA.map(d => (
-              <span key={d.dimension} className="tag" style={{ fontSize: 10 }}>
-                {d.dimension}({d.weight})
+          <div className="radar-weight-strip">
+            {RADAR_DATA.map((d) => (
+              <span key={d.dimension} className="tag tabular-nums">
+                {d.dimension} · {d.weight}
               </span>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Skill list */}
-        <div className="detail-section" style={{ display: "flex", flexDirection: "column" }}>
-          <h3>需要关注的 Skill</h3>
-          <div style={{ flex: 1, overflow: "auto" }}>
-            {MOCK_SKILLS.filter(s => s.issues > 0).length === 0 ? (
-              <div className="empty-state" style={{ padding: "40px 0" }}>
-                <h3>暂无需要关注的 Skill</h3>
-                <p>所有 Skill 均通过质量检测</p>
-              </div>
-            ) : (
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
-                <thead>
-                  <tr style={{ borderBottom: "1px solid var(--line)", color: "var(--muted)" }}>
-                    <th style={{ textAlign: "left", padding: "6px 8px", fontWeight: 600 }}>Skill 名</th>
-                    <th style={{ textAlign: "center", padding: "6px 8px", fontWeight: 600 }}>评分</th>
-                    <th style={{ textAlign: "center", padding: "6px 8px", fontWeight: 600 }}>问题数</th>
-                    <th style={{ textAlign: "right", padding: "6px 8px", fontWeight: 600 }}>操作</th>
+        <section className="detail-section">
+          <div className="section-title-row">
+            <h2>评估得分与待优化队列</h2>
+            <span className="tag">按得分排序</span>
+          </div>
+          <div className="data-table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Skill 标识符</th>
+                  <th className="num-col">综合评分</th>
+                  <th className="num-col">告警项</th>
+                  <th className="act-col">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MOCK_SKILLS.map((s) => (
+                  <tr key={s.name}>
+                    <td className="mono-id">{s.name}</td>
+                    <td className="num-col tabular-nums">
+                      <span
+                        className={`score-pill ${
+                          s.score >= 85 ? "pass" : s.score >= 75 ? "warn" : "fail"
+                        }`}
+                      >
+                        {s.score}
+                      </span>
+                    </td>
+                    <td className="num-col tabular-nums">{s.issues}</td>
+                    <td className="act-col">
+                      <Link href={withLocale(locale, `/catalog/${s.name}`)} className="link-arrow-sm">
+                        查看 <ArrowRight size={12} />
+                      </Link>
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {MOCK_SKILLS.map(s => (
-                    <tr key={s.name} style={{ borderBottom: "1px solid var(--line)" }}>
-                      <td style={{ padding: "8px", fontWeight: 600 }}>{s.name}</td>
-                      <td style={{ padding: "8px", textAlign: "center" }}>
-                        <span style={{
-                          color: s.score >= 85 ? "var(--signal-green)" : s.score >= 70 ? "var(--brass-gold)" : "var(--customs-red)",
-                          fontWeight: 700,
-                        }}>
-                          {s.score}
-                        </span>
-                      </td>
-                      <td style={{ padding: "8px", textAlign: "center", color: s.issues > 0 ? "var(--customs-red)" : "var(--muted)" }}>
-                        {s.issues}
-                      </td>
-                      <td style={{ padding: "8px", textAlign: "right" }}>
-                        <Link
-                          href={`/catalog/${s.name}`}
-                          style={{
-                            color: "var(--accent)", fontWeight: 600, fontSize: 11,
-                            textDecoration: "none",
-                          }}
-                        >
-                          查看 →
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </section>
       </div>
 
-      {/* Score Distribution Summary */}
-      <div className="detail-section">
-        <h3>评分分布</h3>
-        <div style={{ display: "flex", gap: 4, height: 32, borderRadius: "var(--r-sm)", overflow: "hidden" }}>
-          <div style={{ flex: 3, background: "var(--signal-green)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#fff" }}>
-            ≥ 85: 72
-          </div>
-          <div style={{ flex: 1, background: "var(--brass-gold)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#fff" }}>
-            70-84: 8
-          </div>
-          <div style={{ flex: 0.1, background: "var(--customs-red)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#fff" }}>
-            &lt; 70: 1
-          </div>
+      <section className="detail-section" style={{ marginTop: 18 }}>
+        <div className="section-title-row">
+          <h2>全库质量梯队分布</h2>
+          <span className="tabular-nums">准入红线：Score ≥ 85 且 Zero Error</span>
         </div>
-      </div>
+        <div className="segmented-meter" aria-label="评分分布比例条">
+          <div className="meter-seg pass" style={{ flex: 72 }} />
+          <div className="meter-seg warn" style={{ flex: 8 }} />
+          <div className="meter-seg fail" style={{ flex: 2 }} />
+        </div>
+        <div className="meter-legend">
+          <span className="meter-legend-item">
+            <span className="domain-dot" style={{ background: "var(--signal-green)" }} />
+            优秀准入 (≥ 85 分): <strong className="tabular-nums">72 个 (88.9%)</strong>
+          </span>
+          <span className="meter-legend-item">
+            <span className="domain-dot" style={{ background: "var(--brass-gold)" }} />
+            待复核优化 (70–84 分): <strong className="tabular-nums">8 个 (9.9%)</strong>
+          </span>
+          <span className="meter-legend-item">
+            <span className="domain-dot" style={{ background: "var(--customs-red)" }} />
+            阻断重构 (&lt; 70 分): <strong className="tabular-nums">1 个 (1.2%)</strong>
+          </span>
+        </div>
+      </section>
     </>
   );
 }

@@ -2,6 +2,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useLocale } from "next-intl";
+import { ArrowLeft, Waypoints } from "lucide-react";
+import { api } from "@/lib/api";
+import { withLocale } from "@/lib/locale-path";
 
 export default function LoginPage() {
   const [tab, setTab] = useState<"login" | "register">("login");
@@ -12,37 +16,29 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const locale = useLocale();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
     try {
-      const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-      let res: Response;
+      let json: { data: { access_token: string; user: Record<string, unknown> } };
       if (tab === "login") {
-        res = await fetch(`${API_BASE}/api/auth/login`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ username, password }),
-        });
+        json = await api.login(username, password);
       } else {
-        res = await fetch(`${API_BASE}/api/auth/register`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ username, password, email: email || undefined, display_name: displayName }),
+        json = await api.register({
+          username,
+          password,
+          email: email || undefined,
+          display_name: displayName || undefined,
         });
-      }
-      const json = await res.json();
-      if (!res.ok) {
-        setError(json.detail || "操作失败");
-        return;
       }
       localStorage.setItem("lute_token", json.data.access_token);
       localStorage.setItem("lute_user", JSON.stringify(json.data.user));
-      router.push("/");
-    } catch {
-      setError("网络错误，请检查后端是否运行");
+      router.push(withLocale(locale, "/"));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "网络错误，请检查后端是否运行");
     } finally {
       setLoading(false);
     }
@@ -52,22 +48,39 @@ export default function LoginPage() {
     <div className="login-page">
       <div className="login-card">
         <div className="login-header">
-          <h1>路特星链</h1>
-          <p className="login-subtitle">登录以使用全部功能</p>
+          <div className="login-brand-row">
+            <span className="brand-mark" aria-hidden="true">
+              <Waypoints size={17} strokeWidth={2.1} />
+            </span>
+            <h1>路特星链</h1>
+          </div>
+          <p className="login-subtitle">登录以管理工作区、运行链路并导出报告</p>
         </div>
 
-        <div className="login-tabs">
+        <div className="login-tabs" role="tablist">
           <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "login"}
             className={`login-tab ${tab === "login" ? "active" : ""}`}
-            onClick={() => { setTab("login"); setError(""); }}
+            onClick={() => {
+              setTab("login");
+              setError("");
+            }}
           >
-            登录
+            账号登录
           </button>
           <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "register"}
             className={`login-tab ${tab === "register" ? "active" : ""}`}
-            onClick={() => { setTab("register"); setError(""); }}
+            onClick={() => {
+              setTab("register");
+              setError("");
+            }}
           >
-            注册
+            创建账号
           </button>
         </div>
 
@@ -76,7 +89,9 @@ export default function LoginPage() {
             <label htmlFor="username">用户名</label>
             <input
               id="username"
+              name="username"
               type="text"
+              autoComplete="username"
               placeholder="输入用户名"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
@@ -90,7 +105,10 @@ export default function LoginPage() {
               <label htmlFor="email">邮箱（可选）</label>
               <input
                 id="email"
+                name="email"
                 type="email"
+                autoComplete="email"
+                inputMode="email"
                 placeholder="输入邮箱"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -103,7 +121,9 @@ export default function LoginPage() {
               <label htmlFor="displayName">显示名称（可选）</label>
               <input
                 id="displayName"
+                name="name"
                 type="text"
+                autoComplete="name"
                 placeholder="输入显示名称"
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
@@ -115,8 +135,10 @@ export default function LoginPage() {
             <label htmlFor="password">密码</label>
             <input
               id="password"
+              name="password"
               type="password"
-              placeholder="输入密码"
+              autoComplete={tab === "login" ? "current-password" : "new-password"}
+              placeholder="输入密码（不少于 6 位）"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -126,142 +148,17 @@ export default function LoginPage() {
 
           {error && <div className="login-error">{error}</div>}
 
-          <button className="login-submit" type="submit" disabled={loading}>
-            {loading ? "处理中..." : tab === "login" ? "登录" : "注册"}
+          <button className="btn-primary login-submit" type="submit" disabled={loading}>
+            {loading ? "处理中..." : tab === "login" ? "登录控制台" : "注册并登录"}
           </button>
         </form>
 
         <div className="login-footer">
-          <Link href="/">返回首页</Link>
+          <Link href={withLocale(locale, "/")} className="back-link">
+            <ArrowLeft size={13} />返回首页
+          </Link>
         </div>
       </div>
-
-      <style>{`
-        .login-page {
-          min-height: 100vh;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-          padding: 20px;
-        }
-        .login-card {
-          background: #1e293b;
-          border: 1px solid #334155;
-          border-radius: 16px;
-          padding: 40px;
-          width: 100%;
-          max-width: 420px;
-          box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-        }
-        .login-header {
-          text-align: center;
-          margin-bottom: 32px;
-        }
-        .login-header h1 {
-          font-size: 28px;
-          color: #f1f5f9;
-          margin: 0 0 8px;
-        }
-        .login-subtitle {
-          color: #94a3b8;
-          font-size: 14px;
-          margin: 0;
-        }
-        .login-tabs {
-          display: flex;
-          gap: 0;
-          margin-bottom: 24px;
-          border-radius: 8px;
-          overflow: hidden;
-          border: 1px solid #334155;
-        }
-        .login-tab {
-          flex: 1;
-          padding: 10px;
-          background: #0f172a;
-          color: #94a3b8;
-          border: none;
-          cursor: pointer;
-          font-size: 15px;
-          transition: all 0.2s;
-        }
-        .login-tab.active {
-          background: #3b82f6;
-          color: #fff;
-        }
-        .login-form {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-        }
-        .form-group {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-        }
-        .form-group label {
-          color: #cbd5e1;
-          font-size: 13px;
-          font-weight: 500;
-        }
-        .form-group input {
-          background: #0f172a;
-          border: 1px solid #334155;
-          border-radius: 8px;
-          padding: 10px 14px;
-          color: #f1f5f9;
-          font-size: 14px;
-          outline: none;
-          transition: border-color 0.2s;
-        }
-        .form-group input:focus {
-          border-color: #3b82f6;
-        }
-        .form-group input::placeholder {
-          color: #64748b;
-        }
-        .login-error {
-          background: rgba(239,68,68,0.1);
-          border: 1px solid rgba(239,68,68,0.3);
-          color: #fca5a5;
-          padding: 10px 14px;
-          border-radius: 8px;
-          font-size: 13px;
-        }
-        .login-submit {
-          background: #3b82f6;
-          color: #fff;
-          border: none;
-          border-radius: 8px;
-          padding: 12px;
-          font-size: 15px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: background 0.2s;
-          margin-top: 8px;
-        }
-        .login-submit:hover {
-          background: #2563eb;
-        }
-        .login-submit:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
-        }
-        .login-footer {
-          text-align: center;
-          margin-top: 20px;
-        }
-        .login-footer a {
-          color: #64748b;
-          font-size: 13px;
-          text-decoration: none;
-          transition: color 0.2s;
-        }
-        .login-footer a:hover {
-          color: #94a3b8;
-        }
-      `}</style>
     </div>
   );
 }

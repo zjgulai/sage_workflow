@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { AlertOctagon } from "lucide-react";
 
 export default function LocaleError({
   error,
@@ -22,33 +23,18 @@ export default function LocaleError({
   }, [error]);
 
   return (
-    <div style={{ padding: 60, textAlign: "center" }}>
-      <div style={{ fontSize: 48, marginBottom: 16 }}>⚠️</div>
-      <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 8 }}>页面出现错误</h2>
-      <p style={{ color: "var(--muted)", marginBottom: 20, maxWidth: 500, margin: "0 auto" }}>
-        {error.message || "发生了未知错误"}
-      </p>
-      <div style={{ display: "flex", gap: 10, justifyContent: "center", marginTop: 20 }}>
-        <button onClick={reset} className="btn-primary">重试</button>
-        <button onClick={() => (window.location.href = "/")} className="btn-secondary">返回首页</button>
+    <div className="error-state-panel">
+      <div className="error-state-badge" aria-hidden="true">
+        <AlertOctagon size={24} strokeWidth={1.8} />
+      </div>
+      <h2>页面出现错误</h2>
+      <p>{error.message || "发生了未知错误"}</p>
+      <div className="error-state-actions">
+        <button onClick={reset} className="btn-primary" type="button">重试</button>
+        <button onClick={() => (window.location.href = "/")} className="btn-secondary" type="button">返回首页</button>
       </div>
       {process.env.NODE_ENV === "development" && error.stack && (
-        <pre
-          style={{
-            marginTop: 20,
-            padding: 16,
-            background: "var(--panel-2)",
-            borderRadius: "var(--r-lg)",
-            fontSize: 11,
-            textAlign: "left",
-            maxWidth: 600,
-            margin: "20px auto 0",
-            overflow: "auto",
-            maxHeight: 200,
-          }}
-        >
-          {error.stack}
-        </pre>
+        <pre className="error-state-stack">{error.stack}</pre>
       )}
     </div>
   );

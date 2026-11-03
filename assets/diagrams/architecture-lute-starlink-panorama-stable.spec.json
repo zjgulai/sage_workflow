@@ -1,0 +1,391 @@
+{
+  "lang": "zh-CN",
+  "width": 1240,
+  "pageTitle": "路特星链 (Lute Starlink) 产品与技术架构全景图",
+  "title": "路特星链 · Lute Starlink  ·  {am:Skill 生产闭环} × {gr:Fail-Closed 治理控制面} × {bl:12 页全栈应用台}",
+  "subtitle": "来源：lute_skills_starlink 仓库真源（docs/architecture/* + layout/* + skills/* + src/*） · 结构：四层全景（研发治理 → 编译门禁 → 后端引擎 → 前端产品台）",
+  "layers": [
+    { "id": "factory", "label": "Skill 生产与资产闭环 (skills/)", "color": "amber" },
+    { "id": "gov", "label": "Fail-Closed 治理控制面 (layout/)", "color": "green" },
+    { "id": "backend", "label": "FastAPI 后端引擎 (src/backend/)", "color": "cyan" },
+    { "id": "frontend", "label": "Next.js 15 产品应用台 (src/frontend/)", "color": "blue" },
+    { "id": "ext", "label": "多模型桥接与数据存储", "color": "purple" }
+  ],
+  "flows": [
+    { "id": "compile", "label": "编译投影与门禁校验", "color": "green" },
+    { "id": "api", "label": "REST API / 业务调用", "color": "blue" },
+    { "id": "exec", "label": "工作流编排与脚本执行", "color": "cyan" },
+    { "id": "loop", "label": "评估优化反馈闭环", "color": "amber", "dash": true },
+    { "id": "bridge", "label": "外部适配与模型转换", "color": "purple", "dash": true }
+  ],
+  "groups": [
+    {
+      "id": "g-gov",
+      "label": "Fail-Closed 治理控制面 · layout/ · Catalog ≠ Candidate ≠ Activated",
+      "color": "green",
+      "solid": true,
+      "labelRight": true,
+      "x": 10,
+      "y": 420,
+      "w": 1220,
+      "h": 170
+    },
+    {
+      "id": "g-frontend",
+      "label": "Next.js 15 产品矩阵 (:3000)",
+      "color": "blue",
+      "labelRight": true,
+      "x": 10,
+      "y": 910,
+      "w": 1220,
+      "h": 212
+    }
+  ],
+  "nodes": [
+    {
+      "id": "creator",
+      "short": "Creator",
+      "layer": "factory",
+      "x": 16,
+      "y": 204,
+      "w": 268,
+      "title": "lute-skills-creator",
+      "sub": "skills/lute-skills-creator/",
+      "pipeline": ["RED", "GREEN", "CSO 触发"],
+      "lines": ["Universal Skill Schema v1.1", "validate-skill.py 结构校验"]
+    },
+    {
+      "id": "eval-opt",
+      "short": "Eval+Opt",
+      "layer": "factory",
+      "x": 328,
+      "y": 204,
+      "w": 268,
+      "title": "lute-skills-eval & opt",
+      "sub": "六维质量评估 ⇄ 自动优化闭环",
+      "lines": [
+        "Schema / Frontmatter / Body / 方法论",
+        "准入门槛 Score >= 85 · 零错误"
+      ]
+    },
+    {
+      "id": "catalog-assets",
+      "short": "Catalog",
+      "layer": "factory",
+      "x": 640,
+      "y": 204,
+      "w": 284,
+      "status": "ok",
+      "statusText": "81 Active",
+      "title": "Skills 正式资产库 & _shared",
+      "sub": "skills/ (81) · entrypoints (72)",
+      "lines": [
+        "7 大业务域 · 5 大 Hub 编排器",
+        "_shared: llm_pipeline / data_validator"
+      ]
+    },
+    {
+      "id": "model-bridge",
+      "short": "Bridge",
+      "layer": "ext",
+      "dashed": true,
+      "x": 968,
+      "y": 204,
+      "w": 256,
+      "title": "跨模型联盟与孵化区",
+      "sub": "convert-for-model.py · 孵化区",
+      "lines": [
+        "原生：Claude · Kimi · Cursor",
+        "桥接：GPT · MiniMax | under_review"
+      ]
+    },
+    {
+      "id": "raw-sources",
+      "short": "RawMaps",
+      "layer": "gov",
+      "x": 16,
+      "y": 444,
+      "w": 268,
+      "title": "权威分类与图谱源",
+      "sub": "layout/ 手工维护真源",
+      "lines": [
+        "skills_structure.csv (业务分类总表)",
+        "discovery_contexts.yaml (双层策略)",
+        "graph-node / edge / route-map.csv"
+      ]
+    },
+    {
+      "id": "sync-pipeline",
+      "short": "SyncCompiler",
+      "layer": "gov",
+      "x": 328,
+      "y": 444,
+      "w": 268,
+      "title": "归一化与编译管线",
+      "sub": "layout/scripts/sync_*.py",
+      "pipeline": ["sync", "maps", "registry"],
+      "lines": ["显式 alias 归一 · 禁止推断依赖边"]
+    },
+    {
+      "id": "runtime-registry",
+      "short": "Registry",
+      "layer": "gov",
+      "x": 640,
+      "y": 444,
+      "w": 284,
+      "status": "ok",
+      "statusText": "Fail-Closed",
+      "title": "Runtime Registry (只读投影)",
+      "sub": "layout/skill_runtime_registry.yaml",
+      "lines": [
+        "84 图节点 · 84 归一化边 · 17 路由行",
+        "4 VOC Candidates (Typed Contract)",
+        "7 未归图节点隔离于 CATALOG_UNASSIGNED"
+      ]
+    },
+    {
+      "id": "gov-gates",
+      "short": "S0-S6 Gates",
+      "layer": "gov",
+      "x": 968,
+      "y": 444,
+      "w": 256,
+      "title": "S0–S6 门禁与评测套件",
+      "sub": "validate_* & evaluate_*.py",
+      "lines": [
+        "S0 Catalog 闭合 · S1 Recall 评测",
+        "S2 VOC 4×4 合同校验 · Pyright 检查"
+      ]
+    },
+    {
+      "id": "api-services",
+      "short": "CoreServices",
+      "layer": "backend",
+      "x": 16,
+      "y": 662,
+      "w": 368,
+      "title": "领域查询与路由服务",
+      "sub": "src/backend/app/api/ + services/",
+      "rows": [
+        { "id": "svc-index", "name": "SkillIndex", "desc": "Catalog 检索 · Hub 聚合", "color": "cyan", "bright": true },
+        { "id": "svc-route", "name": "ContextRouting", "desc": "通用澄清 vs VOC 候选路由", "color": "green", "bright": true },
+        { "id": "svc-graph", "name": "GraphData", "desc": "84 节点/边与 4 条工作流", "color": "blue" }
+      ]
+    },
+    {
+      "id": "runner-engine",
+      "short": "SkillRunner",
+      "layer": "backend",
+      "x": 428,
+      "y": 662,
+      "w": 384,
+      "status": "ok",
+      "statusText": "FastAPI :8000",
+      "title": "工作流与执行引擎",
+      "sub": "Workspaces · Uploads · SkillRunner · Reports",
+      "pipeline": ["Workspace", "Upload", "SkillRunner", "Report"],
+      "lines": [
+        "子进程沙箱调度 scripts/core.py & run.py",
+        "生成 Go/Hold/No-Go 裁决、证据链与 PDF 报告"
+      ]
+    },
+    {
+      "id": "db-adapters",
+      "short": "SQLite+Adapters",
+      "layer": "ext",
+      "x": 856,
+      "y": 662,
+      "w": 368,
+      "title": "SQLite 持久化 & 外部适配器",
+      "sub": "data/lute.db (SQLAlchemy) · app/adapters/",
+      "rows": [
+        { "id": "db-orm", "name": "SQLite ORM", "desc": "Workspace / Run / Job / User", "color": "amber", "bright": true },
+        { "id": "ext-adap", "name": "BaseAdapter", "desc": "Amazon · Reddit · YouTube", "color": "purple" },
+        { "id": "sec-auth", "name": "Auth & Audit", "desc": "JWT 认证 · RBAC · 安全审计", "color": "cyan" }
+      ]
+    },
+    {
+      "id": "fe-discover",
+      "short": "DiscoverUI",
+      "layer": "frontend",
+      "x": 16,
+      "y": 936,
+      "w": 276,
+      "title": "认知与发现产品群",
+      "sub": "Persuade & Explore Surfaces",
+      "rows": [
+        { "id": "p-home", "name": "/ 首页", "desc": "品牌叙事 · 能力入口", "color": "green", "bright": true },
+        { "id": "p-cat", "name": "/catalog", "desc": "星链广场 · 详情合同", "color": "blue" },
+        { "id": "p-mkt", "name": "/market", "desc": "Skill 市场 · 本地安装", "color": "amber" }
+      ]
+    },
+    {
+      "id": "fe-orchestrate",
+      "short": "OrchestrateUI",
+      "layer": "frontend",
+      "x": 324,
+      "y": 936,
+      "w": 276,
+      "title": "路由与编排产品群",
+      "sub": "Topology & Intent Routing",
+      "rows": [
+        { "id": "p-wf", "name": "/workflows", "desc": "业务连廊 · 4 大决策链", "color": "cyan", "bright": true },
+        { "id": "p-graph", "name": "/graph", "desc": "D3 图谱 · 节点探查", "color": "green" },
+        { "id": "p-chat", "name": "/chat", "desc": "链上对话 · 意图路由", "color": "blue" }
+      ]
+    },
+    {
+      "id": "fe-execute",
+      "short": "ExecuteUI",
+      "layer": "frontend",
+      "x": 632,
+      "y": 936,
+      "w": 276,
+      "title": "执行与交付产品群",
+      "sub": "Operate & Verdict Surfaces",
+      "rows": [
+        { "id": "p-run", "name": "/run", "desc": "执行工作台 · 四步闭环", "color": "green", "bright": true },
+        { "id": "p-rep", "name": "/reports", "desc": "裁决报告 · PDF 导出", "color": "amber", "bright": true },
+        { "id": "p-auth", "name": "/login", "desc": "认证 · Cmd+K 检索", "color": "cyan" }
+      ]
+    },
+    {
+      "id": "fe-govern",
+      "short": "GovernUI",
+      "layer": "frontend",
+      "x": 940,
+      "y": 936,
+      "w": 284,
+      "title": "治理与演进产品群",
+      "sub": "Read & Telemetry Surfaces",
+      "rows": [
+        { "id": "p-diag", "name": "/diagnostic", "desc": "诊断中心 · 六维雷达", "color": "amber", "bright": true },
+        { "id": "p-eco", "name": "/ecosystem", "desc": "生态报告 · 域深度", "color": "cyan" },
+        { "id": "p-road", "name": "/roadmap", "desc": "路线图 · 覆盖矩阵", "color": "blue" }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "creator.r",
+      "to": "eval-opt.l",
+      "flow": "compile"
+    },
+    {
+      "from": "eval-opt.t",
+      "to": "creator.t",
+      "flow": "loop",
+      "rail": "y:184",
+      "label": "YAML 评估回写与自动优化",
+      "labelSide": "below"
+    },
+    {
+      "from": "eval-opt.r",
+      "to": "catalog-assets.l",
+      "flow": "compile"
+    },
+    {
+      "from": "catalog-assets.r",
+      "to": "model-bridge.l",
+      "flow": "bridge"
+    },
+    {
+      "from": "raw-sources.r",
+      "to": "sync-pipeline.l",
+      "flow": "compile"
+    },
+    {
+      "from": "catalog-assets.b@60px",
+      "to": "sync-pipeline.t",
+      "flow": "compile",
+      "mid": 390,
+      "label": "扫描 81 Skills 元数据",
+      "labelPos": [480, 384]
+    },
+    {
+      "from": "sync-pipeline.r",
+      "to": "runtime-registry.l",
+      "flow": "compile"
+    },
+    {
+      "from": "runtime-registry.r",
+      "to": "gov-gates.l",
+      "flow": "compile",
+      "arrow": "both"
+    },
+    {
+      "from": "raw-sources.b",
+      "to": "api-services.t@70px",
+      "flow": "compile",
+      "label": "分类与路由表",
+      "labelSide": "left"
+    },
+    {
+      "from": "runtime-registry.b@40px",
+      "to": "api-services.t@-50px",
+      "flow": "compile",
+      "mid": 624,
+      "label": "Candidate 策略与图谱",
+      "labelPos": [420, 616]
+    },
+    {
+      "from": "catalog-assets.b@16px",
+      "to": "runner-engine.t@180px",
+      "flow": "exec",
+      "via": [[616, 368], [616, 616]],
+      "label": "调度 72 标准脚本",
+      "labelPos": [540, 638]
+    },
+    {
+      "from": "api-services.r",
+      "to": "runner-engine.l",
+      "flow": "exec"
+    },
+    {
+      "from": "runner-engine.r",
+      "to": "db-adapters.l",
+      "flow": "exec",
+      "arrow": "both"
+    },
+    {
+      "from": "api-services.b@120px",
+      "to": "fe-discover.t@120px",
+      "flow": "api",
+      "label": "/api/home · /skills",
+      "labelPos": [136, 874]
+    },
+    {
+      "from": "api-services.b@-40px",
+      "to": "fe-orchestrate.t",
+      "flow": "api",
+      "mid": 880,
+      "label": "/workflows · /graph · /chat",
+      "labelPos": [430, 874]
+    },
+    {
+      "from": "runner-engine.b",
+      "to": "fe-execute.t",
+      "flow": "exec",
+      "mid": 880,
+      "label": "/workspaces · /uploads · /reports",
+      "labelPos": [710, 874]
+    },
+    {
+      "from": "db-adapters.b@24px",
+      "to": "fe-govern.t@24px",
+      "flow": "api",
+      "via": [[924, 880], [924, 922]],
+      "label": "统计聚合与安全审计",
+      "labelPos": [936, 874]
+    }
+  ],
+  "log": {
+    "title": "端到端全链路数据流与治理门禁轨迹 (Live Trace)",
+    "live": { "rows": 6 }
+  },
+  "footer": {
+    "cwd": "~/project/lute_skills_starlink",
+    "cmd": "python layout/scripts/sync_runtime_registry.py && docker compose up --build",
+    "note": "真源锚定：docs/architecture/* · layout/skill_runtime_registry.yaml · src/backend (:8000) · src/frontend (:3000)"
+  }
+}
