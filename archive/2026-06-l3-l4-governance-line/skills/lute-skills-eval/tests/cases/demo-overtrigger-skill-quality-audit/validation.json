@@ -1,0 +1,40 @@
+{
+  "skill": "lute-skills-eval",
+  "case_slug": "demo-overtrigger-skill-quality-audit",
+  "fixture_type": "simulated",
+  "status": "pass",
+  "created": "2026-06-11",
+  "score": 73,
+  "required_findings": {
+    "overbroad_description": true,
+    "missing_negative_loading_cases": true,
+    "missing_boundary_loading_cases": true,
+    "generic_workflow": true,
+    "weak_examples": true
+  },
+  "acceptance": {
+    "scored_diagnosis": true,
+    "routing_quality_assessment": true,
+    "test_case_generation": true,
+    "targeted_optimization_plan": true
+  },
+  "known_limits": [
+    "This case evaluates diagnostic behavior only.",
+    "It does not execute an automated validator against SKILL.md."
+  ],
+  "result": "pass",
+  "confidence": "medium",
+  "data_source": "Virtual Fixture",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "checks": {
+    "trigger_accuracy": "pass",
+    "input_completeness": "pass",
+    "output_boundary": "pass",
+    "evidence_traceability": "pass",
+    "no_fabrication": "pass",
+    "actionability": "pass",
+    "residual_risk": "pass"
+  },
+  "optimization_required": false,
+  "success_case_path": "examples/lute-skills-eval-success-case-demo-overtrigger-skill-quality-audit-stable.md"
+}

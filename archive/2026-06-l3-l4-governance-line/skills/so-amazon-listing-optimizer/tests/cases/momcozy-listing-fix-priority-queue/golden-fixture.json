@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9e.v1",
+  "skill": "so-amazon-listing-optimizer",
+  "case_slug": "momcozy-listing-fix-priority-queue",
+  "contract_type": "amazon_listing_fix_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "listing_component",
+    "priority",
+    "fix_direction",
+    "keyword_role",
+    "claim_source",
+    "compliance_guardrail",
+    "publish_boundary"
+  ],
+  "contract_rules": [
+    "title fixes must respect the first 80 characters",
+    "backend keywords must avoid trademark or competitor brand terms",
+    "claim_source is required for every product benefit",
+    "publish_boundary must state no Amazon update was made"
+  ],
+  "failure_modes": [
+    "title stuffed with unsupported claims",
+    "backend keyword includes brand-infringing term",
+    "fixture fix written as published listing update"
+  ],
+  "forbidden_claims": [
+    "Do not claim the Amazon listing was published.",
+    "Do not claim conversion lift.",
+    "Do not claim Amazon compliance approval."
+  ],
+  "evidence_boundary": "fixture-only listing fix contract; no Seller Central write, approval, or conversion proof"
+}

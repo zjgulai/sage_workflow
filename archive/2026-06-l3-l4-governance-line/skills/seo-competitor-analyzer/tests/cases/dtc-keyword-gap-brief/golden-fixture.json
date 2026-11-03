@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9i.v1",
+  "skill": "seo-competitor-analyzer",
+  "case_slug": "dtc-keyword-gap-brief",
+  "contract_type": "seo_competitor_keyword_gap_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "page",
+    "gap",
+    "content_opportunity",
+    "priority",
+    "strategy_note",
+    "serp_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "keyword gaps must remain fixture leads until live SERP checks confirm opportunity",
+    "content opportunities must map to decision anxieties, not only product specs",
+    "FAQ strategy must cover cleaning, battery, temperature, or daycare prep when relevant",
+    "serp_boundary must state no ranking, traffic, backlink, or named competitor claim is made"
+  ],
+  "failure_modes": [
+    "fixture keyword gap treated as live SERP opportunity",
+    "ranking or traffic claim made without SEO tool evidence",
+    "real competitor site named without source verification"
+  ],
+  "forbidden_claims": [
+    "Do not claim ranking or traffic.",
+    "Do not claim backlink evidence.",
+    "Do not name real competitor sites."
+  ],
+  "evidence_boundary": "fixture-only SEO competitor contract; no live SERP check, ranking, traffic, backlink, or real competitor proof"
+}

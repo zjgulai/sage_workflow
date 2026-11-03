@@ -1,0 +1,87 @@
+{
+  "schema_version": "2026-06-15.historical-skill-name-governance.v1",
+  "created": "2026-06-15",
+  "updated": "2026-06-15",
+  "governance_scope": "plan-only historical skill-name governance; no file move or deletion",
+  "mutation_performed": false,
+  "file_move_performed": false,
+  "file_delete_performed": false,
+  "mapping_count": 4,
+  "open_action_count": 0,
+  "status_counts": {
+    "archived": 4
+  },
+  "blocking_issue_count": 0,
+  "strict_gate_status": "pass",
+  "issues": [],
+  "entries": [
+    {
+      "legacy_skill": "bm-seo-geo-optimizer",
+      "preferred_skill": "seo-geo-optimizer",
+      "decision": "archive legacy template after references point to preferred skill",
+      "legacy_active": false,
+      "preferred_active": true,
+      "legacy_archive_present": true,
+      "legacy_catalog_references": 0,
+      "preferred_catalog_references": 4,
+      "reference_paths": [
+        "docs/skill-deprecation.md",
+        "layout/skills_master_index.yaml",
+        "layout/skills_structure.csv"
+      ],
+      "governance_status": "archived",
+      "next_action": "keep archive record and ensure active references no longer point to the legacy name"
+    },
+    {
+      "legacy_skill": "cbec-jungle-scout-analyzer",
+      "preferred_skill": "cbec-product-data-analyzer",
+      "decision": "restore or create preferred generic product-data skill before retiring vendor-bound legacy name",
+      "legacy_active": false,
+      "preferred_active": true,
+      "legacy_archive_present": true,
+      "legacy_catalog_references": 0,
+      "preferred_catalog_references": 1,
+      "reference_paths": [
+        "docs/skill-deprecation.md",
+        "layout/skills_master_index.yaml",
+        "layout/skills_structure.csv"
+      ],
+      "governance_status": "archived",
+      "next_action": "keep archive record and ensure active references no longer point to the legacy name"
+    },
+    {
+      "legacy_skill": "scm-inventory-forecast-expert",
+      "preferred_skill": "scm-inventory-forecaster",
+      "decision": "archive legacy template after references point to preferred skill",
+      "legacy_active": false,
+      "preferred_active": true,
+      "legacy_archive_present": true,
+      "legacy_catalog_references": 0,
+      "preferred_catalog_references": 3,
+      "reference_paths": [
+        "docs/skill-deprecation.md",
+        "layout/skills_master_index.yaml",
+        "layout/skills_structure.csv"
+      ],
+      "governance_status": "archived",
+      "next_action": "keep archive record and ensure active references no longer point to the legacy name"
+    },
+    {
+      "legacy_skill": "scm-supplier-evaluation",
+      "preferred_skill": "scm-supplier-evaluator",
+      "decision": "archive legacy template after references point to preferred skill",
+      "legacy_active": false,
+      "preferred_active": true,
+      "legacy_archive_present": true,
+      "legacy_catalog_references": 0,
+      "preferred_catalog_references": 2,
+      "reference_paths": [
+        "docs/skill-deprecation.md",
+        "layout/skills_master_index.yaml",
+        "layout/skills_structure.csv"
+      ],
+      "governance_status": "archived",
+      "next_action": "keep archive record and ensure active references no longer point to the legacy name"
+    }
+  ]
+}

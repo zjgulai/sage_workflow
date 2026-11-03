@@ -1,0 +1,34 @@
+{
+  "schema_version": "2026-06-12.batch9e.v1",
+  "skill": "cbec-product-attribute-analyzer",
+  "case_slug": "momcozy-attribute-gap-map",
+  "contract_type": "product_attribute_gap_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "attribute_group",
+    "attribute_name",
+    "platform_mapping",
+    "missing_status",
+    "evidence_required",
+    "compliance_flag",
+    "collection_owner",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "attributes must be grouped into physical, usage, compatibility, care, claim, marketplace fields",
+    "claim attributes require source evidence and compliance review",
+    "platform_mapping must distinguish Amazon, Etsy, and Shopify",
+    "missing attributes must map to a collection owner"
+  ],
+  "failure_modes": [
+    "claim attribute treated as verified specification",
+    "platform mapping omitted",
+    "missing attribute has no owner"
+  ],
+  "forbidden_claims": [
+    "Do not claim real product specs were verified.",
+    "Do not claim certification status.",
+    "Do not claim marketplace fields were completed."
+  ],
+  "evidence_boundary": "fixture-only attribute gap contract; no real specification verification, certification proof, or platform field update"
+}

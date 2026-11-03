@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9e.v1",
+  "skill": "cbec-category-sourcing-report",
+  "case_slug": "momcozy-category-sourcing-snapshot",
+  "contract_type": "category_sourcing_snapshot_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "supplier_type",
+    "moq_tier",
+    "risk_area",
+    "inquiry_question",
+    "evidence_required",
+    "sample_test",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "supplier_type must distinguish factory and assembler roles",
+    "MOQ tiers must be labeled assumptions before inquiry",
+    "risk_area must include material safety, odor, durability, seam strength, tolerance, packaging claim",
+    "inquiry_question must map to evidence_required"
+  ],
+  "failure_modes": [
+    "supplier assumed available",
+    "MOQ treated as quoted price",
+    "sample test omitted from sourcing risk"
+  ],
+  "forbidden_claims": [
+    "Do not claim supplier availability.",
+    "Do not claim quote validity.",
+    "Do not claim sample qualification or landed cost."
+  ],
+  "evidence_boundary": "fixture-only sourcing snapshot contract; no supplier quote, sample validation, or landed-cost proof"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9f.v1",
+  "skill": "cbec-trend-timing-analyzer",
+  "case_slug": "momcozy-trend-entry-timing-brief",
+  "contract_type": "trend_entry_timing_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "timing_window",
+    "signal_strength",
+    "entry_recommendation",
+    "validation_cadence",
+    "monitoring_signal",
+    "proof_gap",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "timing_window must be early validation unless live trend evidence is supplied",
+    "signal_strength must include proof_gap",
+    "entry_recommendation must not become full launch without cross-source evidence",
+    "monitoring_signal must cover keywords, content volume, competitor changes, reviews, and supply lead time"
+  ],
+  "failure_modes": [
+    "early validation framed as full launch",
+    "trend existence claimed from fixture only",
+    "monitoring plan lacks cross-source signals"
+  ],
+  "forbidden_claims": [
+    "Do not claim a real trend exists.",
+    "Do not claim the market window is open.",
+    "Do not claim launch timing is correct."
+  ],
+  "evidence_boundary": "fixture-only trend timing contract; no real trend, open market window, or launch timing proof"
+}

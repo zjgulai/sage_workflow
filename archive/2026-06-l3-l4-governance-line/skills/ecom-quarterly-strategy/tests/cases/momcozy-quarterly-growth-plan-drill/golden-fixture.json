@@ -1,0 +1,49 @@
+{
+  "schema_version": "2026-06-12.batch9c.v1",
+  "skill": "ecom-quarterly-strategy",
+  "case_slug": "momcozy-quarterly-growth-plan-drill",
+  "contract_type": "quarterly_strategy_kpi_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "quarter",
+    "quarter_revenue",
+    "target_revenue",
+    "target_attainment",
+    "run_rate_gap",
+    "channel_mix",
+    "growth_bets",
+    "guardrail_metrics",
+    "decision_gate",
+    "residual_risks"
+  ],
+  "metric_formulas": [
+    {
+      "name": "target_attainment",
+      "formula": "quarter_revenue / target_revenue"
+    },
+    {
+      "name": "run_rate_gap",
+      "formula": "target_revenue - quarter_revenue"
+    },
+    {
+      "name": "channel_mix_share",
+      "formula": "channel_revenue / quarter_revenue"
+    }
+  ],
+  "threshold_rules": [
+    "target_revenue <= 0 blocks attainment calculation",
+    "target_attainment < 0.85 requires recovery plan",
+    "any growth bet without owner or KPI is invalid"
+  ],
+  "failure_modes": [
+    "annual target not tied to quarter",
+    "channel mix omits DTC or Amazon basis",
+    "strategy action lacks measurable KPI"
+  ],
+  "forbidden_claims": [
+    "Do not claim leadership approval.",
+    "Do not claim live budget allocation.",
+    "Do not claim forecast accuracy from fixture data."
+  ],
+  "evidence_boundary": "fixture-only quarterly planning contract; no executive approval, live budget, or production forecast"
+}

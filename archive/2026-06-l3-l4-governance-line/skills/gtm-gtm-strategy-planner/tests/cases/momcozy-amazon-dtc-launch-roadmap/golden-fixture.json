@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9h.v1",
+  "skill": "gtm-gtm-strategy-planner",
+  "case_slug": "momcozy-amazon-dtc-launch-roadmap",
+  "contract_type": "amazon_dtc_launch_roadmap_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "phase",
+    "channel_role",
+    "launch_asset",
+    "kpi",
+    "gate",
+    "assumption_label",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "roadmap must separate Amazon demand capture from DTC education and bundle narrative",
+    "KPI values must remain dry-run assumptions until platform evidence is supplied",
+    "gate must include inventory, compliance, claim review, and review sampling prerequisites",
+    "launch_asset must not imply publishing or campaign activation"
+  ],
+  "failure_modes": [
+    "dry-run KPI treated as real launch result",
+    "channel roadmap implies campaign activation",
+    "gate omits inventory or compliance prerequisite"
+  ],
+  "forbidden_claims": [
+    "Do not claim real launch performance.",
+    "Do not claim campaign activation.",
+    "Do not claim Amazon or DTC demand was proven."
+  ],
+  "evidence_boundary": "fixture-only GTM roadmap contract; no real launch performance, campaign activation, or demand proof"
+}

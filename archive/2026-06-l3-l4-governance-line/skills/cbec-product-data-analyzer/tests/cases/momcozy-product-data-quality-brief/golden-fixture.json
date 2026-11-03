@@ -1,0 +1,34 @@
+{
+  "schema_version": "2026-06-12.batch9e.v1",
+  "skill": "cbec-product-data-analyzer",
+  "case_slug": "momcozy-product-data-quality-brief",
+  "contract_type": "product_data_quality_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "field_name",
+    "quality_dimension",
+    "score",
+    "issue_type",
+    "priority",
+    "sku_group",
+    "recommended_fix",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "quality_dimension must include completeness, consistency, claim evidence, marketplace readiness",
+    "P0 issues must include claim evidence or blocking missing dimensions",
+    "SKU grouping must preserve pouch, parts, and bundle distinctions",
+    "recommended_fix must avoid direct platform publish"
+  ],
+  "failure_modes": [
+    "quality score lacks dimension basis",
+    "SKU group merges incompatible item types",
+    "fixture quality score treated as PIM audit"
+  ],
+  "forbidden_claims": [
+    "Do not claim real PIM data quality.",
+    "Do not claim platform publish readiness.",
+    "Do not claim compliance approval."
+  ],
+  "evidence_boundary": "fixture-only product data quality contract; no live PIM audit, platform publish, or compliance approval"
+}

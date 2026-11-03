@@ -1,0 +1,49 @@
+{
+  "schema_version": "2026-06-12.batch9c.v1",
+  "skill": "ecom-monthly-review",
+  "case_slug": "momcozy-monthly-business-review-drill",
+  "contract_type": "monthly_business_review_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "month",
+    "gross_revenue",
+    "prior_month_revenue",
+    "mom_revenue_change",
+    "orders",
+    "aov",
+    "refund_rate",
+    "ad_spend_ratio",
+    "platform_mix",
+    "risk_register"
+  ],
+  "metric_formulas": [
+    {
+      "name": "mom_revenue_change",
+      "formula": "(gross_revenue - prior_month_revenue) / prior_month_revenue"
+    },
+    {
+      "name": "aov",
+      "formula": "gross_revenue / orders"
+    },
+    {
+      "name": "platform_mix_share",
+      "formula": "platform_revenue / gross_revenue"
+    }
+  ],
+  "threshold_rules": [
+    "prior_month_revenue <= 0 blocks MoM percentage",
+    "refund_rate >= 0.05 requires quality risk entry",
+    "single platform share >= 0.70 requires channel concentration note"
+  ],
+  "failure_modes": [
+    "prior period missing",
+    "mixed gross and net revenue basis",
+    "platform mix does not sum to 100 percent"
+  ],
+  "forbidden_claims": [
+    "Do not claim board-approved MBR.",
+    "Do not claim production finance close.",
+    "Do not claim actual platform performance was verified."
+  ],
+  "evidence_boundary": "fixture-only monthly review contract; no production finance close or platform API read"
+}

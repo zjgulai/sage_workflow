@@ -1,0 +1,2978 @@
+{
+  "schema_version": "2026-06-13.l3-batch3-candidate-strategy.v1",
+  "created": "2026-06-13",
+  "updated": "2026-06-13",
+  "strategy_id": "user-provided-readonly-batch3",
+  "strategy_mode": "candidate-pool-only",
+  "current_evidence_grade": "L2-fixture-or-dry-run",
+  "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+  "network_access_required": false,
+  "external_system_read_performed": false,
+  "live_side_effect_performed": false,
+  "source_plan_schema_version": "2026-06-13.readonly-plan.v1",
+  "registry_schema_version": "2026-06-13.readonly-evidence-registry.v1",
+  "registry_package_count": 2,
+  "covered_skill_count": 9,
+  "covered_skills": [
+    "bm-brand-voice-extractor",
+    "cbec-category-sourcing-report",
+    "kee-knowledge-similarity-analyzer",
+    "kee-mece-knowledge-extractor",
+    "kee-semantic-bucketer",
+    "kee-semantic-density-analyzer",
+    "kee-semantic-document-chunker",
+    "lute-skills-creator",
+    "lute-skills-doctor"
+  ],
+  "source_l3_candidate_count": 49,
+  "remaining_l3_candidate_count": 40,
+  "pure_repository_local_remaining_count": 0,
+  "pure_repository_local_remaining_skills": [],
+  "user_provided_candidate_count": 40,
+  "recommended_batch_size": 8,
+  "recommended_candidate_count": 8,
+  "source_type_counts": {
+    "user_provided_bi_snapshot": 4,
+    "user_provided_platform_export_snapshot": 37,
+    "user_provided_readonly_crawl_report": 2,
+    "user_provided_readonly_export": 7,
+    "user_provided_readonly_query_result": 6,
+    "user_provided_review_export": 18,
+    "user_provided_search_console_export": 4,
+    "user_provided_social_listening_export": 5,
+    "user_provided_warehouse_snapshot": 2
+  },
+  "live_action_counts": {
+    "ad_account_mutation": 2,
+    "approval_required": 13,
+    "budget_or_campaign_mutation": 7,
+    "carrier_or_logistics_mutation": 1,
+    "destructive_file_mutation": 1,
+    "external_send": 1,
+    "file_restore_or_recovery_mutation": 1,
+    "inventory_or_erp_mutation": 3,
+    "price_or_repricing_mutation": 7,
+    "production_write": 4,
+    "publish_or_cms_mutation": 11,
+    "supplier_or_purchase_order_mutation": 2
+  },
+  "allowed_user_provided_sources": [
+    "user_provided_bi_snapshot",
+    "user_provided_platform_export_snapshot",
+    "user_provided_readonly_crawl_report",
+    "user_provided_readonly_export",
+    "user_provided_readonly_query_result",
+    "user_provided_review_export",
+    "user_provided_search_console_export",
+    "user_provided_social_listening_export",
+    "user_provided_warehouse_snapshot"
+  ],
+  "required_export_manifest_fields": [
+    "source_type",
+    "source_system",
+    "export_owner",
+    "export_created_at",
+    "redaction_summary",
+    "row_count_or_record_count",
+    "schema_or_column_manifest",
+    "source_file_size_bytes",
+    "sha256",
+    "side_effect_confirmed_false",
+    "contains_no_direct_identifiers"
+  ],
+  "redaction_rules": [
+    "remove personal names, emails, phones, addresses, payment data, session tokens, API keys, cookies, and credentials",
+    "remove or pseudonymize order IDs, customer IDs, profile IDs, account IDs, and ticket IDs",
+    "aggregate customer, review, and social text when sample size is below 10 records",
+    "keep only read-only export snapshots, query results, crawl reports, or BI snapshots supplied by the user",
+    "preserve schema, row count, timestamp, checksum, and redaction summary for auditability"
+  ],
+  "prohibited_sources": [
+    "raw customer records with direct identifiers",
+    "auth/session material or credentials",
+    "live platform account access performed by this script",
+    "mutable approval, publish, send, pricing, logistics, inventory, supplier, restore, or ad-account operation logs",
+    "external production database access performed by this script"
+  ],
+  "forbidden_claims": [
+    "do not claim live production execution",
+    "do not claim customer approval or business authorization",
+    "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+    "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+  ],
+  "blocking_issue_count": 0,
+  "strict_gate_status": "pass",
+  "issues": [],
+  "recommended_batch3_candidates": [
+    {
+      "skill": "cbec-customer-voice-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "mkt-competitor-alternatives",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "seo-competitor-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "lute-skills-eval",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_knowledge_assets",
+        "local_layout_catalog",
+        "local_layout_index",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "cbec-product-attribute-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "gtm-icp-profiler",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_readonly_export",
+        "user_provided_readonly_query_result"
+      ],
+      "user_provided_sources": [
+        "user_provided_readonly_export",
+        "user_provided_readonly_query_result"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "analytics_snapshot_and_query_result_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "query result includes query description and confirms it was supplied by the user, not executed by this script"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "pp-jtbd-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_social_listening_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_social_listening_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "social_listening_text_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "seo-technical-audit",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_crawl_report",
+        "user_provided_readonly_export",
+        "user_provided_search_console_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_crawl_report",
+        "user_provided_readonly_export",
+        "user_provided_search_console_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "seo_crawl_and_search_console_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    }
+  ],
+  "candidate_pool": [
+    {
+      "skill": "cbec-amazon-listing-expert",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "cbec-bestseller-pattern-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "price_or_repricing_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "price_or_repricing_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "cbec-customer-voice-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "cbec-etsy-seo-optimizer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [
+        "approval_required",
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "cbec-market-insight-selector",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "approval_required"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "cbec-market-viability-auditor",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "approval_required"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "cbec-product-attribute-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "cbec-product-data-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "approval_required",
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "cbec-trend-timing-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "budget_or_campaign_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "budget_or_campaign_mutation",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "da-amazon-sorftime-research",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_export",
+        "user_provided_readonly_query_result",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_export",
+        "user_provided_readonly_query_result",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [
+        "price_or_repricing_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction",
+        "analytics_snapshot_and_query_result_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use",
+        "query result includes query description and confirms it was supplied by the user, not executed by this script"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "price_or_repricing_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "da-ecom-insights",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_bi_snapshot",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_query_result",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_bi_snapshot",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_query_result",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [
+        "ad_account_mutation",
+        "budget_or_campaign_mutation",
+        "inventory_or_erp_mutation",
+        "production_write"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction",
+        "analytics_snapshot_and_query_result_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use",
+        "query result includes query description and confirms it was supplied by the user, not executed by this script"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "ad_account_mutation",
+        "budget_or_campaign_mutation",
+        "inventory_or_erp_mutation",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "production_write"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "da-social-sentiment-tracker",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_export",
+        "user_provided_social_listening_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_export",
+        "user_provided_social_listening_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "social_listening_text_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "da-voc-sentiment-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export",
+        "user_provided_social_listening_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export",
+        "user_provided_social_listening_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction",
+        "social_listening_text_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "ecom-csv-processor",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_bi_snapshot",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_export",
+        "user_provided_review_export",
+        "user_provided_warehouse_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_bi_snapshot",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_export",
+        "user_provided_review_export",
+        "user_provided_warehouse_snapshot"
+      ],
+      "blocked_live_actions": [
+        "production_write"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction",
+        "analytics_snapshot_and_query_result_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "production_write"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "ecom-daily-report",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_bi_snapshot",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_query_result",
+        "user_provided_review_export",
+        "user_provided_warehouse_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_bi_snapshot",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_query_result",
+        "user_provided_review_export",
+        "user_provided_warehouse_snapshot"
+      ],
+      "blocked_live_actions": [
+        "budget_or_campaign_mutation",
+        "production_write"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction",
+        "analytics_snapshot_and_query_result_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use",
+        "query result includes query description and confirms it was supplied by the user, not executed by this script"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "budget_or_campaign_mutation",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "production_write"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "ecom-main-hub",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [
+        "external_send"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "external_send",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "ecom-monthly-review",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_export",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_export",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "ecom-promo-analysis",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [
+        "budget_or_campaign_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "budget_or_campaign_mutation",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "ecom-quarterly-strategy",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [
+        "approval_required",
+        "budget_or_campaign_mutation",
+        "file_restore_or_recovery_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "budget_or_campaign_mutation",
+        "file_restore_or_recovery_mutation",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "gtm-icp-profiler",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_readonly_export",
+        "user_provided_readonly_query_result"
+      ],
+      "user_provided_sources": [
+        "user_provided_readonly_export",
+        "user_provided_readonly_query_result"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "analytics_snapshot_and_query_result_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "query result includes query description and confirms it was supplied by the user, not executed by this script"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "kee-taxonomy-normalizer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_knowledge_assets",
+        "local_layout_catalog",
+        "local_layout_index",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [
+        "destructive_file_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "destructive_file_mutation",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "lute-skills-eval",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_knowledge_assets",
+        "local_layout_catalog",
+        "local_layout_index",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "lute-skills-manage",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_knowledge_assets",
+        "local_layout_catalog",
+        "local_layout_index",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "approval_required",
+        "price_or_repricing_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "price_or_repricing_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "lute-skills-opt",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_knowledge_assets",
+        "local_layout_catalog",
+        "local_layout_index",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [
+        "approval_required"
+      ],
+      "redaction_profile": [
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "mkt-competitor-alternatives",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "mkt-cro-optimization",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "budget_or_campaign_mutation",
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "budget_or_campaign_mutation",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "mkt-main-hub",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export",
+        "user_provided_social_listening_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export",
+        "user_provided_social_listening_export"
+      ],
+      "blocked_live_actions": [
+        "budget_or_campaign_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction",
+        "social_listening_text_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "budget_or_campaign_mutation",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "pp-competitor-intelligence",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "price_or_repricing_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "price_or_repricing_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "pp-jtbd-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_social_listening_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_social_listening_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "social_listening_text_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "pp-product-research-matrix",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "approval_required",
+        "supplier_or_purchase_order_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "supplier_or_purchase_order_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "scm-main-hub",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "approval_required",
+        "carrier_or_logistics_mutation",
+        "inventory_or_erp_mutation",
+        "supplier_or_purchase_order_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "carrier_or_logistics_mutation",
+        "inventory_or_erp_mutation",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "supplier_or_purchase_order_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "seo-competitor-analyzer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "seo-content-optimizer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "seo-geo-optimizer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_export",
+        "user_provided_readonly_query_result",
+        "user_provided_review_export",
+        "user_provided_search_console_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_export",
+        "user_provided_readonly_query_result",
+        "user_provided_review_export",
+        "user_provided_search_console_export"
+      ],
+      "blocked_live_actions": [
+        "approval_required",
+        "price_or_repricing_mutation",
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction",
+        "analytics_snapshot_and_query_result_redaction",
+        "seo_crawl_and_search_console_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use",
+        "query result includes query description and confirms it was supplied by the user, not executed by this script"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "price_or_repricing_mutation",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "seo-main-hub",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_crawl_report",
+        "user_provided_readonly_query_result",
+        "user_provided_search_console_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_crawl_report",
+        "user_provided_readonly_query_result",
+        "user_provided_search_console_export"
+      ],
+      "blocked_live_actions": [
+        "approval_required",
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "analytics_snapshot_and_query_result_redaction",
+        "seo_crawl_and_search_console_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "query result includes query description and confirms it was supplied by the user, not executed by this script"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "seo-multilingual",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_search_console_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_search_console_export"
+      ],
+      "blocked_live_actions": [
+        "price_or_repricing_mutation",
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "seo_crawl_and_search_console_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "price_or_repricing_mutation",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "seo-technical-audit",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_schema_or_case_assets",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_crawl_report",
+        "user_provided_readonly_export",
+        "user_provided_search_console_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_readonly_crawl_report",
+        "user_provided_readonly_export",
+        "user_provided_search_console_export"
+      ],
+      "blocked_live_actions": [],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "seo_crawl_and_search_console_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "so-amazon-listing-optimizer",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot"
+      ],
+      "blocked_live_actions": [
+        "ad_account_mutation",
+        "approval_required",
+        "production_write",
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "ad_account_mutation",
+        "approval_required",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "production_write",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "so-multi-platform-listing-generator",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export"
+      ],
+      "blocked_live_actions": [
+        "approval_required",
+        "inventory_or_erp_mutation",
+        "price_or_repricing_mutation",
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "approval_required",
+        "inventory_or_erp_mutation",
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "price_or_repricing_mutation",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    },
+    {
+      "skill": "voc-single-post-intelligence-mining",
+      "candidate_status": "requires_user_provided_redacted_export",
+      "current_evidence_grade": "L2-fixture-or-dry-run",
+      "target_evidence_grade_after_redacted_export": "L3-production-read-only",
+      "readonly_sources": [
+        "local_case_assets",
+        "local_layout_catalog",
+        "local_skill_assets",
+        "user_provided_bi_snapshot",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export",
+        "user_provided_social_listening_export"
+      ],
+      "user_provided_sources": [
+        "user_provided_bi_snapshot",
+        "user_provided_platform_export_snapshot",
+        "user_provided_review_export",
+        "user_provided_social_listening_export"
+      ],
+      "blocked_live_actions": [
+        "publish_or_cms_mutation"
+      ],
+      "redaction_profile": [
+        "platform_export_snapshot_redaction",
+        "review_text_and_customer_voice_redaction",
+        "social_listening_text_redaction",
+        "analytics_snapshot_and_query_result_redaction"
+      ],
+      "source_acceptance_requirements": [
+        "source is supplied as a local redacted file or bounded snapshot by the user",
+        "source manifest declares read-only provenance and side_effect_confirmed_false",
+        "manifest includes checksum, timestamp, owner, row count, schema summary, and redaction summary",
+        "source contains no credentials, session material, payment data, or direct personal identifiers",
+        "candidate remains L2 until a validator records the supplied source manifest",
+        "free-text customer/review/social content is aggregated, truncated, or pseudonymized before use"
+      ],
+      "required_export_manifest_fields": [
+        "source_type",
+        "source_system",
+        "export_owner",
+        "export_created_at",
+        "redaction_summary",
+        "row_count_or_record_count",
+        "schema_or_column_manifest",
+        "source_file_size_bytes",
+        "sha256",
+        "side_effect_confirmed_false",
+        "contains_no_direct_identifiers"
+      ],
+      "prohibited_actions": [
+        "no external system connection",
+        "no platform account login",
+        "no production database query by the script",
+        "no unredacted customer or account data ingestion",
+        "no write/send/publish/price/booking/restore/approval mutation",
+        "publish_or_cms_mutation"
+      ],
+      "forbidden_claims": [
+        "do not claim live production execution",
+        "do not claim customer approval or business authorization",
+        "do not claim platform mutation, publishing, sending, repricing, booking, restore, or database write",
+        "do not promote a candidate to L3 until a redacted export manifest is actually supplied and validated"
+      ],
+      "next_evidence_step": "wait for a user-provided redacted read-only export manifest; then validate it in a separate evidence package before claiming L3-production-read-only"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "2026-06-12.batch9c.v1",
+  "skill": "da-voc-sentiment-analyzer",
+  "case_slug": "momcozy-review-priority-matrix",
+  "contract_type": "voc_priority_matrix_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "aspect",
+    "sentiment",
+    "frequency",
+    "severity",
+    "evidence_quote_id",
+    "priority_score",
+    "recommended_action",
+    "owner",
+    "confidence",
+    "source_boundary"
+  ],
+  "metric_formulas": [
+    {
+      "name": "priority_score",
+      "formula": "frequency_weight * severity_weight * confidence"
+    },
+    {
+      "name": "negative_share",
+      "formula": "negative_mentions / total_mentions"
+    },
+    {
+      "name": "aspect_frequency",
+      "formula": "aspect_mentions / total_mentions"
+    }
+  ],
+  "threshold_rules": [
+    "priority_score >= 0.70 requires P0 or P1 action",
+    "confidence < 0.50 requires additional evidence collection",
+    "missing evidence_quote_id blocks action recommendation"
+  ],
+  "failure_modes": [
+    "sentiment label without source quote",
+    "frequency inferred without denominator",
+    "public review evidence mixed with synthetic fixture"
+  ],
+  "forbidden_claims": [
+    "Do not claim real Amazon or Reddit reviews were analyzed.",
+    "Do not claim customer evidence beyond the fixture.",
+    "Do not claim sentiment model accuracy."
+  ],
+  "evidence_boundary": "fixture-only VOC matrix contract; no live review scraping, customer-owned proof, or model validation"
+}

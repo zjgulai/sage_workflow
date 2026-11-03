@@ -1,0 +1,34 @@
+{
+  "schema_version": "2026-06-12.batch9g.v1",
+  "skill": "mkt-launch-strategy",
+  "case_slug": "thirty-day-launch-experiment-plan",
+  "contract_type": "launch_experiment_plan_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "phase",
+    "day_range",
+    "focus",
+    "output",
+    "experiment",
+    "metric",
+    "guardrail",
+    "activation_boundary"
+  ],
+  "contract_rules": [
+    "30-day plan must separate readiness, content, activation, and learning phases",
+    "each experiment must include metric and guardrail",
+    "activation_boundary must state no live spend is authorized",
+    "campaign success must not be claimed without experiment readout"
+  ],
+  "failure_modes": [
+    "launch plan treated as campaign activation",
+    "live spend implied without approval",
+    "campaign success claimed from a planning artifact"
+  ],
+  "forbidden_claims": [
+    "Do not claim live spend is authorized.",
+    "Do not claim campaign activation.",
+    "Do not claim campaign success."
+  ],
+  "evidence_boundary": "fixture-only launch experiment contract; no live spend, campaign activation, or campaign success proof"
+}

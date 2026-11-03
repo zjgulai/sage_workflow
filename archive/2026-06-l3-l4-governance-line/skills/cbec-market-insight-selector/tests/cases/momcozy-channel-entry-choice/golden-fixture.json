@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9f.v1",
+  "skill": "cbec-market-insight-selector",
+  "case_slug": "momcozy-channel-entry-choice",
+  "contract_type": "market_channel_choice_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "recommended_channel",
+    "decision_factor",
+    "factor_judgment",
+    "proof_gap",
+    "action_plan",
+    "guardrail",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "recommended_channel must be framed as validation sequence, not final launch approval",
+    "each decision_factor must include factor_judgment and proof_gap",
+    "action_plan must preserve the difference between Amazon demand capture and DTC education support",
+    "guardrail must state that fixture output is not a Go decision"
+  ],
+  "failure_modes": [
+    "channel recommendation treated as launch approval",
+    "Amazon demand inferred without live marketplace evidence",
+    "DTC funnel spend recommended before proof gaps are named"
+  ],
+  "forbidden_claims": [
+    "Do not claim a Go decision was made.",
+    "Do not claim real Amazon demand was proven.",
+    "Do not claim DTC conversion readiness."
+  ],
+  "evidence_boundary": "fixture-only market channel contract; no Go decision, live Amazon demand proof, or DTC conversion proof"
+}

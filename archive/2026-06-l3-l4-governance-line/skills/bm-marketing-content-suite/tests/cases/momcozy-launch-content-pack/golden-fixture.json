@@ -1,0 +1,33 @@
+{
+  "schema_version": "2026-06-12.batch9g.v1",
+  "skill": "bm-marketing-content-suite",
+  "case_slug": "momcozy-launch-content-pack",
+  "contract_type": "multi_channel_content_pack_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "channel",
+    "content_asset",
+    "concept_label",
+    "brand_voice_guardrail",
+    "claim_guardrail",
+    "publish_boundary",
+    "evidence_boundary"
+  ],
+  "contract_rules": [
+    "each content_asset must be mapped to a channel",
+    "TikTok scripts must be labeled as concept scripts",
+    "claim_guardrail must block medical promises and fabricated testimonials",
+    "publish_boundary must state no asset has gone live"
+  ],
+  "failure_modes": [
+    "concept script described as published creative",
+    "medical promise included in launch content",
+    "fictional user testimonial presented as real customer proof"
+  ],
+  "forbidden_claims": [
+    "Do not claim content assets are live.",
+    "Do not make medical promises.",
+    "Do not fabricate user testimonials."
+  ],
+  "evidence_boundary": "fixture-only content pack contract; no live publishing, medical proof, or customer testimonial proof"
+}

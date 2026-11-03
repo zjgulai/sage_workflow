@@ -1,0 +1,50 @@
+{
+  "schema_version": "2026-06-12.batch9c.v1",
+  "skill": "pp-product-research-matrix",
+  "case_slug": "momcozy-product-selection-scorecard-drill",
+  "contract_type": "weighted_scorecard_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "product_concept",
+    "criteria",
+    "weight",
+    "score",
+    "weighted_score",
+    "total_score",
+    "decision_band",
+    "top_risks",
+    "evidence_gap",
+    "next_validation_step"
+  ],
+  "metric_formulas": [
+    {
+      "name": "weighted_score",
+      "formula": "criteria_score * criteria_weight"
+    },
+    {
+      "name": "total_score",
+      "formula": "sum(weighted_score)"
+    },
+    {
+      "name": "weight_sum",
+      "formula": "sum(criteria_weight)"
+    }
+  ],
+  "threshold_rules": [
+    "weight_sum must equal 1.0",
+    "total_score >= 80 maps to Go",
+    "total_score >= 60 and < 80 maps to Watch",
+    "total_score < 60 maps to Hold"
+  ],
+  "failure_modes": [
+    "criteria weights do not sum to 1",
+    "decision band conflicts with total score",
+    "Go decision without evidence gap"
+  ],
+  "forbidden_claims": [
+    "Do not claim product-market fit.",
+    "Do not claim supplier feasibility.",
+    "Do not claim launch approval."
+  ],
+  "evidence_boundary": "fixture-only scorecard contract; no market validation, supplier confirmation, or launch approval"
+}

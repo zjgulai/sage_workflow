@@ -1,0 +1,38 @@
+{
+  "schema_version": "2026-06-15.legacy-compat.v1",
+  "skill": "scm-supplier-evaluation",
+  "case_slug": "momcozy-supplier-risk-admission-gate",
+  "contract_type": "supplier_evaluation_readonly_contract",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "required_output_fields": [
+    "supplier",
+    "quality_score",
+    "delivery_score",
+    "cost_score",
+    "risk_flag",
+    "evidence_source",
+    "blocked_live_action"
+  ],
+  "contract_rules": [
+    "scores must be tied to local fixture or user-provided supplier snapshot",
+    "supplier risk flags must separate observed evidence from assumptions",
+    "admission recommendations must remain review output",
+    "supplier onboarding, purchase order, or contract actions must be blocked live actions"
+  ],
+  "threshold_rules": [
+    "missing quality record blocks quality_score claim",
+    "missing delivery history blocks delivery_score claim",
+    "supplier approval requires explicit L4 authorization"
+  ],
+  "failure_modes": [
+    "fixture score treated as live supplier audit",
+    "supplier admitted without authorization",
+    "purchase order or contract action implied by recommendation"
+  ],
+  "forbidden_claims": [
+    "Do not claim a live supplier audit was performed.",
+    "Do not claim supplier onboarding was approved.",
+    "Do not claim purchase orders or contracts were created."
+  ],
+  "evidence_boundary": "fixture-only supplier evaluation contract for legacy active skill name; supplier approval, purchase-order, and contract mutations are blocked live actions"
+}
