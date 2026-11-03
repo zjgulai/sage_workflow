@@ -1,8 +1,10 @@
 """Tests for SkillRunner execution engine."""
+from pathlib import Path
+
 import pytest
 from app.services.skill_runner import SkillRunner, ExecutionResult
 
-SKILLS_ROOT = "/Users/pray/project/lute_skills_starlink/skills" if __import__("os").path.isdir("/Users/pray/project/lute_skills_starlink/skills") else "/sessions/great-lucid-goodall/mnt/lute_skills_starlink/skills"  # absolute path
+SKILLS_ROOT = str(Path(__file__).resolve().parents[3] / "skills")  # repo_root/skills, portable across CI
 
 
 @pytest.fixture

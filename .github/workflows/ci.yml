@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: |
           cd src/backend
-          pip install -r requirements.txt
+          pip install -r requirements.txt pytest httpx
 
       - name: Syntax check all Python files
         run: |
@@ -85,6 +85,7 @@ jobs:
           python3 scripts/evaluate_skill_graph_scales.py --require-s0
           python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
           PYTHONPATH=.. npx --yes pyright@1.1.411 \
+            scripts/_common.py \
             scripts/sync_graph_runtime_maps.py \
             scripts/sync_runtime_registry.py \
             scripts/evaluate_skill_discovery.py \

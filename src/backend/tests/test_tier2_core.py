@@ -15,18 +15,14 @@ import os
 import sys
 from datetime import datetime, timedelta
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
 
-# Determine project root dynamically — works on host and inside Cowork container
-_PROJECT_CANDIDATES = [
-    "/Users/pray/project/lute_skills_starlink",
-    "/sessions/great-lucid-goodall/mnt/lute_skills_starlink",
-]
-PROJECT_ROOT = next((p for p in _PROJECT_CANDIDATES if os.path.isdir(p)), None)
-if PROJECT_ROOT is None:
-    raise RuntimeError("Cannot find project root directory in any known location")
+# src/backend/tests/<this file> -> parents[3] is the repository root, portable across hosts and CI
+PROJECT_ROOT = str(Path(__file__).resolve().parents[3])
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
