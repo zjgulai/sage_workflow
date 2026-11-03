@@ -2,8 +2,13 @@
 *.log
 .tmp*
 tmp/
+output/
 .doctor-backup/
 .claude/
+.codex/
+.kiro/
+.codegraph/
+.lody/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -11,8 +16,18 @@ __pycache__/
 node_modules/
 .next/
 *.tsbuildinfo
+.playwright-cli/
+test-results/
+playwright-report/
 
-# Environment
+# Environment & local archives
 .env
 .env.local
 .env.production
+*.pem
+skills.zip
+voc-skills-bundle/
+
+# Local runtime state
+data/*.db
+data/uploads/

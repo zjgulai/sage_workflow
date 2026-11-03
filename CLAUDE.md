@@ -7,7 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is **路特星链 (lute-skills-create)**, a Skill productivity toolkit for Claude Code that provides a complete closed-loop workflow for Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax.
 
 **Current Scale**:
-- **Script Engine**: 81/81 executable skills, 250 Python files, 46K+ lines
+- **Skill Catalog**: 81 active Skills; Runtime Registry recognizes 72 canonical `core.py`/`run.py` entrypoints
+- **Runtime Governance**: 84 graph-scoped nodes, 84 normalized edges, 17 route rows across 4 named routes; structured triggers, typed contracts, explicit runtime policies, field-level fixture validation, and current execution reports cover 4 VOC Candidates; the four-Skill/four-case sample plan is approved, but only 1/4 reviewed real inputs exists and Provider scope, rubric, paired execution, and Runtime dispatch enforcement remain incomplete
 - **Backend**: FastAPI with 30 Python files, 33 endpoints, SQLite persistence, SkillRunner engine
 - **Frontend**: Next.js 15, 12 pages (App Router), D3 force graph, recharts, custom CSS design system
 - **Deployment**: Docker Compose (backend + frontend)
@@ -16,7 +17,7 @@ This is **路特星链 (lute-skills-create)**, a Skill productivity toolkit for 
 
 All top-level directories have authoritative positioning in `docs/repo-layout.md`. Key rules:
 
-- `skills/` — production-ready Skills only (81 executable)
+- `skills/` — 81 active catalog entries; Agent execution activation additionally requires Runtime Registry contract/policy gates
 - `_shared/` — shared pipeline modules imported across skill scripts
 - `under_review_skill/` — incubation; promote to `skills/` after meeting README's promotion bar
 - `core_skills_library/` — strategy notes, methodology references, external skills awaiting review (not routable)
@@ -28,6 +29,8 @@ All top-level directories have authoritative positioning in `docs/repo-layout.md
   - `src/backend/` — FastAPI backend (Python)
   - `src/frontend/` — Next.js 15 frontend (TypeScript)
 - `archive/` — deprecated Skills (create as needed)
+
+Before changing Skill discovery, graph composition, runtime policy, or activation, read `docs/architecture/skill-graph-s0-s6-assessment.md` for the current evidence grade, blockers, and execution order.
 
 Before adding a new file, consult the decision tree in `docs/repo-layout.md`.
 
@@ -66,7 +69,7 @@ skill-name/
 ├── .skill-meta/
 │   └── manifest.yaml     # recommended
 ├── references/           # optional (complex level recommended)
-├── scripts/              # optional — present for 81 executable skills
+├── scripts/              # optional — 72 Skills currently expose a canonical core.py/run.py entrypoint
 ├── examples/             # optional
 ├── tests/                # optional
 └── assets/               # optional
@@ -102,6 +105,35 @@ python skills/lute-skills-creator/scripts/convert-for-model.py ./path/to/skill -
 ```bash
 # Sync skills structure CSV
 python layout/scripts/sync_skills.py
+
+# Normalize runtime graph maps and compile the fail-closed Registry
+python layout/scripts/sync_graph_runtime_maps.py
+python layout/scripts/sync_runtime_registry.py
+
+# Run the complete local governance gate
+python layout/scripts/validate_graph_consistency.py
+python layout/scripts/evaluate_skill_discovery.py --validate
+python layout/scripts/evaluate_skill_discovery.py \
+  --benchmark layout/benchmarks/voc-comment-analysis-fixtures.yaml \
+  --validate
+python layout/scripts/evaluate_skill_graph_scales.py --require-s0
+python layout/scripts/evaluate_voc_execution_quality.py --check
+python layout/scripts/validate_voc_execution_review.py --check
+python -m unittest skills._shared.test_json_schema_validator -v
+python -m unittest discover -s skills/cbec-customer-voice-analyzer/tests -p 'test_contract.py' -v
+python -m unittest discover -s skills/da-voc-sentiment-analyzer/tests -p 'test_contract.py' -v
+python -m unittest discover -s skills/voc-single-post-intelligence-mining/tests -p 'test_contract.py' -v
+python -m unittest discover -s skills/da-social-sentiment-tracker/tests -p 'test_contract.py' -v
+python -m unittest discover -s layout/scripts/tests -p 'test_*.py' -v
+npx --yes pyright@1.1.411 \
+  layout/scripts/sync_graph_runtime_maps.py \
+  layout/scripts/sync_runtime_registry.py \
+  layout/scripts/evaluate_skill_discovery.py \
+  layout/scripts/evaluate_voc_execution_quality.py \
+  layout/scripts/validate_voc_execution_review.py \
+  layout/scripts/evaluate_skill_graph_scales.py \
+  layout/scripts/validate_graph_consistency.py \
+  layout/scripts/tests/test_runtime_governance.py
 ```
 
 ### Backend (development)
@@ -211,15 +243,25 @@ Next.js 15 App Router (port 3000)
 
 See `docs/architecture/` for detailed architecture documents.
 
+## Weekly Retro
+
+每周复盘产物落在 `docs/reviews/lute-week-retro-<YYYYMMDD>.md`，按 `week-retro-loop` skill 的七步规程产出，并回写一条 nmem 指针记忆。
+
+| 日期 | 文件 | 核心结论 |
+|---|---|---|
+| 2026-11-02 | `docs/reviews/lute-week-retro-20261102.md` | 118 个改动里仅 3 个属本周，其余为未提交积压；下一批应先落盘/提交/推送，暂不加治理 |
+
 ## Important Files
 
 - `docs/universal-skill-schema.md` — Complete schema specification
+- `docs/architecture/architecture-skill-runtime-governance.md` — Runtime Registry, Agent activation gates, and execution roadmap
 - `docs/architecture/architecture-frontend.md` — Frontend architecture
 - `docs/architecture/architecture-api.md` — API contract documentation
 - `skills/lute-skills-creator/references/step-by-step-guide.md` — Detailed 10-step creation process
 - `skills/lute-skills-creator/references/iron-law-testing.md` — Iron Law methodology
 - `skills/lute-skills-creator/references/cso-optimization.md` — CSO optimization guide
 - `layout/skills_structure.csv` — Skills cheatsheet with all skills metadata
+- `layout/skill_runtime_registry.yaml` — Generated fail-closed runtime projection; do not edit directly
 - `docker-compose.yml` — Full-stack deployment config
 
 ## Writing Style Rules

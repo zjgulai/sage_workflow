@@ -17,6 +17,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Set up Node.js for Pyright
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Install dependencies
         run: |
           cd src/backend
@@ -54,30 +59,69 @@ jobs:
       - name: Run shared module tests
         run: |
           PYTHONPATH=. python3 skills/_shared/test_shared.py
+          python3 -m unittest skills._shared.test_json_schema_validator -v
+
+      - name: Run VOC contract tests
+        run: |
+          python3 -m unittest discover -s skills/cbec-customer-voice-analyzer/tests -p 'test_contract.py' -v
+          python3 -m unittest discover -s skills/da-voc-sentiment-analyzer/tests -p 'test_contract.py' -v
+          python3 -m unittest discover -s skills/voc-single-post-intelligence-mining/tests -p 'test_contract.py' -v
+          python3 -m unittest discover -s skills/da-social-sentiment-tracker/tests -p 'test_contract.py' -v
+
+      - name: Validate skill governance
+        run: |
+          cd layout
+          python3 scripts/sync_skills.py --dry-run
+          python3 scripts/sync_master_index.py --dry-run
+          python3 scripts/sync_graph_runtime_maps.py --check
+          python3 scripts/sync_runtime_registry.py --check
+          python3 scripts/validate_graph_consistency.py
+          python3 scripts/evaluate_skill_discovery.py --validate
+          python3 scripts/evaluate_skill_discovery.py \
+            --benchmark layout/benchmarks/voc-comment-analysis-fixtures.yaml \
+            --validate
+          python3 scripts/evaluate_voc_execution_quality.py --check
+          python3 scripts/validate_voc_execution_review.py --check
+          python3 scripts/evaluate_skill_graph_scales.py --require-s0
+          python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
+          PYTHONPATH=.. npx --yes pyright@1.1.411 \
+            scripts/sync_graph_runtime_maps.py \
+            scripts/sync_runtime_registry.py \
+            scripts/evaluate_skill_discovery.py \
+            scripts/evaluate_voc_execution_quality.py \
+            scripts/validate_voc_execution_review.py \
+            scripts/evaluate_skill_graph_scales.py \
+            scripts/validate_graph_consistency.py \
+            scripts/tests/test_runtime_governance.py
 
   frontend:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
+      - name: Enable Corepack & pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.15.9 --activate
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'pnpm'
+          cache-dependency-path: src/frontend/pnpm-lock.yaml
 
       - name: Install dependencies
         run: |
           cd src/frontend
-          npm ci
+          pnpm install --frozen-lockfile
 
       - name: TypeScript check
         run: |
           cd src/frontend
-          npx tsc --noEmit 2>&1 | head -50
-          # Don't fail on TS errors yet — just report
-        continue-on-error: true
+          pnpm exec tsc --noEmit
 
       - name: Build check
         run: |
           cd src/frontend
-          npm run build 2>&1 | tail -20
+          pnpm build

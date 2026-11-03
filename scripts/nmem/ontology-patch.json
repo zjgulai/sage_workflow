@@ -1,0 +1,37 @@
+{
+  "objectTypes": [
+    {"key": "SKILL", "displayName": "技能", "description": "能力单元。身份=kebab-case 名称；载体=skills/<name>/SKILL.md；跨文件锚定=SKILL.md 存在性 + layout/skills_structure.csv 行 + Registry 条目三者交集，禁用目录计数（skills/ 下含 _shared，目录数≠Skill 数）。", "status": "active"},
+    {"key": "SKILLGRAPH", "displayName": "技能图谱分区", "description": "Skill 分区/命名空间（含 CATALOG_UNASSIGNED 桶）。身份=graph 名称；成员资格=graph-node-map.csv 的 graph 列；归属未确认的节点隔离在 CATALOG_UNASSIGNED，禁止按名称/语义推断归属。", "status": "active"},
+    {"key": "GRAPHCODE", "displayName": "图内技能代号", "description": "技能在某图内的代号/别名。身份=(graph, code) 复合键——代号跨图可复用、同一 Skill 在不同图可持不同代号，必须带 graph 作用域才能唯一解析。", "status": "active"},
+    {"key": "WORKFLOWROUTE", "displayName": "工作流路线", "description": "用户旅程路线。身份=(graph, route) 复合键；route map 用 entry_skill/next_skill/condition/keywords 描述；后端 WORKFLOWS 与前端 workflowPreviews 各自维护同一批路线，存在命名漂移观测点。", "status": "active"},
+    {"key": "ROUTINGRULE", "displayName": "路由规则", "description": "有向路由边。身份=rule_id；from/to 只写 GraphCode，验证器强制其已登记；含条件、阈值、优先级、fallback 与冲突码。", "status": "active"},
+    {"key": "HUBINTERFACE", "displayName": "编排入口契约", "description": "业务域编排入口契约。身份=hub 代号；定义输入/输出 schema、可路由目标枚举与降级规则；与 master index 的 Orchestrator 类型及后端 hubs API 交叉引用。", "status": "active"},
+    {"key": "DISCOVERYCONTEXT", "displayName": "发现上下文", "description": "content-only 路由上下文。身份=context 名；声明 runtime_stage、默认 Skill、primary_skills 与 skill_signals；是触发边界与澄清策略的载体。", "status": "active"},
+    {"key": "BENCHMARKCASE", "displayName": "评测用例", "description": "评测用例。身份=case id；声明 query、expected/forbidden skills 或 skill、来源与摘要；是触发边界和执行契约的可复核证据。", "status": "active"},
+    {"key": "EVALUATIONREPORT", "displayName": "评测报告", "description": "评测结果。身份=(skill_name, report_kind/日期)；静态多维报告与执行质量报告分别记录分数、证据等级与阈值；是能力证据而不是 Skill 的普通属性。", "status": "active"},
+    {"key": "BUSINESSDOMAIN", "displayName": "业务领域", "description": "分类维度。身份=规范化领域键；吸收 CSV 中文标签、master index 大写代码与 node map 混合显示名，是分类漂移观测点。", "status": "active"},
+    {"key": "TECHTYPE", "displayName": "技术类型", "description": "能力分类。身份=技术类型名；贯穿 CSV/master index/Registry/前端标签表；当前是开放字符串而非封闭枚举，允许未知值挂起。", "status": "active"},
+    {"key": "APIENDPOINT", "displayName": "接口端点", "description": "应用层接口。身份=HTTP method + path 模板；同时出现在 API 架构文档、FastAPI 路由、前端 api 客户端和契约测试中，是文档与实现漂移最易暴露的观测点。", "status": "active"}
+  ],
+  "linkTypes": [
+    {"key": "MEMBER_OF", "displayName": "归属于图", "inverseDisplayName": "包含成员", "directional": true, "status": "active"},
+    {"key": "SCOPED_IN", "displayName": "代号作用于图", "inverseDisplayName": "图内含代号", "directional": true, "status": "active"},
+    {"key": "RESOLVES_TO", "displayName": "代号解析为技能", "inverseDisplayName": "被代号解析", "directional": true, "status": "active"},
+    {"key": "ROUTES_FROM", "displayName": "路由起点", "inverseDisplayName": "作为路由起点", "directional": true, "status": "active"},
+    {"key": "ROUTES_TO", "displayName": "路由终点", "inverseDisplayName": "作为路由终点", "directional": true, "status": "active"},
+    {"key": "COMPOSED_OF", "displayName": "路线由规则组成", "inverseDisplayName": "组成路线", "directional": true, "status": "active"},
+    {"key": "ROUTE_STEP", "displayName": "路线步骤(entry|next)", "inverseDisplayName": "作为路线步骤", "directional": true, "status": "active"},
+    {"key": "HAS_ROUTE", "displayName": "图含路线", "inverseDisplayName": "路线属于图", "directional": true, "status": "active"},
+    {"key": "HUB_ROUTES_TO", "displayName": "Hub 可路由到代号", "inverseDisplayName": "被 Hub 路由", "directional": true, "status": "active"},
+    {"key": "GOVERNS", "displayName": "Hub 管辖业务域", "inverseDisplayName": "被 Hub 管辖", "directional": true, "status": "active"},
+    {"key": "SELECTS", "displayName": "上下文选择技能(primary|signal)", "inverseDisplayName": "被上下文选择", "directional": true, "status": "active"},
+    {"key": "CONSTRAINS", "displayName": "用例约束技能(expect|forbid|tests)", "inverseDisplayName": "被用例约束", "directional": true, "status": "active"},
+    {"key": "USES_CONTEXT", "displayName": "用例使用上下文", "inverseDisplayName": "被用例使用", "directional": true, "status": "active"},
+    {"key": "EVALUATES", "displayName": "报告评估技能", "inverseDisplayName": "被报告评估", "directional": true, "status": "active"},
+    {"key": "CITES_BENCHMARK", "displayName": "报告引用用例", "inverseDisplayName": "被报告引用", "directional": true, "status": "active"},
+    {"key": "CLASSIFIED_AS", "displayName": "技能分类为(domain|tech_type)", "inverseDisplayName": "分类下含技能", "directional": true, "status": "active"},
+    {"key": "DEPENDS_ON", "displayName": "技能依赖(hard|soft|parallel|upstream)", "inverseDisplayName": "被依赖", "directional": true, "status": "active"},
+    {"key": "RELATED_TO", "displayName": "推荐关联", "inverseDisplayName": "推荐关联", "directional": false, "status": "active"},
+    {"key": "SERVES", "displayName": "端点服务治理对象", "inverseDisplayName": "被端点服务", "directional": true, "status": "active"}
+  ]
+}

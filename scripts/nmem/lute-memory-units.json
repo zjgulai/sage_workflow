@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "ticket": "LMG-02",
+    "created": "2026-10-31",
+    "space": "lute-starlink",
+    "count": 26,
+    "source": "workflow recon wf_92883a1c-e38 (4 agents, L2 repo read-only)"
+  },
+  "units": [
+    {
+      "id": "lute-l1-01",
+      "layer": "L1",
+      "title": "Skill 文件存在 ≠ 可路由/可执行：Catalog、Candidate、Activated 必须分层",
+      "content": "管 Skill 的归属、可路由与激活边界：新增 Skill 按落盘决策树先进入孵化区，过质量门槛才进正式 catalog；可路由性由 Runtime Registry 决定，不在 Registry 内的目录/便携快照不是正式能力，进入搜索候选也不授予执行权。违反后果：未验证能力被当作生产 Skill 调用，或对外宣称已激活/已具备业务价值，造成越权执行与错误承诺。真源：docs/repo-layout.md「顶层目录矩阵」「文件落盘决策树」；docs/architecture/architecture-skill-runtime-governance.md「核心决策原则」。",
+      "pointer": "docs/repo-layout.md §顶层目录矩阵 §文件落盘决策树；docs/architecture/architecture-skill-runtime-governance.md §核心决策原则",
+      "unit_type": "decision",
+      "importance": 0.9,
+      "labels": ["pointer-index", "l1-core-rule", "governance"]
+    },
+    {
+      "id": "lute-l1-02",
+      "layer": "L1",
+      "title": "未知不等于允许：runtime/contract 缺失必须 fail-closed",
+      "content": "管 Agent 执行权限的默认值：runtime 字段缺失或值未知时，Registry 必须保留 unclassified/unknown/空工具白名单/null 审批，不能解释为低风险、无副作用或已授权；schema 校验遇未知关键字或远程引用也必须拒绝。违反后果：未分类能力带着未知工具、网络和副作用被执行，造成越权操作与数据暴露。真源：docs/universal-skill-schema.md「runtime（可选，执行型 Agent 激活前必需）」；layout/README.md「权威来源与生成边界」。",
+      "pointer": "docs/universal-skill-schema.md §runtime；layout/README.md §权威来源与生成边界",
+      "unit_type": "decision",
+      "importance": 0.9,
+      "labels": ["pointer-index", "l1-core-rule", "fail-closed"]
+    },
+    {
+      "id": "lute-l1-03",
+      "layer": "L1",
+      "title": "生成物禁止手改：Registry 与归一化图只能由 sync 脚本重生成",
+      "content": "管 layout/ 生成物的写路径：Runtime Registry、归一化 edge map 等是编译产物，权威源在 SKILL.md、CSV 与 raw graph sources；直接手改会在下次同步被覆盖，或让 --check/digest 门禁失败。违反后果：治理数据静默回退、Registry 与 catalog 漂移、CI 红，后续会话基于过期状态继续改。真源：docs/repo-layout.md「layout/ 生成物边界」；layout/README.md「权威来源与生成边界」；CLAUDE.md「Important Files」。",
+      "pointer": "docs/repo-layout.md §layout生成物边界；layout/README.md §权威来源与生成边界",
+      "unit_type": "decision",
+      "importance": 0.9,
+      "labels": ["pointer-index", "l1-core-rule", "generated-artifact"]
+    },
+    {
+      "id": "lute-l1-04",
+      "layer": "L1",
+      "title": "图谱边不可推断：只能来自人工维护或可追溯来源",
+      "content": "管 graph edge/route 的产生方式：节点补齐可机械执行，依赖边、route 与 Skill 组合不得从名称、文本相似度或同业务域推断；归属未确认的节点隔离在 CATALOG_UNASSIGNED，等待人工决策。违反后果：制造不存在的依赖与组合路径，导致错误路由、错误编排和不可审计的治理结论。真源：docs/architecture/architecture-skill-runtime-governance.md「核心决策原则」；docs/architecture/skill-graph-s0-s6-assessment.md「VOC 试点当前图谱」「S4 — Composition」。",
+      "pointer": "docs/architecture/architecture-skill-runtime-governance.md §核心决策原则；docs/architecture/skill-graph-s0-s6-assessment.md §S4",
+      "unit_type": "decision",
+      "importance": 0.9,
+      "labels": ["pointer-index", "l1-core-rule", "graph-governance"]
+    },
+    {
+      "id": "lute-l1-05",
+      "layer": "L1",
+      "title": "证据等级不可升级：本地门禁证据不能冒充真实或生产验证",
+      "content": "管结论与激活判断的证据口径：本地 fixture、dry-run、单测、静态检查只是本地门禁级；reviewed real request、repository fixture、synthetic 必须分开，fixture 不得进入 active；执行质量评估完成前只允许 fixture/local smoke，不得进入 shadow/live 或宣称 Activated/生产价值。违反后果：把测试通过误报为业务效果或生产安全，触发未授权上线与虚假承诺。真源：docs/architecture/skill-graph-s0-s6-assessment.md「证据等级」；docs/architecture/architecture-skill-runtime-governance.md「已确认事实」。注意：该评估模型是项目内部模型，不是行业标准。",
+      "pointer": "docs/architecture/skill-graph-s0-s6-assessment.md §证据等级；docs/architecture/architecture-skill-runtime-governance.md §已确认事实",
+      "unit_type": "decision",
+      "importance": 0.9,
+      "labels": ["pointer-index", "l1-core-rule", "evidence-grading"]
+    },
+    {
+      "id": "lute-l1-06",
+      "layer": "L1",
+      "title": "批准范围不可扩张：局部批准不等于执行、法务或外部提交授权",
+      "content": "管授权范围与动作的对应关系：metadata-only、strategy-only、content-only、local prepare-only 等批准只在其标注范围内有效，不得扩张为采集、正式业务/法务/采购批准或外部提交；Provider 调用必须逐项具备 model、endpoint、调用数、token 预算、数据范围与有效期，缺一项即不得调用。违反后果：未授权外部动作、合规暴露与不可追责成本。真源：docs/architecture/skill-graph-s0-s6-assessment.md「当前需要人工决策的核心问题」；docs/architecture/architecture-skill-runtime-governance.md「当前不确定项与需要的业务决策」。",
+      "pointer": "docs/architecture/skill-graph-s0-s6-assessment.md §当前需要人工决策的核心问题；docs/architecture/architecture-skill-runtime-governance.md §当前不确定项与需要的业务决策",
+      "unit_type": "decision",
+      "importance": 0.9,
+      "labels": ["pointer-index", "l1-core-rule", "authorization"]
+    },
+    {
+      "id": "lute-l1-07",
+      "layer": "L1",
+      "title": "Skill 结构语义只有一份权威表，禁止本地重定义 required/recommended",
+      "content": "管 Skill 目录/文件等级的语义来源：docs/universal-skill-schema.md 的文件分级表是唯一权威，CLAUDE.md、各 SKILL.md、validator、eval/opt 只能引用，不得把 optional 写成必须、把 README 写成禁止或另立优先级矩阵。违反后果：验证器与文档互相矛盾，合法 Skill 被误拒、缺件 Skill 被误放行，发布门槛失真。真源：docs/universal-skill-schema.md「目录与文件规范（单一权威源）」「禁止的语义」。",
+      "pointer": "docs/universal-skill-schema.md §目录与文件规范 §禁止的语义",
+      "unit_type": "decision",
+      "importance": 0.9,
+      "labels": ["pointer-index", "l1-core-rule", "schema-authority"]
+    },
+    {
+      "id": "lute-l1-08",
+      "layer": "L1",
+      "title": "改治理面之前先读评估，改完必须重生成并跑完整门禁",
+      "content": "管 Skill discovery/graph/runtime/activation 变更的执行顺序：动手前先读 docs/architecture/skill-graph-s0-s6-assessment.md 的当前证据等级、blocker 与依赖顺序；修改 identity、classification、graph 或 runtime 声明后，必须重生成 Registry/归一化图并跑完整本地门禁（sync --check、graph consistency、discovery、VOC quality/review、规模评估、单测、Pyright），CI 用同一组命令阻断。违反后果：留下 stale Registry/digest 漂移和红 CI，后续会话基于错误治理状态继续改。真源：CLAUDE.md「Repo Layout (single source of truth)」「Common Commands」；.github/workflows/ci.yml「Validate skill governance」。",
+      "pointer": "CLAUDE.md §Repo Layout §Common Commands；.github/workflows/ci.yml §Validate skill governance",
+      "unit_type": "decision",
+      "importance": 0.9,
+      "labels": ["pointer-index", "l1-core-rule", "gate-discipline"]
+    },
+    {
+      "id": "lute-l2-01",
+      "layer": "L2",
+      "title": "skills/、under_review_skill/、core_skills_library/ 是三套不同权责的目录",
+      "content": "skills/ 是正式 Skill catalog，内容发布不等于 Agent runtime 已激活；under_review_skill/ 是预发布孵化区，需通过其 README 所列晋升门槛才迁入 skills/；core_skills_library/ 是战略、方法论与外部 Skill 参考资料库，不作为可路由 Skill。voc-skills-bundle/ 只是打包日的独立快照，不同步正式 Skill 更新，其中部分 Skill 不在正式 Runtime Registry，不能当最新镜像或可路由目录。真源：docs/repo-layout.md「顶层目录矩阵」；under_review_skill/README.md「晋升门槛」；voc-skills-bundle/README.md「打包边界」。",
+      "pointer": "docs/repo-layout.md §顶层目录矩阵；under_review_skill/README.md；voc-skills-bundle/README.md",
+      "unit_type": "fact",
+      "importance": 0.85,
+      "labels": ["l2-business-fact", "directory-governance"]
+    },
+    {
+      "id": "lute-l2-02",
+      "layer": "L2",
+      "title": "layout/ 下的 index、归一化表和 Runtime Registry 都是生成物，权威源在上游",
+      "content": "身份、描述与显式 runtime 声明以 skills/*/SKILL.md 为准；业务分类以 layout/skills_structure.csv 为准；graph membership、edge、route 以 graph-testing 原始 CSV 与 routing_rules.yaml 为准。master index、normalized edge map、skill_runtime_registry.yaml 由 layout/scripts 下对应 sync 脚本生成，Registry 是编译投影，不是第二套可写主数据。缺失的风险、权限、副作用固定落为 unclassified/unknown/空权限，编译器不从自然语言推断；--check 会因生成物过期而失败。后端 catalog API 直接读 layout CSV。真源：layout/README.md「权威来源与生成边界」「同步流程」。",
+      "pointer": "layout/README.md §权威来源与生成边界 §同步流程；layout/scripts/sync_runtime_registry.py",
+      "unit_type": "fact",
+      "importance": 0.85,
+      "labels": ["l2-business-fact", "generated-artifact"]
+    },
+    {
+      "id": "lute-l2-03",
+      "layer": "L2",
+      "title": "Skill 的 catalog、脚本入口、Activated 是三层能力；工作流默认 simulated",
+      "content": "Skill 有 SKILL.md 只说明它是 catalog 条目；Registry 仅把存在 scripts/core.py 或 scripts/run.py 的 Skill 记为有 runtime entrypoint。后端 SkillRunner 按 core.py 优先、run.py 兜底动态加载，找到 process/run_pipeline/run/main 或可匹配参数的函数才执行，否则返回 pending；hub 与 creator/eval/opt 类 Skill 可能带辅助脚本，但没有规范入口就不计为 runtime entrypoint。即使有入口也不等于 Activated：discovery 只能选 Candidate，激活另需 typed contract 与 runtime policy；workspace 的 real 执行默认 simulated。真源：CLAUDE.md「Script Engine」；layout/scripts/sync_runtime_registry.py；src/backend/app/services/skill_runner.py。",
+      "pointer": "CLAUDE.md §Script Engine；src/backend/app/services/skill_runner.py；docs/architecture/architecture-skill-runtime-governance.md §核心决策原则",
+      "unit_type": "fact",
+      "importance": 0.85,
+      "labels": ["l2-business-fact", "capability-layers"]
+    },
+    {
+      "id": "lute-l2-04",
+      "layer": "L2",
+      "title": "前端所有可访问页面都挂在 app/[locale]/ 下，根 app/page.tsx 只做语言重定向",
+      "content": "Next.js App Router 采用 next-intl 的 [locale] 段路由，支持中英双语、默认中文并开启 locale 检测。根 app/page.tsx 唯一职责是跳转到默认语言，不能放业务首页。语言合法性在 [locale]/layout.tsx 校验，而 html/body 与外框由根 layout 渲染，因此新增页面必须放在 [locale] 下并同时补 messages，否则不受语言切换覆盖。i18n middleware 位于 src/middleware.ts 而不是项目根，matcher 排除 api、_next、_vercel 与带点静态资源，所以接口和静态文件不会被语言重写。真源：src/frontend/app/page.tsx；src/frontend/app/[locale]/layout.tsx；src/frontend/src/middleware.ts。",
+      "pointer": "src/frontend/app/page.tsx；src/frontend/app/[locale]/layout.tsx；src/frontend/src/middleware.ts；src/frontend/src/i18n/routing.ts",
+      "unit_type": "fact",
+      "importance": 0.8,
+      "labels": ["l2-business-fact", "frontend-architecture"]
+    },
+    {
+      "id": "lute-l2-05",
+      "layer": "L2",
+      "title": "后端 /api/adapters/* 默认返回 mock 夹具，不是真实平台数据源",
+      "content": "Amazon、Reddit、YouTube 适配器默认 use_mock 为真，且构造逻辑是 use_mock 为真或没有 api_key 时强制 mock；API 端点无参实例化适配器，所以响应里的商品、帖子和视频是仓库内测试夹具，响应会标记 source=mock。它们只用于演示与联调，不能作为 VOC 真实样本、市场结论或平台可用性的证据；真实采集仍受平台授权与 VOC gate 阻断。真源：src/backend/app/adapters/base.py；src/backend/app/api/adapters.py；layout/benchmarks/voc-execution-quality-review.yaml「forbidden_claims」。",
+      "pointer": "src/backend/app/adapters/base.py；src/backend/app/api/adapters.py；layout/benchmarks/voc-execution-quality-review.yaml §forbidden_claims",
+      "unit_type": "fact",
+      "importance": 0.85,
+      "labels": ["l2-business-fact", "mock-data"]
+    },
+    {
+      "id": "lute-l2-06",
+      "layer": "L2",
+      "title": "VOC 计划里的 approved 多是范围、策略或内容批准，不等于执行授权",
+      "content": "VOC 多 Skill 样本计划已获用户确认，但真实输入只覆盖部分 Pilot Skill，Provider authorization、共同 prompt、业务 rubric 与验收门槛仍未批准，双臂执行与人工盲评尚未开始，gate_decision 仍为 pending。manifest 中的 approved 分别限定为 scope-only、strategy-only、content-only 或 metadata-only；任何一项都不能扩张为平台许可、采样授权、Provider 调用或外部提交。尤其不得把条件式 allowlist、官方政策 review、路线决策或 packet 内容复核表述为可执行采集。真源：layout/benchmarks/voc-execution-quality-review.yaml；docs/architecture/skill-graph-s0-s6-assessment.md「结论」。",
+      "pointer": "layout/benchmarks/voc-execution-quality-review.yaml §status §provider_authorization §gate_decision；docs/architecture/skill-graph-s0-s6-assessment.md §结论",
+      "unit_type": "fact",
+      "importance": 0.85,
+      "labels": ["l2-business-fact", "authorization"]
+    },
+    {
+      "id": "lute-l3-01",
+      "layer": "L3",
+      "title": "SkillRunner 动态导入不校验 Runtime Registry，发现层通过不等于执行强制",
+      "content": "SkillRunner 仍会扫描并动态 import core.py/run.py，dispatch 前不强制 typed contract 或 policy；Runtime Registry 目前只被 discovery 消费，不能因为 Skill 出现在注册表或搜索结果里就认为执行已受权限门禁保护。真源：docs/architecture/skill-graph-s0-s6-assessment.md「已确认事实」「达标方案与执行 TODO」；docs/architecture/architecture-skill-runtime-governance.md「核心决策原则」。",
+      "pointer": "docs/architecture/skill-graph-s0-s6-assessment.md §已确认事实；docs/architecture/architecture-skill-runtime-governance.md §核心决策原则",
+      "unit_type": "learning",
+      "importance": 0.85,
+      "labels": ["l3-pitfall", "runtime-enforcement"]
+    },
+    {
+      "id": "lute-l3-02",
+      "layer": "L3",
+      "title": "本地门禁证据不能升级表述为生产验证",
+      "content": "当前评估模型的本地门禁等级只覆盖本地生成校验、fixture、dry-run、单元测试和一致性门禁；没有 provider 调用、真实发送、部署或生产变更时，不得把该结果升级描述为生产验证或业务效果证明。真源：docs/architecture/skill-graph-s0-s6-assessment.md「结论口径·证据等级」。",
+      "pointer": "docs/architecture/skill-graph-s0-s6-assessment.md §证据等级",
+      "unit_type": "learning",
+      "importance": 0.85,
+      "labels": ["l3-pitfall", "evidence-grading"]
+    },
+    {
+      "id": "lute-l3-03",
+      "layer": "L3",
+      "title": "公开性、robots 与局部批准都不能外推为采集授权",
+      "content": "匿名公开可达只证明浏览可达；robots 未 Disallow 不构成商业采集许可；条件式官方 API 仍未满足许可、凭证与治理条件；metadata-only、strategy-only、content-only 批准各自只覆盖局部范围，不授权正文采样、账号/API 创建或外部提交。真源：docs/architecture/voc-cbec-platform-source-availability-20260822.md「核验范围与方法」「平台政策执行矩阵」「已批准门禁口径」。",
+      "pointer": "docs/architecture/voc-cbec-platform-source-availability-20260822.md §平台政策执行矩阵 §已批准门禁口径",
+      "unit_type": "learning",
+      "importance": 0.85,
+      "labels": ["l3-pitfall", "data-collection"]
+    },
+    {
+      "id": "lute-l3-04",
+      "layer": "L3",
+      "title": "JWT 密钥缺省仍回退到仓库内已知默认值",
+      "content": "审计报告要求缺少 LUTE_SECRET_KEY 时启动失败，但当前实现只在告警后继续使用公开的开发默认密钥；生产漏配环境变量时服务仍能启动，token 可被伪造。部署前必须显式确认该变量存在。真源：src/backend/app/core/auth.py「模块级 SECRET_KEY」；docs/product/adversarial-audit-report-v1.md「JWT密钥硬编码可伪造」。",
+      "pointer": "src/backend/app/core/auth.py；docs/product/adversarial-audit-report-v1.md §F2",
+      "unit_type": "learning",
+      "importance": 0.85,
+      "labels": ["l3-pitfall", "security"]
+    },
+    {
+      "id": "lute-l3-05",
+      "layer": "L3",
+      "title": "后端测试默认绕过认证，测试全绿不代表认证生效",
+      "content": "测试配置全局设置 LUTE_TESTING，认证中间件看到该变量直接放行；除专门的中间件测试外，其余 endpoint 测试不经过 JWT 校验，不能用全量测试通过证明认证覆盖。真源：src/backend/app/main.py「Global auth middleware」；src/backend/tests/conftest.py。",
+      "pointer": "src/backend/app/main.py §Global auth middleware；src/backend/tests/conftest.py",
+      "unit_type": "learning",
+      "importance": 0.85,
+      "labels": ["l3-pitfall", "security", "testing"]
+    },
+    {
+      "id": "lute-l3-06",
+      "layer": "L3",
+      "title": "未实现或缺凭证的数据源必须报错，不能返回空结果伪装成功",
+      "content": "项目历史上多次把未实现的 provider 写成返回空结果，调用方将其当作成功；修复后的约定是抛 ProviderUnavailableError/DataFetchError，明确提示配置或实现缺失。新增数据源时不得用空数组、占位数据或 mock 冒充真实结果。真源：docs/product/product-uiux-cross-border-growth-os-stable.md「设计原则」；skills/ecom-platform-price-monitor/scripts/ebay_provider.py；skills/da-amazon-sorftime-research/scripts/fetch-amazon-data.py。",
+      "pointer": "docs/product/product-uiux-cross-border-growth-os-stable.md §设计原则；skills/ecom-platform-price-monitor/scripts/ebay_provider.py",
+      "unit_type": "learning",
+      "importance": 0.85,
+      "labels": ["l3-pitfall", "data-integrity"]
+    },
+    {
+      "id": "lute-l3-07",
+      "layer": "L3",
+      "title": "LLMPipeline 的 success 只代表 HTTP 成功，不代表输出通过 schema",
+      "content": "LLMCallResult.success 在 JSON 提取或校验失败时仍为 True，parsed_json 可能为空；内置 _validate_json 只检查 required 和顶层类型，不覆盖嵌套、枚举或格式，调用方必须自行检查 parsed_json 或使用字段级 validator。真源：skills/_shared/llm_pipeline.py「LLMPipeline.run / _validate_json」。",
+      "pointer": "skills/_shared/llm_pipeline.py §LLMPipeline.run §_validate_json",
+      "unit_type": "learning",
+      "importance": 0.8,
+      "labels": ["l3-pitfall", "llm-pipeline"]
+    },
+    {
+      "id": "lute-l3-08",
+      "layer": "L3",
+      "title": "json_schema_validator 是 fail-closed 子集，不是完整 JSON Schema",
+      "content": "该 validator 只支持仓库已声明契约使用的关键字子集；遇到未知关键字、远程 $ref 或环状本地 $ref 会直接抛 UnsupportedSchemaError，而不是忽略。新增 typed contract 时不能假设任意 JSON Schema 语法可用。真源：skills/_shared/json_schema_validator.py「模块 docstring / SUPPORTED_KEYWORDS」。",
+      "pointer": "skills/_shared/json_schema_validator.py §SUPPORTED_KEYWORDS",
+      "unit_type": "learning",
+      "importance": 0.8,
+      "labels": ["l3-pitfall", "schema-validation"]
+    },
+    {
+      "id": "lute-l3-09",
+      "layer": "L3",
+      "title": "DataQualityReport.is_ready 不能当作字段完整性结论",
+      "content": "is_ready 的判定只覆盖零行和「所有必填列都存在且均有缺失」两种情形；整列缺失不会进入 missing_values，只缺部分字段时也仍为 True。依赖 is_ready 放行分析会漏掉缺列，必须另用 validate_fields 检查列是否存在。真源：skills/_shared/data_validator.py「generate_quality_report / DataQualityReport」。",
+      "pointer": "skills/_shared/data_validator.py §generate_quality_report §DataQualityReport",
+      "unit_type": "learning",
+      "importance": 0.8,
+      "labels": ["l3-pitfall", "data-validation"]
+    },
+    {
+      "id": "lute-l3-10",
+      "layer": "L3",
+      "title": "CATALOG_UNASSIGNED 节点禁止按名称推断 graph 归属",
+      "content": "未明确归属的 graph 节点会被隔离到 CATALOG_UNASSIGNED，同步器不会按名称或语义相似度猜测归属；新增或调整 graph membership 必须人工确认，否则不得进入 Activated workflow。真源：docs/architecture/skill-graph-s0-s6-assessment.md「达标方案与执行 TODO」；docs/repo-layout.md「layout/ 生成物边界」。",
+      "pointer": "docs/architecture/skill-graph-s0-s6-assessment.md §S4；docs/repo-layout.md §layout生成物边界",
+      "unit_type": "learning",
+      "importance": 0.85,
+      "labels": ["l3-pitfall", "graph-governance"]
+    },
+    {
+      "id": "lute-l3-11",
+      "layer": "L3",
+      "title": "审计报告 F7 的 repository_root 层级判断是误报",
+      "content": "报告称 repository_root 少算一级、需要再上移父目录；实际当前解析已指向仓库根，数据库与容器 volume 路径一致。按报告修改会指向仓库父目录并造成路径错位，处理前必须先验证父级索引与容器 WORKDIR 的对应关系。真源：docs/product/adversarial-audit-report-v1.md「F7」；src/backend/app/core/config.py「_default_repository_root」。",
+      "pointer": "docs/product/adversarial-audit-report-v1.md §F7；src/backend/app/core/config.py §_default_repository_root",
+      "unit_type": "learning",
+      "importance": 0.8,
+      "labels": ["l3-pitfall", "audit-errata"]
+    },
+    {
+      "id": "lute-l3-12",
+      "layer": "L3",
+      "title": "旧腾讯云 Lighthouse 部署手册已被生产部署记录取代",
+      "content": "旧手册要求生成 package-lock.json 并用 npm 构建，但当前前端使用 pnpm 与 pnpm-lock；旧手册的部署目录也与当前生产目录不同。部署应以 production-deploy-todo 的已验事实为准，不能直接执行旧手册的修复步骤。真源：docs/deployment/production-deploy-todo-20260630.md「当前已知事实」；docs/deployment/deploy-tencent-cloud-lighthouse.md。",
+      "pointer": "docs/deployment/production-deploy-todo-20260630.md §当前已知事实；docs/deployment/deploy-tencent-cloud-lighthouse.md",
+      "unit_type": "learning",
+      "importance": 0.8,
+      "labels": ["l3-pitfall", "deployment"]
+    }
+  ]
+}
