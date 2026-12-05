@@ -63,6 +63,9 @@ EOF
 mkdir -p data
 
 # 4. 构建并启动
+# 首次部署注意：容器内 appuser uid=100，宿主机 data/ 需授权一次
+# （否则 SQLite unable to open database file）：
+#   chown 100:65534 /opt/sage-workflow/data
 docker compose -f docker-compose.prod.yml up -d --build
 
 # 5. Nginx：先只配 80 端口 ACME，再签证书
