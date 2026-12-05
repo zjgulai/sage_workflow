@@ -22,7 +22,7 @@ All top-level directories have authoritative positioning in `docs/repo-layout.md
 - `under_review_skill/` — incubation; promote to `skills/` after meeting README's promotion bar
 - `core_skills_library/` — strategy notes, methodology references, external skills awaiting review (not routable)
 - `docs/` — specs (Universal Skill Schema, naming, layout, deprecation)
-- `assets/` — architecture diagrams and visual resources
+- `assets/` — architecture diagrams and visual resources; also hosts the generated asset registry (`registry.yaml`) and Sanbao source-alignment evidence (`sanbao-alignment.json`) per ADR-0003
 - `layout/` — governance artifacts (CSV, master_index, routing, sync scripts)
 - `data/` — SQLite database file (runtime persistence)
 - `src/` — application source code:

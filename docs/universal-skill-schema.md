@@ -720,7 +720,62 @@ python skills/lute-skills-creator/scripts/validate-skill.py ./skill-name/
 
 ---
 
+## 制品类（Artifact Types）
+
+> ADR-0003 M1：生态内资产分四类。`skill` 是唯一进入生命周期状态机（idea → under_review → skills → archive）的制品类；其余三类进 `assets/registry.yaml` 登记但不进状态机、不参与路由评测。
+
+### skill（默认）
+
+本文件主体规范适用的标准可执行技能。要求：`SKILL.md` 必需、frontmatter 完整、validator `--strict` 通过、晋升门槛 eval≥85。
+
+### method-card（方法卡）
+
+论文/研究蒸馏的知识卡（如 paper2skills-vault 1,708 张）。**不是可执行 skill**，是方法与证据参考。
+
+```
+<card-id>.md               # 单文件知识卡（vault 形态）
+├── frontmatter: title / doc_type: knowledge / module / topic / status / source
+└── body: 算法原理 / 业务场景 / 代码模板 / 适用边界
+```
+
+- 不要求目录结构、不要求 compatibility/triggers。
+- validator：仅 info 级（结构扫描跳过，frontmatter 抽查）。
+- 生命周期：`state: registered`，不晋升不迭代；内容更新跟随上游研究管线。
+
+### evidence-pack（证据包）
+
+任务级证据素材（xpert tid 答案包形态）：题目 + 黄金答案 + 评分 rubric + 输入附件。
+
+```
+<tid>/
+├── SKILL.md                  # 必需（包索引，非可执行定义）
+├── references/
+│   ├── task.md               # TASK.md 原文
+│   ├── rubric.md             # 评分标准
+│   ├── golden.md             # 理想交付物说明
+│   └── meta.json             # 结构化元数据（tid/s2/s3/experts/岗位）
+├── examples/prompt.txt       # 提示词 + 附件清单
+└── assets/
+    ├── inputs/               # attachments 原文件
+    └── deliverables/         # 黄金交付物
+```
+
+- `SKILL.md` frontmatter 按 skill 规范写（name==dirname、compatibility dict、触发词 description），但正文定位是「证据索引」而非执行指令。
+- validator：warn 级（允许缺 README/manifest；name==dirname 仍为 error）。
+- 生命周期：批量晋升通道（`promotion_batch`），转正后按 skill 管；评测素材优先于执行体使用。
+
+### workflow / playbook（组合层）
+
+多 skill 组合的工作流定义（Sanbao `workflows.json`/`preset-skills.json` 形态 + s2 playbook）。不进 skill 目录树；由 `presets/` 与 registry 的 `kind: workflow|playbook` 条目管理。规范见 `docs/plans/skill-lifecycle-program.md` P2。
+
+---
+
 ## 版本历史
+
+### v1.2.0 (2026-12-08)
+
+**新增**:
+- 「制品类（Artifact Types）」章节：skill / method-card / evidence-pack / workflow·playbook 四类资产的结构、validator 级别与生命周期适用范围（ADR-0003 M1）
 
 ### v1.1.0 (2024-01-XX)
 
