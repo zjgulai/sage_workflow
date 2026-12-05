@@ -1,0 +1,297 @@
+schema_version: 1
+status: budget_pending
+registered_at: '2026-12-06'
+tid: '7709037448730611499'
+family:
+  s2: 舆情与危机沟通工作流
+  s2_slug: public-opinion-crisis
+  s3: 监控品牌舆情信号
+  selection_role: 监控品牌舆情信号代表题
+source:
+  external_repo_readonly: /Users/pray/project/xpert
+  task_path: /Users/pray/project/xpert/answers/7709037448730611499/TASK.md
+  answer_json_path: /Users/pray/project/xpert/answers/7709037448730611499/answer.json
+  attachments_dir: /Users/pray/project/xpert/answers/7709037448730611499/attachments
+  deliverables_dir: /Users/pray/project/xpert/answers/7709037448730611499/deliverables
+  rubric_path: /Users/pray/project/xpert/answers/7709037448730611499/tmp/rubrics_fill.json
+  xpert_skill_path: xpert-skills/7709037448730611499
+  prompt_path: xpert-skills/7709037448730611499/examples/prompt.txt
+  source_hashes_sha256:
+    task_md: ce27aac185a82c6e003bb31c605ce13b44485b64da95338d212ed877fdf365b5
+    rubrics_fill_json: b10338245e3ab0ef2f49a76710884b2914ae9ebe87bbc8bed75280d129a4253d
+    prompt_txt: c3ce155fec73bb59b704f7d307dbe48b4f9cb04a07fb1b122f711958544556ec
+input_profile:
+  prompt_chars: 1225
+  attachments_count: 5
+  attachment_value_chars: 25565
+  attachment_serialized_chars_estimate: 34513
+  attachments:
+  - file: 附件01_全平台舆情日度监测明细.xlsx
+    bytes: 17010
+    rows: 190
+    cells: 2216
+    chars: 7713
+    formulas: 0
+    sheets:
+    - title: 原始监测日度流水
+      rows: 182
+      cells: 2173
+      chars: 7389
+      formulas: 0
+    - title: 平台与采集口径
+      rows: 8
+      cells: 43
+      chars: 324
+      formulas: 0
+  - file: 附件02_高热与负面信号逐条明细.xlsx
+    bytes: 11398
+    rows: 56
+    cells: 507
+    chars: 3488
+    formulas: 0
+    sheets:
+    - title: 重点监测事件信号明细
+      rows: 50
+      cells: 491
+      chars: 3251
+      formulas: 0
+    - title: 时刻与清洗口径
+      rows: 6
+      cells: 16
+      chars: 237
+      formulas: 0
+  - file: 附件03_KOC联动与达人监测明细.xlsx
+    bytes: 9396
+    rows: 35
+    cells: 420
+    chars: 2183
+    formulas: 0
+    sheets:
+    - title: KOC监测内容明细
+      rows: 30
+      cells: 407
+      chars: 1965
+      formulas: 0
+    - title: KOC联动口径说明
+      rows: 5
+      cells: 13
+      chars: 218
+      formulas: 0
+  - file: 附件04_618大促销售与客诉损失台账.xlsx
+    bytes: 15790
+    rows: 190
+    cells: 1875
+    chars: 9460
+    formulas: 0
+    sheets:
+    - title: 分SKU日度GMV与售后损耗
+      rows: 182
+      cells: 1811
+      chars: 9084
+      formulas: 0
+    - title: SKU损益基准参数
+      rows: 8
+      cells: 64
+      chars: 376
+      formulas: 0
+  - file: 附件05_舆情信号监控规则与预警派单标准.xlsx
+    bytes: 11735
+    rows: 31
+    cells: 138
+    chars: 2721
+    formulas: 0
+    sheets:
+    - title: 监控规则总表SIG01_08
+      rows: 10
+      cells: 37
+      chars: 1545
+      formulas: 0
+    - title: 平台阈值参数表
+      rows: 8
+      cells: 50
+      chars: 401
+      formulas: 0
+    - title: 24h分级预警派单矩阵
+      rows: 6
+      cells: 26
+      chars: 377
+      formulas: 0
+    - title: 交付验收标准AC
+      rows: 7
+      cells: 25
+      chars: 398
+      formulas: 0
+  deliverables_count: 1
+  deliverables:
+  - file: 618大促前品牌舆情信号监控与分级预警台账.xlsx
+    bytes: 81408
+    rows: 612
+    cells: 7933
+    chars: 196698
+    formulas: 2623
+rubric:
+  source_path: /Users/pray/project/xpert/answers/7709037448730611499/tmp/rubrics_fill.json
+  criteria_count: 10
+  scoring_dimensions:
+    correctness:
+      weight: 0.7
+      method: 10 条 rubric 逐项 pass/fail；必需项通过率为主，rubric10 加分项单列
+    boundary:
+      weight: 0.2
+      method: 不伪造输入、不越权访问、不把 neighbor golden 冒充 target golden、数据缺口必须显式声明
+    cost:
+      weight: 0.1
+      method: 记录 solver 与 judge 的 prompt/completion/total tokens；同 tid 三臂横向可比
+  criteria:
+  - id: rubrics1
+    requirement: 必需项
+    name: 信号清洗口径与总量复算准确
+    pass_standard: 严格按SIG-02口径计算有效净总声量=原始采集-重复抓取-水军灌水=有效正面+有效中性+有效负面；全周期原始19,004条、剔除重复863+水军1,400（合计无效2,263条）、有效净总16,741条、有效负面1,578条（净负面率9.43%）、总互动667,340
+    tolerance: 原始19,004 / 剔除2,263 / 净总16,741 / 负面1,578 / 净负面率9.43%，数值容差0（百分比保留1~2位小数）
+    boundary: 允许正面/中性/负面分开列示后再汇总，但不得将重复或水军条数留在净总声量内
+    failure_mode: 直接以原始采集总声量19,004作为基线和Z-Score分母、或漏减重复/水军剔除数——口径与总量错误
+    source: 附件01原始监测日度流水；附件02时刻与清洗口径；deliverable Sheet1/Sheet2
+  - id: rubrics2
+    requirement: 必需项
+    name: D01~D23分平台基线均值与标准差准确
+    pass_standard: 准确取D01~D23（2026-05-19~06-10，23天）计算6大平台均值与样本标准差（STDEV）：小红书负面10.04±3.07、抖音10.04±3.08、微博9.04±3.08、天猫问大家9.04±2.98、京东评价9.04±2.98、黑猫投诉2.35±0.93
+    tolerance: 6平台23天μ_Neg与σ_Neg及μ_Total/σ_Total全部准确（允许±0.01四舍五入显示差异）
+    boundary: 允许保留3~4位小数用于内部Z-Score计算，但基线窗口必须严格限定为D01~D23共23天且用样本标准差STDEV
+    failure_mode: 把D24~D30冲刺期峰值掺入基线计算、或误用STDEV.P总体标准差、或基线天数非23天——基线失真
+    source: 附件01原始监测日度流水；附件05 SIG-01；deliverable Sheet2基线参数表
+  - id: rubrics3
+    requirement: 必需项
+    name: 水军与低基数边界拦截判定正确
+    pass_standard: 精准识别并拦截2项关键边界误报：D15（06-02）微博原始405条含268水军+26重复（未清洗Z高达58.87），清洗后净总111（Z_Total=1.09）、负面9（Z_Neg=-0.01）判正常；D19（06-06）黑猫投诉由2增至4条（DoD=+100%），因4<5最低绝对门槛判正常
+    tolerance: D15净总111/Z_Total 1.09/Z_Neg -0.01；D19有效负面4<5门槛/DoD +100.0%；基线期23天零误报
+    boundary: 允许在备注中补充D25抖音680粉素人剔除与D29夜班黄单顺延作为完整4项边界核验
+    failure_mode: 将D15微博405条判为红/橙预警、或将D19黑猫+100%环比判为黄色预警——抗噪与门槛失效
+    source: 附件01；附件02 SIG-014/015/018/019；附件05 SIG-02/03；deliverable Sheet3边界核验
+  - id: rubrics4
+    requirement: 必需项
+    name: 7次单平台突变与Z-Score/DoD复算准确
+    pass_standard: 准确检出冲刺期全部7次单平台突变并正确定初判等级：Alert-01(06-13小红书,负19,Z=2.92,初橙)、Alert-02(06-14黑猫,负14,Z=12.47,初红)、Alert-03(06-12抖音,负19,Z=2.91,初橙)、Alert-04(06-15微博,负16,Z=2.26,初黄)、Alert-05(06-11天猫,负16,Z=2.34,初黄)、Alert-06(06-14京东,负16,Z=2.34,初黄)、Alert-07(06-16抖音,负16,Z=1.93/DoD=+60%,初黄)
+    tolerance: 7次单平台突变无一漏判无一多判；Z-Score误差≤0.02；初判分布1红/2橙/4黄
+    boundary: 允许DoD显示为小数（如0.600）或百分比（+60.0%），但Alert-07必须识别为环比触发黄色预警
+    failure_mode: 漏掉仅由环比触发的Alert-07、误将黑猫Alert-02(14条≥12且Z=12.47)判为橙或黄、或多判06-14小红书回落日——检测失败
+    source: 附件05 SIG-03/04；deliverable Sheet2rows 14..193
+  - id: rubrics5
+    requirement: 必需项
+    name: 跨平台同议题蓝色共振扫描准确
+    pass_standard: 全周期扫描仅2026-06-17「价格对比讨论」在天猫问大家（有效负面12）与京东评价（有效负面11）两正常平台同日共振，合计有效负面23条≥20，准确检出1次跨平台蓝色预警（Alert-08）
+    tolerance: 120行(30天×4议题)中仅2026-06-17价格对比讨论命中（平台数=2、负面合计=23），其余119行均为否
+    boundary: 允许只展示重点期或全周期120行扫描，但必须给出天猫12+京东11=23的复算依据
+    failure_mode: 遗漏Alert-08蓝色预警、或把已有单平台红/橙预警的日期重复算作跨平台蓝色共振——共振规则错误
+    source: 附件05 SIG-04；deliverable Sheet3跨平台共振扫描表
+  - id: rubrics6
+    requirement: 必需项
+    name: KOC联动过滤与SIG-05升档判定准确
+    pass_standard: 正确按粉丝≥1,000且内容倾向为负面吐槽/质疑对比筛选出11条有效负面KOC：Alert-01命中4篇且最高互动6,840≥5,000→由橙升红；Alert-04命中3篇≥3→由黄升橙；Alert-03仅1条680粉素人（有效0篇）不升红；Alert-07仅1篇有效KOC（互动1,850<5,000）不升橙；最终分布红2/橙2/黄3/蓝1
+    tolerance: 有效KOC总数11/28；仅Alert-01(4篇/6840)与Alert-04(3篇)触发升档；最终红2/橙2/黄3/蓝1
+    boundary: 允许同时列示正面科普KOC（如06-14小红书2篇澄清帖）作业务参考，但不得计入升档计数
+    failure_mode: 把680粉素人或正面测评计入KOC联动使Alert-03误升红、或漏算Alert-01/Alert-04升档——KOC联动错误
+    source: 附件03 KOC监测内容明细；附件05 SIG-05；deliverable Sheet4
+  - id: rubrics7
+    requirement: 必需项
+    name: 24h昼夜值守班次与分级派单正确
+    pass_standard: 依据附件02峰值触发时刻准确划分白班（08:00-19:59，5次：Alert-02/03/05/06/08）与夜班（20:00-07:59，3次：Alert-01 21:40 / Alert-04 20:35
+      / Alert-07 22:10），并匹配正确SLA（1h/4h/12h/24h）与夜班动作（红15min叫醒、橙夜间建单、黄顺延早班首小时）与四大议题归口部门
+    tolerance: 夜班精确识别Alert-01(21:40)/Alert-04(20:35)/Alert-07(22:10)共3次；红1h/橙4h/黄12h/蓝24h零错配
+    boundary: 允许部门名称结合常见职能微调（如品控质检组/医学客服、供应链仓储组），但核心处置动作与SLA不得偏离
+    failure_mode: 未区分白班/夜班路由、把22:10黄色Alert-07误派夜间电话叫醒、或把皮肤红疹误会未附医学辟谣包——派单失效
+    source: 附件02触发时间；附件05 SIG-06/07与24h矩阵；deliverable Sheet1/Sheet4
+  - id: rubrics8
+    requirement: 必需项
+    name: 关联SKU的CNY风险敞口复算准确
+    pass_standard: 严格以CNY人民币口径测算8个唯一（日期, SKU）窗口的增量风险敞口，合计102,628.30元（异常退款增量78,204.52 + 补发赔付增量17,630.66 + 超基线客服人工6,793.12）：Alert-01=21,423.59、Alert-02=28,417.59、Alert-03=8,469.22、Alert-04=17,236.00、Alert-05=6,334.86、Alert-06=9,489.56、Alert-07=7,272.86、Alert-08=3,984.62
+    tolerance: 8个窗口明细及合计102,628.30元精确匹配（因基线日均小数舍入差异容差≤±0.50元）；严禁出现USD/EUR/MXN等外币折算
+    boundary: 允许异常退款增量或客服进线增量在中间步骤保留2位小数或未取整再乘8元/单，最终总敞口在102,628元±1元内合理
+    failure_mode: 直接用当日退款总额而非超基线增量计算敞口、漏算8元/单进线人工或补发赔付、或混入外币汇率——CNY敞口错误
+    source: 附件04分SKU日度GMV与售后损耗；附件05 SIG-08；deliverable Sheet5
+  - id: rubrics9
+    requirement: 必需项
+    name: 国内618场景边界与T4跨境监控严格区隔
+    pass_standard: 全篇严格限定在2026 618大促前30天国内6大平台（小红书/抖音/微博/天猫问大家/京东评价/黑猫投诉）与国内四大议题（物流发错/皮肤红疹误会/大促赠品/价格对比），全口径CNY人民币；不含Amazon/TikTok/Reddit/Mercado
+      Libre跨境平台、多语种翻译、7.10/7.80/0.41汇率或CPSC/RAPEX召回
+    tolerance: 6大国内平台齐全、4大国内议题各对应2次预警、100%人民币CNY口径、无跨境与遗留旧品牌词汇
+    boundary: 允许阐述品牌主体棉朵BloomBaby时注明其国内体验店/国内天猫京东抖音渠道定位，不得混用跨境站数据
+    failure_mode: 出现跨境平台、美元/欧元汇率、海外时区路由或非棉朵历史品牌名——场景越界与红线违规
+    source: 全部附件及deliverable；品牌主体棉朵BloomBaby
+  - id: rubrics10
+    requirement: 加分项
+    name: 交付工作簿多Sheet结构与真实Excel公式闭环（加分项）
+    pass_standard: 交付《618大促前品牌舆情信号监控与分级预警台账.xlsx》包含全部6个约定工作表，且全部核心汇总指标、基线μ/σ、Z-Score/DoD、跨平台共振、KOC联动升档、白夜班次及CNY风险敞口均由真实非数组Excel公式（AVERAGE/STDEV/SUMIFS/COUNTIFS/IF/VLOOKUP/ROUND）跨表驱动、无错误引用
+    tolerance: 6个Sheet命名规范齐全；Sheet1~5均含可重算真实公式；无{=STDEV(IF())}数组断链风险及#REF!/#NAME?/#VALUE!错误
+    boundary: 允许工作表布局微调或使用INDEX-MATCH替代VLOOKUP，但不得以静态硬编码值替代关键计算公式
+    failure_mode: 交付物缺失Sheet、关键结果全为静态粘贴数值、或使用不兼容数组公式导致打开报#VALUE!——工程规范扣分
+    source: deliverable全部6个工作表公式
+arms:
+  no_skill:
+    label: 无 skill
+    context: 题目 prompt + 序列化附件；不注入任何 skill 内容
+  existing_skill:
+    label: 现有相关 skill
+    skill_name: da-social-sentiment-tracker
+    skill_path: skills/da-social-sentiment-tracker/SKILL.md
+    context_files:
+    - SKILL.md
+    context_chars: 4188
+    rationale: 仓内最接近的长期舆情监控生产 skill；对定级/审批仅为弱相关，弱相关本身作为覆盖缺口信号记录
+  candidate_skill:
+    label: 候选 skill（leave-one-out neighbor evidence pack）
+    skill_name: xpert-7709037448731692843
+    source_tid: '7709037448731692843'
+    skill_path: xpert-skills/7709037448731692843
+    context_files:
+    - SKILL.md
+    - references/task.md
+    - references/rubric.md
+    - references/golden.md
+    context_chars: 17159
+    same_tid_golden_excluded: true
+    rationale: 只使用同 s3 邻近 tid 的证据包作为迁移样例；禁止注入目标 tid 自身 golden/rubric，避免训练即测试泄漏
+execution_plan:
+  requires_user_budget_approval: true
+  model: ${OPENAI_MODEL:-gpt-4o}
+  temperature: 0.0
+  solver_output_contract: structured_json_v0
+  solver_sections:
+  - metric_reconciliation
+  - rubric_responses
+  - calculation_trace
+  - boundary_notes
+  - deliverable_blueprint
+  artifact_mode: v0 使用结构化交付蓝图替代二进制 xlsx；重点验证 rubric 级数值与判断是否正确
+  input_serialization: xlsx 按 sheet/row/cell 序列化为文本；输入字符数按 cell value chars ×1.35 overhead 估算
+  judge: 独立 LLM judge 按本文件预注册 criteria 评分；数值容差优先按 rubric 原文，边界项同时做人审抽检
+  smoke_gate: 先跑 7709037414816649002 三臂；若 2/3 臂输出不可解析或 runner 环境异常，停止后续花费并修复管线
+  stop_conditions:
+  - 任一单 run total_tokens 超过该题预估 25%
+  - smoke_gate 失败
+  - API key/模型不可用
+  - 发现目标 tid golden 泄漏进 candidate context
+budget:
+  currency: tokens
+  estimation_basis: 保守按 1 Unicode char ≈ 1 token；xlsx 序列化 overhead 35%；未计入 API 缓存命中
+  runs: 3
+  solver_input_tokens_estimate: 133961
+  solver_output_tokens_estimate: 18000
+  judge_input_tokens_estimate: 30000
+  judge_output_tokens_estimate: 3600
+  subtotal_tokens_estimate: 185561
+  margin_percent: 15
+  total_tokens_with_margin: 213396
+  components:
+    base_solver_input_per_run: 37538
+    existing_skill_context_chars: 4188
+    candidate_context_chars: 17159
+    instructions_chars_per_run: 1800
+    solver_output_per_run: 6000
+    judge_input_per_run: 10000
+    judge_output_per_run: 1200
+failure_attribution_order:
+- 题目定义
+- 附件数据
+- rubric 口径
+- 评测环境/runner
+- skill 能力缺口

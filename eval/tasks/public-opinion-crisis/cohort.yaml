@@ -1,0 +1,49 @@
+schema_version: 1
+status: budget_pending
+registered_at: '2026-12-06'
+family:
+  s2: 舆情与危机沟通工作流
+  s2_slug: public-opinion-crisis
+selection:
+  selected_tids:
+  - '7709037448730611499'
+  - '7709037414816649002'
+  - '7709037473921535807'
+  - '7709037448730300203'
+  task_count: 4
+  arms_per_task: 3
+  total_runs: 12
+  coverage:
+  - 监控品牌舆情信号
+  - 评估舆情影响等级 ×2
+  - 提交危机口径审批
+  deferred:
+  - tid: '7709037385124024106'
+    reason: 跟踪危机处置效果为同 s3 单例，无 leave-one-out neighbor；且附件字符量最大，留待管线单题成本实测后扩展
+  - tid: '7709037448731692843'
+    reason: 作为监控题 candidate source，本轮不重复作为 target
+  - tid: '7709037470617243433'
+    reason: 作为评估题 candidate source，本轮不重复作为 target
+  - tid: '7709037476782739236'
+    reason: 作为审批题 candidate source，本轮不重复作为 target
+arm_definitions:
+  no_skill: 无 skill 注入
+  existing_skill: skills/da-social-sentiment-tracker（仓内最接近的生产 skill）
+  candidate_skill: 同 s3 neighbor xpert evidence pack；same-tid golden 禁入
+budget:
+  currency: tokens
+  task_budgets:
+    '7709037448730611499': 213396
+    '7709037414816649002': 146630
+    '7709037473921535807': 166661
+    '7709037448730300203': 104031
+  subtotal_tokens_estimate: 548448
+  margin_percent: 15
+  total_tokens_with_margin: 630718
+  excluded_cost: 不含人工 review；不含管线修复后的重跑；不含二进制 xlsx 渲染质量评估
+approval_request:
+  required_before_execution: true
+  recommended_sequence:
+  - 'smoke: 7709037414816649002 ×3 arms'
+  - remaining 3 tids ×3 arms after smoke gate passes
+  api_key_state_at_registration: OPENAI_API_KEY missing in current shell; execution blocked until user supplies it in environment
