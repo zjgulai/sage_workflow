@@ -96,7 +96,9 @@ def solver_schema_for_contract(arm_root: Path) -> tuple[dict[str, Any], str]:
     contract_path = arm_root / "00_SOLVER_CONTRACT.md"
     contract_text = read_text(contract_path) if contract_path.is_file() else ""
     if "structured_json_v1" not in contract_text:
-        return copy.deepcopy(SOLVER_SCHEMA), "v0"
+        schema = copy.deepcopy(SOLVER_SCHEMA)
+        schema["properties"]["schema_version"] = {"type": "string", "const": "structured_json_v0"}
+        return schema, "v0"
     schema = copy.deepcopy(SOLVER_SCHEMA)
     properties = schema["properties"]
     properties["schema_version"] = {"type": "string", "const": "structured_json_v1"}
