@@ -110,7 +110,7 @@ JUDGE_SCHEMA: dict[str, Any] = {
                     "attribution_hints",
                 ],
                 "properties": {
-                    "label": {"type": "string"},
+                    "label": {"type": "string", "enum": ["X", "Y", "Z"]},
                     "criterion_results": {
                         "type": "array",
                         "items": {
