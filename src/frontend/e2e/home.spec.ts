@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 const BASE = "http://localhost:3000/zh";
 
-test.describe("路特星链 - E2E Smoke Tests", () => {
+test.describe("Sage Store Workflow - E2E Smoke Tests", () => {
   test("首页加载成功", async ({ page }) => {
     await page.goto(BASE);
     await expect(page.locator("h1")).toContainText("让业务问题直接进入可执行链路");
@@ -24,13 +24,13 @@ test.describe("路特星链 - E2E Smoke Tests", () => {
     await expect(page.locator(".capability-card")).toHaveCount(6);
   });
 
-  test("导航到星链广场", async ({ page }) => {
+  test("导航到业务场景", async ({ page }) => {
     await page.goto(BASE);
     await page.click('a[href="/zh/catalog"]');
-    await expect(page.locator("h1")).toContainText("星链广场");
+    await expect(page.locator("h1")).toContainText("业务场景");
   });
 
-  test("星链广场搜索功能", async ({ page }) => {
+  test("业务场景搜索功能", async ({ page }) => {
     await page.goto(`${BASE}/catalog`);
     const searchInput = page.locator('input[placeholder*="搜索 Skill 名称"]');
     await searchInput.fill("选品");

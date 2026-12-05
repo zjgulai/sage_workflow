@@ -29,7 +29,7 @@ type ProductCard = {
 
 const PRODUCT_CARDS: ProductCard[] = [
   {
-    title: "星链广场",
+    title: "业务场景",
     description: "按业务域、技术类型和复杂度检索生产级 Skill 与输入输出契约。",
     href: "/catalog",
     cta: "浏览 Skill",
@@ -152,7 +152,7 @@ export default function Home() {
               开始执行
             </Link>
             <Link href={localized("/catalog")} className="btn-secondary">
-              浏览星链广场
+              浏览业务场景
             </Link>
           </div>
           <div className="hero-proof" aria-label="平台规模">
@@ -167,7 +167,7 @@ export default function Home() {
           </div>
         </div>
 
-        <aside className="hero-console" aria-label="路特星链执行链路控制台">
+        <aside className="hero-console" aria-label="Sage Store Workflow执行链路控制台">
           <div className="console-header">
             <span className="console-title">
               <Waypoints size={15} strokeWidth={2} />

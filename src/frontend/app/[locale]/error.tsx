@@ -10,7 +10,7 @@ export default function LocaleError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("[路特星链 Error]", error);
+    console.error("[Sage Store Workflow Error]", error);
     if (typeof window !== "undefined" && (window as any)._luteErrorLog) {
       (window as any)._luteErrorLog.push({
         message: error.message,

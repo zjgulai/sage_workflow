@@ -98,7 +98,7 @@ export default function Roadmap() {
               <RoadmapIcon type="progress" />
               <div className="roadmap-progress-block">
                 <div className="roadmap-progress-label">
-                  <strong>路特星链 Web 控制台</strong>
+                  <strong>Sage Store Workflow Web 控制台</strong>
                   <span className="tabular-nums">85%</span>
                 </div>
                 <div className="roadmap-bar-track">

@@ -71,7 +71,7 @@ export default function MarketPage() {
             <PackagePlus size={15} />提交审核
           </button>
           <Link href={withLocale(locale, "/catalog")} className="btn-secondary">
-            <ArrowLeft size={15} />返回星链广场
+            <ArrowLeft size={15} />返回业务场景
           </Link>
         </div>
       </div>

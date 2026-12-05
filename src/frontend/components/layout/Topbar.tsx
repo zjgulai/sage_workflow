@@ -56,7 +56,7 @@ export function Topbar() {
           <span className="brand-mark" aria-hidden="true">
             <Waypoints size={17} strokeWidth={2.1} />
           </span>
-          <span className="brand-name">路特星链</span>
+          <span className="brand-name">Sage Store Workflow</span>
         </Link>
 
         <nav className="topbar-nav" aria-label="主导航">

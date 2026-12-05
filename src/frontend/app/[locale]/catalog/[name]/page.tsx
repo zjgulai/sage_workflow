@@ -63,7 +63,7 @@ export default function SkillDetail() {
         <p>"{name}" 不在当前注册目录中。</p>
         <div className="error-state-actions">
           <Link href={withLocale(locale, "/catalog")} className="btn-primary">
-            返回星链广场
+            返回业务场景
           </Link>
         </div>
       </div>
@@ -83,7 +83,7 @@ export default function SkillDetail() {
     <div>
       <div className="detail-header">
         <Link href={withLocale(locale, "/catalog")} className="back-link">
-          <ArrowLeft size={14} />返回星链广场
+          <ArrowLeft size={14} />返回业务场景
         </Link>
       </div>
 
@@ -189,7 +189,7 @@ export default function SkillDetail() {
           <Workflow size={15} />在业务连廊中查看
         </Link>
         <Link href={withLocale(locale, "/catalog")} className="btn-secondary">
-          返回星链广场
+          返回业务场景
         </Link>
       </div>
     </div>

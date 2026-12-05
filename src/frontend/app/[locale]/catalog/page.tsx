@@ -106,7 +106,7 @@ function CatalogContent() {
   return (
     <>
       <div className="page-header">
-        <h1>星链广场</h1>
+        <h1>业务场景</h1>
         <p className="lead">
           按业务域、技术类型与复杂度检索生产级 Agent Skill，查阅每个能力的触发条件与输入输出契约。
         </p>

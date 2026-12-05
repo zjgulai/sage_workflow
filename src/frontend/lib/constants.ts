@@ -48,7 +48,7 @@ export const TECH_TYPE_LABELS: Record<string, string> = {
 
 export const MAIN_NAV_ITEMS = [
   { href: '/', label: '首页', icon: 'Home' },
-  { href: '/catalog', label: '星链广场', icon: 'Grid3X3' },
+  { href: '/catalog', label: '业务场景', icon: 'Grid3X3' },
   { href: '/lifecycle', label: '生命周期', icon: 'Layers' },
   { href: '/workflows', label: '业务连廊', icon: 'GitBranch' },
   { href: '/chat', label: '链上对话', icon: 'MessageCircle' },

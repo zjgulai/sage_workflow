@@ -52,7 +52,7 @@ export default function LoginPage() {
             <span className="brand-mark" aria-hidden="true">
               <Waypoints size={17} strokeWidth={2.1} />
             </span>
-            <h1>路特星链</h1>
+            <h1>Sage Store Workflow</h1>
           </div>
           <p className="login-subtitle">登录以管理工作区、运行链路并导出报告</p>
         </div>
