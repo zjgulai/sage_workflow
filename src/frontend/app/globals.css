@@ -3865,3 +3865,118 @@ textarea::placeholder {
   border-radius: 6px;
   padding: 1px 7px;
 }
+
+/* ── Scenario taxonomy panel (catalog/业务场景) ─────────────────── */
+.sc-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+.sc-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.sc-head h2 {
+  font-size: 16px;
+  color: var(--ink);
+  margin: 0;
+}
+.sc-summary {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sc-l1 > summary,
+.sc-l2 > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.sc-l1 > summary:hover,
+.sc-l2 > summary:hover {
+  background: var(--panel-2);
+}
+.sc-l1 > summary::-webkit-details-marker,
+.sc-l2 > summary::-webkit-details-marker {
+  display: none;
+}
+.sc-l1 > summary::before,
+.sc-l2 > summary::before {
+  content: "▸";
+  color: var(--muted);
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+.sc-l1[open] > summary::before,
+.sc-l2[open] > summary::before {
+  transform: rotate(90deg);
+}
+.sc-l1 > summary .sc-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+.sc-l2 > summary .sc-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.sc-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+.sc-count {
+  font-size: 11px;
+  color: var(--accent-dark);
+  background: var(--accent-light);
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-left: auto;
+}
+.sc-l2-wrap {
+  margin: 4px 0 8px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sc-l2[open] {
+  background: var(--panel-2);
+  border-radius: 8px;
+}
+.sc-l3-list {
+  list-style: none;
+  margin: 2px 0 6px;
+  padding: 0 10px 4px 26px;
+  columns: 2;
+  column-gap: 24px;
+}
+.sc-l3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  break-inside: avoid;
+}
+.sc-l3 .sc-name {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-l3 .sc-count {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  margin-left: 0;
+  flex-shrink: 0;
+}

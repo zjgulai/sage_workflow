@@ -55,6 +55,6 @@ export const MAIN_NAV_ITEMS = [
   { href: '/run', label: '执行工作台', icon: 'Play' },
   { href: '/graph', label: '知识图谱', icon: 'GitFork' },
   { href: '/diagnostic', label: '诊断中心', icon: 'Stethoscope' },
-  { href: '/roadmap', label: '星链路线图', icon: 'Map' },
+  { href: '/roadmap', label: '路线图', icon: 'Map' },
   { href: '/ecosystem-report', label: '生态报告', icon: 'FileText' },
 ];

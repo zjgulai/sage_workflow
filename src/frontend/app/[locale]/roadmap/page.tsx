@@ -64,7 +64,7 @@ export default function Roadmap() {
   return (
     <>
       <div className="page-header">
-        <h1>星链路线图</h1>
+        <h1>路线图</h1>
         <p className="lead">从标准化 Skill 资产库、Fail-Closed 控制面到跨域自治生态的演进路径。</p>
         <p className="source-note">
           规划视图：阶段里程碑与能力覆盖热力矩阵反映产品建设规划。

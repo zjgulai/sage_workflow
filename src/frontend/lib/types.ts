@@ -209,3 +209,24 @@ export interface LifecycleData {
   items: LifecycleItem[];
   counts: Record<LifecycleStage, number>;
 }
+
+export interface ScenarioS3 {
+  count: number;
+  tids: string[];
+}
+
+export interface ScenarioS2 {
+  count: number;
+  s3: Record<string, ScenarioS3>;
+}
+
+export interface ScenarioIndustry {
+  count: number;
+  s2: Record<string, ScenarioS2>;
+}
+
+export interface ScenarioData {
+  source: string;
+  total: number;
+  tree: Record<string, ScenarioIndustry>;
+}

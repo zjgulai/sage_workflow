@@ -7,6 +7,7 @@ import {
   LifecycleData,
   ReportData,
   RouteIntentResult,
+  ScenarioData,
   Skill,
   UploadResult,
   Workflow,
@@ -102,6 +103,9 @@ export const api = {
 
   // Lifecycle
   getLifecycle: async () => fetchAPI<LifecycleData>("/api/lifecycle"),
+
+  // Scenarios
+  getScenarios: async () => fetchAPI<ScenarioData>("/api/scenarios"),
 
   // Workflows
   getWorkflows: async () => wrapData(await fetchAPI<Workflow[]>("/api/workflows")),

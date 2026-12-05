@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, SlidersHorizontal, Waypoints, X } from "lucide-react";
 import { api } from "@/lib/api";
-import { Skill } from "@/lib/types";
+import { ScenarioData, Skill } from "@/lib/types";
 import { useDebounce } from "@/lib/hooks";
 import { DOMAIN_COLORS, COMPLEXITY_LABELS, TECH_TYPE_LABELS } from "@/lib/constants";
 import { useLocale } from "next-intl";
@@ -71,6 +71,11 @@ function CatalogContent() {
     load();
   }, [load]);
 
+  const [scenarios, setScenarios] = useState<ScenarioData | null>(null);
+  useEffect(() => {
+    api.getScenarios().then(setScenarios).catch(() => setScenarios(null));
+  }, []);
+
   const clearFilters = () => {
     setSearch("");
     setDomain("");
@@ -111,6 +116,45 @@ function CatalogContent() {
           按业务域、技术类型与复杂度检索生产级 Agent Skill，查阅每个能力的触发条件与输入输出契约。
         </p>
       </div>
+
+      {scenarios && scenarios.total > 0 && (
+        <section className="sc-panel">
+          <div className="sc-head">
+            <h2>垂直领域分类</h2>
+            <span className="sc-summary">
+              {Object.entries(scenarios.tree).map(([ind, node]) => `${ind} ${node.count} 题`).join(" · ")}
+              {" · "}共 {scenarios.total} 个业务场景
+            </span>
+          </div>
+          {Object.entries(scenarios.tree).map(([industry, indNode]) => (
+            <details key={industry} className="sc-l1" open>
+              <summary>
+                <span className="sc-name">{industry}</span>
+                <span className="sc-count tabular-nums">{indNode.count}</span>
+                <span className="sc-meta">{Object.keys(indNode.s2).length} 个二级分类</span>
+              </summary>
+              <div className="sc-l2-wrap">
+                {Object.entries(indNode.s2).map(([s2Name, s2Node]) => (
+                  <details key={s2Name} className="sc-l2">
+                    <summary>
+                      <span className="sc-name">{s2Name}</span>
+                      <span className="sc-count tabular-nums">{s2Node.count}</span>
+                    </summary>
+                    <ul className="sc-l3-list">
+                      {Object.entries(s2Node.s3).map(([s3Name, s3Node]) => (
+                        <li key={s3Name} className="sc-l3">
+                          <span className="sc-name" title={s3Node.tids.join(", ")}>{s3Name}</span>
+                          <span className="sc-count tabular-nums">{s3Node.count}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+              </div>
+            </details>
+          ))}
+        </section>
+      )}
 
       <div className="catalog-filter-shell">
         <div className="catalog-filter-main">
