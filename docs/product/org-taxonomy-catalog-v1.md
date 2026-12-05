@@ -64,6 +64,8 @@ L5 技能 ──────── 叶子两类：lute skills/ 81 个 + xpert 76
 
 **第二步（已完成）**：M2/M3 归位落地——`scripts/taxonomy_mappings.json`（tid_experts 766 条全覆盖 + lute_skill_experts 71 条），`build_org_taxonomy.py` 合并进 `experts[]`；专家卡新增「任务场景」（s2 工作流 × tid 数）与「仓内技能」两个区块。未被 xpert 工作流覆盖的 8 个专家（MGT-002/003、AGT-002/010/011/012/013/048）如实显示为空，不补映射。
 
+**第三步（已完成）**：tid → 标准 Agent Skill 包。`scripts/build_xpert_skill_packages.py` 把 xpert `answers/<tid>/` 重组成 `xpert-skills/<tid>/`（SKILL.md + references/{task,rubric,golden,meta,doubao} + examples/prompt.txt + assets/{inputs,deliverables}，排除 tmp/simulation/doubao_output 过程产物），766 包全量约 100MB，`xpert-skills/index.json` 为发现清单。后端 `GET /api/xpert-skills`（?q= 检索）、`GET /api/xpert-skills/{tid}`（详情）、`GET /api/xpert-skills/{tid}/bundle.zip`（整包下载）；catalog 页 s3 节点下挂 tid 芯片，点击开抽屉（概览/提示词/评分标准/参考答案/任务档案/资产与安装六 tab）。安装方式：目录即标准 skill 包，`cp -r` 到 `~/.agents/skills/` 等任意 skills 目录。
+
 ## 5. 红线
 
 - Sanbao/xpert 均为 private 仓，**不运行时拉取**；数据一律快照入仓，更新走「重跑脚本 + commit」。

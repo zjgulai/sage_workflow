@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, SlidersHorizontal, Waypoints, X } from "lucide
 import { api } from "@/lib/api";
 import { ScenarioData, Skill, TaxonomyData } from "@/lib/types";
 import OrgTaxonomy from "@/components/catalog/org-taxonomy";
+import XpertSkillDrawer from "@/components/catalog/xpert-skill-drawer";
 import { useDebounce } from "@/lib/hooks";
 import { DOMAIN_COLORS, COMPLEXITY_LABELS, TECH_TYPE_LABELS } from "@/lib/constants";
 import { useLocale } from "next-intl";
@@ -74,6 +75,7 @@ function CatalogContent() {
 
   const [scenarios, setScenarios] = useState<ScenarioData | null>(null);
   const [taxonomy, setTaxonomy] = useState<TaxonomyData | null>(null);
+  const [xpertTid, setXpertTid] = useState<string | null>(null);
   useEffect(() => {
     api.getScenarios().then(setScenarios).catch(() => setScenarios(null));
     api.getTaxonomy().then(setTaxonomy).catch(() => setTaxonomy(null));
@@ -151,6 +153,19 @@ function CatalogContent() {
                       {Object.entries(s2Node.s3).map(([s3Name, s3Node]) => (
                         <li key={s3Name} className="sc-l3">
                           <span className="sc-name" title={s3Node.tids.join(", ")}>{s3Name}</span>
+                          <span className="sc-tids">
+                            {s3Node.tids.map((tid) => (
+                              <button
+                                key={tid}
+                                type="button"
+                                className="sc-tid"
+                                title={`tid ${tid}`}
+                                onClick={() => setXpertTid(tid)}
+                              >
+                                {tid.slice(-6)}
+                              </button>
+                            ))}
+                          </span>
                           <span className="sc-count tabular-nums">{s3Node.count}</span>
                         </li>
                       ))}
@@ -361,6 +376,8 @@ function CatalogContent() {
           </button>
         </nav>
       )}
+
+      {xpertTid && <XpertSkillDrawer tid={xpertTid} onClose={() => setXpertTid(null)} />}
     </>
   );
 }

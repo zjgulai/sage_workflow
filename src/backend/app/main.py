@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
-from app.api import adapters, auth, chat, home, lifecycle, scenarios, skills, taxonomy, workflows, graph, uploads, workspaces, reports, market, teams
+from app.api import adapters, auth, chat, home, lifecycle, scenarios, skills, taxonomy, workflows, graph, uploads, workspaces, reports, market, teams, xpert_skills
 from app.core.database import init_db
 
 app = FastAPI(
@@ -57,6 +57,7 @@ app.include_router(skills.router, prefix="/api", tags=["Skills"])
 app.include_router(lifecycle.router, prefix="/api", tags=["Lifecycle"])
 app.include_router(scenarios.router, prefix="/api", tags=["Scenarios"])
 app.include_router(taxonomy.router, prefix="/api", tags=["Taxonomy"])
+app.include_router(xpert_skills.router, prefix="/api", tags=["XpertSkills"])
 app.include_router(workflows.router, prefix="/api", tags=["Workflows"])
 app.include_router(graph.router, prefix="/api", tags=["Graph"])
 app.include_router(uploads.router)
@@ -74,12 +75,14 @@ app.include_router(teams.router)
 PUBLIC_EXACT_PATHS = {
     "/", "/api/health", "/api/home/stats", "/api/home/domains",
     "/api/skills", "/api/skills/hubs", "/api/workflows", "/api/lifecycle", "/api/scenarios", "/api/taxonomy",
+    "/api/xpert-skills",
     "/api/graph", "/api/chat/route-intent",
     "/api/auth/login", "/api/auth/register", "/api/market/skills",
     "/docs", "/openapi.json", "/redoc",
 }
 PUBLIC_PREFIXES = (
     "/api/skills/",
+    "/api/xpert-skills/",
     "/api/workflows/",
     "/docs/",
     "/redoc/",

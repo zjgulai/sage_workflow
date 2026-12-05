@@ -4128,3 +4128,232 @@ textarea::placeholder {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ── Xpert skill drawer + tid chips ─────────────────────────────── */
+.sc-tids {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.sc-tid {
+  font-size: 10px;
+  font-family: ui-monospace, monospace;
+  color: var(--accent-dark);
+  background: var(--accent-light);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.sc-tid:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.xs-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+}
+.xs-drawer {
+  width: min(720px, 94vw);
+  height: 100%;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+}
+.xs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.xs-head-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.xs-head-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.xs-experts {
+  color: var(--accent-dark);
+}
+.xs-head-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.xs-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--accent-dark);
+  background: var(--accent-light);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 10px;
+  text-decoration: none;
+}
+.xs-download:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.xs-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+.xs-close:hover {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+.xs-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.xs-tab {
+  font-size: 12px;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 9px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.xs-tab.active {
+  color: var(--accent-dark);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.xs-tab:hover {
+  color: var(--ink);
+}
+.xs-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+}
+.xs-loading {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 0;
+}
+.xs-pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ink-2);
+  margin: 0;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+.xs-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px 16px;
+  margin: 0 0 12px;
+}
+.xs-meta-row {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+}
+.xs-meta-row dt {
+  color: var(--muted);
+  flex-shrink: 0;
+  min-width: 64px;
+}
+.xs-meta-row dd {
+  color: var(--ink);
+  margin: 0;
+}
+.xs-desc {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+.xs-doubao {
+  margin-top: 8px;
+}
+.xs-doubao summary {
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.xs-assets {
+  font-size: 13px;
+}
+.xs-install {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--accent-light);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  color: var(--accent-dark);
+}
+.xs-install-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+}
+.xs-install-cmd {
+  display: block;
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--ink-2);
+  word-break: break-all;
+}
+.xs-install-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.xs-asset-group-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 12px 0 6px;
+}
+.xs-asset-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 12px;
+}
+.xs-asset-size {
+  color: var(--muted);
+  flex-shrink: 0;
+}

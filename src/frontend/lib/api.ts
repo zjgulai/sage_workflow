@@ -14,6 +14,8 @@ import {
   Workflow,
   WorkflowRun,
   Workspace,
+  XpertSkillDetail,
+  XpertSkillListResponse,
 } from "./types";
 
 type QueryParams = Record<string, string | number | boolean | null | undefined>;
@@ -110,6 +112,11 @@ export const api = {
 
   // Taxonomy
   getTaxonomy: async () => fetchAPI<TaxonomyData>("/api/taxonomy"),
+
+  // Xpert skill packages
+  getXpertSkills: async (q?: string) => fetchAPI<XpertSkillListResponse>("/api/xpert-skills", { q }),
+  getXpertSkill: async (tid: string) => fetchAPI<XpertSkillDetail>(`/api/xpert-skills/${tid}`),
+  xpertSkillBundleUrl: (tid: string) => buildApiUrl(`/api/xpert-skills/${tid}/bundle.zip`),
 
   // Workflows
   getWorkflows: async () => wrapData(await fetchAPI<Workflow[]>("/api/workflows")),

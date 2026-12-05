@@ -313,6 +313,45 @@ export interface TaxonomyAssignment {
   no_role_kind: string | null;
 }
 
+export interface XpertSkillIndexItem {
+  tid: string;
+  name: string;
+  s2: string;
+  s3: string;
+  post: string;
+  experts: string[];
+  status: string;
+  difficulty: string;
+  skill_desc: string;
+  n_inputs: number;
+  n_deliverables: number;
+}
+
+export interface XpertSkillListResponse {
+  count: number;
+  total: number;
+  items: XpertSkillIndexItem[];
+}
+
+export interface XpertSkillAsset {
+  group: string;
+  name: string;
+  size: number;
+}
+
+export interface XpertSkillDetail {
+  tid: string;
+  name: string;
+  skill_md: string;
+  meta: Record<string, unknown>;
+  prompt: string;
+  task: string;
+  rubric: string;
+  golden: string;
+  doubao: string;
+  assets: XpertSkillAsset[];
+}
+
 export interface TaxonomyData {
   meta: { counts: Record<string, number> };
   orgs: TaxonomyOrg[];
