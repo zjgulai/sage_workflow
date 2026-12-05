@@ -185,6 +185,15 @@ def main() -> None:
         e["assigned_skills"] = sorted(expert_skills[e["id"]],
                                       key=lambda x: (x["scenario"] or "", x["name"]))
 
+    # ---- Phase-2 mappings: tid -> experts, unmapped lute skill -> experts ----
+    mappings_path = REPO_ROOT / "scripts/taxonomy_mappings.json"
+    tid_experts = {}
+    skill_experts_map = {}
+    if mappings_path.is_file():
+        m = json.loads(mappings_path.read_text(encoding="utf-8"))
+        tid_experts = m.get("tid_experts", {})
+        skill_experts_map = m.get("lute_skill_experts", {})
+
     # ---- L4/L5 xpert tids ----
     wave = json.loads((xpert / "batches/wave_plan.json").read_text(encoding="utf-8"))
     tids = []
@@ -198,7 +207,7 @@ def main() -> None:
             "status": t.get("status"),
             "skill_desc": clip(ans.get("skill描述"), 200),
             "post": clip(ans.get("对应岗位"), 200),
-            "experts": [],                        # 第二步 M2 填 AGT-XXX
+            "experts": tid_experts.get(t["tid"], []),
         })
 
     # ---- xpert s2→s3 tree (reuse structure from wave_plan) ----
@@ -234,6 +243,8 @@ def main() -> None:
         for row in csv.DictReader(f):
             canon = bridge(row["name"])
             hit = sanbao_assignments.get(canon) if canon else None
+            bridged = hit.get("roles", []) if hit else []
+            extra = [e for e in skill_experts_map.get(row["name"], []) if e not in bridged]
             lute_skills.append({
                 "name": row["name"],
                 "business_domain": row.get("business_domain", ""),
@@ -243,7 +254,7 @@ def main() -> None:
                 "sanbao_name": canon,
                 "scenario": hit.get("scenario") if hit else None,
                 "sub": hit.get("sub") if hit else None,
-                "experts": hit.get("roles", []) if hit else [],
+                "experts": bridged + extra,
             })
 
     out = {
@@ -256,6 +267,7 @@ def main() -> None:
                 "taxonomy_v2": str(snap / "docs/skill-taxonomy-v2.md"),
                 "xpert": str(xpert / "batches/wave_plan.json"),
                 "lute_csv": "layout/skills_structure.csv",
+                "expert_mappings": "scripts/taxonomy_mappings.json",
             },
             "counts": {
                 "orgs": len(org_graph.get("planes", [])) + 1,

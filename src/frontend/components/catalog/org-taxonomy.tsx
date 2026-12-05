@@ -48,6 +48,31 @@ export default function OrgTaxonomy({ taxonomy }: { taxonomy: TaxonomyData }) {
     });
   }, [taxonomy.experts, orgFilter, scenFilter]);
 
+  // expert -> s2 workflow -> tid count (from Phase-2 mappings)
+  const expertTasks = useMemo(() => {
+    const m = new Map<string, Map<string, number>>();
+    for (const t of taxonomy.tids) {
+      for (const eid of t.experts) {
+        if (!m.has(eid)) m.set(eid, new Map());
+        const mm = m.get(eid)!;
+        mm.set(t.s2, (mm.get(t.s2) ?? 0) + 1);
+      }
+    }
+    return m;
+  }, [taxonomy.tids]);
+
+  // expert -> lute skill names (Sanbao bridge + Phase-2 mappings)
+  const expertLuteSkills = useMemo(() => {
+    const m = new Map<string, string[]>();
+    for (const s of taxonomy.lute_skills) {
+      for (const eid of s.experts) {
+        if (!m.has(eid)) m.set(eid, []);
+        m.get(eid)!.push(s.name);
+      }
+    }
+    return m;
+  }, [taxonomy.lute_skills]);
+
   return (
     <section className="sc-panel">
       <div className="sc-head">
@@ -152,6 +177,33 @@ export default function OrgTaxonomy({ taxonomy }: { taxonomy: TaxonomyData }) {
                       </li>
                     ))}
                   </ul>
+                </div>
+              )}
+              {(expertTasks.get(e.id)?.size ?? 0) > 0 && (
+                <div className="ot-block">
+                  <div className="ot-block-title">
+                    任务场景（{[...(expertTasks.get(e.id)?.values() ?? [])].reduce((a, b) => a + b, 0)} 任务）
+                  </div>
+                  <ul className="ot-assigned">
+                    {[...(expertTasks.get(e.id) ?? new Map()).entries()]
+                      .sort((a, b) => b[1] - a[1])
+                      .map(([s2, n]) => (
+                        <li key={s2}>
+                          <span>{s2}</span>
+                          <span className="sc-count tabular-nums">{n}</span>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              )}
+              {(expertLuteSkills.get(e.id)?.length ?? 0) > 0 && (
+                <div className="ot-block">
+                  <div className="ot-block-title">仓内技能（{expertLuteSkills.get(e.id)!.length}）</div>
+                  <div className="ot-chips">
+                    {expertLuteSkills.get(e.id)!.map((n) => (
+                      <code key={n} className="ot-supply-id">{n}</code>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

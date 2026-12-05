@@ -51,8 +51,8 @@ L5 技能 ──────── 叶子两类：lute skills/ 81 个 + xpert 76
 | 编号 | 线 | 内容 | 方法 |
 |---|---|---|---|
 | M1 | 名桥接 | lute 前缀名 → Sanbao canonical 名 | 81-mapping aliases + 后缀匹配 + 描述相似度 + 人工复核 |
-| M2 | xpert 岗位归位 | 766 tid → 53 岗 | `对应岗位` 文本 → role title/mission/skills 语义匹配；LLM 批量初判 + 人工抽检 |
-| M3 | lute 专家归位 | 81 skill → 53 岗 | M1 命中后继承 role-assignments；未命中进「未归位」桶人工判定 |
+| M2 | xpert 岗位归位 | 766 tid → 53 岗 | **已落地**：96 个 s2 工作流名 → 专家人工归位表（`scripts/build_expert_mappings.py` 的 `S2_EXPERT_MAP`），tid 经 s2 继承；`对应岗位` 原文保留为展示字段 |
+| M3 | lute 专家归位 | 81 skill → 53 岗 | **已落地**：M1 桥接继承 role-assignments + 剩余 71 个按名前缀/语义人工归位（`LUTE_SKILL_MAP`），覆盖 81/81 |
 
 ## 4. 交付形态（两步走）
 
@@ -62,7 +62,7 @@ L5 技能 ──────── 叶子两类：lute skills/ 81 个 + xpert 76
 - catalog 页新增「组织视图」：L1 平面卡 → L2 场景 → L3 专家级联；专家下展示其技能与任务场景
 - xpert tid 归位先挂 `对应岗位` 原文分组（不做 AGT 映射也能跑通）
 
-**第二步（后续）**：M1/M2/M3 三条映射线跑完，归位升级为 AGT-XXX 级，页面展示隶属专家与置信度。
+**第二步（已完成）**：M2/M3 归位落地——`scripts/taxonomy_mappings.json`（tid_experts 766 条全覆盖 + lute_skill_experts 71 条），`build_org_taxonomy.py` 合并进 `experts[]`；专家卡新增「任务场景」（s2 工作流 × tid 数）与「仓内技能」两个区块。未被 xpert 工作流覆盖的 8 个专家（MGT-002/003、AGT-002/010/011/012/013/048）如实显示为空，不补映射。
 
 ## 5. 红线
 
