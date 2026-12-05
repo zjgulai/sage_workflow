@@ -1,0 +1,19 @@
+name: xpert-wave-runner
+version: "1.0.0"
+description: Xpert 标注项目答案资产包批量生产的波次编排器（wave_plan 状态机、P1/P2 QA、子代理派发与抢救、closeout SOP）。
+category: workflow-orchestration
+complexity: complex
+workflows:
+  - batch-production
+  - wave-orchestration
+  - subagent-rescue
+dependencies:
+  hard: []
+  soft:
+    - lute-skills-eval
+  provides:
+    - wave-runner-sop
+  parallel: []
+author: lute-skills-starlink
+license: MIT
+origin: distilled-from-xpert-wave55-96

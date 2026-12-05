@@ -19,8 +19,8 @@ The operating model is:
 
 Current incubation state:
 
-- `under_review_skill/` is currently empty.
-- `skills/lute-llm-tech-research/` has been promoted to the formal skills area for daily practical research briefs about Cursor, Claude Code, Claude Code Skills, and adjacent workflows.
+- `under_review_skill/` holds 4 entries: `lute-skills-security-validator`, `xpert-wave-runner`, `skill-forge` (both added 2026-12-05 under the lifecycle workflow), and `lute-llm-tech-research` (incomplete — see inventory report).
+- See `docs/workflows/skill-lifecycle-workflow.md` for the authoritative lifecycle process and `docs/reviews/skill-inventory-20261205.md` for the two-layer skill inventory.
 
 `lute_skills_starlink` 是一个面向 AI Agent Skill 工程化的仓库，包含：
 
@@ -110,13 +110,41 @@ lute_skills_starlink/
 4. 用 `lute-skills-opt` 做针对性优化
 5. 达标后迁移到 `skills/` 正式发布
 
+## Skill 生命周期工作台（Workbench）
+
+本仓同时是 **Skill 全生命周期管理工作台**：创建 → 孵化 → 评估 → 迭代 → 晋升 → 退役的完整闭环。权威流程规范是 [`docs/workflows/skill-lifecycle-workflow.md`](docs/workflows/skill-lifecycle-workflow.md)（ADR-0001），配套盘点见 [`docs/reviews/skill-inventory-20261205.md`](docs/reviews/skill-inventory-20261205.md)。
+
+**快速开始（新协作者）**：
+
+1. `git clone` 后先读 `docs/workflows/skill-lifecycle-workflow.md` §0（分工边界）与 §1（状态机）。
+2. 想沉淀新 skill：触发 `skill-forge`（`under_review_skill/skill-forge/`）做立项判定——新建 / 改进 / 只留文档 / 拒绝，四选一。
+3. 判定通过后在 `under_review_skill/<name>/` 按 SKILL.md 模板规范（workflow §3）起草，跑 `validate-skill.py --strict`。
+4. 按分级评估（L1 客观 eval / L2 真实任务验证 / L3 轻量人工，workflow §4）验收，过晋升门槛后迁 `skills/`。
+5. 上线后坑点走 retro 回流迭代（workflow §5），skill 是活文档。
+
+**目录导览**：
+
+| 路径 | 用途 |
+|---|---|
+| `docs/workflows/` | 生命周期流程规范（唯一权威） |
+| `docs/reviews/` | 周复盘与盘点报告 |
+| `docs/adr/` | 架构决策记录（ADR-0001 = 本工作台立项） |
+| `under_review_skill/` | 孵化区：试跑 + 迭代，过门槛才晋升 |
+| `skills/` | 正式区：81 个 catalog skill |
+| `layout/` | 治理产物：索引 CSV、runtime registry（**禁手改，走 sync 脚本**） |
+
+**贡献入口**：新 skill 一律从 `under_review_skill/` 进；改治理规范先读 `docs/repo-layout.md` 决策树；generated files（`layout/skill_runtime_registry.yaml` 等）只经 `layout/scripts/` 同步，不手改。
+
 ## 当前孵化状态
 
-当前没有仍停留在 `under_review_skill/` 的重点 Skill。
+`under_review_skill/` 当前 4 个条目：
 
-最近一次晋升：
+- `skill-forge`：生命周期流程守门员（meta-skill），L3 轻量人工评估，2026-12-05 新建
+- `xpert-wave-runner`：xpert 答案包波次编排器，L2 真实任务验证级，2026-12-05 迁入孵化
+- `lute-skills-security-validator`：存量孵化条目
+- `lute-llm-tech-research`：孵化残缺（无 SKILL.md），待修复或清退，见盘点报告 §3
 
-- `skills/lute-llm-tech-research/`：每日跟踪 Cursor、Claude Code、Claude Code Skills 及相邻主题，输出“值得学习、可立即实践”的 Markdown 总结。
+`skills/lute-llm-tech-research/` 已在正式区运行每日 LLM 技术研究简报。
 
 ## 常用命令
 

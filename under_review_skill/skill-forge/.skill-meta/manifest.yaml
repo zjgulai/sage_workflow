@@ -1,0 +1,22 @@
+name: skill-forge
+version: "0.1.0"
+description: Skill 全生命周期流程守门员——立项判定、模板套用、L1/L2/L3 分级评估、孵化晋升编排。
+category: meta-orchestration
+complexity: standard
+workflows:
+  - skill-lifecycle-gatekeeping
+  - skill-intake-decision
+  - skill-inventory
+dependencies:
+  hard:
+    - docs/workflows/skill-lifecycle-workflow.md
+  soft:
+    - lute-skills-creator
+    - lute-skills-eval
+    - lute-skills-opt
+  provides:
+    - lifecycle-intake-grading
+  parallel: []
+author: lute-skills-starlink
+license: MIT
+origin: grill-me-design-2026-12
