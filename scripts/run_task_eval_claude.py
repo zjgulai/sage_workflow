@@ -361,7 +361,7 @@ def solve(args: argparse.Namespace) -> int:
     record["completed_at"] = datetime.now(timezone.utc).isoformat()
     write_json(out_path, record)
     print(json.dumps({"run_file": str(out_path), "arms": list(results), "skipped": skipped, "status": status}, ensure_ascii=False, indent=2))
-    return 0 if parse_count else 1
+    return 0 if parse_count == len(ARMS) else 1
 
 
 def load_task_yaml(tid: str) -> dict[str, Any]:

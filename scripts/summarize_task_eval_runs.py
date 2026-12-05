@@ -55,6 +55,10 @@ def summarize_run(path: Path) -> dict[str, Any]:
         out["arms"][arm] = {
             "parse_ok": "parsed_result" in arm_result,
             "error": arm_result.get("error"),
+            "input_tokens": usage.get("input_tokens"),
+            "cache_creation_input_tokens": usage.get("cache_creation_input_tokens"),
+            "cache_read_input_tokens": usage.get("cache_read_input_tokens"),
+            "output_tokens": usage.get("output_tokens"),
             "total_token_units": usage.get("total_token_units"),
             "cost_usd": usage.get("total_cost_usd"),
             "duration_ms": usage.get("duration_ms"),
