@@ -4,6 +4,7 @@ import {
   GraphData,
   HomeStats,
   JobDetail,
+  LifecycleData,
   ReportData,
   RouteIntentResult,
   Skill,
@@ -98,6 +99,9 @@ export const api = {
 
   getSkillRoutes: async (name: string) =>
     wrapData(await fetchAPI<{ as_from: unknown[]; as_to: unknown[] }>(`/api/skills/${encodeURIComponent(name)}/routes`)),
+
+  // Lifecycle
+  getLifecycle: async () => fetchAPI<LifecycleData>("/api/lifecycle"),
 
   // Workflows
   getWorkflows: async () => wrapData(await fetchAPI<Workflow[]>("/api/workflows")),

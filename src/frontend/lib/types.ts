@@ -189,3 +189,23 @@ export interface RouteIntentResult {
 }
 
 // API_BASE is defined in api.ts - use that or NEXT_PUBLIC_API_URL env var
+
+export type LifecycleStage = "incubation" | "production" | "archive";
+
+export interface LifecycleItem {
+  name: string;
+  stage: LifecycleStage;
+  path: string;
+  description: string;
+  complexity: string;
+  version: string;
+  missing_skill_md: boolean;
+  has_readme: boolean;
+  has_manifest: boolean;
+  resources: string[];
+}
+
+export interface LifecycleData {
+  items: LifecycleItem[];
+  counts: Record<LifecycleStage, number>;
+}

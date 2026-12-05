@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
-from app.api import adapters, auth, chat, home, skills, workflows, graph, uploads, workspaces, reports, market, teams
+from app.api import adapters, auth, chat, home, lifecycle, skills, workflows, graph, uploads, workspaces, reports, market, teams
 from app.core.database import init_db
 
 app = FastAPI(
@@ -54,6 +54,7 @@ async def rate_limit_middleware(request: Request, call_next):
 
 app.include_router(home.router, prefix="/api", tags=["Home"])
 app.include_router(skills.router, prefix="/api", tags=["Skills"])
+app.include_router(lifecycle.router, prefix="/api", tags=["Lifecycle"])
 app.include_router(workflows.router, prefix="/api", tags=["Workflows"])
 app.include_router(graph.router, prefix="/api", tags=["Graph"])
 app.include_router(uploads.router)
@@ -70,7 +71,7 @@ app.include_router(teams.router)
 # All API endpoints except whitelisted public paths require authentication
 PUBLIC_EXACT_PATHS = {
     "/", "/api/health", "/api/home/stats", "/api/home/domains",
-    "/api/skills", "/api/skills/hubs", "/api/workflows",
+    "/api/skills", "/api/skills/hubs", "/api/workflows", "/api/lifecycle",
     "/api/graph", "/api/chat/route-intent",
     "/api/auth/login", "/api/auth/register", "/api/market/skills",
     "/docs", "/openapi.json", "/redoc",
