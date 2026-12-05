@@ -303,6 +303,70 @@ export interface TaxonomyExpert {
   skills: string[];
   supply: string[];
   assigned_skills: TaxonomyAssignedSkill[];
+  assembly?: TaxonomyAssembly;
+}
+
+export interface TaxonomyAssembly {
+  preset_id?: string;
+  installable_skills?: string[];
+  installable_count?: number;
+  pending_supply_count?: number;
+}
+
+export interface TaxonomyWorkflowRef {
+  categories: string[];
+  member_skills: string[];
+  member_experts: string[];
+}
+
+export interface PresetSkillEntry {
+  name: string;
+  title: string;
+  descriptionZh: string;
+  version: string;
+  source: string;
+}
+
+export interface PresetPendingSupply {
+  name: string;
+  scenario: string | null;
+  sub: string | null;
+  status: string;
+}
+
+export interface ExpertPreset {
+  id: string;
+  title: string;
+  expert_id: string;
+  expert_title: string;
+  mission: string;
+  principle: string;
+  skills: PresetSkillEntry[];
+  pending_supply: PresetPendingSupply[];
+}
+
+export interface WorkflowPreset {
+  id: string;
+  name: string;
+  description: string;
+  categories: string[];
+  persona: string;
+  member_skills: string[];
+  member_experts: string[];
+  pending_supply_count: number;
+}
+
+export interface PresetPlaybook {
+  id: string;
+  title: string;
+  content: string;
+}
+
+export interface PresetsData {
+  workflows: WorkflowPreset[];
+  presets: ExpertPreset[];
+  playbooks: PresetPlaybook[];
+  generated_by: string;
 }
 
 export interface TaxonomyTid {
@@ -394,4 +458,5 @@ export interface TaxonomyData {
   tids: TaxonomyTid[];
   lute_skills: TaxonomyLuteSkill[];
   sanbao_assignments: Record<string, TaxonomyAssignment>;
+  assembly_workflows?: Record<string, TaxonomyWorkflowRef>;
 }

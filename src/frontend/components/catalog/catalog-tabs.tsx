@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "next-intl";
-import { LayoutGrid, ListTree, Network } from "lucide-react";
+import { LayoutGrid, ListTree, Network, Workflow } from "lucide-react";
 import { withLocale, withoutLocale } from "@/lib/locale-path";
 
 const TABS = [
   { href: "/catalog", label: "技能目录", icon: LayoutGrid },
   { href: "/catalog/org", label: "组织架构", icon: Network },
   { href: "/catalog/tasks", label: "任务场景", icon: ListTree },
+  { href: "/catalog/scenarios", label: "场景方案", icon: Workflow },
 ];
 
 export default function CatalogTabs() {

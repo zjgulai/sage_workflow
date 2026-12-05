@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
-from app.api import adapters, auth, chat, home, lifecycle, scenarios, skills, taxonomy, workflows, graph, uploads, workspaces, reports, market, teams, xpert_skills
+from app.api import adapters, auth, chat, home, lifecycle, presets, scenarios, skills, taxonomy, workflows, graph, uploads, workspaces, reports, market, teams, xpert_skills
 from app.core.database import init_db
 
 app = FastAPI(
@@ -57,6 +57,7 @@ app.include_router(skills.router, prefix="/api", tags=["Skills"])
 app.include_router(lifecycle.router, prefix="/api", tags=["Lifecycle"])
 app.include_router(scenarios.router, prefix="/api", tags=["Scenarios"])
 app.include_router(taxonomy.router, prefix="/api", tags=["Taxonomy"])
+app.include_router(presets.router, prefix="/api", tags=["Presets"])
 app.include_router(xpert_skills.router, prefix="/api", tags=["XpertSkills"])
 app.include_router(workflows.router, prefix="/api", tags=["Workflows"])
 app.include_router(graph.router, prefix="/api", tags=["Graph"])

@@ -10,6 +10,7 @@ import {
   RouteIntentResult,
   ScenarioData,
   Skill,
+  PresetsData,
   TaxonomyData,
   UploadResult,
   Workflow,
@@ -114,6 +115,7 @@ export const api = {
 
   // Taxonomy
   getTaxonomy: async () => fetchAPI<TaxonomyData>("/api/taxonomy"),
+  getPresets: async () => fetchAPI<PresetsData>("/api/presets"),
 
   // Xpert skill packages
   getXpertSkills: async (q?: string) => fetchAPI<XpertSkillListResponse>("/api/xpert-skills", { q }),
