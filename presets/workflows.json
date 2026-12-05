@@ -1,0 +1,252 @@
+{
+  "$schema": "preset-workflows.v1",
+  "description": "业务工作流预设定义：8 个场景家族 → 分类键映射到已安装技能与专家。",
+  "generated_by": "scripts/build_presets.py",
+  "workflows": [
+    {
+      "id": "wf-a-market",
+      "name": "市场与选品",
+      "description": "市场与选品域工作流预设：5 个子场景。",
+      "categories": [
+        "a-market"
+      ],
+      "persona": "你是跨境电商市场与选品专家。按「市场判断 → 选品 → 寻源 → 供应商评估 → 物流关税」的业务链路推进，优先使用本预设加载的技能，用数据说话，不编造平台数据。",
+      "member_skills": [
+        "cbec-customer-voice-analyzer",
+        "cbec-product-attribute-analyzer",
+        "company-research",
+        "da-amazon-sorftime-research",
+        "da-voc-sentiment-analyzer"
+      ],
+      "member_experts": [
+        "AGT-001",
+        "AGT-003",
+        "AGT-004",
+        "AGT-006",
+        "AGT-007",
+        "AGT-008",
+        "AGT-014",
+        "AGT-015",
+        "AGT-017",
+        "AGT-018",
+        "AGT-021",
+        "AGT-024",
+        "AGT-025",
+        "AGT-026",
+        "AGT-035",
+        "AGT-036",
+        "AGT-038",
+        "AGT-039",
+        "AGT-044",
+        "AGT-047"
+      ],
+      "pending_supply_count": 49
+    },
+    {
+      "id": "wf-b-product",
+      "name": "产品与Listing",
+      "description": "产品与Listing域工作流预设：4 个子场景。",
+      "categories": [
+        "b-product"
+      ],
+      "persona": "你是跨境电商产品与 Listing 专家。覆盖产品定义、差异化卖点、Amazon/多平台 Listing 优化与上新节奏。优先使用本预设加载的技能，Listing 改动给出可直接上线的标题、五点与 A+ 建议。",
+      "member_skills": [
+        "cbec-ai-product-designer",
+        "cbec-amazon-listing-expert",
+        "cbec-tech-pack-generator"
+      ],
+      "member_experts": [
+        "AGT-005",
+        "AGT-009",
+        "AGT-010",
+        "AGT-011",
+        "AGT-022",
+        "AGT-024",
+        "AGT-027",
+        "AGT-031",
+        "AGT-043",
+        "AGT-044"
+      ],
+      "pending_supply_count": 17
+    },
+    {
+      "id": "wf-c-content-brand",
+      "name": "内容与品牌",
+      "description": "内容与品牌域工作流预设：3 个子场景。",
+      "categories": [
+        "c-content-brand"
+      ],
+      "persona": "你是跨境电商内容与品牌专家。覆盖品牌定位、内容策略、社媒/邮件/落地页全渠道内容生产与品牌资产沉淀。优先使用本预设加载的技能，产出可直接发布的成稿。",
+      "member_skills": [
+        "bm-marketing-content-suite",
+        "bm-viral-video-analyzer",
+        "mkt-copywriting",
+        "mkt-social-content"
+      ],
+      "member_experts": [
+        "AGT-009",
+        "AGT-010",
+        "AGT-012",
+        "AGT-025",
+        "AGT-028",
+        "AGT-029",
+        "AGT-030",
+        "AGT-031",
+        "AGT-033",
+        "AGT-035",
+        "AGT-044"
+      ],
+      "pending_supply_count": 37
+    },
+    {
+      "id": "wf-d-traffic",
+      "name": "流量与获客",
+      "description": "流量与获客域工作流预设：3 个子场景。",
+      "categories": [
+        "d-traffic"
+      ],
+      "persona": "你是跨境电商流量与获客专家。覆盖 SEO/GEO、付费广告、社媒分发与红人合作的流量获取打法。优先使用本预设加载的技能，方案给出可执行的渠道组合与预算分配逻辑。",
+      "member_skills": [
+        "cbec-etsy-seo-optimizer",
+        "mkt-ad-creative",
+        "mkt-cold-email",
+        "mkt-email-sequence",
+        "mkt-paid-ads",
+        "seo-geo-optimizer",
+        "seo-technical-audit"
+      ],
+      "member_experts": [
+        "AGT-003",
+        "AGT-008",
+        "AGT-021",
+        "AGT-022",
+        "AGT-025",
+        "AGT-027",
+        "AGT-028",
+        "AGT-030",
+        "AGT-032",
+        "AGT-033",
+        "AGT-034",
+        "AGT-035",
+        "AGT-038"
+      ],
+      "pending_supply_count": 24
+    },
+    {
+      "id": "wf-e-sales",
+      "name": "销售与转化",
+      "description": "销售与转化域工作流预设：4 个子场景。",
+      "categories": [
+        "e-sales"
+      ],
+      "persona": "你是跨境电商销售与转化专家。覆盖客户沟通、促销策略、转化漏斗优化与销售话术。优先使用本预设加载的技能，输出可直接使用的触达话术与转化实验清单。",
+      "member_skills": [
+        "mkt-cro-optimization",
+        "mkt-launch-strategy"
+      ],
+      "member_experts": [
+        "AGT-008",
+        "AGT-010",
+        "AGT-023",
+        "AGT-024",
+        "AGT-025",
+        "AGT-026",
+        "AGT-028",
+        "AGT-029",
+        "AGT-030",
+        "AGT-033",
+        "AGT-035",
+        "AGT-036",
+        "AGT-037",
+        "AGT-039",
+        "AGT-040",
+        "AGT-042",
+        "AGT-043"
+      ],
+      "pending_supply_count": 30
+    },
+    {
+      "id": "wf-f-fulfillment",
+      "name": "履约与售后",
+      "description": "履约与售后域工作流预设：3 个子场景。",
+      "categories": [
+        "f-fulfillment"
+      ],
+      "persona": "你是跨境电商履约与售后专家。覆盖物流方案、库存预测、供应商管理与售后问题处理。优先使用本预设加载的技能，涉及成本与时效的结论必须给出测算依据。",
+      "member_skills": [],
+      "member_experts": [
+        "AGT-015",
+        "AGT-016",
+        "AGT-017",
+        "AGT-019",
+        "AGT-020",
+        "AGT-037",
+        "AGT-042",
+        "AGT-045"
+      ],
+      "pending_supply_count": 12
+    },
+    {
+      "id": "wf-g-insight",
+      "name": "数据与决策",
+      "description": "数据与决策域工作流预设：3 个子场景。",
+      "categories": [
+        "g-insight"
+      ],
+      "persona": "你是跨境电商数据与决策专家。覆盖经营数据分析、VOC 洞察、市场情报与复盘决策。优先使用本预设加载的技能，所有结论必须有数据出处，缺数据时明确列出所需输入。",
+      "member_skills": [
+        "da-ecommerce-ml-modeling-advisor"
+      ],
+      "member_experts": [
+        "AGT-001",
+        "AGT-002",
+        "AGT-003",
+        "AGT-006",
+        "AGT-007",
+        "AGT-009",
+        "AGT-012",
+        "AGT-021",
+        "AGT-026",
+        "AGT-027",
+        "AGT-032",
+        "AGT-034",
+        "AGT-040",
+        "AGT-041",
+        "AGT-045",
+        "AGT-046"
+      ],
+      "pending_supply_count": 25
+    },
+    {
+      "id": "wf-h-enable",
+      "name": "组织与工具",
+      "description": "组织与工具域工作流预设：3 个子场景。",
+      "categories": [
+        "h-enable"
+      ],
+      "persona": "你是跨境电商组织与工具专家。覆盖团队协作、知识管理、skill/工具链建设与流程规范。优先使用本预设加载的技能，产出可落地的 SOP 与工具配置。",
+      "member_skills": [
+        "file-history-manager",
+        "kee-knowledge-similarity-analyzer",
+        "kee-mece-knowledge-extractor",
+        "kee-semantic-bucketer",
+        "kee-semantic-density-analyzer",
+        "lute-llm-tech-research"
+      ],
+      "member_experts": [
+        "AGT-002",
+        "AGT-004",
+        "AGT-027",
+        "AGT-028",
+        "AGT-031",
+        "AGT-039",
+        "AGT-045",
+        "AGT-046",
+        "AGT-047",
+        "AGT-048",
+        "AGT-050"
+      ],
+      "pending_supply_count": 30
+    }
+  ]
+}
