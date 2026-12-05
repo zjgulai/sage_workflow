@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import copy
 import json
 import random
 import subprocess
@@ -89,6 +90,22 @@ SOLVER_SCHEMA: dict[str, Any] = {
         },
     },
 }
+
+
+def solver_schema_for_contract(arm_root: Path) -> tuple[dict[str, Any], str]:
+    contract_path = arm_root / "00_SOLVER_CONTRACT.md"
+    contract_text = read_text(contract_path) if contract_path.is_file() else ""
+    if "structured_json_v1" not in contract_text:
+        return copy.deepcopy(SOLVER_SCHEMA), "v0"
+    schema = copy.deepcopy(SOLVER_SCHEMA)
+    properties = schema["properties"]
+    properties["schema_version"] = {"type": "string", "const": "structured_json_v1"}
+    properties["key_metrics"]["maxItems"] = 22
+    properties["calculation_trace"]["maxItems"] = 12
+    properties["key_decisions"]["maxItems"] = 10
+    properties["boundary_notes"]["maxItems"] = 8
+    return schema, "v1"
+
 
 JUDGE_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -255,12 +272,14 @@ def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int, base_
 def solve_arm(args: tuple[Path, str, int, str | None, str, str | None]) -> tuple[str, dict[str, Any], str]:
     arm_root, arm, timeout_seconds, base_url, effort, cache_nonce = args
     prompt = build_solver_prompt(arm_root, cache_nonce)
+    schema, contract_version = solver_schema_for_contract(arm_root)
     try:
-        result = claude_call(prompt, SOLVER_SCHEMA, timeout_seconds, base_url, effort)
+        result = claude_call(prompt, schema, timeout_seconds, base_url, effort)
     except Exception as exc:
         result = {"error": f"unhandled_solver_exception: {type(exc).__name__}: {exc}"}
     result["prompt_sha256"] = sha256_text(prompt)
     result["prompt_chars"] = len(prompt)
+    result["contract_version"] = contract_version
     if cache_nonce:
         result["cache_nonce"] = cache_nonce
     return arm, result, prompt
