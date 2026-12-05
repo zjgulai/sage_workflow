@@ -180,3 +180,14 @@ candidate_skill 单臂平均成本最高：0.9011 USD/run；no_skill 为 0.8249 
 - `scripts/prepare_task_eval_inputs.py`
 - `scripts/run_task_eval_claude.py`
 - `scripts/summarize_task_eval_runs.py`
+
+## 10. 后续处理状态
+
+本节记录报告完成后的修复动作。首轮成绩不回填。
+
+1. rubric ↔ 附件一致性 errata 已登记：`eval/tasks/public-opinion-crisis/consistency-errata-v1.yaml`。
+2. v1 必报字段 overlay 已登记：`eval/tasks/public-opinion-crisis/required-output-fields-v1.yaml`。
+3. runner 已支持单臂完成即落盘、`--resume` 断点恢复和 `--cache-isolated` 成本测量。
+4. v1 solver contract 已加入长度约束、必报字段和 schema 上限校验。
+5. cache 隔离成本校准已完成：`eval/reports/2026-12-06-cost-calibration-addendum.md`。
+6. 两张 checklist 设计草案已冻结：`docs/plans/2026-12-06-crisis-checklist-skill-design.md`。
