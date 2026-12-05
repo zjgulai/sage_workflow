@@ -106,7 +106,12 @@ def main() -> int:
     parser.add_argument("--output", default=None)
     args = parser.parse_args()
     paths = [Path(p) for p in sorted(glob.glob(str(REPO_ROOT / args.pattern)))]
-    runs = [summarize_run(path) for path in paths]
+    runs = []
+    for path in paths:
+        raw = load_json(path)
+        if not isinstance(raw.get("arms"), dict) or not raw.get("tid"):
+            continue
+        runs.append(summarize_run(path))
     result = {"runs": runs, "aggregate": aggregate(runs)}
     text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.output:

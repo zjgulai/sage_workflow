@@ -29,6 +29,10 @@ python3 scripts/route_bench.py --tier lexical --changed --diff --gate
 - `--gate`：出现 REGRESS 或 hit@1 低于基线 → exit 1。
 - `--changed`：按 `git status skills/` 圈定受影响 skill 的用例子集。
 
+## 任务级评测试点（2026-12-06）
+
+首批 s2 家族「舆情与危机沟通工作流」三臂任务级评测已完成：4 个 tid × 3 臂 × 独立 judge。试点报告见 `eval/reports/2026-12-06-public-opinion-crisis-task-pilot.md`；聚合读数见 `eval/runs/20261206T1835Z-task-pilot-summary.json`。
+
 ## 基线（2026-12-05 首跑）
 
 `lexical: n=408 hit@1=70.6% hit@3=79.9% hit@5=82.3% mrr=0.760 avoid_leak=7.8%`

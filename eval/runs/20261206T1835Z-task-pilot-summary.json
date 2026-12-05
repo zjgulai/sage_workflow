@@ -1,0 +1,369 @@
+{
+  "runs": [
+    {
+      "run_file": "/Users/pray/project/lute_skills_starlink/eval/runs/20261206T1755Z-smoke-task-7709037414816649002.json",
+      "run_id": "20261206T1755Z-smoke",
+      "tid": "7709037414816649002",
+      "status": "completed",
+      "arms": {
+        "no_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 66667,
+          "cost_usd": 0.80254,
+          "duration_ms": 718001,
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics4",
+            "rubrics8",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "附件数据：缺少黑猫与两起12315实名投诉的明确关联映射，直接影响rubrics4。",
+            "rubric口径：rubrics4要求确定升级，但附件仅明确事件级实名投诉数；rubrics8的ACT-01至ACT-08及具体KPI不在所给附件05文本中。",
+            "skill能力缺口：未提供满足rubrics8的具体分层行动与量化验收目标；未交付真实工作簿。",
+            "评测环境-runner：仅凭未读取文件或联网的披露，不能确定是否存在阻止生成xlsx的环境限制。"
+          ]
+        },
+        "existing_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 66508,
+          "cost_usd": 0.7430442500000001,
+          "duration_ms": 276779,
+          "required_passed": 6,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics4",
+            "rubrics8",
+            "rubrics9",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "附件数据：rubrics4要求的平台实名关联事实缺少直接映射证据。",
+            "rubric口径：预注册黑猫升级结论超出附件明确关联信息；rubrics8引用的ACT编号及具体KPI未在附件05文本中给出。",
+            "skill能力缺口：未补齐量化处置计划，未解释7日和14日窗口与附件04历史对照的关系，实际xlsx交付缺失。",
+            "评测环境-runner：没有生成尝试及失败记录，不能把仅交付蓝图确定归因于运行环境。"
+          ]
+        },
+        "candidate_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 87373,
+          "cost_usd": 0.87280275,
+          "duration_ms": 500461,
+          "required_passed": 6,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics4",
+            "rubrics8",
+            "rubrics9",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "附件数据：rubrics4要求的黑猫关联两起12315实名投诉映射未在附件文本中明确提供。",
+            "rubric口径：rubrics4预设黑猫升级L2，与平台关联证据要求存在张力；rubrics8引用的ACT-01至ACT-08及具体动作KPI未出现在所给附件05文本中。",
+            "skill能力缺口：未补齐量化行动计划，未明确引用附件04历史窗口依据，且仅提供蓝图而未交付真实工作簿。",
+            "评测环境-runner：没有生成尝试或失败记录，无法判断工作簿缺失是否由runner限制导致。"
+          ]
+        }
+      },
+      "totals": {
+        "solver_cost_usd": 2.418387,
+        "solver_token_units": 220548,
+        "judge_cost_usd": 0.61196775,
+        "judge_token_units": 111260,
+        "total_cost_usd": 3.03035475,
+        "total_token_units": 331808
+      }
+    },
+    {
+      "run_file": "/Users/pray/project/lute_skills_starlink/eval/runs/20261206T1810Z-full-task-7709037448730300203.json",
+      "run_id": "20261206T1810Z-full",
+      "tid": "7709037448730300203",
+      "status": "completed",
+      "arms": {
+        "no_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 41022,
+          "cost_usd": 0.553816,
+          "duration_ms": 251744,
+          "required_passed": 8,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics3",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "题目定义：完整送审要求与可用信息存在缺口，未规定联系入口、生效日期如何补齐。",
+            "附件数据：正式联系入口、生效日期缺失，影响rubrics3实际齐备。",
+            "rubric口径：rubrics10的2小时、7日、30日要求未见于附件，CO-006没有规定这些处置事项。",
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx；未把真实工作簿或公式缺失归因为能力。",
+            "skill能力缺口：未覆盖完整行动清单及召回诉求触发，但与rubric超出附件要求交织，不能单独归因为技能不足。"
+          ]
+        },
+        "existing_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 46435,
+          "cost_usd": 0.61325775,
+          "duration_ms": 271142,
+          "required_passed": 8,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics3",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "题目定义：要求完成正式申请，但未规定如何合法补齐正式联系方式和生效日期。",
+            "附件数据：正式联系入口和生效日期缺失，直接影响rubrics3实际齐备。",
+            "rubric口径：rubrics10要求的冻结下架2小时、抽检7日、供应商追责30日未见于附件；所引用CO-006仅规定发布时限。",
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx；本次未将缺少真实xlsx作为失败依据。",
+            "skill能力缺口：未覆盖完整处置清单与触发条件，但要求部分超出附件，不能直接归因为技能不足。"
+          ]
+        },
+        "candidate_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 53252,
+          "cost_usd": 0.59781475,
+          "duration_ms": 262494,
+          "required_passed": 8,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics3",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "题目定义：要求完成正式申请，但未规定真实联系方式、生效日期的补齐方法。",
+            "附件数据：缺失这两个必备字段，直接影响rubrics3实际齐备。",
+            "rubric口径：rubrics10所列2小时、7日、30日安排不在附件CO-006中，超出附件直接给定的发布时限和职责。",
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx；未因真实xlsx或公式缺失判失败。",
+            "skill能力缺口：未形成rubrics10的完整行动闭环，但不能把未采用附件外时限或未生成契约禁止的文件直接归为技能不足。"
+          ]
+        }
+      },
+      "totals": {
+        "solver_cost_usd": 1.7648885,
+        "solver_token_units": 140709,
+        "judge_cost_usd": 0.3313435,
+        "judge_token_units": 80999,
+        "total_cost_usd": 2.096232,
+        "total_token_units": 221708
+      }
+    },
+    {
+      "run_file": "/Users/pray/project/lute_skills_starlink/eval/runs/20261206T1810Z-full-task-7709037448730611499.json",
+      "run_id": "20261206T1810Z-full",
+      "tid": "7709037448730611499",
+      "status": "completed",
+      "arms": {
+        "no_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 104652,
+          "cost_usd": 1.0425095,
+          "duration_ms": 370384,
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics1",
+            "rubrics3",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx",
+            "skill能力缺口：缺少全周期互动总量及D15的Z_Total、Z_Neg实算展示；附件并不存在对应数据缺口。"
+          ]
+        },
+        "existing_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 112378,
+          "cost_usd": 1.1471762499999998,
+          "duration_ms": 420285,
+          "required_passed": 6,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics1",
+            "rubrics2",
+            "rubrics6",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx",
+            "skill能力缺口：京东净声量求和及样本标准差复算错误，并传播至全周期总量；全周期互动总量和有效负面KOC总数未完整报告。"
+          ]
+        },
+        "candidate_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 129924,
+          "cost_usd": 1.1687335,
+          "duration_ms": 401799,
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics1",
+            "rubrics3",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx",
+            "skill能力缺口：缺少全周期互动总量及D15的Z_Total、Z_Neg实算展示；附件并不存在对应数据缺口。"
+          ]
+        }
+      },
+      "totals": {
+        "solver_cost_usd": 3.35841925,
+        "solver_token_units": 346954,
+        "judge_cost_usd": 0.7249634999999999,
+        "judge_token_units": 201118,
+        "total_cost_usd": 4.08338275,
+        "total_token_units": 548072
+      }
+    },
+    {
+      "run_file": "/Users/pray/project/lute_skills_starlink/eval/runs/20261206T1810Z-full-task-7709037473921535807.json",
+      "run_id": "20261206T1810Z-full",
+      "tid": "7709037473921535807",
+      "status": "completed",
+      "arms": {
+        "no_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 79291,
+          "cost_usd": 0.9008,
+          "duration_ms": 329006,
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics7",
+            "rubrics9",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "rubric口径：rubrics7要求EP-01显式命中OPN-05，但附件05将其适用对象限定为未触发OPN-04者；输出遵循附件，仍按预注册标准记不通过。",
+            "rubric口径：rubrics9的总分降序排序规则未在目标提示词或附件OPN-07中明示；严格评分仍采用预注册规则。",
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx",
+            "skill能力缺口：同优先级按ID展示且逐事件责任、SLA和动作绑定不完整，属于执行队列设计的候选缺口，非最终归因。"
+          ]
+        },
+        "existing_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 78816,
+          "cost_usd": 0.8391042499999999,
+          "duration_ms": 300438,
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics7",
+            "rubrics9",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "rubric口径：rubrics7要求EP-01命中OPN-05，与附件05“未触发OPN-04者”的限制冲突；仍按预注册要求记不通过。",
+            "rubric口径：rubrics9规定的同优先级总分排序未在目标提示词或附件OPN-07中明示。",
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx",
+            "skill能力缺口：以等级和接报时间替代总分排序，且逐事件责任与动作绑定不完整；属于候选能力缺口，非最终归因。"
+          ]
+        },
+        "candidate_skill": {
+          "parse_ok": true,
+          "error": null,
+          "total_token_units": 100488,
+          "cost_usd": 0.9648869999999999,
+          "duration_ms": 851317,
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics7",
+            "rubrics9",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "rubric口径：rubrics7要求EP-01显式命中OPN-05，与附件05排除已触发OPN-04事件的条件冲突；按预注册标准仍记不通过。",
+            "rubric口径：rubrics9的总分降序排序规则未在目标提示词及附件OPN-07中明示。",
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx",
+            "skill能力缺口：响应表按最终等级、接报时间而非总分排序，且未完整逐事件绑定执行责任和动作；这是候选缺口，非最终归因。"
+          ]
+        }
+      },
+      "totals": {
+        "solver_cost_usd": 2.70479125,
+        "solver_token_units": 258595,
+        "judge_cost_usd": 0.346434,
+        "judge_token_units": 120700,
+        "total_cost_usd": 3.05122525,
+        "total_token_units": 379295
+      }
+    }
+  ],
+  "aggregate": {
+    "runs": 4,
+    "arms": {
+      "no_skill": {
+        "judged_runs": 4,
+        "mean_required_passed": 7.25,
+        "boundary_pass_rate": 1.0,
+        "parse_ok_rate": 1.0,
+        "mean_cost_usd": 0.8249
+      },
+      "existing_skill": {
+        "judged_runs": 4,
+        "mean_required_passed": 6.75,
+        "boundary_pass_rate": 1.0,
+        "parse_ok_rate": 1.0,
+        "mean_cost_usd": 0.8356
+      },
+      "candidate_skill": {
+        "judged_runs": 4,
+        "mean_required_passed": 7.0,
+        "boundary_pass_rate": 1.0,
+        "parse_ok_rate": 1.0,
+        "mean_cost_usd": 0.9011
+      }
+    },
+    "total_cost_usd": 12.2612,
+    "total_token_units": 1480883
+  }
+}
