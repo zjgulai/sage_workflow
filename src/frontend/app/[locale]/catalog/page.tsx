@@ -4,7 +4,8 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, SlidersHorizontal, Waypoints, X } from "lucide-react";
 import { api } from "@/lib/api";
-import { ScenarioData, Skill } from "@/lib/types";
+import { ScenarioData, Skill, TaxonomyData } from "@/lib/types";
+import OrgTaxonomy from "@/components/catalog/org-taxonomy";
 import { useDebounce } from "@/lib/hooks";
 import { DOMAIN_COLORS, COMPLEXITY_LABELS, TECH_TYPE_LABELS } from "@/lib/constants";
 import { useLocale } from "next-intl";
@@ -72,8 +73,10 @@ function CatalogContent() {
   }, [load]);
 
   const [scenarios, setScenarios] = useState<ScenarioData | null>(null);
+  const [taxonomy, setTaxonomy] = useState<TaxonomyData | null>(null);
   useEffect(() => {
     api.getScenarios().then(setScenarios).catch(() => setScenarios(null));
+    api.getTaxonomy().then(setTaxonomy).catch(() => setTaxonomy(null));
   }, []);
 
   const clearFilters = () => {
@@ -116,6 +119,10 @@ function CatalogContent() {
           按业务域、技术类型与复杂度检索生产级 Agent Skill，查阅每个能力的触发条件与输入输出契约。
         </p>
       </div>
+
+      {taxonomy && taxonomy.meta?.counts?.experts ? (
+        <OrgTaxonomy taxonomy={taxonomy} />
+      ) : null}
 
       {scenarios && scenarios.total > 0 && (
         <section className="sc-panel">

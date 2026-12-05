@@ -9,6 +9,7 @@ import {
   RouteIntentResult,
   ScenarioData,
   Skill,
+  TaxonomyData,
   UploadResult,
   Workflow,
   WorkflowRun,
@@ -106,6 +107,9 @@ export const api = {
 
   // Scenarios
   getScenarios: async () => fetchAPI<ScenarioData>("/api/scenarios"),
+
+  // Taxonomy
+  getTaxonomy: async () => fetchAPI<TaxonomyData>("/api/taxonomy"),
 
   // Workflows
   getWorkflows: async () => wrapData(await fetchAPI<Workflow[]>("/api/workflows")),

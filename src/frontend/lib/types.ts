@@ -230,3 +230,96 @@ export interface ScenarioData {
   total: number;
   tree: Record<string, ScenarioIndustry>;
 }
+
+// ── Org Taxonomy (五级分类目录) ─────────────────────────────────────
+export interface TaxonomyOrg {
+  id: string;
+  name: string;
+  kind: string;
+  role_ids: string[];
+}
+
+export interface TaxonomySub {
+  key: string;
+  title: string;
+}
+
+export interface TaxonomyScenario {
+  key: string;
+  letter: string;
+  title: string;
+  subs: TaxonomySub[];
+}
+
+export interface TaxonomyAssignedSkill {
+  name: string;
+  scenario: string | null;
+  sub: string | null;
+}
+
+export interface TaxonomyExpert {
+  id: string;
+  kind: string;
+  group: string | null;
+  plane: string | null;
+  alias: string;
+  display_alias: string | null;
+  title: string;
+  display_mission: string;
+  principle: string;
+  skills: string[];
+  supply: string[];
+  assigned_skills: TaxonomyAssignedSkill[];
+}
+
+export interface TaxonomyTid {
+  tid: string;
+  s2: string;
+  s3: string;
+  wave: string;
+  status: string;
+  skill_desc: string;
+  post: string;
+  experts: string[];
+}
+
+export interface TaxonomyS3 {
+  s3: string;
+  tids: string[];
+}
+
+export interface TaxonomyS2 {
+  s2: string;
+  subs: TaxonomyS3[];
+}
+
+export interface TaxonomyLuteSkill {
+  name: string;
+  business_domain: string;
+  tech_type: string;
+  complexity: string;
+  description: string;
+  sanbao_name: string | null;
+  scenario: string | null;
+  sub: string | null;
+  experts: string[];
+}
+
+export interface TaxonomyAssignment {
+  catalog: string | null;
+  scenario: string | null;
+  sub: string | null;
+  roles: string[];
+  no_role_kind: string | null;
+}
+
+export interface TaxonomyData {
+  meta: { counts: Record<string, number> };
+  orgs: TaxonomyOrg[];
+  scenarios: TaxonomyScenario[];
+  experts: TaxonomyExpert[];
+  task_scenarios: TaxonomyS2[];
+  tids: TaxonomyTid[];
+  lute_skills: TaxonomyLuteSkill[];
+  sanbao_assignments: Record<string, TaxonomyAssignment>;
+}
