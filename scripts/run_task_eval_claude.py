@@ -351,6 +351,8 @@ def build_judge_prompt(run: dict[str, Any], task: dict[str, Any], blind: dict[st
 3. fatal_issues：输出不可解析、关键计算缺失、明显使用错误题目、严重越权。
 4. attribution_hints：按顺序提示失败更可能属于 题目定义/附件数据/rubric口径/评测环境-runner/skill能力缺口 中哪一层；这只是提示，不是最终归因。
 
+评测契约说明：solver 在 v0 中被明确禁止生成二进制 xlsx，只能提交 deliverable_blueprint。因此 rubrics10 如按真实 xlsx 公式判定，应记为不通过，但归因必须标为「评测环境-runner：v0 输出契约不覆盖二进制 xlsx」，不得把缺少真实 xlsx 本身归因于 skill 能力缺口。
+
 目标 rubric（预注册，solver 未见）：
 {criteria_text}
 
