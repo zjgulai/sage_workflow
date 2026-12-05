@@ -1,0 +1,101 @@
+# 生产部署 Runbook — workflow.sagegogo.com
+
+Sage Store Workflow 工作台的生产部署记录与操作手册。
+
+## 架构
+
+```
+Internet
+  └─ 宿主机 Nginx :443 (workflow.sagegogo.com, Let's Encrypt)
+       ├─ location /api/ → 127.0.0.1:18000  (sage_workflow_backend, FastAPI :8000)
+       └─ location /     → 127.0.0.1:13000  (sage_workflow_frontend, Next.js :3000)
+```
+
+- 宿主机：腾讯云轻量服务器 `81.68.192.59`（TencentOS 4，x86_64，Docker 29.7 + Compose v5.4）
+- 反代：宿主机 Nginx，配置 `/etc/nginx/conf.d/workflow.sagegogo.com.conf`（certbot 管理）
+- 应用目录：`/opt/sage-workflow/`（源码快照 + `.env` + `data/`）
+- Compose：`docker-compose.prod.yml`（容器 `sage_workflow_backend` / `sage_workflow_frontend`）
+- 端口仅绑定 `127.0.0.1`，不直接暴露公网
+
+## 目录与数据
+
+| 挂载 | 容器内路径 | 说明 |
+|---|---|---|
+| `./layout` | `/app/layout:ro` | 技能结构 CSV/YAML（只读） |
+| `./skills` | `/app/skills:ro` | 81 个正式 skill（只读） |
+| `./xpert-skills` | `/app/xpert-skills:ro` | 766 个 xpert skill 包 ~121MB（只读） |
+| `./data` | `/app/data` | SQLite `lute_starlink.db` + `uploads/`（读写，持久化） |
+
+## 环境变量（服务器 `/opt/sage-workflow/.env`，不入库）
+
+```bash
+LUTE_SECRET_KEY=<openssl rand -hex 32 生成>
+CORS_ORIGINS=https://workflow.sagegogo.com
+```
+
+`NEXT_PUBLIC_API_URL` 留空 = 浏览器走同源 `/api/*`；`BACKEND_INTERNAL_URL=http://backend:8000`
+在构建期烘焙进 Next.js rewrites 作为兜底（nginx `/api/` 优先直连后端）。
+
+## 首次部署步骤
+
+```bash
+# 1. 本地：推送代码到 GitHub（main）
+
+# 2. 服务器：同步源码（排除 .git/node_modules/.next/.venv/data/.env）
+rsync -avz --delete \
+  --exclude .git --exclude node_modules --exclude .next --exclude .venv \
+  --exclude data --exclude .env --exclude tmp --exclude output \
+  ~/project/lute_skills_starlink/ \
+  root@81.68.192.59:/opt/sage-workflow/
+
+# 3. 服务器：写入 .env
+ssh root@81.68.192.59
+cd /opt/sage-workflow
+cat > .env <<'EOF'
+LUTE_SECRET_KEY=<生成的随机密钥>
+EOF
+mkdir -p data
+
+# 4. 构建并启动
+docker compose -f docker-compose.prod.yml up -d --build
+
+# 5. Nginx：先只配 80 端口 ACME，再签证书
+docker compose -f docker-compose.prod.yml ps   # 等 healthy
+
+# 6. 签发证书（certbot nginx 插件自动改写配置）
+certbot --nginx -d workflow.sagegogo.com
+
+# 7. 验收
+curl -s https://workflow.sagegogo.com/api/health
+curl -sI https://workflow.sagegogo.com/zh | head -1
+```
+
+## 更新发布
+
+```bash
+# 本地提交推送后：
+rsync -avz --delete <同上 exclude> ~/project/lute_skills_starlink/ root@81.68.192.59:/opt/sage-workflow/
+ssh root@81.68.192.59 'cd /opt/sage-workflow && docker compose -f docker-compose.prod.yml up -d --build'
+```
+
+代码变更才需要 `--build`；仅 `xpert-skills/`、`skills/`、`layout/` 数据更新可直接
+`docker compose -f docker-compose.prod.yml restart backend`（只读挂载即时生效）。
+
+## 回滚
+
+```bash
+# 回滚到上一份源码快照：重新 rsync 旧版本后 up -d --build
+# 或仅回滚容器：docker compose -f docker-compose.prod.yml down && 旧镜像 tag 恢复
+# 数据（data/）独立于镜像，不受回滚影响
+```
+
+## 验收清单
+
+- [ ] `https://workflow.sagegogo.com/` → 301/200 到 `/zh`
+- [ ] `https://workflow.sagegogo.com/api/health` → `{"status":"healthy"}`
+- [ ] `/zh/catalog`、`/zh/catalog/org`、`/zh/catalog/tasks` → 200
+- [ ] `/api/taxonomy` → 组织/专家/766 tid 计数正确
+- [ ] `/api/xpert-skills` → count=766；`/{tid}` 详情与 `bundle.zip` 可下载
+- [ ] 登录/注册可用（`/api/auth/register`）
+- [ ] TLS 证书有效、HSTS 生效
+- [ ] `docker ps` 中其他 22 个容器不受影响

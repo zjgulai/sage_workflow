@@ -1,0 +1,70 @@
+name: sage-workflow
+
+# Sage Store Workflow · 生产部署（workflow.sagegogo.com）
+# 宿主机 Nginx 反代 -> 127.0.0.1:18000 (backend) / 127.0.0.1:13000 (frontend)
+# 与仓库根 docker-compose.yml（本地开发）互不影响。
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        PIP_INDEX_URL: https://mirrors.cloud.tencent.com/pypi/simple
+    image: sage-workflow-backend:latest
+    container_name: sage_workflow_backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18000:8000"
+    volumes:
+      - ./layout:/app/layout:ro
+      - ./skills:/app/skills:ro
+      - ./xpert-skills:/app/xpert-skills:ro
+      - ./data:/app/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LUTE_SKILLS_ROOT: /app
+      CORS_ORIGINS: https://workflow.sagegogo.com
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          python -c 'import json, urllib.request; data=json.load(urllib.request.urlopen("http://127.0.0.1:8000/api/health", timeout=5)); raise SystemExit(0 if data.get("status") == "healthy" else 1)'
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./src/frontend
+      dockerfile: Dockerfile.frontend
+      args:
+        NEXT_PUBLIC_API_URL: ""
+        BACKEND_INTERNAL_URL: http://backend:8000
+        NPM_CONFIG_REGISTRY: https://registry.npmmirror.com
+    image: sage-workflow-frontend:latest
+    container_name: sage_workflow_frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:13000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NEXT_PUBLIC_API_URL: ""
+      BACKEND_INTERNAL_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          node -e 'fetch("http://127.0.0.1:3000/zh").then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))'
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
