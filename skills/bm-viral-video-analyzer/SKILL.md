@@ -4,6 +4,10 @@ description: |
   Analyze and optimize video content for viral potential and engagement.
   Use when user mentions "video optimization", "viral content", "video script",
   "TikTok strategy", "video engagement", or requests help with creating high-performing video content.
+  中文触发：视频传播潜力分析、爆款视频拆解、播放量诊断、前3秒钩子分析、
+  分镜节奏优化、短视频复盘、带货视频效果分析、平台算法适配建议、
+  病毒传播分析、视频 engagement 优化。不适用：社媒日常内容/脚本批量创作
+  （→ mkt-social-content）、广告素材制作（→ mkt-ad-creative）。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

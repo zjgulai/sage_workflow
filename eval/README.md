@@ -35,6 +35,16 @@ python3 scripts/route_bench.py --tier lexical --changed --diff --gate
 
 基线即现状地板：此后任何 description/triggers/when_not_to_use/business_scenarios 改动只允许不退化。待基线稳定后再设 Sanbao 式 ≥95% 严格命中线。
 
+## M4 description 试点读数（2026-12-05，同日迭代）
+
+首跑后按 miss/regress 逐轮修 description 与边界声明（约 40 个 SKILL.md frontmatter 改动 + `route_bench.py` 计分器中文词项/三元组加权改进），最新 run `20261205T154300Z`：
+
+`lexical: n=408 hit@1=94.8% hit@3=98.5% hit@5=99.0% mrr=0.968 avoid_leak=6.9%`
+
+- vs 首跑基线：**REGRESS=0**（408 例中原命中全部保持），still_missing 60→21。
+- 试点结论：词法层瓶颈主要是「中文触发词缺失」与「边界句被当吸引项」两类；`不适用：`/`边界：`/`→` 标记的句子会进入负项集合（attract 优先，负项中被正项覆盖的词不生效）。
+- 残留 21 例多为 rank-2 近miss的真歧义（cbec 母婴私有 vs so- 通用、kee 分块三件套、cbec/pp/da 研究族），属 description 层难再分，需 LLM 抽检或语义层路由解决。
+
 ## 已知高混淆区（基准生成时子代理标注，供 M4 description 优化参考）
 
 按混淆风险排序，均为 frontmatter 路由字段层面的真实歧义：

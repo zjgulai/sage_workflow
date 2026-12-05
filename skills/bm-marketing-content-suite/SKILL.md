@@ -4,6 +4,10 @@ description: |
   Generate comprehensive marketing content across multiple channels and formats.
   Use when user mentions "marketing content", "copywriting", "ad creative",
   "content calendar", or requests help with creating marketing materials for campaigns.
+  中文触发：营销物料、多渠道内容套件、广告+社媒+邮件+落地页统一产出、
+  campaign 内容、newsletter、内容日历、大促推广物料、社媒内容批量生成、
+  邮件营销序列、新品上市营销内容、营销活动素材、全渠道内容包、
+  官网活动页、行业干货内容、品牌 newsletter。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

@@ -1,7 +1,11 @@
 ---
 name: company-research
 description: |
-  Use when the user needs company-level research, due diligence, funding or valuation checks, investor/BD preparation, source-backed company profiles, or fact-checked analysis of a named company. Do not use for product selection, market-entry Go/No-Go, Amazon category research, SEO competitor research, or routine competitor matrices.
+  Use when the user needs company-level research, due diligence, funding or valuation checks, investor/BD preparation, source-backed company profiles, or fact-checked analysis of a named company.
+  中文触发：公司调研、尽职调查、融资历史、估值、团队背景、公司画像、
+  BD 合作方调查、投资前尽调、带置信度评估的公司报告、负面信息排查、
+  潜在合作方公司调研。不适用：产品选品、市场进入 Go/No-Go、Amazon 类目研究、
+  SEO 竞品研究、常规竞品矩阵、供应商准入评估（→ scm-supplier-evaluator）。
 version: "0.1.0"
 complexity: "complex"
 compatibility:

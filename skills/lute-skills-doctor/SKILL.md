@@ -6,7 +6,9 @@ description: |
   "skill 结构检测"、"整理 skill 目录"、"修复目录结构"或发现 Skill 目录
   存在文件乱放、目录缺失、路径引用失效时使用。
   触发词：修复 skill 结构、skill 目录整理、批量修复 skills、skill 结构检测、
-  整理 skill 目录、修复目录结构、skill-doctor。
+  整理 skill 目录、修复目录结构、skill-doctor、
+  批量检查全部 skill、缺 README/references 检测、结构体检、
+  修复计划预览、批量模式体检。
 version: "1.0.0"
 complexity: "complex"
 compatibility:

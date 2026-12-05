@@ -1,7 +1,11 @@
 ---
 name: da-ecommerce-ml-modeling-advisor
 description: |
-  Use when the user needs to turn an e-commerce prediction, segmentation, recommendation, coupon targeting, churn, LTV, risk, VOC clustering, or repurchase problem into an ML modeling plan. Do not use for routine sales reports, inventory replenishment, product-market memos, or actually training/deploying models.
+  Use when the user needs to turn an e-commerce prediction, segmentation, recommendation, coupon targeting, churn, LTV, risk, VOC clustering, or repurchase problem into an ML modeling plan.
+  中文触发：机器学习建模方案、预测模型设计、特征工程、模型验证方案、
+  复购预测、流失预警、优惠券精准投放、LTV、用户分群、VOC 聚类、
+  排序/推荐/异常检测建模。不适用：常规销售报表、库存补货、产品市场备忘录、
+  实际训练/部署模型。
 version: "0.1.0"
 complexity: "complex"
 compatibility:

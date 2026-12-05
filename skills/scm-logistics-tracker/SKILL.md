@@ -4,6 +4,10 @@ description: |
   Track and monitor logistics shipments across multiple carriers and routes.
   Use when user mentions "shipment tracking", "logistics monitoring", "delivery status",
   "freight tracking", or requests help with tracking packages and shipments.
+  中文触发：物流追踪、单号查询、快递到哪了、派送状态、清关查询、海运跟踪、
+  运单号查询、签收状态、分拨中心、物流时效查询、客户催件。
+  不适用：物流路线优化与成本测算（→ scm-logistics-optimizer）、库存预测
+  （→ scm-inventory-forecaster）、供应商评估（→ scm-supplier-evaluator）。
 version: "1.0.0"
 complexity: "minimal"
 compatibility:

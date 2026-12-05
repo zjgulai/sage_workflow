@@ -2,7 +2,10 @@
 name: cbec-amazon-listing-expert
 description: |
   为 Amazon 母婴产品创建或重写 Listing，围绕购买心理、决策中断点和品牌优势提升转化。当用户提及"Amazon Listing"、"五点描述"、"主图"、"A+"、"EBC"、"转化优化"、"详情页重写"、"Bullet Points"或需要优化亚马逊产品页面时使用。
-  触发词：Amazon Listing、五点描述、主图、A+页面、EBC、转化优化、详情页重写、Bullet Points。
+  触发词：Amazon Listing、五点描述、主图、A+页面、EBC、转化优化、详情页重写、Bullet Points、
+  妈咪包、母婴用品、婴儿用品、Momcozy、新生儿出行。
+  边界：仅限 Momcozy/母婴品牌私有语境；通用 Amazon listing 优化 → so-amazon-listing-optimizer，
+  一次性多平台批量生成 → so-multi-platform-listing-generator，Etsy SEO → cbec-etsy-seo-optimizer。
 version: "1.0.0"
 complexity: "complex"
 compatibility:

@@ -4,6 +4,9 @@ description: |
   Create and analyze product selection matrices for data-driven product decisions.
   Use when user mentions "product selection", "market matrix", "opportunity analysis",
   "demand-supply analysis", or requests help with systematic product research and evaluation.
+  中文触发：选品矩阵、多维度打分、候选品类优先级、需求/竞争/利润/风险评分、
+  选品决策、市场机会对比、产品选型排序、新品开发方向探索、
+  供需分析、多品类机会对比、差异化定位分析。
 version: "1.0.0"
 complexity: "complex"
 compatibility:

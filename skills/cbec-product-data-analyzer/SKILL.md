@@ -3,6 +3,8 @@ name: cbec-product-data-analyzer
 description: |
   基于产品与市场数据生成深度分析报告，提供面向 Momcozy 的进入决策、情景模拟和优先动作备忘录。当用户提及"Jungle Scout分析"、"Helium 10分析"、"Sorftime分析"、"竞品CSV分析"、"市场规模分析"、"品类深挖"、"选品研判"、"竞争分析"或需要数据驱动的市场决策时使用。
   触发词：Jungle Scout分析、Helium 10分析、Sorftime分析、竞品CSV分析、市场规模分析、品类深挖、选品研判、竞争分析。
+  边界：仅限 Momcozy 数据驱动决策；通用 Amazon/Sorftime 类目研究 → da-amazon-sorftime-research，
+  多维选品矩阵打分 → pp-product-research-matrix，公司级尽调 → company-research。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

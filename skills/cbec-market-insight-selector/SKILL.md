@@ -2,7 +2,12 @@
 name: cbec-market-insight-selector
 description: |
   为 Momcozy 在 Amazon 与 Shopify DTC 之间做新品方向判断，考虑品牌协同、复购潜力、渠道打法和竞争空白。当用户提及"选品"、"市场洞察"、"市场机会"、"产品方向"、"新品规划"或需要战略级选品决策时使用。
-  触发词：选品、市场洞察、市场机会、产品方向、新品规划、趋势判断。
+  触发词：选品、市场洞察、市场机会、产品方向、新品规划、趋势判断、
+  候选方向对比、先做哪个、方向优先级、品类选择判断、
+  值不值得做、先从哪切入、DTC 还是 Amazon、新品方向评估。
+  不适用：书籍/内容论证与精读评估（→ com-knowledge-extractor）。
+  边界：仅限 Momcozy 在 Amazon/DTC 的新品方向判断；通用选品矩阵 → pp-product-research-matrix，
+  Sorftime 类目数据研究 → da-amazon-sorftime-research，GTM/上市策略 → gtm-gtm-strategy-planner。
 version: "1.0.0"
 complexity: "complex"
 compatibility:

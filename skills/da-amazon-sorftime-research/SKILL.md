@@ -4,6 +4,10 @@ description: |
   Conduct in-depth Amazon category and product research using Sorftime data.
   Use when user mentions "product research", "category analysis", "Amazon market research",
   "supply-demand analysis", "Sorftime", or requests help with Amazon product selection and validation.
+  中文触发：Sorftime 类目分析、Amazon 类目数据、市场容量、供需缺口、搜索量趋势、
+  竞争度、头部卖家数据、类目 Top100 竞品打标、选品验证、品类深挖、
+  Listing 全维度分析、差评 VOC 提炼、新品类市场进入分析、
+  关键词研究、关键词分析、类目供需、类目研究、收纳类目分析。
 version: "1.0.0"
 complexity: "complex"
 compatibility:

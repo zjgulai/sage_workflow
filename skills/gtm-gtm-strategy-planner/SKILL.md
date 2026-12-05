@@ -4,6 +4,11 @@ description: |
   Plan and execute Go-to-Market strategies for product launches and market expansion.
   Use when user mentions "GTM strategy", "market entry", "product launch",
   "go to market", or requests help with planning market entry and launch strategies.
+  中文触发：GTM 策略、市场进入、上市策略、渠道策略、定价策略、上市时间表、
+  KPI 指标、物料清单、预算分配、新品上市规划、新市场进入、出海首发、
+  产品发布策略。
+  不适用：发布预热-放大执行时间线、增长实验设计、冷启动打法
+  （→ mkt-launch-strategy）；本 skill 偏市场进入战略与 GTM 全案文档。
 version: "1.0.0"
 complexity: "complex"
 compatibility:

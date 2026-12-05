@@ -4,7 +4,11 @@ description: |
   产品发布策略与增长实验设计。提供GTM方案、冷启动策略、渠道分发、增长实验设计。
   Use when user needs go-to-market strategy, product launch planning, or growth experiment design.
   Use when user mentions "产品发布", "GTM策略", "冷启动", "增长实验", "launch plan".
+  中文补充：发布计划、预热期、发布日、放大期、发布时间线、渠道安排、
+  上市节奏、发布执行清单、growth experiment、launch timeline。
   Do NOT use for ongoing marketing operations or routine campaign management.
+  边界：偏发布执行与增长实验（冷启动/渠道分发/增长实验）；GTM 战略全案
+  （市场进入分析、定价策略、预算分配 → gtm-gtm-strategy-planner）。
 version: "1.0.0"
 complexity: "complex"
 compatibility:

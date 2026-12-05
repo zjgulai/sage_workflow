@@ -4,6 +4,10 @@ description: |
   Monitor and analyze pricing across multiple e-commerce platforms for competitive positioning.
   Use when user mentions "price monitoring", "competitive pricing", "price comparison",
   "dynamic pricing", or requests help with tracking prices across Amazon, Shopify, eBay, etc.
+  中文触发：多平台价格监控、价格对比、定价分析、价格波动、竞品价差、
+  调价参考、跨平台价格追踪、动态定价。
+  不适用：Amazon 竞品 ASIN 动态/促销/listing 监控（→ so-amazon-competitor-monitor）、
+  预警+历史曲线+重定价数据（→ ecom-platform-price-monitor）。
 version: "1.0.0"
 complexity: "minimal"
 compatibility:

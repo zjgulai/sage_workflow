@@ -4,6 +4,9 @@ description: |
   Define and profile Ideal Customer Personas for targeted marketing and product development.
   Use when user mentions "customer persona", "ICP", "target audience", "buyer profile",
   "customer avatar", or requests help with understanding who to target and how to reach them.
+  中文触发：理想客户画像、ICP、客户画像卡片、目标客群、买家画像、
+  人群特征、使用场景、触达渠道、市场细分、B2B 客户画像、
+  目标客户定义、营销定向、产品定位。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

@@ -3,7 +3,8 @@ name: seo-content-optimizer
 description: |
   页面内容SEO优化工具。提供关键词密度分析、内容质量评估、Title/Meta优化、内部链接策略等页面级优化建议。
   使用当用户需要优化商品页/文章页SEO、提升关键词排名、改善页面内容质量时。
-  触发关键词：内容SEO优化、关键词密度分析、Title优化、Meta描述、内部链接、内容质量评估
+  触发关键词：内容SEO优化、关键词密度分析、Title优化、Meta描述、内部链接、内容质量评估、
+  关键词布局、Title标签、Meta描述优化、页面关键词、on-page SEO、产品页/文章页SEO
 version: "1.0.0"
 complexity: "standard"
 compatibility:

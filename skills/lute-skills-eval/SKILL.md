@@ -5,7 +5,10 @@ description: |
   当用户说"评估 skill"、"检查 skill 质量"、"分析 skill 结构"、
   "skill 评分"、"skill 哪里需要改进"、"schema 合规检查"时使用。
   触发词：评估 skill、skill 质量检查、skill 分析、skill 评分、
-  skill 诊断、skill 审查、skill 评估报告、schema 检查。
+  skill 诊断、skill 审查、skill 评估报告、schema 检查、
+  评测 skill、结构质量评估、routing/触发词检查、正文质量评估、
+  批量评估排序、误触发检查、漏触发检查、路由准确率、触发质量评分、
+  方法论同质化检查。
 version: "2.1.0"
 complexity: "complex"
 compatibility:

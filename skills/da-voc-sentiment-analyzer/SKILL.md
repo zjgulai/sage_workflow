@@ -4,6 +4,11 @@ description: |
   Analyze customer reviews to extract pain points, sentiment patterns, and actionable insights.
   Use when user mentions "review analysis", "customer feedback", "pain point extraction",
   "sentiment analysis", "VOC", or requests help with understanding customer opinions from reviews.
+  中文触发：评论情感分析、批量评论分析、差评分析、痛点提取、词频统计、高频词、
+  客户反馈分析、VOC 分析、评论 CSV、Amazon 评论批量分析、情感倾向统计、
+  高频诉求、情绪倾向、诉求分析、评论洞察报告、用户评论分析。
+  不适用：单帖/单页深挖（→ voc-single-post-intelligence-mining）、跨平台 VoC 重建
+  （→ cbec-customer-voice-analyzer）、长期舆情监控（→ da-social-sentiment-tracker）。
 version: "1.1.2"
 complexity: "standard"
 compatibility:

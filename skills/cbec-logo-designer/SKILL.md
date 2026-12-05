@@ -2,7 +2,9 @@
 name: cbec-logo-designer
 description: |
   为 Momcozy 或子品牌设计 Logo，确保在竞品视觉中占据认知空白、提高记忆度和品牌识别。当用户提及"Logo设计"、"品牌标志"、"视觉识别"、"子品牌标志"、"品牌符号"或需要母婴品牌视觉设计时使用。
-  触发词：Logo设计、品牌标志、视觉识别、子品牌标志、品牌符号。
+  触发词：Logo设计、品牌标志、视觉识别、子品牌标志、品牌符号、
+  Logo方向稿、吊牌标识、社媒头像标识、字标、图形标识、包装压印标识、
+  品牌视觉稿、新品线视觉识别。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

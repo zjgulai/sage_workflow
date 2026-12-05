@@ -5,6 +5,12 @@ description: |
   Meta Ads、TikTok Ads、YouTube、LinkedIn、Amazon Ads 等多平台投放诊断，尤其是用户提及
   "广告审计"、"ads audit"、"ROAS提升"、"预算分配"、"出价策略"、"受众优化"、
   "0-100健康评分" 或需要把广告账户问题转化为优先行动计划时。
+  中文补充：多平台广告账户审计、预算重分配、跨平台投放诊断、
+  多账户一起审、ROAS 不达标、浪费花费识别、Google+Meta+TikTok 联合审计、
+  多渠道预算分配、预算怎么分、渠道预算比例、账户问题诊断、
+  受众分层、lookalike、再营销受众、受众太泛、受众方案设计。
+  不适用：Amazon SP/SB/SD 广告结构、自动手动分层、否定词与搜索词报告
+  （→ so-amazon-ppc-analyzer）；本 skill 偏 Google/Meta/TikTok 等多平台账户。
 version: "1.0.1"
 complexity: "standard"
 compatibility:

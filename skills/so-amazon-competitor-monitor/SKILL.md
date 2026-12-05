@@ -4,6 +4,10 @@ description: |
   Monitor Amazon competitor activities including price changes, promotions, and listing updates.
   Use when user mentions "competitor tracking", "price monitoring", "ASIN analysis",
   "competitive intelligence", or requests help with monitoring rival sellers on Amazon.
+  中文触发：竞品监控、ASIN 监控、对手动态跟踪、价格/促销/listing 改动监控、
+  竞品异动提醒、Best Sellers 变动、竞品广告变化、卖家动态追踪。
+  不适用：多平台价格监控与定价分析（→ so-ecommerce-price-monitor / ecom-platform-price-monitor）、
+  竞品战略分析（→ pp-competitor-intelligence）。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

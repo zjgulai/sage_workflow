@@ -3,6 +3,8 @@ name: cbec-market-viability-auditor
 description: |
   判断新品方向是否值得 Momcozy 进入，在风险、利润、品类生命周期和品牌能力匹配之间做严格裁决。当用户提及"可行性分析"、"Go/No-Go"、"风险筛查"、"市场可行性"、"产品评估"或需要投资决策判断时使用。
   触发词：可行性分析、Go/No-Go、风险筛查、市场可行性、产品评估。
+  边界：仅限 Momcozy 新品进入裁决；通用可行性/选品矩阵 → pp-product-research-matrix，
+  类目数据深挖 → da-amazon-sorftime-research、书籍论证评估 → com-knowledge-extractor。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

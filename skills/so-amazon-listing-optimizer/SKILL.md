@@ -1,9 +1,17 @@
 ---
 name: so-amazon-listing-optimizer
 description: |
-  Optimize Amazon product listings for maximum conversion and search visibility. 
-  Use when user mentions "optimize listing", "improve Amazon listing", "listing copy", 
+  Optimize Amazon product listings for maximum conversion and search visibility.
+  Use when user mentions "optimize listing", "improve Amazon listing", "listing copy",
   "product title optimization", or requests help with Amazon SEO and conversion optimization.
+  中文触发：优化 Amazon/亚马逊 listing、商品标题、五点描述/Bullet Points、A+ 页面、
+  listing 转化率、亚马逊 SEO、listing 关键词布局/搜索词优化、卖点文案、
+  CTR/CVR 诊断优化、竞品分析后的差异化 listing。新品上架前的 Listing 撰写与现有 Listing 优化改进、
+  listing 重写、参考竞品 ASIN 写法、功能卖点突出、防滑/材质等参数卖点。
+  不适用：竞品功能/定价/渠道对比矩阵与竞品战略分析（→ mkt-competitor-alternatives /
+  pp-competitor-intelligence）；本 skill 只做自家 listing 优化。
+  不适用：Momcozy 等品牌私有语境的 listing（→ cbec-amazon-listing-expert）、
+  一次性多平台批量生成（→ so-multi-platform-listing-generator）。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

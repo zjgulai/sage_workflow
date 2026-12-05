@@ -5,7 +5,11 @@ description: |
   当用户说"优化 skill"、"改进 skill"、"修复 skill 问题"、
   "根据评估报告优化"、"提升 skill 评分"时使用。
   触发词：优化 skill、改进 skill、修复 skill、skill 优化、
-  skill 提升、skill 重构、执行优化。
+  skill 提升、skill 重构、执行优化、
+  批量修复、问题清单执行、评分验证、description 路由导向改写、
+  触发器优化、eval 报告驱动修复。
+  不适用：质量评分与结构化评估报告生成（→ lute-skills-eval）；
+  本 skill 只执行评估报告中的修复项，不做评分。
 version: "2.0.0"
 complexity: "complex"
 compatibility:

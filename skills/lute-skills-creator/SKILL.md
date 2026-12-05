@@ -2,9 +2,13 @@
 name: lute-skills-creator
 description: |
   创建生产级 Agent Skill，整合 Iron Law Testing、CSO 优化、Universal Skill Schema 标准。
-  当用户说"创建 skill"、"Iron Law 测试"、"CSO 优化"、"评估 skill 质量"、
-  "优化 skill"或询问 Skill 类型、渐进式披露 (Progressive Disclosure) 时使用。
-  触发词：创建 skill、Iron Law、CSO、skill 测试、skill 优化、skill 评估。
+  当用户说"创建 skill"、"Iron Law 测试"、"CSO 优化"、"新建 skill"、
+  "skill 设计"、"description 触发器"、"路由触发器"、"skill 骨架"时使用。
+  触发词：创建 skill、Iron Law、CSO、skill 测试、新建 skill、skill 设计、
+  description 触发器、路由触发器、skill 骨架、skill 模板、
+  skill 重构、分类整理、渐进式披露、Technique/Pattern/Reference 分类。
+  不适用：skill 质量评估与评分（→ lute-skills-eval）、评估报告驱动的修复
+  （→ lute-skills-opt）；本 skill 只做创建与 Iron Law 测试。
 version: "3.1.0"
 complexity: "complex"
 compatibility:

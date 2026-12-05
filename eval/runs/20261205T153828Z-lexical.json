@@ -1,0 +1,6927 @@
+{
+  "ts": "2026-12-05T15:38:28+00:00",
+  "skills_in_catalog": 81,
+  "lexical": {
+    "tier": "lexical",
+    "n_cases": 408,
+    "hit@1": 0.8407,
+    "hit@3": 0.924,
+    "hit@5": 0.951,
+    "mrr": 0.886,
+    "avoid_leak_rate": 0.0686,
+    "cases": [
+      {
+        "query": "我们想做一款新型便携温奶方案，帮我出三套不同思路的产品概念，看看哪种形态最贴合妈妈的真实使用",
+        "expected": "cbec-ai-product-designer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-ai-product-designer",
+          "pp-jtbd-analyzer",
+          "data-web-scrapy-designer"
+        ],
+        "scores_top1": [
+          "cbec-ai-product-designer",
+          38.727989799376786
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "晚上喂奶手忙脚乱，想从产品形态上重新想一个能单手操作的方案，给我几个设计方向",
+        "expected": "cbec-ai-product-designer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-ai-product-designer",
+          "mkt-launch-strategy",
+          "cbec-market-insight-selector"
+        ],
+        "scores_top1": [
+          "cbec-ai-product-designer",
+          44.286492618842
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "下个季度新品企划会要用，你能不能围绕「通勤路上背奶」这个场景给我做个产品提案",
+        "expected": "cbec-ai-product-designer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-ai-product-designer",
+          "ecom-quarterly-strategy",
+          "cbec-scenario-product-scout"
+        ],
+        "scores_top1": [
+          "cbec-ai-product-designer",
+          40.80998487832018
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这款吸奶器要开模了，帮我把壁厚、螺纹和装配关系整理成工厂能直接看的规格文档",
+        "expected": "cbec-tech-pack-generator",
+        "avoid": "cbec-ai-product-designer",
+        "rank": 1,
+        "top3": [
+          "cbec-tech-pack-generator",
+          "lute-skills-doctor",
+          "kee-semantic-bucketer"
+        ],
+        "scores_top1": [
+          "cbec-tech-pack-generator",
+          25.174218236552363
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "团队在纠结要不要押这个新方向，帮我评估下它和现有产品线的协同度，适不适合做下个季度新品",
+        "expected": "cbec-market-insight-selector",
+        "avoid": "cbec-ai-product-designer",
+        "rank": 1,
+        "top3": [
+          "cbec-market-insight-selector",
+          "cbec-market-viability-auditor",
+          "cbec-ai-product-designer"
+        ],
+        "scores_top1": [
+          "cbec-market-insight-selector",
+          16.566730132132477
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "我们这款吸奶器在搜索页曝光不低但点击转化很差，帮我重写标题和五点描述",
+        "expected": "cbec-amazon-listing-expert",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-amazon-listing-expert",
+          "so-amazon-listing-optimizer",
+          "mkt-ad-creative"
+        ],
+        "scores_top1": [
+          "cbec-amazon-listing-expert",
+          42.34696528189094
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "竞品清一色白底产品图，想给新品做一套更有故事感的主图和 A+ 页面，先给我出个内容框架",
+        "expected": "cbec-amazon-listing-expert",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-amazon-listing-expert",
+          "mkt-copywriting",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "cbec-amazon-listing-expert",
+          17.748636851525035
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新款妈咪包下周上架美国站，帮我把 bullet points 按用户下单前的犹豫点重排一下顺序",
+        "expected": "cbec-amazon-listing-expert",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-amazon-listing-expert",
+          "so-amazon-listing-optimizer",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "cbec-amazon-listing-expert",
+          28.70232570674981
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "最近竞品在吸奶器这个词下的排名和价格变动很大，帮我把 Top 10 的标题结构和图片套路拆一下",
+        "expected": "cbec-bestseller-pattern-analyzer",
+        "avoid": "cbec-amazon-listing-expert",
+        "rank": 2,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "cbec-bestseller-pattern-analyzer",
+          "cbec-product-data-analyzer"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          21.491342023926038
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们在亚马逊上架了一款蓝牙音箱，帮我优化 listing 的关键词和转化",
+        "expected": "so-amazon-listing-optimizer",
+        "avoid": "cbec-amazon-listing-expert",
+        "rank": 1,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "cbec-amazon-listing-expert",
+          "cbec-etsy-seo-optimizer"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          38.70526962511791
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "这个品类的 Best Seller 全在卷低价和参数，我们想知道头部到底靠什么赢的，帮我做个深度拆解",
+        "expected": "cbec-bestseller-pattern-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-bestseller-pattern-analyzer",
+          "cbec-category-sourcing-report",
+          "pp-competitor-intelligence"
+        ],
+        "scores_top1": [
+          "cbec-bestseller-pattern-analyzer",
+          28.057139280161422
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我对比下 Elvie 和我们这两年的主图策略和定价带，看哪些套路已经被复制到失效边缘了",
+        "expected": "cbec-bestseller-pattern-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-bestseller-pattern-analyzer",
+          "ecom-platform-price-monitor",
+          "pp-competitor-intelligence"
+        ],
+        "scores_top1": [
+          "cbec-bestseller-pattern-analyzer",
+          24.69795501623934
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "畅销款评论区里还有哪些用户反复抱怨但没人真正解决的问题？帮我找找差异化窗口",
+        "expected": "cbec-bestseller-pattern-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-bestseller-pattern-analyzer",
+          "voc-single-post-intelligence-mining",
+          "cbec-customer-voice-analyzer"
+        ],
+        "scores_top1": [
+          "cbec-bestseller-pattern-analyzer",
+          71.75818232842718
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我持续监控对手那几个 ASIN 的价格、促销和 listing 改动，有异动就提醒我",
+        "expected": "so-amazon-competitor-monitor",
+        "avoid": "cbec-bestseller-pattern-analyzer",
+        "rank": 2,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "so-amazon-competitor-monitor",
+          "ecom-promo-analysis"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          18.01778650221674
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "我自己店铺的 listing 最近转化掉了，帮我重写五点描述和 A+ 页面叙事",
+        "expected": "cbec-amazon-listing-expert",
+        "avoid": "cbec-bestseller-pattern-analyzer",
+        "rank": 1,
+        "top3": [
+          "cbec-amazon-listing-expert",
+          "so-amazon-listing-optimizer",
+          "seo-content-optimizer"
+        ],
+        "scores_top1": [
+          "cbec-amazon-listing-expert",
+          55.074161964441686
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们在看一个新的母婴细分品类，想出一份完整的可行性报告，市场规模、价格带、供应链成熟度都要",
+        "expected": "cbec-category-sourcing-report",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-category-sourcing-report",
+          "cbec-product-data-analyzer",
+          "cbec-market-viability-auditor"
+        ],
+        "scores_top1": [
+          "cbec-category-sourcing-report",
+          79.56191523765575
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "准备给管理层做选品汇报，需要一份涵盖全球趋势、用户痛点和供应商评估的品类分析",
+        "expected": "cbec-category-sourcing-report",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-category-sourcing-report",
+          "scm-supplier-evaluator",
+          "scm-main-hub"
+        ],
+        "scores_top1": [
+          "cbec-category-sourcing-report",
+          143.3789751224339
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个品类国内已经很成熟了，想评估下跨境能不能做，重点看下供应链和各价格段的市场份额",
+        "expected": "cbec-category-sourcing-report",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-category-sourcing-report",
+          "scm-main-hub",
+          "cbec-product-data-analyzer"
+        ],
+        "scores_top1": [
+          "cbec-category-sourcing-report",
+          47.03989211289339
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "候选方向已经收敛到两个了，帮我做个 Go/No-Go 裁决，看风险、利润和生命周期哪个更致命",
+        "expected": "cbec-market-viability-auditor",
+        "avoid": "cbec-category-sourcing-report",
+        "rank": 1,
+        "top3": [
+          "cbec-market-viability-auditor",
+          "cbec-trend-timing-analyzer",
+          "cbec-market-insight-selector"
+        ],
+        "scores_top1": [
+          "cbec-market-viability-auditor",
+          75.65071113860263
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新供应商来了两家报价差很多，帮我做个背景调查和验厂评估，看哪家值得进供应商库",
+        "expected": "scm-supplier-evaluator",
+        "avoid": "cbec-category-sourcing-report",
+        "rank": 1,
+        "top3": [
+          "scm-supplier-evaluator",
+          "scm-main-hub",
+          "cbec-market-viability-auditor"
+        ],
+        "scores_top1": [
+          "scm-supplier-evaluator",
+          102.93091614456314
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想把我们产品在 Amazon、Reddit 和 TikTok 上的用户反馈捞出来，看看大家到底为什么犹豫下单",
+        "expected": "cbec-customer-voice-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-customer-voice-analyzer",
+          "voc-single-post-intelligence-mining",
+          "pp-jtbd-analyzer"
+        ],
+        "scores_top1": [
+          "cbec-customer-voice-analyzer",
+          49.59363023953732
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把 Momcozy、Elvie、Willow 三家的用户声音放一起对比，找出大家共同抱怨但没人解决的问题",
+        "expected": "cbec-customer-voice-analyzer",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "cbec-bestseller-pattern-analyzer",
+          "cbec-customer-voice-analyzer",
+          "seo-multilingual"
+        ],
+        "scores_top1": [
+          "cbec-bestseller-pattern-analyzer",
+          20.8560663920834
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "买前的犹豫和买后的使用摩擦到底差在哪，帮我从评论里重建一下用户决策旅程",
+        "expected": "cbec-customer-voice-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-customer-voice-analyzer",
+          "so-amazon-listing-optimizer",
+          "data-web-scrapy-designer"
+        ],
+        "scores_top1": [
+          "cbec-customer-voice-analyzer",
+          45.007090640086396
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我看看这个 Reddit 帖子和下面几十条回复，大家对这款新吸奶器到底怎么评价",
+        "expected": "voc-single-post-intelligence-mining",
+        "avoid": "cbec-customer-voice-analyzer",
+        "rank": 1,
+        "top3": [
+          "voc-single-post-intelligence-mining",
+          "mkt-email-sequence",
+          "cbec-customer-voice-analyzer"
+        ],
+        "scores_top1": [
+          "voc-single-post-intelligence-mining",
+          25.024719290443567
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "我导出了上千条 Amazon 评论 CSV，帮我跑个情感倾向统计和高频词词频分析",
+        "expected": "da-voc-sentiment-analyzer",
+        "avoid": "cbec-customer-voice-analyzer",
+        "rank": 1,
+        "top3": [
+          "da-voc-sentiment-analyzer",
+          "voc-single-post-intelligence-mining",
+          "data-web-scrapy-designer"
+        ],
+        "scores_top1": [
+          "da-voc-sentiment-analyzer",
+          91.9787107416808
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们在 Etsy 上架了一款定制婴儿毯，标题和标签怎么写才能吃到站内搜索流量",
+        "expected": "cbec-etsy-seo-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-etsy-seo-optimizer",
+          "so-amazon-listing-optimizer",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "cbec-etsy-seo-optimizer",
+          24.72749207395335
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "Etsy 店里几个 listing 曝光一直起不来，帮我重新规划关键词结构和 13 个标签的分工",
+        "expected": "cbec-etsy-seo-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-etsy-seo-optimizer",
+          "seo-content-optimizer",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "cbec-etsy-seo-optimizer",
+          26.25067991332372
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这款礼品场景的产品想在 Etsy 上做品牌占位，帮我看看标题后半段该覆盖哪些送礼场景词",
+        "expected": "cbec-etsy-seo-optimizer",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "cbec-scenario-product-scout",
+          "cbec-etsy-seo-optimizer",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "cbec-scenario-product-scout",
+          15.904553479166967
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们要把同一个产品在 Etsy、Amazon、Shopify 三个平台的 listing 一次性生成出来",
+        "expected": "so-multi-platform-listing-generator",
+        "avoid": "cbec-etsy-seo-optimizer",
+        "rank": 1,
+        "top3": [
+          "so-multi-platform-listing-generator",
+          "cbec-etsy-seo-optimizer",
+          "da-social-sentiment-tracker"
+        ],
+        "scores_top1": [
+          "so-multi-platform-listing-generator",
+          28.72275629357971
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "帮我把亚马逊上这款蓝牙音箱的 listing 标题和五点描述改得更有转化",
+        "expected": "so-amazon-listing-optimizer",
+        "avoid": "cbec-etsy-seo-optimizer",
+        "rank": 1,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "cbec-amazon-listing-expert",
+          "mkt-ad-creative"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          54.66347976129406
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我整理一下过去两天跨境电商领域新发布的 Claude Skills，有什么值得关注的",
+        "expected": "cbec-intelligence-radar",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-intelligence-radar",
+          "seo-multilingual",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "cbec-intelligence-radar",
+          70.63622758933892
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "生成一份本周的 Skills 情报简报，重点看数据洞察和供应链两个方向",
+        "expected": "cbec-intelligence-radar",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-intelligence-radar",
+          "cbec-category-sourcing-report",
+          "cbec-market-insight-selector"
+        ],
+        "scores_top1": [
+          "cbec-intelligence-radar",
+          38.00579135183573
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "最近 GitHub 上冒出不少电商相关的 skill，你能不能帮我扫一遍做个今日最热榜单",
+        "expected": "cbec-intelligence-radar",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-intelligence-radar",
+          "ecom-main-hub",
+          "ecom-daily-report"
+        ],
+        "scores_top1": [
+          "cbec-intelligence-radar",
+          38.21512098631364
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我评测一下仓库里这个新 skill 的结构质量，看看 routing 和触发词有没有问题",
+        "expected": "lute-skills-eval",
+        "avoid": "cbec-intelligence-radar",
+        "rank": 2,
+        "top3": [
+          "lute-skills-opt",
+          "lute-skills-eval",
+          "lute-skills-doctor"
+        ],
+        "scores_top1": [
+          "lute-skills-opt",
+          28.298112603964157
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我调研一下 Cursor 和 Claude Code 最近的版本更新和最佳实践，整理成研究简报",
+        "expected": "lute-llm-tech-research",
+        "avoid": "cbec-intelligence-radar",
+        "rank": 1,
+        "top3": [
+          "lute-llm-tech-research",
+          "file-history-manager",
+          "cbec-intelligence-radar"
+        ],
+        "scores_top1": [
+          "lute-llm-tech-research",
+          51.78188868963343
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "我们要给新子品牌设计一枚标识，想看看能在 Elvie、Medela 这些竞品旁边占住什么认知位置",
+        "expected": "cbec-logo-designer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-logo-designer",
+          "pp-jtbd-analyzer",
+          "cbec-customer-voice-analyzer"
+        ],
+        "scores_top1": [
+          "cbec-logo-designer",
+          49.82088558920328
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我出几套 Momcozy 新品线的 Logo 方向，要能缩小到吊牌和社媒头像上还能认出来",
+        "expected": "cbec-logo-designer",
+        "avoid": null,
+        "rank": 4,
+        "top3": [
+          "pp-competitor-intelligence",
+          "cbec-ai-product-designer",
+          "cbec-market-insight-selector"
+        ],
+        "scores_top1": [
+          "pp-competitor-intelligence",
+          15.135400237541706
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "包装五金压印那块需要一枚小标识，帮我想想图形逻辑和字标关系怎么搭配",
+        "expected": "cbec-logo-designer",
+        "avoid": null,
+        "rank": null,
+        "top3": [
+          "kee-semantic-bucketer",
+          "kee-knowledge-similarity-analyzer",
+          "kee-anchor-based-text-splitter"
+        ],
+        "scores_top1": [
+          "kee-semantic-bucketer",
+          5.977937046666579
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把客服记录和官网文案里的品牌语气提炼出来，输出一份统一的 brand voice 指南",
+        "expected": "bm-brand-voice-extractor",
+        "avoid": "cbec-logo-designer",
+        "rank": 1,
+        "top3": [
+          "bm-brand-voice-extractor",
+          "da-social-sentiment-tracker",
+          "mkt-copywriting"
+        ],
+        "scores_top1": [
+          "bm-brand-voice-extractor",
+          110.70519571383791
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品发布会定在下个月，帮我把冷启动渠道、KOL 合作和首发节奏规划一下",
+        "expected": "mkt-launch-strategy",
+        "avoid": "cbec-logo-designer",
+        "rank": 1,
+        "top3": [
+          "mkt-launch-strategy",
+          "gtm-gtm-strategy-planner",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "mkt-launch-strategy",
+          46.294570928172924
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "团队在看两个候选方向，一个是便携温奶套件一个是妈咪包配件，帮我判断哪个更适合 Momcozy 先打",
+        "expected": "cbec-market-insight-selector",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-market-insight-selector",
+          "cbec-amazon-listing-expert",
+          "cbec-market-viability-auditor"
+        ],
+        "scores_top1": [
+          "cbec-market-insight-selector",
+          38.86645715541084
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个细分赛道搜索量在涨，但我不确定是机会还是伪需求，帮我评估下值不值得做、先从 Amazon 还是 DTC 切入",
+        "expected": "cbec-market-insight-selector",
+        "avoid": null,
+        "rank": 4,
+        "top3": [
+          "cbec-product-attribute-analyzer",
+          "da-amazon-sorftime-research",
+          "seo-main-hub"
+        ],
+        "scores_top1": [
+          "cbec-product-attribute-analyzer",
+          36.71431682036255
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "社群里最近老有人问出行喂养的收纳方案，帮我看看这个方向有没有品牌协同和复购潜力",
+        "expected": "cbec-market-insight-selector",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-market-insight-selector",
+          "seo-main-hub",
+          "cbec-ai-product-designer"
+        ],
+        "scores_top1": [
+          "cbec-market-insight-selector",
+          63.282604929502696
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "方向已经定了就剩一个候选，帮我做最后的风险和利润裁决，给个 Go 还是 No-Go",
+        "expected": "cbec-market-viability-auditor",
+        "avoid": "cbec-market-insight-selector",
+        "rank": 1,
+        "top3": [
+          "cbec-market-viability-auditor",
+          "pp-product-research-matrix",
+          "cbec-market-insight-selector"
+        ],
+        "scores_top1": [
+          "cbec-market-viability-auditor",
+          33.5812061055758
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "帮我看看这个品类最近半年趋势是在升温还是已经过了最佳入场窗口",
+        "expected": "cbec-trend-timing-analyzer",
+        "avoid": "cbec-market-insight-selector",
+        "rank": 1,
+        "top3": [
+          "cbec-trend-timing-analyzer",
+          "cbec-product-attribute-analyzer",
+          "ecom-monthly-review"
+        ],
+        "scores_top1": [
+          "cbec-trend-timing-analyzer",
+          20.09361510230677
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "下半年新品规划还没定方向，帮我看看母婴出行类目里有哪些值得 Momcozy 关注的市场机会",
+        "expected": "cbec-market-insight-selector",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-market-insight-selector",
+          "pp-product-research-matrix",
+          "cbec-ai-product-designer"
+        ],
+        "scores_top1": [
+          "cbec-market-insight-selector",
+          57.553303123457674
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "竞品最近推了个折叠式便携喂奶垫，我们家供应链做这个很顺，帮我评估下这个方向值不值得做、先打 Amazon 还是官网",
+        "expected": "cbec-market-insight-selector",
+        "avoid": null,
+        "rank": 3,
+        "top3": [
+          "scm-main-hub",
+          "cbec-category-sourcing-report",
+          "cbec-market-insight-selector"
+        ],
+        "scores_top1": [
+          "scm-main-hub",
+          30.597827484530498
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "社群里好多人在问宝宝防摔头盔这类东西，感觉有苗头，帮我看看这个方向有没有真实需求和品牌协同",
+        "expected": "cbec-market-insight-selector",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-market-insight-selector",
+          "voc-single-post-intelligence-mining",
+          "cbec-market-viability-auditor"
+        ],
+        "scores_top1": [
+          "cbec-market-insight-selector",
+          38.63894793437817
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "方向基本定了要做便携温奶器，现在要做最终的进入裁决：合规风险、12 个月后会不会红海、四象限判断",
+        "expected": "cbec-market-viability-auditor",
+        "avoid": "cbec-market-insight-selector",
+        "rank": 1,
+        "top3": [
+          "cbec-market-viability-auditor",
+          "cbec-product-data-analyzer",
+          "cbec-market-insight-selector"
+        ],
+        "scores_top1": [
+          "cbec-market-viability-auditor",
+          23.30494439254845
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "帮我从妈妈重返职场、断奶后生活切换这些身份变化节点里找找看，有没有反直觉的产品机会",
+        "expected": "cbec-scenario-product-scout",
+        "avoid": "cbec-market-insight-selector",
+        "rank": 1,
+        "top3": [
+          "cbec-scenario-product-scout",
+          "pp-jtbd-analyzer",
+          "lute-skills-manage"
+        ],
+        "scores_top1": [
+          "cbec-scenario-product-scout",
+          61.198338524006594
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "便携式温奶器这个方向基本定了，帮我做个严格的进入审计：合规、退货和售后风险扛不扛得住",
+        "expected": "cbec-market-viability-auditor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-market-viability-auditor",
+          "cbec-market-insight-selector",
+          "cbec-product-data-analyzer"
+        ],
+        "scores_top1": [
+          "cbec-market-viability-auditor",
+          17.663468014924312
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品组想做智能哺乳记录手环，我需要一个 Go/No-Go 判断：广告成本翻倍、退货率变高之后还赚不赚钱",
+        "expected": "cbec-market-viability-auditor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-market-viability-auditor",
+          "cbec-market-insight-selector",
+          "gtm-gtm-strategy-planner"
+        ],
+        "scores_top1": [
+          "cbec-market-viability-auditor",
+          22.246288125479804
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个品类现在数据看着不错但竞品壁垒很高，帮我审计下现在进合不合适，以及 12 个月后会不会变成红海",
+        "expected": "cbec-market-viability-auditor",
+        "avoid": null,
+        "rank": null,
+        "top3": [
+          "ecom-monthly-review",
+          "da-amazon-sorftime-research",
+          "cbec-product-data-analyzer"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          10.778461712612081
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "下半年新品方向还在开放探索，帮我快速扫一轮看看母婴出行和喂养类目有哪些值得 Momcozy 关注的方向",
+        "expected": "cbec-market-insight-selector",
+        "avoid": "cbec-market-viability-auditor",
+        "rank": 1,
+        "top3": [
+          "cbec-market-insight-selector",
+          "cbec-market-viability-auditor",
+          "cbec-ai-product-designer"
+        ],
+        "scores_top1": [
+          "cbec-market-insight-selector",
+          24.719886039397338
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "帮我分析下哺乳枕品类里形态、材质、功能这几个属性组合的销量结构，哪些组合在跑量、哪些空白是真机会",
+        "expected": "cbec-product-attribute-analyzer",
+        "avoid": "cbec-market-viability-auditor",
+        "rank": 1,
+        "top3": [
+          "cbec-product-attribute-analyzer",
+          "cbec-market-insight-selector",
+          "pp-product-research-matrix"
+        ],
+        "scores_top1": [
+          "cbec-product-attribute-analyzer",
+          78.81615610476003
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把 Amazon 上哺乳枕品类按形态、材质、功能三个维度做销量加权分析，看哪种属性组合在跑量",
+        "expected": "cbec-product-attribute-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-product-attribute-analyzer",
+          "da-amazon-sorftime-research",
+          "da-voc-sentiment-analyzer"
+        ],
+        "scores_top1": [
+          "cbec-product-attribute-analyzer",
+          82.12881161344875
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个品类里有几个属性组合几乎没人做，帮我验证下是真空白还是假空白，是没需求还是做不出来",
+        "expected": "cbec-product-attribute-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-product-attribute-analyzer",
+          "da-amazon-sorftime-research",
+          "voc-single-post-intelligence-mining"
+        ],
+        "scores_top1": [
+          "cbec-product-attribute-analyzer",
+          63.359987303473346
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "同样标「静音」这个卖点，在低价和高价产品里价值差别大吗？帮我做个不同价位带的属性价值弹性分析",
+        "expected": "cbec-product-attribute-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-product-attribute-analyzer",
+          "cbec-market-viability-auditor",
+          "kee-semantic-density-analyzer"
+        ],
+        "scores_top1": [
+          "cbec-product-attribute-analyzer",
+          25.25420266615705
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我有一份品类的历史销量、搜索量和价格带数据，帮我出一份深度市场分析报告，重点比较高价切入和 DTC 先打两种情景",
+        "expected": "cbec-product-data-analyzer",
+        "avoid": "cbec-product-attribute-analyzer",
+        "rank": 2,
+        "top3": [
+          "cbec-category-sourcing-report",
+          "cbec-product-data-analyzer",
+          "da-amazon-sorftime-research"
+        ],
+        "scores_top1": [
+          "cbec-category-sourcing-report",
+          45.12470080928629
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "可穿戴泵奶器最近热度起来了，帮我判断下这个子趋势现在该追还是该等，看下入场时机窗口",
+        "expected": "cbec-trend-timing-analyzer",
+        "avoid": "cbec-product-attribute-analyzer",
+        "rank": 1,
+        "top3": [
+          "cbec-trend-timing-analyzer",
+          "cbec-product-attribute-analyzer",
+          "ecom-monthly-review"
+        ],
+        "scores_top1": [
+          "cbec-trend-timing-analyzer",
+          62.59556908668569
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "我把 Jungle Scout 导出的关键词和竞品数据整理好了，帮我出一份深度市场分析报告，重点看 Momcozy 该用什么打法进入",
+        "expected": "cbec-product-data-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-product-data-analyzer",
+          "pp-jtbd-analyzer",
+          "cbec-category-sourcing-report"
+        ],
+        "scores_top1": [
+          "cbec-product-data-analyzer",
+          52.75939649536188
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我用这份 Sorftime 数据做品类深挖，模拟一下高价切入和低价切入两种情景哪个更站得住",
+        "expected": "cbec-product-data-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-product-data-analyzer",
+          "da-amazon-sorftime-research",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "cbec-product-data-analyzer",
+          46.11987244031474
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "下个月要给管理层汇报新品类机会，基于这些市场数据帮我做个决策备忘录，结论要能直接拿去开会用",
+        "expected": "cbec-product-data-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-product-data-analyzer",
+          "pp-product-research-matrix",
+          "ecom-quarterly-strategy"
+        ],
+        "scores_top1": [
+          "cbec-product-data-analyzer",
+          47.44158610895427
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品方向还没定，帮我快速扫一轮看看母婴出行类目有没有值得 Momcozy 关注的市场机会",
+        "expected": "cbec-market-insight-selector",
+        "avoid": "cbec-product-data-analyzer",
+        "rank": 1,
+        "top3": [
+          "cbec-market-insight-selector",
+          "pp-product-research-matrix",
+          "cbec-market-viability-auditor"
+        ],
+        "scores_top1": [
+          "cbec-market-insight-selector",
+          50.831453738614385
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我用 Sorftime 拉一下这个类目的月度搜索量、竞争度和头部卖家数据，整理成结构化表格",
+        "expected": "da-amazon-sorftime-research",
+        "avoid": "cbec-product-data-analyzer",
+        "rank": 1,
+        "top3": [
+          "da-amazon-sorftime-research",
+          "lute-skills-eval",
+          "seo-geo-optimizer"
+        ],
+        "scores_top1": [
+          "da-amazon-sorftime-research",
+          94.69792571760374
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "礼品季快到了，帮我看看有没有适合送给新生儿家庭的场景化礼品方向，别只列常规母婴货",
+        "expected": "cbec-scenario-product-scout",
+        "avoid": null,
+        "rank": 5,
+        "top3": [
+          "cbec-amazon-listing-expert",
+          "cbec-market-insight-selector",
+          "cbec-customer-voice-analyzer"
+        ],
+        "scores_top1": [
+          "cbec-amazon-listing-expert",
+          21.552090736544926
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "第一次单独带娃坐长途飞机、瑜伽课上漏奶焦虑这种看起来不像母婴的时刻，帮我挖掘下产品机会",
+        "expected": "cbec-scenario-product-scout",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-scenario-product-scout",
+          "pp-jtbd-analyzer",
+          "cbec-ai-product-designer"
+        ],
+        "scores_top1": [
+          "cbec-scenario-product-scout",
+          35.02613973684492
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我深挖一下这个 Reddit 帖子，评论区都在讨论新手妈妈返岗的真实困扰，看看里面有什么用户痛点",
+        "expected": "voc-single-post-intelligence-mining",
+        "avoid": "cbec-scenario-product-scout",
+        "rank": 1,
+        "top3": [
+          "voc-single-post-intelligence-mining",
+          "cbec-customer-voice-analyzer",
+          "cbec-category-sourcing-report"
+        ],
+        "scores_top1": [
+          "voc-single-post-intelligence-mining",
+          88.28230059330656
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们新款硅胶吸奶器要打样了，帮我整理一份能直接发给工厂的技术包，重点标出注塑和脱模风险",
+        "expected": "cbec-tech-pack-generator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-tech-pack-generator",
+          "seo-technical-audit",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "cbec-tech-pack-generator",
+          16.432460937282592
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这款便携温奶器进入打样阶段，帮我出三视图、装配图和 BOM，顺便列下工厂最可能追问的问题",
+        "expected": "cbec-tech-pack-generator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-tech-pack-generator",
+          "cbec-trend-timing-analyzer",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "cbec-tech-pack-generator",
+          54.57525874323149
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "纺织类妈咪包送检前要补齐技术文件，帮我生成工艺图和规格图，标注缝线强度和洗后尺寸变化风险",
+        "expected": "cbec-tech-pack-generator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-tech-pack-generator",
+          "cbec-amazon-listing-expert",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "cbec-tech-pack-generator",
+          69.47542776396047
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "便携喂奶器的功能形态想法有了，帮我出三套产品概念方案，重点是围绕单手操作和隐蔽佩戴的设计方向",
+        "expected": "cbec-ai-product-designer",
+        "avoid": "cbec-tech-pack-generator",
+        "rank": 1,
+        "top3": [
+          "cbec-ai-product-designer",
+          "pp-jtbd-analyzer",
+          "mkt-launch-strategy"
+        ],
+        "scores_top1": [
+          "cbec-ai-product-designer",
+          132.21319651463128
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我对比评估下这三家注塑厂的打样能力、良品率和报价，看看哪家更适合做这个件",
+        "expected": "scm-supplier-evaluator",
+        "avoid": "cbec-tech-pack-generator",
+        "rank": 8,
+        "top3": [
+          "ecom-monthly-review",
+          "cbec-market-viability-auditor",
+          "voc-single-post-intelligence-mining"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          9.392456373895701
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "可穿戴泵奶器最近在社媒上很火，帮我判断下现在进场合适还是再等等，是早期信号还是已经过热",
+        "expected": "cbec-trend-timing-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-trend-timing-analyzer",
+          "cbec-product-attribute-analyzer",
+          "pp-jtbd-analyzer"
+        ],
+        "scores_top1": [
+          "cbec-trend-timing-analyzer",
+          9.734662349096109
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "竞品开始集中投「夜间静音」场景的广告了，帮我分析下这个子趋势的阶段，Momcozy 现在该追吗",
+        "expected": "cbec-trend-timing-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "cbec-trend-timing-analyzer",
+          "pp-jtbd-analyzer",
+          "cbec-scenario-product-scout"
+        ],
+        "scores_top1": [
+          "cbec-trend-timing-analyzer",
+          26.99493897089915
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "断奶期睡眠辅助这个方向，帮我对一下 Google Trends 和我们客服咨询量的趋势，看看入场窗口开没开",
+        "expected": "cbec-trend-timing-analyzer",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "cbec-market-insight-selector",
+          "cbec-trend-timing-analyzer",
+          "ecom-monthly-review"
+        ],
+        "scores_top1": [
+          "cbec-market-insight-selector",
+          19.513570967123442
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "下半年新品规划还没定，帮我对比几个候选方向看哪个更适合 Momcozy，主要考虑品牌协同和渠道打法",
+        "expected": "cbec-market-insight-selector",
+        "avoid": "cbec-trend-timing-analyzer",
+        "rank": 1,
+        "top3": [
+          "cbec-market-insight-selector",
+          "pp-product-research-matrix",
+          "pp-competitor-intelligence"
+        ],
+        "scores_top1": [
+          "cbec-market-insight-selector",
+          131.10924770023314
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我有一份品类的历史销量和搜索趋势数据，帮我做深度分析报告，重点看市场规模和竞争格局",
+        "expected": "cbec-product-data-analyzer",
+        "avoid": "cbec-trend-timing-analyzer",
+        "rank": 1,
+        "top3": [
+          "cbec-product-data-analyzer",
+          "pp-competitor-intelligence",
+          "da-amazon-sorftime-research"
+        ],
+        "scores_top1": [
+          "cbec-product-data-analyzer",
+          75.00112057549534
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我做一份关于做可穿戴泵奶器的美国品牌的公司调研，重点看融资历史、估值和团队背景，给投资初筛用",
+        "expected": "company-research",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "company-research",
+          "so-multi-platform-listing-generator",
+          "file-history-manager"
+        ],
+        "scores_top1": [
+          "company-research",
+          139.12333158042398
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们在考虑和一家德国母婴用品公司建立 BD 合作，帮我做尽职调查，财务、团队和近期动态都要，来源要可追溯",
+        "expected": "company-research",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "company-research",
+          "cbec-amazon-listing-expert",
+          "cbec-intelligence-radar"
+        ],
+        "scores_top1": [
+          "company-research",
+          60.1590660980939
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我查一下这家刚完成新一轮融资的婴儿用品公司，出一份带置信度评估的公司画像，风险和负面信息也要覆盖",
+        "expected": "company-research",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "company-research",
+          "cbec-amazon-listing-expert",
+          "scm-supplier-evaluator"
+        ],
+        "scores_top1": [
+          "company-research",
+          146.75347811748412
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把这 8 个候选商品按市场需求、竞争强度、利润空间三个维度打个分，排个选品优先级",
+        "expected": "pp-product-research-matrix",
+        "avoid": "company-research",
+        "rank": 1,
+        "top3": [
+          "pp-product-research-matrix",
+          "cbec-market-insight-selector",
+          "cbec-product-data-analyzer"
+        ],
+        "scores_top1": [
+          "pp-product-research-matrix",
+          70.98925465603216
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品类到底进不进还没结论，帮我做个 Go/No-Go 裁决，重点看风险和品牌匹配度",
+        "expected": "cbec-market-viability-auditor",
+        "avoid": "company-research",
+        "rank": 1,
+        "top3": [
+          "cbec-market-viability-auditor",
+          "da-amazon-sorftime-research",
+          "cbec-logo-designer"
+        ],
+        "scores_top1": [
+          "cbec-market-viability-auditor",
+          46.725122678273294
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把这个 Amazon 类目的前 50 个 ASIN 详情页抓下来，按 SKU 展开成 CSV，每个变体一行，价格和图片链接都要",
+        "expected": "cross-border-product-selection",
+        "avoid": null,
+        "rank": null,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "cbec-amazon-listing-expert",
+          "data-web-scrapy-designer"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          20.63877598672672
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "我要验证一份选品清单，帮我逐个抓这 20 个 ASIN 的详情页，检查每个 SKU 的价格、评分和变体信息是否完整",
+        "expected": "cross-border-product-selection",
+        "avoid": null,
+        "rank": null,
+        "top3": [
+          "cbec-amazon-listing-expert",
+          "data-web-scrapy-designer",
+          "cbec-category-sourcing-report"
+        ],
+        "scores_top1": [
+          "cbec-amazon-listing-expert",
+          16.730876399826624
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "从这个 Best Sellers 榜单页提取候选 ASIN，再进入每个详情页采集 SKU 级数据，输出 JSON 和 SKU-expanded CSV",
+        "expected": "cross-border-product-selection",
+        "avoid": null,
+        "rank": null,
+        "top3": [
+          "data-web-scrapy-designer",
+          "ecom-platform-price-monitor",
+          "cbec-amazon-listing-expert"
+        ],
+        "scores_top1": [
+          "data-web-scrapy-designer",
+          38.918375612968276
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我设计一套电商评论页和商品详情页的采集方案，定义好要抓哪些字段、怎么处理分页和反爬",
+        "expected": "data-web-scrapy-designer",
+        "avoid": "cross-border-product-selection",
+        "rank": 1,
+        "top3": [
+          "data-web-scrapy-designer",
+          "mkt-copywriting",
+          "voc-single-post-intelligence-mining"
+        ],
+        "scores_top1": [
+          "data-web-scrapy-designer",
+          101.27420698596515
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我已经有 Sorftime 导出的类目数据了，帮我分析这个品类的搜索量趋势和竞争度，评估市场空间",
+        "expected": "da-amazon-sorftime-research",
+        "avoid": "cross-border-product-selection",
+        "rank": 1,
+        "top3": [
+          "da-amazon-sorftime-research",
+          "ecom-monthly-review",
+          "cbec-category-sourcing-report"
+        ],
+        "scores_top1": [
+          "da-amazon-sorftime-research",
+          93.01433681184525
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我分析这个 Reddit 帖子，主帖和评论区都在讨论某款吸奶器的漏奶问题，挖掘用户真实痛点和决策逻辑",
+        "expected": "voc-single-post-intelligence-mining",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "voc-single-post-intelligence-mining",
+          "cbec-customer-voice-analyzer",
+          "pp-jtbd-analyzer"
+        ],
+        "scores_top1": [
+          "voc-single-post-intelligence-mining",
+          72.2621542723069
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个亚马逊商品评论页贴给你了，帮我做单页 VOC 挖掘，重点看差评里反复出现的故障模式和竞品迁移信号",
+        "expected": "voc-single-post-intelligence-mining",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "voc-single-post-intelligence-mining",
+          "so-amazon-listing-optimizer",
+          "cbec-customer-voice-analyzer"
+        ],
+        "scores_top1": [
+          "voc-single-post-intelligence-mining",
+          57.91159702282496
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "分析下这个论坛求助帖，宝妈们在讨论断奶期孩子不肯喝奶，看看评论区有没有反直觉洞察能给产品团队",
+        "expected": "voc-single-post-intelligence-mining",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "voc-single-post-intelligence-mining",
+          "cbec-scenario-product-scout",
+          "cbec-customer-voice-analyzer"
+        ],
+        "scores_top1": [
+          "voc-single-post-intelligence-mining",
+          34.10186085272293
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我分析我们店铺近三个月积累的几千条差评，做整体情感分类和高频问题归纳，出个分析报告",
+        "expected": "da-voc-sentiment-analyzer",
+        "avoid": "voc-single-post-intelligence-mining",
+        "rank": 1,
+        "top3": [
+          "da-voc-sentiment-analyzer",
+          "cbec-product-data-analyzer",
+          "ecom-monthly-review"
+        ],
+        "scores_top1": [
+          "da-voc-sentiment-analyzer",
+          31.858760182195617
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我持续监控我们品牌和主要竞品在社媒上的声量和情绪变化，每周出一份舆情摘要",
+        "expected": "da-social-sentiment-tracker",
+        "avoid": "voc-single-post-intelligence-mining",
+        "rank": 1,
+        "top3": [
+          "da-social-sentiment-tracker",
+          "ecom-platform-price-monitor",
+          "seo-competitor-analyzer"
+        ],
+        "scores_top1": [
+          "da-social-sentiment-tracker",
+          25.72286251138263
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想进美国站的露营灯品类，帮我评估市场容量和供需缺口值不值得做",
+        "expected": "da-amazon-sorftime-research",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-amazon-sorftime-research",
+          "cbec-category-sourcing-report",
+          "cbec-market-viability-auditor"
+        ],
+        "scores_top1": [
+          "da-amazon-sorftime-research",
+          59.68415868916631
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我用Sorftime导出了这个类目Top100竞品数据，想逐个打标分析竞争格局",
+        "expected": "da-amazon-sorftime-research",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-amazon-sorftime-research",
+          "pp-competitor-intelligence",
+          "mkt-competitor-alternatives"
+        ],
+        "scores_top1": [
+          "da-amazon-sorftime-research",
+          55.417725592799144
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我做一份亚马逊厨房收纳类目的关键词研究和类目供需分析",
+        "expected": "da-amazon-sorftime-research",
+        "avoid": null,
+        "rank": 3,
+        "top3": [
+          "pp-product-research-matrix",
+          "so-amazon-listing-optimizer",
+          "da-amazon-sorftime-research"
+        ],
+        "scores_top1": [
+          "pp-product-research-matrix",
+          24.295437846503606
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我持续监控这几个竞品ASIN的价格和促销变化，降价时提醒我",
+        "expected": "so-amazon-competitor-monitor",
+        "avoid": "da-amazon-sorftime-research",
+        "rank": 3,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "seo-competitor-analyzer",
+          "so-amazon-competitor-monitor"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          26.740782557922135
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我优化这个产品的Amazon标题、五点描述和A+页面，提升转化率",
+        "expected": "so-amazon-listing-optimizer",
+        "avoid": "da-amazon-sorftime-research",
+        "rank": 1,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "cbec-amazon-listing-expert",
+          "mkt-cro-optimization"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          72.93881541773177
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这份跨境店铺三个月的订单CSV帮我做经营诊断，重点看GMV、AOV和复购率",
+        "expected": "da-ecom-insights",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-ecom-insights",
+          "ecom-monthly-review",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "da-ecom-insights",
+          63.35244700740775
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "最近北美站增长放缓，用近90天销售数据做个review找出转化率下滑原因",
+        "expected": "da-ecom-insights",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-ecom-insights",
+          "mkt-cro-optimization",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "da-ecom-insights",
+          41.38444293421163
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想知道新客和老客的留存差异，帮我分析这份客户订单数据看复购表现",
+        "expected": "da-ecom-insights",
+        "avoid": null,
+        "rank": 5,
+        "top3": [
+          "mkt-email-sequence",
+          "ecom-csv-processor",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "mkt-email-sequence",
+          26.543646062929717
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把上个月淘宝店的订单数据做个月度复盘，对比环比和KPI达成情况",
+        "expected": "ecom-monthly-review",
+        "avoid": "da-ecom-insights",
+        "rank": 1,
+        "top3": [
+          "ecom-monthly-review",
+          "ecom-main-hub",
+          "ecom-csv-processor"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          57.392719987147586
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "618大促期间的订单数据，帮我算下活动ROI和流量转化效果",
+        "expected": "ecom-promo-analysis",
+        "avoid": "da-ecom-insights",
+        "rank": 1,
+        "top3": [
+          "ecom-promo-analysis",
+          "ecom-csv-processor",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-promo-analysis",
+          62.64510015189042
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想做一个30天复购预测模型，帮我设计标签定义、特征工程和验证方案",
+        "expected": "da-ecommerce-ml-modeling-advisor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-ecommerce-ml-modeling-advisor",
+          "gtm-icp-profiler",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "da-ecommerce-ml-modeling-advisor",
+          112.11038567413075
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "优惠券精准投放这个需求怎么落地成机器学习方案？帮我梳理建模思路",
+        "expected": "da-ecommerce-ml-modeling-advisor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-ecommerce-ml-modeling-advisor",
+          "voc-single-post-intelligence-mining",
+          "mkt-ad-creative"
+        ],
+        "scores_top1": [
+          "da-ecommerce-ml-modeling-advisor",
+          106.07940464124074
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "店铺老客流失预警想用模型做，帮我看看该怎么设计特征和评估指标",
+        "expected": "da-ecommerce-ml-modeling-advisor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-ecommerce-ml-modeling-advisor",
+          "scm-supplier-evaluator",
+          "ecom-daily-report"
+        ],
+        "scores_top1": [
+          "da-ecommerce-ml-modeling-advisor",
+          60.851254908358804
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我分析这份订单CSV，算一下上月GMV、AOV和转化率的变化情况",
+        "expected": "da-ecom-insights",
+        "avoid": "da-ecommerce-ml-modeling-advisor",
+        "rank": 1,
+        "top3": [
+          "da-ecom-insights",
+          "mkt-cro-optimization",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "da-ecom-insights",
+          32.0338893357097
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "根据历史销量帮我预测下季度各SKU的备货量和安全库存水平",
+        "expected": "scm-inventory-forecaster",
+        "avoid": "da-ecommerce-ml-modeling-advisor",
+        "rank": 1,
+        "top3": [
+          "scm-inventory-forecaster",
+          "ecom-quarterly-strategy",
+          "scm-main-hub"
+        ],
+        "scores_top1": [
+          "scm-inventory-forecaster",
+          78.84470896411948
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我长期跟踪我们品牌在推特和Reddit上的口碑变化，每周出个声量报告",
+        "expected": "da-social-sentiment-tracker",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-social-sentiment-tracker",
+          "ecom-platform-price-monitor",
+          "ecom-quarterly-strategy"
+        ],
+        "scores_top1": [
+          "da-social-sentiment-tracker",
+          18.6458624361844
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "最近有竞品在社媒上带节奏，想做个品牌舆情监控看负面声量走势",
+        "expected": "da-social-sentiment-tracker",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-social-sentiment-tracker",
+          "ecom-platform-price-monitor",
+          "seo-competitor-analyzer"
+        ],
+        "scores_top1": [
+          "da-social-sentiment-tracker",
+          46.5842165955355
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想了解一下这个品牌在海外社交平台上的用户评价趋势和潜在风险点",
+        "expected": "da-social-sentiment-tracker",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-social-sentiment-tracker",
+          "cbec-market-viability-auditor",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "da-social-sentiment-tracker",
+          33.51057730518495
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我分析这个Reddit帖子和下面的评论区，看看大家对竞品的真实看法",
+        "expected": "voc-single-post-intelligence-mining",
+        "avoid": "da-social-sentiment-tracker",
+        "rank": 1,
+        "top3": [
+          "voc-single-post-intelligence-mining",
+          "cbec-customer-voice-analyzer",
+          "data-web-scrapy-designer"
+        ],
+        "scores_top1": [
+          "voc-single-post-intelligence-mining",
+          64.43139577666865
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "把这批产品评论数据做情感分析，统计好评差评比例和高频抱怨",
+        "expected": "da-voc-sentiment-analyzer",
+        "avoid": "da-social-sentiment-tracker",
+        "rank": 1,
+        "top3": [
+          "da-voc-sentiment-analyzer",
+          "da-ecom-insights",
+          "cbec-market-viability-auditor"
+        ],
+        "scores_top1": [
+          "da-voc-sentiment-analyzer",
+          73.22476901507383
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这批亚马逊评论帮我分析一下，提炼用户投诉最多的问题和功能需求",
+        "expected": "da-voc-sentiment-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-voc-sentiment-analyzer",
+          "so-amazon-ppc-analyzer",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "da-voc-sentiment-analyzer",
+          38.51570460292483
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想知道买家对我们产品的情感倾向，哪些卖点被夸得最多，帮我排个优先级",
+        "expected": "da-voc-sentiment-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-voc-sentiment-analyzer",
+          "pp-product-research-matrix",
+          "cbec-market-insight-selector"
+        ],
+        "scores_top1": [
+          "da-voc-sentiment-analyzer",
+          43.573844553532936
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "把这份产品评价数据按物流、做工、外观分维度做情感分析和痛点提取",
+        "expected": "da-voc-sentiment-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "da-voc-sentiment-analyzer",
+          "pp-jtbd-analyzer",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "da-voc-sentiment-analyzer",
+          71.94903536519855
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我分析这篇Reddit热帖和评论区，看看用户为什么不愿意买这个品",
+        "expected": "voc-single-post-intelligence-mining",
+        "avoid": "da-voc-sentiment-analyzer",
+        "rank": 1,
+        "top3": [
+          "voc-single-post-intelligence-mining",
+          "cbec-customer-voice-analyzer",
+          "pp-jtbd-analyzer"
+        ],
+        "scores_top1": [
+          "voc-single-post-intelligence-mining",
+          97.26686636936255
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想长期监控我们品牌在社媒上的声量和负面评价走势，每周出报告",
+        "expected": "da-social-sentiment-tracker",
+        "avoid": "da-voc-sentiment-analyzer",
+        "rank": 1,
+        "top3": [
+          "da-social-sentiment-tracker",
+          "ecom-daily-report",
+          "company-research"
+        ],
+        "scores_top1": [
+          "da-social-sentiment-tracker",
+          23.2148574378759
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这份淘宝订单导出的字段格式很乱，帮我清洗去重并统一成标准格式",
+        "expected": "ecom-csv-processor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-csv-processor",
+          "kee-taxonomy-normalizer",
+          "data-web-scrapy-designer"
+        ],
+        "scores_top1": [
+          "ecom-csv-processor",
+          53.69285951217666
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我有拼多多和京东两家的订单CSV，字段不一样，帮我合并成一份标准数据",
+        "expected": "ecom-csv-processor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-csv-processor",
+          "kee-taxonomy-normalizer",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-csv-processor",
+          49.96645145507564
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我检查这份订单数据里的异常值和缺失字段，出个数据质量报告",
+        "expected": "ecom-csv-processor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-csv-processor",
+          "ecom-daily-report",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-csv-processor",
+          35.52557725979527
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这份订单数据帮我做下个月度经营复盘，要环比分析和问题诊断",
+        "expected": "ecom-monthly-review",
+        "avoid": "ecom-csv-processor",
+        "rank": 1,
+        "top3": [
+          "ecom-monthly-review",
+          "ecom-main-hub",
+          "ecom-daily-report"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          93.1679128429213
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我根据历史销量预测安全库存和下季度各SKU的备货量",
+        "expected": "scm-inventory-forecaster",
+        "avoid": "ecom-csv-processor",
+        "rank": 1,
+        "top3": [
+          "scm-inventory-forecaster",
+          "ecom-quarterly-strategy",
+          "scm-main-hub"
+        ],
+        "scores_top1": [
+          "scm-inventory-forecaster",
+          99.38514218960401
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我根据昨天的订单数据生成一份经营日报，重点看销售额和订单量环比",
+        "expected": "ecom-daily-report",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-daily-report",
+          "ecom-main-hub",
+          "ecom-monthly-review"
+        ],
+        "scores_top1": [
+          "ecom-daily-report",
+          67.91241307778799
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "明早运营晨会要用，帮我把这周1到7天的订单数据整理成周报和异常预警",
+        "expected": "ecom-daily-report",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-daily-report",
+          "ecom-main-hub",
+          "ecom-csv-processor"
+        ],
+        "scores_top1": [
+          "ecom-daily-report",
+          84.3574520911135
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "最近日销售额波动有点大，帮我对比这几天数据看看有没有异常情况",
+        "expected": "ecom-daily-report",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-daily-report",
+          "ecom-monthly-review",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "ecom-daily-report",
+          34.783549529384665
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "上个月整月的订单数据帮我做深度复盘，分析月度KPI达成情况",
+        "expected": "ecom-monthly-review",
+        "avoid": "ecom-daily-report",
+        "rank": 1,
+        "top3": [
+          "ecom-monthly-review",
+          "ecom-main-hub",
+          "ecom-promo-analysis"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          84.72021206304036
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "双11当天的订单CSV帮我分析活动效果和ROI，看看大促转化怎么样",
+        "expected": "ecom-promo-analysis",
+        "avoid": "ecom-daily-report",
+        "rank": 1,
+        "top3": [
+          "ecom-promo-analysis",
+          "ecom-main-hub",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "ecom-promo-analysis",
+          90.0116054654769
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "手里有这几个月的店铺订单数据，想做完整经营复盘但不知道从哪下手，帮我理个思路",
+        "expected": "ecom-main-hub",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-main-hub",
+          "ecom-daily-report",
+          "ecom-quarterly-strategy"
+        ],
+        "scores_top1": [
+          "ecom-main-hub",
+          41.89853293495577
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "店里日报、月报、活动复盘都想覆盖，帮我规划下电商数据分析的整体工作流",
+        "expected": "ecom-main-hub",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-main-hub",
+          "ecom-promo-analysis",
+          "mkt-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-main-hub",
+          80.700307327602
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "刚接手这个电商项目，手里有订单CSV想全面诊断经营状况，帮我看看能做哪些分析",
+        "expected": "ecom-main-hub",
+        "avoid": null,
+        "rank": 3,
+        "top3": [
+          "ecom-monthly-review",
+          "da-ecom-insights",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          23.988143218610624
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把这份昨天的订单数据做成经营日报，要有销售额环比和异常提示",
+        "expected": "ecom-daily-report",
+        "avoid": "ecom-main-hub",
+        "rank": 1,
+        "top3": [
+          "ecom-daily-report",
+          "da-ecom-insights",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-daily-report",
+          84.90065943002617
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "帮我把这份原始订单导出清洗一下，去重、字段映射和格式标准化都要做",
+        "expected": "ecom-csv-processor",
+        "avoid": "ecom-main-hub",
+        "rank": 1,
+        "top3": [
+          "ecom-csv-processor",
+          "kee-taxonomy-normalizer",
+          "cbec-intelligence-radar"
+        ],
+        "scores_top1": [
+          "ecom-csv-processor",
+          115.61111373210393
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我做9月份的月度经营复盘，对比8月环比，评估各项KPI完成情况",
+        "expected": "ecom-monthly-review",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-monthly-review",
+          "ecom-quarterly-strategy",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          92.61367365320321
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "月底运营会要用，帮我基于这30天订单数据出个月报和问题诊断",
+        "expected": "ecom-monthly-review",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-monthly-review",
+          "ecom-daily-report",
+          "ecom-csv-processor"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          53.67136041126095
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个月销售额涨了但订单量没跟上，帮我分析下月度趋势找出原因",
+        "expected": "ecom-monthly-review",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-monthly-review",
+          "ecom-daily-report",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          68.79496687360147
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把这7天的订单数据做个周报，关注日销售额波动和TOP单品",
+        "expected": "ecom-daily-report",
+        "avoid": "ecom-monthly-review",
+        "rank": 1,
+        "top3": [
+          "ecom-daily-report",
+          "ecom-main-hub",
+          "ecom-csv-processor"
+        ],
+        "scores_top1": [
+          "ecom-daily-report",
+          54.42471428842523
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这份北美站90天订单CSV帮我做经营诊断，重点拆GMV、转化率和复购率",
+        "expected": "da-ecom-insights",
+        "avoid": "ecom-monthly-review",
+        "rank": 1,
+        "top3": [
+          "da-ecom-insights",
+          "ecom-quarterly-strategy",
+          "ecom-daily-report"
+        ],
+        "scores_top1": [
+          "da-ecom-insights",
+          71.55283153573733
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我监控这几个竞品ASIN在亚马逊和eBay上的价格，跌破阈值时提醒我",
+        "expected": "ecom-platform-price-monitor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "so-amazon-listing-optimizer",
+          "so-amazon-ppc-analyzer"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          23.15974036623238
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想做个价格情报看板，追踪头部竞品的历史价格曲线辅助重定价决策",
+        "expected": "ecom-platform-price-monitor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "pp-competitor-intelligence",
+          "cbec-bestseller-pattern-analyzer"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          95.21269421516001
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "最近竞品老是跟着降价，帮我持续跟踪他们的价格变动和促销动态",
+        "expected": "ecom-platform-price-monitor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "cbec-intelligence-radar",
+          "ecom-promo-analysis"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          49.67211151974169
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我分析下这个类目畅销款的定价带和促销节奏，找价格空白机会",
+        "expected": "cbec-bestseller-pattern-analyzer",
+        "avoid": "ecom-platform-price-monitor",
+        "rank": 1,
+        "top3": [
+          "cbec-bestseller-pattern-analyzer",
+          "ecom-platform-price-monitor",
+          "cbec-product-attribute-analyzer"
+        ],
+        "scores_top1": [
+          "cbec-bestseller-pattern-analyzer",
+          44.52034268113628
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "帮我诊断下亚马逊广告账户，ACoS偏高想优化SP广告的关键词出价",
+        "expected": "so-amazon-ppc-analyzer",
+        "avoid": "ecom-platform-price-monitor",
+        "rank": 1,
+        "top3": [
+          "so-amazon-ppc-analyzer",
+          "mkt-paid-ads",
+          "mkt-ad-creative"
+        ],
+        "scores_top1": [
+          "so-amazon-ppc-analyzer",
+          92.21133844299592
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "双11活动结束了，帮我用活动期订单数据复盘下这次大促的ROI和转化效果",
+        "expected": "ecom-promo-analysis",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-promo-analysis",
+          "ecom-main-hub",
+          "ecom-csv-processor"
+        ],
+        "scores_top1": [
+          "ecom-promo-analysis",
+          73.76734807562099
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "618那几天的订单和流量数据都在这，帮我分析下预热期和爆发期的表现差异",
+        "expected": "ecom-promo-analysis",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-promo-analysis",
+          "ecom-csv-processor",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-promo-analysis",
+          17.35431172514058
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "最近做了个限时秒杀活动，想知道活动带来的增量销售和投入产出比",
+        "expected": "ecom-promo-analysis",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-promo-analysis",
+          "bm-marketing-content-suite",
+          "so-amazon-ppc-analyzer"
+        ],
+        "scores_top1": [
+          "ecom-promo-analysis",
+          22.61610353989926
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把上个月的日常订单数据做常规月度复盘，分析KPI环比变化",
+        "expected": "ecom-monthly-review",
+        "avoid": "ecom-promo-analysis",
+        "rank": 1,
+        "top3": [
+          "ecom-monthly-review",
+          "ecom-main-hub",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          73.92424213484159
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "昨天的订单数据帮我生成经营日报，看看销售额和订单量有没有异常",
+        "expected": "ecom-daily-report",
+        "avoid": "ecom-promo-analysis",
+        "rank": 1,
+        "top3": [
+          "ecom-daily-report",
+          "ecom-main-hub",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "ecom-daily-report",
+          69.3889845009856
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "Q3刚结束，帮我做季度经营复盘，看看年度目标完成进度并给下季度建议",
+        "expected": "ecom-quarterly-strategy",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-quarterly-strategy",
+          "ecom-monthly-review",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-quarterly-strategy",
+          90.59901133701155
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "下周要给管理层做季度汇报，帮我基于这90天订单数据梳理经营总结和战略方向",
+        "expected": "ecom-quarterly-strategy",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-quarterly-strategy",
+          "ecom-main-hub",
+          "ecom-daily-report"
+        ],
+        "scores_top1": [
+          "ecom-quarterly-strategy",
+          73.49540440822615
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "今年三个季度的数据都在这，帮我做年度对比分析，找出长期增长趋势和问题",
+        "expected": "ecom-quarterly-strategy",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "ecom-quarterly-strategy",
+          "data-web-scrapy-designer",
+          "kee-knowledge-similarity-analyzer"
+        ],
+        "scores_top1": [
+          "ecom-quarterly-strategy",
+          40.760122822230926
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把上个月的订单数据做月度复盘，分析KPI达成和环比变化",
+        "expected": "ecom-monthly-review",
+        "avoid": "ecom-quarterly-strategy",
+        "rank": 1,
+        "top3": [
+          "ecom-monthly-review",
+          "ecom-main-hub",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "ecom-monthly-review",
+          59.240947835570324
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我用这三个月的订单数据评估双11大促的活动ROI和流量转化效果",
+        "expected": "ecom-promo-analysis",
+        "avoid": "ecom-quarterly-strategy",
+        "rank": 1,
+        "top3": [
+          "ecom-promo-analysis",
+          "ecom-csv-processor",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "ecom-promo-analysis",
+          65.99058276056999
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们准备把现有产品推向东南亚市场，需要一份完整的市场进入和上市策略",
+        "expected": "gtm-gtm-strategy-planner",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "gtm-gtm-strategy-planner",
+          "mkt-launch-strategy",
+          "pp-competitor-intelligence"
+        ],
+        "scores_top1": [
+          "gtm-gtm-strategy-planner",
+          55.373845923588455
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品蓝牙音箱Q3上市，预算20万，帮我规划渠道、定价和上市时间表",
+        "expected": "gtm-gtm-strategy-planner",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "gtm-gtm-strategy-planner",
+          "bm-marketing-content-suite",
+          "pp-competitor-intelligence"
+        ],
+        "scores_top1": [
+          "gtm-gtm-strategy-planner",
+          61.139075537991424
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想做一份GTM计划文档，包含KPI指标、物料清单和预算分配，目标美国市场首发",
+        "expected": "gtm-gtm-strategy-planner",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "gtm-gtm-strategy-planner",
+          "mkt-paid-ads",
+          "so-amazon-ppc-analyzer"
+        ],
+        "scores_top1": [
+          "gtm-gtm-strategy-planner",
+          96.02410967855546
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新产品冷启动阶段怎么获取第一批种子用户，设计增长实验和病毒传播机制",
+        "expected": "mkt-launch-strategy",
+        "avoid": "gtm-gtm-strategy-planner",
+        "rank": 1,
+        "top3": [
+          "mkt-launch-strategy",
+          "bm-viral-video-analyzer",
+          "cbec-scenario-product-scout"
+        ],
+        "scores_top1": [
+          "mkt-launch-strategy",
+          78.79512247342424
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我写一套新品上市的营销物料，包括广告图、邮件和社媒内容",
+        "expected": "bm-marketing-content-suite",
+        "avoid": "gtm-gtm-strategy-planner",
+        "rank": 1,
+        "top3": [
+          "bm-marketing-content-suite",
+          "mkt-main-hub",
+          "gtm-gtm-strategy-planner"
+        ],
+        "scores_top1": [
+          "bm-marketing-content-suite",
+          78.57958503964771
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "我们的SaaS工具想找准目标客户，帮我定义理想客户画像，包括人群特征和痛点",
+        "expected": "gtm-icp-profiler",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "gtm-icp-profiler",
+          "cbec-customer-voice-analyzer",
+          "da-voc-sentiment-analyzer"
+        ],
+        "scores_top1": [
+          "gtm-icp-profiler",
+          122.72300678529469
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "做一份B2B客户画像卡片，描述他们的行为习惯、购买动机和触达渠道",
+        "expected": "gtm-icp-profiler",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "gtm-icp-profiler",
+          "pp-jtbd-analyzer",
+          "gtm-outreach-automation"
+        ],
+        "scores_top1": [
+          "gtm-icp-profiler",
+          92.48988110841938
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个价位的产品主要卖给谁？帮我做市场细分和目标客群分析",
+        "expected": "gtm-icp-profiler",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "gtm-icp-profiler",
+          "cbec-product-data-analyzer",
+          "cbec-market-viability-auditor"
+        ],
+        "scores_top1": [
+          "gtm-icp-profiler",
+          62.18173229164533
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "对比我们和主要竞品在功能、定价上的差异，做一张竞品分析矩阵",
+        "expected": "mkt-competitor-alternatives",
+        "avoid": "gtm-icp-profiler",
+        "rank": 1,
+        "top3": [
+          "mkt-competitor-alternatives",
+          "so-amazon-listing-optimizer",
+          "pp-competitor-intelligence"
+        ],
+        "scores_top1": [
+          "mkt-competitor-alternatives",
+          33.381344736678315
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "从几千条用户评价里分析客户到底为什么购买，挖掘真实购买动机",
+        "expected": "pp-jtbd-analyzer",
+        "avoid": "gtm-icp-profiler",
+        "rank": 1,
+        "top3": [
+          "pp-jtbd-analyzer",
+          "voc-single-post-intelligence-mining",
+          "cbec-customer-voice-analyzer"
+        ],
+        "scores_top1": [
+          "pp-jtbd-analyzer",
+          71.34082497251363
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "要联系100个家居类KOL做产品合作，设计从筛选到邀约再到跟进的完整触达流程",
+        "expected": "gtm-outreach-automation",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "mkt-cold-email",
+          "gtm-outreach-automation",
+          "cbec-category-sourcing-report"
+        ],
+        "scores_top1": [
+          "mkt-cold-email",
+          30.05988615485502
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们做跨境品牌，想批量开发海外B2B代理商，规划LinkedIn加邮件的多渠道外联节奏",
+        "expected": "gtm-outreach-automation",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "gtm-outreach-automation",
+          "mkt-cold-email",
+          "bm-marketing-content-suite"
+        ],
+        "scores_top1": [
+          "gtm-outreach-automation",
+          34.03242905010319
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "设计一套达人邀约的自动化流程，包括个性化话术、跟进序列和CRM落地方案",
+        "expected": "gtm-outreach-automation",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "gtm-outreach-automation",
+          "mkt-cold-email",
+          "mkt-email-sequence"
+        ],
+        "scores_top1": [
+          "gtm-outreach-automation",
+          56.72620745454189
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我写一封给采购负责人的冷邮件，主题和正文都要，再附三封跟进邮件",
+        "expected": "mkt-cold-email",
+        "avoid": "gtm-outreach-automation",
+        "rank": 1,
+        "top3": [
+          "mkt-cold-email",
+          "mkt-email-sequence",
+          "lute-llm-tech-research"
+        ],
+        "scores_top1": [
+          "mkt-cold-email",
+          47.07339990849367
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新注册用户的欢迎邮件流程要设计，三到五封引导邮件加首购优惠",
+        "expected": "mkt-email-sequence",
+        "avoid": "gtm-outreach-automation",
+        "rank": 1,
+        "top3": [
+          "mkt-email-sequence",
+          "gtm-outreach-automation",
+          "da-ecommerce-ml-modeling-advisor"
+        ],
+        "scores_top1": [
+          "mkt-email-sequence",
+          38.583721860331885
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "Facebook上要投一款保温杯，帮我写三版不同角度的广告文案做A/B测试",
+        "expected": "mkt-ad-creative",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-ad-creative",
+          "mkt-cro-optimization",
+          "cbec-customer-voice-analyzer"
+        ],
+        "scores_top1": [
+          "mkt-ad-creative",
+          53.50406821534187
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "TikTok短视频广告需要创意概念方向，产品是给年轻人的便携榨汁机",
+        "expected": "mkt-ad-creative",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-ad-creative",
+          "cbec-ai-product-designer",
+          "mkt-social-content"
+        ],
+        "scores_top1": [
+          "mkt-ad-creative",
+          46.30025541340672
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "Google搜索广告标题点击率太低，帮我优化现有标题",
+        "expected": "mkt-ad-creative",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-ad-creative",
+          "so-amazon-listing-optimizer",
+          "mkt-paid-ads"
+        ],
+        "scores_top1": [
+          "mkt-ad-creative",
+          42.750641862617265
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "三个渠道的广告预算怎么分？当前ROAS只有0.8，帮我诊断账户问题",
+        "expected": "mkt-paid-ads",
+        "avoid": "mkt-ad-creative",
+        "rank": 2,
+        "top3": [
+          "so-amazon-ppc-analyzer",
+          "mkt-paid-ads",
+          "gtm-gtm-strategy-planner"
+        ],
+        "scores_top1": [
+          "so-amazon-ppc-analyzer",
+          49.52645704195828
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "Instagram账号每周要发内容，帮我排一个月的社媒内容日历",
+        "expected": "mkt-social-content",
+        "avoid": "mkt-ad-creative",
+        "rank": 1,
+        "top3": [
+          "mkt-social-content",
+          "bm-marketing-content-suite",
+          "mkt-main-hub"
+        ],
+        "scores_top1": [
+          "mkt-social-content",
+          58.42666833113472
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我要给一批SaaS公司的CEO发开发信，介绍我们的产品，帮我写首封和跟进序列",
+        "expected": "mkt-cold-email",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-cold-email",
+          "gtm-outreach-automation",
+          "pp-product-research-matrix"
+        ],
+        "scores_top1": [
+          "mkt-cold-email",
+          36.701441197064966
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我写一封合作伙伴邀约邮件，我们想谈渠道分销合作",
+        "expected": "mkt-cold-email",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-cold-email",
+          "mkt-launch-strategy",
+          "bm-marketing-content-suite"
+        ],
+        "scores_top1": [
+          "mkt-cold-email",
+          71.59389735988991
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "收到潜在客户回复说有兴趣但要再看看，帮我写异议处理的回复邮件",
+        "expected": "mkt-cold-email",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-cold-email",
+          "mkt-email-sequence",
+          "ecom-csv-processor"
+        ],
+        "scores_top1": [
+          "mkt-cold-email",
+          30.947170521723372
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新用户注册后要发欢迎邮件，还要做弃购挽回，帮我设计整套邮件自动化流程",
+        "expected": "mkt-email-sequence",
+        "avoid": "mkt-cold-email",
+        "rank": 1,
+        "top3": [
+          "mkt-email-sequence",
+          "gtm-outreach-automation",
+          "data-web-scrapy-designer"
+        ],
+        "scores_top1": [
+          "mkt-email-sequence",
+          92.36518321412397
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "要联系200个宠物博主做测评合作，除了邮件还要私信和电话跟进，设计整套触达节奏",
+        "expected": "gtm-outreach-automation",
+        "avoid": "mkt-cold-email",
+        "rank": 1,
+        "top3": [
+          "gtm-outreach-automation",
+          "mkt-cold-email",
+          "mkt-email-sequence"
+        ],
+        "scores_top1": [
+          "gtm-outreach-automation",
+          39.67329130510812
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "客户总拿我们和某大牌竞品比较，帮我做一份差异化对比话术",
+        "expected": "mkt-competitor-alternatives",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-competitor-alternatives",
+          "pp-competitor-intelligence",
+          "pp-product-research-matrix"
+        ],
+        "scores_top1": [
+          "mkt-competitor-alternatives",
+          32.00098970938925
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想做一个竞品替代方案的落地页，对标两家主要竞品写差异化定位文案",
+        "expected": "mkt-competitor-alternatives",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-competitor-alternatives",
+          "pp-product-research-matrix",
+          "pp-competitor-intelligence"
+        ],
+        "scores_top1": [
+          "mkt-competitor-alternatives",
+          111.11994576564544
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "分析三家竞品的功能、定价和目标人群，输出竞品对比矩阵和定位建议",
+        "expected": "mkt-competitor-alternatives",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-competitor-alternatives",
+          "pp-competitor-intelligence",
+          "gtm-icp-profiler"
+        ],
+        "scores_top1": [
+          "mkt-competitor-alternatives",
+          29.93675081104357
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "分析竞品网站的关键词排名和外链情况，找出我们可以超越的SEO机会",
+        "expected": "seo-competitor-analyzer",
+        "avoid": "mkt-competitor-alternatives",
+        "rank": 1,
+        "top3": [
+          "seo-competitor-analyzer",
+          "seo-content-optimizer",
+          "cbec-product-data-analyzer"
+        ],
+        "scores_top1": [
+          "seo-competitor-analyzer",
+          48.812415297542344
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我定义产品的理想客户画像，包括年龄收入、使用场景和触达渠道",
+        "expected": "gtm-icp-profiler",
+        "avoid": "mkt-competitor-alternatives",
+        "rank": 1,
+        "top3": [
+          "gtm-icp-profiler",
+          "data-web-scrapy-designer",
+          "com-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "gtm-icp-profiler",
+          114.77205271001861
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我们写产品落地页文案，主打痛点解决，目标是提升注册转化",
+        "expected": "mkt-copywriting",
+        "avoid": null,
+        "rank": 5,
+        "top3": [
+          "bm-marketing-content-suite",
+          "seo-content-optimizer",
+          "cbec-amazon-listing-expert"
+        ],
+        "scores_top1": [
+          "bm-marketing-content-suite",
+          17.871930411131103
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "公司成立五周年，想讲一个品牌故事，用于官网关于我们页面",
+        "expected": "mkt-copywriting",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-copywriting",
+          "bm-brand-voice-extractor",
+          "company-research"
+        ],
+        "scores_top1": [
+          "mkt-copywriting",
+          38.36325967457648
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我们写商品详情页的卖点文案，突出保温12小时的核心卖点",
+        "expected": "mkt-copywriting",
+        "avoid": null,
+        "rank": 3,
+        "top3": [
+          "data-web-scrapy-designer",
+          "so-amazon-listing-optimizer",
+          "mkt-copywriting"
+        ],
+        "scores_top1": [
+          "data-web-scrapy-designer",
+          39.03717050197535
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "Facebook广告需要三版不同卖点角度的投放文案做A/B测试",
+        "expected": "mkt-ad-creative",
+        "avoid": "mkt-copywriting",
+        "rank": 1,
+        "top3": [
+          "mkt-ad-creative",
+          "mkt-cro-optimization",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "mkt-ad-creative",
+          64.35361895144699
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "设计一套新客欢迎邮件序列，从注册到首次购买共五封",
+        "expected": "mkt-email-sequence",
+        "avoid": "mkt-copywriting",
+        "rank": 1,
+        "top3": [
+          "mkt-email-sequence",
+          "gtm-outreach-automation",
+          "mkt-cold-email"
+        ],
+        "scores_top1": [
+          "mkt-email-sequence",
+          66.03690373928713
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "落地页转化率只有1.2%，帮我诊断问题并给出优化优先级清单",
+        "expected": "mkt-cro-optimization",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-cro-optimization",
+          "so-amazon-listing-optimizer",
+          "bm-marketing-content-suite"
+        ],
+        "scores_top1": [
+          "mkt-cro-optimization",
+          32.35623641512913
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "注册到付费的漏斗在第二步流失最严重，分析原因并设计A/B测试方案",
+        "expected": "mkt-cro-optimization",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-cro-optimization",
+          "mkt-ad-creative",
+          "da-ecommerce-ml-modeling-advisor"
+        ],
+        "scores_top1": [
+          "mkt-cro-optimization",
+          51.738841831818775
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "结账表单字段太多导致放弃率高，帮我优化表单和移动端体验",
+        "expected": "mkt-cro-optimization",
+        "avoid": null,
+        "rank": 3,
+        "top3": [
+          "seo-technical-audit",
+          "ecom-csv-processor",
+          "mkt-cro-optimization"
+        ],
+        "scores_top1": [
+          "seo-technical-audit",
+          19.300221134226643
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "各平台广告账户ROAS不达标，帮我做广告审计并给出预算重分配建议",
+        "expected": "mkt-paid-ads",
+        "avoid": "mkt-cro-optimization",
+        "rank": 1,
+        "top3": [
+          "mkt-paid-ads",
+          "so-amazon-ppc-analyzer",
+          "bm-viral-video-analyzer"
+        ],
+        "scores_top1": [
+          "mkt-paid-ads",
+          82.43946299469306
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们官网首屏加载要5秒，PageSpeed分数很低，帮我做技术优化",
+        "expected": "seo-technical-audit",
+        "avoid": "mkt-cro-optimization",
+        "rank": 1,
+        "top3": [
+          "seo-technical-audit",
+          "seo-main-hub",
+          "cbec-tech-pack-generator"
+        ],
+        "scores_top1": [
+          "seo-technical-audit",
+          29.13964720378243
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新用户注册后要发三到五封欢迎邮件，逐步引导完成首次购买",
+        "expected": "mkt-email-sequence",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-email-sequence",
+          "ecom-monthly-review",
+          "pp-jtbd-analyzer"
+        ],
+        "scores_top1": [
+          "mkt-email-sequence",
+          31.730109142030685
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "购物车加购没付款的客户太多，设计一套弃购挽回邮件流程",
+        "expected": "mkt-email-sequence",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-email-sequence",
+          "mkt-cold-email",
+          "gtm-outreach-automation"
+        ],
+        "scores_top1": [
+          "mkt-email-sequence",
+          72.90421372969396
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "三个月没下单的老客户怎么唤醒？设计复购激活邮件序列",
+        "expected": "mkt-email-sequence",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-email-sequence",
+          "gtm-outreach-automation",
+          "mkt-cold-email"
+        ],
+        "scores_top1": [
+          "mkt-email-sequence",
+          106.15169314232766
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我写一封开发信给潜在B端客户，附两封跟进邮件",
+        "expected": "mkt-cold-email",
+        "avoid": "mkt-email-sequence",
+        "rank": 1,
+        "top3": [
+          "mkt-cold-email",
+          "mkt-email-sequence",
+          "gtm-outreach-automation"
+        ],
+        "scores_top1": [
+          "mkt-cold-email",
+          46.71469579197049
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "帮我写本月品牌newsletter的内容，包含产品动态和行业干货",
+        "expected": "bm-marketing-content-suite",
+        "avoid": "mkt-email-sequence",
+        "rank": 2,
+        "top3": [
+          "com-knowledge-extractor",
+          "bm-marketing-content-suite",
+          "mkt-copywriting"
+        ],
+        "scores_top1": [
+          "com-knowledge-extractor",
+          12.552055381996002
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "新App要冷启动，目标是三个月内获取一万注册用户，帮我设计种子用户获取和增长实验",
+        "expected": "mkt-launch-strategy",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-launch-strategy",
+          "gtm-icp-profiler",
+          "cbec-ai-product-designer"
+        ],
+        "scores_top1": [
+          "mkt-launch-strategy",
+          66.35168181465019
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "产品下个月发布，帮我做完整的发布计划：预热、发布日、放大期的时间线和渠道安排",
+        "expected": "mkt-launch-strategy",
+        "avoid": null,
+        "rank": 3,
+        "top3": [
+          "gtm-gtm-strategy-planner",
+          "seo-main-hub",
+          "mkt-launch-strategy"
+        ],
+        "scores_top1": [
+          "gtm-gtm-strategy-planner",
+          15.583048237840238
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "想为这次众筹启动设计GTM方案，包括渠道分发和增长实验优先级",
+        "expected": "mkt-launch-strategy",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-launch-strategy",
+          "cbec-ai-product-designer",
+          "pp-product-research-matrix"
+        ],
+        "scores_top1": [
+          "mkt-launch-strategy",
+          91.30671499974066
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品进入德国市场，需要定价策略、渠道计划和上市KPI的完整GTM文档",
+        "expected": "gtm-gtm-strategy-planner",
+        "avoid": "mkt-launch-strategy",
+        "rank": 1,
+        "top3": [
+          "gtm-gtm-strategy-planner",
+          "pp-competitor-intelligence",
+          "mkt-launch-strategy"
+        ],
+        "scores_top1": [
+          "gtm-gtm-strategy-planner",
+          67.63443042738865
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "产品已经上线两周，落地页转化率低，帮我做CRO优化提升注册转化",
+        "expected": "mkt-cro-optimization",
+        "avoid": "mkt-launch-strategy",
+        "rank": 1,
+        "top3": [
+          "mkt-cro-optimization",
+          "lute-skills-opt",
+          "bm-marketing-content-suite"
+        ],
+        "scores_top1": [
+          "mkt-cro-optimization",
+          54.689970405708046
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们要给新品做全渠道营销推广，广告、邮件、社媒都涉及，不知道从哪开始，帮我整体规划",
+        "expected": "mkt-main-hub",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-main-hub",
+          "bm-marketing-content-suite",
+          "seo-main-hub"
+        ],
+        "scores_top1": [
+          "mkt-main-hub",
+          67.81872412807246
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "双十一大促想把广告投放、邮件序列和社媒内容串成一套营销工作流，帮我编排",
+        "expected": "mkt-main-hub",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-main-hub",
+          "bm-marketing-content-suite",
+          "mkt-email-sequence"
+        ],
+        "scores_top1": [
+          "mkt-main-hub",
+          74.31656885934026
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "营销这块比较杂，帮我梳理一下有哪些营销技能可以用，给个整体方案",
+        "expected": "mkt-main-hub",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-main-hub",
+          "seo-main-hub",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "mkt-main-hub",
+          36.7303174474236
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我写三版Facebook广告文案做A/B测试，突出降噪卖点",
+        "expected": "mkt-ad-creative",
+        "avoid": "mkt-main-hub",
+        "rank": 1,
+        "top3": [
+          "mkt-ad-creative",
+          "mkt-cro-optimization",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "mkt-ad-creative",
+          53.50406821534186
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "设计一套购物车弃购挽回的邮件自动化序列",
+        "expected": "mkt-email-sequence",
+        "avoid": "mkt-main-hub",
+        "rank": 1,
+        "top3": [
+          "mkt-email-sequence",
+          "gtm-outreach-automation",
+          "data-web-scrapy-designer"
+        ],
+        "scores_top1": [
+          "mkt-email-sequence",
+          99.99573739839093
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "Google和Meta两个平台的广告账户一起审计，ROAS只有0.9，找出浪费花费的地方",
+        "expected": "mkt-paid-ads",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "so-amazon-ppc-analyzer",
+          "mkt-paid-ads",
+          "da-social-sentiment-tracker"
+        ],
+        "scores_top1": [
+          "so-amazon-ppc-analyzer",
+          72.4076119180427
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "月预算10万，帮我做渠道间预算分配和出价策略优化",
+        "expected": "mkt-paid-ads",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-paid-ads",
+          "gtm-gtm-strategy-planner",
+          "ecom-promo-analysis"
+        ],
+        "scores_top1": [
+          "mkt-paid-ads",
+          60.47151549817756
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "TikTok广告受众太泛，帮我设计lookalike和再营销受众分层方案",
+        "expected": "mkt-paid-ads",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-paid-ads",
+          "mkt-ad-creative",
+          "so-amazon-ppc-analyzer"
+        ],
+        "scores_top1": [
+          "mkt-paid-ads",
+          18.741307178708908
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "Amazon后台SP广告ACoS飙到45%，帮我分析搜索词报告给出否定词建议",
+        "expected": "so-amazon-ppc-analyzer",
+        "avoid": "mkt-paid-ads",
+        "rank": 1,
+        "top3": [
+          "so-amazon-ppc-analyzer",
+          "so-amazon-listing-optimizer",
+          "da-amazon-sorftime-research"
+        ],
+        "scores_top1": [
+          "so-amazon-ppc-analyzer",
+          98.4119584999383
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我写三版Google搜索广告标题，测试哪个点击率更高",
+        "expected": "mkt-ad-creative",
+        "avoid": "mkt-paid-ads",
+        "rank": 1,
+        "top3": [
+          "mkt-ad-creative",
+          "mkt-paid-ads",
+          "so-amazon-ppc-analyzer"
+        ],
+        "scores_top1": [
+          "mkt-ad-creative",
+          46.64957418753404
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "下个月要推一款新款保温杯，帮我们排一个Instagram和Facebook两周的内容日历",
+        "expected": "mkt-social-content",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-social-content",
+          "bm-marketing-content-suite",
+          "com-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "mkt-social-content",
+          43.141529066212726
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品要在TikTok上做一轮预热，帮我写三条30秒左右的开箱短视频脚本",
+        "expected": "mkt-social-content",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "mkt-social-content",
+          "bm-viral-video-analyzer",
+          "cbec-etsy-seo-optimizer"
+        ],
+        "scores_top1": [
+          "mkt-social-content",
+          26.034207628889035
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "LinkedIn上想发两篇B2B行业观点，帮我起草一版偏专业一版偏故事化的",
+        "expected": "mkt-social-content",
+        "avoid": null,
+        "rank": 5,
+        "top3": [
+          "gtm-outreach-automation",
+          "mkt-copywriting",
+          "mkt-cold-email"
+        ],
+        "scores_top1": [
+          "gtm-outreach-automation",
+          10.126092984677934
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我写三版Facebook广告投放文案，用来做A/B测试",
+        "expected": "mkt-ad-creative",
+        "avoid": "mkt-social-content",
+        "rank": 1,
+        "top3": [
+          "mkt-ad-creative",
+          "mkt-cro-optimization",
+          "mkt-paid-ads"
+        ],
+        "scores_top1": [
+          "mkt-ad-creative",
+          80.20115293696674
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "给新品详情页写一版转化导向的落地页文案，突出免安装卖点",
+        "expected": "mkt-copywriting",
+        "avoid": "mkt-social-content",
+        "rank": 1,
+        "top3": [
+          "mkt-copywriting",
+          "data-web-scrapy-designer",
+          "cbec-amazon-listing-expert"
+        ],
+        "scores_top1": [
+          "mkt-copywriting",
+          28.44126583471412
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们攒了三年的官网文案和社媒帖子，想把品牌语调整理成一份规范给内容团队用",
+        "expected": "bm-brand-voice-extractor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "bm-brand-voice-extractor",
+          "mkt-social-content",
+          "mkt-copywriting"
+        ],
+        "scores_top1": [
+          "bm-brand-voice-extractor",
+          92.551497334544
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "分析一下这个品牌现有内容样本，提炼它的人格特质、用词习惯和禁忌表达",
+        "expected": "bm-brand-voice-extractor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "bm-brand-voice-extractor",
+          "com-knowledge-extractor",
+          "mkt-social-content"
+        ],
+        "scores_top1": [
+          "bm-brand-voice-extractor",
+          94.42449174570288
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想从客服话术和产品说明书里提炼统一的语气风格，保证全渠道表达一致",
+        "expected": "bm-brand-voice-extractor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "bm-brand-voice-extractor",
+          "so-multi-platform-listing-generator",
+          "pp-jtbd-analyzer"
+        ],
+        "scores_top1": [
+          "bm-brand-voice-extractor",
+          91.27548467363823
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我们描绘核心买家画像，年龄、痛点和购买触发因素都要覆盖",
+        "expected": "gtm-icp-profiler",
+        "avoid": "bm-brand-voice-extractor",
+        "rank": 1,
+        "top3": [
+          "gtm-icp-profiler",
+          "pp-jtbd-analyzer",
+          "cbec-category-sourcing-report"
+        ],
+        "scores_top1": [
+          "gtm-icp-profiler",
+          31.061923993586962
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "按年轻活力的调子帮我写一段新品上市的宣传文案",
+        "expected": "mkt-copywriting",
+        "avoid": "bm-brand-voice-extractor",
+        "rank": 5,
+        "top3": [
+          "gtm-gtm-strategy-planner",
+          "bm-marketing-content-suite",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "gtm-gtm-strategy-planner",
+          23.73883384884266
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品上市前需要一套完整营销物料，广告、社媒、邮件和落地页都要统一产出",
+        "expected": "bm-marketing-content-suite",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "bm-marketing-content-suite",
+          "gtm-gtm-strategy-planner",
+          "mkt-copywriting"
+        ],
+        "scores_top1": [
+          "bm-marketing-content-suite",
+          142.3093538327617
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "双十一大促要跨Facebook、Instagram和邮件三个渠道做推广，帮我准备内容",
+        "expected": "bm-marketing-content-suite",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "bm-marketing-content-suite",
+          "mkt-social-content",
+          "mkt-main-hub"
+        ],
+        "scores_top1": [
+          "bm-marketing-content-suite",
+          20.522164772035026
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮这个家居品牌做一轮全渠道内容包，覆盖社媒帖子、邮件序列和官网活动页",
+        "expected": "bm-marketing-content-suite",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "bm-brand-voice-extractor",
+          "bm-marketing-content-suite",
+          "mkt-email-sequence"
+        ],
+        "scores_top1": [
+          "bm-brand-voice-extractor",
+          48.065395764191
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把这条新品推广视频剪辑脚本改写成适配Instagram和TikTok的社媒帖子",
+        "expected": "mkt-social-content",
+        "avoid": "bm-marketing-content-suite",
+        "rank": 1,
+        "top3": [
+          "mkt-social-content",
+          "bm-brand-voice-extractor",
+          "bm-marketing-content-suite"
+        ],
+        "scores_top1": [
+          "mkt-social-content",
+          33.97836589658265
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "给这款蓝牙耳机写一篇品牌故事和官网产品详情页文案",
+        "expected": "mkt-copywriting",
+        "avoid": "bm-marketing-content-suite",
+        "rank": 1,
+        "top3": [
+          "mkt-copywriting",
+          "data-web-scrapy-designer",
+          "cbec-amazon-listing-expert"
+        ],
+        "scores_top1": [
+          "mkt-copywriting",
+          72.32861257801919
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这条30秒带货视频播放量一直起不来，帮我分析脚本结构和节奏问题在哪",
+        "expected": "bm-viral-video-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "bm-viral-video-analyzer",
+          "mkt-social-content",
+          "ecom-monthly-review"
+        ],
+        "scores_top1": [
+          "bm-viral-video-analyzer",
+          51.08688395789838
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想在TikTok做一条耳机测评，帮我设计前3秒钩子和整体分镜节奏",
+        "expected": "bm-viral-video-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "bm-viral-video-analyzer",
+          "ecom-main-hub",
+          "gtm-outreach-automation"
+        ],
+        "scores_top1": [
+          "bm-viral-video-analyzer",
+          68.91464104846538
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "参考同类目爆款，帮我们这款保温杯的开箱视频写一个更有传播潜力的脚本",
+        "expected": "bm-viral-video-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "bm-viral-video-analyzer",
+          "mkt-social-content",
+          "da-amazon-sorftime-research"
+        ],
+        "scores_top1": [
+          "bm-viral-video-analyzer",
+          38.10677880170485
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我排一下下个月Instagram和Facebook的发帖日历，每周五条",
+        "expected": "mkt-social-content",
+        "avoid": "bm-viral-video-analyzer",
+        "rank": 1,
+        "top3": [
+          "mkt-social-content",
+          "mkt-ad-creative",
+          "bm-marketing-content-suite"
+        ],
+        "scores_top1": [
+          "mkt-social-content",
+          19.14344325642532
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "写三版15秒的Meta广告视频脚本，投放给不同人群做测试",
+        "expected": "mkt-ad-creative",
+        "avoid": "bm-viral-video-analyzer",
+        "rank": 1,
+        "top3": [
+          "mkt-ad-creative",
+          "mkt-paid-ads",
+          "mkt-social-content"
+        ],
+        "scores_top1": [
+          "mkt-ad-creative",
+          18.275092624127552
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们在做便携投影仪，想摸清头部几家竞品的定价、渠道和营销打法",
+        "expected": "pp-competitor-intelligence",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "pp-competitor-intelligence",
+          "cbec-bestseller-pattern-analyzer",
+          "ecom-platform-price-monitor"
+        ],
+        "scores_top1": [
+          "pp-competitor-intelligence",
+          41.97142992046916
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我分析这个细分品类的竞争格局，哪些方向看着有机会其实不该做",
+        "expected": "pp-competitor-intelligence",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "pp-competitor-intelligence",
+          "voc-single-post-intelligence-mining",
+          "pp-product-research-matrix"
+        ],
+        "scores_top1": [
+          "pp-competitor-intelligence",
+          29.70733645518169
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "竞品刚推了一条新产品线，帮我拆解他们的定位策略和差异化卖点",
+        "expected": "pp-competitor-intelligence",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "pp-competitor-intelligence",
+          "mkt-competitor-alternatives",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "pp-competitor-intelligence",
+          55.350415920290985
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "分析竞品网站在Google上排了哪些关键词是我们没覆盖的，做差距分析",
+        "expected": "seo-competitor-analyzer",
+        "avoid": "pp-competitor-intelligence",
+        "rank": 1,
+        "top3": [
+          "seo-competitor-analyzer",
+          "cbec-product-data-analyzer",
+          "pp-competitor-intelligence"
+        ],
+        "scores_top1": [
+          "seo-competitor-analyzer",
+          57.35770352062679
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "帮我对这个潜在合作方公司做尽调，融资历史、估值和管理团队都要",
+        "expected": "company-research",
+        "avoid": "pp-competitor-intelligence",
+        "rank": 1,
+        "top3": [
+          "company-research",
+          "mkt-cold-email",
+          "file-history-manager"
+        ],
+        "scores_top1": [
+          "company-research",
+          138.36464936385363
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "手上有几百条用户评价和访谈记录，想梳理用户到底想完成什么任务、背后的动机是什么",
+        "expected": "pp-jtbd-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "pp-jtbd-analyzer",
+          "ecom-monthly-review",
+          "cbec-trend-timing-analyzer"
+        ],
+        "scores_top1": [
+          "pp-jtbd-analyzer",
+          27.79867741290905
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品上市前想对几个产品概念做假设测试，看看哪个最贴合真实用户需求",
+        "expected": "pp-jtbd-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "pp-jtbd-analyzer",
+          "cbec-ai-product-designer",
+          "gtm-gtm-strategy-planner"
+        ],
+        "scores_top1": [
+          "pp-jtbd-analyzer",
+          43.09160273406907
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "分析这些评价背后的购买动机和使用情境，找出还没被满足的产品机会",
+        "expected": "pp-jtbd-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "pp-jtbd-analyzer",
+          "cbec-scenario-product-scout",
+          "voc-single-post-intelligence-mining"
+        ],
+        "scores_top1": [
+          "pp-jtbd-analyzer",
+          57.676109501649464
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "批量分析这2000条Amazon评论的情感倾向，统计好评差评比例和常见抱怨",
+        "expected": "da-voc-sentiment-analyzer",
+        "avoid": "pp-jtbd-analyzer",
+        "rank": 1,
+        "top3": [
+          "da-voc-sentiment-analyzer",
+          "voc-single-post-intelligence-mining",
+          "lute-skills-eval"
+        ],
+        "scores_top1": [
+          "da-voc-sentiment-analyzer",
+          94.36980890556552
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "梳理这三家竞品的定价策略、渠道覆盖和营销打法做个对比矩阵",
+        "expected": "pp-competitor-intelligence",
+        "avoid": "pp-jtbd-analyzer",
+        "rank": 1,
+        "top3": [
+          "pp-competitor-intelligence",
+          "gtm-gtm-strategy-planner",
+          "ecom-platform-price-monitor"
+        ],
+        "scores_top1": [
+          "pp-competitor-intelligence",
+          80.50592064435921
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "手上有五个候选品类，想按需求、竞争、利润和风险做个评分矩阵排优先级",
+        "expected": "pp-product-research-matrix",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "pp-product-research-matrix",
+          "cbec-market-insight-selector",
+          "da-voc-sentiment-analyzer"
+        ],
+        "scores_top1": [
+          "pp-product-research-matrix",
+          97.63147405898712
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "跨境选品前帮我做供需和竞争维度的对比分析，看看哪个小家电品类最有机会",
+        "expected": "pp-product-research-matrix",
+        "avoid": null,
+        "rank": 3,
+        "top3": [
+          "cbec-category-sourcing-report",
+          "cbec-market-insight-selector",
+          "pp-product-research-matrix"
+        ],
+        "scores_top1": [
+          "cbec-category-sourcing-report",
+          37.55358622414938
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "下半年要定开发方向，帮我把候选产品按多维度打分排出进入顺序",
+        "expected": "pp-product-research-matrix",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "pp-product-research-matrix",
+          "kee-knowledge-similarity-analyzer",
+          "cbec-market-insight-selector"
+        ],
+        "scores_top1": [
+          "pp-product-research-matrix",
+          70.2535898631496
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我做宠物智能喂食器这个Amazon类目的深度市场调研，看市场容量和头部卖家",
+        "expected": "da-amazon-sorftime-research",
+        "avoid": "pp-product-research-matrix",
+        "rank": 1,
+        "top3": [
+          "da-amazon-sorftime-research",
+          "com-knowledge-extractor",
+          "cbec-bestseller-pattern-analyzer"
+        ],
+        "scores_top1": [
+          "da-amazon-sorftime-research",
+          67.16164427731849
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个新品方向要不要进入，帮我从风险、利润和生命周期做个Go/No-Go裁决",
+        "expected": "cbec-market-viability-auditor",
+        "avoid": "pp-product-research-matrix",
+        "rank": 1,
+        "top3": [
+          "cbec-market-viability-auditor",
+          "cbec-trend-timing-analyzer",
+          "cbec-market-insight-selector"
+        ],
+        "scores_top1": [
+          "cbec-market-viability-auditor",
+          95.9964173160468
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想看看竞品域名在Google上排了哪些关键词是我们没覆盖的，做差距分析",
+        "expected": "seo-competitor-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-competitor-analyzer",
+          "pp-competitor-intelligence",
+          "seo-content-optimizer"
+        ],
+        "scores_top1": [
+          "seo-competitor-analyzer",
+          42.33181749861096
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我分析这个竞品的外链来源和内容策略，看他们靠什么拿到排名",
+        "expected": "seo-competitor-analyzer",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "voc-single-post-intelligence-mining",
+          "seo-competitor-analyzer",
+          "com-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "voc-single-post-intelligence-mining",
+          24.491823586334
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "对比我们官网和两个竞品的产品页SEO做法，找出内容深度上的差距",
+        "expected": "seo-competitor-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-competitor-analyzer",
+          "seo-content-optimizer",
+          "bm-marketing-content-suite"
+        ],
+        "scores_top1": [
+          "seo-competitor-analyzer",
+          26.036520654518295
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我优化自家产品页的Title、Meta描述和关键词密度",
+        "expected": "seo-content-optimizer",
+        "avoid": "seo-competitor-analyzer",
+        "rank": 1,
+        "top3": [
+          "seo-content-optimizer",
+          "cbec-amazon-listing-expert",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "seo-content-optimizer",
+          67.11258048804454
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "摸清这三家竞品的定价策略、渠道布局和品牌定位差异",
+        "expected": "pp-competitor-intelligence",
+        "avoid": "seo-competitor-analyzer",
+        "rank": 2,
+        "top3": [
+          "gtm-gtm-strategy-planner",
+          "pp-competitor-intelligence",
+          "ecom-platform-price-monitor"
+        ],
+        "scores_top1": [
+          "gtm-gtm-strategy-planner",
+          41.303091224062854
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我诊断这个产品详情页的关键词布局，Title和Meta怎么改能提升点击率",
+        "expected": "seo-content-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-content-optimizer",
+          "so-amazon-listing-optimizer",
+          "mkt-copywriting"
+        ],
+        "scores_top1": [
+          "seo-content-optimizer",
+          43.84966249835495
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这篇博客的关键词密度和H标签结构不太对，帮我做页面级SEO优化",
+        "expected": "seo-content-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-content-optimizer",
+          "cbec-etsy-seo-optimizer",
+          "seo-technical-audit"
+        ],
+        "scores_top1": [
+          "seo-content-optimizer",
+          78.4985784416821
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "商品分类页内容太单薄，帮我评估内容质量并给出扩充和内链建议",
+        "expected": "seo-content-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-content-optimizer",
+          "kee-semantic-density-analyzer",
+          "seo-competitor-analyzer"
+        ],
+        "scores_top1": [
+          "seo-content-optimizer",
+          52.602829274116345
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "网站移动端加载要五六秒，Core Web Vitals不达标，帮我做技术诊断",
+        "expected": "seo-technical-audit",
+        "avoid": "seo-content-optimizer",
+        "rank": 1,
+        "top3": [
+          "seo-technical-audit",
+          "seo-main-hub",
+          "cbec-tech-pack-generator"
+        ],
+        "scores_top1": [
+          "seo-technical-audit",
+          59.998582786441816
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "产品页在AI搜索结果里完全没曝光，帮我提升生成式搜索的可见性",
+        "expected": "seo-geo-optimizer",
+        "avoid": "seo-content-optimizer",
+        "rank": 1,
+        "top3": [
+          "seo-geo-optimizer",
+          "seo-content-optimizer",
+          "cbec-amazon-listing-expert"
+        ],
+        "scores_top1": [
+          "seo-geo-optimizer",
+          70.4240303328544
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "产品页在AI搜索结果里完全没有曝光，帮我生成Product Schema提升可见性",
+        "expected": "seo-geo-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-geo-optimizer",
+          "seo-content-optimizer",
+          "cbec-amazon-listing-expert"
+        ],
+        "scores_top1": [
+          "seo-geo-optimizer",
+          70.70170600623604
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想让商品出现在Google Shopping的AI推荐位，帮我做feed和结构化数据优化",
+        "expected": "seo-geo-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-geo-optimizer",
+          "kee-mece-knowledge-extractor",
+          "lute-skills-opt"
+        ],
+        "scores_top1": [
+          "seo-geo-optimizer",
+          76.35961111975514
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我检查这个页面的Schema标记，FAQ和HowTo结构化数据该怎么补全",
+        "expected": "seo-geo-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-geo-optimizer",
+          "lute-skills-eval",
+          "kee-mece-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "seo-geo-optimizer",
+          46.011896957685416
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我优化产品页的Title标签、Meta描述和关键词布局",
+        "expected": "seo-content-optimizer",
+        "avoid": "seo-geo-optimizer",
+        "rank": 1,
+        "top3": [
+          "seo-content-optimizer",
+          "so-amazon-listing-optimizer",
+          "cbec-amazon-listing-expert"
+        ],
+        "scores_top1": [
+          "seo-content-optimizer",
+          76.82575945157477
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "网站LCP超标、索引覆盖率低，帮我做一次完整的技术SEO诊断",
+        "expected": "seo-technical-audit",
+        "avoid": "seo-geo-optimizer",
+        "rank": 1,
+        "top3": [
+          "seo-technical-audit",
+          "seo-main-hub",
+          "seo-multilingual"
+        ],
+        "scores_top1": [
+          "seo-technical-audit",
+          42.2432955900552
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "独立站SEO整体不行，技术、内容、竞品和多语言都要管，帮我出个完整方案和路线图",
+        "expected": "seo-main-hub",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-main-hub",
+          "seo-multilingual",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "seo-main-hub",
+          36.54523777834972
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新站准备上线，想从技术架构到内容关键词再到AI搜索一次规划好SEO",
+        "expected": "seo-main-hub",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-main-hub",
+          "seo-geo-optimizer",
+          "seo-technical-audit"
+        ],
+        "scores_top1": [
+          "seo-main-hub",
+          27.7372372475276
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "下季度做一次全面SEO体检，覆盖速度、内容、竞品差距和结构化数据",
+        "expected": "seo-main-hub",
+        "avoid": null,
+        "rank": 9,
+        "top3": [
+          "seo-geo-optimizer",
+          "ecom-quarterly-strategy",
+          "seo-competitor-analyzer"
+        ],
+        "scores_top1": [
+          "seo-geo-optimizer",
+          43.58910550605119
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我配置中英德三语站点的hreflang标签和x-default设置",
+        "expected": "seo-multilingual",
+        "avoid": "seo-main-hub",
+        "rank": 1,
+        "top3": [
+          "seo-multilingual",
+          "kee-anchor-based-text-splitter",
+          "cbec-etsy-seo-optimizer"
+        ],
+        "scores_top1": [
+          "seo-multilingual",
+          23.404564913638765
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "下季度新品的整体营销方案，投放、内容、邮件和社媒一起规划",
+        "expected": "mkt-main-hub",
+        "avoid": "seo-main-hub",
+        "rank": 1,
+        "top3": [
+          "mkt-main-hub",
+          "ecom-quarterly-strategy",
+          "bm-marketing-content-suite"
+        ],
+        "scores_top1": [
+          "mkt-main-hub",
+          38.67029229232703
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们要把独立站扩展到德语和日语市场，帮我规划多语言站点架构和hreflang配置",
+        "expected": "seo-multilingual",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-multilingual",
+          "so-multi-platform-listing-generator",
+          "seo-main-hub"
+        ],
+        "scores_top1": [
+          "seo-multilingual",
+          83.19491421902475
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "Google总把中文页面错配到台湾版本，hreflang怎么写才能区分简繁和地区",
+        "expected": "seo-multilingual",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "mkt-ad-creative",
+          "seo-multilingual",
+          "voc-single-post-intelligence-mining"
+        ],
+        "scores_top1": [
+          "mkt-ad-creative",
+          11.402710168880644
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "跨境站在德国区排名上不去，帮我做一轮地域定向和本地化SEO优化",
+        "expected": "seo-multilingual",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-multilingual",
+          "cbec-amazon-listing-expert",
+          "seo-content-optimizer"
+        ],
+        "scores_top1": [
+          "seo-multilingual",
+          61.699968260219876
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们独立站要做全面SEO升级，技术、内容、竞品和多语言一起规划",
+        "expected": "seo-main-hub",
+        "avoid": "seo-multilingual",
+        "rank": 1,
+        "top3": [
+          "seo-main-hub",
+          "seo-multilingual",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "seo-main-hub",
+          28.754766175606168
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "帮我把这段产品卖点文案改写成符合德国用户习惯的本地化版本",
+        "expected": "mkt-copywriting",
+        "avoid": "seo-multilingual",
+        "rank": 4,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "mkt-ad-creative",
+          "bm-brand-voice-extractor"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          25.249340530399696
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "独立站移动端加载要五六秒，帮我跑一遍技术SEO审计找出性能瓶颈",
+        "expected": "seo-technical-audit",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-technical-audit",
+          "seo-main-hub",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "seo-technical-audit",
+          54.91378796730147
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "Search Console里一堆页面被排除索引，帮我诊断是重复内容还是canonical问题",
+        "expected": "seo-technical-audit",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-technical-audit",
+          "so-amazon-listing-optimizer",
+          "seo-content-optimizer"
+        ],
+        "scores_top1": [
+          "seo-technical-audit",
+          18.125968945462628
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "网站刚改版上线，帮我检查URL结构、sitemap和robots配置有没有坑",
+        "expected": "seo-technical-audit",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "seo-technical-audit",
+          "lute-skills-eval",
+          "seo-multilingual"
+        ],
+        "scores_top1": [
+          "seo-technical-audit",
+          15.905794103803277
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我优化产品页的Title、Meta描述和页面关键词密度",
+        "expected": "seo-content-optimizer",
+        "avoid": "seo-technical-audit",
+        "rank": 1,
+        "top3": [
+          "seo-content-optimizer",
+          "cbec-amazon-listing-expert",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "seo-content-optimizer",
+          86.4131231094142
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想让商品出现在AI搜索的推荐答案里，帮我做结构化数据和Schema优化",
+        "expected": "seo-geo-optimizer",
+        "avoid": "seo-technical-audit",
+        "rank": 1,
+        "top3": [
+          "seo-geo-optimizer",
+          "lute-skills-eval",
+          "kee-mece-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "seo-geo-optimizer",
+          65.52664206328099
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "双11备货季快到了，去年这个品类卖了两万多件，今年预计涨三成，帮我算下各SKU该备多少",
+        "expected": "scm-inventory-forecaster",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "scm-inventory-forecaster",
+          "kee-mece-knowledge-extractor",
+          "ecom-promo-analysis"
+        ],
+        "scores_top1": [
+          "scm-inventory-forecaster",
+          11.943330286111813
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这款夏季凉拖最近周销跌到每天六十单，手头还有四百件库存，要不要再下一批货？",
+        "expected": "scm-inventory-forecaster",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "scm-inventory-forecaster",
+          "scm-main-hub",
+          "cbec-ai-product-designer"
+        ],
+        "scores_top1": [
+          "scm-inventory-forecaster",
+          7.935144354155893
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "把各仓库的库存周转天数和近90天销量拉出来，帮我看看哪些SKU已经积压该清",
+        "expected": "scm-inventory-forecaster",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "cbec-product-attribute-analyzer",
+          "scm-inventory-forecaster",
+          "scm-main-hub"
+        ],
+        "scores_top1": [
+          "cbec-product-attribute-analyzer",
+          12.679518967784503
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个1688店铺帮我做个尽调：成立时间、纠纷记录、产能和资质都核实一下",
+        "expected": "scm-supplier-evaluator",
+        "avoid": "scm-inventory-forecaster",
+        "rank": 1,
+        "top3": [
+          "scm-supplier-evaluator",
+          "company-research",
+          "bm-brand-voice-extractor"
+        ],
+        "scores_top1": [
+          "scm-supplier-evaluator",
+          9.820553564113876
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们每月从义乌发两吨货到广州，现在快递报价涨了，帮我比一下专线和德邦的成本",
+        "expected": "scm-logistics-optimizer",
+        "avoid": "scm-inventory-forecaster",
+        "rank": 1,
+        "top3": [
+          "scm-logistics-optimizer",
+          "data-web-scrapy-designer",
+          "lute-skills-manage"
+        ],
+        "scores_top1": [
+          "scm-logistics-optimizer",
+          6.758352917415942
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "深圳仓要发一批三公斤的小家电到洛杉矶，云途、燕文和DHL的时效和运费帮我对比一下",
+        "expected": "scm-logistics-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "scm-logistics-optimizer",
+          "pp-product-research-matrix",
+          "ecom-quarterly-strategy"
+        ],
+        "scores_top1": [
+          "scm-logistics-optimizer",
+          7.502109031720833
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "义乌发广州，五百公斤家居用品纸箱装的，三天内必须到，帮我出几套方案比比价",
+        "expected": "scm-logistics-optimizer",
+        "avoid": null,
+        "rank": 5,
+        "top3": [
+          "cbec-amazon-listing-expert",
+          "ecom-platform-price-monitor",
+          "cbec-ai-product-designer"
+        ],
+        "scores_top1": [
+          "cbec-amazon-listing-expert",
+          7.075186689297451
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "每月固定往华北仓调货二十吨，现在的零担快递太贵，帮我看看有没有更省的运输方式",
+        "expected": "scm-logistics-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "scm-logistics-optimizer",
+          "cbec-scenario-product-scout"
+        ],
+        "scores_top1": [
+          "scm-logistics-optimizer",
+          8.038029632388445
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "顺丰单号SF12345678现在到哪了？客户催着问预计明天能不能到",
+        "expected": "scm-logistics-tracker",
+        "avoid": "scm-logistics-optimizer",
+        "rank": null,
+        "top3": [
+          "gtm-icp-profiler",
+          "mkt-email-sequence",
+          "cbec-customer-voice-analyzer"
+        ],
+        "scores_top1": [
+          "gtm-icp-profiler",
+          5.815118259922428
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "新开发的收纳箱供应商报价比原来低两成，但我不太放心，帮我查查这家厂靠不靠谱",
+        "expected": "scm-supplier-evaluator",
+        "avoid": "scm-logistics-optimizer",
+        "rank": 1,
+        "top3": [
+          "scm-supplier-evaluator",
+          "scm-main-hub",
+          "mkt-cold-email"
+        ],
+        "scores_top1": [
+          "scm-supplier-evaluator",
+          22.28539342660931
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "顺丰单号SF888777666现在到哪了？昨天显示在分拨中心，今天能派送吗",
+        "expected": "scm-logistics-tracker",
+        "avoid": null,
+        "rank": null,
+        "top3": [
+          "ecom-daily-report"
+        ],
+        "scores_top1": [
+          "ecom-daily-report",
+          4.704671597367003
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "这批海运货走了二十五天还没签收，帮我查查是不是卡在清关，运单号MO123456",
+        "expected": "scm-logistics-tracker",
+        "avoid": null,
+        "rank": null,
+        "top3": [],
+        "scores_top1": null,
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "我手里有四个不同快递公司的包裹，帮我一起查一下状态，看看有没有延误的",
+        "expected": "scm-logistics-tracker",
+        "avoid": null,
+        "rank": null,
+        "top3": [
+          "company-research",
+          "seo-technical-audit",
+          "lute-skills-manage"
+        ],
+        "scores_top1": [
+          "company-research",
+          8.63902013206727
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "深圳到洛杉矶的跨境小包用哪条专线划算？帮我对比时效、运费和清关方式",
+        "expected": "scm-logistics-optimizer",
+        "avoid": "scm-logistics-tracker",
+        "rank": 1,
+        "top3": [
+          "scm-logistics-optimizer",
+          "seo-main-hub",
+          "cbec-scenario-product-scout"
+        ],
+        "scores_top1": [
+          "scm-logistics-optimizer",
+          10.353687967984099
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "明年Q2要备四千件新款背包，帮我按历史销量算一下安全库存和补货节奏",
+        "expected": "scm-inventory-forecaster",
+        "avoid": "scm-logistics-tracker",
+        "rank": 1,
+        "top3": [
+          "scm-inventory-forecaster",
+          "scm-main-hub",
+          "cbec-product-attribute-analyzer"
+        ],
+        "scores_top1": [
+          "scm-inventory-forecaster",
+          70.5160490557044
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "下个月要上一个新款保温杯，供应链从头帮我捋一遍：备多少货、找什么工厂、怎么入仓",
+        "expected": "scm-main-hub",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "scm-main-hub",
+          "cbec-category-sourcing-report",
+          "scm-supplier-evaluator"
+        ],
+        "scores_top1": [
+          "scm-main-hub",
+          17.522271456441327
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "618大促前帮我把供应链风险整体过一遍：库存水位、现有供应商产能、物流入库安排",
+        "expected": "scm-main-hub",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "scm-main-hub",
+          "scm-supplier-evaluator",
+          "scm-inventory-forecaster"
+        ],
+        "scores_top1": [
+          "scm-main-hub",
+          48.62707533943282
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "最近感觉供应链有点乱，采购、仓储、物流的数据对不上，帮我理一理该怎么搭协作流程",
+        "expected": "scm-main-hub",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "scm-main-hub",
+          "data-web-scrapy-designer",
+          "scm-logistics-optimizer"
+        ],
+        "scores_top1": [
+          "scm-main-hub",
+          49.02568041619676
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这家1688店铺的资质、历史纠纷和实际产能帮我核实一下，考虑长期合作",
+        "expected": "scm-supplier-evaluator",
+        "avoid": "scm-main-hub",
+        "rank": 2,
+        "top3": [
+          "company-research",
+          "scm-supplier-evaluator",
+          "mkt-cold-email"
+        ],
+        "scores_top1": [
+          "company-research",
+          11.07926626934982
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我看看这批从义乌发出的货现在到哪了，单号YT987654321",
+        "expected": "scm-logistics-tracker",
+        "avoid": "scm-main-hub",
+        "rank": null,
+        "top3": [],
+        "scores_top1": null,
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "想从1688找家收纳用品厂，先帮我查一下这家店铺的资质、纠纷和产能",
+        "expected": "scm-supplier-evaluator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "scm-supplier-evaluator",
+          "cbec-amazon-listing-expert",
+          "pp-jtbd-analyzer"
+        ],
+        "scores_top1": [
+          "scm-supplier-evaluator",
+          14.400277120162915
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这家新供应商报价低三成，但听说交期经常拖，帮我做个背景调查评估下风险",
+        "expected": "scm-supplier-evaluator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "scm-supplier-evaluator",
+          "scm-main-hub",
+          "lute-skills-eval"
+        ],
+        "scores_top1": [
+          "scm-supplier-evaluator",
+          79.84934696341641
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新款背包要开发两家备选供应商，手里有三家候选，帮我出个对比评估排序",
+        "expected": "scm-supplier-evaluator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "scm-supplier-evaluator",
+          "scm-main-hub",
+          "pp-product-research-matrix"
+        ],
+        "scores_top1": [
+          "scm-supplier-evaluator",
+          43.41882346518236
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这款收纳箱的安全库存该设多少？帮我算一下再订货点和经济订货量",
+        "expected": "scm-inventory-forecaster",
+        "avoid": "scm-supplier-evaluator",
+        "rank": 1,
+        "top3": [
+          "scm-inventory-forecaster",
+          "scm-main-hub",
+          "pp-jtbd-analyzer"
+        ],
+        "scores_top1": [
+          "scm-inventory-forecaster",
+          40.051486848404615
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "每月从义乌发两吨货到广州零售仓，现在快递贵得离谱，帮我看看能不能换专线",
+        "expected": "scm-logistics-optimizer",
+        "avoid": "scm-supplier-evaluator",
+        "rank": null,
+        "top3": [],
+        "scores_top1": null,
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我盯着这三个竞品ASIN，这周谁降价了、谁在做秒杀、谁改了listing都告诉我",
+        "expected": "so-amazon-competitor-monitor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "so-amazon-competitor-monitor",
+          "so-amazon-listing-optimizer",
+          "da-amazon-sorftime-research"
+        ],
+        "scores_top1": [
+          "so-amazon-competitor-monitor",
+          12.418402112374936
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "对手上个月突然冲进Best Sellers了，帮我看看他价格、评价和广告有没有什么变化",
+        "expected": "so-amazon-competitor-monitor",
+        "avoid": null,
+        "rank": 4,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "cbec-bestseller-pattern-analyzer",
+          "pp-jtbd-analyzer"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          12.768345968220643
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "一直抢我Buy Box的那个卖家又降了五毛，我想知道他最近的价格波动规律和促销节奏",
+        "expected": "so-amazon-competitor-monitor",
+        "avoid": null,
+        "rank": null,
+        "top3": [
+          "cbec-bestseller-pattern-analyzer",
+          "ecom-platform-price-monitor",
+          "ecom-promo-analysis"
+        ],
+        "scores_top1": [
+          "cbec-bestseller-pattern-analyzer",
+          19.48458858004869
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把自家瑜伽垫的Amazon listing标题和五点描述重写一下，转化率只有1.8%",
+        "expected": "so-amazon-listing-optimizer",
+        "avoid": "so-amazon-competitor-monitor",
+        "rank": 1,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "cbec-amazon-listing-expert",
+          "mkt-cro-optimization"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          51.647416641750915
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "做一份竞品深度情报：这家头部卖家的供应链、定价策略和品牌打法全都要拆",
+        "expected": "pp-competitor-intelligence",
+        "avoid": "so-amazon-competitor-monitor",
+        "rank": 1,
+        "top3": [
+          "pp-competitor-intelligence",
+          "ecom-platform-price-monitor",
+          "da-amazon-sorftime-research"
+        ],
+        "scores_top1": [
+          "pp-competitor-intelligence",
+          39.641542451440415
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品要上Amazon美国站，帮我把标题、五点描述、后台搜索词和A+页面文案都写好",
+        "expected": "so-amazon-listing-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "cbec-amazon-listing-expert",
+          "so-amazon-ppc-analyzer"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          78.10081066596472
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个露营灯listing点击率只有0.7%，帮我诊断下标题和卖点哪里出了问题",
+        "expected": "so-amazon-listing-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "so-amazon-ppc-analyzer",
+          "mkt-paid-ads"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          18.50691478116108
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "参考竞品B0ABC123的写法，帮我把我们家瑜伽垫的listing重写一遍，突出防滑卖点",
+        "expected": "so-amazon-listing-optimizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "cbec-amazon-listing-expert",
+          "pp-competitor-intelligence"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          12.865695839876956
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们是做母婴产品的品牌，要按品牌调性重写Amazon详情页和主图策略，突出安全和温和感",
+        "expected": "cbec-amazon-listing-expert",
+        "avoid": "so-amazon-listing-optimizer",
+        "rank": 1,
+        "top3": [
+          "cbec-amazon-listing-expert",
+          "cbec-ai-product-designer",
+          "mkt-copywriting"
+        ],
+        "scores_top1": [
+          "cbec-amazon-listing-expert",
+          59.16599617555073
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "同一个蓝牙音箱要同时铺到Amazon、Shopify和eBay，帮我生成三平台各自的listing文案",
+        "expected": "so-multi-platform-listing-generator",
+        "avoid": "so-amazon-listing-optimizer",
+        "rank": 1,
+        "top3": [
+          "so-multi-platform-listing-generator",
+          "so-ecommerce-price-monitor",
+          "cbec-customer-voice-analyzer"
+        ],
+        "scores_top1": [
+          "so-multi-platform-listing-generator",
+          25.910426832885232
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这周Amazon广告ACoS冲到38%了，目标25%，帮我看看搜索词报告哪里在烧钱",
+        "expected": "so-amazon-ppc-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "so-amazon-ppc-analyzer",
+          "so-amazon-listing-optimizer",
+          "lute-skills-eval"
+        ],
+        "scores_top1": [
+          "so-amazon-ppc-analyzer",
+          51.843271589428795
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我审计下SP广告账户结构：自动和手动怎么分层、高花费无转化的词给我列出来",
+        "expected": "so-amazon-ppc-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "so-amazon-ppc-analyzer",
+          "mkt-paid-ads",
+          "com-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "so-amazon-ppc-analyzer",
+          48.59310923965319
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "ROAS上不去、日预算总是中午就烧完，帮我分析下预算分配并出个广告健康评分",
+        "expected": "so-amazon-ppc-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "so-amazon-ppc-analyzer",
+          "mkt-paid-ads",
+          "gtm-gtm-strategy-planner"
+        ],
+        "scores_top1": [
+          "so-amazon-ppc-analyzer",
+          65.41061665904348
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我们在Google Ads、Meta和TikTok都投了广告，帮我把几个账户一起审一遍找出浪费",
+        "expected": "mkt-paid-ads",
+        "avoid": "so-amazon-ppc-analyzer",
+        "rank": 1,
+        "top3": [
+          "mkt-paid-ads",
+          "so-amazon-ppc-analyzer",
+          "mkt-ad-creative"
+        ],
+        "scores_top1": [
+          "mkt-paid-ads",
+          32.369570680803434
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "这款产品的Amazon listing标题和卖点我已经改了两版，转化还是很低，是不是文案本身有问题",
+        "expected": "so-amazon-listing-optimizer",
+        "avoid": "so-amazon-ppc-analyzer",
+        "rank": 1,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "cbec-amazon-listing-expert",
+          "mkt-ad-creative"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          26.44540999625232
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把这款蓝牙音箱在亚马逊、eBay和Walmart上的价格拉出来对比，顺便看下最近一个月的趋势",
+        "expected": "so-ecommerce-price-monitor",
+        "avoid": null,
+        "rank": 9,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "ecom-platform-price-monitor",
+          "so-amazon-ppc-analyzer"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          16.020443595704883
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "竞品在eBay降了8%，我想知道我们同款产品在各平台的定价是不是偏高了",
+        "expected": "so-ecommerce-price-monitor",
+        "avoid": null,
+        "rank": 9,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "da-social-sentiment-tracker",
+          "so-multi-platform-listing-generator"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          17.36731930021515
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "双11前想调价，帮我看看过去三个月我们产品在各平台的价格波动和竞品价差",
+        "expected": "so-ecommerce-price-monitor",
+        "avoid": null,
+        "rank": null,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "cbec-customer-voice-analyzer",
+          "da-social-sentiment-tracker"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          27.253639617190686
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我设置竞品价格预警：某个ASIN降价超过10%就通知我，还要保留历史价格曲线",
+        "expected": "ecom-platform-price-monitor",
+        "avoid": "so-ecommerce-price-monitor",
+        "rank": 1,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "cbec-product-data-analyzer",
+          "scm-inventory-forecaster"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          72.64002305764953
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "盯一下这三个竞品ASIN的促销、Buy Box和评价变化，每周给我一份动向汇总",
+        "expected": "so-amazon-competitor-monitor",
+        "avoid": "so-ecommerce-price-monitor",
+        "rank": 3,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "pp-jtbd-analyzer",
+          "so-amazon-competitor-monitor"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          12.588014332976346
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "新SKU要同时铺到Amazon美国站、欧洲站和独立站，帮我把一份产品资料变成各平台的listing",
+        "expected": "so-multi-platform-listing-generator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "so-multi-platform-listing-generator",
+          "da-social-sentiment-tracker",
+          "kee-knowledge-similarity-analyzer"
+        ],
+        "scores_top1": [
+          "so-multi-platform-listing-generator",
+          82.54032216220438
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "同一个收纳箱产品，Shopify要写长文案、eBay有字符限制，帮我基于同一份卖点各出一版",
+        "expected": "so-multi-platform-listing-generator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "so-multi-platform-listing-generator",
+          "so-ecommerce-price-monitor",
+          "mkt-copywriting"
+        ],
+        "scores_top1": [
+          "so-multi-platform-listing-generator",
+          18.85130122826357
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "新品全球首发，Amazon、eBay、Walmart和独立站都要上架，帮我一次性生成各平台优化版",
+        "expected": "so-multi-platform-listing-generator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "so-multi-platform-listing-generator",
+          "ecom-platform-price-monitor",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "so-multi-platform-listing-generator",
+          51.74595620087594
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "只优化亚马逊这一家，标题、五点描述和后台搜索词帮我重写一版",
+        "expected": "so-amazon-listing-optimizer",
+        "avoid": "so-multi-platform-listing-generator",
+        "rank": 1,
+        "top3": [
+          "so-amazon-listing-optimizer",
+          "cbec-amazon-listing-expert",
+          "so-amazon-ppc-analyzer"
+        ],
+        "scores_top1": [
+          "so-amazon-listing-optimizer",
+          94.73652225777292
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "双11大促要一套全渠道营销物料：邮件文案、社媒帖子和落地页卖点都要写",
+        "expected": "bm-marketing-content-suite",
+        "avoid": "so-multi-platform-listing-generator",
+        "rank": 1,
+        "top3": [
+          "bm-marketing-content-suite",
+          "bm-brand-voice-extractor",
+          "mkt-main-hub"
+        ],
+        "scores_top1": [
+          "bm-marketing-content-suite",
+          59.93018720792138
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想从一个商品评论页批量采集用户评价做口碑分析，帮我设计采集方案：字段怎么定、翻页和去重怎么处理",
+        "expected": "data-web-scrapy-designer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "data-web-scrapy-designer",
+          "voc-single-post-intelligence-mining",
+          "da-voc-sentiment-analyzer"
+        ],
+        "scores_top1": [
+          "data-web-scrapy-designer",
+          85.14875936283264
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个招聘网站的职位详情页想做数据监控，先帮我审计下页面上哪些字段值得长期采、哪些不要采",
+        "expected": "data-web-scrapy-designer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "data-web-scrapy-designer",
+          "cbec-amazon-listing-expert",
+          "mkt-copywriting"
+        ],
+        "scores_top1": [
+          "data-web-scrapy-designer",
+          31.1099410305088
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "论坛帖子页要做舆情监控，帮我出一份采集PRD：必采字段、指标字典和自动化流程都要",
+        "expected": "data-web-scrapy-designer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "data-web-scrapy-designer",
+          "ecom-platform-price-monitor",
+          "mkt-email-sequence"
+        ],
+        "scores_top1": [
+          "data-web-scrapy-designer",
+          73.32610049074702
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我把这份Amazon ASIN列表的价格、评分、评论数和图片链接提取成JSON和CSV",
+        "expected": "cross-border-product-selection",
+        "avoid": "data-web-scrapy-designer",
+        "rank": null,
+        "top3": [
+          "da-voc-sentiment-analyzer",
+          "file-history-manager",
+          "so-amazon-competitor-monitor"
+        ],
+        "scores_top1": [
+          "da-voc-sentiment-analyzer",
+          28.611498797641303
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "这条Reddit帖子下面的评论帮我分析一下，挖出用户真实痛点和情绪倾向",
+        "expected": "voc-single-post-intelligence-mining",
+        "avoid": "data-web-scrapy-designer",
+        "rank": 1,
+        "top3": [
+          "voc-single-post-intelligence-mining",
+          "cbec-category-sourcing-report",
+          "pp-jtbd-analyzer"
+        ],
+        "scores_top1": [
+          "voc-single-post-intelligence-mining",
+          54.22493585479716
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "刚才脚本改坏了，帮我把main.py恢复到半小时前的版本",
+        "expected": "file-history-manager",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "file-history-manager",
+          "mkt-social-content",
+          "so-amazon-listing-optimizer"
+        ],
+        "scores_top1": [
+          "file-history-manager",
+          27.711303753000063
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个配置文件被覆盖了，我想看看它最近的修改历史，哪次改的什么内容",
+        "expected": "file-history-manager",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "file-history-manager",
+          "voc-single-post-intelligence-mining",
+          "seo-multilingual"
+        ],
+        "scores_top1": [
+          "file-history-manager",
+          13.97342085606116
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "大重构前先帮我给整个src目录做个备份点，万一改崩了能回退",
+        "expected": "file-history-manager",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "file-history-manager",
+          "lute-skills-doctor",
+          "lute-skills-opt"
+        ],
+        "scores_top1": [
+          "file-history-manager",
+          15.537856420571549
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我检查一下这个skill目录的文件结构，有没有文件放错位置或路径失效",
+        "expected": "lute-skills-doctor",
+        "avoid": "file-history-manager",
+        "rank": 1,
+        "top3": [
+          "lute-skills-doctor",
+          "lute-skills-eval",
+          "kee-anchor-based-text-splitter"
+        ],
+        "scores_top1": [
+          "lute-skills-doctor",
+          34.46914471204898
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "把项目里这份产品需求大文档按语义切成小块，用于构建知识库检索",
+        "expected": "kee-semantic-document-chunker",
+        "avoid": "file-history-manager",
+        "rank": 1,
+        "top3": [
+          "kee-semantic-document-chunker",
+          "kee-mece-knowledge-extractor",
+          "kee-knowledge-similarity-analyzer"
+        ],
+        "scores_top1": [
+          "kee-semantic-document-chunker",
+          45.89979811359517
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "扫描件合同里有些字被 OCR 识别错了，我想按“甲方签字”这类标记片段把正文切开",
+        "expected": "kee-anchor-based-text-splitter",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-anchor-based-text-splitter",
+          "mkt-cold-email",
+          "kee-semantic-bucketer"
+        ],
+        "scores_top1": [
+          "kee-anchor-based-text-splitter",
+          13.911840755165613
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这份带【章节】标记的长文档需要严格按标记位置分段，原文一个字符都不能改动",
+        "expected": "kee-anchor-based-text-splitter",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "kee-semantic-document-chunker",
+          "kee-anchor-based-text-splitter",
+          "cbec-intelligence-radar"
+        ],
+        "scores_top1": [
+          "kee-semantic-document-chunker",
+          26.31546104428941
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "OCR 文本里的锚点词有轻微错别字，帮我用模糊匹配定位后精确切分",
+        "expected": "kee-anchor-based-text-splitter",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-anchor-based-text-splitter",
+          "mkt-competitor-alternatives",
+          "com-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "kee-anchor-based-text-splitter",
+          122.4419556482096
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "把这本 Markdown 技术书按章节结构切成带标题路径的语义块，用于建 RAG 库",
+        "expected": "kee-semantic-document-chunker",
+        "avoid": "kee-anchor-based-text-splitter",
+        "rank": 1,
+        "top3": [
+          "kee-semantic-document-chunker",
+          "seo-technical-audit",
+          "kee-semantic-density-analyzer"
+        ],
+        "scores_top1": [
+          "kee-semantic-document-chunker",
+          22.23224566975625
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "先给整本书的每个段落打个知识密度分，找出真正值得细读的部分再决定怎么切",
+        "expected": "kee-semantic-density-analyzer",
+        "avoid": "kee-anchor-based-text-splitter",
+        "rank": 1,
+        "top3": [
+          "kee-semantic-density-analyzer",
+          "com-knowledge-extractor",
+          "seo-content-optimizer"
+        ],
+        "scores_top1": [
+          "kee-semantic-density-analyzer",
+          42.77702489777979
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "知识库里攒了几百条经验条目，帮我找出内容重复或互相矛盾的，准备合并清理",
+        "expected": "kee-knowledge-similarity-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-knowledge-similarity-analyzer",
+          "kee-mece-knowledge-extractor",
+          "bm-marketing-content-suite"
+        ],
+        "scores_top1": [
+          "kee-knowledge-similarity-analyzer",
+          25.66034975909294
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "想给现有知识单元建关联，判断哪些条目应用场景相同但输出结论不一致",
+        "expected": "kee-knowledge-similarity-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-knowledge-similarity-analyzer",
+          "kee-mece-knowledge-extractor",
+          "kee-semantic-bucketer"
+        ],
+        "scores_top1": [
+          "kee-knowledge-similarity-analyzer",
+          31.94607711085366
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "融合两批知识单元前，先从场景、执行逻辑、输出结果三个维度评估它们的相似程度",
+        "expected": "kee-knowledge-similarity-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-knowledge-similarity-analyzer",
+          "kee-mece-knowledge-extractor",
+          "kee-semantic-bucketer"
+        ],
+        "scores_top1": [
+          "kee-knowledge-similarity-analyzer",
+          89.57637325490518
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "把库里上千个知识单元按标签重叠度自动聚成若干组，方便后续批量处理",
+        "expected": "kee-semantic-bucketer",
+        "avoid": "kee-knowledge-similarity-analyzer",
+        "rank": 1,
+        "top3": [
+          "kee-semantic-bucketer",
+          "kee-mece-knowledge-extractor",
+          "kee-knowledge-similarity-analyzer"
+        ],
+        "scores_top1": [
+          "kee-semantic-bucketer",
+          109.57937224220086
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "多来源标签有“ROI”“投资回报率”“roi”几种写法，帮我统一成标准术语表",
+        "expected": "kee-taxonomy-normalizer",
+        "avoid": "kee-knowledge-similarity-analyzer",
+        "rank": 1,
+        "top3": [
+          "kee-taxonomy-normalizer",
+          "lute-llm-tech-research",
+          "ecom-promo-analysis"
+        ],
+        "scores_top1": [
+          "kee-taxonomy-normalizer",
+          55.7020353930624
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "把这本运筹学教材的内容提取成结构化知识条目，要求互斥且不遗漏，供后续建库",
+        "expected": "kee-mece-knowledge-extractor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-mece-knowledge-extractor",
+          "lute-skills-eval",
+          "com-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "kee-mece-knowledge-extractor",
+          87.0646788712257
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "需要把一批行业白皮书转成带来源定位的知识单元 JSON，每条都能追溯出自哪一段",
+        "expected": "kee-mece-knowledge-extractor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-mece-knowledge-extractor",
+          "kee-semantic-bucketer",
+          "kee-knowledge-similarity-analyzer"
+        ],
+        "scores_top1": [
+          "kee-mece-knowledge-extractor",
+          31.23541537376635
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "为 RAG 训练准备语料，希望每个知识点都拆成可复用的结构化 SKU 格式",
+        "expected": "kee-mece-knowledge-extractor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-mece-knowledge-extractor",
+          "lute-skills-opt",
+          "seo-geo-optimizer"
+        ],
+        "scores_top1": [
+          "kee-mece-knowledge-extractor",
+          41.11619585678022
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "读完这本书后帮我提炼 3 个可迁移的思维模型，并设计每天 5 分钟的行动清单",
+        "expected": "com-knowledge-extractor",
+        "avoid": "kee-mece-knowledge-extractor",
+        "rank": 1,
+        "top3": [
+          "com-knowledge-extractor",
+          "da-ecommerce-ml-modeling-advisor",
+          "gtm-gtm-strategy-planner"
+        ],
+        "scores_top1": [
+          "com-knowledge-extractor",
+          58.056968323798365
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "先把整本 Markdown 书稿按章节切成语义完整的块，再谈后面的知识提取",
+        "expected": "kee-semantic-document-chunker",
+        "avoid": "kee-mece-knowledge-extractor",
+        "rank": 2,
+        "top3": [
+          "kee-mece-knowledge-extractor",
+          "kee-semantic-document-chunker",
+          "kee-semantic-density-analyzer"
+        ],
+        "scores_top1": [
+          "kee-mece-knowledge-extractor",
+          34.06754621905332
+        ],
+        "hit1": false,
+        "avoid_leak": true
+      },
+      {
+        "query": "库里有两千多条知识单元，想按主题自动分桶，先粗分再把过大的组递归细分",
+        "expected": "kee-semantic-bucketer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-semantic-bucketer",
+          "kee-mece-knowledge-extractor",
+          "kee-knowledge-similarity-analyzer"
+        ],
+        "scores_top1": [
+          "kee-semantic-bucketer",
+          67.66088288662718
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "准备批量生成 Skill 前，先把知识单元按标签相似度聚成逻辑分组",
+        "expected": "kee-semantic-bucketer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-semantic-bucketer",
+          "kee-knowledge-similarity-analyzer",
+          "kee-mece-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "kee-semantic-bucketer",
+          65.71150250762463
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我发现知识库里自然形成的聚类模式，构建一份层次化的知识目录",
+        "expected": "kee-semantic-bucketer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-semantic-bucketer",
+          "kee-mece-knowledge-extractor",
+          "lute-skills-doctor"
+        ],
+        "scores_top1": [
+          "kee-semantic-bucketer",
+          32.77798226671113
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "计算知识单元两两之间的相似度，标记出重复、冲突和彼此独立的关系",
+        "expected": "kee-knowledge-similarity-analyzer",
+        "avoid": "kee-semantic-bucketer",
+        "rank": 1,
+        "top3": [
+          "kee-knowledge-similarity-analyzer",
+          "kee-semantic-bucketer",
+          "kee-mece-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "kee-knowledge-similarity-analyzer",
+          122.7103404070518
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "把各来源的领域标签统一写法，比如把中英文同义标签合并成一套受控词表",
+        "expected": "kee-taxonomy-normalizer",
+        "avoid": "kee-semantic-bucketer",
+        "rank": 1,
+        "top3": [
+          "kee-taxonomy-normalizer",
+          "cbec-intelligence-radar",
+          "cbec-etsy-seo-optimizer"
+        ],
+        "scores_top1": [
+          "kee-taxonomy-normalizer",
+          65.2417096979831
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这本厚书有八百多页，帮我评估哪些章节知识密度最高，生成热力图辅助选读",
+        "expected": "kee-semantic-density-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-semantic-density-analyzer",
+          "kee-semantic-document-chunker",
+          "com-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "kee-semantic-density-analyzer",
+          54.733211720347434
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "筛选语料时想先算每段的逻辑密度、实体密度和结构密度，再用模型校准打分",
+        "expected": "kee-semantic-density-analyzer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-semantic-density-analyzer",
+          "da-ecommerce-ml-modeling-advisor",
+          "pp-product-research-matrix"
+        ],
+        "scores_top1": [
+          "kee-semantic-density-analyzer",
+          18.398305444913113
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "建 RAG 库前先给文档分块打分，密度低的段落直接丢弃不进索引",
+        "expected": "kee-semantic-density-analyzer",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "kee-semantic-document-chunker",
+          "kee-semantic-density-analyzer",
+          "kee-mece-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "kee-semantic-document-chunker",
+          44.48803198379574
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "把这本专业书按 MECE 原则拆成结构化知识单元，每条都保留来源行号",
+        "expected": "kee-mece-knowledge-extractor",
+        "avoid": "kee-semantic-density-analyzer",
+        "rank": 1,
+        "top3": [
+          "kee-mece-knowledge-extractor",
+          "kee-semantic-bucketer",
+          "lute-skills-eval"
+        ],
+        "scores_top1": [
+          "kee-mece-knowledge-extractor",
+          85.49337361324817
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "找出知识库里语义重复或互相矛盾的条目，输出合并和分支建议",
+        "expected": "kee-knowledge-similarity-analyzer",
+        "avoid": "kee-semantic-density-analyzer",
+        "rank": 1,
+        "top3": [
+          "kee-knowledge-similarity-analyzer",
+          "kee-semantic-document-chunker",
+          "kee-mece-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "kee-knowledge-similarity-analyzer",
+          25.66034975909294
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这份十几万字的 Markdown 论文需要切成适合喂给模型的块，章节边界不能被拆散",
+        "expected": "kee-semantic-document-chunker",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-semantic-document-chunker",
+          "da-ecommerce-ml-modeling-advisor",
+          "lute-llm-tech-research"
+        ],
+        "scores_top1": [
+          "kee-semantic-document-chunker",
+          28.071350241327394
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "构建 RAG 知识库时想保留文档标题层级和父子关系，每个块都带上路径信息",
+        "expected": "kee-semantic-document-chunker",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-semantic-document-chunker",
+          "kee-mece-knowledge-extractor",
+          "kee-knowledge-similarity-analyzer"
+        ],
+        "scores_top1": [
+          "kee-semantic-document-chunker",
+          57.456549474674524
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "某个超长章节超过 token 上限，帮我在保持段落完整的前提下递归细分",
+        "expected": "kee-semantic-document-chunker",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-semantic-document-chunker",
+          "kee-semantic-bucketer",
+          "seo-main-hub"
+        ],
+        "scores_top1": [
+          "kee-semantic-document-chunker",
+          42.659329271527554
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "OCR 文本里锚点词有识别误差，按标记片段模糊定位后精确切分原文",
+        "expected": "kee-anchor-based-text-splitter",
+        "avoid": "kee-semantic-document-chunker",
+        "rank": 1,
+        "top3": [
+          "kee-anchor-based-text-splitter",
+          "kee-semantic-density-analyzer",
+          "mkt-competitor-alternatives"
+        ],
+        "scores_top1": [
+          "kee-anchor-based-text-splitter",
+          76.4048549693798
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "给每个文本块算知识密度分，看看哪些块含金量高值得优先处理",
+        "expected": "kee-semantic-density-analyzer",
+        "avoid": "kee-semantic-document-chunker",
+        "rank": 1,
+        "top3": [
+          "kee-semantic-density-analyzer",
+          "kee-knowledge-similarity-analyzer",
+          "seo-content-optimizer"
+        ],
+        "scores_top1": [
+          "kee-semantic-density-analyzer",
+          46.95811338656167
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "三个部门各自维护的标签表混在一起了，把“财务分析”“financial analysis”“Financial Analysis”统一起来",
+        "expected": "kee-taxonomy-normalizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-taxonomy-normalizer",
+          "com-knowledge-extractor",
+          "voc-single-post-intelligence-mining"
+        ],
+        "scores_top1": [
+          "kee-taxonomy-normalizer",
+          9.344662885556525
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "需要给知识库建一套受控词表，同义词、单复数和中英文变体都要归并",
+        "expected": "kee-taxonomy-normalizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-taxonomy-normalizer",
+          "kee-mece-knowledge-extractor",
+          "kee-knowledge-similarity-analyzer"
+        ],
+        "scores_top1": [
+          "kee-taxonomy-normalizer",
+          68.64303508305113
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "中英文术语混用导致检索不准，帮我做术语归一化，严格模式只合并完全相同的概念",
+        "expected": "kee-taxonomy-normalizer",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "kee-taxonomy-normalizer",
+          "cbec-ai-product-designer",
+          "kee-semantic-density-analyzer"
+        ],
+        "scores_top1": [
+          "kee-taxonomy-normalizer",
+          133.98541399291815
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "按标签重叠度把几千个知识单元自动分成若干桶，方便后续批量生成",
+        "expected": "kee-semantic-bucketer",
+        "avoid": "kee-taxonomy-normalizer",
+        "rank": 1,
+        "top3": [
+          "kee-semantic-bucketer",
+          "kee-mece-knowledge-extractor",
+          "kee-knowledge-similarity-analyzer"
+        ],
+        "scores_top1": [
+          "kee-semantic-bucketer",
+          74.92417774228625
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "知识库里有些条目场景相同但结论互相冲突，帮我检测并标记出来",
+        "expected": "kee-knowledge-similarity-analyzer",
+        "avoid": "kee-taxonomy-normalizer",
+        "rank": 1,
+        "top3": [
+          "kee-knowledge-similarity-analyzer",
+          "kee-mece-knowledge-extractor",
+          "kee-semantic-document-chunker"
+        ],
+        "scores_top1": [
+          "kee-knowledge-similarity-analyzer",
+          29.68073420911531
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我汇总一下本周 Cursor 和 Claude Code 有哪些值得关注的新用法，出一份 Markdown 简报",
+        "expected": "lute-llm-tech-research",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-llm-tech-research",
+          "cbec-intelligence-radar",
+          "file-history-manager"
+        ],
+        "scores_top1": [
+          "lute-llm-tech-research",
+          45.21505889948632
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "最近 Claude Code Skills 生态有什么新技巧？帮我去重查证后整理成可实践的建议",
+        "expected": "lute-llm-tech-research",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-llm-tech-research",
+          "lute-skills-manage",
+          "cbec-intelligence-radar"
+        ],
+        "scores_top1": [
+          "lute-llm-tech-research",
+          21.8095308232142
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我想跟踪 MCP 和 Agents 方向最近一周的动态，区分可靠消息和待验证传闻",
+        "expected": "lute-llm-tech-research",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "ecom-platform-price-monitor",
+          "lute-llm-tech-research",
+          "cbec-intelligence-radar"
+        ],
+        "scores_top1": [
+          "ecom-platform-price-monitor",
+          14.50907096495482
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "我装了上百个 skill，想按项目分组启停，减少互相误触发和上下文污染",
+        "expected": "lute-skills-manage",
+        "avoid": "lute-llm-tech-research",
+        "rank": 1,
+        "top3": [
+          "lute-skills-manage",
+          "kee-semantic-bucketer",
+          "da-amazon-sorftime-research"
+        ],
+        "scores_top1": [
+          "lute-skills-manage",
+          106.29939384927036
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我评估刚写完的 skill 质量，看看 description 触发词覆盖得怎么样",
+        "expected": "lute-skills-eval",
+        "avoid": "lute-llm-tech-research",
+        "rank": 1,
+        "top3": [
+          "lute-skills-eval",
+          "lute-skills-creator",
+          "lute-skills-opt"
+        ],
+        "scores_top1": [
+          "lute-skills-eval",
+          18.16711662761479
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我想把一套重复用了很多次的工作流沉淀成 skill，要求先跑 Iron Law 测试再发布",
+        "expected": "lute-skills-creator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-creator",
+          "mkt-main-hub",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "lute-skills-creator",
+          27.892243593305444
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我设计一个处理 CSV 导入的 skill，description 要写成路由触发器而不是功能摘要",
+        "expected": "lute-skills-creator",
+        "avoid": null,
+        "rank": 5,
+        "top3": [
+          "ecom-main-hub",
+          "ecom-csv-processor",
+          "mkt-launch-strategy"
+        ],
+        "scores_top1": [
+          "ecom-main-hub",
+          16.341434668000602
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "需要把现有 skill 按 Technique、Pattern、Reference 分类，并按渐进式披露重构",
+        "expected": "lute-skills-creator",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-creator",
+          "mkt-paid-ads",
+          "lute-skills-opt"
+        ],
+        "scores_top1": [
+          "lute-skills-creator",
+          50.24286596739728
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "对已经写好的 skill 做六维度评分，输出 YAML 格式的评估报告",
+        "expected": "lute-skills-eval",
+        "avoid": "lute-skills-creator",
+        "rank": 1,
+        "top3": [
+          "lute-skills-eval",
+          "lute-skills-opt",
+          "kee-semantic-density-analyzer"
+        ],
+        "scores_top1": [
+          "lute-skills-eval",
+          56.0283107443781
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "拿到评估报告后，帮我自动修复 frontmatter 里的格式问题并验证评分提升",
+        "expected": "lute-skills-opt",
+        "avoid": "lute-skills-creator",
+        "rank": 1,
+        "top3": [
+          "lute-skills-opt",
+          "lute-skills-doctor",
+          "lute-skills-eval"
+        ],
+        "scores_top1": [
+          "lute-skills-opt",
+          63.98121060848489
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "skills/ 目录下有几个 skill 根目录散落着 .py 和 .md 文件，帮我检测并归类到对应目录",
+        "expected": "lute-skills-doctor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-doctor",
+          "lute-skills-manage",
+          "file-history-manager"
+        ],
+        "scores_top1": [
+          "lute-skills-doctor",
+          29.399896429288624
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "批量检查全部 skill，找出缺 README 或 references 目录的，先预览修复计划再动手",
+        "expected": "lute-skills-doctor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-doctor",
+          "lute-skills-eval",
+          "lute-skills-opt"
+        ],
+        "scores_top1": [
+          "lute-skills-doctor",
+          27.081800028795502
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个 skill 的 SKILL.md 里引用的路径已经失效了，帮我修复并同步更新引用",
+        "expected": "lute-skills-doctor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-doctor",
+          "lute-skills-opt",
+          "da-ecom-insights"
+        ],
+        "scores_top1": [
+          "lute-skills-doctor",
+          28.47119151988337
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "评估这个 skill 的正文质量，看看工作流写得清不清楚、有没有方法论同质化",
+        "expected": "lute-skills-eval",
+        "avoid": "lute-skills-doctor",
+        "rank": 2,
+        "top3": [
+          "mkt-main-hub",
+          "lute-skills-eval",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "mkt-main-hub",
+          19.897993932921572
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "按上次的评估报告优化这个 skill 的 description 和核心流程，目标评分 85 分以上",
+        "expected": "lute-skills-opt",
+        "avoid": "lute-skills-doctor",
+        "rank": 1,
+        "top3": [
+          "lute-skills-opt",
+          "lute-skills-eval",
+          "so-amazon-ppc-analyzer"
+        ],
+        "scores_top1": [
+          "lute-skills-opt",
+          56.80104872796547
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我给新写的 skill 打个质量分，看 description 会不会误触发漏触发，输出结构化报告",
+        "expected": "lute-skills-eval",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-eval",
+          "lute-skills-opt",
+          "kee-mece-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "lute-skills-eval",
+          38.4849831993047
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个 skill 发布前要过质量门槛，帮我做 schema 合规检查和方法论审计",
+        "expected": "lute-skills-eval",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-eval",
+          "scm-logistics-optimizer",
+          "lute-skills-creator"
+        ],
+        "scores_top1": [
+          "lute-skills-eval",
+          55.535064101757236
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "批量评估 skills/ 下所有 skill，按分数排序列出需要优先修复的清单",
+        "expected": "lute-skills-eval",
+        "avoid": null,
+        "rank": 7,
+        "top3": [
+          "lute-skills-doctor",
+          "seo-content-optimizer",
+          "da-voc-sentiment-analyzer"
+        ],
+        "scores_top1": [
+          "lute-skills-doctor",
+          23.025406420075683
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我从零创建一个新的 skill，要求带 Iron Law 测试和 CSO 优化的完整流程",
+        "expected": "lute-skills-creator",
+        "avoid": "lute-skills-eval",
+        "rank": 1,
+        "top3": [
+          "lute-skills-creator",
+          "com-knowledge-extractor",
+          "cbec-category-sourcing-report"
+        ],
+        "scores_top1": [
+          "lute-skills-creator",
+          46.509680457917064
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "skill 根目录混进了几个脚本文件，帮我迁移到 scripts/ 并更新 SKILL.md 里的引用",
+        "expected": "lute-skills-doctor",
+        "avoid": "lute-skills-eval",
+        "rank": 1,
+        "top3": [
+          "lute-skills-doctor",
+          "mkt-social-content",
+          "file-history-manager"
+        ],
+        "scores_top1": [
+          "lute-skills-doctor",
+          24.453517092815943
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "我装了上百个 skill，想按项目分组管理，切换项目时只加载对应的那一批",
+        "expected": "lute-skills-manage",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-manage",
+          "kee-semantic-bucketer",
+          "seo-main-hub"
+        ],
+        "scores_top1": [
+          "lute-skills-manage",
+          47.587734588805375
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "不同项目的 skill 互相误触发太严重了，帮我做项目级隔离和批量启停",
+        "expected": "lute-skills-manage",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-manage",
+          "lute-skills-doctor",
+          "lute-skills-creator"
+        ],
+        "scores_top1": [
+          "lute-skills-manage",
+          100.55008047487584
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我配置一个电商 listing 项目只启用相关 skill，降低 token 消耗和切换成本",
+        "expected": "lute-skills-manage",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-manage",
+          "seo-multilingual",
+          "ecom-main-hub"
+        ],
+        "scores_top1": [
+          "lute-skills-manage",
+          55.87035981969706
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "批量扫描所有 skill 目录结构，自动补齐缺失的 README 和 manifest 模板",
+        "expected": "lute-skills-doctor",
+        "avoid": "lute-skills-manage",
+        "rank": 1,
+        "top3": [
+          "lute-skills-doctor",
+          "lute-skills-opt",
+          "lute-skills-eval"
+        ],
+        "scores_top1": [
+          "lute-skills-doctor",
+          56.09626962597941
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "把这个 skill 的正文按评估报告里的问题清单优化一遍，提升它的评分",
+        "expected": "lute-skills-opt",
+        "avoid": "lute-skills-manage",
+        "rank": 1,
+        "top3": [
+          "lute-skills-opt",
+          "lute-skills-eval",
+          "so-amazon-ppc-analyzer"
+        ],
+        "scores_top1": [
+          "lute-skills-opt",
+          45.90996085066018
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "拿到 eval 生成的 YAML 报告了，帮我按里面的问题清单批量修复并验证评分",
+        "expected": "lute-skills-opt",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "lute-skills-doctor",
+          "lute-skills-opt",
+          "cbec-category-sourcing-report"
+        ],
+        "scores_top1": [
+          "lute-skills-doctor",
+          36.4410163137388
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "这个 skill 评分只有 72 分，需要系统性优化到 85 分以上，能自动修的先修",
+        "expected": "lute-skills-opt",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "lute-skills-opt",
+          "lute-skills-doctor",
+          "seo-geo-optimizer"
+        ],
+        "scores_top1": [
+          "lute-skills-opt",
+          25.696330786987353
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "description 写得像功能摘要不像触发器，帮我改成路由导向并先给我看 diff",
+        "expected": "lute-skills-opt",
+        "avoid": null,
+        "rank": null,
+        "top3": [
+          "da-voc-sentiment-analyzer",
+          "ecom-main-hub",
+          "mkt-launch-strategy"
+        ],
+        "scores_top1": [
+          "da-voc-sentiment-analyzer",
+          5.500067082245799
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "先对这个 skill 做一遍六维度质量评估，生成报告之后再决定怎么改",
+        "expected": "lute-skills-eval",
+        "avoid": "lute-skills-opt",
+        "rank": 1,
+        "top3": [
+          "lute-skills-eval",
+          "seo-content-optimizer",
+          "lute-skills-opt"
+        ],
+        "scores_top1": [
+          "lute-skills-eval",
+          35.6224224544013
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "skill 根目录缺了 references 目录，辅助文件也散落一地，帮我整理结构",
+        "expected": "lute-skills-doctor",
+        "avoid": "lute-skills-opt",
+        "rank": 1,
+        "top3": [
+          "lute-skills-doctor",
+          "lute-skills-eval",
+          "lute-skills-opt"
+        ],
+        "scores_top1": [
+          "lute-skills-doctor",
+          41.12770342218688
+        ],
+        "hit1": true,
+        "avoid_leak": true
+      },
+      {
+        "query": "读完《穷查理宝典》后帮我深度消化一下，提炼可迁移的思维模型和每日行动清单",
+        "expected": "com-knowledge-extractor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "com-knowledge-extractor",
+          "da-ecommerce-ml-modeling-advisor",
+          "cbec-intelligence-radar"
+        ],
+        "scores_top1": [
+          "com-knowledge-extractor",
+          79.33539755737401
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "这本书我总觉得看得懂做不到，帮我按判断、拆解、转化的完整流程分析一遍",
+        "expected": "com-knowledge-extractor",
+        "avoid": null,
+        "rank": 1,
+        "top3": [
+          "com-knowledge-extractor",
+          "cbec-category-sourcing-report",
+          "mkt-cro-optimization"
+        ],
+        "scores_top1": [
+          "com-knowledge-extractor",
+          56.34892479823611
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "帮我判断这本投资书的论证是否站得住脚，值不值得花时间精读",
+        "expected": "com-knowledge-extractor",
+        "avoid": null,
+        "rank": 2,
+        "top3": [
+          "cbec-market-viability-auditor",
+          "com-knowledge-extractor",
+          "gtm-gtm-strategy-planner"
+        ],
+        "scores_top1": [
+          "cbec-market-viability-auditor",
+          19.7572846003968
+        ],
+        "hit1": false,
+        "avoid_leak": false
+      },
+      {
+        "query": "把这份技术白皮书拆成结构化知识单元，每条都带来源定位，供知识库使用",
+        "expected": "kee-mece-knowledge-extractor",
+        "avoid": "com-knowledge-extractor",
+        "rank": 1,
+        "top3": [
+          "kee-mece-knowledge-extractor",
+          "kee-knowledge-similarity-analyzer",
+          "kee-semantic-bucketer"
+        ],
+        "scores_top1": [
+          "kee-mece-knowledge-extractor",
+          80.64859458928841
+        ],
+        "hit1": true,
+        "avoid_leak": false
+      },
+      {
+        "query": "分析这批用户评论里的高频诉求和情绪倾向，输出洞察报告",
+        "expected": "da-voc-sentiment-analyzer",
+        "avoid": "com-knowledge-extractor",
+        "rank": 2,
+        "top3": [
+          "voc-single-post-intelligence-mining",
+          "da-voc-sentiment-analyzer",
+          "com-knowledge-extractor"
+        ],
+        "scores_top1": [
+          "voc-single-post-intelligence-mining",
+          45.679190141509515
+        ],
+        "hit1": false,
+        "avoid_leak": true
+      }
+    ]
+  }
+}

@@ -4,6 +4,9 @@ description: |
   Gather and analyze competitive intelligence from multiple sources.
   Use when user mentions "competitor analysis", "competitive research", "market intelligence",
   "competitor strategy", or requests help with understanding competitor positioning and tactics.
+  中文触发：竞品分析、竞争格局、竞品定位、定价策略对比、渠道覆盖、
+  营销打法、差异化卖点、新品线拆解、市场情报、头部竞品摸底、
+  竞品档案、竞争策略分析、市场进入决策。
 version: "1.1.0"
 complexity: "standard"
 compatibility:

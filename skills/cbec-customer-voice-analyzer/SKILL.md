@@ -2,7 +2,8 @@
 name: cbec-customer-voice-analyzer
 description: |
   整合多平台用户反馈（Amazon评论、Reddit、TikTok、YouTube、Facebook等），生成可执行的改品、文案和竞品策略洞察。当用户提及"VoC"、"客户之声"、"评论分析"、"用户痛点"、"竞品反馈"、"改品方向"或需要跨平台用户声音分析时使用。
-  触发词：VoC、客户之声、评论分析、用户痛点、竞品反馈、改品方向。
+  触发词：VoC、客户之声、评论分析、用户痛点、竞品反馈、改品方向、
+  用户声音、跨品牌/跨平台对比、共同抱怨、谁在解决什么问题。
 version: "1.0.2"
 complexity: "complex"
 compatibility:

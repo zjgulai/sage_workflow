@@ -4,6 +4,9 @@ description: |
   Generate optimized product listings for multiple e-commerce platforms from a single source.
   Use when user mentions "cross-platform listing", "generate listings for Amazon and Shopify",
   "multi-channel listing", or requests help with adapting product content for different platforms.
+  中文触发：多平台 listing 生成、跨平台 listing、一份产品资料多平台上架、
+  Etsy+Amazon+Shopify/eBay/独立站 listing 适配、多平台铺货、Listing 跨平台适配、
+  品牌一致性维护、新品全渠道发布。单平台 listing 优化 → so-amazon-listing-optimizer。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

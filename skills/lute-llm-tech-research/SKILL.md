@@ -3,6 +3,8 @@ name: lute-llm-tech-research
 description: |
   跟踪 Cursor、Claude Code、Claude Code Skills 及相邻主题的最新实践，输出面向实操的 Markdown 研究简报。
   当用户需要最新用法、日报周报、专题追踪、信号去噪或多来源交叉验证时使用；优先官方站点、文档、GitHub 和官方账号，社区与公众号只作补充，不作唯一结论依据。
+  中文补充：AI 技术动态跟踪、大模型前沿、MCP/Agent 动态、一周 AI 圈进展、
+  可靠消息甄别、传闻验证、技术信号去噪、专题深度追踪。
 version: "1.0.0"
 complexity: "complex"
 compatibility:

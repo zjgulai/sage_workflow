@@ -4,7 +4,8 @@ description: |
   电商价格监控与竞争情报Skill。监控Amazon、eBay、AliExpress等平台价格变化，支持预警、历史追踪和重定价数据输出。
   使用当用户需要监控竞品价格、跟踪促销动态、进行价格情报分析或自动化重定价策略时。
   不适用场景：非电商平台价格监控、需要实时秒级更新、无API凭证且不接受Mock数据。
-  触发关键词：价格监控、竞品价格追踪、Amazon价格预警、eBay比价、AliExpress监控、重定价策略、竞品监控、价格情报、动态定价
+  触发关键词：价格监控、竞品价格追踪、Amazon价格预警、eBay比价、AliExpress监控、重定价策略、竞品监控、价格情报、动态定价、
+  ASIN价格监控、价格阈值预警、跌破提醒、价格提醒推送、跨平台比价监控
 version: "2.0.0"
 complexity: "complex"
 compatibility:

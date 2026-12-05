@@ -4,6 +4,9 @@ description: |
   Extract and define brand voice guidelines from existing content and brand materials.
   Use when user mentions "brand voice", "tone of voice", "brand guidelines",
   "brand personality", or requests help with defining consistent brand communication style.
+  中文触发：品牌语调、品牌声音、tone of voice、语气规范、品牌人格、用词习惯、
+  禁忌表达、全渠道表达一致、品牌语调定义、内容风格指南、品牌一致性维护、
+  多语言品牌适配。从客服记录、官网文案、社媒帖子等现有内容提炼品牌语气。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

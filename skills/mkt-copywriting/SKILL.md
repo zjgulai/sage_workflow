@@ -4,7 +4,9 @@ description: |
   营销文案写作。提供销售文案、品牌故事、产品描述、Landing Page文案等营销内容创作。
   Use when user needs sales copy, brand storytelling, product descriptions, or landing page content.
   Use when user mentions "文案写作", "销售文案", "品牌故事", "产品描述", "landing page文案".
-  Do NOT use for ad creative concepts (use mkt-ad-creative) or email sequences (use mkt-email-sequence).
+  中文补充：落地页文案、详情页卖点文案、宣传文案、卖点提炼、痛点解决型文案、
+  注册转化文案、调性化文案。不适用：Amazon listing 优化（→ so-amazon-listing-optimizer）、
+  广告素材概念（→ mkt-ad-creative）、邮件序列（→ mkt-email-sequence）。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

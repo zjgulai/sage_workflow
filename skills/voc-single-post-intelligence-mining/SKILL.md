@@ -6,6 +6,10 @@ description: |
   "VOC post mining", "social listening", "competitor review analysis", "Reddit post analysis",
   or provides a link for single-page content analysis.
   适用于 Reddit 帖子、论坛主题帖、商品评论页、社媒评论串等"单帖/单页分析"场景。
+  中文触发：单帖深挖、帖子评论区分析、Reddit 帖子/热帖分析、用户痛点挖掘、
+  情绪倾向、真实需求洞察、评论区舆情、为什么不买/不愿意买的原因分析。
+  不适用：批量评论情感分析（→ da-voc-sentiment-analyzer）、跨平台 VoC 重建
+  （→ cbec-customer-voice-analyzer）、长期舆情监控（→ da-social-sentiment-tracker）。
 version: "2.1.2"
 complexity: "complex"
 compatibility:

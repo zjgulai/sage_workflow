@@ -5,6 +5,10 @@ description: |
   本技能用于 Amazon SP/SB/SD 分层审计、搜索词报告分析、否定词建议、预算重分配、
   0-100 广告健康评分，以及用户提及 "PPC analysis"、"ACoS too high"、
   "Sponsored Products"、"Amazon Ads audit"、"ROAS improvement" 或亚马逊广告账户问题时。
+  中文补充：SP/SB/SD 广告结构审计、自动与手动分层、高花费无转化词、
+  广告账户结构优化、搜索词分层、否定词清单。
+  边界：仅限 Amazon PPC/广告；Google/Meta/TikTok 等多平台广告账户审计与预算分配
+  → mkt-paid-ads。
 version: "1.0.1"
 complexity: "standard"
 compatibility:
