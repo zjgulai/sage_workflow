@@ -26,6 +26,7 @@ Internet
 | `./under_review_skill` | `/app/under_review_skill:ro` | 孵化区 skill（只读，lifecycle 页） |
 | `./archive` | `/app/archive:ro` | 归档 skill（只读，lifecycle 页） |
 | `./xpert-skills` | `/app/xpert-skills:ro` | 766 个 xpert skill 包 ~121MB（只读） |
+| `./src/backend/app/data` | `/app/src/backend/app/data:ro` | taxonomy/scenarios JSON（只读，重生成后 rsync 即生效，无需重建镜像） |
 | `./data` | `/app/data` | SQLite `lute_starlink.db` + `uploads/`（读写，持久化） |
 
 ## 环境变量（服务器 `/opt/sage-workflow/.env`，不入库）
