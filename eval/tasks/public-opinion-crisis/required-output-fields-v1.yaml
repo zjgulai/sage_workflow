@@ -1,0 +1,74 @@
+schema_version: 1
+status: active
+created_at: '2026-12-06'
+purpose: >-
+  v1 solver contract 的必报字段清单。字段只规定必须显式报告的指标名和结构，
+  不提供正确数值，不复制 hidden rubric 的 pass_standard。
+  首轮 v0 成绩不回填；v1 结果必须与 v0 分开比较。
+tasks:
+  '7709037414816649002':
+    required_output_fields:
+    - name: noise_removal_summary
+      description: 社媒与核心节点噪声剔除数量及口径
+    - name: d1_to_d4_scores
+      description: D1/D2/D3/D4 四项得分及关键子项
+    - name: platform_scores
+      description: 小红书/抖音/微博/黑猫四平台分数与等级
+    - name: channel_losses
+      description: 天猫/京东/私域 7日 GMV 与毛利损失、合计及14日恶化值
+    - name: hard_rule_status
+      description: IMP-H01~H04 逐项命中状态和最终等级
+    - name: action_kpi_matrix
+      description: P0/P1/P2 行动、责任窗口和量化 KPI
+    - name: historical_window_basis
+      description: 7日/14日窗口与附件历史对照的关系
+  '7709037473921535807':
+    required_output_fields:
+    - name: total_exposure_breakdown
+      description: 全局总敞口及 GMV/会员流失/赔付三类组成
+    - name: subevent_score_table
+      description: EP-01~EP-08 四维得分、初判等级、硬规则校正和最终等级
+    - name: noise_and_boundary_exclusions
+      description: 水军/旧评/超窗口/边界样本剔除口径
+    - name: hard_rule_matrix
+      description: OPN-04/05/08 对各子事件的逐项适用状态
+    - name: response_queue
+      description: 八个子事件的优先级、排序键、责任人、SLA与止损动作
+    - name: cny_scope
+      description: CNY 单币种与跨场景边界
+  '7709037448730611499':
+    required_output_fields:
+    - name: volume_cleaning_totals
+      description: 原始声量、重复剔除、水军剔除、净声量、有效负面和总互动
+    - name: platform_baselines
+      description: 六平台净声量基线、样本标准差和最低负面门槛
+    - name: alert_inventory
+      description: 单平台突变与跨平台共振清单、颜色等级、升降级原因
+    - name: boundary_intercepts
+      description: 水军/低基数/素人/夜班拦截核验及关键 Z 值
+    - name: koc_summary
+      description: 有效负面 KOC 数量、全量明细基数和升级联动
+    - name: shift_routing
+      description: 白班/夜班派单路由和响应时限
+    - name: cny_exposure
+      description: 预警窗口 SKU 敞口、合计和计算口径
+  '7709037448730300203':
+    required_output_fields:
+    - name: crisis_level_and_chain
+      description: 事件级别、判定依据和完整审批链
+    - name: four_statement_completeness
+      description: 消费者公告/平台说明/媒体回应/内部FAQ逐项齐备状态
+    - name: missing_required_fields
+      description: 不得伪造的缺失必填项清单
+    - name: forbidden_language_check
+      description: 禁用语五项核对结果
+    - name: batch_closure
+      description: 批次产量、已售、库存、在途和渠道分布
+    - name: complaint_metrics
+      description: 工单分类数量、占比和平台舆情指标
+    - name: publication_sla
+      description: FAQ/公告/平台说明/邮件时限、责任部门和语言版本
+    - name: remediation_terms
+      description: 换货/退款条件与不可承诺事项
+    - name: followup_plan
+      description: 批次冻结、抽检、供应商追责和舆情升级触发安排

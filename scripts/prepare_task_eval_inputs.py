@@ -85,6 +85,46 @@ JSON schema:
 """
 
 
+V1_LENGTH_CONTRACT = """
+
+## v1 长度与集中度约束
+
+- 最终 JSON 总长度不得超过 16000 个中文字符。
+- `key_metrics` 最多 22 项；只保留最终结论依赖的决定性数值。
+- `calculation_trace` 最多 12 步。
+- `key_decisions` 最多 10 项。
+- `boundary_notes` 最多 8 条。
+- 每个字符串默认不超过 240 字；只有关键计算式可以例外。
+- 优先保证「必报字段」完整，再补充解释性细节。
+"""
+
+
+def render_solver_contract(contract_version: str, required_fields: list[dict[str, str]] | None = None) -> str:
+    text = SOLVER_CONTRACT
+    if contract_version == "v0":
+        return text
+    if contract_version != "v1":
+        raise ValueError(f"unsupported contract version: {contract_version}")
+    text = text.replace("structured_json_v0", "structured_json_v1") + V1_LENGTH_CONTRACT
+    if required_fields:
+        lines = ["", "## 必报字段（只规定字段，不提供正确值）", ""]
+        for item in required_fields:
+            lines.append(f"- `{item['name']}`：{item['description']}")
+        lines.append("")
+        lines.append("以上字段必须在 `key_metrics`、`key_decisions` 或 `deliverable_blueprint` 中显式出现；缺信息时写入 `boundary_notes`，不得省略字段名。")
+        text += "\n".join(lines)
+    return text
+
+
+def load_required_fields(cohort_root: Path, overlay: str | None) -> dict[str, list[dict[str, str]]]:
+    path = REPO_ROOT / overlay if overlay else cohort_root / "required-output-fields-v1.yaml"
+    if not path.is_file():
+        return {}
+    data = yaml.safe_load(read_text(path)) or {}
+    tasks = data.get("tasks") or {}
+    return {str(tid): list((value or {}).get("required_output_fields") or []) for tid, value in tasks.items()}
+
+
 def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -154,7 +194,7 @@ def load_task(path: Path) -> dict[str, Any]:
     return data
 
 
-def prepare_tid(task_path: Path, batch_root: Path) -> dict[str, Any]:
+def prepare_tid(task_path: Path, batch_root: Path, contract_version: str = "v0", required_fields: list[dict[str, str]] | None = None) -> dict[str, Any]:
     task = load_task(task_path)
     tid = str(task["tid"])
     pack_root = REPO_ROOT / str(task["source"]["xpert_skill_path"])
@@ -192,13 +232,14 @@ def prepare_tid(task_path: Path, batch_root: Path) -> dict[str, Any]:
             }
         )
     attachments_text = "\n\n".join(attachment_parts)
+    contract_text = render_solver_contract(contract_version, required_fields)
 
     for arm in ARMS:
         arm_root = tid_root / arm
         arm_root.mkdir(parents=True, exist_ok=True)
         files = []
         for filename, text in (
-            ("00_SOLVER_CONTRACT.md", SOLVER_CONTRACT),
+            ("00_SOLVER_CONTRACT.md", contract_text),
             ("01_TASK_PROMPT.md", prompt_text),
             ("02_ATTACHMENTS.md", attachments_text),
         ):
@@ -228,6 +269,8 @@ def prepare_tid(task_path: Path, batch_root: Path) -> dict[str, Any]:
         }
 
     manifest["attachments"] = attachment_manifest
+    manifest["contract_version"] = contract_version
+    manifest["required_output_fields_count"] = len(required_fields or [])
     manifest_path = tid_root / "manifest.json"
     write_text(manifest_path, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     return manifest
@@ -239,6 +282,8 @@ def main() -> int:
     parser.add_argument("--output-root", default="tmp/task-eval")
     parser.add_argument("--batch-id", default=None)
     parser.add_argument("--tid", action="append", help="prepare only selected tid; repeatable")
+    parser.add_argument("--contract-version", default="v0", choices=["v0", "v1"])
+    parser.add_argument("--required-fields-overlay", default=None)
     args = parser.parse_args()
 
     cohort_root = REPO_ROOT / args.cohort
@@ -254,13 +299,18 @@ def main() -> int:
     if not task_paths:
         raise FileNotFoundError("no task yaml matched")
 
-    manifests = [prepare_tid(path, batch_root) for path in task_paths]
+    required_by_tid = load_required_fields(cohort_root, args.required_fields_overlay) if args.contract_version == "v1" else {}
+    manifests = [
+        prepare_tid(path, batch_root, args.contract_version, required_by_tid.get(path.stem, []))
+        for path in task_paths
+    ]
     summary = {
         "batch_id": batch_id,
         "cohort": str(cohort_root),
         "output_root": str(batch_root),
         "tids": [item["tid"] for item in manifests],
         "arms": list(ARMS),
+        "contract_version": args.contract_version,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     write_text(batch_root / "batch-manifest.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")

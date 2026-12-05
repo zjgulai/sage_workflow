@@ -41,7 +41,7 @@ SOLVER_SCHEMA: dict[str, Any] = {
         "deliverable_blueprint",
     ],
     "properties": {
-        "schema_version": {"type": "string", "const": "structured_json_v0"},
+        "schema_version": {"type": "string", "enum": ["structured_json_v0", "structured_json_v1"]},
         "final_conclusion": {"type": "string"},
         "key_metrics": {
             "type": "array",
@@ -252,59 +252,50 @@ def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int, base_
     return record
 
 
-def build_solver_prompt(arm_root: Path) -> str:
+def solve_arm(args: tuple[Path, str, int, str | None, str, str | None]) -> tuple[str, dict[str, Any], str]:
+    arm_root, arm, timeout_seconds, base_url, effort, cache_nonce = args
+    prompt = build_solver_prompt(arm_root, cache_nonce)
+    try:
+        result = claude_call(prompt, SOLVER_SCHEMA, timeout_seconds, base_url, effort)
+    except Exception as exc:
+        result = {"error": f"unhandled_solver_exception: {type(exc).__name__}: {exc}"}
+    result["prompt_sha256"] = sha256_text(prompt)
+    result["prompt_chars"] = len(prompt)
+    if cache_nonce:
+        result["cache_nonce"] = cache_nonce
+    return arm, result, prompt
+
+
+def build_solver_prompt(arm_root: Path, cache_nonce: str | None = None) -> str:
     parts = [
         "你是受控任务级评测中的 solver。以下内容已经完整嵌入本提示词；不要读取任何文件，不要使用工具，不要联网。严格按 `00_SOLVER_CONTRACT.md` 输出。",
         "",
     ]
+    if cache_nonce:
+        parts.append(f"CACHE_ISOLATION_NONCE: {cache_nonce}\n")
     for path in sorted(arm_root.glob("*.md")):
         parts.append(f"\n\n===== FILE: {path.name} =====\n")
         parts.append(read_text(path))
     return "".join(parts)
 
 
-def solve_arm(args: tuple[Path, str, int, str | None, str]) -> tuple[str, dict[str, Any], str]:
-    arm_root, arm, timeout_seconds, base_url, effort = args
-    prompt = build_solver_prompt(arm_root)
-    result = claude_call(prompt, SOLVER_SCHEMA, timeout_seconds, base_url, effort)
-    result["prompt_sha256"] = sha256_text(prompt)
-    result["prompt_chars"] = len(prompt)
-    return arm, result, prompt
-
-
-def solve(args: argparse.Namespace) -> int:
-    batch_root = REPO_ROOT / "tmp/task-eval" / args.batch_id
-    tid = args.tid
-    run_id = args.run_id or utc_now()
-    out_path = REPO_ROOT / "eval/runs" / f"{run_id}-task-{tid}.json"
-    arm_jobs = []
-    for arm in ARMS:
-        arm_root = batch_root / tid / arm
-        if not arm_root.is_dir():
-            raise FileNotFoundError(f"missing prepared arm dir: {arm_root}")
-        arm_jobs.append((arm_root, arm, args.timeout_seconds, args.base_url, args.effort))
-
-    started = datetime.now(timezone.utc).isoformat()
-    results: dict[str, Any] = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.parallel) as pool:
-        for arm, result, _prompt in pool.map(solve_arm, arm_jobs):
-            results[arm] = result
-
+def new_solve_record(args: argparse.Namespace, tid: str, run_id: str, started: str) -> dict[str, Any]:
     task_yaml = load_task_yaml(tid)
-    record = {
+    return {
         "schema_version": "task_eval_run_v0",
         "run_id": run_id,
         "tid": tid,
-        "status": "solver_completed_pending_judge",
+        "status": "solver_running",
         "batch_id": args.batch_id,
         "started_at": started,
-        "completed_at": datetime.now(timezone.utc).isoformat(),
+        "completed_at": None,
         "executor": {
             "kind": "claude_cli_print",
             "model": "configured default",
             "arm_parallelism": args.parallel,
             "anthropic_base_url_override": bool(args.base_url),
             "effort": args.effort,
+            "cache_isolated": bool(args.cache_isolated),
             "note": "Devin subagent provider was unavailable; local Claude CLI supplied the isolated same-session-class model runtime.",
         },
         "task": {
@@ -312,12 +303,65 @@ def solve(args: argparse.Namespace) -> int:
             "s3": task_yaml["family"]["s3"],
             "task_yaml": f"eval/tasks/public-opinion-crisis/{tid}.yaml",
         },
-        "arms": results,
+        "arms": {},
         "arm_order": list(ARMS),
     }
+
+
+def solve(args: argparse.Namespace) -> int:
+    batch_root = REPO_ROOT / "tmp/task-eval" / args.batch_id
+    tid = args.tid
+    run_id = args.run_id or utc_now()
+    out_path = REPO_ROOT / "eval/runs" / f"{run_id}-task-{tid}.json"
+    started = datetime.now(timezone.utc).isoformat()
+
+    if args.resume and out_path.is_file():
+        record = load_json(out_path)
+        record.setdefault("arms", {})
+        record["status"] = "solver_running"
+        record["completed_at"] = None
+        record.setdefault("executor", {})["cache_isolated"] = bool(args.cache_isolated)
+        record["executor"]["arm_parallelism"] = args.parallel
+        record["executor"]["effort"] = args.effort
+    else:
+        record = new_solve_record(args, tid, run_id, started)
     write_json(out_path, record)
-    print(json.dumps({"run_file": str(out_path), "arms": list(results), "status": record["status"]}, ensure_ascii=False, indent=2))
-    return 0
+
+    arm_jobs = []
+    skipped = []
+    for arm in ARMS:
+        arm_root = batch_root / tid / arm
+        if not arm_root.is_dir():
+            raise FileNotFoundError(f"missing prepared arm dir: {arm_root}")
+        prior = record.get("arms", {}).get(arm) or {}
+        if args.resume and "parsed_result" in prior:
+            skipped.append(arm)
+            continue
+        cache_nonce = f"{run_id}:{arm}" if args.cache_isolated else None
+        arm_jobs.append((arm_root, arm, args.timeout_seconds, args.base_url, args.effort, cache_nonce))
+
+    if arm_jobs:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.parallel) as pool:
+            futures = [pool.submit(solve_arm, job) for job in arm_jobs]
+            for future in concurrent.futures.as_completed(futures):
+                arm, result, _prompt = future.result()
+                record["arms"][arm] = result
+                write_json(out_path, record)
+                print(json.dumps({"event": "arm_completed", "arm": arm, "parse_ok": "parsed_result" in result}, ensure_ascii=False), flush=True)
+
+    results = record.get("arms", {})
+    parse_count = sum(1 for arm in ARMS if "parsed_result" in (results.get(arm) or {}))
+    if parse_count == len(ARMS):
+        status = "solver_completed_pending_judge"
+    elif parse_count:
+        status = "solver_completed_with_errors"
+    else:
+        status = "solver_failed"
+    record["status"] = status
+    record["completed_at"] = datetime.now(timezone.utc).isoformat()
+    write_json(out_path, record)
+    print(json.dumps({"run_file": str(out_path), "arms": list(results), "skipped": skipped, "status": status}, ensure_ascii=False, indent=2))
+    return 0 if parse_count else 1
 
 
 def load_task_yaml(tid: str) -> dict[str, Any]:
@@ -409,6 +453,8 @@ def main() -> int:
     solve_parser.add_argument("--timeout-seconds", type=int, default=1800)
     solve_parser.add_argument("--base-url", default=None)
     solve_parser.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
+    solve_parser.add_argument("--resume", action="store_true")
+    solve_parser.add_argument("--cache-isolated", action="store_true")
     solve_parser.set_defaults(func=solve)
 
     judge_parser = sub.add_parser("judge")

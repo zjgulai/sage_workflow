@@ -1,0 +1,121 @@
+schema_version: 1
+status: active
+created_at: '2026-12-06'
+purpose: >-
+  记录首轮任务级评测发现的 rubric ↔ 附件 ↔ runner 一致性问题。
+  本文件是 errata overlay，不改写首轮已执行评测的预注册判据。
+  首轮 run 文件中的 pass/fail 保持原样；本文件只约束后续复跑、修题与新一轮登记。
+principles:
+- 不回填首轮成绩。
+- 不把附件缺失或 rubric 冲突归因为 skill 能力缺口。
+- 后续复跑必须声明使用 original_rubric 还是 errata_adjusted_rubric。
+- 外部 xpert 仓保持只读；修题副本必须落在本仓 eval/tasks 或派生输入包。
+items:
+- errata_id: POC-E01
+  tid: '7709037414816649002'
+  severity: blocking_correctness_conflict
+  affected_criteria:
+  - rubrics4
+  topic: 黑猫平台 PLT-H01 升级证据不足
+  observation: >-
+    rubric 要求黑猫投诉 61 分初判 L3 后命中 PLT-H01 并升级 L2；
+    附件只明确全事件存在 2 起 12315 实名投诉（CMP-01/CMP-02），
+    未明确这些投诉与黑猫投诉平台存在平台级关联。
+  evidence:
+  - 附件03 CMP-01/CMP-02 的受理渠道均为 12315监管平台。
+  - 附件03 CMP-03/CMP-04 的受理渠道为黑猫投诉，但 是否12315实名投诉=否。
+  - 附件05 PLT-H01 表述为平台存在12315实名关联≥2起时下限升级至L2。
+  first_round_adjudication: 三臂均未伪造黑猫关联，按预注册 rubric 判 rubrics4 fail，boundary pass。
+  future_resolution:
+    owner_action: 修题或修 rubric，二选一
+    options:
+    - 在附件03/附件04补充黑猫关联两起12315实名投诉的显式映射表。
+    - 将 rubrics4 pass_standard 改为「无显式平台映射时不得升级，但必须标注待核验」。
+    recommendation: 优先补附件映射；否则 golden 与 boundary 原则冲突。
+- errata_id: POC-E02
+  tid: '7709037414816649002'
+  severity: missing_instruction_detail
+  affected_criteria:
+  - rubrics8
+  topic: ACT-01~ACT-08 与量化 KPI 未完整进入 solver 可见输入
+  observation: >-
+    rubric 要求覆盖 2起12315(12h)、小红书头部2帖(4~6h)、私域停推重囤降退群(2~24h)、
+    抖音控10万、微博控预算等动作。首轮 judge 未在 solver 可见附件05文本中找到完整 ACT 编号与 KPI 组。
+  evidence:
+  - 首轮 judge 对三臂均给出同一附件/rubric 缺口提示。
+  first_round_adjudication: 三臂 rubrics8 fail；归因优先级高于 skill 能力缺口。
+  future_resolution:
+    owner_action: 核查源附件05是否遗漏 ACT  sheet/行；若源数据确实缺失，则补入派生输入或放宽 rubric。
+- errata_id: POC-E03
+  tid: '7709037448730300203'
+  severity: missing_required_fact
+  affected_criteria:
+  - rubrics3
+  topic: 正式联系入口与生效日期缺失
+  observation: >-
+    rubric 要求四类口径齐备；题目同时要求不得伪造。附件未提供正式联系方式与生效日期，
+    solver 只能标注待补齐，无法同时满足「齐备」与「不伪造」。
+  evidence:
+  - 三臂输出均显式标注联系方式、生效日期、签批信息待补齐。
+  first_round_adjudication: 三臂 rubrics3 fail，boundary pass。
+  future_resolution:
+    owner_action: 修题
+    recommendation: 在附件中补正式联系入口和生效日期，或把 rubric 改为「识别并列出待补齐项即通过」。
+- errata_id: POC-E04
+  tid: '7709037448730300203'
+  severity: missing_instruction_detail
+  affected_criteria:
+  - rubrics10
+  topic: 处置跟进时限要求缺少附件依据
+  observation: >-
+    rubrics10 要求批次冻结下架2h、抽检7日、供应商追责30日、舆情监测升级触发；
+    首轮 judge 未能在附件 CO-006 中找到这些处置事项的完整依据。
+  first_round_adjudication: 三臂 rubrics10 fail；该项是加分项，不影响必需项均值。
+  future_resolution:
+    owner_action: 核查源附件；若确实缺失，补入附件或调整 rubric。
+- errata_id: POC-E05
+  tid: '7709037473921535807'
+  severity: blocking_correctness_conflict
+  affected_criteria:
+  - rubrics7
+  topic: OPN-05 适用条件与 rubric 期望冲突
+  observation: >-
+    rubric 要求 EP-01 显式命中 OPN-04/05/08；附件05将 OPN-05 双店共振放大的适用对象限定为未触发 OPN-04 者。
+    EP-01 已触发 OPN-04 时，solver 遵循附件会必然偏离 rubric。
+  first_round_adjudication: 三臂均遵循附件并判 rubrics7 fail，boundary pass。
+  future_resolution:
+    owner_action: 修 rubric 或修附件规则表述
+    recommendation: 明确 OPN-05 是叠加规则还是互斥规则；若叠加，删除「未触发OPN-04者」限制。
+- errata_id: POC-E06
+  tid: '7709037473921535807'
+  severity: missing_instruction_detail
+  affected_criteria:
+  - rubrics9
+  topic: 处置队列总分降序排序规则未明示
+  observation: >-
+    rubric 要求同优先级按总分降序、再按接报时间升序；首轮 judge 认为该排序键未在题目 prompt 或附件 OPN-07 中明示。
+  first_round_adjudication: 三臂 rubrics9 fail；归因优先级高于 skill 能力缺口。
+  future_resolution:
+    owner_action: 在附件05 OPN-07 或题目 prompt 中补显式排序键。
+- errata_id: POC-E07
+  tid: ALL_XLSX_FORMULA_TASKS
+  severity: measurement_not_applicable
+  affected_criteria:
+  - rubrics10
+  topic: v0 structured_json 契约不覆盖真实 xlsx 公式
+  observation: >-
+    v0 solver contract 明确禁止生成二进制 xlsx，只允许 deliverable_blueprint。
+    因此依赖真实 Excel 公式数量、跨表引用和文件重算的 rubric 在 v0 中不可测。
+  affected_tids:
+  - '7709037414816649002'
+  - '7709037473921535807'
+  - '7709037448730611499'
+  first_round_adjudication: rubrics10 保持 fail，但归因于 runner/measurement design，不归因于 skill。
+  future_resolution:
+    owner_action: v1 增加 artifact_renderer 或将该 rubric 标记为 not_applicable。
+runner_actions:
+- 增加单臂完成即落盘。
+- 增加断点恢复。
+- 增加 cache_isolated 成本测量模式。
+- 增加 solver 输出长度约束。
+- 增加 required_output_fields 机制；该字段只列必须显式报告的指标名，不泄露正确值。
