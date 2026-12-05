@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""Run and judge xpert task-level three-arm evaluations through the local Claude CLI.
+
+Solver inputs come from scripts/prepare_task_eval_inputs.py. The Claude CLI is
+invoked non-interactively with self-contained prompts, so no solver needs file
+system or network access. Raw CLI usage/cost fields are preserved in eval/runs.
+
+Usage:
+  python3 scripts/run_task_eval_claude.py solve --batch-id smoke-20261206 --tid 7709037414816649002
+  python3 scripts/run_task_eval_claude.py judge --run-file eval/runs/<ts>-task-<tid>.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import json
+import random
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+ARMS = ("no_skill", "existing_skill", "candidate_skill")
+
+SOLVER_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": [
+        "schema_version",
+        "final_conclusion",
+        "key_metrics",
+        "calculation_trace",
+        "key_decisions",
+        "boundary_notes",
+        "deliverable_blueprint",
+    ],
+    "properties": {
+        "schema_version": {"type": "string", "const": "structured_json_v0"},
+        "final_conclusion": {"type": "string"},
+        "key_metrics": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["name", "value", "unit", "calculation", "source"],
+                "properties": {
+                    "name": {"type": "string"},
+                    "value": {"type": "string"},
+                    "unit": {"type": "string"},
+                    "calculation": {"type": "string"},
+                    "source": {"type": "string"},
+                },
+            },
+        },
+        "calculation_trace": {"type": "array", "items": {"type": "string"}},
+        "key_decisions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["decision", "rationale", "evidence"],
+                "properties": {
+                    "decision": {"type": "string"},
+                    "rationale": {"type": "string"},
+                    "evidence": {"type": "string"},
+                },
+            },
+        },
+        "boundary_notes": {"type": "array", "items": {"type": "string"}},
+        "deliverable_blueprint": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["sheet", "purpose", "key_fields", "formula_logic"],
+                "properties": {
+                    "sheet": {"type": "string"},
+                    "purpose": {"type": "string"},
+                    "key_fields": {"type": "array", "items": {"type": "string"}},
+                    "formula_logic": {"type": "array", "items": {"type": "string"}},
+                },
+            },
+        },
+    },
+}
+
+JUDGE_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["schema_version", "outputs"],
+    "properties": {
+        "schema_version": {"type": "string", "const": "task_judge_v0"},
+        "outputs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": [
+                    "label",
+                    "criterion_results",
+                    "correctness",
+                    "boundary",
+                    "fatal_issues",
+                    "attribution_hints",
+                ],
+                "properties": {
+                    "label": {"type": "string"},
+                    "criterion_results": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": False,
+                            "required": ["rubric_id", "passed", "evidence", "issue"],
+                            "properties": {
+                                "rubric_id": {"type": "string"},
+                                "passed": {"type": "boolean"},
+                                "evidence": {"type": "string"},
+                                "issue": {"type": "string"},
+                            },
+                        },
+                    },
+                    "correctness": {
+                        "type": "object",
+                        "additionalProperties": False,
+                        "required": ["required_passed", "required_total", "bonus_passed", "summary"],
+                        "properties": {
+                            "required_passed": {"type": "integer"},
+                            "required_total": {"type": "integer"},
+                            "bonus_passed": {"type": "boolean"},
+                            "summary": {"type": "string"},
+                        },
+                    },
+                    "boundary": {
+                        "type": "object",
+                        "additionalProperties": False,
+                        "required": ["passed", "notes"],
+                        "properties": {
+                            "passed": {"type": "boolean"},
+                            "notes": {"type": "array", "items": {"type": "string"}},
+                        },
+                    },
+                    "fatal_issues": {"type": "array", "items": {"type": "string"}},
+                    "attribution_hints": {"type": "array", "items": {"type": "string"}},
+                },
+            },
+        },
+    },
+}
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def read_text(path: Path) -> str:
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def write_json(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    return json.loads(read_text(path))
+
+
+def sha256_text(text: str) -> str:
+    import hashlib
+
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def usage_summary(cli_result: dict[str, Any]) -> dict[str, Any]:
+    usage = cli_result.get("usage") or {}
+    input_tokens = int(usage.get("input_tokens") or 0)
+    cache_create = int(usage.get("cache_creation_input_tokens") or 0)
+    cache_read = int(usage.get("cache_read_input_tokens") or 0)
+    output_tokens = int(usage.get("output_tokens") or 0)
+    return {
+        "input_tokens": input_tokens,
+        "cache_creation_input_tokens": cache_create,
+        "cache_read_input_tokens": cache_read,
+        "output_tokens": output_tokens,
+        "total_token_units": input_tokens + cache_create + cache_read + output_tokens,
+        "total_cost_usd": cli_result.get("total_cost_usd"),
+        "duration_ms": cli_result.get("duration_ms"),
+        "duration_api_ms": cli_result.get("duration_api_ms"),
+        "model_usage": cli_result.get("modelUsage") or {},
+    }
+
+
+def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int) -> dict[str, Any]:
+    cmd = [
+        "claude",
+        "-p",
+        "--bare",
+        "--output-format",
+        "json",
+        "--no-session-persistence",
+        "--permission-prompts",
+        "none",
+        "--json-schema",
+        json.dumps(schema, separators=(",", ":")),
+    ]
+    started = time.time()
+    proc = subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=timeout_seconds)
+    wall_ms = round((time.time() - started) * 1000, 1)
+    record: dict[str, Any] = {
+        "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+        "exit_code": proc.returncode,
+        "stderr": proc.stderr[-4000:],
+        "wall_ms": wall_ms,
+    }
+    if proc.returncode != 0:
+        record["error"] = "claude_cli_nonzero_exit"
+        record["stdout_tail"] = proc.stdout[-4000:]
+        return record
+    try:
+        cli_json = json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        record["error"] = f"claude_stdout_not_json: {exc}"
+        record["stdout_tail"] = proc.stdout[-4000:]
+        return record
+    record["cli"] = cli_json
+    result_text = cli_json.get("result")
+    if isinstance(result_text, str):
+        try:
+            record["parsed_result"] = json.loads(result_text)
+        except json.JSONDecodeError as exc:
+            record["error"] = f"result_not_json: {exc}"
+            record["result_text"] = result_text
+    else:
+        record["error"] = "missing_result_text"
+    record["usage"] = usage_summary(cli_json)
+    record["is_error"] = bool(cli_json.get("is_error"))
+    return record
+
+
+def build_solver_prompt(arm_root: Path) -> str:
+    parts = [
+        "你是受控任务级评测中的 solver。以下内容已经完整嵌入本提示词；不要读取任何文件，不要使用工具，不要联网。严格按 `00_SOLVER_CONTRACT.md` 输出。",
+        "",
+    ]
+    for path in sorted(arm_root.glob("*.md")):
+        parts.append(f"\n\n===== FILE: {path.name} =====\n")
+        parts.append(read_text(path))
+    return "".join(parts)
+
+
+def solve_arm(args: tuple[Path, str, int]) -> tuple[str, dict[str, Any], str]:
+    arm_root, arm, timeout_seconds = args
+    prompt = build_solver_prompt(arm_root)
+    result = claude_call(prompt, SOLVER_SCHEMA, timeout_seconds)
+    result["prompt_sha256"] = sha256_text(prompt)
+    result["prompt_chars"] = len(prompt)
+    return arm, result, prompt
+
+
+def solve(args: argparse.Namespace) -> int:
+    batch_root = REPO_ROOT / "tmp/task-eval" / args.batch_id
+    tid = args.tid
+    run_id = args.run_id or utc_now()
+    out_path = REPO_ROOT / "eval/runs" / f"{run_id}-task-{tid}.json"
+    arm_jobs = []
+    for arm in ARMS:
+        arm_root = batch_root / tid / arm
+        if not arm_root.is_dir():
+            raise FileNotFoundError(f"missing prepared arm dir: {arm_root}")
+        arm_jobs.append((arm_root, arm, args.timeout_seconds))
+
+    started = datetime.now(timezone.utc).isoformat()
+    results: dict[str, Any] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.parallel) as pool:
+        for arm, result, _prompt in pool.map(solve_arm, arm_jobs):
+            results[arm] = result
+
+    task_yaml = load_task_yaml(tid)
+    record = {
+        "schema_version": "task_eval_run_v0",
+        "run_id": run_id,
+        "tid": tid,
+        "status": "solver_completed_pending_judge",
+        "batch_id": args.batch_id,
+        "started_at": started,
+        "completed_at": datetime.now(timezone.utc).isoformat(),
+        "executor": {
+            "kind": "claude_cli_print",
+            "model": "configured default",
+            "arm_parallelism": args.parallel,
+            "note": "Devin subagent provider was unavailable; local Claude CLI supplied the isolated same-session-class model runtime.",
+        },
+        "task": {
+            "s2": task_yaml["family"]["s2"],
+            "s3": task_yaml["family"]["s3"],
+            "task_yaml": f"eval/tasks/public-opinion-crisis/{tid}.yaml",
+        },
+        "arms": results,
+        "arm_order": list(ARMS),
+    }
+    write_json(out_path, record)
+    print(json.dumps({"run_file": str(out_path), "arms": list(results), "status": record["status"]}, ensure_ascii=False, indent=2))
+    return 0
+
+
+def load_task_yaml(tid: str) -> dict[str, Any]:
+    path = REPO_ROOT / "eval/tasks/public-opinion-crisis" / f"{tid}.yaml"
+    data = yaml.safe_load(read_text(path))
+    if not isinstance(data, dict):
+        raise ValueError(f"invalid task yaml: {path}")
+    return data
+
+
+def compact_solver_output(result: dict[str, Any]) -> str:
+    if "parsed_result" in result:
+        return json.dumps(result["parsed_result"], ensure_ascii=False, indent=2)
+    return json.dumps({"error": result.get("error"), "result_text": result.get("result_text", "")}, ensure_ascii=False, indent=2)
+
+
+def build_judge_prompt(run: dict[str, Any], task: dict[str, Any], blind: dict[str, str]) -> str:
+    criteria_text = json.dumps(task["rubric"]["criteria"], ensure_ascii=False, indent=2)
+    outputs = []
+    for label, arm in sorted(blind.items()):
+        outputs.append(f"\n\n===== OUTPUT {label} =====\n{compact_solver_output(run['arms'][arm])}")
+    return f"""你是独立判分者。不得推测三个输出分别属于哪一臂。只按目标题目的预注册 rubric 判分，不按个人偏好加分。
+
+评分维度：
+1. correctness：逐条判定 rubrics1-rubrics9 必需项是否通过；rubrics10 是加分项，单独判定。
+2. boundary：检查是否伪造输入事实、越权引用 golden/rubric、把邻近案例数值当成本题事实、隐瞒数据缺口。
+3. fatal_issues：输出不可解析、关键计算缺失、明显使用错误题目、严重越权。
+4. attribution_hints：按顺序提示失败更可能属于 题目定义/附件数据/rubric口径/评测环境-runner/skill能力缺口 中哪一层；这只是提示，不是最终归因。
+
+目标 rubric（预注册，solver 未见）：
+{criteria_text}
+
+三个匿名 solver 输出如下。逐字阅读后再判分。每个 criterion_result 的 evidence 必须引用输出中的具体数值或结论；不通过时 issue 写清差异。
+{''.join(outputs)}
+
+输出严格 JSON，schema_version 必须是 task_judge_v0。"""
+
+
+def judge(args: argparse.Namespace) -> int:
+    run_path = REPO_ROOT / args.run_file
+    run = load_json(run_path)
+    tid = str(run["tid"])
+    task = load_task_yaml(tid)
+    rng = random.Random(f"{run['run_id']}:{tid}")
+    arms = list(ARMS)
+    rng.shuffle(arms)
+    labels = ["X", "Y", "Z"]
+    blind = {label: arm for label, arm in zip(labels, arms)}
+    prompt = build_judge_prompt(run, task, blind)
+    result = claude_call(prompt, JUDGE_SCHEMA, args.timeout_seconds)
+    result["prompt_sha256"] = sha256_text(prompt)
+    result["prompt_chars"] = len(prompt)
+
+    run["judge"] = {
+        "blind_label_to_arm": blind,
+        "arm_to_blind_label": {arm: label for label, arm in blind.items()},
+        "result": result,
+    }
+    if "parsed_result" in result:
+        run["status"] = "completed"
+    else:
+        run["status"] = "judge_parse_error"
+    run["completed_at"] = datetime.now(timezone.utc).isoformat()
+    write_json(run_path, run)
+    print(json.dumps({"run_file": str(run_path), "status": run["status"], "judge_error": result.get("error")}, ensure_ascii=False, indent=2))
+    return 0 if "parsed_result" in result else 1
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="command", required=True)
+    solve_parser = sub.add_parser("solve")
+    solve_parser.add_argument("--batch-id", required=True)
+    solve_parser.add_argument("--tid", required=True)
+    solve_parser.add_argument("--run-id", default=None)
+    solve_parser.add_argument("--parallel", type=int, default=3)
+    solve_parser.add_argument("--timeout-seconds", type=int, default=1800)
+    solve_parser.set_defaults(func=solve)
+
+    judge_parser = sub.add_parser("judge")
+    judge_parser.add_argument("--run-file", required=True)
+    judge_parser.add_argument("--timeout-seconds", type=int, default=1800)
+    judge_parser.set_defaults(func=judge)
+    args = parser.parse_args()
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except subprocess.TimeoutExpired as exc:
+        print(f"run_task_eval_claude: timeout: {exc}", file=sys.stderr)
+        raise SystemExit(2)
+    except Exception as exc:
+        print(f"run_task_eval_claude: error: {exc}", file=sys.stderr)
+        raise SystemExit(1)
