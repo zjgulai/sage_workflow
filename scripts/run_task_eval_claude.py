@@ -271,6 +271,29 @@ def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int, base_
     return record
 
 
+def solver_contract_violations(result: dict[str, Any], contract_version: str) -> list[str]:
+    if contract_version != "v1":
+        return []
+    parsed = result.get("parsed_result")
+    if not isinstance(parsed, dict):
+        return []
+    violations = []
+    result_text = (result.get("cli") or {}).get("result")
+    if isinstance(result_text, str) and len(result_text) > 16000:
+        violations.append(f"result_chars_exceeds_16000:{len(result_text)}")
+    limits = {
+        "key_metrics": 22,
+        "calculation_trace": 12,
+        "key_decisions": 10,
+        "boundary_notes": 8,
+    }
+    for field, limit in limits.items():
+        value = parsed.get(field)
+        if isinstance(value, list) and len(value) > limit:
+            violations.append(f"{field}_exceeds_{limit}:{len(value)}")
+    return violations
+
+
 def solve_arm(args: tuple[Path, str, int, str | None, str, str | None]) -> tuple[str, dict[str, Any], str]:
     arm_root, arm, timeout_seconds, base_url, effort, cache_nonce = args
     prompt = build_solver_prompt(arm_root, cache_nonce)
@@ -282,6 +305,7 @@ def solve_arm(args: tuple[Path, str, int, str | None, str, str | None]) -> tuple
     result["prompt_sha256"] = sha256_text(prompt)
     result["prompt_chars"] = len(prompt)
     result["contract_version"] = contract_version
+    result["contract_violations"] = solver_contract_violations(result, contract_version)
     if cache_nonce:
         result["cache_nonce"] = cache_nonce
     return arm, result, prompt
