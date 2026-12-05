@@ -19,6 +19,8 @@ services:
     volumes:
       - ./layout:/app/layout:ro
       - ./skills:/app/skills:ro
+      - ./under_review_skill:/app/under_review_skill:ro
+      - ./archive:/app/archive:ro
       - ./xpert-skills:/app/xpert-skills:ro
       - ./data:/app/data
     env_file:

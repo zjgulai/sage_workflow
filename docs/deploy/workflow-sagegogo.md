@@ -23,6 +23,8 @@ Internet
 |---|---|---|
 | `./layout` | `/app/layout:ro` | 技能结构 CSV/YAML（只读） |
 | `./skills` | `/app/skills:ro` | 81 个正式 skill（只读） |
+| `./under_review_skill` | `/app/under_review_skill:ro` | 孵化区 skill（只读，lifecycle 页） |
+| `./archive` | `/app/archive:ro` | 归档 skill（只读，lifecycle 页） |
 | `./xpert-skills` | `/app/xpert-skills:ro` | 766 个 xpert skill 包 ~121MB（只读） |
 | `./data` | `/app/data` | SQLite `lute_starlink.db` + `uploads/`（读写，持久化） |
 
@@ -44,9 +46,13 @@ CORS_ORIGINS=https://workflow.sagegogo.com
 # 2. 服务器：同步源码（排除 .git/node_modules/.next/.venv/data/.env）
 rsync -avz --delete \
   --exclude .git --exclude node_modules --exclude .next --exclude .venv \
-  --exclude data --exclude .env --exclude tmp --exclude output \
+  --exclude /data --exclude /.env --exclude /tmp --exclude /output \
+  --exclude .playwright-cli --exclude test-results --exclude .DS_Store \
+  --exclude __pycache__ --exclude '*.pyc' \
   ~/project/lute_skills_starlink/ \
   root@81.68.192.59:/opt/sage-workflow/
+# 注意：exclude 必须带前导 / 锚定根目录——裸 `data` 会误删
+# src/backend/app/data/（org_taxonomy.json 等 API 数据，已踩过此坑）
 
 # 3. 服务器：写入 .env
 ssh root@81.68.192.59
