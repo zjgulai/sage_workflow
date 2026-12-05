@@ -33,6 +33,31 @@ python3 scripts/route_bench.py --tier lexical --changed --diff --gate
 
 首批 s2 家族「舆情与危机沟通工作流」三臂任务级评测已完成：4 个 tid × 3 臂 × 独立 judge。试点报告见 `eval/reports/2026-12-06-public-opinion-crisis-task-pilot.md`；聚合读数见 `eval/runs/20261206T1835Z-task-pilot-summary.json`。
 
+后续复跑约束：
+
+- `eval/tasks/public-opinion-crisis/consistency-errata-v1.yaml` 是 rubric ↔ 附件一致性 errata overlay；不得回填首轮成绩。
+- `eval/tasks/public-opinion-crisis/required-output-fields-v1.yaml` 是 v1 必报字段 overlay；只列字段名，不泄露正确值。
+- v0 输入包保持原口径；v1 输入包必须用独立 `--batch-id` 生成，不得覆盖 v0 输入包。
+
+```bash
+# 生成 v1 输入包（示例）
+python3 scripts/prepare_task_eval_inputs.py \
+  --cohort eval/tasks/public-opinion-crisis \
+  --batch-id pilot-v1-$(date -u +%Y%m%dT%H%M%SZ) \
+  --contract-version v1
+
+# 单 tid solver；单臂完成即落盘，失败后可 --resume
+python3 scripts/run_task_eval_claude.py solve \
+  --batch-id <batch> --tid <tid> \
+  --base-url http://127.0.0.1:3425 --effort medium --resume
+
+# cache 隔离成本测量：顺序执行，防止跨臂共享 prompt cache
+python3 scripts/run_task_eval_claude.py solve \
+  --batch-id <batch> --tid <tid> --run-id <ts>-costcal \
+  --parallel 1 --cache-isolated \
+  --base-url http://127.0.0.1:3425 --effort medium
+```
+
 ## 基线（2026-12-05 首跑）
 
 `lexical: n=408 hit@1=70.6% hit@3=79.9% hit@5=82.3% mrr=0.760 avoid_leak=7.8%`
