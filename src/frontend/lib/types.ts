@@ -210,6 +210,39 @@ export interface LifecycleData {
   counts: Record<LifecycleStage, number>;
 }
 
+export interface RoutingMiss {
+  query: string;
+  expected: string;
+  rank: number | null;
+  top3: string[];
+  avoid_leak: boolean;
+}
+
+export interface RoutingSkillScore {
+  hit1: number;
+  total: number;
+  rate: number;
+}
+
+export interface RoutingBenchData {
+  available: boolean;
+  reason?: string;
+  run_file?: string;
+  ts?: string;
+  n_cases?: number;
+  skills_in_catalog?: number;
+  hit_at_1?: number;
+  hit_at_3?: number;
+  hit_at_5?: number;
+  mrr?: number;
+  avoid_leak_rate?: number;
+  diff?: { fixed: unknown[]; regressed: unknown[]; still_missing: unknown[] } | null;
+  diff_vs?: string;
+  misses?: RoutingMiss[];
+  n_misses?: number;
+  skill_scores?: Record<string, RoutingSkillScore>;
+}
+
 export interface ScenarioS3 {
   count: number;
   tids: string[];

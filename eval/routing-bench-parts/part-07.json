@@ -1,0 +1,240 @@
+{
+  "kee-anchor-based-text-splitter": {
+    "positive": [
+      "扫描件合同里有些字被 OCR 识别错了，我想按“甲方签字”这类标记片段把正文切开",
+      "这份带【章节】标记的长文档需要严格按标记位置分段，原文一个字符都不能改动",
+      "OCR 文本里的锚点词有轻微错别字，帮我用模糊匹配定位后精确切分"
+    ],
+    "hard_negative": [
+      {
+        "query": "把这本 Markdown 技术书按章节结构切成带标题路径的语义块，用于建 RAG 库",
+        "belongs_to": "kee-semantic-document-chunker"
+      },
+      {
+        "query": "先给整本书的每个段落打个知识密度分，找出真正值得细读的部分再决定怎么切",
+        "belongs_to": "kee-semantic-density-analyzer"
+      }
+    ]
+  },
+  "kee-knowledge-similarity-analyzer": {
+    "positive": [
+      "知识库里攒了几百条经验条目，帮我找出内容重复或互相矛盾的，准备合并清理",
+      "想给现有知识单元建关联，判断哪些条目应用场景相同但输出结论不一致",
+      "融合两批知识单元前，先从场景、执行逻辑、输出结果三个维度评估它们的相似程度"
+    ],
+    "hard_negative": [
+      {
+        "query": "把库里上千个知识单元按标签重叠度自动聚成若干组，方便后续批量处理",
+        "belongs_to": "kee-semantic-bucketer"
+      },
+      {
+        "query": "多来源标签有“ROI”“投资回报率”“roi”几种写法，帮我统一成标准术语表",
+        "belongs_to": "kee-taxonomy-normalizer"
+      }
+    ]
+  },
+  "kee-mece-knowledge-extractor": {
+    "positive": [
+      "把这本运筹学教材的内容提取成结构化知识条目，要求互斥且不遗漏，供后续建库",
+      "需要把一批行业白皮书转成带来源定位的知识单元 JSON，每条都能追溯出自哪一段",
+      "为 RAG 训练准备语料，希望每个知识点都拆成可复用的结构化 SKU 格式"
+    ],
+    "hard_negative": [
+      {
+        "query": "读完这本书后帮我提炼 3 个可迁移的思维模型，并设计每天 5 分钟的行动清单",
+        "belongs_to": "com-knowledge-extractor"
+      },
+      {
+        "query": "先把整本 Markdown 书稿按章节切成语义完整的块，再谈后面的知识提取",
+        "belongs_to": "kee-semantic-document-chunker"
+      }
+    ]
+  },
+  "kee-semantic-bucketer": {
+    "positive": [
+      "库里有两千多条知识单元，想按主题自动分桶，先粗分再把过大的组递归细分",
+      "准备批量生成 Skill 前，先把知识单元按标签相似度聚成逻辑分组",
+      "帮我发现知识库里自然形成的聚类模式，构建一份层次化的知识目录"
+    ],
+    "hard_negative": [
+      {
+        "query": "计算知识单元两两之间的相似度，标记出重复、冲突和彼此独立的关系",
+        "belongs_to": "kee-knowledge-similarity-analyzer"
+      },
+      {
+        "query": "把各来源的领域标签统一写法，比如把中英文同义标签合并成一套受控词表",
+        "belongs_to": "kee-taxonomy-normalizer"
+      }
+    ]
+  },
+  "kee-semantic-density-analyzer": {
+    "positive": [
+      "这本厚书有八百多页，帮我评估哪些章节知识密度最高，生成热力图辅助选读",
+      "筛选语料时想先算每段的逻辑密度、实体密度和结构密度，再用模型校准打分",
+      "建 RAG 库前先给文档分块打分，密度低的段落直接丢弃不进索引"
+    ],
+    "hard_negative": [
+      {
+        "query": "把这本专业书按 MECE 原则拆成结构化知识单元，每条都保留来源行号",
+        "belongs_to": "kee-mece-knowledge-extractor"
+      },
+      {
+        "query": "找出知识库里语义重复或互相矛盾的条目，输出合并和分支建议",
+        "belongs_to": "kee-knowledge-similarity-analyzer"
+      }
+    ]
+  },
+  "kee-semantic-document-chunker": {
+    "positive": [
+      "这份十几万字的 Markdown 论文需要切成适合喂给模型的块，章节边界不能被拆散",
+      "构建 RAG 知识库时想保留文档标题层级和父子关系，每个块都带上路径信息",
+      "某个超长章节超过 token 上限，帮我在保持段落完整的前提下递归细分"
+    ],
+    "hard_negative": [
+      {
+        "query": "OCR 文本里锚点词有识别误差，按标记片段模糊定位后精确切分原文",
+        "belongs_to": "kee-anchor-based-text-splitter"
+      },
+      {
+        "query": "给每个文本块算知识密度分，看看哪些块含金量高值得优先处理",
+        "belongs_to": "kee-semantic-density-analyzer"
+      }
+    ]
+  },
+  "kee-taxonomy-normalizer": {
+    "positive": [
+      "三个部门各自维护的标签表混在一起了，把“财务分析”“financial analysis”“Financial Analysis”统一起来",
+      "需要给知识库建一套受控词表，同义词、单复数和中英文变体都要归并",
+      "中英文术语混用导致检索不准，帮我做术语归一化，严格模式只合并完全相同的概念"
+    ],
+    "hard_negative": [
+      {
+        "query": "按标签重叠度把几千个知识单元自动分成若干桶，方便后续批量生成",
+        "belongs_to": "kee-semantic-bucketer"
+      },
+      {
+        "query": "知识库里有些条目场景相同但结论互相冲突，帮我检测并标记出来",
+        "belongs_to": "kee-knowledge-similarity-analyzer"
+      }
+    ]
+  },
+  "lute-llm-tech-research": {
+    "positive": [
+      "帮我汇总一下本周 Cursor 和 Claude Code 有哪些值得关注的新用法，出一份 Markdown 简报",
+      "最近 Claude Code Skills 生态有什么新技巧？帮我去重查证后整理成可实践的建议",
+      "我想跟踪 MCP 和 Agents 方向最近一周的动态，区分可靠消息和待验证传闻"
+    ],
+    "hard_negative": [
+      {
+        "query": "我装了上百个 skill，想按项目分组启停，减少互相误触发和上下文污染",
+        "belongs_to": "lute-skills-manage"
+      },
+      {
+        "query": "帮我评估刚写完的 skill 质量，看看 description 触发词覆盖得怎么样",
+        "belongs_to": "lute-skills-eval"
+      }
+    ]
+  },
+  "lute-skills-creator": {
+    "positive": [
+      "我想把一套重复用了很多次的工作流沉淀成 skill，要求先跑 Iron Law 测试再发布",
+      "帮我设计一个处理 CSV 导入的 skill，description 要写成路由触发器而不是功能摘要",
+      "需要把现有 skill 按 Technique、Pattern、Reference 分类，并按渐进式披露重构"
+    ],
+    "hard_negative": [
+      {
+        "query": "对已经写好的 skill 做六维度评分，输出 YAML 格式的评估报告",
+        "belongs_to": "lute-skills-eval"
+      },
+      {
+        "query": "拿到评估报告后，帮我自动修复 frontmatter 里的格式问题并验证评分提升",
+        "belongs_to": "lute-skills-opt"
+      }
+    ]
+  },
+  "lute-skills-doctor": {
+    "positive": [
+      "skills/ 目录下有几个 skill 根目录散落着 .py 和 .md 文件，帮我检测并归类到对应目录",
+      "批量检查全部 skill，找出缺 README 或 references 目录的，先预览修复计划再动手",
+      "这个 skill 的 SKILL.md 里引用的路径已经失效了，帮我修复并同步更新引用"
+    ],
+    "hard_negative": [
+      {
+        "query": "评估这个 skill 的正文质量，看看工作流写得清不清楚、有没有方法论同质化",
+        "belongs_to": "lute-skills-eval"
+      },
+      {
+        "query": "按上次的评估报告优化这个 skill 的 description 和核心流程，目标评分 85 分以上",
+        "belongs_to": "lute-skills-opt"
+      }
+    ]
+  },
+  "lute-skills-eval": {
+    "positive": [
+      "帮我给新写的 skill 打个质量分，看 description 会不会误触发漏触发，输出结构化报告",
+      "这个 skill 发布前要过质量门槛，帮我做 schema 合规检查和方法论审计",
+      "批量评估 skills/ 下所有 skill，按分数排序列出需要优先修复的清单"
+    ],
+    "hard_negative": [
+      {
+        "query": "帮我从零创建一个新的 skill，要求带 Iron Law 测试和 CSO 优化的完整流程",
+        "belongs_to": "lute-skills-creator"
+      },
+      {
+        "query": "skill 根目录混进了几个脚本文件，帮我迁移到 scripts/ 并更新 SKILL.md 里的引用",
+        "belongs_to": "lute-skills-doctor"
+      }
+    ]
+  },
+  "lute-skills-manage": {
+    "positive": [
+      "我装了上百个 skill，想按项目分组管理，切换项目时只加载对应的那一批",
+      "不同项目的 skill 互相误触发太严重了，帮我做项目级隔离和批量启停",
+      "帮我配置一个电商 listing 项目只启用相关 skill，降低 token 消耗和切换成本"
+    ],
+    "hard_negative": [
+      {
+        "query": "批量扫描所有 skill 目录结构，自动补齐缺失的 README 和 manifest 模板",
+        "belongs_to": "lute-skills-doctor"
+      },
+      {
+        "query": "把这个 skill 的正文按评估报告里的问题清单优化一遍，提升它的评分",
+        "belongs_to": "lute-skills-opt"
+      }
+    ]
+  },
+  "lute-skills-opt": {
+    "positive": [
+      "拿到 eval 生成的 YAML 报告了，帮我按里面的问题清单批量修复并验证评分",
+      "这个 skill 评分只有 72 分，需要系统性优化到 85 分以上，能自动修的先修",
+      "description 写得像功能摘要不像触发器，帮我改成路由导向并先给我看 diff"
+    ],
+    "hard_negative": [
+      {
+        "query": "先对这个 skill 做一遍六维度质量评估，生成报告之后再决定怎么改",
+        "belongs_to": "lute-skills-eval"
+      },
+      {
+        "query": "skill 根目录缺了 references 目录，辅助文件也散落一地，帮我整理结构",
+        "belongs_to": "lute-skills-doctor"
+      }
+    ]
+  },
+  "com-knowledge-extractor": {
+    "positive": [
+      "读完《穷查理宝典》后帮我深度消化一下，提炼可迁移的思维模型和每日行动清单",
+      "这本书我总觉得看得懂做不到，帮我按判断、拆解、转化的完整流程分析一遍",
+      "帮我判断这本投资书的论证是否站得住脚，值不值得花时间精读"
+    ],
+    "hard_negative": [
+      {
+        "query": "把这份技术白皮书拆成结构化知识单元，每条都带来源定位，供知识库使用",
+        "belongs_to": "kee-mece-knowledge-extractor"
+      },
+      {
+        "query": "分析这批用户评论里的高频诉求和情绪倾向，输出洞察报告",
+        "belongs_to": "da-voc-sentiment-analyzer"
+      }
+    ]
+  }
+}

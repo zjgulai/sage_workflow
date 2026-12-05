@@ -164,6 +164,16 @@ skill 的诞生有两条真实路径，按来源选用：
 
 **晋升时的硬性要求不降级**：无论 L1/L2/L3，晋升 `skills/` 都必须过 `validate-skill.py --strict` + `lute-skills-eval` 内容评估（≥85）。分级决定的是「上线前验证投入」，不是「上线后标准」。
 
+### 4.3 路由门禁（routing bench，ADR-0003 M3-L1）
+
+L1/L2/L3 评的是「skill 做得好不好」，路由基准评的是「skill 会不会被正确触发」——两者正交，全部正式 skill 都适用。
+
+- **基准集**：`eval/routing-bench.json`，81 个正式 skill ×（3 条正例 + 2 条 hard-negative），查询为真实用户口吻、不得照抄 description。新增/修改 skill 的路由用例走 `eval/routing-bench-parts/` 分片 + `scripts/build_routing_bench.py` 合并校验。
+- **跑分**：`python3 scripts/route_bench.py --tier lexical`（离线词法秒筛，CI 可跑）；`--tier llm` 为可选 LLM 抽检（需 `OPENAI_API_KEY`）。结果落盘 `eval/runs/<ts>-<tier>.json`，自动与上次同 tier run 做 diff（FIXED / REGRESS / still_missing）。
+- **门禁**：改动 `skills/*/SKILL.md` 的 description / triggers / when_not_to_use / business_scenarios 等路由字段后，必须跑 `--diff`（或 `--gate`）确认无 REGRESS、hit@1 不低于基线，读数随提交进仓。
+- **读数展示**：`GET /api/lifecycle/routing` 暴露最近一次 run 摘要 + 逐 skill 命中率 + 未命中清单，生命周期页「路由基准」卡片可视化。
+- **阈值纪律**：首版不设绝对分数线（基线即现状）；任何 description 改动只允许「不退化」。待基线稳定后再按 Sanbao 惯例设 ≥95% 严格命中线。
+
 ## 5. 迭代机制（两段式）
 
 ### 5.1 上线前：eval-opt 循环

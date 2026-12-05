@@ -5,6 +5,7 @@ import {
   HomeStats,
   JobDetail,
   LifecycleData,
+  RoutingBenchData,
   ReportData,
   RouteIntentResult,
   ScenarioData,
@@ -106,6 +107,7 @@ export const api = {
 
   // Lifecycle
   getLifecycle: async () => fetchAPI<LifecycleData>("/api/lifecycle"),
+  getLifecycleRouting: async () => fetchAPI<RoutingBenchData>("/api/lifecycle/routing"),
 
   // Scenarios
   getScenarios: async () => fetchAPI<ScenarioData>("/api/scenarios"),

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import os
+from datetime import datetime
 from pathlib import Path
 
 import yaml
@@ -90,3 +92,69 @@ async def get_lifecycle(settings: Settings = Depends(get_settings)) -> dict:
     for item in items:
         counts[item["stage"]] += 1
     return {"items": items, "counts": counts}
+
+
+def _latest_routing_run(repo_root: Path) -> dict | None:
+    runs_dir = repo_root / "eval" / "runs"
+    if not runs_dir.is_dir():
+        return None
+    candidates = []
+    for p in runs_dir.glob("*.json"):
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        lex = data.get("lexical")
+        if isinstance(lex, dict) and lex.get("n_cases"):
+            candidates.append((p.stat().st_mtime, p.name, data))
+    if not candidates:
+        return None
+    _, name, data = max(candidates, key=lambda t: t[0])
+    lex = data["lexical"]
+    misses = [
+        {
+            "query": c.get("query", ""),
+            "expected": c.get("expected", ""),
+            "rank": c.get("rank"),
+            "top3": c.get("top3", []),
+            "avoid_leak": c.get("avoid_leak", False),
+        }
+        for c in lex.get("cases", [])
+        if not c.get("hit1")
+    ]
+    per_skill: dict[str, dict] = {}
+    for c in lex.get("cases", []):
+        exp = c.get("expected", "")
+        slot = per_skill.setdefault(exp, {"total": 0, "hit1": 0})
+        slot["total"] += 1
+        slot["hit1"] += int(bool(c.get("hit1")))
+    skill_scores = {
+        name: {"hit1": s["hit1"], "total": s["total"], "rate": round(s["hit1"] / s["total"], 3)}
+        for name, s in sorted(per_skill.items())
+        if s["total"]
+    }
+    return {
+        "available": True,
+        "run_file": name,
+        "ts": data.get("ts", ""),
+        "n_cases": lex.get("n_cases", 0),
+        "skills_in_catalog": data.get("skills_in_catalog", 0),
+        "hit_at_1": lex.get("hit@1"),
+        "hit_at_3": lex.get("hit@3"),
+        "hit_at_5": lex.get("hit@5"),
+        "mrr": lex.get("mrr"),
+        "avoid_leak_rate": lex.get("avoid_leak_rate"),
+        "diff": data.get("diff"),
+        "diff_vs": data.get("diff_vs"),
+        "misses": misses[:100],
+        "n_misses": len(misses),
+        "skill_scores": skill_scores,
+    }
+
+
+@router.get("/lifecycle/routing")
+async def get_lifecycle_routing(settings: Settings = Depends(get_settings)) -> dict:
+    run = _latest_routing_run(settings.repository_root)
+    if run is None:
+        return {"available": False, "reason": "no routing bench run found — run scripts/route_bench.py"}
+    return run

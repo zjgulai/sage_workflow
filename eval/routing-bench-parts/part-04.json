@@ -1,0 +1,134 @@
+{
+  "gtm-gtm-strategy-planner": {
+    "positive": [
+      "我们准备把现有产品推向东南亚市场，需要一份完整的市场进入和上市策略",
+      "新品蓝牙音箱Q3上市，预算20万，帮我规划渠道、定价和上市时间表",
+      "想做一份GTM计划文档，包含KPI指标、物料清单和预算分配，目标美国市场首发"
+    ],
+    "hard_negative": [
+      {"query": "新产品冷启动阶段怎么获取第一批种子用户，设计增长实验和病毒传播机制", "belongs_to": "mkt-launch-strategy"},
+      {"query": "帮我写一套新品上市的营销物料，包括广告图、邮件和社媒内容", "belongs_to": "bm-marketing-content-suite"}
+    ]
+  },
+  "gtm-icp-profiler": {
+    "positive": [
+      "我们的SaaS工具想找准目标客户，帮我定义理想客户画像，包括人群特征和痛点",
+      "做一份B2B客户画像卡片，描述他们的行为习惯、购买动机和触达渠道",
+      "这个价位的产品主要卖给谁？帮我做市场细分和目标客群分析"
+    ],
+    "hard_negative": [
+      {"query": "对比我们和主要竞品在功能、定价上的差异，做一张竞品分析矩阵", "belongs_to": "mkt-competitor-alternatives"},
+      {"query": "从几千条用户评价里分析客户到底为什么购买，挖掘真实购买动机", "belongs_to": "pp-jtbd-analyzer"}
+    ]
+  },
+  "gtm-outreach-automation": {
+    "positive": [
+      "要联系100个家居类KOL做产品合作，设计从筛选到邀约再到跟进的完整触达流程",
+      "我们做跨境品牌，想批量开发海外B2B代理商，规划LinkedIn加邮件的多渠道外联节奏",
+      "设计一套达人邀约的自动化流程，包括个性化话术、跟进序列和CRM落地方案"
+    ],
+    "hard_negative": [
+      {"query": "帮我写一封给采购负责人的冷邮件，主题和正文都要，再附三封跟进邮件", "belongs_to": "mkt-cold-email"},
+      {"query": "新注册用户的欢迎邮件流程要设计，三到五封引导邮件加首购优惠", "belongs_to": "mkt-email-sequence"}
+    ]
+  },
+  "mkt-ad-creative": {
+    "positive": [
+      "Facebook上要投一款保温杯，帮我写三版不同角度的广告文案做A/B测试",
+      "TikTok短视频广告需要创意概念方向，产品是给年轻人的便携榨汁机",
+      "Google搜索广告标题点击率太低，帮我优化现有标题"
+    ],
+    "hard_negative": [
+      {"query": "三个渠道的广告预算怎么分？当前ROAS只有0.8，帮我诊断账户问题", "belongs_to": "mkt-paid-ads"},
+      {"query": "Instagram账号每周要发内容，帮我排一个月的社媒内容日历", "belongs_to": "mkt-social-content"}
+    ]
+  },
+  "mkt-cold-email": {
+    "positive": [
+      "我要给一批SaaS公司的CEO发开发信，介绍我们的产品，帮我写首封和跟进序列",
+      "帮我写一封合作伙伴邀约邮件，我们想谈渠道分销合作",
+      "收到潜在客户回复说有兴趣但要再看看，帮我写异议处理的回复邮件"
+    ],
+    "hard_negative": [
+      {"query": "新用户注册后要发欢迎邮件，还要做弃购挽回，帮我设计整套邮件自动化流程", "belongs_to": "mkt-email-sequence"},
+      {"query": "要联系200个宠物博主做测评合作，除了邮件还要私信和电话跟进，设计整套触达节奏", "belongs_to": "gtm-outreach-automation"}
+    ]
+  },
+  "mkt-competitor-alternatives": {
+    "positive": [
+      "客户总拿我们和某大牌竞品比较，帮我做一份差异化对比话术",
+      "想做一个竞品替代方案的落地页，对标两家主要竞品写差异化定位文案",
+      "分析三家竞品的功能、定价和目标人群，输出竞品对比矩阵和定位建议"
+    ],
+    "hard_negative": [
+      {"query": "分析竞品网站的关键词排名和外链情况，找出我们可以超越的SEO机会", "belongs_to": "seo-competitor-analyzer"},
+      {"query": "帮我定义产品的理想客户画像，包括年龄收入、使用场景和触达渠道", "belongs_to": "gtm-icp-profiler"}
+    ]
+  },
+  "mkt-copywriting": {
+    "positive": [
+      "帮我们写产品落地页文案，主打痛点解决，目标是提升注册转化",
+      "公司成立五周年，想讲一个品牌故事，用于官网关于我们页面",
+      "帮我们写商品详情页的卖点文案，突出保温12小时的核心卖点"
+    ],
+    "hard_negative": [
+      {"query": "Facebook广告需要三版不同卖点角度的投放文案做A/B测试", "belongs_to": "mkt-ad-creative"},
+      {"query": "设计一套新客欢迎邮件序列，从注册到首次购买共五封", "belongs_to": "mkt-email-sequence"}
+    ]
+  },
+  "mkt-cro-optimization": {
+    "positive": [
+      "落地页转化率只有1.2%，帮我诊断问题并给出优化优先级清单",
+      "注册到付费的漏斗在第二步流失最严重，分析原因并设计A/B测试方案",
+      "结账表单字段太多导致放弃率高，帮我优化表单和移动端体验"
+    ],
+    "hard_negative": [
+      {"query": "各平台广告账户ROAS不达标，帮我做广告审计并给出预算重分配建议", "belongs_to": "mkt-paid-ads"},
+      {"query": "我们官网首屏加载要5秒，PageSpeed分数很低，帮我做技术优化", "belongs_to": "seo-technical-audit"}
+    ]
+  },
+  "mkt-email-sequence": {
+    "positive": [
+      "新用户注册后要发三到五封欢迎邮件，逐步引导完成首次购买",
+      "购物车加购没付款的客户太多，设计一套弃购挽回邮件流程",
+      "三个月没下单的老客户怎么唤醒？设计复购激活邮件序列"
+    ],
+    "hard_negative": [
+      {"query": "帮我写一封开发信给潜在B端客户，附两封跟进邮件", "belongs_to": "mkt-cold-email"},
+      {"query": "帮我写本月品牌newsletter的内容，包含产品动态和行业干货", "belongs_to": "bm-marketing-content-suite"}
+    ]
+  },
+  "mkt-launch-strategy": {
+    "positive": [
+      "新App要冷启动，目标是三个月内获取一万注册用户，帮我设计种子用户获取和增长实验",
+      "产品下个月发布，帮我做完整的发布计划：预热、发布日、放大期的时间线和渠道安排",
+      "想为这次众筹启动设计GTM方案，包括渠道分发和增长实验优先级"
+    ],
+    "hard_negative": [
+      {"query": "新品进入德国市场，需要定价策略、渠道计划和上市KPI的完整GTM文档", "belongs_to": "gtm-gtm-strategy-planner"},
+      {"query": "产品已经上线两周，落地页转化率低，帮我做CRO优化提升注册转化", "belongs_to": "mkt-cro-optimization"}
+    ]
+  },
+  "mkt-main-hub": {
+    "positive": [
+      "我们要给新品做全渠道营销推广，广告、邮件、社媒都涉及，不知道从哪开始，帮我整体规划",
+      "双十一大促想把广告投放、邮件序列和社媒内容串成一套营销工作流，帮我编排",
+      "营销这块比较杂，帮我梳理一下有哪些营销技能可以用，给个整体方案"
+    ],
+    "hard_negative": [
+      {"query": "帮我写三版Facebook广告文案做A/B测试，突出降噪卖点", "belongs_to": "mkt-ad-creative"},
+      {"query": "设计一套购物车弃购挽回的邮件自动化序列", "belongs_to": "mkt-email-sequence"}
+    ]
+  },
+  "mkt-paid-ads": {
+    "positive": [
+      "Google和Meta两个平台的广告账户一起审计，ROAS只有0.9，找出浪费花费的地方",
+      "月预算10万，帮我做渠道间预算分配和出价策略优化",
+      "TikTok广告受众太泛，帮我设计lookalike和再营销受众分层方案"
+    ],
+    "hard_negative": [
+      {"query": "Amazon后台SP广告ACoS飙到45%，帮我分析搜索词报告给出否定词建议", "belongs_to": "so-amazon-ppc-analyzer"},
+      {"query": "帮我写三版Google搜索广告标题，测试哪个点击率更高", "belongs_to": "mkt-ad-creative"}
+    ]
+  }
+}

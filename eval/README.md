@@ -1,0 +1,51 @@
+# Routing Bench（路由基准）
+
+衡量「用户自然语言查询 → 正确 skill」的可路由性。规范见 `docs/workflows/skill-lifecycle-workflow.md` §4.3，方案见 `docs/adr/ADR-0003-skill-lifecycle-full-program.md` M3-L1。
+
+## 文件
+
+| 文件 | 作用 |
+|---|---|
+| `routing-bench.json` | 合并后的基准集（生成物，勿手改）：81 skill × (3 正例 + 2 hard-negative) = 408 例 |
+| `routing-bench-parts/part-*.json` | 分片源文件：新增用例改这里，再跑 merge |
+| `runs/<ts>-<tier>.json` | 每次跑分的完整读数（落盘进仓，可 diff） |
+
+## 用法
+
+```bash
+# 合并分片 → routing-bench.json（校验：skill 全覆盖、belongs_to 合法、无冲突断言）
+python3 scripts/build_routing_bench.py
+
+# 跑分（lexical 离线词法；llm 需 OPENAI_API_KEY）
+python3 scripts/route_bench.py --tier lexical
+python3 scripts/route_bench.py --tier llm --limit 50   # 冒烟
+python3 scripts/route_bench.py --tier both
+
+# 改动 skill 路由字段后的门禁：只跑受影响 skill 的用例 + 与上次 diff
+python3 scripts/route_bench.py --tier lexical --changed --diff --gate
+```
+
+- `--diff`：与最近一次同 tier run 对比，输出 FIXED / REGRESS / still_missing。
+- `--gate`：出现 REGRESS 或 hit@1 低于基线 → exit 1。
+- `--changed`：按 `git status skills/` 圈定受影响 skill 的用例子集。
+
+## 基线（2026-12-05 首跑）
+
+`lexical: n=408 hit@1=70.6% hit@3=79.9% hit@5=82.3% mrr=0.760 avoid_leak=7.8%`
+
+基线即现状地板：此后任何 description/triggers/when_not_to_use/business_scenarios 改动只允许不退化。待基线稳定后再设 Sanbao 式 ≥95% 严格命中线。
+
+## 已知高混淆区（基准生成时子代理标注，供 M4 description 优化参考）
+
+按混淆风险排序，均为 frontmatter 路由字段层面的真实歧义：
+
+1. **cbec-amazon-listing-expert ↔ so-amazon-listing-optimizer**：触发词几乎一致；cbec 实为 Momcozy 母婴品牌私有语境，so- 为通用版——非母婴查询两边都命中。
+2. **价格监控三件套**：ecom-platform-price-monitor ↔ so-ecommerce-price-monitor ↔ so-amazon-competitor-monitor，description 近义。
+3. **选品/可行性三角**：cbec-market-insight-selector ↔ cbec-market-viability-auditor ↔ cbec-category-sourcing-report ↔ cbec-product-data-analyzer ↔ pp-product-research-matrix ↔ cross-border-product-selection（后者名不副实，实为 SKU 页面数据提取）。
+4. **VOC 四层**：voc-single-post-intelligence-mining（单帖）↔ cbec-customer-voice-analyzer（跨平台）↔ da-voc-sentiment-analyzer（批量情感）↔ da-social-sentiment-tracker（长期监控）。
+5. **GTM/MKT 缠绕**：gtm-gtm-strategy-planner ↔ mkt-launch-strategy；gtm-outreach-automation ↔ mkt-cold-email ↔ mkt-email-sequence；mkt-paid-ads ↔ so-amazon-ppc-analyzer（Amazon Ads 两边都沾）。
+6. **kee-* 七件套**：chunker↔anchor-splitter（都做切分，靠「锚点是否用户显式给出」区分但 description 未写清）；analyzer↔bucketer↔taxonomy-normalizer（都涉相似/分组）；mece-extractor↔com-knowledge-extractor（都叫知识提取）。
+7. **lute-* 管线三件套**：eval↔opt↔doctor（「检查/修复 skill 问题」字面高度重叠）；manage↔doctor（都含「批量」）。
+8. **hub 型吸量**：ecom-main-hub / mkt-main-hub / scm-main-hub / seo-main-hub 自述「单一明确需求不要路由到我」，但 description 仍吸走部分单点查询。
+9. **语言不一致**：scm-logistics-tracker、company-research 等 description 为纯英文，在中文查询为主的语料里召回偏弱。
+10. **文档笔误**：so-amazon-competitor-monitor 的「相关 Skills」把 so-ecommerce-price-monitor 标为「物流成本对比」（应为价格监控）；ecom-main-hub 称编排 5 个子 skill 实列 4 个；pp-jtbd-analyzer 的 When Not to Use 引用了不在库的 `claude-ecom`。

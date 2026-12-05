@@ -1,0 +1,134 @@
+{
+  "scm-inventory-forecaster": {
+    "positive": [
+      "双11备货季快到了，去年这个品类卖了两万多件，今年预计涨三成，帮我算下各SKU该备多少",
+      "这款夏季凉拖最近周销跌到每天六十单，手头还有四百件库存，要不要再下一批货？",
+      "把各仓库的库存周转天数和近90天销量拉出来，帮我看看哪些SKU已经积压该清"
+    ],
+    "hard_negative": [
+      {"query": "这个1688店铺帮我做个尽调：成立时间、纠纷记录、产能和资质都核实一下", "belongs_to": "scm-supplier-evaluator"},
+      {"query": "我们每月从义乌发两吨货到广州，现在快递报价涨了，帮我比一下专线和德邦的成本", "belongs_to": "scm-logistics-optimizer"}
+    ]
+  },
+  "scm-logistics-optimizer": {
+    "positive": [
+      "深圳仓要发一批三公斤的小家电到洛杉矶，云途、燕文和DHL的时效和运费帮我对比一下",
+      "义乌发广州，五百公斤家居用品纸箱装的，三天内必须到，帮我出几套方案比比价",
+      "每月固定往华北仓调货二十吨，现在的零担快递太贵，帮我看看有没有更省的运输方式"
+    ],
+    "hard_negative": [
+      {"query": "顺丰单号SF12345678现在到哪了？客户催着问预计明天能不能到", "belongs_to": "scm-logistics-tracker"},
+      {"query": "新开发的收纳箱供应商报价比原来低两成，但我不太放心，帮我查查这家厂靠不靠谱", "belongs_to": "scm-supplier-evaluator"}
+    ]
+  },
+  "scm-logistics-tracker": {
+    "positive": [
+      "顺丰单号SF888777666现在到哪了？昨天显示在分拨中心，今天能派送吗",
+      "这批海运货走了二十五天还没签收，帮我查查是不是卡在清关，运单号MO123456",
+      "我手里有四个不同快递公司的包裹，帮我一起查一下状态，看看有没有延误的"
+    ],
+    "hard_negative": [
+      {"query": "深圳到洛杉矶的跨境小包用哪条专线划算？帮我对比时效、运费和清关方式", "belongs_to": "scm-logistics-optimizer"},
+      {"query": "明年Q2要备四千件新款背包，帮我按历史销量算一下安全库存和补货节奏", "belongs_to": "scm-inventory-forecaster"}
+    ]
+  },
+  "scm-main-hub": {
+    "positive": [
+      "下个月要上一个新款保温杯，供应链从头帮我捋一遍：备多少货、找什么工厂、怎么入仓",
+      "618大促前帮我把供应链风险整体过一遍：库存水位、现有供应商产能、物流入库安排",
+      "最近感觉供应链有点乱，采购、仓储、物流的数据对不上，帮我理一理该怎么搭协作流程"
+    ],
+    "hard_negative": [
+      {"query": "这家1688店铺的资质、历史纠纷和实际产能帮我核实一下，考虑长期合作", "belongs_to": "scm-supplier-evaluator"},
+      {"query": "帮我看看这批从义乌发出的货现在到哪了，单号YT987654321", "belongs_to": "scm-logistics-tracker"}
+    ]
+  },
+  "scm-supplier-evaluator": {
+    "positive": [
+      "想从1688找家收纳用品厂，先帮我查一下这家店铺的资质、纠纷和产能",
+      "这家新供应商报价低三成，但听说交期经常拖，帮我做个背景调查评估下风险",
+      "新款背包要开发两家备选供应商，手里有三家候选，帮我出个对比评估排序"
+    ],
+    "hard_negative": [
+      {"query": "这款收纳箱的安全库存该设多少？帮我算一下再订货点和经济订货量", "belongs_to": "scm-inventory-forecaster"},
+      {"query": "每月从义乌发两吨货到广州零售仓，现在快递贵得离谱，帮我看看能不能换专线", "belongs_to": "scm-logistics-optimizer"}
+    ]
+  },
+  "so-amazon-competitor-monitor": {
+    "positive": [
+      "帮我盯着这三个竞品ASIN，这周谁降价了、谁在做秒杀、谁改了listing都告诉我",
+      "对手上个月突然冲进Best Sellers了，帮我看看他价格、评价和广告有没有什么变化",
+      "一直抢我Buy Box的那个卖家又降了五毛，我想知道他最近的价格波动规律和促销节奏"
+    ],
+    "hard_negative": [
+      {"query": "帮我把自家瑜伽垫的Amazon listing标题和五点描述重写一下，转化率只有1.8%", "belongs_to": "so-amazon-listing-optimizer"},
+      {"query": "做一份竞品深度情报：这家头部卖家的供应链、定价策略和品牌打法全都要拆", "belongs_to": "pp-competitor-intelligence"}
+    ]
+  },
+  "so-amazon-listing-optimizer": {
+    "positive": [
+      "新品要上Amazon美国站，帮我把标题、五点描述、后台搜索词和A+页面文案都写好",
+      "这个露营灯listing点击率只有0.7%，帮我诊断下标题和卖点哪里出了问题",
+      "参考竞品B0ABC123的写法，帮我把我们家瑜伽垫的listing重写一遍，突出防滑卖点"
+    ],
+    "hard_negative": [
+      {"query": "我们是做母婴产品的品牌，要按品牌调性重写Amazon详情页和主图策略，突出安全和温和感", "belongs_to": "cbec-amazon-listing-expert"},
+      {"query": "同一个蓝牙音箱要同时铺到Amazon、Shopify和eBay，帮我生成三平台各自的listing文案", "belongs_to": "so-multi-platform-listing-generator"}
+    ]
+  },
+  "so-amazon-ppc-analyzer": {
+    "positive": [
+      "这周Amazon广告ACoS冲到38%了，目标25%，帮我看看搜索词报告哪里在烧钱",
+      "帮我审计下SP广告账户结构：自动和手动怎么分层、高花费无转化的词给我列出来",
+      "ROAS上不去、日预算总是中午就烧完，帮我分析下预算分配并出个广告健康评分"
+    ],
+    "hard_negative": [
+      {"query": "我们在Google Ads、Meta和TikTok都投了广告，帮我把几个账户一起审一遍找出浪费", "belongs_to": "mkt-paid-ads"},
+      {"query": "这款产品的Amazon listing标题和卖点我已经改了两版，转化还是很低，是不是文案本身有问题", "belongs_to": "so-amazon-listing-optimizer"}
+    ]
+  },
+  "so-ecommerce-price-monitor": {
+    "positive": [
+      "帮我把这款蓝牙音箱在亚马逊、eBay和Walmart上的价格拉出来对比，顺便看下最近一个月的趋势",
+      "竞品在eBay降了8%，我想知道我们同款产品在各平台的定价是不是偏高了",
+      "双11前想调价，帮我看看过去三个月我们产品在各平台的价格波动和竞品价差"
+    ],
+    "hard_negative": [
+      {"query": "帮我设置竞品价格预警：某个ASIN降价超过10%就通知我，还要保留历史价格曲线", "belongs_to": "ecom-platform-price-monitor"},
+      {"query": "盯一下这三个竞品ASIN的促销、Buy Box和评价变化，每周给我一份动向汇总", "belongs_to": "so-amazon-competitor-monitor"}
+    ]
+  },
+  "so-multi-platform-listing-generator": {
+    "positive": [
+      "新SKU要同时铺到Amazon美国站、欧洲站和独立站，帮我把一份产品资料变成各平台的listing",
+      "同一个收纳箱产品，Shopify要写长文案、eBay有字符限制，帮我基于同一份卖点各出一版",
+      "新品全球首发，Amazon、eBay、Walmart和独立站都要上架，帮我一次性生成各平台优化版"
+    ],
+    "hard_negative": [
+      {"query": "只优化亚马逊这一家，标题、五点描述和后台搜索词帮我重写一版", "belongs_to": "so-amazon-listing-optimizer"},
+      {"query": "双11大促要一套全渠道营销物料：邮件文案、社媒帖子和落地页卖点都要写", "belongs_to": "bm-marketing-content-suite"}
+    ]
+  },
+  "data-web-scrapy-designer": {
+    "positive": [
+      "想从一个商品评论页批量采集用户评价做口碑分析，帮我设计采集方案：字段怎么定、翻页和去重怎么处理",
+      "这个招聘网站的职位详情页想做数据监控，先帮我审计下页面上哪些字段值得长期采、哪些不要采",
+      "论坛帖子页要做舆情监控，帮我出一份采集PRD：必采字段、指标字典和自动化流程都要"
+    ],
+    "hard_negative": [
+      {"query": "帮我把这份Amazon ASIN列表的价格、评分、评论数和图片链接提取成JSON和CSV", "belongs_to": "cross-border-product-selection"},
+      {"query": "这条Reddit帖子下面的评论帮我分析一下，挖出用户真实痛点和情绪倾向", "belongs_to": "voc-single-post-intelligence-mining"}
+    ]
+  },
+  "file-history-manager": {
+    "positive": [
+      "刚才脚本改坏了，帮我把main.py恢复到半小时前的版本",
+      "这个配置文件被覆盖了，我想看看它最近的修改历史，哪次改的什么内容",
+      "大重构前先帮我给整个src目录做个备份点，万一改崩了能回退"
+    ],
+    "hard_negative": [
+      {"query": "帮我检查一下这个skill目录的文件结构，有没有文件放错位置或路径失效", "belongs_to": "lute-skills-doctor"},
+      {"query": "把项目里这份产品需求大文档按语义切成小块，用于构建知识库检索", "belongs_to": "kee-semantic-document-chunker"}
+    ]
+  }
+}

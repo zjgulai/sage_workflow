@@ -1,0 +1,112 @@
+{
+  "cbec-market-insight-selector": {
+    "positive": [
+      "下半年新品规划还没定方向，帮我看看母婴出行类目里有哪些值得 Momcozy 关注的市场机会",
+      "竞品最近推了个折叠式便携喂奶垫，我们家供应链做这个很顺，帮我评估下这个方向值不值得做、先打 Amazon 还是官网",
+      "社群里好多人在问宝宝防摔头盔这类东西，感觉有苗头，帮我看看这个方向有没有真实需求和品牌协同"
+    ],
+    "hard_negative": [
+      {"query": "方向基本定了要做便携温奶器，现在要做最终的进入裁决：合规风险、12 个月后会不会红海、四象限判断", "belongs_to": "cbec-market-viability-auditor"},
+      {"query": "帮我从妈妈重返职场、断奶后生活切换这些身份变化节点里找找看，有没有反直觉的产品机会", "belongs_to": "cbec-scenario-product-scout"}
+    ]
+  },
+  "cbec-market-viability-auditor": {
+    "positive": [
+      "便携式温奶器这个方向基本定了，帮我做个严格的进入审计：合规、退货和售后风险扛不扛得住",
+      "新品组想做智能哺乳记录手环，我需要一个 Go/No-Go 判断：广告成本翻倍、退货率变高之后还赚不赚钱",
+      "这个品类现在数据看着不错但竞品壁垒很高，帮我审计下现在进合不合适，以及 12 个月后会不会变成红海"
+    ],
+    "hard_negative": [
+      {"query": "下半年新品方向还在开放探索，帮我快速扫一轮看看母婴出行和喂养类目有哪些值得 Momcozy 关注的方向", "belongs_to": "cbec-market-insight-selector"},
+      {"query": "帮我分析下哺乳枕品类里形态、材质、功能这几个属性组合的销量结构，哪些组合在跑量、哪些空白是真机会", "belongs_to": "cbec-product-attribute-analyzer"}
+    ]
+  },
+  "cbec-product-attribute-analyzer": {
+    "positive": [
+      "帮我把 Amazon 上哺乳枕品类按形态、材质、功能三个维度做销量加权分析，看哪种属性组合在跑量",
+      "这个品类里有几个属性组合几乎没人做，帮我验证下是真空白还是假空白，是没需求还是做不出来",
+      "同样标「静音」这个卖点，在低价和高价产品里价值差别大吗？帮我做个不同价位带的属性价值弹性分析"
+    ],
+    "hard_negative": [
+      {"query": "我有一份品类的历史销量、搜索量和价格带数据，帮我出一份深度市场分析报告，重点比较高价切入和 DTC 先打两种情景", "belongs_to": "cbec-product-data-analyzer"},
+      {"query": "可穿戴泵奶器最近热度起来了，帮我判断下这个子趋势现在该追还是该等，看下入场时机窗口", "belongs_to": "cbec-trend-timing-analyzer"}
+    ]
+  },
+  "cbec-product-data-analyzer": {
+    "positive": [
+      "我把 Jungle Scout 导出的关键词和竞品数据整理好了，帮我出一份深度市场分析报告，重点看 Momcozy 该用什么打法进入",
+      "帮我用这份 Sorftime 数据做品类深挖，模拟一下高价切入和低价切入两种情景哪个更站得住",
+      "下个月要给管理层汇报新品类机会，基于这些市场数据帮我做个决策备忘录，结论要能直接拿去开会用"
+    ],
+    "hard_negative": [
+      {"query": "新品方向还没定，帮我快速扫一轮看看母婴出行类目有没有值得 Momcozy 关注的市场机会", "belongs_to": "cbec-market-insight-selector"},
+      {"query": "帮我用 Sorftime 拉一下这个类目的月度搜索量、竞争度和头部卖家数据，整理成结构化表格", "belongs_to": "da-amazon-sorftime-research"}
+    ]
+  },
+  "cbec-scenario-product-scout": {
+    "positive": [
+      "帮我从妈妈重返职场、断奶后生活切换这些身份变化节点里找找看，有没有反直觉的产品机会",
+      "礼品季快到了，帮我看看有没有适合送给新生儿家庭的场景化礼品方向，别只列常规母婴货",
+      "第一次单独带娃坐长途飞机、瑜伽课上漏奶焦虑这种看起来不像母婴的时刻，帮我挖掘下产品机会"
+    ],
+    "hard_negative": [
+      {"query": "帮我分析下哺乳枕品类里形态、材质、功能这几个属性组合的销量结构，哪些组合在跑量、哪些空白是真机会", "belongs_to": "cbec-product-attribute-analyzer"},
+      {"query": "帮我深挖一下这个 Reddit 帖子，评论区都在讨论新手妈妈返岗的真实困扰，看看里面有什么用户痛点", "belongs_to": "voc-single-post-intelligence-mining"}
+    ]
+  },
+  "cbec-tech-pack-generator": {
+    "positive": [
+      "我们新款硅胶吸奶器要打样了，帮我整理一份能直接发给工厂的技术包，重点标出注塑和脱模风险",
+      "这款便携温奶器进入打样阶段，帮我出三视图、装配图和 BOM，顺便列下工厂最可能追问的问题",
+      "纺织类妈咪包送检前要补齐技术文件，帮我生成工艺图和规格图，标注缝线强度和洗后尺寸变化风险"
+    ],
+    "hard_negative": [
+      {"query": "便携喂奶器的功能形态想法有了，帮我出三套产品概念方案，重点是围绕单手操作和隐蔽佩戴的设计方向", "belongs_to": "cbec-ai-product-designer"},
+      {"query": "帮我对比评估下这三家注塑厂的打样能力、良品率和报价，看看哪家更适合做这个件", "belongs_to": "scm-supplier-evaluator"}
+    ]
+  },
+  "cbec-trend-timing-analyzer": {
+    "positive": [
+      "可穿戴泵奶器最近在社媒上很火，帮我判断下现在进场合适还是再等等，是早期信号还是已经过热",
+      "竞品开始集中投「夜间静音」场景的广告了，帮我分析下这个子趋势的阶段，Momcozy 现在该追吗",
+      "断奶期睡眠辅助这个方向，帮我对一下 Google Trends 和我们客服咨询量的趋势，看看入场窗口开没开"
+    ],
+    "hard_negative": [
+      {"query": "下半年新品规划还没定，帮我对比几个候选方向看哪个更适合 Momcozy，主要考虑品牌协同和渠道打法", "belongs_to": "cbec-market-insight-selector"},
+      {"query": "我有一份品类的历史销量和搜索趋势数据，帮我做深度分析报告，重点看市场规模和竞争格局", "belongs_to": "cbec-product-data-analyzer"}
+    ]
+  },
+  "company-research": {
+    "positive": [
+      "帮我做一份关于做可穿戴泵奶器的美国品牌的公司调研，重点看融资历史、估值和团队背景，给投资初筛用",
+      "我们在考虑和一家德国母婴用品公司建立 BD 合作，帮我做尽职调查，财务、团队和近期动态都要，来源要可追溯",
+      "帮我查一下这家刚完成新一轮融资的婴儿用品公司，出一份带置信度评估的公司画像，风险和负面信息也要覆盖"
+    ],
+    "hard_negative": [
+      {"query": "帮我把这 8 个候选商品按市场需求、竞争强度、利润空间三个维度打个分，排个选品优先级", "belongs_to": "pp-product-research-matrix"},
+      {"query": "新品类到底进不进还没结论，帮我做个 Go/No-Go 裁决，重点看风险和品牌匹配度", "belongs_to": "cbec-market-viability-auditor"}
+    ]
+  },
+  "cross-border-product-selection": {
+    "positive": [
+      "帮我把这个 Amazon 类目的前 50 个 ASIN 详情页抓下来，按 SKU 展开成 CSV，每个变体一行，价格和图片链接都要",
+      "我要验证一份选品清单，帮我逐个抓这 20 个 ASIN 的详情页，检查每个 SKU 的价格、评分和变体信息是否完整",
+      "从这个 Best Sellers 榜单页提取候选 ASIN，再进入每个详情页采集 SKU 级数据，输出 JSON 和 SKU-expanded CSV"
+    ],
+    "hard_negative": [
+      {"query": "帮我设计一套电商评论页和商品详情页的采集方案，定义好要抓哪些字段、怎么处理分页和反爬", "belongs_to": "data-web-scrapy-designer"},
+      {"query": "我已经有 Sorftime 导出的类目数据了，帮我分析这个品类的搜索量趋势和竞争度，评估市场空间", "belongs_to": "da-amazon-sorftime-research"}
+    ]
+  },
+  "voc-single-post-intelligence-mining": {
+    "positive": [
+      "帮我分析这个 Reddit 帖子，主帖和评论区都在讨论某款吸奶器的漏奶问题，挖掘用户真实痛点和决策逻辑",
+      "这个亚马逊商品评论页贴给你了，帮我做单页 VOC 挖掘，重点看差评里反复出现的故障模式和竞品迁移信号",
+      "分析下这个论坛求助帖，宝妈们在讨论断奶期孩子不肯喝奶，看看评论区有没有反直觉洞察能给产品团队"
+    ],
+    "hard_negative": [
+      {"query": "帮我分析我们店铺近三个月积累的几千条差评，做整体情感分类和高频问题归纳，出个分析报告", "belongs_to": "da-voc-sentiment-analyzer"},
+      {"query": "帮我持续监控我们品牌和主要竞品在社媒上的声量和情绪变化，每周出一份舆情摘要", "belongs_to": "da-social-sentiment-tracker"}
+    ]
+  }
+}

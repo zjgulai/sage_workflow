@@ -1,0 +1,101 @@
+{
+  "cbec-ai-product-designer": {
+    "positive": [
+      "我们想做一款新型便携温奶方案，帮我出三套不同思路的产品概念，看看哪种形态最贴合妈妈的真实使用",
+      "晚上喂奶手忙脚乱，想从产品形态上重新想一个能单手操作的方案，给我几个设计方向",
+      "下个季度新品企划会要用，你能不能围绕「通勤路上背奶」这个场景给我做个产品提案"
+    ],
+    "hard_negative": [
+      {"query": "这款吸奶器要开模了，帮我把壁厚、螺纹和装配关系整理成工厂能直接看的规格文档", "belongs_to": "cbec-tech-pack-generator"},
+      {"query": "团队在纠结要不要押这个新方向，帮我评估下它和现有产品线的协同度，适不适合做下个季度新品", "belongs_to": "cbec-market-insight-selector"}
+    ]
+  },
+  "cbec-amazon-listing-expert": {
+    "positive": [
+      "我们这款吸奶器在搜索页曝光不低但点击转化很差，帮我重写标题和五点描述",
+      "竞品清一色白底产品图，想给新品做一套更有故事感的主图和 A+ 页面，先给我出个内容框架",
+      "新款妈咪包下周上架美国站，帮我把 bullet points 按用户下单前的犹豫点重排一下顺序"
+    ],
+    "hard_negative": [
+      {"query": "最近竞品在吸奶器这个词下的排名和价格变动很大，帮我把 Top 10 的标题结构和图片套路拆一下", "belongs_to": "cbec-bestseller-pattern-analyzer"},
+      {"query": "我们在亚马逊上架了一款蓝牙音箱，帮我优化 listing 的关键词和转化", "belongs_to": "so-amazon-listing-optimizer"}
+    ]
+  },
+  "cbec-bestseller-pattern-analyzer": {
+    "positive": [
+      "这个品类的 Best Seller 全在卷低价和参数，我们想知道头部到底靠什么赢的，帮我做个深度拆解",
+      "帮我对比下 Elvie 和我们这两年的主图策略和定价带，看哪些套路已经被复制到失效边缘了",
+      "畅销款评论区里还有哪些用户反复抱怨但没人真正解决的问题？帮我找找差异化窗口"
+    ],
+    "hard_negative": [
+      {"query": "帮我持续监控对手那几个 ASIN 的价格、促销和 listing 改动，有异动就提醒我", "belongs_to": "so-amazon-competitor-monitor"},
+      {"query": "我自己店铺的 listing 最近转化掉了，帮我重写五点描述和 A+ 页面叙事", "belongs_to": "cbec-amazon-listing-expert"}
+    ]
+  },
+  "cbec-category-sourcing-report": {
+    "positive": [
+      "我们在看一个新的母婴细分品类，想出一份完整的可行性报告，市场规模、价格带、供应链成熟度都要",
+      "准备给管理层做选品汇报，需要一份涵盖全球趋势、用户痛点和供应商评估的品类分析",
+      "这个品类国内已经很成熟了，想评估下跨境能不能做，重点看下供应链和各价格段的市场份额"
+    ],
+    "hard_negative": [
+      {"query": "候选方向已经收敛到两个了，帮我做个 Go/No-Go 裁决，看风险、利润和生命周期哪个更致命", "belongs_to": "cbec-market-viability-auditor"},
+      {"query": "新供应商来了两家报价差很多，帮我做个背景调查和验厂评估，看哪家值得进供应商库", "belongs_to": "scm-supplier-evaluator"}
+    ]
+  },
+  "cbec-customer-voice-analyzer": {
+    "positive": [
+      "想把我们产品在 Amazon、Reddit 和 TikTok 上的用户反馈捞出来，看看大家到底为什么犹豫下单",
+      "帮我把 Momcozy、Elvie、Willow 三家的用户声音放一起对比，找出大家共同抱怨但没人解决的问题",
+      "买前的犹豫和买后的使用摩擦到底差在哪，帮我从评论里重建一下用户决策旅程"
+    ],
+    "hard_negative": [
+      {"query": "帮我看看这个 Reddit 帖子和下面几十条回复，大家对这款新吸奶器到底怎么评价", "belongs_to": "voc-single-post-intelligence-mining"},
+      {"query": "我导出了上千条 Amazon 评论 CSV，帮我跑个情感倾向统计和高频词词频分析", "belongs_to": "da-voc-sentiment-analyzer"}
+    ]
+  },
+  "cbec-etsy-seo-optimizer": {
+    "positive": [
+      "我们在 Etsy 上架了一款定制婴儿毯，标题和标签怎么写才能吃到站内搜索流量",
+      "Etsy 店里几个 listing 曝光一直起不来，帮我重新规划关键词结构和 13 个标签的分工",
+      "这款礼品场景的产品想在 Etsy 上做品牌占位，帮我看看标题后半段该覆盖哪些送礼场景词"
+    ],
+    "hard_negative": [
+      {"query": "我们要把同一个产品在 Etsy、Amazon、Shopify 三个平台的 listing 一次性生成出来", "belongs_to": "so-multi-platform-listing-generator"},
+      {"query": "帮我把亚马逊上这款蓝牙音箱的 listing 标题和五点描述改得更有转化", "belongs_to": "so-amazon-listing-optimizer"}
+    ]
+  },
+  "cbec-intelligence-radar": {
+    "positive": [
+      "帮我整理一下过去两天跨境电商领域新发布的 Claude Skills，有什么值得关注的",
+      "生成一份本周的 Skills 情报简报，重点看数据洞察和供应链两个方向",
+      "最近 GitHub 上冒出不少电商相关的 skill，你能不能帮我扫一遍做个今日最热榜单"
+    ],
+    "hard_negative": [
+      {"query": "帮我评测一下仓库里这个新 skill 的结构质量，看看 routing 和触发词有没有问题", "belongs_to": "lute-skills-eval"},
+      {"query": "帮我调研一下 Cursor 和 Claude Code 最近的版本更新和最佳实践，整理成研究简报", "belongs_to": "lute-llm-tech-research"}
+    ]
+  },
+  "cbec-logo-designer": {
+    "positive": [
+      "我们要给新子品牌设计一枚标识，想看看能在 Elvie、Medela 这些竞品旁边占住什么认知位置",
+      "帮我出几套 Momcozy 新品线的 Logo 方向，要能缩小到吊牌和社媒头像上还能认出来",
+      "包装五金压印那块需要一枚小标识，帮我想想图形逻辑和字标关系怎么搭配"
+    ],
+    "hard_negative": [
+      {"query": "帮我把客服记录和官网文案里的品牌语气提炼出来，输出一份统一的 brand voice 指南", "belongs_to": "bm-brand-voice-extractor"},
+      {"query": "新品发布会定在下个月，帮我把冷启动渠道、KOL 合作和首发节奏规划一下", "belongs_to": "mkt-launch-strategy"}
+    ]
+  },
+  "cbec-market-insight-selector": {
+    "positive": [
+      "团队在看两个候选方向，一个是便携温奶套件一个是妈咪包配件，帮我判断哪个更适合 Momcozy 先打",
+      "这个细分赛道搜索量在涨，但我不确定是机会还是伪需求，帮我评估下值不值得做、先从 Amazon 还是 DTC 切入",
+      "社群里最近老有人问出行喂养的收纳方案，帮我看看这个方向有没有品牌协同和复购潜力"
+    ],
+    "hard_negative": [
+      {"query": "方向已经定了就剩一个候选，帮我做最后的风险和利润裁决，给个 Go 还是 No-Go", "belongs_to": "cbec-market-viability-auditor"},
+      {"query": "帮我看看这个品类最近半年趋势是在升温还是已经过了最佳入场窗口", "belongs_to": "cbec-trend-timing-analyzer"}
+    ]
+  }
+}

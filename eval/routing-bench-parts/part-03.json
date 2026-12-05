@@ -1,0 +1,134 @@
+{
+  "da-amazon-sorftime-research": {
+    "positive": [
+      "想进美国站的露营灯品类，帮我评估市场容量和供需缺口值不值得做",
+      "我用Sorftime导出了这个类目Top100竞品数据，想逐个打标分析竞争格局",
+      "帮我做一份亚马逊厨房收纳类目的关键词研究和类目供需分析"
+    ],
+    "hard_negative": [
+      {"query": "帮我持续监控这几个竞品ASIN的价格和促销变化，降价时提醒我", "belongs_to": "so-amazon-competitor-monitor"},
+      {"query": "帮我优化这个产品的Amazon标题、五点描述和A+页面，提升转化率", "belongs_to": "so-amazon-listing-optimizer"}
+    ]
+  },
+  "da-ecom-insights": {
+    "positive": [
+      "这份跨境店铺三个月的订单CSV帮我做经营诊断，重点看GMV、AOV和复购率",
+      "最近北美站增长放缓，用近90天销售数据做个review找出转化率下滑原因",
+      "想知道新客和老客的留存差异，帮我分析这份客户订单数据看复购表现"
+    ],
+    "hard_negative": [
+      {"query": "帮我把上个月淘宝店的订单数据做个月度复盘，对比环比和KPI达成情况", "belongs_to": "ecom-monthly-review"},
+      {"query": "618大促期间的订单数据，帮我算下活动ROI和流量转化效果", "belongs_to": "ecom-promo-analysis"}
+    ]
+  },
+  "da-ecommerce-ml-modeling-advisor": {
+    "positive": [
+      "想做一个30天复购预测模型，帮我设计标签定义、特征工程和验证方案",
+      "优惠券精准投放这个需求怎么落地成机器学习方案？帮我梳理建模思路",
+      "店铺老客流失预警想用模型做，帮我看看该怎么设计特征和评估指标"
+    ],
+    "hard_negative": [
+      {"query": "帮我分析这份订单CSV，算一下上月GMV、AOV和转化率的变化情况", "belongs_to": "da-ecom-insights"},
+      {"query": "根据历史销量帮我预测下季度各SKU的备货量和安全库存水平", "belongs_to": "scm-inventory-forecaster"}
+    ]
+  },
+  "da-social-sentiment-tracker": {
+    "positive": [
+      "帮我长期跟踪我们品牌在推特和Reddit上的口碑变化，每周出个声量报告",
+      "最近有竞品在社媒上带节奏，想做个品牌舆情监控看负面声量走势",
+      "想了解一下这个品牌在海外社交平台上的用户评价趋势和潜在风险点"
+    ],
+    "hard_negative": [
+      {"query": "帮我分析这个Reddit帖子和下面的评论区，看看大家对竞品的真实看法", "belongs_to": "voc-single-post-intelligence-mining"},
+      {"query": "把这批产品评论数据做情感分析，统计好评差评比例和高频抱怨", "belongs_to": "da-voc-sentiment-analyzer"}
+    ]
+  },
+  "da-voc-sentiment-analyzer": {
+    "positive": [
+      "这批亚马逊评论帮我分析一下，提炼用户投诉最多的问题和功能需求",
+      "想知道买家对我们产品的情感倾向，哪些卖点被夸得最多，帮我排个优先级",
+      "把这份产品评价数据按物流、做工、外观分维度做情感分析和痛点提取"
+    ],
+    "hard_negative": [
+      {"query": "帮我分析这篇Reddit热帖和评论区，看看用户为什么不愿意买这个品", "belongs_to": "voc-single-post-intelligence-mining"},
+      {"query": "想长期监控我们品牌在社媒上的声量和负面评价走势，每周出报告", "belongs_to": "da-social-sentiment-tracker"}
+    ]
+  },
+  "ecom-csv-processor": {
+    "positive": [
+      "这份淘宝订单导出的字段格式很乱，帮我清洗去重并统一成标准格式",
+      "我有拼多多和京东两家的订单CSV，字段不一样，帮我合并成一份标准数据",
+      "帮我检查这份订单数据里的异常值和缺失字段，出个数据质量报告"
+    ],
+    "hard_negative": [
+      {"query": "这份订单数据帮我做下个月度经营复盘，要环比分析和问题诊断", "belongs_to": "ecom-monthly-review"},
+      {"query": "帮我根据历史销量预测安全库存和下季度各SKU的备货量", "belongs_to": "scm-inventory-forecaster"}
+    ]
+  },
+  "ecom-daily-report": {
+    "positive": [
+      "帮我根据昨天的订单数据生成一份经营日报，重点看销售额和订单量环比",
+      "明早运营晨会要用，帮我把这周1到7天的订单数据整理成周报和异常预警",
+      "最近日销售额波动有点大，帮我对比这几天数据看看有没有异常情况"
+    ],
+    "hard_negative": [
+      {"query": "上个月整月的订单数据帮我做深度复盘，分析月度KPI达成情况", "belongs_to": "ecom-monthly-review"},
+      {"query": "双11当天的订单CSV帮我分析活动效果和ROI，看看大促转化怎么样", "belongs_to": "ecom-promo-analysis"}
+    ]
+  },
+  "ecom-main-hub": {
+    "positive": [
+      "手里有这几个月的店铺订单数据，想做完整经营复盘但不知道从哪下手，帮我理个思路",
+      "店里日报、月报、活动复盘都想覆盖，帮我规划下电商数据分析的整体工作流",
+      "刚接手这个电商项目，手里有订单CSV想全面诊断经营状况，帮我看看能做哪些分析"
+    ],
+    "hard_negative": [
+      {"query": "帮我把这份昨天的订单数据做成经营日报，要有销售额环比和异常提示", "belongs_to": "ecom-daily-report"},
+      {"query": "帮我把这份原始订单导出清洗一下，去重、字段映射和格式标准化都要做", "belongs_to": "ecom-csv-processor"}
+    ]
+  },
+  "ecom-monthly-review": {
+    "positive": [
+      "帮我做9月份的月度经营复盘，对比8月环比，评估各项KPI完成情况",
+      "月底运营会要用，帮我基于这30天订单数据出个月报和问题诊断",
+      "这个月销售额涨了但订单量没跟上，帮我分析下月度趋势找出原因"
+    ],
+    "hard_negative": [
+      {"query": "帮我把这7天的订单数据做个周报，关注日销售额波动和TOP单品", "belongs_to": "ecom-daily-report"},
+      {"query": "这份北美站90天订单CSV帮我做经营诊断，重点拆GMV、转化率和复购率", "belongs_to": "da-ecom-insights"}
+    ]
+  },
+  "ecom-platform-price-monitor": {
+    "positive": [
+      "帮我监控这几个竞品ASIN在亚马逊和eBay上的价格，跌破阈值时提醒我",
+      "想做个价格情报看板，追踪头部竞品的历史价格曲线辅助重定价决策",
+      "最近竞品老是跟着降价，帮我持续跟踪他们的价格变动和促销动态"
+    ],
+    "hard_negative": [
+      {"query": "帮我分析下这个类目畅销款的定价带和促销节奏，找价格空白机会", "belongs_to": "cbec-bestseller-pattern-analyzer"},
+      {"query": "帮我诊断下亚马逊广告账户，ACoS偏高想优化SP广告的关键词出价", "belongs_to": "so-amazon-ppc-analyzer"}
+    ]
+  },
+  "ecom-promo-analysis": {
+    "positive": [
+      "双11活动结束了，帮我用活动期订单数据复盘下这次大促的ROI和转化效果",
+      "618那几天的订单和流量数据都在这，帮我分析下预热期和爆发期的表现差异",
+      "最近做了个限时秒杀活动，想知道活动带来的增量销售和投入产出比"
+    ],
+    "hard_negative": [
+      {"query": "帮我把上个月的日常订单数据做常规月度复盘，分析KPI环比变化", "belongs_to": "ecom-monthly-review"},
+      {"query": "昨天的订单数据帮我生成经营日报，看看销售额和订单量有没有异常", "belongs_to": "ecom-daily-report"}
+    ]
+  },
+  "ecom-quarterly-strategy": {
+    "positive": [
+      "Q3刚结束，帮我做季度经营复盘，看看年度目标完成进度并给下季度建议",
+      "下周要给管理层做季度汇报，帮我基于这90天订单数据梳理经营总结和战略方向",
+      "今年三个季度的数据都在这，帮我做年度对比分析，找出长期增长趋势和问题"
+    ],
+    "hard_negative": [
+      {"query": "帮我把上个月的订单数据做月度复盘，分析KPI达成和环比变化", "belongs_to": "ecom-monthly-review"},
+      {"query": "帮我用这三个月的订单数据评估双11大促的活动ROI和流量转化效果", "belongs_to": "ecom-promo-analysis"}
+    ]
+  }
+}

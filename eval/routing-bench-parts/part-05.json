@@ -1,0 +1,145 @@
+{
+  "mkt-social-content": {
+    "positive": [
+      "下个月要推一款新款保温杯，帮我们排一个Instagram和Facebook两周的内容日历",
+      "新品要在TikTok上做一轮预热，帮我写三条30秒左右的开箱短视频脚本",
+      "LinkedIn上想发两篇B2B行业观点，帮我起草一版偏专业一版偏故事化的"
+    ],
+    "hard_negative": [
+      {"query": "帮我写三版Facebook广告投放文案，用来做A/B测试", "belongs_to": "mkt-ad-creative"},
+      {"query": "给新品详情页写一版转化导向的落地页文案，突出免安装卖点", "belongs_to": "mkt-copywriting"}
+    ]
+  },
+  "bm-brand-voice-extractor": {
+    "positive": [
+      "我们攒了三年的官网文案和社媒帖子，想把品牌语调整理成一份规范给内容团队用",
+      "分析一下这个品牌现有内容样本，提炼它的人格特质、用词习惯和禁忌表达",
+      "想从客服话术和产品说明书里提炼统一的语气风格，保证全渠道表达一致"
+    ],
+    "hard_negative": [
+      {"query": "帮我们描绘核心买家画像，年龄、痛点和购买触发因素都要覆盖", "belongs_to": "gtm-icp-profiler"},
+      {"query": "按年轻活力的调子帮我写一段新品上市的宣传文案", "belongs_to": "mkt-copywriting"}
+    ]
+  },
+  "bm-marketing-content-suite": {
+    "positive": [
+      "新品上市前需要一套完整营销物料，广告、社媒、邮件和落地页都要统一产出",
+      "双十一大促要跨Facebook、Instagram和邮件三个渠道做推广，帮我准备内容",
+      "帮这个家居品牌做一轮全渠道内容包，覆盖社媒帖子、邮件序列和官网活动页"
+    ],
+    "hard_negative": [
+      {"query": "帮我把这条新品推广视频剪辑脚本改写成适配Instagram和TikTok的社媒帖子", "belongs_to": "mkt-social-content"},
+      {"query": "给这款蓝牙耳机写一篇品牌故事和官网产品详情页文案", "belongs_to": "mkt-copywriting"}
+    ]
+  },
+  "bm-viral-video-analyzer": {
+    "positive": [
+      "这条30秒带货视频播放量一直起不来，帮我分析脚本结构和节奏问题在哪",
+      "想在TikTok做一条耳机测评，帮我设计前3秒钩子和整体分镜节奏",
+      "参考同类目爆款，帮我们这款保温杯的开箱视频写一个更有传播潜力的脚本"
+    ],
+    "hard_negative": [
+      {"query": "帮我排一下下个月Instagram和Facebook的发帖日历，每周五条", "belongs_to": "mkt-social-content"},
+      {"query": "写三版15秒的Meta广告视频脚本，投放给不同人群做测试", "belongs_to": "mkt-ad-creative"}
+    ]
+  },
+  "pp-competitor-intelligence": {
+    "positive": [
+      "我们在做便携投影仪，想摸清头部几家竞品的定价、渠道和营销打法",
+      "帮我分析这个细分品类的竞争格局，哪些方向看着有机会其实不该做",
+      "竞品刚推了一条新产品线，帮我拆解他们的定位策略和差异化卖点"
+    ],
+    "hard_negative": [
+      {"query": "分析竞品网站在Google上排了哪些关键词是我们没覆盖的，做差距分析", "belongs_to": "seo-competitor-analyzer"},
+      {"query": "帮我对这个潜在合作方公司做尽调，融资历史、估值和管理团队都要", "belongs_to": "company-research"}
+    ]
+  },
+  "pp-jtbd-analyzer": {
+    "positive": [
+      "手上有几百条用户评价和访谈记录，想梳理用户到底想完成什么任务、背后的动机是什么",
+      "新品上市前想对几个产品概念做假设测试，看看哪个最贴合真实用户需求",
+      "分析这些评价背后的购买动机和使用情境，找出还没被满足的产品机会"
+    ],
+    "hard_negative": [
+      {"query": "批量分析这2000条Amazon评论的情感倾向，统计好评差评比例和常见抱怨", "belongs_to": "da-voc-sentiment-analyzer"},
+      {"query": "梳理这三家竞品的定价策略、渠道覆盖和营销打法做个对比矩阵", "belongs_to": "pp-competitor-intelligence"}
+    ]
+  },
+  "pp-product-research-matrix": {
+    "positive": [
+      "手上有五个候选品类，想按需求、竞争、利润和风险做个评分矩阵排优先级",
+      "跨境选品前帮我做供需和竞争维度的对比分析，看看哪个小家电品类最有机会",
+      "下半年要定开发方向，帮我把候选产品按多维度打分排出进入顺序"
+    ],
+    "hard_negative": [
+      {"query": "帮我做宠物智能喂食器这个Amazon类目的深度市场调研，看市场容量和头部卖家", "belongs_to": "da-amazon-sorftime-research"},
+      {"query": "这个新品方向要不要进入，帮我从风险、利润和生命周期做个Go/No-Go裁决", "belongs_to": "cbec-market-viability-auditor"}
+    ]
+  },
+  "seo-competitor-analyzer": {
+    "positive": [
+      "想看看竞品域名在Google上排了哪些关键词是我们没覆盖的，做差距分析",
+      "帮我分析这个竞品的外链来源和内容策略，看他们靠什么拿到排名",
+      "对比我们官网和两个竞品的产品页SEO做法，找出内容深度上的差距"
+    ],
+    "hard_negative": [
+      {"query": "帮我优化自家产品页的Title、Meta描述和关键词密度", "belongs_to": "seo-content-optimizer"},
+      {"query": "摸清这三家竞品的定价策略、渠道布局和品牌定位差异", "belongs_to": "pp-competitor-intelligence"}
+    ]
+  },
+  "seo-content-optimizer": {
+    "positive": [
+      "帮我诊断这个产品详情页的关键词布局，Title和Meta怎么改能提升点击率",
+      "这篇博客的关键词密度和H标签结构不太对，帮我做页面级SEO优化",
+      "商品分类页内容太单薄，帮我评估内容质量并给出扩充和内链建议"
+    ],
+    "hard_negative": [
+      {"query": "网站移动端加载要五六秒，Core Web Vitals不达标，帮我做技术诊断", "belongs_to": "seo-technical-audit"},
+      {"query": "产品页在AI搜索结果里完全没曝光，帮我提升生成式搜索的可见性", "belongs_to": "seo-geo-optimizer"}
+    ]
+  },
+  "seo-geo-optimizer": {
+    "positive": [
+      "产品页在AI搜索结果里完全没有曝光，帮我生成Product Schema提升可见性",
+      "想让商品出现在Google Shopping的AI推荐位，帮我做feed和结构化数据优化",
+      "帮我检查这个页面的Schema标记，FAQ和HowTo结构化数据该怎么补全"
+    ],
+    "hard_negative": [
+      {"query": "帮我优化产品页的Title标签、Meta描述和关键词布局", "belongs_to": "seo-content-optimizer"},
+      {"query": "网站LCP超标、索引覆盖率低，帮我做一次完整的技术SEO诊断", "belongs_to": "seo-technical-audit"}
+    ]
+  },
+  "seo-main-hub": {
+    "positive": [
+      "独立站SEO整体不行，技术、内容、竞品和多语言都要管，帮我出个完整方案和路线图",
+      "新站准备上线，想从技术架构到内容关键词再到AI搜索一次规划好SEO",
+      "下季度做一次全面SEO体检，覆盖速度、内容、竞品差距和结构化数据"
+    ],
+    "hard_negative": [
+      {"query": "帮我配置中英德三语站点的hreflang标签和x-default设置", "belongs_to": "seo-multilingual"},
+      {"query": "下季度新品的整体营销方案，投放、内容、邮件和社媒一起规划", "belongs_to": "mkt-main-hub"}
+    ]
+  },
+  "seo-multilingual": {
+    "positive": [
+      "我们要把独立站扩展到德语和日语市场，帮我规划多语言站点架构和hreflang配置",
+      "Google总把中文页面错配到台湾版本，hreflang怎么写才能区分简繁和地区",
+      "跨境站在德国区排名上不去，帮我做一轮地域定向和本地化SEO优化"
+    ],
+    "hard_negative": [
+      {"query": "我们独立站要做全面SEO升级，技术、内容、竞品和多语言一起规划", "belongs_to": "seo-main-hub"},
+      {"query": "帮我把这段产品卖点文案改写成符合德国用户习惯的本地化版本", "belongs_to": "mkt-copywriting"}
+    ]
+  },
+  "seo-technical-audit": {
+    "positive": [
+      "独立站移动端加载要五六秒，帮我跑一遍技术SEO审计找出性能瓶颈",
+      "Search Console里一堆页面被排除索引，帮我诊断是重复内容还是canonical问题",
+      "网站刚改版上线，帮我检查URL结构、sitemap和robots配置有没有坑"
+    ],
+    "hard_negative": [
+      {"query": "帮我优化产品页的Title、Meta描述和页面关键词密度", "belongs_to": "seo-content-optimizer"},
+      {"query": "想让商品出现在AI搜索的推荐答案里，帮我做结构化数据和Schema优化", "belongs_to": "seo-geo-optimizer"}
+    ]
+  }
+}
