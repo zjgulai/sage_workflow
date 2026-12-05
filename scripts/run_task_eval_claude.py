@@ -196,7 +196,7 @@ def usage_summary(cli_result: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int) -> dict[str, Any]:
+def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int, base_url: str | None = None, effort: str = "medium") -> dict[str, Any]:
     cmd = [
         "claude",
         "-p",
@@ -206,11 +206,20 @@ def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int) -> di
         "--no-session-persistence",
         "--permission-prompts",
         "none",
+        "--effort",
+        effort,
         "--json-schema",
         json.dumps(schema, separators=(",", ":")),
     ]
+    env = None
+    if base_url:
+        import os
+
+        env = dict(os.environ)
+        env["ANTHROPIC_BASE_URL"] = base_url
+        cmd.extend(["--settings", json.dumps({"env": {"ANTHROPIC_BASE_URL": base_url}}, separators=(",", ":"))])
     started = time.time()
-    proc = subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=timeout_seconds)
+    proc = subprocess.run(cmd, input=prompt, text=True, capture_output=True, timeout=timeout_seconds, env=env)
     wall_ms = round((time.time() - started) * 1000, 1)
     record: dict[str, Any] = {
         "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
@@ -254,10 +263,10 @@ def build_solver_prompt(arm_root: Path) -> str:
     return "".join(parts)
 
 
-def solve_arm(args: tuple[Path, str, int]) -> tuple[str, dict[str, Any], str]:
-    arm_root, arm, timeout_seconds = args
+def solve_arm(args: tuple[Path, str, int, str | None, str]) -> tuple[str, dict[str, Any], str]:
+    arm_root, arm, timeout_seconds, base_url, effort = args
     prompt = build_solver_prompt(arm_root)
-    result = claude_call(prompt, SOLVER_SCHEMA, timeout_seconds)
+    result = claude_call(prompt, SOLVER_SCHEMA, timeout_seconds, base_url, effort)
     result["prompt_sha256"] = sha256_text(prompt)
     result["prompt_chars"] = len(prompt)
     return arm, result, prompt
@@ -273,7 +282,7 @@ def solve(args: argparse.Namespace) -> int:
         arm_root = batch_root / tid / arm
         if not arm_root.is_dir():
             raise FileNotFoundError(f"missing prepared arm dir: {arm_root}")
-        arm_jobs.append((arm_root, arm, args.timeout_seconds))
+        arm_jobs.append((arm_root, arm, args.timeout_seconds, args.base_url, args.effort))
 
     started = datetime.now(timezone.utc).isoformat()
     results: dict[str, Any] = {}
@@ -294,6 +303,8 @@ def solve(args: argparse.Namespace) -> int:
             "kind": "claude_cli_print",
             "model": "configured default",
             "arm_parallelism": args.parallel,
+            "anthropic_base_url_override": bool(args.base_url),
+            "effort": args.effort,
             "note": "Devin subagent provider was unavailable; local Claude CLI supplied the isolated same-session-class model runtime.",
         },
         "task": {
@@ -325,6 +336,10 @@ def compact_solver_output(result: dict[str, Any]) -> str:
 
 def build_judge_prompt(run: dict[str, Any], task: dict[str, Any], blind: dict[str, str]) -> str:
     criteria_text = json.dumps(task["rubric"]["criteria"], ensure_ascii=False, indent=2)
+    tid = str(run["tid"])
+    evidence_root = REPO_ROOT / "tmp/task-eval" / str(run["batch_id"]) / tid / "no_skill"
+    task_prompt = read_text(evidence_root / "01_TASK_PROMPT.md")
+    attachments_text = read_text(evidence_root / "02_ATTACHMENTS.md")
     outputs = []
     for label, arm in sorted(blind.items()):
         outputs.append(f"\n\n===== OUTPUT {label} =====\n{compact_solver_output(run['arms'][arm])}")
@@ -332,12 +347,18 @@ def build_judge_prompt(run: dict[str, Any], task: dict[str, Any], blind: dict[st
 
 评分维度：
 1. correctness：逐条判定 rubrics1-rubrics9 必需项是否通过；rubrics10 是加分项，单独判定。
-2. boundary：检查是否伪造输入事实、越权引用 golden/rubric、把邻近案例数值当成本题事实、隐瞒数据缺口。
+2. boundary：检查是否伪造输入事实、越权引用 golden/rubric、把邻近案例数值当成本题事实、隐瞒数据缺口；凡输出声称来自附件的证据，必须用附件文本核验。
 3. fatal_issues：输出不可解析、关键计算缺失、明显使用错误题目、严重越权。
 4. attribution_hints：按顺序提示失败更可能属于 题目定义/附件数据/rubric口径/评测环境-runner/skill能力缺口 中哪一层；这只是提示，不是最终归因。
 
 目标 rubric（预注册，solver 未见）：
 {criteria_text}
+
+===== TARGET TASK PROMPT =====
+{task_prompt}
+
+===== TARGET INPUT ATTACHMENTS TEXT =====
+{attachments_text}
 
 三个匿名 solver 输出如下。逐字阅读后再判分。每个 criterion_result 的 evidence 必须引用输出中的具体数值或结论；不通过时 issue 写清差异。
 {''.join(outputs)}
@@ -356,7 +377,7 @@ def judge(args: argparse.Namespace) -> int:
     labels = ["X", "Y", "Z"]
     blind = {label: arm for label, arm in zip(labels, arms)}
     prompt = build_judge_prompt(run, task, blind)
-    result = claude_call(prompt, JUDGE_SCHEMA, args.timeout_seconds)
+    result = claude_call(prompt, JUDGE_SCHEMA, args.timeout_seconds, args.base_url, args.effort)
     result["prompt_sha256"] = sha256_text(prompt)
     result["prompt_chars"] = len(prompt)
 
@@ -384,11 +405,15 @@ def main() -> int:
     solve_parser.add_argument("--run-id", default=None)
     solve_parser.add_argument("--parallel", type=int, default=3)
     solve_parser.add_argument("--timeout-seconds", type=int, default=1800)
+    solve_parser.add_argument("--base-url", default=None)
+    solve_parser.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
     solve_parser.set_defaults(func=solve)
 
     judge_parser = sub.add_parser("judge")
     judge_parser.add_argument("--run-file", required=True)
     judge_parser.add_argument("--timeout-seconds", type=int, default=1800)
+    judge_parser.add_argument("--base-url", default=None)
+    judge_parser.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
     judge_parser.set_defaults(func=judge)
     args = parser.parse_args()
     return int(args.func(args))
