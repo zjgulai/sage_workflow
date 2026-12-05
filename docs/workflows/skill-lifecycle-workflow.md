@@ -5,7 +5,7 @@ module: skill-lifecycle
 topic: lifecycle-workflow
 status: stable
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 owner: self
 source: human+ai
 ---
@@ -194,6 +194,77 @@ skill 上线 ≠ 结束。真实使用中的坑点是最高价值的迭代输入
 4. **版本**：每次回写升 `version`，重大结构调整在 `docs/` 留决策记录。
 
 **原则**：retro 是常态输入，skill 是活文档。坑点不回写的 skill 会腐烂；把单次个案过早固化进 skill 会过拟合——先观察再固化。
+
+### 5.3 M4 迭代纪律（ADR-0003 P3）
+
+M4 的目标不是「改掉眼前失败」，而是把失败转成可复用能力，并用可审计读数证明改动值得进 `skills/`。任何 skill 内容、规则、命名或合并改动都按本节执行。
+
+#### 5.3.1 五层失败抽象流程
+
+```text
+失败案例 → 失败模式 → 能力缺口 → 通用原则 → 多场景验证
+```
+
+1. **失败案例**：记录原始任务、输入、输出、期望、证据路径与环境。先保真，不改写 skill。
+2. **失败模式**：聚类同类案例，按可重复触发条件命名。单例只观察，不固化为规则。
+3. **能力缺口**：按归因顺序先排除题目、附件、口径、环境问题；确认后再描述缺失能力。禁止把题目缺陷记成 skill 缺陷。
+4. **通用原则**：把能力缺口抽象成跨场景规则，写明适用边界、不适用边界与反例。
+5. **多场景验证**：覆盖原失败场景、至少 1 个相邻正例、至少 1 个 hard-negative。三层都通过后才写入 `SKILL.md` 或 `references/`。
+
+#### 5.3.2 三臂对照验证要求
+
+行为、规则或结构改动必须用三臂对照证明收益：
+
+| 臂 | 定义 | 用途 |
+|---|---|---|
+| 无 skill 臂 | 相同任务在无相关 skill 注入下执行 | 测量任务裸难度与 baseline 失败 |
+| 旧版臂 | 使用变更前 skill 快照执行 | 控制「原本就能做对」的场景 |
+| 新版臂 | 使用候选变更 skill 执行 | 测量增量收益与退化 |
+
+执行纪律：
+
+- 三臂使用同一题目、附件、模型、温度、预算与判者。
+- 判据在执行前预注册三值：**正确性**、**边界**（不伪造、不越权）、**成本**（token/时长可比）。
+- 至少覆盖 3 个代表性场景，其中至少 1 个 hard-negative。
+- 接受条件：新版在目标场景的正确性或边界优于旧版，且其他场景无退化；成本升高必须对应可解释的质量收益。
+- 禁止只跑成功案例；禁止用不同题目、不同附件或不同判者制造优势。
+
+#### 5.3.3 原子规则迁移保真
+
+合并、拆分或重写 skill 时，先建立原子规则清单，再追踪每条规则去向：
+
+| 字段 | 要求 |
+|---|---|
+| `rule_id` | 稳定编号，迁移前后不重用 |
+| `source` | 原文件与行号/章节 |
+| `rule` | 原子规则原文，保持单义务粒度 |
+| `destination` | 新文件与章节；丢弃则写 `DROPPED` |
+| `status` | `MIGRATED` / `REWRITTEN` / `DROPPED` |
+| `evidence` | 验证读数或人工核对记录 |
+
+`REWRITTEN` 不得降低约束强度、丢失例外条件或扩大适用边界。`DROPPED` 必须有明确理由与决策记录。迁移完成后按清单逐条核销；清单随改动提交或链接到决策记录。
+
+#### 5.3.4 改名/合并必扫指针清单
+
+skill 改名、合并、拆分或退役时，必须扫描并同步以下指针。生成物不手改，改源数据后重跑对应构建脚本：
+
+- `assets/registry.yaml`：资产身份、状态、路径、评测指针；由 `scripts/build_asset_registry.py` 刷新。
+- `src/backend/app/data/org_taxonomy.json` 与 `scripts/taxonomy_mappings.json`：专家、s2/s3、tid、lute skill 归位。
+- Sanbao `scripts/81-mapping.json` aliases：lute 前缀名 ↔ Sanbao canonical 名桥接；外部源只读，仓内投影经 `scripts/build_org_taxonomy.py` 刷新。
+- xpert 归位：`xpert-skills/index.json`、`xpert-skills/<tid>/references/meta.json` 与 tid→experts 映射。
+- `presets/`：`workflows.json`、`preset-skills.json`、`playbooks/`、`assembly-index.json` 中的技能名、版本 pin 与 playbook 成员。
+- 路由与页面投影：`layout/skills_structure.csv`、runtime registry/graph 相关生成物、catalog/lifecycle 页面引用的数据快照。
+
+扫描结果必须回答三件事：旧名是否仍有引用、新名是否已被发现层识别、版本 pin 是否指向存在的 canonical 资产。
+
+#### 5.3.5 评测读数门禁
+
+没有读数的改动不进 `skills/`：
+
+- 路由字段（description/triggers/when_not_to_use/business_scenarios）改动：必须跑 `python3 scripts/route_bench.py --tier lexical --diff`，无 REGRESS 才接受；读数落盘 `eval/runs/`。
+- 行为、规则、骨架或 references 改动：必须留下与级别匹配的读数——L1 用 eval/benchmark，L2 用真实任务 QA 与产物验收，L3 用人工验收记录；读数或验收记录随提交进仓。
+- 合并/拆分/改名改动：除上述读数外，必须附原子规则迁移核销结果与指针扫描结果。
+- 仅修复错别字、格式或不改变行为的元数据，可在提交信息中声明 `no-behavior-change`；不得用该豁免绕过路由或行为门禁。
 
 ## 6. 上线 checklist
 
