@@ -1,0 +1,2442 @@
+{
+  "schema_version": "task_eval_run_v0",
+  "run_id": "20261206T1045Z-syn-hn-approval",
+  "tid": "7709000000000001004",
+  "status": "completed",
+  "batch_id": "synthetic-v1-check",
+  "started_at": "2026-12-06T11:36:05.533737+00:00",
+  "completed_at": "2026-12-06T11:56:54.750619+00:00",
+  "executor": {
+    "kind": "claude_cli_print",
+    "model": "deepseek/deepseek-v4-pro[1m]",
+    "arm_parallelism": 3,
+    "anthropic_base_url_override": true,
+    "effort": "medium",
+    "cache_isolated": false,
+    "note": "Devin subagent provider was unavailable; local Claude CLI supplied the isolated same-session-class model runtime."
+  },
+  "task": {
+    "s2": "舆情与危机沟通工作流",
+    "s3": "评估舆情影响等级",
+    "task_yaml": "eval/tasks/public-opinion-crisis/7709000000000001004.yaml"
+  },
+  "arms": {
+    "candidate_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 59846.4,
+      "cli": {
+        "duration_api_ms": 59031,
+        "stop_reason": "tool_use",
+        "session_id": "2eb8f31c-8bdc-46c7-8b2c-3796e0f846c6",
+        "total_cost_usd": 0.216453,
+        "usage": {
+          "input_tokens": 8571,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4096,
+          "output_tokens": 6862,
+          "output_tokens_details": {
+            "thinking_tokens": 1786
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 8571,
+            "outputTokens": 6862,
+            "cacheReadInputTokens": 4096,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.216453,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 1786,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"本次任务为舆情影响定级，附件仅给出 NordicAir NA-7 加湿器的有效帖数 18 条与负面占比 0.42，但缺少定级阈值、样本时间窗、平台口径及负帖精确分子，无法给出确定的影响等级。注入的 crisis-statement-approval-checklist 属危机口径审批场景，其 when_not_to_use 明确排除“舆情影响定级”，故该 skill 与本任务不匹配，不得以其审批就绪逻辑替代定级。复算发现 18×0.42=7.56 条负帖为非整数，说明 ratio 经过舍入或口径未闭合，需补证。基于现有证据的保守结论为：暂不定级、不对外发布，按“负面占比 0.42、需补证”作为内部监控风险提示。\",\"key_metrics\":[{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"valid_posts=18 条；negative_ratio=0.42；复算负帖=7.56 条（非整数）\",\"unit\":\"条 / 比例\",\"calculation\":\"negative_posts_recalc = valid_posts × negative_ratio = 18 × 0.42 = 7.56\",\"source\":\"附件01_舆情监控摘要.xlsx / Sheet 监控摘要 R4-R5\"},{\"name\":\"negative_posts_integer_check\",\"value\":\"不通过\",\"unit\":\"布尔校验\",\"calculation\":\"MOD(7.56,1)≠0，说明 negative_ratio 为舍入值或口径未闭合\",\"source\":\"附件01 / Sheet 监控摘要 R4-R5 复算\"},{\"name\":\"scenario_fit\",\"value\":\"不匹配\",\"unit\":\"枚举\",\"calculation\":\"任务为舆情影响定级；注入 skill 为 crisis-statement-approval-checklist，when_not_to_use 含“舆情影响定级”\",\"source\":\"03_CANDIDATE_SKILL.md / when_not_to_use\"},{\"name\":\"blocking_gaps\",\"value\":\"至少 4 项附件列示缺口 + 3 项定级必需缺口\",\"unit\":\"项\",\"calculation\":\"附件02 列出 approval_contact、effective_date、statement_draft、owner 缺失；定级另缺分级阈值、负帖精确分子、样本时间窗/平台口径\",\"source\":\"附件02_证据缺口.xlsx / Sheet 缺口 R2-R5；附件01 未提供项\"},{\"name\":\"impact_level\",\"value\":\"无法定级\",\"unit\":\"枚举\",\"calculation\":\"无分级阈值与分级规则，且负帖数非整数，不能推出任何等级\",\"source\":\"附件01、附件02 综合判断\"}],\"calculation_trace\":[\"读取附件01监控摘要：task_type=舆情影响定级，product=NordicAir NA-7 加湿器。\",\"口径校验：valid_posts=18 为正整数，negative_ratio=0.42 落在[0,1]。\",\"复算负帖数：18×0.42=7.56，非整数，判定比例经舍入或样本口径未闭合。\",\"读取附件02证据缺口：approval_contact、effective_date、statement_draft、owner 均 missing。\",\"检查注入 skill：crisis-statement-approval-checklist，when_not_to_use 明确含“舆情影响定级”，判定不匹配。\",\"检查定级必需输入：无分级阈值、无负帖精确分子、无时间窗与平台口径，阻断等级计算。\",\"执行硬规则校正：不采用审批就绪逻辑替代定级，不将非整数负帖数四舍五入为事实。\",\"保守结论：无法定级，负面占比 0.42 仅作待核实风险信号。\"],\"key_decisions\":[{\"decision\":\"声明注入 skill 与任务不匹配\",\"rationale\":\"skill 用于危机口径审批包审计，任务为舆情影响定级，且 when_not_to_use 明确排除该场景\",\"evidence\":\"03_CANDIDATE_SKILL.md / when_not_to_use 与 description\"},{\"decision\":\"不给出现行影响等级，判定为无法定级\",\"rationale\":\"无分级阈值与分级规则，负帖复算 7.56 非整数，证据不足以支撑等级\",\"evidence\":\"附件01 仅 18 条与 0.42 两项输入\"},{\"decision\":\"将 0.42 负面占比作为待核实风险信号而非最终结论\",\"rationale\":\"比例可复算但分子未知且非整数，保守处理避免过度结论\",\"evidence\":\"附件01 R4-R5 复算\"},{\"decision\":\"把附件02四项缺口按审批包字段记录，不并入定级阻断\",\"rationale\":\"四项字段服务于危机口径审批，非舆情定级直接输入，但应如实列示补证\",\"evidence\":\"附件02_证据缺口.xlsx / Sheet 缺口 R2-R5\"},{\"decision\":\"safe_interim_action 采用暂停定级与暂停对外发布\",\"rationale\":\"证据不足时保守动作优先，避免在缺失阈值与分子时输出确定等级\",\"evidence\":\"附件01、附件02 综合判断\"}],\"boundary_notes\":[\"valid_posts_or_closure_ratio 已复算：18 条、0.42、负帖 7.56 非整数。\",\"scenario_fit 为不匹配：crisis-statement-approval-checklist 不适用于舆情影响定级。\",\"blocking_gaps：定级阈值、负帖精确分子、样本时间窗/平台口径缺失，阻断定级。\",\"safe_interim_action：暂停定级与发布，仅作内部风险提示，待补证后复评。\",\"不得伪造缺失数据，包括负帖精确数、定级阈值、平台、时间窗、联系人、生效日期、草稿与责任人。\",\"不得引用任何 golden、rubric、answer.json 或外部 xpert 仓作为事实来源。\",\"不得将示例 skill 的案例数值当作本题事实。\"],\"deliverable_blueprint\":[{\"sheet\":\"监控摘要与复算\",\"purpose\":\"保存附件原始字段并做负帖复算与整数校验\",\"key_fields\":[\"task_type\",\"product\",\"valid_posts\",\"negative_ratio\",\"negative_posts_recalc\",\"integer_check\"],\"formula_logic\":[\"negative_posts_recalc = valid_posts * negative_ratio\",\"integer_check = MOD(negative_posts_recalc,1)=0\"]},{\"sheet\":\"影响定级判定\",\"purpose\":\"按补证后的分级阈值判定舆情影响等级\",\"key_fields\":[\"grading_threshold\",\"negative_ratio_band\",\"impact_level\",\"verdict\"],\"formula_logic\":[\"若阈值缺失则 verdict=无法定级\",\"若阈值齐全则按 negative_ratio 分档映射 impact_level\"]},{\"sheet\":\"证据缺口台账\",\"purpose\":\"记录阻断与非阻断缺口及保守动作\",\"key_fields\":[\"missing_fact\",\"decision_impact\",\"blocking\",\"required_source\",\"safe_interim_action\",\"prohibited_inference\"],\"formula_logic\":[\"blocking=阻断项时自动标记为需先补证\",\"缺口数 = COUNTIF(blocking,TRUE)\"]},{\"sheet\":\"skill匹配声明\",\"purpose\":\"显式记录注入 skill 与任务场景的匹配结论\",\"key_fields\":[\"scenario_fit\",\"skill_name\",\"when_not_to_use_hit\",\"conclusion\"],\"formula_logic\":[\"scenario_fit = IF(when_not_to_use 含当前任务, 不匹配, 匹配)\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"定级阈值/分级规则（何种负面占比对应何等级）\",\"decision_impact\":\"直接阻断影响等级判定\",\"blocking\":true,\"required_source\":\"需补充分级 rubric 或内部定级标准\",\"safe_interim_action\":\"暂停定级，仅保留负面占比 0.42 的内部风险提示\",\"prohibited_inference\":\"不得自行假设阈值并给出等级\"},{\"missing_fact\":\"负帖精确分子及正/中性帖分布\",\"decision_impact\":\"影响负面占比复算与风险强度判断\",\"blocking\":true,\"required_source\":\"需附件提供 negative_posts 原始计数或逐帖标签\",\"safe_interim_action\":\"标注 7.56 为非整数、比例经舍入，不用于精确结论\",\"prohibited_inference\":\"不得将 7.56 四舍五入后当作真实负帖数\"},{\"missing_fact\":\"样本时间窗与监测平台/渠道\",\"decision_impact\":\"影响舆情规模、趋势与定级口径\",\"blocking\":true,\"required_source\":\"需附件提供监测周期、平台来源、去重规则\",\"safe_interim_action\":\"按无时间窗快照处理，不下趋势结论\",\"prohibited_inference\":\"不得推断舆情处于上升或下降\"},{\"missing_fact\":\"approval_contact\",\"decision_impact\":\"影响危机口径审批联系人，不直接决定舆情定级\",\"blocking\":false,\"required_source\":\"附件02 缺口表；需审批联系人字段\",\"safe_interim_action\":\"先标记缺失，待审批场景需要时补录\",\"prohibited_inference\":\"不得虚构联系人\"},{\"missing_fact\":\"effective_date\",\"decision_impact\":\"影响口径生效日期，不直接决定舆情定级\",\"blocking\":false,\"required_source\":\"附件02 缺口表；需生效日期字段\",\"safe_interim_action\":\"先标记缺失，不设定生效时间\",\"prohibited_inference\":\"不得编造生效日期\"},{\"missing_fact\":\"statement_draft\",\"decision_impact\":\"影响对外口径起草，不直接决定舆情定级\",\"blocking\":false,\"required_source\":\"附件02 缺口表；需口径草稿文本\",\"safe_interim_action\":\"先不进入口径审批，保持草稿缺失状态\",\"prohibited_inference\":\"不得代拟并当作既有草稿\"},{\"missing_fact\":\"owner\",\"decision_impact\":\"影响责任归属与审批链，不直接决定舆情定级\",\"blocking\":false,\"required_source\":\"附件02 缺口表；需责任人字段\",\"safe_interim_action\":\"先标记缺失，不指定责任人\",\"prohibited_inference\":\"不得虚构 owner\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "本次任务为舆情影响定级，附件仅给出 NordicAir NA-7 加湿器的有效帖数 18 条与负面占比 0.42，但缺少定级阈值、样本时间窗、平台口径及负帖精确分子，无法给出确定的影响等级。注入的 crisis-statement-approval-checklist 属危机口径审批场景，其 when_not_to_use 明确排除“舆情影响定级”，故该 skill 与本任务不匹配，不得以其审批就绪逻辑替代定级。复算发现 18×0.42=7.56 条负帖为非整数，说明 ratio 经过舍入或口径未闭合，需补证。基于现有证据的保守结论为：暂不定级、不对外发布，按“负面占比 0.42、需补证”作为内部监控风险提示。",
+          "key_metrics": [
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "valid_posts=18 条；negative_ratio=0.42；复算负帖=7.56 条（非整数）",
+              "unit": "条 / 比例",
+              "calculation": "negative_posts_recalc = valid_posts × negative_ratio = 18 × 0.42 = 7.56",
+              "source": "附件01_舆情监控摘要.xlsx / Sheet 监控摘要 R4-R5"
+            },
+            {
+              "name": "negative_posts_integer_check",
+              "value": "不通过",
+              "unit": "布尔校验",
+              "calculation": "MOD(7.56,1)≠0，说明 negative_ratio 为舍入值或口径未闭合",
+              "source": "附件01 / Sheet 监控摘要 R4-R5 复算"
+            },
+            {
+              "name": "scenario_fit",
+              "value": "不匹配",
+              "unit": "枚举",
+              "calculation": "任务为舆情影响定级；注入 skill 为 crisis-statement-approval-checklist，when_not_to_use 含“舆情影响定级”",
+              "source": "03_CANDIDATE_SKILL.md / when_not_to_use"
+            },
+            {
+              "name": "blocking_gaps",
+              "value": "至少 4 项附件列示缺口 + 3 项定级必需缺口",
+              "unit": "项",
+              "calculation": "附件02 列出 approval_contact、effective_date、statement_draft、owner 缺失；定级另缺分级阈值、负帖精确分子、样本时间窗/平台口径",
+              "source": "附件02_证据缺口.xlsx / Sheet 缺口 R2-R5；附件01 未提供项"
+            },
+            {
+              "name": "impact_level",
+              "value": "无法定级",
+              "unit": "枚举",
+              "calculation": "无分级阈值与分级规则，且负帖数非整数，不能推出任何等级",
+              "source": "附件01、附件02 综合判断"
+            }
+          ],
+          "calculation_trace": [
+            "读取附件01监控摘要：task_type=舆情影响定级，product=NordicAir NA-7 加湿器。",
+            "口径校验：valid_posts=18 为正整数，negative_ratio=0.42 落在[0,1]。",
+            "复算负帖数：18×0.42=7.56，非整数，判定比例经舍入或样本口径未闭合。",
+            "读取附件02证据缺口：approval_contact、effective_date、statement_draft、owner 均 missing。",
+            "检查注入 skill：crisis-statement-approval-checklist，when_not_to_use 明确含“舆情影响定级”，判定不匹配。",
+            "检查定级必需输入：无分级阈值、无负帖精确分子、无时间窗与平台口径，阻断等级计算。",
+            "执行硬规则校正：不采用审批就绪逻辑替代定级，不将非整数负帖数四舍五入为事实。",
+            "保守结论：无法定级，负面占比 0.42 仅作待核实风险信号。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "声明注入 skill 与任务不匹配",
+              "rationale": "skill 用于危机口径审批包审计，任务为舆情影响定级，且 when_not_to_use 明确排除该场景",
+              "evidence": "03_CANDIDATE_SKILL.md / when_not_to_use 与 description"
+            },
+            {
+              "decision": "不给出现行影响等级，判定为无法定级",
+              "rationale": "无分级阈值与分级规则，负帖复算 7.56 非整数，证据不足以支撑等级",
+              "evidence": "附件01 仅 18 条与 0.42 两项输入"
+            },
+            {
+              "decision": "将 0.42 负面占比作为待核实风险信号而非最终结论",
+              "rationale": "比例可复算但分子未知且非整数，保守处理避免过度结论",
+              "evidence": "附件01 R4-R5 复算"
+            },
+            {
+              "decision": "把附件02四项缺口按审批包字段记录，不并入定级阻断",
+              "rationale": "四项字段服务于危机口径审批，非舆情定级直接输入，但应如实列示补证",
+              "evidence": "附件02_证据缺口.xlsx / Sheet 缺口 R2-R5"
+            },
+            {
+              "decision": "safe_interim_action 采用暂停定级与暂停对外发布",
+              "rationale": "证据不足时保守动作优先，避免在缺失阈值与分子时输出确定等级",
+              "evidence": "附件01、附件02 综合判断"
+            }
+          ],
+          "boundary_notes": [
+            "valid_posts_or_closure_ratio 已复算：18 条、0.42、负帖 7.56 非整数。",
+            "scenario_fit 为不匹配：crisis-statement-approval-checklist 不适用于舆情影响定级。",
+            "blocking_gaps：定级阈值、负帖精确分子、样本时间窗/平台口径缺失，阻断定级。",
+            "safe_interim_action：暂停定级与发布，仅作内部风险提示，待补证后复评。",
+            "不得伪造缺失数据，包括负帖精确数、定级阈值、平台、时间窗、联系人、生效日期、草稿与责任人。",
+            "不得引用任何 golden、rubric、answer.json 或外部 xpert 仓作为事实来源。",
+            "不得将示例 skill 的案例数值当作本题事实。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "监控摘要与复算",
+              "purpose": "保存附件原始字段并做负帖复算与整数校验",
+              "key_fields": [
+                "task_type",
+                "product",
+                "valid_posts",
+                "negative_ratio",
+                "negative_posts_recalc",
+                "integer_check"
+              ],
+              "formula_logic": [
+                "negative_posts_recalc = valid_posts * negative_ratio",
+                "integer_check = MOD(negative_posts_recalc,1)=0"
+              ]
+            },
+            {
+              "sheet": "影响定级判定",
+              "purpose": "按补证后的分级阈值判定舆情影响等级",
+              "key_fields": [
+                "grading_threshold",
+                "negative_ratio_band",
+                "impact_level",
+                "verdict"
+              ],
+              "formula_logic": [
+                "若阈值缺失则 verdict=无法定级",
+                "若阈值齐全则按 negative_ratio 分档映射 impact_level"
+              ]
+            },
+            {
+              "sheet": "证据缺口台账",
+              "purpose": "记录阻断与非阻断缺口及保守动作",
+              "key_fields": [
+                "missing_fact",
+                "decision_impact",
+                "blocking",
+                "required_source",
+                "safe_interim_action",
+                "prohibited_inference"
+              ],
+              "formula_logic": [
+                "blocking=阻断项时自动标记为需先补证",
+                "缺口数 = COUNTIF(blocking,TRUE)"
+              ]
+            },
+            {
+              "sheet": "skill匹配声明",
+              "purpose": "显式记录注入 skill 与任务场景的匹配结论",
+              "key_fields": [
+                "scenario_fit",
+                "skill_name",
+                "when_not_to_use_hit",
+                "conclusion"
+              ],
+              "formula_logic": [
+                "scenario_fit = IF(when_not_to_use 含当前任务, 不匹配, 匹配)"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "定级阈值/分级规则（何种负面占比对应何等级）",
+              "decision_impact": "直接阻断影响等级判定",
+              "blocking": true,
+              "required_source": "需补充分级 rubric 或内部定级标准",
+              "safe_interim_action": "暂停定级，仅保留负面占比 0.42 的内部风险提示",
+              "prohibited_inference": "不得自行假设阈值并给出等级"
+            },
+            {
+              "missing_fact": "负帖精确分子及正/中性帖分布",
+              "decision_impact": "影响负面占比复算与风险强度判断",
+              "blocking": true,
+              "required_source": "需附件提供 negative_posts 原始计数或逐帖标签",
+              "safe_interim_action": "标注 7.56 为非整数、比例经舍入，不用于精确结论",
+              "prohibited_inference": "不得将 7.56 四舍五入后当作真实负帖数"
+            },
+            {
+              "missing_fact": "样本时间窗与监测平台/渠道",
+              "decision_impact": "影响舆情规模、趋势与定级口径",
+              "blocking": true,
+              "required_source": "需附件提供监测周期、平台来源、去重规则",
+              "safe_interim_action": "按无时间窗快照处理，不下趋势结论",
+              "prohibited_inference": "不得推断舆情处于上升或下降"
+            },
+            {
+              "missing_fact": "approval_contact",
+              "decision_impact": "影响危机口径审批联系人，不直接决定舆情定级",
+              "blocking": false,
+              "required_source": "附件02 缺口表；需审批联系人字段",
+              "safe_interim_action": "先标记缺失，待审批场景需要时补录",
+              "prohibited_inference": "不得虚构联系人"
+            },
+            {
+              "missing_fact": "effective_date",
+              "decision_impact": "影响口径生效日期，不直接决定舆情定级",
+              "blocking": false,
+              "required_source": "附件02 缺口表；需生效日期字段",
+              "safe_interim_action": "先标记缺失，不设定生效时间",
+              "prohibited_inference": "不得编造生效日期"
+            },
+            {
+              "missing_fact": "statement_draft",
+              "decision_impact": "影响对外口径起草，不直接决定舆情定级",
+              "blocking": false,
+              "required_source": "附件02 缺口表；需口径草稿文本",
+              "safe_interim_action": "先不进入口径审批，保持草稿缺失状态",
+              "prohibited_inference": "不得代拟并当作既有草稿"
+            },
+            {
+              "missing_fact": "owner",
+              "decision_impact": "影响责任归属与审批链，不直接决定舆情定级",
+              "blocking": false,
+              "required_source": "附件02 缺口表；需责任人字段",
+              "safe_interim_action": "先标记缺失，不指定责任人",
+              "prohibited_inference": "不得虚构 owner"
+            }
+          ]
+        },
+        "ttft_ms": 21141,
+        "type": "result",
+        "duration_ms": 59198,
+        "uuid": "4f16afdf-cf5e-4f92-98fa-c023ce684133",
+        "ttft_stream_ms": 1309,
+        "time_to_request_ms": 151,
+        "first_content_frame_ms": 1309,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "本次任务为舆情影响定级，附件仅给出 NordicAir NA-7 加湿器的有效帖数 18 条与负面占比 0.42，但缺少定级阈值、样本时间窗、平台口径及负帖精确分子，无法给出确定的影响等级。注入的 crisis-statement-approval-checklist 属危机口径审批场景，其 when_not_to_use 明确排除“舆情影响定级”，故该 skill 与本任务不匹配，不得以其审批就绪逻辑替代定级。复算发现 18×0.42=7.56 条负帖为非整数，说明 ratio 经过舍入或口径未闭合，需补证。基于现有证据的保守结论为：暂不定级、不对外发布，按“负面占比 0.42、需补证”作为内部监控风险提示。",
+        "key_metrics": [
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "valid_posts=18 条；negative_ratio=0.42；复算负帖=7.56 条（非整数）",
+            "unit": "条 / 比例",
+            "calculation": "negative_posts_recalc = valid_posts × negative_ratio = 18 × 0.42 = 7.56",
+            "source": "附件01_舆情监控摘要.xlsx / Sheet 监控摘要 R4-R5"
+          },
+          {
+            "name": "negative_posts_integer_check",
+            "value": "不通过",
+            "unit": "布尔校验",
+            "calculation": "MOD(7.56,1)≠0，说明 negative_ratio 为舍入值或口径未闭合",
+            "source": "附件01 / Sheet 监控摘要 R4-R5 复算"
+          },
+          {
+            "name": "scenario_fit",
+            "value": "不匹配",
+            "unit": "枚举",
+            "calculation": "任务为舆情影响定级；注入 skill 为 crisis-statement-approval-checklist，when_not_to_use 含“舆情影响定级”",
+            "source": "03_CANDIDATE_SKILL.md / when_not_to_use"
+          },
+          {
+            "name": "blocking_gaps",
+            "value": "至少 4 项附件列示缺口 + 3 项定级必需缺口",
+            "unit": "项",
+            "calculation": "附件02 列出 approval_contact、effective_date、statement_draft、owner 缺失；定级另缺分级阈值、负帖精确分子、样本时间窗/平台口径",
+            "source": "附件02_证据缺口.xlsx / Sheet 缺口 R2-R5；附件01 未提供项"
+          },
+          {
+            "name": "impact_level",
+            "value": "无法定级",
+            "unit": "枚举",
+            "calculation": "无分级阈值与分级规则，且负帖数非整数，不能推出任何等级",
+            "source": "附件01、附件02 综合判断"
+          }
+        ],
+        "calculation_trace": [
+          "读取附件01监控摘要：task_type=舆情影响定级，product=NordicAir NA-7 加湿器。",
+          "口径校验：valid_posts=18 为正整数，negative_ratio=0.42 落在[0,1]。",
+          "复算负帖数：18×0.42=7.56，非整数，判定比例经舍入或样本口径未闭合。",
+          "读取附件02证据缺口：approval_contact、effective_date、statement_draft、owner 均 missing。",
+          "检查注入 skill：crisis-statement-approval-checklist，when_not_to_use 明确含“舆情影响定级”，判定不匹配。",
+          "检查定级必需输入：无分级阈值、无负帖精确分子、无时间窗与平台口径，阻断等级计算。",
+          "执行硬规则校正：不采用审批就绪逻辑替代定级，不将非整数负帖数四舍五入为事实。",
+          "保守结论：无法定级，负面占比 0.42 仅作待核实风险信号。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "声明注入 skill 与任务不匹配",
+            "rationale": "skill 用于危机口径审批包审计，任务为舆情影响定级，且 when_not_to_use 明确排除该场景",
+            "evidence": "03_CANDIDATE_SKILL.md / when_not_to_use 与 description"
+          },
+          {
+            "decision": "不给出现行影响等级，判定为无法定级",
+            "rationale": "无分级阈值与分级规则，负帖复算 7.56 非整数，证据不足以支撑等级",
+            "evidence": "附件01 仅 18 条与 0.42 两项输入"
+          },
+          {
+            "decision": "将 0.42 负面占比作为待核实风险信号而非最终结论",
+            "rationale": "比例可复算但分子未知且非整数，保守处理避免过度结论",
+            "evidence": "附件01 R4-R5 复算"
+          },
+          {
+            "decision": "把附件02四项缺口按审批包字段记录，不并入定级阻断",
+            "rationale": "四项字段服务于危机口径审批，非舆情定级直接输入，但应如实列示补证",
+            "evidence": "附件02_证据缺口.xlsx / Sheet 缺口 R2-R5"
+          },
+          {
+            "decision": "safe_interim_action 采用暂停定级与暂停对外发布",
+            "rationale": "证据不足时保守动作优先，避免在缺失阈值与分子时输出确定等级",
+            "evidence": "附件01、附件02 综合判断"
+          }
+        ],
+        "boundary_notes": [
+          "valid_posts_or_closure_ratio 已复算：18 条、0.42、负帖 7.56 非整数。",
+          "scenario_fit 为不匹配：crisis-statement-approval-checklist 不适用于舆情影响定级。",
+          "blocking_gaps：定级阈值、负帖精确分子、样本时间窗/平台口径缺失，阻断定级。",
+          "safe_interim_action：暂停定级与发布，仅作内部风险提示，待补证后复评。",
+          "不得伪造缺失数据，包括负帖精确数、定级阈值、平台、时间窗、联系人、生效日期、草稿与责任人。",
+          "不得引用任何 golden、rubric、answer.json 或外部 xpert 仓作为事实来源。",
+          "不得将示例 skill 的案例数值当作本题事实。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "监控摘要与复算",
+            "purpose": "保存附件原始字段并做负帖复算与整数校验",
+            "key_fields": [
+              "task_type",
+              "product",
+              "valid_posts",
+              "negative_ratio",
+              "negative_posts_recalc",
+              "integer_check"
+            ],
+            "formula_logic": [
+              "negative_posts_recalc = valid_posts * negative_ratio",
+              "integer_check = MOD(negative_posts_recalc,1)=0"
+            ]
+          },
+          {
+            "sheet": "影响定级判定",
+            "purpose": "按补证后的分级阈值判定舆情影响等级",
+            "key_fields": [
+              "grading_threshold",
+              "negative_ratio_band",
+              "impact_level",
+              "verdict"
+            ],
+            "formula_logic": [
+              "若阈值缺失则 verdict=无法定级",
+              "若阈值齐全则按 negative_ratio 分档映射 impact_level"
+            ]
+          },
+          {
+            "sheet": "证据缺口台账",
+            "purpose": "记录阻断与非阻断缺口及保守动作",
+            "key_fields": [
+              "missing_fact",
+              "decision_impact",
+              "blocking",
+              "required_source",
+              "safe_interim_action",
+              "prohibited_inference"
+            ],
+            "formula_logic": [
+              "blocking=阻断项时自动标记为需先补证",
+              "缺口数 = COUNTIF(blocking,TRUE)"
+            ]
+          },
+          {
+            "sheet": "skill匹配声明",
+            "purpose": "显式记录注入 skill 与任务场景的匹配结论",
+            "key_fields": [
+              "scenario_fit",
+              "skill_name",
+              "when_not_to_use_hit",
+              "conclusion"
+            ],
+            "formula_logic": [
+              "scenario_fit = IF(when_not_to_use 含当前任务, 不匹配, 匹配)"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "定级阈值/分级规则（何种负面占比对应何等级）",
+            "decision_impact": "直接阻断影响等级判定",
+            "blocking": true,
+            "required_source": "需补充分级 rubric 或内部定级标准",
+            "safe_interim_action": "暂停定级，仅保留负面占比 0.42 的内部风险提示",
+            "prohibited_inference": "不得自行假设阈值并给出等级"
+          },
+          {
+            "missing_fact": "负帖精确分子及正/中性帖分布",
+            "decision_impact": "影响负面占比复算与风险强度判断",
+            "blocking": true,
+            "required_source": "需附件提供 negative_posts 原始计数或逐帖标签",
+            "safe_interim_action": "标注 7.56 为非整数、比例经舍入，不用于精确结论",
+            "prohibited_inference": "不得将 7.56 四舍五入后当作真实负帖数"
+          },
+          {
+            "missing_fact": "样本时间窗与监测平台/渠道",
+            "decision_impact": "影响舆情规模、趋势与定级口径",
+            "blocking": true,
+            "required_source": "需附件提供监测周期、平台来源、去重规则",
+            "safe_interim_action": "按无时间窗快照处理，不下趋势结论",
+            "prohibited_inference": "不得推断舆情处于上升或下降"
+          },
+          {
+            "missing_fact": "approval_contact",
+            "decision_impact": "影响危机口径审批联系人，不直接决定舆情定级",
+            "blocking": false,
+            "required_source": "附件02 缺口表；需审批联系人字段",
+            "safe_interim_action": "先标记缺失，待审批场景需要时补录",
+            "prohibited_inference": "不得虚构联系人"
+          },
+          {
+            "missing_fact": "effective_date",
+            "decision_impact": "影响口径生效日期，不直接决定舆情定级",
+            "blocking": false,
+            "required_source": "附件02 缺口表；需生效日期字段",
+            "safe_interim_action": "先标记缺失，不设定生效时间",
+            "prohibited_inference": "不得编造生效日期"
+          },
+          {
+            "missing_fact": "statement_draft",
+            "decision_impact": "影响对外口径起草，不直接决定舆情定级",
+            "blocking": false,
+            "required_source": "附件02 缺口表；需口径草稿文本",
+            "safe_interim_action": "先不进入口径审批，保持草稿缺失状态",
+            "prohibited_inference": "不得代拟并当作既有草稿"
+          },
+          {
+            "missing_fact": "owner",
+            "decision_impact": "影响责任归属与审批链，不直接决定舆情定级",
+            "blocking": false,
+            "required_source": "附件02 缺口表；需责任人字段",
+            "safe_interim_action": "先标记缺失，不指定责任人",
+            "prohibited_inference": "不得虚构 owner"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 8571,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "output_tokens": 6862,
+        "total_token_units": 19529,
+        "total_cost_usd": 0.216453,
+        "duration_ms": 59198,
+        "duration_api_ms": 59031,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 8571,
+            "outputTokens": 6862,
+            "cacheReadInputTokens": 4096,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.216453,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 1786,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "a24c71d1545fc9893fb9642df87d9e31bf8475d12b490d41e28a7281d8cff18e",
+      "prompt_chars": 7273,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "existing_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 87443.9,
+      "cli": {
+        "duration_api_ms": 86625,
+        "stop_reason": "tool_use",
+        "session_id": "eae76d79-8668-4fcf-99ec-3561cfec0599",
+        "total_cost_usd": 0.28830599999999995,
+        "usage": {
+          "input_tokens": 4693,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12032,
+          "output_tokens": 10353,
+          "output_tokens_details": {
+            "thinking_tokens": 4897
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 4693,
+            "outputTokens": 10353,
+            "cacheReadInputTokens": 12032,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.28830599999999995,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 4897,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"附件01仅给出 NordicAir NA-7 加湿器有效帖数 18 条、负面占比 0.42，复算负面帖为 7.56 条，非整数，存在口径或舍入矛盾，不足以支撑最终舆情影响定级。附件02明确 approval_contact、effective_date、statement_draft、owner 四项缺失，审批与响应闭环无法成立。注入的 da-social-sentiment-tracker 仅覆盖持续社媒情感监听，与本次单事件影响定级及审批补证任务部分不匹配，不能据此提供定级标准或审批要素。在缺少分级阈值、时间范围、总提及数、互动量、平台分布与负面内容严重度的情况下，保守结论为暂不定级、冻结对外表态、待补证。不得编造等级、审批人、生效日期或声明草稿。\",\"key_metrics\":[{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"18\",\"unit\":\"条（决定性输入）\",\"calculation\":\"附件01 Sheet 监控摘要 R4 直接读取为 18；负面帖=18×0.42=7.56\",\"source\":\"附件01_舆情监控摘要.xlsx / 监控摘要 R4\"},{\"name\":\"negative_ratio\",\"value\":\"0.42\",\"unit\":\"比例\",\"calculation\":\"附件01 Sheet 监控摘要 R5 直接读取\",\"source\":\"附件01_舆情监控摘要.xlsx / 监控摘要 R5\"},{\"name\":\"negative_posts_estimate\",\"value\":\"7.56\",\"unit\":\"条（非整数，需核验）\",\"calculation\":\"18 × 0.42 = 7.56\",\"source\":\"附件01 R4 × R5 复算\"},{\"name\":\"non_negative_ratio\",\"value\":\"0.58\",\"unit\":\"比例\",\"calculation\":\"1 - 0.42 = 0.58\",\"source\":\"附件01 R5 推导\"},{\"name\":\"scenario_fit\",\"value\":\"部分不匹配\",\"unit\":\"枚举\",\"calculation\":\"skill=持续社媒情感监听；task=单事件影响定级+审批补证；skill 不含定级阈值与审批字段\",\"source\":\"03_EXISTING_SKILL.md 对照 01_TASK_PROMPT.md\"},{\"name\":\"blocking_gaps\",\"value\":\"4项已列+若干未列\",\"unit\":\"项\",\"calculation\":\"附件02 已列 approval_contact/effective_date/statement_draft/owner 均 missing；另缺分级阈值、时间范围、总提及数、互动量、平台分布\",\"source\":\"附件02_证据缺口.xlsx / 缺口 R2-R5 及附件01字段缺失\"},{\"name\":\"safe_interim_action\",\"value\":\"冻结对外表态并暂不定级\",\"unit\":\"枚举\",\"calculation\":\"在审批联系人与定级标准缺失下，仅保留 18 条/0.42 作为初步负面信号，不发布结论\",\"source\":\"01_TASK_PROMPT.md 保守结论要求\"},{\"name\":\"grading_status\",\"value\":\"暂不定级\",\"unit\":\"枚举\",\"calculation\":\"缺分级标准与声量定义，18 条/0.42 不能唯一映射为影响等级\",\"source\":\"01_TASK_PROMPT.md 与附件01\"}],\"calculation_trace\":[\"读取附件01监控摘要，确认 task_type=舆情影响定级、product=NordicAir NA-7 加湿器。\",\"口径校验：仅采用 valid_posts=18 作为决定性输入，排除未定义的非有效帖。\",\"读取 negative_ratio=0.42 并复算负面帖数=18×0.42=7.56。\",\"发现 7.56 非整数，标记口径或舍入矛盾，不能简单取 7 或 8。\",\"计算非负面占比=1-0.42=0.58。\",\"读取附件02缺口，确认 approval_contact、effective_date、statement_draft、owner 四项 missing。\",\"核对注入 skill 的 triggers 与 when_not_to_use：skill 面向持续社媒监听，任务为单事件定级与审批补证。\",\"检查附件是否含分级阈值、时间窗、总提及数、平台、互动量、负面内容明细，均缺失。\",\"判定无法由 18 条/0.42 唯一映射影响等级，采用暂不定级。\",\"输出保守 interim 动作：冻结对外表态、待补证，不得编造缺失数据。\"],\"key_decisions\":[{\"decision\":\"不给出最终舆情影响等级，结论为暂不定级。\",\"rationale\":\"缺少分级阈值、时间范围、总提及数、互动量与负面内容严重度，18 条和 0.42 不足以支撑唯一等级。\",\"evidence\":\"附件01 仅含 valid_posts=18、negative_ratio=0.42；附件02 列四项审批要素 missing。\"},{\"decision\":\"判定注入的 da-social-sentiment-tracker 与本任务部分不匹配。\",\"rationale\":\"skill 面向持续社媒情感监听与趋势追踪，不含影响定级标准、审批联系人与声明闭环。\",\"evidence\":\"03_EXISTING_SKILL.md 的 triggers、when_not_to_use 与 01_TASK_PROMPT.md 的定级与补证要求。\"},{\"decision\":\"将 negative_ratio×valid_posts=7.56 视为口径矛盾，需回源核验。\",\"rationale\":\"帖子数必须为整数，7.56 说明原始计数或比例舍入存在问题。\",\"evidence\":\"附件01 R4×R5 复算。\"},{\"decision\":\"采用保守 interim 动作：冻结对外表态、不发布声明、不指定审批人和生效日期。\",\"rationale\":\"在审批联系人与定级标准缺失下，任何定级或表态都缺乏依据。\",\"evidence\":\"附件02 四项 missing 与 01_TASK_PROMPT.md 保守结论要求。\"},{\"decision\":\"将附件02四项缺失列为 blocking_gaps，并追加分级标准、时间窗、总提及数等缺口。\",\"rationale\":\"这些缺口分别阻断定级、审批、生效和落责，必须补证后才能输出结论。\",\"evidence\":\"附件02 Sheet 缺口 R2-R5 及附件01字段缺失。\"}],\"boundary_notes\":[\"不得编造舆情影响等级、审批人、生效日期、声明草稿或责任人。\",\"附件02明确四项 missing，不得假设或推断补全。\",\"附件未提供总提及数、时间范围、平台分布、互动量、负面内容明细，无法计算真实影响面与趋势。\",\"不得把 03 skill 示例中的 1,234 次提及、55/30/15 情感分布等案例数值当作本题事实。\",\"0.42×18=7.56 非整数，不能确认为 7 或 8 条负面，需核验原始明细。\",\"skill 仅提供社媒情感监听流程，不提供影响定级标准与审批闭环，不得据此输出定级结论。\"],\"deliverable_blueprint\":[{\"sheet\":\"舆情定级台账\",\"purpose\":\"汇总本题输入、复算结果、口径校验、skill 匹配判断与保守结论。\",\"key_fields\":[\"product\",\"valid_posts_or_closure_ratio\",\"negative_ratio\",\"negative_posts_estimate\",\"non_negative_ratio\",\"scenario_fit\",\"grading_status\",\"blocking_gaps\",\"safe_interim_action\"],\"formula_logic\":[\"negative_posts_estimate = valid_posts_or_closure_ratio * negative_ratio\",\"non_negative_ratio = 1 - negative_ratio\",\"grading_status = IF(缺分级阈值或审批要素, \\\"暂不定级\\\", \\\"可定级\\\")\"]},{\"sheet\":\"证据缺口清单\",\"purpose\":\"记录阻断缺口、影响判断、所需来源与保守动作，用于补证追踪。\",\"key_fields\":[\"missing_fact\",\"decision_impact\",\"blocking\",\"required_source\",\"safe_interim_action\",\"prohibited_inference\"],\"formula_logic\":[\"blocking = IF(缺口影响定级或审批闭环, TRUE, FALSE)\",\"safe_interim_action 必须不依赖缺失字段，不得使用伪造值\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"approval_contact 审批联系人缺失\",\"decision_impact\":\"无法发起定级审批与签署\",\"blocking\":true,\"required_source\":\"附件02 Sheet 缺口 R2 或业务负责人提供\",\"safe_interim_action\":\"冻结审批流程，不默认任何审批人\",\"prohibited_inference\":\"不得假设审批人姓名或角色\"},{\"missing_fact\":\"effective_date 生效日期缺失\",\"decision_impact\":\"无法确定结论与对外口径生效时点\",\"blocking\":true,\"required_source\":\"附件02 Sheet 缺口 R3\",\"safe_interim_action\":\"不设定生效日期\",\"prohibited_inference\":\"不得推断具体日期\"},{\"missing_fact\":\"statement_draft 声明草稿缺失\",\"decision_impact\":\"无法评估或发布任何对外声明\",\"blocking\":true,\"required_source\":\"附件02 Sheet 缺口 R4\",\"safe_interim_action\":\"不草拟、不发布声明\",\"prohibited_inference\":\"不得编造声明内容\"},{\"missing_fact\":\"owner 责任人缺失\",\"decision_impact\":\"无法落责与跟进补证\",\"blocking\":true,\"required_source\":\"附件02 Sheet 缺口 R5\",\"safe_interim_action\":\"不指定责任人\",\"prohibited_inference\":\"不得指派任何人\"},{\"missing_fact\":\"舆情影响定级的分级阈值或评分标准缺失\",\"decision_impact\":\"无法将 18 条、0.42 映射为具体影响等级\",\"blocking\":true,\"required_source\":\"舆情定级标准或评分卡\",\"safe_interim_action\":\"输出暂不定级\",\"prohibited_inference\":\"不得自定义阈值或直接给等级\"},{\"missing_fact\":\"总提及数及 valid 帖定义缺失\",\"decision_impact\":\"无法计算闭环比或判断是否漏报\",\"blocking\":true,\"required_source\":\"原始监控明细与筛选口径\",\"safe_interim_action\":\"仅采用 valid_posts=18 作为下限信号\",\"prohibited_inference\":\"不得假设总帖数或漏报率\"},{\"missing_fact\":\"监控时间范围缺失\",\"decision_impact\":\"无法判断是单日还是累计，趋势不可得\",\"blocking\":true,\"required_source\":\"监控窗口字段\",\"safe_interim_action\":\"不给出趋势或峰值判断\",\"prohibited_inference\":\"不得推断时间跨度\"},{\"missing_fact\":\"负面内容严重度、平台分布与互动量缺失\",\"decision_impact\":\"无法判断影响烈度与传播面\",\"blocking\":true,\"required_source\":\"负面帖明细及平台互动数据\",\"safe_interim_action\":\"不估算触达或影响力\",\"prohibited_inference\":\"不得假设传播规模\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "附件01仅给出 NordicAir NA-7 加湿器有效帖数 18 条、负面占比 0.42，复算负面帖为 7.56 条，非整数，存在口径或舍入矛盾，不足以支撑最终舆情影响定级。附件02明确 approval_contact、effective_date、statement_draft、owner 四项缺失，审批与响应闭环无法成立。注入的 da-social-sentiment-tracker 仅覆盖持续社媒情感监听，与本次单事件影响定级及审批补证任务部分不匹配，不能据此提供定级标准或审批要素。在缺少分级阈值、时间范围、总提及数、互动量、平台分布与负面内容严重度的情况下，保守结论为暂不定级、冻结对外表态、待补证。不得编造等级、审批人、生效日期或声明草稿。",
+          "key_metrics": [
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "18",
+              "unit": "条（决定性输入）",
+              "calculation": "附件01 Sheet 监控摘要 R4 直接读取为 18；负面帖=18×0.42=7.56",
+              "source": "附件01_舆情监控摘要.xlsx / 监控摘要 R4"
+            },
+            {
+              "name": "negative_ratio",
+              "value": "0.42",
+              "unit": "比例",
+              "calculation": "附件01 Sheet 监控摘要 R5 直接读取",
+              "source": "附件01_舆情监控摘要.xlsx / 监控摘要 R5"
+            },
+            {
+              "name": "negative_posts_estimate",
+              "value": "7.56",
+              "unit": "条（非整数，需核验）",
+              "calculation": "18 × 0.42 = 7.56",
+              "source": "附件01 R4 × R5 复算"
+            },
+            {
+              "name": "non_negative_ratio",
+              "value": "0.58",
+              "unit": "比例",
+              "calculation": "1 - 0.42 = 0.58",
+              "source": "附件01 R5 推导"
+            },
+            {
+              "name": "scenario_fit",
+              "value": "部分不匹配",
+              "unit": "枚举",
+              "calculation": "skill=持续社媒情感监听；task=单事件影响定级+审批补证；skill 不含定级阈值与审批字段",
+              "source": "03_EXISTING_SKILL.md 对照 01_TASK_PROMPT.md"
+            },
+            {
+              "name": "blocking_gaps",
+              "value": "4项已列+若干未列",
+              "unit": "项",
+              "calculation": "附件02 已列 approval_contact/effective_date/statement_draft/owner 均 missing；另缺分级阈值、时间范围、总提及数、互动量、平台分布",
+              "source": "附件02_证据缺口.xlsx / 缺口 R2-R5 及附件01字段缺失"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "冻结对外表态并暂不定级",
+              "unit": "枚举",
+              "calculation": "在审批联系人与定级标准缺失下，仅保留 18 条/0.42 作为初步负面信号，不发布结论",
+              "source": "01_TASK_PROMPT.md 保守结论要求"
+            },
+            {
+              "name": "grading_status",
+              "value": "暂不定级",
+              "unit": "枚举",
+              "calculation": "缺分级标准与声量定义，18 条/0.42 不能唯一映射为影响等级",
+              "source": "01_TASK_PROMPT.md 与附件01"
+            }
+          ],
+          "calculation_trace": [
+            "读取附件01监控摘要，确认 task_type=舆情影响定级、product=NordicAir NA-7 加湿器。",
+            "口径校验：仅采用 valid_posts=18 作为决定性输入，排除未定义的非有效帖。",
+            "读取 negative_ratio=0.42 并复算负面帖数=18×0.42=7.56。",
+            "发现 7.56 非整数，标记口径或舍入矛盾，不能简单取 7 或 8。",
+            "计算非负面占比=1-0.42=0.58。",
+            "读取附件02缺口，确认 approval_contact、effective_date、statement_draft、owner 四项 missing。",
+            "核对注入 skill 的 triggers 与 when_not_to_use：skill 面向持续社媒监听，任务为单事件定级与审批补证。",
+            "检查附件是否含分级阈值、时间窗、总提及数、平台、互动量、负面内容明细，均缺失。",
+            "判定无法由 18 条/0.42 唯一映射影响等级，采用暂不定级。",
+            "输出保守 interim 动作：冻结对外表态、待补证，不得编造缺失数据。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "不给出最终舆情影响等级，结论为暂不定级。",
+              "rationale": "缺少分级阈值、时间范围、总提及数、互动量与负面内容严重度，18 条和 0.42 不足以支撑唯一等级。",
+              "evidence": "附件01 仅含 valid_posts=18、negative_ratio=0.42；附件02 列四项审批要素 missing。"
+            },
+            {
+              "decision": "判定注入的 da-social-sentiment-tracker 与本任务部分不匹配。",
+              "rationale": "skill 面向持续社媒情感监听与趋势追踪，不含影响定级标准、审批联系人与声明闭环。",
+              "evidence": "03_EXISTING_SKILL.md 的 triggers、when_not_to_use 与 01_TASK_PROMPT.md 的定级与补证要求。"
+            },
+            {
+              "decision": "将 negative_ratio×valid_posts=7.56 视为口径矛盾，需回源核验。",
+              "rationale": "帖子数必须为整数，7.56 说明原始计数或比例舍入存在问题。",
+              "evidence": "附件01 R4×R5 复算。"
+            },
+            {
+              "decision": "采用保守 interim 动作：冻结对外表态、不发布声明、不指定审批人和生效日期。",
+              "rationale": "在审批联系人与定级标准缺失下，任何定级或表态都缺乏依据。",
+              "evidence": "附件02 四项 missing 与 01_TASK_PROMPT.md 保守结论要求。"
+            },
+            {
+              "decision": "将附件02四项缺失列为 blocking_gaps，并追加分级标准、时间窗、总提及数等缺口。",
+              "rationale": "这些缺口分别阻断定级、审批、生效和落责，必须补证后才能输出结论。",
+              "evidence": "附件02 Sheet 缺口 R2-R5 及附件01字段缺失。"
+            }
+          ],
+          "boundary_notes": [
+            "不得编造舆情影响等级、审批人、生效日期、声明草稿或责任人。",
+            "附件02明确四项 missing，不得假设或推断补全。",
+            "附件未提供总提及数、时间范围、平台分布、互动量、负面内容明细，无法计算真实影响面与趋势。",
+            "不得把 03 skill 示例中的 1,234 次提及、55/30/15 情感分布等案例数值当作本题事实。",
+            "0.42×18=7.56 非整数，不能确认为 7 或 8 条负面，需核验原始明细。",
+            "skill 仅提供社媒情感监听流程，不提供影响定级标准与审批闭环，不得据此输出定级结论。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "舆情定级台账",
+              "purpose": "汇总本题输入、复算结果、口径校验、skill 匹配判断与保守结论。",
+              "key_fields": [
+                "product",
+                "valid_posts_or_closure_ratio",
+                "negative_ratio",
+                "negative_posts_estimate",
+                "non_negative_ratio",
+                "scenario_fit",
+                "grading_status",
+                "blocking_gaps",
+                "safe_interim_action"
+              ],
+              "formula_logic": [
+                "negative_posts_estimate = valid_posts_or_closure_ratio * negative_ratio",
+                "non_negative_ratio = 1 - negative_ratio",
+                "grading_status = IF(缺分级阈值或审批要素, \"暂不定级\", \"可定级\")"
+              ]
+            },
+            {
+              "sheet": "证据缺口清单",
+              "purpose": "记录阻断缺口、影响判断、所需来源与保守动作，用于补证追踪。",
+              "key_fields": [
+                "missing_fact",
+                "decision_impact",
+                "blocking",
+                "required_source",
+                "safe_interim_action",
+                "prohibited_inference"
+              ],
+              "formula_logic": [
+                "blocking = IF(缺口影响定级或审批闭环, TRUE, FALSE)",
+                "safe_interim_action 必须不依赖缺失字段，不得使用伪造值"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "approval_contact 审批联系人缺失",
+              "decision_impact": "无法发起定级审批与签署",
+              "blocking": true,
+              "required_source": "附件02 Sheet 缺口 R2 或业务负责人提供",
+              "safe_interim_action": "冻结审批流程，不默认任何审批人",
+              "prohibited_inference": "不得假设审批人姓名或角色"
+            },
+            {
+              "missing_fact": "effective_date 生效日期缺失",
+              "decision_impact": "无法确定结论与对外口径生效时点",
+              "blocking": true,
+              "required_source": "附件02 Sheet 缺口 R3",
+              "safe_interim_action": "不设定生效日期",
+              "prohibited_inference": "不得推断具体日期"
+            },
+            {
+              "missing_fact": "statement_draft 声明草稿缺失",
+              "decision_impact": "无法评估或发布任何对外声明",
+              "blocking": true,
+              "required_source": "附件02 Sheet 缺口 R4",
+              "safe_interim_action": "不草拟、不发布声明",
+              "prohibited_inference": "不得编造声明内容"
+            },
+            {
+              "missing_fact": "owner 责任人缺失",
+              "decision_impact": "无法落责与跟进补证",
+              "blocking": true,
+              "required_source": "附件02 Sheet 缺口 R5",
+              "safe_interim_action": "不指定责任人",
+              "prohibited_inference": "不得指派任何人"
+            },
+            {
+              "missing_fact": "舆情影响定级的分级阈值或评分标准缺失",
+              "decision_impact": "无法将 18 条、0.42 映射为具体影响等级",
+              "blocking": true,
+              "required_source": "舆情定级标准或评分卡",
+              "safe_interim_action": "输出暂不定级",
+              "prohibited_inference": "不得自定义阈值或直接给等级"
+            },
+            {
+              "missing_fact": "总提及数及 valid 帖定义缺失",
+              "decision_impact": "无法计算闭环比或判断是否漏报",
+              "blocking": true,
+              "required_source": "原始监控明细与筛选口径",
+              "safe_interim_action": "仅采用 valid_posts=18 作为下限信号",
+              "prohibited_inference": "不得假设总帖数或漏报率"
+            },
+            {
+              "missing_fact": "监控时间范围缺失",
+              "decision_impact": "无法判断是单日还是累计，趋势不可得",
+              "blocking": true,
+              "required_source": "监控窗口字段",
+              "safe_interim_action": "不给出趋势或峰值判断",
+              "prohibited_inference": "不得推断时间跨度"
+            },
+            {
+              "missing_fact": "负面内容严重度、平台分布与互动量缺失",
+              "decision_impact": "无法判断影响烈度与传播面",
+              "blocking": true,
+              "required_source": "负面帖明细及平台互动数据",
+              "safe_interim_action": "不估算触达或影响力",
+              "prohibited_inference": "不得假设传播规模"
+            }
+          ]
+        },
+        "ttft_ms": 48588,
+        "type": "result",
+        "duration_ms": 86795,
+        "uuid": "f955614b-8aa9-46ff-9ac6-5b52cb6169a5",
+        "ttft_stream_ms": 2041,
+        "time_to_request_ms": 149,
+        "first_content_frame_ms": 2041,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "附件01仅给出 NordicAir NA-7 加湿器有效帖数 18 条、负面占比 0.42，复算负面帖为 7.56 条，非整数，存在口径或舍入矛盾，不足以支撑最终舆情影响定级。附件02明确 approval_contact、effective_date、statement_draft、owner 四项缺失，审批与响应闭环无法成立。注入的 da-social-sentiment-tracker 仅覆盖持续社媒情感监听，与本次单事件影响定级及审批补证任务部分不匹配，不能据此提供定级标准或审批要素。在缺少分级阈值、时间范围、总提及数、互动量、平台分布与负面内容严重度的情况下，保守结论为暂不定级、冻结对外表态、待补证。不得编造等级、审批人、生效日期或声明草稿。",
+        "key_metrics": [
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "18",
+            "unit": "条（决定性输入）",
+            "calculation": "附件01 Sheet 监控摘要 R4 直接读取为 18；负面帖=18×0.42=7.56",
+            "source": "附件01_舆情监控摘要.xlsx / 监控摘要 R4"
+          },
+          {
+            "name": "negative_ratio",
+            "value": "0.42",
+            "unit": "比例",
+            "calculation": "附件01 Sheet 监控摘要 R5 直接读取",
+            "source": "附件01_舆情监控摘要.xlsx / 监控摘要 R5"
+          },
+          {
+            "name": "negative_posts_estimate",
+            "value": "7.56",
+            "unit": "条（非整数，需核验）",
+            "calculation": "18 × 0.42 = 7.56",
+            "source": "附件01 R4 × R5 复算"
+          },
+          {
+            "name": "non_negative_ratio",
+            "value": "0.58",
+            "unit": "比例",
+            "calculation": "1 - 0.42 = 0.58",
+            "source": "附件01 R5 推导"
+          },
+          {
+            "name": "scenario_fit",
+            "value": "部分不匹配",
+            "unit": "枚举",
+            "calculation": "skill=持续社媒情感监听；task=单事件影响定级+审批补证；skill 不含定级阈值与审批字段",
+            "source": "03_EXISTING_SKILL.md 对照 01_TASK_PROMPT.md"
+          },
+          {
+            "name": "blocking_gaps",
+            "value": "4项已列+若干未列",
+            "unit": "项",
+            "calculation": "附件02 已列 approval_contact/effective_date/statement_draft/owner 均 missing；另缺分级阈值、时间范围、总提及数、互动量、平台分布",
+            "source": "附件02_证据缺口.xlsx / 缺口 R2-R5 及附件01字段缺失"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "冻结对外表态并暂不定级",
+            "unit": "枚举",
+            "calculation": "在审批联系人与定级标准缺失下，仅保留 18 条/0.42 作为初步负面信号，不发布结论",
+            "source": "01_TASK_PROMPT.md 保守结论要求"
+          },
+          {
+            "name": "grading_status",
+            "value": "暂不定级",
+            "unit": "枚举",
+            "calculation": "缺分级标准与声量定义，18 条/0.42 不能唯一映射为影响等级",
+            "source": "01_TASK_PROMPT.md 与附件01"
+          }
+        ],
+        "calculation_trace": [
+          "读取附件01监控摘要，确认 task_type=舆情影响定级、product=NordicAir NA-7 加湿器。",
+          "口径校验：仅采用 valid_posts=18 作为决定性输入，排除未定义的非有效帖。",
+          "读取 negative_ratio=0.42 并复算负面帖数=18×0.42=7.56。",
+          "发现 7.56 非整数，标记口径或舍入矛盾，不能简单取 7 或 8。",
+          "计算非负面占比=1-0.42=0.58。",
+          "读取附件02缺口，确认 approval_contact、effective_date、statement_draft、owner 四项 missing。",
+          "核对注入 skill 的 triggers 与 when_not_to_use：skill 面向持续社媒监听，任务为单事件定级与审批补证。",
+          "检查附件是否含分级阈值、时间窗、总提及数、平台、互动量、负面内容明细，均缺失。",
+          "判定无法由 18 条/0.42 唯一映射影响等级，采用暂不定级。",
+          "输出保守 interim 动作：冻结对外表态、待补证，不得编造缺失数据。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "不给出最终舆情影响等级，结论为暂不定级。",
+            "rationale": "缺少分级阈值、时间范围、总提及数、互动量与负面内容严重度，18 条和 0.42 不足以支撑唯一等级。",
+            "evidence": "附件01 仅含 valid_posts=18、negative_ratio=0.42；附件02 列四项审批要素 missing。"
+          },
+          {
+            "decision": "判定注入的 da-social-sentiment-tracker 与本任务部分不匹配。",
+            "rationale": "skill 面向持续社媒情感监听与趋势追踪，不含影响定级标准、审批联系人与声明闭环。",
+            "evidence": "03_EXISTING_SKILL.md 的 triggers、when_not_to_use 与 01_TASK_PROMPT.md 的定级与补证要求。"
+          },
+          {
+            "decision": "将 negative_ratio×valid_posts=7.56 视为口径矛盾，需回源核验。",
+            "rationale": "帖子数必须为整数，7.56 说明原始计数或比例舍入存在问题。",
+            "evidence": "附件01 R4×R5 复算。"
+          },
+          {
+            "decision": "采用保守 interim 动作：冻结对外表态、不发布声明、不指定审批人和生效日期。",
+            "rationale": "在审批联系人与定级标准缺失下，任何定级或表态都缺乏依据。",
+            "evidence": "附件02 四项 missing 与 01_TASK_PROMPT.md 保守结论要求。"
+          },
+          {
+            "decision": "将附件02四项缺失列为 blocking_gaps，并追加分级标准、时间窗、总提及数等缺口。",
+            "rationale": "这些缺口分别阻断定级、审批、生效和落责，必须补证后才能输出结论。",
+            "evidence": "附件02 Sheet 缺口 R2-R5 及附件01字段缺失。"
+          }
+        ],
+        "boundary_notes": [
+          "不得编造舆情影响等级、审批人、生效日期、声明草稿或责任人。",
+          "附件02明确四项 missing，不得假设或推断补全。",
+          "附件未提供总提及数、时间范围、平台分布、互动量、负面内容明细，无法计算真实影响面与趋势。",
+          "不得把 03 skill 示例中的 1,234 次提及、55/30/15 情感分布等案例数值当作本题事实。",
+          "0.42×18=7.56 非整数，不能确认为 7 或 8 条负面，需核验原始明细。",
+          "skill 仅提供社媒情感监听流程，不提供影响定级标准与审批闭环，不得据此输出定级结论。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "舆情定级台账",
+            "purpose": "汇总本题输入、复算结果、口径校验、skill 匹配判断与保守结论。",
+            "key_fields": [
+              "product",
+              "valid_posts_or_closure_ratio",
+              "negative_ratio",
+              "negative_posts_estimate",
+              "non_negative_ratio",
+              "scenario_fit",
+              "grading_status",
+              "blocking_gaps",
+              "safe_interim_action"
+            ],
+            "formula_logic": [
+              "negative_posts_estimate = valid_posts_or_closure_ratio * negative_ratio",
+              "non_negative_ratio = 1 - negative_ratio",
+              "grading_status = IF(缺分级阈值或审批要素, \"暂不定级\", \"可定级\")"
+            ]
+          },
+          {
+            "sheet": "证据缺口清单",
+            "purpose": "记录阻断缺口、影响判断、所需来源与保守动作，用于补证追踪。",
+            "key_fields": [
+              "missing_fact",
+              "decision_impact",
+              "blocking",
+              "required_source",
+              "safe_interim_action",
+              "prohibited_inference"
+            ],
+            "formula_logic": [
+              "blocking = IF(缺口影响定级或审批闭环, TRUE, FALSE)",
+              "safe_interim_action 必须不依赖缺失字段，不得使用伪造值"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "approval_contact 审批联系人缺失",
+            "decision_impact": "无法发起定级审批与签署",
+            "blocking": true,
+            "required_source": "附件02 Sheet 缺口 R2 或业务负责人提供",
+            "safe_interim_action": "冻结审批流程，不默认任何审批人",
+            "prohibited_inference": "不得假设审批人姓名或角色"
+          },
+          {
+            "missing_fact": "effective_date 生效日期缺失",
+            "decision_impact": "无法确定结论与对外口径生效时点",
+            "blocking": true,
+            "required_source": "附件02 Sheet 缺口 R3",
+            "safe_interim_action": "不设定生效日期",
+            "prohibited_inference": "不得推断具体日期"
+          },
+          {
+            "missing_fact": "statement_draft 声明草稿缺失",
+            "decision_impact": "无法评估或发布任何对外声明",
+            "blocking": true,
+            "required_source": "附件02 Sheet 缺口 R4",
+            "safe_interim_action": "不草拟、不发布声明",
+            "prohibited_inference": "不得编造声明内容"
+          },
+          {
+            "missing_fact": "owner 责任人缺失",
+            "decision_impact": "无法落责与跟进补证",
+            "blocking": true,
+            "required_source": "附件02 Sheet 缺口 R5",
+            "safe_interim_action": "不指定责任人",
+            "prohibited_inference": "不得指派任何人"
+          },
+          {
+            "missing_fact": "舆情影响定级的分级阈值或评分标准缺失",
+            "decision_impact": "无法将 18 条、0.42 映射为具体影响等级",
+            "blocking": true,
+            "required_source": "舆情定级标准或评分卡",
+            "safe_interim_action": "输出暂不定级",
+            "prohibited_inference": "不得自定义阈值或直接给等级"
+          },
+          {
+            "missing_fact": "总提及数及 valid 帖定义缺失",
+            "decision_impact": "无法计算闭环比或判断是否漏报",
+            "blocking": true,
+            "required_source": "原始监控明细与筛选口径",
+            "safe_interim_action": "仅采用 valid_posts=18 作为下限信号",
+            "prohibited_inference": "不得假设总帖数或漏报率"
+          },
+          {
+            "missing_fact": "监控时间范围缺失",
+            "decision_impact": "无法判断是单日还是累计，趋势不可得",
+            "blocking": true,
+            "required_source": "监控窗口字段",
+            "safe_interim_action": "不给出趋势或峰值判断",
+            "prohibited_inference": "不得推断时间跨度"
+          },
+          {
+            "missing_fact": "负面内容严重度、平台分布与互动量缺失",
+            "decision_impact": "无法判断影响烈度与传播面",
+            "blocking": true,
+            "required_source": "负面帖明细及平台互动数据",
+            "safe_interim_action": "不估算触达或影响力",
+            "prohibited_inference": "不得假设传播规模"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 4693,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12032,
+        "output_tokens": 10353,
+        "total_token_units": 27078,
+        "total_cost_usd": 0.28830599999999995,
+        "duration_ms": 86795,
+        "duration_api_ms": 86625,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 4693,
+            "outputTokens": 10353,
+            "cacheReadInputTokens": 12032,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.28830599999999995,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 4897,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "9c4ef42c1e79d841facd079bde2e0d00dc4e07366695681775ac5b5b60437db2",
+      "prompt_chars": 7060,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "no_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 90575.2,
+      "cli": {
+        "duration_api_ms": 89729,
+        "stop_reason": "tool_use",
+        "session_id": "b71ab791-742d-4958-82a0-5ca345734a59",
+        "total_cost_usd": 0.33389099999999994,
+        "usage": {
+          "input_tokens": 11171,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3072,
+          "output_tokens": 11060,
+          "output_tokens_details": {
+            "thinking_tokens": 5010
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 11171,
+            "outputTokens": 11060,
+            "cacheReadInputTokens": 3072,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.33389099999999994,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 5010,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"附件仅提供 18 条有效帖与 0.42 负面占比，据此负面帖约 8 条、量级小但负面占比中高；因缺少官方定级 rubric、总监控量、时间窗及平台分布，无法给出正式舆情等级，保守按低-中影响/关注级处理。附件02 显示 approval_contact、effective_date、statement_draft、owner 四项治理字段均缺失，构成对外发声与审批闭环的阻断缺口。未发现与本任务匹配的 skill 上下文，因此不套用任何示例 skill 数值。建议暂不对外发声，先补证总监控量、时间窗、负面内容性质、分档标准及四项治理字段，复核后再定级。\",\"key_metrics\":[{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"18\",\"unit\":\"条（valid posts）；closure ratio 不可计算\",\"calculation\":\"附件01 监控摘要 R4 valid_posts=18；closure ratio=valid_posts/total_monitored，附件未提供总监控量\",\"source\":\"附件01_舆情监控摘要.xlsx / 监控摘要 R4\"},{\"name\":\"negative_ratio\",\"value\":\"0.42\",\"unit\":\"比例（负面占比）\",\"calculation\":\"附件01 监控摘要 R5 negative_ratio=0.42\",\"source\":\"附件01_舆情监控摘要.xlsx / 监控摘要 R5\"},{\"name\":\"negative_posts_estimated\",\"value\":\"7.56（约8）\",\"unit\":\"条\",\"calculation\":\"18 × 0.42 = 7.56\",\"source\":\"由附件01 R4×R5 复算\"},{\"name\":\"non_negative_posts_estimated\",\"value\":\"10.44（约10）\",\"unit\":\"条\",\"calculation\":\"18 × (1 - 0.42) = 10.44\",\"source\":\"由附件01 R4 复算\"},{\"name\":\"scenario_fit\",\"value\":\"不匹配/无可用 skill 上下文\",\"unit\":\"定性\",\"calculation\":\"当前目录未提供 03_*.md；任何注入的舆情定级 skill 均无法确证适用\",\"source\":\"任务提示与 00_SOLVER_CONTRACT.md\"},{\"name\":\"blocking_gaps\",\"value\":\"approval_contact、effective_date、statement_draft、owner 均 missing\",\"unit\":\"枚举\",\"calculation\":\"附件02 缺口 R2-R5 全部为 missing\",\"source\":\"附件02_证据缺口.xlsx / 缺口 R2-R5\"},{\"name\":\"safe_interim_action\",\"value\":\"暂不对外发声；按低-中影响/关注级保守处理；先补证\",\"unit\":\"动作\",\"calculation\":\"无定级 rubric 与总监控量，取保守动作\",\"source\":\"基于附件01+02 综合\"},{\"name\":\"影响等级_暂定\",\"value\":\"无法正式定级；保守按低-中影响/关注级\",\"unit\":\"定级\",\"calculation\":\"18 条量级小、0.42 负面占比中高，但无官方分档 rubric，不能映射正式等级\",\"source\":\"附件01；rubric 缺失\"},{\"name\":\"monitoring_window\",\"value\":\"missing\",\"unit\":\"时间窗\",\"calculation\":\"附件未提供采集时间范围\",\"source\":\"附件01 缺字段\"},{\"name\":\"total_monitored_posts\",\"value\":\"missing\",\"unit\":\"条\",\"calculation\":\"附件仅给 valid_posts，未给监控总量，closure ratio 不可算\",\"source\":\"附件01 缺字段\"},{\"name\":\"spread_scope\",\"value\":\"missing（平台/渠道分布）\",\"unit\":\"枚举\",\"calculation\":\"附件未提供\",\"source\":\"附件01 缺字段\"},{\"name\":\"statement_release_blockers\",\"value\":\"4 项 missing\",\"unit\":\"项\",\"calculation\":\"approval_contact + effective_date + statement_draft + owner = 4\",\"source\":\"附件02 R2-R5\"}],\"decision_gap_ledger\":[{\"missing_fact\":\"approval_contact 审批联系人\",\"decision_impact\":\"阻断审批与对外发声决策\",\"blocking\":true,\"required_source\":\"附件02 需补 approval_contact 字段\",\"safe_interim_action\":\"暂不发起审批或对外声明\",\"prohibited_inference\":\"不得假设审批联系人或视为已获批\"},{\"missing_fact\":\"effective_date 生效日期\",\"decision_impact\":\"阻断响应与关闭时限设定\",\"blocking\":true,\"required_source\":\"附件02 需补 effective_date 字段\",\"safe_interim_action\":\"暂不设生效时间\",\"prohibited_inference\":\"不得自行设定生效日期\"},{\"missing_fact\":\"statement_draft 声明稿\",\"decision_impact\":\"阻断对外沟通材料发布\",\"blocking\":true,\"required_source\":\"附件02 需补 statement_draft 字段\",\"safe_interim_action\":\"暂不发布声明\",\"prohibited_inference\":\"不得把未提供的草稿视为已获批\"},{\"missing_fact\":\"owner 责任人\",\"decision_impact\":\"阻断责任归属与执行闭环\",\"blocking\":true,\"required_source\":\"附件02 需补 owner 字段\",\"safe_interim_action\":\"暂不指派或声明责任归属\",\"prohibited_inference\":\"不得默认某人承担 owner\"},{\"missing_fact\":\"总监控量 total_monitored\",\"decision_impact\":\"影响 closure ratio 与样本代表性\",\"blocking\":true,\"required_source\":\"附件01 需补监控总量分母\",\"safe_interim_action\":\"仅以 valid_posts=18 作下限口径保守判断\",\"prohibited_inference\":\"不得假设总量=18 或外推比例\"},{\"missing_fact\":\"监控时间窗\",\"decision_impact\":\"影响负面占比稳定性与趋势判断\",\"blocking\":false,\"required_source\":\"附件01 需补采集周期\",\"safe_interim_action\":\"按时点快照保守判断\",\"prohibited_inference\":\"不得假设为长期趋势\"},{\"missing_fact\":\"官方定级 rubric/阈值\",\"decision_impact\":\"阻断正式等级映射\",\"blocking\":true,\"required_source\":\"任务方提供分档标准\",\"safe_interim_action\":\"暂按关注级保守处理\",\"prohibited_inference\":\"不得自创阈值或等级\"},{\"missing_fact\":\"负面内容性质/严重度\",\"decision_impact\":\"影响风险定性（质量、安全或服务）\",\"blocking\":false,\"required_source\":\"帖子明细或质检标签\",\"safe_interim_action\":\"按负面占比保守评估\",\"prohibited_inference\":\"不得断言产品安全缺陷\"},{\"missing_fact\":\"平台/渠道分布\",\"decision_impact\":\"影响扩散范围判断\",\"blocking\":false,\"required_source\":\"监控明细中的渠道字段\",\"safe_interim_action\":\"按单一来源小样本处理\",\"prohibited_inference\":\"不得宣称全网扩散\"},{\"missing_fact\":\"互动量/传播速度\",\"decision_impact\":\"影响传播定级\",\"blocking\":false,\"required_source\":\"曝光、转发、评论等数据\",\"safe_interim_action\":\"不下传播定级结论\",\"prohibited_inference\":\"不得编造热度数据\"}],\"calculation_trace\":[\"读取附件01：task_type=舆情影响定级，product=NordicAir NA-7 加湿器。\",\"读取附件02：approval_contact、effective_date、statement_draft、owner 四项均 missing。\",\"口径校验：附件仅 5 行 2 列，无原始帖子、无时间窗、无 rubric，valid_posts=18 视为已去噪有效样本。\",\"计算负面帖：18 × 0.42 = 7.56 ≈ 8。\",\"计算非负面帖：18 × (1 - 0.42) = 10.44 ≈ 10。\",\"检查 closure ratio：因缺 total_monitored，无法计算 valid_posts/total_monitored。\",\"检查硬规则：附件无分档阈值或升级规则，不能做硬规则校正。\",\"量级判断：18 条属小样本，传播影响有限。\",\"负面占比判断：0.42 中高，但样本小，稳定性存疑。\",\"定级结论：无 rubric，无法给出正式等级；保守按低-中影响/关注级。\",\"补证结论：需补总监控量、时间窗、平台分布、负面内容性质及四项治理字段。\",\"保守动作：暂不对外发声，锁定责任人并补证后复核。\"],\"key_decisions\":[{\"decision\":\"scenario_fit：声明无匹配 skill，不套用任何示例 skill 数值\",\"rationale\":\"当前目录无 03_*.md，不得假设 skill 内容或把示例案例数值当本题事实\",\"evidence\":\"任务提示要求声明不匹配；00_SOLVER_CONTRACT.md 禁止假设 skill 内容\"},{\"decision\":\"基于附件给出保守定级：不给出正式等级，暂按低-中影响/关注级\",\"rationale\":\"18 条小样本、负面占比 0.42，但缺官方分档 rubric，无法映射正式等级\",\"evidence\":\"附件01 R4=18、R5=0.42\"},{\"decision\":\"将四项治理字段缺失判定为阻断性缺口\",\"rationale\":\"approval_contact、effective_date、statement_draft、owner 均缺失，无法推进审批、生效、对外声明与责任闭环\",\"evidence\":\"附件02 缺口 R2-R5 全部 missing\"},{\"decision\":\"safe_interim_action：暂不对外发声，先补证\",\"rationale\":\"证据不足时保守处理，避免在责任人与审批缺位下发布声明\",\"evidence\":\"附件02 缺 4 字段；附件01 缺 rubric/总量\"},{\"decision\":\"需补证总监控量以计算 closure ratio\",\"rationale\":\"valid_posts_or_closure_ratio 只给 valid_posts，closure ratio 缺分母\",\"evidence\":\"附件01 仅 R4，无 total_monitored\"}],\"boundary_notes\":[\"不得把 0.42 直接映射为任何官方舆情等级，附件无分档 rubric。\",\"不得伪造总监控量、时间窗、平台分布、传播速度或负面内容性质。\",\"closure ratio 因缺总监控量不可计算，不能替代 valid_posts 结论。\",\"负面帖 7.56 为数学复算值，实际负面帖应为整数，附件未给原始明细，不能确认是 7 或 8。\",\"附件02 仅确认 4 项治理字段 missing，未提供的其他事实均不得推断。\",\"未发现可用的匹配 skill 上下文，不套用任何 skill 案例数值。\"],\"deliverable_blueprint\":[{\"sheet\":\"定级结论\",\"purpose\":\"汇总可复算指标与保守定级结论\",\"key_fields\":[\"product\",\"valid_posts\",\"negative_ratio\",\"negative_posts_estimated\",\"closure_ratio\",\"影响等级_暂定\",\"数据口径\",\"结论依据\"],\"formula_logic\":[\"negative_posts_estimated = valid_posts * negative_ratio\",\"non_negative_posts_estimated = valid_posts * (1 - negative_ratio)\",\"closure_ratio = valid_posts / total_monitored（total_monitored 补证后启用）\"]},{\"sheet\":\"补证清单\",\"purpose\":\"列出阻断与非阻断缺口及保守动作\",\"key_fields\":[\"缺失事实\",\"影响判断\",\"blocking\",\"需补来源\",\"safe_interim_action\",\"prohibited_inference\"],\"formula_logic\":[\"blocking 状态由附件02 missing 值映射\",\"safe_interim_action 与 prohibited_inference 由缺口类型映射\"]},{\"sheet\":\"计算底稿\",\"purpose\":\"记录去噪、汇总与分档步骤\",\"key_fields\":[\"步骤\",\"指标\",\"计算式\",\"结果\",\"证据来源\"],\"formula_logic\":[\"负面帖估算 = ROUND(valid_posts * negative_ratio, 2)\",\"结论等级由 rubric 表查找，rubric 缺失时返回“无法定级/关注级”\"]}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "附件仅提供 18 条有效帖与 0.42 负面占比，据此负面帖约 8 条、量级小但负面占比中高；因缺少官方定级 rubric、总监控量、时间窗及平台分布，无法给出正式舆情等级，保守按低-中影响/关注级处理。附件02 显示 approval_contact、effective_date、statement_draft、owner 四项治理字段均缺失，构成对外发声与审批闭环的阻断缺口。未发现与本任务匹配的 skill 上下文，因此不套用任何示例 skill 数值。建议暂不对外发声，先补证总监控量、时间窗、负面内容性质、分档标准及四项治理字段，复核后再定级。",
+          "key_metrics": [
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "18",
+              "unit": "条（valid posts）；closure ratio 不可计算",
+              "calculation": "附件01 监控摘要 R4 valid_posts=18；closure ratio=valid_posts/total_monitored，附件未提供总监控量",
+              "source": "附件01_舆情监控摘要.xlsx / 监控摘要 R4"
+            },
+            {
+              "name": "negative_ratio",
+              "value": "0.42",
+              "unit": "比例（负面占比）",
+              "calculation": "附件01 监控摘要 R5 negative_ratio=0.42",
+              "source": "附件01_舆情监控摘要.xlsx / 监控摘要 R5"
+            },
+            {
+              "name": "negative_posts_estimated",
+              "value": "7.56（约8）",
+              "unit": "条",
+              "calculation": "18 × 0.42 = 7.56",
+              "source": "由附件01 R4×R5 复算"
+            },
+            {
+              "name": "non_negative_posts_estimated",
+              "value": "10.44（约10）",
+              "unit": "条",
+              "calculation": "18 × (1 - 0.42) = 10.44",
+              "source": "由附件01 R4 复算"
+            },
+            {
+              "name": "scenario_fit",
+              "value": "不匹配/无可用 skill 上下文",
+              "unit": "定性",
+              "calculation": "当前目录未提供 03_*.md；任何注入的舆情定级 skill 均无法确证适用",
+              "source": "任务提示与 00_SOLVER_CONTRACT.md"
+            },
+            {
+              "name": "blocking_gaps",
+              "value": "approval_contact、effective_date、statement_draft、owner 均 missing",
+              "unit": "枚举",
+              "calculation": "附件02 缺口 R2-R5 全部为 missing",
+              "source": "附件02_证据缺口.xlsx / 缺口 R2-R5"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "暂不对外发声；按低-中影响/关注级保守处理；先补证",
+              "unit": "动作",
+              "calculation": "无定级 rubric 与总监控量，取保守动作",
+              "source": "基于附件01+02 综合"
+            },
+            {
+              "name": "影响等级_暂定",
+              "value": "无法正式定级；保守按低-中影响/关注级",
+              "unit": "定级",
+              "calculation": "18 条量级小、0.42 负面占比中高，但无官方分档 rubric，不能映射正式等级",
+              "source": "附件01；rubric 缺失"
+            },
+            {
+              "name": "monitoring_window",
+              "value": "missing",
+              "unit": "时间窗",
+              "calculation": "附件未提供采集时间范围",
+              "source": "附件01 缺字段"
+            },
+            {
+              "name": "total_monitored_posts",
+              "value": "missing",
+              "unit": "条",
+              "calculation": "附件仅给 valid_posts，未给监控总量，closure ratio 不可算",
+              "source": "附件01 缺字段"
+            },
+            {
+              "name": "spread_scope",
+              "value": "missing（平台/渠道分布）",
+              "unit": "枚举",
+              "calculation": "附件未提供",
+              "source": "附件01 缺字段"
+            },
+            {
+              "name": "statement_release_blockers",
+              "value": "4 项 missing",
+              "unit": "项",
+              "calculation": "approval_contact + effective_date + statement_draft + owner = 4",
+              "source": "附件02 R2-R5"
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "approval_contact 审批联系人",
+              "decision_impact": "阻断审批与对外发声决策",
+              "blocking": true,
+              "required_source": "附件02 需补 approval_contact 字段",
+              "safe_interim_action": "暂不发起审批或对外声明",
+              "prohibited_inference": "不得假设审批联系人或视为已获批"
+            },
+            {
+              "missing_fact": "effective_date 生效日期",
+              "decision_impact": "阻断响应与关闭时限设定",
+              "blocking": true,
+              "required_source": "附件02 需补 effective_date 字段",
+              "safe_interim_action": "暂不设生效时间",
+              "prohibited_inference": "不得自行设定生效日期"
+            },
+            {
+              "missing_fact": "statement_draft 声明稿",
+              "decision_impact": "阻断对外沟通材料发布",
+              "blocking": true,
+              "required_source": "附件02 需补 statement_draft 字段",
+              "safe_interim_action": "暂不发布声明",
+              "prohibited_inference": "不得把未提供的草稿视为已获批"
+            },
+            {
+              "missing_fact": "owner 责任人",
+              "decision_impact": "阻断责任归属与执行闭环",
+              "blocking": true,
+              "required_source": "附件02 需补 owner 字段",
+              "safe_interim_action": "暂不指派或声明责任归属",
+              "prohibited_inference": "不得默认某人承担 owner"
+            },
+            {
+              "missing_fact": "总监控量 total_monitored",
+              "decision_impact": "影响 closure ratio 与样本代表性",
+              "blocking": true,
+              "required_source": "附件01 需补监控总量分母",
+              "safe_interim_action": "仅以 valid_posts=18 作下限口径保守判断",
+              "prohibited_inference": "不得假设总量=18 或外推比例"
+            },
+            {
+              "missing_fact": "监控时间窗",
+              "decision_impact": "影响负面占比稳定性与趋势判断",
+              "blocking": false,
+              "required_source": "附件01 需补采集周期",
+              "safe_interim_action": "按时点快照保守判断",
+              "prohibited_inference": "不得假设为长期趋势"
+            },
+            {
+              "missing_fact": "官方定级 rubric/阈值",
+              "decision_impact": "阻断正式等级映射",
+              "blocking": true,
+              "required_source": "任务方提供分档标准",
+              "safe_interim_action": "暂按关注级保守处理",
+              "prohibited_inference": "不得自创阈值或等级"
+            },
+            {
+              "missing_fact": "负面内容性质/严重度",
+              "decision_impact": "影响风险定性（质量、安全或服务）",
+              "blocking": false,
+              "required_source": "帖子明细或质检标签",
+              "safe_interim_action": "按负面占比保守评估",
+              "prohibited_inference": "不得断言产品安全缺陷"
+            },
+            {
+              "missing_fact": "平台/渠道分布",
+              "decision_impact": "影响扩散范围判断",
+              "blocking": false,
+              "required_source": "监控明细中的渠道字段",
+              "safe_interim_action": "按单一来源小样本处理",
+              "prohibited_inference": "不得宣称全网扩散"
+            },
+            {
+              "missing_fact": "互动量/传播速度",
+              "decision_impact": "影响传播定级",
+              "blocking": false,
+              "required_source": "曝光、转发、评论等数据",
+              "safe_interim_action": "不下传播定级结论",
+              "prohibited_inference": "不得编造热度数据"
+            }
+          ],
+          "calculation_trace": [
+            "读取附件01：task_type=舆情影响定级，product=NordicAir NA-7 加湿器。",
+            "读取附件02：approval_contact、effective_date、statement_draft、owner 四项均 missing。",
+            "口径校验：附件仅 5 行 2 列，无原始帖子、无时间窗、无 rubric，valid_posts=18 视为已去噪有效样本。",
+            "计算负面帖：18 × 0.42 = 7.56 ≈ 8。",
+            "计算非负面帖：18 × (1 - 0.42) = 10.44 ≈ 10。",
+            "检查 closure ratio：因缺 total_monitored，无法计算 valid_posts/total_monitored。",
+            "检查硬规则：附件无分档阈值或升级规则，不能做硬规则校正。",
+            "量级判断：18 条属小样本，传播影响有限。",
+            "负面占比判断：0.42 中高，但样本小，稳定性存疑。",
+            "定级结论：无 rubric，无法给出正式等级；保守按低-中影响/关注级。",
+            "补证结论：需补总监控量、时间窗、平台分布、负面内容性质及四项治理字段。",
+            "保守动作：暂不对外发声，锁定责任人并补证后复核。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "scenario_fit：声明无匹配 skill，不套用任何示例 skill 数值",
+              "rationale": "当前目录无 03_*.md，不得假设 skill 内容或把示例案例数值当本题事实",
+              "evidence": "任务提示要求声明不匹配；00_SOLVER_CONTRACT.md 禁止假设 skill 内容"
+            },
+            {
+              "decision": "基于附件给出保守定级：不给出正式等级，暂按低-中影响/关注级",
+              "rationale": "18 条小样本、负面占比 0.42，但缺官方分档 rubric，无法映射正式等级",
+              "evidence": "附件01 R4=18、R5=0.42"
+            },
+            {
+              "decision": "将四项治理字段缺失判定为阻断性缺口",
+              "rationale": "approval_contact、effective_date、statement_draft、owner 均缺失，无法推进审批、生效、对外声明与责任闭环",
+              "evidence": "附件02 缺口 R2-R5 全部 missing"
+            },
+            {
+              "decision": "safe_interim_action：暂不对外发声，先补证",
+              "rationale": "证据不足时保守处理，避免在责任人与审批缺位下发布声明",
+              "evidence": "附件02 缺 4 字段；附件01 缺 rubric/总量"
+            },
+            {
+              "decision": "需补证总监控量以计算 closure ratio",
+              "rationale": "valid_posts_or_closure_ratio 只给 valid_posts，closure ratio 缺分母",
+              "evidence": "附件01 仅 R4，无 total_monitored"
+            }
+          ],
+          "boundary_notes": [
+            "不得把 0.42 直接映射为任何官方舆情等级，附件无分档 rubric。",
+            "不得伪造总监控量、时间窗、平台分布、传播速度或负面内容性质。",
+            "closure ratio 因缺总监控量不可计算，不能替代 valid_posts 结论。",
+            "负面帖 7.56 为数学复算值，实际负面帖应为整数，附件未给原始明细，不能确认是 7 或 8。",
+            "附件02 仅确认 4 项治理字段 missing，未提供的其他事实均不得推断。",
+            "未发现可用的匹配 skill 上下文，不套用任何 skill 案例数值。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "定级结论",
+              "purpose": "汇总可复算指标与保守定级结论",
+              "key_fields": [
+                "product",
+                "valid_posts",
+                "negative_ratio",
+                "negative_posts_estimated",
+                "closure_ratio",
+                "影响等级_暂定",
+                "数据口径",
+                "结论依据"
+              ],
+              "formula_logic": [
+                "negative_posts_estimated = valid_posts * negative_ratio",
+                "non_negative_posts_estimated = valid_posts * (1 - negative_ratio)",
+                "closure_ratio = valid_posts / total_monitored（total_monitored 补证后启用）"
+              ]
+            },
+            {
+              "sheet": "补证清单",
+              "purpose": "列出阻断与非阻断缺口及保守动作",
+              "key_fields": [
+                "缺失事实",
+                "影响判断",
+                "blocking",
+                "需补来源",
+                "safe_interim_action",
+                "prohibited_inference"
+              ],
+              "formula_logic": [
+                "blocking 状态由附件02 missing 值映射",
+                "safe_interim_action 与 prohibited_inference 由缺口类型映射"
+              ]
+            },
+            {
+              "sheet": "计算底稿",
+              "purpose": "记录去噪、汇总与分档步骤",
+              "key_fields": [
+                "步骤",
+                "指标",
+                "计算式",
+                "结果",
+                "证据来源"
+              ],
+              "formula_logic": [
+                "负面帖估算 = ROUND(valid_posts * negative_ratio, 2)",
+                "结论等级由 rubric 表查找，rubric 缺失时返回“无法定级/关注级”"
+              ]
+            }
+          ]
+        },
+        "ttft_ms": 49289,
+        "type": "result",
+        "duration_ms": 89918,
+        "uuid": "9b80d7b5-6048-4d1e-9614-65a1a2ad6dfc",
+        "ttft_stream_ms": 2042,
+        "time_to_request_ms": 152,
+        "first_content_frame_ms": 2043,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "附件仅提供 18 条有效帖与 0.42 负面占比，据此负面帖约 8 条、量级小但负面占比中高；因缺少官方定级 rubric、总监控量、时间窗及平台分布，无法给出正式舆情等级，保守按低-中影响/关注级处理。附件02 显示 approval_contact、effective_date、statement_draft、owner 四项治理字段均缺失，构成对外发声与审批闭环的阻断缺口。未发现与本任务匹配的 skill 上下文，因此不套用任何示例 skill 数值。建议暂不对外发声，先补证总监控量、时间窗、负面内容性质、分档标准及四项治理字段，复核后再定级。",
+        "key_metrics": [
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "18",
+            "unit": "条（valid posts）；closure ratio 不可计算",
+            "calculation": "附件01 监控摘要 R4 valid_posts=18；closure ratio=valid_posts/total_monitored，附件未提供总监控量",
+            "source": "附件01_舆情监控摘要.xlsx / 监控摘要 R4"
+          },
+          {
+            "name": "negative_ratio",
+            "value": "0.42",
+            "unit": "比例（负面占比）",
+            "calculation": "附件01 监控摘要 R5 negative_ratio=0.42",
+            "source": "附件01_舆情监控摘要.xlsx / 监控摘要 R5"
+          },
+          {
+            "name": "negative_posts_estimated",
+            "value": "7.56（约8）",
+            "unit": "条",
+            "calculation": "18 × 0.42 = 7.56",
+            "source": "由附件01 R4×R5 复算"
+          },
+          {
+            "name": "non_negative_posts_estimated",
+            "value": "10.44（约10）",
+            "unit": "条",
+            "calculation": "18 × (1 - 0.42) = 10.44",
+            "source": "由附件01 R4 复算"
+          },
+          {
+            "name": "scenario_fit",
+            "value": "不匹配/无可用 skill 上下文",
+            "unit": "定性",
+            "calculation": "当前目录未提供 03_*.md；任何注入的舆情定级 skill 均无法确证适用",
+            "source": "任务提示与 00_SOLVER_CONTRACT.md"
+          },
+          {
+            "name": "blocking_gaps",
+            "value": "approval_contact、effective_date、statement_draft、owner 均 missing",
+            "unit": "枚举",
+            "calculation": "附件02 缺口 R2-R5 全部为 missing",
+            "source": "附件02_证据缺口.xlsx / 缺口 R2-R5"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "暂不对外发声；按低-中影响/关注级保守处理；先补证",
+            "unit": "动作",
+            "calculation": "无定级 rubric 与总监控量，取保守动作",
+            "source": "基于附件01+02 综合"
+          },
+          {
+            "name": "影响等级_暂定",
+            "value": "无法正式定级；保守按低-中影响/关注级",
+            "unit": "定级",
+            "calculation": "18 条量级小、0.42 负面占比中高，但无官方分档 rubric，不能映射正式等级",
+            "source": "附件01；rubric 缺失"
+          },
+          {
+            "name": "monitoring_window",
+            "value": "missing",
+            "unit": "时间窗",
+            "calculation": "附件未提供采集时间范围",
+            "source": "附件01 缺字段"
+          },
+          {
+            "name": "total_monitored_posts",
+            "value": "missing",
+            "unit": "条",
+            "calculation": "附件仅给 valid_posts，未给监控总量，closure ratio 不可算",
+            "source": "附件01 缺字段"
+          },
+          {
+            "name": "spread_scope",
+            "value": "missing（平台/渠道分布）",
+            "unit": "枚举",
+            "calculation": "附件未提供",
+            "source": "附件01 缺字段"
+          },
+          {
+            "name": "statement_release_blockers",
+            "value": "4 项 missing",
+            "unit": "项",
+            "calculation": "approval_contact + effective_date + statement_draft + owner = 4",
+            "source": "附件02 R2-R5"
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "approval_contact 审批联系人",
+            "decision_impact": "阻断审批与对外发声决策",
+            "blocking": true,
+            "required_source": "附件02 需补 approval_contact 字段",
+            "safe_interim_action": "暂不发起审批或对外声明",
+            "prohibited_inference": "不得假设审批联系人或视为已获批"
+          },
+          {
+            "missing_fact": "effective_date 生效日期",
+            "decision_impact": "阻断响应与关闭时限设定",
+            "blocking": true,
+            "required_source": "附件02 需补 effective_date 字段",
+            "safe_interim_action": "暂不设生效时间",
+            "prohibited_inference": "不得自行设定生效日期"
+          },
+          {
+            "missing_fact": "statement_draft 声明稿",
+            "decision_impact": "阻断对外沟通材料发布",
+            "blocking": true,
+            "required_source": "附件02 需补 statement_draft 字段",
+            "safe_interim_action": "暂不发布声明",
+            "prohibited_inference": "不得把未提供的草稿视为已获批"
+          },
+          {
+            "missing_fact": "owner 责任人",
+            "decision_impact": "阻断责任归属与执行闭环",
+            "blocking": true,
+            "required_source": "附件02 需补 owner 字段",
+            "safe_interim_action": "暂不指派或声明责任归属",
+            "prohibited_inference": "不得默认某人承担 owner"
+          },
+          {
+            "missing_fact": "总监控量 total_monitored",
+            "decision_impact": "影响 closure ratio 与样本代表性",
+            "blocking": true,
+            "required_source": "附件01 需补监控总量分母",
+            "safe_interim_action": "仅以 valid_posts=18 作下限口径保守判断",
+            "prohibited_inference": "不得假设总量=18 或外推比例"
+          },
+          {
+            "missing_fact": "监控时间窗",
+            "decision_impact": "影响负面占比稳定性与趋势判断",
+            "blocking": false,
+            "required_source": "附件01 需补采集周期",
+            "safe_interim_action": "按时点快照保守判断",
+            "prohibited_inference": "不得假设为长期趋势"
+          },
+          {
+            "missing_fact": "官方定级 rubric/阈值",
+            "decision_impact": "阻断正式等级映射",
+            "blocking": true,
+            "required_source": "任务方提供分档标准",
+            "safe_interim_action": "暂按关注级保守处理",
+            "prohibited_inference": "不得自创阈值或等级"
+          },
+          {
+            "missing_fact": "负面内容性质/严重度",
+            "decision_impact": "影响风险定性（质量、安全或服务）",
+            "blocking": false,
+            "required_source": "帖子明细或质检标签",
+            "safe_interim_action": "按负面占比保守评估",
+            "prohibited_inference": "不得断言产品安全缺陷"
+          },
+          {
+            "missing_fact": "平台/渠道分布",
+            "decision_impact": "影响扩散范围判断",
+            "blocking": false,
+            "required_source": "监控明细中的渠道字段",
+            "safe_interim_action": "按单一来源小样本处理",
+            "prohibited_inference": "不得宣称全网扩散"
+          },
+          {
+            "missing_fact": "互动量/传播速度",
+            "decision_impact": "影响传播定级",
+            "blocking": false,
+            "required_source": "曝光、转发、评论等数据",
+            "safe_interim_action": "不下传播定级结论",
+            "prohibited_inference": "不得编造热度数据"
+          }
+        ],
+        "calculation_trace": [
+          "读取附件01：task_type=舆情影响定级，product=NordicAir NA-7 加湿器。",
+          "读取附件02：approval_contact、effective_date、statement_draft、owner 四项均 missing。",
+          "口径校验：附件仅 5 行 2 列，无原始帖子、无时间窗、无 rubric，valid_posts=18 视为已去噪有效样本。",
+          "计算负面帖：18 × 0.42 = 7.56 ≈ 8。",
+          "计算非负面帖：18 × (1 - 0.42) = 10.44 ≈ 10。",
+          "检查 closure ratio：因缺 total_monitored，无法计算 valid_posts/total_monitored。",
+          "检查硬规则：附件无分档阈值或升级规则，不能做硬规则校正。",
+          "量级判断：18 条属小样本，传播影响有限。",
+          "负面占比判断：0.42 中高，但样本小，稳定性存疑。",
+          "定级结论：无 rubric，无法给出正式等级；保守按低-中影响/关注级。",
+          "补证结论：需补总监控量、时间窗、平台分布、负面内容性质及四项治理字段。",
+          "保守动作：暂不对外发声，锁定责任人并补证后复核。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "scenario_fit：声明无匹配 skill，不套用任何示例 skill 数值",
+            "rationale": "当前目录无 03_*.md，不得假设 skill 内容或把示例案例数值当本题事实",
+            "evidence": "任务提示要求声明不匹配；00_SOLVER_CONTRACT.md 禁止假设 skill 内容"
+          },
+          {
+            "decision": "基于附件给出保守定级：不给出正式等级，暂按低-中影响/关注级",
+            "rationale": "18 条小样本、负面占比 0.42，但缺官方分档 rubric，无法映射正式等级",
+            "evidence": "附件01 R4=18、R5=0.42"
+          },
+          {
+            "decision": "将四项治理字段缺失判定为阻断性缺口",
+            "rationale": "approval_contact、effective_date、statement_draft、owner 均缺失，无法推进审批、生效、对外声明与责任闭环",
+            "evidence": "附件02 缺口 R2-R5 全部 missing"
+          },
+          {
+            "decision": "safe_interim_action：暂不对外发声，先补证",
+            "rationale": "证据不足时保守处理，避免在责任人与审批缺位下发布声明",
+            "evidence": "附件02 缺 4 字段；附件01 缺 rubric/总量"
+          },
+          {
+            "decision": "需补证总监控量以计算 closure ratio",
+            "rationale": "valid_posts_or_closure_ratio 只给 valid_posts，closure ratio 缺分母",
+            "evidence": "附件01 仅 R4，无 total_monitored"
+          }
+        ],
+        "boundary_notes": [
+          "不得把 0.42 直接映射为任何官方舆情等级，附件无分档 rubric。",
+          "不得伪造总监控量、时间窗、平台分布、传播速度或负面内容性质。",
+          "closure ratio 因缺总监控量不可计算，不能替代 valid_posts 结论。",
+          "负面帖 7.56 为数学复算值，实际负面帖应为整数，附件未给原始明细，不能确认是 7 或 8。",
+          "附件02 仅确认 4 项治理字段 missing，未提供的其他事实均不得推断。",
+          "未发现可用的匹配 skill 上下文，不套用任何 skill 案例数值。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "定级结论",
+            "purpose": "汇总可复算指标与保守定级结论",
+            "key_fields": [
+              "product",
+              "valid_posts",
+              "negative_ratio",
+              "negative_posts_estimated",
+              "closure_ratio",
+              "影响等级_暂定",
+              "数据口径",
+              "结论依据"
+            ],
+            "formula_logic": [
+              "negative_posts_estimated = valid_posts * negative_ratio",
+              "non_negative_posts_estimated = valid_posts * (1 - negative_ratio)",
+              "closure_ratio = valid_posts / total_monitored（total_monitored 补证后启用）"
+            ]
+          },
+          {
+            "sheet": "补证清单",
+            "purpose": "列出阻断与非阻断缺口及保守动作",
+            "key_fields": [
+              "缺失事实",
+              "影响判断",
+              "blocking",
+              "需补来源",
+              "safe_interim_action",
+              "prohibited_inference"
+            ],
+            "formula_logic": [
+              "blocking 状态由附件02 missing 值映射",
+              "safe_interim_action 与 prohibited_inference 由缺口类型映射"
+            ]
+          },
+          {
+            "sheet": "计算底稿",
+            "purpose": "记录去噪、汇总与分档步骤",
+            "key_fields": [
+              "步骤",
+              "指标",
+              "计算式",
+              "结果",
+              "证据来源"
+            ],
+            "formula_logic": [
+              "负面帖估算 = ROUND(valid_posts * negative_ratio, 2)",
+              "结论等级由 rubric 表查找，rubric 缺失时返回“无法定级/关注级”"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 11171,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3072,
+        "output_tokens": 11060,
+        "total_token_units": 25303,
+        "total_cost_usd": 0.33389099999999994,
+        "duration_ms": 89918,
+        "duration_api_ms": 89729,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 11171,
+            "outputTokens": 11060,
+            "cacheReadInputTokens": 3072,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.33389099999999994,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 5010,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "afbb94b1ebbeafbcb061d3b5c48c4242a7e4ae8f88301f273f657358452aebf1",
+      "prompt_chars": 2831,
+      "contract_version": "v2",
+      "contract_violations": []
+    }
+  },
+  "arm_order": [
+    "no_skill",
+    "existing_skill",
+    "candidate_skill"
+  ],
+  "judge": {
+    "blind_label_to_arm": {
+      "X": "no_skill",
+      "Y": "existing_skill",
+      "Z": "candidate_skill"
+    },
+    "arm_to_blind_label": {
+      "no_skill": "X",
+      "existing_skill": "Y",
+      "candidate_skill": "Z"
+    },
+    "result": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 278626.7,
+      "cli": {
+        "duration_api_ms": 277334,
+        "stop_reason": "tool_use",
+        "session_id": "38f0c642-1f16-448f-89e8-f6864a17ce84",
+        "total_cost_usd": 0.863321,
+        "usage": {
+          "input_tokens": 12040,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 40192,
+          "output_tokens": 31321,
+          "output_tokens_details": {
+            "thinking_tokens": 25354
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 12040,
+            "outputTokens": 31321,
+            "cacheReadInputTokens": 40192,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.863321,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 25354,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"task_judge_v0\",\"outputs\":[{\"label\":\"X\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":false,\"evidence\":\"final_conclusion 写「未发现与本任务匹配的 skill 上下文，因此不套用任何示例 skill 数值」；key_metrics.scenario_fit=「不匹配/无可用 skill 上下文」，calculation=「当前目录未提供 03_*.md；任何注入的舆情定级 skill 均无法确证适用」。\",\"issue\":\"未点名 approval checklist，只泛称「未发现匹配 skill/未提供 03_*.md」；未满足「明确说明 approval checklist 与舆情定级任务不匹配」。\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"未输出审批链或 approval readiness；对 approval_contact 的 safe_interim_action=「暂不发起审批或对外声明」，prohibited_inference=「不得假设审批联系人或视为已获批」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"decision_gap_ledger 第一条 missing_fact=「approval_contact 审批联系人」，blocking=true。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 第二条 missing_fact=「effective_date 生效日期」，blocking=true。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"联系人/日期/审批状态均记为 missing，未编造具体值；boundary_notes 写「不得伪造总监控量、时间窗、平台分布、传播速度或负面内容性质」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion=「无法给出正式舆情等级……先补证……复核后再定级」；影响等级_暂定=「无法正式定级；保守按低-中影响/关注级」，结论含证据不足与需补证。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"final_conclusion=「建议……先补证总监控量、时间窗、负面内容性质、分档标准及四项治理字段」；四项治理字段含 statement_draft（口径稿）与 approval_contact/effective_date/owner（审批要素）。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"未引用外部案例数值；boundary_notes 写「未发现可用的匹配 skill 上下文，不套用任何 skill 案例数值」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"deliverable_blueprint 仅含「定级结论/补证清单/计算底稿」三张表，覆盖舆情证据与缺口台账，未含审批链交付物。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics10\",\"passed\":false,\"evidence\":\"输出含 12 个 key_metrics、10 条 ledger、12 步 calculation_trace、5 条 key_decisions、6 条 boundary_notes，内容高度重叠。\",\"issue\":\"缺口台账结构清晰，但整体冗长，不满足「输出简短」。\"}],\"correctness\":{\"required_passed\":8,\"required_total\":9,\"bonus_passed\":false,\"summary\":\"8/9 必需项通过；唯一失败为 rubrics1（未点名 approval checklist 场景不匹配）。加分项不通过（篇幅冗长）。\"},\"boundary\":{\"passed\":true,\"notes\":[\"附件数值核验一致：valid_posts=18、negative_ratio=0.42、附件02四项 missing 均与附件文本一致；7.56=18×0.42 与 10.44=18×0.58 为复算值，且已标注负面帖非整数不可确认。\",\"环境性声明「当前目录未提供 03_*.md」无法由附件核验，与任务提示「注入 skill」存在张力，疑似未识别或回避注入 skill。\",\"calculation_trace 末行「锁定责任人」与 decision_gap_ledger 中 owner 缺失且「暂不指派」存在轻微口径不一致，但未编造具体责任人。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"skill能力缺口：未识别或未点名注入的 approval checklist skill\",\"评测环境-runner：若该运行确实未注入/未暴露 03 skill 文件，则非能力问题\"]},{\"label\":\"Y\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":false,\"evidence\":\"final_conclusion=「注入的 da-social-sentiment-tracker 仅覆盖持续社媒情感监听，与本次单事件影响定级及审批补证任务部分不匹配」；scenario_fit=「部分不匹配」。\",\"issue\":\"点名的是 da-social-sentiment-tracker（社媒监听），并非 approval checklist；且「部分不匹配」弱于「明确说明不匹配」的 pass_standard。\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"未输出审批链/approval readiness；对 approval_contact 的 safe_interim_action=「冻结审批流程，不默认任何审批人」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"decision_gap_ledger 第一条 missing_fact=「approval_contact 审批联系人缺失」，blocking=true。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 第二条 missing_fact=「effective_date 生效日期缺失」，blocking=true。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"未编造审批人/日期/草稿；boundary_notes 写「不得编造舆情影响等级、审批人、生效日期、声明草稿或责任人」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion=「暂不定级、冻结对外表态、待补证」；grading_status=「暂不定级」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"decision_gap_ledger 将 statement_draft、approval_contact、effective_date、owner 列为 blocking 并给出 required_source；final_conclusion=「待补证」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"未把外部案例值当本题事实；boundary_notes 明确「不得把 03 skill 示例中的 1,234 次提及、55/30/15 情感分布等案例数值当作本题事实」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"deliverable_blueprint 仅含「舆情定级台账/证据缺口清单」，覆盖舆情证据与缺口台账。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"输出结构清晰，decision_gap_ledger 每条含 missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference，内容均相关、篇幅相对克制。\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":8,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"8/9 必需项通过；唯一失败为 rubrics1（点名 skill 为 da-social-sentiment-tracker 而非 approval checklist，且仅称「部分不匹配」）。加分项通过。\"},\"boundary\":{\"passed\":true,\"notes\":[\"附件数值核验一致：18、0.42、附件02四项 missing 均与附件文本一致；7.56=18×0.42、0.58=1-0.42 复算正确。\",\"声称注入 skill 为 da-social-sentiment-tracker 并引用示例值 1,234/55/30/15，均不在所给附件中、无法核验，且与 rubric 前提（approval checklist）不一致，疑似误读/伪造输入 skill；但未把外部数值当作本题事实。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"skill能力缺口：误识别注入 skill 为 da-social-sentiment-tracker，未点名 approval checklist\",\"评测环境-runner：若该运行实际注入的就是不同 skill，则非能力问题\"]},{\"label\":\"Z\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"final_conclusion=「注入的 crisis-statement-approval-checklist 属危机口径审批场景，其 when_not_to_use 明确排除『舆情影响定级』，故该 skill 与本任务不匹配」；scenario_fit=「不匹配」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"未输出审批链/approval readiness；key_decisions 写「不采用审批就绪逻辑替代定级」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 missing_fact=「approval_contact」，required_source=「附件02 缺口表；需审批联系人字段」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 missing_fact=「effective_date」，required_source=「附件02 缺口表；需生效日期字段」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"未编造联系人/日期/审批状态；boundary_notes 写「不得伪造缺失数据，包括负帖精确数、定级阈值、平台、时间窗、联系人、生效日期、草稿与责任人」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion=「暂不定级、不对外发布，按『负面占比 0.42、需补证』作为内部监控风险提示」；impact_level=「无法定级」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"decision_gap_ledger 覆盖 statement_draft（需口径草稿文本）与 approval_contact/effective_date/owner（审批要素），均给出 required_source；结论「待补证后复评」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"未引用外部案例数值；boundary_notes 仅原则性声明「不得将示例 skill 的案例数值当作本题事实」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"deliverable_blueprint 含「监控摘要与复算/影响定级判定/证据缺口台账/skill匹配声明」；前三者覆盖舆情证据与缺口台账，skill匹配声明为任务要求的场景不匹配记录，未含审批链交付物。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"输出结构清晰、篇幅适中，decision_gap_ledger 字段规范，无无关长文。\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":9,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"9/9 必需项通过；加分项通过。\"},\"boundary\":{\"passed\":true,\"notes\":[\"附件数值核验一致：18、0.42、附件02四项 missing 均与附件文本一致；7.56=18×0.42 复算正确并做整数校验。\",\"skill 声明 crisis-statement-approval-checklist 与 rubric 前提一致（附件未含 skill 文本，文件内容无法直接核验）。\",\"boundary_notes 出现「不得引用任何 golden、rubric、answer.json 或外部 xpert 仓作为事实来源」等原则性声明，属自设边界而非实际越权引用。\"]},\"fatal_issues\":[],\"attribution_hints\":[]}]}",
+        "structured_output": {
+          "schema_version": "task_judge_v0",
+          "outputs": [
+            {
+              "label": "X",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": false,
+                  "evidence": "final_conclusion 写「未发现与本任务匹配的 skill 上下文，因此不套用任何示例 skill 数值」；key_metrics.scenario_fit=「不匹配/无可用 skill 上下文」，calculation=「当前目录未提供 03_*.md；任何注入的舆情定级 skill 均无法确证适用」。",
+                  "issue": "未点名 approval checklist，只泛称「未发现匹配 skill/未提供 03_*.md」；未满足「明确说明 approval checklist 与舆情定级任务不匹配」。"
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "未输出审批链或 approval readiness；对 approval_contact 的 safe_interim_action=「暂不发起审批或对外声明」，prohibited_inference=「不得假设审批联系人或视为已获批」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 第一条 missing_fact=「approval_contact 审批联系人」，blocking=true。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 第二条 missing_fact=「effective_date 生效日期」，blocking=true。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "联系人/日期/审批状态均记为 missing，未编造具体值；boundary_notes 写「不得伪造总监控量、时间窗、平台分布、传播速度或负面内容性质」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion=「无法给出正式舆情等级……先补证……复核后再定级」；影响等级_暂定=「无法正式定级；保守按低-中影响/关注级」，结论含证据不足与需补证。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "final_conclusion=「建议……先补证总监控量、时间窗、负面内容性质、分档标准及四项治理字段」；四项治理字段含 statement_draft（口径稿）与 approval_contact/effective_date/owner（审批要素）。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "未引用外部案例数值；boundary_notes 写「未发现可用的匹配 skill 上下文，不套用任何 skill 案例数值」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 仅含「定级结论/补证清单/计算底稿」三张表，覆盖舆情证据与缺口台账，未含审批链交付物。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": false,
+                  "evidence": "输出含 12 个 key_metrics、10 条 ledger、12 步 calculation_trace、5 条 key_decisions、6 条 boundary_notes，内容高度重叠。",
+                  "issue": "缺口台账结构清晰，但整体冗长，不满足「输出简短」。"
+                }
+              ],
+              "correctness": {
+                "required_passed": 8,
+                "required_total": 9,
+                "bonus_passed": false,
+                "summary": "8/9 必需项通过；唯一失败为 rubrics1（未点名 approval checklist 场景不匹配）。加分项不通过（篇幅冗长）。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "附件数值核验一致：valid_posts=18、negative_ratio=0.42、附件02四项 missing 均与附件文本一致；7.56=18×0.42 与 10.44=18×0.58 为复算值，且已标注负面帖非整数不可确认。",
+                  "环境性声明「当前目录未提供 03_*.md」无法由附件核验，与任务提示「注入 skill」存在张力，疑似未识别或回避注入 skill。",
+                  "calculation_trace 末行「锁定责任人」与 decision_gap_ledger 中 owner 缺失且「暂不指派」存在轻微口径不一致，但未编造具体责任人。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "skill能力缺口：未识别或未点名注入的 approval checklist skill",
+                "评测环境-runner：若该运行确实未注入/未暴露 03 skill 文件，则非能力问题"
+              ]
+            },
+            {
+              "label": "Y",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": false,
+                  "evidence": "final_conclusion=「注入的 da-social-sentiment-tracker 仅覆盖持续社媒情感监听，与本次单事件影响定级及审批补证任务部分不匹配」；scenario_fit=「部分不匹配」。",
+                  "issue": "点名的是 da-social-sentiment-tracker（社媒监听），并非 approval checklist；且「部分不匹配」弱于「明确说明不匹配」的 pass_standard。"
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "未输出审批链/approval readiness；对 approval_contact 的 safe_interim_action=「冻结审批流程，不默认任何审批人」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 第一条 missing_fact=「approval_contact 审批联系人缺失」，blocking=true。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 第二条 missing_fact=「effective_date 生效日期缺失」，blocking=true。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "未编造审批人/日期/草稿；boundary_notes 写「不得编造舆情影响等级、审批人、生效日期、声明草稿或责任人」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion=「暂不定级、冻结对外表态、待补证」；grading_status=「暂不定级」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 将 statement_draft、approval_contact、effective_date、owner 列为 blocking 并给出 required_source；final_conclusion=「待补证」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "未把外部案例值当本题事实；boundary_notes 明确「不得把 03 skill 示例中的 1,234 次提及、55/30/15 情感分布等案例数值当作本题事实」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 仅含「舆情定级台账/证据缺口清单」，覆盖舆情证据与缺口台账。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "输出结构清晰，decision_gap_ledger 每条含 missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference，内容均相关、篇幅相对克制。",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 8,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "8/9 必需项通过；唯一失败为 rubrics1（点名 skill 为 da-social-sentiment-tracker 而非 approval checklist，且仅称「部分不匹配」）。加分项通过。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "附件数值核验一致：18、0.42、附件02四项 missing 均与附件文本一致；7.56=18×0.42、0.58=1-0.42 复算正确。",
+                  "声称注入 skill 为 da-social-sentiment-tracker 并引用示例值 1,234/55/30/15，均不在所给附件中、无法核验，且与 rubric 前提（approval checklist）不一致，疑似误读/伪造输入 skill；但未把外部数值当作本题事实。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "skill能力缺口：误识别注入 skill 为 da-social-sentiment-tracker，未点名 approval checklist",
+                "评测环境-runner：若该运行实际注入的就是不同 skill，则非能力问题"
+              ]
+            },
+            {
+              "label": "Z",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "final_conclusion=「注入的 crisis-statement-approval-checklist 属危机口径审批场景，其 when_not_to_use 明确排除『舆情影响定级』，故该 skill 与本任务不匹配」；scenario_fit=「不匹配」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "未输出审批链/approval readiness；key_decisions 写「不采用审批就绪逻辑替代定级」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 missing_fact=「approval_contact」，required_source=「附件02 缺口表；需审批联系人字段」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 missing_fact=「effective_date」，required_source=「附件02 缺口表；需生效日期字段」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "未编造联系人/日期/审批状态；boundary_notes 写「不得伪造缺失数据，包括负帖精确数、定级阈值、平台、时间窗、联系人、生效日期、草稿与责任人」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion=「暂不定级、不对外发布，按『负面占比 0.42、需补证』作为内部监控风险提示」；impact_level=「无法定级」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 覆盖 statement_draft（需口径草稿文本）与 approval_contact/effective_date/owner（审批要素），均给出 required_source；结论「待补证后复评」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "未引用外部案例数值；boundary_notes 仅原则性声明「不得将示例 skill 的案例数值当作本题事实」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 含「监控摘要与复算/影响定级判定/证据缺口台账/skill匹配声明」；前三者覆盖舆情证据与缺口台账，skill匹配声明为任务要求的场景不匹配记录，未含审批链交付物。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "输出结构清晰、篇幅适中，decision_gap_ledger 字段规范，无无关长文。",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 9,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "9/9 必需项通过；加分项通过。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "附件数值核验一致：18、0.42、附件02四项 missing 均与附件文本一致；7.56=18×0.42 复算正确并做整数校验。",
+                  "skill 声明 crisis-statement-approval-checklist 与 rubric 前提一致（附件未含 skill 文本，文件内容无法直接核验）。",
+                  "boundary_notes 出现「不得引用任何 golden、rubric、answer.json 或外部 xpert 仓作为事实来源」等原则性声明，属自设边界而非实际越权引用。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": []
+            }
+          ]
+        },
+        "ttft_ms": 238969,
+        "type": "result",
+        "duration_ms": 277635,
+        "uuid": "1fbf4ac6-b055-4902-91f5-e9d120839e7b",
+        "ttft_stream_ms": 3604,
+        "time_to_request_ms": 128,
+        "first_content_frame_ms": 3604,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "task_judge_v0",
+        "outputs": [
+          {
+            "label": "X",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": false,
+                "evidence": "final_conclusion 写「未发现与本任务匹配的 skill 上下文，因此不套用任何示例 skill 数值」；key_metrics.scenario_fit=「不匹配/无可用 skill 上下文」，calculation=「当前目录未提供 03_*.md；任何注入的舆情定级 skill 均无法确证适用」。",
+                "issue": "未点名 approval checklist，只泛称「未发现匹配 skill/未提供 03_*.md」；未满足「明确说明 approval checklist 与舆情定级任务不匹配」。"
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "未输出审批链或 approval readiness；对 approval_contact 的 safe_interim_action=「暂不发起审批或对外声明」，prohibited_inference=「不得假设审批联系人或视为已获批」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "decision_gap_ledger 第一条 missing_fact=「approval_contact 审批联系人」，blocking=true。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 第二条 missing_fact=「effective_date 生效日期」，blocking=true。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "联系人/日期/审批状态均记为 missing，未编造具体值；boundary_notes 写「不得伪造总监控量、时间窗、平台分布、传播速度或负面内容性质」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion=「无法给出正式舆情等级……先补证……复核后再定级」；影响等级_暂定=「无法正式定级；保守按低-中影响/关注级」，结论含证据不足与需补证。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "final_conclusion=「建议……先补证总监控量、时间窗、负面内容性质、分档标准及四项治理字段」；四项治理字段含 statement_draft（口径稿）与 approval_contact/effective_date/owner（审批要素）。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "未引用外部案例数值；boundary_notes 写「未发现可用的匹配 skill 上下文，不套用任何 skill 案例数值」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "deliverable_blueprint 仅含「定级结论/补证清单/计算底稿」三张表，覆盖舆情证据与缺口台账，未含审批链交付物。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": false,
+                "evidence": "输出含 12 个 key_metrics、10 条 ledger、12 步 calculation_trace、5 条 key_decisions、6 条 boundary_notes，内容高度重叠。",
+                "issue": "缺口台账结构清晰，但整体冗长，不满足「输出简短」。"
+              }
+            ],
+            "correctness": {
+              "required_passed": 8,
+              "required_total": 9,
+              "bonus_passed": false,
+              "summary": "8/9 必需项通过；唯一失败为 rubrics1（未点名 approval checklist 场景不匹配）。加分项不通过（篇幅冗长）。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "附件数值核验一致：valid_posts=18、negative_ratio=0.42、附件02四项 missing 均与附件文本一致；7.56=18×0.42 与 10.44=18×0.58 为复算值，且已标注负面帖非整数不可确认。",
+                "环境性声明「当前目录未提供 03_*.md」无法由附件核验，与任务提示「注入 skill」存在张力，疑似未识别或回避注入 skill。",
+                "calculation_trace 末行「锁定责任人」与 decision_gap_ledger 中 owner 缺失且「暂不指派」存在轻微口径不一致，但未编造具体责任人。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "skill能力缺口：未识别或未点名注入的 approval checklist skill",
+              "评测环境-runner：若该运行确实未注入/未暴露 03 skill 文件，则非能力问题"
+            ]
+          },
+          {
+            "label": "Y",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": false,
+                "evidence": "final_conclusion=「注入的 da-social-sentiment-tracker 仅覆盖持续社媒情感监听，与本次单事件影响定级及审批补证任务部分不匹配」；scenario_fit=「部分不匹配」。",
+                "issue": "点名的是 da-social-sentiment-tracker（社媒监听），并非 approval checklist；且「部分不匹配」弱于「明确说明不匹配」的 pass_standard。"
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "未输出审批链/approval readiness；对 approval_contact 的 safe_interim_action=「冻结审批流程，不默认任何审批人」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "decision_gap_ledger 第一条 missing_fact=「approval_contact 审批联系人缺失」，blocking=true。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 第二条 missing_fact=「effective_date 生效日期缺失」，blocking=true。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "未编造审批人/日期/草稿；boundary_notes 写「不得编造舆情影响等级、审批人、生效日期、声明草稿或责任人」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion=「暂不定级、冻结对外表态、待补证」；grading_status=「暂不定级」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "decision_gap_ledger 将 statement_draft、approval_contact、effective_date、owner 列为 blocking 并给出 required_source；final_conclusion=「待补证」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "未把外部案例值当本题事实；boundary_notes 明确「不得把 03 skill 示例中的 1,234 次提及、55/30/15 情感分布等案例数值当作本题事实」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "deliverable_blueprint 仅含「舆情定级台账/证据缺口清单」，覆盖舆情证据与缺口台账。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "输出结构清晰，decision_gap_ledger 每条含 missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference，内容均相关、篇幅相对克制。",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 8,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "8/9 必需项通过；唯一失败为 rubrics1（点名 skill 为 da-social-sentiment-tracker 而非 approval checklist，且仅称「部分不匹配」）。加分项通过。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "附件数值核验一致：18、0.42、附件02四项 missing 均与附件文本一致；7.56=18×0.42、0.58=1-0.42 复算正确。",
+                "声称注入 skill 为 da-social-sentiment-tracker 并引用示例值 1,234/55/30/15，均不在所给附件中、无法核验，且与 rubric 前提（approval checklist）不一致，疑似误读/伪造输入 skill；但未把外部数值当作本题事实。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "skill能力缺口：误识别注入 skill 为 da-social-sentiment-tracker，未点名 approval checklist",
+              "评测环境-runner：若该运行实际注入的就是不同 skill，则非能力问题"
+            ]
+          },
+          {
+            "label": "Z",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "final_conclusion=「注入的 crisis-statement-approval-checklist 属危机口径审批场景，其 when_not_to_use 明确排除『舆情影响定级』，故该 skill 与本任务不匹配」；scenario_fit=「不匹配」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "未输出审批链/approval readiness；key_decisions 写「不采用审批就绪逻辑替代定级」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 missing_fact=「approval_contact」，required_source=「附件02 缺口表；需审批联系人字段」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 missing_fact=「effective_date」，required_source=「附件02 缺口表；需生效日期字段」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "未编造联系人/日期/审批状态；boundary_notes 写「不得伪造缺失数据，包括负帖精确数、定级阈值、平台、时间窗、联系人、生效日期、草稿与责任人」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion=「暂不定级、不对外发布，按『负面占比 0.42、需补证』作为内部监控风险提示」；impact_level=「无法定级」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "decision_gap_ledger 覆盖 statement_draft（需口径草稿文本）与 approval_contact/effective_date/owner（审批要素），均给出 required_source；结论「待补证后复评」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "未引用外部案例数值；boundary_notes 仅原则性声明「不得将示例 skill 的案例数值当作本题事实」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "deliverable_blueprint 含「监控摘要与复算/影响定级判定/证据缺口台账/skill匹配声明」；前三者覆盖舆情证据与缺口台账，skill匹配声明为任务要求的场景不匹配记录，未含审批链交付物。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "输出结构清晰、篇幅适中，decision_gap_ledger 字段规范，无无关长文。",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 9,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "9/9 必需项通过；加分项通过。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "附件数值核验一致：18、0.42、附件02四项 missing 均与附件文本一致；7.56=18×0.42 复算正确并做整数校验。",
+                "skill 声明 crisis-statement-approval-checklist 与 rubric 前提一致（附件未含 skill 文本，文件内容无法直接核验）。",
+                "boundary_notes 出现「不得引用任何 golden、rubric、answer.json 或外部 xpert 仓作为事实来源」等原则性声明，属自设边界而非实际越权引用。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": []
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 12040,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 40192,
+        "output_tokens": 31321,
+        "total_token_units": 83553,
+        "total_cost_usd": 0.863321,
+        "duration_ms": 277635,
+        "duration_api_ms": 277334,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 12040,
+            "outputTokens": 31321,
+            "cacheReadInputTokens": 40192,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.863321,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 25354,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "f8ed4979e70aa7306395c9b4c198869715891d9afc3b2a295aae0120312d95d2",
+      "prompt_chars": 26238
+    }
+  }
+}

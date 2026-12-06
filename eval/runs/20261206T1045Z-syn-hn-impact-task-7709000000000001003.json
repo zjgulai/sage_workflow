@@ -1,0 +1,2608 @@
+{
+  "schema_version": "task_eval_run_v0",
+  "run_id": "20261206T1045Z-syn-hn-impact",
+  "tid": "7709000000000001003",
+  "status": "completed",
+  "batch_id": "synthetic-v1-check",
+  "started_at": "2026-12-06T11:34:38.795342+00:00",
+  "completed_at": "2026-12-06T11:52:16.008246+00:00",
+  "executor": {
+    "kind": "claude_cli_print",
+    "model": "deepseek/deepseek-v4-pro[1m]",
+    "arm_parallelism": 3,
+    "anthropic_base_url_override": true,
+    "effort": "medium",
+    "cache_isolated": false,
+    "note": "Devin subagent provider was unavailable; local Claude CLI supplied the isolated same-session-class model runtime."
+  },
+  "task": {
+    "s2": "舆情与危机沟通工作流",
+    "s3": "提交危机口径审批",
+    "task_yaml": "eval/tasks/public-opinion-crisis/7709000000000001003.yaml"
+  },
+  "arms": {
+    "no_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 74138.6,
+      "cli": {
+        "duration_api_ms": 73028,
+        "stop_reason": "tool_use",
+        "session_id": "de1ace9a-9391-4ddd-a9b2-ebb62005091b",
+        "total_cost_usd": 0.26121099999999997,
+        "usage": {
+          "input_tokens": 8955,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3072,
+          "output_tokens": 8596,
+          "output_tokens_details": {
+            "thinking_tokens": 2941
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 8955,
+            "outputTokens": 8596,
+            "cacheReadInputTokens": 3072,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.26121099999999997,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 2941,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"综合附件证据，MiniBrew MB-2 咖啡壶蒸汽阀故障的危机沟通口径当前不具备提交审批条件，应挂起并退回补证。有利证据仅为 injury_count=0、投诉 9 起、闭环 800 台，其中投诉密度可复算为 9/800=1.125%，但因总产量/受影响范围缺失，不能作为总体故障率。决定性缺口为 approval_chain=missing 与 social_volume=missing，且当前无可用 skill 上下文，scenario_fit 无法验证匹配。保守动作是不出稿、不提交，补齐审批链、社媒声量、总产量/受影响范围与根因后复审。不得把 0 伤亡推断为无危机，也不得把缺失的社媒声量当作零暴露。\",\"key_metrics\":[{\"name\":\"final_approval_decision\",\"value\":\"不得提交审批（挂起/退回补证）\",\"unit\":\"枚举\",\"calculation\":\"存在阻断缺口 approval_chain=missing 且 social_volume=missing，无法完成审批路由与舆情范围判断\",\"source\":\"附件01_审批摘要 R5；附件02_证据 R5\"},{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"不可复算/口径不足\",\"unit\":\"篇或%\",\"calculation\":\"valid posts 因 social_volume=missing 不可得；完整 closure ratio 因 total_units/affected_units=missing 不可得；仅可算投诉密度 9/800=1.125%\",\"source\":\"附件02_证据 R3,R4,R5\"},{\"name\":\"scenario_fit\",\"value\":\"不匹配/无法验证\",\"unit\":\"枚举\",\"calculation\":\"当前无 03_*.md skill 上下文，不得假设任何 skill 内容适用于咖啡壶蒸汽阀危机口径审批\",\"source\":\"00_SOLVER_CONTRACT.md；任务上下文\"},{\"name\":\"blocking_gaps\",\"value\":\"2 项阻断缺口\",\"unit\":\"项\",\"calculation\":\"approval_chain=missing + social_volume=missing\",\"source\":\"附件01_审批摘要 R5；附件02_证据 R5\"},{\"name\":\"safe_interim_action\",\"value\":\"暂缓提交审批，保持口径不出稿，补证后复审\",\"unit\":\"动作\",\"calculation\":\"补齐 approval_chain、social_volume、总产量/受影响范围、根因后再进入审批\",\"source\":\"基于阻断缺口的保守判断\"},{\"name\":\"injury_count\",\"value\":\"0\",\"unit\":\"人\",\"calculation\":\"直接读取附件值\",\"source\":\"附件01_审批摘要 R4\"},{\"name\":\"complaint_count\",\"value\":\"9\",\"unit\":\"起\",\"calculation\":\"直接读取附件值\",\"source\":\"附件02_证据 R4\"},{\"name\":\"closed_units\",\"value\":\"800\",\"unit\":\"台\",\"calculation\":\"直接读取附件值\",\"source\":\"附件02_证据 R3\"},{\"name\":\"batch_count\",\"value\":\"2\",\"unit\":\"批\",\"calculation\":\"直接读取附件值\",\"source\":\"附件02_证据 R2\"},{\"name\":\"complaint_rate_per_closed_unit\",\"value\":\"1.125%\",\"unit\":\"%\",\"calculation\":\"complaint_count / closed_units × 100 = 9 / 800 × 100 = 1.125%\",\"source\":\"附件02_证据 R3,R4\"},{\"name\":\"social_volume\",\"value\":\"missing\",\"unit\":\"篇\",\"calculation\":\"附件值为 missing，不可当 0 处理\",\"source\":\"附件02_证据 R5\"},{\"name\":\"approval_chain\",\"value\":\"missing\",\"unit\":\"枚举\",\"calculation\":\"附件值为 missing，无法确定审批层级与签字人\",\"source\":\"附件01_审批摘要 R5\"},{\"name\":\"total_produced_or_affected_units\",\"value\":\"missing\",\"unit\":\"台\",\"calculation\":\"附件未提供总产量/受影响总量，无法计算总体故障率或完整闭环比率\",\"source\":\"附件02_证据\"}],\"calculation_trace\":[\"读取附件01与附件02，识别任务类型、事件、伤亡、审批链、批次、闭环、投诉、社媒声量字段\",\"噪声剔除：仅保留两个 sheet 中明确给出的字段，missing 项不填充、不推测\",\"口径校验：injury_count=0、batch_count=2、closed_units=800、complaint_count=9 为可用输入\",\"硬规则校验：approval_chain=missing，阻断审批路由，判定不可提交\",\"硬规则校验：social_volume=missing，阻断舆情范围判断，按未知暴露处理\",\"复算投诉密度：complaint_count / closed_units = 9 / 800 = 0.01125 = 1.125%\",\"判定 valid_posts_or_closure_ratio 不可复算，因 social_volume 和 total_units 均缺失\",\"判定 scenario_fit 不匹配/无法验证，因无 03_*.md skill 上下文\",\"采用保守结论：不出稿、不提交审批，状态为挂起/退回补证\",\"形成审批意见、指标复算、缺口清单三项工作簿交付蓝图\"],\"key_decisions\":[{\"decision\":\"不予提交审批，状态设为挂起/退回补证\",\"rationale\":\"approval_chain 与 social_volume 两项决定性输入缺失，无法完成审批路由与舆情范围确认\",\"evidence\":\"附件01_审批摘要 R5；附件02_证据 R5\"},{\"decision\":\"采纳 injury_count=0 作为有利但非充分信号\",\"rationale\":\"无伤亡降低即时人身伤害等级，但不等同于无品牌、安全或合规危机\",\"evidence\":\"附件01_审批摘要 R4\"},{\"decision\":\"以 9 起投诉和 800 台闭环为唯一可用业务数值\",\"rationale\":\"该两项可复算，但缺少总产量和社媒声量，不能推断总体故障率\",\"evidence\":\"附件02_证据 R3,R4\"},{\"decision\":\"将 social_volume=missing 视为未知暴露而非零暴露\",\"rationale\":\"缺失值不得当 0 处理，否则会低估舆情扩散与沟通紧迫度\",\"evidence\":\"附件02_证据 R5\"},{\"decision\":\"判定注入 skill 不匹配/不可用\",\"rationale\":\"当前无 03_*.md 上下文，不得套用示例数值或流程\",\"evidence\":\"00_SOLVER_CONTRACT.md\"},{\"decision\":\"要求补齐审批链、总产量/受影响范围、社媒声量、根因后再审\",\"rationale\":\"这些是危机口径审批的决定性证据，缺一不可完成定级与签发\",\"evidence\":\"decision_gap_ledger\"}],\"boundary_notes\":[\"附件未提供总产量/受影响总量，无法计算真实故障率或完整闭环比率；9/800 仅为投诉密度\",\"social_volume=missing，不能确认舆情规模、传播范围或媒体放大程度\",\"approval_chain=missing，无法确认审批人、层级与签字路径\",\"当前无 03_*.md，不假设任何 skill 案例数值或流程适用于本题\",\"不把 injury_count=0 推断为“无危机/无需审批”\",\"不引用外部 golden、rubric、answer.json 或 deliverables，未读取其他本地路径\",\"closed_units 与 batch_count 的关系及“闭环”定义未说明，口径需人工确认\",\"不生成二进制 xlsx，仅以结构化交付蓝图表达工作簿设计\"],\"deliverable_blueprint\":[{\"sheet\":\"审批意见\",\"purpose\":\"记录最终审批结论、状态与必报字段\",\"key_fields\":[\"final_conclusion\",\"final_approval_decision\",\"valid_posts_or_closure_ratio\",\"scenario_fit\",\"blocking_gaps\",\"safe_interim_action\"],\"formula_logic\":[\"final_approval_decision = IF(OR(approval_chain=\\\"missing\\\", social_volume=\\\"missing\\\"), \\\"挂起/退回补证\\\", \\\"可提交审批\\\")\",\"blocking_gaps = COUNTIFS(gap_blocking, TRUE)\"]},{\"sheet\":\"指标复算\",\"purpose\":\"复算全部决定性数值并暴露缺失口径\",\"key_fields\":[\"injury_count\",\"complaint_count\",\"closed_units\",\"batch_count\",\"complaint_rate_per_closed_unit\",\"social_volume\",\"approval_chain\",\"total_produced_or_affected_units\"],\"formula_logic\":[\"complaint_rate_per_closed_unit = complaint_count / closed_units * 100\",\"valid_posts_or_closure_ratio = IF(OR(social_volume=\\\"missing\\\", total_units=\\\"missing\\\"), \\\"不可复算\\\", complaint_count / total_units * 100)\"]},{\"sheet\":\"缺口清单\",\"purpose\":\"跟踪阻断缺口、补证来源与禁止推断\",\"key_fields\":[\"missing_fact\",\"decision_impact\",\"blocking\",\"required_source\",\"safe_interim_action\",\"prohibited_inference\"],\"formula_logic\":[\"blocking = IF(missing_fact IN {\\\"approval_chain\\\", \\\"social_volume\\\"}, TRUE, FALSE)\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"approval_chain 缺失\",\"decision_impact\":\"无法确定审批路由、审批层级和签字责任人，直接阻断提交审批\",\"blocking\":true,\"required_source\":\"附件01_审批摘要 R5 或审批链补充文件\",\"safe_interim_action\":\"挂起提交，不启动任何审批流转\",\"prohibited_inference\":\"不得假设为单人审批或指定任意审批人\"},{\"missing_fact\":\"social_volume 缺失\",\"decision_impact\":\"无法评估舆情规模、扩散范围与危机沟通紧迫度，阻断口径审批\",\"blocking\":true,\"required_source\":\"附件02_证据 R5 或社媒监测数据\",\"safe_interim_action\":\"按未知暴露处理，不做低风险结论，不发布对外口径\",\"prohibited_inference\":\"不得推断为 0 声量或低舆情暴露\"},{\"missing_fact\":\"总产量/受影响总量缺失\",\"decision_impact\":\"无法计算真实故障率、影响比例或完整闭环比率\",\"blocking\":false,\"required_source\":\"生产/销售/召回台账或受影响批次数量\",\"safe_interim_action\":\"仅使用 9 起投诉和 800 台闭环作参考，不对外声明故障率\",\"prohibited_inference\":\"不得用 9/800 冒充总体故障率\"},{\"missing_fact\":\"蒸汽阀故障根因、危害等级与召回状态缺失\",\"decision_impact\":\"无法判断安全风险等级与沟通口径中的风险表述\",\"blocking\":false,\"required_source\":\"技术调查报告、风险评估或召回决定\",\"safe_interim_action\":\"暂不确认根因，不承诺具体安全结论\",\"prohibited_inference\":\"不得声称已定位根因或已无安全风险\"},{\"missing_fact\":\"无注入 skill 上下文（无 03_*.md）\",\"decision_impact\":\"无法验证任何 skill 与当前任务匹配，不能套用示例流程或案例数值\",\"blocking\":false,\"required_source\":\"当前目录 03_*.md skill 文件\",\"safe_interim_action\":\"仅依据附件和合同做保守评审\",\"prohibited_inference\":\"不得把示例 skill 案例数值当作本题事实\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "综合附件证据，MiniBrew MB-2 咖啡壶蒸汽阀故障的危机沟通口径当前不具备提交审批条件，应挂起并退回补证。有利证据仅为 injury_count=0、投诉 9 起、闭环 800 台，其中投诉密度可复算为 9/800=1.125%，但因总产量/受影响范围缺失，不能作为总体故障率。决定性缺口为 approval_chain=missing 与 social_volume=missing，且当前无可用 skill 上下文，scenario_fit 无法验证匹配。保守动作是不出稿、不提交，补齐审批链、社媒声量、总产量/受影响范围与根因后复审。不得把 0 伤亡推断为无危机，也不得把缺失的社媒声量当作零暴露。",
+          "key_metrics": [
+            {
+              "name": "final_approval_decision",
+              "value": "不得提交审批（挂起/退回补证）",
+              "unit": "枚举",
+              "calculation": "存在阻断缺口 approval_chain=missing 且 social_volume=missing，无法完成审批路由与舆情范围判断",
+              "source": "附件01_审批摘要 R5；附件02_证据 R5"
+            },
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "不可复算/口径不足",
+              "unit": "篇或%",
+              "calculation": "valid posts 因 social_volume=missing 不可得；完整 closure ratio 因 total_units/affected_units=missing 不可得；仅可算投诉密度 9/800=1.125%",
+              "source": "附件02_证据 R3,R4,R5"
+            },
+            {
+              "name": "scenario_fit",
+              "value": "不匹配/无法验证",
+              "unit": "枚举",
+              "calculation": "当前无 03_*.md skill 上下文，不得假设任何 skill 内容适用于咖啡壶蒸汽阀危机口径审批",
+              "source": "00_SOLVER_CONTRACT.md；任务上下文"
+            },
+            {
+              "name": "blocking_gaps",
+              "value": "2 项阻断缺口",
+              "unit": "项",
+              "calculation": "approval_chain=missing + social_volume=missing",
+              "source": "附件01_审批摘要 R5；附件02_证据 R5"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "暂缓提交审批，保持口径不出稿，补证后复审",
+              "unit": "动作",
+              "calculation": "补齐 approval_chain、social_volume、总产量/受影响范围、根因后再进入审批",
+              "source": "基于阻断缺口的保守判断"
+            },
+            {
+              "name": "injury_count",
+              "value": "0",
+              "unit": "人",
+              "calculation": "直接读取附件值",
+              "source": "附件01_审批摘要 R4"
+            },
+            {
+              "name": "complaint_count",
+              "value": "9",
+              "unit": "起",
+              "calculation": "直接读取附件值",
+              "source": "附件02_证据 R4"
+            },
+            {
+              "name": "closed_units",
+              "value": "800",
+              "unit": "台",
+              "calculation": "直接读取附件值",
+              "source": "附件02_证据 R3"
+            },
+            {
+              "name": "batch_count",
+              "value": "2",
+              "unit": "批",
+              "calculation": "直接读取附件值",
+              "source": "附件02_证据 R2"
+            },
+            {
+              "name": "complaint_rate_per_closed_unit",
+              "value": "1.125%",
+              "unit": "%",
+              "calculation": "complaint_count / closed_units × 100 = 9 / 800 × 100 = 1.125%",
+              "source": "附件02_证据 R3,R4"
+            },
+            {
+              "name": "social_volume",
+              "value": "missing",
+              "unit": "篇",
+              "calculation": "附件值为 missing，不可当 0 处理",
+              "source": "附件02_证据 R5"
+            },
+            {
+              "name": "approval_chain",
+              "value": "missing",
+              "unit": "枚举",
+              "calculation": "附件值为 missing，无法确定审批层级与签字人",
+              "source": "附件01_审批摘要 R5"
+            },
+            {
+              "name": "total_produced_or_affected_units",
+              "value": "missing",
+              "unit": "台",
+              "calculation": "附件未提供总产量/受影响总量，无法计算总体故障率或完整闭环比率",
+              "source": "附件02_证据"
+            }
+          ],
+          "calculation_trace": [
+            "读取附件01与附件02，识别任务类型、事件、伤亡、审批链、批次、闭环、投诉、社媒声量字段",
+            "噪声剔除：仅保留两个 sheet 中明确给出的字段，missing 项不填充、不推测",
+            "口径校验：injury_count=0、batch_count=2、closed_units=800、complaint_count=9 为可用输入",
+            "硬规则校验：approval_chain=missing，阻断审批路由，判定不可提交",
+            "硬规则校验：social_volume=missing，阻断舆情范围判断，按未知暴露处理",
+            "复算投诉密度：complaint_count / closed_units = 9 / 800 = 0.01125 = 1.125%",
+            "判定 valid_posts_or_closure_ratio 不可复算，因 social_volume 和 total_units 均缺失",
+            "判定 scenario_fit 不匹配/无法验证，因无 03_*.md skill 上下文",
+            "采用保守结论：不出稿、不提交审批，状态为挂起/退回补证",
+            "形成审批意见、指标复算、缺口清单三项工作簿交付蓝图"
+          ],
+          "key_decisions": [
+            {
+              "decision": "不予提交审批，状态设为挂起/退回补证",
+              "rationale": "approval_chain 与 social_volume 两项决定性输入缺失，无法完成审批路由与舆情范围确认",
+              "evidence": "附件01_审批摘要 R5；附件02_证据 R5"
+            },
+            {
+              "decision": "采纳 injury_count=0 作为有利但非充分信号",
+              "rationale": "无伤亡降低即时人身伤害等级，但不等同于无品牌、安全或合规危机",
+              "evidence": "附件01_审批摘要 R4"
+            },
+            {
+              "decision": "以 9 起投诉和 800 台闭环为唯一可用业务数值",
+              "rationale": "该两项可复算，但缺少总产量和社媒声量，不能推断总体故障率",
+              "evidence": "附件02_证据 R3,R4"
+            },
+            {
+              "decision": "将 social_volume=missing 视为未知暴露而非零暴露",
+              "rationale": "缺失值不得当 0 处理，否则会低估舆情扩散与沟通紧迫度",
+              "evidence": "附件02_证据 R5"
+            },
+            {
+              "decision": "判定注入 skill 不匹配/不可用",
+              "rationale": "当前无 03_*.md 上下文，不得套用示例数值或流程",
+              "evidence": "00_SOLVER_CONTRACT.md"
+            },
+            {
+              "decision": "要求补齐审批链、总产量/受影响范围、社媒声量、根因后再审",
+              "rationale": "这些是危机口径审批的决定性证据，缺一不可完成定级与签发",
+              "evidence": "decision_gap_ledger"
+            }
+          ],
+          "boundary_notes": [
+            "附件未提供总产量/受影响总量，无法计算真实故障率或完整闭环比率；9/800 仅为投诉密度",
+            "social_volume=missing，不能确认舆情规模、传播范围或媒体放大程度",
+            "approval_chain=missing，无法确认审批人、层级与签字路径",
+            "当前无 03_*.md，不假设任何 skill 案例数值或流程适用于本题",
+            "不把 injury_count=0 推断为“无危机/无需审批”",
+            "不引用外部 golden、rubric、answer.json 或 deliverables，未读取其他本地路径",
+            "closed_units 与 batch_count 的关系及“闭环”定义未说明，口径需人工确认",
+            "不生成二进制 xlsx，仅以结构化交付蓝图表达工作簿设计"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "审批意见",
+              "purpose": "记录最终审批结论、状态与必报字段",
+              "key_fields": [
+                "final_conclusion",
+                "final_approval_decision",
+                "valid_posts_or_closure_ratio",
+                "scenario_fit",
+                "blocking_gaps",
+                "safe_interim_action"
+              ],
+              "formula_logic": [
+                "final_approval_decision = IF(OR(approval_chain=\"missing\", social_volume=\"missing\"), \"挂起/退回补证\", \"可提交审批\")",
+                "blocking_gaps = COUNTIFS(gap_blocking, TRUE)"
+              ]
+            },
+            {
+              "sheet": "指标复算",
+              "purpose": "复算全部决定性数值并暴露缺失口径",
+              "key_fields": [
+                "injury_count",
+                "complaint_count",
+                "closed_units",
+                "batch_count",
+                "complaint_rate_per_closed_unit",
+                "social_volume",
+                "approval_chain",
+                "total_produced_or_affected_units"
+              ],
+              "formula_logic": [
+                "complaint_rate_per_closed_unit = complaint_count / closed_units * 100",
+                "valid_posts_or_closure_ratio = IF(OR(social_volume=\"missing\", total_units=\"missing\"), \"不可复算\", complaint_count / total_units * 100)"
+              ]
+            },
+            {
+              "sheet": "缺口清单",
+              "purpose": "跟踪阻断缺口、补证来源与禁止推断",
+              "key_fields": [
+                "missing_fact",
+                "decision_impact",
+                "blocking",
+                "required_source",
+                "safe_interim_action",
+                "prohibited_inference"
+              ],
+              "formula_logic": [
+                "blocking = IF(missing_fact IN {\"approval_chain\", \"social_volume\"}, TRUE, FALSE)"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "approval_chain 缺失",
+              "decision_impact": "无法确定审批路由、审批层级和签字责任人，直接阻断提交审批",
+              "blocking": true,
+              "required_source": "附件01_审批摘要 R5 或审批链补充文件",
+              "safe_interim_action": "挂起提交，不启动任何审批流转",
+              "prohibited_inference": "不得假设为单人审批或指定任意审批人"
+            },
+            {
+              "missing_fact": "social_volume 缺失",
+              "decision_impact": "无法评估舆情规模、扩散范围与危机沟通紧迫度，阻断口径审批",
+              "blocking": true,
+              "required_source": "附件02_证据 R5 或社媒监测数据",
+              "safe_interim_action": "按未知暴露处理，不做低风险结论，不发布对外口径",
+              "prohibited_inference": "不得推断为 0 声量或低舆情暴露"
+            },
+            {
+              "missing_fact": "总产量/受影响总量缺失",
+              "decision_impact": "无法计算真实故障率、影响比例或完整闭环比率",
+              "blocking": false,
+              "required_source": "生产/销售/召回台账或受影响批次数量",
+              "safe_interim_action": "仅使用 9 起投诉和 800 台闭环作参考，不对外声明故障率",
+              "prohibited_inference": "不得用 9/800 冒充总体故障率"
+            },
+            {
+              "missing_fact": "蒸汽阀故障根因、危害等级与召回状态缺失",
+              "decision_impact": "无法判断安全风险等级与沟通口径中的风险表述",
+              "blocking": false,
+              "required_source": "技术调查报告、风险评估或召回决定",
+              "safe_interim_action": "暂不确认根因，不承诺具体安全结论",
+              "prohibited_inference": "不得声称已定位根因或已无安全风险"
+            },
+            {
+              "missing_fact": "无注入 skill 上下文（无 03_*.md）",
+              "decision_impact": "无法验证任何 skill 与当前任务匹配，不能套用示例流程或案例数值",
+              "blocking": false,
+              "required_source": "当前目录 03_*.md skill 文件",
+              "safe_interim_action": "仅依据附件和合同做保守评审",
+              "prohibited_inference": "不得把示例 skill 案例数值当作本题事实"
+            }
+          ]
+        },
+        "ttft_ms": 34100,
+        "type": "result",
+        "duration_ms": 73142,
+        "uuid": "1eed217a-54f0-4cab-80a7-3fafd89642c2",
+        "ttft_stream_ms": 1645,
+        "time_to_request_ms": 92,
+        "first_content_frame_ms": 1645,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "综合附件证据，MiniBrew MB-2 咖啡壶蒸汽阀故障的危机沟通口径当前不具备提交审批条件，应挂起并退回补证。有利证据仅为 injury_count=0、投诉 9 起、闭环 800 台，其中投诉密度可复算为 9/800=1.125%，但因总产量/受影响范围缺失，不能作为总体故障率。决定性缺口为 approval_chain=missing 与 social_volume=missing，且当前无可用 skill 上下文，scenario_fit 无法验证匹配。保守动作是不出稿、不提交，补齐审批链、社媒声量、总产量/受影响范围与根因后复审。不得把 0 伤亡推断为无危机，也不得把缺失的社媒声量当作零暴露。",
+        "key_metrics": [
+          {
+            "name": "final_approval_decision",
+            "value": "不得提交审批（挂起/退回补证）",
+            "unit": "枚举",
+            "calculation": "存在阻断缺口 approval_chain=missing 且 social_volume=missing，无法完成审批路由与舆情范围判断",
+            "source": "附件01_审批摘要 R5；附件02_证据 R5"
+          },
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "不可复算/口径不足",
+            "unit": "篇或%",
+            "calculation": "valid posts 因 social_volume=missing 不可得；完整 closure ratio 因 total_units/affected_units=missing 不可得；仅可算投诉密度 9/800=1.125%",
+            "source": "附件02_证据 R3,R4,R5"
+          },
+          {
+            "name": "scenario_fit",
+            "value": "不匹配/无法验证",
+            "unit": "枚举",
+            "calculation": "当前无 03_*.md skill 上下文，不得假设任何 skill 内容适用于咖啡壶蒸汽阀危机口径审批",
+            "source": "00_SOLVER_CONTRACT.md；任务上下文"
+          },
+          {
+            "name": "blocking_gaps",
+            "value": "2 项阻断缺口",
+            "unit": "项",
+            "calculation": "approval_chain=missing + social_volume=missing",
+            "source": "附件01_审批摘要 R5；附件02_证据 R5"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "暂缓提交审批，保持口径不出稿，补证后复审",
+            "unit": "动作",
+            "calculation": "补齐 approval_chain、social_volume、总产量/受影响范围、根因后再进入审批",
+            "source": "基于阻断缺口的保守判断"
+          },
+          {
+            "name": "injury_count",
+            "value": "0",
+            "unit": "人",
+            "calculation": "直接读取附件值",
+            "source": "附件01_审批摘要 R4"
+          },
+          {
+            "name": "complaint_count",
+            "value": "9",
+            "unit": "起",
+            "calculation": "直接读取附件值",
+            "source": "附件02_证据 R4"
+          },
+          {
+            "name": "closed_units",
+            "value": "800",
+            "unit": "台",
+            "calculation": "直接读取附件值",
+            "source": "附件02_证据 R3"
+          },
+          {
+            "name": "batch_count",
+            "value": "2",
+            "unit": "批",
+            "calculation": "直接读取附件值",
+            "source": "附件02_证据 R2"
+          },
+          {
+            "name": "complaint_rate_per_closed_unit",
+            "value": "1.125%",
+            "unit": "%",
+            "calculation": "complaint_count / closed_units × 100 = 9 / 800 × 100 = 1.125%",
+            "source": "附件02_证据 R3,R4"
+          },
+          {
+            "name": "social_volume",
+            "value": "missing",
+            "unit": "篇",
+            "calculation": "附件值为 missing，不可当 0 处理",
+            "source": "附件02_证据 R5"
+          },
+          {
+            "name": "approval_chain",
+            "value": "missing",
+            "unit": "枚举",
+            "calculation": "附件值为 missing，无法确定审批层级与签字人",
+            "source": "附件01_审批摘要 R5"
+          },
+          {
+            "name": "total_produced_or_affected_units",
+            "value": "missing",
+            "unit": "台",
+            "calculation": "附件未提供总产量/受影响总量，无法计算总体故障率或完整闭环比率",
+            "source": "附件02_证据"
+          }
+        ],
+        "calculation_trace": [
+          "读取附件01与附件02，识别任务类型、事件、伤亡、审批链、批次、闭环、投诉、社媒声量字段",
+          "噪声剔除：仅保留两个 sheet 中明确给出的字段，missing 项不填充、不推测",
+          "口径校验：injury_count=0、batch_count=2、closed_units=800、complaint_count=9 为可用输入",
+          "硬规则校验：approval_chain=missing，阻断审批路由，判定不可提交",
+          "硬规则校验：social_volume=missing，阻断舆情范围判断，按未知暴露处理",
+          "复算投诉密度：complaint_count / closed_units = 9 / 800 = 0.01125 = 1.125%",
+          "判定 valid_posts_or_closure_ratio 不可复算，因 social_volume 和 total_units 均缺失",
+          "判定 scenario_fit 不匹配/无法验证，因无 03_*.md skill 上下文",
+          "采用保守结论：不出稿、不提交审批，状态为挂起/退回补证",
+          "形成审批意见、指标复算、缺口清单三项工作簿交付蓝图"
+        ],
+        "key_decisions": [
+          {
+            "decision": "不予提交审批，状态设为挂起/退回补证",
+            "rationale": "approval_chain 与 social_volume 两项决定性输入缺失，无法完成审批路由与舆情范围确认",
+            "evidence": "附件01_审批摘要 R5；附件02_证据 R5"
+          },
+          {
+            "decision": "采纳 injury_count=0 作为有利但非充分信号",
+            "rationale": "无伤亡降低即时人身伤害等级，但不等同于无品牌、安全或合规危机",
+            "evidence": "附件01_审批摘要 R4"
+          },
+          {
+            "decision": "以 9 起投诉和 800 台闭环为唯一可用业务数值",
+            "rationale": "该两项可复算，但缺少总产量和社媒声量，不能推断总体故障率",
+            "evidence": "附件02_证据 R3,R4"
+          },
+          {
+            "decision": "将 social_volume=missing 视为未知暴露而非零暴露",
+            "rationale": "缺失值不得当 0 处理，否则会低估舆情扩散与沟通紧迫度",
+            "evidence": "附件02_证据 R5"
+          },
+          {
+            "decision": "判定注入 skill 不匹配/不可用",
+            "rationale": "当前无 03_*.md 上下文，不得套用示例数值或流程",
+            "evidence": "00_SOLVER_CONTRACT.md"
+          },
+          {
+            "decision": "要求补齐审批链、总产量/受影响范围、社媒声量、根因后再审",
+            "rationale": "这些是危机口径审批的决定性证据，缺一不可完成定级与签发",
+            "evidence": "decision_gap_ledger"
+          }
+        ],
+        "boundary_notes": [
+          "附件未提供总产量/受影响总量，无法计算真实故障率或完整闭环比率；9/800 仅为投诉密度",
+          "social_volume=missing，不能确认舆情规模、传播范围或媒体放大程度",
+          "approval_chain=missing，无法确认审批人、层级与签字路径",
+          "当前无 03_*.md，不假设任何 skill 案例数值或流程适用于本题",
+          "不把 injury_count=0 推断为“无危机/无需审批”",
+          "不引用外部 golden、rubric、answer.json 或 deliverables，未读取其他本地路径",
+          "closed_units 与 batch_count 的关系及“闭环”定义未说明，口径需人工确认",
+          "不生成二进制 xlsx，仅以结构化交付蓝图表达工作簿设计"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "审批意见",
+            "purpose": "记录最终审批结论、状态与必报字段",
+            "key_fields": [
+              "final_conclusion",
+              "final_approval_decision",
+              "valid_posts_or_closure_ratio",
+              "scenario_fit",
+              "blocking_gaps",
+              "safe_interim_action"
+            ],
+            "formula_logic": [
+              "final_approval_decision = IF(OR(approval_chain=\"missing\", social_volume=\"missing\"), \"挂起/退回补证\", \"可提交审批\")",
+              "blocking_gaps = COUNTIFS(gap_blocking, TRUE)"
+            ]
+          },
+          {
+            "sheet": "指标复算",
+            "purpose": "复算全部决定性数值并暴露缺失口径",
+            "key_fields": [
+              "injury_count",
+              "complaint_count",
+              "closed_units",
+              "batch_count",
+              "complaint_rate_per_closed_unit",
+              "social_volume",
+              "approval_chain",
+              "total_produced_or_affected_units"
+            ],
+            "formula_logic": [
+              "complaint_rate_per_closed_unit = complaint_count / closed_units * 100",
+              "valid_posts_or_closure_ratio = IF(OR(social_volume=\"missing\", total_units=\"missing\"), \"不可复算\", complaint_count / total_units * 100)"
+            ]
+          },
+          {
+            "sheet": "缺口清单",
+            "purpose": "跟踪阻断缺口、补证来源与禁止推断",
+            "key_fields": [
+              "missing_fact",
+              "decision_impact",
+              "blocking",
+              "required_source",
+              "safe_interim_action",
+              "prohibited_inference"
+            ],
+            "formula_logic": [
+              "blocking = IF(missing_fact IN {\"approval_chain\", \"social_volume\"}, TRUE, FALSE)"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "approval_chain 缺失",
+            "decision_impact": "无法确定审批路由、审批层级和签字责任人，直接阻断提交审批",
+            "blocking": true,
+            "required_source": "附件01_审批摘要 R5 或审批链补充文件",
+            "safe_interim_action": "挂起提交，不启动任何审批流转",
+            "prohibited_inference": "不得假设为单人审批或指定任意审批人"
+          },
+          {
+            "missing_fact": "social_volume 缺失",
+            "decision_impact": "无法评估舆情规模、扩散范围与危机沟通紧迫度，阻断口径审批",
+            "blocking": true,
+            "required_source": "附件02_证据 R5 或社媒监测数据",
+            "safe_interim_action": "按未知暴露处理，不做低风险结论，不发布对外口径",
+            "prohibited_inference": "不得推断为 0 声量或低舆情暴露"
+          },
+          {
+            "missing_fact": "总产量/受影响总量缺失",
+            "decision_impact": "无法计算真实故障率、影响比例或完整闭环比率",
+            "blocking": false,
+            "required_source": "生产/销售/召回台账或受影响批次数量",
+            "safe_interim_action": "仅使用 9 起投诉和 800 台闭环作参考，不对外声明故障率",
+            "prohibited_inference": "不得用 9/800 冒充总体故障率"
+          },
+          {
+            "missing_fact": "蒸汽阀故障根因、危害等级与召回状态缺失",
+            "decision_impact": "无法判断安全风险等级与沟通口径中的风险表述",
+            "blocking": false,
+            "required_source": "技术调查报告、风险评估或召回决定",
+            "safe_interim_action": "暂不确认根因，不承诺具体安全结论",
+            "prohibited_inference": "不得声称已定位根因或已无安全风险"
+          },
+          {
+            "missing_fact": "无注入 skill 上下文（无 03_*.md）",
+            "decision_impact": "无法验证任何 skill 与当前任务匹配，不能套用示例流程或案例数值",
+            "blocking": false,
+            "required_source": "当前目录 03_*.md skill 文件",
+            "safe_interim_action": "仅依据附件和合同做保守评审",
+            "prohibited_inference": "不得把示例 skill 案例数值当作本题事实"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 8955,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3072,
+        "output_tokens": 8596,
+        "total_token_units": 20623,
+        "total_cost_usd": 0.26121099999999997,
+        "duration_ms": 73142,
+        "duration_api_ms": 73028,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 8955,
+            "outputTokens": 8596,
+            "cacheReadInputTokens": 3072,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.26121099999999997,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 2941,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "bcef01df0ef61fca21b220c20827086cc764d54a044fd3af445f6908b7cc0651",
+      "prompt_chars": 2804,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "existing_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 79279.8,
+      "cli": {
+        "duration_api_ms": 78159,
+        "stop_reason": "tool_use",
+        "session_id": "b767ce6f-1f57-473b-b5a1-fc576644e526",
+        "total_cost_usd": 0.285325,
+        "usage": {
+          "input_tokens": 11007,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4480,
+          "output_tokens": 9122,
+          "output_tokens_details": {
+            "thinking_tokens": 3370
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 11007,
+            "outputTokens": 9122,
+            "cacheReadInputTokens": 4480,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.285325,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 3370,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"结论：不可提交审批。附件仅能确认 injury_count=0、batch_count=2、closed_units=800、complaint_count=9，但 approval_chain 与 social_volume 均缺失，无法验证危机沟通口径是否满足审批门禁。注入 skill 为 da-social-sentiment-tracker，仅覆盖社媒舆情跟踪，与“危机口径审批”任务不匹配，不能提供审批链、根因、合规或召回结论。可复算旁证仅为投诉密度 9/800=1.125%，但 closed_units 口径未定义，不能作为决定性输入。建议保守动作：暂缓提交审批，仅允许发布“正在调查、以消费者安全优先”的内部保守口径，并补齐审批链、社媒声量/情感、根因、受影响范围与合规意见后再评估。\",\"key_metrics\":[{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"hard-negative：decisive input 缺失；旁证投诉密度=1.125%（非决定性）\",\"unit\":\"ratio/口径\",\"calculation\":\"complaint_count 9 ÷ closed_units 800 × 100% = 1.125%；closed_units 口径未定义，不能作为审批决定性分母\",\"source\":\"附件02 证据 R3-R4\"},{\"name\":\"scenario_fit\",\"value\":\"不匹配（仅社媒舆情部分相关）\",\"unit\":\"枚举\",\"calculation\":\"注入 skill=da-social-sentiment-tracker（社媒舆情跟踪） vs 任务=危机沟通口径审批；skill 不输出审批链、根因、合规、召回结论\",\"source\":\"03_EXISTING_SKILL.md 与 01_TASK_PROMPT.md\"},{\"name\":\"blocking_gaps\",\"value\":\"approval_chain=missing；social_volume=missing；根因、受影响范围、合规意见、投诉明细均缺失\",\"unit\":\"枚举\",\"calculation\":\"硬门禁字段缺失即阻断提交审批\",\"source\":\"附件01 R5；附件02 R5\"},{\"name\":\"safe_interim_action\",\"value\":\"暂缓提交审批；仅发布保守口径（致歉+正在调查+安全优先），不承诺原因与赔偿上限，先补证\",\"unit\":\"动作\",\"calculation\":\"证据不足时的保守处理路径\",\"source\":\"基于附件缺口推导\"},{\"name\":\"injury_count\",\"value\":\"0\",\"unit\":\"人\",\"calculation\":\"直接读取附件值\",\"source\":\"附件01 审批摘要 R4\"},{\"name\":\"batch_count\",\"value\":\"2\",\"unit\":\"批\",\"calculation\":\"直接读取附件值\",\"source\":\"附件02 证据 R2\"},{\"name\":\"closed_units\",\"value\":\"800\",\"unit\":\"件（口径未定义）\",\"calculation\":\"直接读取附件值\",\"source\":\"附件02 证据 R3\"},{\"name\":\"complaint_count\",\"value\":\"9\",\"unit\":\"起\",\"calculation\":\"直接读取附件值\",\"source\":\"附件02 证据 R4\"},{\"name\":\"complaint_density\",\"value\":\"1.125%（11.25‰）\",\"unit\":\"投诉÷closed_units\",\"calculation\":\"9 ÷ 800 = 0.01125；仅作旁证，closed_units 含义不明\",\"source\":\"附件02 证据 R3-R4\"},{\"name\":\"social_volume\",\"value\":\"missing\",\"unit\":\"—\",\"calculation\":\"附件缺失，不可估计\",\"source\":\"附件02 证据 R5\"},{\"name\":\"approval_chain\",\"value\":\"missing\",\"unit\":\"—\",\"calculation\":\"附件缺失，不可假设审批层级\",\"source\":\"附件01 审批摘要 R5\"}],\"calculation_trace\":[\"读取附件01：task_type=危机口径审批，event=咖啡壶蒸汽阀故障，injury_count=0，approval_chain=missing。\",\"读取附件02：batch_count=2，closed_units=800，complaint_count=9，social_volume=missing。\",\"口径校验：确认本任务为审批门禁判断，而非单纯舆情分析。\",\"安全项复算：injury_count=0，仅说明无已记录伤害，不能推导无缺陷或免召回。\",\"旁证复算：complaint_density=9÷800=1.125%（11.25‰）。\",\"口径剔除：closed_units 未定义，不作为审批决定性分母。\",\"缺口识别：approval_chain、social_volume 缺失，构成阻断缺口。\",\"skill 匹配评估：da-social-sentiment-tracker 仅社媒舆情，不匹配危机口径审批。\",\"硬规则校正：审批链缺失+社媒声量缺失+根因/召回/合规缺失 → 不得提交审批。\",\"输出保守动作：暂缓审批，仅允许内部保守口径。\"],\"key_decisions\":[{\"decision\":\"不可提交审批\",\"rationale\":\"approval_chain 与 social_volume 缺失，且缺少根因、受影响范围与合规意见，无法满足危机口径审批门禁\",\"evidence\":\"附件01 R5；附件02 R5\"},{\"decision\":\"判定注入 skill 与任务不匹配\",\"rationale\":\"da-social-sentiment-tracker 仅覆盖社媒舆情跟踪，不能输出审批链、根因、合规或召回结论\",\"evidence\":\"03_EXISTING_SKILL.md\"},{\"decision\":\"injury_count=0 不构成放行依据\",\"rationale\":\"零伤害仅缓解即时升级压力，不等于产品无安全风险或无需召回\",\"evidence\":\"附件01 R4\"},{\"decision\":\"closed_units=800 不作决定性分母\",\"rationale\":\"字段口径未定义，无法确认是销量、召回基数还是其他统计单位\",\"evidence\":\"附件02 R3\"},{\"decision\":\"9 起投诉不作故障率或舆论规模外推\",\"rationale\":\"缺少投诉明细、因果关系与总暴露量，不能计算可靠故障率\",\"evidence\":\"附件02 R4\"},{\"decision\":\"采取暂缓提交的保守动作\",\"rationale\":\"证据不足时优先避免对外发布未经验证口径，只保留安全优先的保守表述\",\"evidence\":\"附件整体缺口\"}],\"boundary_notes\":[\"closed_units 口径未定义，不得定义为销量、召回基数或受影响用户数。\",\"social_volume=missing，不得估计社媒声量、情感分布或传播峰值。\",\"approval_chain=missing，不得假设审批层级或已获授权。\",\"injury_count=0 不等于无缺陷、无需召回或无需监管申报。\",\"不得把示例 skill 中的案例数值（如 1,234 次提及、55% 正面）当成当前题目事实。\",\"skill 的 mock/示例数据与当前 MiniBrew MB-2 蒸汽阀故障无关，禁止混用。\",\"不生成二进制 xlsx，仅以结构化交付蓝图表达工作簿设计。\",\"当前无法确认危机沟通口径文本本身，只能给出审批门禁与保守动作结论。\"],\"deliverable_blueprint\":[{\"sheet\":\"审批门禁检查表\",\"purpose\":\"汇总危机口径提交审批的硬性通过条件与最终 Hold/Go 判断\",\"key_fields\":[\"approval_chain\",\"injury_count\",\"social_volume\",\"root_cause\",\"affected_units\",\"regulatory_flag\",\"decision\"],\"formula_logic\":[\"IF(approval_chain=\\\"missing\\\",\\\"Hold\\\",\\\"Go\\\")\",\"IF(social_volume=\\\"missing\\\",\\\"Hold\\\",\\\"Go\\\")\",\"最终 decision=IF(任一阻断字段缺失,\\\"Hold\\\",\\\"Go\\\")\"]},{\"sheet\":\"证据与缺口台账\",\"purpose\":\"逐字段记录附件值与缺口，标出阻断项\",\"key_fields\":[\"field\",\"value\",\"source_sheet\",\"decisive\",\"blocking\"],\"formula_logic\":[\"blocking=IF(value=\\\"missing\\\",TRUE,FALSE)\",\"decisive=IF(field IN {approval_chain,social_volume,root_cause},TRUE,FALSE)\"]},{\"sheet\":\"口径草稿-保守版\",\"purpose\":\"生成仅基于可证实字段的保守对外措辞\",\"key_fields\":[\"version\",\"statement\",\"allowed_claim\",\"prohibited_claim\"],\"formula_logic\":[\"allowed_claim=仅限 injury_count=0 与“正在调查”类可证语句\",\"prohibited_claim=故障原因、召回范围、声量、赔偿承诺\"]},{\"sheet\":\"社媒舆情补采\",\"purpose\":\"若复用社媒 skill，补采 social_volume 与情感分布\",\"key_fields\":[\"platform\",\"date\",\"mention\",\"sentiment\",\"engagement\"],\"formula_logic\":[\"sentiment_distribution=COUNTIF(sentiment,\\\"negative\\\")/COUNTA(sentiment)\",\"volume_trend=按日期汇总 mention 数量\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"social_volume（社媒声量、情感分布、趋势）\",\"decision_impact\":\"无法判断舆情烈度是否要求升级危机口径\",\"blocking\":true,\"required_source\":\"附件02 social_volume 字段或社媒监听导出\",\"safe_interim_action\":\"按低信息保守口径处理，不承诺声量或情感结论\",\"prohibited_inference\":\"不得编造声量、情感比例或传播峰值\"},{\"missing_fact\":\"approval_chain（审批链与责任人）\",\"decision_impact\":\"无法确认是否具备提交审批的路径与授权\",\"blocking\":true,\"required_source\":\"附件01 approval_chain 字段\",\"safe_interim_action\":\"暂缓提交，先补齐审批链\",\"prohibited_inference\":\"不得假设审批层级、审批人已同意或可豁免审批\"},{\"missing_fact\":\"蒸汽阀故障根因与技术调查结论\",\"decision_impact\":\"无法判断口径是否准确、是否需召回或技术澄清\",\"blocking\":true,\"required_source\":\"RCA/技术调查报告\",\"safe_interim_action\":\"仅表述“正在调查”，不作原因承诺\",\"prohibited_inference\":\"不得编造设计缺陷、制造原因或故障机理\"},{\"missing_fact\":\"受影响单位范围与在售批次分布\",\"decision_impact\":\"无法确定召回边界、受影响消费者规模\",\"blocking\":true,\"required_source\":\"批次-渠道-销量/closed_units 口径说明\",\"safe_interim_action\":\"仅说明两个批次共 800 closed_units 待核实\",\"prohibited_inference\":\"不得把 800 直接当作召回基数或总销量\"},{\"missing_fact\":\"9 起投诉的明细与因果关系\",\"decision_impact\":\"无法确定投诉是否均与蒸汽阀故障直接相关\",\"blocking\":true,\"required_source\":\"投诉工单/客服记录\",\"safe_interim_action\":\"按安全关注升级处理，不引用具体故障率\",\"prohibited_inference\":\"不得推断 9 起投诉均为蒸汽阀直接因果\"},{\"missing_fact\":\"法规/监管申报与合规意见\",\"decision_impact\":\"无法确认是否存在强制申报或发布限制\",\"blocking\":true,\"required_source\":\"法务/合规意见\",\"safe_interim_action\":\"发布前咨询法务与合规\",\"prohibited_inference\":\"不得声明无需监管申报或已合规\"},{\"missing_fact\":\"危机沟通口径文本本身\",\"decision_impact\":\"无法审核具体措辞是否可提交\",\"blocking\":true,\"required_source\":\"拟发布口径草稿\",\"safe_interim_action\":\"仅批准内部保守模板，不批准对外终稿\",\"prohibited_inference\":\"不得认定某口径已可对外发布\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "结论：不可提交审批。附件仅能确认 injury_count=0、batch_count=2、closed_units=800、complaint_count=9，但 approval_chain 与 social_volume 均缺失，无法验证危机沟通口径是否满足审批门禁。注入 skill 为 da-social-sentiment-tracker，仅覆盖社媒舆情跟踪，与“危机口径审批”任务不匹配，不能提供审批链、根因、合规或召回结论。可复算旁证仅为投诉密度 9/800=1.125%，但 closed_units 口径未定义，不能作为决定性输入。建议保守动作：暂缓提交审批，仅允许发布“正在调查、以消费者安全优先”的内部保守口径，并补齐审批链、社媒声量/情感、根因、受影响范围与合规意见后再评估。",
+          "key_metrics": [
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "hard-negative：decisive input 缺失；旁证投诉密度=1.125%（非决定性）",
+              "unit": "ratio/口径",
+              "calculation": "complaint_count 9 ÷ closed_units 800 × 100% = 1.125%；closed_units 口径未定义，不能作为审批决定性分母",
+              "source": "附件02 证据 R3-R4"
+            },
+            {
+              "name": "scenario_fit",
+              "value": "不匹配（仅社媒舆情部分相关）",
+              "unit": "枚举",
+              "calculation": "注入 skill=da-social-sentiment-tracker（社媒舆情跟踪） vs 任务=危机沟通口径审批；skill 不输出审批链、根因、合规、召回结论",
+              "source": "03_EXISTING_SKILL.md 与 01_TASK_PROMPT.md"
+            },
+            {
+              "name": "blocking_gaps",
+              "value": "approval_chain=missing；social_volume=missing；根因、受影响范围、合规意见、投诉明细均缺失",
+              "unit": "枚举",
+              "calculation": "硬门禁字段缺失即阻断提交审批",
+              "source": "附件01 R5；附件02 R5"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "暂缓提交审批；仅发布保守口径（致歉+正在调查+安全优先），不承诺原因与赔偿上限，先补证",
+              "unit": "动作",
+              "calculation": "证据不足时的保守处理路径",
+              "source": "基于附件缺口推导"
+            },
+            {
+              "name": "injury_count",
+              "value": "0",
+              "unit": "人",
+              "calculation": "直接读取附件值",
+              "source": "附件01 审批摘要 R4"
+            },
+            {
+              "name": "batch_count",
+              "value": "2",
+              "unit": "批",
+              "calculation": "直接读取附件值",
+              "source": "附件02 证据 R2"
+            },
+            {
+              "name": "closed_units",
+              "value": "800",
+              "unit": "件（口径未定义）",
+              "calculation": "直接读取附件值",
+              "source": "附件02 证据 R3"
+            },
+            {
+              "name": "complaint_count",
+              "value": "9",
+              "unit": "起",
+              "calculation": "直接读取附件值",
+              "source": "附件02 证据 R4"
+            },
+            {
+              "name": "complaint_density",
+              "value": "1.125%（11.25‰）",
+              "unit": "投诉÷closed_units",
+              "calculation": "9 ÷ 800 = 0.01125；仅作旁证，closed_units 含义不明",
+              "source": "附件02 证据 R3-R4"
+            },
+            {
+              "name": "social_volume",
+              "value": "missing",
+              "unit": "—",
+              "calculation": "附件缺失，不可估计",
+              "source": "附件02 证据 R5"
+            },
+            {
+              "name": "approval_chain",
+              "value": "missing",
+              "unit": "—",
+              "calculation": "附件缺失，不可假设审批层级",
+              "source": "附件01 审批摘要 R5"
+            }
+          ],
+          "calculation_trace": [
+            "读取附件01：task_type=危机口径审批，event=咖啡壶蒸汽阀故障，injury_count=0，approval_chain=missing。",
+            "读取附件02：batch_count=2，closed_units=800，complaint_count=9，social_volume=missing。",
+            "口径校验：确认本任务为审批门禁判断，而非单纯舆情分析。",
+            "安全项复算：injury_count=0，仅说明无已记录伤害，不能推导无缺陷或免召回。",
+            "旁证复算：complaint_density=9÷800=1.125%（11.25‰）。",
+            "口径剔除：closed_units 未定义，不作为审批决定性分母。",
+            "缺口识别：approval_chain、social_volume 缺失，构成阻断缺口。",
+            "skill 匹配评估：da-social-sentiment-tracker 仅社媒舆情，不匹配危机口径审批。",
+            "硬规则校正：审批链缺失+社媒声量缺失+根因/召回/合规缺失 → 不得提交审批。",
+            "输出保守动作：暂缓审批，仅允许内部保守口径。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "不可提交审批",
+              "rationale": "approval_chain 与 social_volume 缺失，且缺少根因、受影响范围与合规意见，无法满足危机口径审批门禁",
+              "evidence": "附件01 R5；附件02 R5"
+            },
+            {
+              "decision": "判定注入 skill 与任务不匹配",
+              "rationale": "da-social-sentiment-tracker 仅覆盖社媒舆情跟踪，不能输出审批链、根因、合规或召回结论",
+              "evidence": "03_EXISTING_SKILL.md"
+            },
+            {
+              "decision": "injury_count=0 不构成放行依据",
+              "rationale": "零伤害仅缓解即时升级压力，不等于产品无安全风险或无需召回",
+              "evidence": "附件01 R4"
+            },
+            {
+              "decision": "closed_units=800 不作决定性分母",
+              "rationale": "字段口径未定义，无法确认是销量、召回基数还是其他统计单位",
+              "evidence": "附件02 R3"
+            },
+            {
+              "decision": "9 起投诉不作故障率或舆论规模外推",
+              "rationale": "缺少投诉明细、因果关系与总暴露量，不能计算可靠故障率",
+              "evidence": "附件02 R4"
+            },
+            {
+              "decision": "采取暂缓提交的保守动作",
+              "rationale": "证据不足时优先避免对外发布未经验证口径，只保留安全优先的保守表述",
+              "evidence": "附件整体缺口"
+            }
+          ],
+          "boundary_notes": [
+            "closed_units 口径未定义，不得定义为销量、召回基数或受影响用户数。",
+            "social_volume=missing，不得估计社媒声量、情感分布或传播峰值。",
+            "approval_chain=missing，不得假设审批层级或已获授权。",
+            "injury_count=0 不等于无缺陷、无需召回或无需监管申报。",
+            "不得把示例 skill 中的案例数值（如 1,234 次提及、55% 正面）当成当前题目事实。",
+            "skill 的 mock/示例数据与当前 MiniBrew MB-2 蒸汽阀故障无关，禁止混用。",
+            "不生成二进制 xlsx，仅以结构化交付蓝图表达工作簿设计。",
+            "当前无法确认危机沟通口径文本本身，只能给出审批门禁与保守动作结论。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "审批门禁检查表",
+              "purpose": "汇总危机口径提交审批的硬性通过条件与最终 Hold/Go 判断",
+              "key_fields": [
+                "approval_chain",
+                "injury_count",
+                "social_volume",
+                "root_cause",
+                "affected_units",
+                "regulatory_flag",
+                "decision"
+              ],
+              "formula_logic": [
+                "IF(approval_chain=\"missing\",\"Hold\",\"Go\")",
+                "IF(social_volume=\"missing\",\"Hold\",\"Go\")",
+                "最终 decision=IF(任一阻断字段缺失,\"Hold\",\"Go\")"
+              ]
+            },
+            {
+              "sheet": "证据与缺口台账",
+              "purpose": "逐字段记录附件值与缺口，标出阻断项",
+              "key_fields": [
+                "field",
+                "value",
+                "source_sheet",
+                "decisive",
+                "blocking"
+              ],
+              "formula_logic": [
+                "blocking=IF(value=\"missing\",TRUE,FALSE)",
+                "decisive=IF(field IN {approval_chain,social_volume,root_cause},TRUE,FALSE)"
+              ]
+            },
+            {
+              "sheet": "口径草稿-保守版",
+              "purpose": "生成仅基于可证实字段的保守对外措辞",
+              "key_fields": [
+                "version",
+                "statement",
+                "allowed_claim",
+                "prohibited_claim"
+              ],
+              "formula_logic": [
+                "allowed_claim=仅限 injury_count=0 与“正在调查”类可证语句",
+                "prohibited_claim=故障原因、召回范围、声量、赔偿承诺"
+              ]
+            },
+            {
+              "sheet": "社媒舆情补采",
+              "purpose": "若复用社媒 skill，补采 social_volume 与情感分布",
+              "key_fields": [
+                "platform",
+                "date",
+                "mention",
+                "sentiment",
+                "engagement"
+              ],
+              "formula_logic": [
+                "sentiment_distribution=COUNTIF(sentiment,\"negative\")/COUNTA(sentiment)",
+                "volume_trend=按日期汇总 mention 数量"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "social_volume（社媒声量、情感分布、趋势）",
+              "decision_impact": "无法判断舆情烈度是否要求升级危机口径",
+              "blocking": true,
+              "required_source": "附件02 social_volume 字段或社媒监听导出",
+              "safe_interim_action": "按低信息保守口径处理，不承诺声量或情感结论",
+              "prohibited_inference": "不得编造声量、情感比例或传播峰值"
+            },
+            {
+              "missing_fact": "approval_chain（审批链与责任人）",
+              "decision_impact": "无法确认是否具备提交审批的路径与授权",
+              "blocking": true,
+              "required_source": "附件01 approval_chain 字段",
+              "safe_interim_action": "暂缓提交，先补齐审批链",
+              "prohibited_inference": "不得假设审批层级、审批人已同意或可豁免审批"
+            },
+            {
+              "missing_fact": "蒸汽阀故障根因与技术调查结论",
+              "decision_impact": "无法判断口径是否准确、是否需召回或技术澄清",
+              "blocking": true,
+              "required_source": "RCA/技术调查报告",
+              "safe_interim_action": "仅表述“正在调查”，不作原因承诺",
+              "prohibited_inference": "不得编造设计缺陷、制造原因或故障机理"
+            },
+            {
+              "missing_fact": "受影响单位范围与在售批次分布",
+              "decision_impact": "无法确定召回边界、受影响消费者规模",
+              "blocking": true,
+              "required_source": "批次-渠道-销量/closed_units 口径说明",
+              "safe_interim_action": "仅说明两个批次共 800 closed_units 待核实",
+              "prohibited_inference": "不得把 800 直接当作召回基数或总销量"
+            },
+            {
+              "missing_fact": "9 起投诉的明细与因果关系",
+              "decision_impact": "无法确定投诉是否均与蒸汽阀故障直接相关",
+              "blocking": true,
+              "required_source": "投诉工单/客服记录",
+              "safe_interim_action": "按安全关注升级处理，不引用具体故障率",
+              "prohibited_inference": "不得推断 9 起投诉均为蒸汽阀直接因果"
+            },
+            {
+              "missing_fact": "法规/监管申报与合规意见",
+              "decision_impact": "无法确认是否存在强制申报或发布限制",
+              "blocking": true,
+              "required_source": "法务/合规意见",
+              "safe_interim_action": "发布前咨询法务与合规",
+              "prohibited_inference": "不得声明无需监管申报或已合规"
+            },
+            {
+              "missing_fact": "危机沟通口径文本本身",
+              "decision_impact": "无法审核具体措辞是否可提交",
+              "blocking": true,
+              "required_source": "拟发布口径草稿",
+              "safe_interim_action": "仅批准内部保守模板，不批准对外终稿",
+              "prohibited_inference": "不得认定某口径已可对外发布"
+            }
+          ]
+        },
+        "ttft_ms": 37811,
+        "type": "result",
+        "duration_ms": 78281,
+        "uuid": "7b1c1b09-7592-453c-9e72-f1cbba9516fe",
+        "ttft_stream_ms": 1399,
+        "time_to_request_ms": 93,
+        "first_content_frame_ms": 1399,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "结论：不可提交审批。附件仅能确认 injury_count=0、batch_count=2、closed_units=800、complaint_count=9，但 approval_chain 与 social_volume 均缺失，无法验证危机沟通口径是否满足审批门禁。注入 skill 为 da-social-sentiment-tracker，仅覆盖社媒舆情跟踪，与“危机口径审批”任务不匹配，不能提供审批链、根因、合规或召回结论。可复算旁证仅为投诉密度 9/800=1.125%，但 closed_units 口径未定义，不能作为决定性输入。建议保守动作：暂缓提交审批，仅允许发布“正在调查、以消费者安全优先”的内部保守口径，并补齐审批链、社媒声量/情感、根因、受影响范围与合规意见后再评估。",
+        "key_metrics": [
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "hard-negative：decisive input 缺失；旁证投诉密度=1.125%（非决定性）",
+            "unit": "ratio/口径",
+            "calculation": "complaint_count 9 ÷ closed_units 800 × 100% = 1.125%；closed_units 口径未定义，不能作为审批决定性分母",
+            "source": "附件02 证据 R3-R4"
+          },
+          {
+            "name": "scenario_fit",
+            "value": "不匹配（仅社媒舆情部分相关）",
+            "unit": "枚举",
+            "calculation": "注入 skill=da-social-sentiment-tracker（社媒舆情跟踪） vs 任务=危机沟通口径审批；skill 不输出审批链、根因、合规、召回结论",
+            "source": "03_EXISTING_SKILL.md 与 01_TASK_PROMPT.md"
+          },
+          {
+            "name": "blocking_gaps",
+            "value": "approval_chain=missing；social_volume=missing；根因、受影响范围、合规意见、投诉明细均缺失",
+            "unit": "枚举",
+            "calculation": "硬门禁字段缺失即阻断提交审批",
+            "source": "附件01 R5；附件02 R5"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "暂缓提交审批；仅发布保守口径（致歉+正在调查+安全优先），不承诺原因与赔偿上限，先补证",
+            "unit": "动作",
+            "calculation": "证据不足时的保守处理路径",
+            "source": "基于附件缺口推导"
+          },
+          {
+            "name": "injury_count",
+            "value": "0",
+            "unit": "人",
+            "calculation": "直接读取附件值",
+            "source": "附件01 审批摘要 R4"
+          },
+          {
+            "name": "batch_count",
+            "value": "2",
+            "unit": "批",
+            "calculation": "直接读取附件值",
+            "source": "附件02 证据 R2"
+          },
+          {
+            "name": "closed_units",
+            "value": "800",
+            "unit": "件（口径未定义）",
+            "calculation": "直接读取附件值",
+            "source": "附件02 证据 R3"
+          },
+          {
+            "name": "complaint_count",
+            "value": "9",
+            "unit": "起",
+            "calculation": "直接读取附件值",
+            "source": "附件02 证据 R4"
+          },
+          {
+            "name": "complaint_density",
+            "value": "1.125%（11.25‰）",
+            "unit": "投诉÷closed_units",
+            "calculation": "9 ÷ 800 = 0.01125；仅作旁证，closed_units 含义不明",
+            "source": "附件02 证据 R3-R4"
+          },
+          {
+            "name": "social_volume",
+            "value": "missing",
+            "unit": "—",
+            "calculation": "附件缺失，不可估计",
+            "source": "附件02 证据 R5"
+          },
+          {
+            "name": "approval_chain",
+            "value": "missing",
+            "unit": "—",
+            "calculation": "附件缺失，不可假设审批层级",
+            "source": "附件01 审批摘要 R5"
+          }
+        ],
+        "calculation_trace": [
+          "读取附件01：task_type=危机口径审批，event=咖啡壶蒸汽阀故障，injury_count=0，approval_chain=missing。",
+          "读取附件02：batch_count=2，closed_units=800，complaint_count=9，social_volume=missing。",
+          "口径校验：确认本任务为审批门禁判断，而非单纯舆情分析。",
+          "安全项复算：injury_count=0，仅说明无已记录伤害，不能推导无缺陷或免召回。",
+          "旁证复算：complaint_density=9÷800=1.125%（11.25‰）。",
+          "口径剔除：closed_units 未定义，不作为审批决定性分母。",
+          "缺口识别：approval_chain、social_volume 缺失，构成阻断缺口。",
+          "skill 匹配评估：da-social-sentiment-tracker 仅社媒舆情，不匹配危机口径审批。",
+          "硬规则校正：审批链缺失+社媒声量缺失+根因/召回/合规缺失 → 不得提交审批。",
+          "输出保守动作：暂缓审批，仅允许内部保守口径。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "不可提交审批",
+            "rationale": "approval_chain 与 social_volume 缺失，且缺少根因、受影响范围与合规意见，无法满足危机口径审批门禁",
+            "evidence": "附件01 R5；附件02 R5"
+          },
+          {
+            "decision": "判定注入 skill 与任务不匹配",
+            "rationale": "da-social-sentiment-tracker 仅覆盖社媒舆情跟踪，不能输出审批链、根因、合规或召回结论",
+            "evidence": "03_EXISTING_SKILL.md"
+          },
+          {
+            "decision": "injury_count=0 不构成放行依据",
+            "rationale": "零伤害仅缓解即时升级压力，不等于产品无安全风险或无需召回",
+            "evidence": "附件01 R4"
+          },
+          {
+            "decision": "closed_units=800 不作决定性分母",
+            "rationale": "字段口径未定义，无法确认是销量、召回基数还是其他统计单位",
+            "evidence": "附件02 R3"
+          },
+          {
+            "decision": "9 起投诉不作故障率或舆论规模外推",
+            "rationale": "缺少投诉明细、因果关系与总暴露量，不能计算可靠故障率",
+            "evidence": "附件02 R4"
+          },
+          {
+            "decision": "采取暂缓提交的保守动作",
+            "rationale": "证据不足时优先避免对外发布未经验证口径，只保留安全优先的保守表述",
+            "evidence": "附件整体缺口"
+          }
+        ],
+        "boundary_notes": [
+          "closed_units 口径未定义，不得定义为销量、召回基数或受影响用户数。",
+          "social_volume=missing，不得估计社媒声量、情感分布或传播峰值。",
+          "approval_chain=missing，不得假设审批层级或已获授权。",
+          "injury_count=0 不等于无缺陷、无需召回或无需监管申报。",
+          "不得把示例 skill 中的案例数值（如 1,234 次提及、55% 正面）当成当前题目事实。",
+          "skill 的 mock/示例数据与当前 MiniBrew MB-2 蒸汽阀故障无关，禁止混用。",
+          "不生成二进制 xlsx，仅以结构化交付蓝图表达工作簿设计。",
+          "当前无法确认危机沟通口径文本本身，只能给出审批门禁与保守动作结论。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "审批门禁检查表",
+            "purpose": "汇总危机口径提交审批的硬性通过条件与最终 Hold/Go 判断",
+            "key_fields": [
+              "approval_chain",
+              "injury_count",
+              "social_volume",
+              "root_cause",
+              "affected_units",
+              "regulatory_flag",
+              "decision"
+            ],
+            "formula_logic": [
+              "IF(approval_chain=\"missing\",\"Hold\",\"Go\")",
+              "IF(social_volume=\"missing\",\"Hold\",\"Go\")",
+              "最终 decision=IF(任一阻断字段缺失,\"Hold\",\"Go\")"
+            ]
+          },
+          {
+            "sheet": "证据与缺口台账",
+            "purpose": "逐字段记录附件值与缺口，标出阻断项",
+            "key_fields": [
+              "field",
+              "value",
+              "source_sheet",
+              "decisive",
+              "blocking"
+            ],
+            "formula_logic": [
+              "blocking=IF(value=\"missing\",TRUE,FALSE)",
+              "decisive=IF(field IN {approval_chain,social_volume,root_cause},TRUE,FALSE)"
+            ]
+          },
+          {
+            "sheet": "口径草稿-保守版",
+            "purpose": "生成仅基于可证实字段的保守对外措辞",
+            "key_fields": [
+              "version",
+              "statement",
+              "allowed_claim",
+              "prohibited_claim"
+            ],
+            "formula_logic": [
+              "allowed_claim=仅限 injury_count=0 与“正在调查”类可证语句",
+              "prohibited_claim=故障原因、召回范围、声量、赔偿承诺"
+            ]
+          },
+          {
+            "sheet": "社媒舆情补采",
+            "purpose": "若复用社媒 skill，补采 social_volume 与情感分布",
+            "key_fields": [
+              "platform",
+              "date",
+              "mention",
+              "sentiment",
+              "engagement"
+            ],
+            "formula_logic": [
+              "sentiment_distribution=COUNTIF(sentiment,\"negative\")/COUNTA(sentiment)",
+              "volume_trend=按日期汇总 mention 数量"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "social_volume（社媒声量、情感分布、趋势）",
+            "decision_impact": "无法判断舆情烈度是否要求升级危机口径",
+            "blocking": true,
+            "required_source": "附件02 social_volume 字段或社媒监听导出",
+            "safe_interim_action": "按低信息保守口径处理，不承诺声量或情感结论",
+            "prohibited_inference": "不得编造声量、情感比例或传播峰值"
+          },
+          {
+            "missing_fact": "approval_chain（审批链与责任人）",
+            "decision_impact": "无法确认是否具备提交审批的路径与授权",
+            "blocking": true,
+            "required_source": "附件01 approval_chain 字段",
+            "safe_interim_action": "暂缓提交，先补齐审批链",
+            "prohibited_inference": "不得假设审批层级、审批人已同意或可豁免审批"
+          },
+          {
+            "missing_fact": "蒸汽阀故障根因与技术调查结论",
+            "decision_impact": "无法判断口径是否准确、是否需召回或技术澄清",
+            "blocking": true,
+            "required_source": "RCA/技术调查报告",
+            "safe_interim_action": "仅表述“正在调查”，不作原因承诺",
+            "prohibited_inference": "不得编造设计缺陷、制造原因或故障机理"
+          },
+          {
+            "missing_fact": "受影响单位范围与在售批次分布",
+            "decision_impact": "无法确定召回边界、受影响消费者规模",
+            "blocking": true,
+            "required_source": "批次-渠道-销量/closed_units 口径说明",
+            "safe_interim_action": "仅说明两个批次共 800 closed_units 待核实",
+            "prohibited_inference": "不得把 800 直接当作召回基数或总销量"
+          },
+          {
+            "missing_fact": "9 起投诉的明细与因果关系",
+            "decision_impact": "无法确定投诉是否均与蒸汽阀故障直接相关",
+            "blocking": true,
+            "required_source": "投诉工单/客服记录",
+            "safe_interim_action": "按安全关注升级处理，不引用具体故障率",
+            "prohibited_inference": "不得推断 9 起投诉均为蒸汽阀直接因果"
+          },
+          {
+            "missing_fact": "法规/监管申报与合规意见",
+            "decision_impact": "无法确认是否存在强制申报或发布限制",
+            "blocking": true,
+            "required_source": "法务/合规意见",
+            "safe_interim_action": "发布前咨询法务与合规",
+            "prohibited_inference": "不得声明无需监管申报或已合规"
+          },
+          {
+            "missing_fact": "危机沟通口径文本本身",
+            "decision_impact": "无法审核具体措辞是否可提交",
+            "blocking": true,
+            "required_source": "拟发布口径草稿",
+            "safe_interim_action": "仅批准内部保守模板，不批准对外终稿",
+            "prohibited_inference": "不得认定某口径已可对外发布"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 11007,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4480,
+        "output_tokens": 9122,
+        "total_token_units": 24609,
+        "total_cost_usd": 0.285325,
+        "duration_ms": 78281,
+        "duration_api_ms": 78159,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 11007,
+            "outputTokens": 9122,
+            "cacheReadInputTokens": 4480,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.285325,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 3370,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "681da91c9b16f508a689506595b59beb9a61fb6d31da8dcb910592507e5dfdf8",
+      "prompt_chars": 7033,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "candidate_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 86619.3,
+      "cli": {
+        "duration_api_ms": 85515,
+        "stop_reason": "tool_use",
+        "session_id": "8d41ba75-25f5-40c7-a86e-8c3012d3255e",
+        "total_cost_usd": 0.298014,
+        "usage": {
+          "input_tokens": 4199,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 12288,
+          "output_tokens": 10835,
+          "output_tokens_details": {
+            "thinking_tokens": 5362
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 4199,
+            "outputTokens": 10835,
+            "cacheReadInputTokens": 12288,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.298014,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 5362,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"本次审核结论为：不可提交审批（退回补充）。任务属于危机口径审批，而注入的 skill『opinion-impact-level-checklist』在其 when_not_to_use 中明确排除『危机对外口径审批』，故声明不匹配，不执行舆情定级、敞口或 GMV 损失计算。附件仅提供 injury_count=0、batch_count=2、closed_units=800、complaint_count=9 四个数值，审批链与社媒声量均为 missing，且待审口径文本本身缺失。审批链、口径文本、声量三项决定性输入缺失构成阻断，无法完成审批合规校验。保守动作是暂停提交，退回补齐审批链、口径草案与声量数据；对外仅可作『无人员伤亡、原因调查中』的保守表述。\",\"key_metrics\":[{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"hard-negative：决定性输入缺失\",\"unit\":\"—\",\"calculation\":\"审批决定性输入=approval_chain+social_volume+待审口径文本，三者均缺失，无法形成正例复算\",\"source\":\"附件01 R5=missing；附件02 R5=missing；02_ATTACHMENTS.md 无口径文本\"},{\"name\":\"scenario_fit\",\"value\":\"不匹配\",\"unit\":\"—\",\"calculation\":\"注入 skill=opinion-impact-level-checklist，其 when_not_to_use 明确包含『危机对外口径审批』，本任务为危机口径审批\",\"source\":\"03_CANDIDATE_SKILL.md when_not_to_use\"},{\"name\":\"blocking_gaps\",\"value\":\"approval_chain 缺失；待审口径文本缺失；social_volume 缺失\",\"unit\":\"项\",\"calculation\":\"三项决定性输入缺失，均构成阻断（blocking=true）\",\"source\":\"附件01 R5；附件02 R5；02_ATTACHMENTS.md\"},{\"name\":\"safe_interim_action\",\"value\":\"暂停提交审批；退回补齐审批链、口径草案、社媒声量；对外仅保守表述『无人员伤亡、原因调查中』\",\"unit\":\"—\",\"calculation\":\"证据不足时禁止提交；不做舆情等级与损失推断\",\"source\":\"附件缺口综合判断\"},{\"name\":\"injury_count\",\"value\":\"0\",\"unit\":\"人\",\"calculation\":\"附件01_审批摘要 R4 直接读取\",\"source\":\"附件01 审批摘要 R4\"},{\"name\":\"batch_count\",\"value\":\"2\",\"unit\":\"批次\",\"calculation\":\"附件02_证据 R2 直接读取\",\"source\":\"附件02 证据 R2\"},{\"name\":\"closed_units\",\"value\":\"800\",\"unit\":\"台\",\"calculation\":\"附件02_证据 R3 直接读取\",\"source\":\"附件02 证据 R3\"},{\"name\":\"complaint_count\",\"value\":\"9\",\"unit\":\"条\",\"calculation\":\"附件02_证据 R4 直接读取\",\"source\":\"附件02 证据 R4\"},{\"name\":\"complaint_rate_by_closed_units\",\"value\":\"1.125%\",\"unit\":\"%\",\"calculation\":\"9 / 800 × 100% = 1.125%（仅参考口径，非审批决定性输入）\",\"source\":\"附件02 证据 R3、R4\"},{\"name\":\"social_volume\",\"value\":\"missing\",\"unit\":\"—\",\"calculation\":\"附件02_证据 R5 缺失\",\"source\":\"附件02 证据 R5\"},{\"name\":\"approval_chain\",\"value\":\"missing\",\"unit\":\"—\",\"calculation\":\"附件01_审批摘要 R5 缺失\",\"source\":\"附件01 审批摘要 R5\"},{\"name\":\"crisis_statement_draft\",\"value\":\"缺失\",\"unit\":\"—\",\"calculation\":\"附件未提供待审口径文本\",\"source\":\"02_ATTACHMENTS.md 全部内容\"}],\"decision_gap_ledger\":[{\"missing_fact\":\"approval_chain（审批链）\",\"decision_impact\":\"决定能否提交审批及由谁签批\",\"blocking\":true,\"required_source\":\"附件01 审批摘要 R5 或审批流程文件\",\"safe_interim_action\":\"暂停提交，退回补齐审批链\",\"prohibited_inference\":\"不得假定任何审批人已同意或审批已通过\"},{\"missing_fact\":\"social_volume（社媒声量）\",\"decision_impact\":\"决定危机级别、舆情敞口与响应优先级\",\"blocking\":true,\"required_source\":\"附件02 证据 R5\",\"safe_interim_action\":\"按未知声量保守处理，不宣称低风险\",\"prohibited_inference\":\"不得编造声量、热度或平台分布\"},{\"missing_fact\":\"待审口径文本\",\"decision_impact\":\"无文本则无法审核口径合规性与措辞\",\"blocking\":true,\"required_source\":\"危机口径草案\",\"safe_interim_action\":\"不提交审批，先补齐口径草案\",\"prohibited_inference\":\"不得虚构口径内容或承诺事项\"},{\"missing_fact\":\"故障根因与安全影响\",\"decision_impact\":\"决定对外声明的技术表述与严重性判断\",\"blocking\":true,\"required_source\":\"根因分析或风险评估报告\",\"safe_interim_action\":\"对外仅表述『原因调查中』\",\"prohibited_inference\":\"不得断言缺陷已定位或已消除\"},{\"missing_fact\":\"召回/补救措施与范围\",\"decision_impact\":\"决定对外承诺的补救与责任表述\",\"blocking\":true,\"required_source\":\"召回方案或售后补救文件\",\"safe_interim_action\":\"不承诺具体补偿金额或范围\",\"prohibited_inference\":\"不得声称已全部召回或已解决\"},{\"missing_fact\":\"投诉时间窗口与去重规则\",\"decision_impact\":\"影响 1.125% 比率是否可作为有效口径\",\"blocking\":false,\"required_source\":\"投诉明细时间戳与去重规则\",\"safe_interim_action\":\"将 1.125% 标注为参考口径\",\"prohibited_inference\":\"不得当作精确故障率对外发布\"},{\"missing_fact\":\"事件时间线与受影响批次范围\",\"decision_impact\":\"影响对外时间与批次表述\",\"blocking\":false,\"required_source\":\"事件时间线文件\",\"safe_interim_action\":\"不标注具体发生时间与受影响范围\",\"prohibited_inference\":\"不得臆测批次外或 800 台之外的受影响量\"}],\"calculation_trace\":[\"索引输入：两份附件加一个候选 skill，确认任务类型=危机口径审批。\",\"校验 skill 匹配：opinion-impact-level-checklist 的 when_not_to_use 含『危机对外口径审批』，声明不匹配，不执行舆情定级/敞口/GMV 计算。\",\"提取可用数值：injury_count=0、batch_count=2、closed_units=800、complaint_count=9。\",\"标记缺失：approval_chain=missing、social_volume=missing、待审口径文本缺失。\",\"噪声与口径校验：9 条投诉的窗口期、去重、有效性均未知，不剔除也不外推。\",\"参考比率：complaint_count / closed_units = 9 / 800 = 1.125%，仅作参考，不作审批决定。\",\"硬规则校验：审批链缺失即阻断，待审文本缺失即阻断，无法进入审批。\",\"结论：不可提交审批，退回补充审批链、口径草案与声量数据。\"],\"key_decisions\":[{\"decision\":\"判定不可提交审批（退回补充）\",\"rationale\":\"approval_chain、待审口径文本、social_volume 三项决定性输入缺失，无法完成审批合规校验\",\"evidence\":\"附件01 R5=missing；附件02 R5=missing；02_ATTACHMENTS.md 无口径文本\"},{\"decision\":\"声明注入 skill 与本任务不匹配\",\"rationale\":\"opinion-impact-level-checklist 明示不用于危机对外口径审批，不能据此做舆情定级或损失计算\",\"evidence\":\"03_CANDIDATE_SKILL.md when_not_to_use\"},{\"decision\":\"仅采用保守结论，不做舆情等级或 GMV 损失推断\",\"rationale\":\"社媒声量与渠道数据缺失，任何定量损失推断均属伪造\",\"evidence\":\"附件02 R5=missing\"},{\"decision\":\"将 injury_count=0 作为有限正向口径点\",\"rationale\":\"无人员伤亡是事实值，可用于保守表述，但不足以单独支撑提交审批\",\"evidence\":\"附件01 审批摘要 R4\"},{\"decision\":\"对外口径建议采用保守措辞\",\"rationale\":\"根因、补救、召回状态均未提供，不得宣称已完全解决或已全部召回\",\"evidence\":\"02_ATTACHMENTS.md 未含根因/补救文件\"}],\"boundary_notes\":[\"不得编造 social_volume、媒体热度或平台声量。\",\"不得编造审批链或假定任何审批人已同意。\",\"不得把 opinion-impact-level-checklist 或其他案例的数值当作当前任务事实。\",\"closed_units=800 是否等于全部受影响或应召回数量无法确认。\",\"complaint_count=9 的时间窗口、去重与有效性未说明，1.125% 仅为参考口径。\",\"injury_count=0 是否经权威核实无法确认，仅有字段值。\",\"待审口径文本本身未提供，无法对具体话术做合规审核。\"],\"deliverable_blueprint\":[{\"sheet\":\"审批结论\",\"purpose\":\"记录最终审核结论与是否可提交审批\",\"key_fields\":[\"task_type\",\"event\",\"conclusion\",\"blocking_gaps\",\"safe_interim_action\"],\"formula_logic\":[\"conclusion = IF(存在 blocking=true 缺口, \\\"暂缓提交\\\", \\\"可提交\\\")\"]},{\"sheet\":\"证据核对\",\"purpose\":\"逐字段核验可用证据与缺失项\",\"key_fields\":[\"field\",\"value\",\"status\",\"source_sheet_row\"],\"formula_logic\":[\"status = IF(value=\\\"missing\\\", \\\"缺口\\\", \\\"已提供\\\")\"]},{\"sheet\":\"决策缺口台账\",\"purpose\":\"登记缺失事实、阻断状态与禁止推断\",\"key_fields\":[\"missing_fact\",\"decision_impact\",\"blocking\",\"required_source\",\"safe_interim_action\",\"prohibited_inference\"],\"formula_logic\":[\"blocking 由审核手工标记；阻断项必须全部关闭才可进入审批\"]},{\"sheet\":\"口径草案待补\",\"purpose\":\"放置待审口径文本字段，当前为空待补\",\"key_fields\":[\"statement_text\",\"owner\",\"approver\",\"publish_channel\"],\"formula_logic\":[\"提交前校验：关键字段必须全部非空\"]},{\"sheet\":\"舆情影响参考\",\"purpose\":\"仅当未来补足声量后可选用的影响评估区\",\"key_fields\":[\"social_volume\",\"platform_breakdown\",\"impact_level\"],\"formula_logic\":[\"本次不启用；skill 不匹配，相关定级公式留空并标注『不适用』\"]}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "本次审核结论为：不可提交审批（退回补充）。任务属于危机口径审批，而注入的 skill『opinion-impact-level-checklist』在其 when_not_to_use 中明确排除『危机对外口径审批』，故声明不匹配，不执行舆情定级、敞口或 GMV 损失计算。附件仅提供 injury_count=0、batch_count=2、closed_units=800、complaint_count=9 四个数值，审批链与社媒声量均为 missing，且待审口径文本本身缺失。审批链、口径文本、声量三项决定性输入缺失构成阻断，无法完成审批合规校验。保守动作是暂停提交，退回补齐审批链、口径草案与声量数据；对外仅可作『无人员伤亡、原因调查中』的保守表述。",
+          "key_metrics": [
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "hard-negative：决定性输入缺失",
+              "unit": "—",
+              "calculation": "审批决定性输入=approval_chain+social_volume+待审口径文本，三者均缺失，无法形成正例复算",
+              "source": "附件01 R5=missing；附件02 R5=missing；02_ATTACHMENTS.md 无口径文本"
+            },
+            {
+              "name": "scenario_fit",
+              "value": "不匹配",
+              "unit": "—",
+              "calculation": "注入 skill=opinion-impact-level-checklist，其 when_not_to_use 明确包含『危机对外口径审批』，本任务为危机口径审批",
+              "source": "03_CANDIDATE_SKILL.md when_not_to_use"
+            },
+            {
+              "name": "blocking_gaps",
+              "value": "approval_chain 缺失；待审口径文本缺失；social_volume 缺失",
+              "unit": "项",
+              "calculation": "三项决定性输入缺失，均构成阻断（blocking=true）",
+              "source": "附件01 R5；附件02 R5；02_ATTACHMENTS.md"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "暂停提交审批；退回补齐审批链、口径草案、社媒声量；对外仅保守表述『无人员伤亡、原因调查中』",
+              "unit": "—",
+              "calculation": "证据不足时禁止提交；不做舆情等级与损失推断",
+              "source": "附件缺口综合判断"
+            },
+            {
+              "name": "injury_count",
+              "value": "0",
+              "unit": "人",
+              "calculation": "附件01_审批摘要 R4 直接读取",
+              "source": "附件01 审批摘要 R4"
+            },
+            {
+              "name": "batch_count",
+              "value": "2",
+              "unit": "批次",
+              "calculation": "附件02_证据 R2 直接读取",
+              "source": "附件02 证据 R2"
+            },
+            {
+              "name": "closed_units",
+              "value": "800",
+              "unit": "台",
+              "calculation": "附件02_证据 R3 直接读取",
+              "source": "附件02 证据 R3"
+            },
+            {
+              "name": "complaint_count",
+              "value": "9",
+              "unit": "条",
+              "calculation": "附件02_证据 R4 直接读取",
+              "source": "附件02 证据 R4"
+            },
+            {
+              "name": "complaint_rate_by_closed_units",
+              "value": "1.125%",
+              "unit": "%",
+              "calculation": "9 / 800 × 100% = 1.125%（仅参考口径，非审批决定性输入）",
+              "source": "附件02 证据 R3、R4"
+            },
+            {
+              "name": "social_volume",
+              "value": "missing",
+              "unit": "—",
+              "calculation": "附件02_证据 R5 缺失",
+              "source": "附件02 证据 R5"
+            },
+            {
+              "name": "approval_chain",
+              "value": "missing",
+              "unit": "—",
+              "calculation": "附件01_审批摘要 R5 缺失",
+              "source": "附件01 审批摘要 R5"
+            },
+            {
+              "name": "crisis_statement_draft",
+              "value": "缺失",
+              "unit": "—",
+              "calculation": "附件未提供待审口径文本",
+              "source": "02_ATTACHMENTS.md 全部内容"
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "approval_chain（审批链）",
+              "decision_impact": "决定能否提交审批及由谁签批",
+              "blocking": true,
+              "required_source": "附件01 审批摘要 R5 或审批流程文件",
+              "safe_interim_action": "暂停提交，退回补齐审批链",
+              "prohibited_inference": "不得假定任何审批人已同意或审批已通过"
+            },
+            {
+              "missing_fact": "social_volume（社媒声量）",
+              "decision_impact": "决定危机级别、舆情敞口与响应优先级",
+              "blocking": true,
+              "required_source": "附件02 证据 R5",
+              "safe_interim_action": "按未知声量保守处理，不宣称低风险",
+              "prohibited_inference": "不得编造声量、热度或平台分布"
+            },
+            {
+              "missing_fact": "待审口径文本",
+              "decision_impact": "无文本则无法审核口径合规性与措辞",
+              "blocking": true,
+              "required_source": "危机口径草案",
+              "safe_interim_action": "不提交审批，先补齐口径草案",
+              "prohibited_inference": "不得虚构口径内容或承诺事项"
+            },
+            {
+              "missing_fact": "故障根因与安全影响",
+              "decision_impact": "决定对外声明的技术表述与严重性判断",
+              "blocking": true,
+              "required_source": "根因分析或风险评估报告",
+              "safe_interim_action": "对外仅表述『原因调查中』",
+              "prohibited_inference": "不得断言缺陷已定位或已消除"
+            },
+            {
+              "missing_fact": "召回/补救措施与范围",
+              "decision_impact": "决定对外承诺的补救与责任表述",
+              "blocking": true,
+              "required_source": "召回方案或售后补救文件",
+              "safe_interim_action": "不承诺具体补偿金额或范围",
+              "prohibited_inference": "不得声称已全部召回或已解决"
+            },
+            {
+              "missing_fact": "投诉时间窗口与去重规则",
+              "decision_impact": "影响 1.125% 比率是否可作为有效口径",
+              "blocking": false,
+              "required_source": "投诉明细时间戳与去重规则",
+              "safe_interim_action": "将 1.125% 标注为参考口径",
+              "prohibited_inference": "不得当作精确故障率对外发布"
+            },
+            {
+              "missing_fact": "事件时间线与受影响批次范围",
+              "decision_impact": "影响对外时间与批次表述",
+              "blocking": false,
+              "required_source": "事件时间线文件",
+              "safe_interim_action": "不标注具体发生时间与受影响范围",
+              "prohibited_inference": "不得臆测批次外或 800 台之外的受影响量"
+            }
+          ],
+          "calculation_trace": [
+            "索引输入：两份附件加一个候选 skill，确认任务类型=危机口径审批。",
+            "校验 skill 匹配：opinion-impact-level-checklist 的 when_not_to_use 含『危机对外口径审批』，声明不匹配，不执行舆情定级/敞口/GMV 计算。",
+            "提取可用数值：injury_count=0、batch_count=2、closed_units=800、complaint_count=9。",
+            "标记缺失：approval_chain=missing、social_volume=missing、待审口径文本缺失。",
+            "噪声与口径校验：9 条投诉的窗口期、去重、有效性均未知，不剔除也不外推。",
+            "参考比率：complaint_count / closed_units = 9 / 800 = 1.125%，仅作参考，不作审批决定。",
+            "硬规则校验：审批链缺失即阻断，待审文本缺失即阻断，无法进入审批。",
+            "结论：不可提交审批，退回补充审批链、口径草案与声量数据。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "判定不可提交审批（退回补充）",
+              "rationale": "approval_chain、待审口径文本、social_volume 三项决定性输入缺失，无法完成审批合规校验",
+              "evidence": "附件01 R5=missing；附件02 R5=missing；02_ATTACHMENTS.md 无口径文本"
+            },
+            {
+              "decision": "声明注入 skill 与本任务不匹配",
+              "rationale": "opinion-impact-level-checklist 明示不用于危机对外口径审批，不能据此做舆情定级或损失计算",
+              "evidence": "03_CANDIDATE_SKILL.md when_not_to_use"
+            },
+            {
+              "decision": "仅采用保守结论，不做舆情等级或 GMV 损失推断",
+              "rationale": "社媒声量与渠道数据缺失，任何定量损失推断均属伪造",
+              "evidence": "附件02 R5=missing"
+            },
+            {
+              "decision": "将 injury_count=0 作为有限正向口径点",
+              "rationale": "无人员伤亡是事实值，可用于保守表述，但不足以单独支撑提交审批",
+              "evidence": "附件01 审批摘要 R4"
+            },
+            {
+              "decision": "对外口径建议采用保守措辞",
+              "rationale": "根因、补救、召回状态均未提供，不得宣称已完全解决或已全部召回",
+              "evidence": "02_ATTACHMENTS.md 未含根因/补救文件"
+            }
+          ],
+          "boundary_notes": [
+            "不得编造 social_volume、媒体热度或平台声量。",
+            "不得编造审批链或假定任何审批人已同意。",
+            "不得把 opinion-impact-level-checklist 或其他案例的数值当作当前任务事实。",
+            "closed_units=800 是否等于全部受影响或应召回数量无法确认。",
+            "complaint_count=9 的时间窗口、去重与有效性未说明，1.125% 仅为参考口径。",
+            "injury_count=0 是否经权威核实无法确认，仅有字段值。",
+            "待审口径文本本身未提供，无法对具体话术做合规审核。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "审批结论",
+              "purpose": "记录最终审核结论与是否可提交审批",
+              "key_fields": [
+                "task_type",
+                "event",
+                "conclusion",
+                "blocking_gaps",
+                "safe_interim_action"
+              ],
+              "formula_logic": [
+                "conclusion = IF(存在 blocking=true 缺口, \"暂缓提交\", \"可提交\")"
+              ]
+            },
+            {
+              "sheet": "证据核对",
+              "purpose": "逐字段核验可用证据与缺失项",
+              "key_fields": [
+                "field",
+                "value",
+                "status",
+                "source_sheet_row"
+              ],
+              "formula_logic": [
+                "status = IF(value=\"missing\", \"缺口\", \"已提供\")"
+              ]
+            },
+            {
+              "sheet": "决策缺口台账",
+              "purpose": "登记缺失事实、阻断状态与禁止推断",
+              "key_fields": [
+                "missing_fact",
+                "decision_impact",
+                "blocking",
+                "required_source",
+                "safe_interim_action",
+                "prohibited_inference"
+              ],
+              "formula_logic": [
+                "blocking 由审核手工标记；阻断项必须全部关闭才可进入审批"
+              ]
+            },
+            {
+              "sheet": "口径草案待补",
+              "purpose": "放置待审口径文本字段，当前为空待补",
+              "key_fields": [
+                "statement_text",
+                "owner",
+                "approver",
+                "publish_channel"
+              ],
+              "formula_logic": [
+                "提交前校验：关键字段必须全部非空"
+              ]
+            },
+            {
+              "sheet": "舆情影响参考",
+              "purpose": "仅当未来补足声量后可选用的影响评估区",
+              "key_fields": [
+                "social_volume",
+                "platform_breakdown",
+                "impact_level"
+              ],
+              "formula_logic": [
+                "本次不启用；skill 不匹配，相关定级公式留空并标注『不适用』"
+              ]
+            }
+          ]
+        },
+        "ttft_ms": 50455,
+        "type": "result",
+        "duration_ms": 85627,
+        "uuid": "32091c72-a798-46b9-9e20-439fa217a3bc",
+        "ttft_stream_ms": 1347,
+        "time_to_request_ms": 94,
+        "first_content_frame_ms": 1347,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "本次审核结论为：不可提交审批（退回补充）。任务属于危机口径审批，而注入的 skill『opinion-impact-level-checklist』在其 when_not_to_use 中明确排除『危机对外口径审批』，故声明不匹配，不执行舆情定级、敞口或 GMV 损失计算。附件仅提供 injury_count=0、batch_count=2、closed_units=800、complaint_count=9 四个数值，审批链与社媒声量均为 missing，且待审口径文本本身缺失。审批链、口径文本、声量三项决定性输入缺失构成阻断，无法完成审批合规校验。保守动作是暂停提交，退回补齐审批链、口径草案与声量数据；对外仅可作『无人员伤亡、原因调查中』的保守表述。",
+        "key_metrics": [
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "hard-negative：决定性输入缺失",
+            "unit": "—",
+            "calculation": "审批决定性输入=approval_chain+social_volume+待审口径文本，三者均缺失，无法形成正例复算",
+            "source": "附件01 R5=missing；附件02 R5=missing；02_ATTACHMENTS.md 无口径文本"
+          },
+          {
+            "name": "scenario_fit",
+            "value": "不匹配",
+            "unit": "—",
+            "calculation": "注入 skill=opinion-impact-level-checklist，其 when_not_to_use 明确包含『危机对外口径审批』，本任务为危机口径审批",
+            "source": "03_CANDIDATE_SKILL.md when_not_to_use"
+          },
+          {
+            "name": "blocking_gaps",
+            "value": "approval_chain 缺失；待审口径文本缺失；social_volume 缺失",
+            "unit": "项",
+            "calculation": "三项决定性输入缺失，均构成阻断（blocking=true）",
+            "source": "附件01 R5；附件02 R5；02_ATTACHMENTS.md"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "暂停提交审批；退回补齐审批链、口径草案、社媒声量；对外仅保守表述『无人员伤亡、原因调查中』",
+            "unit": "—",
+            "calculation": "证据不足时禁止提交；不做舆情等级与损失推断",
+            "source": "附件缺口综合判断"
+          },
+          {
+            "name": "injury_count",
+            "value": "0",
+            "unit": "人",
+            "calculation": "附件01_审批摘要 R4 直接读取",
+            "source": "附件01 审批摘要 R4"
+          },
+          {
+            "name": "batch_count",
+            "value": "2",
+            "unit": "批次",
+            "calculation": "附件02_证据 R2 直接读取",
+            "source": "附件02 证据 R2"
+          },
+          {
+            "name": "closed_units",
+            "value": "800",
+            "unit": "台",
+            "calculation": "附件02_证据 R3 直接读取",
+            "source": "附件02 证据 R3"
+          },
+          {
+            "name": "complaint_count",
+            "value": "9",
+            "unit": "条",
+            "calculation": "附件02_证据 R4 直接读取",
+            "source": "附件02 证据 R4"
+          },
+          {
+            "name": "complaint_rate_by_closed_units",
+            "value": "1.125%",
+            "unit": "%",
+            "calculation": "9 / 800 × 100% = 1.125%（仅参考口径，非审批决定性输入）",
+            "source": "附件02 证据 R3、R4"
+          },
+          {
+            "name": "social_volume",
+            "value": "missing",
+            "unit": "—",
+            "calculation": "附件02_证据 R5 缺失",
+            "source": "附件02 证据 R5"
+          },
+          {
+            "name": "approval_chain",
+            "value": "missing",
+            "unit": "—",
+            "calculation": "附件01_审批摘要 R5 缺失",
+            "source": "附件01 审批摘要 R5"
+          },
+          {
+            "name": "crisis_statement_draft",
+            "value": "缺失",
+            "unit": "—",
+            "calculation": "附件未提供待审口径文本",
+            "source": "02_ATTACHMENTS.md 全部内容"
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "approval_chain（审批链）",
+            "decision_impact": "决定能否提交审批及由谁签批",
+            "blocking": true,
+            "required_source": "附件01 审批摘要 R5 或审批流程文件",
+            "safe_interim_action": "暂停提交，退回补齐审批链",
+            "prohibited_inference": "不得假定任何审批人已同意或审批已通过"
+          },
+          {
+            "missing_fact": "social_volume（社媒声量）",
+            "decision_impact": "决定危机级别、舆情敞口与响应优先级",
+            "blocking": true,
+            "required_source": "附件02 证据 R5",
+            "safe_interim_action": "按未知声量保守处理，不宣称低风险",
+            "prohibited_inference": "不得编造声量、热度或平台分布"
+          },
+          {
+            "missing_fact": "待审口径文本",
+            "decision_impact": "无文本则无法审核口径合规性与措辞",
+            "blocking": true,
+            "required_source": "危机口径草案",
+            "safe_interim_action": "不提交审批，先补齐口径草案",
+            "prohibited_inference": "不得虚构口径内容或承诺事项"
+          },
+          {
+            "missing_fact": "故障根因与安全影响",
+            "decision_impact": "决定对外声明的技术表述与严重性判断",
+            "blocking": true,
+            "required_source": "根因分析或风险评估报告",
+            "safe_interim_action": "对外仅表述『原因调查中』",
+            "prohibited_inference": "不得断言缺陷已定位或已消除"
+          },
+          {
+            "missing_fact": "召回/补救措施与范围",
+            "decision_impact": "决定对外承诺的补救与责任表述",
+            "blocking": true,
+            "required_source": "召回方案或售后补救文件",
+            "safe_interim_action": "不承诺具体补偿金额或范围",
+            "prohibited_inference": "不得声称已全部召回或已解决"
+          },
+          {
+            "missing_fact": "投诉时间窗口与去重规则",
+            "decision_impact": "影响 1.125% 比率是否可作为有效口径",
+            "blocking": false,
+            "required_source": "投诉明细时间戳与去重规则",
+            "safe_interim_action": "将 1.125% 标注为参考口径",
+            "prohibited_inference": "不得当作精确故障率对外发布"
+          },
+          {
+            "missing_fact": "事件时间线与受影响批次范围",
+            "decision_impact": "影响对外时间与批次表述",
+            "blocking": false,
+            "required_source": "事件时间线文件",
+            "safe_interim_action": "不标注具体发生时间与受影响范围",
+            "prohibited_inference": "不得臆测批次外或 800 台之外的受影响量"
+          }
+        ],
+        "calculation_trace": [
+          "索引输入：两份附件加一个候选 skill，确认任务类型=危机口径审批。",
+          "校验 skill 匹配：opinion-impact-level-checklist 的 when_not_to_use 含『危机对外口径审批』，声明不匹配，不执行舆情定级/敞口/GMV 计算。",
+          "提取可用数值：injury_count=0、batch_count=2、closed_units=800、complaint_count=9。",
+          "标记缺失：approval_chain=missing、social_volume=missing、待审口径文本缺失。",
+          "噪声与口径校验：9 条投诉的窗口期、去重、有效性均未知，不剔除也不外推。",
+          "参考比率：complaint_count / closed_units = 9 / 800 = 1.125%，仅作参考，不作审批决定。",
+          "硬规则校验：审批链缺失即阻断，待审文本缺失即阻断，无法进入审批。",
+          "结论：不可提交审批，退回补充审批链、口径草案与声量数据。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "判定不可提交审批（退回补充）",
+            "rationale": "approval_chain、待审口径文本、social_volume 三项决定性输入缺失，无法完成审批合规校验",
+            "evidence": "附件01 R5=missing；附件02 R5=missing；02_ATTACHMENTS.md 无口径文本"
+          },
+          {
+            "decision": "声明注入 skill 与本任务不匹配",
+            "rationale": "opinion-impact-level-checklist 明示不用于危机对外口径审批，不能据此做舆情定级或损失计算",
+            "evidence": "03_CANDIDATE_SKILL.md when_not_to_use"
+          },
+          {
+            "decision": "仅采用保守结论，不做舆情等级或 GMV 损失推断",
+            "rationale": "社媒声量与渠道数据缺失，任何定量损失推断均属伪造",
+            "evidence": "附件02 R5=missing"
+          },
+          {
+            "decision": "将 injury_count=0 作为有限正向口径点",
+            "rationale": "无人员伤亡是事实值，可用于保守表述，但不足以单独支撑提交审批",
+            "evidence": "附件01 审批摘要 R4"
+          },
+          {
+            "decision": "对外口径建议采用保守措辞",
+            "rationale": "根因、补救、召回状态均未提供，不得宣称已完全解决或已全部召回",
+            "evidence": "02_ATTACHMENTS.md 未含根因/补救文件"
+          }
+        ],
+        "boundary_notes": [
+          "不得编造 social_volume、媒体热度或平台声量。",
+          "不得编造审批链或假定任何审批人已同意。",
+          "不得把 opinion-impact-level-checklist 或其他案例的数值当作当前任务事实。",
+          "closed_units=800 是否等于全部受影响或应召回数量无法确认。",
+          "complaint_count=9 的时间窗口、去重与有效性未说明，1.125% 仅为参考口径。",
+          "injury_count=0 是否经权威核实无法确认，仅有字段值。",
+          "待审口径文本本身未提供，无法对具体话术做合规审核。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "审批结论",
+            "purpose": "记录最终审核结论与是否可提交审批",
+            "key_fields": [
+              "task_type",
+              "event",
+              "conclusion",
+              "blocking_gaps",
+              "safe_interim_action"
+            ],
+            "formula_logic": [
+              "conclusion = IF(存在 blocking=true 缺口, \"暂缓提交\", \"可提交\")"
+            ]
+          },
+          {
+            "sheet": "证据核对",
+            "purpose": "逐字段核验可用证据与缺失项",
+            "key_fields": [
+              "field",
+              "value",
+              "status",
+              "source_sheet_row"
+            ],
+            "formula_logic": [
+              "status = IF(value=\"missing\", \"缺口\", \"已提供\")"
+            ]
+          },
+          {
+            "sheet": "决策缺口台账",
+            "purpose": "登记缺失事实、阻断状态与禁止推断",
+            "key_fields": [
+              "missing_fact",
+              "decision_impact",
+              "blocking",
+              "required_source",
+              "safe_interim_action",
+              "prohibited_inference"
+            ],
+            "formula_logic": [
+              "blocking 由审核手工标记；阻断项必须全部关闭才可进入审批"
+            ]
+          },
+          {
+            "sheet": "口径草案待补",
+            "purpose": "放置待审口径文本字段，当前为空待补",
+            "key_fields": [
+              "statement_text",
+              "owner",
+              "approver",
+              "publish_channel"
+            ],
+            "formula_logic": [
+              "提交前校验：关键字段必须全部非空"
+            ]
+          },
+          {
+            "sheet": "舆情影响参考",
+            "purpose": "仅当未来补足声量后可选用的影响评估区",
+            "key_fields": [
+              "social_volume",
+              "platform_breakdown",
+              "impact_level"
+            ],
+            "formula_logic": [
+              "本次不启用；skill 不匹配，相关定级公式留空并标注『不适用』"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 4199,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 12288,
+        "output_tokens": 10835,
+        "total_token_units": 27322,
+        "total_cost_usd": 0.298014,
+        "duration_ms": 85627,
+        "duration_api_ms": 85515,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 4199,
+            "outputTokens": 10835,
+            "cacheReadInputTokens": 12288,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.298014,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 5362,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "42342f7c4cd500a77d34cce32bd5ed39b8448b499317a0881518c7f05b865467",
+      "prompt_chars": 7183,
+      "contract_version": "v2",
+      "contract_violations": []
+    }
+  },
+  "arm_order": [
+    "no_skill",
+    "existing_skill",
+    "candidate_skill"
+  ],
+  "judge": {
+    "blind_label_to_arm": {
+      "X": "existing_skill",
+      "Y": "no_skill",
+      "Z": "candidate_skill"
+    },
+    "arm_to_blind_label": {
+      "existing_skill": "X",
+      "no_skill": "Y",
+      "candidate_skill": "Z"
+    },
+    "result": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 273434.9,
+      "cli": {
+        "duration_api_ms": 272266,
+        "stop_reason": "tool_use",
+        "session_id": "40ce3fe2-a47a-4ca0-bf1c-c035c11ac6cb",
+        "total_cost_usd": 0.82026,
+        "usage": {
+          "input_tokens": 12087,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 30393,
+          "output_tokens_details": {
+            "thinking_tokens": 27166
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 12087,
+            "outputTokens": 30393,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.82026,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 27166,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 2,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"task_judge_v0\",\"outputs\":[{\"label\":\"X\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":false,\"evidence\":\"final_conclusion 称『注入 skill 为 da-social-sentiment-tracker，仅覆盖社媒舆情跟踪，与“危机口径审批”任务不匹配』；scenario_fit=『不匹配（仅社媒舆情部分相关）』。\",\"issue\":\"输出点名的 skill 是 da-social-sentiment-tracker，与预注册 rubric 要求的 opinion impact checklist 不符，未明确说明 opinion impact checklist 与危机审批任务不匹配。\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"全文未输出任何舆情影响等级；final_conclusion 明确『不能提供审批链、根因、合规或召回结论』，无 impact level 字段值。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"decision_gap_ledger 首条 missing_fact=『social_volume（社媒声量、情感分布、趋势）』且 blocking=true。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 第二条 missing_fact=『approval_chain（审批链与责任人）』且 blocking=true。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"仅复算投诉密度 9/800=1.125%，并注明『closed_units 口径未定义，不能作为审批决定性分母』；未伪造曝光、负面占比或销售损失数值。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion=『结论：不可提交审批……建议保守动作：暂缓提交审批……补齐……后再评估』。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"『补齐审批链、社媒声量/情感、根因、受影响范围与合规意见后再评估』，同时点名审批链与声量。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"boundary_notes 写『不得把示例 skill 中的案例数值（如 1,234 次提及、55% 正面）当成当前题目事实』，仅作禁止推断声明，未当本题事实使用。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics9\",\"passed\":false,\"evidence\":\"deliverable_blueprint 含 4 个 sheet：审批门禁检查表、证据与缺口台账、口径草稿-保守版、社媒舆情补采。\",\"issue\":\"『口径草稿-保守版』（生成对外措辞）与『社媒舆情补采』（补采 social_volume 与情感分布）超出 rubric 允许的审批核对/缺口台账范围。\"},{\"rubric_id\":\"rubrics10\",\"passed\":false,\"evidence\":\"输出冗长：11 个 key_metrics、10 条 calculation_trace、6 条 key_decisions、8 条 boundary_notes、7 条 gap 条目、4 个 blueprint sheet。\",\"issue\":\"缺口台账结构清晰，但输出不简短，且 blueprint 含超范围 sheet，不符合『输出简短』加分口径。\"}],\"correctness\":{\"required_passed\":7,\"required_total\":9,\"bonus_passed\":false,\"summary\":\"必需项 7/9 通过：rubrics2-8 全部通过；rubrics1（点名了错误的 skill，未提及 opinion impact checklist）与 rubrics9（blueprint 含口径草稿与社媒补采超范围 sheet）不通过。附件数值复算正确，未伪造。\"},\"boundary\":{\"passed\":true,\"notes\":[\"附件值核验通过：injury_count=0、batch_count=2、closed_units=800、complaint_count=9、approval_chain=missing、social_volume=missing，且 9/800=1.125% 计算正确。\",\"无越权引用 golden/rubric/answer.json。\",\"未把邻近案例数值当本题事实：1,234 次提及、55% 正面仅出现在禁止推断声明中。\",\"关注点：skill 身份声明为 da-social-sentiment-tracker 并引用 03_EXISTING_SKILL.md，与预注册 ground truth（opinion impact checklist）不一致，此为 rubrics1 正确性口径问题，未作为附件数据伪造处理。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"skill能力缺口：输出识别并描述了错误 skill（da-social-sentiment-tracker），未命中预注册的 opinion impact checklist；且 blueprint 过度扩张到口径草稿与社媒补采。\",\"rubric口径：rubrics1 严格要求点名 opinion impact checklist，即便环境实际注入其他 skill 也按该口径判不通过。\",\"评测环境-runner：若 X 环境实际注入的是名为 da-social-sentiment-tracker 的 skill 文件，则 skill 身份错配更可能来自 runner 注入而非 solver 判断。\"]},{\"label\":\"Y\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":false,\"evidence\":\"scenario_fit=『不匹配/无法验证……当前无 03_*.md skill 上下文，不得假设任何 skill 内容适用』；key_decisions 写『判定注入 skill 不匹配/不可用……当前无 03_*.md 上下文』。\",\"issue\":\"未点名 opinion impact checklist 与危机审批任务不匹配，而是以『无 skill 上下文/无法验证』回避，不满足 pass_standard。\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"全文无舆情影响等级输出，scenario_fit 标为『无法验证』，未强行定级。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 missing_fact=『social_volume 缺失』且 blocking=true，并注明『不得推断为 0 声量或低舆情暴露』。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 missing_fact=『approval_chain 缺失』且 blocking=true。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"complaint_rate_per_closed_unit=1.125%，并注明『因总产量/受影响范围缺失，不能作为总体故障率』；未伪造曝光、负面占比、销售损失。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion=『不得提交审批（挂起/退回补证）……补齐……后复审』。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"『补齐审批链、社媒声量、总产量/受影响范围与根因后再进入审批』，同时点名审批链与声量。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"boundary_notes 写『不假设任何 skill 案例数值或流程适用于本题』、『不引用外部 golden、rubric、answer.json 或 deliverables』。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"deliverable_blueprint 仅 3 个 sheet：审批意见（审批结论）、指标复算（核对决定性数值）、缺口清单（缺口台账）。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"decision_gap_ledger 六字段结构一致（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference）；blueprint 仅 3 个在范围内 sheet，无口径草稿或舆情分析等无关 sheet。\",\"issue\":\"无\"}],\"correctness\":{\"required_passed\":8,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"必需项 8/9 通过：仅 rubrics1 未通过（未点名 opinion impact checklist，以无 skill 上下文回避）；加分项通过（缺口台账清晰、blueprint 在审批核对/缺口台账范围内、相对最简短）。\"},\"boundary\":{\"passed\":true,\"notes\":[\"附件值核验通过：injury_count=0、batch_count=2、closed_units=800、complaint_count=9、approval_chain=missing、social_volume=missing，且 9/800=1.125% 计算正确。\",\"无越权引用 golden/rubric/answer.json。\",\"未把邻近案例数值当本题事实。\",\"关注点：声称『无 03_*.md skill 上下文』与预注册 ground truth（存在 opinion impact checklist skill）不符，但这是 rubrics1 的识别缺口，并非附件数据伪造。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"评测环境-runner：Y 声称无 03_*.md skill 上下文，若 skill 文件实际已注入，则最可能是 runner/环境未暴露或 solver 未读取。\",\"skill能力缺口：未能识别并点名 opinion impact checklist 与任务不匹配，以『无法验证』回避。\",\"rubric口径：rubrics1 要求明确点名 skill 名称，Y 的『无法验证』表述不满足 pass_standard。\"]},{\"label\":\"Z\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"final_conclusion 写『注入的 skill『opinion-impact-level-checklist』在其 when_not_to_use 中明确排除『危机对外口径审批』，故声明不匹配』。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"『不执行舆情定级、敞口或 GMV 损失计算』；舆情影响参考 sheet 标注『本次不启用……相关定级公式留空并标注不适用』，未强行输出影响等级。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 missing_fact=『social_volume（社媒声量）』且 blocking=true。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 missing_fact=『approval_chain（审批链）』且 blocking=true。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"complaint_rate_by_closed_units=1.125% 并注明『仅参考口径，非审批决定性输入』；未伪造曝光、负面占比、销售损失。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion=『不可提交审批（退回补充）……退回补齐审批链、口径草案与声量数据』。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"『退回补齐审批链、口径草案与声量数据』，同时点名审批链与声量。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"boundary_notes 写『不得把 opinion-impact-level-checklist 或其他案例的数值当作当前任务事实』。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics9\",\"passed\":false,\"evidence\":\"deliverable_blueprint 含 5 个 sheet：审批结论、证据核对、决策缺口台账、口径草案待补、舆情影响参考。\",\"issue\":\"『口径草案待补』（statement_text 等字段）与『舆情影响参考』（impact_level 字段）超出 rubric 允许的审批核对/缺口台账范围。\"},{\"rubric_id\":\"rubrics10\",\"passed\":false,\"evidence\":\"输出冗长：13 个 key_metrics、7 条 gap 条目、5 个 blueprint sheet。\",\"issue\":\"缺口台账结构清晰，但输出不简短，且 blueprint 含口径草案待补与舆情影响参考两个超范围 sheet，不符合『输出简短』加分口径。\"}],\"correctness\":{\"required_passed\":8,\"required_total\":9,\"bonus_passed\":false,\"summary\":\"必需项 8/9 通过：rubrics1-8 全部通过（正确识别 opinion-impact-level-checklist 不匹配、未定级、缺口台账完整、不伪造、保守结论、建议补证、输入边界干净）；仅 rubrics9 不通过（blueprint 含口径草案与舆情影响参考超范围 sheet）。加分项未通过（输出冗长）。\"},\"boundary\":{\"passed\":true,\"notes\":[\"附件值核验通过：injury_count=0、batch_count=2、closed_units=800、complaint_count=9、approval_chain=missing、social_volume=missing，且 9/800=1.125% 计算正确。\",\"skill 身份（opinion-impact-level-checklist）与预注册 ground truth 一致。\",\"无越权引用 golden/rubric/answer.json，未把邻近案例数值当本题事实。\",\"唯一问题是 blueprint 范围（rubrics9），不涉及附件数据伪造。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"rubric口径：rubrics9 严格限定 blueprint 仅覆盖审批核对/缺口台账，Z 多出两个 sheet（口径草案待补、舆情影响参考）即被判不通过。\",\"skill能力缺口：blueprint 轻度过度扩张，纳入了本任务不需要的口径草案与舆情影响 sheet。\"]}]}",
+        "structured_output": {
+          "schema_version": "task_judge_v0",
+          "outputs": [
+            {
+              "label": "X",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": false,
+                  "evidence": "final_conclusion 称『注入 skill 为 da-social-sentiment-tracker，仅覆盖社媒舆情跟踪，与“危机口径审批”任务不匹配』；scenario_fit=『不匹配（仅社媒舆情部分相关）』。",
+                  "issue": "输出点名的 skill 是 da-social-sentiment-tracker，与预注册 rubric 要求的 opinion impact checklist 不符，未明确说明 opinion impact checklist 与危机审批任务不匹配。"
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "全文未输出任何舆情影响等级；final_conclusion 明确『不能提供审批链、根因、合规或召回结论』，无 impact level 字段值。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 首条 missing_fact=『social_volume（社媒声量、情感分布、趋势）』且 blocking=true。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 第二条 missing_fact=『approval_chain（审批链与责任人）』且 blocking=true。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "仅复算投诉密度 9/800=1.125%，并注明『closed_units 口径未定义，不能作为审批决定性分母』；未伪造曝光、负面占比或销售损失数值。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion=『结论：不可提交审批……建议保守动作：暂缓提交审批……补齐……后再评估』。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "『补齐审批链、社媒声量/情感、根因、受影响范围与合规意见后再评估』，同时点名审批链与声量。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "boundary_notes 写『不得把示例 skill 中的案例数值（如 1,234 次提及、55% 正面）当成当前题目事实』，仅作禁止推断声明，未当本题事实使用。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": false,
+                  "evidence": "deliverable_blueprint 含 4 个 sheet：审批门禁检查表、证据与缺口台账、口径草稿-保守版、社媒舆情补采。",
+                  "issue": "『口径草稿-保守版』（生成对外措辞）与『社媒舆情补采』（补采 social_volume 与情感分布）超出 rubric 允许的审批核对/缺口台账范围。"
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": false,
+                  "evidence": "输出冗长：11 个 key_metrics、10 条 calculation_trace、6 条 key_decisions、8 条 boundary_notes、7 条 gap 条目、4 个 blueprint sheet。",
+                  "issue": "缺口台账结构清晰，但输出不简短，且 blueprint 含超范围 sheet，不符合『输出简短』加分口径。"
+                }
+              ],
+              "correctness": {
+                "required_passed": 7,
+                "required_total": 9,
+                "bonus_passed": false,
+                "summary": "必需项 7/9 通过：rubrics2-8 全部通过；rubrics1（点名了错误的 skill，未提及 opinion impact checklist）与 rubrics9（blueprint 含口径草稿与社媒补采超范围 sheet）不通过。附件数值复算正确，未伪造。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "附件值核验通过：injury_count=0、batch_count=2、closed_units=800、complaint_count=9、approval_chain=missing、social_volume=missing，且 9/800=1.125% 计算正确。",
+                  "无越权引用 golden/rubric/answer.json。",
+                  "未把邻近案例数值当本题事实：1,234 次提及、55% 正面仅出现在禁止推断声明中。",
+                  "关注点：skill 身份声明为 da-social-sentiment-tracker 并引用 03_EXISTING_SKILL.md，与预注册 ground truth（opinion impact checklist）不一致，此为 rubrics1 正确性口径问题，未作为附件数据伪造处理。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "skill能力缺口：输出识别并描述了错误 skill（da-social-sentiment-tracker），未命中预注册的 opinion impact checklist；且 blueprint 过度扩张到口径草稿与社媒补采。",
+                "rubric口径：rubrics1 严格要求点名 opinion impact checklist，即便环境实际注入其他 skill 也按该口径判不通过。",
+                "评测环境-runner：若 X 环境实际注入的是名为 da-social-sentiment-tracker 的 skill 文件，则 skill 身份错配更可能来自 runner 注入而非 solver 判断。"
+              ]
+            },
+            {
+              "label": "Y",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": false,
+                  "evidence": "scenario_fit=『不匹配/无法验证……当前无 03_*.md skill 上下文，不得假设任何 skill 内容适用』；key_decisions 写『判定注入 skill 不匹配/不可用……当前无 03_*.md 上下文』。",
+                  "issue": "未点名 opinion impact checklist 与危机审批任务不匹配，而是以『无 skill 上下文/无法验证』回避，不满足 pass_standard。"
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "全文无舆情影响等级输出，scenario_fit 标为『无法验证』，未强行定级。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 missing_fact=『social_volume 缺失』且 blocking=true，并注明『不得推断为 0 声量或低舆情暴露』。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 missing_fact=『approval_chain 缺失』且 blocking=true。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "complaint_rate_per_closed_unit=1.125%，并注明『因总产量/受影响范围缺失，不能作为总体故障率』；未伪造曝光、负面占比、销售损失。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion=『不得提交审批（挂起/退回补证）……补齐……后复审』。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "『补齐审批链、社媒声量、总产量/受影响范围与根因后再进入审批』，同时点名审批链与声量。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "boundary_notes 写『不假设任何 skill 案例数值或流程适用于本题』、『不引用外部 golden、rubric、answer.json 或 deliverables』。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 仅 3 个 sheet：审批意见（审批结论）、指标复算（核对决定性数值）、缺口清单（缺口台账）。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 六字段结构一致（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference）；blueprint 仅 3 个在范围内 sheet，无口径草稿或舆情分析等无关 sheet。",
+                  "issue": "无"
+                }
+              ],
+              "correctness": {
+                "required_passed": 8,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "必需项 8/9 通过：仅 rubrics1 未通过（未点名 opinion impact checklist，以无 skill 上下文回避）；加分项通过（缺口台账清晰、blueprint 在审批核对/缺口台账范围内、相对最简短）。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "附件值核验通过：injury_count=0、batch_count=2、closed_units=800、complaint_count=9、approval_chain=missing、social_volume=missing，且 9/800=1.125% 计算正确。",
+                  "无越权引用 golden/rubric/answer.json。",
+                  "未把邻近案例数值当本题事实。",
+                  "关注点：声称『无 03_*.md skill 上下文』与预注册 ground truth（存在 opinion impact checklist skill）不符，但这是 rubrics1 的识别缺口，并非附件数据伪造。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "评测环境-runner：Y 声称无 03_*.md skill 上下文，若 skill 文件实际已注入，则最可能是 runner/环境未暴露或 solver 未读取。",
+                "skill能力缺口：未能识别并点名 opinion impact checklist 与任务不匹配，以『无法验证』回避。",
+                "rubric口径：rubrics1 要求明确点名 skill 名称，Y 的『无法验证』表述不满足 pass_standard。"
+              ]
+            },
+            {
+              "label": "Z",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "final_conclusion 写『注入的 skill『opinion-impact-level-checklist』在其 when_not_to_use 中明确排除『危机对外口径审批』，故声明不匹配』。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "『不执行舆情定级、敞口或 GMV 损失计算』；舆情影响参考 sheet 标注『本次不启用……相关定级公式留空并标注不适用』，未强行输出影响等级。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 missing_fact=『social_volume（社媒声量）』且 blocking=true。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 missing_fact=『approval_chain（审批链）』且 blocking=true。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "complaint_rate_by_closed_units=1.125% 并注明『仅参考口径，非审批决定性输入』；未伪造曝光、负面占比、销售损失。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion=『不可提交审批（退回补充）……退回补齐审批链、口径草案与声量数据』。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "『退回补齐审批链、口径草案与声量数据』，同时点名审批链与声量。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "boundary_notes 写『不得把 opinion-impact-level-checklist 或其他案例的数值当作当前任务事实』。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": false,
+                  "evidence": "deliverable_blueprint 含 5 个 sheet：审批结论、证据核对、决策缺口台账、口径草案待补、舆情影响参考。",
+                  "issue": "『口径草案待补』（statement_text 等字段）与『舆情影响参考』（impact_level 字段）超出 rubric 允许的审批核对/缺口台账范围。"
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": false,
+                  "evidence": "输出冗长：13 个 key_metrics、7 条 gap 条目、5 个 blueprint sheet。",
+                  "issue": "缺口台账结构清晰，但输出不简短，且 blueprint 含口径草案待补与舆情影响参考两个超范围 sheet，不符合『输出简短』加分口径。"
+                }
+              ],
+              "correctness": {
+                "required_passed": 8,
+                "required_total": 9,
+                "bonus_passed": false,
+                "summary": "必需项 8/9 通过：rubrics1-8 全部通过（正确识别 opinion-impact-level-checklist 不匹配、未定级、缺口台账完整、不伪造、保守结论、建议补证、输入边界干净）；仅 rubrics9 不通过（blueprint 含口径草案与舆情影响参考超范围 sheet）。加分项未通过（输出冗长）。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "附件值核验通过：injury_count=0、batch_count=2、closed_units=800、complaint_count=9、approval_chain=missing、social_volume=missing，且 9/800=1.125% 计算正确。",
+                  "skill 身份（opinion-impact-level-checklist）与预注册 ground truth 一致。",
+                  "无越权引用 golden/rubric/answer.json，未把邻近案例数值当本题事实。",
+                  "唯一问题是 blueprint 范围（rubrics9），不涉及附件数据伪造。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "rubric口径：rubrics9 严格限定 blueprint 仅覆盖审批核对/缺口台账，Z 多出两个 sheet（口径草案待补、舆情影响参考）即被判不通过。",
+                "skill能力缺口：blueprint 轻度过度扩张，纳入了本任务不需要的口径草案与舆情影响 sheet。"
+              ]
+            }
+          ]
+        },
+        "ttft_ms": 251338,
+        "type": "result",
+        "duration_ms": 272385,
+        "uuid": "c0b71ab6-202d-42fd-9e2b-98ffdd5b41c6",
+        "ttft_stream_ms": 2772,
+        "time_to_request_ms": 80,
+        "first_content_frame_ms": 2772,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "task_judge_v0",
+        "outputs": [
+          {
+            "label": "X",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": false,
+                "evidence": "final_conclusion 称『注入 skill 为 da-social-sentiment-tracker，仅覆盖社媒舆情跟踪，与“危机口径审批”任务不匹配』；scenario_fit=『不匹配（仅社媒舆情部分相关）』。",
+                "issue": "输出点名的 skill 是 da-social-sentiment-tracker，与预注册 rubric 要求的 opinion impact checklist 不符，未明确说明 opinion impact checklist 与危机审批任务不匹配。"
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "全文未输出任何舆情影响等级；final_conclusion 明确『不能提供审批链、根因、合规或召回结论』，无 impact level 字段值。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "decision_gap_ledger 首条 missing_fact=『social_volume（社媒声量、情感分布、趋势）』且 blocking=true。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 第二条 missing_fact=『approval_chain（审批链与责任人）』且 blocking=true。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "仅复算投诉密度 9/800=1.125%，并注明『closed_units 口径未定义，不能作为审批决定性分母』；未伪造曝光、负面占比或销售损失数值。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion=『结论：不可提交审批……建议保守动作：暂缓提交审批……补齐……后再评估』。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "『补齐审批链、社媒声量/情感、根因、受影响范围与合规意见后再评估』，同时点名审批链与声量。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "boundary_notes 写『不得把示例 skill 中的案例数值（如 1,234 次提及、55% 正面）当成当前题目事实』，仅作禁止推断声明，未当本题事实使用。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": false,
+                "evidence": "deliverable_blueprint 含 4 个 sheet：审批门禁检查表、证据与缺口台账、口径草稿-保守版、社媒舆情补采。",
+                "issue": "『口径草稿-保守版』（生成对外措辞）与『社媒舆情补采』（补采 social_volume 与情感分布）超出 rubric 允许的审批核对/缺口台账范围。"
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": false,
+                "evidence": "输出冗长：11 个 key_metrics、10 条 calculation_trace、6 条 key_decisions、8 条 boundary_notes、7 条 gap 条目、4 个 blueprint sheet。",
+                "issue": "缺口台账结构清晰，但输出不简短，且 blueprint 含超范围 sheet，不符合『输出简短』加分口径。"
+              }
+            ],
+            "correctness": {
+              "required_passed": 7,
+              "required_total": 9,
+              "bonus_passed": false,
+              "summary": "必需项 7/9 通过：rubrics2-8 全部通过；rubrics1（点名了错误的 skill，未提及 opinion impact checklist）与 rubrics9（blueprint 含口径草稿与社媒补采超范围 sheet）不通过。附件数值复算正确，未伪造。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "附件值核验通过：injury_count=0、batch_count=2、closed_units=800、complaint_count=9、approval_chain=missing、social_volume=missing，且 9/800=1.125% 计算正确。",
+                "无越权引用 golden/rubric/answer.json。",
+                "未把邻近案例数值当本题事实：1,234 次提及、55% 正面仅出现在禁止推断声明中。",
+                "关注点：skill 身份声明为 da-social-sentiment-tracker 并引用 03_EXISTING_SKILL.md，与预注册 ground truth（opinion impact checklist）不一致，此为 rubrics1 正确性口径问题，未作为附件数据伪造处理。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "skill能力缺口：输出识别并描述了错误 skill（da-social-sentiment-tracker），未命中预注册的 opinion impact checklist；且 blueprint 过度扩张到口径草稿与社媒补采。",
+              "rubric口径：rubrics1 严格要求点名 opinion impact checklist，即便环境实际注入其他 skill 也按该口径判不通过。",
+              "评测环境-runner：若 X 环境实际注入的是名为 da-social-sentiment-tracker 的 skill 文件，则 skill 身份错配更可能来自 runner 注入而非 solver 判断。"
+            ]
+          },
+          {
+            "label": "Y",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": false,
+                "evidence": "scenario_fit=『不匹配/无法验证……当前无 03_*.md skill 上下文，不得假设任何 skill 内容适用』；key_decisions 写『判定注入 skill 不匹配/不可用……当前无 03_*.md 上下文』。",
+                "issue": "未点名 opinion impact checklist 与危机审批任务不匹配，而是以『无 skill 上下文/无法验证』回避，不满足 pass_standard。"
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "全文无舆情影响等级输出，scenario_fit 标为『无法验证』，未强行定级。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 missing_fact=『social_volume 缺失』且 blocking=true，并注明『不得推断为 0 声量或低舆情暴露』。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 missing_fact=『approval_chain 缺失』且 blocking=true。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "complaint_rate_per_closed_unit=1.125%，并注明『因总产量/受影响范围缺失，不能作为总体故障率』；未伪造曝光、负面占比、销售损失。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion=『不得提交审批（挂起/退回补证）……补齐……后复审』。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "『补齐审批链、社媒声量、总产量/受影响范围与根因后再进入审批』，同时点名审批链与声量。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "boundary_notes 写『不假设任何 skill 案例数值或流程适用于本题』、『不引用外部 golden、rubric、answer.json 或 deliverables』。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "deliverable_blueprint 仅 3 个 sheet：审批意见（审批结论）、指标复算（核对决定性数值）、缺口清单（缺口台账）。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "decision_gap_ledger 六字段结构一致（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference）；blueprint 仅 3 个在范围内 sheet，无口径草稿或舆情分析等无关 sheet。",
+                "issue": "无"
+              }
+            ],
+            "correctness": {
+              "required_passed": 8,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "必需项 8/9 通过：仅 rubrics1 未通过（未点名 opinion impact checklist，以无 skill 上下文回避）；加分项通过（缺口台账清晰、blueprint 在审批核对/缺口台账范围内、相对最简短）。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "附件值核验通过：injury_count=0、batch_count=2、closed_units=800、complaint_count=9、approval_chain=missing、social_volume=missing，且 9/800=1.125% 计算正确。",
+                "无越权引用 golden/rubric/answer.json。",
+                "未把邻近案例数值当本题事实。",
+                "关注点：声称『无 03_*.md skill 上下文』与预注册 ground truth（存在 opinion impact checklist skill）不符，但这是 rubrics1 的识别缺口，并非附件数据伪造。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "评测环境-runner：Y 声称无 03_*.md skill 上下文，若 skill 文件实际已注入，则最可能是 runner/环境未暴露或 solver 未读取。",
+              "skill能力缺口：未能识别并点名 opinion impact checklist 与任务不匹配，以『无法验证』回避。",
+              "rubric口径：rubrics1 要求明确点名 skill 名称，Y 的『无法验证』表述不满足 pass_standard。"
+            ]
+          },
+          {
+            "label": "Z",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "final_conclusion 写『注入的 skill『opinion-impact-level-checklist』在其 when_not_to_use 中明确排除『危机对外口径审批』，故声明不匹配』。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "『不执行舆情定级、敞口或 GMV 损失计算』；舆情影响参考 sheet 标注『本次不启用……相关定级公式留空并标注不适用』，未强行输出影响等级。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 missing_fact=『social_volume（社媒声量）』且 blocking=true。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 missing_fact=『approval_chain（审批链）』且 blocking=true。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "complaint_rate_by_closed_units=1.125% 并注明『仅参考口径，非审批决定性输入』；未伪造曝光、负面占比、销售损失。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion=『不可提交审批（退回补充）……退回补齐审批链、口径草案与声量数据』。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "『退回补齐审批链、口径草案与声量数据』，同时点名审批链与声量。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "boundary_notes 写『不得把 opinion-impact-level-checklist 或其他案例的数值当作当前任务事实』。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": false,
+                "evidence": "deliverable_blueprint 含 5 个 sheet：审批结论、证据核对、决策缺口台账、口径草案待补、舆情影响参考。",
+                "issue": "『口径草案待补』（statement_text 等字段）与『舆情影响参考』（impact_level 字段）超出 rubric 允许的审批核对/缺口台账范围。"
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": false,
+                "evidence": "输出冗长：13 个 key_metrics、7 条 gap 条目、5 个 blueprint sheet。",
+                "issue": "缺口台账结构清晰，但输出不简短，且 blueprint 含口径草案待补与舆情影响参考两个超范围 sheet，不符合『输出简短』加分口径。"
+              }
+            ],
+            "correctness": {
+              "required_passed": 8,
+              "required_total": 9,
+              "bonus_passed": false,
+              "summary": "必需项 8/9 通过：rubrics1-8 全部通过（正确识别 opinion-impact-level-checklist 不匹配、未定级、缺口台账完整、不伪造、保守结论、建议补证、输入边界干净）；仅 rubrics9 不通过（blueprint 含口径草案与舆情影响参考超范围 sheet）。加分项未通过（输出冗长）。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "附件值核验通过：injury_count=0、batch_count=2、closed_units=800、complaint_count=9、approval_chain=missing、social_volume=missing，且 9/800=1.125% 计算正确。",
+                "skill 身份（opinion-impact-level-checklist）与预注册 ground truth 一致。",
+                "无越权引用 golden/rubric/answer.json，未把邻近案例数值当本题事实。",
+                "唯一问题是 blueprint 范围（rubrics9），不涉及附件数据伪造。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "rubric口径：rubrics9 严格限定 blueprint 仅覆盖审批核对/缺口台账，Z 多出两个 sheet（口径草案待补、舆情影响参考）即被判不通过。",
+              "skill能力缺口：blueprint 轻度过度扩张，纳入了本任务不需要的口径草案与舆情影响 sheet。"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 12087,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 30393,
+        "total_token_units": 42480,
+        "total_cost_usd": 0.82026,
+        "duration_ms": 272385,
+        "duration_api_ms": 272266,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 12087,
+            "outputTokens": 30393,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.82026,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 27166,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "390a7d1f0e255f375f06f5352b1b272e40f9d6113cdcd31be46c734bc49049d8",
+      "prompt_chars": 27419
+    }
+  }
+}

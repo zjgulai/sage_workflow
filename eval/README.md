@@ -35,7 +35,7 @@ python3 scripts/route_bench.py --tier lexical --changed --diff --gate
 
 errata-adjusted 复测已完成：2 个 adjusted tid × 3 臂 × v2 contract。复测报告见 `eval/reports/2026-12-06-errata-adjusted-retest.md`；聚合读数见 `eval/runs/20261206T0821Z-adjusted-summary.json`；ledger 静态 screen 见 `eval/runs/20261206T0821Z-adjusted-decision-gap-static-audit.json`。
 
-无污染 checklist 验证包已生成但尚未执行 solver/judge。验证包报告见 `eval/reports/2026-12-06-uncontaminated-validation-package.md`；一致性审计见 `eval/synthetic/consistency-audit.json`。
+无污染 checklist 四场景验证已完成。结果报告见 `eval/reports/2026-12-06-uncontaminated-validation-results.md`；结论是两张 checklist 继续 incubating，不晋升。
 
 后续复跑约束：
 

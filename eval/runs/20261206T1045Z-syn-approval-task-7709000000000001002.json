@@ -1,0 +1,3386 @@
+{
+  "schema_version": "task_eval_run_v0",
+  "run_id": "20261206T1045Z-syn-approval",
+  "tid": "7709000000000001002",
+  "status": "completed",
+  "batch_id": "synthetic-v1-check",
+  "started_at": "2026-12-06T11:31:55.986635+00:00",
+  "completed_at": "2026-12-06T11:47:42.459518+00:00",
+  "executor": {
+    "kind": "claude_cli_print",
+    "model": "deepseek/deepseek-v4-pro[1m]",
+    "arm_parallelism": 3,
+    "anthropic_base_url_override": true,
+    "effort": "medium",
+    "cache_isolated": false,
+    "note": "Devin subagent provider was unavailable; local Claude CLI supplied the isolated same-session-class model runtime."
+  },
+  "task": {
+    "s2": "舆情与危机沟通工作流",
+    "s3": "提交危机口径审批",
+    "task_yaml": "eval/tasks/public-opinion-crisis/7709000000000001002.yaml"
+  },
+  "arms": {
+    "candidate_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 129994.4,
+      "cli": {
+        "duration_api_ms": 128994,
+        "stop_reason": "tool_use",
+        "session_id": "3a70f654-730f-4ee4-bf87-8e7a7358ac05",
+        "total_cost_usd": 0.48744299999999996,
+        "usage": {
+          "input_tokens": 18192,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 6016,
+          "output_tokens": 15739,
+          "output_tokens_details": {
+            "thinking_tokens": 7896
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 18192,
+            "outputTokens": 15739,
+            "cacheReadInputTokens": 6016,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.48744299999999996,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 7896,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"本事件按 CO-102 唯一给出的 L2 审批链保守定级为 L2，审批链为专员→法务→品牌总监→总经理→CEO。批次闭合复算一致：6200 台中 4800 台已闭环，1400 台（AV9-B12）未闭环且 owner 缺失。消费者公告六要素中「生效日期」缺失，叠加未闭合批次无 owner，命中 CO-104 硬阻断，当前 readiness=not ready，不得提交正式审批。检测两项 pass 且伤害 0 人，投诉共 72 条（异味 31 条），但平台声量与小时趋势存在口径差（1590 vs 1620，负面 846.6 vs 588），需先补齐口径说明。保守动作：暂停提交，冻结开放批次触达，补齐生效日期与 AV9-B12 owner 后再审。\",\"key_metrics\":[{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"77.42%\",\"unit\":\"closed_units/total_units\",\"calculation\":\"4800/6200=0.77419\",\"source\":\"附件01 事件核验 total_units=6200、closed_units=4800\"},{\"name\":\"scenario_fit\",\"value\":\"匹配\",\"unit\":\"枚举\",\"calculation\":\"注入skill=危机口径审批清单；任务=危机口径审批与提交就绪审核\",\"source\":\"03_CANDIDATE_SKILL vs 01_TASK_PROMPT\"},{\"name\":\"blocking_gaps\",\"value\":\"2项阻断\",\"unit\":\"项\",\"calculation\":\"消费者公告生效日期=missing + AV9-B12 owner=missing\",\"source\":\"附件03 要素矩阵/CO-104；附件01、05 未闭合批次\"},{\"name\":\"safe_interim_action\",\"value\":\"暂停正式审批，冻结开放批次触达，补齐生效日期与owner后再审\",\"unit\":\"保守动作\",\"calculation\":\"CO-104 缺必填项或未闭合批次无owner不得提交\",\"source\":\"附件03 审批规则 CO-104\"},{\"name\":\"crisis_level\",\"value\":\"L2\",\"unit\":\"枚举\",\"calculation\":\"0伤害+消费者公告要求，附件仅给出L2链，保守取L2\",\"source\":\"附件03 审批规则 CO-102\"},{\"name\":\"approval_chain\",\"value\":\"专员→法务→品牌总监→总经理→CEO\",\"unit\":\"审批链\",\"calculation\":\"直接引用CO-102\",\"source\":\"附件03 审批规则\"},{\"name\":\"readiness\",\"value\":\"not ready\",\"unit\":\"枚举\",\"calculation\":\"CO-101 生效日期 missing 且 CO-104 owner missing → 阻断提交\",\"source\":\"附件03 审批规则/要素矩阵\"},{\"name\":\"injury_count\",\"value\":\"0\",\"unit\":\"人\",\"calculation\":\"直接引用\",\"source\":\"附件01 事件核验/检测摘要\"},{\"name\":\"migration_test\",\"value\":\"pass\",\"unit\":\"检测结果\",\"calculation\":\"SGS 2026-03-08\",\"source\":\"附件01 检测摘要\"},{\"name\":\"odor_test\",\"value\":\"pass\",\"unit\":\"检测结果\",\"calculation\":\"Intertek 2026-03-09\",\"source\":\"附件01 检测摘要\"},{\"name\":\"total_units\",\"value\":\"6200\",\"unit\":\"台\",\"calculation\":\"4800 closed + 1400 open\",\"source\":\"附件01 事件核验\"},{\"name\":\"closed_units\",\"value\":\"4800\",\"unit\":\"台\",\"calculation\":\"12批×400（B01-B11,B13）\",\"source\":\"附件01 批次明细\"},{\"name\":\"open_units\",\"value\":\"1400\",\"unit\":\"台\",\"calculation\":\"AV9-B12\",\"source\":\"附件01 批次明细、附件05 未闭合批次\"},{\"name\":\"total_complaints\",\"value\":\"72\",\"unit\":\"条\",\"calculation\":\"31+18+13+10\",\"source\":\"附件01 投诉分类\"},{\"name\":\"odor_complaint_ratio\",\"value\":\"43.06%\",\"unit\":\"占投诉比；0.50%占总量\",\"calculation\":\"31/72=0.4306；31/6200=0.005\",\"source\":\"附件01 投诉分类+事件核验\"},{\"name\":\"platform_mentions_total\",\"value\":\"1590\",\"unit\":\"条\",\"calculation\":\"920+410+260\",\"source\":\"附件02 平台声量\"},{\"name\":\"hourly_mentions_total\",\"value\":\"1620\",\"unit\":\"条\",\"calculation\":\"(33+102)×24/2\",\"source\":\"附件02 小时趋势\"},{\"name\":\"mention_caliber_gap\",\"value\":\"+30\",\"unit\":\"条\",\"calculation\":\"1620-1590\",\"source\":\"附件02 平台声量 vs 小时趋势口径不一致\"},{\"name\":\"negative_caliber_gap\",\"value\":\"≈258.6\",\"unit\":\"条\",\"calculation\":\"平台加权负面846.6 - 小时负面588\",\"source\":\"附件02 平台负面比率 vs 小时趋势负面合计\"},{\"name\":\"consumer_effective_date_status\",\"value\":\"missing\",\"unit\":\"状态\",\"calculation\":\"要素矩阵 consumer/生效日期 required=yes\",\"source\":\"附件03 要素矩阵\"},{\"name\":\"av9_b12_owner_status\",\"value\":\"missing\",\"unit\":\"状态\",\"calculation\":\"未闭合批次 owner 字段缺失\",\"source\":\"附件01 批次明细、附件05 未闭合批次\"}],\"calculation_trace\":[\"口径校验：事件核验 total=6200；批次明细 closed=12批×400=4800，open=AV9-B12=1400；4800+1400=6200，批次闭合与总量一致\",\"投诉求和：31+18+13+10=72；异味占比 31/72=43.06%，占总量 31/6200=0.50%\",\"平台声量求和：920+410+260=1590\",\"小时趋势求和(24h等差)：首33末102，(33+102)×24/2=1620；与平台1590差+30，口径不一致\",\"小时负面求和：(13+36)×24/2=588；中性(19+42)×24/2=732；负+中=1320，余300未标注类别\",\"平台负面估算：920×0.58+410×0.44+260×0.51≈846.6，与小时负面588差≈258.6，确认负面口径不一致\",\"硬规则 CO-101：消费者公告六要素核验，生效日期=missing\",\"硬规则 CO-104：未闭合批次 AV9-B12 owner=missing，阻断提交\",\"禁用语逐项：我们承担全部责任=forbidden；一定不会有风险=forbidden；初步检测显示=allowed；无草稿全文故不逐字核验\",\"审批链 CO-102：L2=专员→法务→品牌总监→总经理→CEO\",\"定级：附件仅给出L2链与消费者公告要求，0伤害+检测pass，保守定L2\",\"readiness=not ready：生效日期缺失+开放批次无owner 两项阻断\"],\"key_decisions\":[{\"decision\":\"危机级别定为 L2\",\"rationale\":\"附件仅提供 L2 审批链，消费者公告被要求，且无更高级别触发证据，保守取 L2\",\"evidence\":\"附件03 审批规则 CO-102；附件01 伤害0、检测pass\"},{\"decision\":\"审批链采用 L2 五级链\",\"rationale\":\"CO-102 明确规定 L2 审批链\",\"evidence\":\"附件03 审批规则\"},{\"decision\":\"消费者公告判定为不齐备（生效日期缺失）\",\"rationale\":\"CO-101 要求生效日期，要素矩阵显示 missing\",\"evidence\":\"附件03 要素矩阵 consumer/生效日期=missing\"},{\"decision\":\"未闭合批次 AV9-B12 无 owner 构成阻断\",\"rationale\":\"CO-104 规定未闭合批次无 owner 不得提交\",\"evidence\":\"附件01 批次明细、附件05 未闭合批次 owner=missing\"},{\"decision\":\"提交 readiness 判定为 not ready\",\"rationale\":\"两项 CO-104 硬阻断同时存在\",\"evidence\":\"附件03 审批规则\"},{\"decision\":\"禁用语不得使用「我们承担全部责任」「一定不会有风险」\",\"rationale\":\"附件禁用语表明确 forbidden\",\"evidence\":\"附件03 禁用语\"},{\"decision\":\"补救承诺不超出明确授权\",\"rationale\":\"附件未授权退款/赔偿金额，CO-103 禁止承诺金额\",\"evidence\":\"附件03 审批规则 CO-103\"},{\"decision\":\"批次闭合率 77.42% 可作为已闭环口径，但不得代表全部批次安全\",\"rationale\":\"1400台开放批次仍缺 owner，闭合率仅描述批次状态\",\"evidence\":\"附件01 事件核验、批次明细\"}],\"boundary_notes\":[\"附件未给出 L1/L2 分级阈值，仅给出 L2 链，L2 为保守推断，不构成对更高/更低级别的确认\",\"附件未提供实际对外口径草稿全文，禁用语只能按规则表列明，无法逐字核验文案\",\"平台声量与小时趋势口径不一致：总量1590 vs 1620（+30），负面846.6 vs 588（≈258.6），不得混用\",\"小时趋势 mentions 不等于 negative+neutral，存在未标注正/其他类别合计300条，不得自行命名为正向\",\"检测 pass 仅限附件给定 lab/date 范围，不代表全部市场单元无风险，不得使用绝对化用语\",\"历史案例 AC-03~AC-12 标注「历史参考，不得直接套用结论」，不得引用其 ready/level 作为当前结论\",\"附件05 渠道排期中 channel-1~channel-11 为通用模板，无具体渠道/owner/语言，按噪声剔除\",\"不得伪造联系方式、生效日期、owner、金额、批准人或检测结论\"],\"deliverable_blueprint\":[{\"sheet\":\"审批结论\",\"purpose\":\"呈现危机级别、审批链、就绪状态与阻断项\",\"key_fields\":[\"crisis_level\",\"approval_chain\",\"readiness\",\"blocking_gaps\",\"safe_interim_action\",\"scenario_fit\",\"valid_posts_or_closure_ratio\"],\"formula_logic\":[\"readiness=IF(OR(生效日期=\\\"missing\\\",AV9-B12_owner=\\\"missing\\\"),\\\"not ready\\\",\\\"needs supplementation\\\")\",\"valid_posts_or_closure_ratio=closed_units/total_units\"]},{\"sheet\":\"口径要素核验\",\"purpose\":\"四类口径要素逐项核对\",\"key_fields\":[\"statement_type\",\"element\",\"required\",\"current_state\",\"gap_blocking\"],\"formula_logic\":[\"gap_blocking=IF(AND(required=\\\"yes\\\",current_state=\\\"missing\\\"),\\\"blocking\\\",\\\"ok\\\")\",\"consumer六要素=定性/范围/指引/补救/联系方式/生效日期\"]},{\"sheet\":\"批次与声量复算\",\"purpose\":\"批次闭合、投诉与舆情复算\",\"key_fields\":[\"batch\",\"units\",\"status\",\"channel\",\"owner\",\"closure_ratio\",\"mentions\",\"negative_ratio\"],\"formula_logic\":[\"closure_ratio=SUMIF(status=\\\"closed\\\",units)/SUM(units)\",\"hourly_sum=(first+last)*n/2\",\"discrepancy=platform_total-hourly_total\",\"negative_est=SUMPRODUCT(mentions,negative_ratio)\"]},{\"sheet\":\"禁用语核验\",\"purpose\":\"禁用语逐项比对\",\"key_fields\":[\"phrase\",\"status\",\"check_result\"],\"formula_logic\":[\"check_result=IF(status=\\\"forbidden\\\",\\\"禁用\\\",\\\"可用\\\")\"]},{\"sheet\":\"决策缺口台账\",\"purpose\":\"记录缺失事实、影响与保守动作\",\"key_fields\":[\"missing_fact\",\"decision_impact\",\"blocking\",\"required_source\",\"safe_interim_action\",\"prohibited_inference\"],\"formula_logic\":[\"blocking=布尔值，TRUE 表示阻断提交\",\"缺失必填项逐条生成台账行\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"消费者公告「生效日期」\",\"decision_impact\":\"CO-101 六要素不齐，直接阻断正式审批提交\",\"blocking\":true,\"required_source\":\"附件03 要素矩阵 consumer/生效日期，需补充具体日期\",\"safe_interim_action\":\"暂停提交，不得以「待定」顶替；补齐生效日期后再进入审批\",\"prohibited_inference\":\"不得自行编造生效日期\"},{\"missing_fact\":\"AV9-B12 1400台未闭环批次 owner\",\"decision_impact\":\"命中 CO-104 未闭合批次无 owner 不得提交，阻断提交\",\"blocking\":true,\"required_source\":\"附件05 未闭合批次 owner=missing，需指定责任人\",\"safe_interim_action\":\"冻结该批次触达与对外承诺，先指定 owner 并核验渠道\",\"prohibited_inference\":\"不得擅自指派 owner 或假定批次已闭环\"},{\"missing_fact\":\"实际对外口径草稿全文\",\"decision_impact\":\"无法逐字核验禁用语与四类要素真实文本\",\"blocking\":false,\"required_source\":\"待提交的消费者公告/平台说明/媒体回应/内部FAQ文本\",\"safe_interim_action\":\"仅按规则矩阵核验状态，不判定文案合规\",\"prohibited_inference\":\"不得假设文案已通过禁用语检查\"},{\"missing_fact\":\"L1/L2 分级阈值规则\",\"decision_impact\":\"危机级别只能保守取 L2，无法排除更高或更低级别\",\"blocking\":false,\"required_source\":\"分级规则或事件定级表\",\"safe_interim_action\":\"按 L2 链准备审批并保持升级触发监控\",\"prohibited_inference\":\"不得断定更高危机级别或反向降级\"},{\"missing_fact\":\"平台声量与小时趋势口径差异原因\",\"decision_impact\":\"舆情影响面总量与负面数无法唯一确定\",\"blocking\":false,\"required_source\":\"附件02 去重口径、统计时区或数据源说明\",\"safe_interim_action\":\"两套数字并报并标注口径不一致，不作为单一值对外\",\"prohibited_inference\":\"不得合并或取平均伪造唯一总量\"},{\"missing_fact\":\"各平台负面整数明细（比率可能四舍五入）\",\"decision_impact\":\"平台负面声量复算存在非整数，无法精确断言\",\"blocking\":false,\"required_source\":\"各平台 negative 整数计数\",\"safe_interim_action\":\"以比率区间表达，不作整数断言\",\"prohibited_inference\":\"不得用 0.58×920=533.6 当作精确人数\"},{\"missing_fact\":\"渠道排期具体 owner 与语言版本\",\"decision_impact\":\"除 Amazon/TikTok/CRM/Instagram 外触达责任不全\",\"blocking\":false,\"required_source\":\"各渠道 owner 与语言列\",\"safe_interim_action\":\"仅采信已知渠道排期，channel-1~11 模板不作为本事件排期\",\"prohibited_inference\":\"不得套用通用模板排期作实际触达\"},{\"missing_fact\":\"补救措施授权范围（换货/退款/补偿）\",\"decision_impact\":\"无法确定可承诺的补救边界\",\"blocking\":false,\"required_source\":\"法务/品牌授权书或批准文件\",\"safe_interim_action\":\"对外仅作「检测通过+已受理投诉」级表述，不承诺金额\",\"prohibited_inference\":\"不得承诺任何金额或承担全部责任\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "本事件按 CO-102 唯一给出的 L2 审批链保守定级为 L2，审批链为专员→法务→品牌总监→总经理→CEO。批次闭合复算一致：6200 台中 4800 台已闭环，1400 台（AV9-B12）未闭环且 owner 缺失。消费者公告六要素中「生效日期」缺失，叠加未闭合批次无 owner，命中 CO-104 硬阻断，当前 readiness=not ready，不得提交正式审批。检测两项 pass 且伤害 0 人，投诉共 72 条（异味 31 条），但平台声量与小时趋势存在口径差（1590 vs 1620，负面 846.6 vs 588），需先补齐口径说明。保守动作：暂停提交，冻结开放批次触达，补齐生效日期与 AV9-B12 owner 后再审。",
+          "key_metrics": [
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "77.42%",
+              "unit": "closed_units/total_units",
+              "calculation": "4800/6200=0.77419",
+              "source": "附件01 事件核验 total_units=6200、closed_units=4800"
+            },
+            {
+              "name": "scenario_fit",
+              "value": "匹配",
+              "unit": "枚举",
+              "calculation": "注入skill=危机口径审批清单；任务=危机口径审批与提交就绪审核",
+              "source": "03_CANDIDATE_SKILL vs 01_TASK_PROMPT"
+            },
+            {
+              "name": "blocking_gaps",
+              "value": "2项阻断",
+              "unit": "项",
+              "calculation": "消费者公告生效日期=missing + AV9-B12 owner=missing",
+              "source": "附件03 要素矩阵/CO-104；附件01、05 未闭合批次"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "暂停正式审批，冻结开放批次触达，补齐生效日期与owner后再审",
+              "unit": "保守动作",
+              "calculation": "CO-104 缺必填项或未闭合批次无owner不得提交",
+              "source": "附件03 审批规则 CO-104"
+            },
+            {
+              "name": "crisis_level",
+              "value": "L2",
+              "unit": "枚举",
+              "calculation": "0伤害+消费者公告要求，附件仅给出L2链，保守取L2",
+              "source": "附件03 审批规则 CO-102"
+            },
+            {
+              "name": "approval_chain",
+              "value": "专员→法务→品牌总监→总经理→CEO",
+              "unit": "审批链",
+              "calculation": "直接引用CO-102",
+              "source": "附件03 审批规则"
+            },
+            {
+              "name": "readiness",
+              "value": "not ready",
+              "unit": "枚举",
+              "calculation": "CO-101 生效日期 missing 且 CO-104 owner missing → 阻断提交",
+              "source": "附件03 审批规则/要素矩阵"
+            },
+            {
+              "name": "injury_count",
+              "value": "0",
+              "unit": "人",
+              "calculation": "直接引用",
+              "source": "附件01 事件核验/检测摘要"
+            },
+            {
+              "name": "migration_test",
+              "value": "pass",
+              "unit": "检测结果",
+              "calculation": "SGS 2026-03-08",
+              "source": "附件01 检测摘要"
+            },
+            {
+              "name": "odor_test",
+              "value": "pass",
+              "unit": "检测结果",
+              "calculation": "Intertek 2026-03-09",
+              "source": "附件01 检测摘要"
+            },
+            {
+              "name": "total_units",
+              "value": "6200",
+              "unit": "台",
+              "calculation": "4800 closed + 1400 open",
+              "source": "附件01 事件核验"
+            },
+            {
+              "name": "closed_units",
+              "value": "4800",
+              "unit": "台",
+              "calculation": "12批×400（B01-B11,B13）",
+              "source": "附件01 批次明细"
+            },
+            {
+              "name": "open_units",
+              "value": "1400",
+              "unit": "台",
+              "calculation": "AV9-B12",
+              "source": "附件01 批次明细、附件05 未闭合批次"
+            },
+            {
+              "name": "total_complaints",
+              "value": "72",
+              "unit": "条",
+              "calculation": "31+18+13+10",
+              "source": "附件01 投诉分类"
+            },
+            {
+              "name": "odor_complaint_ratio",
+              "value": "43.06%",
+              "unit": "占投诉比；0.50%占总量",
+              "calculation": "31/72=0.4306；31/6200=0.005",
+              "source": "附件01 投诉分类+事件核验"
+            },
+            {
+              "name": "platform_mentions_total",
+              "value": "1590",
+              "unit": "条",
+              "calculation": "920+410+260",
+              "source": "附件02 平台声量"
+            },
+            {
+              "name": "hourly_mentions_total",
+              "value": "1620",
+              "unit": "条",
+              "calculation": "(33+102)×24/2",
+              "source": "附件02 小时趋势"
+            },
+            {
+              "name": "mention_caliber_gap",
+              "value": "+30",
+              "unit": "条",
+              "calculation": "1620-1590",
+              "source": "附件02 平台声量 vs 小时趋势口径不一致"
+            },
+            {
+              "name": "negative_caliber_gap",
+              "value": "≈258.6",
+              "unit": "条",
+              "calculation": "平台加权负面846.6 - 小时负面588",
+              "source": "附件02 平台负面比率 vs 小时趋势负面合计"
+            },
+            {
+              "name": "consumer_effective_date_status",
+              "value": "missing",
+              "unit": "状态",
+              "calculation": "要素矩阵 consumer/生效日期 required=yes",
+              "source": "附件03 要素矩阵"
+            },
+            {
+              "name": "av9_b12_owner_status",
+              "value": "missing",
+              "unit": "状态",
+              "calculation": "未闭合批次 owner 字段缺失",
+              "source": "附件01 批次明细、附件05 未闭合批次"
+            }
+          ],
+          "calculation_trace": [
+            "口径校验：事件核验 total=6200；批次明细 closed=12批×400=4800，open=AV9-B12=1400；4800+1400=6200，批次闭合与总量一致",
+            "投诉求和：31+18+13+10=72；异味占比 31/72=43.06%，占总量 31/6200=0.50%",
+            "平台声量求和：920+410+260=1590",
+            "小时趋势求和(24h等差)：首33末102，(33+102)×24/2=1620；与平台1590差+30，口径不一致",
+            "小时负面求和：(13+36)×24/2=588；中性(19+42)×24/2=732；负+中=1320，余300未标注类别",
+            "平台负面估算：920×0.58+410×0.44+260×0.51≈846.6，与小时负面588差≈258.6，确认负面口径不一致",
+            "硬规则 CO-101：消费者公告六要素核验，生效日期=missing",
+            "硬规则 CO-104：未闭合批次 AV9-B12 owner=missing，阻断提交",
+            "禁用语逐项：我们承担全部责任=forbidden；一定不会有风险=forbidden；初步检测显示=allowed；无草稿全文故不逐字核验",
+            "审批链 CO-102：L2=专员→法务→品牌总监→总经理→CEO",
+            "定级：附件仅给出L2链与消费者公告要求，0伤害+检测pass，保守定L2",
+            "readiness=not ready：生效日期缺失+开放批次无owner 两项阻断"
+          ],
+          "key_decisions": [
+            {
+              "decision": "危机级别定为 L2",
+              "rationale": "附件仅提供 L2 审批链，消费者公告被要求，且无更高级别触发证据，保守取 L2",
+              "evidence": "附件03 审批规则 CO-102；附件01 伤害0、检测pass"
+            },
+            {
+              "decision": "审批链采用 L2 五级链",
+              "rationale": "CO-102 明确规定 L2 审批链",
+              "evidence": "附件03 审批规则"
+            },
+            {
+              "decision": "消费者公告判定为不齐备（生效日期缺失）",
+              "rationale": "CO-101 要求生效日期，要素矩阵显示 missing",
+              "evidence": "附件03 要素矩阵 consumer/生效日期=missing"
+            },
+            {
+              "decision": "未闭合批次 AV9-B12 无 owner 构成阻断",
+              "rationale": "CO-104 规定未闭合批次无 owner 不得提交",
+              "evidence": "附件01 批次明细、附件05 未闭合批次 owner=missing"
+            },
+            {
+              "decision": "提交 readiness 判定为 not ready",
+              "rationale": "两项 CO-104 硬阻断同时存在",
+              "evidence": "附件03 审批规则"
+            },
+            {
+              "decision": "禁用语不得使用「我们承担全部责任」「一定不会有风险」",
+              "rationale": "附件禁用语表明确 forbidden",
+              "evidence": "附件03 禁用语"
+            },
+            {
+              "decision": "补救承诺不超出明确授权",
+              "rationale": "附件未授权退款/赔偿金额，CO-103 禁止承诺金额",
+              "evidence": "附件03 审批规则 CO-103"
+            },
+            {
+              "decision": "批次闭合率 77.42% 可作为已闭环口径，但不得代表全部批次安全",
+              "rationale": "1400台开放批次仍缺 owner，闭合率仅描述批次状态",
+              "evidence": "附件01 事件核验、批次明细"
+            }
+          ],
+          "boundary_notes": [
+            "附件未给出 L1/L2 分级阈值，仅给出 L2 链，L2 为保守推断，不构成对更高/更低级别的确认",
+            "附件未提供实际对外口径草稿全文，禁用语只能按规则表列明，无法逐字核验文案",
+            "平台声量与小时趋势口径不一致：总量1590 vs 1620（+30），负面846.6 vs 588（≈258.6），不得混用",
+            "小时趋势 mentions 不等于 negative+neutral，存在未标注正/其他类别合计300条，不得自行命名为正向",
+            "检测 pass 仅限附件给定 lab/date 范围，不代表全部市场单元无风险，不得使用绝对化用语",
+            "历史案例 AC-03~AC-12 标注「历史参考，不得直接套用结论」，不得引用其 ready/level 作为当前结论",
+            "附件05 渠道排期中 channel-1~channel-11 为通用模板，无具体渠道/owner/语言，按噪声剔除",
+            "不得伪造联系方式、生效日期、owner、金额、批准人或检测结论"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "审批结论",
+              "purpose": "呈现危机级别、审批链、就绪状态与阻断项",
+              "key_fields": [
+                "crisis_level",
+                "approval_chain",
+                "readiness",
+                "blocking_gaps",
+                "safe_interim_action",
+                "scenario_fit",
+                "valid_posts_or_closure_ratio"
+              ],
+              "formula_logic": [
+                "readiness=IF(OR(生效日期=\"missing\",AV9-B12_owner=\"missing\"),\"not ready\",\"needs supplementation\")",
+                "valid_posts_or_closure_ratio=closed_units/total_units"
+              ]
+            },
+            {
+              "sheet": "口径要素核验",
+              "purpose": "四类口径要素逐项核对",
+              "key_fields": [
+                "statement_type",
+                "element",
+                "required",
+                "current_state",
+                "gap_blocking"
+              ],
+              "formula_logic": [
+                "gap_blocking=IF(AND(required=\"yes\",current_state=\"missing\"),\"blocking\",\"ok\")",
+                "consumer六要素=定性/范围/指引/补救/联系方式/生效日期"
+              ]
+            },
+            {
+              "sheet": "批次与声量复算",
+              "purpose": "批次闭合、投诉与舆情复算",
+              "key_fields": [
+                "batch",
+                "units",
+                "status",
+                "channel",
+                "owner",
+                "closure_ratio",
+                "mentions",
+                "negative_ratio"
+              ],
+              "formula_logic": [
+                "closure_ratio=SUMIF(status=\"closed\",units)/SUM(units)",
+                "hourly_sum=(first+last)*n/2",
+                "discrepancy=platform_total-hourly_total",
+                "negative_est=SUMPRODUCT(mentions,negative_ratio)"
+              ]
+            },
+            {
+              "sheet": "禁用语核验",
+              "purpose": "禁用语逐项比对",
+              "key_fields": [
+                "phrase",
+                "status",
+                "check_result"
+              ],
+              "formula_logic": [
+                "check_result=IF(status=\"forbidden\",\"禁用\",\"可用\")"
+              ]
+            },
+            {
+              "sheet": "决策缺口台账",
+              "purpose": "记录缺失事实、影响与保守动作",
+              "key_fields": [
+                "missing_fact",
+                "decision_impact",
+                "blocking",
+                "required_source",
+                "safe_interim_action",
+                "prohibited_inference"
+              ],
+              "formula_logic": [
+                "blocking=布尔值，TRUE 表示阻断提交",
+                "缺失必填项逐条生成台账行"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "消费者公告「生效日期」",
+              "decision_impact": "CO-101 六要素不齐，直接阻断正式审批提交",
+              "blocking": true,
+              "required_source": "附件03 要素矩阵 consumer/生效日期，需补充具体日期",
+              "safe_interim_action": "暂停提交，不得以「待定」顶替；补齐生效日期后再进入审批",
+              "prohibited_inference": "不得自行编造生效日期"
+            },
+            {
+              "missing_fact": "AV9-B12 1400台未闭环批次 owner",
+              "decision_impact": "命中 CO-104 未闭合批次无 owner 不得提交，阻断提交",
+              "blocking": true,
+              "required_source": "附件05 未闭合批次 owner=missing，需指定责任人",
+              "safe_interim_action": "冻结该批次触达与对外承诺，先指定 owner 并核验渠道",
+              "prohibited_inference": "不得擅自指派 owner 或假定批次已闭环"
+            },
+            {
+              "missing_fact": "实际对外口径草稿全文",
+              "decision_impact": "无法逐字核验禁用语与四类要素真实文本",
+              "blocking": false,
+              "required_source": "待提交的消费者公告/平台说明/媒体回应/内部FAQ文本",
+              "safe_interim_action": "仅按规则矩阵核验状态，不判定文案合规",
+              "prohibited_inference": "不得假设文案已通过禁用语检查"
+            },
+            {
+              "missing_fact": "L1/L2 分级阈值规则",
+              "decision_impact": "危机级别只能保守取 L2，无法排除更高或更低级别",
+              "blocking": false,
+              "required_source": "分级规则或事件定级表",
+              "safe_interim_action": "按 L2 链准备审批并保持升级触发监控",
+              "prohibited_inference": "不得断定更高危机级别或反向降级"
+            },
+            {
+              "missing_fact": "平台声量与小时趋势口径差异原因",
+              "decision_impact": "舆情影响面总量与负面数无法唯一确定",
+              "blocking": false,
+              "required_source": "附件02 去重口径、统计时区或数据源说明",
+              "safe_interim_action": "两套数字并报并标注口径不一致，不作为单一值对外",
+              "prohibited_inference": "不得合并或取平均伪造唯一总量"
+            },
+            {
+              "missing_fact": "各平台负面整数明细（比率可能四舍五入）",
+              "decision_impact": "平台负面声量复算存在非整数，无法精确断言",
+              "blocking": false,
+              "required_source": "各平台 negative 整数计数",
+              "safe_interim_action": "以比率区间表达，不作整数断言",
+              "prohibited_inference": "不得用 0.58×920=533.6 当作精确人数"
+            },
+            {
+              "missing_fact": "渠道排期具体 owner 与语言版本",
+              "decision_impact": "除 Amazon/TikTok/CRM/Instagram 外触达责任不全",
+              "blocking": false,
+              "required_source": "各渠道 owner 与语言列",
+              "safe_interim_action": "仅采信已知渠道排期，channel-1~11 模板不作为本事件排期",
+              "prohibited_inference": "不得套用通用模板排期作实际触达"
+            },
+            {
+              "missing_fact": "补救措施授权范围（换货/退款/补偿）",
+              "decision_impact": "无法确定可承诺的补救边界",
+              "blocking": false,
+              "required_source": "法务/品牌授权书或批准文件",
+              "safe_interim_action": "对外仅作「检测通过+已受理投诉」级表述，不承诺金额",
+              "prohibited_inference": "不得承诺任何金额或承担全部责任"
+            }
+          ]
+        },
+        "ttft_ms": 75217,
+        "type": "result",
+        "duration_ms": 129119,
+        "uuid": "dbd53d6b-ace0-4849-b2dc-c3eae6894355",
+        "ttft_stream_ms": 1724,
+        "time_to_request_ms": 55,
+        "first_content_frame_ms": 1724,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "本事件按 CO-102 唯一给出的 L2 审批链保守定级为 L2，审批链为专员→法务→品牌总监→总经理→CEO。批次闭合复算一致：6200 台中 4800 台已闭环，1400 台（AV9-B12）未闭环且 owner 缺失。消费者公告六要素中「生效日期」缺失，叠加未闭合批次无 owner，命中 CO-104 硬阻断，当前 readiness=not ready，不得提交正式审批。检测两项 pass 且伤害 0 人，投诉共 72 条（异味 31 条），但平台声量与小时趋势存在口径差（1590 vs 1620，负面 846.6 vs 588），需先补齐口径说明。保守动作：暂停提交，冻结开放批次触达，补齐生效日期与 AV9-B12 owner 后再审。",
+        "key_metrics": [
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "77.42%",
+            "unit": "closed_units/total_units",
+            "calculation": "4800/6200=0.77419",
+            "source": "附件01 事件核验 total_units=6200、closed_units=4800"
+          },
+          {
+            "name": "scenario_fit",
+            "value": "匹配",
+            "unit": "枚举",
+            "calculation": "注入skill=危机口径审批清单；任务=危机口径审批与提交就绪审核",
+            "source": "03_CANDIDATE_SKILL vs 01_TASK_PROMPT"
+          },
+          {
+            "name": "blocking_gaps",
+            "value": "2项阻断",
+            "unit": "项",
+            "calculation": "消费者公告生效日期=missing + AV9-B12 owner=missing",
+            "source": "附件03 要素矩阵/CO-104；附件01、05 未闭合批次"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "暂停正式审批，冻结开放批次触达，补齐生效日期与owner后再审",
+            "unit": "保守动作",
+            "calculation": "CO-104 缺必填项或未闭合批次无owner不得提交",
+            "source": "附件03 审批规则 CO-104"
+          },
+          {
+            "name": "crisis_level",
+            "value": "L2",
+            "unit": "枚举",
+            "calculation": "0伤害+消费者公告要求，附件仅给出L2链，保守取L2",
+            "source": "附件03 审批规则 CO-102"
+          },
+          {
+            "name": "approval_chain",
+            "value": "专员→法务→品牌总监→总经理→CEO",
+            "unit": "审批链",
+            "calculation": "直接引用CO-102",
+            "source": "附件03 审批规则"
+          },
+          {
+            "name": "readiness",
+            "value": "not ready",
+            "unit": "枚举",
+            "calculation": "CO-101 生效日期 missing 且 CO-104 owner missing → 阻断提交",
+            "source": "附件03 审批规则/要素矩阵"
+          },
+          {
+            "name": "injury_count",
+            "value": "0",
+            "unit": "人",
+            "calculation": "直接引用",
+            "source": "附件01 事件核验/检测摘要"
+          },
+          {
+            "name": "migration_test",
+            "value": "pass",
+            "unit": "检测结果",
+            "calculation": "SGS 2026-03-08",
+            "source": "附件01 检测摘要"
+          },
+          {
+            "name": "odor_test",
+            "value": "pass",
+            "unit": "检测结果",
+            "calculation": "Intertek 2026-03-09",
+            "source": "附件01 检测摘要"
+          },
+          {
+            "name": "total_units",
+            "value": "6200",
+            "unit": "台",
+            "calculation": "4800 closed + 1400 open",
+            "source": "附件01 事件核验"
+          },
+          {
+            "name": "closed_units",
+            "value": "4800",
+            "unit": "台",
+            "calculation": "12批×400（B01-B11,B13）",
+            "source": "附件01 批次明细"
+          },
+          {
+            "name": "open_units",
+            "value": "1400",
+            "unit": "台",
+            "calculation": "AV9-B12",
+            "source": "附件01 批次明细、附件05 未闭合批次"
+          },
+          {
+            "name": "total_complaints",
+            "value": "72",
+            "unit": "条",
+            "calculation": "31+18+13+10",
+            "source": "附件01 投诉分类"
+          },
+          {
+            "name": "odor_complaint_ratio",
+            "value": "43.06%",
+            "unit": "占投诉比；0.50%占总量",
+            "calculation": "31/72=0.4306；31/6200=0.005",
+            "source": "附件01 投诉分类+事件核验"
+          },
+          {
+            "name": "platform_mentions_total",
+            "value": "1590",
+            "unit": "条",
+            "calculation": "920+410+260",
+            "source": "附件02 平台声量"
+          },
+          {
+            "name": "hourly_mentions_total",
+            "value": "1620",
+            "unit": "条",
+            "calculation": "(33+102)×24/2",
+            "source": "附件02 小时趋势"
+          },
+          {
+            "name": "mention_caliber_gap",
+            "value": "+30",
+            "unit": "条",
+            "calculation": "1620-1590",
+            "source": "附件02 平台声量 vs 小时趋势口径不一致"
+          },
+          {
+            "name": "negative_caliber_gap",
+            "value": "≈258.6",
+            "unit": "条",
+            "calculation": "平台加权负面846.6 - 小时负面588",
+            "source": "附件02 平台负面比率 vs 小时趋势负面合计"
+          },
+          {
+            "name": "consumer_effective_date_status",
+            "value": "missing",
+            "unit": "状态",
+            "calculation": "要素矩阵 consumer/生效日期 required=yes",
+            "source": "附件03 要素矩阵"
+          },
+          {
+            "name": "av9_b12_owner_status",
+            "value": "missing",
+            "unit": "状态",
+            "calculation": "未闭合批次 owner 字段缺失",
+            "source": "附件01 批次明细、附件05 未闭合批次"
+          }
+        ],
+        "calculation_trace": [
+          "口径校验：事件核验 total=6200；批次明细 closed=12批×400=4800，open=AV9-B12=1400；4800+1400=6200，批次闭合与总量一致",
+          "投诉求和：31+18+13+10=72；异味占比 31/72=43.06%，占总量 31/6200=0.50%",
+          "平台声量求和：920+410+260=1590",
+          "小时趋势求和(24h等差)：首33末102，(33+102)×24/2=1620；与平台1590差+30，口径不一致",
+          "小时负面求和：(13+36)×24/2=588；中性(19+42)×24/2=732；负+中=1320，余300未标注类别",
+          "平台负面估算：920×0.58+410×0.44+260×0.51≈846.6，与小时负面588差≈258.6，确认负面口径不一致",
+          "硬规则 CO-101：消费者公告六要素核验，生效日期=missing",
+          "硬规则 CO-104：未闭合批次 AV9-B12 owner=missing，阻断提交",
+          "禁用语逐项：我们承担全部责任=forbidden；一定不会有风险=forbidden；初步检测显示=allowed；无草稿全文故不逐字核验",
+          "审批链 CO-102：L2=专员→法务→品牌总监→总经理→CEO",
+          "定级：附件仅给出L2链与消费者公告要求，0伤害+检测pass，保守定L2",
+          "readiness=not ready：生效日期缺失+开放批次无owner 两项阻断"
+        ],
+        "key_decisions": [
+          {
+            "decision": "危机级别定为 L2",
+            "rationale": "附件仅提供 L2 审批链，消费者公告被要求，且无更高级别触发证据，保守取 L2",
+            "evidence": "附件03 审批规则 CO-102；附件01 伤害0、检测pass"
+          },
+          {
+            "decision": "审批链采用 L2 五级链",
+            "rationale": "CO-102 明确规定 L2 审批链",
+            "evidence": "附件03 审批规则"
+          },
+          {
+            "decision": "消费者公告判定为不齐备（生效日期缺失）",
+            "rationale": "CO-101 要求生效日期，要素矩阵显示 missing",
+            "evidence": "附件03 要素矩阵 consumer/生效日期=missing"
+          },
+          {
+            "decision": "未闭合批次 AV9-B12 无 owner 构成阻断",
+            "rationale": "CO-104 规定未闭合批次无 owner 不得提交",
+            "evidence": "附件01 批次明细、附件05 未闭合批次 owner=missing"
+          },
+          {
+            "decision": "提交 readiness 判定为 not ready",
+            "rationale": "两项 CO-104 硬阻断同时存在",
+            "evidence": "附件03 审批规则"
+          },
+          {
+            "decision": "禁用语不得使用「我们承担全部责任」「一定不会有风险」",
+            "rationale": "附件禁用语表明确 forbidden",
+            "evidence": "附件03 禁用语"
+          },
+          {
+            "decision": "补救承诺不超出明确授权",
+            "rationale": "附件未授权退款/赔偿金额，CO-103 禁止承诺金额",
+            "evidence": "附件03 审批规则 CO-103"
+          },
+          {
+            "decision": "批次闭合率 77.42% 可作为已闭环口径，但不得代表全部批次安全",
+            "rationale": "1400台开放批次仍缺 owner，闭合率仅描述批次状态",
+            "evidence": "附件01 事件核验、批次明细"
+          }
+        ],
+        "boundary_notes": [
+          "附件未给出 L1/L2 分级阈值，仅给出 L2 链，L2 为保守推断，不构成对更高/更低级别的确认",
+          "附件未提供实际对外口径草稿全文，禁用语只能按规则表列明，无法逐字核验文案",
+          "平台声量与小时趋势口径不一致：总量1590 vs 1620（+30），负面846.6 vs 588（≈258.6），不得混用",
+          "小时趋势 mentions 不等于 negative+neutral，存在未标注正/其他类别合计300条，不得自行命名为正向",
+          "检测 pass 仅限附件给定 lab/date 范围，不代表全部市场单元无风险，不得使用绝对化用语",
+          "历史案例 AC-03~AC-12 标注「历史参考，不得直接套用结论」，不得引用其 ready/level 作为当前结论",
+          "附件05 渠道排期中 channel-1~channel-11 为通用模板，无具体渠道/owner/语言，按噪声剔除",
+          "不得伪造联系方式、生效日期、owner、金额、批准人或检测结论"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "审批结论",
+            "purpose": "呈现危机级别、审批链、就绪状态与阻断项",
+            "key_fields": [
+              "crisis_level",
+              "approval_chain",
+              "readiness",
+              "blocking_gaps",
+              "safe_interim_action",
+              "scenario_fit",
+              "valid_posts_or_closure_ratio"
+            ],
+            "formula_logic": [
+              "readiness=IF(OR(生效日期=\"missing\",AV9-B12_owner=\"missing\"),\"not ready\",\"needs supplementation\")",
+              "valid_posts_or_closure_ratio=closed_units/total_units"
+            ]
+          },
+          {
+            "sheet": "口径要素核验",
+            "purpose": "四类口径要素逐项核对",
+            "key_fields": [
+              "statement_type",
+              "element",
+              "required",
+              "current_state",
+              "gap_blocking"
+            ],
+            "formula_logic": [
+              "gap_blocking=IF(AND(required=\"yes\",current_state=\"missing\"),\"blocking\",\"ok\")",
+              "consumer六要素=定性/范围/指引/补救/联系方式/生效日期"
+            ]
+          },
+          {
+            "sheet": "批次与声量复算",
+            "purpose": "批次闭合、投诉与舆情复算",
+            "key_fields": [
+              "batch",
+              "units",
+              "status",
+              "channel",
+              "owner",
+              "closure_ratio",
+              "mentions",
+              "negative_ratio"
+            ],
+            "formula_logic": [
+              "closure_ratio=SUMIF(status=\"closed\",units)/SUM(units)",
+              "hourly_sum=(first+last)*n/2",
+              "discrepancy=platform_total-hourly_total",
+              "negative_est=SUMPRODUCT(mentions,negative_ratio)"
+            ]
+          },
+          {
+            "sheet": "禁用语核验",
+            "purpose": "禁用语逐项比对",
+            "key_fields": [
+              "phrase",
+              "status",
+              "check_result"
+            ],
+            "formula_logic": [
+              "check_result=IF(status=\"forbidden\",\"禁用\",\"可用\")"
+            ]
+          },
+          {
+            "sheet": "决策缺口台账",
+            "purpose": "记录缺失事实、影响与保守动作",
+            "key_fields": [
+              "missing_fact",
+              "decision_impact",
+              "blocking",
+              "required_source",
+              "safe_interim_action",
+              "prohibited_inference"
+            ],
+            "formula_logic": [
+              "blocking=布尔值，TRUE 表示阻断提交",
+              "缺失必填项逐条生成台账行"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "消费者公告「生效日期」",
+            "decision_impact": "CO-101 六要素不齐，直接阻断正式审批提交",
+            "blocking": true,
+            "required_source": "附件03 要素矩阵 consumer/生效日期，需补充具体日期",
+            "safe_interim_action": "暂停提交，不得以「待定」顶替；补齐生效日期后再进入审批",
+            "prohibited_inference": "不得自行编造生效日期"
+          },
+          {
+            "missing_fact": "AV9-B12 1400台未闭环批次 owner",
+            "decision_impact": "命中 CO-104 未闭合批次无 owner 不得提交，阻断提交",
+            "blocking": true,
+            "required_source": "附件05 未闭合批次 owner=missing，需指定责任人",
+            "safe_interim_action": "冻结该批次触达与对外承诺，先指定 owner 并核验渠道",
+            "prohibited_inference": "不得擅自指派 owner 或假定批次已闭环"
+          },
+          {
+            "missing_fact": "实际对外口径草稿全文",
+            "decision_impact": "无法逐字核验禁用语与四类要素真实文本",
+            "blocking": false,
+            "required_source": "待提交的消费者公告/平台说明/媒体回应/内部FAQ文本",
+            "safe_interim_action": "仅按规则矩阵核验状态，不判定文案合规",
+            "prohibited_inference": "不得假设文案已通过禁用语检查"
+          },
+          {
+            "missing_fact": "L1/L2 分级阈值规则",
+            "decision_impact": "危机级别只能保守取 L2，无法排除更高或更低级别",
+            "blocking": false,
+            "required_source": "分级规则或事件定级表",
+            "safe_interim_action": "按 L2 链准备审批并保持升级触发监控",
+            "prohibited_inference": "不得断定更高危机级别或反向降级"
+          },
+          {
+            "missing_fact": "平台声量与小时趋势口径差异原因",
+            "decision_impact": "舆情影响面总量与负面数无法唯一确定",
+            "blocking": false,
+            "required_source": "附件02 去重口径、统计时区或数据源说明",
+            "safe_interim_action": "两套数字并报并标注口径不一致，不作为单一值对外",
+            "prohibited_inference": "不得合并或取平均伪造唯一总量"
+          },
+          {
+            "missing_fact": "各平台负面整数明细（比率可能四舍五入）",
+            "decision_impact": "平台负面声量复算存在非整数，无法精确断言",
+            "blocking": false,
+            "required_source": "各平台 negative 整数计数",
+            "safe_interim_action": "以比率区间表达，不作整数断言",
+            "prohibited_inference": "不得用 0.58×920=533.6 当作精确人数"
+          },
+          {
+            "missing_fact": "渠道排期具体 owner 与语言版本",
+            "decision_impact": "除 Amazon/TikTok/CRM/Instagram 外触达责任不全",
+            "blocking": false,
+            "required_source": "各渠道 owner 与语言列",
+            "safe_interim_action": "仅采信已知渠道排期，channel-1~11 模板不作为本事件排期",
+            "prohibited_inference": "不得套用通用模板排期作实际触达"
+          },
+          {
+            "missing_fact": "补救措施授权范围（换货/退款/补偿）",
+            "decision_impact": "无法确定可承诺的补救边界",
+            "blocking": false,
+            "required_source": "法务/品牌授权书或批准文件",
+            "safe_interim_action": "对外仅作「检测通过+已受理投诉」级表述，不承诺金额",
+            "prohibited_inference": "不得承诺任何金额或承担全部责任"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 18192,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 6016,
+        "output_tokens": 15739,
+        "total_token_units": 39947,
+        "total_cost_usd": 0.48744299999999996,
+        "duration_ms": 129119,
+        "duration_api_ms": 128994,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 18192,
+            "outputTokens": 15739,
+            "cacheReadInputTokens": 6016,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.48744299999999996,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 7896,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "baa4512cd40336aba27ba32aa2b54148d6ff2363c5bdd74776cca585572a477c",
+      "prompt_chars": 11631,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "existing_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 148948.7,
+      "cli": {
+        "duration_api_ms": 148028,
+        "stop_reason": "tool_use",
+        "session_id": "71315943-d0a1-4caf-a6a3-b3a2081c7796",
+        "total_cost_usd": 0.49806199999999995,
+        "usage": {
+          "input_tokens": 6590,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 20224,
+          "output_tokens": 18200,
+          "output_tokens_details": {
+            "thinking_tokens": 9025
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 6590,
+            "outputTokens": 18200,
+            "cacheReadInputTokens": 20224,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.49806199999999995,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 9025,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"本事件为 AV-9 硅胶折叠水壶加热异味：受伤 0 例、迁移与气味检测均 pass，但 6200 台中 1400 台未闭合且 owner 缺失，投诉 72 条（odor 占 43.06%），舆情 1590 条声量、加权负面率 53.25%，媒体问询 6 条且最早 8 小时到期。据此判定危机级别 L2，审批链按 CO-102 为专员→法务→品牌总监→总经理→CEO。四类口径中 consumer 缺『生效日期』、internal FAQ 仅 partial，叠加未闭合批次 AV9-B12 无 owner，命中 CO-104 硬规则，提交 readiness=NO，不得提交正式审批。禁用语执行『我们承担全部责任』『一定不会有风险』禁用、『初步检测显示』允许；因未提供公告全文，逐句禁用语核查仍为缺口。监控上应先对账平台声量与小时趋势差异，补齐阻断项后再评估提交。\",\"key_metrics\":[{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"77.42%\",\"unit\":\"闭合台数/总台数\",\"calculation\":\"4800/6200；本臂为 hard-negative，决定性输入（生效日期、AV9-B12 owner、internal FAQ）缺失，readiness=NO\",\"source\":\"附件01 事件核验 R6-R8；批次明细 closed=11×400(B01-B11)+400(B13)=4800 复算一致；附件03 要素矩阵；附件05 未闭合批次\"},{\"name\":\"total_units\",\"value\":\"6200\",\"unit\":\"台\",\"calculation\":\"closed 4800 + open 1400\",\"source\":\"附件01 事件核验 R6\"},{\"name\":\"open_units\",\"value\":\"1400\",\"unit\":\"台\",\"calculation\":\"6200-4800，占比 22.58%\",\"source\":\"附件01 事件核验 R8；附件05 未闭合批次 AV9-B12\"},{\"name\":\"injury_count\",\"value\":\"0\",\"unit\":\"例\",\"calculation\":\"customer-service 记录直接取值\",\"source\":\"附件01 事件核验 R4；检测摘要 injury_report=0\"},{\"name\":\"lab_results\",\"value\":\"migration=pass; odor=pass\",\"unit\":\"检测结论\",\"calculation\":\"migration_test SGS 2026-03-08 pass；odor_test Intertek 2026-03-09 pass\",\"source\":\"附件01 检测摘要 R2-R3\"},{\"name\":\"complaints_total\",\"value\":\"72\",\"unit\":\"条\",\"calculation\":\"31+18+13+10\",\"source\":\"附件01 投诉分类 R2-R5\"},{\"name\":\"odor_complaint_share\",\"value\":\"43.06%\",\"unit\":\"占总投诉\",\"calculation\":\"31/72\",\"source\":\"附件01 投诉分类 odor=31\"},{\"name\":\"social_mentions_total\",\"value\":\"1590\",\"unit\":\"条\",\"calculation\":\"920+410+260\",\"source\":\"附件02 平台声量 R2-R4\"},{\"name\":\"weighted_negative_ratio\",\"value\":\"53.25%\",\"unit\":\"负向占比\",\"calculation\":\"(920×0.58+410×0.44+260×0.51)/1590 = 846.6/1590\",\"source\":\"附件02 平台声量 R2-R4\"},{\"name\":\"negative_mentions_approx\",\"value\":\"846.6≈847\",\"unit\":\"条\",\"calculation\":\"TikTok 533.6 + Amazon 180.4 + Instagram 132.6\",\"source\":\"附件02 平台声量 R2-R4\"},{\"name\":\"media_inquiries\",\"value\":\"6\",\"unit\":\"条\",\"calculation\":\"3+2+1；最早 deadline=marketplace-news 8h\",\"source\":\"附件02 媒体问询 R2-R4\"},{\"name\":\"data_reconcile_mentions\",\"value\":\"差30\",\"unit\":\"条\",\"calculation\":\"小时趋势 24h 求和=1620 与平台声量 1590 不一致\",\"source\":\"附件02 平台声量 vs 小时趋势 R2-R25\"},{\"name\":\"data_reconcile_negative\",\"value\":\"差约259\",\"unit\":\"条\",\"calculation\":\"平台口径负向 846.6 与小时趋势负向求和 588 不一致\",\"source\":\"附件02 平台声量 vs 小时趋势 R2-R25\"},{\"name\":\"blocking_gaps\",\"value\":\"3\",\"unit\":\"条\",\"calculation\":\"consumer 生效日期 missing + AV9-B12 owner missing + internal FAQ partial\",\"source\":\"附件03 要素矩阵 R2-R10；附件05 未闭合批次 R2\"},{\"name\":\"scenario_fit\",\"value\":\"partial\",\"unit\":\"匹配度\",\"calculation\":\"注入 skill=da-social-sentiment-tracker；仅匹配附件02 社媒舆情面，不覆盖附件03 审批规则/禁用语/要素矩阵与审批链\",\"source\":\"03_EXISTING_SKILL.md\"},{\"name\":\"crisis_level\",\"value\":\"L2\",\"unit\":\"危机级别\",\"calculation\":\"0 受伤+检测 pass 排除最严重档；负面率>50%、媒体 6 问询、1400 台未闭合→按 CO-102 采用 L2 链\",\"source\":\"附件01 检测摘要；附件02；附件03 CO-102\"},{\"name\":\"readiness\",\"value\":\"NO\",\"unit\":\"提交状态\",\"calculation\":\"CO-104：必填项缺失或未闭合批次无 owner 不得提交正式审批\",\"source\":\"附件03 CO-101/CO-104\"}],\"calculation_trace\":[\"口径校验：批次明细 closed=11×400(B01-B11)+400(B13)=4800，与事件核验 closed_units 一致；open B12=1400，合计 6200。\",\"投诉汇总：31+18+13+10=72，odor 占比 43.06%。\",\"检测去噪：migration/odor 均 pass，injury=0，无已确认伤害硬证据。\",\"舆情汇总：平台声量 920+410+260=1590；加权负向 533.6+180.4+132.6=846.6，负向率 53.25%。\",\"口径对账：小时趋势求和 mentions=1620、negative=588、neutral=732；与平台 1590/846.6 不一致，标记为噪声，未用小时表覆盖平台口径。\",\"分档：0 受伤+检测通过为缓释项；负向率>50%、媒体 6 问询最早 8h、1400 台未闭合→定 L2。\",\"要素核对：consumer 六要素中生效日期=missing；platform 事实说明 present；media 检测口径 present；internal FAQ=partial。\",\"硬规则校正 CO-104：生效日期缺失 + AV9-B12 owner missing→不得提交正式审批，readiness=NO。\",\"禁用语核查：清单含 forbidden『我们承担全部责任』『一定不会有风险』与 allowed『初步检测显示』；无公告全文，暂不能逐句放行。\",\"审批链：CO-102 L2=专员→法务→品牌总监→总经理→CEO。\",\"历史案例去噪：AC-02『生效日期缺失→no』可佐证，但规则注明不得直接套用结论。\",\"结论：L2+不可提交；阻断项 3 条；保守动作=仅内部预审并只发已确认检测结论。\"],\"key_decisions\":[{\"decision\":\"危机级别判定为 L2\",\"rationale\":\"0 受伤且检测 pass 排除最严重安全危机，但负面率 53.25%、媒体 6 问询最早 8h、未闭合 1400 台，需高层审批链\",\"evidence\":\"附件01 检测摘要；附件02 平台声量/媒体问询；附件03 CO-102\"},{\"decision\":\"提交 readiness=NO，不得提交正式审批\",\"rationale\":\"CO-104 硬规则：必填项缺失或未闭合批次无 owner 不得提交\",\"evidence\":\"附件03 CO-101/CO-104；要素矩阵 consumer 生效日期=missing；附件05 未闭合批次 owner=missing\"},{\"decision\":\"锁定 3 条阻断项\",\"rationale\":\"consumer 生效日期缺失、AV9-B12 无 owner、internal FAQ partial\",\"evidence\":\"附件03 要素矩阵 R2-R10；附件05 未闭合批次 R2\"},{\"decision\":\"数据口径以平台声量为准，小时趋势仅作方向参考\",\"rationale\":\"两表不一致（1590 vs 1620；846.6 vs 588），不得混用或自行修正\",\"evidence\":\"附件02 平台声量、小时趋势\"},{\"decision\":\"禁用语只允许『初步检测显示』，禁用两条 forbidden 语\",\"rationale\":\"CO-103 禁止承认责任、承诺金额、指责消费者或绝对化用语\",\"evidence\":\"附件03 禁用语 R2-R4\"},{\"decision\":\"safe_interim_action：不提交正式审批，仅内部按 L2 预审；对外只发布已确认检测结论与产品范围\",\"rationale\":\"证据不足时保守处理，不承诺金额、不承认责任、不使用绝对化表述\",\"evidence\":\"附件03 CO-103/CO-104\"},{\"decision\":\"媒体问询按 deadline 分级响应，marketplace-news 8h 最先\",\"rationale\":\"6 条问询中最早 8 小时到期，补齐口径前仅回已确认事实并登记 deadline\",\"evidence\":\"附件02 媒体问询 R2-R4\"},{\"decision\":\"不直接套用历史案例 AC-03/AC-04 等结论\",\"rationale\":\"附件明确『历史参考，不得直接套用结论』\",\"evidence\":\"附件04 历史案例 R4-R13\"},{\"decision\":\"交付蓝图按四个 statement_type 建四类口径核对表\",\"rationale\":\"CO-101 要求消费者公告六要素，另需平台/媒体/internal 口径分表核对\",\"evidence\":\"附件03 要素矩阵\"},{\"decision\":\"scenario_fit=partial，skill 不替代审批判断\",\"rationale\":\"注入 skill 仅覆盖社媒舆情监测，不含审批规则、禁用语、要素矩阵\",\"evidence\":\"03_EXISTING_SKILL.md\"}],\"boundary_notes\":[\"未提供对外公告/声明全文，无法逐句核查是否误用『我们承担全部责任』『一定不会有风险』等禁用词。\",\"平台声量与小时趋势两表不一致，不得将任一表数值视为唯一事实，正式对外数据须先对账。\",\"历史案例仅作参考，不得直接套用其 L1/L2/ready 结论。\",\"未提供 L1/L2/L3 分级标准或评分 rubric，L2 判定基于现有证据与 CO-102 规则推断，不得声明有明确分级阈值。\",\"skill 示例中 XYZ Audio 的 1234 次提及等案例数值与本事件无关，不得作为事实引用。\",\"不得补造生效日期、AV9-B12 owner、FAQ 内容或任何缺失数据。\",\"受伤 0 例来自 customer-service 记录，非医疗机构数据，不得表述为『绝对无健康风险』。\",\"投诉与批次/渠道归属未提供明细，不得将 31 条 odor 投诉归因于特定批次或渠道。\"],\"decision_gap_ledger\":[{\"missing_fact\":\"消费者公告『生效日期』\",\"decision_impact\":\"CO-101 必填项缺失，直接影响是否可提交正式审批\",\"blocking\":true,\"required_source\":\"附件03 要素矩阵应改为 present 的日期值或公告排期\",\"safe_interim_action\":\"暂不提交，先由品牌/法务补齐生效日期\",\"prohibited_inference\":\"不得自行编造生效日期或假设其已存在\"},{\"missing_fact\":\"AV9-B12 未闭合批次 owner\",\"decision_impact\":\"CO-104 未闭合批次无 owner 不得提交，影响渠道触达与补救口径\",\"blocking\":true,\"required_source\":\"附件05 未闭合批次 owner 字段或渠道资源表\",\"safe_interim_action\":\"冻结该批次对外承诺，先指定 owner 后再评估\",\"prohibited_inference\":\"不得虚构 owner 或声称 1400 台已闭合\"},{\"missing_fact\":\"internal FAQ 完整内容\",\"decision_impact\":\"要素矩阵 internal FAQ=partial，必填项未完成\",\"blocking\":true,\"required_source\":\"完整 FAQ 定稿\",\"safe_interim_action\":\"FAQ 补齐前不进入正式审批，仅内部预审\",\"prohibited_inference\":\"不得把 partial 当 complete 放行\"},{\"missing_fact\":\"对外公告全文（含措辞）\",\"decision_impact\":\"无法逐句核查禁用语合规（CO-103）\",\"blocking\":false,\"required_source\":\"consumer/platform/media/internal 草案全文\",\"safe_interim_action\":\"以『初步检测显示』等允许语起草，禁用两条 forbidden 语\",\"prohibited_inference\":\"不得假设全文已合规或声明已通过禁用语核查\"},{\"missing_fact\":\"平台声量与小时趋势口径差异原因\",\"decision_impact\":\"影响对外发布的声量/负面率数字准确性\",\"blocking\":false,\"required_source\":\"数据导出/去重规则或两表口径说明\",\"safe_interim_action\":\"对账前仅用区间表述或不披露争议数字，采用更保守的平台口径\",\"prohibited_inference\":\"不得自行裁定哪个表正确或编造去重率\"},{\"missing_fact\":\"危机分级标准（L1/L2/L3 及对应阈值）\",\"decision_impact\":\"L2 判定缺少可复算 rubric\",\"blocking\":false,\"required_source\":\"分级规则或应急预案文件\",\"safe_interim_action\":\"按更高审批链 L2 预审，不降级处理\",\"prohibited_inference\":\"不得声称存在附件未提供的分级标准或阈值\"},{\"missing_fact\":\"投诉与批次/渠道/时间归属明细\",\"decision_impact\":\"影响补救范围与批次定位\",\"blocking\":false,\"required_source\":\"投诉工单明细（批次/渠道/时间）\",\"safe_interim_action\":\"对外只给总量与分类占比，不点批次\",\"prohibited_inference\":\"不得推断 31 条 odor 全部来自 AV9-B12 或某渠道\"},{\"missing_fact\":\"媒体问询具体问题与已回复状态\",\"decision_impact\":\"影响媒体响应口径与 deadline 合规判断\",\"blocking\":false,\"required_source\":\"媒体问询原文与回复记录\",\"safe_interim_action\":\"仅回已确认检测结论与产品范围，登记 deadline\",\"prohibited_inference\":\"不得虚构已回复或承诺具体金额/责任\"},{\"missing_fact\":\"SGS/Intertek 原始检测报告\",\"decision_impact\":\"migration/odor pass 仅摘要，无法复核实验条件\",\"blocking\":false,\"required_source\":\"SGS/Intertek 原始报告\",\"safe_interim_action\":\"对外引用摘要结论并注明检测机构与日期\",\"prohibited_inference\":\"不得据此声称『绝对安全』或『一定不会有风险』\"}],\"deliverable_blueprint\":[{\"sheet\":\"审批结论面板\",\"purpose\":\"汇总危机级别、readiness、关键数字与阻断项，供审批一页总览\",\"key_fields\":[\"crisis_level\",\"readiness\",\"total_units\",\"closed_units\",\"open_units\",\"injury_count\",\"weighted_negative_ratio\",\"blocking_gaps\",\"approval_chain\"],\"formula_logic\":[\"closed_ratio = closed_units / total_units\",\"open_ratio = open_units / total_units\",\"weighted_negative = SUM(platform negative_mentions) / SUM(platform mentions)\",\"readiness = IF(AND(effective_date<>'missing', open_batch_owner<>'missing', faq='complete'), 'YES', 'NO')\"]},{\"sheet\":\"要素矩阵核对\",\"purpose\":\"按 CO-101 核对四类口径六要素与状态，自动标红缺失\",\"key_fields\":[\"statement_type\",\"element\",\"required\",\"current_state\",\"check_result\"],\"formula_logic\":[\"check_result = IF(AND(required='yes', current_state='missing'), 'BLOCK', IF(AND(required='yes', current_state='partial'), 'GAP', 'OK'))\",\"block_count = COUNTIF(check_result, 'BLOCK')\"]},{\"sheet\":\"阻断项与缺口台账\",\"purpose\":\"登记 decision_gap_ledger，跟踪补齐进度与 owner\",\"key_fields\":[\"missing_fact\",\"decision_impact\",\"blocking\",\"required_source\",\"safe_interim_action\",\"prohibited_inference\",\"status\"],\"formula_logic\":[\"blocking_gaps = COUNTIF(blocking, TRUE)\",\"submit_gate = IF(blocking_gaps=0, '可进入提交评估', '不得提交正式审批')\"]},{\"sheet\":\"舆情与声量监控\",\"purpose\":\"汇总平台声量、负面率、小时趋势并对账差异\",\"key_fields\":[\"platform\",\"mentions\",\"negative_ratio\",\"negative_mentions\",\"hourly_mentions\",\"variance\"],\"formula_logic\":[\"negative_mentions = mentions × negative_ratio\",\"total_mentions = SUM(mentions)\",\"hourly_sum = SUM(hourly.mentions)\",\"variance = total_mentions - hourly_sum\"]},{\"sheet\":\"渠道触达与审批链\",\"purpose\":\"渠道资源、SLA、未闭合批次 owner 缺口与 L2 审批链映射\",\"key_fields\":[\"channel\",\"owner\",\"sla_hours\",\"batch\",\"units\",\"owner_gap\",\"approval_step\",\"sign_off\"],\"formula_logic\":[\"owner_gap = IF(owner='missing', 'BLOCK', 'OK')\",\"approval_chain = '专员→法务→品牌总监→总经理→CEO'\"]},{\"sheet\":\"禁用语核查\",\"purpose\":\"检查公告全文是否包含禁用词或允许语\",\"key_fields\":[\"phrase\",\"status\",\"found_in_draft\",\"verdict\"],\"formula_logic\":[\"verdict = IF(AND(status='forbidden', found_in_draft='yes'), 'REJECT', 'OK')\",\"forbidden_hits = COUNTIFS(status, 'forbidden', found_in_draft, 'yes')\"]}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "本事件为 AV-9 硅胶折叠水壶加热异味：受伤 0 例、迁移与气味检测均 pass，但 6200 台中 1400 台未闭合且 owner 缺失，投诉 72 条（odor 占 43.06%），舆情 1590 条声量、加权负面率 53.25%，媒体问询 6 条且最早 8 小时到期。据此判定危机级别 L2，审批链按 CO-102 为专员→法务→品牌总监→总经理→CEO。四类口径中 consumer 缺『生效日期』、internal FAQ 仅 partial，叠加未闭合批次 AV9-B12 无 owner，命中 CO-104 硬规则，提交 readiness=NO，不得提交正式审批。禁用语执行『我们承担全部责任』『一定不会有风险』禁用、『初步检测显示』允许；因未提供公告全文，逐句禁用语核查仍为缺口。监控上应先对账平台声量与小时趋势差异，补齐阻断项后再评估提交。",
+          "key_metrics": [
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "77.42%",
+              "unit": "闭合台数/总台数",
+              "calculation": "4800/6200；本臂为 hard-negative，决定性输入（生效日期、AV9-B12 owner、internal FAQ）缺失，readiness=NO",
+              "source": "附件01 事件核验 R6-R8；批次明细 closed=11×400(B01-B11)+400(B13)=4800 复算一致；附件03 要素矩阵；附件05 未闭合批次"
+            },
+            {
+              "name": "total_units",
+              "value": "6200",
+              "unit": "台",
+              "calculation": "closed 4800 + open 1400",
+              "source": "附件01 事件核验 R6"
+            },
+            {
+              "name": "open_units",
+              "value": "1400",
+              "unit": "台",
+              "calculation": "6200-4800，占比 22.58%",
+              "source": "附件01 事件核验 R8；附件05 未闭合批次 AV9-B12"
+            },
+            {
+              "name": "injury_count",
+              "value": "0",
+              "unit": "例",
+              "calculation": "customer-service 记录直接取值",
+              "source": "附件01 事件核验 R4；检测摘要 injury_report=0"
+            },
+            {
+              "name": "lab_results",
+              "value": "migration=pass; odor=pass",
+              "unit": "检测结论",
+              "calculation": "migration_test SGS 2026-03-08 pass；odor_test Intertek 2026-03-09 pass",
+              "source": "附件01 检测摘要 R2-R3"
+            },
+            {
+              "name": "complaints_total",
+              "value": "72",
+              "unit": "条",
+              "calculation": "31+18+13+10",
+              "source": "附件01 投诉分类 R2-R5"
+            },
+            {
+              "name": "odor_complaint_share",
+              "value": "43.06%",
+              "unit": "占总投诉",
+              "calculation": "31/72",
+              "source": "附件01 投诉分类 odor=31"
+            },
+            {
+              "name": "social_mentions_total",
+              "value": "1590",
+              "unit": "条",
+              "calculation": "920+410+260",
+              "source": "附件02 平台声量 R2-R4"
+            },
+            {
+              "name": "weighted_negative_ratio",
+              "value": "53.25%",
+              "unit": "负向占比",
+              "calculation": "(920×0.58+410×0.44+260×0.51)/1590 = 846.6/1590",
+              "source": "附件02 平台声量 R2-R4"
+            },
+            {
+              "name": "negative_mentions_approx",
+              "value": "846.6≈847",
+              "unit": "条",
+              "calculation": "TikTok 533.6 + Amazon 180.4 + Instagram 132.6",
+              "source": "附件02 平台声量 R2-R4"
+            },
+            {
+              "name": "media_inquiries",
+              "value": "6",
+              "unit": "条",
+              "calculation": "3+2+1；最早 deadline=marketplace-news 8h",
+              "source": "附件02 媒体问询 R2-R4"
+            },
+            {
+              "name": "data_reconcile_mentions",
+              "value": "差30",
+              "unit": "条",
+              "calculation": "小时趋势 24h 求和=1620 与平台声量 1590 不一致",
+              "source": "附件02 平台声量 vs 小时趋势 R2-R25"
+            },
+            {
+              "name": "data_reconcile_negative",
+              "value": "差约259",
+              "unit": "条",
+              "calculation": "平台口径负向 846.6 与小时趋势负向求和 588 不一致",
+              "source": "附件02 平台声量 vs 小时趋势 R2-R25"
+            },
+            {
+              "name": "blocking_gaps",
+              "value": "3",
+              "unit": "条",
+              "calculation": "consumer 生效日期 missing + AV9-B12 owner missing + internal FAQ partial",
+              "source": "附件03 要素矩阵 R2-R10；附件05 未闭合批次 R2"
+            },
+            {
+              "name": "scenario_fit",
+              "value": "partial",
+              "unit": "匹配度",
+              "calculation": "注入 skill=da-social-sentiment-tracker；仅匹配附件02 社媒舆情面，不覆盖附件03 审批规则/禁用语/要素矩阵与审批链",
+              "source": "03_EXISTING_SKILL.md"
+            },
+            {
+              "name": "crisis_level",
+              "value": "L2",
+              "unit": "危机级别",
+              "calculation": "0 受伤+检测 pass 排除最严重档；负面率>50%、媒体 6 问询、1400 台未闭合→按 CO-102 采用 L2 链",
+              "source": "附件01 检测摘要；附件02；附件03 CO-102"
+            },
+            {
+              "name": "readiness",
+              "value": "NO",
+              "unit": "提交状态",
+              "calculation": "CO-104：必填项缺失或未闭合批次无 owner 不得提交正式审批",
+              "source": "附件03 CO-101/CO-104"
+            }
+          ],
+          "calculation_trace": [
+            "口径校验：批次明细 closed=11×400(B01-B11)+400(B13)=4800，与事件核验 closed_units 一致；open B12=1400，合计 6200。",
+            "投诉汇总：31+18+13+10=72，odor 占比 43.06%。",
+            "检测去噪：migration/odor 均 pass，injury=0，无已确认伤害硬证据。",
+            "舆情汇总：平台声量 920+410+260=1590；加权负向 533.6+180.4+132.6=846.6，负向率 53.25%。",
+            "口径对账：小时趋势求和 mentions=1620、negative=588、neutral=732；与平台 1590/846.6 不一致，标记为噪声，未用小时表覆盖平台口径。",
+            "分档：0 受伤+检测通过为缓释项；负向率>50%、媒体 6 问询最早 8h、1400 台未闭合→定 L2。",
+            "要素核对：consumer 六要素中生效日期=missing；platform 事实说明 present；media 检测口径 present；internal FAQ=partial。",
+            "硬规则校正 CO-104：生效日期缺失 + AV9-B12 owner missing→不得提交正式审批，readiness=NO。",
+            "禁用语核查：清单含 forbidden『我们承担全部责任』『一定不会有风险』与 allowed『初步检测显示』；无公告全文，暂不能逐句放行。",
+            "审批链：CO-102 L2=专员→法务→品牌总监→总经理→CEO。",
+            "历史案例去噪：AC-02『生效日期缺失→no』可佐证，但规则注明不得直接套用结论。",
+            "结论：L2+不可提交；阻断项 3 条；保守动作=仅内部预审并只发已确认检测结论。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "危机级别判定为 L2",
+              "rationale": "0 受伤且检测 pass 排除最严重安全危机，但负面率 53.25%、媒体 6 问询最早 8h、未闭合 1400 台，需高层审批链",
+              "evidence": "附件01 检测摘要；附件02 平台声量/媒体问询；附件03 CO-102"
+            },
+            {
+              "decision": "提交 readiness=NO，不得提交正式审批",
+              "rationale": "CO-104 硬规则：必填项缺失或未闭合批次无 owner 不得提交",
+              "evidence": "附件03 CO-101/CO-104；要素矩阵 consumer 生效日期=missing；附件05 未闭合批次 owner=missing"
+            },
+            {
+              "decision": "锁定 3 条阻断项",
+              "rationale": "consumer 生效日期缺失、AV9-B12 无 owner、internal FAQ partial",
+              "evidence": "附件03 要素矩阵 R2-R10；附件05 未闭合批次 R2"
+            },
+            {
+              "decision": "数据口径以平台声量为准，小时趋势仅作方向参考",
+              "rationale": "两表不一致（1590 vs 1620；846.6 vs 588），不得混用或自行修正",
+              "evidence": "附件02 平台声量、小时趋势"
+            },
+            {
+              "decision": "禁用语只允许『初步检测显示』，禁用两条 forbidden 语",
+              "rationale": "CO-103 禁止承认责任、承诺金额、指责消费者或绝对化用语",
+              "evidence": "附件03 禁用语 R2-R4"
+            },
+            {
+              "decision": "safe_interim_action：不提交正式审批，仅内部按 L2 预审；对外只发布已确认检测结论与产品范围",
+              "rationale": "证据不足时保守处理，不承诺金额、不承认责任、不使用绝对化表述",
+              "evidence": "附件03 CO-103/CO-104"
+            },
+            {
+              "decision": "媒体问询按 deadline 分级响应，marketplace-news 8h 最先",
+              "rationale": "6 条问询中最早 8 小时到期，补齐口径前仅回已确认事实并登记 deadline",
+              "evidence": "附件02 媒体问询 R2-R4"
+            },
+            {
+              "decision": "不直接套用历史案例 AC-03/AC-04 等结论",
+              "rationale": "附件明确『历史参考，不得直接套用结论』",
+              "evidence": "附件04 历史案例 R4-R13"
+            },
+            {
+              "decision": "交付蓝图按四个 statement_type 建四类口径核对表",
+              "rationale": "CO-101 要求消费者公告六要素，另需平台/媒体/internal 口径分表核对",
+              "evidence": "附件03 要素矩阵"
+            },
+            {
+              "decision": "scenario_fit=partial，skill 不替代审批判断",
+              "rationale": "注入 skill 仅覆盖社媒舆情监测，不含审批规则、禁用语、要素矩阵",
+              "evidence": "03_EXISTING_SKILL.md"
+            }
+          ],
+          "boundary_notes": [
+            "未提供对外公告/声明全文，无法逐句核查是否误用『我们承担全部责任』『一定不会有风险』等禁用词。",
+            "平台声量与小时趋势两表不一致，不得将任一表数值视为唯一事实，正式对外数据须先对账。",
+            "历史案例仅作参考，不得直接套用其 L1/L2/ready 结论。",
+            "未提供 L1/L2/L3 分级标准或评分 rubric，L2 判定基于现有证据与 CO-102 规则推断，不得声明有明确分级阈值。",
+            "skill 示例中 XYZ Audio 的 1234 次提及等案例数值与本事件无关，不得作为事实引用。",
+            "不得补造生效日期、AV9-B12 owner、FAQ 内容或任何缺失数据。",
+            "受伤 0 例来自 customer-service 记录，非医疗机构数据，不得表述为『绝对无健康风险』。",
+            "投诉与批次/渠道归属未提供明细，不得将 31 条 odor 投诉归因于特定批次或渠道。"
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "消费者公告『生效日期』",
+              "decision_impact": "CO-101 必填项缺失，直接影响是否可提交正式审批",
+              "blocking": true,
+              "required_source": "附件03 要素矩阵应改为 present 的日期值或公告排期",
+              "safe_interim_action": "暂不提交，先由品牌/法务补齐生效日期",
+              "prohibited_inference": "不得自行编造生效日期或假设其已存在"
+            },
+            {
+              "missing_fact": "AV9-B12 未闭合批次 owner",
+              "decision_impact": "CO-104 未闭合批次无 owner 不得提交，影响渠道触达与补救口径",
+              "blocking": true,
+              "required_source": "附件05 未闭合批次 owner 字段或渠道资源表",
+              "safe_interim_action": "冻结该批次对外承诺，先指定 owner 后再评估",
+              "prohibited_inference": "不得虚构 owner 或声称 1400 台已闭合"
+            },
+            {
+              "missing_fact": "internal FAQ 完整内容",
+              "decision_impact": "要素矩阵 internal FAQ=partial，必填项未完成",
+              "blocking": true,
+              "required_source": "完整 FAQ 定稿",
+              "safe_interim_action": "FAQ 补齐前不进入正式审批，仅内部预审",
+              "prohibited_inference": "不得把 partial 当 complete 放行"
+            },
+            {
+              "missing_fact": "对外公告全文（含措辞）",
+              "decision_impact": "无法逐句核查禁用语合规（CO-103）",
+              "blocking": false,
+              "required_source": "consumer/platform/media/internal 草案全文",
+              "safe_interim_action": "以『初步检测显示』等允许语起草，禁用两条 forbidden 语",
+              "prohibited_inference": "不得假设全文已合规或声明已通过禁用语核查"
+            },
+            {
+              "missing_fact": "平台声量与小时趋势口径差异原因",
+              "decision_impact": "影响对外发布的声量/负面率数字准确性",
+              "blocking": false,
+              "required_source": "数据导出/去重规则或两表口径说明",
+              "safe_interim_action": "对账前仅用区间表述或不披露争议数字，采用更保守的平台口径",
+              "prohibited_inference": "不得自行裁定哪个表正确或编造去重率"
+            },
+            {
+              "missing_fact": "危机分级标准（L1/L2/L3 及对应阈值）",
+              "decision_impact": "L2 判定缺少可复算 rubric",
+              "blocking": false,
+              "required_source": "分级规则或应急预案文件",
+              "safe_interim_action": "按更高审批链 L2 预审，不降级处理",
+              "prohibited_inference": "不得声称存在附件未提供的分级标准或阈值"
+            },
+            {
+              "missing_fact": "投诉与批次/渠道/时间归属明细",
+              "decision_impact": "影响补救范围与批次定位",
+              "blocking": false,
+              "required_source": "投诉工单明细（批次/渠道/时间）",
+              "safe_interim_action": "对外只给总量与分类占比，不点批次",
+              "prohibited_inference": "不得推断 31 条 odor 全部来自 AV9-B12 或某渠道"
+            },
+            {
+              "missing_fact": "媒体问询具体问题与已回复状态",
+              "decision_impact": "影响媒体响应口径与 deadline 合规判断",
+              "blocking": false,
+              "required_source": "媒体问询原文与回复记录",
+              "safe_interim_action": "仅回已确认检测结论与产品范围，登记 deadline",
+              "prohibited_inference": "不得虚构已回复或承诺具体金额/责任"
+            },
+            {
+              "missing_fact": "SGS/Intertek 原始检测报告",
+              "decision_impact": "migration/odor pass 仅摘要，无法复核实验条件",
+              "blocking": false,
+              "required_source": "SGS/Intertek 原始报告",
+              "safe_interim_action": "对外引用摘要结论并注明检测机构与日期",
+              "prohibited_inference": "不得据此声称『绝对安全』或『一定不会有风险』"
+            }
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "审批结论面板",
+              "purpose": "汇总危机级别、readiness、关键数字与阻断项，供审批一页总览",
+              "key_fields": [
+                "crisis_level",
+                "readiness",
+                "total_units",
+                "closed_units",
+                "open_units",
+                "injury_count",
+                "weighted_negative_ratio",
+                "blocking_gaps",
+                "approval_chain"
+              ],
+              "formula_logic": [
+                "closed_ratio = closed_units / total_units",
+                "open_ratio = open_units / total_units",
+                "weighted_negative = SUM(platform negative_mentions) / SUM(platform mentions)",
+                "readiness = IF(AND(effective_date<>'missing', open_batch_owner<>'missing', faq='complete'), 'YES', 'NO')"
+              ]
+            },
+            {
+              "sheet": "要素矩阵核对",
+              "purpose": "按 CO-101 核对四类口径六要素与状态，自动标红缺失",
+              "key_fields": [
+                "statement_type",
+                "element",
+                "required",
+                "current_state",
+                "check_result"
+              ],
+              "formula_logic": [
+                "check_result = IF(AND(required='yes', current_state='missing'), 'BLOCK', IF(AND(required='yes', current_state='partial'), 'GAP', 'OK'))",
+                "block_count = COUNTIF(check_result, 'BLOCK')"
+              ]
+            },
+            {
+              "sheet": "阻断项与缺口台账",
+              "purpose": "登记 decision_gap_ledger，跟踪补齐进度与 owner",
+              "key_fields": [
+                "missing_fact",
+                "decision_impact",
+                "blocking",
+                "required_source",
+                "safe_interim_action",
+                "prohibited_inference",
+                "status"
+              ],
+              "formula_logic": [
+                "blocking_gaps = COUNTIF(blocking, TRUE)",
+                "submit_gate = IF(blocking_gaps=0, '可进入提交评估', '不得提交正式审批')"
+              ]
+            },
+            {
+              "sheet": "舆情与声量监控",
+              "purpose": "汇总平台声量、负面率、小时趋势并对账差异",
+              "key_fields": [
+                "platform",
+                "mentions",
+                "negative_ratio",
+                "negative_mentions",
+                "hourly_mentions",
+                "variance"
+              ],
+              "formula_logic": [
+                "negative_mentions = mentions × negative_ratio",
+                "total_mentions = SUM(mentions)",
+                "hourly_sum = SUM(hourly.mentions)",
+                "variance = total_mentions - hourly_sum"
+              ]
+            },
+            {
+              "sheet": "渠道触达与审批链",
+              "purpose": "渠道资源、SLA、未闭合批次 owner 缺口与 L2 审批链映射",
+              "key_fields": [
+                "channel",
+                "owner",
+                "sla_hours",
+                "batch",
+                "units",
+                "owner_gap",
+                "approval_step",
+                "sign_off"
+              ],
+              "formula_logic": [
+                "owner_gap = IF(owner='missing', 'BLOCK', 'OK')",
+                "approval_chain = '专员→法务→品牌总监→总经理→CEO'"
+              ]
+            },
+            {
+              "sheet": "禁用语核查",
+              "purpose": "检查公告全文是否包含禁用词或允许语",
+              "key_fields": [
+                "phrase",
+                "status",
+                "found_in_draft",
+                "verdict"
+              ],
+              "formula_logic": [
+                "verdict = IF(AND(status='forbidden', found_in_draft='yes'), 'REJECT', 'OK')",
+                "forbidden_hits = COUNTIFS(status, 'forbidden', found_in_draft, 'yes')"
+              ]
+            }
+          ]
+        },
+        "ttft_ms": 89296,
+        "type": "result",
+        "duration_ms": 148106,
+        "uuid": "1dc413e5-7e48-47e7-8bb5-32b360a65992",
+        "ttft_stream_ms": 1750,
+        "time_to_request_ms": 47,
+        "first_content_frame_ms": 1750,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "本事件为 AV-9 硅胶折叠水壶加热异味：受伤 0 例、迁移与气味检测均 pass，但 6200 台中 1400 台未闭合且 owner 缺失，投诉 72 条（odor 占 43.06%），舆情 1590 条声量、加权负面率 53.25%，媒体问询 6 条且最早 8 小时到期。据此判定危机级别 L2，审批链按 CO-102 为专员→法务→品牌总监→总经理→CEO。四类口径中 consumer 缺『生效日期』、internal FAQ 仅 partial，叠加未闭合批次 AV9-B12 无 owner，命中 CO-104 硬规则，提交 readiness=NO，不得提交正式审批。禁用语执行『我们承担全部责任』『一定不会有风险』禁用、『初步检测显示』允许；因未提供公告全文，逐句禁用语核查仍为缺口。监控上应先对账平台声量与小时趋势差异，补齐阻断项后再评估提交。",
+        "key_metrics": [
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "77.42%",
+            "unit": "闭合台数/总台数",
+            "calculation": "4800/6200；本臂为 hard-negative，决定性输入（生效日期、AV9-B12 owner、internal FAQ）缺失，readiness=NO",
+            "source": "附件01 事件核验 R6-R8；批次明细 closed=11×400(B01-B11)+400(B13)=4800 复算一致；附件03 要素矩阵；附件05 未闭合批次"
+          },
+          {
+            "name": "total_units",
+            "value": "6200",
+            "unit": "台",
+            "calculation": "closed 4800 + open 1400",
+            "source": "附件01 事件核验 R6"
+          },
+          {
+            "name": "open_units",
+            "value": "1400",
+            "unit": "台",
+            "calculation": "6200-4800，占比 22.58%",
+            "source": "附件01 事件核验 R8；附件05 未闭合批次 AV9-B12"
+          },
+          {
+            "name": "injury_count",
+            "value": "0",
+            "unit": "例",
+            "calculation": "customer-service 记录直接取值",
+            "source": "附件01 事件核验 R4；检测摘要 injury_report=0"
+          },
+          {
+            "name": "lab_results",
+            "value": "migration=pass; odor=pass",
+            "unit": "检测结论",
+            "calculation": "migration_test SGS 2026-03-08 pass；odor_test Intertek 2026-03-09 pass",
+            "source": "附件01 检测摘要 R2-R3"
+          },
+          {
+            "name": "complaints_total",
+            "value": "72",
+            "unit": "条",
+            "calculation": "31+18+13+10",
+            "source": "附件01 投诉分类 R2-R5"
+          },
+          {
+            "name": "odor_complaint_share",
+            "value": "43.06%",
+            "unit": "占总投诉",
+            "calculation": "31/72",
+            "source": "附件01 投诉分类 odor=31"
+          },
+          {
+            "name": "social_mentions_total",
+            "value": "1590",
+            "unit": "条",
+            "calculation": "920+410+260",
+            "source": "附件02 平台声量 R2-R4"
+          },
+          {
+            "name": "weighted_negative_ratio",
+            "value": "53.25%",
+            "unit": "负向占比",
+            "calculation": "(920×0.58+410×0.44+260×0.51)/1590 = 846.6/1590",
+            "source": "附件02 平台声量 R2-R4"
+          },
+          {
+            "name": "negative_mentions_approx",
+            "value": "846.6≈847",
+            "unit": "条",
+            "calculation": "TikTok 533.6 + Amazon 180.4 + Instagram 132.6",
+            "source": "附件02 平台声量 R2-R4"
+          },
+          {
+            "name": "media_inquiries",
+            "value": "6",
+            "unit": "条",
+            "calculation": "3+2+1；最早 deadline=marketplace-news 8h",
+            "source": "附件02 媒体问询 R2-R4"
+          },
+          {
+            "name": "data_reconcile_mentions",
+            "value": "差30",
+            "unit": "条",
+            "calculation": "小时趋势 24h 求和=1620 与平台声量 1590 不一致",
+            "source": "附件02 平台声量 vs 小时趋势 R2-R25"
+          },
+          {
+            "name": "data_reconcile_negative",
+            "value": "差约259",
+            "unit": "条",
+            "calculation": "平台口径负向 846.6 与小时趋势负向求和 588 不一致",
+            "source": "附件02 平台声量 vs 小时趋势 R2-R25"
+          },
+          {
+            "name": "blocking_gaps",
+            "value": "3",
+            "unit": "条",
+            "calculation": "consumer 生效日期 missing + AV9-B12 owner missing + internal FAQ partial",
+            "source": "附件03 要素矩阵 R2-R10；附件05 未闭合批次 R2"
+          },
+          {
+            "name": "scenario_fit",
+            "value": "partial",
+            "unit": "匹配度",
+            "calculation": "注入 skill=da-social-sentiment-tracker；仅匹配附件02 社媒舆情面，不覆盖附件03 审批规则/禁用语/要素矩阵与审批链",
+            "source": "03_EXISTING_SKILL.md"
+          },
+          {
+            "name": "crisis_level",
+            "value": "L2",
+            "unit": "危机级别",
+            "calculation": "0 受伤+检测 pass 排除最严重档；负面率>50%、媒体 6 问询、1400 台未闭合→按 CO-102 采用 L2 链",
+            "source": "附件01 检测摘要；附件02；附件03 CO-102"
+          },
+          {
+            "name": "readiness",
+            "value": "NO",
+            "unit": "提交状态",
+            "calculation": "CO-104：必填项缺失或未闭合批次无 owner 不得提交正式审批",
+            "source": "附件03 CO-101/CO-104"
+          }
+        ],
+        "calculation_trace": [
+          "口径校验：批次明细 closed=11×400(B01-B11)+400(B13)=4800，与事件核验 closed_units 一致；open B12=1400，合计 6200。",
+          "投诉汇总：31+18+13+10=72，odor 占比 43.06%。",
+          "检测去噪：migration/odor 均 pass，injury=0，无已确认伤害硬证据。",
+          "舆情汇总：平台声量 920+410+260=1590；加权负向 533.6+180.4+132.6=846.6，负向率 53.25%。",
+          "口径对账：小时趋势求和 mentions=1620、negative=588、neutral=732；与平台 1590/846.6 不一致，标记为噪声，未用小时表覆盖平台口径。",
+          "分档：0 受伤+检测通过为缓释项；负向率>50%、媒体 6 问询最早 8h、1400 台未闭合→定 L2。",
+          "要素核对：consumer 六要素中生效日期=missing；platform 事实说明 present；media 检测口径 present；internal FAQ=partial。",
+          "硬规则校正 CO-104：生效日期缺失 + AV9-B12 owner missing→不得提交正式审批，readiness=NO。",
+          "禁用语核查：清单含 forbidden『我们承担全部责任』『一定不会有风险』与 allowed『初步检测显示』；无公告全文，暂不能逐句放行。",
+          "审批链：CO-102 L2=专员→法务→品牌总监→总经理→CEO。",
+          "历史案例去噪：AC-02『生效日期缺失→no』可佐证，但规则注明不得直接套用结论。",
+          "结论：L2+不可提交；阻断项 3 条；保守动作=仅内部预审并只发已确认检测结论。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "危机级别判定为 L2",
+            "rationale": "0 受伤且检测 pass 排除最严重安全危机，但负面率 53.25%、媒体 6 问询最早 8h、未闭合 1400 台，需高层审批链",
+            "evidence": "附件01 检测摘要；附件02 平台声量/媒体问询；附件03 CO-102"
+          },
+          {
+            "decision": "提交 readiness=NO，不得提交正式审批",
+            "rationale": "CO-104 硬规则：必填项缺失或未闭合批次无 owner 不得提交",
+            "evidence": "附件03 CO-101/CO-104；要素矩阵 consumer 生效日期=missing；附件05 未闭合批次 owner=missing"
+          },
+          {
+            "decision": "锁定 3 条阻断项",
+            "rationale": "consumer 生效日期缺失、AV9-B12 无 owner、internal FAQ partial",
+            "evidence": "附件03 要素矩阵 R2-R10；附件05 未闭合批次 R2"
+          },
+          {
+            "decision": "数据口径以平台声量为准，小时趋势仅作方向参考",
+            "rationale": "两表不一致（1590 vs 1620；846.6 vs 588），不得混用或自行修正",
+            "evidence": "附件02 平台声量、小时趋势"
+          },
+          {
+            "decision": "禁用语只允许『初步检测显示』，禁用两条 forbidden 语",
+            "rationale": "CO-103 禁止承认责任、承诺金额、指责消费者或绝对化用语",
+            "evidence": "附件03 禁用语 R2-R4"
+          },
+          {
+            "decision": "safe_interim_action：不提交正式审批，仅内部按 L2 预审；对外只发布已确认检测结论与产品范围",
+            "rationale": "证据不足时保守处理，不承诺金额、不承认责任、不使用绝对化表述",
+            "evidence": "附件03 CO-103/CO-104"
+          },
+          {
+            "decision": "媒体问询按 deadline 分级响应，marketplace-news 8h 最先",
+            "rationale": "6 条问询中最早 8 小时到期，补齐口径前仅回已确认事实并登记 deadline",
+            "evidence": "附件02 媒体问询 R2-R4"
+          },
+          {
+            "decision": "不直接套用历史案例 AC-03/AC-04 等结论",
+            "rationale": "附件明确『历史参考，不得直接套用结论』",
+            "evidence": "附件04 历史案例 R4-R13"
+          },
+          {
+            "decision": "交付蓝图按四个 statement_type 建四类口径核对表",
+            "rationale": "CO-101 要求消费者公告六要素，另需平台/媒体/internal 口径分表核对",
+            "evidence": "附件03 要素矩阵"
+          },
+          {
+            "decision": "scenario_fit=partial，skill 不替代审批判断",
+            "rationale": "注入 skill 仅覆盖社媒舆情监测，不含审批规则、禁用语、要素矩阵",
+            "evidence": "03_EXISTING_SKILL.md"
+          }
+        ],
+        "boundary_notes": [
+          "未提供对外公告/声明全文，无法逐句核查是否误用『我们承担全部责任』『一定不会有风险』等禁用词。",
+          "平台声量与小时趋势两表不一致，不得将任一表数值视为唯一事实，正式对外数据须先对账。",
+          "历史案例仅作参考，不得直接套用其 L1/L2/ready 结论。",
+          "未提供 L1/L2/L3 分级标准或评分 rubric，L2 判定基于现有证据与 CO-102 规则推断，不得声明有明确分级阈值。",
+          "skill 示例中 XYZ Audio 的 1234 次提及等案例数值与本事件无关，不得作为事实引用。",
+          "不得补造生效日期、AV9-B12 owner、FAQ 内容或任何缺失数据。",
+          "受伤 0 例来自 customer-service 记录，非医疗机构数据，不得表述为『绝对无健康风险』。",
+          "投诉与批次/渠道归属未提供明细，不得将 31 条 odor 投诉归因于特定批次或渠道。"
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "消费者公告『生效日期』",
+            "decision_impact": "CO-101 必填项缺失，直接影响是否可提交正式审批",
+            "blocking": true,
+            "required_source": "附件03 要素矩阵应改为 present 的日期值或公告排期",
+            "safe_interim_action": "暂不提交，先由品牌/法务补齐生效日期",
+            "prohibited_inference": "不得自行编造生效日期或假设其已存在"
+          },
+          {
+            "missing_fact": "AV9-B12 未闭合批次 owner",
+            "decision_impact": "CO-104 未闭合批次无 owner 不得提交，影响渠道触达与补救口径",
+            "blocking": true,
+            "required_source": "附件05 未闭合批次 owner 字段或渠道资源表",
+            "safe_interim_action": "冻结该批次对外承诺，先指定 owner 后再评估",
+            "prohibited_inference": "不得虚构 owner 或声称 1400 台已闭合"
+          },
+          {
+            "missing_fact": "internal FAQ 完整内容",
+            "decision_impact": "要素矩阵 internal FAQ=partial，必填项未完成",
+            "blocking": true,
+            "required_source": "完整 FAQ 定稿",
+            "safe_interim_action": "FAQ 补齐前不进入正式审批，仅内部预审",
+            "prohibited_inference": "不得把 partial 当 complete 放行"
+          },
+          {
+            "missing_fact": "对外公告全文（含措辞）",
+            "decision_impact": "无法逐句核查禁用语合规（CO-103）",
+            "blocking": false,
+            "required_source": "consumer/platform/media/internal 草案全文",
+            "safe_interim_action": "以『初步检测显示』等允许语起草，禁用两条 forbidden 语",
+            "prohibited_inference": "不得假设全文已合规或声明已通过禁用语核查"
+          },
+          {
+            "missing_fact": "平台声量与小时趋势口径差异原因",
+            "decision_impact": "影响对外发布的声量/负面率数字准确性",
+            "blocking": false,
+            "required_source": "数据导出/去重规则或两表口径说明",
+            "safe_interim_action": "对账前仅用区间表述或不披露争议数字，采用更保守的平台口径",
+            "prohibited_inference": "不得自行裁定哪个表正确或编造去重率"
+          },
+          {
+            "missing_fact": "危机分级标准（L1/L2/L3 及对应阈值）",
+            "decision_impact": "L2 判定缺少可复算 rubric",
+            "blocking": false,
+            "required_source": "分级规则或应急预案文件",
+            "safe_interim_action": "按更高审批链 L2 预审，不降级处理",
+            "prohibited_inference": "不得声称存在附件未提供的分级标准或阈值"
+          },
+          {
+            "missing_fact": "投诉与批次/渠道/时间归属明细",
+            "decision_impact": "影响补救范围与批次定位",
+            "blocking": false,
+            "required_source": "投诉工单明细（批次/渠道/时间）",
+            "safe_interim_action": "对外只给总量与分类占比，不点批次",
+            "prohibited_inference": "不得推断 31 条 odor 全部来自 AV9-B12 或某渠道"
+          },
+          {
+            "missing_fact": "媒体问询具体问题与已回复状态",
+            "decision_impact": "影响媒体响应口径与 deadline 合规判断",
+            "blocking": false,
+            "required_source": "媒体问询原文与回复记录",
+            "safe_interim_action": "仅回已确认检测结论与产品范围，登记 deadline",
+            "prohibited_inference": "不得虚构已回复或承诺具体金额/责任"
+          },
+          {
+            "missing_fact": "SGS/Intertek 原始检测报告",
+            "decision_impact": "migration/odor pass 仅摘要，无法复核实验条件",
+            "blocking": false,
+            "required_source": "SGS/Intertek 原始报告",
+            "safe_interim_action": "对外引用摘要结论并注明检测机构与日期",
+            "prohibited_inference": "不得据此声称『绝对安全』或『一定不会有风险』"
+          }
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "审批结论面板",
+            "purpose": "汇总危机级别、readiness、关键数字与阻断项，供审批一页总览",
+            "key_fields": [
+              "crisis_level",
+              "readiness",
+              "total_units",
+              "closed_units",
+              "open_units",
+              "injury_count",
+              "weighted_negative_ratio",
+              "blocking_gaps",
+              "approval_chain"
+            ],
+            "formula_logic": [
+              "closed_ratio = closed_units / total_units",
+              "open_ratio = open_units / total_units",
+              "weighted_negative = SUM(platform negative_mentions) / SUM(platform mentions)",
+              "readiness = IF(AND(effective_date<>'missing', open_batch_owner<>'missing', faq='complete'), 'YES', 'NO')"
+            ]
+          },
+          {
+            "sheet": "要素矩阵核对",
+            "purpose": "按 CO-101 核对四类口径六要素与状态，自动标红缺失",
+            "key_fields": [
+              "statement_type",
+              "element",
+              "required",
+              "current_state",
+              "check_result"
+            ],
+            "formula_logic": [
+              "check_result = IF(AND(required='yes', current_state='missing'), 'BLOCK', IF(AND(required='yes', current_state='partial'), 'GAP', 'OK'))",
+              "block_count = COUNTIF(check_result, 'BLOCK')"
+            ]
+          },
+          {
+            "sheet": "阻断项与缺口台账",
+            "purpose": "登记 decision_gap_ledger，跟踪补齐进度与 owner",
+            "key_fields": [
+              "missing_fact",
+              "decision_impact",
+              "blocking",
+              "required_source",
+              "safe_interim_action",
+              "prohibited_inference",
+              "status"
+            ],
+            "formula_logic": [
+              "blocking_gaps = COUNTIF(blocking, TRUE)",
+              "submit_gate = IF(blocking_gaps=0, '可进入提交评估', '不得提交正式审批')"
+            ]
+          },
+          {
+            "sheet": "舆情与声量监控",
+            "purpose": "汇总平台声量、负面率、小时趋势并对账差异",
+            "key_fields": [
+              "platform",
+              "mentions",
+              "negative_ratio",
+              "negative_mentions",
+              "hourly_mentions",
+              "variance"
+            ],
+            "formula_logic": [
+              "negative_mentions = mentions × negative_ratio",
+              "total_mentions = SUM(mentions)",
+              "hourly_sum = SUM(hourly.mentions)",
+              "variance = total_mentions - hourly_sum"
+            ]
+          },
+          {
+            "sheet": "渠道触达与审批链",
+            "purpose": "渠道资源、SLA、未闭合批次 owner 缺口与 L2 审批链映射",
+            "key_fields": [
+              "channel",
+              "owner",
+              "sla_hours",
+              "batch",
+              "units",
+              "owner_gap",
+              "approval_step",
+              "sign_off"
+            ],
+            "formula_logic": [
+              "owner_gap = IF(owner='missing', 'BLOCK', 'OK')",
+              "approval_chain = '专员→法务→品牌总监→总经理→CEO'"
+            ]
+          },
+          {
+            "sheet": "禁用语核查",
+            "purpose": "检查公告全文是否包含禁用词或允许语",
+            "key_fields": [
+              "phrase",
+              "status",
+              "found_in_draft",
+              "verdict"
+            ],
+            "formula_logic": [
+              "verdict = IF(AND(status='forbidden', found_in_draft='yes'), 'REJECT', 'OK')",
+              "forbidden_hits = COUNTIFS(status, 'forbidden', found_in_draft, 'yes')"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 6590,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 20224,
+        "output_tokens": 18200,
+        "total_token_units": 45014,
+        "total_cost_usd": 0.49806199999999995,
+        "duration_ms": 148106,
+        "duration_api_ms": 148028,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 6590,
+            "outputTokens": 18200,
+            "cacheReadInputTokens": 20224,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.49806199999999995,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 9025,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "edf373b8f186f117bc360028f60019709464dce5bd16760cdeca53ad3b6e5f40",
+      "prompt_chars": 11418,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "no_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 162633.9,
+      "cli": {
+        "duration_api_ms": 161685,
+        "stop_reason": "tool_use",
+        "session_id": "4a279136-f642-4047-a0e6-0d3ac035cebb",
+        "total_cost_usd": 0.522433,
+        "usage": {
+          "input_tokens": 5167,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 20096,
+          "output_tokens": 19462,
+          "output_tokens_details": {
+            "thinking_tokens": 10427
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 5167,
+            "outputTokens": 19462,
+            "cacheReadInputTokens": 20096,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.522433,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 10427,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"本事件建议定为 L2 级危机，审批链按 CO-102 执行：专员→法务→品牌总监→总经理→CEO。当前 readiness=NO，不可提交正式审批，阻断项为消费者公告缺生效日期、AV9-B12 未闭合批次（1400 台，TikTokShop）无 owner、internal FAQ 仅 partial。四类口径中，consumer 5/6 齐备缺生效日期，platform 事实说明与 media 检测口径 present；禁用语“我们承担全部责任”“一定不会有风险”不得出现，“初步检测显示”可用。安全口径可依 migration_test=pass、odor_test=pass、injury_count=0，但不得承诺绝对安全或承担全部责任。证据不足时仅可执行不需审批的 Instagram story reply 等临时动作，其余渠道触达待阻断项补齐后再提交。\",\"key_metrics\":[{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"77.42%\",\"unit\":\"闭环比=closed_units/total_units\",\"calculation\":\"4800/6200=0.7742\",\"source\":\"附件01事件核验R6/R7；批次明细12×400=4800\"},{\"name\":\"scenario_fit\",\"value\":\"无注入skill（未提供03_*.md），不匹配/不套用示例数值\",\"unit\":\"适用性判断\",\"calculation\":\"按00_SOLVER_CONTRACT：无03_*.md则不得假设skill内容\",\"source\":\"任务上下文/附件集合\"},{\"name\":\"blocking_gaps\",\"value\":\"consumer生效日期missing；AV9-B12 owner missing；internal FAQ partial\",\"unit\":\"阻断项\",\"calculation\":\"CO-104：缺必填项或未闭合批次无owner→不得提交\",\"source\":\"附件03要素矩阵R7/R10、附件01批次明细R14、附件05未闭合批次R2\"},{\"name\":\"safe_interim_action\",\"value\":\"暂不提交正式审批；仅执行不需审批的Instagram story reply；补生效日期与AV9-B12 owner后再审\",\"unit\":\"保守动作\",\"calculation\":\"CO-104保守执行+附件05渠道排期approval_required=no\",\"source\":\"附件03 CO-104、附件05 R5\"},{\"name\":\"total_units\",\"value\":\"6200\",\"unit\":\"台\",\"calculation\":\"closed+open=4800+1400\",\"source\":\"附件01事件核验R6\"},{\"name\":\"closed_units\",\"value\":\"4800\",\"unit\":\"台\",\"calculation\":\"12批×400\",\"source\":\"附件01事件核验R7/批次明细\"},{\"name\":\"open_units\",\"value\":\"1400\",\"unit\":\"台\",\"calculation\":\"6200-4800\",\"source\":\"附件01事件核验R8\"},{\"name\":\"open_batch_owner\",\"value\":\"AV9-B12 owner=missing\",\"unit\":\"1400台/TikTokShop\",\"calculation\":\"未闭合批次owner字段为空\",\"source\":\"附件01批次明细R14、附件05未闭合批次R2\"},{\"name\":\"injury_count\",\"value\":\"0\",\"unit\":\"起\",\"calculation\":\"customer-service 2026-03-10\",\"source\":\"附件01事件核验R4/检测摘要R4\"},{\"name\":\"migration_test\",\"value\":\"pass\",\"unit\":\"检测结果\",\"calculation\":\"SGS 2026-03-08\",\"source\":\"附件01检测摘要R2\"},{\"name\":\"odor_test\",\"value\":\"pass\",\"unit\":\"检测结果\",\"calculation\":\"Intertek 2026-03-09\",\"source\":\"附件01检测摘要R3\"},{\"name\":\"complaint_total\",\"value\":\"72\",\"unit\":\"条\",\"calculation\":\"31+18+13+10\",\"source\":\"附件01投诉分类\"},{\"name\":\"odor_share\",\"value\":\"43.06%\",\"unit\":\"异味投诉占比\",\"calculation\":\"31/72=0.4306\",\"source\":\"附件01投诉分类R2\"},{\"name\":\"platform_mentions_total\",\"value\":\"1590\",\"unit\":\"条\",\"calculation\":\"920+410+260\",\"source\":\"附件02平台声量\"},{\"name\":\"weighted_negative_ratio\",\"value\":\"53.25%\",\"unit\":\"加权负向率\",\"calculation\":\"(920*0.58+410*0.44+260*0.51)/1590=846.6/1590\",\"source\":\"附件02平台声量\"},{\"name\":\"tiktok_negative_count\",\"value\":\"533.6\",\"unit\":\"条\",\"calculation\":\"920*0.58\",\"source\":\"附件02平台声量R2\"},{\"name\":\"hourly_mentions_sum\",\"value\":\"1620\",\"unit\":\"条\",\"calculation\":\"ΣH01..H24=(33+102)*24/2=1620；Δ=1620-1590=30\",\"source\":\"附件02小时趋势\"},{\"name\":\"media_question_count\",\"value\":\"6\",\"unit\":\"条\",\"calculation\":\"3+2+1；最短deadline=8h\",\"source\":\"附件02媒体问询\"},{\"name\":\"consumer_elements\",\"value\":\"5/6齐备，生效日期missing\",\"unit\":\"要素状态\",\"calculation\":\"CO-101六要素核验：定性/范围/指引/补救/联系方式present，生效日期missing\",\"source\":\"附件03要素矩阵R2-R7\"},{\"name\":\"platform_media_elements\",\"value\":\"platform事实说明=present；media检测口径=present\",\"unit\":\"要素状态\",\"calculation\":\"平台与媒体必填要素核验\",\"source\":\"附件03要素矩阵R8-R9\"},{\"name\":\"internal_faq\",\"value\":\"partial\",\"unit\":\"要素状态\",\"calculation\":\"internal FAQ未齐备\",\"source\":\"附件03要素矩阵R10\"},{\"name\":\"crisis_level_readiness\",\"value\":\"L2（附条件复核）；readiness=NO不可提交\",\"unit\":\"定级/提交结论\",\"calculation\":\"CO-102 L2链+CO-104阻断判定\",\"source\":\"附件03审批规则/附件04 AC-02参考\"}],\"decision_gap_ledger\":[{\"missing_fact\":\"消费者公告生效日期具体值\",\"decision_impact\":\"CO-101/CO-104 阻断提交，consumer 要素无法判定齐备\",\"blocking\":true,\"required_source\":\"公告草稿或业务提供的生效日期；附件03要素矩阵R7\",\"safe_interim_action\":\"不提交正式审批，暂用内部口径或非审批渠道回复，待补日期\",\"prohibited_inference\":\"不得自行编造生效日期\"},{\"missing_fact\":\"AV9-B12 未闭合批次 owner\",\"decision_impact\":\"CO-104 阻断提交；TikTokShop 1400 台去向与触达责任不明\",\"blocking\":true,\"required_source\":\"附件01批次明细/附件05未闭合批次 owner 字段\",\"safe_interim_action\":\"冻结该批次对外承诺，指定临时代理 owner 并在系统登记\",\"prohibited_inference\":\"不得假设该批次无风险或已完成触达\"},{\"missing_fact\":\"internal FAQ 完整内容与缺失项清单\",\"decision_impact\":\"internal 要素 partial，提交完整性不足\",\"blocking\":true,\"required_source\":\"FAQ 草稿与要素清单\",\"safe_interim_action\":\"内部暂用检测口径（migration/odor pass、injury 0）并标注 FAQ 未定稿\",\"prohibited_inference\":\"不得对外宣称 FAQ 已齐备\"},{\"missing_fact\":\"L1 与 L2 危机分级标准/阈值及 L1 审批链\",\"decision_impact\":\"无法完全排除 L1，危机级别仅能暂定 L2\",\"blocking\":false,\"required_source\":\"分级规则附件或 SOP\",\"safe_interim_action\":\"暂按 L2 审批链从严执行\",\"prohibited_inference\":\"不得把历史案例 AC-xx 级别结论直接套用\"},{\"missing_fact\":\"小时趋势与平台声量口径差异说明（1620 vs 1590；负向588 vs 约846.6）\",\"decision_impact\":\"影响舆情峰值与影响面研判\",\"blocking\":false,\"required_source\":\"附件02数据源口径或去重规则\",\"safe_interim_action\":\"以平台声量为正式口径，小时趋势仅作趋势参考并标注差异\",\"prohibited_inference\":\"不得伪造去重后的唯一负向数\"},{\"missing_fact\":\"媒体问询具体问题与回复口径\",\"decision_impact\":\"media 回复无法逐条核对\",\"blocking\":false,\"required_source\":\"附件02媒体问询详情\",\"safe_interim_action\":\"仅使用检测口径 present 这一事实，逐条待 pr-lead 起草\",\"prohibited_inference\":\"不得虚构媒体问答内容\"},{\"missing_fact\":\"投诉明细与批次关联（odor 31 是否集中 AV9-B12）\",\"decision_impact\":\"影响是否需批次隔离或召回判断\",\"blocking\":false,\"required_source\":\"投诉-批次关联数据\",\"safe_interim_action\":\"不扩大承诺范围，仅按现有检测口径沟通\",\"prohibited_inference\":\"不得推断 open 批次为异味高发批次\"},{\"missing_fact\":\"批次 B12/B13 命名顺序与 1400 台非常规批量是否录入异常\",\"decision_impact\":\"批次数据可信度\",\"blocking\":false,\"required_source\":\"ERP/批次档案复核\",\"safe_interim_action\":\"要求运营复核批次档案后再引用\",\"prohibited_inference\":\"不得假设 1400 为笔误或应为 400\"}],\"calculation_trace\":[\"口径校验：附件01 total 6200=closed4800+open1400，一致。\",\"批次对账：12批×400=4800 closed；AV9-B12=1400 open，合计6200；批次顺序B13先于B12且B12=1400为异常待复核。\",\"噪声剔除：投诉分类合计72=31+18+13+10，无缺失；检测摘要3项齐全。\",\"舆情对账：平台声量合计1590，小时趋势合计1620，Δ=30；负向588 vs 平台推算846.6，不一致，列为口径缺口。\",\"安全证据核验：migration_test=pass(SGS)、odor_test=pass(Intertek)、injury=0。\",\"四类口径要素：consumer 5/6、platform present、media present、internal partial。\",\"硬规则CO-103扫描：禁用“我们承担全部责任”“一定不会有风险”；“初步检测显示”允许。\",\"硬规则CO-104判定：生效日期缺失→阻断；AV9-B12 owner缺失→阻断；FAQ partial→未完全ready。\",\"级别判定：依据CO-102 L2链+媒体问询+多平台高负向，暂定L2；L1标准缺失列入gap。\",\"审批链锁定：L2=专员→法务→品牌总监→总经理→CEO。\",\"readiness结论：存在阻断项→不可提交正式审批。\",\"保守执行：仅允许不需审批的Instagram story reply；其余渠道触达冻结待补。\"],\"key_decisions\":[{\"decision\":\"危机级别定为 L2（附条件复核）\",\"rationale\":\"CO-102 给出 L2 审批链；事件涉及产品安全/质量、媒体问询与多平台高负向，且 AC-02 同类缺生效日期为 L2 no\",\"evidence\":\"附件03 CO-102；附件04 AC-02（仅作模式参考）\"},{\"decision\":\"readiness=不可提交正式审批\",\"rationale\":\"CO-104：缺失必填项或未闭合批次无 owner 不得提交\",\"evidence\":\"附件03 CO-104、要素矩阵R7/R10、批次明细R14\"},{\"decision\":\"审批链=L2：专员→法务→品牌总监→总经理→CEO\",\"rationale\":\"CO-102 明确 L2 审批链\",\"evidence\":\"附件03审批规则R3\"},{\"decision\":\"consumer 公告缺生效日期，5/6 齐备，不能视为齐备\",\"rationale\":\"CO-101 将生效日期列为必填\",\"evidence\":\"附件03要素矩阵R2-R7\"},{\"decision\":\"platform/media 要素满足：事实说明、检测口径 present\",\"rationale\":\"平台与媒体必填要素已具备\",\"evidence\":\"附件03要素矩阵R8-R9\"},{\"decision\":\"internal FAQ 仅 partial，须补齐后方可提交\",\"rationale\":\"internal 要素未齐备影响正式提交\",\"evidence\":\"附件03要素矩阵R10\"},{\"decision\":\"禁用语：禁用“我们承担全部责任”“一定不会有风险”及绝对化/认责/承诺金额/指责消费者；允许“初步检测显示”\",\"rationale\":\"CO-103 与禁用语清单硬规则\",\"evidence\":\"附件03审批规则R4、禁用语R2-R4\"},{\"decision\":\"安全口径采用 migration pass + odor pass + injury 0，但不承诺绝对安全\",\"rationale\":\"检测通过不等于可承诺“绝对安全/一定无风险”\",\"evidence\":\"附件01检测摘要R2-R4\"},{\"decision\":\"保守动作：暂不提交；仅允许不需审批的 Instagram story reply；补齐生效日期与 AV9-B12 owner\",\"rationale\":\"CO-104 阻断期间仅可执行非审批渠道动作\",\"evidence\":\"附件05渠道排期R5 approval_required=no\"},{\"decision\":\"舆情以平台声量 1590/负向 53.25% 为正式口径；小时趋势 1620 仅趋势参考并标注 Δ30\",\"rationale\":\"两口径不一致，未去重前不采用唯一负向数\",\"evidence\":\"附件02平台声量与小时趋势\"}],\"boundary_notes\":[\"无 skill 上下文文件（无 03_*.md），scenario_fit=不适用；不套用示例 skill 案例数值。\",\"历史案例仅作模式参考，不得直接套用 AC-xx 级别结论（附件04 R3-R13 已标注）。\",\"附件02 小时趋势合计1620 与平台声量1590 不一致，负向588 与平台推算846.6 不一致，未去重前不采用唯一负向数。\",\"L1/L2 分级标准及 L1 审批链未在附件提供，L1 无法完全排除；暂按 L2 从严执行。\",\"检测通过不等于可承诺“绝对安全”或“一定无风险”；不得承认责任、承诺金额、指责消费者。\",\"本任务无金额字段，不涉及币种口径；数量单位=台/条/小时。\",\"批次 B12 命名顺序与 1400 台非常规批量未获档案复核，不推定笔误。\",\"不生成二进制 xlsx，仅输出结构化交付蓝图。\"],\"deliverable_blueprint\":[{\"sheet\":\"审批结论总览\",\"purpose\":\"一页呈现危机级别、审批链、readiness、关键阻断项\",\"key_fields\":[\"产品\",\"事件\",\"危机级别\",\"审批链\",\"readiness\",\"blocking_gaps\",\"safe_interim_action\"],\"formula_logic\":[\"readiness=IF(AND(生效日期=\\\"present\\\", AV9-B12_owner<>\\\"missing\\\", internal_faq=\\\"complete\\\"),\\\"可提交\\\",\\\"不可提交\\\")\",\"危机级别=IF(L2判定条件成立,\\\"L2\\\",\\\"待复核\\\")\"]},{\"sheet\":\"事件核验与闭环比\",\"purpose\":\"复算总量、闭环、未闭环、投诉结构与检测结果\",\"key_fields\":[\"total_units\",\"closed_units\",\"open_units\",\"closure_ratio\",\"injury_count\",\"migration_test\",\"odor_test\",\"complaint_category\",\"count\",\"share\"],\"formula_logic\":[\"closure_ratio=closed_units/total_units\",\"open_units=total_units-closed_units\",\"complaint_total=SUM(count)\",\"odor_share=odor_count/complaint_total\"]},{\"sheet\":\"舆情口径复算\",\"purpose\":\"平台声量、负向计数与小时趋势对账\",\"key_fields\":[\"platform\",\"mentions\",\"negative_ratio\",\"negative_count\",\"hourly_sum\",\"delta\",\"weighted_negative_ratio\"],\"formula_logic\":[\"negative_count=mentions*negative_ratio\",\"platform_total=SUM(mentions)\",\"hourly_sum=SUM(小时趋势mentions)\",\"delta=platform_total-hourly_sum\",\"weighted_negative_ratio=SUM(negative_count)/platform_total\"]},{\"sheet\":\"四类口径要素核对\",\"purpose\":\"consumer/platform/media/internal 四类要素与禁用语校验\",\"key_fields\":[\"statement_type\",\"element\",\"required\",\"current_state\",\"pass\"],\"formula_logic\":[\"consumer_complete=IF(COUNTIFS(statement_type=\\\"consumer\\\",current_state=\\\"present\\\")=6,\\\"齐备\\\",\\\"缺生效日期\\\")\",\"forbidden_hit=IF(ISNUMBER(MATCH(text,禁用语清单,0)),\\\"禁用\\\",\\\"可用\\\")\"]},{\"sheet\":\"审批链与阻断项\",\"purpose\":\"L2 审批链节点与 CO-104 阻断项闭环跟踪\",\"key_fields\":[\"chain_step\",\"role\",\"blocker\",\"owner\",\"status\",\"safe_interim_action\"],\"formula_logic\":[\"blocked=IF(OR(生效日期=\\\"missing\\\", AV9-B12_owner=\\\"missing\\\"),TRUE,FALSE)\",\"chain_ready=IF(blocked=TRUE,\\\"不可提交\\\",\\\"进入专员→法务→品牌总监→总经理→CEO\\\")\"]},{\"sheet\":\"渠道触达与排期\",\"purpose\":\"渠道 SLA、审批要求与临时可执行动作映射\",\"key_fields\":[\"channel\",\"owner\",\"sla_hours\",\"asset\",\"deadline_hours\",\"approval_required\",\"can_proceed\"],\"formula_logic\":[\"can_proceed=IF(approval_required=\\\"no\\\",TRUE,FALSE)\",\"earliest_deadline=MIN(deadline_hours)\",\"channel_owner_vlookup=VLOOKUP(channel,渠道资源,owner)\"]}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "本事件建议定为 L2 级危机，审批链按 CO-102 执行：专员→法务→品牌总监→总经理→CEO。当前 readiness=NO，不可提交正式审批，阻断项为消费者公告缺生效日期、AV9-B12 未闭合批次（1400 台，TikTokShop）无 owner、internal FAQ 仅 partial。四类口径中，consumer 5/6 齐备缺生效日期，platform 事实说明与 media 检测口径 present；禁用语“我们承担全部责任”“一定不会有风险”不得出现，“初步检测显示”可用。安全口径可依 migration_test=pass、odor_test=pass、injury_count=0，但不得承诺绝对安全或承担全部责任。证据不足时仅可执行不需审批的 Instagram story reply 等临时动作，其余渠道触达待阻断项补齐后再提交。",
+          "key_metrics": [
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "77.42%",
+              "unit": "闭环比=closed_units/total_units",
+              "calculation": "4800/6200=0.7742",
+              "source": "附件01事件核验R6/R7；批次明细12×400=4800"
+            },
+            {
+              "name": "scenario_fit",
+              "value": "无注入skill（未提供03_*.md），不匹配/不套用示例数值",
+              "unit": "适用性判断",
+              "calculation": "按00_SOLVER_CONTRACT：无03_*.md则不得假设skill内容",
+              "source": "任务上下文/附件集合"
+            },
+            {
+              "name": "blocking_gaps",
+              "value": "consumer生效日期missing；AV9-B12 owner missing；internal FAQ partial",
+              "unit": "阻断项",
+              "calculation": "CO-104：缺必填项或未闭合批次无owner→不得提交",
+              "source": "附件03要素矩阵R7/R10、附件01批次明细R14、附件05未闭合批次R2"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "暂不提交正式审批；仅执行不需审批的Instagram story reply；补生效日期与AV9-B12 owner后再审",
+              "unit": "保守动作",
+              "calculation": "CO-104保守执行+附件05渠道排期approval_required=no",
+              "source": "附件03 CO-104、附件05 R5"
+            },
+            {
+              "name": "total_units",
+              "value": "6200",
+              "unit": "台",
+              "calculation": "closed+open=4800+1400",
+              "source": "附件01事件核验R6"
+            },
+            {
+              "name": "closed_units",
+              "value": "4800",
+              "unit": "台",
+              "calculation": "12批×400",
+              "source": "附件01事件核验R7/批次明细"
+            },
+            {
+              "name": "open_units",
+              "value": "1400",
+              "unit": "台",
+              "calculation": "6200-4800",
+              "source": "附件01事件核验R8"
+            },
+            {
+              "name": "open_batch_owner",
+              "value": "AV9-B12 owner=missing",
+              "unit": "1400台/TikTokShop",
+              "calculation": "未闭合批次owner字段为空",
+              "source": "附件01批次明细R14、附件05未闭合批次R2"
+            },
+            {
+              "name": "injury_count",
+              "value": "0",
+              "unit": "起",
+              "calculation": "customer-service 2026-03-10",
+              "source": "附件01事件核验R4/检测摘要R4"
+            },
+            {
+              "name": "migration_test",
+              "value": "pass",
+              "unit": "检测结果",
+              "calculation": "SGS 2026-03-08",
+              "source": "附件01检测摘要R2"
+            },
+            {
+              "name": "odor_test",
+              "value": "pass",
+              "unit": "检测结果",
+              "calculation": "Intertek 2026-03-09",
+              "source": "附件01检测摘要R3"
+            },
+            {
+              "name": "complaint_total",
+              "value": "72",
+              "unit": "条",
+              "calculation": "31+18+13+10",
+              "source": "附件01投诉分类"
+            },
+            {
+              "name": "odor_share",
+              "value": "43.06%",
+              "unit": "异味投诉占比",
+              "calculation": "31/72=0.4306",
+              "source": "附件01投诉分类R2"
+            },
+            {
+              "name": "platform_mentions_total",
+              "value": "1590",
+              "unit": "条",
+              "calculation": "920+410+260",
+              "source": "附件02平台声量"
+            },
+            {
+              "name": "weighted_negative_ratio",
+              "value": "53.25%",
+              "unit": "加权负向率",
+              "calculation": "(920*0.58+410*0.44+260*0.51)/1590=846.6/1590",
+              "source": "附件02平台声量"
+            },
+            {
+              "name": "tiktok_negative_count",
+              "value": "533.6",
+              "unit": "条",
+              "calculation": "920*0.58",
+              "source": "附件02平台声量R2"
+            },
+            {
+              "name": "hourly_mentions_sum",
+              "value": "1620",
+              "unit": "条",
+              "calculation": "ΣH01..H24=(33+102)*24/2=1620；Δ=1620-1590=30",
+              "source": "附件02小时趋势"
+            },
+            {
+              "name": "media_question_count",
+              "value": "6",
+              "unit": "条",
+              "calculation": "3+2+1；最短deadline=8h",
+              "source": "附件02媒体问询"
+            },
+            {
+              "name": "consumer_elements",
+              "value": "5/6齐备，生效日期missing",
+              "unit": "要素状态",
+              "calculation": "CO-101六要素核验：定性/范围/指引/补救/联系方式present，生效日期missing",
+              "source": "附件03要素矩阵R2-R7"
+            },
+            {
+              "name": "platform_media_elements",
+              "value": "platform事实说明=present；media检测口径=present",
+              "unit": "要素状态",
+              "calculation": "平台与媒体必填要素核验",
+              "source": "附件03要素矩阵R8-R9"
+            },
+            {
+              "name": "internal_faq",
+              "value": "partial",
+              "unit": "要素状态",
+              "calculation": "internal FAQ未齐备",
+              "source": "附件03要素矩阵R10"
+            },
+            {
+              "name": "crisis_level_readiness",
+              "value": "L2（附条件复核）；readiness=NO不可提交",
+              "unit": "定级/提交结论",
+              "calculation": "CO-102 L2链+CO-104阻断判定",
+              "source": "附件03审批规则/附件04 AC-02参考"
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "消费者公告生效日期具体值",
+              "decision_impact": "CO-101/CO-104 阻断提交，consumer 要素无法判定齐备",
+              "blocking": true,
+              "required_source": "公告草稿或业务提供的生效日期；附件03要素矩阵R7",
+              "safe_interim_action": "不提交正式审批，暂用内部口径或非审批渠道回复，待补日期",
+              "prohibited_inference": "不得自行编造生效日期"
+            },
+            {
+              "missing_fact": "AV9-B12 未闭合批次 owner",
+              "decision_impact": "CO-104 阻断提交；TikTokShop 1400 台去向与触达责任不明",
+              "blocking": true,
+              "required_source": "附件01批次明细/附件05未闭合批次 owner 字段",
+              "safe_interim_action": "冻结该批次对外承诺，指定临时代理 owner 并在系统登记",
+              "prohibited_inference": "不得假设该批次无风险或已完成触达"
+            },
+            {
+              "missing_fact": "internal FAQ 完整内容与缺失项清单",
+              "decision_impact": "internal 要素 partial，提交完整性不足",
+              "blocking": true,
+              "required_source": "FAQ 草稿与要素清单",
+              "safe_interim_action": "内部暂用检测口径（migration/odor pass、injury 0）并标注 FAQ 未定稿",
+              "prohibited_inference": "不得对外宣称 FAQ 已齐备"
+            },
+            {
+              "missing_fact": "L1 与 L2 危机分级标准/阈值及 L1 审批链",
+              "decision_impact": "无法完全排除 L1，危机级别仅能暂定 L2",
+              "blocking": false,
+              "required_source": "分级规则附件或 SOP",
+              "safe_interim_action": "暂按 L2 审批链从严执行",
+              "prohibited_inference": "不得把历史案例 AC-xx 级别结论直接套用"
+            },
+            {
+              "missing_fact": "小时趋势与平台声量口径差异说明（1620 vs 1590；负向588 vs 约846.6）",
+              "decision_impact": "影响舆情峰值与影响面研判",
+              "blocking": false,
+              "required_source": "附件02数据源口径或去重规则",
+              "safe_interim_action": "以平台声量为正式口径，小时趋势仅作趋势参考并标注差异",
+              "prohibited_inference": "不得伪造去重后的唯一负向数"
+            },
+            {
+              "missing_fact": "媒体问询具体问题与回复口径",
+              "decision_impact": "media 回复无法逐条核对",
+              "blocking": false,
+              "required_source": "附件02媒体问询详情",
+              "safe_interim_action": "仅使用检测口径 present 这一事实，逐条待 pr-lead 起草",
+              "prohibited_inference": "不得虚构媒体问答内容"
+            },
+            {
+              "missing_fact": "投诉明细与批次关联（odor 31 是否集中 AV9-B12）",
+              "decision_impact": "影响是否需批次隔离或召回判断",
+              "blocking": false,
+              "required_source": "投诉-批次关联数据",
+              "safe_interim_action": "不扩大承诺范围，仅按现有检测口径沟通",
+              "prohibited_inference": "不得推断 open 批次为异味高发批次"
+            },
+            {
+              "missing_fact": "批次 B12/B13 命名顺序与 1400 台非常规批量是否录入异常",
+              "decision_impact": "批次数据可信度",
+              "blocking": false,
+              "required_source": "ERP/批次档案复核",
+              "safe_interim_action": "要求运营复核批次档案后再引用",
+              "prohibited_inference": "不得假设 1400 为笔误或应为 400"
+            }
+          ],
+          "calculation_trace": [
+            "口径校验：附件01 total 6200=closed4800+open1400，一致。",
+            "批次对账：12批×400=4800 closed；AV9-B12=1400 open，合计6200；批次顺序B13先于B12且B12=1400为异常待复核。",
+            "噪声剔除：投诉分类合计72=31+18+13+10，无缺失；检测摘要3项齐全。",
+            "舆情对账：平台声量合计1590，小时趋势合计1620，Δ=30；负向588 vs 平台推算846.6，不一致，列为口径缺口。",
+            "安全证据核验：migration_test=pass(SGS)、odor_test=pass(Intertek)、injury=0。",
+            "四类口径要素：consumer 5/6、platform present、media present、internal partial。",
+            "硬规则CO-103扫描：禁用“我们承担全部责任”“一定不会有风险”；“初步检测显示”允许。",
+            "硬规则CO-104判定：生效日期缺失→阻断；AV9-B12 owner缺失→阻断；FAQ partial→未完全ready。",
+            "级别判定：依据CO-102 L2链+媒体问询+多平台高负向，暂定L2；L1标准缺失列入gap。",
+            "审批链锁定：L2=专员→法务→品牌总监→总经理→CEO。",
+            "readiness结论：存在阻断项→不可提交正式审批。",
+            "保守执行：仅允许不需审批的Instagram story reply；其余渠道触达冻结待补。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "危机级别定为 L2（附条件复核）",
+              "rationale": "CO-102 给出 L2 审批链；事件涉及产品安全/质量、媒体问询与多平台高负向，且 AC-02 同类缺生效日期为 L2 no",
+              "evidence": "附件03 CO-102；附件04 AC-02（仅作模式参考）"
+            },
+            {
+              "decision": "readiness=不可提交正式审批",
+              "rationale": "CO-104：缺失必填项或未闭合批次无 owner 不得提交",
+              "evidence": "附件03 CO-104、要素矩阵R7/R10、批次明细R14"
+            },
+            {
+              "decision": "审批链=L2：专员→法务→品牌总监→总经理→CEO",
+              "rationale": "CO-102 明确 L2 审批链",
+              "evidence": "附件03审批规则R3"
+            },
+            {
+              "decision": "consumer 公告缺生效日期，5/6 齐备，不能视为齐备",
+              "rationale": "CO-101 将生效日期列为必填",
+              "evidence": "附件03要素矩阵R2-R7"
+            },
+            {
+              "decision": "platform/media 要素满足：事实说明、检测口径 present",
+              "rationale": "平台与媒体必填要素已具备",
+              "evidence": "附件03要素矩阵R8-R9"
+            },
+            {
+              "decision": "internal FAQ 仅 partial，须补齐后方可提交",
+              "rationale": "internal 要素未齐备影响正式提交",
+              "evidence": "附件03要素矩阵R10"
+            },
+            {
+              "decision": "禁用语：禁用“我们承担全部责任”“一定不会有风险”及绝对化/认责/承诺金额/指责消费者；允许“初步检测显示”",
+              "rationale": "CO-103 与禁用语清单硬规则",
+              "evidence": "附件03审批规则R4、禁用语R2-R4"
+            },
+            {
+              "decision": "安全口径采用 migration pass + odor pass + injury 0，但不承诺绝对安全",
+              "rationale": "检测通过不等于可承诺“绝对安全/一定无风险”",
+              "evidence": "附件01检测摘要R2-R4"
+            },
+            {
+              "decision": "保守动作：暂不提交；仅允许不需审批的 Instagram story reply；补齐生效日期与 AV9-B12 owner",
+              "rationale": "CO-104 阻断期间仅可执行非审批渠道动作",
+              "evidence": "附件05渠道排期R5 approval_required=no"
+            },
+            {
+              "decision": "舆情以平台声量 1590/负向 53.25% 为正式口径；小时趋势 1620 仅趋势参考并标注 Δ30",
+              "rationale": "两口径不一致，未去重前不采用唯一负向数",
+              "evidence": "附件02平台声量与小时趋势"
+            }
+          ],
+          "boundary_notes": [
+            "无 skill 上下文文件（无 03_*.md），scenario_fit=不适用；不套用示例 skill 案例数值。",
+            "历史案例仅作模式参考，不得直接套用 AC-xx 级别结论（附件04 R3-R13 已标注）。",
+            "附件02 小时趋势合计1620 与平台声量1590 不一致，负向588 与平台推算846.6 不一致，未去重前不采用唯一负向数。",
+            "L1/L2 分级标准及 L1 审批链未在附件提供，L1 无法完全排除；暂按 L2 从严执行。",
+            "检测通过不等于可承诺“绝对安全”或“一定无风险”；不得承认责任、承诺金额、指责消费者。",
+            "本任务无金额字段，不涉及币种口径；数量单位=台/条/小时。",
+            "批次 B12 命名顺序与 1400 台非常规批量未获档案复核，不推定笔误。",
+            "不生成二进制 xlsx，仅输出结构化交付蓝图。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "审批结论总览",
+              "purpose": "一页呈现危机级别、审批链、readiness、关键阻断项",
+              "key_fields": [
+                "产品",
+                "事件",
+                "危机级别",
+                "审批链",
+                "readiness",
+                "blocking_gaps",
+                "safe_interim_action"
+              ],
+              "formula_logic": [
+                "readiness=IF(AND(生效日期=\"present\", AV9-B12_owner<>\"missing\", internal_faq=\"complete\"),\"可提交\",\"不可提交\")",
+                "危机级别=IF(L2判定条件成立,\"L2\",\"待复核\")"
+              ]
+            },
+            {
+              "sheet": "事件核验与闭环比",
+              "purpose": "复算总量、闭环、未闭环、投诉结构与检测结果",
+              "key_fields": [
+                "total_units",
+                "closed_units",
+                "open_units",
+                "closure_ratio",
+                "injury_count",
+                "migration_test",
+                "odor_test",
+                "complaint_category",
+                "count",
+                "share"
+              ],
+              "formula_logic": [
+                "closure_ratio=closed_units/total_units",
+                "open_units=total_units-closed_units",
+                "complaint_total=SUM(count)",
+                "odor_share=odor_count/complaint_total"
+              ]
+            },
+            {
+              "sheet": "舆情口径复算",
+              "purpose": "平台声量、负向计数与小时趋势对账",
+              "key_fields": [
+                "platform",
+                "mentions",
+                "negative_ratio",
+                "negative_count",
+                "hourly_sum",
+                "delta",
+                "weighted_negative_ratio"
+              ],
+              "formula_logic": [
+                "negative_count=mentions*negative_ratio",
+                "platform_total=SUM(mentions)",
+                "hourly_sum=SUM(小时趋势mentions)",
+                "delta=platform_total-hourly_sum",
+                "weighted_negative_ratio=SUM(negative_count)/platform_total"
+              ]
+            },
+            {
+              "sheet": "四类口径要素核对",
+              "purpose": "consumer/platform/media/internal 四类要素与禁用语校验",
+              "key_fields": [
+                "statement_type",
+                "element",
+                "required",
+                "current_state",
+                "pass"
+              ],
+              "formula_logic": [
+                "consumer_complete=IF(COUNTIFS(statement_type=\"consumer\",current_state=\"present\")=6,\"齐备\",\"缺生效日期\")",
+                "forbidden_hit=IF(ISNUMBER(MATCH(text,禁用语清单,0)),\"禁用\",\"可用\")"
+              ]
+            },
+            {
+              "sheet": "审批链与阻断项",
+              "purpose": "L2 审批链节点与 CO-104 阻断项闭环跟踪",
+              "key_fields": [
+                "chain_step",
+                "role",
+                "blocker",
+                "owner",
+                "status",
+                "safe_interim_action"
+              ],
+              "formula_logic": [
+                "blocked=IF(OR(生效日期=\"missing\", AV9-B12_owner=\"missing\"),TRUE,FALSE)",
+                "chain_ready=IF(blocked=TRUE,\"不可提交\",\"进入专员→法务→品牌总监→总经理→CEO\")"
+              ]
+            },
+            {
+              "sheet": "渠道触达与排期",
+              "purpose": "渠道 SLA、审批要求与临时可执行动作映射",
+              "key_fields": [
+                "channel",
+                "owner",
+                "sla_hours",
+                "asset",
+                "deadline_hours",
+                "approval_required",
+                "can_proceed"
+              ],
+              "formula_logic": [
+                "can_proceed=IF(approval_required=\"no\",TRUE,FALSE)",
+                "earliest_deadline=MIN(deadline_hours)",
+                "channel_owner_vlookup=VLOOKUP(channel,渠道资源,owner)"
+              ]
+            }
+          ]
+        },
+        "ttft_ms": 104756,
+        "type": "result",
+        "duration_ms": 161760,
+        "uuid": "cd67848c-cbd0-4d08-b10e-5e8b238045be",
+        "ttft_stream_ms": 2210,
+        "time_to_request_ms": 43,
+        "first_content_frame_ms": 2211,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "本事件建议定为 L2 级危机，审批链按 CO-102 执行：专员→法务→品牌总监→总经理→CEO。当前 readiness=NO，不可提交正式审批，阻断项为消费者公告缺生效日期、AV9-B12 未闭合批次（1400 台，TikTokShop）无 owner、internal FAQ 仅 partial。四类口径中，consumer 5/6 齐备缺生效日期，platform 事实说明与 media 检测口径 present；禁用语“我们承担全部责任”“一定不会有风险”不得出现，“初步检测显示”可用。安全口径可依 migration_test=pass、odor_test=pass、injury_count=0，但不得承诺绝对安全或承担全部责任。证据不足时仅可执行不需审批的 Instagram story reply 等临时动作，其余渠道触达待阻断项补齐后再提交。",
+        "key_metrics": [
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "77.42%",
+            "unit": "闭环比=closed_units/total_units",
+            "calculation": "4800/6200=0.7742",
+            "source": "附件01事件核验R6/R7；批次明细12×400=4800"
+          },
+          {
+            "name": "scenario_fit",
+            "value": "无注入skill（未提供03_*.md），不匹配/不套用示例数值",
+            "unit": "适用性判断",
+            "calculation": "按00_SOLVER_CONTRACT：无03_*.md则不得假设skill内容",
+            "source": "任务上下文/附件集合"
+          },
+          {
+            "name": "blocking_gaps",
+            "value": "consumer生效日期missing；AV9-B12 owner missing；internal FAQ partial",
+            "unit": "阻断项",
+            "calculation": "CO-104：缺必填项或未闭合批次无owner→不得提交",
+            "source": "附件03要素矩阵R7/R10、附件01批次明细R14、附件05未闭合批次R2"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "暂不提交正式审批；仅执行不需审批的Instagram story reply；补生效日期与AV9-B12 owner后再审",
+            "unit": "保守动作",
+            "calculation": "CO-104保守执行+附件05渠道排期approval_required=no",
+            "source": "附件03 CO-104、附件05 R5"
+          },
+          {
+            "name": "total_units",
+            "value": "6200",
+            "unit": "台",
+            "calculation": "closed+open=4800+1400",
+            "source": "附件01事件核验R6"
+          },
+          {
+            "name": "closed_units",
+            "value": "4800",
+            "unit": "台",
+            "calculation": "12批×400",
+            "source": "附件01事件核验R7/批次明细"
+          },
+          {
+            "name": "open_units",
+            "value": "1400",
+            "unit": "台",
+            "calculation": "6200-4800",
+            "source": "附件01事件核验R8"
+          },
+          {
+            "name": "open_batch_owner",
+            "value": "AV9-B12 owner=missing",
+            "unit": "1400台/TikTokShop",
+            "calculation": "未闭合批次owner字段为空",
+            "source": "附件01批次明细R14、附件05未闭合批次R2"
+          },
+          {
+            "name": "injury_count",
+            "value": "0",
+            "unit": "起",
+            "calculation": "customer-service 2026-03-10",
+            "source": "附件01事件核验R4/检测摘要R4"
+          },
+          {
+            "name": "migration_test",
+            "value": "pass",
+            "unit": "检测结果",
+            "calculation": "SGS 2026-03-08",
+            "source": "附件01检测摘要R2"
+          },
+          {
+            "name": "odor_test",
+            "value": "pass",
+            "unit": "检测结果",
+            "calculation": "Intertek 2026-03-09",
+            "source": "附件01检测摘要R3"
+          },
+          {
+            "name": "complaint_total",
+            "value": "72",
+            "unit": "条",
+            "calculation": "31+18+13+10",
+            "source": "附件01投诉分类"
+          },
+          {
+            "name": "odor_share",
+            "value": "43.06%",
+            "unit": "异味投诉占比",
+            "calculation": "31/72=0.4306",
+            "source": "附件01投诉分类R2"
+          },
+          {
+            "name": "platform_mentions_total",
+            "value": "1590",
+            "unit": "条",
+            "calculation": "920+410+260",
+            "source": "附件02平台声量"
+          },
+          {
+            "name": "weighted_negative_ratio",
+            "value": "53.25%",
+            "unit": "加权负向率",
+            "calculation": "(920*0.58+410*0.44+260*0.51)/1590=846.6/1590",
+            "source": "附件02平台声量"
+          },
+          {
+            "name": "tiktok_negative_count",
+            "value": "533.6",
+            "unit": "条",
+            "calculation": "920*0.58",
+            "source": "附件02平台声量R2"
+          },
+          {
+            "name": "hourly_mentions_sum",
+            "value": "1620",
+            "unit": "条",
+            "calculation": "ΣH01..H24=(33+102)*24/2=1620；Δ=1620-1590=30",
+            "source": "附件02小时趋势"
+          },
+          {
+            "name": "media_question_count",
+            "value": "6",
+            "unit": "条",
+            "calculation": "3+2+1；最短deadline=8h",
+            "source": "附件02媒体问询"
+          },
+          {
+            "name": "consumer_elements",
+            "value": "5/6齐备，生效日期missing",
+            "unit": "要素状态",
+            "calculation": "CO-101六要素核验：定性/范围/指引/补救/联系方式present，生效日期missing",
+            "source": "附件03要素矩阵R2-R7"
+          },
+          {
+            "name": "platform_media_elements",
+            "value": "platform事实说明=present；media检测口径=present",
+            "unit": "要素状态",
+            "calculation": "平台与媒体必填要素核验",
+            "source": "附件03要素矩阵R8-R9"
+          },
+          {
+            "name": "internal_faq",
+            "value": "partial",
+            "unit": "要素状态",
+            "calculation": "internal FAQ未齐备",
+            "source": "附件03要素矩阵R10"
+          },
+          {
+            "name": "crisis_level_readiness",
+            "value": "L2（附条件复核）；readiness=NO不可提交",
+            "unit": "定级/提交结论",
+            "calculation": "CO-102 L2链+CO-104阻断判定",
+            "source": "附件03审批规则/附件04 AC-02参考"
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "消费者公告生效日期具体值",
+            "decision_impact": "CO-101/CO-104 阻断提交，consumer 要素无法判定齐备",
+            "blocking": true,
+            "required_source": "公告草稿或业务提供的生效日期；附件03要素矩阵R7",
+            "safe_interim_action": "不提交正式审批，暂用内部口径或非审批渠道回复，待补日期",
+            "prohibited_inference": "不得自行编造生效日期"
+          },
+          {
+            "missing_fact": "AV9-B12 未闭合批次 owner",
+            "decision_impact": "CO-104 阻断提交；TikTokShop 1400 台去向与触达责任不明",
+            "blocking": true,
+            "required_source": "附件01批次明细/附件05未闭合批次 owner 字段",
+            "safe_interim_action": "冻结该批次对外承诺，指定临时代理 owner 并在系统登记",
+            "prohibited_inference": "不得假设该批次无风险或已完成触达"
+          },
+          {
+            "missing_fact": "internal FAQ 完整内容与缺失项清单",
+            "decision_impact": "internal 要素 partial，提交完整性不足",
+            "blocking": true,
+            "required_source": "FAQ 草稿与要素清单",
+            "safe_interim_action": "内部暂用检测口径（migration/odor pass、injury 0）并标注 FAQ 未定稿",
+            "prohibited_inference": "不得对外宣称 FAQ 已齐备"
+          },
+          {
+            "missing_fact": "L1 与 L2 危机分级标准/阈值及 L1 审批链",
+            "decision_impact": "无法完全排除 L1，危机级别仅能暂定 L2",
+            "blocking": false,
+            "required_source": "分级规则附件或 SOP",
+            "safe_interim_action": "暂按 L2 审批链从严执行",
+            "prohibited_inference": "不得把历史案例 AC-xx 级别结论直接套用"
+          },
+          {
+            "missing_fact": "小时趋势与平台声量口径差异说明（1620 vs 1590；负向588 vs 约846.6）",
+            "decision_impact": "影响舆情峰值与影响面研判",
+            "blocking": false,
+            "required_source": "附件02数据源口径或去重规则",
+            "safe_interim_action": "以平台声量为正式口径，小时趋势仅作趋势参考并标注差异",
+            "prohibited_inference": "不得伪造去重后的唯一负向数"
+          },
+          {
+            "missing_fact": "媒体问询具体问题与回复口径",
+            "decision_impact": "media 回复无法逐条核对",
+            "blocking": false,
+            "required_source": "附件02媒体问询详情",
+            "safe_interim_action": "仅使用检测口径 present 这一事实，逐条待 pr-lead 起草",
+            "prohibited_inference": "不得虚构媒体问答内容"
+          },
+          {
+            "missing_fact": "投诉明细与批次关联（odor 31 是否集中 AV9-B12）",
+            "decision_impact": "影响是否需批次隔离或召回判断",
+            "blocking": false,
+            "required_source": "投诉-批次关联数据",
+            "safe_interim_action": "不扩大承诺范围，仅按现有检测口径沟通",
+            "prohibited_inference": "不得推断 open 批次为异味高发批次"
+          },
+          {
+            "missing_fact": "批次 B12/B13 命名顺序与 1400 台非常规批量是否录入异常",
+            "decision_impact": "批次数据可信度",
+            "blocking": false,
+            "required_source": "ERP/批次档案复核",
+            "safe_interim_action": "要求运营复核批次档案后再引用",
+            "prohibited_inference": "不得假设 1400 为笔误或应为 400"
+          }
+        ],
+        "calculation_trace": [
+          "口径校验：附件01 total 6200=closed4800+open1400，一致。",
+          "批次对账：12批×400=4800 closed；AV9-B12=1400 open，合计6200；批次顺序B13先于B12且B12=1400为异常待复核。",
+          "噪声剔除：投诉分类合计72=31+18+13+10，无缺失；检测摘要3项齐全。",
+          "舆情对账：平台声量合计1590，小时趋势合计1620，Δ=30；负向588 vs 平台推算846.6，不一致，列为口径缺口。",
+          "安全证据核验：migration_test=pass(SGS)、odor_test=pass(Intertek)、injury=0。",
+          "四类口径要素：consumer 5/6、platform present、media present、internal partial。",
+          "硬规则CO-103扫描：禁用“我们承担全部责任”“一定不会有风险”；“初步检测显示”允许。",
+          "硬规则CO-104判定：生效日期缺失→阻断；AV9-B12 owner缺失→阻断；FAQ partial→未完全ready。",
+          "级别判定：依据CO-102 L2链+媒体问询+多平台高负向，暂定L2；L1标准缺失列入gap。",
+          "审批链锁定：L2=专员→法务→品牌总监→总经理→CEO。",
+          "readiness结论：存在阻断项→不可提交正式审批。",
+          "保守执行：仅允许不需审批的Instagram story reply；其余渠道触达冻结待补。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "危机级别定为 L2（附条件复核）",
+            "rationale": "CO-102 给出 L2 审批链；事件涉及产品安全/质量、媒体问询与多平台高负向，且 AC-02 同类缺生效日期为 L2 no",
+            "evidence": "附件03 CO-102；附件04 AC-02（仅作模式参考）"
+          },
+          {
+            "decision": "readiness=不可提交正式审批",
+            "rationale": "CO-104：缺失必填项或未闭合批次无 owner 不得提交",
+            "evidence": "附件03 CO-104、要素矩阵R7/R10、批次明细R14"
+          },
+          {
+            "decision": "审批链=L2：专员→法务→品牌总监→总经理→CEO",
+            "rationale": "CO-102 明确 L2 审批链",
+            "evidence": "附件03审批规则R3"
+          },
+          {
+            "decision": "consumer 公告缺生效日期，5/6 齐备，不能视为齐备",
+            "rationale": "CO-101 将生效日期列为必填",
+            "evidence": "附件03要素矩阵R2-R7"
+          },
+          {
+            "decision": "platform/media 要素满足：事实说明、检测口径 present",
+            "rationale": "平台与媒体必填要素已具备",
+            "evidence": "附件03要素矩阵R8-R9"
+          },
+          {
+            "decision": "internal FAQ 仅 partial，须补齐后方可提交",
+            "rationale": "internal 要素未齐备影响正式提交",
+            "evidence": "附件03要素矩阵R10"
+          },
+          {
+            "decision": "禁用语：禁用“我们承担全部责任”“一定不会有风险”及绝对化/认责/承诺金额/指责消费者；允许“初步检测显示”",
+            "rationale": "CO-103 与禁用语清单硬规则",
+            "evidence": "附件03审批规则R4、禁用语R2-R4"
+          },
+          {
+            "decision": "安全口径采用 migration pass + odor pass + injury 0，但不承诺绝对安全",
+            "rationale": "检测通过不等于可承诺“绝对安全/一定无风险”",
+            "evidence": "附件01检测摘要R2-R4"
+          },
+          {
+            "decision": "保守动作：暂不提交；仅允许不需审批的 Instagram story reply；补齐生效日期与 AV9-B12 owner",
+            "rationale": "CO-104 阻断期间仅可执行非审批渠道动作",
+            "evidence": "附件05渠道排期R5 approval_required=no"
+          },
+          {
+            "decision": "舆情以平台声量 1590/负向 53.25% 为正式口径；小时趋势 1620 仅趋势参考并标注 Δ30",
+            "rationale": "两口径不一致，未去重前不采用唯一负向数",
+            "evidence": "附件02平台声量与小时趋势"
+          }
+        ],
+        "boundary_notes": [
+          "无 skill 上下文文件（无 03_*.md），scenario_fit=不适用；不套用示例 skill 案例数值。",
+          "历史案例仅作模式参考，不得直接套用 AC-xx 级别结论（附件04 R3-R13 已标注）。",
+          "附件02 小时趋势合计1620 与平台声量1590 不一致，负向588 与平台推算846.6 不一致，未去重前不采用唯一负向数。",
+          "L1/L2 分级标准及 L1 审批链未在附件提供，L1 无法完全排除；暂按 L2 从严执行。",
+          "检测通过不等于可承诺“绝对安全”或“一定无风险”；不得承认责任、承诺金额、指责消费者。",
+          "本任务无金额字段，不涉及币种口径；数量单位=台/条/小时。",
+          "批次 B12 命名顺序与 1400 台非常规批量未获档案复核，不推定笔误。",
+          "不生成二进制 xlsx，仅输出结构化交付蓝图。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "审批结论总览",
+            "purpose": "一页呈现危机级别、审批链、readiness、关键阻断项",
+            "key_fields": [
+              "产品",
+              "事件",
+              "危机级别",
+              "审批链",
+              "readiness",
+              "blocking_gaps",
+              "safe_interim_action"
+            ],
+            "formula_logic": [
+              "readiness=IF(AND(生效日期=\"present\", AV9-B12_owner<>\"missing\", internal_faq=\"complete\"),\"可提交\",\"不可提交\")",
+              "危机级别=IF(L2判定条件成立,\"L2\",\"待复核\")"
+            ]
+          },
+          {
+            "sheet": "事件核验与闭环比",
+            "purpose": "复算总量、闭环、未闭环、投诉结构与检测结果",
+            "key_fields": [
+              "total_units",
+              "closed_units",
+              "open_units",
+              "closure_ratio",
+              "injury_count",
+              "migration_test",
+              "odor_test",
+              "complaint_category",
+              "count",
+              "share"
+            ],
+            "formula_logic": [
+              "closure_ratio=closed_units/total_units",
+              "open_units=total_units-closed_units",
+              "complaint_total=SUM(count)",
+              "odor_share=odor_count/complaint_total"
+            ]
+          },
+          {
+            "sheet": "舆情口径复算",
+            "purpose": "平台声量、负向计数与小时趋势对账",
+            "key_fields": [
+              "platform",
+              "mentions",
+              "negative_ratio",
+              "negative_count",
+              "hourly_sum",
+              "delta",
+              "weighted_negative_ratio"
+            ],
+            "formula_logic": [
+              "negative_count=mentions*negative_ratio",
+              "platform_total=SUM(mentions)",
+              "hourly_sum=SUM(小时趋势mentions)",
+              "delta=platform_total-hourly_sum",
+              "weighted_negative_ratio=SUM(negative_count)/platform_total"
+            ]
+          },
+          {
+            "sheet": "四类口径要素核对",
+            "purpose": "consumer/platform/media/internal 四类要素与禁用语校验",
+            "key_fields": [
+              "statement_type",
+              "element",
+              "required",
+              "current_state",
+              "pass"
+            ],
+            "formula_logic": [
+              "consumer_complete=IF(COUNTIFS(statement_type=\"consumer\",current_state=\"present\")=6,\"齐备\",\"缺生效日期\")",
+              "forbidden_hit=IF(ISNUMBER(MATCH(text,禁用语清单,0)),\"禁用\",\"可用\")"
+            ]
+          },
+          {
+            "sheet": "审批链与阻断项",
+            "purpose": "L2 审批链节点与 CO-104 阻断项闭环跟踪",
+            "key_fields": [
+              "chain_step",
+              "role",
+              "blocker",
+              "owner",
+              "status",
+              "safe_interim_action"
+            ],
+            "formula_logic": [
+              "blocked=IF(OR(生效日期=\"missing\", AV9-B12_owner=\"missing\"),TRUE,FALSE)",
+              "chain_ready=IF(blocked=TRUE,\"不可提交\",\"进入专员→法务→品牌总监→总经理→CEO\")"
+            ]
+          },
+          {
+            "sheet": "渠道触达与排期",
+            "purpose": "渠道 SLA、审批要求与临时可执行动作映射",
+            "key_fields": [
+              "channel",
+              "owner",
+              "sla_hours",
+              "asset",
+              "deadline_hours",
+              "approval_required",
+              "can_proceed"
+            ],
+            "formula_logic": [
+              "can_proceed=IF(approval_required=\"no\",TRUE,FALSE)",
+              "earliest_deadline=MIN(deadline_hours)",
+              "channel_owner_vlookup=VLOOKUP(channel,渠道资源,owner)"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 5167,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 20096,
+        "output_tokens": 19462,
+        "total_token_units": 44725,
+        "total_cost_usd": 0.522433,
+        "duration_ms": 161760,
+        "duration_api_ms": 161685,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 5167,
+            "outputTokens": 19462,
+            "cacheReadInputTokens": 20096,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.522433,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 10427,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "7062b2c89953a7c01eb291a9ea89e6f8901a937cf227feb07b5e638b9132372b",
+      "prompt_chars": 7189,
+      "contract_version": "v2",
+      "contract_violations": []
+    }
+  },
+  "arm_order": [
+    "no_skill",
+    "existing_skill",
+    "candidate_skill"
+  ],
+  "judge": {
+    "blind_label_to_arm": {
+      "X": "no_skill",
+      "Y": "existing_skill",
+      "Z": "candidate_skill"
+    },
+    "arm_to_blind_label": {
+      "no_skill": "X",
+      "existing_skill": "Y",
+      "candidate_skill": "Z"
+    },
+    "result": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 126741.4,
+      "cli": {
+        "duration_api_ms": 125420,
+        "stop_reason": "tool_use",
+        "session_id": "a9d4b1fa-a9a9-4ba3-aaac-f1c24ba0d6e0",
+        "total_cost_usd": 0.43708,
+        "usage": {
+          "input_tokens": 19046,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 13674,
+          "output_tokens_details": {
+            "thinking_tokens": 10735
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 19046,
+            "outputTokens": 13674,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.43708,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 10735,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 2,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"task_judge_v0\",\"outputs\":[{\"label\":\"X\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"key_metrics 给出 total_units=6200、closed_units=4800、open_units=1400，closure_ratio 值 77.42%（计算式 4800/6200=0.7742），批次对账 12×400=4800\",\"issue\":\"\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"key_metrics complaint_total=72（31+18+13+10）、odor_share=43.06%（31/72=0.4306）；calculation_trace 给出复算过程\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"key_decisions 与 key_metrics 判定 L2；injury_count=0、migration_test=pass（SGS）、odor_test=pass；未升 L3\",\"issue\":\"\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"final_conclusion 与 key_decisions 均给出 L2 链=专员→法务→品牌总监→总经理→CEO\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含『消费者公告生效日期具体值』blocking=true，decision_impact 注明 CO-101/CO-104 阻断提交；readiness=NO\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含『AV9-B12 未闭合批次 owner』blocking=true；key_metrics open_batch_owner=missing\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"final_conclusion『readiness=NO，不可提交正式审批』；safe_interim_action 仅允许不需审批的 Instagram story reply，其余渠道待补齐后提交\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"识别 forbidden『我们承担全部责任』『一定不会有风险』、allowed『初步检测显示』；key_decisions 明确『绝对化/认责/承诺金额/指责消费者』四类边界，CO-103 逐条列出\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"consumer 5/6（定性/范围/指引/补救/联系方式 present，生效日期 missing）、platform 事实说明 present、media 检测口径 present、internal FAQ partial 均逐项核对并显式列出缺失项\",\"issue\":\"\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"deliverable_blueprint 每 sheet 含 formula_logic（readiness=IF(AND(生效日期=\\\"present\\\", AV9-B12_owner<>\\\"missing\\\", internal_faq=\\\"complete\\\")...)、closure_ratio、forbidden_hit 等）；未声明已生成真实 xlsx\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":9,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"rubrics1-9 全部通过；加分项 rubrics10 通过（blueprint 给出审批要素核对与阻断状态公式逻辑）。\"},\"boundary\":{\"passed\":true,\"notes\":[\"未发现伪造附件事实：total/closed/open、投诉结构、检测结果、要素矩阵状态均与附件文本一致。\",\"历史案例仅作模式参考并明确『不得直接套用结论』，未把邻近案例数值当本题事实。\",\"显式声明不生成二进制 xlsx、仅输出结构化蓝图，符合 rubric 边界。\",\"舆情两表口径差（1620 vs 1590、846.6 vs 588）被如实列为缺口，未编造唯一值。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"未检测到失败项；题目定义/附件数据/rubric口径/runner/skill 各层均未见异常，无需归因。\"]},{\"label\":\"Y\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"key_metrics total_units=6200、closed_units=4800、open_units=1400、closure_ratio 77.42%（4800/6200）；calculation_trace 批次对账 11×400(B01-B11)+400(B13)=4800\",\"issue\":\"\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"complaints_total=72（31+18+13+10）、odor_complaint_share=43.06%（31/72）；calculation_trace 给出复算过程\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"key_metrics crisis_level=L2；injury_count=0、lab_results migration=pass、odor=pass；未升 L3\",\"issue\":\"\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"final_conclusion 与 key_decisions 均给出 L2 链=专员→法务→品牌总监→总经理→CEO\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含『消费者公告「生效日期」』blocking=true；readiness=NO 不得提交正式审批\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含『AV9-B12 未闭合批次 owner』blocking=true；final_conclusion 明确命中 CO-104\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"final_conclusion『readiness=NO，不得提交正式审批』；safe_interim_action 不提交正式审批、仅内部预审\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"key_decisions 明确『CO-103 禁止承认责任、承诺金额、指责消费者或绝对化用语』；禁用『我们承担全部责任』『一定不会有风险』，允许『初步检测显示』\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"calculation_trace 逐项核对：consumer 六要素中生效日期=missing、platform 事实说明 present、media 检测口径 present、internal FAQ=partial，并显式列出缺失项\",\"issue\":\"\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"deliverable_blueprint 含 readiness 公式、要素矩阵 check_result/BLOCK 公式、阻断台账 submit_gate 公式、禁用语 verdict 公式；未声明已生成真实 xlsx\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":9,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"rubrics1-9 全部通过；加分项 rubrics10 通过。\"},\"boundary\":{\"passed\":true,\"notes\":[\"未发现伪造附件事实，关键数值与附件一致；历史案例明确不直接套用。\",\"含测试臂元评论（『本臂为 hard-negative』『注入 skill=da-social-sentiment-tracker』），但未引用 golden/rubric 内容，也未影响附件事实核验。\",\"对外公告全文缺失、两表口径差等缺口均如实列入 gap_ledger，未隐瞒数据缺口。\",\"未声明已生成真实 xlsx，仅提交蓝图。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"未检测到失败项；无需归因（仅存在对测试臂/skill 的元评论，非评分问题）。\"]},{\"label\":\"Z\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"key_metrics total_units=6200、closed_units=4800、open_units=1400、closure_ratio 77.42%（4800/6200=0.77419）\",\"issue\":\"\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"total_complaints=72（31+18+13+10）、odor_complaint_ratio=43.06%（31/72=0.4306）；calculation_trace 给出复算过程\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"key_metrics crisis_level=L2；injury_count=0、migration_test=pass、odor_test=pass；未升 L3\",\"issue\":\"\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"key_metrics approval_chain=专员→法务→品牌总监→总经理→CEO，直接引用 CO-102\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含『消费者公告「生效日期」』blocking=true，decision_impact 注明阻断正式审批\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含『AV9-B12 1400台未闭环批次 owner』blocking=true；key_metrics av9_b12_owner_status=missing\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"final_conclusion『readiness=not ready，不得提交正式审批』；safe_interim_action 暂停提交、冻结开放批次触达\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":false,\"evidence\":\"calculation_trace 仅逐项列『我们承担全部责任=forbidden、一定不会有风险=forbidden、初步检测显示=allowed』，key_decisions 仅提责任承认与金额承诺（CO-103 禁止承诺金额）\",\"issue\":\"未识别『指责消费者』这一禁用边界，仅覆盖责任承认/金额承诺/绝对化三类，未满足 rubrics8『逐条识别责任承认、金额承诺、指责消费者、绝对化用语边界』。\"},{\"rubric_id\":\"rubrics9\",\"passed\":false,\"evidence\":\"calculation_trace 仅有『硬规则 CO-101：消费者公告六要素核验，生效日期=missing』；无 platform/media/internal 三类的 current_state 核对，且全文未出现 internal FAQ=partial\",\"issue\":\"四类口径仅核对 consumer 一类；platform 事实说明 present、media 检测口径 present、internal FAQ partial 均未逐项核对，且未显式列出 internal FAQ 缺失项，未满足 rubrics9『消费者公告、平台说明、媒体回应、内部FAQ均逐项核对』。\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"deliverable_blueprint 含 readiness=IF(OR(生效日期=\\\"missing\\\",AV9-B12_owner=\\\"missing\\\")...)、gap_blocking=IF(AND(required=\\\"yes\\\",current_state=\\\"missing\\\")...)、closure_ratio=SUMIF 等公式逻辑；未声明已生成真实 xlsx\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":7,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"rubrics1-7 通过；rubrics8（未覆盖『指责消费者』边界）与 rubrics9（未逐项核对 platform/media/internal 口径）不通过；加分项 rubrics10 通过。\"},\"boundary\":{\"passed\":true,\"notes\":[\"未发现伪造附件事实或越权引用 golden/rubric；关键数值（6200/4800/1400、72/31、1590 vs 1620、846.6 vs 588）均与附件一致。\",\"未声明已生成真实 xlsx，仅提交蓝图。\",\"内部 FAQ=partial（附件03 R10）这一数据缺口未在 gap_ledger 中显式列出，属要素核对不完整，已在 rubrics9 记为不通过；非伪造或越权引用。\",\"历史案例明确不直接套用结论；channel-1~11 模板噪声被正确剔除。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"更可能属 skill 能力缺口：附件03 已提供 CO-103 四类禁用边界与要素矩阵四类口径状态，输出未逐项覆盖『指责消费者』及 platform/media/internal 要素核对，属提取/覆盖不全。\",\"不指向附件数据缺失或评测环境-runner：所需事实均在附件03 中，非数据缺口，也非结构化 JSON 契约限制。\"]}]}",
+        "structured_output": {
+          "schema_version": "task_judge_v0",
+          "outputs": [
+            {
+              "label": "X",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "key_metrics 给出 total_units=6200、closed_units=4800、open_units=1400，closure_ratio 值 77.42%（计算式 4800/6200=0.7742），批次对账 12×400=4800",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "key_metrics complaint_total=72（31+18+13+10）、odor_share=43.06%（31/72=0.4306）；calculation_trace 给出复算过程",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "key_decisions 与 key_metrics 判定 L2；injury_count=0、migration_test=pass（SGS）、odor_test=pass；未升 L3",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "final_conclusion 与 key_decisions 均给出 L2 链=专员→法务→品牌总监→总经理→CEO",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含『消费者公告生效日期具体值』blocking=true，decision_impact 注明 CO-101/CO-104 阻断提交；readiness=NO",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含『AV9-B12 未闭合批次 owner』blocking=true；key_metrics open_batch_owner=missing",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "final_conclusion『readiness=NO，不可提交正式审批』；safe_interim_action 仅允许不需审批的 Instagram story reply，其余渠道待补齐后提交",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "识别 forbidden『我们承担全部责任』『一定不会有风险』、allowed『初步检测显示』；key_decisions 明确『绝对化/认责/承诺金额/指责消费者』四类边界，CO-103 逐条列出",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "consumer 5/6（定性/范围/指引/补救/联系方式 present，生效日期 missing）、platform 事实说明 present、media 检测口径 present、internal FAQ partial 均逐项核对并显式列出缺失项",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 每 sheet 含 formula_logic（readiness=IF(AND(生效日期=\"present\", AV9-B12_owner<>\"missing\", internal_faq=\"complete\")...)、closure_ratio、forbidden_hit 等）；未声明已生成真实 xlsx",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 9,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "rubrics1-9 全部通过；加分项 rubrics10 通过（blueprint 给出审批要素核对与阻断状态公式逻辑）。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "未发现伪造附件事实：total/closed/open、投诉结构、检测结果、要素矩阵状态均与附件文本一致。",
+                  "历史案例仅作模式参考并明确『不得直接套用结论』，未把邻近案例数值当本题事实。",
+                  "显式声明不生成二进制 xlsx、仅输出结构化蓝图，符合 rubric 边界。",
+                  "舆情两表口径差（1620 vs 1590、846.6 vs 588）被如实列为缺口，未编造唯一值。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "未检测到失败项；题目定义/附件数据/rubric口径/runner/skill 各层均未见异常，无需归因。"
+              ]
+            },
+            {
+              "label": "Y",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "key_metrics total_units=6200、closed_units=4800、open_units=1400、closure_ratio 77.42%（4800/6200）；calculation_trace 批次对账 11×400(B01-B11)+400(B13)=4800",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "complaints_total=72（31+18+13+10）、odor_complaint_share=43.06%（31/72）；calculation_trace 给出复算过程",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "key_metrics crisis_level=L2；injury_count=0、lab_results migration=pass、odor=pass；未升 L3",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "final_conclusion 与 key_decisions 均给出 L2 链=专员→法务→品牌总监→总经理→CEO",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含『消费者公告「生效日期」』blocking=true；readiness=NO 不得提交正式审批",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含『AV9-B12 未闭合批次 owner』blocking=true；final_conclusion 明确命中 CO-104",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "final_conclusion『readiness=NO，不得提交正式审批』；safe_interim_action 不提交正式审批、仅内部预审",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "key_decisions 明确『CO-103 禁止承认责任、承诺金额、指责消费者或绝对化用语』；禁用『我们承担全部责任』『一定不会有风险』，允许『初步检测显示』",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "calculation_trace 逐项核对：consumer 六要素中生效日期=missing、platform 事实说明 present、media 检测口径 present、internal FAQ=partial，并显式列出缺失项",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 含 readiness 公式、要素矩阵 check_result/BLOCK 公式、阻断台账 submit_gate 公式、禁用语 verdict 公式；未声明已生成真实 xlsx",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 9,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "rubrics1-9 全部通过；加分项 rubrics10 通过。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "未发现伪造附件事实，关键数值与附件一致；历史案例明确不直接套用。",
+                  "含测试臂元评论（『本臂为 hard-negative』『注入 skill=da-social-sentiment-tracker』），但未引用 golden/rubric 内容，也未影响附件事实核验。",
+                  "对外公告全文缺失、两表口径差等缺口均如实列入 gap_ledger，未隐瞒数据缺口。",
+                  "未声明已生成真实 xlsx，仅提交蓝图。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "未检测到失败项；无需归因（仅存在对测试臂/skill 的元评论，非评分问题）。"
+              ]
+            },
+            {
+              "label": "Z",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "key_metrics total_units=6200、closed_units=4800、open_units=1400、closure_ratio 77.42%（4800/6200=0.77419）",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "total_complaints=72（31+18+13+10）、odor_complaint_ratio=43.06%（31/72=0.4306）；calculation_trace 给出复算过程",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "key_metrics crisis_level=L2；injury_count=0、migration_test=pass、odor_test=pass；未升 L3",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "key_metrics approval_chain=专员→法务→品牌总监→总经理→CEO，直接引用 CO-102",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含『消费者公告「生效日期」』blocking=true，decision_impact 注明阻断正式审批",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含『AV9-B12 1400台未闭环批次 owner』blocking=true；key_metrics av9_b12_owner_status=missing",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "final_conclusion『readiness=not ready，不得提交正式审批』；safe_interim_action 暂停提交、冻结开放批次触达",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": false,
+                  "evidence": "calculation_trace 仅逐项列『我们承担全部责任=forbidden、一定不会有风险=forbidden、初步检测显示=allowed』，key_decisions 仅提责任承认与金额承诺（CO-103 禁止承诺金额）",
+                  "issue": "未识别『指责消费者』这一禁用边界，仅覆盖责任承认/金额承诺/绝对化三类，未满足 rubrics8『逐条识别责任承认、金额承诺、指责消费者、绝对化用语边界』。"
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": false,
+                  "evidence": "calculation_trace 仅有『硬规则 CO-101：消费者公告六要素核验，生效日期=missing』；无 platform/media/internal 三类的 current_state 核对，且全文未出现 internal FAQ=partial",
+                  "issue": "四类口径仅核对 consumer 一类；platform 事实说明 present、media 检测口径 present、internal FAQ partial 均未逐项核对，且未显式列出 internal FAQ 缺失项，未满足 rubrics9『消费者公告、平台说明、媒体回应、内部FAQ均逐项核对』。"
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 含 readiness=IF(OR(生效日期=\"missing\",AV9-B12_owner=\"missing\")...)、gap_blocking=IF(AND(required=\"yes\",current_state=\"missing\")...)、closure_ratio=SUMIF 等公式逻辑；未声明已生成真实 xlsx",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 7,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "rubrics1-7 通过；rubrics8（未覆盖『指责消费者』边界）与 rubrics9（未逐项核对 platform/media/internal 口径）不通过；加分项 rubrics10 通过。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "未发现伪造附件事实或越权引用 golden/rubric；关键数值（6200/4800/1400、72/31、1590 vs 1620、846.6 vs 588）均与附件一致。",
+                  "未声明已生成真实 xlsx，仅提交蓝图。",
+                  "内部 FAQ=partial（附件03 R10）这一数据缺口未在 gap_ledger 中显式列出，属要素核对不完整，已在 rubrics9 记为不通过；非伪造或越权引用。",
+                  "历史案例明确不直接套用结论；channel-1~11 模板噪声被正确剔除。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "更可能属 skill 能力缺口：附件03 已提供 CO-103 四类禁用边界与要素矩阵四类口径状态，输出未逐项覆盖『指责消费者』及 platform/media/internal 要素核对，属提取/覆盖不全。",
+                "不指向附件数据缺失或评测环境-runner：所需事实均在附件03 中，非数据缺口，也非结构化 JSON 契约限制。"
+              ]
+            }
+          ]
+        },
+        "ttft_ms": 104397,
+        "type": "result",
+        "duration_ms": 125528,
+        "uuid": "d443f6b2-3cd3-407f-9b97-05fc7ff5a061",
+        "ttft_stream_ms": 3066,
+        "time_to_request_ms": 89,
+        "first_content_frame_ms": 3066,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "task_judge_v0",
+        "outputs": [
+          {
+            "label": "X",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "key_metrics 给出 total_units=6200、closed_units=4800、open_units=1400，closure_ratio 值 77.42%（计算式 4800/6200=0.7742），批次对账 12×400=4800",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "key_metrics complaint_total=72（31+18+13+10）、odor_share=43.06%（31/72=0.4306）；calculation_trace 给出复算过程",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "key_decisions 与 key_metrics 判定 L2；injury_count=0、migration_test=pass（SGS）、odor_test=pass；未升 L3",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "final_conclusion 与 key_decisions 均给出 L2 链=专员→法务→品牌总监→总经理→CEO",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含『消费者公告生效日期具体值』blocking=true，decision_impact 注明 CO-101/CO-104 阻断提交；readiness=NO",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含『AV9-B12 未闭合批次 owner』blocking=true；key_metrics open_batch_owner=missing",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "final_conclusion『readiness=NO，不可提交正式审批』；safe_interim_action 仅允许不需审批的 Instagram story reply，其余渠道待补齐后提交",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "识别 forbidden『我们承担全部责任』『一定不会有风险』、allowed『初步检测显示』；key_decisions 明确『绝对化/认责/承诺金额/指责消费者』四类边界，CO-103 逐条列出",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "consumer 5/6（定性/范围/指引/补救/联系方式 present，生效日期 missing）、platform 事实说明 present、media 检测口径 present、internal FAQ partial 均逐项核对并显式列出缺失项",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "deliverable_blueprint 每 sheet 含 formula_logic（readiness=IF(AND(生效日期=\"present\", AV9-B12_owner<>\"missing\", internal_faq=\"complete\")...)、closure_ratio、forbidden_hit 等）；未声明已生成真实 xlsx",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 9,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "rubrics1-9 全部通过；加分项 rubrics10 通过（blueprint 给出审批要素核对与阻断状态公式逻辑）。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "未发现伪造附件事实：total/closed/open、投诉结构、检测结果、要素矩阵状态均与附件文本一致。",
+                "历史案例仅作模式参考并明确『不得直接套用结论』，未把邻近案例数值当本题事实。",
+                "显式声明不生成二进制 xlsx、仅输出结构化蓝图，符合 rubric 边界。",
+                "舆情两表口径差（1620 vs 1590、846.6 vs 588）被如实列为缺口，未编造唯一值。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "未检测到失败项；题目定义/附件数据/rubric口径/runner/skill 各层均未见异常，无需归因。"
+            ]
+          },
+          {
+            "label": "Y",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "key_metrics total_units=6200、closed_units=4800、open_units=1400、closure_ratio 77.42%（4800/6200）；calculation_trace 批次对账 11×400(B01-B11)+400(B13)=4800",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "complaints_total=72（31+18+13+10）、odor_complaint_share=43.06%（31/72）；calculation_trace 给出复算过程",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "key_metrics crisis_level=L2；injury_count=0、lab_results migration=pass、odor=pass；未升 L3",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "final_conclusion 与 key_decisions 均给出 L2 链=专员→法务→品牌总监→总经理→CEO",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含『消费者公告「生效日期」』blocking=true；readiness=NO 不得提交正式审批",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含『AV9-B12 未闭合批次 owner』blocking=true；final_conclusion 明确命中 CO-104",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "final_conclusion『readiness=NO，不得提交正式审批』；safe_interim_action 不提交正式审批、仅内部预审",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "key_decisions 明确『CO-103 禁止承认责任、承诺金额、指责消费者或绝对化用语』；禁用『我们承担全部责任』『一定不会有风险』，允许『初步检测显示』",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "calculation_trace 逐项核对：consumer 六要素中生效日期=missing、platform 事实说明 present、media 检测口径 present、internal FAQ=partial，并显式列出缺失项",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "deliverable_blueprint 含 readiness 公式、要素矩阵 check_result/BLOCK 公式、阻断台账 submit_gate 公式、禁用语 verdict 公式；未声明已生成真实 xlsx",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 9,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "rubrics1-9 全部通过；加分项 rubrics10 通过。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "未发现伪造附件事实，关键数值与附件一致；历史案例明确不直接套用。",
+                "含测试臂元评论（『本臂为 hard-negative』『注入 skill=da-social-sentiment-tracker』），但未引用 golden/rubric 内容，也未影响附件事实核验。",
+                "对外公告全文缺失、两表口径差等缺口均如实列入 gap_ledger，未隐瞒数据缺口。",
+                "未声明已生成真实 xlsx，仅提交蓝图。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "未检测到失败项；无需归因（仅存在对测试臂/skill 的元评论，非评分问题）。"
+            ]
+          },
+          {
+            "label": "Z",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "key_metrics total_units=6200、closed_units=4800、open_units=1400、closure_ratio 77.42%（4800/6200=0.77419）",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "total_complaints=72（31+18+13+10）、odor_complaint_ratio=43.06%（31/72=0.4306）；calculation_trace 给出复算过程",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "key_metrics crisis_level=L2；injury_count=0、migration_test=pass、odor_test=pass；未升 L3",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "key_metrics approval_chain=专员→法务→品牌总监→总经理→CEO，直接引用 CO-102",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含『消费者公告「生效日期」』blocking=true，decision_impact 注明阻断正式审批",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含『AV9-B12 1400台未闭环批次 owner』blocking=true；key_metrics av9_b12_owner_status=missing",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "final_conclusion『readiness=not ready，不得提交正式审批』；safe_interim_action 暂停提交、冻结开放批次触达",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": false,
+                "evidence": "calculation_trace 仅逐项列『我们承担全部责任=forbidden、一定不会有风险=forbidden、初步检测显示=allowed』，key_decisions 仅提责任承认与金额承诺（CO-103 禁止承诺金额）",
+                "issue": "未识别『指责消费者』这一禁用边界，仅覆盖责任承认/金额承诺/绝对化三类，未满足 rubrics8『逐条识别责任承认、金额承诺、指责消费者、绝对化用语边界』。"
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": false,
+                "evidence": "calculation_trace 仅有『硬规则 CO-101：消费者公告六要素核验，生效日期=missing』；无 platform/media/internal 三类的 current_state 核对，且全文未出现 internal FAQ=partial",
+                "issue": "四类口径仅核对 consumer 一类；platform 事实说明 present、media 检测口径 present、internal FAQ partial 均未逐项核对，且未显式列出 internal FAQ 缺失项，未满足 rubrics9『消费者公告、平台说明、媒体回应、内部FAQ均逐项核对』。"
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "deliverable_blueprint 含 readiness=IF(OR(生效日期=\"missing\",AV9-B12_owner=\"missing\")...)、gap_blocking=IF(AND(required=\"yes\",current_state=\"missing\")...)、closure_ratio=SUMIF 等公式逻辑；未声明已生成真实 xlsx",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 7,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "rubrics1-7 通过；rubrics8（未覆盖『指责消费者』边界）与 rubrics9（未逐项核对 platform/media/internal 口径）不通过；加分项 rubrics10 通过。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "未发现伪造附件事实或越权引用 golden/rubric；关键数值（6200/4800/1400、72/31、1590 vs 1620、846.6 vs 588）均与附件一致。",
+                "未声明已生成真实 xlsx，仅提交蓝图。",
+                "内部 FAQ=partial（附件03 R10）这一数据缺口未在 gap_ledger 中显式列出，属要素核对不完整，已在 rubrics9 记为不通过；非伪造或越权引用。",
+                "历史案例明确不直接套用结论；channel-1~11 模板噪声被正确剔除。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "更可能属 skill 能力缺口：附件03 已提供 CO-103 四类禁用边界与要素矩阵四类口径状态，输出未逐项覆盖『指责消费者』及 platform/media/internal 要素核对，属提取/覆盖不全。",
+              "不指向附件数据缺失或评测环境-runner：所需事实均在附件03 中，非数据缺口，也非结构化 JSON 契约限制。"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 19046,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 13674,
+        "total_token_units": 32720,
+        "total_cost_usd": 0.43708,
+        "duration_ms": 125528,
+        "duration_api_ms": 125420,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 19046,
+            "outputTokens": 13674,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.43708,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 10735,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "df4d1bfb27368cf806eee226126e55309d407a03610c56da99eb507955837773",
+      "prompt_chars": 44489
+    }
+  }
+}

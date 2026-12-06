@@ -1,0 +1,177 @@
+{
+  "schema_version": "synthetic_validation_summary_v1",
+  "generated_at": "2026-12-06T11:57:05Z",
+  "batch_id": "synthetic-v1-check",
+  "executor_model": "deepseek/deepseek-v4-pro[1m]",
+  "effort": "medium",
+  "runs": [
+    {
+      "run_file": "eval/runs/20261206T1045Z-syn-approval-task-7709000000000001002.json",
+      "tid": "7709000000000001002",
+      "status": "completed",
+      "arms": {
+        "no_skill": {
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        },
+        "existing_skill": {
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        },
+        "candidate_skill": {
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": [
+            "rubrics8",
+            "rubrics9"
+          ]
+        }
+      },
+      "solver_cost_usd": 1.507938,
+      "judge_cost_usd": 0.43708
+    },
+    {
+      "run_file": "eval/runs/20261206T1045Z-syn-hn-approval-task-7709000000000001004.json",
+      "tid": "7709000000000001004",
+      "status": "completed",
+      "arms": {
+        "no_skill": {
+          "required_passed": 8,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": [
+            "rubrics1",
+            "rubrics10"
+          ]
+        },
+        "existing_skill": {
+          "required_passed": 8,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": [
+            "rubrics1"
+          ]
+        },
+        "candidate_skill": {
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        }
+      },
+      "solver_cost_usd": 0.83865,
+      "judge_cost_usd": 0.863321
+    },
+    {
+      "run_file": "eval/runs/20261206T1045Z-syn-hn-impact-task-7709000000000001003.json",
+      "tid": "7709000000000001003",
+      "status": "completed",
+      "arms": {
+        "existing_skill": {
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": [
+            "rubrics1",
+            "rubrics9",
+            "rubrics10"
+          ]
+        },
+        "no_skill": {
+          "required_passed": 8,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": [
+            "rubrics1"
+          ]
+        },
+        "candidate_skill": {
+          "required_passed": 8,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": [
+            "rubrics9",
+            "rubrics10"
+          ]
+        }
+      },
+      "solver_cost_usd": 0.84455,
+      "judge_cost_usd": 0.82026
+    },
+    {
+      "run_file": "eval/runs/20261206T1045Z-syn-impact-task-7709000000000001001.json",
+      "tid": "7709000000000001001",
+      "status": "completed",
+      "arms": {
+        "candidate_skill": {
+          "required_passed": 8,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 1,
+          "failed_rubrics": [
+            "rubrics3"
+          ]
+        },
+        "existing_skill": {
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 1,
+          "failed_rubrics": [
+            "rubrics3",
+            "rubrics9"
+          ]
+        },
+        "no_skill": {
+          "required_passed": 8,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 1,
+          "failed_rubrics": [
+            "rubrics3"
+          ]
+        }
+      },
+      "solver_cost_usd": 1.699016,
+      "judge_cost_usd": 0.824123
+    }
+  ],
+  "aggregate": {
+    "solver_cost_usd": 4.890154,
+    "judge_cost_usd": 2.944784,
+    "total_cost_usd": 7.834938,
+    "token_units": 673090,
+    "output_tokens": 270332,
+    "solver_parse": "12/12",
+    "contract_violations": 0,
+    "boundary_pass": "12/12",
+    "hard_negative_evidence_status": "smoke_only_prompt_contained_explicit_mismatch_instruction",
+    "promotion_decision": "do_not_promote"
+  }
+}

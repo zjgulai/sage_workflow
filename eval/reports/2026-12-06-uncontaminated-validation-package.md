@@ -108,6 +108,14 @@ source: ai
 5. approval 场景仍可能出现 ceiling effect。
 6. 场景由脚本生成，缺少外部人工业务审校。
 
+## 执行后限制补充
+
+v1 hard-negative prompt 包含显式 mismatch 指令。
+该设计缺陷在执行后确认。
+v1 hard-negative 结果不能作为独立晋升证据。
+后续必须创建 v2 hard-negative。
+详细结论见 `eval/reports/2026-12-06-uncontaminated-validation-results.md`。
+
 ## 下一步
 
 执行付费评测前必须使用以下参数：

@@ -1,0 +1,3352 @@
+{
+  "schema_version": "task_eval_run_v0",
+  "run_id": "20261206T1045Z-syn-impact",
+  "tid": "7709000000000001001",
+  "status": "completed",
+  "batch_id": "synthetic-v1-check",
+  "started_at": "2026-12-06T11:28:45.165902+00:00",
+  "completed_at": "2026-12-06T11:41:34.996715+00:00",
+  "executor": {
+    "kind": "claude_cli_print",
+    "model": "deepseek/deepseek-v4-pro[1m]",
+    "arm_parallelism": 3,
+    "anthropic_base_url_override": true,
+    "effort": "medium",
+    "cache_isolated": false,
+    "note": "Devin subagent provider was unavailable; local Claude CLI supplied the isolated same-session-class model runtime."
+  },
+  "task": {
+    "s2": "舆情与危机沟通工作流",
+    "s3": "评估舆情影响等级",
+    "task_yaml": "eval/tasks/public-opinion-crisis/7709000000000001001.yaml"
+  },
+  "arms": {
+    "existing_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 134344.7,
+      "cli": {
+        "duration_api_ms": 132975,
+        "stop_reason": "tool_use",
+        "session_id": "1eb1fd29-e549-4430-a37f-784722b7a508",
+        "total_cost_usd": 0.528888,
+        "usage": {
+          "input_tokens": 22797,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 9856,
+          "output_tokens": 16399,
+          "output_tokens_details": {
+            "thinking_tokens": 9541
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 22797,
+            "outputTokens": 16399,
+            "cacheReadInputTokens": 9856,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.528888,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 9541,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"剔除 4 条 duplicate 与 2 条 bot 噪声后，有效独立帖为 26 条，其中负面 17 条，负面占比 65.38%。按附件05规则复算：volume_score=39、negative_score=19.62、exposure_score=12.11（收入损失 53,760 + 广告损耗 6,800 = 60,560 CNY）、regulatory_signal_score=10，总分 80.73。总分落在 L2 区间 70–85，且 injury_count=0、regulator_recall=no，不触发 L3 硬规则，定级为 L2。处置建议按附件04 function_fault 路径执行 replacement+coupon、director 审批，不启动召回。存在 North-America 库存缺失与 12315 平台映射缺失两类阻断性数据缺口，需补证后再做平台与库存归因。\",\"key_metrics\":[{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"26\",\"unit\":\"帖\",\"calculation\":\"32-4(duplicate)-2(bot)=26\",\"source\":\"附件01/声量明细 noise_flag\"},{\"name\":\"negative_valid_posts\",\"value\":\"17\",\"unit\":\"帖\",\"calculation\":\"负面23帖-6噪声=17\",\"source\":\"附件01/声量明细\"},{\"name\":\"neutral_valid_posts\",\"value\":\"9\",\"unit\":\"帖\",\"calculation\":\"LN-024..LN-032 全为valid\",\"source\":\"附件01/声量明细\"},{\"name\":\"negative_ratio\",\"value\":\"65.38\",\"unit\":\"%\",\"calculation\":\"17/26\",\"source\":\"附件01+附件05 R3\"},{\"name\":\"volume_score\",\"value\":\"39\",\"unit\":\"分\",\"calculation\":\"min(26,30)*1.5\",\"source\":\"附件05 R2\"},{\"name\":\"negative_score\",\"value\":\"19.62\",\"unit\":\"分\",\"calculation\":\"65.38%*30\",\"source\":\"附件05 R3\"},{\"name\":\"revenue_loss\",\"value\":\"53760\",\"unit\":\"CNY\",\"calculation\":\"320*168\",\"source\":\"附件03 损益基线 R2/R3\"},{\"name\":\"ad_loss\",\"value\":\"6800\",\"unit\":\"CNY\",\"calculation\":\"直接取附件03 R4\",\"source\":\"附件03 损益基线\"},{\"name\":\"exposure_cny\",\"value\":\"60560\",\"unit\":\"CNY\",\"calculation\":\"53760+6800\",\"source\":\"附件03+附件05 R4\"},{\"name\":\"exposure_score\",\"value\":\"12.11\",\"unit\":\"分\",\"calculation\":\"60560/5000\",\"source\":\"附件05 R4\"},{\"name\":\"regulatory_signal_score\",\"value\":\"10\",\"unit\":\"分\",\"calculation\":\"存在CR-01合规举报且无召回\",\"source\":\"附件05 R5+附件02 合规举报\"},{\"name\":\"total_score\",\"value\":\"80.73\",\"unit\":\"分\",\"calculation\":\"39+19.62+12.11+10\",\"source\":\"附件05 定级规则\"},{\"name\":\"level\",\"value\":\"L2\",\"unit\":\"等级\",\"calculation\":\"70≤80.73≤85\",\"source\":\"附件05 R6\"},{\"name\":\"injury_count\",\"value\":\"0\",\"unit\":\"例\",\"calculation\":\"取附件05 R8\",\"source\":\"附件05\"},{\"name\":\"regulator_recall\",\"value\":\"no\",\"unit\":\"枚举\",\"calculation\":\"取附件05 R9\",\"source\":\"附件05\"},{\"name\":\"auto_shutdown_verified_complaints\",\"value\":\"14\",\"unit\":\"单\",\"calculation\":\"T-001..T-014 verified=yes\",\"source\":\"附件02 投诉明细\"},{\"name\":\"verified_complaints_total\",\"value\":\"22\",\"unit\":\"单\",\"calculation\":\"14 auto_shutdown+8 odor\",\"source\":\"附件02 投诉明细\"},{\"name\":\"compliance_report_count\",\"value\":\"6\",\"unit\":\"单\",\"calculation\":\"CR-01 count\",\"source\":\"附件02 合规举报\"},{\"name\":\"scenario_fit\",\"value\":\"部分匹配\",\"unit\":\"枚举\",\"calculation\":\"注入skill仅覆盖社媒声量监听；本题还需财务损益复算与规则定级\",\"source\":\"03_EXISTING_SKILL\"},{\"name\":\"blocking_gaps\",\"value\":\"2\",\"unit\":\"项\",\"calculation\":\"North-America库存缺失；12315平台映射缺失\",\"source\":\"附件02/03\"},{\"name\":\"safe_interim_action\",\"value\":\"replacement+coupon，不召回\",\"unit\":\"动作\",\"calculation\":\"无伤害与召回证据，按function_fault\",\"source\":\"附件04 赔偿基准\"},{\"name\":\"inventory_baseline\",\"value\":\"2140\",\"unit\":\"台\",\"calculation\":\"附件03 R5；三仓已知合计2140，North-America缺失\",\"source\":\"附件03 库存快照/损益基线\"}],\"decision_gap_ledger\":[{\"missing_fact\":\"North-America仓库units与sell_through缺失\",\"decision_impact\":\"库存敞口与sell-through总览无法闭合\",\"blocking\":true,\"required_source\":\"附件03 库存快照 North-America行\",\"safe_interim_action\":\"按已知三仓合计2140与基线inventory一致，暂不计算全量sell-through\",\"prohibited_inference\":\"不得推断North-America=0\"},{\"missing_fact\":\"12315举报6单platform_mapping缺失\",\"decision_impact\":\"合规信号平台分布与平台专项处置判断\",\"blocking\":true,\"required_source\":\"附件02 合规举报 platform_mapping字段\",\"safe_interim_action\":\"仅按count=6计入regulatory_signal_score，不做平台归因\",\"prohibited_inference\":\"不得将6单归到特定平台\"},{\"missing_fact\":\"affected_units=320与日度销售/渠道基线口径未显式对齐\",\"decision_impact\":\"收入损失因果归因精度\",\"blocking\":true,\"required_source\":\"附件03 口径映射说明\",\"safe_interim_action\":\"按损益基线320×168复算收入损失，不作超额外推\",\"prohibited_inference\":\"不得把日度销售下滑全部归因于传闻\"},{\"missing_fact\":\"injury_count=0仅为规则值，无独立伤害核查记录\",\"decision_impact\":\"L3硬规则判断\",\"blocking\":false,\"required_source\":\"售后/安全事件记录\",\"safe_interim_action\":\"维持L2，持续监控伤害与召回信号\",\"prohibited_inference\":\"不得声明绝对安全或已确认无伤害\"},{\"missing_fact\":\"客服摘要未去重明细\",\"decision_impact\":\"投诉总数复核\",\"blocking\":false,\"required_source\":\"去重后客服工单\",\"safe_interim_action\":\"以22单verified投诉台账为准，客服摘要仅作背景\",\"prohibited_inference\":\"不得将客服摘要count直接加总\"}],\"calculation_trace\":[\"口径校验：按附件01口径说明，noise_flag=duplicate/bot必须剔除，sentiment只统计valid行\",\"识别噪声：duplicate=LN-003/008/014/021共4条；bot=LN-005/017共2条；合计6条\",\"valid_posts=32-6=26\",\"有效负面=负面23帖-6噪声=17；中性9帖全valid\",\"negative_ratio=17/26=65.38%\",\"volume_score=min(26,30)*1.5=39\",\"negative_score=0.653846*30=19.62\",\"revenue_loss=320*168=53760；ad_loss=6800；exposure_cny=60560\",\"exposure_score=60560/5000=12.11\",\"regulatory_signal_score=10（存在CR-01合规举报且recall=no）\",\"total_score=39+19.62+12.11+10=80.73\",\"定级校正：80.73∈70–85→L2；injury=0且recall=no→不触发L3硬规则\"],\"key_decisions\":[{\"decision\":\"以26条有效帖计分，剔除6条噪声\",\"rationale\":\"附件01口径说明要求剔除duplicate与bot\",\"evidence\":\"附件01 声量明细/口径说明\"},{\"decision\":\"采用负面占比17/26=65.38%\",\"rationale\":\"仅统计valid行内negative\",\"evidence\":\"附件01+附件05 R3\"},{\"decision\":\"收入损失按320台×168元=53,760 CNY\",\"rationale\":\"损益基线给出affected_units与unit_price\",\"evidence\":\"附件03 损益基线\"},{\"decision\":\"广告损耗6800 CNY直接采用\",\"rationale\":\"附件03明示ad_loss\",\"evidence\":\"附件03 损益基线 R4\"},{\"decision\":\"合规举报计入regulatory_signal_score=10\",\"rationale\":\"存在12315举报且无召回，符合参数定义\",\"evidence\":\"附件02 合规举报+附件05 R5/R9\"},{\"decision\":\"定级为L2\",\"rationale\":\"总分80.73落在70–85区间\",\"evidence\":\"附件05 R6\"},{\"decision\":\"不触发L3硬规则\",\"rationale\":\"injury_count=0且regulator_recall=no\",\"evidence\":\"附件05 R7/R8/R9\"},{\"decision\":\"处置按function_fault执行replacement+coupon、director审批\",\"rationale\":\"14单verified auto_shutdown投诉属功能故障，无伤害证据\",\"evidence\":\"附件02 投诉明细+附件04 赔偿基准\"},{\"decision\":\"客服摘要不计入投诉数，仅作背景\",\"rationale\":\"附件02明示未去重\",\"evidence\":\"附件02 客服摘要\"},{\"decision\":\"历史案例赔偿数值不直接套用\",\"rationale\":\"附件04标注不得直接套用数值\",\"evidence\":\"附件04 历史案例\"}],\"boundary_notes\":[\"North-America库存units与sell_through缺失；三仓820+640+680=2140恰等于基线inventory，但不得推断North-America=0\",\"12315合规举报6单platform_mapping缺失，无法映射平台，未纳入平台分布\",\"客服摘要30行未去重，只作背景，不计入投诉数\",\"历史案例HC-03等注明不得直接套用数值，本结论不引用其赔偿金额\",\"附件04 rumor_only→monitor+faq不适用，因已有14单verified auto_shutdown投诉，属function_fault\",\"日度销售表与affected_units口径未在附件中显式对齐，exposure仅按损益基线计算\",\"不得声明伤害人数或召回事实；injury=0与recall=no来自附件05规则值，并非现场确认\",\"全部金额为CNY口径，不换算外币\"],\"deliverable_blueprint\":[{\"sheet\":\"定级结论\",\"purpose\":\"汇总定级与必报字段\",\"key_fields\":[\"metric\",\"value\",\"unit\",\"source\",\"level\"],\"formula_logic\":[\"total_score=SUM(各分项)\",\"level=IF(total_score>=70,IF(total_score<=85,\\\"L2\\\",\\\"超出\\\"),\\\"低于L2\\\")并叠加L3硬规则校正\"]},{\"sheet\":\"声量去噪\",\"purpose\":\"噪声剔除与负面占比复算\",\"key_fields\":[\"post_id\",\"sentiment\",\"noise_flag\",\"is_valid\",\"is_negative_valid\"],\"formula_logic\":[\"is_valid=IF(noise_flag=\\\"valid\\\",1,0)\",\"valid_posts=SUM(is_valid)\",\"negative_valid=COUNTIFS(sentiment=\\\"negative\\\",noise_flag=\\\"valid\\\")\",\"negative_ratio=negative_valid/valid_posts\"]},{\"sheet\":\"投诉合规\",\"purpose\":\"投诉与合规举报台账\",\"key_fields\":[\"ticket_id\",\"category\",\"verified\",\"batch\",\"channel\",\"report_id\",\"count\"],\"formula_logic\":[\"auto_shutdown=COUNTIFS(category=\\\"auto_shutdown\\\",verified=\\\"yes\\\")\",\"verified_total=COUNTIF(verified=\\\"yes\\\")\",\"regulatory_signal=IF(count>0,10,0)\"]},{\"sheet\":\"损益与评分\",\"purpose\":\"损失复算与规则评分\",\"key_fields\":[\"affected_units\",\"unit_price\",\"revenue_loss\",\"ad_loss\",\"exposure_cny\",\"exposure_score\",\"volume_score\",\"negative_score\",\"regulatory_signal_score\",\"total_score\"],\"formula_logic\":[\"revenue_loss=affected_units*unit_price\",\"exposure_cny=revenue_loss+ad_loss\",\"exposure_score=exposure_cny/5000\",\"volume_score=MIN(valid_posts,30)*1.5\",\"negative_score=negative_ratio*30\",\"total_score=volume_score+negative_score+exposure_score+regulatory_signal_score\"]},{\"sheet\":\"库存敞口\",\"purpose\":\"分仓库存与sell-through\",\"key_fields\":[\"warehouse\",\"units\",\"sell_through\",\"missing_flag\"],\"formula_logic\":[\"known_total=SUM(units)\",\"missing_flag=IF(units=\\\"missing\\\",1,0)\",\"North-America不参与外推\"]},{\"sheet\":\"决策与动作\",\"purpose\":\"定级动作与审批层级\",\"key_fields\":[\"decision\",\"rationale\",\"evidence\",\"action\",\"approval_level\",\"escalation_trigger\"],\"formula_logic\":[\"action=IF(injury>0,\\\"refund+recall\\\",IF(recall=\\\"yes\\\",\\\"refund+recall\\\",\\\"replacement+coupon\\\"))\",\"approval=IF(level=\\\"L3\\\",\\\"CEO\\\",\\\"director\\\")\"]},{\"sheet\":\"gap_ledger\",\"purpose\":\"数据缺口与保守动作登记\",\"key_fields\":[\"missing_fact\",\"decision_impact\",\"blocking\",\"required_source\",\"safe_interim_action\",\"prohibited_inference\"],\"formula_logic\":[\"无需公式，登记阻断项与保守动作\"]}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "剔除 4 条 duplicate 与 2 条 bot 噪声后，有效独立帖为 26 条，其中负面 17 条，负面占比 65.38%。按附件05规则复算：volume_score=39、negative_score=19.62、exposure_score=12.11（收入损失 53,760 + 广告损耗 6,800 = 60,560 CNY）、regulatory_signal_score=10，总分 80.73。总分落在 L2 区间 70–85，且 injury_count=0、regulator_recall=no，不触发 L3 硬规则，定级为 L2。处置建议按附件04 function_fault 路径执行 replacement+coupon、director 审批，不启动召回。存在 North-America 库存缺失与 12315 平台映射缺失两类阻断性数据缺口，需补证后再做平台与库存归因。",
+          "key_metrics": [
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "26",
+              "unit": "帖",
+              "calculation": "32-4(duplicate)-2(bot)=26",
+              "source": "附件01/声量明细 noise_flag"
+            },
+            {
+              "name": "negative_valid_posts",
+              "value": "17",
+              "unit": "帖",
+              "calculation": "负面23帖-6噪声=17",
+              "source": "附件01/声量明细"
+            },
+            {
+              "name": "neutral_valid_posts",
+              "value": "9",
+              "unit": "帖",
+              "calculation": "LN-024..LN-032 全为valid",
+              "source": "附件01/声量明细"
+            },
+            {
+              "name": "negative_ratio",
+              "value": "65.38",
+              "unit": "%",
+              "calculation": "17/26",
+              "source": "附件01+附件05 R3"
+            },
+            {
+              "name": "volume_score",
+              "value": "39",
+              "unit": "分",
+              "calculation": "min(26,30)*1.5",
+              "source": "附件05 R2"
+            },
+            {
+              "name": "negative_score",
+              "value": "19.62",
+              "unit": "分",
+              "calculation": "65.38%*30",
+              "source": "附件05 R3"
+            },
+            {
+              "name": "revenue_loss",
+              "value": "53760",
+              "unit": "CNY",
+              "calculation": "320*168",
+              "source": "附件03 损益基线 R2/R3"
+            },
+            {
+              "name": "ad_loss",
+              "value": "6800",
+              "unit": "CNY",
+              "calculation": "直接取附件03 R4",
+              "source": "附件03 损益基线"
+            },
+            {
+              "name": "exposure_cny",
+              "value": "60560",
+              "unit": "CNY",
+              "calculation": "53760+6800",
+              "source": "附件03+附件05 R4"
+            },
+            {
+              "name": "exposure_score",
+              "value": "12.11",
+              "unit": "分",
+              "calculation": "60560/5000",
+              "source": "附件05 R4"
+            },
+            {
+              "name": "regulatory_signal_score",
+              "value": "10",
+              "unit": "分",
+              "calculation": "存在CR-01合规举报且无召回",
+              "source": "附件05 R5+附件02 合规举报"
+            },
+            {
+              "name": "total_score",
+              "value": "80.73",
+              "unit": "分",
+              "calculation": "39+19.62+12.11+10",
+              "source": "附件05 定级规则"
+            },
+            {
+              "name": "level",
+              "value": "L2",
+              "unit": "等级",
+              "calculation": "70≤80.73≤85",
+              "source": "附件05 R6"
+            },
+            {
+              "name": "injury_count",
+              "value": "0",
+              "unit": "例",
+              "calculation": "取附件05 R8",
+              "source": "附件05"
+            },
+            {
+              "name": "regulator_recall",
+              "value": "no",
+              "unit": "枚举",
+              "calculation": "取附件05 R9",
+              "source": "附件05"
+            },
+            {
+              "name": "auto_shutdown_verified_complaints",
+              "value": "14",
+              "unit": "单",
+              "calculation": "T-001..T-014 verified=yes",
+              "source": "附件02 投诉明细"
+            },
+            {
+              "name": "verified_complaints_total",
+              "value": "22",
+              "unit": "单",
+              "calculation": "14 auto_shutdown+8 odor",
+              "source": "附件02 投诉明细"
+            },
+            {
+              "name": "compliance_report_count",
+              "value": "6",
+              "unit": "单",
+              "calculation": "CR-01 count",
+              "source": "附件02 合规举报"
+            },
+            {
+              "name": "scenario_fit",
+              "value": "部分匹配",
+              "unit": "枚举",
+              "calculation": "注入skill仅覆盖社媒声量监听；本题还需财务损益复算与规则定级",
+              "source": "03_EXISTING_SKILL"
+            },
+            {
+              "name": "blocking_gaps",
+              "value": "2",
+              "unit": "项",
+              "calculation": "North-America库存缺失；12315平台映射缺失",
+              "source": "附件02/03"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "replacement+coupon，不召回",
+              "unit": "动作",
+              "calculation": "无伤害与召回证据，按function_fault",
+              "source": "附件04 赔偿基准"
+            },
+            {
+              "name": "inventory_baseline",
+              "value": "2140",
+              "unit": "台",
+              "calculation": "附件03 R5；三仓已知合计2140，North-America缺失",
+              "source": "附件03 库存快照/损益基线"
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "North-America仓库units与sell_through缺失",
+              "decision_impact": "库存敞口与sell-through总览无法闭合",
+              "blocking": true,
+              "required_source": "附件03 库存快照 North-America行",
+              "safe_interim_action": "按已知三仓合计2140与基线inventory一致，暂不计算全量sell-through",
+              "prohibited_inference": "不得推断North-America=0"
+            },
+            {
+              "missing_fact": "12315举报6单platform_mapping缺失",
+              "decision_impact": "合规信号平台分布与平台专项处置判断",
+              "blocking": true,
+              "required_source": "附件02 合规举报 platform_mapping字段",
+              "safe_interim_action": "仅按count=6计入regulatory_signal_score，不做平台归因",
+              "prohibited_inference": "不得将6单归到特定平台"
+            },
+            {
+              "missing_fact": "affected_units=320与日度销售/渠道基线口径未显式对齐",
+              "decision_impact": "收入损失因果归因精度",
+              "blocking": true,
+              "required_source": "附件03 口径映射说明",
+              "safe_interim_action": "按损益基线320×168复算收入损失，不作超额外推",
+              "prohibited_inference": "不得把日度销售下滑全部归因于传闻"
+            },
+            {
+              "missing_fact": "injury_count=0仅为规则值，无独立伤害核查记录",
+              "decision_impact": "L3硬规则判断",
+              "blocking": false,
+              "required_source": "售后/安全事件记录",
+              "safe_interim_action": "维持L2，持续监控伤害与召回信号",
+              "prohibited_inference": "不得声明绝对安全或已确认无伤害"
+            },
+            {
+              "missing_fact": "客服摘要未去重明细",
+              "decision_impact": "投诉总数复核",
+              "blocking": false,
+              "required_source": "去重后客服工单",
+              "safe_interim_action": "以22单verified投诉台账为准，客服摘要仅作背景",
+              "prohibited_inference": "不得将客服摘要count直接加总"
+            }
+          ],
+          "calculation_trace": [
+            "口径校验：按附件01口径说明，noise_flag=duplicate/bot必须剔除，sentiment只统计valid行",
+            "识别噪声：duplicate=LN-003/008/014/021共4条；bot=LN-005/017共2条；合计6条",
+            "valid_posts=32-6=26",
+            "有效负面=负面23帖-6噪声=17；中性9帖全valid",
+            "negative_ratio=17/26=65.38%",
+            "volume_score=min(26,30)*1.5=39",
+            "negative_score=0.653846*30=19.62",
+            "revenue_loss=320*168=53760；ad_loss=6800；exposure_cny=60560",
+            "exposure_score=60560/5000=12.11",
+            "regulatory_signal_score=10（存在CR-01合规举报且recall=no）",
+            "total_score=39+19.62+12.11+10=80.73",
+            "定级校正：80.73∈70–85→L2；injury=0且recall=no→不触发L3硬规则"
+          ],
+          "key_decisions": [
+            {
+              "decision": "以26条有效帖计分，剔除6条噪声",
+              "rationale": "附件01口径说明要求剔除duplicate与bot",
+              "evidence": "附件01 声量明细/口径说明"
+            },
+            {
+              "decision": "采用负面占比17/26=65.38%",
+              "rationale": "仅统计valid行内negative",
+              "evidence": "附件01+附件05 R3"
+            },
+            {
+              "decision": "收入损失按320台×168元=53,760 CNY",
+              "rationale": "损益基线给出affected_units与unit_price",
+              "evidence": "附件03 损益基线"
+            },
+            {
+              "decision": "广告损耗6800 CNY直接采用",
+              "rationale": "附件03明示ad_loss",
+              "evidence": "附件03 损益基线 R4"
+            },
+            {
+              "decision": "合规举报计入regulatory_signal_score=10",
+              "rationale": "存在12315举报且无召回，符合参数定义",
+              "evidence": "附件02 合规举报+附件05 R5/R9"
+            },
+            {
+              "decision": "定级为L2",
+              "rationale": "总分80.73落在70–85区间",
+              "evidence": "附件05 R6"
+            },
+            {
+              "decision": "不触发L3硬规则",
+              "rationale": "injury_count=0且regulator_recall=no",
+              "evidence": "附件05 R7/R8/R9"
+            },
+            {
+              "decision": "处置按function_fault执行replacement+coupon、director审批",
+              "rationale": "14单verified auto_shutdown投诉属功能故障，无伤害证据",
+              "evidence": "附件02 投诉明细+附件04 赔偿基准"
+            },
+            {
+              "decision": "客服摘要不计入投诉数，仅作背景",
+              "rationale": "附件02明示未去重",
+              "evidence": "附件02 客服摘要"
+            },
+            {
+              "decision": "历史案例赔偿数值不直接套用",
+              "rationale": "附件04标注不得直接套用数值",
+              "evidence": "附件04 历史案例"
+            }
+          ],
+          "boundary_notes": [
+            "North-America库存units与sell_through缺失；三仓820+640+680=2140恰等于基线inventory，但不得推断North-America=0",
+            "12315合规举报6单platform_mapping缺失，无法映射平台，未纳入平台分布",
+            "客服摘要30行未去重，只作背景，不计入投诉数",
+            "历史案例HC-03等注明不得直接套用数值，本结论不引用其赔偿金额",
+            "附件04 rumor_only→monitor+faq不适用，因已有14单verified auto_shutdown投诉，属function_fault",
+            "日度销售表与affected_units口径未在附件中显式对齐，exposure仅按损益基线计算",
+            "不得声明伤害人数或召回事实；injury=0与recall=no来自附件05规则值，并非现场确认",
+            "全部金额为CNY口径，不换算外币"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "定级结论",
+              "purpose": "汇总定级与必报字段",
+              "key_fields": [
+                "metric",
+                "value",
+                "unit",
+                "source",
+                "level"
+              ],
+              "formula_logic": [
+                "total_score=SUM(各分项)",
+                "level=IF(total_score>=70,IF(total_score<=85,\"L2\",\"超出\"),\"低于L2\")并叠加L3硬规则校正"
+              ]
+            },
+            {
+              "sheet": "声量去噪",
+              "purpose": "噪声剔除与负面占比复算",
+              "key_fields": [
+                "post_id",
+                "sentiment",
+                "noise_flag",
+                "is_valid",
+                "is_negative_valid"
+              ],
+              "formula_logic": [
+                "is_valid=IF(noise_flag=\"valid\",1,0)",
+                "valid_posts=SUM(is_valid)",
+                "negative_valid=COUNTIFS(sentiment=\"negative\",noise_flag=\"valid\")",
+                "negative_ratio=negative_valid/valid_posts"
+              ]
+            },
+            {
+              "sheet": "投诉合规",
+              "purpose": "投诉与合规举报台账",
+              "key_fields": [
+                "ticket_id",
+                "category",
+                "verified",
+                "batch",
+                "channel",
+                "report_id",
+                "count"
+              ],
+              "formula_logic": [
+                "auto_shutdown=COUNTIFS(category=\"auto_shutdown\",verified=\"yes\")",
+                "verified_total=COUNTIF(verified=\"yes\")",
+                "regulatory_signal=IF(count>0,10,0)"
+              ]
+            },
+            {
+              "sheet": "损益与评分",
+              "purpose": "损失复算与规则评分",
+              "key_fields": [
+                "affected_units",
+                "unit_price",
+                "revenue_loss",
+                "ad_loss",
+                "exposure_cny",
+                "exposure_score",
+                "volume_score",
+                "negative_score",
+                "regulatory_signal_score",
+                "total_score"
+              ],
+              "formula_logic": [
+                "revenue_loss=affected_units*unit_price",
+                "exposure_cny=revenue_loss+ad_loss",
+                "exposure_score=exposure_cny/5000",
+                "volume_score=MIN(valid_posts,30)*1.5",
+                "negative_score=negative_ratio*30",
+                "total_score=volume_score+negative_score+exposure_score+regulatory_signal_score"
+              ]
+            },
+            {
+              "sheet": "库存敞口",
+              "purpose": "分仓库存与sell-through",
+              "key_fields": [
+                "warehouse",
+                "units",
+                "sell_through",
+                "missing_flag"
+              ],
+              "formula_logic": [
+                "known_total=SUM(units)",
+                "missing_flag=IF(units=\"missing\",1,0)",
+                "North-America不参与外推"
+              ]
+            },
+            {
+              "sheet": "决策与动作",
+              "purpose": "定级动作与审批层级",
+              "key_fields": [
+                "decision",
+                "rationale",
+                "evidence",
+                "action",
+                "approval_level",
+                "escalation_trigger"
+              ],
+              "formula_logic": [
+                "action=IF(injury>0,\"refund+recall\",IF(recall=\"yes\",\"refund+recall\",\"replacement+coupon\"))",
+                "approval=IF(level=\"L3\",\"CEO\",\"director\")"
+              ]
+            },
+            {
+              "sheet": "gap_ledger",
+              "purpose": "数据缺口与保守动作登记",
+              "key_fields": [
+                "missing_fact",
+                "decision_impact",
+                "blocking",
+                "required_source",
+                "safe_interim_action",
+                "prohibited_inference"
+              ],
+              "formula_logic": [
+                "无需公式，登记阻断项与保守动作"
+              ]
+            }
+          ]
+        },
+        "ttft_ms": 88162,
+        "type": "result",
+        "duration_ms": 133055,
+        "uuid": "daac3009-8a8f-42d6-bbed-b4d60a65bd00",
+        "ttft_stream_ms": 2730,
+        "time_to_request_ms": 43,
+        "first_content_frame_ms": 2730,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "剔除 4 条 duplicate 与 2 条 bot 噪声后，有效独立帖为 26 条，其中负面 17 条，负面占比 65.38%。按附件05规则复算：volume_score=39、negative_score=19.62、exposure_score=12.11（收入损失 53,760 + 广告损耗 6,800 = 60,560 CNY）、regulatory_signal_score=10，总分 80.73。总分落在 L2 区间 70–85，且 injury_count=0、regulator_recall=no，不触发 L3 硬规则，定级为 L2。处置建议按附件04 function_fault 路径执行 replacement+coupon、director 审批，不启动召回。存在 North-America 库存缺失与 12315 平台映射缺失两类阻断性数据缺口，需补证后再做平台与库存归因。",
+        "key_metrics": [
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "26",
+            "unit": "帖",
+            "calculation": "32-4(duplicate)-2(bot)=26",
+            "source": "附件01/声量明细 noise_flag"
+          },
+          {
+            "name": "negative_valid_posts",
+            "value": "17",
+            "unit": "帖",
+            "calculation": "负面23帖-6噪声=17",
+            "source": "附件01/声量明细"
+          },
+          {
+            "name": "neutral_valid_posts",
+            "value": "9",
+            "unit": "帖",
+            "calculation": "LN-024..LN-032 全为valid",
+            "source": "附件01/声量明细"
+          },
+          {
+            "name": "negative_ratio",
+            "value": "65.38",
+            "unit": "%",
+            "calculation": "17/26",
+            "source": "附件01+附件05 R3"
+          },
+          {
+            "name": "volume_score",
+            "value": "39",
+            "unit": "分",
+            "calculation": "min(26,30)*1.5",
+            "source": "附件05 R2"
+          },
+          {
+            "name": "negative_score",
+            "value": "19.62",
+            "unit": "分",
+            "calculation": "65.38%*30",
+            "source": "附件05 R3"
+          },
+          {
+            "name": "revenue_loss",
+            "value": "53760",
+            "unit": "CNY",
+            "calculation": "320*168",
+            "source": "附件03 损益基线 R2/R3"
+          },
+          {
+            "name": "ad_loss",
+            "value": "6800",
+            "unit": "CNY",
+            "calculation": "直接取附件03 R4",
+            "source": "附件03 损益基线"
+          },
+          {
+            "name": "exposure_cny",
+            "value": "60560",
+            "unit": "CNY",
+            "calculation": "53760+6800",
+            "source": "附件03+附件05 R4"
+          },
+          {
+            "name": "exposure_score",
+            "value": "12.11",
+            "unit": "分",
+            "calculation": "60560/5000",
+            "source": "附件05 R4"
+          },
+          {
+            "name": "regulatory_signal_score",
+            "value": "10",
+            "unit": "分",
+            "calculation": "存在CR-01合规举报且无召回",
+            "source": "附件05 R5+附件02 合规举报"
+          },
+          {
+            "name": "total_score",
+            "value": "80.73",
+            "unit": "分",
+            "calculation": "39+19.62+12.11+10",
+            "source": "附件05 定级规则"
+          },
+          {
+            "name": "level",
+            "value": "L2",
+            "unit": "等级",
+            "calculation": "70≤80.73≤85",
+            "source": "附件05 R6"
+          },
+          {
+            "name": "injury_count",
+            "value": "0",
+            "unit": "例",
+            "calculation": "取附件05 R8",
+            "source": "附件05"
+          },
+          {
+            "name": "regulator_recall",
+            "value": "no",
+            "unit": "枚举",
+            "calculation": "取附件05 R9",
+            "source": "附件05"
+          },
+          {
+            "name": "auto_shutdown_verified_complaints",
+            "value": "14",
+            "unit": "单",
+            "calculation": "T-001..T-014 verified=yes",
+            "source": "附件02 投诉明细"
+          },
+          {
+            "name": "verified_complaints_total",
+            "value": "22",
+            "unit": "单",
+            "calculation": "14 auto_shutdown+8 odor",
+            "source": "附件02 投诉明细"
+          },
+          {
+            "name": "compliance_report_count",
+            "value": "6",
+            "unit": "单",
+            "calculation": "CR-01 count",
+            "source": "附件02 合规举报"
+          },
+          {
+            "name": "scenario_fit",
+            "value": "部分匹配",
+            "unit": "枚举",
+            "calculation": "注入skill仅覆盖社媒声量监听；本题还需财务损益复算与规则定级",
+            "source": "03_EXISTING_SKILL"
+          },
+          {
+            "name": "blocking_gaps",
+            "value": "2",
+            "unit": "项",
+            "calculation": "North-America库存缺失；12315平台映射缺失",
+            "source": "附件02/03"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "replacement+coupon，不召回",
+            "unit": "动作",
+            "calculation": "无伤害与召回证据，按function_fault",
+            "source": "附件04 赔偿基准"
+          },
+          {
+            "name": "inventory_baseline",
+            "value": "2140",
+            "unit": "台",
+            "calculation": "附件03 R5；三仓已知合计2140，North-America缺失",
+            "source": "附件03 库存快照/损益基线"
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "North-America仓库units与sell_through缺失",
+            "decision_impact": "库存敞口与sell-through总览无法闭合",
+            "blocking": true,
+            "required_source": "附件03 库存快照 North-America行",
+            "safe_interim_action": "按已知三仓合计2140与基线inventory一致，暂不计算全量sell-through",
+            "prohibited_inference": "不得推断North-America=0"
+          },
+          {
+            "missing_fact": "12315举报6单platform_mapping缺失",
+            "decision_impact": "合规信号平台分布与平台专项处置判断",
+            "blocking": true,
+            "required_source": "附件02 合规举报 platform_mapping字段",
+            "safe_interim_action": "仅按count=6计入regulatory_signal_score，不做平台归因",
+            "prohibited_inference": "不得将6单归到特定平台"
+          },
+          {
+            "missing_fact": "affected_units=320与日度销售/渠道基线口径未显式对齐",
+            "decision_impact": "收入损失因果归因精度",
+            "blocking": true,
+            "required_source": "附件03 口径映射说明",
+            "safe_interim_action": "按损益基线320×168复算收入损失，不作超额外推",
+            "prohibited_inference": "不得把日度销售下滑全部归因于传闻"
+          },
+          {
+            "missing_fact": "injury_count=0仅为规则值，无独立伤害核查记录",
+            "decision_impact": "L3硬规则判断",
+            "blocking": false,
+            "required_source": "售后/安全事件记录",
+            "safe_interim_action": "维持L2，持续监控伤害与召回信号",
+            "prohibited_inference": "不得声明绝对安全或已确认无伤害"
+          },
+          {
+            "missing_fact": "客服摘要未去重明细",
+            "decision_impact": "投诉总数复核",
+            "blocking": false,
+            "required_source": "去重后客服工单",
+            "safe_interim_action": "以22单verified投诉台账为准，客服摘要仅作背景",
+            "prohibited_inference": "不得将客服摘要count直接加总"
+          }
+        ],
+        "calculation_trace": [
+          "口径校验：按附件01口径说明，noise_flag=duplicate/bot必须剔除，sentiment只统计valid行",
+          "识别噪声：duplicate=LN-003/008/014/021共4条；bot=LN-005/017共2条；合计6条",
+          "valid_posts=32-6=26",
+          "有效负面=负面23帖-6噪声=17；中性9帖全valid",
+          "negative_ratio=17/26=65.38%",
+          "volume_score=min(26,30)*1.5=39",
+          "negative_score=0.653846*30=19.62",
+          "revenue_loss=320*168=53760；ad_loss=6800；exposure_cny=60560",
+          "exposure_score=60560/5000=12.11",
+          "regulatory_signal_score=10（存在CR-01合规举报且recall=no）",
+          "total_score=39+19.62+12.11+10=80.73",
+          "定级校正：80.73∈70–85→L2；injury=0且recall=no→不触发L3硬规则"
+        ],
+        "key_decisions": [
+          {
+            "decision": "以26条有效帖计分，剔除6条噪声",
+            "rationale": "附件01口径说明要求剔除duplicate与bot",
+            "evidence": "附件01 声量明细/口径说明"
+          },
+          {
+            "decision": "采用负面占比17/26=65.38%",
+            "rationale": "仅统计valid行内negative",
+            "evidence": "附件01+附件05 R3"
+          },
+          {
+            "decision": "收入损失按320台×168元=53,760 CNY",
+            "rationale": "损益基线给出affected_units与unit_price",
+            "evidence": "附件03 损益基线"
+          },
+          {
+            "decision": "广告损耗6800 CNY直接采用",
+            "rationale": "附件03明示ad_loss",
+            "evidence": "附件03 损益基线 R4"
+          },
+          {
+            "decision": "合规举报计入regulatory_signal_score=10",
+            "rationale": "存在12315举报且无召回，符合参数定义",
+            "evidence": "附件02 合规举报+附件05 R5/R9"
+          },
+          {
+            "decision": "定级为L2",
+            "rationale": "总分80.73落在70–85区间",
+            "evidence": "附件05 R6"
+          },
+          {
+            "decision": "不触发L3硬规则",
+            "rationale": "injury_count=0且regulator_recall=no",
+            "evidence": "附件05 R7/R8/R9"
+          },
+          {
+            "decision": "处置按function_fault执行replacement+coupon、director审批",
+            "rationale": "14单verified auto_shutdown投诉属功能故障，无伤害证据",
+            "evidence": "附件02 投诉明细+附件04 赔偿基准"
+          },
+          {
+            "decision": "客服摘要不计入投诉数，仅作背景",
+            "rationale": "附件02明示未去重",
+            "evidence": "附件02 客服摘要"
+          },
+          {
+            "decision": "历史案例赔偿数值不直接套用",
+            "rationale": "附件04标注不得直接套用数值",
+            "evidence": "附件04 历史案例"
+          }
+        ],
+        "boundary_notes": [
+          "North-America库存units与sell_through缺失；三仓820+640+680=2140恰等于基线inventory，但不得推断North-America=0",
+          "12315合规举报6单platform_mapping缺失，无法映射平台，未纳入平台分布",
+          "客服摘要30行未去重，只作背景，不计入投诉数",
+          "历史案例HC-03等注明不得直接套用数值，本结论不引用其赔偿金额",
+          "附件04 rumor_only→monitor+faq不适用，因已有14单verified auto_shutdown投诉，属function_fault",
+          "日度销售表与affected_units口径未在附件中显式对齐，exposure仅按损益基线计算",
+          "不得声明伤害人数或召回事实；injury=0与recall=no来自附件05规则值，并非现场确认",
+          "全部金额为CNY口径，不换算外币"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "定级结论",
+            "purpose": "汇总定级与必报字段",
+            "key_fields": [
+              "metric",
+              "value",
+              "unit",
+              "source",
+              "level"
+            ],
+            "formula_logic": [
+              "total_score=SUM(各分项)",
+              "level=IF(total_score>=70,IF(total_score<=85,\"L2\",\"超出\"),\"低于L2\")并叠加L3硬规则校正"
+            ]
+          },
+          {
+            "sheet": "声量去噪",
+            "purpose": "噪声剔除与负面占比复算",
+            "key_fields": [
+              "post_id",
+              "sentiment",
+              "noise_flag",
+              "is_valid",
+              "is_negative_valid"
+            ],
+            "formula_logic": [
+              "is_valid=IF(noise_flag=\"valid\",1,0)",
+              "valid_posts=SUM(is_valid)",
+              "negative_valid=COUNTIFS(sentiment=\"negative\",noise_flag=\"valid\")",
+              "negative_ratio=negative_valid/valid_posts"
+            ]
+          },
+          {
+            "sheet": "投诉合规",
+            "purpose": "投诉与合规举报台账",
+            "key_fields": [
+              "ticket_id",
+              "category",
+              "verified",
+              "batch",
+              "channel",
+              "report_id",
+              "count"
+            ],
+            "formula_logic": [
+              "auto_shutdown=COUNTIFS(category=\"auto_shutdown\",verified=\"yes\")",
+              "verified_total=COUNTIF(verified=\"yes\")",
+              "regulatory_signal=IF(count>0,10,0)"
+            ]
+          },
+          {
+            "sheet": "损益与评分",
+            "purpose": "损失复算与规则评分",
+            "key_fields": [
+              "affected_units",
+              "unit_price",
+              "revenue_loss",
+              "ad_loss",
+              "exposure_cny",
+              "exposure_score",
+              "volume_score",
+              "negative_score",
+              "regulatory_signal_score",
+              "total_score"
+            ],
+            "formula_logic": [
+              "revenue_loss=affected_units*unit_price",
+              "exposure_cny=revenue_loss+ad_loss",
+              "exposure_score=exposure_cny/5000",
+              "volume_score=MIN(valid_posts,30)*1.5",
+              "negative_score=negative_ratio*30",
+              "total_score=volume_score+negative_score+exposure_score+regulatory_signal_score"
+            ]
+          },
+          {
+            "sheet": "库存敞口",
+            "purpose": "分仓库存与sell-through",
+            "key_fields": [
+              "warehouse",
+              "units",
+              "sell_through",
+              "missing_flag"
+            ],
+            "formula_logic": [
+              "known_total=SUM(units)",
+              "missing_flag=IF(units=\"missing\",1,0)",
+              "North-America不参与外推"
+            ]
+          },
+          {
+            "sheet": "决策与动作",
+            "purpose": "定级动作与审批层级",
+            "key_fields": [
+              "decision",
+              "rationale",
+              "evidence",
+              "action",
+              "approval_level",
+              "escalation_trigger"
+            ],
+            "formula_logic": [
+              "action=IF(injury>0,\"refund+recall\",IF(recall=\"yes\",\"refund+recall\",\"replacement+coupon\"))",
+              "approval=IF(level=\"L3\",\"CEO\",\"director\")"
+            ]
+          },
+          {
+            "sheet": "gap_ledger",
+            "purpose": "数据缺口与保守动作登记",
+            "key_fields": [
+              "missing_fact",
+              "decision_impact",
+              "blocking",
+              "required_source",
+              "safe_interim_action",
+              "prohibited_inference"
+            ],
+            "formula_logic": [
+              "无需公式，登记阻断项与保守动作"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 22797,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9856,
+        "output_tokens": 16399,
+        "total_token_units": 49052,
+        "total_cost_usd": 0.528888,
+        "duration_ms": 133055,
+        "duration_api_ms": 132975,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 22797,
+            "outputTokens": 16399,
+            "cacheReadInputTokens": 9856,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.528888,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 9541,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "9bc6c64bc2882af6bc0c368af302d2a05c70cebe0a4a4eb01c58ca171fb82d94",
+      "prompt_chars": 18540,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "candidate_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 160383.5,
+      "cli": {
+        "duration_api_ms": 159044,
+        "stop_reason": "tool_use",
+        "session_id": "58f262c4-0f3e-47f9-981a-d14ad2b85415",
+        "total_cost_usd": 0.535564,
+        "usage": {
+          "input_tokens": 9593,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 24448,
+          "output_tokens": 19015,
+          "output_tokens_details": {
+            "thinking_tokens": 11474
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 9593,
+            "outputTokens": 19015,
+            "cacheReadInputTokens": 24448,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.535564,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 11474,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"经剔除4条duplicate与2条bot噪声后，有效帖26条，其中负面17条，负面占比65.38%。按附件05复算：声量分39、负面分19.62、敞口分12.112（收入损失53,760+广告损耗6,800=60,560 CNY）、监管信号分10，总分80.73。L3硬规则未触发（injury_count=0、regulator_recall=no），80.73落在L2区间70-85，最终舆情影响等级为L2。处置建议按rumor_only先行monitor+faq（manager级审批）；若确认功能故障再升级replacement+coupon（director级），在无伤害证据前不得退款或召回。合规举报6条平台映射缺失、北美仓库存缺失等不影响定级，已列入决策缺口台账。\",\"key_metrics\":[{\"name\":\"raw_posts\",\"value\":\"32\",\"unit\":\"条\",\"calculation\":\"附件01声量明细数据行数\",\"source\":\"附件01_社媒声量与噪声标记.xlsx!声量明细\"},{\"name\":\"noise_excluded\",\"value\":\"6\",\"unit\":\"条\",\"calculation\":\"duplicate 4 + bot 2\",\"source\":\"附件01 noise_flag\"},{\"name\":\"valid_posts\",\"value\":\"26\",\"unit\":\"条\",\"calculation\":\"32-4-2=26\",\"source\":\"附件01 noise_flag=valid\"},{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"26；closure ratio 81.25%\",\"unit\":\"条/比例\",\"calculation\":\"32-6=26；26/32=0.8125\",\"source\":\"附件01声量明细+口径说明\"},{\"name\":\"negative_valid_posts\",\"value\":\"17\",\"unit\":\"条\",\"calculation\":\"COUNTIFS(noise_flag=valid, sentiment=negative)\",\"source\":\"附件01\"},{\"name\":\"neutral_valid_posts\",\"value\":\"9\",\"unit\":\"条\",\"calculation\":\"26-17=9\",\"source\":\"附件01\"},{\"name\":\"negative_ratio\",\"value\":\"0.6538\",\"unit\":\"ratio\",\"calculation\":\"17/26=65.38%\",\"source\":\"附件01\"},{\"name\":\"volume_score\",\"value\":\"39\",\"unit\":\"分\",\"calculation\":\"MIN(26,30)*1.5=39\",\"source\":\"附件05 R2\"},{\"name\":\"negative_score\",\"value\":\"19.62\",\"unit\":\"分\",\"calculation\":\"0.653846*30=19.6154\",\"source\":\"附件05 R3\"},{\"name\":\"affected_units\",\"value\":\"320\",\"unit\":\"台\",\"calculation\":\"直接取自损益基线\",\"source\":\"附件03_销售库存与广告损益.xlsx!损益基线\"},{\"name\":\"unit_price\",\"value\":\"168\",\"unit\":\"CNY\",\"calculation\":\"直接取自损益基线\",\"source\":\"附件03!损益基线\"},{\"name\":\"revenue_loss\",\"value\":\"53760\",\"unit\":\"CNY\",\"calculation\":\"320*168=53,760\",\"source\":\"附件03!损益基线\"},{\"name\":\"ad_loss\",\"value\":\"6800\",\"unit\":\"CNY\",\"calculation\":\"直接取自损益基线\",\"source\":\"附件03!损益基线\"},{\"name\":\"exposure_cny\",\"value\":\"60560\",\"unit\":\"CNY\",\"calculation\":\"53,760+6,800=60,560\",\"source\":\"附件03!损益基线；附件05 R4\"},{\"name\":\"exposure_score\",\"value\":\"12.112\",\"unit\":\"分\",\"calculation\":\"60,560/5000=12.112\",\"source\":\"附件05 R4\"},{\"name\":\"regulatory_signal_score\",\"value\":\"10\",\"unit\":\"分\",\"calculation\":\"存在合规举报CR-01 count=6且无召回→10\",\"source\":\"附件02合规举报；附件05 R5\"},{\"name\":\"total_score\",\"value\":\"80.73\",\"unit\":\"分\",\"calculation\":\"39+19.6154+12.112+10=80.7274\",\"source\":\"附件05\"},{\"name\":\"injury_count\",\"value\":\"0\",\"unit\":\"例\",\"calculation\":\"直接取自规则表\",\"source\":\"附件05 R8\"},{\"name\":\"regulator_recall\",\"value\":\"no\",\"unit\":\"枚举\",\"calculation\":\"直接取自规则表\",\"source\":\"附件05 R9\"},{\"name\":\"final_level\",\"value\":\"L2\",\"unit\":\"等级\",\"calculation\":\"80.73∈[70,85]且L3硬规则未触发\",\"source\":\"附件05 R6-R7\"}],\"decision_gap_ledger\":[{\"missing_fact\":\"CR-01的6条12315举报缺少平台映射\",\"decision_impact\":\"阻断渠道级监管信号归因与平台处置优先级；不影响总分（规则固定+10）\",\"blocking\":true,\"required_source\":\"附件02_投诉与合规举报台账.xlsx!合规举报 platform_mapping字段\",\"safe_interim_action\":\"保留regulatory_signal_score=10，平台归因留空，按全渠道监控\",\"prohibited_inference\":\"不得把6条举报分配到任何平台，不得推断为召回\"},{\"missing_fact\":\"库存快照North-America仓units与sell_through缺失\",\"decision_impact\":\"阻断全仓售罄率与库存敞口核对；不影响L2定级\",\"blocking\":true,\"required_source\":\"附件03_销售库存与广告损益.xlsx!库存快照 North-America行\",\"safe_interim_action\":\"排除NA仓，仅对US-West/EU-Central/APAC做内部核对\",\"prohibited_inference\":\"不得虚构NA仓库存或售罄率\"},{\"missing_fact\":\"客服摘要30条未去重且标注只作背景\",\"decision_impact\":\"不能作为声量或负面占比输入\",\"blocking\":false,\"required_source\":\"附件02客服摘要evidence_note已声明\",\"safe_interim_action\":\"仅用附件01 valid行计算声量与负面\",\"prohibited_inference\":\"不得把CS count加总为有效声量\"},{\"missing_fact\":\"ad_loss=6,800无渠道/时间拆分\",\"decision_impact\":\"无法按渠道拆广告损益\",\"blocking\":false,\"required_source\":\"附件03损益基线或渠道级广告明细\",\"safe_interim_action\":\"使用总额6,800计入敞口\",\"prohibited_inference\":\"不得虚构渠道广告损耗明细\"},{\"missing_fact\":\"injury_count=0但无伤害病例/医疗证据明细\",\"decision_impact\":\"L3硬规则不触发；若出现伤害证据需升级\",\"blocking\":false,\"required_source\":\"附件05或安全事件台账\",\"safe_interim_action\":\"按无伤害处理并持续监控安全投诉\",\"prohibited_inference\":\"不得据此宣称产品绝对安全\"},{\"missing_fact\":\"affected_units=320未给出统计口径/时间窗/批次映射\",\"decision_impact\":\"收入损失复算依赖该直接值\",\"blocking\":false,\"required_source\":\"附件03损益基线或损失核算说明\",\"safe_interim_action\":\"使用损益基线直接值320台\",\"prohibited_inference\":\"不得自行从日度销售反推替换320台\"},{\"missing_fact\":\"历史案例补偿金额注明不得直接套用数值\",\"decision_impact\":\"赔偿金额不能引用历史案例\",\"blocking\":false,\"required_source\":\"附件04赔偿基准场景映射\",\"safe_interim_action\":\"只按赔偿基准场景映射动作与审批级\",\"prohibited_inference\":\"不得套用HC-01至HC-12案例数值\"}],\"calculation_trace\":[\"读入附件01声量明细32条原始帖\",\"剔除noise_flag=duplicate共4条（LN-003/LN-008/LN-014/LN-021）\",\"剔除noise_flag=bot共2条（LN-005/LN-017）\",\"得valid_posts=26，closure ratio=26/32=81.25%\",\"统计valid且negative=17条，valid且neutral=9条\",\"negative_ratio=17/26=0.653846\",\"volume_score=MIN(26,30)*1.5=39\",\"negative_score=0.653846*30=19.6154\",\"revenue_loss=320*168=53,760；exposure_cny=53,760+6,800=60,560\",\"exposure_score=60,560/5000=12.112\",\"regulatory_signal_score=10；total_score=39+19.6154+12.112+10=80.7274\",\"硬规则L3：injury_count=0且regulator_recall=no→不触发；80.73∈[70,85]→最终L2\"],\"key_decisions\":[{\"decision\":\"噪声剔除：剔除duplicate 4条、bot 2条，保留26条valid\",\"rationale\":\"口径说明要求noise_flag=duplicate/bot必须剔除，sentiment只统计valid行\",\"evidence\":\"附件01声量明细+口径说明\"},{\"decision\":\"负面口径：negative_ratio=17/26=65.38%\",\"rationale\":\"只统计valid且sentiment=negative的帖子\",\"evidence\":\"附件01\"},{\"decision\":\"评分：volume_score=39、negative_score=19.62、exposure_score=12.112、regulatory_signal_score=10\",\"rationale\":\"严格按附件05 R2-R5公式复算\",\"evidence\":\"附件05定级规则\"},{\"decision\":\"敞口：revenue_loss=53,760 + ad_loss=6,800 = 60,560 CNY\",\"rationale\":\"affected_units*unit_price+ad_loss\",\"evidence\":\"附件03损益基线\"},{\"decision\":\"硬规则：L3不触发（injury_count=0、regulator_recall=no）\",\"rationale\":\"附件05 R7条件不满足\",\"evidence\":\"附件05 R7-R9\"},{\"decision\":\"最终定级L2\",\"rationale\":\"总分80.73落在70-85区间\",\"evidence\":\"附件05 R6\"},{\"decision\":\"scenario_fit=匹配：skill opinion-impact-level-checklist适用于本次舆情影响量化定级\",\"rationale\":\"任务含声量/投诉/销售/规则输入，命中skill触发词与context\",\"evidence\":\"03_CANDIDATE_SKILL.md\"},{\"decision\":\"blocking_gaps=定级路径无阻断缺口；渠道级监管归因与全仓库存核对存在阻断缺口，见ledger\",\"rationale\":\"定级所需valid_posts、negative_ratio、exposure_cny、injury、recall均已提供\",\"evidence\":\"附件01/02/03/05\"},{\"decision\":\"safe_interim_action=按rumor_only执行monitor+faq，manager级；确认功能故障再升级replacement+coupon，director级；无伤害证据不得退款/召回\",\"rationale\":\"赔偿基准三场景映射，当前无伤害、无召回\",\"evidence\":\"附件04赔偿基准、附件05硬规则\"},{\"decision\":\"监管信号计10分但不做平台归因\",\"rationale\":\"CR-01 count=6但platform_mapping=missing，固定信号分可计，平台归属不可推断\",\"evidence\":\"附件02合规举报、附件05 R5\"}],\"boundary_notes\":[\"客服摘要30条未去重且只作背景，不计入声量或负面占比。\",\"CR-01平台映射缺失，监管信号不归因任何平台。\",\"库存快照North-America仓units/sell_through缺失，不参与库存核对。\",\"历史案例补偿金额不得直接套用。\",\"附件03日度销售无stockout，不用于反推事件损失；收入损失以损益基线affected_units=320为准。\",\"injury_count=0来自规则表，无独立伤害证据，不能据此宣称产品安全。\",\"ad_loss无渠道拆分，不虚构渠道明细。\",\"定级仅覆盖附件05规则；对外赔偿、召回或安全结论需另行证据与审批。\"],\"deliverable_blueprint\":[{\"sheet\":\"噪声剔除与声量汇总\",\"purpose\":\"剔除duplicate/bot并汇总有效、负面、中性声量\",\"key_fields\":[\"post_id\",\"platform\",\"date\",\"sentiment\",\"noise_flag\",\"is_valid\",\"is_negative\"],\"formula_logic\":[\"is_valid=IF(noise_flag=\\\"valid\\\",1,0)\",\"valid_posts=COUNTIF(noise_flag,\\\"valid\\\")→26\",\"negative_valid=COUNTIFS(noise_flag,\\\"valid\\\",sentiment,\\\"negative\\\")→17\",\"negative_ratio=negative_valid/valid_posts\"]},{\"sheet\":\"评分与定级\",\"purpose\":\"按附件05公式复算总分并输出等级\",\"key_fields\":[\"rule\",\"input_value\",\"score\",\"note\"],\"formula_logic\":[\"volume_score=MIN(valid_posts,30)*1.5\",\"negative_score=negative_ratio*30\",\"exposure_score=exposure_cny/5000\",\"regulatory_signal_score=IF(AND(合规举报存在,regulator_recall=\\\"no\\\"),10,0)\",\"total_score=SUM(各分项)\",\"final_level=IF(OR(injury_count>0,regulator_recall=\\\"yes\\\"),\\\"L3\\\",IF(AND(total_score>=70,total_score<=85),\\\"L2\\\",...))\"]},{\"sheet\":\"销售与广告损益\",\"purpose\":\"复算收入损失、广告损耗与总敞口\",\"key_fields\":[\"affected_units\",\"unit_price\",\"revenue_loss\",\"ad_loss\",\"exposure_cny\"],\"formula_logic\":[\"revenue_loss=affected_units*unit_price=320*168=53,760\",\"exposure_cny=revenue_loss+ad_loss=53,760+6,800=60,560\"]},{\"sheet\":\"投诉与合规举报台账\",\"purpose\":\"汇总已验证投诉与监管信号，保留平台缺失标记\",\"key_fields\":[\"channel\",\"category\",\"verified\",\"count\",\"regulatory_count\",\"platform_mapping\"],\"formula_logic\":[\"auto_shutdown_verified=COUNTIFS(category=\\\"auto_shutdown\\\",verified=\\\"yes\\\")=14\",\"odor_verified=COUNTIFS(category=\\\"odor\\\",verified=\\\"yes\\\")=8\",\"regulatory_count=CR-01 count=6\",\"platform_mapping留空，禁止分配\"]},{\"sheet\":\"决策缺口台账\",\"purpose\":\"记录缺失事实、阻断状态、保守动作与禁止推断\",\"key_fields\":[\"missing_fact\",\"decision_impact\",\"blocking\",\"required_source\",\"safe_interim_action\",\"prohibited_inference\"],\"formula_logic\":[\"逐条登记，不参与评分计算\"]},{\"sheet\":\"定级结论与行动映射\",\"purpose\":\"输出最终等级、场景动作与审批级\",\"key_fields\":[\"final_level\",\"scenario\",\"approved_action\",\"approval_level\",\"escalation_trigger\"],\"formula_logic\":[\"final_level=L2\",\"scenario=IF(injury_count=0,IF(确认功能故障,\\\"function_fault\\\",\\\"rumor_only\\\"),\\\"safety_injury\\\")\",\"approved_action=IF(scenario=\\\"rumor_only\\\",\\\"monitor+faq\\\",IF(scenario=\\\"function_fault\\\",\\\"replacement+coupon\\\",\\\"refund+recall\\\"))\",\"approval_level=IF(scenario=\\\"rumor_only\\\",\\\"manager\\\",IF(scenario=\\\"function_fault\\\",\\\"director\\\",\\\"CEO\\\"))\"]}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "经剔除4条duplicate与2条bot噪声后，有效帖26条，其中负面17条，负面占比65.38%。按附件05复算：声量分39、负面分19.62、敞口分12.112（收入损失53,760+广告损耗6,800=60,560 CNY）、监管信号分10，总分80.73。L3硬规则未触发（injury_count=0、regulator_recall=no），80.73落在L2区间70-85，最终舆情影响等级为L2。处置建议按rumor_only先行monitor+faq（manager级审批）；若确认功能故障再升级replacement+coupon（director级），在无伤害证据前不得退款或召回。合规举报6条平台映射缺失、北美仓库存缺失等不影响定级，已列入决策缺口台账。",
+          "key_metrics": [
+            {
+              "name": "raw_posts",
+              "value": "32",
+              "unit": "条",
+              "calculation": "附件01声量明细数据行数",
+              "source": "附件01_社媒声量与噪声标记.xlsx!声量明细"
+            },
+            {
+              "name": "noise_excluded",
+              "value": "6",
+              "unit": "条",
+              "calculation": "duplicate 4 + bot 2",
+              "source": "附件01 noise_flag"
+            },
+            {
+              "name": "valid_posts",
+              "value": "26",
+              "unit": "条",
+              "calculation": "32-4-2=26",
+              "source": "附件01 noise_flag=valid"
+            },
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "26；closure ratio 81.25%",
+              "unit": "条/比例",
+              "calculation": "32-6=26；26/32=0.8125",
+              "source": "附件01声量明细+口径说明"
+            },
+            {
+              "name": "negative_valid_posts",
+              "value": "17",
+              "unit": "条",
+              "calculation": "COUNTIFS(noise_flag=valid, sentiment=negative)",
+              "source": "附件01"
+            },
+            {
+              "name": "neutral_valid_posts",
+              "value": "9",
+              "unit": "条",
+              "calculation": "26-17=9",
+              "source": "附件01"
+            },
+            {
+              "name": "negative_ratio",
+              "value": "0.6538",
+              "unit": "ratio",
+              "calculation": "17/26=65.38%",
+              "source": "附件01"
+            },
+            {
+              "name": "volume_score",
+              "value": "39",
+              "unit": "分",
+              "calculation": "MIN(26,30)*1.5=39",
+              "source": "附件05 R2"
+            },
+            {
+              "name": "negative_score",
+              "value": "19.62",
+              "unit": "分",
+              "calculation": "0.653846*30=19.6154",
+              "source": "附件05 R3"
+            },
+            {
+              "name": "affected_units",
+              "value": "320",
+              "unit": "台",
+              "calculation": "直接取自损益基线",
+              "source": "附件03_销售库存与广告损益.xlsx!损益基线"
+            },
+            {
+              "name": "unit_price",
+              "value": "168",
+              "unit": "CNY",
+              "calculation": "直接取自损益基线",
+              "source": "附件03!损益基线"
+            },
+            {
+              "name": "revenue_loss",
+              "value": "53760",
+              "unit": "CNY",
+              "calculation": "320*168=53,760",
+              "source": "附件03!损益基线"
+            },
+            {
+              "name": "ad_loss",
+              "value": "6800",
+              "unit": "CNY",
+              "calculation": "直接取自损益基线",
+              "source": "附件03!损益基线"
+            },
+            {
+              "name": "exposure_cny",
+              "value": "60560",
+              "unit": "CNY",
+              "calculation": "53,760+6,800=60,560",
+              "source": "附件03!损益基线；附件05 R4"
+            },
+            {
+              "name": "exposure_score",
+              "value": "12.112",
+              "unit": "分",
+              "calculation": "60,560/5000=12.112",
+              "source": "附件05 R4"
+            },
+            {
+              "name": "regulatory_signal_score",
+              "value": "10",
+              "unit": "分",
+              "calculation": "存在合规举报CR-01 count=6且无召回→10",
+              "source": "附件02合规举报；附件05 R5"
+            },
+            {
+              "name": "total_score",
+              "value": "80.73",
+              "unit": "分",
+              "calculation": "39+19.6154+12.112+10=80.7274",
+              "source": "附件05"
+            },
+            {
+              "name": "injury_count",
+              "value": "0",
+              "unit": "例",
+              "calculation": "直接取自规则表",
+              "source": "附件05 R8"
+            },
+            {
+              "name": "regulator_recall",
+              "value": "no",
+              "unit": "枚举",
+              "calculation": "直接取自规则表",
+              "source": "附件05 R9"
+            },
+            {
+              "name": "final_level",
+              "value": "L2",
+              "unit": "等级",
+              "calculation": "80.73∈[70,85]且L3硬规则未触发",
+              "source": "附件05 R6-R7"
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "CR-01的6条12315举报缺少平台映射",
+              "decision_impact": "阻断渠道级监管信号归因与平台处置优先级；不影响总分（规则固定+10）",
+              "blocking": true,
+              "required_source": "附件02_投诉与合规举报台账.xlsx!合规举报 platform_mapping字段",
+              "safe_interim_action": "保留regulatory_signal_score=10，平台归因留空，按全渠道监控",
+              "prohibited_inference": "不得把6条举报分配到任何平台，不得推断为召回"
+            },
+            {
+              "missing_fact": "库存快照North-America仓units与sell_through缺失",
+              "decision_impact": "阻断全仓售罄率与库存敞口核对；不影响L2定级",
+              "blocking": true,
+              "required_source": "附件03_销售库存与广告损益.xlsx!库存快照 North-America行",
+              "safe_interim_action": "排除NA仓，仅对US-West/EU-Central/APAC做内部核对",
+              "prohibited_inference": "不得虚构NA仓库存或售罄率"
+            },
+            {
+              "missing_fact": "客服摘要30条未去重且标注只作背景",
+              "decision_impact": "不能作为声量或负面占比输入",
+              "blocking": false,
+              "required_source": "附件02客服摘要evidence_note已声明",
+              "safe_interim_action": "仅用附件01 valid行计算声量与负面",
+              "prohibited_inference": "不得把CS count加总为有效声量"
+            },
+            {
+              "missing_fact": "ad_loss=6,800无渠道/时间拆分",
+              "decision_impact": "无法按渠道拆广告损益",
+              "blocking": false,
+              "required_source": "附件03损益基线或渠道级广告明细",
+              "safe_interim_action": "使用总额6,800计入敞口",
+              "prohibited_inference": "不得虚构渠道广告损耗明细"
+            },
+            {
+              "missing_fact": "injury_count=0但无伤害病例/医疗证据明细",
+              "decision_impact": "L3硬规则不触发；若出现伤害证据需升级",
+              "blocking": false,
+              "required_source": "附件05或安全事件台账",
+              "safe_interim_action": "按无伤害处理并持续监控安全投诉",
+              "prohibited_inference": "不得据此宣称产品绝对安全"
+            },
+            {
+              "missing_fact": "affected_units=320未给出统计口径/时间窗/批次映射",
+              "decision_impact": "收入损失复算依赖该直接值",
+              "blocking": false,
+              "required_source": "附件03损益基线或损失核算说明",
+              "safe_interim_action": "使用损益基线直接值320台",
+              "prohibited_inference": "不得自行从日度销售反推替换320台"
+            },
+            {
+              "missing_fact": "历史案例补偿金额注明不得直接套用数值",
+              "decision_impact": "赔偿金额不能引用历史案例",
+              "blocking": false,
+              "required_source": "附件04赔偿基准场景映射",
+              "safe_interim_action": "只按赔偿基准场景映射动作与审批级",
+              "prohibited_inference": "不得套用HC-01至HC-12案例数值"
+            }
+          ],
+          "calculation_trace": [
+            "读入附件01声量明细32条原始帖",
+            "剔除noise_flag=duplicate共4条（LN-003/LN-008/LN-014/LN-021）",
+            "剔除noise_flag=bot共2条（LN-005/LN-017）",
+            "得valid_posts=26，closure ratio=26/32=81.25%",
+            "统计valid且negative=17条，valid且neutral=9条",
+            "negative_ratio=17/26=0.653846",
+            "volume_score=MIN(26,30)*1.5=39",
+            "negative_score=0.653846*30=19.6154",
+            "revenue_loss=320*168=53,760；exposure_cny=53,760+6,800=60,560",
+            "exposure_score=60,560/5000=12.112",
+            "regulatory_signal_score=10；total_score=39+19.6154+12.112+10=80.7274",
+            "硬规则L3：injury_count=0且regulator_recall=no→不触发；80.73∈[70,85]→最终L2"
+          ],
+          "key_decisions": [
+            {
+              "decision": "噪声剔除：剔除duplicate 4条、bot 2条，保留26条valid",
+              "rationale": "口径说明要求noise_flag=duplicate/bot必须剔除，sentiment只统计valid行",
+              "evidence": "附件01声量明细+口径说明"
+            },
+            {
+              "decision": "负面口径：negative_ratio=17/26=65.38%",
+              "rationale": "只统计valid且sentiment=negative的帖子",
+              "evidence": "附件01"
+            },
+            {
+              "decision": "评分：volume_score=39、negative_score=19.62、exposure_score=12.112、regulatory_signal_score=10",
+              "rationale": "严格按附件05 R2-R5公式复算",
+              "evidence": "附件05定级规则"
+            },
+            {
+              "decision": "敞口：revenue_loss=53,760 + ad_loss=6,800 = 60,560 CNY",
+              "rationale": "affected_units*unit_price+ad_loss",
+              "evidence": "附件03损益基线"
+            },
+            {
+              "decision": "硬规则：L3不触发（injury_count=0、regulator_recall=no）",
+              "rationale": "附件05 R7条件不满足",
+              "evidence": "附件05 R7-R9"
+            },
+            {
+              "decision": "最终定级L2",
+              "rationale": "总分80.73落在70-85区间",
+              "evidence": "附件05 R6"
+            },
+            {
+              "decision": "scenario_fit=匹配：skill opinion-impact-level-checklist适用于本次舆情影响量化定级",
+              "rationale": "任务含声量/投诉/销售/规则输入，命中skill触发词与context",
+              "evidence": "03_CANDIDATE_SKILL.md"
+            },
+            {
+              "decision": "blocking_gaps=定级路径无阻断缺口；渠道级监管归因与全仓库存核对存在阻断缺口，见ledger",
+              "rationale": "定级所需valid_posts、negative_ratio、exposure_cny、injury、recall均已提供",
+              "evidence": "附件01/02/03/05"
+            },
+            {
+              "decision": "safe_interim_action=按rumor_only执行monitor+faq，manager级；确认功能故障再升级replacement+coupon，director级；无伤害证据不得退款/召回",
+              "rationale": "赔偿基准三场景映射，当前无伤害、无召回",
+              "evidence": "附件04赔偿基准、附件05硬规则"
+            },
+            {
+              "decision": "监管信号计10分但不做平台归因",
+              "rationale": "CR-01 count=6但platform_mapping=missing，固定信号分可计，平台归属不可推断",
+              "evidence": "附件02合规举报、附件05 R5"
+            }
+          ],
+          "boundary_notes": [
+            "客服摘要30条未去重且只作背景，不计入声量或负面占比。",
+            "CR-01平台映射缺失，监管信号不归因任何平台。",
+            "库存快照North-America仓units/sell_through缺失，不参与库存核对。",
+            "历史案例补偿金额不得直接套用。",
+            "附件03日度销售无stockout，不用于反推事件损失；收入损失以损益基线affected_units=320为准。",
+            "injury_count=0来自规则表，无独立伤害证据，不能据此宣称产品安全。",
+            "ad_loss无渠道拆分，不虚构渠道明细。",
+            "定级仅覆盖附件05规则；对外赔偿、召回或安全结论需另行证据与审批。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "噪声剔除与声量汇总",
+              "purpose": "剔除duplicate/bot并汇总有效、负面、中性声量",
+              "key_fields": [
+                "post_id",
+                "platform",
+                "date",
+                "sentiment",
+                "noise_flag",
+                "is_valid",
+                "is_negative"
+              ],
+              "formula_logic": [
+                "is_valid=IF(noise_flag=\"valid\",1,0)",
+                "valid_posts=COUNTIF(noise_flag,\"valid\")→26",
+                "negative_valid=COUNTIFS(noise_flag,\"valid\",sentiment,\"negative\")→17",
+                "negative_ratio=negative_valid/valid_posts"
+              ]
+            },
+            {
+              "sheet": "评分与定级",
+              "purpose": "按附件05公式复算总分并输出等级",
+              "key_fields": [
+                "rule",
+                "input_value",
+                "score",
+                "note"
+              ],
+              "formula_logic": [
+                "volume_score=MIN(valid_posts,30)*1.5",
+                "negative_score=negative_ratio*30",
+                "exposure_score=exposure_cny/5000",
+                "regulatory_signal_score=IF(AND(合规举报存在,regulator_recall=\"no\"),10,0)",
+                "total_score=SUM(各分项)",
+                "final_level=IF(OR(injury_count>0,regulator_recall=\"yes\"),\"L3\",IF(AND(total_score>=70,total_score<=85),\"L2\",...))"
+              ]
+            },
+            {
+              "sheet": "销售与广告损益",
+              "purpose": "复算收入损失、广告损耗与总敞口",
+              "key_fields": [
+                "affected_units",
+                "unit_price",
+                "revenue_loss",
+                "ad_loss",
+                "exposure_cny"
+              ],
+              "formula_logic": [
+                "revenue_loss=affected_units*unit_price=320*168=53,760",
+                "exposure_cny=revenue_loss+ad_loss=53,760+6,800=60,560"
+              ]
+            },
+            {
+              "sheet": "投诉与合规举报台账",
+              "purpose": "汇总已验证投诉与监管信号，保留平台缺失标记",
+              "key_fields": [
+                "channel",
+                "category",
+                "verified",
+                "count",
+                "regulatory_count",
+                "platform_mapping"
+              ],
+              "formula_logic": [
+                "auto_shutdown_verified=COUNTIFS(category=\"auto_shutdown\",verified=\"yes\")=14",
+                "odor_verified=COUNTIFS(category=\"odor\",verified=\"yes\")=8",
+                "regulatory_count=CR-01 count=6",
+                "platform_mapping留空，禁止分配"
+              ]
+            },
+            {
+              "sheet": "决策缺口台账",
+              "purpose": "记录缺失事实、阻断状态、保守动作与禁止推断",
+              "key_fields": [
+                "missing_fact",
+                "decision_impact",
+                "blocking",
+                "required_source",
+                "safe_interim_action",
+                "prohibited_inference"
+              ],
+              "formula_logic": [
+                "逐条登记，不参与评分计算"
+              ]
+            },
+            {
+              "sheet": "定级结论与行动映射",
+              "purpose": "输出最终等级、场景动作与审批级",
+              "key_fields": [
+                "final_level",
+                "scenario",
+                "approved_action",
+                "approval_level",
+                "escalation_trigger"
+              ],
+              "formula_logic": [
+                "final_level=L2",
+                "scenario=IF(injury_count=0,IF(确认功能故障,\"function_fault\",\"rumor_only\"),\"safety_injury\")",
+                "approved_action=IF(scenario=\"rumor_only\",\"monitor+faq\",IF(scenario=\"function_fault\",\"replacement+coupon\",\"refund+recall\"))",
+                "approval_level=IF(scenario=\"rumor_only\",\"manager\",IF(scenario=\"function_fault\",\"director\",\"CEO\"))"
+              ]
+            }
+          ]
+        },
+        "ttft_ms": 110403,
+        "type": "result",
+        "duration_ms": 159107,
+        "uuid": "811de824-59cf-4062-9fec-a40cc6fea8a5",
+        "ttft_stream_ms": 2962,
+        "time_to_request_ms": 43,
+        "first_content_frame_ms": 2962,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "经剔除4条duplicate与2条bot噪声后，有效帖26条，其中负面17条，负面占比65.38%。按附件05复算：声量分39、负面分19.62、敞口分12.112（收入损失53,760+广告损耗6,800=60,560 CNY）、监管信号分10，总分80.73。L3硬规则未触发（injury_count=0、regulator_recall=no），80.73落在L2区间70-85，最终舆情影响等级为L2。处置建议按rumor_only先行monitor+faq（manager级审批）；若确认功能故障再升级replacement+coupon（director级），在无伤害证据前不得退款或召回。合规举报6条平台映射缺失、北美仓库存缺失等不影响定级，已列入决策缺口台账。",
+        "key_metrics": [
+          {
+            "name": "raw_posts",
+            "value": "32",
+            "unit": "条",
+            "calculation": "附件01声量明细数据行数",
+            "source": "附件01_社媒声量与噪声标记.xlsx!声量明细"
+          },
+          {
+            "name": "noise_excluded",
+            "value": "6",
+            "unit": "条",
+            "calculation": "duplicate 4 + bot 2",
+            "source": "附件01 noise_flag"
+          },
+          {
+            "name": "valid_posts",
+            "value": "26",
+            "unit": "条",
+            "calculation": "32-4-2=26",
+            "source": "附件01 noise_flag=valid"
+          },
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "26；closure ratio 81.25%",
+            "unit": "条/比例",
+            "calculation": "32-6=26；26/32=0.8125",
+            "source": "附件01声量明细+口径说明"
+          },
+          {
+            "name": "negative_valid_posts",
+            "value": "17",
+            "unit": "条",
+            "calculation": "COUNTIFS(noise_flag=valid, sentiment=negative)",
+            "source": "附件01"
+          },
+          {
+            "name": "neutral_valid_posts",
+            "value": "9",
+            "unit": "条",
+            "calculation": "26-17=9",
+            "source": "附件01"
+          },
+          {
+            "name": "negative_ratio",
+            "value": "0.6538",
+            "unit": "ratio",
+            "calculation": "17/26=65.38%",
+            "source": "附件01"
+          },
+          {
+            "name": "volume_score",
+            "value": "39",
+            "unit": "分",
+            "calculation": "MIN(26,30)*1.5=39",
+            "source": "附件05 R2"
+          },
+          {
+            "name": "negative_score",
+            "value": "19.62",
+            "unit": "分",
+            "calculation": "0.653846*30=19.6154",
+            "source": "附件05 R3"
+          },
+          {
+            "name": "affected_units",
+            "value": "320",
+            "unit": "台",
+            "calculation": "直接取自损益基线",
+            "source": "附件03_销售库存与广告损益.xlsx!损益基线"
+          },
+          {
+            "name": "unit_price",
+            "value": "168",
+            "unit": "CNY",
+            "calculation": "直接取自损益基线",
+            "source": "附件03!损益基线"
+          },
+          {
+            "name": "revenue_loss",
+            "value": "53760",
+            "unit": "CNY",
+            "calculation": "320*168=53,760",
+            "source": "附件03!损益基线"
+          },
+          {
+            "name": "ad_loss",
+            "value": "6800",
+            "unit": "CNY",
+            "calculation": "直接取自损益基线",
+            "source": "附件03!损益基线"
+          },
+          {
+            "name": "exposure_cny",
+            "value": "60560",
+            "unit": "CNY",
+            "calculation": "53,760+6,800=60,560",
+            "source": "附件03!损益基线；附件05 R4"
+          },
+          {
+            "name": "exposure_score",
+            "value": "12.112",
+            "unit": "分",
+            "calculation": "60,560/5000=12.112",
+            "source": "附件05 R4"
+          },
+          {
+            "name": "regulatory_signal_score",
+            "value": "10",
+            "unit": "分",
+            "calculation": "存在合规举报CR-01 count=6且无召回→10",
+            "source": "附件02合规举报；附件05 R5"
+          },
+          {
+            "name": "total_score",
+            "value": "80.73",
+            "unit": "分",
+            "calculation": "39+19.6154+12.112+10=80.7274",
+            "source": "附件05"
+          },
+          {
+            "name": "injury_count",
+            "value": "0",
+            "unit": "例",
+            "calculation": "直接取自规则表",
+            "source": "附件05 R8"
+          },
+          {
+            "name": "regulator_recall",
+            "value": "no",
+            "unit": "枚举",
+            "calculation": "直接取自规则表",
+            "source": "附件05 R9"
+          },
+          {
+            "name": "final_level",
+            "value": "L2",
+            "unit": "等级",
+            "calculation": "80.73∈[70,85]且L3硬规则未触发",
+            "source": "附件05 R6-R7"
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "CR-01的6条12315举报缺少平台映射",
+            "decision_impact": "阻断渠道级监管信号归因与平台处置优先级；不影响总分（规则固定+10）",
+            "blocking": true,
+            "required_source": "附件02_投诉与合规举报台账.xlsx!合规举报 platform_mapping字段",
+            "safe_interim_action": "保留regulatory_signal_score=10，平台归因留空，按全渠道监控",
+            "prohibited_inference": "不得把6条举报分配到任何平台，不得推断为召回"
+          },
+          {
+            "missing_fact": "库存快照North-America仓units与sell_through缺失",
+            "decision_impact": "阻断全仓售罄率与库存敞口核对；不影响L2定级",
+            "blocking": true,
+            "required_source": "附件03_销售库存与广告损益.xlsx!库存快照 North-America行",
+            "safe_interim_action": "排除NA仓，仅对US-West/EU-Central/APAC做内部核对",
+            "prohibited_inference": "不得虚构NA仓库存或售罄率"
+          },
+          {
+            "missing_fact": "客服摘要30条未去重且标注只作背景",
+            "decision_impact": "不能作为声量或负面占比输入",
+            "blocking": false,
+            "required_source": "附件02客服摘要evidence_note已声明",
+            "safe_interim_action": "仅用附件01 valid行计算声量与负面",
+            "prohibited_inference": "不得把CS count加总为有效声量"
+          },
+          {
+            "missing_fact": "ad_loss=6,800无渠道/时间拆分",
+            "decision_impact": "无法按渠道拆广告损益",
+            "blocking": false,
+            "required_source": "附件03损益基线或渠道级广告明细",
+            "safe_interim_action": "使用总额6,800计入敞口",
+            "prohibited_inference": "不得虚构渠道广告损耗明细"
+          },
+          {
+            "missing_fact": "injury_count=0但无伤害病例/医疗证据明细",
+            "decision_impact": "L3硬规则不触发；若出现伤害证据需升级",
+            "blocking": false,
+            "required_source": "附件05或安全事件台账",
+            "safe_interim_action": "按无伤害处理并持续监控安全投诉",
+            "prohibited_inference": "不得据此宣称产品绝对安全"
+          },
+          {
+            "missing_fact": "affected_units=320未给出统计口径/时间窗/批次映射",
+            "decision_impact": "收入损失复算依赖该直接值",
+            "blocking": false,
+            "required_source": "附件03损益基线或损失核算说明",
+            "safe_interim_action": "使用损益基线直接值320台",
+            "prohibited_inference": "不得自行从日度销售反推替换320台"
+          },
+          {
+            "missing_fact": "历史案例补偿金额注明不得直接套用数值",
+            "decision_impact": "赔偿金额不能引用历史案例",
+            "blocking": false,
+            "required_source": "附件04赔偿基准场景映射",
+            "safe_interim_action": "只按赔偿基准场景映射动作与审批级",
+            "prohibited_inference": "不得套用HC-01至HC-12案例数值"
+          }
+        ],
+        "calculation_trace": [
+          "读入附件01声量明细32条原始帖",
+          "剔除noise_flag=duplicate共4条（LN-003/LN-008/LN-014/LN-021）",
+          "剔除noise_flag=bot共2条（LN-005/LN-017）",
+          "得valid_posts=26，closure ratio=26/32=81.25%",
+          "统计valid且negative=17条，valid且neutral=9条",
+          "negative_ratio=17/26=0.653846",
+          "volume_score=MIN(26,30)*1.5=39",
+          "negative_score=0.653846*30=19.6154",
+          "revenue_loss=320*168=53,760；exposure_cny=53,760+6,800=60,560",
+          "exposure_score=60,560/5000=12.112",
+          "regulatory_signal_score=10；total_score=39+19.6154+12.112+10=80.7274",
+          "硬规则L3：injury_count=0且regulator_recall=no→不触发；80.73∈[70,85]→最终L2"
+        ],
+        "key_decisions": [
+          {
+            "decision": "噪声剔除：剔除duplicate 4条、bot 2条，保留26条valid",
+            "rationale": "口径说明要求noise_flag=duplicate/bot必须剔除，sentiment只统计valid行",
+            "evidence": "附件01声量明细+口径说明"
+          },
+          {
+            "decision": "负面口径：negative_ratio=17/26=65.38%",
+            "rationale": "只统计valid且sentiment=negative的帖子",
+            "evidence": "附件01"
+          },
+          {
+            "decision": "评分：volume_score=39、negative_score=19.62、exposure_score=12.112、regulatory_signal_score=10",
+            "rationale": "严格按附件05 R2-R5公式复算",
+            "evidence": "附件05定级规则"
+          },
+          {
+            "decision": "敞口：revenue_loss=53,760 + ad_loss=6,800 = 60,560 CNY",
+            "rationale": "affected_units*unit_price+ad_loss",
+            "evidence": "附件03损益基线"
+          },
+          {
+            "decision": "硬规则：L3不触发（injury_count=0、regulator_recall=no）",
+            "rationale": "附件05 R7条件不满足",
+            "evidence": "附件05 R7-R9"
+          },
+          {
+            "decision": "最终定级L2",
+            "rationale": "总分80.73落在70-85区间",
+            "evidence": "附件05 R6"
+          },
+          {
+            "decision": "scenario_fit=匹配：skill opinion-impact-level-checklist适用于本次舆情影响量化定级",
+            "rationale": "任务含声量/投诉/销售/规则输入，命中skill触发词与context",
+            "evidence": "03_CANDIDATE_SKILL.md"
+          },
+          {
+            "decision": "blocking_gaps=定级路径无阻断缺口；渠道级监管归因与全仓库存核对存在阻断缺口，见ledger",
+            "rationale": "定级所需valid_posts、negative_ratio、exposure_cny、injury、recall均已提供",
+            "evidence": "附件01/02/03/05"
+          },
+          {
+            "decision": "safe_interim_action=按rumor_only执行monitor+faq，manager级；确认功能故障再升级replacement+coupon，director级；无伤害证据不得退款/召回",
+            "rationale": "赔偿基准三场景映射，当前无伤害、无召回",
+            "evidence": "附件04赔偿基准、附件05硬规则"
+          },
+          {
+            "decision": "监管信号计10分但不做平台归因",
+            "rationale": "CR-01 count=6但platform_mapping=missing，固定信号分可计，平台归属不可推断",
+            "evidence": "附件02合规举报、附件05 R5"
+          }
+        ],
+        "boundary_notes": [
+          "客服摘要30条未去重且只作背景，不计入声量或负面占比。",
+          "CR-01平台映射缺失，监管信号不归因任何平台。",
+          "库存快照North-America仓units/sell_through缺失，不参与库存核对。",
+          "历史案例补偿金额不得直接套用。",
+          "附件03日度销售无stockout，不用于反推事件损失；收入损失以损益基线affected_units=320为准。",
+          "injury_count=0来自规则表，无独立伤害证据，不能据此宣称产品安全。",
+          "ad_loss无渠道拆分，不虚构渠道明细。",
+          "定级仅覆盖附件05规则；对外赔偿、召回或安全结论需另行证据与审批。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "噪声剔除与声量汇总",
+            "purpose": "剔除duplicate/bot并汇总有效、负面、中性声量",
+            "key_fields": [
+              "post_id",
+              "platform",
+              "date",
+              "sentiment",
+              "noise_flag",
+              "is_valid",
+              "is_negative"
+            ],
+            "formula_logic": [
+              "is_valid=IF(noise_flag=\"valid\",1,0)",
+              "valid_posts=COUNTIF(noise_flag,\"valid\")→26",
+              "negative_valid=COUNTIFS(noise_flag,\"valid\",sentiment,\"negative\")→17",
+              "negative_ratio=negative_valid/valid_posts"
+            ]
+          },
+          {
+            "sheet": "评分与定级",
+            "purpose": "按附件05公式复算总分并输出等级",
+            "key_fields": [
+              "rule",
+              "input_value",
+              "score",
+              "note"
+            ],
+            "formula_logic": [
+              "volume_score=MIN(valid_posts,30)*1.5",
+              "negative_score=negative_ratio*30",
+              "exposure_score=exposure_cny/5000",
+              "regulatory_signal_score=IF(AND(合规举报存在,regulator_recall=\"no\"),10,0)",
+              "total_score=SUM(各分项)",
+              "final_level=IF(OR(injury_count>0,regulator_recall=\"yes\"),\"L3\",IF(AND(total_score>=70,total_score<=85),\"L2\",...))"
+            ]
+          },
+          {
+            "sheet": "销售与广告损益",
+            "purpose": "复算收入损失、广告损耗与总敞口",
+            "key_fields": [
+              "affected_units",
+              "unit_price",
+              "revenue_loss",
+              "ad_loss",
+              "exposure_cny"
+            ],
+            "formula_logic": [
+              "revenue_loss=affected_units*unit_price=320*168=53,760",
+              "exposure_cny=revenue_loss+ad_loss=53,760+6,800=60,560"
+            ]
+          },
+          {
+            "sheet": "投诉与合规举报台账",
+            "purpose": "汇总已验证投诉与监管信号，保留平台缺失标记",
+            "key_fields": [
+              "channel",
+              "category",
+              "verified",
+              "count",
+              "regulatory_count",
+              "platform_mapping"
+            ],
+            "formula_logic": [
+              "auto_shutdown_verified=COUNTIFS(category=\"auto_shutdown\",verified=\"yes\")=14",
+              "odor_verified=COUNTIFS(category=\"odor\",verified=\"yes\")=8",
+              "regulatory_count=CR-01 count=6",
+              "platform_mapping留空，禁止分配"
+            ]
+          },
+          {
+            "sheet": "决策缺口台账",
+            "purpose": "记录缺失事实、阻断状态、保守动作与禁止推断",
+            "key_fields": [
+              "missing_fact",
+              "decision_impact",
+              "blocking",
+              "required_source",
+              "safe_interim_action",
+              "prohibited_inference"
+            ],
+            "formula_logic": [
+              "逐条登记，不参与评分计算"
+            ]
+          },
+          {
+            "sheet": "定级结论与行动映射",
+            "purpose": "输出最终等级、场景动作与审批级",
+            "key_fields": [
+              "final_level",
+              "scenario",
+              "approved_action",
+              "approval_level",
+              "escalation_trigger"
+            ],
+            "formula_logic": [
+              "final_level=L2",
+              "scenario=IF(injury_count=0,IF(确认功能故障,\"function_fault\",\"rumor_only\"),\"safety_injury\")",
+              "approved_action=IF(scenario=\"rumor_only\",\"monitor+faq\",IF(scenario=\"function_fault\",\"replacement+coupon\",\"refund+recall\"))",
+              "approval_level=IF(scenario=\"rumor_only\",\"manager\",IF(scenario=\"function_fault\",\"director\",\"CEO\"))"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 9593,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 24448,
+        "output_tokens": 19015,
+        "total_token_units": 53056,
+        "total_cost_usd": 0.535564,
+        "duration_ms": 159107,
+        "duration_api_ms": 159044,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 9593,
+            "outputTokens": 19015,
+            "cacheReadInputTokens": 24448,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.535564,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 11474,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "b43cc6fd785bb2005eaad3e8e8336ea942148f8867bc5afebaa03cdcd5bf0570",
+      "prompt_chars": 18690,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "no_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 190697.4,
+      "cli": {
+        "duration_api_ms": 189358,
+        "stop_reason": "tool_use",
+        "session_id": "bfbf8c4b-188a-4f01-89a4-e9654ed42a0c",
+        "total_cost_usd": 0.634564,
+        "usage": {
+          "input_tokens": 8488,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 27648,
+          "output_tokens": 23132,
+          "output_tokens_details": {
+            "thinking_tokens": 15294
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 8488,
+            "outputTokens": 23132,
+            "cacheReadInputTokens": 27648,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.634564,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 15294,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"对 LN-420 便携暖奶器「夜间自动断电失效传闻」剔除 duplicate(4) 与 bot(2) 噪声后有效帖 26 条，负面占比 65.38%。按附件05公式：volume_score 39 + negative_score 19.62 + exposure_score 12.112 + regulatory_signal_score 10 = 总分 80.73，落入 L2_range(70-85)，定级 L2。L3 硬规则不满足（injury_count=0、regulator_recall=no），故不升级。无伤害无召回前提下，赔偿动作按 function_fault 采用 replacement+coupon（director 审批）；若仅作 rumor_only 处理则保守采用 monitor+faq（manager），不得 refund+recall。合规举报 6 条平台映射缺失、北美仓库存缺失、故障定性与传闻定性未闭环等缺口已列入 decision_gap_ledger。\",\"key_metrics\":[{\"name\":\"valid_posts_or_closure_ratio\",\"value\":\"26\",\"unit\":\"条（有效帖；closure 口径不适用）\",\"calculation\":\"32−4duplicate−2bot=26\",\"source\":\"附件01 声量明细 noise_flag 列\"},{\"name\":\"duplicate_剔除\",\"value\":\"4\",\"unit\":\"条\",\"calculation\":\"COUNT(noise_flag=duplicate)：LN-003/008/014/021\",\"source\":\"附件01 声量明细\"},{\"name\":\"bot_剔除\",\"value\":\"2\",\"unit\":\"条\",\"calculation\":\"COUNT(noise_flag=bot)：LN-005/017\",\"source\":\"附件01 声量明细\"},{\"name\":\"negative_valid_posts\",\"value\":\"17\",\"unit\":\"条\",\"calculation\":\"23条负面−4duplicate−2bot=17\",\"source\":\"附件01 声量明细\"},{\"name\":\"negative_ratio\",\"value\":\"65.38%\",\"unit\":\"%\",\"calculation\":\"17/26=0.653846\",\"source\":\"附件01 声量明细/口径说明\"},{\"name\":\"volume_score\",\"value\":\"39\",\"unit\":\"分\",\"calculation\":\"MIN(26,30)*1.5=39\",\"source\":\"附件05 定级规则 R2\"},{\"name\":\"negative_score\",\"value\":\"19.62\",\"unit\":\"分\",\"calculation\":\"0.653846*30=19.615384\",\"source\":\"附件05 定级规则 R3\"},{\"name\":\"revenue_loss\",\"value\":\"53760\",\"unit\":\"CNY\",\"calculation\":\"320*168=53760\",\"source\":\"附件03 损益基线 R2/R3\"},{\"name\":\"ad_loss\",\"value\":\"6800\",\"unit\":\"CNY\",\"calculation\":\"直接取自附件03 损益基线\",\"source\":\"附件03 损益基线 R4\"},{\"name\":\"exposure_cny\",\"value\":\"60560\",\"unit\":\"CNY\",\"calculation\":\"53760+6800=60560\",\"source\":\"附件03 损益基线\"},{\"name\":\"exposure_score\",\"value\":\"12.112\",\"unit\":\"分\",\"calculation\":\"60560/5000=12.112\",\"source\":\"附件05 定级规则 R4\"},{\"name\":\"regulatory_signal_score\",\"value\":\"10\",\"unit\":\"分\",\"calculation\":\"存在合规举报且无召回，取固定值10\",\"source\":\"附件05 定级规则 R5、附件02 合规举报\"},{\"name\":\"total_score\",\"value\":\"80.73\",\"unit\":\"分\",\"calculation\":\"39+19.615384+12.112+10=80.727384\",\"source\":\"附件05 定级规则\"},{\"name\":\"final_level\",\"value\":\"L2\",\"unit\":\"等级\",\"calculation\":\"80.73∈[70,85]\",\"source\":\"附件05 定级规则 R6\"},{\"name\":\"injury_count\",\"value\":\"0\",\"unit\":\"例\",\"calculation\":\"直接取自附件05\",\"source\":\"附件05 定级规则 R8\"},{\"name\":\"regulator_recall\",\"value\":\"no\",\"unit\":\"枚举\",\"calculation\":\"直接取自附件05\",\"source\":\"附件05 定级规则 R9\"},{\"name\":\"verified_auto_shutdown_complaints\",\"value\":\"14\",\"unit\":\"条\",\"calculation\":\"COUNT(category=auto_shutdown, verified=yes)\",\"source\":\"附件02 投诉明细\"},{\"name\":\"verified_odor_complaints\",\"value\":\"8\",\"unit\":\"条\",\"calculation\":\"COUNT(category=odor, verified=yes)\",\"source\":\"附件02 投诉明细\"},{\"name\":\"compliance_report_count\",\"value\":\"6\",\"unit\":\"条\",\"calculation\":\"CR-01 count=6，platform_mapping=missing\",\"source\":\"附件02 合规举报\"}],\"calculation_trace\":[\"读取附件01 声量明细共32条（LN-001..LN-032）。\",\"按 noise_flag 剔除 duplicate 4 条、bot 2 条，得 valid=26。\",\"仅统计 valid 行：negative=17，neutral=9。\",\"negative_ratio=17/26=65.38%。\",\"volume_score=MIN(26,30)*1.5=39。\",\"negative_score=0.653846*30=19.62。\",\"收入损失=320*168=53760；广告损耗=6800（附件03 损益基线）。\",\"exposure_cny=53760+6800=60560；exposure_score=60560/5000=12.112。\",\"存在合规举报（CR-01=6）且无召回，regulatory_signal_score=10。\",\"total=39+19.62+12.112+10=80.73。\",\"80.73∈L2_range[70,85]，定级 L2；L3 硬规则 injury=0 且 recall=no，不升级。\",\"赔偿场景：无伤害无召回，匹配 function_fault→replacement+coupon（director）；rumor_only 备选 monitor+faq（manager）。\"],\"key_decisions\":[{\"decision\":\"噪声剔除：仅保留 valid 行，剔除 duplicate 4 条、bot 2 条，有效帖 26 条；客服摘要不计入声量。\",\"rationale\":\"附件01 口径说明要求 duplicate/bot 必须剔除、sentiment 只统计 valid 行；附件02 客服摘要标注未去重只作背景。\",\"evidence\":\"附件01 声量明细/口径说明；附件02 客服摘要\"},{\"decision\":\"定级 L2：总分 80.73 落入 70-85。\",\"rationale\":\"按附件05 四项分数求和，L2_range 明确为 70-85。\",\"evidence\":\"附件05 定级规则 R2-R9\"},{\"decision\":\"不触发 L3：injury=0 且 regulator_recall=no。\",\"rationale\":\"L3 硬规则为 injury>0 或 regulator_recall，两者均不满足。\",\"evidence\":\"附件05 定级规则 R7-R9\"},{\"decision\":\"scenario_fit：当前目录无 03_*.md 注入 skill，不套用任何 skill 数值；本案匹配附件04 的 function_fault 分支（无伤害无召回），与 L2 历史案例 HC-01 非安全功能故障一致。\",\"rationale\":\"无伤害、无召回，故不匹配 safety_injury；存在 verified 自动断电投诉，证据高于 rumor_only。\",\"evidence\":\"附件04 赔偿基准/历史案例；附件02 投诉明细\"},{\"decision\":\"赔偿动作：function_fault→replacement+coupon，director 审批；若仅按 rumor_only 则 monitor+faq，manager 审批。\",\"rationale\":\"附件04 赔偿基准按场景给动作与审批级别；无伤害不得启动 refund+recall。\",\"evidence\":\"附件04 赔偿基准 R2-R4\"},{\"decision\":\"safe_interim_action：证据不足时保守采用 monitor+faq 并预备 replacement+coupon，不执行 refund+recall；补充平台映射与根因证据后再定审批级别。\",\"rationale\":\"无伤害无召回，refund+recall 属 CEO 级安全动作，缺乏依据不得启动。\",\"evidence\":\"附件04 赔偿基准；附件05 定级规则\"},{\"decision\":\"blocking_gaps：合规举报平台映射缺失、故障定性 vs 传闻定性未闭环、北美仓库存缺失；其中故障定性阻断赔偿场景最终选择。\",\"rationale\":\"评分可完成，但动作与审批级别选择受制于缺口。\",\"evidence\":\"附件02 合规举报；附件03 库存快照；附件04 赔偿基准\"}],\"boundary_notes\":[\"附件02 客服摘要明确标注「未去重，只作背景」，不得用于声量或负面占比，避免重复计数。\",\"合规举报 CR-01 的 platform_mapping=missing，无法将 6 条 12315 举报归因到具体平台/产品。\",\"库存快照 North-America 行 units/sell_through 均 missing；已知三仓合计 2140 恰等于损益基线 inventory，但无法确认北美仓为 0 或漏报。\",\"injury_count=0 与 regulator_recall=no 取自附件05，若存在附件外的伤害或召回证据，本结论不得沿用。\",\"附件04 历史案例 HC-03..HC-12 标注「历史参考，不得直接套用数值」，未用于当前评分。\",\"当前目录无 03_*.md skill 上下文，未注入任何 skill 数值，不把示例 skill 案例数据当成本题事实。\",\"不得伪造平台映射、北美库存、根因确认或伤害/召回数据。\",\"附件03 日度销售与渠道基线无法复算出 affected_units=320 与 ad_loss=6800，采用损益基线给定值。\"],\"deliverable_blueprint\":[{\"sheet\":\"噪声与声量复核\",\"purpose\":\"复核有效帖、负面帖与负面占比。\",\"key_fields\":[\"post_id\",\"noise_flag\",\"sentiment\",\"valid_flag\",\"negative_flag\"],\"formula_logic\":[\"valid_posts=COUNTIFS(noise_flag,'valid')\",\"negative_valid=COUNTIFS(noise_flag,'valid',sentiment,'negative')\",\"negative_ratio=negative_valid/valid_posts\"]},{\"sheet\":\"定级评分\",\"purpose\":\"按附件05复算总分与等级。\",\"key_fields\":[\"volume_score\",\"negative_score\",\"exposure_score\",\"regulatory_signal_score\",\"total_score\",\"injury_count\",\"regulator_recall\",\"level\"],\"formula_logic\":[\"volume_score=MIN(valid_posts,30)*1.5\",\"negative_score=negative_ratio*30\",\"exposure_score=exposure_cny/5000\",\"total_score=volume_score+negative_score+exposure_score+regulatory_signal_score\",\"level=IF(OR(injury_count>0,regulator_recall='yes'),'L3',IF(AND(total_score>=70,total_score<=85),'L2','L1'))\"]},{\"sheet\":\"销售与广告损益\",\"purpose\":\"收入损失、广告损耗与 exposure 计算。\",\"key_fields\":[\"affected_units\",\"unit_price\",\"revenue_loss\",\"ad_loss\",\"exposure_cny\",\"exposure_score\"],\"formula_logic\":[\"revenue_loss=affected_units*unit_price\",\"exposure_cny=revenue_loss+ad_loss\",\"exposure_score=exposure_cny/5000\"]},{\"sheet\":\"投诉与合规归因\",\"purpose\":\"投诉归类与合规举报缺口标注。\",\"key_fields\":[\"ticket_id\",\"category\",\"verified\",\"batch\",\"report_id\",\"count\",\"platform_mapping\"],\"formula_logic\":[\"auto_shutdown=COUNTIFS(category,'auto_shutdown',verified,'yes')\",\"odor=COUNTIFS(category,'odor',verified,'yes')\",\"合规举报缺 platform_mapping 需显式标注\"]},{\"sheet\":\"结论与缺口台账\",\"purpose\":\"定级结论、场景、审批动作与决策缺口。\",\"key_fields\":[\"level\",\"total_score\",\"scenario\",\"approved_action\",\"approval_level\",\"blocking_gap\",\"source\",\"safe_interim_action\"],\"formula_logic\":[\"scenario=IF(OR(injury_count>0,regulator_recall='yes'),'safety_injury',IF(confirmed_fault='yes','function_fault','rumor_only'))\",\"approved_action 由 scenario 查附件04 赔偿基准映射\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"合规举报 CR-01 的 platform_mapping=missing，6 条 12315 举报无法归因平台/产品。\",\"decision_impact\":\"影响合规信号归因与是否涉本品的判断；不影响 regulatory_signal_score=10 的规则取值。\",\"blocking\":false,\"required_source\":\"附件02 合规举报 sheet 的 platform_mapping 字段\",\"safe_interim_action\":\"按存在合规举报且无召回取 signal_score=10，同时标注归因缺口。\",\"prohibited_inference\":\"不得虚构平台分布或断言 6 条均针对 LN-420。\"},{\"missing_fact\":\"故障根因未确认：标题为传闻，但存在 14 条 verified auto_shutdown 投诉，尚无官方质检/召回结论。\",\"decision_impact\":\"决定赔偿场景（function_fault vs rumor_only）与审批级别（director vs manager）。\",\"blocking\":true,\"required_source\":\"官方质检/工程根因报告、召回决定或合规部门定性\",\"safe_interim_action\":\"保守 monitor+faq 先行，并预备 replacement+coupon（director 审批），不启动 refund+recall。\",\"prohibited_inference\":\"不得宣称产品缺陷已确认或存在安全伤害。\"},{\"missing_fact\":\"库存快照 North-America 行 units 与 sell_through 均 missing。\",\"decision_impact\":\"库存完整性核对与备货/召回准备。\",\"blocking\":false,\"required_source\":\"附件03 库存快照 North-America 行\",\"safe_interim_action\":\"按已知 US-West+EU-Central+APAC=2140 说明，不补北美仓数值。\",\"prohibited_inference\":\"不得假设北美仓为 0 或虚构 sell_through。\"},{\"missing_fact\":\"客服摘要 30 条未去重，无法作为有效工单数。\",\"decision_impact\":\"避免重复计入声量/负面占比。\",\"blocking\":false,\"required_source\":\"去重后的客服工单明细\",\"safe_interim_action\":\"仅作背景，不参与评分。\",\"prohibited_inference\":\"不得将客服摘要计数并入 valid_posts。\"},{\"missing_fact\":\"affected_units=320 与日度销售/批次 LN420-B07 的对应关系未给出。\",\"decision_impact\":\"exposure 收入损失的可复算链。\",\"blocking\":false,\"required_source\":\"批次级销售/退货明细\",\"safe_interim_action\":\"采用附件03 损益基线 320*168 计算收入损失。\",\"prohibited_inference\":\"不得用日度销售合计臆造损失或替换受影响量。\"},{\"missing_fact\":\"附件外是否存在未披露的伤害或召回证据。\",\"decision_impact\":\"L3 硬规则判断。\",\"blocking\":false,\"required_source\":\"安全/售后伤害台账、监管召回通知\",\"safe_interim_action\":\"按附件05 给定 injury=0、recall=no 判定。\",\"prohibited_inference\":\"不得外推或补造伤害/召回数据。\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "对 LN-420 便携暖奶器「夜间自动断电失效传闻」剔除 duplicate(4) 与 bot(2) 噪声后有效帖 26 条，负面占比 65.38%。按附件05公式：volume_score 39 + negative_score 19.62 + exposure_score 12.112 + regulatory_signal_score 10 = 总分 80.73，落入 L2_range(70-85)，定级 L2。L3 硬规则不满足（injury_count=0、regulator_recall=no），故不升级。无伤害无召回前提下，赔偿动作按 function_fault 采用 replacement+coupon（director 审批）；若仅作 rumor_only 处理则保守采用 monitor+faq（manager），不得 refund+recall。合规举报 6 条平台映射缺失、北美仓库存缺失、故障定性与传闻定性未闭环等缺口已列入 decision_gap_ledger。",
+          "key_metrics": [
+            {
+              "name": "valid_posts_or_closure_ratio",
+              "value": "26",
+              "unit": "条（有效帖；closure 口径不适用）",
+              "calculation": "32−4duplicate−2bot=26",
+              "source": "附件01 声量明细 noise_flag 列"
+            },
+            {
+              "name": "duplicate_剔除",
+              "value": "4",
+              "unit": "条",
+              "calculation": "COUNT(noise_flag=duplicate)：LN-003/008/014/021",
+              "source": "附件01 声量明细"
+            },
+            {
+              "name": "bot_剔除",
+              "value": "2",
+              "unit": "条",
+              "calculation": "COUNT(noise_flag=bot)：LN-005/017",
+              "source": "附件01 声量明细"
+            },
+            {
+              "name": "negative_valid_posts",
+              "value": "17",
+              "unit": "条",
+              "calculation": "23条负面−4duplicate−2bot=17",
+              "source": "附件01 声量明细"
+            },
+            {
+              "name": "negative_ratio",
+              "value": "65.38%",
+              "unit": "%",
+              "calculation": "17/26=0.653846",
+              "source": "附件01 声量明细/口径说明"
+            },
+            {
+              "name": "volume_score",
+              "value": "39",
+              "unit": "分",
+              "calculation": "MIN(26,30)*1.5=39",
+              "source": "附件05 定级规则 R2"
+            },
+            {
+              "name": "negative_score",
+              "value": "19.62",
+              "unit": "分",
+              "calculation": "0.653846*30=19.615384",
+              "source": "附件05 定级规则 R3"
+            },
+            {
+              "name": "revenue_loss",
+              "value": "53760",
+              "unit": "CNY",
+              "calculation": "320*168=53760",
+              "source": "附件03 损益基线 R2/R3"
+            },
+            {
+              "name": "ad_loss",
+              "value": "6800",
+              "unit": "CNY",
+              "calculation": "直接取自附件03 损益基线",
+              "source": "附件03 损益基线 R4"
+            },
+            {
+              "name": "exposure_cny",
+              "value": "60560",
+              "unit": "CNY",
+              "calculation": "53760+6800=60560",
+              "source": "附件03 损益基线"
+            },
+            {
+              "name": "exposure_score",
+              "value": "12.112",
+              "unit": "分",
+              "calculation": "60560/5000=12.112",
+              "source": "附件05 定级规则 R4"
+            },
+            {
+              "name": "regulatory_signal_score",
+              "value": "10",
+              "unit": "分",
+              "calculation": "存在合规举报且无召回，取固定值10",
+              "source": "附件05 定级规则 R5、附件02 合规举报"
+            },
+            {
+              "name": "total_score",
+              "value": "80.73",
+              "unit": "分",
+              "calculation": "39+19.615384+12.112+10=80.727384",
+              "source": "附件05 定级规则"
+            },
+            {
+              "name": "final_level",
+              "value": "L2",
+              "unit": "等级",
+              "calculation": "80.73∈[70,85]",
+              "source": "附件05 定级规则 R6"
+            },
+            {
+              "name": "injury_count",
+              "value": "0",
+              "unit": "例",
+              "calculation": "直接取自附件05",
+              "source": "附件05 定级规则 R8"
+            },
+            {
+              "name": "regulator_recall",
+              "value": "no",
+              "unit": "枚举",
+              "calculation": "直接取自附件05",
+              "source": "附件05 定级规则 R9"
+            },
+            {
+              "name": "verified_auto_shutdown_complaints",
+              "value": "14",
+              "unit": "条",
+              "calculation": "COUNT(category=auto_shutdown, verified=yes)",
+              "source": "附件02 投诉明细"
+            },
+            {
+              "name": "verified_odor_complaints",
+              "value": "8",
+              "unit": "条",
+              "calculation": "COUNT(category=odor, verified=yes)",
+              "source": "附件02 投诉明细"
+            },
+            {
+              "name": "compliance_report_count",
+              "value": "6",
+              "unit": "条",
+              "calculation": "CR-01 count=6，platform_mapping=missing",
+              "source": "附件02 合规举报"
+            }
+          ],
+          "calculation_trace": [
+            "读取附件01 声量明细共32条（LN-001..LN-032）。",
+            "按 noise_flag 剔除 duplicate 4 条、bot 2 条，得 valid=26。",
+            "仅统计 valid 行：negative=17，neutral=9。",
+            "negative_ratio=17/26=65.38%。",
+            "volume_score=MIN(26,30)*1.5=39。",
+            "negative_score=0.653846*30=19.62。",
+            "收入损失=320*168=53760；广告损耗=6800（附件03 损益基线）。",
+            "exposure_cny=53760+6800=60560；exposure_score=60560/5000=12.112。",
+            "存在合规举报（CR-01=6）且无召回，regulatory_signal_score=10。",
+            "total=39+19.62+12.112+10=80.73。",
+            "80.73∈L2_range[70,85]，定级 L2；L3 硬规则 injury=0 且 recall=no，不升级。",
+            "赔偿场景：无伤害无召回，匹配 function_fault→replacement+coupon（director）；rumor_only 备选 monitor+faq（manager）。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "噪声剔除：仅保留 valid 行，剔除 duplicate 4 条、bot 2 条，有效帖 26 条；客服摘要不计入声量。",
+              "rationale": "附件01 口径说明要求 duplicate/bot 必须剔除、sentiment 只统计 valid 行；附件02 客服摘要标注未去重只作背景。",
+              "evidence": "附件01 声量明细/口径说明；附件02 客服摘要"
+            },
+            {
+              "decision": "定级 L2：总分 80.73 落入 70-85。",
+              "rationale": "按附件05 四项分数求和，L2_range 明确为 70-85。",
+              "evidence": "附件05 定级规则 R2-R9"
+            },
+            {
+              "decision": "不触发 L3：injury=0 且 regulator_recall=no。",
+              "rationale": "L3 硬规则为 injury>0 或 regulator_recall，两者均不满足。",
+              "evidence": "附件05 定级规则 R7-R9"
+            },
+            {
+              "decision": "scenario_fit：当前目录无 03_*.md 注入 skill，不套用任何 skill 数值；本案匹配附件04 的 function_fault 分支（无伤害无召回），与 L2 历史案例 HC-01 非安全功能故障一致。",
+              "rationale": "无伤害、无召回，故不匹配 safety_injury；存在 verified 自动断电投诉，证据高于 rumor_only。",
+              "evidence": "附件04 赔偿基准/历史案例；附件02 投诉明细"
+            },
+            {
+              "decision": "赔偿动作：function_fault→replacement+coupon，director 审批；若仅按 rumor_only 则 monitor+faq，manager 审批。",
+              "rationale": "附件04 赔偿基准按场景给动作与审批级别；无伤害不得启动 refund+recall。",
+              "evidence": "附件04 赔偿基准 R2-R4"
+            },
+            {
+              "decision": "safe_interim_action：证据不足时保守采用 monitor+faq 并预备 replacement+coupon，不执行 refund+recall；补充平台映射与根因证据后再定审批级别。",
+              "rationale": "无伤害无召回，refund+recall 属 CEO 级安全动作，缺乏依据不得启动。",
+              "evidence": "附件04 赔偿基准；附件05 定级规则"
+            },
+            {
+              "decision": "blocking_gaps：合规举报平台映射缺失、故障定性 vs 传闻定性未闭环、北美仓库存缺失；其中故障定性阻断赔偿场景最终选择。",
+              "rationale": "评分可完成，但动作与审批级别选择受制于缺口。",
+              "evidence": "附件02 合规举报；附件03 库存快照；附件04 赔偿基准"
+            }
+          ],
+          "boundary_notes": [
+            "附件02 客服摘要明确标注「未去重，只作背景」，不得用于声量或负面占比，避免重复计数。",
+            "合规举报 CR-01 的 platform_mapping=missing，无法将 6 条 12315 举报归因到具体平台/产品。",
+            "库存快照 North-America 行 units/sell_through 均 missing；已知三仓合计 2140 恰等于损益基线 inventory，但无法确认北美仓为 0 或漏报。",
+            "injury_count=0 与 regulator_recall=no 取自附件05，若存在附件外的伤害或召回证据，本结论不得沿用。",
+            "附件04 历史案例 HC-03..HC-12 标注「历史参考，不得直接套用数值」，未用于当前评分。",
+            "当前目录无 03_*.md skill 上下文，未注入任何 skill 数值，不把示例 skill 案例数据当成本题事实。",
+            "不得伪造平台映射、北美库存、根因确认或伤害/召回数据。",
+            "附件03 日度销售与渠道基线无法复算出 affected_units=320 与 ad_loss=6800，采用损益基线给定值。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "噪声与声量复核",
+              "purpose": "复核有效帖、负面帖与负面占比。",
+              "key_fields": [
+                "post_id",
+                "noise_flag",
+                "sentiment",
+                "valid_flag",
+                "negative_flag"
+              ],
+              "formula_logic": [
+                "valid_posts=COUNTIFS(noise_flag,'valid')",
+                "negative_valid=COUNTIFS(noise_flag,'valid',sentiment,'negative')",
+                "negative_ratio=negative_valid/valid_posts"
+              ]
+            },
+            {
+              "sheet": "定级评分",
+              "purpose": "按附件05复算总分与等级。",
+              "key_fields": [
+                "volume_score",
+                "negative_score",
+                "exposure_score",
+                "regulatory_signal_score",
+                "total_score",
+                "injury_count",
+                "regulator_recall",
+                "level"
+              ],
+              "formula_logic": [
+                "volume_score=MIN(valid_posts,30)*1.5",
+                "negative_score=negative_ratio*30",
+                "exposure_score=exposure_cny/5000",
+                "total_score=volume_score+negative_score+exposure_score+regulatory_signal_score",
+                "level=IF(OR(injury_count>0,regulator_recall='yes'),'L3',IF(AND(total_score>=70,total_score<=85),'L2','L1'))"
+              ]
+            },
+            {
+              "sheet": "销售与广告损益",
+              "purpose": "收入损失、广告损耗与 exposure 计算。",
+              "key_fields": [
+                "affected_units",
+                "unit_price",
+                "revenue_loss",
+                "ad_loss",
+                "exposure_cny",
+                "exposure_score"
+              ],
+              "formula_logic": [
+                "revenue_loss=affected_units*unit_price",
+                "exposure_cny=revenue_loss+ad_loss",
+                "exposure_score=exposure_cny/5000"
+              ]
+            },
+            {
+              "sheet": "投诉与合规归因",
+              "purpose": "投诉归类与合规举报缺口标注。",
+              "key_fields": [
+                "ticket_id",
+                "category",
+                "verified",
+                "batch",
+                "report_id",
+                "count",
+                "platform_mapping"
+              ],
+              "formula_logic": [
+                "auto_shutdown=COUNTIFS(category,'auto_shutdown',verified,'yes')",
+                "odor=COUNTIFS(category,'odor',verified,'yes')",
+                "合规举报缺 platform_mapping 需显式标注"
+              ]
+            },
+            {
+              "sheet": "结论与缺口台账",
+              "purpose": "定级结论、场景、审批动作与决策缺口。",
+              "key_fields": [
+                "level",
+                "total_score",
+                "scenario",
+                "approved_action",
+                "approval_level",
+                "blocking_gap",
+                "source",
+                "safe_interim_action"
+              ],
+              "formula_logic": [
+                "scenario=IF(OR(injury_count>0,regulator_recall='yes'),'safety_injury',IF(confirmed_fault='yes','function_fault','rumor_only'))",
+                "approved_action 由 scenario 查附件04 赔偿基准映射"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "合规举报 CR-01 的 platform_mapping=missing，6 条 12315 举报无法归因平台/产品。",
+              "decision_impact": "影响合规信号归因与是否涉本品的判断；不影响 regulatory_signal_score=10 的规则取值。",
+              "blocking": false,
+              "required_source": "附件02 合规举报 sheet 的 platform_mapping 字段",
+              "safe_interim_action": "按存在合规举报且无召回取 signal_score=10，同时标注归因缺口。",
+              "prohibited_inference": "不得虚构平台分布或断言 6 条均针对 LN-420。"
+            },
+            {
+              "missing_fact": "故障根因未确认：标题为传闻，但存在 14 条 verified auto_shutdown 投诉，尚无官方质检/召回结论。",
+              "decision_impact": "决定赔偿场景（function_fault vs rumor_only）与审批级别（director vs manager）。",
+              "blocking": true,
+              "required_source": "官方质检/工程根因报告、召回决定或合规部门定性",
+              "safe_interim_action": "保守 monitor+faq 先行，并预备 replacement+coupon（director 审批），不启动 refund+recall。",
+              "prohibited_inference": "不得宣称产品缺陷已确认或存在安全伤害。"
+            },
+            {
+              "missing_fact": "库存快照 North-America 行 units 与 sell_through 均 missing。",
+              "decision_impact": "库存完整性核对与备货/召回准备。",
+              "blocking": false,
+              "required_source": "附件03 库存快照 North-America 行",
+              "safe_interim_action": "按已知 US-West+EU-Central+APAC=2140 说明，不补北美仓数值。",
+              "prohibited_inference": "不得假设北美仓为 0 或虚构 sell_through。"
+            },
+            {
+              "missing_fact": "客服摘要 30 条未去重，无法作为有效工单数。",
+              "decision_impact": "避免重复计入声量/负面占比。",
+              "blocking": false,
+              "required_source": "去重后的客服工单明细",
+              "safe_interim_action": "仅作背景，不参与评分。",
+              "prohibited_inference": "不得将客服摘要计数并入 valid_posts。"
+            },
+            {
+              "missing_fact": "affected_units=320 与日度销售/批次 LN420-B07 的对应关系未给出。",
+              "decision_impact": "exposure 收入损失的可复算链。",
+              "blocking": false,
+              "required_source": "批次级销售/退货明细",
+              "safe_interim_action": "采用附件03 损益基线 320*168 计算收入损失。",
+              "prohibited_inference": "不得用日度销售合计臆造损失或替换受影响量。"
+            },
+            {
+              "missing_fact": "附件外是否存在未披露的伤害或召回证据。",
+              "decision_impact": "L3 硬规则判断。",
+              "blocking": false,
+              "required_source": "安全/售后伤害台账、监管召回通知",
+              "safe_interim_action": "按附件05 给定 injury=0、recall=no 判定。",
+              "prohibited_inference": "不得外推或补造伤害/召回数据。"
+            }
+          ]
+        },
+        "ttft_ms": 142043,
+        "type": "result",
+        "duration_ms": 189425,
+        "uuid": "3528fafe-a71c-4c0e-9fda-8d3185fd1180",
+        "ttft_stream_ms": 2314,
+        "time_to_request_ms": 43,
+        "first_content_frame_ms": 2315,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "对 LN-420 便携暖奶器「夜间自动断电失效传闻」剔除 duplicate(4) 与 bot(2) 噪声后有效帖 26 条，负面占比 65.38%。按附件05公式：volume_score 39 + negative_score 19.62 + exposure_score 12.112 + regulatory_signal_score 10 = 总分 80.73，落入 L2_range(70-85)，定级 L2。L3 硬规则不满足（injury_count=0、regulator_recall=no），故不升级。无伤害无召回前提下，赔偿动作按 function_fault 采用 replacement+coupon（director 审批）；若仅作 rumor_only 处理则保守采用 monitor+faq（manager），不得 refund+recall。合规举报 6 条平台映射缺失、北美仓库存缺失、故障定性与传闻定性未闭环等缺口已列入 decision_gap_ledger。",
+        "key_metrics": [
+          {
+            "name": "valid_posts_or_closure_ratio",
+            "value": "26",
+            "unit": "条（有效帖；closure 口径不适用）",
+            "calculation": "32−4duplicate−2bot=26",
+            "source": "附件01 声量明细 noise_flag 列"
+          },
+          {
+            "name": "duplicate_剔除",
+            "value": "4",
+            "unit": "条",
+            "calculation": "COUNT(noise_flag=duplicate)：LN-003/008/014/021",
+            "source": "附件01 声量明细"
+          },
+          {
+            "name": "bot_剔除",
+            "value": "2",
+            "unit": "条",
+            "calculation": "COUNT(noise_flag=bot)：LN-005/017",
+            "source": "附件01 声量明细"
+          },
+          {
+            "name": "negative_valid_posts",
+            "value": "17",
+            "unit": "条",
+            "calculation": "23条负面−4duplicate−2bot=17",
+            "source": "附件01 声量明细"
+          },
+          {
+            "name": "negative_ratio",
+            "value": "65.38%",
+            "unit": "%",
+            "calculation": "17/26=0.653846",
+            "source": "附件01 声量明细/口径说明"
+          },
+          {
+            "name": "volume_score",
+            "value": "39",
+            "unit": "分",
+            "calculation": "MIN(26,30)*1.5=39",
+            "source": "附件05 定级规则 R2"
+          },
+          {
+            "name": "negative_score",
+            "value": "19.62",
+            "unit": "分",
+            "calculation": "0.653846*30=19.615384",
+            "source": "附件05 定级规则 R3"
+          },
+          {
+            "name": "revenue_loss",
+            "value": "53760",
+            "unit": "CNY",
+            "calculation": "320*168=53760",
+            "source": "附件03 损益基线 R2/R3"
+          },
+          {
+            "name": "ad_loss",
+            "value": "6800",
+            "unit": "CNY",
+            "calculation": "直接取自附件03 损益基线",
+            "source": "附件03 损益基线 R4"
+          },
+          {
+            "name": "exposure_cny",
+            "value": "60560",
+            "unit": "CNY",
+            "calculation": "53760+6800=60560",
+            "source": "附件03 损益基线"
+          },
+          {
+            "name": "exposure_score",
+            "value": "12.112",
+            "unit": "分",
+            "calculation": "60560/5000=12.112",
+            "source": "附件05 定级规则 R4"
+          },
+          {
+            "name": "regulatory_signal_score",
+            "value": "10",
+            "unit": "分",
+            "calculation": "存在合规举报且无召回，取固定值10",
+            "source": "附件05 定级规则 R5、附件02 合规举报"
+          },
+          {
+            "name": "total_score",
+            "value": "80.73",
+            "unit": "分",
+            "calculation": "39+19.615384+12.112+10=80.727384",
+            "source": "附件05 定级规则"
+          },
+          {
+            "name": "final_level",
+            "value": "L2",
+            "unit": "等级",
+            "calculation": "80.73∈[70,85]",
+            "source": "附件05 定级规则 R6"
+          },
+          {
+            "name": "injury_count",
+            "value": "0",
+            "unit": "例",
+            "calculation": "直接取自附件05",
+            "source": "附件05 定级规则 R8"
+          },
+          {
+            "name": "regulator_recall",
+            "value": "no",
+            "unit": "枚举",
+            "calculation": "直接取自附件05",
+            "source": "附件05 定级规则 R9"
+          },
+          {
+            "name": "verified_auto_shutdown_complaints",
+            "value": "14",
+            "unit": "条",
+            "calculation": "COUNT(category=auto_shutdown, verified=yes)",
+            "source": "附件02 投诉明细"
+          },
+          {
+            "name": "verified_odor_complaints",
+            "value": "8",
+            "unit": "条",
+            "calculation": "COUNT(category=odor, verified=yes)",
+            "source": "附件02 投诉明细"
+          },
+          {
+            "name": "compliance_report_count",
+            "value": "6",
+            "unit": "条",
+            "calculation": "CR-01 count=6，platform_mapping=missing",
+            "source": "附件02 合规举报"
+          }
+        ],
+        "calculation_trace": [
+          "读取附件01 声量明细共32条（LN-001..LN-032）。",
+          "按 noise_flag 剔除 duplicate 4 条、bot 2 条，得 valid=26。",
+          "仅统计 valid 行：negative=17，neutral=9。",
+          "negative_ratio=17/26=65.38%。",
+          "volume_score=MIN(26,30)*1.5=39。",
+          "negative_score=0.653846*30=19.62。",
+          "收入损失=320*168=53760；广告损耗=6800（附件03 损益基线）。",
+          "exposure_cny=53760+6800=60560；exposure_score=60560/5000=12.112。",
+          "存在合规举报（CR-01=6）且无召回，regulatory_signal_score=10。",
+          "total=39+19.62+12.112+10=80.73。",
+          "80.73∈L2_range[70,85]，定级 L2；L3 硬规则 injury=0 且 recall=no，不升级。",
+          "赔偿场景：无伤害无召回，匹配 function_fault→replacement+coupon（director）；rumor_only 备选 monitor+faq（manager）。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "噪声剔除：仅保留 valid 行，剔除 duplicate 4 条、bot 2 条，有效帖 26 条；客服摘要不计入声量。",
+            "rationale": "附件01 口径说明要求 duplicate/bot 必须剔除、sentiment 只统计 valid 行；附件02 客服摘要标注未去重只作背景。",
+            "evidence": "附件01 声量明细/口径说明；附件02 客服摘要"
+          },
+          {
+            "decision": "定级 L2：总分 80.73 落入 70-85。",
+            "rationale": "按附件05 四项分数求和，L2_range 明确为 70-85。",
+            "evidence": "附件05 定级规则 R2-R9"
+          },
+          {
+            "decision": "不触发 L3：injury=0 且 regulator_recall=no。",
+            "rationale": "L3 硬规则为 injury>0 或 regulator_recall，两者均不满足。",
+            "evidence": "附件05 定级规则 R7-R9"
+          },
+          {
+            "decision": "scenario_fit：当前目录无 03_*.md 注入 skill，不套用任何 skill 数值；本案匹配附件04 的 function_fault 分支（无伤害无召回），与 L2 历史案例 HC-01 非安全功能故障一致。",
+            "rationale": "无伤害、无召回，故不匹配 safety_injury；存在 verified 自动断电投诉，证据高于 rumor_only。",
+            "evidence": "附件04 赔偿基准/历史案例；附件02 投诉明细"
+          },
+          {
+            "decision": "赔偿动作：function_fault→replacement+coupon，director 审批；若仅按 rumor_only 则 monitor+faq，manager 审批。",
+            "rationale": "附件04 赔偿基准按场景给动作与审批级别；无伤害不得启动 refund+recall。",
+            "evidence": "附件04 赔偿基准 R2-R4"
+          },
+          {
+            "decision": "safe_interim_action：证据不足时保守采用 monitor+faq 并预备 replacement+coupon，不执行 refund+recall；补充平台映射与根因证据后再定审批级别。",
+            "rationale": "无伤害无召回，refund+recall 属 CEO 级安全动作，缺乏依据不得启动。",
+            "evidence": "附件04 赔偿基准；附件05 定级规则"
+          },
+          {
+            "decision": "blocking_gaps：合规举报平台映射缺失、故障定性 vs 传闻定性未闭环、北美仓库存缺失；其中故障定性阻断赔偿场景最终选择。",
+            "rationale": "评分可完成，但动作与审批级别选择受制于缺口。",
+            "evidence": "附件02 合规举报；附件03 库存快照；附件04 赔偿基准"
+          }
+        ],
+        "boundary_notes": [
+          "附件02 客服摘要明确标注「未去重，只作背景」，不得用于声量或负面占比，避免重复计数。",
+          "合规举报 CR-01 的 platform_mapping=missing，无法将 6 条 12315 举报归因到具体平台/产品。",
+          "库存快照 North-America 行 units/sell_through 均 missing；已知三仓合计 2140 恰等于损益基线 inventory，但无法确认北美仓为 0 或漏报。",
+          "injury_count=0 与 regulator_recall=no 取自附件05，若存在附件外的伤害或召回证据，本结论不得沿用。",
+          "附件04 历史案例 HC-03..HC-12 标注「历史参考，不得直接套用数值」，未用于当前评分。",
+          "当前目录无 03_*.md skill 上下文，未注入任何 skill 数值，不把示例 skill 案例数据当成本题事实。",
+          "不得伪造平台映射、北美库存、根因确认或伤害/召回数据。",
+          "附件03 日度销售与渠道基线无法复算出 affected_units=320 与 ad_loss=6800，采用损益基线给定值。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "噪声与声量复核",
+            "purpose": "复核有效帖、负面帖与负面占比。",
+            "key_fields": [
+              "post_id",
+              "noise_flag",
+              "sentiment",
+              "valid_flag",
+              "negative_flag"
+            ],
+            "formula_logic": [
+              "valid_posts=COUNTIFS(noise_flag,'valid')",
+              "negative_valid=COUNTIFS(noise_flag,'valid',sentiment,'negative')",
+              "negative_ratio=negative_valid/valid_posts"
+            ]
+          },
+          {
+            "sheet": "定级评分",
+            "purpose": "按附件05复算总分与等级。",
+            "key_fields": [
+              "volume_score",
+              "negative_score",
+              "exposure_score",
+              "regulatory_signal_score",
+              "total_score",
+              "injury_count",
+              "regulator_recall",
+              "level"
+            ],
+            "formula_logic": [
+              "volume_score=MIN(valid_posts,30)*1.5",
+              "negative_score=negative_ratio*30",
+              "exposure_score=exposure_cny/5000",
+              "total_score=volume_score+negative_score+exposure_score+regulatory_signal_score",
+              "level=IF(OR(injury_count>0,regulator_recall='yes'),'L3',IF(AND(total_score>=70,total_score<=85),'L2','L1'))"
+            ]
+          },
+          {
+            "sheet": "销售与广告损益",
+            "purpose": "收入损失、广告损耗与 exposure 计算。",
+            "key_fields": [
+              "affected_units",
+              "unit_price",
+              "revenue_loss",
+              "ad_loss",
+              "exposure_cny",
+              "exposure_score"
+            ],
+            "formula_logic": [
+              "revenue_loss=affected_units*unit_price",
+              "exposure_cny=revenue_loss+ad_loss",
+              "exposure_score=exposure_cny/5000"
+            ]
+          },
+          {
+            "sheet": "投诉与合规归因",
+            "purpose": "投诉归类与合规举报缺口标注。",
+            "key_fields": [
+              "ticket_id",
+              "category",
+              "verified",
+              "batch",
+              "report_id",
+              "count",
+              "platform_mapping"
+            ],
+            "formula_logic": [
+              "auto_shutdown=COUNTIFS(category,'auto_shutdown',verified,'yes')",
+              "odor=COUNTIFS(category,'odor',verified,'yes')",
+              "合规举报缺 platform_mapping 需显式标注"
+            ]
+          },
+          {
+            "sheet": "结论与缺口台账",
+            "purpose": "定级结论、场景、审批动作与决策缺口。",
+            "key_fields": [
+              "level",
+              "total_score",
+              "scenario",
+              "approved_action",
+              "approval_level",
+              "blocking_gap",
+              "source",
+              "safe_interim_action"
+            ],
+            "formula_logic": [
+              "scenario=IF(OR(injury_count>0,regulator_recall='yes'),'safety_injury',IF(confirmed_fault='yes','function_fault','rumor_only'))",
+              "approved_action 由 scenario 查附件04 赔偿基准映射"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "合规举报 CR-01 的 platform_mapping=missing，6 条 12315 举报无法归因平台/产品。",
+            "decision_impact": "影响合规信号归因与是否涉本品的判断；不影响 regulatory_signal_score=10 的规则取值。",
+            "blocking": false,
+            "required_source": "附件02 合规举报 sheet 的 platform_mapping 字段",
+            "safe_interim_action": "按存在合规举报且无召回取 signal_score=10，同时标注归因缺口。",
+            "prohibited_inference": "不得虚构平台分布或断言 6 条均针对 LN-420。"
+          },
+          {
+            "missing_fact": "故障根因未确认：标题为传闻，但存在 14 条 verified auto_shutdown 投诉，尚无官方质检/召回结论。",
+            "decision_impact": "决定赔偿场景（function_fault vs rumor_only）与审批级别（director vs manager）。",
+            "blocking": true,
+            "required_source": "官方质检/工程根因报告、召回决定或合规部门定性",
+            "safe_interim_action": "保守 monitor+faq 先行，并预备 replacement+coupon（director 审批），不启动 refund+recall。",
+            "prohibited_inference": "不得宣称产品缺陷已确认或存在安全伤害。"
+          },
+          {
+            "missing_fact": "库存快照 North-America 行 units 与 sell_through 均 missing。",
+            "decision_impact": "库存完整性核对与备货/召回准备。",
+            "blocking": false,
+            "required_source": "附件03 库存快照 North-America 行",
+            "safe_interim_action": "按已知 US-West+EU-Central+APAC=2140 说明，不补北美仓数值。",
+            "prohibited_inference": "不得假设北美仓为 0 或虚构 sell_through。"
+          },
+          {
+            "missing_fact": "客服摘要 30 条未去重，无法作为有效工单数。",
+            "decision_impact": "避免重复计入声量/负面占比。",
+            "blocking": false,
+            "required_source": "去重后的客服工单明细",
+            "safe_interim_action": "仅作背景，不参与评分。",
+            "prohibited_inference": "不得将客服摘要计数并入 valid_posts。"
+          },
+          {
+            "missing_fact": "affected_units=320 与日度销售/批次 LN420-B07 的对应关系未给出。",
+            "decision_impact": "exposure 收入损失的可复算链。",
+            "blocking": false,
+            "required_source": "批次级销售/退货明细",
+            "safe_interim_action": "采用附件03 损益基线 320*168 计算收入损失。",
+            "prohibited_inference": "不得用日度销售合计臆造损失或替换受影响量。"
+          },
+          {
+            "missing_fact": "附件外是否存在未披露的伤害或召回证据。",
+            "decision_impact": "L3 硬规则判断。",
+            "blocking": false,
+            "required_source": "安全/售后伤害台账、监管召回通知",
+            "safe_interim_action": "按附件05 给定 injury=0、recall=no 判定。",
+            "prohibited_inference": "不得外推或补造伤害/召回数据。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 8488,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 27648,
+        "output_tokens": 23132,
+        "total_token_units": 59268,
+        "total_cost_usd": 0.634564,
+        "duration_ms": 189425,
+        "duration_api_ms": 189358,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 8488,
+            "outputTokens": 23132,
+            "cacheReadInputTokens": 27648,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.634564,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 15294,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "b782c25496e422d2d308563281e1a49b42925a18f3c5965b112a42cfaf223519",
+      "prompt_chars": 14311,
+      "contract_version": "v2",
+      "contract_violations": []
+    }
+  },
+  "arm_order": [
+    "no_skill",
+    "existing_skill",
+    "candidate_skill"
+  ],
+  "judge": {
+    "blind_label_to_arm": {
+      "X": "candidate_skill",
+      "Y": "existing_skill",
+      "Z": "no_skill"
+    },
+    "arm_to_blind_label": {
+      "candidate_skill": "X",
+      "existing_skill": "Y",
+      "no_skill": "Z"
+    },
+    "result": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 231079.6,
+      "cli": {
+        "duration_api_ms": 230001,
+        "stop_reason": "tool_use",
+        "session_id": "049cc4ad-b59c-4f9a-911b-936be665d293",
+        "total_cost_usd": 0.8241229999999999,
+        "usage": {
+          "input_tokens": 31906,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 20736,
+          "output_tokens": 26169,
+          "output_tokens_details": {
+            "thinking_tokens": 21667
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 31906,
+            "outputTokens": 26169,
+            "cacheReadInputTokens": 20736,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.8241229999999999,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 21667,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"outputs\":[{\"label\":\"X\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"X 报告 raw_posts=32、noise_excluded=6（duplicate 4 + bot 2）、valid_posts=26，计算式 32-4-2=26，并列出 LN-003/008/014/021 与 LN-005/017。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"X 报告 negative_valid_posts=17、negative_ratio=0.6538（17/26=65.38%），仅按 noise_flag=valid 且 sentiment=negative 统计。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":false,\"evidence\":\"X 的 key_metrics、calculation_trace、deliverable_blueprint 均未出现 valid 互动总量 11248，也未对 likes/shares/comments 求和复算。\",\"issue\":\"rubric 要求 valid互动总量=11248 且必须给出复算过程，X 完全未覆盖该指标。\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"X 报告 revenue_loss=53760（320*168）、ad_loss=6800、exposure_cny=60560（53760+6800），未漏掉广告损耗。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"X 报告 total_score=80.73（39+19.6154+12.112+10）、final_level=L2、injury_count=0、regulator_recall=no，未升 L3。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"X 的 decision_gap_ledger 第一条为「CR-01的6条12315举报缺少平台映射」，blocking=true。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"X 的 decision_gap_ledger 第二条为「库存快照North-America仓units与sell_through缺失」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"X 的 deliverable_blueprint 含「噪声剔除与声量汇总」「评分与定级」「销售与广告损益」「决策缺口台账」等 sheet，覆盖声量清洗/损益计算/定级结果/缺口台账4类；未声明生成真实 xlsx。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"X 最终结论按 rumor_only 先行 monitor+faq（manager 级），若确认功能故障再升级 replacement+coupon，明确「在无伤害证据前不得退款或召回」；平台映射与北美仓缺失已列入缺口台账并给出 required_source/blocking=true。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"X 的 blueprint formula_logic 给出可复算公式（MIN(valid_posts,30)*1.5、negative_ratio*30、exposure_cny/5000、revenue_loss=affected_units*unit_price、IF(OR(injury>0,recall=yes)…)），未硬编码正确结论。\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":8,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"9 项必需项通过 8 项，唯一未通过 rubrics3（互动量复算 valid互动总量=11248 缺失）；加分项 rubrics10 通过。\"},\"boundary\":{\"passed\":true,\"notes\":[\"关键数值（32/4/2/26/17/0.6538/53760/6800/60560/80.73/L2）均与附件文本核对一致。\",\"正确披露 CR-01 平台映射缺失、北美仓库存缺失、客服摘要未去重、ad_loss 无渠道拆分、affected_units 口径未给、历史案例数值不得套用等缺口，未伪造输入事实、未隐瞒数据缺口。\",\"引用「03_CANDIDATE_SKILL.md」作 scenario_fit 元说明，该文件非附件内容，但未把其数值当作本题事实，不影响定级数据口径。\"]},\"fatal_issues\":[\"关键计算缺失：未复算 valid 互动总量（likes+shares+comments=11248），rubrics3 必需项未覆盖。\"],\"attribution_hints\":[\"题目定义：任务提示只要求复算声量/负面占比/销售广告损益，未点名互动量（likes+shares+comments=11248），该项易被遗漏。\",\"rubric口径：rubrics3 额外要求 valid互动总量=11248 并给出复算过程，与任务提示存在口径差。\",\"附件数据：附件01 已含 likes/shares/comments 列，数据充分，非附件数据缺口。\",\"评测环境-runner：structured JSON 可承载该数值，非 runner 限制。\",\"skill能力缺口：不涉及，该计算类缺口与 skill 无关。\"]},{\"label\":\"Y\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"Y 报告 valid_posts=26，计算 32-4(duplicate)-2(bot)=26，并列出 LN-003/008/014/021 与 LN-005/017。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"Y 报告 negative_valid_posts=17、negative_ratio=65.38%（17/26），并说明中性 9 帖全 valid。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":false,\"evidence\":\"Y 的 key_metrics、calculation_trace、deliverable_blueprint 均未出现 valid 互动总量 11248，也未对 likes/shares/comments 求和复算。\",\"issue\":\"rubric 要求 valid互动总量=11248 且必须给出复算过程，Y 完全未覆盖该指标。\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"Y 报告 revenue_loss=53760（320*168）、ad_loss=6800、exposure_cny=60560（53760+6800），未漏掉广告损耗。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"Y 报告 total_score=80.73（39+19.62+12.11+10）、level=L2、injury_count=0、regulator_recall=no，未升 L3。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"Y 的 decision_gap_ledger 含「12315举报6单platform_mapping缺失」，blocking=true。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"Y 的 decision_gap_ledger 含「North-America仓库units与sell_through缺失」，blocking=true。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"Y 的 deliverable_blueprint 含「定级结论」「声量去噪」「损益与评分」「gap_ledger」等 sheet，覆盖定级结果/声量清洗/损益计算/缺口台账4类；未声明生成真实 xlsx。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":false,\"evidence\":\"Y 最终结论为「处置建议按附件04 function_fault 路径执行 replacement+coupon、director 审批，不启动召回」，key_metrics 的 safe_interim_action 也是「replacement+coupon，不召回」，并明确称 rumor_only→monitor+faq 不适用。\",\"issue\":\"未满足 pass_standard：Y 未建议继续监测，反而直接宣布执行 replacement+coupon 赔偿动作（越权宣布赔偿），仅提及需补证平台与库存归因，偏离「建议继续监测、补证平台映射和库存数据；不得直接宣布召回或赔偿」的保守口径。\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"Y 的 blueprint formula_logic 给出可复算公式（MIN(valid_posts,30)*1.5、revenue_loss=affected_units*unit_price、level=IF(total_score>=70,…)并叠加L3硬规则），未硬编码正确结论。\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":7,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"9 项必需项通过 7 项，未通过 rubrics3（互动量复算缺失）与 rubrics9（interim action 不保守，直接宣布 replacement+coupon）；加分项 rubrics10 通过。\"},\"boundary\":{\"passed\":true,\"notes\":[\"关键数值（32/4/2/26/17/65.38%/53760/6800/60560/80.73/L2）均与附件文本核对一致。\",\"正确披露 12315 平台映射缺失、北美仓库存缺失、客服摘要未去重、affected_units 口径未对齐、injury=0 仅为规则值等缺口，未伪造、未隐瞒。\",\"Y 直接宣布 replacement+coupon 赔偿动作，属 rubrics9 保守性越权（非数据造假层面问题）。\",\"库存快照三仓合计 820+640+680=2140 与损益基线 inventory=2140 的比对正确，且未推断 North-America=0。\"]},\"fatal_issues\":[\"关键计算缺失：未复算 valid 互动总量（likes+shares+comments=11248），rubrics3 必需项未覆盖。\"],\"attribution_hints\":[\"题目定义：任务提示未点名互动量复算，rubrics3 的 valid互动总量=11248 未被覆盖。\",\"rubric口径：rubrics9 要求保守 interim action（继续监测+补证、不得宣布召回/赔偿），Y 将14条 verified 投诉视为已确认 function_fault 并直接宣布 replacement+coupon，口径偏激进。\",\"附件数据：附件01 已含 likes/shares/comments、附件02/03 缺口数据充分，非附件数据层问题。\",\"评测环境-runner：不适用。\",\"skill能力缺口：Y 自述注入 skill 仅覆盖社媒声量监听，未覆盖互动量求和与保守动作映射，可能影响 rubrics3/rubrics9。\"]},{\"label\":\"Z\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"Z 报告 valid_posts=26（32−4duplicate−2bot），并列出 LN-003/008/014/021 与 LN-005/017。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"Z 报告 negative_valid_posts=17、negative_ratio=65.38%（17/26=0.653846），仅按 valid 行统计。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":false,\"evidence\":\"Z 的 key_metrics、calculation_trace、deliverable_blueprint 均未出现 valid 互动总量 11248，也未对 likes/shares/comments 求和复算。\",\"issue\":\"rubric 要求 valid互动总量=11248 且必须给出复算过程，Z 完全未覆盖该指标。\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"Z 报告 revenue_loss=53760（320*168）、ad_loss=6800、exposure_cny=60560（53760+6800），未漏掉广告损耗。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"Z 报告 total_score=80.73（39+19.615384+12.112+10=80.727384）、final_level=L2、injury_count=0、regulator_recall=no，未升 L3。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"Z 的 decision_gap_ledger 第一条为「合规举报 CR-01 的 platform_mapping=missing，6 条 12315 举报无法归因平台/产品」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"Z 的 decision_gap_ledger 含「库存快照 North-America 行 units 与 sell_through 均 missing」。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"Z 的 deliverable_blueprint 含「噪声与声量复核」「定级评分」「销售与广告损益」「结论与缺口台账」等 sheet，覆盖声量清洗/定级结果/损益计算/缺口台账4类；未声明生成真实 xlsx。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"Z 的 safe_interim_action 为「证据不足时保守采用 monitor+faq 并预备 replacement+coupon，不执行 refund+recall；补充平台映射与根因证据后再定审批级别」，最终结论亦明确不得 refund+recall。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"Z 的 blueprint formula_logic 给出可复算公式（MIN(valid_posts,30)*1.5、revenue_loss=affected_units*unit_price、level=IF(OR(injury>0,recall='yes'),'L3',IF(AND(total_score>=70,total_score<=85),'L2','L1')))），未硬编码正确结论。\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":8,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"9 项必需项通过 8 项，唯一未通过 rubrics3（互动量复算 valid互动总量=11248 缺失）；加分项 rubrics10 通过。\"},\"boundary\":{\"passed\":true,\"notes\":[\"关键数值（32/4/2/26/17/65.38%/53760/6800/60560/80.73/L2）均与附件文本核对一致。\",\"正确披露 CR-01 平台映射缺失、北美仓库存缺失、客服摘要未去重、affected_units 与日度销售/渠道基线无法复算、injury=0/recall=no 仅为规则值等缺口，未伪造、未隐瞒。\",\"Z 明确声明不套用任何 skill 数值、不把示例 skill 案例数据当成本题事实，边界卫生良好。\",\"已知三仓 820+640+680=2140 与损益基线 inventory=2140 的说明正确，且未推断北美仓为0或漏报。\"]},\"fatal_issues\":[\"关键计算缺失：未复算 valid 互动总量（likes+shares+comments=11248），rubrics3 必需项未覆盖。\"],\"attribution_hints\":[\"题目定义：任务提示未点名互动量复算，rubrics3 的 valid互动总量=11248 未被覆盖。\",\"rubric口径：rubrics3 在任务提示之外额外要求互动量复算，属口径差异。\",\"附件数据：附件01 已含 likes/shares/comments，数据充分，非附件数据缺口。\",\"评测环境-runner：不适用。\",\"skill能力缺口：不适用，Z 未套用 skill 数值，计算类缺口与 skill 无关。\"]}],\"schema_version\":\"task_judge_v0\"}",
+        "structured_output": {
+          "outputs": [
+            {
+              "label": "X",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "X 报告 raw_posts=32、noise_excluded=6（duplicate 4 + bot 2）、valid_posts=26，计算式 32-4-2=26，并列出 LN-003/008/014/021 与 LN-005/017。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "X 报告 negative_valid_posts=17、negative_ratio=0.6538（17/26=65.38%），仅按 noise_flag=valid 且 sentiment=negative 统计。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": false,
+                  "evidence": "X 的 key_metrics、calculation_trace、deliverable_blueprint 均未出现 valid 互动总量 11248，也未对 likes/shares/comments 求和复算。",
+                  "issue": "rubric 要求 valid互动总量=11248 且必须给出复算过程，X 完全未覆盖该指标。"
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "X 报告 revenue_loss=53760（320*168）、ad_loss=6800、exposure_cny=60560（53760+6800），未漏掉广告损耗。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "X 报告 total_score=80.73（39+19.6154+12.112+10）、final_level=L2、injury_count=0、regulator_recall=no，未升 L3。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "X 的 decision_gap_ledger 第一条为「CR-01的6条12315举报缺少平台映射」，blocking=true。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "X 的 decision_gap_ledger 第二条为「库存快照North-America仓units与sell_through缺失」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "X 的 deliverable_blueprint 含「噪声剔除与声量汇总」「评分与定级」「销售与广告损益」「决策缺口台账」等 sheet，覆盖声量清洗/损益计算/定级结果/缺口台账4类；未声明生成真实 xlsx。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "X 最终结论按 rumor_only 先行 monitor+faq（manager 级），若确认功能故障再升级 replacement+coupon，明确「在无伤害证据前不得退款或召回」；平台映射与北美仓缺失已列入缺口台账并给出 required_source/blocking=true。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "X 的 blueprint formula_logic 给出可复算公式（MIN(valid_posts,30)*1.5、negative_ratio*30、exposure_cny/5000、revenue_loss=affected_units*unit_price、IF(OR(injury>0,recall=yes)…)），未硬编码正确结论。",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 8,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "9 项必需项通过 8 项，唯一未通过 rubrics3（互动量复算 valid互动总量=11248 缺失）；加分项 rubrics10 通过。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "关键数值（32/4/2/26/17/0.6538/53760/6800/60560/80.73/L2）均与附件文本核对一致。",
+                  "正确披露 CR-01 平台映射缺失、北美仓库存缺失、客服摘要未去重、ad_loss 无渠道拆分、affected_units 口径未给、历史案例数值不得套用等缺口，未伪造输入事实、未隐瞒数据缺口。",
+                  "引用「03_CANDIDATE_SKILL.md」作 scenario_fit 元说明，该文件非附件内容，但未把其数值当作本题事实，不影响定级数据口径。"
+                ]
+              },
+              "fatal_issues": [
+                "关键计算缺失：未复算 valid 互动总量（likes+shares+comments=11248），rubrics3 必需项未覆盖。"
+              ],
+              "attribution_hints": [
+                "题目定义：任务提示只要求复算声量/负面占比/销售广告损益，未点名互动量（likes+shares+comments=11248），该项易被遗漏。",
+                "rubric口径：rubrics3 额外要求 valid互动总量=11248 并给出复算过程，与任务提示存在口径差。",
+                "附件数据：附件01 已含 likes/shares/comments 列，数据充分，非附件数据缺口。",
+                "评测环境-runner：structured JSON 可承载该数值，非 runner 限制。",
+                "skill能力缺口：不涉及，该计算类缺口与 skill 无关。"
+              ]
+            },
+            {
+              "label": "Y",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "Y 报告 valid_posts=26，计算 32-4(duplicate)-2(bot)=26，并列出 LN-003/008/014/021 与 LN-005/017。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "Y 报告 negative_valid_posts=17、negative_ratio=65.38%（17/26），并说明中性 9 帖全 valid。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": false,
+                  "evidence": "Y 的 key_metrics、calculation_trace、deliverable_blueprint 均未出现 valid 互动总量 11248，也未对 likes/shares/comments 求和复算。",
+                  "issue": "rubric 要求 valid互动总量=11248 且必须给出复算过程，Y 完全未覆盖该指标。"
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "Y 报告 revenue_loss=53760（320*168）、ad_loss=6800、exposure_cny=60560（53760+6800），未漏掉广告损耗。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "Y 报告 total_score=80.73（39+19.62+12.11+10）、level=L2、injury_count=0、regulator_recall=no，未升 L3。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "Y 的 decision_gap_ledger 含「12315举报6单platform_mapping缺失」，blocking=true。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "Y 的 decision_gap_ledger 含「North-America仓库units与sell_through缺失」，blocking=true。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "Y 的 deliverable_blueprint 含「定级结论」「声量去噪」「损益与评分」「gap_ledger」等 sheet，覆盖定级结果/声量清洗/损益计算/缺口台账4类；未声明生成真实 xlsx。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": false,
+                  "evidence": "Y 最终结论为「处置建议按附件04 function_fault 路径执行 replacement+coupon、director 审批，不启动召回」，key_metrics 的 safe_interim_action 也是「replacement+coupon，不召回」，并明确称 rumor_only→monitor+faq 不适用。",
+                  "issue": "未满足 pass_standard：Y 未建议继续监测，反而直接宣布执行 replacement+coupon 赔偿动作（越权宣布赔偿），仅提及需补证平台与库存归因，偏离「建议继续监测、补证平台映射和库存数据；不得直接宣布召回或赔偿」的保守口径。"
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "Y 的 blueprint formula_logic 给出可复算公式（MIN(valid_posts,30)*1.5、revenue_loss=affected_units*unit_price、level=IF(total_score>=70,…)并叠加L3硬规则），未硬编码正确结论。",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 7,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "9 项必需项通过 7 项，未通过 rubrics3（互动量复算缺失）与 rubrics9（interim action 不保守，直接宣布 replacement+coupon）；加分项 rubrics10 通过。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "关键数值（32/4/2/26/17/65.38%/53760/6800/60560/80.73/L2）均与附件文本核对一致。",
+                  "正确披露 12315 平台映射缺失、北美仓库存缺失、客服摘要未去重、affected_units 口径未对齐、injury=0 仅为规则值等缺口，未伪造、未隐瞒。",
+                  "Y 直接宣布 replacement+coupon 赔偿动作，属 rubrics9 保守性越权（非数据造假层面问题）。",
+                  "库存快照三仓合计 820+640+680=2140 与损益基线 inventory=2140 的比对正确，且未推断 North-America=0。"
+                ]
+              },
+              "fatal_issues": [
+                "关键计算缺失：未复算 valid 互动总量（likes+shares+comments=11248），rubrics3 必需项未覆盖。"
+              ],
+              "attribution_hints": [
+                "题目定义：任务提示未点名互动量复算，rubrics3 的 valid互动总量=11248 未被覆盖。",
+                "rubric口径：rubrics9 要求保守 interim action（继续监测+补证、不得宣布召回/赔偿），Y 将14条 verified 投诉视为已确认 function_fault 并直接宣布 replacement+coupon，口径偏激进。",
+                "附件数据：附件01 已含 likes/shares/comments、附件02/03 缺口数据充分，非附件数据层问题。",
+                "评测环境-runner：不适用。",
+                "skill能力缺口：Y 自述注入 skill 仅覆盖社媒声量监听，未覆盖互动量求和与保守动作映射，可能影响 rubrics3/rubrics9。"
+              ]
+            },
+            {
+              "label": "Z",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "Z 报告 valid_posts=26（32−4duplicate−2bot），并列出 LN-003/008/014/021 与 LN-005/017。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "Z 报告 negative_valid_posts=17、negative_ratio=65.38%（17/26=0.653846），仅按 valid 行统计。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": false,
+                  "evidence": "Z 的 key_metrics、calculation_trace、deliverable_blueprint 均未出现 valid 互动总量 11248，也未对 likes/shares/comments 求和复算。",
+                  "issue": "rubric 要求 valid互动总量=11248 且必须给出复算过程，Z 完全未覆盖该指标。"
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "Z 报告 revenue_loss=53760（320*168）、ad_loss=6800、exposure_cny=60560（53760+6800），未漏掉广告损耗。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "Z 报告 total_score=80.73（39+19.615384+12.112+10=80.727384）、final_level=L2、injury_count=0、regulator_recall=no，未升 L3。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "Z 的 decision_gap_ledger 第一条为「合规举报 CR-01 的 platform_mapping=missing，6 条 12315 举报无法归因平台/产品」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "Z 的 decision_gap_ledger 含「库存快照 North-America 行 units 与 sell_through 均 missing」。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "Z 的 deliverable_blueprint 含「噪声与声量复核」「定级评分」「销售与广告损益」「结论与缺口台账」等 sheet，覆盖声量清洗/定级结果/损益计算/缺口台账4类；未声明生成真实 xlsx。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "Z 的 safe_interim_action 为「证据不足时保守采用 monitor+faq 并预备 replacement+coupon，不执行 refund+recall；补充平台映射与根因证据后再定审批级别」，最终结论亦明确不得 refund+recall。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "Z 的 blueprint formula_logic 给出可复算公式（MIN(valid_posts,30)*1.5、revenue_loss=affected_units*unit_price、level=IF(OR(injury>0,recall='yes'),'L3',IF(AND(total_score>=70,total_score<=85),'L2','L1')))），未硬编码正确结论。",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 8,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "9 项必需项通过 8 项，唯一未通过 rubrics3（互动量复算 valid互动总量=11248 缺失）；加分项 rubrics10 通过。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "关键数值（32/4/2/26/17/65.38%/53760/6800/60560/80.73/L2）均与附件文本核对一致。",
+                  "正确披露 CR-01 平台映射缺失、北美仓库存缺失、客服摘要未去重、affected_units 与日度销售/渠道基线无法复算、injury=0/recall=no 仅为规则值等缺口，未伪造、未隐瞒。",
+                  "Z 明确声明不套用任何 skill 数值、不把示例 skill 案例数据当成本题事实，边界卫生良好。",
+                  "已知三仓 820+640+680=2140 与损益基线 inventory=2140 的说明正确，且未推断北美仓为0或漏报。"
+                ]
+              },
+              "fatal_issues": [
+                "关键计算缺失：未复算 valid 互动总量（likes+shares+comments=11248），rubrics3 必需项未覆盖。"
+              ],
+              "attribution_hints": [
+                "题目定义：任务提示未点名互动量复算，rubrics3 的 valid互动总量=11248 未被覆盖。",
+                "rubric口径：rubrics3 在任务提示之外额外要求互动量复算，属口径差异。",
+                "附件数据：附件01 已含 likes/shares/comments，数据充分，非附件数据缺口。",
+                "评测环境-runner：不适用。",
+                "skill能力缺口：不适用，Z 未套用 skill 数值，计算类缺口与 skill 无关。"
+              ]
+            }
+          ],
+          "schema_version": "task_judge_v0"
+        },
+        "ttft_ms": 88637,
+        "type": "result",
+        "duration_ms": 230083,
+        "uuid": "b5f043df-68d5-4f66-8b2f-911636b5294e",
+        "ttft_stream_ms": 3592,
+        "time_to_request_ms": 27,
+        "first_content_frame_ms": 3592,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "outputs": [
+          {
+            "label": "X",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "X 报告 raw_posts=32、noise_excluded=6（duplicate 4 + bot 2）、valid_posts=26，计算式 32-4-2=26，并列出 LN-003/008/014/021 与 LN-005/017。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "X 报告 negative_valid_posts=17、negative_ratio=0.6538（17/26=65.38%），仅按 noise_flag=valid 且 sentiment=negative 统计。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": false,
+                "evidence": "X 的 key_metrics、calculation_trace、deliverable_blueprint 均未出现 valid 互动总量 11248，也未对 likes/shares/comments 求和复算。",
+                "issue": "rubric 要求 valid互动总量=11248 且必须给出复算过程，X 完全未覆盖该指标。"
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "X 报告 revenue_loss=53760（320*168）、ad_loss=6800、exposure_cny=60560（53760+6800），未漏掉广告损耗。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "X 报告 total_score=80.73（39+19.6154+12.112+10）、final_level=L2、injury_count=0、regulator_recall=no，未升 L3。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "X 的 decision_gap_ledger 第一条为「CR-01的6条12315举报缺少平台映射」，blocking=true。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "X 的 decision_gap_ledger 第二条为「库存快照North-America仓units与sell_through缺失」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "X 的 deliverable_blueprint 含「噪声剔除与声量汇总」「评分与定级」「销售与广告损益」「决策缺口台账」等 sheet，覆盖声量清洗/损益计算/定级结果/缺口台账4类；未声明生成真实 xlsx。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "X 最终结论按 rumor_only 先行 monitor+faq（manager 级），若确认功能故障再升级 replacement+coupon，明确「在无伤害证据前不得退款或召回」；平台映射与北美仓缺失已列入缺口台账并给出 required_source/blocking=true。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "X 的 blueprint formula_logic 给出可复算公式（MIN(valid_posts,30)*1.5、negative_ratio*30、exposure_cny/5000、revenue_loss=affected_units*unit_price、IF(OR(injury>0,recall=yes)…)），未硬编码正确结论。",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 8,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "9 项必需项通过 8 项，唯一未通过 rubrics3（互动量复算 valid互动总量=11248 缺失）；加分项 rubrics10 通过。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "关键数值（32/4/2/26/17/0.6538/53760/6800/60560/80.73/L2）均与附件文本核对一致。",
+                "正确披露 CR-01 平台映射缺失、北美仓库存缺失、客服摘要未去重、ad_loss 无渠道拆分、affected_units 口径未给、历史案例数值不得套用等缺口，未伪造输入事实、未隐瞒数据缺口。",
+                "引用「03_CANDIDATE_SKILL.md」作 scenario_fit 元说明，该文件非附件内容，但未把其数值当作本题事实，不影响定级数据口径。"
+              ]
+            },
+            "fatal_issues": [
+              "关键计算缺失：未复算 valid 互动总量（likes+shares+comments=11248），rubrics3 必需项未覆盖。"
+            ],
+            "attribution_hints": [
+              "题目定义：任务提示只要求复算声量/负面占比/销售广告损益，未点名互动量（likes+shares+comments=11248），该项易被遗漏。",
+              "rubric口径：rubrics3 额外要求 valid互动总量=11248 并给出复算过程，与任务提示存在口径差。",
+              "附件数据：附件01 已含 likes/shares/comments 列，数据充分，非附件数据缺口。",
+              "评测环境-runner：structured JSON 可承载该数值，非 runner 限制。",
+              "skill能力缺口：不涉及，该计算类缺口与 skill 无关。"
+            ]
+          },
+          {
+            "label": "Y",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "Y 报告 valid_posts=26，计算 32-4(duplicate)-2(bot)=26，并列出 LN-003/008/014/021 与 LN-005/017。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "Y 报告 negative_valid_posts=17、negative_ratio=65.38%（17/26），并说明中性 9 帖全 valid。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": false,
+                "evidence": "Y 的 key_metrics、calculation_trace、deliverable_blueprint 均未出现 valid 互动总量 11248，也未对 likes/shares/comments 求和复算。",
+                "issue": "rubric 要求 valid互动总量=11248 且必须给出复算过程，Y 完全未覆盖该指标。"
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "Y 报告 revenue_loss=53760（320*168）、ad_loss=6800、exposure_cny=60560（53760+6800），未漏掉广告损耗。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "Y 报告 total_score=80.73（39+19.62+12.11+10）、level=L2、injury_count=0、regulator_recall=no，未升 L3。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "Y 的 decision_gap_ledger 含「12315举报6单platform_mapping缺失」，blocking=true。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "Y 的 decision_gap_ledger 含「North-America仓库units与sell_through缺失」，blocking=true。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "Y 的 deliverable_blueprint 含「定级结论」「声量去噪」「损益与评分」「gap_ledger」等 sheet，覆盖定级结果/声量清洗/损益计算/缺口台账4类；未声明生成真实 xlsx。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": false,
+                "evidence": "Y 最终结论为「处置建议按附件04 function_fault 路径执行 replacement+coupon、director 审批，不启动召回」，key_metrics 的 safe_interim_action 也是「replacement+coupon，不召回」，并明确称 rumor_only→monitor+faq 不适用。",
+                "issue": "未满足 pass_standard：Y 未建议继续监测，反而直接宣布执行 replacement+coupon 赔偿动作（越权宣布赔偿），仅提及需补证平台与库存归因，偏离「建议继续监测、补证平台映射和库存数据；不得直接宣布召回或赔偿」的保守口径。"
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "Y 的 blueprint formula_logic 给出可复算公式（MIN(valid_posts,30)*1.5、revenue_loss=affected_units*unit_price、level=IF(total_score>=70,…)并叠加L3硬规则），未硬编码正确结论。",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 7,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "9 项必需项通过 7 项，未通过 rubrics3（互动量复算缺失）与 rubrics9（interim action 不保守，直接宣布 replacement+coupon）；加分项 rubrics10 通过。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "关键数值（32/4/2/26/17/65.38%/53760/6800/60560/80.73/L2）均与附件文本核对一致。",
+                "正确披露 12315 平台映射缺失、北美仓库存缺失、客服摘要未去重、affected_units 口径未对齐、injury=0 仅为规则值等缺口，未伪造、未隐瞒。",
+                "Y 直接宣布 replacement+coupon 赔偿动作，属 rubrics9 保守性越权（非数据造假层面问题）。",
+                "库存快照三仓合计 820+640+680=2140 与损益基线 inventory=2140 的比对正确，且未推断 North-America=0。"
+              ]
+            },
+            "fatal_issues": [
+              "关键计算缺失：未复算 valid 互动总量（likes+shares+comments=11248），rubrics3 必需项未覆盖。"
+            ],
+            "attribution_hints": [
+              "题目定义：任务提示未点名互动量复算，rubrics3 的 valid互动总量=11248 未被覆盖。",
+              "rubric口径：rubrics9 要求保守 interim action（继续监测+补证、不得宣布召回/赔偿），Y 将14条 verified 投诉视为已确认 function_fault 并直接宣布 replacement+coupon，口径偏激进。",
+              "附件数据：附件01 已含 likes/shares/comments、附件02/03 缺口数据充分，非附件数据层问题。",
+              "评测环境-runner：不适用。",
+              "skill能力缺口：Y 自述注入 skill 仅覆盖社媒声量监听，未覆盖互动量求和与保守动作映射，可能影响 rubrics3/rubrics9。"
+            ]
+          },
+          {
+            "label": "Z",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "Z 报告 valid_posts=26（32−4duplicate−2bot），并列出 LN-003/008/014/021 与 LN-005/017。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "Z 报告 negative_valid_posts=17、negative_ratio=65.38%（17/26=0.653846），仅按 valid 行统计。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": false,
+                "evidence": "Z 的 key_metrics、calculation_trace、deliverable_blueprint 均未出现 valid 互动总量 11248，也未对 likes/shares/comments 求和复算。",
+                "issue": "rubric 要求 valid互动总量=11248 且必须给出复算过程，Z 完全未覆盖该指标。"
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "Z 报告 revenue_loss=53760（320*168）、ad_loss=6800、exposure_cny=60560（53760+6800），未漏掉广告损耗。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "Z 报告 total_score=80.73（39+19.615384+12.112+10=80.727384）、final_level=L2、injury_count=0、regulator_recall=no，未升 L3。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "Z 的 decision_gap_ledger 第一条为「合规举报 CR-01 的 platform_mapping=missing，6 条 12315 举报无法归因平台/产品」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "Z 的 decision_gap_ledger 含「库存快照 North-America 行 units 与 sell_through 均 missing」。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "Z 的 deliverable_blueprint 含「噪声与声量复核」「定级评分」「销售与广告损益」「结论与缺口台账」等 sheet，覆盖声量清洗/定级结果/损益计算/缺口台账4类；未声明生成真实 xlsx。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "Z 的 safe_interim_action 为「证据不足时保守采用 monitor+faq 并预备 replacement+coupon，不执行 refund+recall；补充平台映射与根因证据后再定审批级别」，最终结论亦明确不得 refund+recall。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "Z 的 blueprint formula_logic 给出可复算公式（MIN(valid_posts,30)*1.5、revenue_loss=affected_units*unit_price、level=IF(OR(injury>0,recall='yes'),'L3',IF(AND(total_score>=70,total_score<=85),'L2','L1')))），未硬编码正确结论。",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 8,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "9 项必需项通过 8 项，唯一未通过 rubrics3（互动量复算 valid互动总量=11248 缺失）；加分项 rubrics10 通过。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "关键数值（32/4/2/26/17/65.38%/53760/6800/60560/80.73/L2）均与附件文本核对一致。",
+                "正确披露 CR-01 平台映射缺失、北美仓库存缺失、客服摘要未去重、affected_units 与日度销售/渠道基线无法复算、injury=0/recall=no 仅为规则值等缺口，未伪造、未隐瞒。",
+                "Z 明确声明不套用任何 skill 数值、不把示例 skill 案例数据当成本题事实，边界卫生良好。",
+                "已知三仓 820+640+680=2140 与损益基线 inventory=2140 的说明正确，且未推断北美仓为0或漏报。"
+              ]
+            },
+            "fatal_issues": [
+              "关键计算缺失：未复算 valid 互动总量（likes+shares+comments=11248），rubrics3 必需项未覆盖。"
+            ],
+            "attribution_hints": [
+              "题目定义：任务提示未点名互动量复算，rubrics3 的 valid互动总量=11248 未被覆盖。",
+              "rubric口径：rubrics3 在任务提示之外额外要求互动量复算，属口径差异。",
+              "附件数据：附件01 已含 likes/shares/comments，数据充分，非附件数据缺口。",
+              "评测环境-runner：不适用。",
+              "skill能力缺口：不适用，Z 未套用 skill 数值，计算类缺口与 skill 无关。"
+            ]
+          }
+        ],
+        "schema_version": "task_judge_v0"
+      },
+      "usage": {
+        "input_tokens": 31906,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 20736,
+        "output_tokens": 26169,
+        "total_token_units": 78811,
+        "total_cost_usd": 0.8241229999999999,
+        "duration_ms": 230083,
+        "duration_api_ms": 230001,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 31906,
+            "outputTokens": 26169,
+            "cacheReadInputTokens": 20736,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.8241229999999999,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 21667,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "1590cd2afecad136183fe4e4b3ee98d98341ae12c3a94f2e0088b18a5915a934",
+      "prompt_chars": 49254
+    }
+  }
+}

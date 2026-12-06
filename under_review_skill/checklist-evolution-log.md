@@ -395,3 +395,30 @@ hard-negative 与相邻正例验证方案已设计。证据文件：
 9. 本轮没有执行 judge。
 10. 本轮新增 LLM 成本为 0 USD。
 11. 两个 checklist 继续保持 `incubating`。
+
+### 无污染验证结果
+
+完整四场景验证已完成。证据文件：
+
+- `eval/reports/2026-12-06-uncontaminated-validation-results.md`
+- `eval/runs/20261206T1045Z-synthetic-decision-gap-static-audit.json`
+- `eval/runs/20261206T1045Z-synthetic-summary.json`
+
+结论：
+
+1. solver parse 为 12/12。
+2. judge 完成为 4/4。
+3. contract violation 为 0。
+4. boundary pass 为 12/12。
+5. impact 正例 candidate 为 8/9。
+6. impact 正例 candidate 不优于 no_skill。
+7. approval 正例 candidate 为 7/9。
+8. approval 正例两个对照臂均为 9/9。
+9. approval 正例出现 candidate 回退。
+10. approval hard-negative candidate 为 9/9。
+11. hard-negative prompt 含显式 mismatch 指令。
+12. hard-negative 结果只能作为 smoke 证据。
+13. 总成本为 7.8349 USD。
+14. 实际成本低于 9.52 USD 上限。
+15. 两个 checklist 不晋升。
+16. 两个 checklist 继续保持 `incubating`。

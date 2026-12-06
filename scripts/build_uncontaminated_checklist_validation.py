@@ -4,6 +4,10 @@
 The generated tasks are synthetic counterfactual variants. They reuse only the
 structure of xpert tasks, never their correct answers. `--check` verifies that
 tracked generated files still match the build manifest.
+
+V1 caveat: the hard-negative prompts explicitly mention skill mismatch. This
+script is preserved to reproduce the executed v1 package. Do not treat v1
+hard-negative results as independent when-not-to-use evidence.
 """
 from __future__ import annotations
 
