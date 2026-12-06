@@ -19,6 +19,9 @@ services:
     volumes:
       - ./layout:/app/layout:ro
       - ./skills:/app/skills:ro
+      - ./presets:/app/presets:ro
+      - ./assets:/app/assets:ro
+      - ./eval:/app/eval:ro
       - ./under_review_skill:/app/under_review_skill:ro
       - ./archive:/app/archive:ro
       - ./xpert-skills:/app/xpert-skills:ro
@@ -30,6 +33,7 @@ services:
     environment:
       LUTE_SKILLS_ROOT: /app
       CORS_ORIGINS: https://workflow.sagegogo.com
+      PUBLIC_MARKET_BASE_URL: https://workflow.sagegogo.com
     healthcheck:
       test:
         - CMD-SHELL

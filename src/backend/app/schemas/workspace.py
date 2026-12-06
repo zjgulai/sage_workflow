@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class WorkspaceCreate(BaseModel):
@@ -15,14 +15,13 @@ class WorkspaceUpdate(BaseModel):
 
 
 class WorkspaceResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     name: str
     created_at: datetime
     updated_at: datetime
     run_count: int = 0
-
-    class Config:
-        from_attributes = True
 
 
 class WorkflowRunCreate(BaseModel):
@@ -32,6 +31,8 @@ class WorkflowRunCreate(BaseModel):
 
 
 class WorkflowRunResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     workspace_id: str
     template_id: str
@@ -41,11 +42,10 @@ class WorkflowRunResponse(BaseModel):
     updated_at: datetime
     job_count: int = 0
 
-    class Config:
-        from_attributes = True
-
 
 class JobResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     workflow_run_id: str
     skill_name: str
@@ -55,11 +55,10 @@ class JobResponse(BaseModel):
     error_message: str
     created_at: datetime
 
-    class Config:
-        from_attributes = True
-
 
 class UploadResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     workspace_id: str
     filename: str
@@ -68,11 +67,10 @@ class UploadResponse(BaseModel):
     row_count: int
     created_at: datetime
 
-    class Config:
-        from_attributes = True
-
 
 class ReportResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: str
     workflow_run_id: str
     title: str
@@ -83,6 +81,3 @@ class ReportResponse(BaseModel):
     actions: list
     next_recommendations: list
     created_at: datetime
-
-    class Config:
-        from_attributes = True

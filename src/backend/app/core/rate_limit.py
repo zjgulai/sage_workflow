@@ -45,10 +45,21 @@ class RateLimiter:
 
 
 # Global instances
-general_limiter = RateLimiter(requests_per_minute=60, burst=10)
+general_limiter = RateLimiter(requests_per_minute=180, burst=40)
+
+
+def _client_ip(request: Request) -> str:
+    peer = request.client.host if request.client else "unknown"
+    if peer in ("127.0.0.1", "::1", "localhost"):
+        real_ip = (request.headers.get("x-real-ip") or "").strip()
+        if real_ip:
+            return real_ip
+        xff = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+        if xff:
+            return xff
+    return peer
 
 
 async def rate_limit_dependency(request: Request):
-    client_ip = request.client.host if request.client else "unknown"
-    if not general_limiter.is_allowed(client_ip):
+    if not general_limiter.is_allowed(_client_ip(request)):
         raise HTTPException(429, "Too many requests. Please slow down.")

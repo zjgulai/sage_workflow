@@ -519,10 +519,31 @@ class SkillRunner:
                     if pn in defaults:
                         call_kwargs[pn] = defaults[pn]
 
-            if not call_kwargs:
-                result = fn()
+            def _invoke_target():
+                return fn(**call_kwargs) if call_kwargs else fn()
+
+            if timeout_seconds and timeout_seconds > 0:
+                import concurrent.futures
+
+                pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+                fut = pool.submit(_invoke_target)
+                try:
+                    result = fut.result(timeout=float(timeout_seconds))
+                except concurrent.futures.TimeoutError:
+                    pool.shutdown(wait=False, cancel_futures=True)
+                    duration = (time.time() - t0) * 1000
+                    return ExecutionResult(
+                        skill_name=skill_name,
+                        status="failed",
+                        error=f"TimeoutError: skill '{skill_name}' exceeded {timeout_seconds}s execution budget",
+                        duration_ms=duration,
+                        source_module=source,
+                        policy_verdict=policy_verdict,
+                    )
+                finally:
+                    pool.shutdown(wait=False)
             else:
-                result = fn(**call_kwargs)
+                result = _invoke_target()
 
         except Exception as e:
             duration = (time.time() - t0) * 1000

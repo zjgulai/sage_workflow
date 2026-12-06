@@ -204,10 +204,9 @@ def route_intent(
                 },
             }
 
-    # Fall through to keyword matching (existing logic)
+    # Fall through to keyword + shared BM25 routing
     query_lower = query.lower()
 
-    # Score each pattern
     scored: list[tuple[int, dict]] = []
     for pattern in INTENT_PATTERNS:
         score = sum(1 for kw in pattern["keywords"] if kw.lower() in query_lower)
@@ -216,7 +215,10 @@ def route_intent(
     scored.sort(key=lambda x: -x[0])
     top = scored[0]
 
-    if top[0] == 0:
+    idx_service = SkillIndexService(get_settings())
+    bm25_ranked = idx_service._bm25_scorer.rank(query, top_k=6)
+
+    if top[0] == 0 and not bm25_ranked:
         return {
             "success": True,
             "data": {
@@ -240,26 +242,41 @@ def route_intent(
             },
         }
 
-    pattern = top[1]
-    confidence = min(top[0] * 0.25, 1.0)
-
-    # Get related skills
     rs = RoutingService(get_settings())
-    suggested_skills: list[str] = []
-    if pattern.get("workflow_id"):
-        wf = rs.get_workflow(pattern["workflow_id"])
-        if wf:
-            suggested_skills = wf.get("skills", [])[:6]
-    elif pattern.get("skill_hint"):
-        suggested_skills = [pattern["skill_hint"]]
-
-    details = skill_details(suggested_skills)
-
-    # Build reasoning
-    matched_kw = [kw for kw in pattern["keywords"] if kw.lower() in query_lower]
-    reasoning = (
-        f"检测到关键词: {', '.join(matched_kw[:5])}，匹配到 {pattern['category']} 场景。"
-    )
+    if top[0] > 0:
+        pattern = top[1]
+        confidence = min(max(top[0] * 0.25, 0.55 if bm25_ranked else 0.25), 1.0)
+        suggested_skills: list[str] = [n for n, _ in bm25_ranked[:4]]
+        if pattern.get("workflow_id"):
+            wf = rs.get_workflow(pattern["workflow_id"])
+            if wf:
+                for ws_skill in wf.get("skills", []):
+                    if ws_skill not in suggested_skills:
+                        suggested_skills.append(ws_skill)
+        elif pattern.get("skill_hint") and pattern["skill_hint"] not in suggested_skills:
+            suggested_skills.insert(0, pattern["skill_hint"])
+        suggested_skills = suggested_skills[:6]
+        details = skill_details(suggested_skills)
+        matched_kw = [kw for kw in pattern["keywords"] if kw.lower() in query_lower]
+        reasoning = (
+            f"检测到关键词: {', '.join(matched_kw[:5])}，结合 BM25 词法评分匹配到 {pattern['category']} 场景。"
+        )
+        detected_category = pattern["category"]
+        rec_wf = pattern.get("workflow_id")
+    else:
+        suggested_skills = [n for n, _ in bm25_ranked[:6]]
+        details = skill_details(suggested_skills)
+        lead_domain = details[0]["business_domain"] if details and details[0]["business_domain"] else "跨境电商"
+        detected_category = lead_domain
+        top_score = bm25_ranked[0][1]
+        confidence = min(round(top_score / 12.0, 2), 0.95)
+        rec_wf = None
+        for wf in rs.get_workflows():
+            if suggested_skills[0] in wf.get("skills", []):
+                rec_wf = wf["id"]
+                break
+        matched_kw = [suggested_skills[0]]
+        reasoning = f"基于 81 技能 BM25+CJK 路由基准匹配 Top 候选：{', '.join(suggested_skills[:3])}。"
 
     return {
         "success": True,
@@ -269,9 +286,9 @@ def route_intent(
             "clarification_question": None,
             "interaction_context": workflow_context,
             "runtime_stage": "catalog",
-            "detected_category": pattern["category"],
+            "detected_category": detected_category,
             "confidence": round(confidence, 2),
-            "recommended_workflow": pattern.get("workflow_id"),
+            "recommended_workflow": rec_wf,
             "suggested_skills": details,
             "reasoning": reasoning,
             "matched_keywords": matched_kw[:8],

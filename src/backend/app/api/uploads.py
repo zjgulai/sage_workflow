@@ -5,7 +5,7 @@ import io
 import os
 from pathlib import Path
 
-from fastapi import APIRouter, UploadFile, File, Depends, HTTPException, Query
+from fastapi import APIRouter, UploadFile, File, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -20,6 +20,7 @@ UPLOAD_DIR = get_settings().repository_root / "data" / "uploads"
 
 @router.post("/", response_model=dict)
 async def upload_file(
+    request: Request,
     workspace_id: str = Query(..., description="Workspace ID to upload to"),
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
@@ -38,6 +39,9 @@ async def upload_file(
     ws = db.get(Workspace, workspace_id)
     if not ws:
         raise HTTPException(404, "Workspace not found")
+    req_uid = getattr(request.state, "user_id", None)
+    if ws.user_id is not None and req_uid is not None and ws.user_id != req_uid:
+        raise HTTPException(403, "Forbidden: workspace belongs to another user")
 
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     import uuid as _uuid, re as _re

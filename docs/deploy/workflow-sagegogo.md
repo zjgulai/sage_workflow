@@ -23,11 +23,14 @@ Internet
 |---|---|---|
 | `./layout` | `/app/layout:ro` | 技能结构 CSV/YAML（只读） |
 | `./skills` | `/app/skills:ro` | 81 个正式 skill（只读） |
+| `./presets` | `/app/presets:ro` | 53 专家预设 + 8 场景工作流与 Playbooks（只读） |
+| `./assets` | `/app/assets:ro` | 资产注册表与 Sanbao 对齐清单（只读） |
+| `./eval` | `/app/eval:ro` | 路由基准与评测读数（只读，lifecycle/diagnostic 页） |
 | `./under_review_skill` | `/app/under_review_skill:ro` | 孵化区 skill（只读，lifecycle 页） |
 | `./archive` | `/app/archive:ro` | 归档 skill（只读，lifecycle 页） |
-| `./xpert-skills` | `/app/xpert-skills:ro` | 766 个 xpert skill 包 ~121MB（只读） |
-| `./src/backend/app/data` | `/app/src/backend/app/data:ro` | taxonomy/scenarios JSON（只读，重生成后 rsync 即生效，无需重建镜像） |
-| `./data` | `/app/data` | SQLite `lute_starlink.db` + `uploads/`（读写，持久化） |
+| `./xpert-skills` | `/app/xpert-skills:ro` | 766 个 xpert evidence-pack ~121MB（只读） |
+| `./src/backend/app/data` | `/app/src/backend/app/data:ro` | taxonomy/scenarios/market_catalog JSON（只读，重生成后 rsync 即生效） |
+| `./data` | `/app/data` | SQLite `lute_starlink.db` + `uploads/` + `market_installs/`（读写，持久化） |
 
 ## 环境变量（服务器 `/opt/sage-workflow/.env`，不入库）
 

@@ -31,179 +31,24 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+from skills._shared.bm25_search import (  # noqa: E402
+    LexicalScorer,
+    _flatten,
+    load_catalog as _load_shared_catalog,
+    parse_frontmatter,
+    tokenize,
+)
+
 SKILLS_DIR = REPO / "skills"
 BENCH_PATH = REPO / "eval" / "routing-bench.json"
 RUNS_DIR = REPO / "eval" / "runs"
 
-ROUTING_FIELDS = [
-    "name",
-    "description",
-    "ecommerce_domain",
-    "business_scenarios",
-    "triggers",
-    "when_not_to_use",
-    "title",
-]
-FIELD_WEIGHTS = {
-    "name": 3.0,
-    "description": 2.0,
-    "ecommerce_domain": 1.5,
-    "business_scenarios": 1.5,
-    "triggers": 1.0,
-    "title": 1.0,
-}
-NEG_FIELD_WEIGHTS = {
-    "when_not_to_use": 1.0,
-}
-# Sentences carrying these markers are boundary/repel text: they must NOT
-# attract queries. They feed the negative term set instead.
-REPULSIVE_MARKERS = ("不适用", "Do not use", "Do NOT use", "do not use", "边界", "→")
-NEG_PENALTY = 0.9
-# Directories under skills/ that are not skills.
-SKIP_DIRS = {"_shared"}
-
-_WORD_RE = re.compile(r"[a-zA-Z][a-zA-Z0-9_-]*|[0-9]+")
-_CJK_RE = re.compile(r"[一-鿿]")
-
-
-def parse_frontmatter(skill_md: Path) -> dict:
-    try:
-        text = skill_md.read_text(encoding="utf-8", errors="replace")
-    except OSError:
-        return {}
-    if not text.startswith("---"):
-        return {}
-    end = text.find("\n---", 3)
-    if end == -1:
-        return {}
-    try:
-        data = yaml.safe_load(text[3:end])
-        return data if isinstance(data, dict) else {}
-    except yaml.YAMLError:
-        return {}
-
 
 def load_catalog() -> dict[str, dict]:
-    """name -> {fields..., doc_text}"""
-    catalog = {}
-    for d in sorted(SKILLS_DIR.iterdir()):
-        if not d.is_dir() or d.name in SKIP_DIRS or d.name.startswith("."):
-            continue
-        fm = parse_frontmatter(d / "SKILL.md")
-        if not fm:
-            continue
-        name = str(fm.get("name") or d.name)
-        catalog[name] = {k: fm.get(k) for k in ROUTING_FIELDS if fm.get(k)}
-    return catalog
-
-
-def _flatten(value) -> list[str]:
-    if value is None:
-        return []
-    if isinstance(value, str):
-        return [value]
-    if isinstance(value, list):
-        out = []
-        for v in value:
-            out.extend(_flatten(v))
-        return out
-    if isinstance(value, dict):
-        out = []
-        for v in value.values():
-            out.extend(_flatten(v))
-        return out
-    return [str(value)]
-
-
-def tokenize(text: str) -> list[str]:
-    """Latin/number tokens + CJK char bigrams/trigrams."""
-    tokens: list[str] = []
-    for m in _WORD_RE.finditer(text.lower()):
-        tokens.append(m.group(0))
-    cjk = "".join(_CJK_RE.findall(text))
-    for i in range(len(cjk) - 1):
-        tokens.append(cjk[i : i + 2])
-    for i in range(len(cjk) - 2):
-        tokens.append(cjk[i : i + 3])
-    return tokens
-
-
-def _split_repel_sentences(text: str) -> tuple[str, str]:
-    """Split text into (attract, repel) by sentence-level boundary markers."""
-    attract_parts, repel_parts = [], []
-    for sent in re.split(r"(?<=[。；;\n])|\n", text):
-        if any(m in sent for m in REPULSIVE_MARKERS):
-            repel_parts.append(sent)
-        else:
-            attract_parts.append(sent)
-    return "".join(attract_parts), "".join(repel_parts)
-
-
-class LexicalScorer:
-    """IDF-weighted token overlap; boundary text repels instead of attracting."""
-
-    def __init__(self, catalog: dict[str, dict]):
-        self.catalog = catalog
-        # Per-skill: weighted term counts, doc length, negative (repel) terms
-        self.skill_terms: dict[str, dict[str, float]] = {}
-        self.neg_terms: dict[str, dict[str, float]] = {}
-        self.doc_len: dict[str, float] = {}
-        df: dict[str, int] = defaultdict(int)
-        for name, fields in catalog.items():
-            term_w: dict[str, float] = defaultdict(float)
-            neg_w: dict[str, float] = defaultdict(float)
-            length = 0.0
-            for field, weight in FIELD_WEIGHTS.items():
-                for chunk in _flatten(fields.get(field)):
-                    attract, repel = _split_repel_sentences(str(chunk))
-                    for tok in tokenize(attract):
-                        term_w[tok] += weight
-                        length += weight
-                    for tok in tokenize(repel):
-                        neg_w[tok] += weight
-            for field, weight in NEG_FIELD_WEIGHTS.items():
-                for chunk in _flatten(fields.get(field)):
-                    for tok in tokenize(str(chunk)):
-                        neg_w[tok] += weight
-            # Attract precedence: a token the skill legitimately claims in its
-            # attract fields must not also repel it (e.g. "listing" inside a
-            # "不适用：…listing…" sentence).
-            for tok in list(neg_w):
-                if tok in term_w:
-                    del neg_w[tok]
-            self.skill_terms[name] = dict(term_w)
-            self.neg_terms[name] = dict(neg_w)
-            self.doc_len[name] = max(length, 1.0)
-            for tok in term_w:
-                df[tok] += 1
-        n = max(len(catalog), 1)
-        self.idf = {t: __import__("math").log(1 + (n - d + 0.5) / (d + 0.5)) for t, d in df.items()}
-        self.avgdl = sum(self.doc_len.values()) / n
-
-    def _bm25_partial(self, q_terms: list[str], term_w: dict[str, float], dl: float) -> float:
-        k1, b = 1.5, 0.75
-        denom = k1 * (1 - b + b * dl / self.avgdl)
-        s = 0.0
-        for qt in set(q_terms):
-            tf = term_w.get(qt, 0.0)
-            if tf <= 0:
-                continue
-            s += self.idf.get(qt, 0.0) * (tf * (k1 + 1)) / (tf + denom)
-        return s
-
-    def rank(self, query: str, top_k: int = 10) -> list[tuple[str, float]]:
-        q_terms = tokenize(query)
-        if not q_terms:
-            return []
-        scores: dict[str, float] = {}
-        for name, term_w in self.skill_terms.items():
-            pos = self._bm25_partial(q_terms, term_w, self.doc_len[name])
-            neg = self._bm25_partial(q_terms, self.neg_terms.get(name, {}), self.doc_len[name])
-            s = pos - NEG_PENALTY * neg
-            if s > 0:
-                scores[name] = s
-        ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
-        return ranked[:top_k]
+    return _load_shared_catalog(SKILLS_DIR)
 
 
 def load_bench() -> dict:

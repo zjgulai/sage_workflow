@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -11,10 +12,32 @@ from fastapi.responses import Response
 from app.api import adapters, auth, chat, home, lifecycle, presets, scenarios, skills, taxonomy, workflows, graph, uploads, workspaces, reports, market, teams, xpert_skills
 from app.core.database import init_db
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    init_db()
+    try:
+        from app.services.scheduler import get_scheduler
+
+        get_scheduler().start()
+    except Exception:
+        pass
+    try:
+        yield
+    finally:
+        try:
+            from app.services.scheduler import get_scheduler
+
+            get_scheduler().stop()
+        except Exception:
+            pass
+
+
 app = FastAPI(
-    title="路特星链 API",
-    version="1.0.0",
-    description="Skill catalog, workflow routing, graph visualization, and workspace management API for the 路特星链 web application.",
+    title="Sage Store Workflow API",
+    version="1.1.0",
+    description="Official Sanbao Skill Marketplace, lifecycle governance, workflow routing, and benchmark API.",
+    lifespan=lifespan,
 )
 
 allowed_origins = os.environ.get("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
@@ -74,8 +97,10 @@ app.include_router(teams.router)
 # ── Global auth middleware ────────────────────────────────────────────
 # All API endpoints except whitelisted public paths require authentication
 PUBLIC_EXACT_PATHS = {
-    "/", "/api/health", "/api/home/stats", "/api/home/domains",
-    "/api/skills", "/api/skills/hubs", "/api/workflows", "/api/lifecycle", "/api/scenarios", "/api/taxonomy",
+    "/", "/api/health", "/api/home/stats", "/api/home/domains", "/api/home/diagnostics",
+    "/api/skills", "/api/skills/hubs", "/api/workflows",
+    "/api/lifecycle", "/api/lifecycle/routing",
+    "/api/scenarios", "/api/taxonomy", "/api/presets",
     "/api/xpert-skills",
     "/api/graph", "/api/chat/route-intent",
     "/api/auth/login", "/api/auth/register", "/api/market/skills",
@@ -85,9 +110,29 @@ PUBLIC_PREFIXES = (
     "/api/skills/",
     "/api/xpert-skills/",
     "/api/workflows/",
+    "/api/market/v1/",
     "/docs/",
     "/redoc/",
 )
+
+
+def _extract_optional_user_id(request: Request) -> str | None:
+    auth_header = request.headers.get("authorization") or ""
+    if not auth_header.lower().startswith("bearer "):
+        return None
+    token = auth_header[7:].strip()
+    if not token:
+        return None
+    try:
+        import jwt as _jwt
+        from app.core.auth import ALGORITHM, SECRET_KEY
+
+        payload = _jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        sub = payload.get("sub")
+        return str(sub) if sub else None
+    except Exception:
+        return None
+
 
 def _is_public(path: str) -> bool:
     return path in PUBLIC_EXACT_PATHS or any(path.startswith(prefix) for prefix in PUBLIC_PREFIXES)
@@ -95,7 +140,8 @@ def _is_public(path: str) -> bool:
 
 @app.middleware("http")
 async def auth_middleware(request: Request, call_next):
-    # Skip auth during testing
+    request.state.user_id = _extract_optional_user_id(request)
+
     if os.environ.get("LUTE_TESTING"):
         return await call_next(request)
 
@@ -123,6 +169,7 @@ async def auth_middleware(request: Request, call_next):
         payload = _jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
         if not payload.get("sub"):
             raise ValueError("No sub in token")
+        request.state.user_id = str(payload["sub"])
     except Exception:
         return Response(
             content=json.dumps({"success": False, "error": "Invalid or expired token"}),
@@ -130,31 +177,8 @@ async def auth_middleware(request: Request, call_next):
             media_type="application/json",
         )
 
-    # Auth passed — continue
     response = await call_next(request)
     return response
-
-
-@app.on_event("startup")
-def on_startup():
-    from app.core.database import init_db as _init_db
-    _init_db()
-    # Start auto-inspection scheduler
-    try:
-        from app.services.scheduler import get_scheduler
-        sched = get_scheduler()
-        sched.start()
-    except Exception:
-        pass
-
-
-@app.on_event("shutdown")
-def on_shutdown():
-    try:
-        from app.services.scheduler import get_scheduler
-        get_scheduler().stop()
-    except Exception:
-        pass
 
 
 @app.get("/")

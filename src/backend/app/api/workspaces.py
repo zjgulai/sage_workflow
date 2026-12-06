@@ -5,7 +5,7 @@ import io
 import csv
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -26,10 +26,16 @@ router = APIRouter(prefix="/api/workspaces", tags=["Workspaces"])
 # ── Workspace CRUD ────────────────────────────────────────────────────────────
 
 
+def _assert_workspace_owner(ws: Workspace, request: Request) -> None:
+    req_uid = getattr(request.state, "user_id", None)
+    if ws.user_id is not None and req_uid is not None and ws.user_id != req_uid:
+        raise HTTPException(403, "Forbidden: workspace belongs to another user")
+
+
 @router.post("/", response_model=dict)
-def create_workspace(body: WorkspaceCreate, db: Session = Depends(get_db)):
+def create_workspace(body: WorkspaceCreate, request: Request, db: Session = Depends(get_db)):
     """Create a new workspace."""
-    ws = Workspace(name=body.name)
+    ws = Workspace(name=body.name, user_id=getattr(request.state, "user_id", None))
     db.add(ws)
     db.commit()
     db.refresh(ws)
@@ -44,9 +50,13 @@ def create_workspace(body: WorkspaceCreate, db: Session = Depends(get_db)):
 
 
 @router.get("/", response_model=dict)
-def list_workspaces(db: Session = Depends(get_db)):
-    """List all workspaces with run counts."""
-    workspaces = db.query(Workspace).order_by(Workspace.updated_at.desc()).all()
+def list_workspaces(request: Request, db: Session = Depends(get_db)):
+    """List workspaces scoped to the current user when authenticated."""
+    req_uid = getattr(request.state, "user_id", None)
+    q = db.query(Workspace)
+    if req_uid is not None:
+        q = q.filter((Workspace.user_id == req_uid) | (Workspace.user_id.is_(None)))
+    workspaces = q.order_by(Workspace.updated_at.desc()).all()
     data = []
     for ws in workspaces:
         data.append(
@@ -62,11 +72,12 @@ def list_workspaces(db: Session = Depends(get_db)):
 
 
 @router.get("/{workspace_id}", response_model=dict)
-def get_workspace(workspace_id: str, db: Session = Depends(get_db)):
+def get_workspace(workspace_id: str, request: Request, db: Session = Depends(get_db)):
     """Get workspace with its runs."""
     ws = db.get(Workspace, workspace_id)
     if not ws:
         raise HTTPException(404, "Workspace not found")
+    _assert_workspace_owner(ws, request)
 
     runs = [
         WorkflowRunResponse(
@@ -106,12 +117,13 @@ def get_workspace(workspace_id: str, db: Session = Depends(get_db)):
 
 @router.patch("/{workspace_id}", response_model=dict)
 def update_workspace(
-    workspace_id: str, body: WorkspaceUpdate, db: Session = Depends(get_db)
+    workspace_id: str, body: WorkspaceUpdate, request: Request, db: Session = Depends(get_db)
 ):
     """Update workspace name."""
     ws = db.get(Workspace, workspace_id)
     if not ws:
         raise HTTPException(404, "Workspace not found")
+    _assert_workspace_owner(ws, request)
     if body.name is not None:
         ws.name = body.name
     db.commit()
@@ -127,11 +139,12 @@ def update_workspace(
 
 
 @router.delete("/{workspace_id}", response_model=dict)
-def delete_workspace(workspace_id: str, db: Session = Depends(get_db)):
+def delete_workspace(workspace_id: str, request: Request, db: Session = Depends(get_db)):
     """Delete a workspace and all associated data."""
     ws = db.get(Workspace, workspace_id)
     if not ws:
         raise HTTPException(404, "Workspace not found")
+    _assert_workspace_owner(ws, request)
     db.delete(ws)
     db.commit()
     return {"success": True, "data": {"deleted": workspace_id}}
@@ -141,11 +154,12 @@ def delete_workspace(workspace_id: str, db: Session = Depends(get_db)):
 
 
 @router.post("/runs", response_model=dict)
-def create_workflow_run(body: WorkflowRunCreate, db: Session = Depends(get_db)):
+def create_workflow_run(body: WorkflowRunCreate, request: Request, db: Session = Depends(get_db)):
     """Create a new workflow run with auto-generated jobs from template."""
     ws = db.get(Workspace, body.workspace_id)
     if not ws:
         raise HTTPException(404, "Workspace not found")
+    _assert_workspace_owner(ws, request)
 
     run = WorkflowRun(
         workspace_id=body.workspace_id,
@@ -185,11 +199,13 @@ def create_workflow_run(body: WorkflowRunCreate, db: Session = Depends(get_db)):
 
 
 @router.get("/runs/{run_id}", response_model=dict)
-def get_workflow_run(run_id: str, db: Session = Depends(get_db)):
+def get_workflow_run(run_id: str, request: Request, db: Session = Depends(get_db)):
     """Get workflow run details with jobs."""
     run = db.get(WorkflowRun, run_id)
     if not run:
         raise HTTPException(404, "WorkflowRun not found")
+    if run.workspace:
+        _assert_workspace_owner(run.workspace, request)
 
     jobs = [
         {
@@ -222,6 +238,7 @@ def get_workflow_run(run_id: str, db: Session = Depends(get_db)):
 @router.patch("/runs/{run_id}/status", response_model=dict)
 def update_run_status(
     run_id: str,
+    request: Request,
     status: str = Query(..., description="New status: draft|running|completed|failed"),
     db: Session = Depends(get_db),
 ):
@@ -233,6 +250,8 @@ def update_run_status(
     run = db.get(WorkflowRun, run_id)
     if not run:
         raise HTTPException(404, "WorkflowRun not found")
+    if run.workspace:
+        _assert_workspace_owner(run.workspace, request)
 
     run.status = status
     db.commit()
@@ -253,6 +272,7 @@ def update_run_status(
 @router.post("/runs/{run_id}/execute", response_model=dict)
 def execute_workflow(
     run_id: str,
+    request: Request,
     real: bool = Query(False, description="Use real script execution (default: simulated)"),
     db: Session = Depends(get_db),
 ):
@@ -260,6 +280,8 @@ def execute_workflow(
     run = db.get(WorkflowRun, run_id)
     if not run:
         raise HTTPException(404, "WorkflowRun not found")
+    if run.workspace:
+        _assert_workspace_owner(run.workspace, request)
 
     # Set run to running
     run.status = "running"

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import sys
 from functools import cached_property
 
 import yaml
@@ -107,6 +108,15 @@ class SkillIndexService:
             )
         )
 
+    @cached_property
+    def _bm25_scorer(self):
+        repo_root = self._settings.repository_root
+        if str(repo_root) not in sys.path:
+            sys.path.insert(0, str(repo_root))
+        from skills._shared.bm25_search import LexicalScorer, load_catalog
+
+        return LexicalScorer(load_catalog(repo_root / "skills"))
+
     def _filtered_skills(
         self,
         search: str | None = None,
@@ -117,13 +127,17 @@ class SkillIndexService:
         order: str = "asc",
     ) -> list[SkillSummary]:
         skills = list(self.skills)
+        bm25_scores: dict[str, float] = {}
 
-        if search:
-            q = search.casefold()
+        if search and search.strip():
+            raw_q = search.strip()
+            q = raw_q.casefold()
+            bm25_scores = dict(self._bm25_scorer.rank(raw_q, top_k=len(skills) + 10))
             skills = [
                 s
                 for s in skills
-                if q
+                if s.name in bm25_scores
+                or q
                 in " ".join(
                     [s.name, s.description, s.core_function, s.quick_tip, s.tech_type]
                 ).casefold()
@@ -142,7 +156,9 @@ class SkillIndexService:
             skills = [s for s in skills if s.complexity.casefold() == nc]
 
         reverse = order.casefold() == "desc"
-        if sort == "name":
+        if search and search.strip() and sort == "name" and not reverse and bm25_scores:
+            skills.sort(key=lambda s: (-bm25_scores.get(s.name, 0.0), s.name))
+        elif sort == "name":
             skills.sort(key=lambda s: s.name, reverse=reverse)
         elif sort == "complexity":
             skills.sort(key=lambda s: s.complexity, reverse=reverse)

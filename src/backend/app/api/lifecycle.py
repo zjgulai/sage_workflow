@@ -62,6 +62,8 @@ def _scan_stage(repo_root: Path, dirname: str, stage: str) -> list[dict]:
     items = []
     for entry in sorted(base.iterdir()):
         if entry.is_dir() and not entry.name.startswith((".", "_")):
+            if not any(p.is_file() for p in entry.rglob("*")):
+                continue
             items.append(_skill_item(entry, stage, repo_root))
     return items
 

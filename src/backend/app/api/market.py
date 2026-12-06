@@ -1,138 +1,359 @@
-"""
-Skill Market API — publish, browse, install third-party Skills.
-"""
-import os
-import shutil
-from pathlib import Path
-import re
+"""Sanbao Official Skill Market API (v1/v2 compatible).
 
-from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy.orm import Session
-from app.core.database import get_db
+Serves compiled production skills to:
+1. `zjgulai/Sanbao` (`generic-skill-catalog-v1` HTTPS directory + two-phase SKILL.md fetch)
+2. Local bundle zip installation (`<= 16` UTF-8 files, `<= 262,144` chars)
+3. Sage Store Workflow Web Storefront (`/market`)
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+from fastapi import APIRouter, HTTPException, Query, Request, Response
+
+from app.core.config import get_settings
+from app.services.market_compiler import (
+    SKILL_ID_RE,
+    build_market_catalog,
+    build_sanbao_bundle_zip,
+    compile_self_contained_skill_md,
+)
 
 router = APIRouter(prefix="/api/market", tags=["Market"])
 
-MOCK_PUBLISHED_SKILLS = [
-    {
-        "id": "pub-001", "name": "wechat-social-miner", "version": "1.2.0",
-        "author": "analytics-team", "description": "Mine WeChat social data for consumer insights",
-        "domain": "数据分析", "downloads": 234, "rating": 4.5, "published_at": "2026-06-15",
-    },
-    {
-        "id": "pub-002", "name": "tiktok-content-scheduler", "version": "2.0.1",
-        "author": "content-ops", "description": "Schedule and optimize TikTok content calendar",
-        "domain": "品牌营销", "downloads": 891, "rating": 4.8, "published_at": "2026-06-20",
-    },
-    {
-        "id": "pub-003", "name": "cross-border-tax-calculator", "version": "1.0.0",
-        "author": "finance-team", "description": "Calculate cross-border taxes and duties for e-commerce",
-        "domain": "供应链", "downloads": 156, "rating": 4.2, "published_at": "2026-06-22",
-    },
-    {
-        "id": "pub-004", "name": "aliexpress-trend-scanner", "version": "1.1.0",
-        "author": "market-research", "description": "Scan AliExpress trending products by category",
-        "domain": "选品决策", "downloads": 445, "rating": 4.6, "published_at": "2026-06-25",
-    },
-    {
-        "id": "pub-005", "name": "email-a-b-tester", "version": "0.9.0",
-        "author": "growth-hackers", "description": "A/B test email subject lines and content for conversion",
-        "domain": "品牌营销", "downloads": 67, "rating": 3.9, "published_at": "2026-06-28",
-    },
-]
+_PRIVATE_HOSTS = ("localhost", "127.0.0.1", "0.0.0.0", "[::1]", "backend", "testserver")
+
+
+def _ensure_repo_on_path() -> Path:
+    root = get_settings().repository_root
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    return root
+
+
+@lru_cache(maxsize=1)
+def _load_compiled_catalog() -> dict[str, Any]:
+    root = _ensure_repo_on_path()
+    catalog_path = root / "src" / "backend" / "app" / "data" / "market_catalog.json"
+    if catalog_path.is_file():
+        try:
+            return json.loads(catalog_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            pass
+    compiled, _errors = build_market_catalog(root)
+    return compiled
+
+
+@lru_cache(maxsize=1)
+def _market_bm25_scorer():
+    root = _ensure_repo_on_path()
+    from skills._shared.bm25_search import LexicalScorer, load_catalog
+
+    return LexicalScorer(load_catalog(root / "skills"))
+
+
+def _resolve_public_origin(request: Request) -> str:
+    configured = os.environ.get("PUBLIC_MARKET_BASE_URL", "").strip().rstrip("/")
+    if configured:
+        return configured
+
+    fwd_host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
+    fwd_proto = (request.headers.get("x-forwarded-proto") or "").split(",")[0].strip().lower()
+    if fwd_host:
+        bare = fwd_host.split(":")[0].lower()
+        is_local = bare in _PRIVATE_HOSTS or bare.endswith((".local", ".localhost", ".internal"))
+        scheme = fwd_proto if fwd_proto in ("http", "https") else ("http" if is_local else "https")
+        if not is_local:
+            scheme = "https"
+        return f"{scheme}://{fwd_host}"
+
+    base = str(request.base_url).rstrip("/")
+    return base
+
+
+def _decorate_item(raw: dict[str, Any], origin: str) -> dict[str, Any]:
+    sid = raw["id"]
+    skill_md_url = f"{origin}/api/market/v1/skills/{sid}/SKILL.md"
+    bundle_url = f"{origin}/api/market/v1/skills/{sid}/bundle.zip"
+    homepage = f"{origin}/zh/catalog/{sid}"
+    return {
+        **raw,
+        "skillMdUrl": skill_md_url,
+        "url": skill_md_url,
+        "bundleUrl": bundle_url,
+        "homepage": homepage,
+    }
+
+
+def _query_items(
+    items: list[dict[str, Any]],
+    *,
+    search: str | None = None,
+    domain: str | None = None,
+    category: str | None = None,
+    trust: str | None = None,
+    expert_id: str | None = None,
+    sort: str = "relevance",
+) -> list[dict[str, Any]]:
+    filtered = list(items)
+    if domain:
+        dl = domain.casefold()
+        filtered = [s for s in filtered if str(s.get("business_domain", "")).casefold() == dl]
+    if category and category != "全部":
+        cl = category.casefold()
+        filtered = [
+            s
+            for s in filtered
+            if str(s.get("category", "")).casefold() == cl
+            or str(s.get("business_domain", "")).casefold() == cl
+        ]
+    if trust:
+        tl = trust.casefold()
+        filtered = [s for s in filtered if str(s.get("trust", "")).casefold() == tl]
+    if expert_id:
+        eu = expert_id.upper()
+        filtered = [
+            s for s in filtered if any(e.get("id") == eu for e in (s.get("experts") or []))
+        ]
+
+    bm25_scores: dict[str, float] = {}
+    if search and search.strip():
+        q = search.strip()
+        ql = q.casefold()
+        scorer = _market_bm25_scorer()
+        bm25_scores = dict(scorer.rank(q, top_k=len(items) + 10))
+        matched: list[dict[str, Any]] = []
+        for s in filtered:
+            hay = " ".join(
+                [
+                    str(s.get("id", "")),
+                    str(s.get("displayName", "")),
+                    str(s.get("summary", "")),
+                    str(s.get("description", "")),
+                    str(s.get("category", "")),
+                    str(s.get("sanbao_alias", "")),
+                ]
+            ).casefold()
+            if s["id"] in bm25_scores or ql in hay:
+                matched.append(s)
+        filtered = matched
+
+    if sort == "name":
+        filtered.sort(key=lambda s: s["id"])
+    elif sort == "routing":
+        filtered.sort(key=lambda s: (-(s.get("routing_hit1") or 0.0), s["id"]))
+    elif sort == "bundle_size":
+        filtered.sort(key=lambda s: (s.get("compiled_md_chars") or 0, s["id"]))
+    else:
+        if bm25_scores:
+            filtered.sort(key=lambda s: (-bm25_scores.get(s["id"], 0.0), s["id"]))
+        else:
+            filtered.sort(
+                key=lambda s: (
+                    0 if s.get("trust") == "official" else 1,
+                    -len(s.get("experts") or []),
+                    s["id"],
+                )
+            )
+    return filtered
+
+
+def _skill_dir_or_404(skill_id: str) -> tuple[Path, dict[str, Any]]:
+    if not SKILL_ID_RE.match(skill_id) or skill_id.endswith("-"):
+        raise HTTPException(status_code=400, detail=f"Invalid skill id: {skill_id}")
+    catalog = _load_compiled_catalog()
+    entry = next((s for s in catalog.get("skills", []) if s["id"] == skill_id), None)
+    root = get_settings().repository_root
+    skill_dir = (root / "skills" / skill_id).resolve()
+    skills_root = (root / "skills").resolve()
+    if not skill_dir.is_relative_to(skills_root) or not (skill_dir / "SKILL.md").is_file() or entry is None:
+        raise HTTPException(status_code=404, detail=f"Skill not found in market: {skill_id}")
+    return skill_dir, entry
+
+
+@router.get("/v1/skills.json")
+def get_sanbao_market_index(
+    request: Request,
+    search: str | None = Query(default=None),
+    category: str | None = Query(default=None),
+    domain: str | None = Query(default=None),
+    trust: str | None = Query(default=None),
+    expert_id: str | None = Query(default=None),
+    sort: str = Query(default="relevance"),
+) -> dict[str, Any]:
+    """Sanbao `generic-skill-catalog-v1` full HTTPS feed."""
+    catalog = _load_compiled_catalog()
+    origin = _resolve_public_origin(request)
+    filtered = _query_items(
+        catalog.get("skills", []),
+        search=search,
+        domain=domain,
+        category=category,
+        trust=trust,
+        expert_id=expert_id,
+        sort=sort,
+    )
+    decorated = [_decorate_item(item, origin) for item in filtered]
+    return {
+        "success": True,
+        "$schema": catalog.get("$schema", "sanbao-market-catalog.v1"),
+        "adapter": "generic-skill-catalog-v1",
+        "catalog_sha256": catalog.get("catalog_sha256", ""),
+        "source_url": f"{origin}/api/market/v1/skills.json",
+        "total": len(decorated),
+        "categories": catalog.get("categories", []),
+        "bounds": catalog.get("bounds", {}),
+        "skills": decorated,
+        "items": decorated,
+        "data": decorated,
+    }
+
 
 @router.get("/skills")
 def list_market_skills(
-    search: str = None, domain: str = None, sort: str = "downloads",
-    page: int = 1, page_size: int = 20,
-):
-    """Browse published skills in the market."""
-    skills = MOCK_PUBLISHED_SKILLS
-    if domain:
-        skills = [s for s in skills if s["domain"] == domain]
-    if search:
-        q = search.lower()
-        skills = [s for s in skills if q in s["name"].lower() or q in s["description"].lower()]
-    if sort == "downloads":
-        skills = sorted(skills, key=lambda s: -s["downloads"])
-    elif sort == "rating":
-        skills = sorted(skills, key=lambda s: -s["rating"])
-    elif sort == "newest":
-        skills = sorted(skills, key=lambda s: s["published_at"], reverse=True)
+    request: Request,
+    search: str | None = Query(default=None),
+    domain: str | None = Query(default=None),
+    category: str | None = Query(default=None),
+    trust: str | None = Query(default=None),
+    expert_id: str | None = Query(default=None),
+    sort: str = Query(default="relevance"),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=100, ge=1, le=500),
+) -> dict[str, Any]:
+    """Browse compiled production skills in the market."""
+    catalog = _load_compiled_catalog()
+    origin = _resolve_public_origin(request)
+    filtered = _query_items(
+        catalog.get("skills", []),
+        search=search,
+        domain=domain,
+        category=category,
+        trust=trust,
+        expert_id=expert_id,
+        sort=sort,
+    )
+    start = (page - 1) * page_size
+    sliced = [_decorate_item(item, origin) for item in filtered[start : start + page_size]]
     return {
         "success": True,
-        "data": skills,
-        "meta": {"total": len(skills), "page": 1, "page_size": page_size},
+        "source_url": f"{origin}/api/market/v1/skills.json",
+        "catalog_sha256": catalog.get("catalog_sha256", ""),
+        "categories": catalog.get("categories", []),
+        "bounds": catalog.get("bounds", {}),
+        "skills": sliced,
+        "items": sliced,
+        "data": sliced,
+        "meta": {"total": len(filtered), "page": page, "page_size": page_size},
     }
 
+
+@router.get("/v1/skills/{skill_id}/SKILL.md")
+def get_compiled_skill_markdown(skill_id: str) -> Response:
+    """Serve Sanbao-compliant self-contained `SKILL.md` (`<= 60,000` chars, UTF-8)."""
+    skill_dir, entry = _skill_dir_or_404(skill_id)
+    compiled = compile_self_contained_skill_md(skill_dir)
+    etag = f'"{entry.get("compiled_md_sha256", "")}"'
+    return Response(
+        content=compiled,
+        media_type="text/markdown; charset=utf-8",
+        headers={
+            "ETag": etag,
+            "Cache-Control": "public, max-age=300",
+            "X-Sanbao-Skill-Id": skill_id,
+            "X-Sanbao-Skill-Version": str(entry.get("version") or "1.0.0"),
+        },
+    )
+
+
+@router.get("/v1/skills/{skill_id}/bundle.zip")
+def get_compiled_skill_bundle_zip(skill_id: str) -> Response:
+    """Serve clean UTF-8 bundle zip (`<= 16` files, `<= 262,144` chars) for Sanbao local import."""
+    skill_dir, _entry = _skill_dir_or_404(skill_id)
+    zip_bytes = build_sanbao_bundle_zip(skill_dir)
+    return Response(
+        content=zip_bytes,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{skill_id}.zip"',
+            "Cache-Control": "public, max-age=300",
+        },
+    )
+
+
+@router.get("/v1/skills/{skill_id}")
+def get_market_skill_detail(skill_id: str, request: Request) -> dict[str, Any]:
+    """Full market item detail including compiled SKILL.md preview and bundle manifest."""
+    skill_dir, entry = _skill_dir_or_404(skill_id)
+    origin = _resolve_public_origin(request)
+    compiled = compile_self_contained_skill_md(skill_dir)
+    return {
+        "success": True,
+        "data": {
+            **_decorate_item(entry, origin),
+            "compiled_skill_md": compiled,
+        },
+    }
+
+
+@router.get("/v1/presets.json")
+def get_sanbao_presets_feed() -> dict[str, Any]:
+    """Serve Sanbao 53 expert presets + 8 scenario workflows feed."""
+    presets_dir = get_settings().repository_root / "presets"
+    wf_path = presets_dir / "workflows.json"
+    ps_path = presets_dir / "preset-skills.json"
+    workflows = json.loads(wf_path.read_text(encoding="utf-8")).get("workflows", []) if wf_path.is_file() else []
+    presets = json.loads(ps_path.read_text(encoding="utf-8")).get("presets", []) if ps_path.is_file() else []
+    return {
+        "success": True,
+        "$schema": "sanbao-market-presets.v1",
+        "total_presets": len(presets),
+        "total_workflows": len(workflows),
+        "presets": presets,
+        "workflows": workflows,
+    }
+
+
 @router.post("/install/{skill_id}")
-def install_skill_real(skill_id: str):
-    """Install a skill from the market into the local skills/ directory."""
-    skill = next((s for s in MOCK_PUBLISHED_SKILLS if s["id"] == skill_id), None)
-    if not skill:
-        raise HTTPException(404, "Skill not found in market")
+def stage_market_skill_install(skill_id: str, request: Request) -> dict[str, Any]:
+    """Record a safe install staging receipt in writable `data/market_installs/` without mutating `:ro` `skills/`."""
+    skill_dir, entry = _skill_dir_or_404(skill_id)
+    origin = _resolve_public_origin(request)
+    receipt_dir = (get_settings().repository_root / "data" / "market_installs").resolve()
+    receipt_dir.mkdir(parents=True, exist_ok=True)
 
-    # Validate skill name format (kebab-case, alphanumeric + hyphens only)
-    if not re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$', skill["name"]):
-        raise HTTPException(400, f"Invalid skill name format: {skill['name']}")
+    compiled = compile_self_contained_skill_md(skill_dir)
+    staged_skill_dir = receipt_dir / skill_id
+    staged_skill_dir.mkdir(parents=True, exist_ok=True)
+    (staged_skill_dir / "SKILL.md").write_text(compiled, encoding="utf-8")
 
-    try:
-        from app.core.config import get_settings
-        skills_root = get_settings().repository_root / "skills"
-    except Exception:
-        skills_root = Path(__file__).resolve().parent.parent.parent.parent.parent / "skills"
-
-    target_dir = (skills_root / skill["name"]).resolve()
-
-    # Path traversal protection: ensure target is within skills/ directory
-    if not str(target_dir).startswith(str(skills_root.resolve())):
-        raise HTTPException(400, "Invalid skill path")
-
-    if target_dir.exists():
-        return {"success": True, "data": {"status": "already_installed", "name": skill["name"], "path": str(target_dir)}}
-
-    # Create minimal skill structure
-    target_dir.mkdir(parents=True, exist_ok=True)
-    scripts_dir = target_dir / "scripts"
-    scripts_dir.mkdir(exist_ok=True)
-
-    # Write SKILL.md
-    from datetime import datetime
-    skill_md = f'''---
-name: {skill["name"]}
-description: |
-  {skill["description"]}
-  Installed from Skill Market by {skill["author"]}.
-version: "{skill["version"]}"
-complexity: "standard"
-compatibility:
-  claude: {{ status: "native" }}
-  cursor: {{ status: "native" }}
-  kimi: {{ status: "native" }}
----
-
-# {skill["name"]}
-
-{skill["description"]}
-
-## Source
-- Author: {skill["author"]}
-- Market ID: {skill["id"]}
-- Installed: {datetime.now().isoformat()}
-'''
-    skill_md_path = target_dir / "SKILL.md"
-    skill_md_path.write_text(skill_md, encoding="utf-8")
-    if skill_md_path.stat().st_size > 65536:  # 64KB limit
-        import shutil
-        shutil.rmtree(target_dir)
-        raise HTTPException(400, "SKILL.md exceeds maximum size of 64KB")
-    (scripts_dir / "__init__.py").touch()
-
-    return {"success": True, "data": {"installed": skill["name"], "version": skill["version"], "path": str(target_dir), "message": f"Skill '{skill['name']}' installed to skills/ directory"}}
-
-@router.post("/publish")
-def publish_skill(
-    name: str = Query(...), version: str = Query("1.0.0"),
-    description: str = Query(""), author: str = Query(""),
-):
-    """Mock publish a new skill to the market."""
-    return {"success": True, "data": {"name": name, "version": version, "status": "published", "message": f"Skill '{name}' v{version} published for review"}}
+    receipt = {
+        "id": skill_id,
+        "version": entry.get("version", "1.0.0"),
+        "staged_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "compiled_md_sha256": entry.get("compiled_md_sha256"),
+        "skill_md_url": f"{origin}/api/market/v1/skills/{skill_id}/SKILL.md",
+        "bundle_url": f"{origin}/api/market/v1/skills/{skill_id}/bundle.zip",
+    }
+    (staged_skill_dir / "receipt.json").write_text(
+        json.dumps(receipt, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return {
+        "success": True,
+        "data": {
+            "installed": skill_id,
+            "version": receipt["version"],
+            "staged_path": str(staged_skill_dir),
+            "skill_md_url": receipt["skill_md_url"],
+            "bundle_url": receipt["bundle_url"],
+            "sanbao_source_url": f"{origin}/api/market/v1/skills.json",
+        },
+    }
