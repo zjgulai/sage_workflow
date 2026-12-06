@@ -194,7 +194,15 @@ def load_task(path: Path) -> dict[str, Any]:
     return data
 
 
-def prepare_tid(task_path: Path, batch_root: Path, contract_version: str = "v0", required_fields: list[dict[str, str]] | None = None) -> dict[str, Any]:
+def load_candidate_overlay(cohort_root: Path, overlay: str | None) -> dict[str, str]:
+    if not overlay:
+        return {}
+    path = REPO_ROOT / overlay
+    data = yaml.safe_load(read_text(path)) or {}
+    return {str(tid): str((value or {}).get("skill_path")) for tid, value in (data.get("tasks") or {}).items() if (value or {}).get("skill_path")}
+
+
+def prepare_tid(task_path: Path, batch_root: Path, contract_version: str = "v0", required_fields: list[dict[str, str]] | None = None, candidate_override: str | None = None) -> dict[str, Any]:
     task = load_task(task_path)
     tid = str(task["tid"])
     pack_root = REPO_ROOT / str(task["source"]["xpert_skill_path"])
@@ -250,16 +258,21 @@ def prepare_tid(task_path: Path, batch_root: Path, contract_version: str = "v0",
             skill_rel = task["arms"]["existing_skill"]["skill_path"]
             files.append(copy_as(REPO_ROOT / skill_rel, arm_root / "03_EXISTING_SKILL.md"))
         elif arm == "candidate_skill":
-            candidate_root = REPO_ROOT / str(task["arms"]["candidate_skill"]["skill_path"])
-            for source_rel, target_name in (
-                ("SKILL.md", "03_CANDIDATE_SKILL.md"),
-                ("references/task.md", "04_CANDIDATE_TASK.md"),
-                ("references/rubric.md", "05_CANDIDATE_RUBRIC.md"),
-                ("references/golden.md", "06_CANDIDATE_GOLDEN.md"),
-            ):
-                files.append(copy_as(candidate_root / source_rel, arm_root / target_name))
-            if str(task["arms"]["candidate_skill"]["source_tid"]) == tid:
-                raise ValueError(f"{tid}: candidate source leaked target tid")
+            if candidate_override:
+                candidate_root = REPO_ROOT / candidate_override
+                files.append(copy_as(candidate_root / "SKILL.md", arm_root / "03_CANDIDATE_SKILL.md"))
+                manifest.setdefault("candidate_override", {})[arm] = candidate_override
+            else:
+                candidate_root = REPO_ROOT / str(task["arms"]["candidate_skill"]["skill_path"])
+                for source_rel, target_name in (
+                    ("SKILL.md", "03_CANDIDATE_SKILL.md"),
+                    ("references/task.md", "04_CANDIDATE_TASK.md"),
+                    ("references/rubric.md", "05_CANDIDATE_RUBRIC.md"),
+                    ("references/golden.md", "06_CANDIDATE_GOLDEN.md"),
+                ):
+                    files.append(copy_as(candidate_root / source_rel, arm_root / target_name))
+                if str(task["arms"]["candidate_skill"]["source_tid"]) == tid:
+                    raise ValueError(f"{tid}: candidate source leaked target tid")
 
         manifest["arms"][arm] = {
             "path": str(arm_root),
@@ -284,6 +297,7 @@ def main() -> int:
     parser.add_argument("--tid", action="append", help="prepare only selected tid; repeatable")
     parser.add_argument("--contract-version", default="v0", choices=["v0", "v1"])
     parser.add_argument("--required-fields-overlay", default=None)
+    parser.add_argument("--candidate-skills-overlay", default=None)
     args = parser.parse_args()
 
     cohort_root = REPO_ROOT / args.cohort
@@ -300,8 +314,9 @@ def main() -> int:
         raise FileNotFoundError("no task yaml matched")
 
     required_by_tid = load_required_fields(cohort_root, args.required_fields_overlay) if args.contract_version == "v1" else {}
+    candidate_by_tid = load_candidate_overlay(cohort_root, args.candidate_skills_overlay)
     manifests = [
-        prepare_tid(path, batch_root, args.contract_version, required_by_tid.get(path.stem, []))
+        prepare_tid(path, batch_root, args.contract_version, required_by_tid.get(path.stem, []), candidate_by_tid.get(path.stem))
         for path in task_paths
     ]
     summary = {
