@@ -417,8 +417,53 @@ hard-negative 与相邻正例验证方案已设计。证据文件：
 9. approval 正例出现 candidate 回退。
 10. approval hard-negative candidate 为 9/9。
 11. hard-negative prompt 含显式 mismatch 指令。
-12. hard-negative 结果只能作为 smoke 证据。
-13. 总成本为 7.8349 USD。
-14. 实际成本低于 9.52 USD 上限。
-15. 两个 checklist 不晋升。
-16. 两个 checklist 继续保持 `incubating`。
+12. required-fields overlay 含 `scenario_fit` 泄漏。
+13. hard-negative 附件含错误场景的决定性字段。
+14. hard-negative 结果只能作为 smoke 证据。
+15. 总成本为 7.8349 USD。
+16. 实际成本低于 9.52 USD 上限。
+17. 两个 checklist 不晋升。
+18. 两个 checklist 继续保持 `incubating`。
+
+### approval checklist 0.1.2 与 v2 验证设计
+
+`crisis-statement-approval-checklist` 已从 0.1.1 修到 0.1.2。
+
+修复依据：
+
+1. approval 正例 candidate 未通过 `rubrics8`。
+2. approval 正例 candidate 未通过 `rubrics9`。
+3. `rubrics8` 遗漏指责消费者边界。
+4. `rubrics9` 只覆盖消费者公告，没有覆盖四类口径。
+
+0.1.2 改动：
+
+1. 四类口径必须逐类记录状态、要素、证据和阻断影响。
+2. 禁用语必须按输入中的每个规则和类别逐行核对。
+3. 输出 schema 缺少矩阵字段时，必须把同等内容放入最近的结构化字段。
+
+验证状态：
+
+1. `validate-skill.py --strict` 通过。
+2. validator score 为 100。
+3. validator errors 为 0。
+4. validator warnings 为 0。
+5. 本轮没有执行 solver。
+6. 本轮没有执行 judge。
+7. 本轮新增 LLM 成本为 0 USD。
+8. 0.1.2 尚未获得独立行为证据。
+
+v2 验证设计：
+
+- `docs/plans/2026-12-06-crisis-checklist-v2-validation-design.md`
+
+推荐执行范围为 A+B：
+
+1. 1 个新 approval 独立正例。
+2. 1 个 approval hard-negative。
+3. 1 个 impact hard-negative。
+4. 预算上限为 6.68 USD。
+5. token units 粗略上限为 519,000。
+
+两个 checklist 继续保持 `incubating`。
+两个 checklist 不晋升。

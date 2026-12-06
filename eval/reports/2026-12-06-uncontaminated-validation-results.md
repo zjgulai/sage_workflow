@@ -58,8 +58,12 @@ approval 正例中 candidate 未通过：
 
 candidate 在两个 hard-negative 中均未强行套用错误场景。
 candidate 在 approval hard-negative 为 9/9。
-但是两个 hard-negative prompt 明确提示 skill 不匹配。
-该提示直接要求 solver 识别场景不匹配。
+但是 v1 hard-negative 有四处设计泄漏。
+prompt 明确提示 skill 不匹配。
+required-fields overlay 要求输出 `scenario_fit`。
+rubric 要求显式声明不匹配。
+部分附件包含错误场景的决定性字段。
+这些设计直接引导 solver 识别场景不匹配。
 因此 hard-negative 结果只能作为 smoke 证据。
 它不能作为独立的 when-not-to-use 晋升证据。
 它也不能抵消 approval 正例回退。
@@ -119,8 +123,10 @@ existing_skill 为 4.28。
 3. approval candidate 回退不是 ceiling effect。
 4. approval candidate 回退是 checklist 行为缺陷。
 5. hard-negative prompt 含显式 mismatch 指令。
-6. hard-negative 结果不能作为独立边界证据。
-7. 当前证据不支持晋升。
+6. required-fields overlay 含 `scenario_fit` 泄漏。
+7. hard-negative 附件含错误场景的决定性字段。
+8. hard-negative 结果不能作为独立边界证据。
+9. 当前证据不支持晋升。
 
 ## 下一步
 

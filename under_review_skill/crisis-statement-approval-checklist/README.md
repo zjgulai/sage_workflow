@@ -39,13 +39,14 @@ source: human+ai
 ## 验证状态
 
 - 当前状态：incubating。
-- 当前版本：0.1.1。
-- 证据来源：2026-12-06 errata-adjusted 三臂复测。
-- 该证据不足以晋升到 `skills/`。
+- 当前版本：0.1.2。
+- 证据来源：2026-12-06 errata-adjusted 三臂复测和 synthetic 四场景验证。
+- 该证据显示 approval 正例 candidate 回退；0.1.2 尚未完成独立行为复测。
 
 ## 晋升条件
 
-- 至少覆盖原失败场景、一个相邻正例和一个 hard-negative。
+- 至少覆盖原失败场景、一个新事实相邻正例和一个无泄漏 hard-negative。
+- hard-negative prompt、required-fields、rubric 和附件不得显式提示场景不匹配。
 - `validate-skill.py --strict` 0 error。
 - `lute-skills-eval` 静态内容评分不低于 85。
 - 不伪造联系人、日期、平台映射、审批状态、KPI、金额或监管事实。

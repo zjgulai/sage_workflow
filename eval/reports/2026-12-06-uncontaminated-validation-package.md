@@ -111,9 +111,12 @@ source: ai
 ## 执行后限制补充
 
 v1 hard-negative prompt 包含显式 mismatch 指令。
-该设计缺陷在执行后确认。
+required-fields overlay 也要求输出 `scenario_fit`。
+部分 hard-negative 附件包含错误场景的决定性字段。
+这些设计缺陷在执行后确认。
 v1 hard-negative 结果不能作为独立晋升证据。
 后续必须创建 v2 hard-negative。
+v2 设计见 `docs/plans/2026-12-06-crisis-checklist-v2-validation-design.md`。
 详细结论见 `eval/reports/2026-12-06-uncontaminated-validation-results.md`。
 
 ## 下一步

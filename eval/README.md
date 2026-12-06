@@ -37,6 +37,8 @@ errata-adjusted 复测已完成：2 个 adjusted tid × 3 臂 × v2 contract。�
 
 无污染 checklist 四场景验证已完成。结果报告见 `eval/reports/2026-12-06-uncontaminated-validation-results.md`；结论是两张 checklist 继续 incubating，不晋升。
 
+approval checklist 已修至 0.1.2；v2 验证设计见 `docs/plans/2026-12-06-crisis-checklist-v2-validation-design.md`；推荐 A+B 预算上限为 6.68 USD，尚未执行 solver/judge。
+
 后续复跑约束：
 
 - `eval/tasks/public-opinion-crisis/consistency-errata-v1.yaml` 是 rubric ↔ 附件一致性 errata overlay；不得回填首轮成绩。

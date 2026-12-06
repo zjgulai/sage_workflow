@@ -128,6 +128,14 @@ source: human+ai
 - donor 的四类口径结论。
 - donor 的补救授权边界。
 
+## v2 supersession note
+
+v1 hard-negative 设计已被 v2 设计取代。
+取代原因：prompt、required-fields、rubric 和附件均存在场景泄漏。
+新权威设计见 `docs/plans/2026-12-06-crisis-checklist-v2-validation-design.md`。
+本文件中的正例 counterfactual 原则仍有效。
+本文件中的 v1 hard-negative 执行结果只能作为 smoke 读数。
+
 ## Hard-negative 设计
 
 hard-negative 不使用完整 xpert 附件。  
