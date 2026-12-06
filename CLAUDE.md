@@ -7,11 +7,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is **Sage Store Workflow (lute-skills-create)**, a Skill productivity toolkit for Claude Code that provides a complete closed-loop workflow for Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax.
 
 **Current Scale**:
-- **Skill Catalog**: 81 active Skills; Runtime Registry recognizes 72 canonical `core.py`/`run.py` entrypoints
+- **Skill Catalog**: 81 active Skills (81/81 with complete I/O summaries, 75/81 bridged to Sanbao 53 digital employees); Runtime Registry recognizes 72 canonical `core.py`/`run.py` entrypoints
+- **Sanbao Official Market Feed**: `GET /api/market/v1/skills.json` (`generic-skill-catalog-v1`), `GET /api/market/v1/skills/{id}/SKILL.md` (`<=60K` self-contained UTF-8), `GET /api/market/v1/skills/{id}/bundle.zip` (`<=16` UTF-8 files), and `GET /api/market/v1/presets.json` compiled via `scripts/compile_sanbao_market.py`
 - **Runtime Governance**: 84 graph-scoped nodes, 84 normalized edges, 17 route rows across 4 named routes; structured triggers, typed contracts, explicit runtime policies, field-level fixture validation, and current execution reports cover 4 VOC Candidates; the four-Skill/four-case sample plan is approved, but only 1/4 reviewed real inputs exists and Provider scope, rubric, paired execution, and Runtime dispatch enforcement remain incomplete
-- **Backend**: FastAPI with 30 Python files, 33 endpoints, SQLite persistence, SkillRunner engine
-- **Frontend**: Next.js 15, 12 pages (App Router), D3 force graph, recharts, custom CSS design system
-- **Deployment**: Docker Compose (backend + frontend)
+- **Backend**: FastAPI + SQLAlchemy (lifespan + Pydantic V2 ConfigDict), shared BM25+CJK ranker (`skills/_shared/bm25_search.py`), tenant-isolated Workspaces, SQLite persistence, timeout-enforced SkillRunner
+- **Frontend**: Next.js 15 App Router, Sanbao Official Storefront (`/market`), 5-level Org/Scenario Explorer, live Diagnostics/Roadmap/Ecosystem telemetry (zero hardcoded mocks), Cmd+K Omnibar
+- **Single-Command Gate**: `python3 scripts/gate.py --full`
 
 ### Repo Layout (single source of truth)
 

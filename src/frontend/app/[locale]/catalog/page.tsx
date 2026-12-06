@@ -107,9 +107,11 @@ function CatalogContent() {
   return (
     <>
       <div className="page-header">
-        <h1>技能目录</h1>
+        <h1>{locale === "en" ? "Skill Catalog & Scenarios" : "业务场景 · 技能目录"}</h1>
         <p className="lead">
-          按业务域、技术类型与复杂度检索生产级 Agent Skill，查阅每个能力的触发条件与输入输出契约。
+          {locale === "en"
+            ? "BM25 + CJK semantic search across 81 production Agent Skills with complete Input/Output contracts."
+            : "按业务域、技术类型与复杂度 BM25 检索生产级 Agent Skill，查阅每个能力的触发条件与输入输出契约。"}
         </p>
       </div>
 

@@ -47,14 +47,15 @@ export const TECH_TYPE_LABELS: Record<string, string> = {
 };
 
 export const MAIN_NAV_ITEMS = [
-  { href: '/', label: '首页', icon: 'Home' },
-  { href: '/catalog', label: '业务场景', icon: 'Grid3X3' },
-  { href: '/lifecycle', label: '生命周期', icon: 'Layers' },
-  { href: '/workflows', label: '业务连廊', icon: 'GitBranch' },
-  { href: '/chat', label: '链上对话', icon: 'MessageCircle' },
-  { href: '/run', label: '执行工作台', icon: 'Play' },
-  { href: '/graph', label: '知识图谱', icon: 'GitFork' },
-  { href: '/diagnostic', label: '诊断中心', icon: 'Stethoscope' },
-  { href: '/roadmap', label: '路线图', icon: 'Map' },
-  { href: '/ecosystem-report', label: '生态报告', icon: 'FileText' },
+  { href: '/', label: '首页', labelEn: 'Home', icon: 'Home' },
+  { href: '/market', label: '技能市场', labelEn: 'Market', icon: 'Store' },
+  { href: '/catalog', label: '业务场景', labelEn: 'Catalog', icon: 'Grid3X3' },
+  { href: '/lifecycle', label: '生命周期', labelEn: 'Lifecycle', icon: 'Layers' },
+  { href: '/workflows', label: '业务连廊', labelEn: 'Workflows', icon: 'GitBranch' },
+  { href: '/chat', label: '链上对话', labelEn: 'Chat', icon: 'MessageCircle' },
+  { href: '/run', label: '执行工作台', labelEn: 'Runner', icon: 'Play' },
+  { href: '/graph', label: '知识图谱', labelEn: 'Graph', icon: 'GitFork' },
+  { href: '/diagnostic', label: '诊断中心', labelEn: 'Diagnostics', icon: 'Stethoscope' },
+  { href: '/roadmap', label: '路线图', labelEn: 'Roadmap', icon: 'Map' },
+  { href: '/ecosystem-report', label: '生态报告', labelEn: 'Ecosystem', icon: 'FileText' },
 ];

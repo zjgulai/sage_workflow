@@ -63,4 +63,17 @@ test.describe("Sage Store Workflow - E2E Smoke Tests", () => {
     const nameInput = page.locator('input[placeholder*="工作区名称"]');
     await expect(nameInput).toBeVisible();
   });
+
+  test("Sanbao 官方技能市场加载真实编译目录", async ({ page }) => {
+    await page.goto(`${BASE}/market`);
+    await expect(page.locator("h1")).toContainText("Sanbao 官方技能市场");
+    await expect(page.locator(".sb-source-url-code")).toContainText("/api/market/v1/skills.json");
+    await expect(page.locator(".market-skill-card").first()).toBeVisible();
+  });
+
+  test("诊断中心展示实时就绪指标", async ({ page }) => {
+    await page.goto(`${BASE}/diagnostic`);
+    await expect(page.locator("h1")).toContainText("诊断中心");
+    await expect(page.locator(".stat-card").first()).toBeVisible();
+  });
 });

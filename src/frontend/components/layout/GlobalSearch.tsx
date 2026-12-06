@@ -1,19 +1,32 @@
 "use client";
+
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Bot, Search, Store, Workflow } from "lucide-react";
 import { api } from "@/lib/api";
+import { TaxonomyData } from "@/lib/types";
 import { withLocale } from "@/lib/locale-path";
+
+type OmniHit = {
+  key: string;
+  kind: "skill" | "expert" | "scenario";
+  title: string;
+  subtitle: string;
+  badge: string;
+  href: string;
+};
 
 export function GlobalSearch() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<any[]>([]);
+  const [hits, setHits] = useState<OmniHit[]>([]);
+  const [taxonomy, setTaxonomy] = useState<TaxonomyData | null>(null);
   const [selectedIdx, setSelectedIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const locale = useLocale();
+  const isEn = locale === "en";
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -21,7 +34,7 @@ export function GlobalSearch() {
         e.preventDefault();
         setOpen((prev) => !prev);
         setQuery("");
-        setResults([]);
+        setHits([]);
         setSelectedIdx(0);
       }
       if (e.key === "Escape" && open) {
@@ -33,43 +46,101 @@ export function GlobalSearch() {
   }, [open]);
 
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 40);
-  }, [open]);
+    if (open) {
+      setTimeout(() => inputRef.current?.focus(), 30);
+      if (!taxonomy) {
+        api.getTaxonomy().then(setTaxonomy).catch(() => null);
+      }
+    }
+  }, [open, taxonomy]);
 
   useEffect(() => {
-    if (!query.trim()) {
-      setResults([]);
+    const q = query.trim();
+    if (!q) {
+      setHits([]);
       return;
     }
     const timer = setTimeout(async () => {
+      const ql = q.toLowerCase();
+      const nextHits: OmniHit[] = [];
+
       try {
-        const res: any = await api.getSkills({ search: query, page_size: 8 });
-        setResults(res.data || []);
-        setSelectedIdx(0);
+        const mResp = await api.getMarketSkills({ search: q, page_size: 6 });
+        for (const s of (mResp.data || []).slice(0, 6)) {
+          nextHits.push({
+            key: `skill:${s.id}`,
+            kind: "skill",
+            title: `${s.displayName} (${s.id})`,
+            subtitle: s.summary.slice(0, 68),
+            badge: s.category,
+            href: `/catalog/${s.id}`,
+          });
+        }
       } catch {
-        setResults([]);
+        // Ignore transient API error
       }
-    }, 200);
+
+      if (taxonomy) {
+        const matchedExperts = taxonomy.experts
+          .filter((e) =>
+            [e.id, e.alias, e.display_alias, e.title, e.display_mission]
+              .filter(Boolean)
+              .some((v) => String(v).toLowerCase().includes(ql)),
+          )
+          .slice(0, 3);
+        for (const exp of matchedExperts) {
+          nextHits.push({
+            key: `expert:${exp.id}`,
+            kind: "expert",
+            title: `${exp.display_alias || exp.alias} · ${exp.title}`,
+            subtitle: exp.display_mission.slice(0, 68),
+            badge: exp.id,
+            href: "/catalog/org",
+          });
+        }
+
+        const matchedScenarios = taxonomy.scenarios
+          .filter(
+            (sc) =>
+              sc.title.toLowerCase().includes(ql) ||
+              sc.subs.some((sub) => sub.title.toLowerCase().includes(ql)),
+          )
+          .slice(0, 2);
+        for (const sc of matchedScenarios) {
+          nextHits.push({
+            key: `scenario:${sc.key}`,
+            kind: "scenario",
+            title: `${sc.letter} ${sc.title}`,
+            subtitle: sc.subs.map((x) => x.title).join(" · ").slice(0, 68),
+            badge: "Playbook",
+            href: "/catalog/scenarios",
+          });
+        }
+      }
+
+      setHits(nextHits);
+      setSelectedIdx(0);
+    }, 180);
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [query, taxonomy]);
 
   const navigate = useCallback(
-    (skillName: string) => {
+    (href: string) => {
       setOpen(false);
-      router.push(withLocale(locale, `/catalog/${skillName}`));
+      router.push(withLocale(locale, href));
     },
-    [locale, router]
+    [locale, router],
   );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setSelectedIdx((i) => Math.min(i + 1, results.length - 1));
+      setSelectedIdx((i) => Math.min(i + 1, Math.max(hits.length - 1, 0)));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setSelectedIdx((i) => Math.max(i - 1, 0));
-    } else if (e.key === "Enter" && results[selectedIdx]) {
-      navigate(results[selectedIdx].name);
+    } else if (e.key === "Enter" && hits[selectedIdx]) {
+      navigate(hits[selectedIdx].href);
     } else if (e.key === "Escape") {
       setOpen(false);
     }
@@ -88,41 +159,59 @@ export function GlobalSearch() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="搜索 Skill 标识符、业务域或能力描述..."
+            placeholder={
+              isEn
+                ? "Search Sanbao skills, digital employees (AGT-XXX), or scenario playbooks..."
+                : "BM25 全域搜索：技能 / Sanbao 数字员工（AGT-XXX）/ 场景方案..."
+            }
             className="cmd-palette-input"
           />
           <kbd className="kbd-badge">ESC</kbd>
         </div>
-        {results.length > 0 ? (
+
+        {hits.length > 0 ? (
           <div className="cmd-palette-list">
-            {results.map((s, i) => (
+            {hits.map((item, i) => (
               <button
-                key={s.name}
+                key={item.key}
                 type="button"
-                onClick={() => navigate(s.name)}
+                onClick={() => navigate(item.href)}
                 onMouseEnter={() => setSelectedIdx(i)}
                 className={`cmd-palette-item ${i === selectedIdx ? "selected" : ""}`}
               >
                 <div className="cmd-palette-item-main">
-                  <span className="mono-id">{s.name}</span>
-                  <span className="cmd-palette-item-desc">
-                    {(s.quick_tip || s.description || "").slice(0, 68)}
+                  <span className="mono-id" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                    {item.kind === "skill" ? (
+                      <Store size={13} />
+                    ) : item.kind === "expert" ? (
+                      <Bot size={13} />
+                    ) : (
+                      <Workflow size={13} />
+                    )}
+                    {item.title}
                   </span>
+                  <span className="cmd-palette-item-desc">{item.subtitle}</span>
                 </div>
                 <div className="cmd-palette-item-meta">
-                  <span className="tag">{s.business_domain}</span>
+                  <span className="tag">{item.badge}</span>
                   <ArrowRight size={14} />
                 </div>
               </button>
             ))}
           </div>
         ) : query.trim() ? (
-          <div className="cmd-palette-empty">未找到匹配的 Skill</div>
+          <div className="cmd-palette-empty">
+            {isEn ? "No matching skills, experts, or scenarios" : "未找到匹配的技能、专家或场景"}
+          </div>
         ) : (
           <div className="cmd-palette-empty">
             <div className="cmd-palette-shortcuts">
               <kbd className="kbd-badge">Cmd + K</kbd>
-              <span>输入关键词快速检索 81 个生产级 Skill · 上下键选择 · Enter 跳转</span>
+              <span>
+                {isEn
+                  ? "Search 81 Sanbao skills, 53 digital employees & 8 scenario playbooks"
+                  : "检索 81 个 Sanbao 市场技能、53 位数字员工与 8 大场景方案 · Enter 直达"}
+              </span>
             </div>
           </div>
         )}

@@ -2,9 +2,12 @@ import {
   DomainInfo,
   ChatContextMode,
   GraphData,
+  HomeDiagnosticsData,
   HomeStats,
   JobDetail,
   LifecycleData,
+  MarketCatalogResponse,
+  MarketSkillDetail,
   RoutingBenchData,
   ReportData,
   RouteIntentResult,
@@ -84,6 +87,7 @@ export const api = {
   // Home
   getHomeStats: async () => wrapData(await fetchAPI<HomeStats>("/api/home/stats")),
   getHomeDomains: async () => wrapData(await fetchAPI<DomainInfo[]>("/api/home/domains")),
+  getHomeDiagnostics: async () => fetchAPI<HomeDiagnosticsData>("/api/home/diagnostics"),
 
   // Skills
   getSkills: async (params?: {
@@ -219,12 +223,28 @@ export const api = {
 
   getMe: () => fetchAPI<{ success: boolean; data: Record<string, unknown> }>("/api/auth/me"),
 
-  // Market
-  getMarketSkills: (search?: string, domain?: string) =>
-    fetchAPI<{ success: boolean; data: unknown[]; meta: unknown }>("/api/market/skills", { search, domain }),
+  // Market (Sanbao Official Skill Market)
+  getMarketSkills: (params?: {
+    search?: string;
+    domain?: string;
+    category?: string;
+    trust?: string;
+    expert_id?: string;
+    sort?: string;
+    page?: number;
+    page_size?: number;
+  }) => fetchAPI<MarketCatalogResponse>("/api/market/skills", params),
+
+  getMarketSkillDetail: (skillId: string) =>
+    fetchAPI<{ success: boolean; data: MarketSkillDetail }>(`/api/market/v1/skills/${encodeURIComponent(skillId)}`),
+
+  sanbaoMarketSourceUrl: () => buildApiUrl("/api/market/v1/skills.json"),
+  sanbaoPresetsSourceUrl: () => buildApiUrl("/api/market/v1/presets.json"),
+  marketSkillMdUrl: (skillId: string) => buildApiUrl(`/api/market/v1/skills/${encodeURIComponent(skillId)}/SKILL.md`),
+  marketSkillBundleUrl: (skillId: string) => buildApiUrl(`/api/market/v1/skills/${encodeURIComponent(skillId)}/bundle.zip`),
 
   installSkill: (skillId: string) =>
-    fetchAPI<{ success: boolean; data: unknown }>(
+    fetchAPI<{ success: boolean; data: Record<string, unknown> }>(
       `/api/market/install/${encodeURIComponent(skillId)}`,
       undefined,
       { method: "POST" },

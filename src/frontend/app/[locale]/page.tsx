@@ -148,11 +148,11 @@ export default function Home() {
             从真实业务目标与数据文件出发，经 Fail-Closed 运行时注册表匹配 Skill 链路，执行脚本、沉淀证据并交付可复查的裁决报告。
           </p>
           <div className="hero-actions">
-            <Link href={localized("/run")} className="btn-primary">
-              开始执行
+            <Link href={localized("/market")} className="btn-primary">
+              {locale === "en" ? "Open Sanbao Skill Market" : "进入 Sanbao 技能市场"}
             </Link>
             <Link href={localized("/catalog")} className="btn-secondary">
-              浏览业务场景
+              {locale === "en" ? "Browse Scenario Catalog" : "浏览业务场景"}
             </Link>
           </div>
           <div className="hero-proof" aria-label="平台规模">

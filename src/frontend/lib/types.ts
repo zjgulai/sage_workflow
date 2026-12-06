@@ -460,3 +460,128 @@ export interface TaxonomyData {
   sanbao_assignments: Record<string, TaxonomyAssignment>;
   assembly_workflows?: Record<string, TaxonomyWorkflowRef>;
 }
+
+// ── Sanbao Official Skill Market & Live Diagnostics ─────────────────
+export interface MarketExpertBadge {
+  id: string;
+  alias: string;
+  title: string;
+}
+
+export interface MarketSkillItem {
+  id: string;
+  slug: string;
+  name: string;
+  sanbao_alias: string | null;
+  displayName: string;
+  title: string;
+  summary: string;
+  description: string;
+  category: string;
+  business_domain: string;
+  scenario_key: string | null;
+  sub_scenario: string | null;
+  tech_type: string;
+  complexity: string;
+  author: string;
+  version: string;
+  trust: "official" | "verified" | "community";
+  peerStatus: "ok" | "incompatible" | "unknown";
+  installable: boolean;
+  input_summary: string;
+  output_summary: string;
+  experts: MarketExpertBadge[];
+  routing_hit1: number | null;
+  has_executable_script: boolean;
+  entrypoint: string | null;
+  policy_classified: boolean;
+  typed_contract: boolean;
+  risk_level: string;
+  compiled_md_chars: number;
+  compiled_md_sha256: string;
+  bundle_file_count: number;
+  bundle_total_chars: number;
+  bundle_files: string[];
+  skillMdUrl: string;
+  bundleUrl: string;
+  homepage: string;
+}
+
+export interface MarketSkillDetail extends MarketSkillItem {
+  compiled_skill_md: string;
+}
+
+export interface MarketCatalogResponse {
+  success: boolean;
+  source_url: string;
+  catalog_sha256: string;
+  categories: string[];
+  bounds: {
+    max_compiled_md_chars: number;
+    max_bundle_files: number;
+    max_bundle_file_chars: number;
+    max_bundle_total_chars: number;
+  };
+  data: MarketSkillItem[];
+  meta: { total: number; page: number; page_size: number };
+}
+
+export interface DiagnosticSkillAudit {
+  name: string;
+  displayName: string;
+  business_domain: string;
+  tech_type: string;
+  complexity: string;
+  score: number;
+  issues_count: number;
+  issues: string[];
+  routing_hit1: number;
+  has_executable_script: boolean;
+  typed_contract: boolean;
+  policy_classified: boolean;
+  bundle_file_count: number;
+}
+
+export interface HomeDiagnosticsData {
+  total_skills: number;
+  mean_score: number;
+  tier_counts: { pass: number; warn: number; fail: number };
+  governance: {
+    sanbao_market_ready: number;
+    io_contract_complete: number;
+    expert_bridged: number;
+    executable_entrypoints: number;
+    automated_test_skills: number;
+    typed_contracts: number;
+    policy_classified: number;
+  };
+  routing: {
+    available: boolean;
+    n_cases: number;
+    hit_at_1: number | null;
+    hit_at_3: number | null;
+    hit_at_5: number | null;
+    mrr: number | null;
+    avoid_leak_rate: number | null;
+    n_misses: number;
+    misses: RoutingMiss[];
+  };
+  radar: Array<{ dimension: string; score: number; weight: string }>;
+  attention_skills: DiagnosticSkillAudit[];
+  top_skills: DiagnosticSkillAudit[];
+  heatmap: {
+    domains: string[];
+    tech_types: string[];
+    matrix: Record<string, Record<string, number>>;
+  };
+  workflows: Array<{
+    id: string;
+    name: string;
+    description: string;
+    domain: string;
+    skill_count: number;
+    route_count: number;
+  }>;
+  lifecycle_counts: Record<string, number>;
+  sanbao_alignment: Record<string, number>;
+}

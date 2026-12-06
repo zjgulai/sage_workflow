@@ -17,30 +17,30 @@ source: ADR-0003
 
 ## P0 地基（registry + 对齐 + schema 补丁）
 
-| # | Ticket | 产出 | 验收 |
-|---|--------|------|------|
-| P0-1 | `scripts/build_asset_registry.py` | `assets/registry.yaml` | 覆盖 lute 四目录 + xpert 766 + Sanbao ~377 + method-card 1,708 + collections 登记；重跑幂等 |
-| P0-2 | `scripts/align_sanbao_sources.py` | `assets/sanbao-alignment.json` | ~377 名全部有 status；governed/resolved/ambiguous/missing 统计输出 |
-| P0-3 | schema 补丁 | `docs/universal-skill-schema.md` 新增 method-card/evidence-pack 制品类 | 两类结构定义+validator 适用级别说明 |
-| P0-4 | 本 ADR + tickets 落盘 | 本文件 + ADR-0003 | commit |
+| # | Ticket | 产出 | 验收 | 状态 |
+|---|--------|------|------|------|
+| P0-1 | `scripts/build_asset_registry.py` | `assets/registry.yaml` | 覆盖 lute 四目录 + xpert 766 (`evidence-pack`) + Sanbao 377 + method-card 1,480 | done |
+| P0-2 | `scripts/align_sanbao_sources.py` | `assets/sanbao-alignment.json` | 377 名全覆盖；Lute-81 全前缀+正文指纹消歧后 `286/377` 已确认（`already-in-lute=75`） | done |
+| P0-3 | schema 补丁 + validator 实装 | `docs/universal-skill-schema.md` + `validate-skill.py --artifact-kind` | 支持 `skill`/`evidence-pack`/`method-card` 自动识别与分级校验 + Sanbao 分发硬边界 | done |
+| P0-4 | 本 ADR + tickets 落盘 | 本文件 + ADR-0003 | commit | done |
 
 ## P1 路由门禁（route_bench 移植）
 
-| # | Ticket | 产出 | 验收 |
-|---|--------|------|------|
-| P1-1 | `eval/routing-bench.json` 基准集 v0 | 81 正式 skill 的 query→skill 期望映射（每 skill ≥3 正例+2 负例，LLM 辅助生成+人工抽检） | 覆盖 81/81 |
-| P1-2 | `scripts/route_bench.py` | 词法秒筛+LLM 抽检两档，输出 hit/miss/top-k | 对当前 81 skill 跑通出基线分 |
-| P1-3 | 门禁接入 | description/whenToUse 变更时强制跑 bench；`eval/runs/` 自动 diff REGRESS/FIXED | 故意改坏一条 description 能被拦下 |
-| P1-4 | lifecycle 页读数 | 最近路由分接入闭环台账 | 页面可见 |
+| # | Ticket | 产出 | 验收 | 状态 |
+|---|--------|------|------|------|
+| P1-1 | `eval/routing-bench.json` 基准集 v0 | 81 正式 skill 的 408 条正负向映射 | 覆盖 81/81 | done |
+| P1-2 | `scripts/route_bench.py` + `skills/_shared/bm25_search.py` | 共享 BM25+CJK 2/3-gram+负向排斥算子（前后端统一复用） | `hit@1=94.8%`, `hit@3=98.5%`, `mrr=0.968` | done |
+| P1-3 | 门禁接入 | `scripts/gate.py` 与 `.github/workflows/ci.yml` 强制 `--gate --threshold 0.94` | 回归自动阻断 | done |
+| P1-4 | lifecycle / diagnostic 页读数 | `/api/lifecycle/routing` + `/api/home/diagnostics`（匿名公开可读） | 页面实时可见 | done |
 
-## P2 装配层（presets + 首批 playbook）
+## P2 装配层（presets + 首批 playbook + Sanbao 市场流）
 
-| # | Ticket | 产出 | 验收 |
-|---|--------|------|------|
-| P2-1 | `presets/` 目录 + workflows.json/preset-skills.json 格式 | Sanbao 格式移植，53 专家各一份（技能清单带版本 pin） | 53/53 preset 生成，schema 校验过 |
-| P2-2 | assembly 投影 | org_taxonomy 增加 expert→preset→skills 链路字段 | `/api/taxonomy` 可查 |
-| P2-3 | 首批 8 家族 playbook | 按 skill管理 8 责任域选 s2 工作流各一份 Playbook v1（触发/成员+版本/IO 契约/交接/质量门/角色） | 8 份文档过评审 |
-| P2-4 | 场景方案视图 | catalog 页：场景→专家 preset→playbook→tid 标杆 | 可点通 |
+| # | Ticket | 产出 | 验收 | 状态 |
+|---|--------|------|------|------|
+| P2-1 | `presets/` 目录 + `/api/market/v1/presets.json` | 53 专家预设（155 个已安装 skill pin）+ 8 家族全非空装配 | 53/53 生成 | done |
+| P2-2 | assembly 投影 | `org_taxonomy.json` 75/81 技能桥接 + `/api/taxonomy` | API 公开可查 | done |
+| P2-3 | 首批 8 家族 playbook | `presets/playbooks/a-market..h-enable.md` | 8/8 家族均有已装技能 | done |
+| P2-4 | 场景方案视图 + Sanbao 市场中心 | `/catalog/scenarios` + `/market`（一键接源 + 60K SKILL.md 预检 + `<=16` 文件合规包） | 全链路可点通 | done |
 
 ## P3 评测试点 + 迭代纪律
 

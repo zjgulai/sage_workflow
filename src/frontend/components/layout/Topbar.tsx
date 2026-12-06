@@ -62,12 +62,9 @@ export function Topbar() {
         <nav className="topbar-nav" aria-label="主导航">
           {MAIN_NAV_ITEMS.map((item) => (
             <Link key={item.href} href={localized(item.href)} className={isActive(item.href) ? "active" : ""}>
-              {item.label}
+              {locale === "en" ? item.labelEn : item.label}
             </Link>
           ))}
-          <Link href={localized("/market")} className={isActive("/market") ? "active" : ""}>
-            市场
-          </Link>
         </nav>
 
         <div className="topbar-actions">
@@ -75,15 +72,15 @@ export function Topbar() {
             <Search size={14} strokeWidth={2} aria-hidden="true" />
             <input
               className="topbar-search"
-              placeholder="搜索 Skill 或按 Cmd+K"
+              placeholder={locale === "en" ? "Search or press Cmd+K" : "搜索技能或按 Cmd+K"}
               aria-label="搜索 Skill 或工作流"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={handleSearch}
             />
           </label>
-          <Link href={localized("/run")} className="topbar-cta">
-            运行工作流
+          <Link href={localized("/market")} className="topbar-cta">
+            {locale === "en" ? "Sanbao Market" : "接入 Sanbao"}
           </Link>
           <button
             className="topbar-lang-btn"
@@ -124,16 +121,9 @@ export function Topbar() {
                 className={isActive(item.href) ? "active" : ""}
                 onClick={() => setMenuOpen(false)}
               >
-                {item.label}
+                {locale === "en" ? item.labelEn : item.label}
               </Link>
             ))}
-            <Link
-              href={localized("/market")}
-              className={isActive("/market") ? "active" : ""}
-              onClick={() => setMenuOpen(false)}
-            >
-              Skill 市场
-            </Link>
           </div>
         </div>
       )}

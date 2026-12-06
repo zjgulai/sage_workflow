@@ -39,8 +39,10 @@
 | Skill | 状态 | 说明 |
 |---|---|---|
 | lute-skills-security-validator | review | Skill 安装、晋升、入库前的安全审计能力；源自 2026-06-02 跨境电商 AI skills 日报中的 SkillSpector 风险提示，先在孵化区验证。 |
-| opinion-impact-level-checklist | incubating | 舆情影响定级输出完整性 checklist；包装性 artifact 已补齐，行为证据仍不足。 |
-| crisis-statement-approval-checklist | incubating | 危机口径审批发布前核验 checklist；包装性 artifact 已补齐，行为证据仍不足。 |
+| skill-forge | incubating | Skill 生命周期立项守门员（新建/改进/只留文档/拒绝四选一），2026-12-05 新建。 |
+| xpert-wave-runner | incubating | xpert 标注答案包波次编排器，L2 真实任务验证级，2026-12-05 迁入孵化。 |
+| opinion-impact-level-checklist | incubating | 舆情影响定级输出完整性 checklist；v2 ceiling case 已记录，暂停付费验证。 |
+| crisis-statement-approval-checklist | incubating | 危机口径审批发布前核验 checklist（0.1.2）；v2 ceiling case 已记录，暂停付费验证。 |
 
 ## 维护原则
 

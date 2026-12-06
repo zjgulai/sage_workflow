@@ -4825,3 +4825,180 @@ textarea::placeholder {
   background: var(--bg, #f8fafc); border: 1px solid var(--line); border-radius: 8px;
   white-space: pre-wrap; word-break: break-word; max-height: 420px; overflow: auto;
 }
+
+/* ── Sanbao Official Skill Market Storefront ──────────────────────────── */
+.sb-source-banner {
+  background: var(--panel-deep);
+  color: #FFFFFF;
+  border-radius: var(--r-xl);
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.sb-source-banner h2 {
+  color: #FFFFFF;
+  font-size: 16.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.sb-source-banner p {
+  font-size: 13px;
+  color: rgba(235, 241, 237, 0.8);
+  line-height: 1.55;
+}
+.sb-source-steps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: rgba(235, 241, 237, 0.9);
+}
+.sb-source-step {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-md);
+  padding: 3px 9px;
+}
+.sb-source-url-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--r-lg);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sb-source-url-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb-source-url-code {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #A7F3D0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sb-copy-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.sb-copy-btn:hover {
+  background: var(--accent-bright);
+}
+.sb-source-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: rgba(235, 241, 237, 0.68);
+}
+.sb-trust-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sb-trust-pill.official {
+  background: var(--phase-1-bg);
+  color: var(--accent-dark);
+}
+.sb-trust-pill.verified {
+  background: var(--panel-2);
+  color: var(--ink-2);
+}
+.sb-card-title-zh {
+  font-size: 15.5px;
+  font-weight: 650;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.sb-card-slug {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: -4px;
+}
+.sb-expert-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.sb-expert-chip {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  color: var(--accent-dark);
+  font-weight: 550;
+}
+.sb-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sb-select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.sb-io-box {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+.sb-io-box strong {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.cmd-group-label {
+  padding: 6px 14px 4px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--panel-2);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 960px) {
+  .sb-source-banner {
+    grid-template-columns: 1fr;
+  }
+}

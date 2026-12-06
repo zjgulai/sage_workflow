@@ -19,7 +19,8 @@ The operating model is:
 
 Current incubation state:
 
-- `under_review_skill/` holds 4 entries: `lute-skills-security-validator`, `xpert-wave-runner`, `skill-forge` (both added 2026-12-05 under the lifecycle workflow), and `lute-llm-tech-research` (incomplete — see inventory report).
+- `under_review_skill/` holds 5 valid incubation packages: `lute-skills-security-validator`, `skill-forge`, `xpert-wave-runner`, `opinion-impact-level-checklist`, and `crisis-statement-approval-checklist`.
+- Official Sanbao Market V2 (`generic-skill-catalog-v1`) feed is compiled via `scripts/compile_sanbao_market.py` and served at `GET /api/market/v1/skills.json` (81/81 installable, `<=60K` self-contained `SKILL.md`, `<=16` UTF-8 bundle files, zero legacy host leaks).
 - See `docs/workflows/skill-lifecycle-workflow.md` for the authoritative lifecycle process and `docs/reviews/skill-inventory-20261205.md` for the two-layer skill inventory.
 
 `lute_skills_starlink` 是一个面向 AI Agent Skill 工程化的仓库，包含：
@@ -40,7 +41,7 @@ lute_skills_starlink/
 ├── docs/
 │   └── universal-skill-schema.md
 ├── layout/
-│   ├── skills_structure.csv       # 78 skills 完整索引
+│   ├── skills_structure.csv       # 81 skills 完整索引（81/81 I/O 契约已提取）
 │   ├── README.md
 │   └── scripts/sync_skills.py
 ├── skills/
@@ -137,14 +138,26 @@ lute_skills_starlink/
 
 ## 当前孵化状态
 
-`under_review_skill/` 当前 4 个条目：
+`under_review_skill/` 当前 5 个有效孵化包：
 
-- `skill-forge`：生命周期流程守门员（meta-skill），L3 轻量人工评估，2026-12-05 新建
-- `xpert-wave-runner`：xpert 答案包波次编排器，L2 真实任务验证级，2026-12-05 迁入孵化
-- `lute-skills-security-validator`：存量孵化条目
-- `lute-llm-tech-research`：孵化残缺（无 SKILL.md），待修复或清退，见盘点报告 §3
+- `skill-forge`：生命周期流程守门员（meta-skill），L3 轻量人工评估
+- `xpert-wave-runner`：xpert 答案包波次编排器，L2 真实任务验证级
+- `lute-skills-security-validator`：存量安全审计孵化条目
+- `opinion-impact-level-checklist`：舆情影响定级 checklist（incubating，付费验证暂停）
+- `crisis-statement-approval-checklist`：危机口径审批 checklist 0.1.2（incubating，付费验证暂停）
 
 `skills/lute-llm-tech-research/` 已在正式区运行每日 LLM 技术研究简报。
+
+## 一键全仓门禁与市场编译
+
+```bash
+# 编译并校验 Sanbao 官方技能市场目录（81/81 合规）
+python3 scripts/compile_sanbao_market.py
+python3 scripts/compile_sanbao_market.py --check
+
+# 运行全仓 Fail-Closed 门禁（语法 + 治理 + 路由 + 市场 + Pytest + Pyright + Next.js Build）
+python3 scripts/gate.py --full
+```
 
 ## 常用命令
 

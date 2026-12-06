@@ -6,12 +6,16 @@ import { useLocale } from "next-intl";
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
   CheckCircle2,
+  Copy,
+  Download,
   GitBranch,
   Layers3,
   Link2,
   PackageCheck,
   Play,
+  Store,
   Workflow,
 } from "lucide-react";
 import { api } from "@/lib/api";
@@ -26,6 +30,17 @@ export default function SkillDetail() {
   const name = params.name as string;
   const [skill, setSkill] = useState<Skill | null>(null);
   const [loading, setLoading] = useState(true);
+  const [copiedUrl, setCopiedUrl] = useState(false);
+
+  const handleCopyMdUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(api.marketSkillMdUrl(name));
+      setCopiedUrl(true);
+      setTimeout(() => setCopiedUrl(false), 2000);
+    } catch {
+      setCopiedUrl(false);
+    }
+  };
 
   useEffect(() => {
     async function load() {
@@ -106,7 +121,7 @@ export default function SkillDetail() {
         </div>
         <aside className="skill-call-card">
           <h2>
-            <Play size={14} />快速调用指引
+            <Play size={14} />Sanbao 分发与调用指引
           </h2>
           <p>{skill.quick_tip || "从业务目标或数据上下文中触发该 Skill。"}</p>
           <div className="skill-call-stats">
@@ -116,6 +131,15 @@ export default function SkillDetail() {
             <span className="tabular-nums">
               <PackageCheck size={14} />原生兼容 {nativeCount} 个
             </span>
+          </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
+            <a href={api.marketSkillBundleUrl(skill.name)} download className="btn-primary btn-sm">
+              <Download size={13} />下载 Sanbao 合规包
+            </a>
+            <button type="button" onClick={handleCopyMdUrl} className="btn-secondary btn-sm">
+              {copiedUrl ? <Check size={13} /> : <Copy size={13} />}
+              {copiedUrl ? "已复制源地址" : "复制 SKILL.md 链接"}
+            </button>
           </div>
         </aside>
       </section>
@@ -185,7 +209,10 @@ export default function SkillDetail() {
       )}
 
       <div className="detail-footer-actions">
-        <Link href={withLocale(locale, "/workflows")} className="btn-primary">
+        <Link href={withLocale(locale, `/market?search=${encodeURIComponent(skill.name)}`)} className="btn-primary">
+          <Store size={15} />在 Sanbao 市场查看
+        </Link>
+        <Link href={withLocale(locale, "/workflows")} className="btn-secondary">
           <Workflow size={15} />在业务连廊中查看
         </Link>
         <Link href={withLocale(locale, "/catalog")} className="btn-secondary">
