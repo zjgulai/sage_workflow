@@ -275,6 +275,13 @@ def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int, base_
     if proc.returncode != 0:
         record["error"] = "claude_cli_nonzero_exit"
         record["stdout_tail"] = proc.stdout[-4000:]
+        try:
+            cli_json = json.loads(proc.stdout)
+        except json.JSONDecodeError:
+            return record
+        record["cli"] = cli_json
+        record["usage"] = usage_summary(cli_json)
+        record["is_error"] = bool(cli_json.get("is_error"))
         return record
     try:
         cli_json = json.loads(proc.stdout)
