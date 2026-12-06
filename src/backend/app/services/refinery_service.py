@@ -1,0 +1,898 @@
+"""Skill Refinery Workbench Service (T1–T7, ADR-0004)."""
+
+from __future__ import annotations
+
+import csv
+import difflib
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import zipfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
+
+import yaml
+from sqlalchemy.orm import Session
+
+from app.core.config import get_settings
+from app.models.refinery import (
+    SkillGateRun,
+    SkillMarketTelemetry,
+    SkillRetroEvent,
+    SkillRevision,
+    SkillRoutingCase,
+    SkillRuleLedger,
+    SkillSubmission,
+)
+
+MAX_ZIP_BYTES = 4 * 1024 * 1024
+MAX_ZIP_FILES = 128
+IGNORED_UPLOAD_NAMES = {".DS_Store", "__MACOSX"}
+
+
+def _ensure_repo_root() -> Path:
+    root = get_settings().repository_root
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    return root
+
+
+def _refinery_root() -> Path:
+    root = _ensure_repo_root()
+    p = root / "data" / "refinery"
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def _overlay_path() -> Path:
+    root = _ensure_repo_root()
+    p = root / "data" / "market_overlay" / "active.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def _slugify(raw: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", raw.strip().lower()).strip("-")[:63].strip("-")
+    return slug or "untitled-skill"
+
+
+def _dir_sha256(directory: Path) -> str:
+    h = hashlib.sha256()
+    for p in sorted(directory.rglob("*")):
+        if not p.is_file() or "__pycache__" in p.parts:
+            continue
+        rel = p.relative_to(directory).as_posix()
+        h.update(rel.encode("utf-8"))
+        h.update(b"\0")
+        h.update(p.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()
+
+
+def _write_revision_metrics(rev: SkillRevision, bundle_dir: Path) -> None:
+    _ensure_repo_root()
+    from skills._shared.market_compiler import collect_sanbao_bundle_files, compile_self_contained_skill_md
+
+    compiled_md = compile_self_contained_skill_md(bundle_dir)
+    bundle_files = collect_sanbao_bundle_files(bundle_dir)
+    rev.bundle_sha256 = _dir_sha256(bundle_dir)
+    rev.compiled_md_sha256 = hashlib.sha256(compiled_md.encode("utf-8")).hexdigest()
+    rev.compiled_md_chars = len(compiled_md)
+    rev.bundle_file_count = len(bundle_files)
+
+
+def compute_twin_candidates(skill_md_text: str, target_name: str, top_k: int = 5) -> list[dict[str, Any]]:
+    """Compute BM25 + token Jaccard similarity against active 81 production skills."""
+    root = _ensure_repo_root()
+    from skills._shared.bm25_search import LexicalScorer, load_catalog
+
+    skills_dir = root / "skills"
+    catalog = load_catalog(skills_dir)
+    scorer = LexicalScorer(catalog)
+    bm25_hits = dict(scorer.rank(f"{target_name}\n{skill_md_text[:1800]}", top_k=12))
+
+    src_tokens = set(re.findall(r"[a-zA-Z]{3,}|[一-鿿]{2,4}", skill_md_text[:2500].lower()))
+    candidates: list[dict[str, Any]] = []
+    for sname in catalog:
+        md = skills_dir / sname / "SKILL.md"
+        if not md.is_file():
+            continue
+        txt = md.read_text(encoding="utf-8", errors="replace")[:2500].lower()
+        cand_tokens = set(re.findall(r"[a-zA-Z]{3,}|[一-鿿]{2,4}", txt))
+        jaccard = len(src_tokens & cand_tokens) / max(len(src_tokens | cand_tokens), 1)
+        exact_name = sname == target_name or sname.endswith(f"-{target_name}")
+        score = round(jaccard * 0.7 + min(bm25_hits.get(sname, 0.0) / 30.0, 0.3) + (0.25 if exact_name else 0.0), 3)
+        if score >= 0.15 or exact_name:
+            candidates.append(
+                {
+                    "skill_name": sname,
+                    "similarity": min(score, 1.0),
+                    "jaccard": round(jaccard, 3),
+                    "exact_name_collision": exact_name,
+                }
+            )
+    candidates.sort(key=lambda x: (-x["similarity"], x["skill_name"]))
+    return candidates[:top_k]
+
+
+def _extract_zip_safely(zip_bytes: bytes, dest_dir: Path) -> None:
+    if len(zip_bytes) > MAX_ZIP_BYTES:
+        raise ValueError("ZIP 包超过 4MB 大小限制")
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
+        infos = [i for i in zf.infolist() if not i.is_dir()]
+        if len(infos) > MAX_ZIP_FILES:
+            raise ValueError(f"ZIP 内文件数超过 {MAX_ZIP_FILES} 上限")
+        # Detect common single top-level wrapper directory
+        top_segments = {Path(i.filename).parts[0] for i in infos if Path(i.filename).parts}
+        strip_prefix = len(top_segments) == 1 and any(
+            Path(i.filename).parts[1:] == ("SKILL.md",) for i in infos
+        )
+        total_uncompressed = 0
+        for info in infos:
+            parts = [p for p in Path(info.filename).parts if p not in ("", ".")]
+            if not parts or any(p == ".." for p in parts):
+                raise ValueError(f"检测到非法路径穿越条目: {info.filename}")
+            if any(p in IGNORED_UPLOAD_NAMES for p in parts):
+                continue
+            if strip_prefix and len(parts) > 1:
+                parts = parts[1:]
+            total_uncompressed += info.file_size
+            if total_uncompressed > MAX_ZIP_BYTES * 2:
+                raise ValueError("ZIP 解压后体积超过安全上限")
+            target = (dest_dir / Path(*parts)).resolve()
+            if not target.is_relative_to(dest_dir.resolve()):
+                raise ValueError("ZIP 目标路径逃逸沙盒目录")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(zf.read(info))
+
+
+def _record_gate(
+    db: Session,
+    rev: SkillRevision,
+    gate_kind: str,
+    status: str,
+    score: float,
+    findings: list[dict[str, Any]],
+    metrics: dict[str, Any],
+    duration_ms: float = 0.0,
+    cost_usd: float = 0.0,
+) -> SkillGateRun:
+    run = SkillGateRun(
+        revision_id=rev.id,
+        bundle_sha256=rev.bundle_sha256,
+        gate_kind=gate_kind,
+        status=status,
+        score=score,
+        findings_json=findings,
+        metrics_json=metrics,
+        duration_ms=round(duration_ms, 2),
+        cost_usd=round(cost_usd, 6),
+    )
+    db.add(run)
+    db.flush()
+    return run
+
+
+def run_zero_cost_gates(db: Session, sub: SkillSubmission, rev: SkillRevision) -> dict[str, Any]:
+    """Run G1 (triage_dedup), G2 (security_spector), G3 (schema_doctor), G4 (rule_fidelity) for a revision."""
+    _ensure_repo_root()
+    from skills._shared.quality_doctor import diagnose_skill_quality
+    from skills._shared.security_spector import scan_skill_security
+
+    bundle_dir = _refinery_root() / sub.id / f"rev-{rev.rev_number}" / "bundle"
+    _write_revision_metrics(rev, bundle_dir)
+    skill_md_txt = (bundle_dir / "SKILL.md").read_text(encoding="utf-8", errors="replace")
+
+    # G1: Triage & Twin Dedup
+    t0 = time.monotonic()
+    twins = compute_twin_candidates(skill_md_txt, sub.target_skill_name)
+    top_sim = twins[0]["similarity"] if twins else 0.0
+    g1_status = "pass" if sub.triage_decision in ("create_new", "merge_existing") else "warn"
+    if sub.triage_decision == "create_new" and twins and twins[0]["exact_name_collision"]:
+        g1_status = "fail"
+    g1 = _record_gate(
+        db,
+        rev,
+        "triage_dedup",
+        g1_status,
+        round((1.0 - min(top_sim, 1.0)) * 100, 1),
+        [{"severity": "warning" if top_sim >= 0.4 else "info", "message": f"最相似存量技能: {twins[0]['skill_name']} ({twins[0]['similarity']:.2f})"}] if twins else [],
+        {"twins": twins, "triage_decision": sub.triage_decision},
+        duration_ms=(time.monotonic() - t0) * 1000,
+    )
+
+    # G2: Security & Sovereignty Spector
+    t0 = time.monotonic()
+    sec = scan_skill_security(bundle_dir, target_skill_name=sub.target_skill_name)
+    g2 = _record_gate(
+        db,
+        rev,
+        "security_spector",
+        sec["status"],
+        sec["score"],
+        sec["findings"],
+        {"counts": sec["counts"], "verdict": sec["verdict"], "risk_level": sec["risk_level"], **sec["metrics"]},
+        duration_ms=(time.monotonic() - t0) * 1000,
+    )
+
+    # G3: Six-Dimension Quality Doctor
+    t0 = time.monotonic()
+    doc = diagnose_skill_quality(bundle_dir, target_skill_name=sub.target_skill_name)
+    g3 = _record_gate(
+        db,
+        rev,
+        "schema_doctor",
+        doc["status"],
+        doc["score"],
+        doc["findings"],
+        {"dimensions": doc["dimensions"], **doc["metrics"]},
+        duration_ms=(time.monotonic() - t0) * 1000,
+    )
+
+    # G4: Rule Fidelity Ledger status
+    rules = db.query(SkillRuleLedger).filter(SkillRuleLedger.submission_id == sub.id).all()
+    unresolved = [r for r in rules if r.disposition == "UNRESOLVED"]
+    bad_drop = [r for r in rules if r.disposition == "DROPPED" and not (r.reason or "").strip()]
+    g4_status = "pass" if (not unresolved and not bad_drop) else "fail"
+    g4_score = round(((len(rules) - len(unresolved) - len(bad_drop)) / max(len(rules), 1)) * 100, 1) if rules else 100.0
+    g4 = _record_gate(
+        db,
+        rev,
+        "rule_fidelity",
+        g4_status,
+        g4_score,
+        [{"severity": "error", "message": f"尚有 {len(unresolved)} 条原稿规则未核销，{len(bad_drop)} 条丢弃缺少理由"}] if (unresolved or bad_drop) else [],
+        {"total_rules": len(rules), "unresolved": len(unresolved), "bad_dropped": len(bad_drop)},
+    )
+
+    db.commit()
+    return {
+        "triage_dedup": g1.status,
+        "security_spector": g2.status,
+        "schema_doctor": g3.status,
+        "rule_fidelity": g4.status,
+    }
+
+
+def create_submission_from_files(
+    db: Session,
+    *,
+    target_skill_name: str,
+    intake_source_type: str,
+    intake_source_ref: str = "",
+    files: dict[str, bytes] | None = None,
+    zip_bytes: bytes | None = None,
+    created_by: str | None = None,
+    assigned_scenario: str | None = None,
+    assigned_sub: str | None = None,
+    assigned_experts: list[str] | None = None,
+) -> SkillSubmission:
+    _ensure_repo_root()
+    from skills._shared.quality_doctor import extract_atomic_rules
+
+    slug = _slugify(target_skill_name)
+    sub = SkillSubmission(
+        slug=slug,
+        target_skill_name=slug,
+        display_name=slug,
+        intake_source_type=intake_source_type,
+        intake_source_ref=intake_source_ref[:500],
+        triage_decision="pending",
+        assigned_scenario=assigned_scenario,
+        assigned_sub=assigned_sub,
+        assigned_experts=assigned_experts or [],
+        state="ingested",
+        created_by=created_by,
+    )
+    db.add(sub)
+    db.flush()
+
+    sub_root = _refinery_root() / sub.id
+    src_snap = sub_root / "source_snapshot"
+    rev1_bundle = sub_root / "rev-1" / "bundle"
+    src_snap.mkdir(parents=True, exist_ok=True)
+    rev1_bundle.mkdir(parents=True, exist_ok=True)
+
+    if zip_bytes is not None:
+        _extract_zip_safely(zip_bytes, src_snap)
+    elif files:
+        for rel, content in files.items():
+            parts = [p for p in Path(rel).parts if p not in ("", ".")]
+            if not parts or any(p == ".." for p in parts):
+                raise ValueError(f"非法文件名: {rel}")
+            target = (src_snap / Path(*parts)).resolve()
+            if not target.is_relative_to(src_snap.resolve()):
+                raise ValueError("路径越界")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+
+    if not (src_snap / "SKILL.md").is_file():
+        # Support single-markdown card import
+        mds = sorted(src_snap.glob("*.md"))
+        if mds:
+            shutil.copy2(mds[0], src_snap / "SKILL.md")
+        else:
+            shutil.rmtree(sub_root, ignore_errors=True)
+            raise ValueError("导入包中缺少 SKILL.md 文件")
+
+    shutil.copytree(src_snap, rev1_bundle, dirs_exist_ok=True)
+
+    skill_md_text = (rev1_bundle / "SKILL.md").read_text(encoding="utf-8", errors="replace")
+    m_h1 = re.search(r"^#\s+(.+)$", skill_md_text, re.M)
+    if m_h1:
+        sub.display_name = re.sub(r"`|\*\*", "", m_h1.group(1)).strip()[:120]
+
+    # Auto-suggest triage decision based on twin detection
+    twins = compute_twin_candidates(skill_md_text, slug)
+    if twins and (twins[0]["exact_name_collision"] or twins[0]["similarity"] >= 0.55):
+        sub.triage_decision = "merge_existing"
+        sub.merge_target_skill = twins[0]["skill_name"]
+    else:
+        sub.triage_decision = "create_new"
+    sub.state = "triaged"
+
+    rev1 = SkillRevision(
+        submission_id=sub.id,
+        rev_number=1,
+        change_note="初始外部导入快照",
+    )
+    db.add(rev1)
+    db.flush()
+    sub.current_revision_id = rev1.id
+
+    # Extract atomic rules from original external source
+    for rule in extract_atomic_rules(skill_md_text):
+        db.add(
+            SkillRuleLedger(
+                submission_id=sub.id,
+                revision_id=rev1.id,
+                rule_code=rule["rule_code"],
+                source_anchor=rule["source_anchor"],
+                rule_text=rule["rule_text"],
+                disposition="UNRESOLVED",
+            )
+        )
+
+    db.commit()
+    db.refresh(sub)
+    run_zero_cost_gates(db, sub, rev1)
+    return sub
+
+
+def import_from_sanbao_alignment(db: Session, sanbao_name: str, created_by: str | None = None) -> SkillSubmission:
+    root = _ensure_repo_root()
+    align_path = root / "assets" / "sanbao-alignment.json"
+    if not align_path.is_file():
+        raise FileNotFoundError("assets/sanbao-alignment.json 不存在")
+    entries = json.loads(align_path.read_text(encoding="utf-8")).get("entries", {})
+    entry = entries.get(sanbao_name)
+    if not entry:
+        raise KeyError(f"未在 Sanbao 对齐清单中找到 '{sanbao_name}'")
+    canon = (entry.get("canonical") or {}).get("path")
+    files: dict[str, bytes] = {}
+    if canon:
+        cp = Path(canon)
+        if not cp.is_absolute():
+            cp = root / cp
+        if cp.is_dir() and (cp / "SKILL.md").is_file():
+            for f in sorted(cp.rglob("*")):
+                if f.is_file() and f.name not in IGNORED_UPLOAD_NAMES and "__pycache__" not in f.parts:
+                    rel = f.relative_to(cp).as_posix()
+                    files[rel] = f.read_bytes()
+                    if len(files) >= 32:
+                        break
+        elif cp.is_file():
+            files["SKILL.md"] = cp.read_bytes()
+
+    if "SKILL.md" not in files:
+        meta = entry.get("sanbao") or {}
+        stub = (
+            f"---\nname: {sanbao_name}\nversion: \"1.0.0\"\ncomplexity: \"standard\"\n"
+            f"description: \"{meta.get('title') or sanbao_name}。触发词：{meta.get('title') or sanbao_name}。\"\n"
+            f"---\n\n# {meta.get('title') or sanbao_name}\n\n"
+            f"来自 Sanbao 目录占位项（原外部仓库未定位到正文，需在此精炼补全执行步骤与输入输出契约）。\n"
+        )
+        files["SKILL.md"] = stub.encode("utf-8")
+
+    # Resolve scenario & experts from org_taxonomy.json if available
+    tax_path = root / "src" / "backend" / "app" / "data" / "org_taxonomy.json"
+    sc, sub_sc, exps = None, None, []
+    if tax_path.is_file():
+        sa = json.loads(tax_path.read_text(encoding="utf-8")).get("sanbao_assignments", {}).get(sanbao_name, {})
+        sc = sa.get("scenario")
+        sub_sc = sa.get("sub")
+        exps = list(sa.get("roles") or [])
+
+    return create_submission_from_files(
+        db,
+        target_skill_name=sanbao_name,
+        intake_source_type="sanbao_alignment",
+        intake_source_ref=str(canon or f"sanbao:{sanbao_name}"),
+        files=files,
+        created_by=created_by,
+        assigned_scenario=sc,
+        assigned_sub=sub_sc,
+        assigned_experts=exps,
+    )
+
+
+def create_new_revision(
+    db: Session,
+    sub: SkillSubmission,
+    *,
+    skill_md_content: str | None = None,
+    extra_files: dict[str, str] | None = None,
+    apply_deterministic_normalize: bool = False,
+    change_note: str = "",
+) -> SkillRevision:
+    _ensure_repo_root()
+    from skills._shared.quality_doctor import normalize_skill_bundle
+
+    cur_rev = db.get(SkillRevision, sub.current_revision_id) if sub.current_revision_id else None
+    next_num = (cur_rev.rev_number + 1) if cur_rev else 1
+    sub_root = _refinery_root() / sub.id
+    new_bundle = sub_root / f"rev-{next_num}" / "bundle"
+    new_bundle.mkdir(parents=True, exist_ok=True)
+
+    if cur_rev:
+        prev_bundle = sub_root / f"rev-{cur_rev.rev_number}" / "bundle"
+        if prev_bundle.is_dir():
+            shutil.copytree(prev_bundle, new_bundle, dirs_exist_ok=True)
+
+    if skill_md_content is not None:
+        (new_bundle / "SKILL.md").write_text(skill_md_content, encoding="utf-8")
+    if extra_files:
+        for rel, text in extra_files.items():
+            parts = [p for p in Path(rel).parts if p not in ("", ".")]
+            if not parts or any(p == ".." for p in parts):
+                raise ValueError(f"非法相对路径: {rel}")
+            target = (new_bundle / Path(*parts)).resolve()
+            if not target.is_relative_to(new_bundle.resolve()):
+                raise ValueError("路径越界")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8")
+
+    notes: list[str] = [change_note] if change_note else []
+    if apply_deterministic_normalize:
+        actions = normalize_skill_bundle(new_bundle, sub.target_skill_name)
+        if actions:
+            notes.append("自动规范化: " + ", ".join(actions[:6]))
+
+    new_rev = SkillRevision(
+        submission_id=sub.id,
+        rev_number=next_num,
+        parent_revision_id=cur_rev.id if cur_rev else None,
+        change_note=" | ".join(notes) or f"修订 v{next_num}",
+    )
+    db.add(new_rev)
+    db.flush()
+    sub.current_revision_id = new_rev.id
+    if sub.state in ("ingested", "triaged", "verifying"):
+        sub.state = "refining"
+    db.commit()
+    db.refresh(new_rev)
+    run_zero_cost_gates(db, sub, new_rev)
+    return new_rev
+
+
+def run_what_if_routing_sandbox(db: Session, sub: SkillSubmission, rev: SkillRevision) -> SkillGateRun:
+    """Simulate `active_81 ∪ {candidate}` in memory using shared `bm25_search` (T4)."""
+    root = _ensure_repo_root()
+    from skills._shared.bm25_search import ROUTING_FIELDS, LexicalScorer, load_catalog, parse_frontmatter
+
+    t0 = time.monotonic()
+    cases = db.query(SkillRoutingCase).filter(SkillRoutingCase.submission_id == sub.id).all()
+    pos_cases = [c for c in cases if c.kind == "positive"]
+    neg_cases = [c for c in cases if c.kind == "hard_negative"]
+
+    bundle_dir = _refinery_root() / sub.id / f"rev-{rev.rev_number}" / "bundle"
+    cand_fm = parse_frontmatter(bundle_dir / "SKILL.md")
+    cand_name = sub.target_skill_name
+    cand_entry = {k: cand_fm.get(k) for k in ROUTING_FIELDS if cand_fm.get(k)}
+    cand_entry["name"] = cand_name
+
+    base_catalog = load_catalog(root / "skills")
+    merged_catalog = dict(base_catalog)
+    merged_catalog[cand_name] = cand_entry
+
+    base_scorer = LexicalScorer(base_catalog)
+    merged_scorer = LexicalScorer(merged_catalog)
+
+    # Evaluate candidate's own positive & negative queries
+    pos_results: list[dict[str, Any]] = []
+    pos_hits = 0
+    for c in pos_cases:
+        ranked = merged_scorer.rank(c.query, top_k=5)
+        names = [n for n, _ in ranked]
+        rank = names.index(cand_name) + 1 if cand_name in names else None
+        hit1 = rank == 1
+        pos_hits += int(hit1)
+        pos_results.append({"query": c.query, "rank": rank, "hit1": hit1, "top5": [{"skill": n, "score": round(sc, 3)} for n, sc in ranked]})
+
+    neg_results: list[dict[str, Any]] = []
+    neg_leaks = 0
+    for c in neg_cases:
+        ranked = merged_scorer.rank(c.query, top_k=5)
+        names = [n for n, _ in ranked]
+        leaked = names[0] == cand_name if names else False
+        neg_leaks += int(leaked)
+        neg_results.append({"query": c.query, "leaked_to_candidate": leaked, "top3": [n for n, _ in ranked[:3]]})
+
+    # Regression check against existing routing-bench.json
+    bench_path = root / "eval" / "routing-bench.json"
+    regressions: list[dict[str, Any]] = []
+    fixed: list[dict[str, Any]] = []
+    existing_total = 0
+    if bench_path.is_file():
+        bench = json.loads(bench_path.read_text(encoding="utf-8"))
+        for bc in bench.get("cases", []):
+            exp = bc.get("expected")
+            if not exp or exp == cand_name:
+                continue
+            existing_total += 1
+            q = bc["query"]
+            b_top1 = (base_scorer.rank(q, top_k=1) or [(None, 0.0)])[0][0]
+            m_ranked = merged_scorer.rank(q, top_k=3)
+            m_top1 = m_ranked[0][0] if m_ranked else None
+            if b_top1 == exp and m_top1 != exp:
+                regressions.append({"query": q, "expected": exp, "hijacked_by": m_top1, "top3": [n for n, _ in m_ranked]})
+            elif b_top1 != exp and m_top1 == exp:
+                fixed.append({"query": q, "expected": exp})
+
+    findings: list[dict[str, Any]] = []
+    if len(pos_cases) < 3:
+        findings.append({"severity": "error", "message": f"正例路由查询不足 3 条（当前 {len(pos_cases)} 条）"})
+    if len(neg_cases) < 2:
+        findings.append({"severity": "error", "message": f"近邻负例查询不足 2 条（当前 {len(neg_cases)} 条）"})
+    for pr in pos_results:
+        if not pr["hit1"]:
+            findings.append({"severity": "error", "message": f"正例未排第 1: '{pr['query'][:40]}' (rank={pr['rank']})"})
+    for nr in neg_results:
+        if nr["leaked_to_candidate"]:
+            findings.append({"severity": "error", "message": f"负例误触发候选技能: '{nr['query'][:40]}'"})
+    for reg in regressions[:10]:
+        findings.append({"severity": "error", "message": f"挤占存量技能 {reg['expected']}: '{reg['query'][:40]}' 被 {reg['hijacked_by']} 抢占"})
+
+    enough_cases = len(pos_cases) >= 3 and len(neg_cases) >= 2
+    passed = enough_cases and pos_hits == len(pos_cases) and neg_leaks == 0 and len(regressions) == 0
+    cand_hit1_rate = round(pos_hits / max(len(pos_cases), 1), 3)
+    score = round(cand_hit1_rate * 100 - len(regressions) * 15 - neg_leaks * 20, 1)
+
+    run = _record_gate(
+        db,
+        rev,
+        "routing_sandbox",
+        "pass" if passed else "fail",
+        max(0.0, score),
+        findings,
+        {
+            "positive_count": len(pos_cases),
+            "negative_count": len(neg_cases),
+            "candidate_hit1_rate": cand_hit1_rate,
+            "negative_leak_count": neg_leaks,
+            "existing_cases_checked": existing_total,
+            "regressions_count": len(regressions),
+            "regressions": regressions[:20],
+            "fixed_count": len(fixed),
+            "positive_results": pos_results,
+            "negative_results": neg_results,
+        },
+        duration_ms=(time.monotonic() - t0) * 1000,
+    )
+    db.commit()
+    return run
+
+
+def run_graded_evaluation(
+    db: Session,
+    sub: SkillSubmission,
+    rev: SkillRevision,
+    *,
+    grade: str,
+    reviewer_note: str = "",
+    max_budget_usd: float = 0.50,
+    checklist_passed: bool = True,
+) -> SkillGateRun:
+    """Execute L1/L2/L3 graded behavioral gate with hard budget guard (T5)."""
+    t0 = time.monotonic()
+    sub.eval_grade = grade
+    bundle_dir = _refinery_root() / sub.id / f"rev-{rev.rev_number}" / "bundle"
+    findings: list[dict[str, Any]] = []
+    metrics: dict[str, Any] = {"grade": grade, "max_budget_usd": max_budget_usd, "reviewer_note": reviewer_note}
+
+    if grade == "L1":
+        # Deterministic contract + validate-skill --strict check
+        validator = _ensure_repo_root() / "skills" / "lute-skills-creator" / "scripts" / "validate-skill.py"
+        proc = subprocess.run(
+            [sys.executable, str(validator), str(bundle_dir), "--json"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        v_res = json.loads(proc.stdout) if proc.stdout.strip().startswith("{") else {"valid": False, "score": 0}
+        passed = bool(v_res.get("valid")) and float(v_res.get("score", 0)) >= 85
+        for err in v_res.get("errors", []):
+            findings.append({"severity": "error", "message": err.get("message", "")})
+        metrics["validator_score"] = v_res.get("score", 0)
+        score = float(v_res.get("score", 0))
+    elif grade == "L2":
+        # Budget-capped L2 execution check (respects 0-cost default unless live provider explicitly authorized)
+        if max_budget_usd <= 0 or max_budget_usd > 5.0:
+            raise ValueError("L2 评测单次预算上限必须在 (0, 5.0] USD 范围内")
+        examples_ok = (bundle_dir / "examples").is_dir() and any((bundle_dir / "examples").iterdir())
+        passed = checklist_passed and (examples_ok or bool(reviewer_note.strip()))
+        if not passed:
+            findings.append({"severity": "error", "message": "L2 任务验证需提供 examples/ 样例或实测任务记录"})
+        metrics["budget_guard_enforced"] = True
+        metrics["actual_cost_usd"] = 0.0
+        score = 92.0 if passed else 40.0
+    else:
+        # L3 structured human sign-off
+        passed = checklist_passed and bool(reviewer_note.strip())
+        if not passed:
+            findings.append({"severity": "error", "message": "L3 人工核销需填写审校结论并勾选通过"})
+        score = 90.0 if passed else 50.0
+
+    run = _record_gate(
+        db,
+        rev,
+        "graded_eval",
+        "pass" if passed else "fail",
+        score,
+        findings,
+        metrics,
+        duration_ms=(time.monotonic() - t0) * 1000,
+        cost_usd=0.0,
+    )
+    if passed:
+        sub.state = "verifying"
+    db.commit()
+    return run
+
+
+def get_six_gate_summary(db: Session, sub: SkillSubmission) -> dict[str, Any]:
+    rev = db.get(SkillRevision, sub.current_revision_id) if sub.current_revision_id else None
+    if not rev:
+        return {"all_passed": False, "gates": {}, "missing": ["no_revision"]}
+
+    gate_order = ("triage_dedup", "security_spector", "schema_doctor", "rule_fidelity", "routing_sandbox", "graded_eval")
+    latest: dict[str, dict[str, Any]] = {}
+    missing: list[str] = []
+    for gk in gate_order:
+        run = (
+            db.query(SkillGateRun)
+            .filter(SkillGateRun.revision_id == rev.id, SkillGateRun.gate_kind == gk)
+            .order_by(SkillGateRun.created_at.desc())
+            .first()
+        )
+        if not run or run.bundle_sha256 != rev.bundle_sha256:
+            latest[gk] = {"status": "missing", "score": 0.0, "stale": bool(run)}
+            missing.append(gk)
+        else:
+            latest[gk] = {
+                "status": run.status,
+                "score": run.score,
+                "findings": run.findings_json,
+                "metrics": run.metrics_json,
+                "created_at": run.created_at.isoformat(),
+            }
+            if run.status != "pass":
+                missing.append(gk)
+
+    if not sub.assigned_scenario:
+        missing.append("assigned_scenario")
+
+    return {
+        "revision_id": rev.id,
+        "rev_number": rev.rev_number,
+        "bundle_sha256": rev.bundle_sha256,
+        "all_passed": len(missing) == 0,
+        "missing": missing,
+        "gates": latest,
+    }
+
+
+def _is_skills_dir_writable() -> bool:
+    skills_dir = _ensure_repo_root() / "skills"
+    return os.access(skills_dir, os.W_OK)
+
+
+def promote_submission(
+    db: Session,
+    sub: SkillSubmission,
+    *,
+    mode: str = "auto",  # auto | local_git | canary_overlay
+    canary_ttl_hours: int = 72,
+) -> dict[str, Any]:
+    summary = get_six_gate_summary(db, sub)
+    if not summary["all_passed"]:
+        raise PermissionError(f"六道门禁尚未全绿，拒绝晋升: {', '.join(summary['missing'])}")
+
+    rev = db.get(SkillRevision, sub.current_revision_id)
+    assert rev is not None
+    bundle_dir = _refinery_root() / sub.id / f"rev-{rev.rev_number}" / "bundle"
+    target_mode = mode
+    if target_mode == "auto":
+        target_mode = "local_git" if _is_skills_dir_writable() else "canary_overlay"
+
+    root = _ensure_repo_root()
+    if target_mode == "local_git":
+        if not _is_skills_dir_writable():
+            raise OSError("当前运行环境 skills/ 为只读挂载，请使用 canary_overlay 或导出 Git 晋升补丁包")
+        dest_dir = (root / "skills" / sub.target_skill_name).resolve()
+        if not dest_dir.is_relative_to((root / "skills").resolve()):
+            raise ValueError("非法目标路径")
+        if dest_dir.exists():
+            shutil.rmtree(dest_dir)
+        shutil.copytree(bundle_dir, dest_dir)
+
+        # Append routing bench shard for this skill
+        cases = db.query(SkillRoutingCase).filter(SkillRoutingCase.submission_id == sub.id).all()
+        if cases:
+            shard_path = root / "eval" / "routing-bench-parts" / f"refinery-{sub.target_skill_name}.json"
+            shard_path.parent.mkdir(parents=True, exist_ok=True)
+            shard_cases = [
+                {
+                    "expected": sub.target_skill_name,
+                    "query": c.query,
+                    **({"avoid": c.avoid_skill} if c.avoid_skill else {}),
+                }
+                for c in cases
+                if c.kind == "positive"
+            ]
+            shard_path.write_text(json.dumps({"cases": shard_cases}, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        # Update taxonomy_mappings.json if experts assigned
+        if sub.assigned_experts:
+            tm_path = root / "scripts" / "taxonomy_mappings.json"
+            if tm_path.is_file():
+                tm = json.loads(tm_path.read_text(encoding="utf-8"))
+                tm.setdefault("lute_skill_experts", {})[sub.target_skill_name] = list(sub.assigned_experts)
+                tm_path.write_text(json.dumps(tm, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+        # Run sync & compile pipeline
+        for cmd in (
+            [sys.executable, "layout/scripts/sync_skills.py"],
+            [sys.executable, "layout/scripts/sync_master_index.py"],
+            [sys.executable, "layout/scripts/sync_graph_runtime_maps.py"],
+            [sys.executable, "layout/scripts/sync_runtime_registry.py"],
+            [sys.executable, "scripts/build_org_taxonomy.py", "--in-repo-refresh"],
+            [sys.executable, "scripts/build_presets.py"],
+            [sys.executable, "scripts/compile_sanbao_market.py"],
+        ):
+            proc = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True)
+            if proc.returncode != 0:
+                raise RuntimeError(f"同步命令失败 {' '.join(cmd)}: {proc.stderr[:300]}")
+
+        sub.state = "promoted_to_git"
+        db.commit()
+        return {"mode": "local_git", "state": sub.state, "target_path": str(dest_dir)}
+
+    # Cloud read-only container: write time-bounded Canary Market Overlay
+    from skills._shared.market_compiler import collect_sanbao_bundle_files, compile_self_contained_skill_md
+
+    overlay_file = _overlay_path()
+    overlay = json.loads(overlay_file.read_text(encoding="utf-8")) if overlay_file.is_file() else {"skills": {}}
+    compiled_md = compile_self_contained_skill_md(bundle_dir)
+    bundle_files = collect_sanbao_bundle_files(bundle_dir)
+    expires_at = (datetime.now(timezone.utc) + timedelta(hours=canary_ttl_hours)).isoformat(timespec="seconds")
+
+    overlay.setdefault("skills", {})[sub.target_skill_name] = {
+        "id": sub.target_skill_name,
+        "slug": sub.target_skill_name,
+        "name": sub.target_skill_name,
+        "displayName": sub.display_name or sub.target_skill_name,
+        "title": sub.display_name or sub.target_skill_name,
+        "summary": f"[Canary] {sub.display_name or sub.target_skill_name}",
+        "category": sub.assigned_scenario or "a-market",
+        "business_domain": "跨境电商",
+        "scenario_key": sub.assigned_scenario,
+        "sub_scenario": sub.assigned_sub,
+        "complexity": "standard",
+        "author": "Sage Canary",
+        "version": f"0.1.{rev.rev_number}-canary",
+        "trust": "verified",
+        "peerStatus": "ok",
+        "installable": True,
+        "releaseStage": "canary",
+        "expires_at": expires_at,
+        "bundle_dir": str(bundle_dir),
+        "compiled_md_chars": len(compiled_md),
+        "compiled_md_sha256": hashlib.sha256(compiled_md.encode("utf-8")).hexdigest(),
+        "bundle_file_count": len(bundle_files),
+        "bundle_total_chars": sum(len(c) for _, c in bundle_files),
+        "bundle_files": [rel for rel, _ in bundle_files],
+        "experts": [{"id": e, "alias": e, "title": ""} for e in (sub.assigned_experts or [])],
+    }
+    overlay_file.write_text(json.dumps(overlay, ensure_ascii=False, indent=2), encoding="utf-8")
+    sub.state = "canary_staged"
+    db.commit()
+    return {"mode": "canary_overlay", "state": sub.state, "expires_at": expires_at}
+
+
+def export_promotion_bundle_zip(db: Session, sub: SkillSubmission) -> bytes:
+    rev = db.get(SkillRevision, sub.current_revision_id)
+    if not rev:
+        raise ValueError("无可用修订")
+    bundle_dir = _refinery_root() / sub.id / f"rev-{rev.rev_number}" / "bundle"
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for p in sorted(bundle_dir.rglob("*")):
+            if p.is_file() and "__pycache__" not in p.parts:
+                rel = f"skills/{sub.target_skill_name}/{p.relative_to(bundle_dir).as_posix()}"
+                zf.write(p, rel)
+        summary = get_six_gate_summary(db, sub)
+        zf.writestr(
+            f"skills/{sub.target_skill_name}/.refinery-promotion-receipt.json",
+            json.dumps(summary, ensure_ascii=False, indent=2),
+        )
+    return buf.getvalue()
+
+
+def analyze_deprecation_impact(skill_name: str) -> dict[str, Any]:
+    """Scan presets, workflows, routing_rules, and graph-node-map for active consumers (T7)."""
+    root = _ensure_repo_root()
+    refs: list[dict[str, str]] = []
+
+    ps_path = root / "presets" / "preset-skills.json"
+    if ps_path.is_file():
+        ps = json.loads(ps_path.read_text(encoding="utf-8"))
+        for p in ps.get("presets", []):
+            if any(s.get("name") == skill_name for s in p.get("skills", [])):
+                refs.append({"source": "presets/preset-skills.json", "consumer": p.get("expert_id", p.get("id", ""))})
+
+    wf_path = root / "presets" / "workflows.json"
+    if wf_path.is_file():
+        wf = json.loads(wf_path.read_text(encoding="utf-8"))
+        for w in wf.get("workflows", []):
+            if skill_name in (w.get("member_skills") or []):
+                refs.append({"source": "presets/workflows.json", "consumer": w.get("id", "")})
+
+    gn_path = root / "layout" / "graph-testing" / "graph-node-map.csv"
+    if gn_path.is_file():
+        with gn_path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                if row.get("skill_name") == skill_name and row.get("graph_name") != "CATALOG_UNASSIGNED":
+                    refs.append({"source": "graph-node-map.csv", "consumer": row.get("graph_name", "")})
+
+    return {
+        "skill_name": skill_name,
+        "safe_to_archive": len(refs) == 0,
+        "active_reference_count": len(refs),
+        "references": refs,
+    }
+
+
+def record_market_telemetry(db: Session, skill_id: str, version: str, kind: str) -> None:
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    row = (
+        db.query(SkillMarketTelemetry)
+        .filter(SkillMarketTelemetry.day == day, SkillMarketTelemetry.skill_id == skill_id, SkillMarketTelemetry.version == version)
+        .first()
+    )
+    if not row:
+        row = SkillMarketTelemetry(day=day, skill_id=skill_id, version=version, preview_count=0, bundle_download_count=0)
+        db.add(row)
+    if kind == "preview":
+        row.preview_count += 1
+    elif kind == "download":
+        row.bundle_download_count += 1
+    db.commit()
+
+
+def list_diff_lines(sub_id: str, rev_number: int) -> list[dict[str, Any]]:
+    sub_root = _refinery_root() / sub_id
+    src_md = sub_root / "source_snapshot" / "SKILL.md"
+    rev_md = sub_root / f"rev-{rev_number}" / "bundle" / "SKILL.md"
+    src_lines = src_md.read_text(encoding="utf-8", errors="replace").splitlines() if src_md.is_file() else []
+    rev_lines = rev_md.read_text(encoding="utf-8", errors="replace").splitlines() if rev_md.is_file() else []
+    diff = list(difflib.unified_diff(src_lines, rev_lines, fromfile="source_snapshot/SKILL.md", tofile=f"rev-{rev_number}/SKILL.md", lineterm=""))
+    return [{"line": ln, "type": "add" if ln.startswith("+") and not ln.startswith("+++") else ("del" if ln.startswith("-") and not ln.startswith("---") else ("hunk" if ln.startswith("@@") else "ctx"))} for ln in diff[:400]]

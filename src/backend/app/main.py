@@ -9,7 +9,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
-from app.api import adapters, auth, chat, home, lifecycle, presets, scenarios, skills, taxonomy, workflows, graph, uploads, workspaces, reports, market, teams, xpert_skills
+from app.api import adapters, auth, chat, home, lifecycle, presets, scenarios, skills, taxonomy, workflows, graph, uploads, workspaces, reports, market, teams, xpert_skills, refinery
 from app.core.database import init_db
 
 
@@ -78,6 +78,7 @@ async def rate_limit_middleware(request: Request, call_next):
 app.include_router(home.router, prefix="/api", tags=["Home"])
 app.include_router(skills.router, prefix="/api", tags=["Skills"])
 app.include_router(lifecycle.router, prefix="/api", tags=["Lifecycle"])
+app.include_router(refinery.router)
 app.include_router(scenarios.router, prefix="/api", tags=["Scenarios"])
 app.include_router(taxonomy.router, prefix="/api", tags=["Taxonomy"])
 app.include_router(presets.router, prefix="/api", tags=["Presets"])
@@ -100,6 +101,7 @@ PUBLIC_EXACT_PATHS = {
     "/", "/api/health", "/api/home/stats", "/api/home/domains", "/api/home/diagnostics",
     "/api/skills", "/api/skills/hubs", "/api/workflows",
     "/api/lifecycle", "/api/lifecycle/routing",
+    "/api/refinery/submissions", "/api/refinery/sanbao-queue", "/api/refinery/telemetry",
     "/api/scenarios", "/api/taxonomy", "/api/presets",
     "/api/xpert-skills",
     "/api/graph", "/api/chat/route-intent",
@@ -111,6 +113,7 @@ PUBLIC_PREFIXES = (
     "/api/xpert-skills/",
     "/api/workflows/",
     "/api/market/v1/",
+    "/api/refinery/deprecate/",
     "/docs/",
     "/redoc/",
 )

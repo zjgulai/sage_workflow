@@ -50,5 +50,11 @@ def get_db():
 def init_db():
     if not settings.database_url.startswith("postgresql"):
         import os as _os
+        from sqlalchemy import text as _text
+
         _os.makedirs(str(settings.repository_root / "data"), exist_ok=True)
+        with engine.connect() as conn:
+            conn.execute(_text("PRAGMA journal_mode=WAL"))
+            conn.execute(_text("PRAGMA foreign_keys=ON"))
+    import app.models  # noqa: F401
     Base.metadata.create_all(bind=engine)

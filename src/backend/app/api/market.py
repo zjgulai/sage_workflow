@@ -16,15 +16,18 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
+from app.core.database import get_db
 from app.services.market_compiler import (
     SKILL_ID_RE,
     build_market_catalog,
     build_sanbao_bundle_zip,
     compile_self_contained_skill_md,
 )
+from app.services.refinery_service import record_market_telemetry
 
 router = APIRouter(prefix="/api/market", tags=["Market"])
 
@@ -165,9 +168,42 @@ def _query_items(
     return filtered
 
 
+def _load_active_canary_overlay() -> dict[str, dict[str, Any]]:
+    root = _ensure_repo_on_path()
+    ov_path = root / "data" / "market_overlay" / "active.json"
+    if not ov_path.is_file():
+        return {}
+    try:
+        raw = json.loads(ov_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    now_iso = datetime.now(timezone.utc).isoformat()
+    active: dict[str, dict[str, Any]] = {}
+    for sid, entry in (raw.get("skills") or {}).items():
+        exp = str(entry.get("expires_at") or "")
+        if not exp or exp > now_iso:
+            bdir = Path(str(entry.get("bundle_dir") or ""))
+            if (bdir / "SKILL.md").is_file():
+                active[sid] = entry
+    return active
+
+
+def _merged_catalog_skills() -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    catalog = _load_compiled_catalog()
+    by_id = {s["id"]: s for s in catalog.get("skills", [])}
+    for sid, ov in _load_active_canary_overlay().items():
+        by_id[sid] = ov
+    return catalog, list(by_id.values())
+
+
 def _skill_dir_or_404(skill_id: str) -> tuple[Path, dict[str, Any]]:
     if not SKILL_ID_RE.match(skill_id) or skill_id.endswith("-"):
         raise HTTPException(status_code=400, detail=f"Invalid skill id: {skill_id}")
+    canary = _load_active_canary_overlay().get(skill_id)
+    if canary:
+        bdir = Path(str(canary["bundle_dir"]))
+        if (bdir / "SKILL.md").is_file():
+            return bdir, canary
     catalog = _load_compiled_catalog()
     entry = next((s for s in catalog.get("skills", []) if s["id"] == skill_id), None)
     root = get_settings().repository_root
@@ -189,10 +225,10 @@ def get_sanbao_market_index(
     sort: str = Query(default="relevance"),
 ) -> dict[str, Any]:
     """Sanbao `generic-skill-catalog-v1` full HTTPS feed."""
-    catalog = _load_compiled_catalog()
+    catalog, all_skills = _merged_catalog_skills()
     origin = _resolve_public_origin(request)
     filtered = _query_items(
-        catalog.get("skills", []),
+        all_skills,
         search=search,
         domain=domain,
         category=category,
@@ -229,10 +265,10 @@ def list_market_skills(
     page_size: int = Query(default=100, ge=1, le=500),
 ) -> dict[str, Any]:
     """Browse compiled production skills in the market."""
-    catalog = _load_compiled_catalog()
+    catalog, all_skills = _merged_catalog_skills()
     origin = _resolve_public_origin(request)
     filtered = _query_items(
-        catalog.get("skills", []),
+        all_skills,
         search=search,
         domain=domain,
         category=category,
@@ -256,10 +292,14 @@ def list_market_skills(
 
 
 @router.get("/v1/skills/{skill_id}/SKILL.md")
-def get_compiled_skill_markdown(skill_id: str) -> Response:
+def get_compiled_skill_markdown(skill_id: str, db: Session = Depends(get_db)) -> Response:
     """Serve Sanbao-compliant self-contained `SKILL.md` (`<= 60,000` chars, UTF-8)."""
     skill_dir, entry = _skill_dir_or_404(skill_id)
     compiled = compile_self_contained_skill_md(skill_dir)
+    try:
+        record_market_telemetry(db, skill_id, str(entry.get("version") or "1.0.0"), "preview")
+    except Exception:
+        pass
     etag = f'"{entry.get("compiled_md_sha256", "")}"'
     return Response(
         content=compiled,
@@ -274,10 +314,14 @@ def get_compiled_skill_markdown(skill_id: str) -> Response:
 
 
 @router.get("/v1/skills/{skill_id}/bundle.zip")
-def get_compiled_skill_bundle_zip(skill_id: str) -> Response:
+def get_compiled_skill_bundle_zip(skill_id: str, db: Session = Depends(get_db)) -> Response:
     """Serve clean UTF-8 bundle zip (`<= 16` files, `<= 262,144` chars) for Sanbao local import."""
-    skill_dir, _entry = _skill_dir_or_404(skill_id)
+    skill_dir, entry = _skill_dir_or_404(skill_id)
     zip_bytes = build_sanbao_bundle_zip(skill_dir)
+    try:
+        record_market_telemetry(db, skill_id, str(entry.get("version") or "1.0.0"), "download")
+    except Exception:
+        pass
     return Response(
         content=zip_bytes,
         media_type="application/zip",
