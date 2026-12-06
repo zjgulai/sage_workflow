@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "batch_id": "synthetic-v2-check",
+  "checks": {},
+  "scenarios": {
+    "7709000000000001005": {
+      "attachment_serialized_chars": 3737,
+      "prompt_attachment_chars": 3914,
+      "v1_baseline_tid": "7709000000000001002",
+      "v1_prompt_attachment_chars": 4855,
+      "size_ratio": 0.8062,
+      "arm_total_chars": {
+        "no_skill": 6190,
+        "existing_skill": 10378,
+        "candidate_skill": 10674
+      }
+    },
+    "7709000000000001006": {
+      "attachment_serialized_chars": 430,
+      "prompt_attachment_chars": 492,
+      "v1_baseline_tid": "7709000000000001004",
+      "v1_prompt_attachment_chars": 497,
+      "size_ratio": 0.9899,
+      "arm_total_chars": {
+        "no_skill": 2603,
+        "existing_skill": 6791,
+        "candidate_skill": 7087
+      }
+    },
+    "7709000000000001007": {
+      "attachment_serialized_chars": 400,
+      "prompt_attachment_chars": 465,
+      "v1_baseline_tid": "7709000000000001003",
+      "v1_prompt_attachment_chars": 470,
+      "size_ratio": 0.9894,
+      "arm_total_chars": {
+        "no_skill": 2589,
+        "existing_skill": 6777,
+        "candidate_skill": 6926
+      }
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "budget_reestimate": {
+    "scope": "A+B",
+    "scenarios": {
+      "7709000000000001005": {
+        "measured_v1_cost": 1.945,
+        "estimated_cost": 1.945,
+        "cap_20pct": 2.33,
+        "measured_v1_token_units": 162406,
+        "estimated_token_units": 162406,
+        "size_ratio": 0.8062
+      },
+      "7709000000000001006": {
+        "measured_v1_cost": 1.7019,
+        "estimated_cost": 1.7019,
+        "cap_20pct": 2.04,
+        "measured_v1_token_units": 155463,
+        "estimated_token_units": 155463,
+        "size_ratio": 0.9899
+      },
+      "7709000000000001007": {
+        "measured_v1_cost": 1.6648,
+        "estimated_cost": 1.6648,
+        "cap_20pct": 2.0,
+        "measured_v1_token_units": 115034,
+        "estimated_token_units": 115034,
+        "size_ratio": 0.9894
+      }
+    },
+    "subtotal_cost": 5.3117,
+    "cap_20pct": 6.37,
+    "approved_cap": 6.68,
+    "token_units_estimated": 432903,
+    "token_units_rough_cap": 519000,
+    "method": "v1 measured solver+judge totals retained as conservative anchors; input-size ratio recorded; 20% contingency applied"
+  },
+  "status": "pass"
+}

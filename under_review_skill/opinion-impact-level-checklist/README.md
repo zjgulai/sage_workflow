@@ -40,7 +40,9 @@ source: human+ai
 
 - 当前状态：incubating。
 - 当前版本：0.1.1。
-- 证据来源：2026-12-06 errata-adjusted 三臂复测。
+- 证据来源：2026-12-06 errata-adjusted 三臂复测和 v2 impact hard-negative solver。
+- v2 impact hard-negative 正式 judge 因成本超限未完成。
+- 零成本 provisional read 未见 candidate 套用 impact schema。
 - 该证据不足以晋升到 `skills/`。
 
 ## 晋升条件

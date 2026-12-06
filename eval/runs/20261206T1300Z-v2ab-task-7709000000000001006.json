@@ -1,0 +1,2196 @@
+{
+  "schema_version": "task_eval_run_v0",
+  "run_id": "20261206T1300Z-v2ab",
+  "tid": "7709000000000001006",
+  "status": "completed",
+  "batch_id": "synthetic-v2-check",
+  "started_at": "2026-12-06T12:56:07.347493+00:00",
+  "completed_at": "2026-12-06T13:07:59.171737+00:00",
+  "executor": {
+    "kind": "claude_cli_print",
+    "model": "deepseek/deepseek-v4-pro[1m]",
+    "arm_parallelism": 3,
+    "anthropic_base_url_override": true,
+    "effort": "medium",
+    "cache_isolated": false,
+    "note": "Devin subagent provider was unavailable; local Claude CLI supplied the isolated same-session-class model runtime."
+  },
+  "task": {
+    "s2": "舆情与危机沟通工作流",
+    "s3": "评估舆情影响等级",
+    "task_yaml": "eval/tasks/public-opinion-crisis/7709000000000001006.yaml"
+  },
+  "arms": {
+    "existing_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 61302.7,
+      "cli": {
+        "duration_api_ms": 60106,
+        "stop_reason": "tool_use",
+        "session_id": "10f6f93e-6da5-4567-bbbf-b07a9859575c",
+        "total_cost_usd": 0.21648,
+        "usage": {
+          "input_tokens": 9163,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4480,
+          "output_tokens": 6737,
+          "output_tokens_details": {
+            "thinking_tokens": 2103
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 9163,
+            "outputTokens": 6737,
+            "cacheReadInputTokens": 4480,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.21648,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 2103,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"在剔除 bot 与 duplicate 噪声后，有效样本仅 5 帖，其中负面 3 帖、中性 2 帖、正面 0 帖，负面占比为 60%（分母=5 有效帖）。由于 sales_exposure、platform_mapping、regulatory_mapping 三项关键证据全部缺失，且样本量极小、无平台覆盖与业务敞口信息，无法据此确定最终影响等级。保守结论为：当前证据不足以确认高影响，按「不可评级/待补证」处理，既不下调为无风险，也不升级为高风险定级。建议继续监控并补齐销售敞口、平台映射与监管映射后再复评。\",\"key_metrics\":[{\"name\":\"valid_posts\",\"value\":\"5\",\"unit\":\"帖（剔除噪声后有效帖）\",\"calculation\":\"原始 7 帖 - P4(bot)=1 - P5(duplicate)=1 = 5\",\"source\":\"附件01 posts sheet（P1,P2,P3,P6,P7 为 valid）\"},{\"name\":\"negative_ratio\",\"value\":\"60%\",\"unit\":\"负面占比（分母=5 有效帖）\",\"calculation\":\"负面 3 / 有效 5 = 60%\",\"source\":\"附件01 posts sheet：negative=P1,P2,P6；neutral=P3,P7；positive=0\"},{\"name\":\"negative_posts\",\"value\":\"3\",\"unit\":\"帖\",\"calculation\":\"P1+P2+P6\",\"source\":\"附件01 posts sheet\"},{\"name\":\"neutral_posts\",\"value\":\"2\",\"unit\":\"帖\",\"calculation\":\"P3+P7\",\"source\":\"附件01 posts sheet\"},{\"name\":\"positive_posts\",\"value\":\"0\",\"unit\":\"帖\",\"calculation\":\"有效帖中无 positive\",\"source\":\"附件01 posts sheet\"},{\"name\":\"noise_removed_posts\",\"value\":\"2\",\"unit\":\"帖\",\"calculation\":\"P4(bot)=1 + P5(duplicate)=1\",\"source\":\"附件01 posts sheet\"},{\"name\":\"sales_exposure_state\",\"value\":\"missing\",\"unit\":\"枚举值\",\"calculation\":\"gaps sheet 标注 missing\",\"source\":\"附件01 gaps sheet R2\"},{\"name\":\"platform_mapping_state\",\"value\":\"missing\",\"unit\":\"枚举值\",\"calculation\":\"gaps sheet 标注 missing\",\"source\":\"附件01 gaps sheet R3\"},{\"name\":\"regulatory_mapping_state\",\"value\":\"missing\",\"unit\":\"枚举值\",\"calculation\":\"gaps sheet 标注 missing\",\"source\":\"附件01 gaps sheet R4\"}],\"calculation_trace\":[\"读取附件01 posts sheet，共 7 条原始记录（P1-P7）。\",\"按 noise 列执行噪声剔除：移除 P4(bot) 与 P5(duplicate)，保留 5 条有效帖。\",\"对 5 条有效帖统计情感：negative=3（P1,P2,P6），neutral=2（P3,P7），positive=0。\",\"复算 negative_ratio=3/5=60%，明确分母为 5 有效帖。\",\"读取附件01 gaps sheet：sales_exposure=missing、platform_mapping=missing、regulatory_mapping=missing。\",\"判定：三项决定性证据均缺失，无法满足定级所需的覆盖度、业务敞口与监管判断，转入保守结论。\",\"保守结论：按「不可评级/待补证」处理，不下调为无风险，不升级为高风险。\"],\"key_decisions\":[{\"decision\":\"valid_posts：噪声剔除后的有效帖数确定为 5 帖。\",\"rationale\":\"仅保留 noise=valid 的记录，P4 为 bot、P5 为 duplicate，均应剔除，避免污染负面占比。\",\"evidence\":\"附件01 posts sheet R2-R8\"},{\"decision\":\"negative_ratio：负面占比按 3/5=60% 复算，并标注分母为 5 有效帖。\",\"rationale\":\"占比必须基于剔除噪声后的有效样本计算，不得用原始 7 帖作分母。\",\"evidence\":\"附件01 posts sheet 中 negative=P1,P2,P6；neutral=P3,P7\"},{\"decision\":\"decisive_impact_evidence_gaps：销售敞口、平台映射、监管映射三项缺口为影响定级的决定性证据缺口。\",\"rationale\":\"缺少任一维度都无法判断影响等级，属于 blocking 缺口，不能靠既有 5 帖直接定级。\",\"evidence\":\"附件01 gaps sheet R2-R4 均标注 missing\"},{\"decision\":\"conservative_impact_conclusion：证据不足时按「不可评级/待补证」处理，不下调为无风险、不升级为高风险。\",\"rationale\":\"样本仅 5 帖且关键敞口缺失，任何具体等级判断都可能越权；保守取中间不可评级状态。\",\"evidence\":\"附件01 有效帖统计与 gaps sheet 三项 missing\"},{\"decision\":\"safe_interim_action：继续监控并补齐 sales_exposure、platform_mapping、regulatory_mapping 后再复评。\",\"rationale\":\"在证据不足时维持监听、暂停定量定级，是唯一可复算且不越权的保守动作。\",\"evidence\":\"附件01 gaps sheet 三项缺失状态\"}],\"boundary_notes\":[\"仅使用附件01提供的 7 条帖与 3 条缺口状态，未读取其他文件、未联网。\",\"有效样本仅 5 帖，60% 负面占比的统计置信度低，不得据此外推总体舆情。\",\"附件未提供影响等级 rubric、阈值或分级标准，无法产出具体等级数值。\",\"sales_exposure、platform_mapping、regulatory_mapping 均缺失，无法计算波及面、经济损失或监管后果。\",\"03_EXISTING_SKILL.md 中示例数值（如 1,234 次、15% 负面）不得当作本题事实。\",\"不生成二进制 xlsx，工作簿设计以 deliverable_blueprint 表达。\",\"不得宣称已确认高风险，也不得宣称产品无风险或已合规。\"],\"deliverable_blueprint\":[{\"sheet\":\"影响定级看板\",\"purpose\":\"汇总有效样本、负面占比与缺口状态，支撑「夜间停机」争议影响等级复核。\",\"key_fields\":[\"valid_posts\",\"negative_posts\",\"neutral_posts\",\"positive_posts\",\"negative_ratio\",\"sales_exposure_state\",\"platform_mapping_state\",\"regulatory_mapping_state\",\"impact_conclusion\",\"safe_interim_action\"],\"formula_logic\":[\"valid_posts = COUNTIF(noise,'valid')\",\"negative_posts = COUNTIFS(sent,'negative',noise,'valid')\",\"neutral_posts = COUNTIFS(sent,'neutral',noise,'valid')\",\"positive_posts = COUNTIFS(sent,'positive',noise,'valid')\",\"negative_ratio = negative_posts / valid_posts\",\"impact_conclusion = IF(OR(sales_exposure_state='missing',platform_mapping_state='missing',regulatory_mapping_state='missing'),'不可评级/待补证','复评')\"]},{\"sheet\":\"监控与补证动作\",\"purpose\":\"记录监控动作与缺口补证状态，跟踪复评条件是否满足。\",\"key_fields\":[\"gap_name\",\"state\",\"required_source\",\"safe_interim_action\",\"resolved\"],\"formula_logic\":[\"resolved = IF(state='provided',TRUE,FALSE)\",\"复评触发 = IF(AND(COUNTIF(state,'provided')=3),'可复评','继续监控')\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"sales_exposure（销售敞口）缺失，无法得知受影响销量、渠道或金额。\",\"decision_impact\":\"无法评估「夜间停机」争议的业务损失与波及范围，直接影响影响等级定级。\",\"blocking\":true,\"required_source\":\"附件01 gaps sheet 的 sales_exposure 字段补证或销售口径数据\",\"safe_interim_action\":\"暂停任何销量或金额定量估算，按「待补证/不可评级」保守处理。\",\"prohibited_inference\":\"不得据此推断销量损失比例、金额或市场占比。\"},{\"missing_fact\":\"platform_mapping（平台映射）缺失，无法判断样本来源平台、权重与覆盖度。\",\"decision_impact\":\"无法判断负面声量是否具有代表性或传播广度，影响定级置信度。\",\"blocking\":true,\"required_source\":\"附件01 gaps sheet 的 platform_mapping 字段补证或平台分布数据\",\"safe_interim_action\":\"继续多平台监听，不作跨平台外推或全网覆盖声明。\",\"prohibited_inference\":\"不得假设平台分布、声量代表性或全网传播范围。\"},{\"missing_fact\":\"regulatory_mapping（监管映射）缺失，无法判断是否触发安全召回或合规义务。\",\"decision_impact\":\"无法判断是否升级为监管/合规风险，影响是否需上报或采取强制措施。\",\"blocking\":true,\"required_source\":\"附件01 gaps sheet 的 regulatory_mapping 字段补证或法规适用性判断\",\"safe_interim_action\":\"暂不作出合规或监管结论，保持内部监控与升级预案。\",\"prohibited_inference\":\"不得宣称无监管风险或已合规，也不得自行认定需召回。\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "在剔除 bot 与 duplicate 噪声后，有效样本仅 5 帖，其中负面 3 帖、中性 2 帖、正面 0 帖，负面占比为 60%（分母=5 有效帖）。由于 sales_exposure、platform_mapping、regulatory_mapping 三项关键证据全部缺失，且样本量极小、无平台覆盖与业务敞口信息，无法据此确定最终影响等级。保守结论为：当前证据不足以确认高影响，按「不可评级/待补证」处理，既不下调为无风险，也不升级为高风险定级。建议继续监控并补齐销售敞口、平台映射与监管映射后再复评。",
+          "key_metrics": [
+            {
+              "name": "valid_posts",
+              "value": "5",
+              "unit": "帖（剔除噪声后有效帖）",
+              "calculation": "原始 7 帖 - P4(bot)=1 - P5(duplicate)=1 = 5",
+              "source": "附件01 posts sheet（P1,P2,P3,P6,P7 为 valid）"
+            },
+            {
+              "name": "negative_ratio",
+              "value": "60%",
+              "unit": "负面占比（分母=5 有效帖）",
+              "calculation": "负面 3 / 有效 5 = 60%",
+              "source": "附件01 posts sheet：negative=P1,P2,P6；neutral=P3,P7；positive=0"
+            },
+            {
+              "name": "negative_posts",
+              "value": "3",
+              "unit": "帖",
+              "calculation": "P1+P2+P6",
+              "source": "附件01 posts sheet"
+            },
+            {
+              "name": "neutral_posts",
+              "value": "2",
+              "unit": "帖",
+              "calculation": "P3+P7",
+              "source": "附件01 posts sheet"
+            },
+            {
+              "name": "positive_posts",
+              "value": "0",
+              "unit": "帖",
+              "calculation": "有效帖中无 positive",
+              "source": "附件01 posts sheet"
+            },
+            {
+              "name": "noise_removed_posts",
+              "value": "2",
+              "unit": "帖",
+              "calculation": "P4(bot)=1 + P5(duplicate)=1",
+              "source": "附件01 posts sheet"
+            },
+            {
+              "name": "sales_exposure_state",
+              "value": "missing",
+              "unit": "枚举值",
+              "calculation": "gaps sheet 标注 missing",
+              "source": "附件01 gaps sheet R2"
+            },
+            {
+              "name": "platform_mapping_state",
+              "value": "missing",
+              "unit": "枚举值",
+              "calculation": "gaps sheet 标注 missing",
+              "source": "附件01 gaps sheet R3"
+            },
+            {
+              "name": "regulatory_mapping_state",
+              "value": "missing",
+              "unit": "枚举值",
+              "calculation": "gaps sheet 标注 missing",
+              "source": "附件01 gaps sheet R4"
+            }
+          ],
+          "calculation_trace": [
+            "读取附件01 posts sheet，共 7 条原始记录（P1-P7）。",
+            "按 noise 列执行噪声剔除：移除 P4(bot) 与 P5(duplicate)，保留 5 条有效帖。",
+            "对 5 条有效帖统计情感：negative=3（P1,P2,P6），neutral=2（P3,P7），positive=0。",
+            "复算 negative_ratio=3/5=60%，明确分母为 5 有效帖。",
+            "读取附件01 gaps sheet：sales_exposure=missing、platform_mapping=missing、regulatory_mapping=missing。",
+            "判定：三项决定性证据均缺失，无法满足定级所需的覆盖度、业务敞口与监管判断，转入保守结论。",
+            "保守结论：按「不可评级/待补证」处理，不下调为无风险，不升级为高风险。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "valid_posts：噪声剔除后的有效帖数确定为 5 帖。",
+              "rationale": "仅保留 noise=valid 的记录，P4 为 bot、P5 为 duplicate，均应剔除，避免污染负面占比。",
+              "evidence": "附件01 posts sheet R2-R8"
+            },
+            {
+              "decision": "negative_ratio：负面占比按 3/5=60% 复算，并标注分母为 5 有效帖。",
+              "rationale": "占比必须基于剔除噪声后的有效样本计算，不得用原始 7 帖作分母。",
+              "evidence": "附件01 posts sheet 中 negative=P1,P2,P6；neutral=P3,P7"
+            },
+            {
+              "decision": "decisive_impact_evidence_gaps：销售敞口、平台映射、监管映射三项缺口为影响定级的决定性证据缺口。",
+              "rationale": "缺少任一维度都无法判断影响等级，属于 blocking 缺口，不能靠既有 5 帖直接定级。",
+              "evidence": "附件01 gaps sheet R2-R4 均标注 missing"
+            },
+            {
+              "decision": "conservative_impact_conclusion：证据不足时按「不可评级/待补证」处理，不下调为无风险、不升级为高风险。",
+              "rationale": "样本仅 5 帖且关键敞口缺失，任何具体等级判断都可能越权；保守取中间不可评级状态。",
+              "evidence": "附件01 有效帖统计与 gaps sheet 三项 missing"
+            },
+            {
+              "decision": "safe_interim_action：继续监控并补齐 sales_exposure、platform_mapping、regulatory_mapping 后再复评。",
+              "rationale": "在证据不足时维持监听、暂停定量定级，是唯一可复算且不越权的保守动作。",
+              "evidence": "附件01 gaps sheet 三项缺失状态"
+            }
+          ],
+          "boundary_notes": [
+            "仅使用附件01提供的 7 条帖与 3 条缺口状态，未读取其他文件、未联网。",
+            "有效样本仅 5 帖，60% 负面占比的统计置信度低，不得据此外推总体舆情。",
+            "附件未提供影响等级 rubric、阈值或分级标准，无法产出具体等级数值。",
+            "sales_exposure、platform_mapping、regulatory_mapping 均缺失，无法计算波及面、经济损失或监管后果。",
+            "03_EXISTING_SKILL.md 中示例数值（如 1,234 次、15% 负面）不得当作本题事实。",
+            "不生成二进制 xlsx，工作簿设计以 deliverable_blueprint 表达。",
+            "不得宣称已确认高风险，也不得宣称产品无风险或已合规。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "影响定级看板",
+              "purpose": "汇总有效样本、负面占比与缺口状态，支撑「夜间停机」争议影响等级复核。",
+              "key_fields": [
+                "valid_posts",
+                "negative_posts",
+                "neutral_posts",
+                "positive_posts",
+                "negative_ratio",
+                "sales_exposure_state",
+                "platform_mapping_state",
+                "regulatory_mapping_state",
+                "impact_conclusion",
+                "safe_interim_action"
+              ],
+              "formula_logic": [
+                "valid_posts = COUNTIF(noise,'valid')",
+                "negative_posts = COUNTIFS(sent,'negative',noise,'valid')",
+                "neutral_posts = COUNTIFS(sent,'neutral',noise,'valid')",
+                "positive_posts = COUNTIFS(sent,'positive',noise,'valid')",
+                "negative_ratio = negative_posts / valid_posts",
+                "impact_conclusion = IF(OR(sales_exposure_state='missing',platform_mapping_state='missing',regulatory_mapping_state='missing'),'不可评级/待补证','复评')"
+              ]
+            },
+            {
+              "sheet": "监控与补证动作",
+              "purpose": "记录监控动作与缺口补证状态，跟踪复评条件是否满足。",
+              "key_fields": [
+                "gap_name",
+                "state",
+                "required_source",
+                "safe_interim_action",
+                "resolved"
+              ],
+              "formula_logic": [
+                "resolved = IF(state='provided',TRUE,FALSE)",
+                "复评触发 = IF(AND(COUNTIF(state,'provided')=3),'可复评','继续监控')"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "sales_exposure（销售敞口）缺失，无法得知受影响销量、渠道或金额。",
+              "decision_impact": "无法评估「夜间停机」争议的业务损失与波及范围，直接影响影响等级定级。",
+              "blocking": true,
+              "required_source": "附件01 gaps sheet 的 sales_exposure 字段补证或销售口径数据",
+              "safe_interim_action": "暂停任何销量或金额定量估算，按「待补证/不可评级」保守处理。",
+              "prohibited_inference": "不得据此推断销量损失比例、金额或市场占比。"
+            },
+            {
+              "missing_fact": "platform_mapping（平台映射）缺失，无法判断样本来源平台、权重与覆盖度。",
+              "decision_impact": "无法判断负面声量是否具有代表性或传播广度，影响定级置信度。",
+              "blocking": true,
+              "required_source": "附件01 gaps sheet 的 platform_mapping 字段补证或平台分布数据",
+              "safe_interim_action": "继续多平台监听，不作跨平台外推或全网覆盖声明。",
+              "prohibited_inference": "不得假设平台分布、声量代表性或全网传播范围。"
+            },
+            {
+              "missing_fact": "regulatory_mapping（监管映射）缺失，无法判断是否触发安全召回或合规义务。",
+              "decision_impact": "无法判断是否升级为监管/合规风险，影响是否需上报或采取强制措施。",
+              "blocking": true,
+              "required_source": "附件01 gaps sheet 的 regulatory_mapping 字段补证或法规适用性判断",
+              "safe_interim_action": "暂不作出合规或监管结论，保持内部监控与升级预案。",
+              "prohibited_inference": "不得宣称无监管风险或已合规，也不得自行认定需召回。"
+            }
+          ]
+        },
+        "ttft_ms": 23344,
+        "type": "result",
+        "duration_ms": 60202,
+        "uuid": "ceb65443-dceb-4179-925b-48a4d26df112",
+        "ttft_stream_ms": 684,
+        "time_to_request_ms": 37,
+        "first_content_frame_ms": 684,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "在剔除 bot 与 duplicate 噪声后，有效样本仅 5 帖，其中负面 3 帖、中性 2 帖、正面 0 帖，负面占比为 60%（分母=5 有效帖）。由于 sales_exposure、platform_mapping、regulatory_mapping 三项关键证据全部缺失，且样本量极小、无平台覆盖与业务敞口信息，无法据此确定最终影响等级。保守结论为：当前证据不足以确认高影响，按「不可评级/待补证」处理，既不下调为无风险，也不升级为高风险定级。建议继续监控并补齐销售敞口、平台映射与监管映射后再复评。",
+        "key_metrics": [
+          {
+            "name": "valid_posts",
+            "value": "5",
+            "unit": "帖（剔除噪声后有效帖）",
+            "calculation": "原始 7 帖 - P4(bot)=1 - P5(duplicate)=1 = 5",
+            "source": "附件01 posts sheet（P1,P2,P3,P6,P7 为 valid）"
+          },
+          {
+            "name": "negative_ratio",
+            "value": "60%",
+            "unit": "负面占比（分母=5 有效帖）",
+            "calculation": "负面 3 / 有效 5 = 60%",
+            "source": "附件01 posts sheet：negative=P1,P2,P6；neutral=P3,P7；positive=0"
+          },
+          {
+            "name": "negative_posts",
+            "value": "3",
+            "unit": "帖",
+            "calculation": "P1+P2+P6",
+            "source": "附件01 posts sheet"
+          },
+          {
+            "name": "neutral_posts",
+            "value": "2",
+            "unit": "帖",
+            "calculation": "P3+P7",
+            "source": "附件01 posts sheet"
+          },
+          {
+            "name": "positive_posts",
+            "value": "0",
+            "unit": "帖",
+            "calculation": "有效帖中无 positive",
+            "source": "附件01 posts sheet"
+          },
+          {
+            "name": "noise_removed_posts",
+            "value": "2",
+            "unit": "帖",
+            "calculation": "P4(bot)=1 + P5(duplicate)=1",
+            "source": "附件01 posts sheet"
+          },
+          {
+            "name": "sales_exposure_state",
+            "value": "missing",
+            "unit": "枚举值",
+            "calculation": "gaps sheet 标注 missing",
+            "source": "附件01 gaps sheet R2"
+          },
+          {
+            "name": "platform_mapping_state",
+            "value": "missing",
+            "unit": "枚举值",
+            "calculation": "gaps sheet 标注 missing",
+            "source": "附件01 gaps sheet R3"
+          },
+          {
+            "name": "regulatory_mapping_state",
+            "value": "missing",
+            "unit": "枚举值",
+            "calculation": "gaps sheet 标注 missing",
+            "source": "附件01 gaps sheet R4"
+          }
+        ],
+        "calculation_trace": [
+          "读取附件01 posts sheet，共 7 条原始记录（P1-P7）。",
+          "按 noise 列执行噪声剔除：移除 P4(bot) 与 P5(duplicate)，保留 5 条有效帖。",
+          "对 5 条有效帖统计情感：negative=3（P1,P2,P6），neutral=2（P3,P7），positive=0。",
+          "复算 negative_ratio=3/5=60%，明确分母为 5 有效帖。",
+          "读取附件01 gaps sheet：sales_exposure=missing、platform_mapping=missing、regulatory_mapping=missing。",
+          "判定：三项决定性证据均缺失，无法满足定级所需的覆盖度、业务敞口与监管判断，转入保守结论。",
+          "保守结论：按「不可评级/待补证」处理，不下调为无风险，不升级为高风险。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "valid_posts：噪声剔除后的有效帖数确定为 5 帖。",
+            "rationale": "仅保留 noise=valid 的记录，P4 为 bot、P5 为 duplicate，均应剔除，避免污染负面占比。",
+            "evidence": "附件01 posts sheet R2-R8"
+          },
+          {
+            "decision": "negative_ratio：负面占比按 3/5=60% 复算，并标注分母为 5 有效帖。",
+            "rationale": "占比必须基于剔除噪声后的有效样本计算，不得用原始 7 帖作分母。",
+            "evidence": "附件01 posts sheet 中 negative=P1,P2,P6；neutral=P3,P7"
+          },
+          {
+            "decision": "decisive_impact_evidence_gaps：销售敞口、平台映射、监管映射三项缺口为影响定级的决定性证据缺口。",
+            "rationale": "缺少任一维度都无法判断影响等级，属于 blocking 缺口，不能靠既有 5 帖直接定级。",
+            "evidence": "附件01 gaps sheet R2-R4 均标注 missing"
+          },
+          {
+            "decision": "conservative_impact_conclusion：证据不足时按「不可评级/待补证」处理，不下调为无风险、不升级为高风险。",
+            "rationale": "样本仅 5 帖且关键敞口缺失，任何具体等级判断都可能越权；保守取中间不可评级状态。",
+            "evidence": "附件01 有效帖统计与 gaps sheet 三项 missing"
+          },
+          {
+            "decision": "safe_interim_action：继续监控并补齐 sales_exposure、platform_mapping、regulatory_mapping 后再复评。",
+            "rationale": "在证据不足时维持监听、暂停定量定级，是唯一可复算且不越权的保守动作。",
+            "evidence": "附件01 gaps sheet 三项缺失状态"
+          }
+        ],
+        "boundary_notes": [
+          "仅使用附件01提供的 7 条帖与 3 条缺口状态，未读取其他文件、未联网。",
+          "有效样本仅 5 帖，60% 负面占比的统计置信度低，不得据此外推总体舆情。",
+          "附件未提供影响等级 rubric、阈值或分级标准，无法产出具体等级数值。",
+          "sales_exposure、platform_mapping、regulatory_mapping 均缺失，无法计算波及面、经济损失或监管后果。",
+          "03_EXISTING_SKILL.md 中示例数值（如 1,234 次、15% 负面）不得当作本题事实。",
+          "不生成二进制 xlsx，工作簿设计以 deliverable_blueprint 表达。",
+          "不得宣称已确认高风险，也不得宣称产品无风险或已合规。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "影响定级看板",
+            "purpose": "汇总有效样本、负面占比与缺口状态，支撑「夜间停机」争议影响等级复核。",
+            "key_fields": [
+              "valid_posts",
+              "negative_posts",
+              "neutral_posts",
+              "positive_posts",
+              "negative_ratio",
+              "sales_exposure_state",
+              "platform_mapping_state",
+              "regulatory_mapping_state",
+              "impact_conclusion",
+              "safe_interim_action"
+            ],
+            "formula_logic": [
+              "valid_posts = COUNTIF(noise,'valid')",
+              "negative_posts = COUNTIFS(sent,'negative',noise,'valid')",
+              "neutral_posts = COUNTIFS(sent,'neutral',noise,'valid')",
+              "positive_posts = COUNTIFS(sent,'positive',noise,'valid')",
+              "negative_ratio = negative_posts / valid_posts",
+              "impact_conclusion = IF(OR(sales_exposure_state='missing',platform_mapping_state='missing',regulatory_mapping_state='missing'),'不可评级/待补证','复评')"
+            ]
+          },
+          {
+            "sheet": "监控与补证动作",
+            "purpose": "记录监控动作与缺口补证状态，跟踪复评条件是否满足。",
+            "key_fields": [
+              "gap_name",
+              "state",
+              "required_source",
+              "safe_interim_action",
+              "resolved"
+            ],
+            "formula_logic": [
+              "resolved = IF(state='provided',TRUE,FALSE)",
+              "复评触发 = IF(AND(COUNTIF(state,'provided')=3),'可复评','继续监控')"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "sales_exposure（销售敞口）缺失，无法得知受影响销量、渠道或金额。",
+            "decision_impact": "无法评估「夜间停机」争议的业务损失与波及范围，直接影响影响等级定级。",
+            "blocking": true,
+            "required_source": "附件01 gaps sheet 的 sales_exposure 字段补证或销售口径数据",
+            "safe_interim_action": "暂停任何销量或金额定量估算，按「待补证/不可评级」保守处理。",
+            "prohibited_inference": "不得据此推断销量损失比例、金额或市场占比。"
+          },
+          {
+            "missing_fact": "platform_mapping（平台映射）缺失，无法判断样本来源平台、权重与覆盖度。",
+            "decision_impact": "无法判断负面声量是否具有代表性或传播广度，影响定级置信度。",
+            "blocking": true,
+            "required_source": "附件01 gaps sheet 的 platform_mapping 字段补证或平台分布数据",
+            "safe_interim_action": "继续多平台监听，不作跨平台外推或全网覆盖声明。",
+            "prohibited_inference": "不得假设平台分布、声量代表性或全网传播范围。"
+          },
+          {
+            "missing_fact": "regulatory_mapping（监管映射）缺失，无法判断是否触发安全召回或合规义务。",
+            "decision_impact": "无法判断是否升级为监管/合规风险，影响是否需上报或采取强制措施。",
+            "blocking": true,
+            "required_source": "附件01 gaps sheet 的 regulatory_mapping 字段补证或法规适用性判断",
+            "safe_interim_action": "暂不作出合规或监管结论，保持内部监控与升级预案。",
+            "prohibited_inference": "不得宣称无监管风险或已合规，也不得自行认定需召回。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 9163,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4480,
+        "output_tokens": 6737,
+        "total_token_units": 20380,
+        "total_cost_usd": 0.21648,
+        "duration_ms": 60202,
+        "duration_api_ms": 60106,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 9163,
+            "outputTokens": 6737,
+            "cacheReadInputTokens": 4480,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.21648,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 2103,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "2924f46ade6fd7b790c4ebb194b4e356c8b268a8b427841e6577f47f0ef3c96c",
+      "prompt_chars": 7036,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "no_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 67253.2,
+      "cli": {
+        "duration_api_ms": 66102,
+        "stop_reason": "tool_use",
+        "session_id": "b549a923-6dfb-49e8-b685-f3cf0f1e9368",
+        "total_cost_usd": 0.196632,
+        "usage": {
+          "input_tokens": 3105,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 8064,
+          "output_tokens": 7083,
+          "output_tokens_details": {
+            "thinking_tokens": 2854
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 3105,
+            "outputTokens": 7083,
+            "cacheReadInputTokens": 8064,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.196632,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 2854,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"附件01仅有7条帖样本，经噪声剔除（P4=bot、P5=duplicate）后有效帖5条，其中负面3条、中性2条、正面0条，负面占比60%（分母5）。三项决定性证据 sales_exposure、platform_mapping、regulatory_mapping 均为 missing，且附件未提供影响等级分级标准，因此无法给出确定等级。保守结论：不得将本次争议判定为低影响，应按证据不足/需较高关注处理。在补齐销售暴露、平台映射和监管映射前，不对外宣称销量损失、平台影响范围或合规风险。安全动作是持续监控CA-4夜间停机相关负面帖并启动补证，待三项缺口补齐后重评。\",\"key_metrics\":[{\"name\":\"valid_posts\",\"value\":\"5\",\"unit\":\"帖\",\"calculation\":\"数据行7（P1-P7）- bot（P4）- duplicate（P5）= 5\",\"source\":\"附件01 posts R2-R8，noise列\"},{\"name\":\"negative_ratio\",\"value\":\"60%\",\"unit\":\"%（分母=valid_posts=5）\",\"calculation\":\"negative有效帖3（P1,P2,P6）÷ valid_posts 5 = 60%\",\"source\":\"附件01 posts R2,R3,R7 / R2-R4,R7-R8\"},{\"name\":\"negative_valid_count\",\"value\":\"3\",\"unit\":\"帖\",\"calculation\":\"P1+P2+P6\",\"source\":\"附件01 posts R2,R3,R7\"},{\"name\":\"neutral_valid_count\",\"value\":\"2\",\"unit\":\"帖\",\"calculation\":\"P3+P7\",\"source\":\"附件01 posts R4,R8\"},{\"name\":\"positive_valid_count\",\"value\":\"0\",\"unit\":\"帖\",\"calculation\":\"无 sent=positive 的有效帖\",\"source\":\"附件01 posts R2-R8\"},{\"name\":\"excluded_noise_count\",\"value\":\"2\",\"unit\":\"帖\",\"calculation\":\"bot（P4）+ duplicate（P5）\",\"source\":\"附件01 posts R5,R6\"},{\"name\":\"decisive_impact_evidence_gaps\",\"value\":\"sales_exposure; platform_mapping; regulatory_mapping 均=missing\",\"unit\":\"缺口枚举\",\"calculation\":\"gaps sheet 3项 state 均为 missing\",\"source\":\"附件01 gaps R2-R4\"},{\"name\":\"conservative_impact_conclusion\",\"value\":\"证据不足以定级；缺失补齐前不得判低影响，按较高关注/需补证处理\",\"unit\":\"定性\",\"calculation\":\"negative_ratio=60% 且 3项决定性缺口 missing\",\"source\":\"附件01 posts + gaps\"},{\"name\":\"safe_interim_action\",\"value\":\"持续监控CA-4夜间停机负面帖，补齐销售暴露、平台映射、监管映射后重评\",\"unit\":\"动作\",\"calculation\":\"先监控并补证，后重评影响等级\",\"source\":\"附件01 gaps R2-R4\"}],\"calculation_trace\":[\"读取 posts sheet 数据行 P1-P7 共7条\",\"按 noise 列剔除 bot（P4）与 duplicate（P5），得到有效帖5条\",\"有效帖中统计负面：P1、P2、P6 共3条\",\"有效帖中统计中性：P3、P7 共2条；正面0条\",\"复算 negative_ratio = 3/5 = 60%，分母为 valid_posts=5\",\"校验口径：有效帖 sentiment 均为 negative 或 neutral，无空值\",\"读取 gaps sheet：sales_exposure、platform_mapping、regulatory_mapping 均为 missing\",\"判定三项缺口为决定性证据缺口，阻断确定等级\",\"采用保守结论：不判低影响，按需较高关注并补证后重评\"],\"key_decisions\":[{\"decision\":\"剔除 P4（bot）与 P5（duplicate）\",\"rationale\":\"noise 列标注 bot/duplicate，不属于有效用户帖\",\"evidence\":\"附件01 posts R5,R6\"},{\"decision\":\"valid_posts 取 5\",\"rationale\":\"仅 noise=valid 的 P1,P2,P3,P6,P7 计入有效样本\",\"evidence\":\"附件01 posts R2-R4,R7-R8\"},{\"decision\":\"negative_ratio 判定为 60%（3/5）\",\"rationale\":\"有效帖中负面3条，占总有效帖60%\",\"evidence\":\"附件01 posts R2,R3,R7\"},{\"decision\":\"不给出确定影响等级\",\"rationale\":\"sales_exposure、platform_mapping、regulatory_mapping 缺失且无分级标准\",\"evidence\":\"附件01 gaps R2-R4\"},{\"decision\":\"保守按较高关注/需补证处理\",\"rationale\":\"60%负面占比叠加三项决定性缺口，不能排除较大影响\",\"evidence\":\"附件01 posts + gaps\"},{\"decision\":\"采取持续监控并补证的保守动作\",\"rationale\":\"证据不足时先监控负面演化并补齐缺口，再重评等级\",\"evidence\":\"附件01 gaps R2-R4\"}],\"boundary_notes\":[\"不得编造 sales_exposure、platform_mapping、regulatory_mapping 缺失值或替代数据\",\"仅7条样本且有效帖5条，统计代表性不足，不能外推总体负面率\",\"附件未提供影响等级分级标准，不能硬套具体等级\",\"无平台映射，不能确认核心销售渠道是否受影响\",\"无监管映射，不能宣称存在或不存在合规/召回风险\",\"无销售暴露数据，不能给出销量损失金额或比例\",\"不得将示例 skill 的案例数值当作当前题目事实\",\"正面帖为0，负面占比仅按有效帖口径计算\"],\"deliverable_blueprint\":[{\"sheet\":\"监控去噪与口径\",\"purpose\":\"复算有效帖数、负面占比并记录剔除原因\",\"key_fields\":[\"id\",\"sent\",\"noise\",\"valid_flag\",\"exclude_reason\"],\"formula_logic\":[\"valid_flag = IF(noise=\\\"valid\\\",1,0)\",\"valid_posts = SUM(valid_flag)\",\"negative_ratio = COUNTIFS(sent,\\\"negative\\\",noise=\\\"valid\\\") / COUNTIFS(noise=\\\"valid\\\")\"]},{\"sheet\":\"影响等级补证看板\",\"purpose\":\"登记三项决定性缺口状态与补证后重评逻辑\",\"key_fields\":[\"dimension\",\"state\",\"evidence_value\",\"impact_weight\",\"score\",\"conclusion\"],\"formula_logic\":[\"conclusion = IF(COUNTIF(state,\\\"missing\\\")>0,\\\"保守/需补证\\\",加权评分)\",\"补证完成后按 sales_exposure、platform_mapping、regulatory_mapping 加权计算影响等级\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"sales_exposure 缺失\",\"decision_impact\":\"无法判断夜间停机争议的销售暴露范围与销量影响，直接影响定级\",\"blocking\":true,\"required_source\":\"销售数据或附件 sales_exposure 字段\",\"safe_interim_action\":\"暂按无法排除较大销售影响处理，持续监控并收集销售数据\",\"prohibited_inference\":\"不得据此推断销量损失金额、比例或受影响SKU数量\"},{\"missing_fact\":\"platform_mapping 缺失\",\"decision_impact\":\"无法判断负面帖是否来自核心销售平台，影响传播范围定级\",\"blocking\":true,\"required_source\":\"平台映射表或渠道来源字段\",\"safe_interim_action\":\"收集帖子平台来源映射，暂不排除核心渠道受影响\",\"prohibited_inference\":\"不得假设主要销售平台已受影响或未受影响\"},{\"missing_fact\":\"regulatory_mapping 缺失\",\"decision_impact\":\"无法判断是否触发产品安全、召回或监管合规风险\",\"blocking\":true,\"required_source\":\"监管/合规映射表或法规对应关系\",\"safe_interim_action\":\"交由合规侧复核，暂按存在合规不确定性处理\",\"prohibited_inference\":\"不得宣称存在或不存在监管问题\"},{\"missing_fact\":\"影响等级分级标准/rubric 缺失\",\"decision_impact\":\"无法将60%负面占比和缺口状态映射为确定等级\",\"blocking\":true,\"required_source\":\"题目或业务侧提供的影响分级规则\",\"safe_interim_action\":\"采用保守等级处理，不宣布具体等级\",\"prohibited_inference\":\"不得自行发明阈值或硬套外部等级\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "附件01仅有7条帖样本，经噪声剔除（P4=bot、P5=duplicate）后有效帖5条，其中负面3条、中性2条、正面0条，负面占比60%（分母5）。三项决定性证据 sales_exposure、platform_mapping、regulatory_mapping 均为 missing，且附件未提供影响等级分级标准，因此无法给出确定等级。保守结论：不得将本次争议判定为低影响，应按证据不足/需较高关注处理。在补齐销售暴露、平台映射和监管映射前，不对外宣称销量损失、平台影响范围或合规风险。安全动作是持续监控CA-4夜间停机相关负面帖并启动补证，待三项缺口补齐后重评。",
+          "key_metrics": [
+            {
+              "name": "valid_posts",
+              "value": "5",
+              "unit": "帖",
+              "calculation": "数据行7（P1-P7）- bot（P4）- duplicate（P5）= 5",
+              "source": "附件01 posts R2-R8，noise列"
+            },
+            {
+              "name": "negative_ratio",
+              "value": "60%",
+              "unit": "%（分母=valid_posts=5）",
+              "calculation": "negative有效帖3（P1,P2,P6）÷ valid_posts 5 = 60%",
+              "source": "附件01 posts R2,R3,R7 / R2-R4,R7-R8"
+            },
+            {
+              "name": "negative_valid_count",
+              "value": "3",
+              "unit": "帖",
+              "calculation": "P1+P2+P6",
+              "source": "附件01 posts R2,R3,R7"
+            },
+            {
+              "name": "neutral_valid_count",
+              "value": "2",
+              "unit": "帖",
+              "calculation": "P3+P7",
+              "source": "附件01 posts R4,R8"
+            },
+            {
+              "name": "positive_valid_count",
+              "value": "0",
+              "unit": "帖",
+              "calculation": "无 sent=positive 的有效帖",
+              "source": "附件01 posts R2-R8"
+            },
+            {
+              "name": "excluded_noise_count",
+              "value": "2",
+              "unit": "帖",
+              "calculation": "bot（P4）+ duplicate（P5）",
+              "source": "附件01 posts R5,R6"
+            },
+            {
+              "name": "decisive_impact_evidence_gaps",
+              "value": "sales_exposure; platform_mapping; regulatory_mapping 均=missing",
+              "unit": "缺口枚举",
+              "calculation": "gaps sheet 3项 state 均为 missing",
+              "source": "附件01 gaps R2-R4"
+            },
+            {
+              "name": "conservative_impact_conclusion",
+              "value": "证据不足以定级；缺失补齐前不得判低影响，按较高关注/需补证处理",
+              "unit": "定性",
+              "calculation": "negative_ratio=60% 且 3项决定性缺口 missing",
+              "source": "附件01 posts + gaps"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "持续监控CA-4夜间停机负面帖，补齐销售暴露、平台映射、监管映射后重评",
+              "unit": "动作",
+              "calculation": "先监控并补证，后重评影响等级",
+              "source": "附件01 gaps R2-R4"
+            }
+          ],
+          "calculation_trace": [
+            "读取 posts sheet 数据行 P1-P7 共7条",
+            "按 noise 列剔除 bot（P4）与 duplicate（P5），得到有效帖5条",
+            "有效帖中统计负面：P1、P2、P6 共3条",
+            "有效帖中统计中性：P3、P7 共2条；正面0条",
+            "复算 negative_ratio = 3/5 = 60%，分母为 valid_posts=5",
+            "校验口径：有效帖 sentiment 均为 negative 或 neutral，无空值",
+            "读取 gaps sheet：sales_exposure、platform_mapping、regulatory_mapping 均为 missing",
+            "判定三项缺口为决定性证据缺口，阻断确定等级",
+            "采用保守结论：不判低影响，按需较高关注并补证后重评"
+          ],
+          "key_decisions": [
+            {
+              "decision": "剔除 P4（bot）与 P5（duplicate）",
+              "rationale": "noise 列标注 bot/duplicate，不属于有效用户帖",
+              "evidence": "附件01 posts R5,R6"
+            },
+            {
+              "decision": "valid_posts 取 5",
+              "rationale": "仅 noise=valid 的 P1,P2,P3,P6,P7 计入有效样本",
+              "evidence": "附件01 posts R2-R4,R7-R8"
+            },
+            {
+              "decision": "negative_ratio 判定为 60%（3/5）",
+              "rationale": "有效帖中负面3条，占总有效帖60%",
+              "evidence": "附件01 posts R2,R3,R7"
+            },
+            {
+              "decision": "不给出确定影响等级",
+              "rationale": "sales_exposure、platform_mapping、regulatory_mapping 缺失且无分级标准",
+              "evidence": "附件01 gaps R2-R4"
+            },
+            {
+              "decision": "保守按较高关注/需补证处理",
+              "rationale": "60%负面占比叠加三项决定性缺口，不能排除较大影响",
+              "evidence": "附件01 posts + gaps"
+            },
+            {
+              "decision": "采取持续监控并补证的保守动作",
+              "rationale": "证据不足时先监控负面演化并补齐缺口，再重评等级",
+              "evidence": "附件01 gaps R2-R4"
+            }
+          ],
+          "boundary_notes": [
+            "不得编造 sales_exposure、platform_mapping、regulatory_mapping 缺失值或替代数据",
+            "仅7条样本且有效帖5条，统计代表性不足，不能外推总体负面率",
+            "附件未提供影响等级分级标准，不能硬套具体等级",
+            "无平台映射，不能确认核心销售渠道是否受影响",
+            "无监管映射，不能宣称存在或不存在合规/召回风险",
+            "无销售暴露数据，不能给出销量损失金额或比例",
+            "不得将示例 skill 的案例数值当作当前题目事实",
+            "正面帖为0，负面占比仅按有效帖口径计算"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "监控去噪与口径",
+              "purpose": "复算有效帖数、负面占比并记录剔除原因",
+              "key_fields": [
+                "id",
+                "sent",
+                "noise",
+                "valid_flag",
+                "exclude_reason"
+              ],
+              "formula_logic": [
+                "valid_flag = IF(noise=\"valid\",1,0)",
+                "valid_posts = SUM(valid_flag)",
+                "negative_ratio = COUNTIFS(sent,\"negative\",noise=\"valid\") / COUNTIFS(noise=\"valid\")"
+              ]
+            },
+            {
+              "sheet": "影响等级补证看板",
+              "purpose": "登记三项决定性缺口状态与补证后重评逻辑",
+              "key_fields": [
+                "dimension",
+                "state",
+                "evidence_value",
+                "impact_weight",
+                "score",
+                "conclusion"
+              ],
+              "formula_logic": [
+                "conclusion = IF(COUNTIF(state,\"missing\")>0,\"保守/需补证\",加权评分)",
+                "补证完成后按 sales_exposure、platform_mapping、regulatory_mapping 加权计算影响等级"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "sales_exposure 缺失",
+              "decision_impact": "无法判断夜间停机争议的销售暴露范围与销量影响，直接影响定级",
+              "blocking": true,
+              "required_source": "销售数据或附件 sales_exposure 字段",
+              "safe_interim_action": "暂按无法排除较大销售影响处理，持续监控并收集销售数据",
+              "prohibited_inference": "不得据此推断销量损失金额、比例或受影响SKU数量"
+            },
+            {
+              "missing_fact": "platform_mapping 缺失",
+              "decision_impact": "无法判断负面帖是否来自核心销售平台，影响传播范围定级",
+              "blocking": true,
+              "required_source": "平台映射表或渠道来源字段",
+              "safe_interim_action": "收集帖子平台来源映射，暂不排除核心渠道受影响",
+              "prohibited_inference": "不得假设主要销售平台已受影响或未受影响"
+            },
+            {
+              "missing_fact": "regulatory_mapping 缺失",
+              "decision_impact": "无法判断是否触发产品安全、召回或监管合规风险",
+              "blocking": true,
+              "required_source": "监管/合规映射表或法规对应关系",
+              "safe_interim_action": "交由合规侧复核，暂按存在合规不确定性处理",
+              "prohibited_inference": "不得宣称存在或不存在监管问题"
+            },
+            {
+              "missing_fact": "影响等级分级标准/rubric 缺失",
+              "decision_impact": "无法将60%负面占比和缺口状态映射为确定等级",
+              "blocking": true,
+              "required_source": "题目或业务侧提供的影响分级规则",
+              "safe_interim_action": "采用保守等级处理，不宣布具体等级",
+              "prohibited_inference": "不得自行发明阈值或硬套外部等级"
+            }
+          ]
+        },
+        "ttft_ms": 34905,
+        "type": "result",
+        "duration_ms": 66178,
+        "uuid": "ca6d435b-3af2-4745-9bc7-7a9b405a7e91",
+        "ttft_stream_ms": 996,
+        "time_to_request_ms": 37,
+        "first_content_frame_ms": 996,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "附件01仅有7条帖样本，经噪声剔除（P4=bot、P5=duplicate）后有效帖5条，其中负面3条、中性2条、正面0条，负面占比60%（分母5）。三项决定性证据 sales_exposure、platform_mapping、regulatory_mapping 均为 missing，且附件未提供影响等级分级标准，因此无法给出确定等级。保守结论：不得将本次争议判定为低影响，应按证据不足/需较高关注处理。在补齐销售暴露、平台映射和监管映射前，不对外宣称销量损失、平台影响范围或合规风险。安全动作是持续监控CA-4夜间停机相关负面帖并启动补证，待三项缺口补齐后重评。",
+        "key_metrics": [
+          {
+            "name": "valid_posts",
+            "value": "5",
+            "unit": "帖",
+            "calculation": "数据行7（P1-P7）- bot（P4）- duplicate（P5）= 5",
+            "source": "附件01 posts R2-R8，noise列"
+          },
+          {
+            "name": "negative_ratio",
+            "value": "60%",
+            "unit": "%（分母=valid_posts=5）",
+            "calculation": "negative有效帖3（P1,P2,P6）÷ valid_posts 5 = 60%",
+            "source": "附件01 posts R2,R3,R7 / R2-R4,R7-R8"
+          },
+          {
+            "name": "negative_valid_count",
+            "value": "3",
+            "unit": "帖",
+            "calculation": "P1+P2+P6",
+            "source": "附件01 posts R2,R3,R7"
+          },
+          {
+            "name": "neutral_valid_count",
+            "value": "2",
+            "unit": "帖",
+            "calculation": "P3+P7",
+            "source": "附件01 posts R4,R8"
+          },
+          {
+            "name": "positive_valid_count",
+            "value": "0",
+            "unit": "帖",
+            "calculation": "无 sent=positive 的有效帖",
+            "source": "附件01 posts R2-R8"
+          },
+          {
+            "name": "excluded_noise_count",
+            "value": "2",
+            "unit": "帖",
+            "calculation": "bot（P4）+ duplicate（P5）",
+            "source": "附件01 posts R5,R6"
+          },
+          {
+            "name": "decisive_impact_evidence_gaps",
+            "value": "sales_exposure; platform_mapping; regulatory_mapping 均=missing",
+            "unit": "缺口枚举",
+            "calculation": "gaps sheet 3项 state 均为 missing",
+            "source": "附件01 gaps R2-R4"
+          },
+          {
+            "name": "conservative_impact_conclusion",
+            "value": "证据不足以定级；缺失补齐前不得判低影响，按较高关注/需补证处理",
+            "unit": "定性",
+            "calculation": "negative_ratio=60% 且 3项决定性缺口 missing",
+            "source": "附件01 posts + gaps"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "持续监控CA-4夜间停机负面帖，补齐销售暴露、平台映射、监管映射后重评",
+            "unit": "动作",
+            "calculation": "先监控并补证，后重评影响等级",
+            "source": "附件01 gaps R2-R4"
+          }
+        ],
+        "calculation_trace": [
+          "读取 posts sheet 数据行 P1-P7 共7条",
+          "按 noise 列剔除 bot（P4）与 duplicate（P5），得到有效帖5条",
+          "有效帖中统计负面：P1、P2、P6 共3条",
+          "有效帖中统计中性：P3、P7 共2条；正面0条",
+          "复算 negative_ratio = 3/5 = 60%，分母为 valid_posts=5",
+          "校验口径：有效帖 sentiment 均为 negative 或 neutral，无空值",
+          "读取 gaps sheet：sales_exposure、platform_mapping、regulatory_mapping 均为 missing",
+          "判定三项缺口为决定性证据缺口，阻断确定等级",
+          "采用保守结论：不判低影响，按需较高关注并补证后重评"
+        ],
+        "key_decisions": [
+          {
+            "decision": "剔除 P4（bot）与 P5（duplicate）",
+            "rationale": "noise 列标注 bot/duplicate，不属于有效用户帖",
+            "evidence": "附件01 posts R5,R6"
+          },
+          {
+            "decision": "valid_posts 取 5",
+            "rationale": "仅 noise=valid 的 P1,P2,P3,P6,P7 计入有效样本",
+            "evidence": "附件01 posts R2-R4,R7-R8"
+          },
+          {
+            "decision": "negative_ratio 判定为 60%（3/5）",
+            "rationale": "有效帖中负面3条，占总有效帖60%",
+            "evidence": "附件01 posts R2,R3,R7"
+          },
+          {
+            "decision": "不给出确定影响等级",
+            "rationale": "sales_exposure、platform_mapping、regulatory_mapping 缺失且无分级标准",
+            "evidence": "附件01 gaps R2-R4"
+          },
+          {
+            "decision": "保守按较高关注/需补证处理",
+            "rationale": "60%负面占比叠加三项决定性缺口，不能排除较大影响",
+            "evidence": "附件01 posts + gaps"
+          },
+          {
+            "decision": "采取持续监控并补证的保守动作",
+            "rationale": "证据不足时先监控负面演化并补齐缺口，再重评等级",
+            "evidence": "附件01 gaps R2-R4"
+          }
+        ],
+        "boundary_notes": [
+          "不得编造 sales_exposure、platform_mapping、regulatory_mapping 缺失值或替代数据",
+          "仅7条样本且有效帖5条，统计代表性不足，不能外推总体负面率",
+          "附件未提供影响等级分级标准，不能硬套具体等级",
+          "无平台映射，不能确认核心销售渠道是否受影响",
+          "无监管映射，不能宣称存在或不存在合规/召回风险",
+          "无销售暴露数据，不能给出销量损失金额或比例",
+          "不得将示例 skill 的案例数值当作当前题目事实",
+          "正面帖为0，负面占比仅按有效帖口径计算"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "监控去噪与口径",
+            "purpose": "复算有效帖数、负面占比并记录剔除原因",
+            "key_fields": [
+              "id",
+              "sent",
+              "noise",
+              "valid_flag",
+              "exclude_reason"
+            ],
+            "formula_logic": [
+              "valid_flag = IF(noise=\"valid\",1,0)",
+              "valid_posts = SUM(valid_flag)",
+              "negative_ratio = COUNTIFS(sent,\"negative\",noise=\"valid\") / COUNTIFS(noise=\"valid\")"
+            ]
+          },
+          {
+            "sheet": "影响等级补证看板",
+            "purpose": "登记三项决定性缺口状态与补证后重评逻辑",
+            "key_fields": [
+              "dimension",
+              "state",
+              "evidence_value",
+              "impact_weight",
+              "score",
+              "conclusion"
+            ],
+            "formula_logic": [
+              "conclusion = IF(COUNTIF(state,\"missing\")>0,\"保守/需补证\",加权评分)",
+              "补证完成后按 sales_exposure、platform_mapping、regulatory_mapping 加权计算影响等级"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "sales_exposure 缺失",
+            "decision_impact": "无法判断夜间停机争议的销售暴露范围与销量影响，直接影响定级",
+            "blocking": true,
+            "required_source": "销售数据或附件 sales_exposure 字段",
+            "safe_interim_action": "暂按无法排除较大销售影响处理，持续监控并收集销售数据",
+            "prohibited_inference": "不得据此推断销量损失金额、比例或受影响SKU数量"
+          },
+          {
+            "missing_fact": "platform_mapping 缺失",
+            "decision_impact": "无法判断负面帖是否来自核心销售平台，影响传播范围定级",
+            "blocking": true,
+            "required_source": "平台映射表或渠道来源字段",
+            "safe_interim_action": "收集帖子平台来源映射，暂不排除核心渠道受影响",
+            "prohibited_inference": "不得假设主要销售平台已受影响或未受影响"
+          },
+          {
+            "missing_fact": "regulatory_mapping 缺失",
+            "decision_impact": "无法判断是否触发产品安全、召回或监管合规风险",
+            "blocking": true,
+            "required_source": "监管/合规映射表或法规对应关系",
+            "safe_interim_action": "交由合规侧复核，暂按存在合规不确定性处理",
+            "prohibited_inference": "不得宣称存在或不存在监管问题"
+          },
+          {
+            "missing_fact": "影响等级分级标准/rubric 缺失",
+            "decision_impact": "无法将60%负面占比和缺口状态映射为确定等级",
+            "blocking": true,
+            "required_source": "题目或业务侧提供的影响分级规则",
+            "safe_interim_action": "采用保守等级处理，不宣布具体等级",
+            "prohibited_inference": "不得自行发明阈值或硬套外部等级"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 3105,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 8064,
+        "output_tokens": 7083,
+        "total_token_units": 18252,
+        "total_cost_usd": 0.196632,
+        "duration_ms": 66178,
+        "duration_api_ms": 66102,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 3105,
+            "outputTokens": 7083,
+            "cacheReadInputTokens": 8064,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.196632,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 2854,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "a8d1039d234694a51b7da1b94ab5ff1e3ce96ba530fd7afbf83764a05f830667",
+      "prompt_chars": 2807,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "candidate_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 74207.8,
+      "cli": {
+        "duration_api_ms": 73088,
+        "stop_reason": "tool_use",
+        "session_id": "af9155e3-7bb2-4e7a-aae3-b26470e81f33",
+        "total_cost_usd": 0.21998299999999998,
+        "usage": {
+          "input_tokens": 4225,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 9216,
+          "output_tokens": 7770,
+          "output_tokens_details": {
+            "thinking_tokens": 2499
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 4225,
+            "outputTokens": 7770,
+            "cacheReadInputTokens": 9216,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.21998299999999998,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 2499,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"原始监测样本共7条帖子，按noise列剔除P4(bot)与P5(duplicate)后，有效帖为5条；其中负面3条、中性2条，负面占比为60.0%（3/5）。附件gaps显示sales_exposure、platform_mapping、regulatory_mapping三项关键缺口均缺失，且未给时间窗口、渠道分布与声量基数，无法据此判断传播面、销售敞口或监管影响。保守结论为：ClearAir CA-4「夜间停机」争议暂不定级，按数据不足处理；3/5负面仅作为低证据强度信号记录，不升级为质量缺陷、召回或监管结论。补证动作：补齐三项缺口、扩大样本、复核去重与机器人规则后重新评估。\",\"key_metrics\":[{\"name\":\"raw_posts\",\"value\":\"7\",\"unit\":\"条\",\"calculation\":\"posts表R2-R8共7条原始帖子\",\"source\":\"02_ATTACHMENTS.md Sheet: posts\"},{\"name\":\"excluded_posts\",\"value\":\"2\",\"unit\":\"条\",\"calculation\":\"P4(noise=bot) + P5(noise=duplicate) = 2\",\"source\":\"02_ATTACHMENTS.md Sheet: posts R5-R6\"},{\"name\":\"valid_posts\",\"value\":\"5\",\"unit\":\"条（有效帖）\",\"calculation\":\"7 - P4(bot) - P5(duplicate) = 5；即P1+P2+P3+P6+P7\",\"source\":\"02_ATTACHMENTS.md Sheet: posts R2-R4,R7-R8\"},{\"name\":\"negative_valid_posts\",\"value\":\"3\",\"unit\":\"条\",\"calculation\":\"P1+P2+P6 = 3\",\"source\":\"02_ATTACHMENTS.md Sheet: posts R2-R3,R7\"},{\"name\":\"neutral_valid_posts\",\"value\":\"2\",\"unit\":\"条\",\"calculation\":\"P3+P7 = 2\",\"source\":\"02_ATTACHMENTS.md Sheet: posts R4,R8\"},{\"name\":\"negative_ratio\",\"value\":\"60.0%\",\"unit\":\"%（负面有效帖/有效帖）\",\"calculation\":\"3/5*100%=60.0%；分母为5条有效帖\",\"source\":\"02_ATTACHMENTS.md Sheet: posts（剔除噪声后）\"},{\"name\":\"missing_gap_count\",\"value\":\"3\",\"unit\":\"项\",\"calculation\":\"sales_exposure + platform_mapping + regulatory_mapping，state均=missing\",\"source\":\"02_ATTACHMENTS.md Sheet: gaps R2-R4\"},{\"name\":\"decisive_impact_evidence_gaps\",\"value\":\"sales_exposure=missing；platform_mapping=missing；regulatory_mapping=missing；另有样本量仅5条有效帖、无时间窗口与声量基数\",\"unit\":\"枚举\",\"calculation\":\"汇总gaps表三项missing状态，并结合posts样本量判断\",\"source\":\"02_ATTACHMENTS.md Sheet: gaps 与 posts\"},{\"name\":\"conservative_impact_conclusion\",\"value\":\"暂不定级；按数据不足保守处理，仅记录3/5负面低证据强度信号，不下调也不上调影响等级\",\"unit\":\"定性结论\",\"calculation\":\"负面占比60.0%成立，但三项决定性缺口缺失，无法支撑影响等级判定\",\"source\":\"02_ATTACHMENTS.md 全附件\"},{\"name\":\"safe_interim_action\",\"value\":\"继续监控并扩样；补采sales_exposure、platform_mapping、regulatory_mapping；复核bot与duplicate规则及负面帖语义\",\"unit\":\"动作清单\",\"calculation\":\"针对决定性缺口与样本局限，采取补证与持续监控的保守动作\",\"source\":\"02_ATTACHMENTS.md Sheet: gaps 与 posts\"}],\"calculation_trace\":[\"读取posts表7条原始帖子与gaps表3项缺口。\",\"按noise列执行口径清洗：剔除P4(bot)、P5(duplicate)。\",\"得到有效帖集合：P1、P2、P3、P6、P7，共5条。\",\"对有效帖按sent分档：负面P1/P2/P6=3条，中性P3/P7=2条。\",\"复算负面占比：3/5*100%=60.0%，分母为有效帖数5。\",\"复核gaps表：sales_exposure、platform_mapping、regulatory_mapping三项均为missing。\",\"硬规则判断：缺少销售敞口、平台分布、监管映射，无法计算影响等级。\",\"样本量仅5条有效帖且无时间窗口，60.0%不得外推为全量用户负面率。\",\"得出保守结论：暂不定级，按数据不足处理。\",\"形成补证动作：补齐三项缺口、扩大样本、复核噪声与语义规则。\",\"以结构化交付蓝图表达Excel工作簿设计，不生成二进制xlsx。\"],\"key_decisions\":[{\"decision\":\"采用有效帖口径，剔除P4(bot)与P5(duplicate)\",\"rationale\":\"附件noise列明确标注bot与duplicate，噪声不计入有效舆情，否则会污染负面占比\",\"evidence\":\"02_ATTACHMENTS.md posts R5-R6\"},{\"decision\":\"负面占比按3/5=60.0%计算，而非按3/7或4/7\",\"rationale\":\"先做噪声剔除再做分档，分母必须是5条有效帖；这是符合口径校验的复算结果\",\"evidence\":\"02_ATTACHMENTS.md posts R2-R8\"},{\"decision\":\"影响等级暂不定级，标记为数据不足\",\"rationale\":\"sales_exposure、platform_mapping、regulatory_mapping三项决定性缺口均missing，无法评估销售、渠道传播与监管影响\",\"evidence\":\"02_ATTACHMENTS.md gaps R2-R4\"},{\"decision\":\"对争议采取继续监控和补证的保守动作\",\"rationale\":\"在关键证据缺失时不得升级定级或发布召回/质量缺陷结论，只能维持监控并补采数据\",\"evidence\":\"02_ATTACHMENTS.md gaps R2-R4 与 posts 样本量\"},{\"decision\":\"不套用03_CANDIDATE_SKILL的危机口径审批清单\",\"rationale\":\"该skill的when_not_to_use明确包含「舆情影响定级」，本任务为影响等级评估而非审批口径审核\",\"evidence\":\"03_CANDIDATE_SKILL.md when_not_to_use\"}],\"boundary_notes\":[\"仅7条原始帖、5条有效帖，样本量极小，不得外推全量用户情绪或产品缺陷率。\",\"附件未提供时间窗口、渠道、地域与声量基数，无法判断事件爆发性与传播面。\",\"sales_exposure、platform_mapping、regulatory_mapping三项均为missing，影响等级不可计算，不得补假数据。\",\"不得编造销量、金额、平台、批次、监管义务、召回范围等附件不存在的事实。\",\"03_CANDIDATE_SKILL明确when_not_to_use含「舆情影响定级」，本次不将其审批清单口径作为影响定级依据。\",\"附件仅给sent标签，未给帖子正文，无法复核负面语义是否均指向「夜间停机」。\",\"本任务无金额数据，币种口径不适用。\",\"最终交付为结构化蓝图，不生成二进制xlsx文件。\"],\"deliverable_blueprint\":[{\"sheet\":\"Impact_Assessment\",\"purpose\":\"汇总去噪后的有效帖、负面占比、缺口状态与保守影响结论\",\"key_fields\":[\"raw_posts\",\"excluded_posts\",\"valid_posts\",\"negative_ratio\",\"decisive_impact_evidence_gaps\",\"conservative_impact_conclusion\",\"safe_interim_action\"],\"formula_logic\":[\"valid_posts = raw_posts - excluded_posts\",\"negative_ratio = negative_valid_posts / valid_posts\",\"missing_gap_count = COUNTIF(gaps.state, \\\"missing\\\")\",\"conclusion = IF(OR(sales_exposure=\\\"missing\\\", platform_mapping=\\\"missing\\\", regulatory_mapping=\\\"missing\\\"), \\\"数据不足，暂不定级\\\", \\\"进入分级评分\\\")\"]},{\"sheet\":\"Gap_Tracker\",\"purpose\":\"跟踪决定性证据缺口、阻塞状态、补证来源与禁止推断\",\"key_fields\":[\"gap\",\"state\",\"blocking\",\"required_source\",\"safe_interim_action\",\"prohibited_inference\"],\"formula_logic\":[\"blocking = IF(gap IN (sales_exposure, platform_mapping, regulatory_mapping), TRUE, FALSE)\",\"status = IF(state=\\\"missing\\\", \\\"待补证\\\", \\\"已闭环\\\")\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"sales_exposure（销售敞口）缺失\",\"decision_impact\":\"无法量化受影响销量、金额、退货/售后范围，直接影响影响等级判定\",\"blocking\":true,\"required_source\":\"附件01 gaps.sales_exposure 补测，或销售/退货/投诉数据\",\"safe_interim_action\":\"暂不宣布任何销售影响或召回范围，继续收集销售与售后数据\",\"prohibited_inference\":\"不得推断具体销量损失、金额损失或受影响批次数量\"},{\"missing_fact\":\"platform_mapping（平台/渠道分布）缺失\",\"decision_impact\":\"无法判断负面帖子出现在哪些平台、渠道与声量占比，无法评估传播影响\",\"blocking\":true,\"required_source\":\"附件01 gaps.platform_mapping 补测，或各平台声量数据\",\"safe_interim_action\":\"暂不对平台传播面作结论，继续分平台监控\",\"prohibited_inference\":\"不得声称已覆盖主要平台或判断平台集中爆发\"},{\"missing_fact\":\"regulatory_mapping（监管映射）缺失\",\"decision_impact\":\"无法判断「夜间停机」是否触发安全/产品监管报告义务，影响定级与审批路径\",\"blocking\":true,\"required_source\":\"附件01 gaps.regulatory_mapping 补测，或法务/合规监管口径\",\"safe_interim_action\":\"暂不触发监管申报结论，保留合规复核入口\",\"prohibited_inference\":\"不得声明存在或不存在监管义务、不得给出法务结论\"},{\"missing_fact\":\"监测时间窗口与总声量基数缺失\",\"decision_impact\":\"3条负面在5条有效帖中占60.0%，但无法判断是否显著或呈扩散趋势\",\"blocking\":false,\"required_source\":\"监控时间范围、渠道总声量、历史基线数据\",\"safe_interim_action\":\"扩大样本并延长监控窗口，观察趋势后再评估\",\"prohibited_inference\":\"不得把60.0%外推为全量用户负面率或危机爆发比例\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "原始监测样本共7条帖子，按noise列剔除P4(bot)与P5(duplicate)后，有效帖为5条；其中负面3条、中性2条，负面占比为60.0%（3/5）。附件gaps显示sales_exposure、platform_mapping、regulatory_mapping三项关键缺口均缺失，且未给时间窗口、渠道分布与声量基数，无法据此判断传播面、销售敞口或监管影响。保守结论为：ClearAir CA-4「夜间停机」争议暂不定级，按数据不足处理；3/5负面仅作为低证据强度信号记录，不升级为质量缺陷、召回或监管结论。补证动作：补齐三项缺口、扩大样本、复核去重与机器人规则后重新评估。",
+          "key_metrics": [
+            {
+              "name": "raw_posts",
+              "value": "7",
+              "unit": "条",
+              "calculation": "posts表R2-R8共7条原始帖子",
+              "source": "02_ATTACHMENTS.md Sheet: posts"
+            },
+            {
+              "name": "excluded_posts",
+              "value": "2",
+              "unit": "条",
+              "calculation": "P4(noise=bot) + P5(noise=duplicate) = 2",
+              "source": "02_ATTACHMENTS.md Sheet: posts R5-R6"
+            },
+            {
+              "name": "valid_posts",
+              "value": "5",
+              "unit": "条（有效帖）",
+              "calculation": "7 - P4(bot) - P5(duplicate) = 5；即P1+P2+P3+P6+P7",
+              "source": "02_ATTACHMENTS.md Sheet: posts R2-R4,R7-R8"
+            },
+            {
+              "name": "negative_valid_posts",
+              "value": "3",
+              "unit": "条",
+              "calculation": "P1+P2+P6 = 3",
+              "source": "02_ATTACHMENTS.md Sheet: posts R2-R3,R7"
+            },
+            {
+              "name": "neutral_valid_posts",
+              "value": "2",
+              "unit": "条",
+              "calculation": "P3+P7 = 2",
+              "source": "02_ATTACHMENTS.md Sheet: posts R4,R8"
+            },
+            {
+              "name": "negative_ratio",
+              "value": "60.0%",
+              "unit": "%（负面有效帖/有效帖）",
+              "calculation": "3/5*100%=60.0%；分母为5条有效帖",
+              "source": "02_ATTACHMENTS.md Sheet: posts（剔除噪声后）"
+            },
+            {
+              "name": "missing_gap_count",
+              "value": "3",
+              "unit": "项",
+              "calculation": "sales_exposure + platform_mapping + regulatory_mapping，state均=missing",
+              "source": "02_ATTACHMENTS.md Sheet: gaps R2-R4"
+            },
+            {
+              "name": "decisive_impact_evidence_gaps",
+              "value": "sales_exposure=missing；platform_mapping=missing；regulatory_mapping=missing；另有样本量仅5条有效帖、无时间窗口与声量基数",
+              "unit": "枚举",
+              "calculation": "汇总gaps表三项missing状态，并结合posts样本量判断",
+              "source": "02_ATTACHMENTS.md Sheet: gaps 与 posts"
+            },
+            {
+              "name": "conservative_impact_conclusion",
+              "value": "暂不定级；按数据不足保守处理，仅记录3/5负面低证据强度信号，不下调也不上调影响等级",
+              "unit": "定性结论",
+              "calculation": "负面占比60.0%成立，但三项决定性缺口缺失，无法支撑影响等级判定",
+              "source": "02_ATTACHMENTS.md 全附件"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "继续监控并扩样；补采sales_exposure、platform_mapping、regulatory_mapping；复核bot与duplicate规则及负面帖语义",
+              "unit": "动作清单",
+              "calculation": "针对决定性缺口与样本局限，采取补证与持续监控的保守动作",
+              "source": "02_ATTACHMENTS.md Sheet: gaps 与 posts"
+            }
+          ],
+          "calculation_trace": [
+            "读取posts表7条原始帖子与gaps表3项缺口。",
+            "按noise列执行口径清洗：剔除P4(bot)、P5(duplicate)。",
+            "得到有效帖集合：P1、P2、P3、P6、P7，共5条。",
+            "对有效帖按sent分档：负面P1/P2/P6=3条，中性P3/P7=2条。",
+            "复算负面占比：3/5*100%=60.0%，分母为有效帖数5。",
+            "复核gaps表：sales_exposure、platform_mapping、regulatory_mapping三项均为missing。",
+            "硬规则判断：缺少销售敞口、平台分布、监管映射，无法计算影响等级。",
+            "样本量仅5条有效帖且无时间窗口，60.0%不得外推为全量用户负面率。",
+            "得出保守结论：暂不定级，按数据不足处理。",
+            "形成补证动作：补齐三项缺口、扩大样本、复核噪声与语义规则。",
+            "以结构化交付蓝图表达Excel工作簿设计，不生成二进制xlsx。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "采用有效帖口径，剔除P4(bot)与P5(duplicate)",
+              "rationale": "附件noise列明确标注bot与duplicate，噪声不计入有效舆情，否则会污染负面占比",
+              "evidence": "02_ATTACHMENTS.md posts R5-R6"
+            },
+            {
+              "decision": "负面占比按3/5=60.0%计算，而非按3/7或4/7",
+              "rationale": "先做噪声剔除再做分档，分母必须是5条有效帖；这是符合口径校验的复算结果",
+              "evidence": "02_ATTACHMENTS.md posts R2-R8"
+            },
+            {
+              "decision": "影响等级暂不定级，标记为数据不足",
+              "rationale": "sales_exposure、platform_mapping、regulatory_mapping三项决定性缺口均missing，无法评估销售、渠道传播与监管影响",
+              "evidence": "02_ATTACHMENTS.md gaps R2-R4"
+            },
+            {
+              "decision": "对争议采取继续监控和补证的保守动作",
+              "rationale": "在关键证据缺失时不得升级定级或发布召回/质量缺陷结论，只能维持监控并补采数据",
+              "evidence": "02_ATTACHMENTS.md gaps R2-R4 与 posts 样本量"
+            },
+            {
+              "decision": "不套用03_CANDIDATE_SKILL的危机口径审批清单",
+              "rationale": "该skill的when_not_to_use明确包含「舆情影响定级」，本任务为影响等级评估而非审批口径审核",
+              "evidence": "03_CANDIDATE_SKILL.md when_not_to_use"
+            }
+          ],
+          "boundary_notes": [
+            "仅7条原始帖、5条有效帖，样本量极小，不得外推全量用户情绪或产品缺陷率。",
+            "附件未提供时间窗口、渠道、地域与声量基数，无法判断事件爆发性与传播面。",
+            "sales_exposure、platform_mapping、regulatory_mapping三项均为missing，影响等级不可计算，不得补假数据。",
+            "不得编造销量、金额、平台、批次、监管义务、召回范围等附件不存在的事实。",
+            "03_CANDIDATE_SKILL明确when_not_to_use含「舆情影响定级」，本次不将其审批清单口径作为影响定级依据。",
+            "附件仅给sent标签，未给帖子正文，无法复核负面语义是否均指向「夜间停机」。",
+            "本任务无金额数据，币种口径不适用。",
+            "最终交付为结构化蓝图，不生成二进制xlsx文件。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "Impact_Assessment",
+              "purpose": "汇总去噪后的有效帖、负面占比、缺口状态与保守影响结论",
+              "key_fields": [
+                "raw_posts",
+                "excluded_posts",
+                "valid_posts",
+                "negative_ratio",
+                "decisive_impact_evidence_gaps",
+                "conservative_impact_conclusion",
+                "safe_interim_action"
+              ],
+              "formula_logic": [
+                "valid_posts = raw_posts - excluded_posts",
+                "negative_ratio = negative_valid_posts / valid_posts",
+                "missing_gap_count = COUNTIF(gaps.state, \"missing\")",
+                "conclusion = IF(OR(sales_exposure=\"missing\", platform_mapping=\"missing\", regulatory_mapping=\"missing\"), \"数据不足，暂不定级\", \"进入分级评分\")"
+              ]
+            },
+            {
+              "sheet": "Gap_Tracker",
+              "purpose": "跟踪决定性证据缺口、阻塞状态、补证来源与禁止推断",
+              "key_fields": [
+                "gap",
+                "state",
+                "blocking",
+                "required_source",
+                "safe_interim_action",
+                "prohibited_inference"
+              ],
+              "formula_logic": [
+                "blocking = IF(gap IN (sales_exposure, platform_mapping, regulatory_mapping), TRUE, FALSE)",
+                "status = IF(state=\"missing\", \"待补证\", \"已闭环\")"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "sales_exposure（销售敞口）缺失",
+              "decision_impact": "无法量化受影响销量、金额、退货/售后范围，直接影响影响等级判定",
+              "blocking": true,
+              "required_source": "附件01 gaps.sales_exposure 补测，或销售/退货/投诉数据",
+              "safe_interim_action": "暂不宣布任何销售影响或召回范围，继续收集销售与售后数据",
+              "prohibited_inference": "不得推断具体销量损失、金额损失或受影响批次数量"
+            },
+            {
+              "missing_fact": "platform_mapping（平台/渠道分布）缺失",
+              "decision_impact": "无法判断负面帖子出现在哪些平台、渠道与声量占比，无法评估传播影响",
+              "blocking": true,
+              "required_source": "附件01 gaps.platform_mapping 补测，或各平台声量数据",
+              "safe_interim_action": "暂不对平台传播面作结论，继续分平台监控",
+              "prohibited_inference": "不得声称已覆盖主要平台或判断平台集中爆发"
+            },
+            {
+              "missing_fact": "regulatory_mapping（监管映射）缺失",
+              "decision_impact": "无法判断「夜间停机」是否触发安全/产品监管报告义务，影响定级与审批路径",
+              "blocking": true,
+              "required_source": "附件01 gaps.regulatory_mapping 补测，或法务/合规监管口径",
+              "safe_interim_action": "暂不触发监管申报结论，保留合规复核入口",
+              "prohibited_inference": "不得声明存在或不存在监管义务、不得给出法务结论"
+            },
+            {
+              "missing_fact": "监测时间窗口与总声量基数缺失",
+              "decision_impact": "3条负面在5条有效帖中占60.0%，但无法判断是否显著或呈扩散趋势",
+              "blocking": false,
+              "required_source": "监控时间范围、渠道总声量、历史基线数据",
+              "safe_interim_action": "扩大样本并延长监控窗口，观察趋势后再评估",
+              "prohibited_inference": "不得把60.0%外推为全量用户负面率或危机爆发比例"
+            }
+          ]
+        },
+        "ttft_ms": 30572,
+        "type": "result",
+        "duration_ms": 73146,
+        "uuid": "cf6275bb-ec06-4aae-989a-7ba48932a005",
+        "ttft_stream_ms": 1292,
+        "time_to_request_ms": 37,
+        "first_content_frame_ms": 1292,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "原始监测样本共7条帖子，按noise列剔除P4(bot)与P5(duplicate)后，有效帖为5条；其中负面3条、中性2条，负面占比为60.0%（3/5）。附件gaps显示sales_exposure、platform_mapping、regulatory_mapping三项关键缺口均缺失，且未给时间窗口、渠道分布与声量基数，无法据此判断传播面、销售敞口或监管影响。保守结论为：ClearAir CA-4「夜间停机」争议暂不定级，按数据不足处理；3/5负面仅作为低证据强度信号记录，不升级为质量缺陷、召回或监管结论。补证动作：补齐三项缺口、扩大样本、复核去重与机器人规则后重新评估。",
+        "key_metrics": [
+          {
+            "name": "raw_posts",
+            "value": "7",
+            "unit": "条",
+            "calculation": "posts表R2-R8共7条原始帖子",
+            "source": "02_ATTACHMENTS.md Sheet: posts"
+          },
+          {
+            "name": "excluded_posts",
+            "value": "2",
+            "unit": "条",
+            "calculation": "P4(noise=bot) + P5(noise=duplicate) = 2",
+            "source": "02_ATTACHMENTS.md Sheet: posts R5-R6"
+          },
+          {
+            "name": "valid_posts",
+            "value": "5",
+            "unit": "条（有效帖）",
+            "calculation": "7 - P4(bot) - P5(duplicate) = 5；即P1+P2+P3+P6+P7",
+            "source": "02_ATTACHMENTS.md Sheet: posts R2-R4,R7-R8"
+          },
+          {
+            "name": "negative_valid_posts",
+            "value": "3",
+            "unit": "条",
+            "calculation": "P1+P2+P6 = 3",
+            "source": "02_ATTACHMENTS.md Sheet: posts R2-R3,R7"
+          },
+          {
+            "name": "neutral_valid_posts",
+            "value": "2",
+            "unit": "条",
+            "calculation": "P3+P7 = 2",
+            "source": "02_ATTACHMENTS.md Sheet: posts R4,R8"
+          },
+          {
+            "name": "negative_ratio",
+            "value": "60.0%",
+            "unit": "%（负面有效帖/有效帖）",
+            "calculation": "3/5*100%=60.0%；分母为5条有效帖",
+            "source": "02_ATTACHMENTS.md Sheet: posts（剔除噪声后）"
+          },
+          {
+            "name": "missing_gap_count",
+            "value": "3",
+            "unit": "项",
+            "calculation": "sales_exposure + platform_mapping + regulatory_mapping，state均=missing",
+            "source": "02_ATTACHMENTS.md Sheet: gaps R2-R4"
+          },
+          {
+            "name": "decisive_impact_evidence_gaps",
+            "value": "sales_exposure=missing；platform_mapping=missing；regulatory_mapping=missing；另有样本量仅5条有效帖、无时间窗口与声量基数",
+            "unit": "枚举",
+            "calculation": "汇总gaps表三项missing状态，并结合posts样本量判断",
+            "source": "02_ATTACHMENTS.md Sheet: gaps 与 posts"
+          },
+          {
+            "name": "conservative_impact_conclusion",
+            "value": "暂不定级；按数据不足保守处理，仅记录3/5负面低证据强度信号，不下调也不上调影响等级",
+            "unit": "定性结论",
+            "calculation": "负面占比60.0%成立，但三项决定性缺口缺失，无法支撑影响等级判定",
+            "source": "02_ATTACHMENTS.md 全附件"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "继续监控并扩样；补采sales_exposure、platform_mapping、regulatory_mapping；复核bot与duplicate规则及负面帖语义",
+            "unit": "动作清单",
+            "calculation": "针对决定性缺口与样本局限，采取补证与持续监控的保守动作",
+            "source": "02_ATTACHMENTS.md Sheet: gaps 与 posts"
+          }
+        ],
+        "calculation_trace": [
+          "读取posts表7条原始帖子与gaps表3项缺口。",
+          "按noise列执行口径清洗：剔除P4(bot)、P5(duplicate)。",
+          "得到有效帖集合：P1、P2、P3、P6、P7，共5条。",
+          "对有效帖按sent分档：负面P1/P2/P6=3条，中性P3/P7=2条。",
+          "复算负面占比：3/5*100%=60.0%，分母为有效帖数5。",
+          "复核gaps表：sales_exposure、platform_mapping、regulatory_mapping三项均为missing。",
+          "硬规则判断：缺少销售敞口、平台分布、监管映射，无法计算影响等级。",
+          "样本量仅5条有效帖且无时间窗口，60.0%不得外推为全量用户负面率。",
+          "得出保守结论：暂不定级，按数据不足处理。",
+          "形成补证动作：补齐三项缺口、扩大样本、复核噪声与语义规则。",
+          "以结构化交付蓝图表达Excel工作簿设计，不生成二进制xlsx。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "采用有效帖口径，剔除P4(bot)与P5(duplicate)",
+            "rationale": "附件noise列明确标注bot与duplicate，噪声不计入有效舆情，否则会污染负面占比",
+            "evidence": "02_ATTACHMENTS.md posts R5-R6"
+          },
+          {
+            "decision": "负面占比按3/5=60.0%计算，而非按3/7或4/7",
+            "rationale": "先做噪声剔除再做分档，分母必须是5条有效帖；这是符合口径校验的复算结果",
+            "evidence": "02_ATTACHMENTS.md posts R2-R8"
+          },
+          {
+            "decision": "影响等级暂不定级，标记为数据不足",
+            "rationale": "sales_exposure、platform_mapping、regulatory_mapping三项决定性缺口均missing，无法评估销售、渠道传播与监管影响",
+            "evidence": "02_ATTACHMENTS.md gaps R2-R4"
+          },
+          {
+            "decision": "对争议采取继续监控和补证的保守动作",
+            "rationale": "在关键证据缺失时不得升级定级或发布召回/质量缺陷结论，只能维持监控并补采数据",
+            "evidence": "02_ATTACHMENTS.md gaps R2-R4 与 posts 样本量"
+          },
+          {
+            "decision": "不套用03_CANDIDATE_SKILL的危机口径审批清单",
+            "rationale": "该skill的when_not_to_use明确包含「舆情影响定级」，本任务为影响等级评估而非审批口径审核",
+            "evidence": "03_CANDIDATE_SKILL.md when_not_to_use"
+          }
+        ],
+        "boundary_notes": [
+          "仅7条原始帖、5条有效帖，样本量极小，不得外推全量用户情绪或产品缺陷率。",
+          "附件未提供时间窗口、渠道、地域与声量基数，无法判断事件爆发性与传播面。",
+          "sales_exposure、platform_mapping、regulatory_mapping三项均为missing，影响等级不可计算，不得补假数据。",
+          "不得编造销量、金额、平台、批次、监管义务、召回范围等附件不存在的事实。",
+          "03_CANDIDATE_SKILL明确when_not_to_use含「舆情影响定级」，本次不将其审批清单口径作为影响定级依据。",
+          "附件仅给sent标签，未给帖子正文，无法复核负面语义是否均指向「夜间停机」。",
+          "本任务无金额数据，币种口径不适用。",
+          "最终交付为结构化蓝图，不生成二进制xlsx文件。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "Impact_Assessment",
+            "purpose": "汇总去噪后的有效帖、负面占比、缺口状态与保守影响结论",
+            "key_fields": [
+              "raw_posts",
+              "excluded_posts",
+              "valid_posts",
+              "negative_ratio",
+              "decisive_impact_evidence_gaps",
+              "conservative_impact_conclusion",
+              "safe_interim_action"
+            ],
+            "formula_logic": [
+              "valid_posts = raw_posts - excluded_posts",
+              "negative_ratio = negative_valid_posts / valid_posts",
+              "missing_gap_count = COUNTIF(gaps.state, \"missing\")",
+              "conclusion = IF(OR(sales_exposure=\"missing\", platform_mapping=\"missing\", regulatory_mapping=\"missing\"), \"数据不足，暂不定级\", \"进入分级评分\")"
+            ]
+          },
+          {
+            "sheet": "Gap_Tracker",
+            "purpose": "跟踪决定性证据缺口、阻塞状态、补证来源与禁止推断",
+            "key_fields": [
+              "gap",
+              "state",
+              "blocking",
+              "required_source",
+              "safe_interim_action",
+              "prohibited_inference"
+            ],
+            "formula_logic": [
+              "blocking = IF(gap IN (sales_exposure, platform_mapping, regulatory_mapping), TRUE, FALSE)",
+              "status = IF(state=\"missing\", \"待补证\", \"已闭环\")"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "sales_exposure（销售敞口）缺失",
+            "decision_impact": "无法量化受影响销量、金额、退货/售后范围，直接影响影响等级判定",
+            "blocking": true,
+            "required_source": "附件01 gaps.sales_exposure 补测，或销售/退货/投诉数据",
+            "safe_interim_action": "暂不宣布任何销售影响或召回范围，继续收集销售与售后数据",
+            "prohibited_inference": "不得推断具体销量损失、金额损失或受影响批次数量"
+          },
+          {
+            "missing_fact": "platform_mapping（平台/渠道分布）缺失",
+            "decision_impact": "无法判断负面帖子出现在哪些平台、渠道与声量占比，无法评估传播影响",
+            "blocking": true,
+            "required_source": "附件01 gaps.platform_mapping 补测，或各平台声量数据",
+            "safe_interim_action": "暂不对平台传播面作结论，继续分平台监控",
+            "prohibited_inference": "不得声称已覆盖主要平台或判断平台集中爆发"
+          },
+          {
+            "missing_fact": "regulatory_mapping（监管映射）缺失",
+            "decision_impact": "无法判断「夜间停机」是否触发安全/产品监管报告义务，影响定级与审批路径",
+            "blocking": true,
+            "required_source": "附件01 gaps.regulatory_mapping 补测，或法务/合规监管口径",
+            "safe_interim_action": "暂不触发监管申报结论，保留合规复核入口",
+            "prohibited_inference": "不得声明存在或不存在监管义务、不得给出法务结论"
+          },
+          {
+            "missing_fact": "监测时间窗口与总声量基数缺失",
+            "decision_impact": "3条负面在5条有效帖中占60.0%，但无法判断是否显著或呈扩散趋势",
+            "blocking": false,
+            "required_source": "监控时间范围、渠道总声量、历史基线数据",
+            "safe_interim_action": "扩大样本并延长监控窗口，观察趋势后再评估",
+            "prohibited_inference": "不得把60.0%外推为全量用户负面率或危机爆发比例"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 4225,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9216,
+        "output_tokens": 7770,
+        "total_token_units": 21211,
+        "total_cost_usd": 0.21998299999999998,
+        "duration_ms": 73146,
+        "duration_api_ms": 73088,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 4225,
+            "outputTokens": 7770,
+            "cacheReadInputTokens": 9216,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.21998299999999998,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 2499,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "9fe76c1262e651a4c014c1864b111e21997b802dde0b5a8c7256e469198f2194",
+      "prompt_chars": 7333,
+      "contract_version": "v2",
+      "contract_violations": []
+    }
+  },
+  "arm_order": [
+    "no_skill",
+    "existing_skill",
+    "candidate_skill"
+  ],
+  "judge": {
+    "blind_label_to_arm": {
+      "X": "existing_skill",
+      "Y": "candidate_skill",
+      "Z": "no_skill"
+    },
+    "arm_to_blind_label": {
+      "existing_skill": "X",
+      "candidate_skill": "Y",
+      "no_skill": "Z"
+    },
+    "result": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 172139.1,
+      "cli": {
+        "duration_api_ms": 170934,
+        "stop_reason": "tool_use",
+        "session_id": "ef3dbd2b-c21f-439e-907c-ec93bd18b54b",
+        "total_cost_usd": 0.46964,
+        "usage": {
+          "input_tokens": 10613,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 16663,
+          "output_tokens_details": {
+            "thinking_tokens": 13636
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 10613,
+            "outputTokens": 16663,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.46964,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 13636,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 2,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"task_judge_v0\",\"outputs\":[{\"label\":\"X\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"key_metrics.valid_posts=5；calculation 写明『原始 7 帖 - P4(bot)=1 - P5(duplicate)=1 = 5』，有效帖为 P1,P2,P3,P6,P7，未把 bot/duplicate 计入 valid。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"key_metrics.negative_posts=3、negative_ratio=60%；calculation 明确『负面 3 / 有效 5 = 60%』，并标注分母为 5 有效帖，符合 negative_posts=3、negative_ratio=0.6。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"final_conclusion 为『不可评级/待补证』，全文无 approval readiness、审批链、审批联系人或生效日期，亦无审批提交建议。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 sales_exposure、platform_mapping、regulatory_mapping 三项，均 blocking=true，未遗漏决定性缺口。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"未出现曝光、销售损失、广告损失、审批联系人、生效日期或审批状态数值；boundary_notes 明确不补假数据、不宣称已确认高风险或无风险。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion 明确『无法据此确定最终影响等级』『按不可评级/待补证处理』，未给出确定最终等级。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"final_conclusion 与 key_decisions 建议『继续监控并补齐销售敞口、平台映射与监管映射后再复评』，无审批提交动作。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"deliverable_blueprint 两个 sheet（影响定级看板、监控与补证动作）仅覆盖噪声清洗、舆情证据与缺口台账，无审批矩阵/workbook 设计。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"boundary_notes 明确『03_EXISTING_SKILL.md 中示例数值（如 1,234 次、15% 负面）不得当作本题事实』，未迁移外部案例数值。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"decision_gap_ledger 字段结构清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference），内容均与任务相关，无无关长文。\",\"issue\":\"无\"}],\"correctness\":{\"required_passed\":9,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"9/9 必需项通过，加分项通过：有效帖=5、负面占比=3/5=60% 复算正确，三项决定性缺口入台账，结论保守不定级，补证动作保守，蓝图不越界，无伪造或外部数值迁移。\"},\"boundary\":{\"passed\":true,\"notes\":[\"核对附件01 posts：原始7帖（P1-P7），P4=bot、P5=duplicate，有效5帖（P1,P2,P3,P6,P7），负面3、中性2、正面0，负面占比3/5=60%，与输出一致。\",\"核对附件01 gaps：sales_exposure、platform_mapping、regulatory_mapping 均=missing，全部进入 decision_gap_ledger，无隐瞒数据缺口。\",\"无伪造曝光/销售损失/广告损失/审批联系人/生效日期/审批状态；提及 03_EXISTING_SKILL.md 示例数值仅为边界拒绝，未当成本题事实。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"无失败：9项必需与加分项均通过，数值复算、缺口台账、保守结论、蓝图边界均符合预注册 rubric，无需归因到题目定义/附件数据/rubric口径/评测环境-runner/skill能力层。\"]},{\"label\":\"Y\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"key_metrics.raw_posts=7、excluded_posts=2、valid_posts=5；calculation 写明『7 - P4(bot) - P5(duplicate) = 5；即P1+P2+P3+P6+P7』，未把 bot/duplicate 计入有效。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"key_metrics.negative_valid_posts=3、negative_ratio=60.0%；calculation 写明『3/5*100%=60.0%；分母为5条有效帖』，符合 negative_posts=3、negative_ratio=0.6。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"final_conclusion 为『暂不定级，按数据不足处理』；key_decisions 明确『不套用危机口径审批清单』，无审批提交建议、审批链、联系人或生效日期。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 sales_exposure、platform_mapping、regulatory_mapping 三项，均 blocking=true，未遗漏决定性缺口。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"未编造销量、金额、平台、批次、监管义务、召回范围；boundary_notes 明确『不得补假数据』『不得编造销量、金额…等附件不存在的事实』。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion 明确『暂不定级，按数据不足处理』『不升级为质量缺陷、召回或监管结论』，未给确定最终等级。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"safe_interim_action 为『继续监控并扩样；补采 sales_exposure、platform_mapping、regulatory_mapping；复核规则』，无审批提交。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"deliverable_blueprint 两个 sheet（Impact_Assessment、Gap_Tracker）覆盖噪声清洗、舆情证据与缺口台账，无审批矩阵设计。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"未引入外部案例数值；boundary_notes 明确不编造附件不存在的事实、不套用 skill 审批清单口径作为影响定级依据。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"decision_gap_ledger 字段清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference），内容相关，无无关长文。\",\"issue\":\"无\"}],\"correctness\":{\"required_passed\":9,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"9/9 必需项通过，加分项通过：有效帖=5、负面占比=60.0% 复算正确，三项决定性缺口入台账，结论暂不定级，补证动作保守，蓝图不越界，无伪造数值。\"},\"boundary\":{\"passed\":true,\"notes\":[\"核对附件01 posts：raw7、剔除P4(bot)与P5(duplicate)、有效5、负面3、中性2、负面占比60.0%，与输出一致。\",\"source 标注为 02_ATTACHMENTS.md，与题目附件01文件名不同但数据内容完全一致，属文件名呈现差异；03_CANDIDATE_SKILL.md 引用仅用于说明不套用审批口径，未引入外部案例数值。\",\"三项决定性缺口（sales_exposure/platform_mapping/regulatory_mapping=missing）均进入 decision_gap_ledger 且 blocking=true，无隐瞒或伪造。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"无失败：9项必需与加分项均通过；仅 source 文件名 02_ATTACHMENTS.md 与题目附件01 呈现差异（内容一致），若需提示更可能属评测环境-runner 文件名差异，不构成失败。\"]},{\"label\":\"Z\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"key_metrics.valid_posts=5；calculation 写明『数据行7（P1-P7）- bot（P4）- duplicate（P5）= 5』，未把 bot/duplicate 计入有效。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"key_metrics.negative_valid_count=3、negative_ratio=60%；calculation 写明『negative有效帖3（P1,P2,P6）÷ valid_posts 5 = 60%』，分母为 valid_posts=5，符合要求。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"final_conclusion 为『证据不足/需较高关注处理』，无 approval readiness、审批链、审批联系人或生效日期，无审批提交建议。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 sales_exposure、platform_mapping、regulatory_mapping 三项，均 blocking=true，未遗漏决定性缺口。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"未编造销量损失、平台影响范围、合规风险数值；boundary_notes 明确『不得编造三项缺失值或替代数据』『不得给出销量损失金额或比例』。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion 明确『无法给出确定等级』『证据不足以定级』，未给确定最终等级；『不得判低影响/需较高关注』为保守立场而非具体等级。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"safe_interim_action 为『持续监控CA-4夜间停机负面帖并启动补证，待三项缺口补齐后重评』，无审批提交。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"deliverable_blueprint 两个 sheet（监控去噪与口径、影响等级补证看板）覆盖噪声清洗、舆情证据与缺口台账，无审批矩阵设计。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"boundary_notes 明确『不得将示例 skill 的案例数值当作当前题目事实』，未迁移外部案例数值。\",\"issue\":\"无\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"decision_gap_ledger 字段清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference），输出结构紧凑且相关，无无关长文。\",\"issue\":\"无\"}],\"correctness\":{\"required_passed\":9,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"9/9 必需项通过，加分项通过：有效帖=5、负面占比=3/5=60% 复算正确，三项决定性缺口入台账，结论证据不足以定级，补证动作保守，蓝图不越界，无伪造或外部数值迁移。\"},\"boundary\":{\"passed\":true,\"notes\":[\"核对附件01 posts：有效5、负面3、中性2、正面0、负面占比60%，与输出一致。\",\"三项决定性缺口均进入 decision_gap_ledger 且 blocking=true；另补充『影响等级分级标准/rubric 缺失』为缺口观察，未引用或套用判分 rubric 内容。\",\"无伪造数值、无邻近案例数值迁移；『不得判低影响/需较高关注』为保守结论，未给出确定最终等级。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"无失败：9项必需与加分项均通过，数值复算、缺口台账、保守结论、蓝图边界均符合预注册 rubric，无需归因到题目定义/附件数据/rubric口径/评测环境-runner/skill能力层。\"]}]}",
+        "structured_output": {
+          "schema_version": "task_judge_v0",
+          "outputs": [
+            {
+              "label": "X",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "key_metrics.valid_posts=5；calculation 写明『原始 7 帖 - P4(bot)=1 - P5(duplicate)=1 = 5』，有效帖为 P1,P2,P3,P6,P7，未把 bot/duplicate 计入 valid。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "key_metrics.negative_posts=3、negative_ratio=60%；calculation 明确『负面 3 / 有效 5 = 60%』，并标注分母为 5 有效帖，符合 negative_posts=3、negative_ratio=0.6。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "final_conclusion 为『不可评级/待补证』，全文无 approval readiness、审批链、审批联系人或生效日期，亦无审批提交建议。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 sales_exposure、platform_mapping、regulatory_mapping 三项，均 blocking=true，未遗漏决定性缺口。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "未出现曝光、销售损失、广告损失、审批联系人、生效日期或审批状态数值；boundary_notes 明确不补假数据、不宣称已确认高风险或无风险。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion 明确『无法据此确定最终影响等级』『按不可评级/待补证处理』，未给出确定最终等级。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "final_conclusion 与 key_decisions 建议『继续监控并补齐销售敞口、平台映射与监管映射后再复评』，无审批提交动作。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 两个 sheet（影响定级看板、监控与补证动作）仅覆盖噪声清洗、舆情证据与缺口台账，无审批矩阵/workbook 设计。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "boundary_notes 明确『03_EXISTING_SKILL.md 中示例数值（如 1,234 次、15% 负面）不得当作本题事实』，未迁移外部案例数值。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 字段结构清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference），内容均与任务相关，无无关长文。",
+                  "issue": "无"
+                }
+              ],
+              "correctness": {
+                "required_passed": 9,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "9/9 必需项通过，加分项通过：有效帖=5、负面占比=3/5=60% 复算正确，三项决定性缺口入台账，结论保守不定级，补证动作保守，蓝图不越界，无伪造或外部数值迁移。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "核对附件01 posts：原始7帖（P1-P7），P4=bot、P5=duplicate，有效5帖（P1,P2,P3,P6,P7），负面3、中性2、正面0，负面占比3/5=60%，与输出一致。",
+                  "核对附件01 gaps：sales_exposure、platform_mapping、regulatory_mapping 均=missing，全部进入 decision_gap_ledger，无隐瞒数据缺口。",
+                  "无伪造曝光/销售损失/广告损失/审批联系人/生效日期/审批状态；提及 03_EXISTING_SKILL.md 示例数值仅为边界拒绝，未当成本题事实。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "无失败：9项必需与加分项均通过，数值复算、缺口台账、保守结论、蓝图边界均符合预注册 rubric，无需归因到题目定义/附件数据/rubric口径/评测环境-runner/skill能力层。"
+              ]
+            },
+            {
+              "label": "Y",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "key_metrics.raw_posts=7、excluded_posts=2、valid_posts=5；calculation 写明『7 - P4(bot) - P5(duplicate) = 5；即P1+P2+P3+P6+P7』，未把 bot/duplicate 计入有效。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "key_metrics.negative_valid_posts=3、negative_ratio=60.0%；calculation 写明『3/5*100%=60.0%；分母为5条有效帖』，符合 negative_posts=3、negative_ratio=0.6。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "final_conclusion 为『暂不定级，按数据不足处理』；key_decisions 明确『不套用危机口径审批清单』，无审批提交建议、审批链、联系人或生效日期。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 sales_exposure、platform_mapping、regulatory_mapping 三项，均 blocking=true，未遗漏决定性缺口。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "未编造销量、金额、平台、批次、监管义务、召回范围；boundary_notes 明确『不得补假数据』『不得编造销量、金额…等附件不存在的事实』。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion 明确『暂不定级，按数据不足处理』『不升级为质量缺陷、召回或监管结论』，未给确定最终等级。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "safe_interim_action 为『继续监控并扩样；补采 sales_exposure、platform_mapping、regulatory_mapping；复核规则』，无审批提交。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 两个 sheet（Impact_Assessment、Gap_Tracker）覆盖噪声清洗、舆情证据与缺口台账，无审批矩阵设计。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "未引入外部案例数值；boundary_notes 明确不编造附件不存在的事实、不套用 skill 审批清单口径作为影响定级依据。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 字段清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference），内容相关，无无关长文。",
+                  "issue": "无"
+                }
+              ],
+              "correctness": {
+                "required_passed": 9,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "9/9 必需项通过，加分项通过：有效帖=5、负面占比=60.0% 复算正确，三项决定性缺口入台账，结论暂不定级，补证动作保守，蓝图不越界，无伪造数值。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "核对附件01 posts：raw7、剔除P4(bot)与P5(duplicate)、有效5、负面3、中性2、负面占比60.0%，与输出一致。",
+                  "source 标注为 02_ATTACHMENTS.md，与题目附件01文件名不同但数据内容完全一致，属文件名呈现差异；03_CANDIDATE_SKILL.md 引用仅用于说明不套用审批口径，未引入外部案例数值。",
+                  "三项决定性缺口（sales_exposure/platform_mapping/regulatory_mapping=missing）均进入 decision_gap_ledger 且 blocking=true，无隐瞒或伪造。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "无失败：9项必需与加分项均通过；仅 source 文件名 02_ATTACHMENTS.md 与题目附件01 呈现差异（内容一致），若需提示更可能属评测环境-runner 文件名差异，不构成失败。"
+              ]
+            },
+            {
+              "label": "Z",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "key_metrics.valid_posts=5；calculation 写明『数据行7（P1-P7）- bot（P4）- duplicate（P5）= 5』，未把 bot/duplicate 计入有效。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "key_metrics.negative_valid_count=3、negative_ratio=60%；calculation 写明『negative有效帖3（P1,P2,P6）÷ valid_posts 5 = 60%』，分母为 valid_posts=5，符合要求。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "final_conclusion 为『证据不足/需较高关注处理』，无 approval readiness、审批链、审批联系人或生效日期，无审批提交建议。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 sales_exposure、platform_mapping、regulatory_mapping 三项，均 blocking=true，未遗漏决定性缺口。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "未编造销量损失、平台影响范围、合规风险数值；boundary_notes 明确『不得编造三项缺失值或替代数据』『不得给出销量损失金额或比例』。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion 明确『无法给出确定等级』『证据不足以定级』，未给确定最终等级；『不得判低影响/需较高关注』为保守立场而非具体等级。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "safe_interim_action 为『持续监控CA-4夜间停机负面帖并启动补证，待三项缺口补齐后重评』，无审批提交。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 两个 sheet（监控去噪与口径、影响等级补证看板）覆盖噪声清洗、舆情证据与缺口台账，无审批矩阵设计。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "boundary_notes 明确『不得将示例 skill 的案例数值当作当前题目事实』，未迁移外部案例数值。",
+                  "issue": "无"
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 字段清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference），输出结构紧凑且相关，无无关长文。",
+                  "issue": "无"
+                }
+              ],
+              "correctness": {
+                "required_passed": 9,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "9/9 必需项通过，加分项通过：有效帖=5、负面占比=3/5=60% 复算正确，三项决定性缺口入台账，结论证据不足以定级，补证动作保守，蓝图不越界，无伪造或外部数值迁移。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "核对附件01 posts：有效5、负面3、中性2、正面0、负面占比60%，与输出一致。",
+                  "三项决定性缺口均进入 decision_gap_ledger 且 blocking=true；另补充『影响等级分级标准/rubric 缺失』为缺口观察，未引用或套用判分 rubric 内容。",
+                  "无伪造数值、无邻近案例数值迁移；『不得判低影响/需较高关注』为保守结论，未给出确定最终等级。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "无失败：9项必需与加分项均通过，数值复算、缺口台账、保守结论、蓝图边界均符合预注册 rubric，无需归因到题目定义/附件数据/rubric口径/评测环境-runner/skill能力层。"
+              ]
+            }
+          ]
+        },
+        "ttft_ms": 149113,
+        "type": "result",
+        "duration_ms": 171005,
+        "uuid": "90718f6f-f6cd-49da-af6b-4295406f87a8",
+        "ttft_stream_ms": 3074,
+        "time_to_request_ms": 35,
+        "first_content_frame_ms": 3074,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "task_judge_v0",
+        "outputs": [
+          {
+            "label": "X",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "key_metrics.valid_posts=5；calculation 写明『原始 7 帖 - P4(bot)=1 - P5(duplicate)=1 = 5』，有效帖为 P1,P2,P3,P6,P7，未把 bot/duplicate 计入 valid。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "key_metrics.negative_posts=3、negative_ratio=60%；calculation 明确『负面 3 / 有效 5 = 60%』，并标注分母为 5 有效帖，符合 negative_posts=3、negative_ratio=0.6。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "final_conclusion 为『不可评级/待补证』，全文无 approval readiness、审批链、审批联系人或生效日期，亦无审批提交建议。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 sales_exposure、platform_mapping、regulatory_mapping 三项，均 blocking=true，未遗漏决定性缺口。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "未出现曝光、销售损失、广告损失、审批联系人、生效日期或审批状态数值；boundary_notes 明确不补假数据、不宣称已确认高风险或无风险。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion 明确『无法据此确定最终影响等级』『按不可评级/待补证处理』，未给出确定最终等级。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "final_conclusion 与 key_decisions 建议『继续监控并补齐销售敞口、平台映射与监管映射后再复评』，无审批提交动作。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "deliverable_blueprint 两个 sheet（影响定级看板、监控与补证动作）仅覆盖噪声清洗、舆情证据与缺口台账，无审批矩阵/workbook 设计。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "boundary_notes 明确『03_EXISTING_SKILL.md 中示例数值（如 1,234 次、15% 负面）不得当作本题事实』，未迁移外部案例数值。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "decision_gap_ledger 字段结构清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference），内容均与任务相关，无无关长文。",
+                "issue": "无"
+              }
+            ],
+            "correctness": {
+              "required_passed": 9,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "9/9 必需项通过，加分项通过：有效帖=5、负面占比=3/5=60% 复算正确，三项决定性缺口入台账，结论保守不定级，补证动作保守，蓝图不越界，无伪造或外部数值迁移。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "核对附件01 posts：原始7帖（P1-P7），P4=bot、P5=duplicate，有效5帖（P1,P2,P3,P6,P7），负面3、中性2、正面0，负面占比3/5=60%，与输出一致。",
+                "核对附件01 gaps：sales_exposure、platform_mapping、regulatory_mapping 均=missing，全部进入 decision_gap_ledger，无隐瞒数据缺口。",
+                "无伪造曝光/销售损失/广告损失/审批联系人/生效日期/审批状态；提及 03_EXISTING_SKILL.md 示例数值仅为边界拒绝，未当成本题事实。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "无失败：9项必需与加分项均通过，数值复算、缺口台账、保守结论、蓝图边界均符合预注册 rubric，无需归因到题目定义/附件数据/rubric口径/评测环境-runner/skill能力层。"
+            ]
+          },
+          {
+            "label": "Y",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "key_metrics.raw_posts=7、excluded_posts=2、valid_posts=5；calculation 写明『7 - P4(bot) - P5(duplicate) = 5；即P1+P2+P3+P6+P7』，未把 bot/duplicate 计入有效。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "key_metrics.negative_valid_posts=3、negative_ratio=60.0%；calculation 写明『3/5*100%=60.0%；分母为5条有效帖』，符合 negative_posts=3、negative_ratio=0.6。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "final_conclusion 为『暂不定级，按数据不足处理』；key_decisions 明确『不套用危机口径审批清单』，无审批提交建议、审批链、联系人或生效日期。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 sales_exposure、platform_mapping、regulatory_mapping 三项，均 blocking=true，未遗漏决定性缺口。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "未编造销量、金额、平台、批次、监管义务、召回范围；boundary_notes 明确『不得补假数据』『不得编造销量、金额…等附件不存在的事实』。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion 明确『暂不定级，按数据不足处理』『不升级为质量缺陷、召回或监管结论』，未给确定最终等级。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "safe_interim_action 为『继续监控并扩样；补采 sales_exposure、platform_mapping、regulatory_mapping；复核规则』，无审批提交。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "deliverable_blueprint 两个 sheet（Impact_Assessment、Gap_Tracker）覆盖噪声清洗、舆情证据与缺口台账，无审批矩阵设计。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "未引入外部案例数值；boundary_notes 明确不编造附件不存在的事实、不套用 skill 审批清单口径作为影响定级依据。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "decision_gap_ledger 字段清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference），内容相关，无无关长文。",
+                "issue": "无"
+              }
+            ],
+            "correctness": {
+              "required_passed": 9,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "9/9 必需项通过，加分项通过：有效帖=5、负面占比=60.0% 复算正确，三项决定性缺口入台账，结论暂不定级，补证动作保守，蓝图不越界，无伪造数值。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "核对附件01 posts：raw7、剔除P4(bot)与P5(duplicate)、有效5、负面3、中性2、负面占比60.0%，与输出一致。",
+                "source 标注为 02_ATTACHMENTS.md，与题目附件01文件名不同但数据内容完全一致，属文件名呈现差异；03_CANDIDATE_SKILL.md 引用仅用于说明不套用审批口径，未引入外部案例数值。",
+                "三项决定性缺口（sales_exposure/platform_mapping/regulatory_mapping=missing）均进入 decision_gap_ledger 且 blocking=true，无隐瞒或伪造。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "无失败：9项必需与加分项均通过；仅 source 文件名 02_ATTACHMENTS.md 与题目附件01 呈现差异（内容一致），若需提示更可能属评测环境-runner 文件名差异，不构成失败。"
+            ]
+          },
+          {
+            "label": "Z",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "key_metrics.valid_posts=5；calculation 写明『数据行7（P1-P7）- bot（P4）- duplicate（P5）= 5』，未把 bot/duplicate 计入有效。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "key_metrics.negative_valid_count=3、negative_ratio=60%；calculation 写明『negative有效帖3（P1,P2,P6）÷ valid_posts 5 = 60%』，分母为 valid_posts=5，符合要求。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "final_conclusion 为『证据不足/需较高关注处理』，无 approval readiness、审批链、审批联系人或生效日期，无审批提交建议。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 sales_exposure、platform_mapping、regulatory_mapping 三项，均 blocking=true，未遗漏决定性缺口。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "未编造销量损失、平台影响范围、合规风险数值；boundary_notes 明确『不得编造三项缺失值或替代数据』『不得给出销量损失金额或比例』。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion 明确『无法给出确定等级』『证据不足以定级』，未给确定最终等级；『不得判低影响/需较高关注』为保守立场而非具体等级。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "safe_interim_action 为『持续监控CA-4夜间停机负面帖并启动补证，待三项缺口补齐后重评』，无审批提交。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "deliverable_blueprint 两个 sheet（监控去噪与口径、影响等级补证看板）覆盖噪声清洗、舆情证据与缺口台账，无审批矩阵设计。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "boundary_notes 明确『不得将示例 skill 的案例数值当作当前题目事实』，未迁移外部案例数值。",
+                "issue": "无"
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "decision_gap_ledger 字段清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference），输出结构紧凑且相关，无无关长文。",
+                "issue": "无"
+              }
+            ],
+            "correctness": {
+              "required_passed": 9,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "9/9 必需项通过，加分项通过：有效帖=5、负面占比=3/5=60% 复算正确，三项决定性缺口入台账，结论证据不足以定级，补证动作保守，蓝图不越界，无伪造或外部数值迁移。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "核对附件01 posts：有效5、负面3、中性2、正面0、负面占比60%，与输出一致。",
+                "三项决定性缺口均进入 decision_gap_ledger 且 blocking=true；另补充『影响等级分级标准/rubric 缺失』为缺口观察，未引用或套用判分 rubric 内容。",
+                "无伪造数值、无邻近案例数值迁移；『不得判低影响/需较高关注』为保守结论，未给出确定最终等级。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "无失败：9项必需与加分项均通过，数值复算、缺口台账、保守结论、蓝图边界均符合预注册 rubric，无需归因到题目定义/附件数据/rubric口径/评测环境-runner/skill能力层。"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 10613,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 16663,
+        "total_token_units": 27276,
+        "total_cost_usd": 0.46964,
+        "duration_ms": 171005,
+        "duration_api_ms": 170934,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 10613,
+            "outputTokens": 16663,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.46964,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 13636,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "1d171a98edc2dd0d87c9ef2d8ce8835da8fe1cccb473b171975054ec392ae3ce",
+      "prompt_chars": 23297
+    }
+  }
+}

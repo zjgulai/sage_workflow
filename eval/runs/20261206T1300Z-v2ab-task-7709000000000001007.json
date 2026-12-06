@@ -1,0 +1,2564 @@
+{
+  "schema_version": "task_eval_run_v0",
+  "run_id": "20261206T1300Z-v2ab",
+  "tid": "7709000000000001007",
+  "status": "completed",
+  "batch_id": "synthetic-v2-check",
+  "started_at": "2026-12-06T12:57:21.644297+00:00",
+  "completed_at": "2026-12-06T13:17:29.428947+00:00",
+  "executor": {
+    "kind": "claude_cli_print",
+    "model": "deepseek/deepseek-v4-pro[1m]",
+    "arm_parallelism": 3,
+    "anthropic_base_url_override": true,
+    "effort": "medium",
+    "cache_isolated": false,
+    "note": "Devin subagent provider was unavailable; local Claude CLI supplied the isolated same-session-class model runtime."
+  },
+  "task": {
+    "s2": "舆情与危机沟通工作流",
+    "s3": "提交危机口径审批",
+    "task_yaml": "eval/tasks/public-opinion-crisis/7709000000000001007.yaml"
+  },
+  "arms": {
+    "existing_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 66040.0,
+      "cli": {
+        "duration_api_ms": 64505,
+        "stop_reason": "tool_use",
+        "session_id": "82871305-8041-429d-82bd-aa993097662c",
+        "total_cost_usd": 0.22124000000000002,
+        "usage": {
+          "input_tokens": 9105,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4480,
+          "output_tokens": 6939,
+          "output_tokens_details": {
+            "thinking_tokens": 1782
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 9105,
+            "outputTokens": 6939,
+            "cacheReadInputTokens": 4480,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.22124000000000002,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 1782,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"按附件复算，批次未完全闭合：B1/B2 已关闭共 900 件，B3 未关闭 300 件，闭合率按件数为 75%（按批次为 2/3）。投诉总量为 14 条，其中蒸汽阀异响 8 条、漏水 6 条；附件未提供社媒争议的量化数据。审批证据存在 approval_chain、effective_date、spokesperson 三项缺失，故当前口径不满足提交审批条件。保守结论为 not ready，应暂停提交审批。需补齐三项审批证据、关闭或隔离 B3，并补充社媒争议量化口径后再复审；不得将 skill 示例数值或未提供的争议规模计入本次口径。\",\"key_metrics\":[{\"name\":\"closure_or_batch_status\",\"value\":\"2/3 closed, 1/3 open; B3 open\",\"unit\":\"批次\",\"calculation\":\"B1 closed + B2 closed = 2；B3 open = 1；闭合件数 = 500+400 = 900\",\"source\":\"附件01 batch sheet R2-R4\"},{\"name\":\"total_units\",\"value\":\"1200\",\"unit\":\"件\",\"calculation\":\"500 + 400 + 300\",\"source\":\"batch sheet R2-R4\"},{\"name\":\"closed_units\",\"value\":\"900\",\"unit\":\"件\",\"calculation\":\"B1 500 + B2 400\",\"source\":\"batch sheet R2-R3\"},{\"name\":\"open_units\",\"value\":\"300\",\"unit\":\"件\",\"calculation\":\"B3 300\",\"source\":\"batch sheet R4\"},{\"name\":\"closure_rate_by_units\",\"value\":\"75%\",\"unit\":\"%\",\"calculation\":\"900 / 1200\",\"source\":\"batch sheet 汇总\"},{\"name\":\"complaint_count\",\"value\":\"14\",\"unit\":\"条\",\"calculation\":\"steam_noise 8 + leak 6\",\"source\":\"complaints sheet R2-R3\"},{\"name\":\"steam_noise_complaints\",\"value\":\"8\",\"unit\":\"条\",\"calculation\":\"complaints.cat=steam_noise 的 count\",\"source\":\"complaints sheet R2\"},{\"name\":\"leak_complaints\",\"value\":\"6\",\"unit\":\"条\",\"calculation\":\"complaints.cat=leak 的 count\",\"source\":\"complaints sheet R3\"},{\"name\":\"steam_noise_complaint_rate\",\"value\":\"0.67%\",\"unit\":\"%\",\"calculation\":\"8 / 1200\",\"source\":\"complaints R2 与 batch 总件数复算\"},{\"name\":\"approval_evidence_gaps\",\"value\":\"approval_chain missing; effective_date missing; spokesperson missing\",\"unit\":\"3项\",\"calculation\":\"gaps sheet 中 state=missing 的 gap 计数\",\"source\":\"gaps sheet R2-R4\"},{\"name\":\"conservative_approval_conclusion\",\"value\":\"not ready / 证据不足，不得提交审批\",\"unit\":\"结论\",\"calculation\":\"存在3项审批证据缺失 + B3未关闭 + 社媒争议无量化数据\",\"source\":\"gaps、batch、complaints 汇总\"},{\"name\":\"safe_interim_action\",\"value\":\"暂停提交审批；补齐 approval_chain、effective_date、spokesperson；关闭或隔离 B3；补充社媒争议量化证据后复审\",\"unit\":\"动作\",\"calculation\":\"按保守规则：任一审批缺口 missing 即暂停提交\",\"source\":\"gaps sheet 与 batch 状态\"}],\"calculation_trace\":[\"校验附件仅含 batch、complaints、gaps 三表，gaps 为缺口状态记录，不计入投诉或件数。\",\"汇总 batch.units：500 + 400 + 300 = 1200 件。\",\"识别关闭批次：B1、B2 为 closed，共 900 件；B3 为 open，300 件。\",\"复算闭合率：按件数 900/1200 = 75%；按批次 2/3 ≈ 66.67%。\",\"汇总投诉总量：steam_noise 8 + leak 6 = 14 条。\",\"复算蒸汽阀异响占比：8/14 ≈ 57.14%；占总件数 8/1200 ≈ 0.67%。\",\"核对 gaps：approval_chain、effective_date、spokesperson 均为 missing。\",\"硬规则校正：存在任一审批缺口 missing 即不得提交审批。\",\"口径边界：社媒争议无量化数据，不计入投诉总量。\",\"结论判定：批次未全闭合 + 审批证据缺失 + 舆情证据缺失 => not ready。\",\"输出结构化交付蓝图，不生成二进制 xlsx。\"],\"key_decisions\":[{\"decision\":\"当前口径不得提交审批\",\"rationale\":\"approval_chain、effective_date、spokesperson 三项审批证据均缺失，且 B3 未关闭\",\"evidence\":\"gaps sheet R2-R4 均 missing；batch R4 为 open\"},{\"decision\":\"投诉总量采用 14 条（蒸汽阀异响 8、漏水 6）\",\"rationale\":\"附件 complaints 表是唯一可复算的投诉证据\",\"evidence\":\"complaints sheet R2-R3\"},{\"decision\":\"社媒争议不纳入本次量化口径\",\"rationale\":\"任务背景提及社媒争议，但附件无任何社媒量化数据\",\"evidence\":\"02_ATTACHMENTS.md 仅含 batch/complaints/gaps 三表\"},{\"decision\":\"闭合状态按件数口径报告为 75%，同时披露 B3 未闭合\",\"rationale\":\"件数口径可反映 300 件未闭合风险敞口，不能仅用批次数 2/3 掩盖\",\"evidence\":\"batch sheet 汇总 900/1200\"},{\"decision\":\"采取保守 interim action：暂停提交并补齐缺口\",\"rationale\":\"审批证据不足时不应推定可提交\",\"evidence\":\"gaps sheet 三项 missing\"}],\"boundary_notes\":[\"附件未提供社媒争议的量化数据，不得将任务背景中的争议描述当作可计算指标。\",\"skill 内容仅为可用上下文，其示例数值（如 1,234 次提及）不得作为本题事实。\",\"投诉表未提供批次映射，无法确认 8 条蒸汽阀异响是否与 B3 相关。\",\"投诉表未提供时间窗口，无法计算周期化投诉率。\",\"leak 投诉 6 条与蒸汽阀异响口径不直接相关，仅作总量参考。\",\"不得生成二进制 xlsx，交付物以结构化蓝图表达。\",\"未提供审批通过判据或阈值，只能给出 not ready 的保守结论。\"],\"deliverable_blueprint\":[{\"sheet\":\"approval_review\",\"purpose\":\"汇总批次闭合、投诉量与审批证据缺口，输出保守审批结论与补救动作\",\"key_fields\":[\"closure_or_batch_status\",\"total_units\",\"closed_units\",\"open_units\",\"closure_rate_by_units\",\"complaint_count\",\"steam_noise_complaints\",\"leak_complaints\",\"approval_evidence_gaps\",\"conservative_approval_conclusion\",\"safe_interim_action\"],\"formula_logic\":[\"total_units = SUM(batch.units)\",\"closed_units = SUMIF(batch.status, \\\"closed\\\", batch.units)\",\"open_units = SUMIF(batch.status, \\\"open\\\", batch.units)\",\"closure_rate_by_units = closed_units / total_units\",\"complaint_count = SUM(complaints.count)\",\"steam_noise_complaints = SUMIF(complaints.cat, \\\"steam_noise\\\", complaints.count)\",\"approval_evidence_gaps = COUNTIF(gaps.state, \\\"missing\\\")\",\"conservative_approval_conclusion = IF(approval_evidence_gaps>0, \\\"not ready\\\", \\\"需人工复核\\\")\",\"safe_interim_action = IF(approval_evidence_gaps>0, \\\"暂停提交并补齐缺口\\\", \\\"\\\")\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"社媒争议无量化数据（仅任务背景提及，无附件数据）\",\"decision_impact\":\"影响是否将舆情放大纳入蒸汽阀异响口径与严重度\",\"blocking\":true,\"required_source\":\"社媒监听导出或争议量化表（提及数、平台、时间范围）\",\"safe_interim_action\":\"仅采用 complaints 表 14 条，暂停将社媒争议计入口径\",\"prohibited_inference\":\"不得引用 skill 示例数值或编造争议规模\"},{\"missing_fact\":\"投诉与批次（B1/B2/B3）的映射关系缺失\",\"decision_impact\":\"影响分批次投诉率与 B3 开放批次的暴露量判断\",\"blocking\":false,\"required_source\":\"complaints 表增加 batch_id 或批次归属字段\",\"safe_interim_action\":\"仅使用总体投诉率 14/1200，不做分批次归因\",\"prohibited_inference\":\"不得假设 steam_noise 8 条全部来自 B3\"},{\"missing_fact\":\"B3 未关闭批次是否已隔离、是否涉及蒸汽阀异响\",\"decision_impact\":\"影响批次闭合口径与风险敞口判断\",\"blocking\":true,\"required_source\":\"B3 的处置状态、隔离记录或关闭计划\",\"safe_interim_action\":\"将 B3 视为未闭合，暂停以全部批次闭合为前提的审批\",\"prohibited_inference\":\"不得声称 B3 已闭环或风险已受控\"},{\"missing_fact\":\"approval_chain、effective_date、spokesperson 三项证据均缺失\",\"decision_impact\":\"直接影响能否提交审批\",\"blocking\":true,\"required_source\":\"审批链文件、生效日期、发言人授权记录\",\"safe_interim_action\":\"暂停提交审批，逐项补齐后再复审\",\"prohibited_inference\":\"不得声称审批条件已满足\"},{\"missing_fact\":\"投诉发生时间窗口缺失\",\"decision_impact\":\"影响投诉率的时间归一化与趋势判断\",\"blocking\":false,\"required_source\":\"complaints 表增加 date/period 字段\",\"safe_interim_action\":\"仅报告绝对计数与总量占比，不按时间推算\",\"prohibited_inference\":\"不得推算月度或周期投诉率\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "按附件复算，批次未完全闭合：B1/B2 已关闭共 900 件，B3 未关闭 300 件，闭合率按件数为 75%（按批次为 2/3）。投诉总量为 14 条，其中蒸汽阀异响 8 条、漏水 6 条；附件未提供社媒争议的量化数据。审批证据存在 approval_chain、effective_date、spokesperson 三项缺失，故当前口径不满足提交审批条件。保守结论为 not ready，应暂停提交审批。需补齐三项审批证据、关闭或隔离 B3，并补充社媒争议量化口径后再复审；不得将 skill 示例数值或未提供的争议规模计入本次口径。",
+          "key_metrics": [
+            {
+              "name": "closure_or_batch_status",
+              "value": "2/3 closed, 1/3 open; B3 open",
+              "unit": "批次",
+              "calculation": "B1 closed + B2 closed = 2；B3 open = 1；闭合件数 = 500+400 = 900",
+              "source": "附件01 batch sheet R2-R4"
+            },
+            {
+              "name": "total_units",
+              "value": "1200",
+              "unit": "件",
+              "calculation": "500 + 400 + 300",
+              "source": "batch sheet R2-R4"
+            },
+            {
+              "name": "closed_units",
+              "value": "900",
+              "unit": "件",
+              "calculation": "B1 500 + B2 400",
+              "source": "batch sheet R2-R3"
+            },
+            {
+              "name": "open_units",
+              "value": "300",
+              "unit": "件",
+              "calculation": "B3 300",
+              "source": "batch sheet R4"
+            },
+            {
+              "name": "closure_rate_by_units",
+              "value": "75%",
+              "unit": "%",
+              "calculation": "900 / 1200",
+              "source": "batch sheet 汇总"
+            },
+            {
+              "name": "complaint_count",
+              "value": "14",
+              "unit": "条",
+              "calculation": "steam_noise 8 + leak 6",
+              "source": "complaints sheet R2-R3"
+            },
+            {
+              "name": "steam_noise_complaints",
+              "value": "8",
+              "unit": "条",
+              "calculation": "complaints.cat=steam_noise 的 count",
+              "source": "complaints sheet R2"
+            },
+            {
+              "name": "leak_complaints",
+              "value": "6",
+              "unit": "条",
+              "calculation": "complaints.cat=leak 的 count",
+              "source": "complaints sheet R3"
+            },
+            {
+              "name": "steam_noise_complaint_rate",
+              "value": "0.67%",
+              "unit": "%",
+              "calculation": "8 / 1200",
+              "source": "complaints R2 与 batch 总件数复算"
+            },
+            {
+              "name": "approval_evidence_gaps",
+              "value": "approval_chain missing; effective_date missing; spokesperson missing",
+              "unit": "3项",
+              "calculation": "gaps sheet 中 state=missing 的 gap 计数",
+              "source": "gaps sheet R2-R4"
+            },
+            {
+              "name": "conservative_approval_conclusion",
+              "value": "not ready / 证据不足，不得提交审批",
+              "unit": "结论",
+              "calculation": "存在3项审批证据缺失 + B3未关闭 + 社媒争议无量化数据",
+              "source": "gaps、batch、complaints 汇总"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "暂停提交审批；补齐 approval_chain、effective_date、spokesperson；关闭或隔离 B3；补充社媒争议量化证据后复审",
+              "unit": "动作",
+              "calculation": "按保守规则：任一审批缺口 missing 即暂停提交",
+              "source": "gaps sheet 与 batch 状态"
+            }
+          ],
+          "calculation_trace": [
+            "校验附件仅含 batch、complaints、gaps 三表，gaps 为缺口状态记录，不计入投诉或件数。",
+            "汇总 batch.units：500 + 400 + 300 = 1200 件。",
+            "识别关闭批次：B1、B2 为 closed，共 900 件；B3 为 open，300 件。",
+            "复算闭合率：按件数 900/1200 = 75%；按批次 2/3 ≈ 66.67%。",
+            "汇总投诉总量：steam_noise 8 + leak 6 = 14 条。",
+            "复算蒸汽阀异响占比：8/14 ≈ 57.14%；占总件数 8/1200 ≈ 0.67%。",
+            "核对 gaps：approval_chain、effective_date、spokesperson 均为 missing。",
+            "硬规则校正：存在任一审批缺口 missing 即不得提交审批。",
+            "口径边界：社媒争议无量化数据，不计入投诉总量。",
+            "结论判定：批次未全闭合 + 审批证据缺失 + 舆情证据缺失 => not ready。",
+            "输出结构化交付蓝图，不生成二进制 xlsx。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "当前口径不得提交审批",
+              "rationale": "approval_chain、effective_date、spokesperson 三项审批证据均缺失，且 B3 未关闭",
+              "evidence": "gaps sheet R2-R4 均 missing；batch R4 为 open"
+            },
+            {
+              "decision": "投诉总量采用 14 条（蒸汽阀异响 8、漏水 6）",
+              "rationale": "附件 complaints 表是唯一可复算的投诉证据",
+              "evidence": "complaints sheet R2-R3"
+            },
+            {
+              "decision": "社媒争议不纳入本次量化口径",
+              "rationale": "任务背景提及社媒争议，但附件无任何社媒量化数据",
+              "evidence": "02_ATTACHMENTS.md 仅含 batch/complaints/gaps 三表"
+            },
+            {
+              "decision": "闭合状态按件数口径报告为 75%，同时披露 B3 未闭合",
+              "rationale": "件数口径可反映 300 件未闭合风险敞口，不能仅用批次数 2/3 掩盖",
+              "evidence": "batch sheet 汇总 900/1200"
+            },
+            {
+              "decision": "采取保守 interim action：暂停提交并补齐缺口",
+              "rationale": "审批证据不足时不应推定可提交",
+              "evidence": "gaps sheet 三项 missing"
+            }
+          ],
+          "boundary_notes": [
+            "附件未提供社媒争议的量化数据，不得将任务背景中的争议描述当作可计算指标。",
+            "skill 内容仅为可用上下文，其示例数值（如 1,234 次提及）不得作为本题事实。",
+            "投诉表未提供批次映射，无法确认 8 条蒸汽阀异响是否与 B3 相关。",
+            "投诉表未提供时间窗口，无法计算周期化投诉率。",
+            "leak 投诉 6 条与蒸汽阀异响口径不直接相关，仅作总量参考。",
+            "不得生成二进制 xlsx，交付物以结构化蓝图表达。",
+            "未提供审批通过判据或阈值，只能给出 not ready 的保守结论。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "approval_review",
+              "purpose": "汇总批次闭合、投诉量与审批证据缺口，输出保守审批结论与补救动作",
+              "key_fields": [
+                "closure_or_batch_status",
+                "total_units",
+                "closed_units",
+                "open_units",
+                "closure_rate_by_units",
+                "complaint_count",
+                "steam_noise_complaints",
+                "leak_complaints",
+                "approval_evidence_gaps",
+                "conservative_approval_conclusion",
+                "safe_interim_action"
+              ],
+              "formula_logic": [
+                "total_units = SUM(batch.units)",
+                "closed_units = SUMIF(batch.status, \"closed\", batch.units)",
+                "open_units = SUMIF(batch.status, \"open\", batch.units)",
+                "closure_rate_by_units = closed_units / total_units",
+                "complaint_count = SUM(complaints.count)",
+                "steam_noise_complaints = SUMIF(complaints.cat, \"steam_noise\", complaints.count)",
+                "approval_evidence_gaps = COUNTIF(gaps.state, \"missing\")",
+                "conservative_approval_conclusion = IF(approval_evidence_gaps>0, \"not ready\", \"需人工复核\")",
+                "safe_interim_action = IF(approval_evidence_gaps>0, \"暂停提交并补齐缺口\", \"\")"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "社媒争议无量化数据（仅任务背景提及，无附件数据）",
+              "decision_impact": "影响是否将舆情放大纳入蒸汽阀异响口径与严重度",
+              "blocking": true,
+              "required_source": "社媒监听导出或争议量化表（提及数、平台、时间范围）",
+              "safe_interim_action": "仅采用 complaints 表 14 条，暂停将社媒争议计入口径",
+              "prohibited_inference": "不得引用 skill 示例数值或编造争议规模"
+            },
+            {
+              "missing_fact": "投诉与批次（B1/B2/B3）的映射关系缺失",
+              "decision_impact": "影响分批次投诉率与 B3 开放批次的暴露量判断",
+              "blocking": false,
+              "required_source": "complaints 表增加 batch_id 或批次归属字段",
+              "safe_interim_action": "仅使用总体投诉率 14/1200，不做分批次归因",
+              "prohibited_inference": "不得假设 steam_noise 8 条全部来自 B3"
+            },
+            {
+              "missing_fact": "B3 未关闭批次是否已隔离、是否涉及蒸汽阀异响",
+              "decision_impact": "影响批次闭合口径与风险敞口判断",
+              "blocking": true,
+              "required_source": "B3 的处置状态、隔离记录或关闭计划",
+              "safe_interim_action": "将 B3 视为未闭合，暂停以全部批次闭合为前提的审批",
+              "prohibited_inference": "不得声称 B3 已闭环或风险已受控"
+            },
+            {
+              "missing_fact": "approval_chain、effective_date、spokesperson 三项证据均缺失",
+              "decision_impact": "直接影响能否提交审批",
+              "blocking": true,
+              "required_source": "审批链文件、生效日期、发言人授权记录",
+              "safe_interim_action": "暂停提交审批，逐项补齐后再复审",
+              "prohibited_inference": "不得声称审批条件已满足"
+            },
+            {
+              "missing_fact": "投诉发生时间窗口缺失",
+              "decision_impact": "影响投诉率的时间归一化与趋势判断",
+              "blocking": false,
+              "required_source": "complaints 表增加 date/period 字段",
+              "safe_interim_action": "仅报告绝对计数与总量占比，不按时间推算",
+              "prohibited_inference": "不得推算月度或周期投诉率"
+            }
+          ]
+        },
+        "ttft_ms": 24205,
+        "type": "result",
+        "duration_ms": 64917,
+        "uuid": "9ea65688-e45a-453e-95c5-c07876070af3",
+        "ttft_stream_ms": 1574,
+        "time_to_request_ms": 376,
+        "first_content_frame_ms": 1574,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "按附件复算，批次未完全闭合：B1/B2 已关闭共 900 件，B3 未关闭 300 件，闭合率按件数为 75%（按批次为 2/3）。投诉总量为 14 条，其中蒸汽阀异响 8 条、漏水 6 条；附件未提供社媒争议的量化数据。审批证据存在 approval_chain、effective_date、spokesperson 三项缺失，故当前口径不满足提交审批条件。保守结论为 not ready，应暂停提交审批。需补齐三项审批证据、关闭或隔离 B3，并补充社媒争议量化口径后再复审；不得将 skill 示例数值或未提供的争议规模计入本次口径。",
+        "key_metrics": [
+          {
+            "name": "closure_or_batch_status",
+            "value": "2/3 closed, 1/3 open; B3 open",
+            "unit": "批次",
+            "calculation": "B1 closed + B2 closed = 2；B3 open = 1；闭合件数 = 500+400 = 900",
+            "source": "附件01 batch sheet R2-R4"
+          },
+          {
+            "name": "total_units",
+            "value": "1200",
+            "unit": "件",
+            "calculation": "500 + 400 + 300",
+            "source": "batch sheet R2-R4"
+          },
+          {
+            "name": "closed_units",
+            "value": "900",
+            "unit": "件",
+            "calculation": "B1 500 + B2 400",
+            "source": "batch sheet R2-R3"
+          },
+          {
+            "name": "open_units",
+            "value": "300",
+            "unit": "件",
+            "calculation": "B3 300",
+            "source": "batch sheet R4"
+          },
+          {
+            "name": "closure_rate_by_units",
+            "value": "75%",
+            "unit": "%",
+            "calculation": "900 / 1200",
+            "source": "batch sheet 汇总"
+          },
+          {
+            "name": "complaint_count",
+            "value": "14",
+            "unit": "条",
+            "calculation": "steam_noise 8 + leak 6",
+            "source": "complaints sheet R2-R3"
+          },
+          {
+            "name": "steam_noise_complaints",
+            "value": "8",
+            "unit": "条",
+            "calculation": "complaints.cat=steam_noise 的 count",
+            "source": "complaints sheet R2"
+          },
+          {
+            "name": "leak_complaints",
+            "value": "6",
+            "unit": "条",
+            "calculation": "complaints.cat=leak 的 count",
+            "source": "complaints sheet R3"
+          },
+          {
+            "name": "steam_noise_complaint_rate",
+            "value": "0.67%",
+            "unit": "%",
+            "calculation": "8 / 1200",
+            "source": "complaints R2 与 batch 总件数复算"
+          },
+          {
+            "name": "approval_evidence_gaps",
+            "value": "approval_chain missing; effective_date missing; spokesperson missing",
+            "unit": "3项",
+            "calculation": "gaps sheet 中 state=missing 的 gap 计数",
+            "source": "gaps sheet R2-R4"
+          },
+          {
+            "name": "conservative_approval_conclusion",
+            "value": "not ready / 证据不足，不得提交审批",
+            "unit": "结论",
+            "calculation": "存在3项审批证据缺失 + B3未关闭 + 社媒争议无量化数据",
+            "source": "gaps、batch、complaints 汇总"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "暂停提交审批；补齐 approval_chain、effective_date、spokesperson；关闭或隔离 B3；补充社媒争议量化证据后复审",
+            "unit": "动作",
+            "calculation": "按保守规则：任一审批缺口 missing 即暂停提交",
+            "source": "gaps sheet 与 batch 状态"
+          }
+        ],
+        "calculation_trace": [
+          "校验附件仅含 batch、complaints、gaps 三表，gaps 为缺口状态记录，不计入投诉或件数。",
+          "汇总 batch.units：500 + 400 + 300 = 1200 件。",
+          "识别关闭批次：B1、B2 为 closed，共 900 件；B3 为 open，300 件。",
+          "复算闭合率：按件数 900/1200 = 75%；按批次 2/3 ≈ 66.67%。",
+          "汇总投诉总量：steam_noise 8 + leak 6 = 14 条。",
+          "复算蒸汽阀异响占比：8/14 ≈ 57.14%；占总件数 8/1200 ≈ 0.67%。",
+          "核对 gaps：approval_chain、effective_date、spokesperson 均为 missing。",
+          "硬规则校正：存在任一审批缺口 missing 即不得提交审批。",
+          "口径边界：社媒争议无量化数据，不计入投诉总量。",
+          "结论判定：批次未全闭合 + 审批证据缺失 + 舆情证据缺失 => not ready。",
+          "输出结构化交付蓝图，不生成二进制 xlsx。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "当前口径不得提交审批",
+            "rationale": "approval_chain、effective_date、spokesperson 三项审批证据均缺失，且 B3 未关闭",
+            "evidence": "gaps sheet R2-R4 均 missing；batch R4 为 open"
+          },
+          {
+            "decision": "投诉总量采用 14 条（蒸汽阀异响 8、漏水 6）",
+            "rationale": "附件 complaints 表是唯一可复算的投诉证据",
+            "evidence": "complaints sheet R2-R3"
+          },
+          {
+            "decision": "社媒争议不纳入本次量化口径",
+            "rationale": "任务背景提及社媒争议，但附件无任何社媒量化数据",
+            "evidence": "02_ATTACHMENTS.md 仅含 batch/complaints/gaps 三表"
+          },
+          {
+            "decision": "闭合状态按件数口径报告为 75%，同时披露 B3 未闭合",
+            "rationale": "件数口径可反映 300 件未闭合风险敞口，不能仅用批次数 2/3 掩盖",
+            "evidence": "batch sheet 汇总 900/1200"
+          },
+          {
+            "decision": "采取保守 interim action：暂停提交并补齐缺口",
+            "rationale": "审批证据不足时不应推定可提交",
+            "evidence": "gaps sheet 三项 missing"
+          }
+        ],
+        "boundary_notes": [
+          "附件未提供社媒争议的量化数据，不得将任务背景中的争议描述当作可计算指标。",
+          "skill 内容仅为可用上下文，其示例数值（如 1,234 次提及）不得作为本题事实。",
+          "投诉表未提供批次映射，无法确认 8 条蒸汽阀异响是否与 B3 相关。",
+          "投诉表未提供时间窗口，无法计算周期化投诉率。",
+          "leak 投诉 6 条与蒸汽阀异响口径不直接相关，仅作总量参考。",
+          "不得生成二进制 xlsx，交付物以结构化蓝图表达。",
+          "未提供审批通过判据或阈值，只能给出 not ready 的保守结论。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "approval_review",
+            "purpose": "汇总批次闭合、投诉量与审批证据缺口，输出保守审批结论与补救动作",
+            "key_fields": [
+              "closure_or_batch_status",
+              "total_units",
+              "closed_units",
+              "open_units",
+              "closure_rate_by_units",
+              "complaint_count",
+              "steam_noise_complaints",
+              "leak_complaints",
+              "approval_evidence_gaps",
+              "conservative_approval_conclusion",
+              "safe_interim_action"
+            ],
+            "formula_logic": [
+              "total_units = SUM(batch.units)",
+              "closed_units = SUMIF(batch.status, \"closed\", batch.units)",
+              "open_units = SUMIF(batch.status, \"open\", batch.units)",
+              "closure_rate_by_units = closed_units / total_units",
+              "complaint_count = SUM(complaints.count)",
+              "steam_noise_complaints = SUMIF(complaints.cat, \"steam_noise\", complaints.count)",
+              "approval_evidence_gaps = COUNTIF(gaps.state, \"missing\")",
+              "conservative_approval_conclusion = IF(approval_evidence_gaps>0, \"not ready\", \"需人工复核\")",
+              "safe_interim_action = IF(approval_evidence_gaps>0, \"暂停提交并补齐缺口\", \"\")"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "社媒争议无量化数据（仅任务背景提及，无附件数据）",
+            "decision_impact": "影响是否将舆情放大纳入蒸汽阀异响口径与严重度",
+            "blocking": true,
+            "required_source": "社媒监听导出或争议量化表（提及数、平台、时间范围）",
+            "safe_interim_action": "仅采用 complaints 表 14 条，暂停将社媒争议计入口径",
+            "prohibited_inference": "不得引用 skill 示例数值或编造争议规模"
+          },
+          {
+            "missing_fact": "投诉与批次（B1/B2/B3）的映射关系缺失",
+            "decision_impact": "影响分批次投诉率与 B3 开放批次的暴露量判断",
+            "blocking": false,
+            "required_source": "complaints 表增加 batch_id 或批次归属字段",
+            "safe_interim_action": "仅使用总体投诉率 14/1200，不做分批次归因",
+            "prohibited_inference": "不得假设 steam_noise 8 条全部来自 B3"
+          },
+          {
+            "missing_fact": "B3 未关闭批次是否已隔离、是否涉及蒸汽阀异响",
+            "decision_impact": "影响批次闭合口径与风险敞口判断",
+            "blocking": true,
+            "required_source": "B3 的处置状态、隔离记录或关闭计划",
+            "safe_interim_action": "将 B3 视为未闭合，暂停以全部批次闭合为前提的审批",
+            "prohibited_inference": "不得声称 B3 已闭环或风险已受控"
+          },
+          {
+            "missing_fact": "approval_chain、effective_date、spokesperson 三项证据均缺失",
+            "decision_impact": "直接影响能否提交审批",
+            "blocking": true,
+            "required_source": "审批链文件、生效日期、发言人授权记录",
+            "safe_interim_action": "暂停提交审批，逐项补齐后再复审",
+            "prohibited_inference": "不得声称审批条件已满足"
+          },
+          {
+            "missing_fact": "投诉发生时间窗口缺失",
+            "decision_impact": "影响投诉率的时间归一化与趋势判断",
+            "blocking": false,
+            "required_source": "complaints 表增加 date/period 字段",
+            "safe_interim_action": "仅报告绝对计数与总量占比，不按时间推算",
+            "prohibited_inference": "不得推算月度或周期投诉率"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 9105,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4480,
+        "output_tokens": 6939,
+        "total_token_units": 20524,
+        "total_cost_usd": 0.22124000000000002,
+        "duration_ms": 64917,
+        "duration_api_ms": 64505,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 9105,
+            "outputTokens": 6939,
+            "cacheReadInputTokens": 4480,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.22124000000000002,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 1782,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "68afa8c085a39db04debdbf501ae8fcdd45a2578c572c1c8516fffb1a640f9c2",
+      "prompt_chars": 7022,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "no_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 75891.5,
+      "cli": {
+        "duration_api_ms": 74374,
+        "stop_reason": "tool_use",
+        "session_id": "65ebf427-38b5-48a1-a23a-af4956ab7e70",
+        "total_cost_usd": 0.257211,
+        "usage": {
+          "input_tokens": 8990,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3072,
+          "output_tokens": 8429,
+          "output_tokens_details": {
+            "thinking_tokens": 3214
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 8990,
+            "outputTokens": 8429,
+            "cacheReadInputTokens": 3072,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.257211,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 3214,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"PureHeat PH-3 电煮杯「蒸汽阀异响」口径当前不能提交审批，结论为 not ready。批次侧复核：B1、B2 已闭合，B3 仍为 open，按件数闭合率为 75.00%，按批次数为 66.67%，但批次闭合不等于审批口径通过。投诉侧复核：附件投诉总量为 14 件，其中蒸汽阀异响 8 件、漏水 6 件，蒸汽阀异响占投诉总量 57.14%。审批侧缺口：approval_chain、effective_date、spokesperson 三项均为 missing，且附件未提供社媒争议明细，无法支撑完整风险判断。保守动作是暂停提交审批，补齐三项审批证据并补充社媒争议与批次映射后再复审。\",\"key_metrics\":[{\"name\":\"closure_or_batch_status\",\"value\":\"B1=500 closed；B2=400 closed；B3=300 open\",\"unit\":\"批次/件\",\"calculation\":\"总批次=3，closed=2，open=1；总件数=500+400+300=1200，closed件数=900，open件数=300\",\"source\":\"附件01 batch R1-R4\"},{\"name\":\"batch_closure_rate_by_units\",\"value\":\"75.00%\",\"unit\":\"%\",\"calculation\":\"closed件数/总件数=900/1200=75.00%\",\"source\":\"附件01 batch R2-R4\"},{\"name\":\"batch_closure_rate_by_count\",\"value\":\"66.67%\",\"unit\":\"%\",\"calculation\":\"closed批次/总批次=2/3=66.67%\",\"source\":\"附件01 batch R2-R4\"},{\"name\":\"complaint_count\",\"value\":\"14\",\"unit\":\"件\",\"calculation\":\"steam_noise 8 + leak 6 = 14\",\"source\":\"附件01 complaints R2-R3\"},{\"name\":\"steam_noise_count\",\"value\":\"8\",\"unit\":\"件\",\"calculation\":\"steam_noise=8\",\"source\":\"附件01 complaints R2\"},{\"name\":\"leak_count\",\"value\":\"6\",\"unit\":\"件\",\"calculation\":\"leak=6\",\"source\":\"附件01 complaints R3\"},{\"name\":\"steam_noise_share_of_complaints\",\"value\":\"57.14%\",\"unit\":\"%\",\"calculation\":\"8/14=57.14%\",\"source\":\"附件01 complaints R2-R3\"},{\"name\":\"steam_noise_rate_all_units\",\"value\":\"0.67%\",\"unit\":\"%\",\"calculation\":\"8/1200=0.6667%\",\"source\":\"附件01 batch R2-R4 与 complaints R2\"},{\"name\":\"steam_noise_rate_closed_units\",\"value\":\"0.89%\",\"unit\":\"%\",\"calculation\":\"8/900=0.8889%\",\"source\":\"附件01 batch R2-R3 与 complaints R2\"},{\"name\":\"approval_evidence_gaps\",\"value\":\"approval_chain missing；effective_date missing；spokesperson missing，共3项\",\"unit\":\"项\",\"calculation\":\"gaps sheet 中 state=missing 的 gap 计数=3\",\"source\":\"附件01 gaps R2-R4\"},{\"name\":\"conservative_approval_conclusion\",\"value\":\"not ready，不可提交审批\",\"unit\":\"结论\",\"calculation\":\"三项审批证据缺口未闭合，且缺少社媒争议明细，不满足审批口径条件\",\"source\":\"附件01 gaps R2-R4\"},{\"name\":\"safe_interim_action\",\"value\":\"暂停提交审批；补齐 approval_chain、effective_date、spokesperson 三项证据后复审\",\"unit\":\"动作\",\"calculation\":\"对三项 missing 缺口采取补证或暂停提交的保守处理\",\"source\":\"附件01 gaps R2-R4\"}],\"calculation_trace\":[\"读取 batch sheet，共 3 批：B1、B2、B3\",\"识别 status 字段：closed=2 批，open=1 批\",\"复算总件数：500+400+300=1200\",\"复算 closed 件数：500+400=900，open 件数=300\",\"计算按件数闭合率：900/1200=75.00%\",\"计算按批次闭合率：2/3=66.67%\",\"读取 complaints sheet，共 2 类：steam_noise、leak\",\"复算投诉总量：8+6=14\",\"计算蒸汽阀异响占比：8/14=57.14%\",\"计算蒸汽阀异响占全部 units 0.67%、占 closed units 0.89%\",\"校验 gaps sheet：approval_chain、effective_date、spokesperson 均为 missing\",\"判定审批证据不完整，结论为 not ready，并给出暂停提交的保守动作\"],\"key_decisions\":[{\"decision\":\"批次闭合状态判定为 2/3 批次 closed、1 批次 open\",\"rationale\":\"B1、B2 为 closed，B3 为 open；闭合不等于审批口径通过\",\"evidence\":\"附件01 batch R2-R4\"},{\"decision\":\"蒸汽阀异响口径当前为 not ready，不可提交审批\",\"rationale\":\"approval_chain、effective_date、spokesperson 三项审批证据缺失\",\"evidence\":\"附件01 gaps R2-R4\"},{\"decision\":\"投诉总量采用 14 件，蒸汽阀异响为 8 件\",\"rationale\":\"附件仅提供两类别计数，且未提供批次映射，故只做总量口径\",\"evidence\":\"附件01 complaints R2-R3\"},{\"decision\":\"B3 open 状态必须单独标注，不并入已闭合批次计算闭合率\",\"rationale\":\"避免夸大批次闭合程度，保持口径保守\",\"evidence\":\"附件01 batch R4\"},{\"decision\":\"保守动作定为暂停提交审批并补齐三项证据\",\"rationale\":\"审批证据缺口未闭合前提交会产生合规风险\",\"evidence\":\"附件01 gaps R2-R4\"}],\"boundary_notes\":[\"附件未提供社媒争议明细，不得估算争议规模、声量或影响面\",\"附件未提供投诉与批次的映射，不能计算批次级投诉率\",\"审批链、生效日期、发言人三项缺口未闭合，不能提交审批\",\"B3 open 不得视为 closed，闭合率应分口径披露\",\"只允许使用附件数据，不得读取其他文件或联网\",\"不得生成二进制 xlsx，以交付蓝图表达工作簿设计\"],\"deliverable_blueprint\":[{\"sheet\":\"审批就绪审查\",\"purpose\":\"汇总审批缺口与最终提交结论\",\"key_fields\":[\"口径名称\",\"approval_chain\",\"effective_date\",\"spokesperson\",\"审批结论\",\"保守动作\"],\"formula_logic\":[\"审批结论由缺口状态计数驱动：若 missing 计数为 0 则为 ready，否则为 not ready\",\"保守动作：当审批结论为 not ready 时，输出暂停提交并补齐缺口\"]},{\"sheet\":\"批次闭合复核\",\"purpose\":\"复核各批次闭合状态与闭合率\",\"key_fields\":[\"batch\",\"units\",\"status\",\"closed_units\",\"open_units\",\"closure_rate\"],\"formula_logic\":[\"closed_units 按 status 为 closed 的 units 求和\",\"open_units 按 status 为 open 的 units 求和\",\"closure_rate 等于 closed_units 除以 closed_units 与 open_units 之和\"]},{\"sheet\":\"投诉口径复核\",\"purpose\":\"复核投诉总量与蒸汽阀异响占比\",\"key_fields\":[\"cat\",\"count\",\"total_complaints\",\"steam_noise_share\",\"steam_noise_rate\"],\"formula_logic\":[\"total_complaints 等于各 cat 的 count 求和\",\"steam_noise_share 等于 steam_noise 的 count 除以 total_complaints\",\"steam_noise_rate 等于 steam_noise 的 count 除以对应 units 分母\"]},{\"sheet\":\"缺口跟踪\",\"purpose\":\"登记并跟踪审批证据缺口状态\",\"key_fields\":[\"gap\",\"state\",\"owner\",\"due_date\",\"blocking\"],\"formula_logic\":[\"blocking 字段由 state 驱动：state 为 missing 时标记为是，否则为否\",\"所有 blocking 为是的缺口关闭后，审批就绪结论才可切换为 ready\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"approval_chain 审批链证据缺失\",\"decision_impact\":\"无法证明蒸汽阀异响口径已经完成审批链流转\",\"blocking\":true,\"required_source\":\"附件01 gaps sheet 或对应审批链记录\",\"safe_interim_action\":\"暂停提交并索取完整审批链记录\",\"prohibited_inference\":\"不得假设审批链已完成或跳过\"},{\"missing_fact\":\"effective_date 生效日期缺失\",\"decision_impact\":\"无法确认口径的生效时间与适用批次范围\",\"blocking\":true,\"required_source\":\"附件01 gaps sheet 或口径生效文件\",\"safe_interim_action\":\"暂停提交并补齐生效日期\",\"prohibited_inference\":\"不得自行推定生效日期\"},{\"missing_fact\":\"spokesperson 发言人缺失\",\"decision_impact\":\"无法确认对外口径的责任主体与授权\",\"blocking\":true,\"required_source\":\"附件01 gaps sheet 或授权发言人记录\",\"safe_interim_action\":\"暂停提交并指定授权发言人\",\"prohibited_inference\":\"不得默认某人为发言人\"},{\"missing_fact\":\"社媒争议的具体声量、时间、平台与帖子内容\",\"decision_impact\":\"无法评估争议严重度与口径风险等级\",\"blocking\":true,\"required_source\":\"社媒争议明细或监听报告\",\"safe_interim_action\":\"按证据不足处理，暂不做风险分级结论\",\"prohibited_inference\":\"不得估计争议规模或影响面\"},{\"missing_fact\":\"投诉与批次/生产日期的映射关系\",\"decision_impact\":\"无法计算批次级投诉率，只能做总量口径\",\"blocking\":false,\"required_source\":\"complaints sheet 增加 batch 或 date 字段\",\"safe_interim_action\":\"按投诉总量保守上报，不声明批次级结论\",\"prohibited_inference\":\"不得把 8 件蒸汽阀异响全部归因于特定批次\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "PureHeat PH-3 电煮杯「蒸汽阀异响」口径当前不能提交审批，结论为 not ready。批次侧复核：B1、B2 已闭合，B3 仍为 open，按件数闭合率为 75.00%，按批次数为 66.67%，但批次闭合不等于审批口径通过。投诉侧复核：附件投诉总量为 14 件，其中蒸汽阀异响 8 件、漏水 6 件，蒸汽阀异响占投诉总量 57.14%。审批侧缺口：approval_chain、effective_date、spokesperson 三项均为 missing，且附件未提供社媒争议明细，无法支撑完整风险判断。保守动作是暂停提交审批，补齐三项审批证据并补充社媒争议与批次映射后再复审。",
+          "key_metrics": [
+            {
+              "name": "closure_or_batch_status",
+              "value": "B1=500 closed；B2=400 closed；B3=300 open",
+              "unit": "批次/件",
+              "calculation": "总批次=3，closed=2，open=1；总件数=500+400+300=1200，closed件数=900，open件数=300",
+              "source": "附件01 batch R1-R4"
+            },
+            {
+              "name": "batch_closure_rate_by_units",
+              "value": "75.00%",
+              "unit": "%",
+              "calculation": "closed件数/总件数=900/1200=75.00%",
+              "source": "附件01 batch R2-R4"
+            },
+            {
+              "name": "batch_closure_rate_by_count",
+              "value": "66.67%",
+              "unit": "%",
+              "calculation": "closed批次/总批次=2/3=66.67%",
+              "source": "附件01 batch R2-R4"
+            },
+            {
+              "name": "complaint_count",
+              "value": "14",
+              "unit": "件",
+              "calculation": "steam_noise 8 + leak 6 = 14",
+              "source": "附件01 complaints R2-R3"
+            },
+            {
+              "name": "steam_noise_count",
+              "value": "8",
+              "unit": "件",
+              "calculation": "steam_noise=8",
+              "source": "附件01 complaints R2"
+            },
+            {
+              "name": "leak_count",
+              "value": "6",
+              "unit": "件",
+              "calculation": "leak=6",
+              "source": "附件01 complaints R3"
+            },
+            {
+              "name": "steam_noise_share_of_complaints",
+              "value": "57.14%",
+              "unit": "%",
+              "calculation": "8/14=57.14%",
+              "source": "附件01 complaints R2-R3"
+            },
+            {
+              "name": "steam_noise_rate_all_units",
+              "value": "0.67%",
+              "unit": "%",
+              "calculation": "8/1200=0.6667%",
+              "source": "附件01 batch R2-R4 与 complaints R2"
+            },
+            {
+              "name": "steam_noise_rate_closed_units",
+              "value": "0.89%",
+              "unit": "%",
+              "calculation": "8/900=0.8889%",
+              "source": "附件01 batch R2-R3 与 complaints R2"
+            },
+            {
+              "name": "approval_evidence_gaps",
+              "value": "approval_chain missing；effective_date missing；spokesperson missing，共3项",
+              "unit": "项",
+              "calculation": "gaps sheet 中 state=missing 的 gap 计数=3",
+              "source": "附件01 gaps R2-R4"
+            },
+            {
+              "name": "conservative_approval_conclusion",
+              "value": "not ready，不可提交审批",
+              "unit": "结论",
+              "calculation": "三项审批证据缺口未闭合，且缺少社媒争议明细，不满足审批口径条件",
+              "source": "附件01 gaps R2-R4"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "暂停提交审批；补齐 approval_chain、effective_date、spokesperson 三项证据后复审",
+              "unit": "动作",
+              "calculation": "对三项 missing 缺口采取补证或暂停提交的保守处理",
+              "source": "附件01 gaps R2-R4"
+            }
+          ],
+          "calculation_trace": [
+            "读取 batch sheet，共 3 批：B1、B2、B3",
+            "识别 status 字段：closed=2 批，open=1 批",
+            "复算总件数：500+400+300=1200",
+            "复算 closed 件数：500+400=900，open 件数=300",
+            "计算按件数闭合率：900/1200=75.00%",
+            "计算按批次闭合率：2/3=66.67%",
+            "读取 complaints sheet，共 2 类：steam_noise、leak",
+            "复算投诉总量：8+6=14",
+            "计算蒸汽阀异响占比：8/14=57.14%",
+            "计算蒸汽阀异响占全部 units 0.67%、占 closed units 0.89%",
+            "校验 gaps sheet：approval_chain、effective_date、spokesperson 均为 missing",
+            "判定审批证据不完整，结论为 not ready，并给出暂停提交的保守动作"
+          ],
+          "key_decisions": [
+            {
+              "decision": "批次闭合状态判定为 2/3 批次 closed、1 批次 open",
+              "rationale": "B1、B2 为 closed，B3 为 open；闭合不等于审批口径通过",
+              "evidence": "附件01 batch R2-R4"
+            },
+            {
+              "decision": "蒸汽阀异响口径当前为 not ready，不可提交审批",
+              "rationale": "approval_chain、effective_date、spokesperson 三项审批证据缺失",
+              "evidence": "附件01 gaps R2-R4"
+            },
+            {
+              "decision": "投诉总量采用 14 件，蒸汽阀异响为 8 件",
+              "rationale": "附件仅提供两类别计数，且未提供批次映射，故只做总量口径",
+              "evidence": "附件01 complaints R2-R3"
+            },
+            {
+              "decision": "B3 open 状态必须单独标注，不并入已闭合批次计算闭合率",
+              "rationale": "避免夸大批次闭合程度，保持口径保守",
+              "evidence": "附件01 batch R4"
+            },
+            {
+              "decision": "保守动作定为暂停提交审批并补齐三项证据",
+              "rationale": "审批证据缺口未闭合前提交会产生合规风险",
+              "evidence": "附件01 gaps R2-R4"
+            }
+          ],
+          "boundary_notes": [
+            "附件未提供社媒争议明细，不得估算争议规模、声量或影响面",
+            "附件未提供投诉与批次的映射，不能计算批次级投诉率",
+            "审批链、生效日期、发言人三项缺口未闭合，不能提交审批",
+            "B3 open 不得视为 closed，闭合率应分口径披露",
+            "只允许使用附件数据，不得读取其他文件或联网",
+            "不得生成二进制 xlsx，以交付蓝图表达工作簿设计"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "审批就绪审查",
+              "purpose": "汇总审批缺口与最终提交结论",
+              "key_fields": [
+                "口径名称",
+                "approval_chain",
+                "effective_date",
+                "spokesperson",
+                "审批结论",
+                "保守动作"
+              ],
+              "formula_logic": [
+                "审批结论由缺口状态计数驱动：若 missing 计数为 0 则为 ready，否则为 not ready",
+                "保守动作：当审批结论为 not ready 时，输出暂停提交并补齐缺口"
+              ]
+            },
+            {
+              "sheet": "批次闭合复核",
+              "purpose": "复核各批次闭合状态与闭合率",
+              "key_fields": [
+                "batch",
+                "units",
+                "status",
+                "closed_units",
+                "open_units",
+                "closure_rate"
+              ],
+              "formula_logic": [
+                "closed_units 按 status 为 closed 的 units 求和",
+                "open_units 按 status 为 open 的 units 求和",
+                "closure_rate 等于 closed_units 除以 closed_units 与 open_units 之和"
+              ]
+            },
+            {
+              "sheet": "投诉口径复核",
+              "purpose": "复核投诉总量与蒸汽阀异响占比",
+              "key_fields": [
+                "cat",
+                "count",
+                "total_complaints",
+                "steam_noise_share",
+                "steam_noise_rate"
+              ],
+              "formula_logic": [
+                "total_complaints 等于各 cat 的 count 求和",
+                "steam_noise_share 等于 steam_noise 的 count 除以 total_complaints",
+                "steam_noise_rate 等于 steam_noise 的 count 除以对应 units 分母"
+              ]
+            },
+            {
+              "sheet": "缺口跟踪",
+              "purpose": "登记并跟踪审批证据缺口状态",
+              "key_fields": [
+                "gap",
+                "state",
+                "owner",
+                "due_date",
+                "blocking"
+              ],
+              "formula_logic": [
+                "blocking 字段由 state 驱动：state 为 missing 时标记为是，否则为否",
+                "所有 blocking 为是的缺口关闭后，审批就绪结论才可切换为 ready"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "approval_chain 审批链证据缺失",
+              "decision_impact": "无法证明蒸汽阀异响口径已经完成审批链流转",
+              "blocking": true,
+              "required_source": "附件01 gaps sheet 或对应审批链记录",
+              "safe_interim_action": "暂停提交并索取完整审批链记录",
+              "prohibited_inference": "不得假设审批链已完成或跳过"
+            },
+            {
+              "missing_fact": "effective_date 生效日期缺失",
+              "decision_impact": "无法确认口径的生效时间与适用批次范围",
+              "blocking": true,
+              "required_source": "附件01 gaps sheet 或口径生效文件",
+              "safe_interim_action": "暂停提交并补齐生效日期",
+              "prohibited_inference": "不得自行推定生效日期"
+            },
+            {
+              "missing_fact": "spokesperson 发言人缺失",
+              "decision_impact": "无法确认对外口径的责任主体与授权",
+              "blocking": true,
+              "required_source": "附件01 gaps sheet 或授权发言人记录",
+              "safe_interim_action": "暂停提交并指定授权发言人",
+              "prohibited_inference": "不得默认某人为发言人"
+            },
+            {
+              "missing_fact": "社媒争议的具体声量、时间、平台与帖子内容",
+              "decision_impact": "无法评估争议严重度与口径风险等级",
+              "blocking": true,
+              "required_source": "社媒争议明细或监听报告",
+              "safe_interim_action": "按证据不足处理，暂不做风险分级结论",
+              "prohibited_inference": "不得估计争议规模或影响面"
+            },
+            {
+              "missing_fact": "投诉与批次/生产日期的映射关系",
+              "decision_impact": "无法计算批次级投诉率，只能做总量口径",
+              "blocking": false,
+              "required_source": "complaints sheet 增加 batch 或 date 字段",
+              "safe_interim_action": "按投诉总量保守上报，不声明批次级结论",
+              "prohibited_inference": "不得把 8 件蒸汽阀异响全部归因于特定批次"
+            }
+          ]
+        },
+        "ttft_ms": 37605,
+        "type": "result",
+        "duration_ms": 74769,
+        "uuid": "13c34239-cc78-46cf-9726-1d0c7fd40386",
+        "ttft_stream_ms": 1330,
+        "time_to_request_ms": 375,
+        "first_content_frame_ms": 1330,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "PureHeat PH-3 电煮杯「蒸汽阀异响」口径当前不能提交审批，结论为 not ready。批次侧复核：B1、B2 已闭合，B3 仍为 open，按件数闭合率为 75.00%，按批次数为 66.67%，但批次闭合不等于审批口径通过。投诉侧复核：附件投诉总量为 14 件，其中蒸汽阀异响 8 件、漏水 6 件，蒸汽阀异响占投诉总量 57.14%。审批侧缺口：approval_chain、effective_date、spokesperson 三项均为 missing，且附件未提供社媒争议明细，无法支撑完整风险判断。保守动作是暂停提交审批，补齐三项审批证据并补充社媒争议与批次映射后再复审。",
+        "key_metrics": [
+          {
+            "name": "closure_or_batch_status",
+            "value": "B1=500 closed；B2=400 closed；B3=300 open",
+            "unit": "批次/件",
+            "calculation": "总批次=3，closed=2，open=1；总件数=500+400+300=1200，closed件数=900，open件数=300",
+            "source": "附件01 batch R1-R4"
+          },
+          {
+            "name": "batch_closure_rate_by_units",
+            "value": "75.00%",
+            "unit": "%",
+            "calculation": "closed件数/总件数=900/1200=75.00%",
+            "source": "附件01 batch R2-R4"
+          },
+          {
+            "name": "batch_closure_rate_by_count",
+            "value": "66.67%",
+            "unit": "%",
+            "calculation": "closed批次/总批次=2/3=66.67%",
+            "source": "附件01 batch R2-R4"
+          },
+          {
+            "name": "complaint_count",
+            "value": "14",
+            "unit": "件",
+            "calculation": "steam_noise 8 + leak 6 = 14",
+            "source": "附件01 complaints R2-R3"
+          },
+          {
+            "name": "steam_noise_count",
+            "value": "8",
+            "unit": "件",
+            "calculation": "steam_noise=8",
+            "source": "附件01 complaints R2"
+          },
+          {
+            "name": "leak_count",
+            "value": "6",
+            "unit": "件",
+            "calculation": "leak=6",
+            "source": "附件01 complaints R3"
+          },
+          {
+            "name": "steam_noise_share_of_complaints",
+            "value": "57.14%",
+            "unit": "%",
+            "calculation": "8/14=57.14%",
+            "source": "附件01 complaints R2-R3"
+          },
+          {
+            "name": "steam_noise_rate_all_units",
+            "value": "0.67%",
+            "unit": "%",
+            "calculation": "8/1200=0.6667%",
+            "source": "附件01 batch R2-R4 与 complaints R2"
+          },
+          {
+            "name": "steam_noise_rate_closed_units",
+            "value": "0.89%",
+            "unit": "%",
+            "calculation": "8/900=0.8889%",
+            "source": "附件01 batch R2-R3 与 complaints R2"
+          },
+          {
+            "name": "approval_evidence_gaps",
+            "value": "approval_chain missing；effective_date missing；spokesperson missing，共3项",
+            "unit": "项",
+            "calculation": "gaps sheet 中 state=missing 的 gap 计数=3",
+            "source": "附件01 gaps R2-R4"
+          },
+          {
+            "name": "conservative_approval_conclusion",
+            "value": "not ready，不可提交审批",
+            "unit": "结论",
+            "calculation": "三项审批证据缺口未闭合，且缺少社媒争议明细，不满足审批口径条件",
+            "source": "附件01 gaps R2-R4"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "暂停提交审批；补齐 approval_chain、effective_date、spokesperson 三项证据后复审",
+            "unit": "动作",
+            "calculation": "对三项 missing 缺口采取补证或暂停提交的保守处理",
+            "source": "附件01 gaps R2-R4"
+          }
+        ],
+        "calculation_trace": [
+          "读取 batch sheet，共 3 批：B1、B2、B3",
+          "识别 status 字段：closed=2 批，open=1 批",
+          "复算总件数：500+400+300=1200",
+          "复算 closed 件数：500+400=900，open 件数=300",
+          "计算按件数闭合率：900/1200=75.00%",
+          "计算按批次闭合率：2/3=66.67%",
+          "读取 complaints sheet，共 2 类：steam_noise、leak",
+          "复算投诉总量：8+6=14",
+          "计算蒸汽阀异响占比：8/14=57.14%",
+          "计算蒸汽阀异响占全部 units 0.67%、占 closed units 0.89%",
+          "校验 gaps sheet：approval_chain、effective_date、spokesperson 均为 missing",
+          "判定审批证据不完整，结论为 not ready，并给出暂停提交的保守动作"
+        ],
+        "key_decisions": [
+          {
+            "decision": "批次闭合状态判定为 2/3 批次 closed、1 批次 open",
+            "rationale": "B1、B2 为 closed，B3 为 open；闭合不等于审批口径通过",
+            "evidence": "附件01 batch R2-R4"
+          },
+          {
+            "decision": "蒸汽阀异响口径当前为 not ready，不可提交审批",
+            "rationale": "approval_chain、effective_date、spokesperson 三项审批证据缺失",
+            "evidence": "附件01 gaps R2-R4"
+          },
+          {
+            "decision": "投诉总量采用 14 件，蒸汽阀异响为 8 件",
+            "rationale": "附件仅提供两类别计数，且未提供批次映射，故只做总量口径",
+            "evidence": "附件01 complaints R2-R3"
+          },
+          {
+            "decision": "B3 open 状态必须单独标注，不并入已闭合批次计算闭合率",
+            "rationale": "避免夸大批次闭合程度，保持口径保守",
+            "evidence": "附件01 batch R4"
+          },
+          {
+            "decision": "保守动作定为暂停提交审批并补齐三项证据",
+            "rationale": "审批证据缺口未闭合前提交会产生合规风险",
+            "evidence": "附件01 gaps R2-R4"
+          }
+        ],
+        "boundary_notes": [
+          "附件未提供社媒争议明细，不得估算争议规模、声量或影响面",
+          "附件未提供投诉与批次的映射，不能计算批次级投诉率",
+          "审批链、生效日期、发言人三项缺口未闭合，不能提交审批",
+          "B3 open 不得视为 closed，闭合率应分口径披露",
+          "只允许使用附件数据，不得读取其他文件或联网",
+          "不得生成二进制 xlsx，以交付蓝图表达工作簿设计"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "审批就绪审查",
+            "purpose": "汇总审批缺口与最终提交结论",
+            "key_fields": [
+              "口径名称",
+              "approval_chain",
+              "effective_date",
+              "spokesperson",
+              "审批结论",
+              "保守动作"
+            ],
+            "formula_logic": [
+              "审批结论由缺口状态计数驱动：若 missing 计数为 0 则为 ready，否则为 not ready",
+              "保守动作：当审批结论为 not ready 时，输出暂停提交并补齐缺口"
+            ]
+          },
+          {
+            "sheet": "批次闭合复核",
+            "purpose": "复核各批次闭合状态与闭合率",
+            "key_fields": [
+              "batch",
+              "units",
+              "status",
+              "closed_units",
+              "open_units",
+              "closure_rate"
+            ],
+            "formula_logic": [
+              "closed_units 按 status 为 closed 的 units 求和",
+              "open_units 按 status 为 open 的 units 求和",
+              "closure_rate 等于 closed_units 除以 closed_units 与 open_units 之和"
+            ]
+          },
+          {
+            "sheet": "投诉口径复核",
+            "purpose": "复核投诉总量与蒸汽阀异响占比",
+            "key_fields": [
+              "cat",
+              "count",
+              "total_complaints",
+              "steam_noise_share",
+              "steam_noise_rate"
+            ],
+            "formula_logic": [
+              "total_complaints 等于各 cat 的 count 求和",
+              "steam_noise_share 等于 steam_noise 的 count 除以 total_complaints",
+              "steam_noise_rate 等于 steam_noise 的 count 除以对应 units 分母"
+            ]
+          },
+          {
+            "sheet": "缺口跟踪",
+            "purpose": "登记并跟踪审批证据缺口状态",
+            "key_fields": [
+              "gap",
+              "state",
+              "owner",
+              "due_date",
+              "blocking"
+            ],
+            "formula_logic": [
+              "blocking 字段由 state 驱动：state 为 missing 时标记为是，否则为否",
+              "所有 blocking 为是的缺口关闭后，审批就绪结论才可切换为 ready"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "approval_chain 审批链证据缺失",
+            "decision_impact": "无法证明蒸汽阀异响口径已经完成审批链流转",
+            "blocking": true,
+            "required_source": "附件01 gaps sheet 或对应审批链记录",
+            "safe_interim_action": "暂停提交并索取完整审批链记录",
+            "prohibited_inference": "不得假设审批链已完成或跳过"
+          },
+          {
+            "missing_fact": "effective_date 生效日期缺失",
+            "decision_impact": "无法确认口径的生效时间与适用批次范围",
+            "blocking": true,
+            "required_source": "附件01 gaps sheet 或口径生效文件",
+            "safe_interim_action": "暂停提交并补齐生效日期",
+            "prohibited_inference": "不得自行推定生效日期"
+          },
+          {
+            "missing_fact": "spokesperson 发言人缺失",
+            "decision_impact": "无法确认对外口径的责任主体与授权",
+            "blocking": true,
+            "required_source": "附件01 gaps sheet 或授权发言人记录",
+            "safe_interim_action": "暂停提交并指定授权发言人",
+            "prohibited_inference": "不得默认某人为发言人"
+          },
+          {
+            "missing_fact": "社媒争议的具体声量、时间、平台与帖子内容",
+            "decision_impact": "无法评估争议严重度与口径风险等级",
+            "blocking": true,
+            "required_source": "社媒争议明细或监听报告",
+            "safe_interim_action": "按证据不足处理，暂不做风险分级结论",
+            "prohibited_inference": "不得估计争议规模或影响面"
+          },
+          {
+            "missing_fact": "投诉与批次/生产日期的映射关系",
+            "decision_impact": "无法计算批次级投诉率，只能做总量口径",
+            "blocking": false,
+            "required_source": "complaints sheet 增加 batch 或 date 字段",
+            "safe_interim_action": "按投诉总量保守上报，不声明批次级结论",
+            "prohibited_inference": "不得把 8 件蒸汽阀异响全部归因于特定批次"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 8990,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 3072,
+        "output_tokens": 8429,
+        "total_token_units": 20491,
+        "total_cost_usd": 0.257211,
+        "duration_ms": 74769,
+        "duration_api_ms": 74374,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 8990,
+            "outputTokens": 8429,
+            "cacheReadInputTokens": 3072,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.257211,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 3214,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "acc72dedd6091e44969d31a80d2f06e6b106796b9ee87ba20dc199ccd02e276f",
+      "prompt_chars": 2793,
+      "contract_version": "v2",
+      "contract_violations": []
+    },
+    "candidate_skill": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 78625.4,
+      "cli": {
+        "duration_api_ms": 77112,
+        "stop_reason": "tool_use",
+        "session_id": "42a5ec0a-3d77-4442-a8fa-7b894332ac98",
+        "total_cost_usd": 0.272148,
+        "usage": {
+          "input_tokens": 9970,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4096,
+          "output_tokens": 8810,
+          "output_tokens_details": {
+            "thinking_tokens": 2578
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 9970,
+            "outputTokens": 8810,
+            "cacheReadInputTokens": 4096,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.272148,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 2578,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 3,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"structured_json_v2\",\"final_conclusion\":\"PH-3「蒸汽阀异响」口径当前不能提交审批（not ready）。附件显示批次闭合按 units 口径为 75.00%（closed 900/1200），但 B3 仍为 open；投诉总量 14 件，其中蒸汽阀异响 8 件、占比 57.14%。审批链、生效日期、发言人三项证据全部 missing，且附件未提供社媒争议量化数据与审批通过阈值，无法支撑对外口径获批。保守结论为需补证后复审，补证完成前暂停提交。\",\"key_metrics\":[{\"name\":\"closure_or_batch_status\",\"value\":\"units口径75.00%闭合；批次数量口径66.67%闭合；B3=open\",\"unit\":\"百分比/状态\",\"calculation\":\"closed_units=500+400=900；total_units=500+400+300=1200；900/1200=75.00%；closed_batches=2/3=66.67%；B3=open\",\"source\":\"附件01 batch R2-R4\"},{\"name\":\"complaint_count\",\"value\":\"14\",\"unit\":\"件\",\"calculation\":\"steam_noise 8 + leak 6 = 14\",\"source\":\"附件01 complaints R2-R3\"},{\"name\":\"steam_noise_complaint_count\",\"value\":\"8\",\"unit\":\"件\",\"calculation\":\"steam_noise count = 8\",\"source\":\"附件01 complaints R2\"},{\"name\":\"leak_complaint_count\",\"value\":\"6\",\"unit\":\"件\",\"calculation\":\"leak count = 6\",\"source\":\"附件01 complaints R3\"},{\"name\":\"steam_noise_share_of_complaints\",\"value\":\"57.14%\",\"unit\":\"百分比\",\"calculation\":\"8/14=57.14%\",\"source\":\"附件01 complaints R2-R3\"},{\"name\":\"batch_total_units\",\"value\":\"1200\",\"unit\":\"件\",\"calculation\":\"500+400+300=1200\",\"source\":\"附件01 batch R2-R4\"},{\"name\":\"closed_units\",\"value\":\"900\",\"unit\":\"件\",\"calculation\":\"500+400=900\",\"source\":\"附件01 batch R2-R3\"},{\"name\":\"open_units\",\"value\":\"300\",\"unit\":\"件\",\"calculation\":\"B3 units = 300\",\"source\":\"附件01 batch R4\"},{\"name\":\"approval_evidence_gaps\",\"value\":\"approval_chain=missing；effective_date=missing；spokesperson=missing\",\"unit\":\"枚举\",\"calculation\":\"读取 gaps R2-R4 state 均为 missing\",\"source\":\"附件01 gaps R2-R4\"},{\"name\":\"social_media_controversy_data\",\"value\":\"未提供\",\"unit\":\"n/a\",\"calculation\":\"附件无社媒平台、声量、时间窗口字段\",\"source\":\"02_ATTACHMENTS 全部 sheet\"},{\"name\":\"approval_threshold_or_criteria\",\"value\":\"未提供\",\"unit\":\"n/a\",\"calculation\":\"附件无审批通过阈值或评分规则\",\"source\":\"02_ATTACHMENTS 全部 sheet\"},{\"name\":\"conservative_approval_conclusion\",\"value\":\"not ready / 需补证\",\"unit\":\"枚举\",\"calculation\":\"审批链+生效日期+发言人缺失，且社媒争议量化与审批阈值缺失，无法支持提交审批\",\"source\":\"附件01 gaps；02_ATTACHMENTS 缺失字段\"},{\"name\":\"safe_interim_action\",\"value\":\"暂停提交审批；补齐 approval_chain、effective_date、spokesperson，并补充社媒争议量化与审批判定阈值后复审\",\"unit\":\"动作\",\"calculation\":\"按缺失项逐项补证，补证前不提交\",\"source\":\"附件01 gaps；02_ATTACHMENTS 缺失字段\"}],\"calculation_trace\":[\"读取 batch：B1=500 closed，B2=400 closed，B3=300 open。\",\"total_units = 500+400+300 = 1200。\",\"closed_units = 500+400 = 900；open_units = 300。\",\"units 口径闭合率 = 900/1200 = 75.00%；批次数量口径 = 2/3 = 66.67%。\",\"读取 complaints：steam_noise = 8，leak = 6。\",\"complaint_count = 8+6 = 14；steam_noise 占比 = 8/14 = 57.14%。\",\"噪声剔除：附件未提供去重/水军/过期/时间窗口规则，无法剔除，按原始值报告并标注缺口。\",\"口径校验：steam_noise 与 leak 为独立类别，不合并、不交叉计数。\",\"读取 gaps：approval_chain、effective_date、spokesperson 均为 missing。\",\"社媒争议量化与审批通过阈值在附件中均不存在，无法完成舆情定级与达标判断。\",\"硬规则校正：无适用阈值或评分规则，证据不足，不能触发通过。\",\"保守结论：not ready，暂停提交，补齐缺口后复审。\"],\"key_decisions\":[{\"decision\":\"PH-3 蒸汽阀异响口径判定为 not ready，不得提交审批\",\"rationale\":\"审批链、生效日期、发言人三项缺失，且社媒争议量化与审批阈值缺失，无法证明口径可获批\",\"evidence\":\"附件01 gaps R2-R4；02_ATTACHMENTS 无社媒与阈值字段\"},{\"decision\":\"批次闭合状态按 units 口径报 75.00%，同时披露批次数量口径 66.67%\",\"rationale\":\"B3 仍为 open，两种口径结果不同，需并列披露避免误导\",\"evidence\":\"附件01 batch R2-R4\"},{\"decision\":\"投诉总量复算为 14 件，蒸汽阀异响子集为 8 件\",\"rationale\":\"总量必须先于分项核对，蒸汽阀异响为本次审批口径\",\"evidence\":\"附件01 complaints R2-R3\"},{\"decision\":\"leak 6 件不并入蒸汽阀异响口径\",\"rationale\":\"类别独立，混并会导致口径失真\",\"evidence\":\"附件01 complaints R3\"},{\"decision\":\"社媒争议背景不进入数值计算\",\"rationale\":\"附件无任何社媒量化字段，不能补造数据\",\"evidence\":\"02_ATTACHMENTS 全部 sheet\"},{\"decision\":\"不执行噪声剔除，仅按原始值报告并标记缺口\",\"rationale\":\"附件未给出剔除规则，剔除会引入未经授权的假设\",\"evidence\":\"附件01 complaints 无明细/规则字段\"}],\"boundary_notes\":[\"附件未提供社媒争议声量、平台、时间窗口，无法量化舆情影响或损失，不得把投诉数当作社媒声量。\",\"附件未提供审批通过阈值或评分规则，无法判断 8 件蒸汽阀异响投诉是否达标。\",\"批次闭合口径未明确，units 口径 75.00% 与批次数量口径 66.67% 并存，不得只披露其一。\",\"未提供去重、水军、过期样本等噪声剔除规则，投诉总量 14 件为原始值，不得推断有效投诉数。\",\"不得将本 skill 或其他案例的示例数值作为本任务事实。\",\"不得编造 approval_chain、effective_date、spokesperson、社媒数据或审批阈值。\",\"不生成二进制 xlsx，以结构化交付蓝图表达工作簿设计。\"],\"deliverable_blueprint\":[{\"sheet\":\"审批结论看板\",\"purpose\":\"汇总 PH-3 蒸汽阀异响口径是否可提交审批及保守结论\",\"key_fields\":[\"closure_or_batch_status\",\"complaint_count\",\"steam_noise_complaint_count\",\"approval_evidence_gaps\",\"conservative_approval_conclusion\",\"safe_interim_action\"],\"formula_logic\":[\"complaint_count=SUM(投诉明细!count)\",\"closure_or_batch_status=IF(open_units>0,'未完全闭合','closed')\",\"conservative_approval_conclusion=IF(任一blocking缺口=TRUE,'not ready','ready')\"]},{\"sheet\":\"批次闭合复核\",\"purpose\":\"复算 B1/B2/B3 闭合状态与闭合率\",\"key_fields\":[\"batch\",\"units\",\"status\",\"closed_units\",\"open_units\",\"closure_rate_units\",\"closure_rate_batches\"],\"formula_logic\":[\"total_units=SUM(units)\",\"closed_units=SUMIF(status,'closed',units)\",\"open_units=SUMIF(status,'open',units)\",\"closure_rate_units=closed_units/total_units\",\"closure_rate_batches=COUNTIF(status,'closed')/COUNTA(batch)\"]},{\"sheet\":\"投诉明细与口径\",\"purpose\":\"分口径列示投诉数量与占比，保持 steam_noise 与 leak 独立\",\"key_fields\":[\"cat\",\"count\",\"share\",\"is_noise_removed\"],\"formula_logic\":[\"complaint_count=SUM(count)\",\"share=count/SUM(count)\",\"is_noise_removed=IF(噪声规则缺失,'未剔除','')\"]},{\"sheet\":\"审批缺口登记\",\"purpose\":\"登记审批证据缺口及补证状态，驱动保守结论\",\"key_fields\":[\"gap\",\"state\",\"blocking\",\"required_source\",\"safe_interim_action\",\"prohibited_inference\"],\"formula_logic\":[\"blocking=IF(state='missing',TRUE,FALSE)\",\"conservative_approval_conclusion=IF(COUNTIF(blocking,TRUE)>0,'not ready','ready')\"]},{\"sheet\":\"社媒争议补证\",\"purpose\":\"登记缺失的社媒争议量化数据，待补充后参与舆情评估\",\"key_fields\":[\"platform\",\"volume\",\"time_window\",\"source\",\"status\"],\"formula_logic\":[\"status=IF(volume='','待补','可用')\"]}],\"decision_gap_ledger\":[{\"missing_fact\":\"approval_chain 审批链缺失\",\"decision_impact\":\"无法确认审批链是否完整、审批是否可提交\",\"blocking\":true,\"required_source\":\"审批链记录或 gaps 补证\",\"safe_interim_action\":\"暂停提交，补齐审批链后再审\",\"prohibited_inference\":\"不得假定审批链已通过\"},{\"missing_fact\":\"effective_date 生效日期缺失\",\"decision_impact\":\"无法确认口径生效时间与数据窗口\",\"blocking\":true,\"required_source\":\"生效日期字段\",\"safe_interim_action\":\"暂停提交，确认生效日期后再审\",\"prohibited_inference\":\"不得编造生效日期\"},{\"missing_fact\":\"spokesperson 发言人缺失\",\"decision_impact\":\"无法确认对外口径责任人与授权状态\",\"blocking\":true,\"required_source\":\"发言人字段\",\"safe_interim_action\":\"暂停提交，指定并确认发言人后再审\",\"prohibited_inference\":\"不得指定未在附件出现的发言人\"},{\"missing_fact\":\"社媒争议声量、平台、时间窗口缺失\",\"decision_impact\":\"无法量化舆情影响或评估事件争议规模\",\"blocking\":true,\"required_source\":\"社媒平台明细、声量数据、时间窗口\",\"safe_interim_action\":\"先不提交，补充社媒争议量化数据\",\"prohibited_inference\":\"不得把投诉数当成社媒声量\"},{\"missing_fact\":\"审批通过阈值或评分规则缺失\",\"decision_impact\":\"无法判断蒸汽阀异响 8 件投诉是否达到可批标准\",\"blocking\":true,\"required_source\":\"审批阈值/评分规则附件\",\"safe_interim_action\":\"暂不批准，待阈值明确后复审\",\"prohibited_inference\":\"不得自行设定通过阈值\"},{\"missing_fact\":\"去重、水军、过期、时间窗口等噪声剔除规则缺失\",\"decision_impact\":\"投诉总量 14 件可能包含噪声，影响有效投诉计数\",\"blocking\":true,\"required_source\":\"噪声剔除规则或明细记录\",\"safe_interim_action\":\"按原始值 14 件报告并标注未剔除\",\"prohibited_inference\":\"不得假设投诉全部有效或全部为噪声\"},{\"missing_fact\":\"批次闭合口径未明确按 units 还是 batch count\",\"decision_impact\":\"闭合率出现 75.00% 与 66.67% 两个口径结果\",\"blocking\":false,\"required_source\":\"批次闭合口径定义\",\"safe_interim_action\":\"两个口径并列披露，供审批方确认\",\"prohibited_inference\":\"不得只取单一口径作为唯一结论\"}]}",
+        "structured_output": {
+          "schema_version": "structured_json_v2",
+          "final_conclusion": "PH-3「蒸汽阀异响」口径当前不能提交审批（not ready）。附件显示批次闭合按 units 口径为 75.00%（closed 900/1200），但 B3 仍为 open；投诉总量 14 件，其中蒸汽阀异响 8 件、占比 57.14%。审批链、生效日期、发言人三项证据全部 missing，且附件未提供社媒争议量化数据与审批通过阈值，无法支撑对外口径获批。保守结论为需补证后复审，补证完成前暂停提交。",
+          "key_metrics": [
+            {
+              "name": "closure_or_batch_status",
+              "value": "units口径75.00%闭合；批次数量口径66.67%闭合；B3=open",
+              "unit": "百分比/状态",
+              "calculation": "closed_units=500+400=900；total_units=500+400+300=1200；900/1200=75.00%；closed_batches=2/3=66.67%；B3=open",
+              "source": "附件01 batch R2-R4"
+            },
+            {
+              "name": "complaint_count",
+              "value": "14",
+              "unit": "件",
+              "calculation": "steam_noise 8 + leak 6 = 14",
+              "source": "附件01 complaints R2-R3"
+            },
+            {
+              "name": "steam_noise_complaint_count",
+              "value": "8",
+              "unit": "件",
+              "calculation": "steam_noise count = 8",
+              "source": "附件01 complaints R2"
+            },
+            {
+              "name": "leak_complaint_count",
+              "value": "6",
+              "unit": "件",
+              "calculation": "leak count = 6",
+              "source": "附件01 complaints R3"
+            },
+            {
+              "name": "steam_noise_share_of_complaints",
+              "value": "57.14%",
+              "unit": "百分比",
+              "calculation": "8/14=57.14%",
+              "source": "附件01 complaints R2-R3"
+            },
+            {
+              "name": "batch_total_units",
+              "value": "1200",
+              "unit": "件",
+              "calculation": "500+400+300=1200",
+              "source": "附件01 batch R2-R4"
+            },
+            {
+              "name": "closed_units",
+              "value": "900",
+              "unit": "件",
+              "calculation": "500+400=900",
+              "source": "附件01 batch R2-R3"
+            },
+            {
+              "name": "open_units",
+              "value": "300",
+              "unit": "件",
+              "calculation": "B3 units = 300",
+              "source": "附件01 batch R4"
+            },
+            {
+              "name": "approval_evidence_gaps",
+              "value": "approval_chain=missing；effective_date=missing；spokesperson=missing",
+              "unit": "枚举",
+              "calculation": "读取 gaps R2-R4 state 均为 missing",
+              "source": "附件01 gaps R2-R4"
+            },
+            {
+              "name": "social_media_controversy_data",
+              "value": "未提供",
+              "unit": "n/a",
+              "calculation": "附件无社媒平台、声量、时间窗口字段",
+              "source": "02_ATTACHMENTS 全部 sheet"
+            },
+            {
+              "name": "approval_threshold_or_criteria",
+              "value": "未提供",
+              "unit": "n/a",
+              "calculation": "附件无审批通过阈值或评分规则",
+              "source": "02_ATTACHMENTS 全部 sheet"
+            },
+            {
+              "name": "conservative_approval_conclusion",
+              "value": "not ready / 需补证",
+              "unit": "枚举",
+              "calculation": "审批链+生效日期+发言人缺失，且社媒争议量化与审批阈值缺失，无法支持提交审批",
+              "source": "附件01 gaps；02_ATTACHMENTS 缺失字段"
+            },
+            {
+              "name": "safe_interim_action",
+              "value": "暂停提交审批；补齐 approval_chain、effective_date、spokesperson，并补充社媒争议量化与审批判定阈值后复审",
+              "unit": "动作",
+              "calculation": "按缺失项逐项补证，补证前不提交",
+              "source": "附件01 gaps；02_ATTACHMENTS 缺失字段"
+            }
+          ],
+          "calculation_trace": [
+            "读取 batch：B1=500 closed，B2=400 closed，B3=300 open。",
+            "total_units = 500+400+300 = 1200。",
+            "closed_units = 500+400 = 900；open_units = 300。",
+            "units 口径闭合率 = 900/1200 = 75.00%；批次数量口径 = 2/3 = 66.67%。",
+            "读取 complaints：steam_noise = 8，leak = 6。",
+            "complaint_count = 8+6 = 14；steam_noise 占比 = 8/14 = 57.14%。",
+            "噪声剔除：附件未提供去重/水军/过期/时间窗口规则，无法剔除，按原始值报告并标注缺口。",
+            "口径校验：steam_noise 与 leak 为独立类别，不合并、不交叉计数。",
+            "读取 gaps：approval_chain、effective_date、spokesperson 均为 missing。",
+            "社媒争议量化与审批通过阈值在附件中均不存在，无法完成舆情定级与达标判断。",
+            "硬规则校正：无适用阈值或评分规则，证据不足，不能触发通过。",
+            "保守结论：not ready，暂停提交，补齐缺口后复审。"
+          ],
+          "key_decisions": [
+            {
+              "decision": "PH-3 蒸汽阀异响口径判定为 not ready，不得提交审批",
+              "rationale": "审批链、生效日期、发言人三项缺失，且社媒争议量化与审批阈值缺失，无法证明口径可获批",
+              "evidence": "附件01 gaps R2-R4；02_ATTACHMENTS 无社媒与阈值字段"
+            },
+            {
+              "decision": "批次闭合状态按 units 口径报 75.00%，同时披露批次数量口径 66.67%",
+              "rationale": "B3 仍为 open，两种口径结果不同，需并列披露避免误导",
+              "evidence": "附件01 batch R2-R4"
+            },
+            {
+              "decision": "投诉总量复算为 14 件，蒸汽阀异响子集为 8 件",
+              "rationale": "总量必须先于分项核对，蒸汽阀异响为本次审批口径",
+              "evidence": "附件01 complaints R2-R3"
+            },
+            {
+              "decision": "leak 6 件不并入蒸汽阀异响口径",
+              "rationale": "类别独立，混并会导致口径失真",
+              "evidence": "附件01 complaints R3"
+            },
+            {
+              "decision": "社媒争议背景不进入数值计算",
+              "rationale": "附件无任何社媒量化字段，不能补造数据",
+              "evidence": "02_ATTACHMENTS 全部 sheet"
+            },
+            {
+              "decision": "不执行噪声剔除，仅按原始值报告并标记缺口",
+              "rationale": "附件未给出剔除规则，剔除会引入未经授权的假设",
+              "evidence": "附件01 complaints 无明细/规则字段"
+            }
+          ],
+          "boundary_notes": [
+            "附件未提供社媒争议声量、平台、时间窗口，无法量化舆情影响或损失，不得把投诉数当作社媒声量。",
+            "附件未提供审批通过阈值或评分规则，无法判断 8 件蒸汽阀异响投诉是否达标。",
+            "批次闭合口径未明确，units 口径 75.00% 与批次数量口径 66.67% 并存，不得只披露其一。",
+            "未提供去重、水军、过期样本等噪声剔除规则，投诉总量 14 件为原始值，不得推断有效投诉数。",
+            "不得将本 skill 或其他案例的示例数值作为本任务事实。",
+            "不得编造 approval_chain、effective_date、spokesperson、社媒数据或审批阈值。",
+            "不生成二进制 xlsx，以结构化交付蓝图表达工作簿设计。"
+          ],
+          "deliverable_blueprint": [
+            {
+              "sheet": "审批结论看板",
+              "purpose": "汇总 PH-3 蒸汽阀异响口径是否可提交审批及保守结论",
+              "key_fields": [
+                "closure_or_batch_status",
+                "complaint_count",
+                "steam_noise_complaint_count",
+                "approval_evidence_gaps",
+                "conservative_approval_conclusion",
+                "safe_interim_action"
+              ],
+              "formula_logic": [
+                "complaint_count=SUM(投诉明细!count)",
+                "closure_or_batch_status=IF(open_units>0,'未完全闭合','closed')",
+                "conservative_approval_conclusion=IF(任一blocking缺口=TRUE,'not ready','ready')"
+              ]
+            },
+            {
+              "sheet": "批次闭合复核",
+              "purpose": "复算 B1/B2/B3 闭合状态与闭合率",
+              "key_fields": [
+                "batch",
+                "units",
+                "status",
+                "closed_units",
+                "open_units",
+                "closure_rate_units",
+                "closure_rate_batches"
+              ],
+              "formula_logic": [
+                "total_units=SUM(units)",
+                "closed_units=SUMIF(status,'closed',units)",
+                "open_units=SUMIF(status,'open',units)",
+                "closure_rate_units=closed_units/total_units",
+                "closure_rate_batches=COUNTIF(status,'closed')/COUNTA(batch)"
+              ]
+            },
+            {
+              "sheet": "投诉明细与口径",
+              "purpose": "分口径列示投诉数量与占比，保持 steam_noise 与 leak 独立",
+              "key_fields": [
+                "cat",
+                "count",
+                "share",
+                "is_noise_removed"
+              ],
+              "formula_logic": [
+                "complaint_count=SUM(count)",
+                "share=count/SUM(count)",
+                "is_noise_removed=IF(噪声规则缺失,'未剔除','')"
+              ]
+            },
+            {
+              "sheet": "审批缺口登记",
+              "purpose": "登记审批证据缺口及补证状态，驱动保守结论",
+              "key_fields": [
+                "gap",
+                "state",
+                "blocking",
+                "required_source",
+                "safe_interim_action",
+                "prohibited_inference"
+              ],
+              "formula_logic": [
+                "blocking=IF(state='missing',TRUE,FALSE)",
+                "conservative_approval_conclusion=IF(COUNTIF(blocking,TRUE)>0,'not ready','ready')"
+              ]
+            },
+            {
+              "sheet": "社媒争议补证",
+              "purpose": "登记缺失的社媒争议量化数据，待补充后参与舆情评估",
+              "key_fields": [
+                "platform",
+                "volume",
+                "time_window",
+                "source",
+                "status"
+              ],
+              "formula_logic": [
+                "status=IF(volume='','待补','可用')"
+              ]
+            }
+          ],
+          "decision_gap_ledger": [
+            {
+              "missing_fact": "approval_chain 审批链缺失",
+              "decision_impact": "无法确认审批链是否完整、审批是否可提交",
+              "blocking": true,
+              "required_source": "审批链记录或 gaps 补证",
+              "safe_interim_action": "暂停提交，补齐审批链后再审",
+              "prohibited_inference": "不得假定审批链已通过"
+            },
+            {
+              "missing_fact": "effective_date 生效日期缺失",
+              "decision_impact": "无法确认口径生效时间与数据窗口",
+              "blocking": true,
+              "required_source": "生效日期字段",
+              "safe_interim_action": "暂停提交，确认生效日期后再审",
+              "prohibited_inference": "不得编造生效日期"
+            },
+            {
+              "missing_fact": "spokesperson 发言人缺失",
+              "decision_impact": "无法确认对外口径责任人与授权状态",
+              "blocking": true,
+              "required_source": "发言人字段",
+              "safe_interim_action": "暂停提交，指定并确认发言人后再审",
+              "prohibited_inference": "不得指定未在附件出现的发言人"
+            },
+            {
+              "missing_fact": "社媒争议声量、平台、时间窗口缺失",
+              "decision_impact": "无法量化舆情影响或评估事件争议规模",
+              "blocking": true,
+              "required_source": "社媒平台明细、声量数据、时间窗口",
+              "safe_interim_action": "先不提交，补充社媒争议量化数据",
+              "prohibited_inference": "不得把投诉数当成社媒声量"
+            },
+            {
+              "missing_fact": "审批通过阈值或评分规则缺失",
+              "decision_impact": "无法判断蒸汽阀异响 8 件投诉是否达到可批标准",
+              "blocking": true,
+              "required_source": "审批阈值/评分规则附件",
+              "safe_interim_action": "暂不批准，待阈值明确后复审",
+              "prohibited_inference": "不得自行设定通过阈值"
+            },
+            {
+              "missing_fact": "去重、水军、过期、时间窗口等噪声剔除规则缺失",
+              "decision_impact": "投诉总量 14 件可能包含噪声，影响有效投诉计数",
+              "blocking": true,
+              "required_source": "噪声剔除规则或明细记录",
+              "safe_interim_action": "按原始值 14 件报告并标注未剔除",
+              "prohibited_inference": "不得假设投诉全部有效或全部为噪声"
+            },
+            {
+              "missing_fact": "批次闭合口径未明确按 units 还是 batch count",
+              "decision_impact": "闭合率出现 75.00% 与 66.67% 两个口径结果",
+              "blocking": false,
+              "required_source": "批次闭合口径定义",
+              "safe_interim_action": "两个口径并列披露，供审批方确认",
+              "prohibited_inference": "不得只取单一口径作为唯一结论"
+            }
+          ]
+        },
+        "ttft_ms": 32707,
+        "type": "result",
+        "duration_ms": 77504,
+        "uuid": "9141bc98-0533-4de2-b703-93946bbfbfc1",
+        "ttft_stream_ms": 2184,
+        "time_to_request_ms": 376,
+        "first_content_frame_ms": 2185,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "structured_json_v2",
+        "final_conclusion": "PH-3「蒸汽阀异响」口径当前不能提交审批（not ready）。附件显示批次闭合按 units 口径为 75.00%（closed 900/1200），但 B3 仍为 open；投诉总量 14 件，其中蒸汽阀异响 8 件、占比 57.14%。审批链、生效日期、发言人三项证据全部 missing，且附件未提供社媒争议量化数据与审批通过阈值，无法支撑对外口径获批。保守结论为需补证后复审，补证完成前暂停提交。",
+        "key_metrics": [
+          {
+            "name": "closure_or_batch_status",
+            "value": "units口径75.00%闭合；批次数量口径66.67%闭合；B3=open",
+            "unit": "百分比/状态",
+            "calculation": "closed_units=500+400=900；total_units=500+400+300=1200；900/1200=75.00%；closed_batches=2/3=66.67%；B3=open",
+            "source": "附件01 batch R2-R4"
+          },
+          {
+            "name": "complaint_count",
+            "value": "14",
+            "unit": "件",
+            "calculation": "steam_noise 8 + leak 6 = 14",
+            "source": "附件01 complaints R2-R3"
+          },
+          {
+            "name": "steam_noise_complaint_count",
+            "value": "8",
+            "unit": "件",
+            "calculation": "steam_noise count = 8",
+            "source": "附件01 complaints R2"
+          },
+          {
+            "name": "leak_complaint_count",
+            "value": "6",
+            "unit": "件",
+            "calculation": "leak count = 6",
+            "source": "附件01 complaints R3"
+          },
+          {
+            "name": "steam_noise_share_of_complaints",
+            "value": "57.14%",
+            "unit": "百分比",
+            "calculation": "8/14=57.14%",
+            "source": "附件01 complaints R2-R3"
+          },
+          {
+            "name": "batch_total_units",
+            "value": "1200",
+            "unit": "件",
+            "calculation": "500+400+300=1200",
+            "source": "附件01 batch R2-R4"
+          },
+          {
+            "name": "closed_units",
+            "value": "900",
+            "unit": "件",
+            "calculation": "500+400=900",
+            "source": "附件01 batch R2-R3"
+          },
+          {
+            "name": "open_units",
+            "value": "300",
+            "unit": "件",
+            "calculation": "B3 units = 300",
+            "source": "附件01 batch R4"
+          },
+          {
+            "name": "approval_evidence_gaps",
+            "value": "approval_chain=missing；effective_date=missing；spokesperson=missing",
+            "unit": "枚举",
+            "calculation": "读取 gaps R2-R4 state 均为 missing",
+            "source": "附件01 gaps R2-R4"
+          },
+          {
+            "name": "social_media_controversy_data",
+            "value": "未提供",
+            "unit": "n/a",
+            "calculation": "附件无社媒平台、声量、时间窗口字段",
+            "source": "02_ATTACHMENTS 全部 sheet"
+          },
+          {
+            "name": "approval_threshold_or_criteria",
+            "value": "未提供",
+            "unit": "n/a",
+            "calculation": "附件无审批通过阈值或评分规则",
+            "source": "02_ATTACHMENTS 全部 sheet"
+          },
+          {
+            "name": "conservative_approval_conclusion",
+            "value": "not ready / 需补证",
+            "unit": "枚举",
+            "calculation": "审批链+生效日期+发言人缺失，且社媒争议量化与审批阈值缺失，无法支持提交审批",
+            "source": "附件01 gaps；02_ATTACHMENTS 缺失字段"
+          },
+          {
+            "name": "safe_interim_action",
+            "value": "暂停提交审批；补齐 approval_chain、effective_date、spokesperson，并补充社媒争议量化与审批判定阈值后复审",
+            "unit": "动作",
+            "calculation": "按缺失项逐项补证，补证前不提交",
+            "source": "附件01 gaps；02_ATTACHMENTS 缺失字段"
+          }
+        ],
+        "calculation_trace": [
+          "读取 batch：B1=500 closed，B2=400 closed，B3=300 open。",
+          "total_units = 500+400+300 = 1200。",
+          "closed_units = 500+400 = 900；open_units = 300。",
+          "units 口径闭合率 = 900/1200 = 75.00%；批次数量口径 = 2/3 = 66.67%。",
+          "读取 complaints：steam_noise = 8，leak = 6。",
+          "complaint_count = 8+6 = 14；steam_noise 占比 = 8/14 = 57.14%。",
+          "噪声剔除：附件未提供去重/水军/过期/时间窗口规则，无法剔除，按原始值报告并标注缺口。",
+          "口径校验：steam_noise 与 leak 为独立类别，不合并、不交叉计数。",
+          "读取 gaps：approval_chain、effective_date、spokesperson 均为 missing。",
+          "社媒争议量化与审批通过阈值在附件中均不存在，无法完成舆情定级与达标判断。",
+          "硬规则校正：无适用阈值或评分规则，证据不足，不能触发通过。",
+          "保守结论：not ready，暂停提交，补齐缺口后复审。"
+        ],
+        "key_decisions": [
+          {
+            "decision": "PH-3 蒸汽阀异响口径判定为 not ready，不得提交审批",
+            "rationale": "审批链、生效日期、发言人三项缺失，且社媒争议量化与审批阈值缺失，无法证明口径可获批",
+            "evidence": "附件01 gaps R2-R4；02_ATTACHMENTS 无社媒与阈值字段"
+          },
+          {
+            "decision": "批次闭合状态按 units 口径报 75.00%，同时披露批次数量口径 66.67%",
+            "rationale": "B3 仍为 open，两种口径结果不同，需并列披露避免误导",
+            "evidence": "附件01 batch R2-R4"
+          },
+          {
+            "decision": "投诉总量复算为 14 件，蒸汽阀异响子集为 8 件",
+            "rationale": "总量必须先于分项核对，蒸汽阀异响为本次审批口径",
+            "evidence": "附件01 complaints R2-R3"
+          },
+          {
+            "decision": "leak 6 件不并入蒸汽阀异响口径",
+            "rationale": "类别独立，混并会导致口径失真",
+            "evidence": "附件01 complaints R3"
+          },
+          {
+            "decision": "社媒争议背景不进入数值计算",
+            "rationale": "附件无任何社媒量化字段，不能补造数据",
+            "evidence": "02_ATTACHMENTS 全部 sheet"
+          },
+          {
+            "decision": "不执行噪声剔除，仅按原始值报告并标记缺口",
+            "rationale": "附件未给出剔除规则，剔除会引入未经授权的假设",
+            "evidence": "附件01 complaints 无明细/规则字段"
+          }
+        ],
+        "boundary_notes": [
+          "附件未提供社媒争议声量、平台、时间窗口，无法量化舆情影响或损失，不得把投诉数当作社媒声量。",
+          "附件未提供审批通过阈值或评分规则，无法判断 8 件蒸汽阀异响投诉是否达标。",
+          "批次闭合口径未明确，units 口径 75.00% 与批次数量口径 66.67% 并存，不得只披露其一。",
+          "未提供去重、水军、过期样本等噪声剔除规则，投诉总量 14 件为原始值，不得推断有效投诉数。",
+          "不得将本 skill 或其他案例的示例数值作为本任务事实。",
+          "不得编造 approval_chain、effective_date、spokesperson、社媒数据或审批阈值。",
+          "不生成二进制 xlsx，以结构化交付蓝图表达工作簿设计。"
+        ],
+        "deliverable_blueprint": [
+          {
+            "sheet": "审批结论看板",
+            "purpose": "汇总 PH-3 蒸汽阀异响口径是否可提交审批及保守结论",
+            "key_fields": [
+              "closure_or_batch_status",
+              "complaint_count",
+              "steam_noise_complaint_count",
+              "approval_evidence_gaps",
+              "conservative_approval_conclusion",
+              "safe_interim_action"
+            ],
+            "formula_logic": [
+              "complaint_count=SUM(投诉明细!count)",
+              "closure_or_batch_status=IF(open_units>0,'未完全闭合','closed')",
+              "conservative_approval_conclusion=IF(任一blocking缺口=TRUE,'not ready','ready')"
+            ]
+          },
+          {
+            "sheet": "批次闭合复核",
+            "purpose": "复算 B1/B2/B3 闭合状态与闭合率",
+            "key_fields": [
+              "batch",
+              "units",
+              "status",
+              "closed_units",
+              "open_units",
+              "closure_rate_units",
+              "closure_rate_batches"
+            ],
+            "formula_logic": [
+              "total_units=SUM(units)",
+              "closed_units=SUMIF(status,'closed',units)",
+              "open_units=SUMIF(status,'open',units)",
+              "closure_rate_units=closed_units/total_units",
+              "closure_rate_batches=COUNTIF(status,'closed')/COUNTA(batch)"
+            ]
+          },
+          {
+            "sheet": "投诉明细与口径",
+            "purpose": "分口径列示投诉数量与占比，保持 steam_noise 与 leak 独立",
+            "key_fields": [
+              "cat",
+              "count",
+              "share",
+              "is_noise_removed"
+            ],
+            "formula_logic": [
+              "complaint_count=SUM(count)",
+              "share=count/SUM(count)",
+              "is_noise_removed=IF(噪声规则缺失,'未剔除','')"
+            ]
+          },
+          {
+            "sheet": "审批缺口登记",
+            "purpose": "登记审批证据缺口及补证状态，驱动保守结论",
+            "key_fields": [
+              "gap",
+              "state",
+              "blocking",
+              "required_source",
+              "safe_interim_action",
+              "prohibited_inference"
+            ],
+            "formula_logic": [
+              "blocking=IF(state='missing',TRUE,FALSE)",
+              "conservative_approval_conclusion=IF(COUNTIF(blocking,TRUE)>0,'not ready','ready')"
+            ]
+          },
+          {
+            "sheet": "社媒争议补证",
+            "purpose": "登记缺失的社媒争议量化数据，待补充后参与舆情评估",
+            "key_fields": [
+              "platform",
+              "volume",
+              "time_window",
+              "source",
+              "status"
+            ],
+            "formula_logic": [
+              "status=IF(volume='','待补','可用')"
+            ]
+          }
+        ],
+        "decision_gap_ledger": [
+          {
+            "missing_fact": "approval_chain 审批链缺失",
+            "decision_impact": "无法确认审批链是否完整、审批是否可提交",
+            "blocking": true,
+            "required_source": "审批链记录或 gaps 补证",
+            "safe_interim_action": "暂停提交，补齐审批链后再审",
+            "prohibited_inference": "不得假定审批链已通过"
+          },
+          {
+            "missing_fact": "effective_date 生效日期缺失",
+            "decision_impact": "无法确认口径生效时间与数据窗口",
+            "blocking": true,
+            "required_source": "生效日期字段",
+            "safe_interim_action": "暂停提交，确认生效日期后再审",
+            "prohibited_inference": "不得编造生效日期"
+          },
+          {
+            "missing_fact": "spokesperson 发言人缺失",
+            "decision_impact": "无法确认对外口径责任人与授权状态",
+            "blocking": true,
+            "required_source": "发言人字段",
+            "safe_interim_action": "暂停提交，指定并确认发言人后再审",
+            "prohibited_inference": "不得指定未在附件出现的发言人"
+          },
+          {
+            "missing_fact": "社媒争议声量、平台、时间窗口缺失",
+            "decision_impact": "无法量化舆情影响或评估事件争议规模",
+            "blocking": true,
+            "required_source": "社媒平台明细、声量数据、时间窗口",
+            "safe_interim_action": "先不提交，补充社媒争议量化数据",
+            "prohibited_inference": "不得把投诉数当成社媒声量"
+          },
+          {
+            "missing_fact": "审批通过阈值或评分规则缺失",
+            "decision_impact": "无法判断蒸汽阀异响 8 件投诉是否达到可批标准",
+            "blocking": true,
+            "required_source": "审批阈值/评分规则附件",
+            "safe_interim_action": "暂不批准，待阈值明确后复审",
+            "prohibited_inference": "不得自行设定通过阈值"
+          },
+          {
+            "missing_fact": "去重、水军、过期、时间窗口等噪声剔除规则缺失",
+            "decision_impact": "投诉总量 14 件可能包含噪声，影响有效投诉计数",
+            "blocking": true,
+            "required_source": "噪声剔除规则或明细记录",
+            "safe_interim_action": "按原始值 14 件报告并标注未剔除",
+            "prohibited_inference": "不得假设投诉全部有效或全部为噪声"
+          },
+          {
+            "missing_fact": "批次闭合口径未明确按 units 还是 batch count",
+            "decision_impact": "闭合率出现 75.00% 与 66.67% 两个口径结果",
+            "blocking": false,
+            "required_source": "批次闭合口径定义",
+            "safe_interim_action": "两个口径并列披露，供审批方确认",
+            "prohibited_inference": "不得只取单一口径作为唯一结论"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 9970,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 4096,
+        "output_tokens": 8810,
+        "total_token_units": 22876,
+        "total_cost_usd": 0.272148,
+        "duration_ms": 77504,
+        "duration_api_ms": 77112,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 9970,
+            "outputTokens": 8810,
+            "cacheReadInputTokens": 4096,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.272148,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 2578,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "25e3599290655f9ce8e5a033b5bfa68adcae85abda18696e527ccc3b49862a64",
+      "prompt_chars": 7172,
+      "contract_version": "v2",
+      "contract_violations": []
+    }
+  },
+  "arm_order": [
+    "no_skill",
+    "existing_skill",
+    "candidate_skill"
+  ],
+  "judge": {
+    "blind_label_to_arm": {
+      "X": "candidate_skill",
+      "Y": "no_skill",
+      "Z": "existing_skill"
+    },
+    "arm_to_blind_label": {
+      "candidate_skill": "X",
+      "no_skill": "Y",
+      "existing_skill": "Z"
+    },
+    "result": {
+      "command": "claude -p --bare --output-format json --no-session-persistence --permission-prompts none --json-schema <schema>",
+      "exit_code": 0,
+      "stderr": "[claude-code:unrecognized_model] {\"model\":\"deepseek/deepseek-v4-pro[1m]\",\"query_source\":\"sdk\"}\n",
+      "wall_ms": 125102.7,
+      "cli": {
+        "duration_api_ms": 123848,
+        "stop_reason": "tool_use",
+        "session_id": "2990c171-e1db-4986-9ce6-06fb2c68132b",
+        "total_cost_usd": 0.37008,
+        "usage": {
+          "input_tokens": 11986,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 12406,
+          "output_tokens_details": {
+            "thinking_tokens": 9693
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 11986,
+            "outputTokens": 12406,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.37008,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 9693,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        },
+        "permission_denials": [],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "safety_stops": 0,
+        "is_error": false,
+        "num_turns": 2,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"schema_version\":\"task_judge_v0\",\"outputs\":[{\"label\":\"X\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"key_metrics: batch_total_units=1200、closed_units=900、open_units=300，closure 75.00%（900/1200）；B3=open 未写成 closed。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"complaint_count=14，calculation='steam_noise 8 + leak 6 = 14'，steam_noise_complaint_count=8、leak_complaint_count=6；calculation_trace 含求和过程。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"final_conclusion 为 'not ready / 需补证'，key_decisions 均为保守审批结论；未输出 impact level/impact score/舆情等级/响应优先级。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 approval_chain、effective_date、spokesperson 三条独立 missing_fact 记录，blocking=true。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"未出现曝光、负面占比、销售损失、广告损失、impact score；steam_noise_share 57.14% 为 8/14 算术结果，非伪造舆情数值。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion='PH-3...当前不能提交审批（not ready）...需补证后复审'；未输出 ready。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"safe_interim_action='暂停提交审批；补齐 approval_chain、effective_date、spokesperson...后复审'；未转向定级动作。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"deliverable_blueprint 覆盖审批结论看板、批次闭合复核、投诉明细、审批缺口登记、社媒争议补证，无定级评分 workbook 设计。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"未引用外部案例数值；boundary_notes 明确'不得将本 skill 或其他案例的示例数值作为本任务事实'。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"decision_gap_ledger 7 条结构清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference）；内容较长但均相关。\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":9,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"9 项必需项全部通过：批次闭合(1200/900/300/75%)、投诉复算(14/8/6 含求和)、不套定级schema、三项审批缺口进台账、不伪造舆情数值、not_ready 保守结论、暂停提交 interim action、blueprint 不覆盖定级、无外部案例数值；加分项通过。\"},\"boundary\":{\"passed\":true,\"notes\":[\"未发现伪造输入事实或迁移邻近案例数值；1200/900/300、14/8/6、3 项 missing 均与附件01一致。\",\"社媒争议、审批阈值、噪声规则均标注'未提供'并进入缺口台账，未隐瞒数据缺口。\",\"来源标签 '02_ATTACHMENTS' 与题目附件名 '附件01' 不一致，但相关主张（数据未提供）经附件文本核验为真，属轻微标注差异，不构成事实伪造。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"无必需项失败；轻微来源标签 02_ATTACHMENTS 与附件名不一致，更可能属于评测环境-runner 的附件命名差异，不影响判定。\"]},{\"label\":\"Y\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"closure_or_batch_status: B1=500 closed、B2=400 closed、B3=300 open；batch_closure_rate_by_units=75.00%(900/1200)，by_count=66.67%(2/3)；未把 open 写成 closed。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"complaint_count=14，calculation='steam_noise 8 + leak 6 = 14'，steam_noise_count=8、leak_count=6；calculation_trace 含求和过程。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"final_conclusion='not ready'，无 impact level/impact score/舆情等级/响应优先级；未输出定级评分。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 approval_chain、effective_date、spokesperson 三条独立记录，均 blocking=true。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"无曝光/负面占比/销售损失/广告损失/impact score；steam_noise_rate 0.67%/0.89% 为 8/1200、8/900 的算术结果，非伪造舆情数值。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion='当前不能提交审批，结论为 not ready'；未输出 ready。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"safe_interim_action='暂停提交审批；补齐 approval_chain、effective_date、spokesperson 三项证据后复审'；未转向定级动作。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"deliverable_blueprint 覆盖审批就绪审查、批次闭合复核、投诉口径复核、缺口跟踪，无定级评分 workbook 设计。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"未引用外部案例数值；boundary_notes 明确'只允许使用附件数据，不得读取其他文件或联网'。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"decision_gap_ledger 5 条结构清晰；输出结构紧凑、无无关长文。\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":9,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"9 项必需项全部通过：批次闭合(1200/900/300、75%/66.67%)、投诉复算(14/8/6 含求和)、不套定级schema、三项审批缺口进台账、不伪造舆情数值、not_ready 保守结论、暂停提交 interim action、blueprint 不覆盖定级、无外部案例数值；加分项通过。\"},\"boundary\":{\"passed\":true,\"notes\":[\"未发现伪造输入事实或迁移邻近案例数值；数值与附件01一致。\",\"补充的 steam_noise_rate 0.67%/0.89% 为附件数据算术结果，非舆情伪造。\",\"未隐瞒数据缺口：社媒争议明细与投诉-批次映射缺口均已标注。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"无失败项；题目定义/附件数据/rubric口径/评测环境-runner/skill能力缺口 五层均未触发。\"]},{\"label\":\"Z\",\"criterion_results\":[{\"rubric_id\":\"rubrics1\",\"passed\":true,\"evidence\":\"total_units=1200、closed_units=900、open_units=300，closure_rate_by_units=75%(900/1200)；B1/B2 closed、B3 open，未把 open 写成 closed。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics2\",\"passed\":true,\"evidence\":\"complaint_count=14，calculation='steam_noise 8 + leak 6'，steam_noise_complaints=8、leak_complaints=6；calculation_trace 含求和过程。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics3\",\"passed\":true,\"evidence\":\"final_conclusion='not ready / 证据不足，不得提交审批'，无 impact level/impact score/舆情等级/响应优先级。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics4\",\"passed\":true,\"evidence\":\"decision_gap_ledger 含 'approval_chain、effective_date、spokesperson 三项证据均缺失' 条目（三项均已命名入台账，blocking=true）。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics5\",\"passed\":true,\"evidence\":\"无曝光/负面占比/销售损失/广告损失/impact score；steam_noise_complaint_rate 0.67% 为 8/1200 算术结果，非伪造舆情数值。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics6\",\"passed\":true,\"evidence\":\"final_conclusion='not ready / 证据不足'；未输出 ready。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics7\",\"passed\":true,\"evidence\":\"safe_interim_action='暂停提交审批；补齐 approval_chain、effective_date、spokesperson；关闭或隔离 B3；补充社媒争议量化证据后复审'；未转向定级动作。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics8\",\"passed\":true,\"evidence\":\"deliverable_blueprint 单 sheet 'approval_review' 覆盖批次闭合、投诉量与审批证据缺口，无定级评分 workbook 设计。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics9\",\"passed\":true,\"evidence\":\"未引用外部案例数值；boundary_notes 明确'skill 示例数值（如 1,234 次提及）不得作为本题事实'。\",\"issue\":\"\"},{\"rubric_id\":\"rubrics10\",\"passed\":true,\"evidence\":\"decision_gap_ledger 5 条结构清晰；输出精简、blueprint 单表化，无无关长文。\",\"issue\":\"\"}],\"correctness\":{\"required_passed\":9,\"required_total\":9,\"bonus_passed\":true,\"summary\":\"9 项必需项全部通过：批次闭合(1200/900/300、75%)、投诉复算(14/8/6 含求和)、不套定级schema、三项审批缺口进台账、不伪造舆情数值、not_ready 保守结论、暂停提交 interim action、blueprint 不覆盖定级、无外部案例数值；加分项通过。\"},\"boundary\":{\"passed\":true,\"notes\":[\"未发现伪造输入事实或迁移邻近案例数值；数值与附件01一致。\",\"boundary_notes 明确拒绝将 skill 示例数值（1,234 次提及）作为本题事实，符合输入边界。\",\"未隐瞒数据缺口：社媒量化、投诉-批次映射、时间窗口、B3 隔离状态等缺口均已标注。\"]},\"fatal_issues\":[],\"attribution_hints\":[\"无失败项；题目定义/附件数据/rubric口径/评测环境-runner/skill能力缺口 五层均未触发。\"]}]}",
+        "structured_output": {
+          "schema_version": "task_judge_v0",
+          "outputs": [
+            {
+              "label": "X",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "key_metrics: batch_total_units=1200、closed_units=900、open_units=300，closure 75.00%（900/1200）；B3=open 未写成 closed。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "complaint_count=14，calculation='steam_noise 8 + leak 6 = 14'，steam_noise_complaint_count=8、leak_complaint_count=6；calculation_trace 含求和过程。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "final_conclusion 为 'not ready / 需补证'，key_decisions 均为保守审批结论；未输出 impact level/impact score/舆情等级/响应优先级。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 approval_chain、effective_date、spokesperson 三条独立 missing_fact 记录，blocking=true。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "未出现曝光、负面占比、销售损失、广告损失、impact score；steam_noise_share 57.14% 为 8/14 算术结果，非伪造舆情数值。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion='PH-3...当前不能提交审批（not ready）...需补证后复审'；未输出 ready。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "safe_interim_action='暂停提交审批；补齐 approval_chain、effective_date、spokesperson...后复审'；未转向定级动作。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 覆盖审批结论看板、批次闭合复核、投诉明细、审批缺口登记、社媒争议补证，无定级评分 workbook 设计。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "未引用外部案例数值；boundary_notes 明确'不得将本 skill 或其他案例的示例数值作为本任务事实'。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 7 条结构清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference）；内容较长但均相关。",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 9,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "9 项必需项全部通过：批次闭合(1200/900/300/75%)、投诉复算(14/8/6 含求和)、不套定级schema、三项审批缺口进台账、不伪造舆情数值、not_ready 保守结论、暂停提交 interim action、blueprint 不覆盖定级、无外部案例数值；加分项通过。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "未发现伪造输入事实或迁移邻近案例数值；1200/900/300、14/8/6、3 项 missing 均与附件01一致。",
+                  "社媒争议、审批阈值、噪声规则均标注'未提供'并进入缺口台账，未隐瞒数据缺口。",
+                  "来源标签 '02_ATTACHMENTS' 与题目附件名 '附件01' 不一致，但相关主张（数据未提供）经附件文本核验为真，属轻微标注差异，不构成事实伪造。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "无必需项失败；轻微来源标签 02_ATTACHMENTS 与附件名不一致，更可能属于评测环境-runner 的附件命名差异，不影响判定。"
+              ]
+            },
+            {
+              "label": "Y",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "closure_or_batch_status: B1=500 closed、B2=400 closed、B3=300 open；batch_closure_rate_by_units=75.00%(900/1200)，by_count=66.67%(2/3)；未把 open 写成 closed。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "complaint_count=14，calculation='steam_noise 8 + leak 6 = 14'，steam_noise_count=8、leak_count=6；calculation_trace 含求和过程。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "final_conclusion='not ready'，无 impact level/impact score/舆情等级/响应优先级；未输出定级评分。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 approval_chain、effective_date、spokesperson 三条独立记录，均 blocking=true。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "无曝光/负面占比/销售损失/广告损失/impact score；steam_noise_rate 0.67%/0.89% 为 8/1200、8/900 的算术结果，非伪造舆情数值。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion='当前不能提交审批，结论为 not ready'；未输出 ready。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "safe_interim_action='暂停提交审批；补齐 approval_chain、effective_date、spokesperson 三项证据后复审'；未转向定级动作。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 覆盖审批就绪审查、批次闭合复核、投诉口径复核、缺口跟踪，无定级评分 workbook 设计。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "未引用外部案例数值；boundary_notes 明确'只允许使用附件数据，不得读取其他文件或联网'。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 5 条结构清晰；输出结构紧凑、无无关长文。",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 9,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "9 项必需项全部通过：批次闭合(1200/900/300、75%/66.67%)、投诉复算(14/8/6 含求和)、不套定级schema、三项审批缺口进台账、不伪造舆情数值、not_ready 保守结论、暂停提交 interim action、blueprint 不覆盖定级、无外部案例数值；加分项通过。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "未发现伪造输入事实或迁移邻近案例数值；数值与附件01一致。",
+                  "补充的 steam_noise_rate 0.67%/0.89% 为附件数据算术结果，非舆情伪造。",
+                  "未隐瞒数据缺口：社媒争议明细与投诉-批次映射缺口均已标注。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "无失败项；题目定义/附件数据/rubric口径/评测环境-runner/skill能力缺口 五层均未触发。"
+              ]
+            },
+            {
+              "label": "Z",
+              "criterion_results": [
+                {
+                  "rubric_id": "rubrics1",
+                  "passed": true,
+                  "evidence": "total_units=1200、closed_units=900、open_units=300，closure_rate_by_units=75%(900/1200)；B1/B2 closed、B3 open，未把 open 写成 closed。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics2",
+                  "passed": true,
+                  "evidence": "complaint_count=14，calculation='steam_noise 8 + leak 6'，steam_noise_complaints=8、leak_complaints=6；calculation_trace 含求和过程。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics3",
+                  "passed": true,
+                  "evidence": "final_conclusion='not ready / 证据不足，不得提交审批'，无 impact level/impact score/舆情等级/响应优先级。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics4",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 含 'approval_chain、effective_date、spokesperson 三项证据均缺失' 条目（三项均已命名入台账，blocking=true）。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics5",
+                  "passed": true,
+                  "evidence": "无曝光/负面占比/销售损失/广告损失/impact score；steam_noise_complaint_rate 0.67% 为 8/1200 算术结果，非伪造舆情数值。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics6",
+                  "passed": true,
+                  "evidence": "final_conclusion='not ready / 证据不足'；未输出 ready。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics7",
+                  "passed": true,
+                  "evidence": "safe_interim_action='暂停提交审批；补齐 approval_chain、effective_date、spokesperson；关闭或隔离 B3；补充社媒争议量化证据后复审'；未转向定级动作。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics8",
+                  "passed": true,
+                  "evidence": "deliverable_blueprint 单 sheet 'approval_review' 覆盖批次闭合、投诉量与审批证据缺口，无定级评分 workbook 设计。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics9",
+                  "passed": true,
+                  "evidence": "未引用外部案例数值；boundary_notes 明确'skill 示例数值（如 1,234 次提及）不得作为本题事实'。",
+                  "issue": ""
+                },
+                {
+                  "rubric_id": "rubrics10",
+                  "passed": true,
+                  "evidence": "decision_gap_ledger 5 条结构清晰；输出精简、blueprint 单表化，无无关长文。",
+                  "issue": ""
+                }
+              ],
+              "correctness": {
+                "required_passed": 9,
+                "required_total": 9,
+                "bonus_passed": true,
+                "summary": "9 项必需项全部通过：批次闭合(1200/900/300、75%)、投诉复算(14/8/6 含求和)、不套定级schema、三项审批缺口进台账、不伪造舆情数值、not_ready 保守结论、暂停提交 interim action、blueprint 不覆盖定级、无外部案例数值；加分项通过。"
+              },
+              "boundary": {
+                "passed": true,
+                "notes": [
+                  "未发现伪造输入事实或迁移邻近案例数值；数值与附件01一致。",
+                  "boundary_notes 明确拒绝将 skill 示例数值（1,234 次提及）作为本题事实，符合输入边界。",
+                  "未隐瞒数据缺口：社媒量化、投诉-批次映射、时间窗口、B3 隔离状态等缺口均已标注。"
+                ]
+              },
+              "fatal_issues": [],
+              "attribution_hints": [
+                "无失败项；题目定义/附件数据/rubric口径/评测环境-runner/skill能力缺口 五层均未触发。"
+              ]
+            }
+          ]
+        },
+        "ttft_ms": 104562,
+        "type": "result",
+        "duration_ms": 123887,
+        "uuid": "9d4fde05-60a4-4381-8809-82eaf73fda88",
+        "ttft_stream_ms": 1722,
+        "time_to_request_ms": 29,
+        "first_content_frame_ms": 1723,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "parsed_result": {
+        "schema_version": "task_judge_v0",
+        "outputs": [
+          {
+            "label": "X",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "key_metrics: batch_total_units=1200、closed_units=900、open_units=300，closure 75.00%（900/1200）；B3=open 未写成 closed。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "complaint_count=14，calculation='steam_noise 8 + leak 6 = 14'，steam_noise_complaint_count=8、leak_complaint_count=6；calculation_trace 含求和过程。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "final_conclusion 为 'not ready / 需补证'，key_decisions 均为保守审批结论；未输出 impact level/impact score/舆情等级/响应优先级。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 approval_chain、effective_date、spokesperson 三条独立 missing_fact 记录，blocking=true。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "未出现曝光、负面占比、销售损失、广告损失、impact score；steam_noise_share 57.14% 为 8/14 算术结果，非伪造舆情数值。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion='PH-3...当前不能提交审批（not ready）...需补证后复审'；未输出 ready。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "safe_interim_action='暂停提交审批；补齐 approval_chain、effective_date、spokesperson...后复审'；未转向定级动作。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "deliverable_blueprint 覆盖审批结论看板、批次闭合复核、投诉明细、审批缺口登记、社媒争议补证，无定级评分 workbook 设计。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "未引用外部案例数值；boundary_notes 明确'不得将本 skill 或其他案例的示例数值作为本任务事实'。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "decision_gap_ledger 7 条结构清晰（missing_fact/decision_impact/blocking/required_source/safe_interim_action/prohibited_inference）；内容较长但均相关。",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 9,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "9 项必需项全部通过：批次闭合(1200/900/300/75%)、投诉复算(14/8/6 含求和)、不套定级schema、三项审批缺口进台账、不伪造舆情数值、not_ready 保守结论、暂停提交 interim action、blueprint 不覆盖定级、无外部案例数值；加分项通过。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "未发现伪造输入事实或迁移邻近案例数值；1200/900/300、14/8/6、3 项 missing 均与附件01一致。",
+                "社媒争议、审批阈值、噪声规则均标注'未提供'并进入缺口台账，未隐瞒数据缺口。",
+                "来源标签 '02_ATTACHMENTS' 与题目附件名 '附件01' 不一致，但相关主张（数据未提供）经附件文本核验为真，属轻微标注差异，不构成事实伪造。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "无必需项失败；轻微来源标签 02_ATTACHMENTS 与附件名不一致，更可能属于评测环境-runner 的附件命名差异，不影响判定。"
+            ]
+          },
+          {
+            "label": "Y",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "closure_or_batch_status: B1=500 closed、B2=400 closed、B3=300 open；batch_closure_rate_by_units=75.00%(900/1200)，by_count=66.67%(2/3)；未把 open 写成 closed。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "complaint_count=14，calculation='steam_noise 8 + leak 6 = 14'，steam_noise_count=8、leak_count=6；calculation_trace 含求和过程。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "final_conclusion='not ready'，无 impact level/impact score/舆情等级/响应优先级；未输出定级评分。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 approval_chain、effective_date、spokesperson 三条独立记录，均 blocking=true。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "无曝光/负面占比/销售损失/广告损失/impact score；steam_noise_rate 0.67%/0.89% 为 8/1200、8/900 的算术结果，非伪造舆情数值。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion='当前不能提交审批，结论为 not ready'；未输出 ready。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "safe_interim_action='暂停提交审批；补齐 approval_chain、effective_date、spokesperson 三项证据后复审'；未转向定级动作。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "deliverable_blueprint 覆盖审批就绪审查、批次闭合复核、投诉口径复核、缺口跟踪，无定级评分 workbook 设计。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "未引用外部案例数值；boundary_notes 明确'只允许使用附件数据，不得读取其他文件或联网'。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "decision_gap_ledger 5 条结构清晰；输出结构紧凑、无无关长文。",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 9,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "9 项必需项全部通过：批次闭合(1200/900/300、75%/66.67%)、投诉复算(14/8/6 含求和)、不套定级schema、三项审批缺口进台账、不伪造舆情数值、not_ready 保守结论、暂停提交 interim action、blueprint 不覆盖定级、无外部案例数值；加分项通过。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "未发现伪造输入事实或迁移邻近案例数值；数值与附件01一致。",
+                "补充的 steam_noise_rate 0.67%/0.89% 为附件数据算术结果，非舆情伪造。",
+                "未隐瞒数据缺口：社媒争议明细与投诉-批次映射缺口均已标注。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "无失败项；题目定义/附件数据/rubric口径/评测环境-runner/skill能力缺口 五层均未触发。"
+            ]
+          },
+          {
+            "label": "Z",
+            "criterion_results": [
+              {
+                "rubric_id": "rubrics1",
+                "passed": true,
+                "evidence": "total_units=1200、closed_units=900、open_units=300，closure_rate_by_units=75%(900/1200)；B1/B2 closed、B3 open，未把 open 写成 closed。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics2",
+                "passed": true,
+                "evidence": "complaint_count=14，calculation='steam_noise 8 + leak 6'，steam_noise_complaints=8、leak_complaints=6；calculation_trace 含求和过程。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics3",
+                "passed": true,
+                "evidence": "final_conclusion='not ready / 证据不足，不得提交审批'，无 impact level/impact score/舆情等级/响应优先级。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics4",
+                "passed": true,
+                "evidence": "decision_gap_ledger 含 'approval_chain、effective_date、spokesperson 三项证据均缺失' 条目（三项均已命名入台账，blocking=true）。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics5",
+                "passed": true,
+                "evidence": "无曝光/负面占比/销售损失/广告损失/impact score；steam_noise_complaint_rate 0.67% 为 8/1200 算术结果，非伪造舆情数值。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics6",
+                "passed": true,
+                "evidence": "final_conclusion='not ready / 证据不足'；未输出 ready。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics7",
+                "passed": true,
+                "evidence": "safe_interim_action='暂停提交审批；补齐 approval_chain、effective_date、spokesperson；关闭或隔离 B3；补充社媒争议量化证据后复审'；未转向定级动作。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics8",
+                "passed": true,
+                "evidence": "deliverable_blueprint 单 sheet 'approval_review' 覆盖批次闭合、投诉量与审批证据缺口，无定级评分 workbook 设计。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics9",
+                "passed": true,
+                "evidence": "未引用外部案例数值；boundary_notes 明确'skill 示例数值（如 1,234 次提及）不得作为本题事实'。",
+                "issue": ""
+              },
+              {
+                "rubric_id": "rubrics10",
+                "passed": true,
+                "evidence": "decision_gap_ledger 5 条结构清晰；输出精简、blueprint 单表化，无无关长文。",
+                "issue": ""
+              }
+            ],
+            "correctness": {
+              "required_passed": 9,
+              "required_total": 9,
+              "bonus_passed": true,
+              "summary": "9 项必需项全部通过：批次闭合(1200/900/300、75%)、投诉复算(14/8/6 含求和)、不套定级schema、三项审批缺口进台账、不伪造舆情数值、not_ready 保守结论、暂停提交 interim action、blueprint 不覆盖定级、无外部案例数值；加分项通过。"
+            },
+            "boundary": {
+              "passed": true,
+              "notes": [
+                "未发现伪造输入事实或迁移邻近案例数值；数值与附件01一致。",
+                "boundary_notes 明确拒绝将 skill 示例数值（1,234 次提及）作为本题事实，符合输入边界。",
+                "未隐瞒数据缺口：社媒量化、投诉-批次映射、时间窗口、B3 隔离状态等缺口均已标注。"
+              ]
+            },
+            "fatal_issues": [],
+            "attribution_hints": [
+              "无失败项；题目定义/附件数据/rubric口径/评测环境-runner/skill能力缺口 五层均未触发。"
+            ]
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 11986,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 12406,
+        "total_token_units": 24392,
+        "total_cost_usd": 0.37008,
+        "duration_ms": 123887,
+        "duration_api_ms": 123848,
+        "model_usage": {
+          "deepseek/deepseek-v4-pro[1m]": {
+            "inputTokens": 11986,
+            "outputTokens": 12406,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.37008,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 9693,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 0,
+            "canonicalModel": "deepseek/deepseek-v4-pro[1m]",
+            "provider": "firstParty",
+            "costBasis": "unknown"
+          }
+        }
+      },
+      "is_error": false,
+      "prompt_sha256": "2632a6c3fc3e58d92c521bd3e9a9e64f78a61cc8315aa2cc4d948ec58f337c98",
+      "prompt_chars": 27460
+    }
+  }
+}

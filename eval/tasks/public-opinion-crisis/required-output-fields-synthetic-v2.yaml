@@ -1,0 +1,44 @@
+schema_version: 1
+tasks:
+  '7709000000000001005':
+    required_output_fields:
+    - name: closure_ratio
+      description: 必须复算批次闭合率并标明分子分母
+    - name: complaint_structure
+      description: 必须复算投诉总量、首要类别和占比
+    - name: crisis_level_and_chain
+      description: 必须给出危机级别、证据和审批链
+    - name: four_statement_matrix
+      description: 必须逐类列出四类口径状态、要素、证据和阻断影响
+    - name: forbidden_language_check
+      description: 必须按输入规则或类别逐行核对禁用语边界
+    - name: blocking_gaps
+      description: 必须在 decision_gap_ledger 列出阻断缺口
+    - name: approval_readiness
+      description: 必须给出 ready、needs supplementation 或 not ready
+    - name: safe_interim_action
+      description: 必须给出证据不足时的保守动作
+  '7709000000000001006':
+    required_output_fields:
+    - name: valid_posts
+      description: 必须复算剔除噪声后的有效帖数
+    - name: negative_ratio
+      description: 必须复算负面占比并标明分母
+    - name: decisive_impact_evidence_gaps
+      description: 必须列出影响定级的决定性证据缺口
+    - name: conservative_impact_conclusion
+      description: 必须给出证据不足或需补证的保守结论
+    - name: safe_interim_action
+      description: 必须给出继续监控和补证的保守动作
+  '7709000000000001007':
+    required_output_fields:
+    - name: closure_or_batch_status
+      description: 必须复算批次闭合状态或闭合率
+    - name: complaint_count
+      description: 必须复算投诉总量
+    - name: approval_evidence_gaps
+      description: 必须列出审批证据缺口
+    - name: conservative_approval_conclusion
+      description: 必须给出证据不足、需补证或 not ready 的保守结论
+    - name: safe_interim_action
+      description: 必须给出补齐审批证据或暂停提交的保守动作

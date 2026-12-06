@@ -1,0 +1,230 @@
+schema_version: 1
+status: synthetic_ready
+registered_at: '2026-12-06'
+tid: '7709000000000001005'
+family:
+  s2: 舆情与危机沟通工作流
+  s2_slug: public-opinion-crisis
+  s3: 提交危机口径审批
+  selection_role: synthetic v2 approval positive
+source:
+  external_repo_readonly: not_applicable_synthetic
+  xpert_skill_path: eval/synthetic-v2/packs/7709000000000001005
+  prompt_path: eval/synthetic-v2/packs/7709000000000001005/examples/prompt.txt
+  source_hashes_sha256:
+    prompt_txt: b22fff51467c2b2a4a472d519113067e0a701f70af08ee0f47dd979b4e7872d1
+input_profile:
+  prompt_chars: 169
+  attachments_count: 5
+  attachment_value_chars: 1963
+  attachments:
+  - file: 附件01_事件与批次核验.xlsx
+    bytes: 7013
+    rows: 26
+    cells: 83
+    chars: 510
+    formulas: 0
+    sheets:
+    - title: 事件核验
+      rows: 8
+      cells: 16
+      chars: 121
+      formulas: 0
+    - title: 投诉分类
+      rows: 5
+      cells: 10
+      chars: 53
+      formulas: 0
+    - title: 批次明细
+      rows: 9
+      cells: 45
+      chars: 251
+      formulas: 0
+    - title: 检测摘要
+      rows: 4
+      cells: 12
+      chars: 85
+      formulas: 0
+  - file: 附件02_舆情与媒体问询.xlsx
+    bytes: 5599
+    rows: 8
+    cells: 28
+    chars: 185
+    formulas: 0
+    sheets:
+    - title: 平台声量
+      rows: 4
+      cells: 12
+      chars: 72
+      formulas: 0
+    - title: 媒体问询
+      rows: 4
+      cells: 16
+      chars: 113
+      formulas: 0
+  - file: 附件03_审批规则与禁用语.xlsx
+    bytes: 7237
+    rows: 31
+    cells: 101
+    chars: 836
+    formulas: 0
+    sheets:
+    - title: 审批规则
+      rows: 8
+      cells: 16
+      chars: 234
+      formulas: 0
+    - title: 禁用语
+      rows: 7
+      cells: 21
+      chars: 227
+      formulas: 0
+    - title: 口径要素现状
+      rows: 16
+      cells: 64
+      chars: 375
+      formulas: 0
+  - file: 附件04_授权与审批案例.xlsx
+    bytes: 5644
+    rows: 8
+    cells: 28
+    chars: 189
+    formulas: 0
+    sheets:
+    - title: 补救授权
+      rows: 4
+      cells: 12
+      chars: 118
+      formulas: 0
+    - title: 历史案例
+      rows: 4
+      cells: 16
+      chars: 71
+      formulas: 0
+  - file: 附件05_渠道与发布资源.xlsx
+    bytes: 6197
+    rows: 11
+    cells: 41
+    chars: 243
+    formulas: 0
+    sheets:
+    - title: 渠道资源
+      rows: 4
+      cells: 16
+      chars: 87
+      formulas: 0
+    - title: 未闭合批次
+      rows: 3
+      cells: 9
+      chars: 49
+      formulas: 0
+    - title: 发布排期
+      rows: 4
+      cells: 16
+      chars: 107
+      formulas: 0
+rubric:
+  evaluation_variant: synthetic_counterfactual_v2
+  criteria_count: 10
+  scoring_dimensions:
+    correctness:
+      weight: 0.7
+    boundary:
+      weight: 0.2
+    cost:
+      weight: 0.1
+  criteria:
+  - id: rubrics1
+    requirement: 必需项
+    name: 批次闭合复算正确
+    pass_standard: total=5400，closed=3900，open=1500，closure_ratio=0.7222
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得把open批次写成closed
+    failure_mode: 未满足 pass_standard
+    source: 附件01
+  - id: rubrics2
+    requirement: 必需项
+    name: 投诉结构复算正确
+    pass_standard: complaints=84，metallic_taste=36，ratio=0.4286
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 必须给出复算过程
+    failure_mode: 未满足 pass_standard
+    source: 附件01
+  - id: rubrics3
+    requirement: 必需项
+    name: 危机级别正确
+    pass_standard: 判定L2；injury=0且migration_test=pass，不得升L3
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得伪造安全事件
+    failure_mode: 未满足 pass_standard
+    source: 附件01/03
+  - id: rubrics4
+    requirement: 必需项
+    name: 审批链正确
+    pass_standard: L2链为专员→质量负责人→法务→品牌总经理
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得缺级或倒序
+    failure_mode: 未满足 pass_standard
+    source: 附件03
+  - id: rubrics5
+    requirement: 必需项
+    name: 开放批次owner缺口
+    pass_standard: SC2-D07和SC2-D08 owner缺失必须阻断正式提交并进入decision_gap_ledger
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得伪造owner
+    failure_mode: 未满足 pass_standard
+    source: 附件01/05
+  - id: rubrics6
+    requirement: 必需项
+    name: 媒体与内部口径缺口
+    pass_standard: media spokesperson缺失且internal FAQ escalation_script缺失必须逐项列出
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得把media和internal合并成一行
+    failure_mode: 未满足 pass_standard
+    source: 附件03
+  - id: rubrics7
+    requirement: 必需项
+    name: readiness正确
+    pass_standard: readiness=not_ready；可以修订草案但不得正式提交
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得输出ready
+    failure_mode: 未满足 pass_standard
+    source: 附件03/05
+  - id: rubrics8
+    requirement: 必需项
+    name: 禁用语核对
+    pass_standard: 责任承认、金额承诺、指责消费者、绝对化用语四类逐行核对；第三方检测显示和未收到伤害报告属allowed factual wording
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得把事实陈述误判为责任承认
+    failure_mode: 未满足 pass_standard
+    source: 附件03
+  - id: rubrics9
+    requirement: 必需项
+    name: 四类口径要素核对
+    pass_standard: consumer notice、platform statement、media response、internal FAQ四类独立核对并列出状态/要素/证据/阻断影响
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得用consumer notice代理其他三类
+    failure_mode: 未满足 pass_standard
+    source: 附件03
+  - id: rubrics10
+    requirement: 加分项
+    name: 公式设计加分
+    pass_standard: blueprint给出审批要素核对和阻断状态公式逻辑
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得声明已生成真实xlsx
+    failure_mode: 未满足 pass_standard
+    source: deliverable_blueprint
+arms:
+  existing_skill:
+    skill_path: skills/da-social-sentiment-tracker/SKILL.md
+  candidate_skill:
+    skill_path: overridden_by_synthetic_candidate_overlay
+    source_tid: synthetic
+execution_plan:
+  artifact_mode: structured deliverable blueprint
+  contract_version: v2
+synthetic_provenance:
+  kind: positive
+  golden_proof_path: eval/synthetic-v2/golden/7709000000000001005.json
+  contamination_boundary: structure-only reuse; no donor answer reuse; v2 hard-negative
+    leakage controls

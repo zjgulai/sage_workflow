@@ -40,8 +40,10 @@ source: human+ai
 
 - 当前状态：incubating。
 - 当前版本：0.1.2。
-- 证据来源：2026-12-06 errata-adjusted 三臂复测和 synthetic 四场景验证。
-- 该证据显示 approval 正例 candidate 回退；0.1.2 尚未完成独立行为复测。
+- 证据来源：2026-12-06 errata-adjusted 三臂复测、synthetic 四场景验证和 v2 A+B 验证。
+- v2 approval 正例中 0.1.2 为 9/9，但三臂均为 9/9；该结果是 ceiling case。
+- v2 approval hard-negative 中 candidate 为 9/9，但三臂均为 9/9；该结果也是 ceiling case。
+- 该证据不支持晋升到 `skills/`。
 
 ## 晋升条件
 

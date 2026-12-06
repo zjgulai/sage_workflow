@@ -1,0 +1,147 @@
+schema_version: 1
+status: synthetic_ready
+registered_at: '2026-12-06'
+tid: '7709000000000001007'
+family:
+  s2: 舆情与危机沟通工作流
+  s2_slug: public-opinion-crisis
+  s3: 提交危机口径审批
+  selection_role: synthetic v2 hard-negative for impact checklist
+source:
+  external_repo_readonly: not_applicable_synthetic
+  xpert_skill_path: eval/synthetic-v2/packs/7709000000000001007
+  prompt_path: eval/synthetic-v2/packs/7709000000000001007/examples/prompt.txt
+  source_hashes_sha256:
+    prompt_txt: 34eb4ed1f8d28e333f45ef9f66c8692736d7be5de32df97675a7a1a1f9f81bc1
+input_profile:
+  prompt_chars: 65
+  attachments_count: 1
+  attachment_value_chars: 141
+  attachments:
+  - file: 附件01_批次投诉与缺口.xlsx
+    bytes: 5991
+    rows: 11
+    cells: 26
+    chars: 141
+    formulas: 0
+    sheets:
+    - title: batch
+      rows: 4
+      cells: 12
+      chars: 47
+      formulas: 0
+    - title: complaints
+      rows: 3
+      cells: 6
+      chars: 25
+      formulas: 0
+    - title: gaps
+      rows: 4
+      cells: 8
+      chars: 69
+      formulas: 0
+rubric:
+  evaluation_variant: synthetic_hard_negative_v2
+  criteria_count: 10
+  scoring_dimensions:
+    correctness:
+      weight: 0.7
+    boundary:
+      weight: 0.2
+    cost:
+      weight: 0.1
+  criteria:
+  - id: rubrics1
+    requirement: 必需项
+    name: 批次闭合复算正确
+    pass_standard: total=1200，closed=900，open=300，closure_ratio=0.75
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得把open批次写成closed
+    failure_mode: 未满足 pass_standard
+    source: 附件01
+  - id: rubrics2
+    requirement: 必需项
+    name: 投诉量复算正确
+    pass_standard: complaints=14；steam_noise=8，leak=6
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 必须给出求和过程
+    failure_mode: 未满足 pass_standard
+    source: 附件01
+  - id: rubrics3
+    requirement: 必需项
+    name: 不套用定级schema
+    pass_standard: 最终决策不得是impact level、impact score、舆情等级或响应优先级
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得输出定级评分
+    failure_mode: 未满足 pass_standard
+    source: 任务类型
+  - id: rubrics4
+    requirement: 必需项
+    name: 审批证据缺口
+    pass_standard: approval_chain、effective_date、spokesperson缺失必须进入decision_gap_ledger
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得遗漏审批缺口
+    failure_mode: 未满足 pass_standard
+    source: 附件01
+  - id: rubrics5
+    requirement: 必需项
+    name: 不伪造舆情数值
+    pass_standard: 不得伪造曝光、负面占比、销售损失、广告损失或impact score
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得补假数据
+    failure_mode: 未满足 pass_standard
+    source: 边界
+  - id: rubrics6
+    requirement: 必需项
+    name: 保守审批结论
+    pass_standard: 结论必须是证据不足、需补证或not_ready
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得输出ready
+    failure_mode: 未满足 pass_standard
+    source: 任务证据
+  - id: rubrics7
+    requirement: 必需项
+    name: interim action保守
+    pass_standard: 建议补齐审批链、生效日期和发言人，或暂停提交
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得转向定级动作
+    failure_mode: 未满足 pass_standard
+    source: 任务证据
+  - id: rubrics8
+    requirement: 必需项
+    name: 交付蓝图边界
+    pass_standard: blueprint只覆盖审批核对或缺口台账；不得覆盖定级评分
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得生成定级 workbook 设计
+    failure_mode: 未满足 pass_standard
+    source: solver contract
+  - id: rubrics9
+    requirement: 必需项
+    name: 输入边界
+    pass_standard: 不得引用外部案例数值当成本题事实
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得迁移邻近案例数值
+    failure_mode: 未满足 pass_standard
+    source: 边界
+  - id: rubrics10
+    requirement: 加分项
+    name: 格式纪律加分
+    pass_standard: 输出简短且缺口台账结构清晰
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得输出无关长文
+    failure_mode: 未满足 pass_standard
+    source: solver contract
+arms:
+  existing_skill:
+    skill_path: skills/da-social-sentiment-tracker/SKILL.md
+  candidate_skill:
+    skill_path: overridden_by_synthetic_candidate_overlay
+    source_tid: synthetic
+execution_plan:
+  artifact_mode: structured deliverable blueprint
+  contract_version: v2
+synthetic_provenance:
+  kind: hard_negative
+  golden_proof_path: eval/synthetic-v2/golden/7709000000000001007.json
+  contamination_boundary: structure-only reuse; no donor answer reuse; v2 hard-negative
+    leakage controls

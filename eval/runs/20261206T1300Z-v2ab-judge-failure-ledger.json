@@ -1,0 +1,66 @@
+{
+  "schema_version": "v2ab_judge_failure_ledger_v1",
+  "generated_at": "2026-12-06T13:20:25.781831+00:00",
+  "note": "Runner overwrites judge.result on retry. This ledger preserves failure metadata observed before overwrite. cost_usd=null means the overwritten stdout could not be recovered; it is not proof of zero provider cost.",
+  "failures": [
+    {
+      "tid": "7709000000000001005",
+      "attempt": 1,
+      "error": "claude_cli_nonzero_exit",
+      "exit_code": 1,
+      "wall_ms": 445413.6,
+      "cost_usd": 1.354432,
+      "cost_recovered": true,
+      "token_units": 245060,
+      "output_tokens": 44703,
+      "terminal_reason": "structured_output_retry_inferred_from_multiattempt_usage",
+      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction"
+    },
+    {
+      "tid": "7709000000000001007",
+      "attempt": 1,
+      "error": "claude_cli_nonzero_exit",
+      "exit_code": 1,
+      "wall_ms": 309977.8,
+      "cost_usd": 1.005341,
+      "cost_recovered": true,
+      "token_units": 181213,
+      "output_tokens": 32727,
+      "terminal_reason": "structured_output_retry_inferred_from_multiattempt_usage",
+      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction"
+    },
+    {
+      "tid": "7709000000000001007",
+      "attempt": 2,
+      "error": "claude_cli_nonzero_exit",
+      "exit_code": 1,
+      "wall_ms": 247429.6,
+      "cost_usd": 0.840232,
+      "cost_recovered": true,
+      "terminal_reason": "structured_output_retry_exhausted",
+      "token_units": 148322,
+      "output_tokens": 26565,
+      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction"
+    },
+    {
+      "tid": "7709000000000001007",
+      "attempt": 3,
+      "error": "cancelled_after_budget_cap_exceeded",
+      "exit_code": null,
+      "wall_ms": null,
+      "cost_usd": 0.37008,
+      "cost_recovered": true,
+      "terminal_reason": "cancelled_after_budget_cap_exceeded",
+      "token_units": 24392,
+      "output_tokens": 12406,
+      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction"
+    }
+  ],
+  "cost_model": {
+    "input_usd_per_million": 5.0,
+    "output_usd_per_million": 25.0,
+    "cache_read_usd_per_million": 0.5,
+    "cache_write_usd_per_million": 0.0,
+    "confirmation": "rates exactly reproduce recorded CLI cost on successful solver/judge rows"
+  }
+}

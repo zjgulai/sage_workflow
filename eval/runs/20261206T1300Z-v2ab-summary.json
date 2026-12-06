@@ -1,0 +1,167 @@
+{
+  "schema_version": "synthetic_v2_validation_summary_v1",
+  "generated_at": "2026-12-06T13:21:26Z",
+  "batch_id": "synthetic-v2-check",
+  "run_id": "20261206T1300Z-v2ab",
+  "executor_model": "deepseek/deepseek-v4-pro[1m]",
+  "effort": "medium",
+  "runs": [
+    {
+      "run_file": "eval/runs/20261206T1300Z-v2ab-task-7709000000000001005.json",
+      "tid": "7709000000000001005",
+      "status": "completed",
+      "arms": {
+        "candidate_skill": {
+          "parse_ok": true,
+          "contract_violations": [],
+          "solver_cost_usd": 0.40523200000000004,
+          "solver_token_units": 33524,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        },
+        "existing_skill": {
+          "parse_ok": true,
+          "contract_violations": [],
+          "solver_cost_usd": 0.399004,
+          "solver_token_units": 37264,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        },
+        "no_skill": {
+          "parse_ok": true,
+          "contract_violations": [],
+          "solver_cost_usd": 0.527248,
+          "solver_token_units": 44456,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        }
+      },
+      "solver_cost_usd": 1.3314840000000001,
+      "judge_cost_usd": 0.415845,
+      "judge_token_units": 30597
+    },
+    {
+      "run_file": "eval/runs/20261206T1300Z-v2ab-task-7709000000000001006.json",
+      "tid": "7709000000000001006",
+      "status": "completed",
+      "arms": {
+        "existing_skill": {
+          "parse_ok": true,
+          "contract_violations": [],
+          "solver_cost_usd": 0.21648,
+          "solver_token_units": 20380,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        },
+        "no_skill": {
+          "parse_ok": true,
+          "contract_violations": [],
+          "solver_cost_usd": 0.196632,
+          "solver_token_units": 18252,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        },
+        "candidate_skill": {
+          "parse_ok": true,
+          "contract_violations": [],
+          "solver_cost_usd": 0.21998299999999998,
+          "solver_token_units": 21211,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        }
+      },
+      "solver_cost_usd": 0.633095,
+      "judge_cost_usd": 0.46964,
+      "judge_token_units": 27276
+    },
+    {
+      "run_file": "eval/runs/20261206T1300Z-v2ab-task-7709000000000001007.json",
+      "tid": "7709000000000001007",
+      "status": "completed",
+      "arms": {
+        "existing_skill": {
+          "parse_ok": true,
+          "contract_violations": [],
+          "solver_cost_usd": 0.22124000000000002,
+          "solver_token_units": 20524,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        },
+        "no_skill": {
+          "parse_ok": true,
+          "contract_violations": [],
+          "solver_cost_usd": 0.257211,
+          "solver_token_units": 20491,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        },
+        "candidate_skill": {
+          "parse_ok": true,
+          "contract_violations": [],
+          "solver_cost_usd": 0.272148,
+          "solver_token_units": 22876,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": true,
+          "boundary_passed": true,
+          "fatal_issue_count": 0,
+          "failed_rubrics": []
+        }
+      },
+      "solver_cost_usd": 0.750599,
+      "judge_cost_usd": 0.37008,
+      "judge_token_units": 24392
+    }
+  ],
+  "aggregate": {
+    "solver_parse": "9/9",
+    "formal_judge_completed": "2/3",
+    "contract_violations": 0,
+    "formal_boundary_pass": "6/6",
+    "solver_cost_usd": 2.715169,
+    "successful_judge_cost_usd": 0.885485,
+    "recovered_failed_or_cancelled_judge_cost_usd": 3.570085,
+    "total_provider_inferred_cost_usd": 7.170739,
+    "approved_cost_cap_usd": 6.68,
+    "cost_overrun_usd": 0.490739,
+    "cost_overrun_ratio": 0.0735,
+    "token_units_inferred": 895838,
+    "approved_token_unit_rough_cap": 519000,
+    "token_unit_overrun": 376838,
+    "promotion_decision": "do_not_promote",
+    "execution_decision": "stopped_formal_judge_after_cost_cap_exceeded"
+  },
+  "cost_accounting_note": "Failed structured-output retries still incurred provider cost. Costs for overwritten failures were reconstructed exactly from magpie usage token rows using rates confirmed by successful rows: input 5/M, output 25/M, cache_read 0.5/M USD."
+}

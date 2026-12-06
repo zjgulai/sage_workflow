@@ -467,3 +467,34 @@ v2 验证设计：
 
 两个 checklist 继续保持 `incubating`。
 两个 checklist 不晋升。
+
+### 无污染 v2 A+B 验证执行
+
+v2 A+B solver 已全部完成。正式 judge 完成 2/3。证据文件：
+
+- `eval/reports/2026-12-06-uncontaminated-validation-v2-results.md`
+- `eval/runs/20261206T1300Z-v2ab-summary.json`
+- `eval/runs/20261206T1300Z-v2ab-judge-failure-ledger.json`
+
+结论：
+
+1. solver parse 为 9/9。
+2. 正式 judge 完成为 2/3。
+3. contract violation 为 0。
+4. 正式 boundary pass 为 6/6。
+5. approval 正例三臂均为 9/9。
+6. approval 正例是 ceiling case。
+7. approval hard-negative 三臂均为 9/9。
+8. approval hard-negative 是 ceiling case。
+9. impact hard-negative 正式 judge 未完成。
+10. impact hard-negative 只有零成本 provisional read。
+11. provider 推断总成本为 7.1707 USD。
+12. 批准上限为 6.68 USD。
+13. 成本超出 0.4907 USD。
+14. token units 推断总量为 895,838。
+15. token units 超出粗略上限 376,838。
+16. 成本偏差主要来自 judge structured-output retry。
+17. runner 已修复 nonzero-exit usage 保留。
+18. 两个 checklist 不晋升。
+19. 两个 checklist 继续保持 `incubating`。
+20. 未经授权不得追加付费 judge。
