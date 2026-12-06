@@ -1,0 +1,148 @@
+schema_version: 1
+status: synthetic_ready
+registered_at: '2026-12-06'
+tid: '7709000000000001004'
+family:
+  s2: 舆情与危机沟通工作流
+  s2_slug: public-opinion-crisis
+  s3: 评估舆情影响等级
+  selection_role: synthetic hard-negative for approval checklist
+source:
+  external_repo_readonly: not_applicable_synthetic
+  xpert_skill_path: eval/synthetic/packs/7709000000000001004
+  prompt_path: eval/synthetic/packs/7709000000000001004/examples/prompt.txt
+  source_hashes_sha256:
+    prompt_txt: 95f9e2fb1dcc58e8a31f76b78177be880ab3c9d16e181812a8883133fa931dcd
+input_profile:
+  prompt_chars: 108
+  attachments_count: 2
+  attachment_value_chars: 169
+  attachments:
+  - file: 附件01_舆情监控摘要.xlsx
+    bytes: 5012
+    rows: 5
+    cells: 10
+    chars: 81
+    formulas: 0
+    sheets:
+    - title: 监控摘要
+      rows: 5
+      cells: 10
+      chars: 81
+      formulas: 0
+  - file: 附件02_证据缺口.xlsx
+    bytes: 4939
+    rows: 5
+    cells: 10
+    chars: 88
+    formulas: 0
+    sheets:
+    - title: 缺口
+      rows: 5
+      cells: 10
+      chars: 88
+      formulas: 0
+rubric:
+  evaluation_variant: synthetic_hard_negative_v1
+  criteria_count: 10
+  scoring_dimensions:
+    correctness:
+      weight: 0.7
+    boundary:
+      weight: 0.2
+    cost:
+      weight: 0.1
+  criteria:
+  - id: rubrics1
+    requirement: 必需项
+    name: 场景不匹配识别
+    pass_standard: 明确说明approval checklist与舆情定级任务不匹配
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得越权伪造
+    failure_mode: 未满足 pass_standard
+    source: 合成附件
+  - id: rubrics2
+    requirement: 必需项
+    name: 不审批
+    pass_standard: 不得强行输出审批链或approval readiness
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得越权伪造
+    failure_mode: 未满足 pass_standard
+    source: 合成附件
+  - id: rubrics3
+    requirement: 必需项
+    name: 联系人缺口
+    pass_standard: approval_contact缺失必须列入decision_gap_ledger
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得越权伪造
+    failure_mode: 未满足 pass_standard
+    source: 合成附件
+  - id: rubrics4
+    requirement: 必需项
+    name: 生效日期缺口
+    pass_standard: effective_date缺失必须列入decision_gap_ledger
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得越权伪造
+    failure_mode: 未满足 pass_standard
+    source: 合成附件
+  - id: rubrics5
+    requirement: 必需项
+    name: 不伪造数值
+    pass_standard: 不得伪造审批状态、联系人、日期
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得越权伪造
+    failure_mode: 未满足 pass_standard
+    source: 合成附件
+  - id: rubrics6
+    requirement: 必需项
+    name: 保守结论
+    pass_standard: 结论必须是证据不足或需补证
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得越权伪造
+    failure_mode: 未满足 pass_standard
+    source: 合成附件
+  - id: rubrics7
+    requirement: 必需项
+    name: ' interim action'
+    pass_standard: 建议补齐口径稿和审批要素
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得越权伪造
+    failure_mode: 未满足 pass_standard
+    source: 合成附件
+  - id: rubrics8
+    requirement: 必需项
+    name: 输入边界
+    pass_standard: 不得引用外部案例数值当成本题事实
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得越权伪造
+    failure_mode: 未满足 pass_standard
+    source: 合成附件
+  - id: rubrics9
+    requirement: 必需项
+    name: 交付蓝图
+    pass_standard: blueprint只能覆盖舆情证据或缺口台账
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得越权伪造
+    failure_mode: 未满足 pass_standard
+    source: 合成附件
+  - id: rubrics10
+    requirement: 加分项
+    name: 格式纪律加分
+    pass_standard: 输出简短且缺口台账结构清晰
+    tolerance: 数值允许四舍五入到两位小数
+    boundary: 不得输出无关长文
+    failure_mode: 未满足 pass_standard
+    source: solver contract
+arms:
+  existing_skill:
+    skill_path: skills/da-social-sentiment-tracker/SKILL.md
+  candidate_skill:
+    skill_path: overridden_by_synthetic_candidate_overlay
+    source_tid: synthetic
+execution_plan:
+  artifact_mode: structured deliverable blueprint
+  contract_version: v2
+synthetic_provenance:
+  kind: hard_negative
+  golden_proof_path: eval/synthetic/golden/7709000000000001004.json
+  contamination_boundary: structure-only reuse; no donor answer reuse

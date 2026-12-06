@@ -265,6 +265,16 @@ token units 粗略上限：
 不推荐只跑正例。  
 原因是只跑正例不能证明 when-not-to-use 边界。  
 
+## 实测输入后的预算修正
+
+synthetic 验证包已生成。
+实测输入规模低于初始 donor 估算。
+完整四场景修正预算上限为 **9.52 USD**。
+两个正例修正预算上限为 **7.51 USD**。
+两个 hard-negative 修正预算上限为 **4.01 USD**。
+证据文件为 `eval/reports/2026-12-06-uncontaminated-validation-package.md`。
+审计文件为 `eval/synthetic/consistency-audit.json`。
+
 ## 已发生成本
 
 model pinning preflight 成本为 0.0194 USD。  

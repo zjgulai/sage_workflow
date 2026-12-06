@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "batch_id": "synthetic-v1-check",
+  "checks": {},
+  "scenarios": {
+    "7709000000000001001": {
+      "attachment_serialized_chars": 11781,
+      "arm_total_chars": {
+        "no_skill": 14107,
+        "existing_skill": 18295,
+        "candidate_skill": 18444
+      }
+    },
+    "7709000000000001002": {
+      "attachment_serialized_chars": 4678,
+      "arm_total_chars": {
+        "no_skill": 6985,
+        "existing_skill": 11173,
+        "candidate_skill": 11385
+      }
+    },
+    "7709000000000001003": {
+      "attachment_serialized_chars": 363,
+      "arm_total_chars": {
+        "no_skill": 2600,
+        "existing_skill": 6788,
+        "candidate_skill": 6937
+      }
+    },
+    "7709000000000001004": {
+      "attachment_serialized_chars": 387,
+      "arm_total_chars": {
+        "no_skill": 2627,
+        "existing_skill": 6815,
+        "candidate_skill": 7027
+      }
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "budget_reestimate": {
+    "costs": {
+      "impact": {
+        "input_ratio": 0.7107,
+        "estimated_cost": 4.04,
+        "cap_20pct": 4.84
+      },
+      "approval": {
+        "input_ratio": 0.8025,
+        "estimated_cost": 2.2,
+        "cap_20pct": 2.64
+      },
+      "hard_negative_each": {
+        "input_ratio": 0.4454,
+        "estimated_cost": 1.67,
+        "cap_20pct": 2.0
+      }
+    },
+    "full_subtotal": 7.91,
+    "full_cap_20pct": 9.49,
+    "positive_cap_20pct": 7.49,
+    "hard_negative_cap_20pct": 4.01,
+    "method": "adjusted-run output tokens fixed; non-output token units scaled by arm input character ratio"
+  },
+  "status": "pass"
+}

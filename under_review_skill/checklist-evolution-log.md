@@ -372,3 +372,26 @@ hard-negative 与相邻正例验证方案已设计。证据文件：
 10. 本轮没有执行 solver。
 11. 本轮没有执行 judge。
 12. 两个 checklist 继续保持 `incubating`。
+
+### 无污染验证包生成
+
+无污染 synthetic 验证包已生成。证据文件：
+
+- `eval/reports/2026-12-06-uncontaminated-validation-package.md`
+- `eval/synthetic/consistency-audit.json`
+- `scripts/build_uncontaminated_checklist_validation.py`
+- `scripts/audit_uncontaminated_validation_package.py`
+
+结论：
+
+1. 4 个 synthetic scenario 已生成。
+2. 4 个预注册 rubric 已生成。
+3. 4 个 golden calculation proof 已生成。
+4. consistency audit 通过。
+5. 泄漏扫描通过。
+6. builder drift check 通过。
+7. 完整四场景修正预算上限为 9.52 USD。
+8. 本轮没有执行 solver。
+9. 本轮没有执行 judge。
+10. 本轮新增 LLM 成本为 0 USD。
+11. 两个 checklist 继续保持 `incubating`。
