@@ -498,3 +498,20 @@ v2 A+B solver 已全部完成。正式 judge 完成 3/3。证据文件：
 18. 两个 checklist 不晋升。
 19. 两个 checklist 继续保持 `incubating`。
 20. 未经授权不得追加付费 judge。
+
+### 验证线冻结
+
+用户已批准接受当前证据并暂停本验证线。
+
+冻结决策：
+
+1. 接受 v2 A+B ceiling case 证据。
+2. 两个 checklist 不晋升到 `skills/`。
+3. 两个 checklist 继续保持 `incubating`。
+4. 未经授权不得执行新的 solver。
+5. 未经授权不得执行新的 judge。
+6. 未经授权不得追加付费验证。
+7. 后续如重启，先进行零成本设计。
+8. 重启设计必须降低 judge structured-output retry 风险。
+9. 本记录是本轮验证线的冻结决策家。
+10. 本轮新增 LLM 成本为 0 USD。
