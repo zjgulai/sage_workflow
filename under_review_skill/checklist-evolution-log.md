@@ -351,3 +351,24 @@ hard-negative 与相邻正例验证方案已设计。证据文件：
 6. 执行前必须先确认 executor model pinning 方案。
 7. 两个 checklist 继续保持 `incubating`。
 8. 不晋升到 `skills/`。
+
+### 无污染验证包设计
+
+无污染验证包已完成设计。证据文件：
+
+- `docs/plans/2026-12-06-crisis-checklist-uncontaminated-validation-design.md`
+
+结论：
+
+1. 原四场景方案已废弃。
+2. xpert 内没有干净的 impact 相邻正例。
+3. xpert 内没有干净的 approval 相邻正例。
+4. 正例必须使用派生 counterfactual variant。
+5. hard-negative 使用紧凑合成输入。
+6. 完整四场景预算上限为 14.64 USD。
+7. 只跑两个正例的预算上限为 11.40 USD。
+8. 执行前必须先生成 synthetic input pack、rubric 和 golden calculation proof。
+9. 执行前必须重新报告实际 serialized chars 和修正预算。
+10. 本轮没有执行 solver。
+11. 本轮没有执行 judge。
+12. 两个 checklist 继续保持 `incubating`。

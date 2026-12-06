@@ -3,7 +3,8 @@ title: Crisis Checklist Hard-negative 验证方案
 doc_type: analysis
 module: eval
 topic: crisis-checklist-hard-negative-plan
-status: draft
+superseded_by: docs/plans/2026-12-06-crisis-checklist-uncontaminated-validation-design.md
+status: deprecated
 created: 2026-12-06
 updated: 2026-12-06
 owner: self
@@ -82,9 +83,11 @@ hard-negative 输出应更短。按正例成本的 60% 估算：
 
 1. 不执行原四场景方案。
 2. 不消耗 13.7709 USD 预算。
-3. impact 相邻正例优先改选 `7709037470617243433`。
-4. approval 没有第三个同 s3 xpert tid。
-5. approval 相邻正例必须改用脱敏变体或新题目。
-6. 变体题目必须先完成 rubric 预注册和泄漏审查。
-7. model pinning 已验证可行。测试成本为 0.0194 USD。
-8. runner 已支持 `--model`。
+3. 本文件曾建议 impact 改选 `7709037470617243433`。
+4. 后续复核确认该 tid 也曾作为 neighbor evidence pack。
+5. impact 和 approval 都没有干净的 xpert 相邻正例。
+6. 正例必须改用 counterfactual variant。
+7. 变体题目必须先完成 rubric 预注册和泄漏审查。
+8. model pinning 已验证可行。测试成本为 0.0194 USD。
+9. runner 已支持 `--model`。
+10. 后续执行设计见 `superseded_by` 指向的文件。
