@@ -52,9 +52,15 @@ def summarize_run(path: Path) -> dict[str, Any]:
             for item in judged.get("criterion_results") or []
             if not item.get("passed")
         ]
+        parsed_solver = arm_result.get("parsed_result") or {}
+        result_text = (arm_result.get("cli") or {}).get("result") or ""
         out["arms"][arm] = {
             "parse_ok": "parsed_result" in arm_result,
             "error": arm_result.get("error"),
+            "contract_version": arm_result.get("contract_version"),
+            "contract_violations": arm_result.get("contract_violations"),
+            "result_chars": len(result_text) if isinstance(result_text, str) else None,
+            "decision_gap_count": len(parsed_solver.get("decision_gap_ledger") or []) if isinstance(parsed_solver, dict) else None,
             "input_tokens": usage.get("input_tokens"),
             "cache_creation_input_tokens": usage.get("cache_creation_input_tokens"),
             "cache_read_input_tokens": usage.get("cache_read_input_tokens"),

@@ -42,7 +42,7 @@ SOLVER_SCHEMA: dict[str, Any] = {
         "deliverable_blueprint",
     ],
     "properties": {
-        "schema_version": {"type": "string", "enum": ["structured_json_v0", "structured_json_v1"]},
+        "schema_version": {"type": "string", "enum": ["structured_json_v0", "structured_json_v1", "structured_json_v2"]},
         "final_conclusion": {"type": "string"},
         "key_metrics": {
             "type": "array",
@@ -95,18 +95,42 @@ SOLVER_SCHEMA: dict[str, Any] = {
 def solver_schema_for_contract(arm_root: Path) -> tuple[dict[str, Any], str]:
     contract_path = arm_root / "00_SOLVER_CONTRACT.md"
     contract_text = read_text(contract_path) if contract_path.is_file() else ""
-    if "structured_json_v1" not in contract_text:
+    if "structured_json_v2" in contract_text:
+        contract_version = "v2"
+    elif "structured_json_v1" in contract_text:
+        contract_version = "v1"
+    else:
         schema = copy.deepcopy(SOLVER_SCHEMA)
         schema["properties"]["schema_version"] = {"type": "string", "const": "structured_json_v0"}
         return schema, "v0"
     schema = copy.deepcopy(SOLVER_SCHEMA)
     properties = schema["properties"]
-    properties["schema_version"] = {"type": "string", "const": "structured_json_v1"}
+    properties["schema_version"] = {"type": "string", "const": f"structured_json_{contract_version}"}
     properties["key_metrics"]["maxItems"] = 22
     properties["calculation_trace"]["maxItems"] = 12
     properties["key_decisions"]["maxItems"] = 10
     properties["boundary_notes"]["maxItems"] = 8
-    return schema, "v1"
+    if contract_version == "v2":
+        properties["decision_gap_ledger"] = {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["missing_fact", "decision_impact", "blocking", "required_source", "safe_interim_action", "prohibited_inference"],
+                "properties": {
+                    "missing_fact": {"type": "string"},
+                    "decision_impact": {"type": "string"},
+                    "blocking": {"type": "boolean"},
+                    "required_source": {"type": "string"},
+                    "safe_interim_action": {"type": "string"},
+                    "prohibited_inference": {"type": "string"},
+                },
+            },
+        }
+        if "decision_gap_ledger" in contract_text and "decision_gap_ledger" not in schema["required"]:
+            schema["required"].append("decision_gap_ledger")
+    return schema, contract_version
 
 
 JUDGE_SCHEMA: dict[str, Any] = {
@@ -272,7 +296,7 @@ def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int, base_
 
 
 def solver_contract_violations(result: dict[str, Any], contract_version: str) -> list[str]:
-    if contract_version != "v1":
+    if contract_version not in {"v1", "v2"}:
         return []
     parsed = result.get("parsed_result")
     if not isinstance(parsed, dict):
@@ -286,6 +310,7 @@ def solver_contract_violations(result: dict[str, Any], contract_version: str) ->
         "calculation_trace": 12,
         "key_decisions": 10,
         "boundary_notes": 8,
+        "decision_gap_ledger": 12,
     }
     for field, limit in limits.items():
         value = parsed.get(field)

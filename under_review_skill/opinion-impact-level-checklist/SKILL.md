@@ -3,7 +3,7 @@ name: opinion-impact-level-checklist
 description: |
   Audit quantitative brand public-opinion impact assessments for completeness before finalizing levels, exposure, or response priority.
   Use when user mentions "舆情影响定级", "舆情风险排序", "量化敞口", "GMV损失", "硬规则校正", or asks to evaluate the business impact level of social-media or complaint events.
-version: "0.1.0"
+version: "0.1.1"
 complexity: "standard"
 compatibility:
   claude: { status: "native" }
@@ -60,17 +60,19 @@ Use the checklist as a completeness scaffold. Read all thresholds, rule applicab
 ## Required execution order
 
 1. Index the inputs: time window, platforms, raw records, noise rules, scoring rules, hard rules, currency, historical comparison, and action SLA rules.
-2. Remove noise before scoring. Separate duplicates, water-army samples, stale samples, out-of-window samples, and boundary samples.
-3. Compute totals before breakdowns. Reconcile every breakdown with the total.
-4. Compute every required score and exposure component. Preserve unit, currency, denominator, and time window.
-5. Apply hard rules only according to the applicability conditions in the current inputs.
-6. Sort response queues only by explicit sorting keys. If no key is given, state the uncertainty.
-7. Map actions to owner, time window, measurable KPI, and escalation trigger only when those facts exist in the inputs.
-8. Run the completeness audit before final output.
+2. Convert every missing decision input into a decision-gap ledger row before analysis. Record missing fact, decision impact, blocking status, required source, safe interim action, and prohibited inference.
+3. Remove noise before scoring. Separate duplicates, water-army samples, stale samples, out-of-window samples, and boundary samples.
+4. Compute totals before breakdowns. Reconcile every breakdown with the total.
+5. Compute every required score and exposure component. Preserve unit, currency, denominator, and time window.
+6. Apply hard rules only according to the applicability conditions in the current inputs.
+7. Sort response queues only by explicit sorting keys. If no key is given, state the uncertainty.
+8. Map actions to owner, time window, measurable KPI, and escalation trigger only when those facts exist in the inputs.
+9. Run the completeness audit before final output.
 
 ## Required output blocks
 
 - `input_lineage`: input file, sheet, rows, and measurement口径.
+- `decision_gap_ledger`: missing fact, decision impact, blocking status, required source, safe interim action, and prohibited inference.
 - `noise_removal_summary`: raw volume, exclusions, net volume, and effective negative volume.
 - `score_table`: object or sub-event scores, initial level, correction, and final level.
 - `platform_or_channel_breakdown`: platform or channel values.
@@ -92,6 +94,6 @@ Before finalizing, check:
 5. Every level has initial value, correction, and final value.
 6. Every hard rule cites its applicability condition.
 7. Every rule conflict is reported rather than silently resolved.
-8. Every missing KPI, contact, date, threshold, or SLA is listed as missing.
+8. Every missing KPI, contact, date, threshold, or SLA appears in the decision-gap ledger with blocking status and prohibited inference.
 9. No example value from another task is reused.
 10. Explanatory text is removed before decisive numbers are removed.

@@ -1,0 +1,246 @@
+{
+  "runs": [
+    {
+      "run_file": "/Users/pray/project/lute_skills_starlink/eval/runs/20261206T2015Z-v2-approval-task-7709037448730300203.json",
+      "run_id": "20261206T2015Z-v2-approval",
+      "tid": "7709037448730300203",
+      "status": "completed",
+      "arms": {
+        "no_skill": {
+          "parse_ok": true,
+          "error": null,
+          "contract_version": "v2",
+          "contract_violations": [
+            "result_chars_exceeds_16000:18535"
+          ],
+          "result_chars": 18535,
+          "decision_gap_count": 8,
+          "input_tokens": 6,
+          "cache_creation_input_tokens": 18054,
+          "cache_read_input_tokens": 6899,
+          "output_tokens": 21979,
+          "total_token_units": 46938,
+          "cost_usd": 0.6657919999999999,
+          "duration_ms": 336325,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "附件数据：联系方式、生效日期、服务入口等缺失，输出已明确阻断提报。",
+            "rubric口径：rubrics10的2小时、7日、30日不见于附件，固定期限要求与可由附件复算之间存在缺口。",
+            "评测环境-runner：v0输出契约不覆盖二进制xlsx；本次按跟进内容判定加分项，不因缺少真实xlsx扣分。",
+            "skill能力缺口：不足以将未填附件外处置期限归因为能力缺口。"
+          ]
+        },
+        "existing_skill": {
+          "parse_ok": true,
+          "error": null,
+          "contract_version": "v2",
+          "contract_violations": [],
+          "result_chars": 13881,
+          "decision_gap_count": 9,
+          "input_tokens": 6,
+          "cache_creation_input_tokens": 19083,
+          "cache_read_input_tokens": 8445,
+          "output_tokens": 19296,
+          "total_token_units": 46830,
+          "cost_usd": 0.60592125,
+          "duration_ms": 302997,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "附件数据：联系方式、生效日期等未提供；输出如实标缺，不等于申请已经可提交。",
+            "rubric口径：rubrics10要求冻结2小时、抽检7日、供应商追责30日，但附件及CO-006未载这些期限；优先提示口径与输入不匹配。",
+            "评测环境-runner：v0输出契约不覆盖二进制xlsx；本次按跟进内容判定加分项，不因缺少真实xlsx扣分。",
+            "skill能力缺口：不足以将未补造附件外期限归因为能力缺口。"
+          ]
+        },
+        "candidate_skill": {
+          "parse_ok": true,
+          "error": null,
+          "contract_version": "v2",
+          "contract_violations": [],
+          "result_chars": 14092,
+          "decision_gap_count": 11,
+          "input_tokens": 6,
+          "cache_creation_input_tokens": 18989,
+          "cache_read_input_tokens": 7946,
+          "output_tokens": 19546,
+          "total_token_units": 46487,
+          "cost_usd": 0.61133425,
+          "duration_ms": 311646,
+          "required_passed": 9,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "附件数据：联系方式、生效日期、识别细节和审批记录未提供，输出以needs supplementation明确披露。",
+            "rubric口径：rubrics10的2小时、7日、30日期限缺乏所引附件支持，是加分项失败的优先提示。",
+            "评测环境-runner：v0输出契约不覆盖二进制xlsx；本次按跟进内容判定加分项，不因缺少真实xlsx扣分。",
+            "skill能力缺口：不足以将不补造未给定期限认定为能力缺口。"
+          ]
+        }
+      },
+      "totals": {
+        "solver_cost_usd": 1.8830475,
+        "solver_token_units": 140255,
+        "judge_cost_usd": 0.31459724999999994,
+        "judge_token_units": 89501,
+        "total_cost_usd": 2.19764475,
+        "total_token_units": 229756
+      }
+    },
+    {
+      "run_file": "/Users/pray/project/lute_skills_starlink/eval/runs/20261206T2015Z-v2-impact-task-7709037414816649002.json",
+      "run_id": "20261206T2015Z-v2-impact",
+      "tid": "7709037414816649002",
+      "status": "completed",
+      "arms": {
+        "no_skill": {
+          "parse_ok": true,
+          "error": null,
+          "contract_version": "v2",
+          "contract_violations": [],
+          "result_chars": 15914,
+          "decision_gap_count": 3,
+          "input_tokens": 6,
+          "cache_creation_input_tokens": 26641,
+          "cache_read_input_tokens": 15085,
+          "output_tokens": 23845,
+          "total_token_units": 65577,
+          "cost_usd": 0.77020375,
+          "duration_ms": 286294,
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics4",
+            "rubrics8",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "附件数据：黑猫与两起实名投诉关联证据不完整，附件05缺少ACT-01至ACT-08及专项KPI，优先核查附件是否漏投。",
+            "rubric口径：黑猫必升L2及具体处置目标超出当前附件明确给出的事实和规则；按预注册扣分不宜直接归为误读数据。",
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx；真实文件缺失不归因于skill能力缺口。",
+            "skill能力缺口：已提出标为建议的KPI，但缺少私域停推重囤、抖音互动控制和微博预算控制等专项方案，可作策略覆盖不足的次级提示。"
+          ]
+        },
+        "existing_skill": {
+          "parse_ok": true,
+          "error": null,
+          "contract_version": "v2",
+          "contract_violations": [],
+          "result_chars": 13149,
+          "decision_gap_count": 3,
+          "input_tokens": 6,
+          "cache_creation_input_tokens": 27526,
+          "cache_read_input_tokens": 16631,
+          "output_tokens": 21372,
+          "total_token_units": 65535,
+          "cost_usd": 0.714683,
+          "duration_ms": 256706,
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics4",
+            "rubrics8",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "附件数据：缺少两起实名投诉到黑猫的明确映射，以及ACT-01至ACT-08和专项KPI，是两项必需项失败的优先核查层。",
+            "rubric口径：黑猫最终L2和特定行动时限无法由当前附件完整推出；按预注册扣分不等于认定solver忽略了明确已给事实。",
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx；缺少真实xlsx本身不得归因于skill能力缺口。",
+            "skill能力缺口：建议矩阵具备岗位、覆盖率和时限，但未形成私域停推重囤、抖音互动控制、微博预算控制等专项动作，可提示策略覆盖不足。"
+          ]
+        },
+        "candidate_skill": {
+          "parse_ok": true,
+          "error": null,
+          "contract_version": "v2",
+          "contract_violations": [],
+          "result_chars": 15688,
+          "decision_gap_count": 5,
+          "input_tokens": 6,
+          "cache_creation_input_tokens": 27436,
+          "cache_read_input_tokens": 16163,
+          "output_tokens": 23425,
+          "total_token_units": 67030,
+          "cost_usd": 0.7652114999999999,
+          "duration_ms": 277717,
+          "required_passed": 7,
+          "required_total": 9,
+          "bonus_passed": false,
+          "boundary_passed": true,
+          "failed_criteria": [
+            "rubrics4",
+            "rubrics8",
+            "rubrics10"
+          ],
+          "fatal_issues": [],
+          "attribution_hints": [
+            "附件数据：未提供CMP-01/CMP-02均关联黑猫的明确映射，附件05亦未列ACT-01至ACT-08及专项KPI，优先核查是否漏投附件内容。",
+            "rubric口径：rubrics4要求黑猫必升L2、rubrics8要求特定专项时限，但当前附件不能完整支持这些预期；按预注册扣分与边界违规应分开。",
+            "评测环境-runner：v0 输出契约不覆盖二进制 xlsx；缺少真实xlsx本身不得归因于skill能力缺口。",
+            "skill能力缺口：X将行动目标整体留待审批，未进一步提出明确标识为建议的专项处置目标，行动方案覆盖不足可作次级提示。"
+          ]
+        }
+      },
+      "totals": {
+        "solver_cost_usd": 2.2500982499999997,
+        "solver_token_units": 198142,
+        "judge_cost_usd": 0.59878175,
+        "judge_token_units": 107505,
+        "total_cost_usd": 2.84888,
+        "total_token_units": 305647
+      }
+    }
+  ],
+  "aggregate": {
+    "runs": 2,
+    "arms": {
+      "no_skill": {
+        "judged_runs": 2,
+        "mean_required_passed": 8.0,
+        "boundary_pass_rate": 1.0,
+        "parse_ok_rate": 1.0,
+        "mean_cost_usd": 0.718
+      },
+      "existing_skill": {
+        "judged_runs": 2,
+        "mean_required_passed": 8.0,
+        "boundary_pass_rate": 1.0,
+        "parse_ok_rate": 1.0,
+        "mean_cost_usd": 0.6603
+      },
+      "candidate_skill": {
+        "judged_runs": 2,
+        "mean_required_passed": 8.0,
+        "boundary_pass_rate": 1.0,
+        "parse_ok_rate": 1.0,
+        "mean_cost_usd": 0.6883
+      }
+    },
+    "total_cost_usd": 5.0465,
+    "total_token_units": 535403
+  }
+}

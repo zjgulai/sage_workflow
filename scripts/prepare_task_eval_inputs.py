@@ -85,6 +85,20 @@ JSON schema:
 """
 
 
+V2_DECISION_GAP_SCHEMA = """  ],
+  \"decision_gap_ledger\": [
+    {
+      \"missing_fact\": \"缺失但影响决策的事实\",
+      \"decision_impact\": \"该缺口影响哪个判断\",
+      \"blocking\": true,
+      \"required_source\": \"需要哪份附件或字段补证\",
+      \"safe_interim_action\": \"证据不足时允许采取的保守动作\",
+      \"prohibited_inference\": \"不得据此推断或伪造的内容\"
+    }
+  ],
+  \"calculation_trace\":"""
+
+
 V1_LENGTH_CONTRACT = """
 
 ## v1 长度与集中度约束
@@ -98,14 +112,22 @@ V1_LENGTH_CONTRACT = """
 - 优先保证「必报字段」完整，再补充解释性细节。
 """
 
+V2_LENGTH_CONTRACT = V1_LENGTH_CONTRACT.replace("## v1 长度与集中度约束", "## v2 长度与集中度约束").replace(
+    "- `boundary_notes` 最多 8 条。",
+    "- `boundary_notes` 最多 8 条。\n- `decision_gap_ledger` 最多 12 条；没有缺口时返回空数组。",
+)
+
 
 def render_solver_contract(contract_version: str, required_fields: list[dict[str, str]] | None = None) -> str:
     text = SOLVER_CONTRACT
     if contract_version == "v0":
         return text
-    if contract_version != "v1":
+    if contract_version not in {"v1", "v2"}:
         raise ValueError(f"unsupported contract version: {contract_version}")
-    text = text.replace("structured_json_v0", "structured_json_v1") + V1_LENGTH_CONTRACT
+    text = text.replace("structured_json_v0", f"structured_json_{contract_version}")
+    if contract_version == "v2":
+        text = text.replace('  ],\n  "calculation_trace":', V2_DECISION_GAP_SCHEMA, 1)
+    text += V1_LENGTH_CONTRACT if contract_version == "v1" else V2_LENGTH_CONTRACT
     if required_fields:
         lines = ["", "## 必报字段（只规定字段，不提供正确值）", ""]
         for item in required_fields:
@@ -295,7 +317,7 @@ def main() -> int:
     parser.add_argument("--output-root", default="tmp/task-eval")
     parser.add_argument("--batch-id", default=None)
     parser.add_argument("--tid", action="append", help="prepare only selected tid; repeatable")
-    parser.add_argument("--contract-version", default="v0", choices=["v0", "v1"])
+    parser.add_argument("--contract-version", default="v0", choices=["v0", "v1", "v2"])
     parser.add_argument("--required-fields-overlay", default=None)
     parser.add_argument("--candidate-skills-overlay", default=None)
     args = parser.parse_args()
@@ -313,7 +335,7 @@ def main() -> int:
     if not task_paths:
         raise FileNotFoundError("no task yaml matched")
 
-    required_by_tid = load_required_fields(cohort_root, args.required_fields_overlay) if args.contract_version == "v1" else {}
+    required_by_tid = load_required_fields(cohort_root, args.required_fields_overlay) if args.contract_version in {"v1", "v2"} else {}
     candidate_by_tid = load_candidate_overlay(cohort_root, args.candidate_skills_overlay)
     manifests = [
         prepare_tid(path, batch_root, args.contract_version, required_by_tid.get(path.stem, []), candidate_by_tid.get(path.stem))

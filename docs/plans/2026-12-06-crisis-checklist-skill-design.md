@@ -3,7 +3,7 @@ title: 舆情定级与危机审批 Checklist Skill 设计草案
 doc_type: other
 module: skill-lifecycle
 topic: crisis-checklist-skills
-status: draft
+status: review
 created: 2026-12-06
 updated: 2026-12-06
 owner: self
@@ -295,4 +295,4 @@ checklist 进入 `skills/` 前，必须满足：
 
 ## Open decision
 
-当前建议是：先保留两张 checklist 为设计草案，不创建 skill 包。等待用户确认后，再创建 `under_review_skill/` 最小实现。
+用户已批准创建 `under_review_skill/` 最小实现。v0.1.0 已完成首轮 v1 对照评测。后续迭代记录以 `under_review_skill/checklist-evolution-log.md` 为准。

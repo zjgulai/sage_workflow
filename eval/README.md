@@ -36,15 +36,18 @@ python3 scripts/route_bench.py --tier lexical --changed --diff --gate
 后续复跑约束：
 
 - `eval/tasks/public-opinion-crisis/consistency-errata-v1.yaml` 是 rubric ↔ 附件一致性 errata overlay；不得回填首轮成绩。
-- `eval/tasks/public-opinion-crisis/required-output-fields-v1.yaml` 是 v1 必报字段 overlay；只列字段名，不泄露正确值。
-- v0 输入包保持原口径；v1 输入包必须用独立 `--batch-id` 生成，不得覆盖 v0 输入包。
+- `eval/tasks/public-opinion-crisis/required-output-fields-v1.yaml` 是 v1+ 必报字段 overlay；只列字段名，不泄露正确值。
+- v0/v1 输入包保持原口径；v1/v2 输入包必须用独立 `--batch-id` 生成，不得覆盖旧输入包。
+- v1：长度约束 + 必报字段。
+- v2：v1 + 结构化 `decision_gap_ledger`。
 
 ```bash
-# 生成 v1 输入包（示例）
+# 生成 v2 输入包（示例）
 python3 scripts/prepare_task_eval_inputs.py \
   --cohort eval/tasks/public-opinion-crisis \
-  --batch-id pilot-v1-$(date -u +%Y%m%dT%H%M%SZ) \
-  --contract-version v1
+  --batch-id pilot-v2-$(date -u +%Y%m%dT%H%M%SZ) \
+  --contract-version v2 \
+  --candidate-skills-overlay eval/tasks/public-opinion-crisis/candidate-checklist-v1.yaml
 
 # 单 tid solver；单臂完成即落盘，失败后可 --resume
 python3 scripts/run_task_eval_claude.py solve \
