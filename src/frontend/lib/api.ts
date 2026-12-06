@@ -8,7 +8,10 @@ import {
   LifecycleData,
   MarketCatalogResponse,
   MarketSkillDetail,
+  RefinerySubmission,
+  RefinerySubmissionDetail,
   RoutingBenchData,
+  SanbaoQueueItem,
   ReportData,
   RouteIntentResult,
   ScenarioData,
@@ -249,4 +252,168 @@ export const api = {
       undefined,
       { method: "POST" },
     ),
+
+  // Refinery Workbench (ADR-0004)
+  getRefinerySubmissions: (state?: string) =>
+    fetchAPI<{ success: boolean; items: RefinerySubmission[]; counts: Record<string, number> }>(
+      "/api/refinery/submissions",
+      state ? { state } : undefined,
+    ),
+
+  getSanbaoPendingQueue: (params?: { status?: string; q?: string; limit?: number }) =>
+    fetchAPI<{ success: boolean; counts: Record<string, number>; total: number; items: SanbaoQueueItem[] }>(
+      "/api/refinery/sanbao-queue",
+      params,
+    ),
+
+  intakePasteSkill: (payload: { target_skill_name: string; skill_md_content: string; source_url?: string }) =>
+    fetchAPI<{ success: boolean; data: RefinerySubmission }>("/api/refinery/submissions/paste", undefined, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  intakeUploadSkill: async (targetSkillName: string, file: File) => {
+    const fd = new FormData();
+    fd.append("target_skill_name", targetSkillName);
+    fd.append("file", file);
+    const res = await fetch(buildApiUrl("/api/refinery/submissions/upload"), {
+      method: "POST",
+      headers: authHeaders(),
+      body: fd,
+    });
+    if (!res.ok) throw new Error(`Upload failed: ${res.status}`);
+    return res.json() as Promise<{ success: boolean; data: RefinerySubmission }>;
+  },
+
+  intakeFromSanbaoQueue: (sanbaoName: string) =>
+    fetchAPI<{ success: boolean; data: RefinerySubmission }>("/api/refinery/submissions/from-sanbao", undefined, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sanbao_name: sanbaoName }),
+    }),
+
+  getRefineryDetail: (id: string) =>
+    fetchAPI<{ success: boolean; data: RefinerySubmissionDetail }>(`/api/refinery/submissions/${id}`),
+
+  updateRefineryTriage: (
+    id: string,
+    payload: { triage_decision: string; merge_target_skill?: string | null; triage_note?: string; target_skill_name?: string },
+  ) =>
+    fetchAPI<{ success: boolean; data: RefinerySubmission }>(`/api/refinery/submissions/${id}/triage`, undefined, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  createRefineryRevision: (
+    id: string,
+    payload: { skill_md_content?: string; apply_deterministic_normalize?: boolean; change_note?: string },
+  ) =>
+    fetchAPI<{ success: boolean; revision_id: string; rev_number: number }>(
+      `/api/refinery/submissions/${id}/revisions`,
+      undefined,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  updateRefineryRule: (
+    id: string,
+    ruleId: string,
+    payload: { disposition: string; destination_anchor?: string; reason?: string },
+  ) =>
+    fetchAPI<{ success: boolean }>(`/api/refinery/submissions/${id}/rules/${ruleId}`, undefined, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  addRefineryRoutingCase: (id: string, payload: { kind: "positive" | "hard_negative"; query: string; avoid_skill?: string }) =>
+    fetchAPI<{ success: boolean; id: string }>(`/api/refinery/submissions/${id}/routing-cases`, undefined, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  deleteRefineryRoutingCase: (id: string, caseId: string) =>
+    fetchAPI<{ success: boolean }>(`/api/refinery/submissions/${id}/routing-cases/${caseId}`, undefined, {
+      method: "DELETE",
+    }),
+
+  simulateRefineryRouting: (id: string) =>
+    fetchAPI<{ success: boolean; status: string; score: number; metrics: Record<string, any>; findings: Array<{ severity: string; message: string }> }>(
+      `/api/refinery/submissions/${id}/simulate-routing`,
+      undefined,
+      { method: "POST" },
+    ),
+
+  evaluateRefinerySubmission: (
+    id: string,
+    payload: { grade: "L1" | "L2" | "L3"; reviewer_note: string; max_budget_usd?: number; checklist_passed?: boolean },
+  ) =>
+    fetchAPI<{ success: boolean; status: string; score: number; metrics: Record<string, any>; findings: Array<{ severity: string; message: string }> }>(
+      `/api/refinery/submissions/${id}/evaluate`,
+      undefined,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  updateRefineryAssignment: (
+    id: string,
+    payload: { assigned_scenario?: string | null; assigned_sub?: string | null; assigned_experts: string[] },
+  ) =>
+    fetchAPI<{ success: boolean; data: RefinerySubmission }>(`/api/refinery/submissions/${id}/assignment`, undefined, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  promoteRefinerySubmission: (id: string, mode: "auto" | "local_git" | "canary_overlay" = "auto") =>
+    fetchAPI<{ success: boolean; data: Record<string, any> }>(`/api/refinery/submissions/${id}/promote`, undefined, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode }),
+    }),
+
+  refineryPromotionBundleUrl: (id: string) => buildApiUrl(`/api/refinery/submissions/${id}/promotion-bundle.zip`),
+
+  getRefineryTelemetry: () =>
+    fetchAPI<{
+      success: boolean;
+      telemetry: Array<{ day: string; skill_id: string; version: string; preview_count: number; bundle_download_count: number }>;
+      retros: Array<{
+        id: string;
+        skill_name: string;
+        phenomenon: string;
+        root_cause: string;
+        countermeasure: string;
+        recurrence_count: number;
+        status: string;
+        linked_submission_id: string | null;
+      }>;
+    }>("/api/refinery/telemetry"),
+
+  createRetroEvent: (payload: { skill_name: string; phenomenon: string; root_cause?: string; countermeasure?: string }) =>
+    fetchAPI<{ success: boolean; id: string; recurrence_count: number }>("/api/refinery/retro", undefined, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  spawnRefineryFromRetro: (retroId: string) =>
+    fetchAPI<{ success: boolean; submission_id: string }>(`/api/refinery/retro/${retroId}/spawn-refinery`, undefined, {
+      method: "POST",
+    }),
+
+  checkDeprecationImpact: (skillName: string) =>
+    fetchAPI<{
+      success: boolean;
+      data: { skill_name: string; safe_to_archive: boolean; active_reference_count: number; references: Array<{ source: string; consumer: string }> };
+    }>(`/api/refinery/deprecate/${encodeURIComponent(skillName)}/impact`),
 };

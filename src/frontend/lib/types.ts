@@ -585,3 +585,82 @@ export interface HomeDiagnosticsData {
   lifecycle_counts: Record<string, number>;
   sanbao_alignment: Record<string, number>;
 }
+
+// ── External Skill Refinery Workbench (ADR-0004) ───────────────────
+export interface RefineryGateStatus {
+  status: "pass" | "warn" | "fail" | "missing" | "pending";
+  score: number;
+  stale?: boolean;
+  findings?: Array<{ severity?: string; rule_id?: string; file?: string; line?: number; message: string; remediation?: string }>;
+  metrics?: Record<string, any>;
+  created_at?: string;
+}
+
+export interface RefinerySubmission {
+  id: string;
+  slug: string;
+  target_skill_name: string;
+  display_name: string;
+  intake_source_type: string;
+  intake_source_ref: string;
+  triage_decision: "pending" | "create_new" | "merge_existing" | "doc_only" | "reject";
+  merge_target_skill: string | null;
+  triage_note: string;
+  eval_grade: "L1" | "L2" | "L3";
+  assigned_scenario: string | null;
+  assigned_sub: string | null;
+  assigned_experts: string[];
+  state: string;
+  current_revision_id: string | null;
+  gates_summary: {
+    revision_id?: string;
+    rev_number?: number;
+    bundle_sha256?: string;
+    all_passed: boolean;
+    missing: string[];
+    gates: Record<string, RefineryGateStatus>;
+  };
+  created_at: string;
+  updated_at: string;
+}
+
+export interface RefinerySubmissionDetail extends RefinerySubmission {
+  revisions: Array<{
+    id: string;
+    rev_number: number;
+    bundle_sha256: string;
+    compiled_md_chars: number;
+    bundle_file_count: number;
+    change_note: string;
+    created_at: string;
+  }>;
+  skill_md: string;
+  compiled_skill_md: string;
+  bundle_files: string[];
+  diff: Array<{ line: string; type: "add" | "del" | "hunk" | "ctx" }>;
+  twins: Array<{ skill_name: string; similarity: number; jaccard: number; exact_name_collision: boolean }>;
+  rules: Array<{
+    id: string;
+    rule_code: string;
+    source_anchor: string;
+    rule_text: string;
+    disposition: "UNRESOLVED" | "MIGRATED" | "REWRITTEN" | "DROPPED";
+    destination_anchor: string;
+    reason: string;
+  }>;
+  routing_cases: Array<{
+    id: string;
+    kind: "positive" | "hard_negative";
+    query: string;
+    avoid_skill: string | null;
+  }>;
+}
+
+export interface SanbaoQueueItem {
+  name: string;
+  title: string;
+  category: string;
+  status: string;
+  has_canonical: boolean;
+  candidate_count: number;
+}

@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const BASE = "http://localhost:3000/zh";
+const BASE = "/zh";
 
 test.describe("Sage Store Workflow - E2E Smoke Tests", () => {
   test("首页加载成功", async ({ page }) => {
@@ -9,13 +9,13 @@ test.describe("Sage Store Workflow - E2E Smoke Tests", () => {
   });
 
   test("根路径重定向到中文首页", async ({ page }) => {
-    await page.goto("http://localhost:3000/");
+    await page.goto("/");
     await expect(page).toHaveURL(/\/zh$/);
     await expect(page.locator("h1")).toContainText("让业务问题直接进入可执行链路");
   });
 
   test("非法 locale 不渲染首页", async ({ page }) => {
-    const response = await page.goto("http://localhost:3000/no-such-route");
+    const response = await page.goto("/no-such-route");
     expect(response?.status()).toBe(404);
   });
 
@@ -75,5 +75,13 @@ test.describe("Sage Store Workflow - E2E Smoke Tests", () => {
     await page.goto(`${BASE}/diagnostic`);
     await expect(page.locator("h1")).toContainText("诊断中心");
     await expect(page.locator(".stat-card").first()).toBeVisible();
+  });
+
+  test("生命周期精炼工作台与 Sanbao 待物化队列可用", async ({ page }) => {
+    await page.goto(`${BASE}/lifecycle`);
+    await expect(page.locator("h1")).toContainText("Skill 精炼与全生命周期工作台");
+    await expect(page.getByRole("button", { name: /导入外部 Skill/ })).toBeVisible();
+    await page.getByRole("button", { name: /Sanbao 待物化队列/ }).click();
+    await expect(page.locator("table.data-table")).toBeVisible();
   });
 });

@@ -5002,3 +5002,83 @@ textarea::placeholder {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── External Skill Refinery Workbench (ADR-0004) ────────────────────── */
+.rf-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.rf-studio-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.rf-gate-rail {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 16px;
+  position: sticky;
+  top: calc(var(--topbar-height) + 14px);
+}
+.rf-gate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.rf-gate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 12.5px;
+}
+.rf-gate-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.rf-gate-dot.pass { background: var(--signal-green); }
+.rf-gate-dot.warn { background: var(--brass-gold); }
+.rf-gate-dot.fail { background: var(--customs-red); }
+.rf-gate-dot.missing, .rf-gate-dot.pending { background: var(--muted); }
+.rf-editor-area {
+  width: 100%;
+  min-height: 440px;
+  padding: 14px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.rf-diff-box {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 10px 12px;
+  max-height: 440px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+.rf-diff-line.add { background: rgba(5, 150, 105, 0.12); color: #065F46; }
+.rf-diff-line.del { background: rgba(220, 38, 38, 0.10); color: #991B1B; }
+.rf-diff-line.hunk { color: var(--accent); font-weight: 600; }
+@media (max-width: 1020px) {
+  .rf-studio-grid { grid-template-columns: 1fr; }
+  .rf-gate-rail { position: static; }
+}
