@@ -54,6 +54,12 @@ python3 scripts/run_task_eval_claude.py solve \
   --batch-id <batch> --tid <tid> \
   --base-url http://127.0.0.1:3425 --effort medium --resume
 
+# decision-gap ledger 零成本静态 screen；不替代语义审计
+python3 scripts/audit_decision_gap_ledger.py \
+  --pattern 'eval/runs/<run-prefix>-*-task-*.json' \
+  --audit-config eval/tasks/public-opinion-crisis/decision-gap-ledger-audit-v1.yaml \
+  --output eval/runs/<ts>-decision-gap-static-audit.json
+
 # cache 隔离成本测量：顺序执行，防止跨臂共享 prompt cache
 python3 scripts/run_task_eval_claude.py solve \
   --batch-id <batch> --tid <tid> --run-id <ts>-costcal \

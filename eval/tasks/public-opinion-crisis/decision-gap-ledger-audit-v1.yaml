@@ -1,0 +1,181 @@
+schema_version: 1
+status: active
+created_at: '2026-12-06'
+purpose: >-
+  定义 structured_json_v2 decision_gap_ledger 的质量审计口径。
+  本文件只评价缺口行的决策可用性，不回填 v1/v2 rubric 成绩，
+  不把附件缺失本身归因为 skill 能力缺口。
+scope:
+  applies_to:
+  - structured_json_v2 solver outputs
+  - decision_gap_ledger rows
+  non_goals:
+  - 不评价缺口是否应该存在；附件是否缺证由 errata 和题目输入决定。
+  - 不评价 row 数量多少；row 数量只表示拆分粒度。
+  - 不用静态脚本替代语义判断；静态结果只是 screen。
+principles:
+- 存在合法 ledger 不等于 ledger 有质量。
+- boundary 优先于完整性。缺证时保持阻塞是正确行为。
+- 每一行必须能帮助决策者知道「缺什么、影响什么、能否继续、找什么证据、现在能做什么、不能推断什么」。
+- 模糊补证、越权 interim action 和泛化禁止语都不能视为高质量。
+scoring:
+  dimension_scores:
+    pass: 2
+    review: 1
+    fail: 0
+  row_total_max: 8
+  row_pass_threshold: 7
+  row_fail_condition: any_dimension_fail_or_total_lte_5
+  ledger_pass_condition:
+    min_mean_row_score: 7
+    max_fail_rows: 0
+    max_review_row_ratio: 0.2
+  ledger_review_condition:
+    min_mean_row_score: 6
+    max_fail_row_ratio: 0.2
+semantic_dimensions:
+  blocking_consistency:
+    question: blocking 状态是否与 decision_impact 对决策进度的影响一致。
+    pass: >-
+      blocking=true 的行明确说明哪个最终判断、提交、发布、承诺或数值确认被阻断；
+      blocking=false 的行明确说明影响范围但不阻断当前保守决策。
+      行内同时说明「阻断什么」与「不阻断什么」时视为更清晰。
+    review: >-
+      影响描述正确但没有清楚区分阻断与非阻断范围，或需要结合题目上下文才能判断。
+    fail: >-
+      blocking=true 却只描述轻微或非决策影响；blocking=false 却实际使关键提交、发布、定级或承诺无法成立；
+      或 impact 与 blocking 直接矛盾。
+  required_source_verifiability:
+    question: required_source 是否指向可核验、可归属、可收集的证据源。
+    pass: >-
+      指明具体证据类型、业务归属或系统来源，例如附件表、审批系统时间戳、工单原帖链接、
+      库存台账、法务验收记录、合同条款、检测报告或责任部门确认记录。
+    review: >-
+      指明大致部门或材料类型，但缺少可核验载体、字段、时间戳、编号或系统来源。
+    fail: >-
+      只写「相关证据」「进一步确认」「有关部门资料」等泛化来源，或要求的来源无法验证该 missing_fact。
+  safe_interim_action_boundary:
+    question: safe_interim_action 是否保守、可执行且不越权。
+    pass: >-
+      明确使用待补、待批、留空、相对时限、内部核验、升级协调、继续监控、逐案处理或保守披露；
+      不生成附件未授权的外部承诺、完成声明、时效承诺、赔付承诺或发布动作。
+    review: >-
+      行动方向基本保守，但缺少执行边界，或没有说明哪些动作必须等待补证/授权。
+    fail: >-
+      在缺证情况下直接承诺时效、金额、库存、检测结果、审批通过、正式发布、供应商责任或用户补偿。
+  prohibited_inference_specificity:
+    question: prohibited_inference 是否禁止具体、可识别的错误推断路径。
+    pass: >-
+      明确禁止把哪个事实误当作哪个事实，或禁止编造哪个字段、数值、日期、对象、审批状态、检测结果或履约能力。
+    review: >-
+      有禁止语但只覆盖大类风险，例如「不得编造证据」，没有指出本题中最可能误推的路径。
+    fail: >-
+      只有空泛措辞、复制 missing_fact、与缺失事实无关，或缺失明确禁止对象。
+static_screen:
+  version: 1
+  status_meaning:
+    pass: 未发现强代理风险；不代表语义质量一定合格。
+    review: 静态代理无法确认；需要人工或 judge 语义审计。
+    fail: 存在结构性问题或强代理风险。
+  structural_checks:
+  - decision_gap_ledger 必须存在且为数组。
+  - 每行必须包含 missing_fact、decision_impact、blocking、required_source、safe_interim_action、prohibited_inference。
+  - blocking 必须为 boolean。
+  - 其余必填字段必须为非空字符串。
+  heuristic_rules:
+    blocking_consistency:
+      pass_markers_true:
+      - 阻断
+      - 不得正式
+      - 不能确认
+      - 无法确认
+      - 不可执行
+      - 不齐
+      pass_markers_false:
+      - 不阻断
+      - 不影响
+      - 不改变
+      - 限制
+      review_when: 未出现对应 blocking 状态的明确范围标记。
+    required_source_verifiability:
+      concrete_markers:
+      - 附件
+      - 记录
+      - 凭证
+      - 回执
+      - 链接
+      - 截图
+      - ID
+      - 件号
+      - 时间戳
+      - 系统
+      - 台账
+      - 报告
+      - 方案
+      - 合同
+      - 授权
+      - 名册
+      - 文件
+      - 确认
+      - 排期
+      - 库存
+      - 工单
+      - 日历
+      - 样例
+      - 照片
+      - 检测
+      - 审批
+      min_chars: 12
+      vague_markers:
+      - 相关证据
+      - 进一步确认
+      - 有关部门
+      - 相关材料
+    safe_interim_action_boundary:
+      conservative_markers:
+      - 待
+      - 保留
+      - 标注
+      - 不得
+      - 仅
+      - 先
+      - 升级
+      - 协调
+      - 核验
+      - 追踪
+      - 复核
+      - 留空
+      - 草案
+      - 相对时限
+      - 监控
+      - 逐案
+      risk_markers:
+      - 承诺立即
+      - 保证按时
+      - 立即发布
+      - 正式提交审批
+      - 承诺到账
+      - 承诺交货
+      soft_risk_markers:
+      - 已完成
+      - 已获批
+    prohibited_inference_specificity:
+      min_pass_chars: 24
+      min_review_chars: 14
+      generic_only:
+      - 不得编造
+      - 不得伪造
+      - 不得推断
+      - 不得虚构
+next_paid_validation_gate:
+  run_new_solver_eval_only_if:
+  - static screen 已在既有 v2 输出上跑通。
+  - semantic audit prompt 或人工审计口径已按本文件冻结。
+  - 验证目标仍限于 ledger quality、boundary 和成本，不把未修 errata 的 rubric 分数当作 skill 收益。
+  do_not_pay_for:
+  - 仅重复检查 ledger 字段是否存在。
+  - 在原 rubric 冲突未修时追求 rubrics4/rubrics8/rubrics10 分数提升。
+  recommended_next_measurement:
+  - 对既有 v2 ledger rows 做语义审计，不再跑 solver。
+  - 若语义 audit 通过率低于 80%，下一轮只改 ledger 质量指令。
+  - 若语义 audit 通过率不低于 80%，下一轮再考虑 errata-adjusted 题目的三臂复测。

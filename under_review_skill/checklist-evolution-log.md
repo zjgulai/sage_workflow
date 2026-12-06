@@ -108,11 +108,31 @@ P01 的质量收益未证明。candidate 的 ledger 粒度更高，但正确性�
 
 ### 下一轮验证门槛
 
-1. 先定义 ledger 质量审计口径，再决定是否继续付费复测。
-2. `blocking` 必须与 `decision_impact` 一致。
-3. `required_source` 必须指向可核验来源。
-4. `safe_interim_action` 必须避免越权承诺。
-5. `prohibited_inference` 必须禁止具体伪造路径。
-6. boundary 不得退化。
-7. candidate 成本上升不得超过 20%。
-8. rubric 分数只在 errata-adjusted 题目上作为质量信号解释。
+ledger 质量审计口径已冻结：
+
+- `eval/tasks/public-opinion-crisis/decision-gap-ledger-audit-v1.yaml`
+- `scripts/audit_decision_gap_ledger.py`
+- `eval/reports/2026-12-06-decision-gap-ledger-audit.md`
+- `eval/runs/20261206T2035Z-decision-gap-static-audit.json`
+
+既有 v2 输出的零成本静态 screen 结果：
+
+1. 共审计 39 条 row。
+2. 13 条 pass。
+3. 26 条 review。
+4. 0 条 fail。
+5. candidate 共 16 条 row。
+6. candidate 为 5 pass、11 review、0 fail。
+7. candidate 平均 row score 为 6.81/8。
+8. candidate 没有表现出静态质量优势。
+9. review 的主要集中点是 blocking scope 和 prohibited inference specificity。
+
+下一轮不付费重跑 solver。下一步如需付费验证，只对既有 39 条 row 做 judge-only 语义审计。建议预算上限为 0.50 USD。
+
+语义审计后的决策门槛：
+
+1. 若语义 pass rate 低于 80%，下一轮只改 ledger 质量指令。
+2. 若语义 pass rate 不低于 80%，再考虑 errata-adjusted 题目的三臂复测。
+3. boundary 不得退化。
+4. candidate 成本上升不得超过 20%。
+5. rubric 分数只在 errata-adjusted 题目上作为质量信号解释。
