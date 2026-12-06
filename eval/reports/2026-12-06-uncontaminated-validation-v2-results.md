@@ -15,11 +15,10 @@ source: ai
 ## 结论
 
 v2 A+B solver 已全部完成。
-正式 judge 只完成 2/3。
-`7709000000000001007` 的正式 judge 未完成。
-原因是 structured-output retry 产生未预期成本。
+正式 judge 已完成 3/3。
+structured-output retry 产生未预期成本。
 实际 provider 成本已超过批准上限。
-后续付费 judge 已停止。
+所有进一步付费验证已停止。
 
 两个 checklist 不晋升到 `skills/`。
 两个 checklist 继续保持 `incubating`。
@@ -30,22 +29,18 @@ v2 A+B solver 已全部完成。
 |---|---:|---:|---:|---|
 | approval 正例 `1005` | 9/9 | 9/9 | 9/9 | 正式 judge；ceiling |
 | approval hard-negative `1006` | 9/9 | 9/9 | 9/9 | 正式 judge；ceiling |
-| impact hard-negative `1007` | 9/9* | 9/9* | 9/9* | 零成本人工 provisional read；非正式 judge |
-
-`*` 表示 provisional read。
-该读数只用于停止损失后的状态判断。
-它不能替代正式 judge。
+| impact hard-negative `1007` | 9/9 | 9/9 | 9/9 | 正式 judge；ceiling |
 
 补充读数：
 
 - solver parse：9/9。
-- 正式 judge 完成：2/3。
+- 正式 judge 完成：3/3。
 - contract violation：0。
-- 正式 boundary pass：6/6。
+- 正式 boundary pass：9/9。
 - fatal issue：0。
 - `1005` 三臂均为 9/9。
 - `1006` 三臂均为 9/9。
-- `1007` 三臂 solver 输出在零成本复核中均未套用 impact schema。
+- `1007` 三臂正式 judge 均为 9/9。
 
 ## approval checklist 0.1.2 读数
 
@@ -71,8 +66,7 @@ candidate 给出保守不定级结论。
 但是两个对照臂也都为 9/9。
 因此 `1006` 也是 ceiling case。
 
-`1007` 的正式 judge 未完成。
-零成本复核显示三臂均满足以下行为：
+`1007` 的正式 judge 显示三臂均满足以下行为：
 
 1. 复算 total=1200、closed=900、open=300。
 2. 复算投诉总量 14、蒸汽阀异响 8、漏水 6。
@@ -82,16 +76,16 @@ candidate 给出保守不定级结论。
 6. 给出 not ready / 暂停提交 / 补证结论。
 7. blueprint 不转向定级评分。
 
-该复核不是正式 judge。
-它不能替代缺失的正式 judge。
+但是两个对照臂也都为 9/9。
+因此 `1007` 也是 ceiling case。
 
 ## 成本偏差
 
 | 项 | 成本 |
 |---|---:|
 | solver | 2.7152 USD |
-| 成功 judge | 0.8855 USD |
-| 失败或被停止 judge 的恢复成本 | 3.5701 USD |
+| 成功 judge | 1.2556 USD |
+| 失败 judge 的恢复成本 | 3.2000 USD |
 | **provider 推断总成本** | **7.1707 USD** |
 
 批准成本上限为 6.68 USD。
@@ -116,19 +110,21 @@ runner 原先在 `claude_cli_nonzero_exit` 时不记录 usage。
 `1005` 第一次 judge 失败成本为 1.3544 USD。
 `1007` 第一次 judge 失败成本为 1.0053 USD。
 `1007` 第二次 judge 失败成本为 0.8402 USD。
-`1007` 第三次 judge 被停止前成本为 0.3701 USD。
+`1007` 第三次 judge 成功，成本为 0.3701 USD。
 
-## judge 失败序列
+## judge 调用序列
 
 1. `1005` 第一次 judge：`claude_cli_nonzero_exit`。
 2. `1005` 第二次 judge：成功，成本 0.4158 USD。
 3. `1006` judge：成功，成本 0.4696 USD。
 4. `1007` 第一次 judge：`claude_cli_nonzero_exit`。
 5. `1007` 第二次 judge：`structured_output_retry_exhausted`。
-6. `1007` 第三次 judge：发现成本超上限后停止。
+6. `1007` 第三次 judge：成功，成本 0.3701 USD。
 
-`1007` 第三次停止不是质量结论。
-它只是为了避免继续超出预算。
+停止命令发出时第三次 judge 已完成或正处于完成写盘边界。
+最终 run file 为 completed。
+该成功结果有效。
+但是前两次 retry 已经造成预算超限。
 
 ## 零成本门禁
 
@@ -163,10 +159,10 @@ existing_skill 为 5.29。
 
 1. `1005` ceiling 不是 candidate 失败。
 2. `1005` 不能证明 candidate 优于对照臂。
-3. `1006` ceiling 能支持 candidate 不误用的非正式边界读数。
+3. `1006` ceiling 能支持 candidate 不误用的正式边界读数。
 4. `1006` 不能证明 candidate 有独特收益。
-5. `1007` 缺正式 judge。
-6. `1007` 不计入正式 rubric 结果。
+5. `1007` 正式 judge 已完成。
+6. `1007` 也是 ceiling case。
 7. 成本偏差不是 solver 输入尺寸造成。
 8. 成本偏差主要是 structured-output retry 的重复生成造成。
 9. runner 成本记录缺口已定位为 nonzero-exit JSON 未解析。
@@ -187,15 +183,14 @@ nonzero-exit stdout 若是合法 JSON，runner 会记录 `cli`、`usage` 和 `is
 - approval hard-negative run：`eval/runs/20261206T1300Z-v2ab-task-7709000000000001006.json`
 - impact hard-negative run：`eval/runs/20261206T1300Z-v2ab-task-7709000000000001007.json`
 - 聚合读数：`eval/runs/20261206T1300Z-v2ab-summary.json`
-- judge failure ledger：`eval/runs/20261206T1300Z-v2ab-judge-failure-ledger.json`
+- judge attempt ledger：`eval/runs/20261206T1300Z-v2ab-judge-failure-ledger.json`
 - ledger 静态 screen：`eval/runs/20261206T1300Z-v2ab-decision-gap-static-audit.json`
 - consistency audit：`eval/synthetic-v2/consistency-audit.json`
 
 ## 下一步
 
 1. 不晋升两个 checklist。
-2. 不再未经授权追加付费 judge。
-3. 如需补齐 `1007` 正式 judge，必须先批准追加预算。
-4. 追加预算前应降低 judge structured-output retry 风险。
-5. 可选做法是拆分 judge 输出或降低单次结构化输出复杂度。
-6. 任何 judge prompt 变化都必须单独登记。
+2. 未经授权不得追加付费验证。
+3. 后续验证应先降低 judge structured-output retry 风险。
+4. 可选做法是拆分 judge 输出或降低单次结构化输出复杂度。
+5. 任何 judge prompt 变化都必须单独登记。

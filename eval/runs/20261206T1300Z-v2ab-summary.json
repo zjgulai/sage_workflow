@@ -1,6 +1,6 @@
 {
   "schema_version": "synthetic_v2_validation_summary_v1",
-  "generated_at": "2026-12-06T13:21:26Z",
+  "generated_at": "2026-12-06T13:25:06Z",
   "batch_id": "synthetic-v2-check",
   "run_id": "20261206T1300Z-v2ab",
   "executor_model": "deepseek/deepseek-v4-pro[1m]",
@@ -147,12 +147,11 @@
   ],
   "aggregate": {
     "solver_parse": "9/9",
-    "formal_judge_completed": "2/3",
+    "formal_judge_completed": "3/3",
     "contract_violations": 0,
-    "formal_boundary_pass": "6/6",
+    "formal_boundary_pass": "9/9",
     "solver_cost_usd": 2.715169,
-    "successful_judge_cost_usd": 0.885485,
-    "recovered_failed_or_cancelled_judge_cost_usd": 3.570085,
+    "successful_judge_cost_usd": 1.255565,
     "total_provider_inferred_cost_usd": 7.170739,
     "approved_cost_cap_usd": 6.68,
     "cost_overrun_usd": 0.490739,
@@ -161,7 +160,8 @@
     "approved_token_unit_rough_cap": 519000,
     "token_unit_overrun": 376838,
     "promotion_decision": "do_not_promote",
-    "execution_decision": "stopped_formal_judge_after_cost_cap_exceeded"
+    "execution_decision": "completed_formal_judge_then_stopped_all_further_paid_work_after_cost_cap_reconstruction",
+    "recovered_failed_judge_cost_usd": 3.200005
   },
   "cost_accounting_note": "Failed structured-output retries still incurred provider cost. Costs for overwritten failures were reconstructed exactly from magpie usage token rows using rates confirmed by successful rows: input 5/M, output 25/M, cache_read 0.5/M USD."
 }

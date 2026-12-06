@@ -1,8 +1,15 @@
 {
-  "schema_version": "v2ab_judge_failure_ledger_v1",
+  "schema_version": "v2ab_judge_attempt_ledger_v1",
   "generated_at": "2026-12-06T13:20:25.781831+00:00",
-  "note": "Runner overwrites judge.result on retry. This ledger preserves failure metadata observed before overwrite. cost_usd=null means the overwritten stdout could not be recovered; it is not proof of zero provider cost.",
-  "failures": [
+  "note": "Runner overwrites judge.result on retry. This ledger preserves failure metadata observed before overwrite and records the final successful retry. cost_usd values were reconstructed from provider token rows when the runner had overwritten or not yet recorded them.",
+  "cost_model": {
+    "input_usd_per_million": 5.0,
+    "output_usd_per_million": 25.0,
+    "cache_read_usd_per_million": 0.5,
+    "cache_write_usd_per_million": 0.0,
+    "confirmation": "rates exactly reproduce recorded CLI cost on successful solver/judge rows"
+  },
+  "attempts": [
     {
       "tid": "7709000000000001005",
       "attempt": 1,
@@ -14,7 +21,8 @@
       "token_units": 245060,
       "output_tokens": 44703,
       "terminal_reason": "structured_output_retry_inferred_from_multiattempt_usage",
-      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction"
+      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction",
+      "outcome": "failure"
     },
     {
       "tid": "7709000000000001007",
@@ -27,7 +35,8 @@
       "token_units": 181213,
       "output_tokens": 32727,
       "terminal_reason": "structured_output_retry_inferred_from_multiattempt_usage",
-      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction"
+      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction",
+      "outcome": "failure"
     },
     {
       "tid": "7709000000000001007",
@@ -40,27 +49,22 @@
       "terminal_reason": "structured_output_retry_exhausted",
       "token_units": 148322,
       "output_tokens": 26565,
-      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction"
+      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction",
+      "outcome": "failure"
     },
     {
       "tid": "7709000000000001007",
       "attempt": 3,
-      "error": "cancelled_after_budget_cap_exceeded",
-      "exit_code": null,
-      "wall_ms": null,
+      "error": null,
+      "exit_code": 0,
+      "wall_ms": 125102.7,
       "cost_usd": 0.37008,
       "cost_recovered": true,
-      "terminal_reason": "cancelled_after_budget_cap_exceeded",
+      "terminal_reason": "completed",
       "token_units": 24392,
       "output_tokens": 12406,
-      "cost_source": "magpie_usage_jsonl_provider_token_reconstruction"
+      "cost_source": "run_file_and_magpie_usage_jsonl",
+      "outcome": "success"
     }
-  ],
-  "cost_model": {
-    "input_usd_per_million": 5.0,
-    "output_usd_per_million": 25.0,
-    "cache_read_usd_per_million": 0.5,
-    "cache_write_usd_per_million": 0.0,
-    "confirmation": "rates exactly reproduce recorded CLI cost on successful solver/judge rows"
-  }
+  ]
 }

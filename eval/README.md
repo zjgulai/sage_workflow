@@ -37,7 +37,7 @@ errata-adjusted 复测已完成：2 个 adjusted tid × 3 臂 × v2 contract。�
 
 无污染 checklist 四场景验证已完成。结果报告见 `eval/reports/2026-12-06-uncontaminated-validation-results.md`；结论是两张 checklist 继续 incubating，不晋升。
 
-approval checklist 已修至 0.1.2；v2 A+B 已执行 solver，正式 judge 完成 2/3。结果见 `eval/reports/2026-12-06-uncontaminated-validation-v2-results.md`；因 structured-output retry 成本超过 6.68 USD 上限，未授权继续付费 judge。
+approval checklist 已修至 0.1.2；v2 A+B 已完成 solver 和正式 judge。结果见 `eval/reports/2026-12-06-uncontaminated-validation-v2-results.md`；三个场景均为 ceiling case，但 structured-output retry 使成本超过 6.68 USD 上限。
 
 后续复跑约束：
 

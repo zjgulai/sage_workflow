@@ -24,13 +24,13 @@ source: human+ai
 
 - `validate-skill.py --strict`：score=100，errors=0，warnings=0。
 - 本评估是 L1 static manual review。
-- v2 impact hard-negative solver 已执行。
-- 正式 judge 因成本超限未完成。
-- 零成本 provisional read 未见 candidate 套用 impact schema。
+- v2 impact hard-negative solver 和正式 judge 已执行。
+- candidate 为 9/9。
+- 两个对照臂也为 9/9；该场景是 ceiling case。
 
 ## Main residual risks
 
 1. `examples/evals.json` 尚未执行。
-2. hard-negative 正式 judge 证据仍缺失。
+2. hard-negative 为 ceiling case，独立收益仍未证明。
 3. 当前题目族覆盖不足。
 4. 静态内容评分不构成行为质量证据。
