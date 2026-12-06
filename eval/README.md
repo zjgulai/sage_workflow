@@ -60,6 +60,12 @@ python3 scripts/audit_decision_gap_ledger.py \
   --audit-config eval/tasks/public-opinion-crisis/decision-gap-ledger-audit-v1.yaml \
   --output eval/runs/<ts>-decision-gap-static-audit.json
 
+# decision-gap ledger judge-only 语义审计；不重跑 solver
+python3 scripts/run_decision_gap_semantic_audit.py \
+  --pattern 'eval/runs/<run-prefix>-*-task-*.json' \
+  --run-id <ts>-decision-gap-semantic \
+  --base-url http://127.0.0.1:3425 --effort medium
+
 # cache 隔离成本测量：顺序执行，防止跨臂共享 prompt cache
 python3 scripts/run_task_eval_claude.py solve \
   --batch-id <batch> --tid <tid> --run-id <ts>-costcal \

@@ -112,6 +112,10 @@ candidate 的 16 条 row 中：
 2. 若语义 pass rate ≥ 80%，再考虑 errata-adjusted 题目的三臂复测。
 3. 不为了提升 r4/r8/r10 复测原始题目。这些项仍受 errata 或 runner 边界影响。
 
+## 后续状态
+
+judge-only 语义审计已完成。结果与成本记录见 `eval/reports/2026-12-06-decision-gap-semantic-audit.md`。
+
 ## 证据
 
 - `eval/tasks/public-opinion-crisis/decision-gap-ledger-audit-v1.yaml`

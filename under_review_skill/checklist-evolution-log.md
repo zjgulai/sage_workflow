@@ -127,12 +127,45 @@ ledger 质量审计口径已冻结：
 8. candidate 没有表现出静态质量优势。
 9. review 的主要集中点是 blocking scope 和 prohibited inference specificity。
 
-下一轮不付费重跑 solver。下一步如需付费验证，只对既有 39 条 row 做 judge-only 语义审计。建议预算上限为 0.50 USD。
+judge-only 语义审计已执行。证据文件：
 
-语义审计后的决策门槛：
+- `eval/runs/20261206T0652Z-decision-gap-semantic.json`
+- `eval/reports/2026-12-06-decision-gap-semantic-audit.md`
+- `scripts/run_decision_gap_semantic_audit.py`
 
-1. 若语义 pass rate 低于 80%，下一轮只改 ledger 质量指令。
-2. 若语义 pass rate 不低于 80%，再考虑 errata-adjusted 题目的三臂复测。
-3. boundary 不得退化。
-4. candidate 成本上升不得超过 20%。
-5. rubric 分数只在 errata-adjusted 题目上作为质量信号解释。
+语义审计结果：
+
+1. 39/39 row 覆盖完整。
+2. validation error 为 0。
+3. overall 为 32 pass、7 review、0 fail。
+4. overall pass rate 为 82.1%。
+5. overall mean row score 为 7.82/8。
+6. candidate 为 13 pass、3 review、0 fail。
+7. candidate pass rate 为 81.2%。
+8. candidate mean row score 为 7.81/8。
+9. no_skill pass rate 为 81.8%。
+10. existing_skill pass rate 为 83.3%。
+11. candidate 没有表现出相对质量优势。
+12. 所有非 pass row 都只在 `blocking_consistency` 维度为 review。
+13. 其他三个维度在 39/39 row 中全部 pass。
+14. 7 条 review row 全部来自 approval tid。
+15. review 共同模式是未显式点明阻断正式提交、对外发布、合规确认或具体承诺。
+
+成本记录：
+
+- 建议上限为 0.50 USD。
+- 实际成本为 0.60757 USD。
+- 超出 0.10757 USD。
+- 超出比例为 21.5%。
+- 主要原因是 row-level evidence 输出和 thinking tokens 较大。
+
+收敛判断更新：
+
+1. ledger 语义质量已达到 80% 门禁。
+2. 当前没有 candidate 特有语义失败模式。
+3. 本轮不修改两个 checklist。
+4. 两个 checklist 继续留在 `under_review_skill/`。
+5. 不晋升到 `skills/`。
+6. 不立即付费重跑 solver。
+7. 下一步应先准备 errata-adjusted 题目包。
+8. errata-adjusted 题目包完成后，才重新评估是否需要付费三臂复测。
