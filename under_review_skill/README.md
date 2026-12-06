@@ -39,8 +39,8 @@
 | Skill | 状态 | 说明 |
 |---|---|---|
 | lute-skills-security-validator | review | Skill 安装、晋升、入库前的安全审计能力；源自 2026-06-02 跨境电商 AI skills 日报中的 SkillSpector 风险提示，先在孵化区验证。 |
-| opinion-impact-level-checklist | incubating | 舆情影响定级输出完整性 checklist；源自 2026-12-06 任务级评测试点。 |
-| crisis-statement-approval-checklist | incubating | 危机口径审批发布前核验 checklist；源自 2026-12-06 任务级评测试点。 |
+| opinion-impact-level-checklist | incubating | 舆情影响定级输出完整性 checklist；包装性 artifact 已补齐，行为证据仍不足。 |
+| crisis-statement-approval-checklist | incubating | 危机口径审批发布前核验 checklist；包装性 artifact 已补齐，行为证据仍不足。 |
 
 ## 维护原则
 

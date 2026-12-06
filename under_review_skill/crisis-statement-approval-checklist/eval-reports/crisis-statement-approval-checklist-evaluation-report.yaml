@@ -1,0 +1,108 @@
+# Skill Evaluation Report
+# Static content review only; no new solver execution was run.
+
+eval_info:
+  skill_name: "crisis-statement-approval-checklist"
+  skill_path: "under_review_skill/crisis-statement-approval-checklist"
+  eval_date: "2026-12-06"
+  schema_version: "1.1.0"
+  evaluator: "lute-skills-eval@2.1.0"
+  evidence_grade: "L1-static-manual"
+  source_type: "manual_static_review"
+  review_status: "current_static_review"
+  execution_evidence: "not_reexecuted"
+
+scores:
+  overall: 91
+  status: "good"
+  threshold_check:
+    target: 85
+    passed: true
+  breakdown:
+    schema_compliance:
+      score: 96
+      weight: 20
+      weighted: 19.2
+      status: "excellent"
+    frontmatter_quality:
+      score: 90
+      weight: 25
+      weighted: 22.5
+      status: "good"
+    body_quality:
+      score: 86
+      weight: 30
+      weighted: 25.8
+      status: "good"
+    methodology_audit:
+      score: 78
+      weight: 15
+      weighted: 11.7
+      status: "needs_optimization"
+    quality_gate:
+      score: 68
+      weight: 10
+      weighted: 6.8
+      status: "needs_optimization"
+    directory_structure:
+      score: 100
+      weight: 5
+      weighted: 5.0
+      status: "excellent"
+
+issues:
+  schema_compliance:
+    - id: "S001"
+      severity: "info"
+      field: "structure"
+      message: "validate-skill.py --strict 通过；score=100；errors=0；warnings=0"
+      fix_type: "none"
+  frontmatter_quality:
+    - id: "F001"
+      severity: "info"
+      field: "description"
+      message: "description 包含功能、触发词、上下文和 when_not_to_use"
+      fix_type: "none"
+  body_quality:
+    - id: "B001"
+      severity: "info"
+      field: "body"
+      message: "正文包含执行顺序、输出块、完整性审计和证据边界"
+      fix_type: "none"
+  methodology_audit:
+    - id: "M001"
+      severity: "warning"
+      field: "methodology"
+      message: "checklist 源自 2 个 xpert 任务；仍存在题目族过拟合风险"
+      fix_type: "manual"
+      fix_action: "增加相邻正例和 hard-negative 的真实执行证据"
+  quality_gate:
+    - id: "Q001"
+      severity: "warning"
+      field: "evaluation"
+      message: "examples/evals.json 已登记但尚未执行；当前静态评分不构成行为质量证据"
+      fix_type: "manual"
+      fix_action: "在预算批准后执行 eval prompts 或继续使用任务级三臂评测"
+    - id: "Q002"
+      severity: "warning"
+      field: "coverage"
+      message: "缺少 hard-negative 执行结果；晋升前不得只依赖当前 2 个 tid"
+      fix_type: "manual"
+      fix_action: "补充至少 1 个 hard-negative 和 1 个相邻正例"
+  directory_structure: []
+
+optimization_plan:
+  auto_fixable: []
+  manual_review:
+    - id: "M001"
+      action: "扩大真实场景验证范围"
+    - id: "Q001"
+      action: "执行已登记 eval prompts 或登记不执行原因"
+    - id: "Q002"
+      action: "补充 hard-negative 行为证据"
+  expected_improvement:
+    after_auto_fix: 91
+    after_all_fixes: 93
+
+status: "good_static_content_not_promoted"
+recommendation: "静态内容质量达到 85 分门槛；行为证据仍不足，继续保持 incubating，不晋升到 skills/。"

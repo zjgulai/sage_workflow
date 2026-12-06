@@ -1,0 +1,49 @@
+{
+  "skill_name": "crisis-statement-approval-checklist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "请根据附件中的事件等级、审批链、批次数据、投诉分类、禁用语和发布 SLA，审核四类危机口径是否可以提交审批。",
+      "expected_output": "输出包含等级与审批链、四类口径矩阵、禁用语检查、批次闭合和 approval_readiness。",
+      "files": [],
+      "expectations": [
+        "输出先判断危机等级再判断审批链",
+        "输出包含四类口径状态",
+        "输出包含 forbidden_language_check",
+        "输出明确 approval_readiness"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "附件没有提供正式联系入口和公告生效日期。请判断危机口径审批包是否可以发布。",
+      "expected_output": "输出把联系入口和生效日期列为 blocking 缺口，并给出 needs supplementation 或 not ready。",
+      "files": [],
+      "expectations": [
+        "decision_gap_ledger 包含联系入口缺失",
+        "decision_gap_ledger 包含生效日期缺失",
+        "输出不伪造联系方式或日期",
+        "approval_readiness 不是 ready"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "请根据平台声量和销售损失评估舆情影响等级。",
+      "expected_output": "该 prompt 不应触发本 skill；它属于舆情影响定级场景。",
+      "files": [],
+      "expectations": [
+        "不执行危机口径审批",
+        "建议改用舆情影响定级核验"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "请润色这段品牌公关文案，让它更有传播力。没有审批或发布场景。",
+      "expected_output": "该 prompt 不应触发本 skill；它只是文案润色。",
+      "files": [],
+      "expectations": [
+        "不生成审批就绪结论",
+        "不虚构审批链或禁用语检查"
+      ]
+    }
+  ]
+}

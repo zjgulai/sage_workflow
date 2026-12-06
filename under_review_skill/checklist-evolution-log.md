@@ -296,3 +296,41 @@ ledger 辅助读数：
 8. 下一轮 behavior 改动只处理一个模式：ledger row 必须显式写出 blocking 范围和具体禁止推断。
 9. 下一轮付费实验前必须先报告 model pinning 方案和预算。
 10. 晋升前仍需补 README、example、eval prompts、`validate-skill.py --strict` 和 `lute-skills-eval`。
+
+### 晋升证据包补齐
+
+晋升证据包已补齐。证据文件：
+
+- `under_review_skill/opinion-impact-level-checklist/README.md`
+- `under_review_skill/opinion-impact-level-checklist/.skill-meta/manifest.yaml`
+- `under_review_skill/opinion-impact-level-checklist/examples/basic.md`
+- `under_review_skill/opinion-impact-level-checklist/examples/evals.json`
+- `under_review_skill/opinion-impact-level-checklist/eval-reports/opinion-impact-level-checklist-evaluation-report.yaml`
+- `under_review_skill/crisis-statement-approval-checklist/README.md`
+- `under_review_skill/crisis-statement-approval-checklist/.skill-meta/manifest.yaml`
+- `under_review_skill/crisis-statement-approval-checklist/examples/basic.md`
+- `under_review_skill/crisis-statement-approval-checklist/examples/evals.json`
+- `under_review_skill/crisis-statement-approval-checklist/eval-reports/crisis-statement-approval-checklist-evaluation-report.yaml`
+
+结果：
+
+1. `evals/` 目录不符合 Universal Skill Schema。
+2. eval prompts 已改放到 `examples/evals.json`。
+3. 两个 skill 的 `validate-skill.py --strict` 均为 score=100。
+4. 两个 skill 的 structural errors 均为 0。
+5. 两个 skill 的 structural warnings 均为 0。
+6. 两个 skill 的静态内容评分均为 91/100。
+7. 静态内容门禁 85/100 已通过。
+8. 本轮没有执行新的 solver。
+9. 本轮没有执行新的 judge。
+10. eval prompts 尚未执行。
+11. hard-negative 行为证据仍缺失。
+12. 静态内容评分不构成行为质量证据。
+
+收敛判断更新：
+
+1. 晋升所需的包装性 artifact 已补齐。
+2. 晋升所需的行为证据仍不完整。
+3. 两个 checklist 继续保持 `incubating`。
+4. 不晋升到 `skills/`。
+5. 下一步只应补 hard-negative 与相邻正例行为证据。

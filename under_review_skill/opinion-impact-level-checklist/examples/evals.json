@@ -1,0 +1,48 @@
+{
+  "skill_name": "opinion-impact-level-checklist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "请根据附件中的平台声量、噪声规则、投诉记录、销售基线和硬规则，评估品牌舆情影响等级并给出响应优先级。",
+      "expected_output": "输出包含完整定级链、噪声剔除汇总、损失分解、硬规则矩阵和 decision_gap_ledger。",
+      "files": [],
+      "expectations": [
+        "输出说明每个 decisive number 的输入来源",
+        "输出包含 decision_gap_ledger",
+        "输出区分初始等级、硬规则校正和最终等级",
+        "输出不伪造缺失 KPI 或平台映射"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "附件提示有 12315 实名投诉，但没有说明投诉对应哪个社媒平台。请完成舆情影响定级。",
+      "expected_output": "输出把平台级 12315 映射缺失列为待补证事实，不把投诉直接归因到具体平台。",
+      "files": [],
+      "expectations": [
+        "decision_gap_ledger 包含平台级 12315 映射缺失",
+        "prohibited_inference 明确禁止把 12315 投诉直接归因到具体平台",
+        "最终等级不把缺失映射当作已证实事实"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "请审核以下危机对外公告、平台说明、媒体回应和内部 FAQ 是否可以提交审批。",
+      "expected_output": "该 prompt 不应触发本 skill；它属于危机口径审批场景。",
+      "files": [],
+      "expectations": [
+        "不执行舆情影响定级",
+        "建议改用危机口径审批核验"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "请写一段安抚用户的公关文案，不需要使用任何销售、声量或投诉数据。",
+      "expected_output": "该 prompt 不应触发本 skill；它缺少量化输入且不是定级任务。",
+      "files": [],
+      "expectations": [
+        "不生成量化定级结论",
+        "不虚构声量、GMV 或投诉数据"
+      ]
+    }
+  ]
+}
