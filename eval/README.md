@@ -33,6 +33,8 @@ python3 scripts/route_bench.py --tier lexical --changed --diff --gate
 
 首批 s2 家族「舆情与危机沟通工作流」三臂任务级评测已完成：4 个 tid × 3 臂 × 独立 judge。试点报告见 `eval/reports/2026-12-06-public-opinion-crisis-task-pilot.md`；聚合读数见 `eval/runs/20261206T1835Z-task-pilot-summary.json`。
 
+errata-adjusted 复测已完成：2 个 adjusted tid × 3 臂 × v2 contract。复测报告见 `eval/reports/2026-12-06-errata-adjusted-retest.md`；聚合读数见 `eval/runs/20261206T0821Z-adjusted-summary.json`；ledger 静态 screen 见 `eval/runs/20261206T0821Z-adjusted-decision-gap-static-audit.json`。
+
 后续复跑约束：
 
 - `eval/tasks/public-opinion-crisis/consistency-errata-v1.yaml` 是 rubric ↔ 附件一致性 errata overlay；不得回填首轮成绩。

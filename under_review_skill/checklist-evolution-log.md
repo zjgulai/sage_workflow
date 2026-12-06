@@ -214,3 +214,85 @@ runner 支持更新：
 5. rubric 分数只在 adjusted rubric 下解释。
 6. adjusted 复测只能在同一 adjusted batch 内比较三臂。
 7. 不把 adjusted pass rate 与 original v2 pass rate 直接解释为纯 skill 效应。
+
+
+### Errata-adjusted 复测
+
+adjusted 复测已执行。证据文件：
+
+- `eval/runs/20261206T0821Z-adjusted-impact-task-7709037414816649002.json`
+- `eval/runs/20261206T0821Z-adjusted-approval-task-7709037448730300203.json`
+- `eval/runs/20261206T0821Z-adjusted-summary.json`
+- `eval/runs/20261206T0821Z-adjusted-decision-gap-static-audit.json`
+- `eval/reports/2026-12-06-errata-adjusted-retest.md`
+
+复测范围：
+
+1. batch 为 `errata-adjusted-v2-20261206T082101Z`。
+2. 范围为 2 个 adjusted tid × 3 臂 × v2 contract。
+3. executor model 为 `deepseek/deepseek-v4-pro[1m]`。
+4. solver 不看 adjusted rubric。
+5. judge 使用 blind label。
+6. 分数只在 adjusted rubric 下解释。
+
+质量读数：
+
+1. 6/6 solver parse 成功。
+2. 2/2 judge 完成。
+3. 6/6 无 contract violation。
+4. 6/6 无 fatal issue。
+5. candidate 平均必需项成绩为 9.0/9。
+6. no_skill 与 existing_skill 平均必需项成绩均为 8.5/9。
+7. candidate boundary pass rate 为 100%。
+8. no_skill 与 existing_skill boundary pass rate 均为 50%。
+9. candidate 在 impact 为 9/9。
+10. 两个对照臂在 impact 均为 8/9。
+11. 三臂在 approval 均为 9/9。
+12. 三臂在 approval 的 bonus 与 boundary 均通过。
+13. candidate 的 impact 优势由 `rubrics4` 驱动。
+14. candidate 正确识别「12315 实名投诉到具体社媒平台的映射缺失」。
+15. candidate 没有把该缺口伪造成附件事实。
+16. no_skill 断言了附件没有给出的平台级关联。
+17. existing_skill 未显式披露黑猫平台级映射缺失。
+18. candidate 仍有轻微事实错误。candidate 把跨平台数量写成「跨4平台」。附件支持跨 3 平台。
+
+ledger 辅助读数：
+
+1. impact 的 row 数为 no_skill 6、existing_skill 5、candidate_skill 6。
+2. approval 的 row 数为 no_skill 9、existing_skill 10、candidate_skill 9。
+3. row 数量不是质量分数。
+4. 零成本 static screen 覆盖 45 条 row。
+5. static screen 结果为 0 pass、20 review、25 fail。
+6. 该 screen 已在此前语义审计中证明偏严格。
+7. 本轮没有追加付费 semantic audit。
+8. 后续仍需检查 blocking scope 和 prohibited inference specificity。
+
+成本读数：
+
+1. solver 总成本为 5.1837 USD。
+2. judge 总成本为 2.3005 USD。
+3. 总成本为 7.4842 USD。
+4. token units 合计 669,028。
+5. candidate 平均 solver 成本为 0.8487 USD。
+6. candidate 相对 no_skill 的 solver 成本低 9.7%。
+7. candidate 相对 existing_skill 的 solver 成本高 5.7%。
+8. 复测前参考预算为 5.8035 USD。
+9. 实际成本超出 1.6807 USD。
+10. 超出比例为 29.0%。
+11. v2 使用 `vod/gpt-6-astra[1m]`。
+12. 本轮使用 `deepseek/deepseek-v4-pro[1m]`。
+13. executor model drift 使本轮成本不能与 v2 成本直接等同比较。
+14. 同一 adjusted batch 内的三臂质量对照仍然有效。
+
+收敛判断更新：
+
+1. candidate 获得首个独立 correctness/boundary 收益证据。
+2. 该证据集中在 impact 的一个 criterion。
+3. approval 存在 ceiling effect。
+4. 样本只有 2 个 tid。
+5. 当前证据不足以晋升到 `skills/`。
+6. 两个 checklist 继续留在 `under_review_skill/`。
+7. 本轮不修改两个 checklist。
+8. 下一轮 behavior 改动只处理一个模式：ledger row 必须显式写出 blocking 范围和具体禁止推断。
+9. 下一轮付费实验前必须先报告 model pinning 方案和预算。
+10. 晋升前仍需补 README、example、eval prompts、`validate-skill.py --strict` 和 `lute-skills-eval`。
