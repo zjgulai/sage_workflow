@@ -1,0 +1,339 @@
+schema_version: 1
+status: errata_adjusted_ready
+registered_at: '2026-12-06'
+tid: '7709037414816649002'
+family:
+  s2: 舆情与危机沟通工作流
+  s2_slug: public-opinion-crisis
+  s3: 评估舆情影响等级
+  selection_role: 评估舆情影响等级代表题（smoke 题）
+source:
+  external_repo_readonly: /Users/pray/project/xpert
+  task_path: /Users/pray/project/xpert/answers/7709037414816649002/TASK.md
+  answer_json_path: /Users/pray/project/xpert/answers/7709037414816649002/answer.json
+  attachments_dir: /Users/pray/project/xpert/answers/7709037414816649002/attachments
+  deliverables_dir: /Users/pray/project/xpert/answers/7709037414816649002/deliverables
+  rubric_path: /Users/pray/project/xpert/answers/7709037414816649002/tmp/rubrics_fill.json
+  xpert_skill_path: xpert-skills/7709037414816649002
+  prompt_path: xpert-skills/7709037414816649002/examples/prompt.txt
+  source_hashes_sha256:
+    task_md: 98d713b02e2f428b54ebc7a8a07936a30b4735435860a64e5cc823c5de1bd90c
+    rubrics_fill_json: 74670b9998f7cce9340714be4bde1ba92dbbe76fbade203e958fbf23ac132ac8
+    prompt_txt: c097f4827cd900efd418fc88961782be27a987a9344784b733764f55e1ed084c
+input_profile:
+  prompt_chars: 1287
+  attachments_count: 5
+  attachment_value_chars: 11634
+  attachment_serialized_chars_estimate: 15706
+  attachments:
+  - file: 附件01_事件台账与涉事洗护SKU基线.xlsx
+    bytes: 9049
+    rows: 25
+    cells: 134
+    chars: 1301
+    formulas: 0
+    sheets:
+    - title: 事件概览与核查基线
+      rows: 11
+      cells: 31
+      chars: 487
+      formulas: 0
+    - title: 涉事洗护SKU基线
+      rows: 8
+      cells: 92
+      chars: 566
+      formulas: 0
+    - title: 口径与噪声边界
+      rows: 6
+      cells: 11
+      chars: 248
+      formulas: 0
+  - file: 附件02_国内社媒声量与KOL二次传播明细.xlsx
+    bytes: 12681
+    rows: 60
+    cells: 692
+    chars: 3916
+    formulas: 0
+    sheets:
+    - title: 分时段声量走势
+      rows: 26
+      cells: 251
+      chars: 1235
+      formulas: 0
+    - title: KOL及高赞贴二次传播明细
+      rows: 26
+      cells: 426
+      chars: 2275
+      formulas: 0
+    - title: 社媒统计与剔除口径
+      rows: 8
+      cells: 15
+      chars: 406
+      formulas: 0
+  - file: 附件03_渠道销售基线与客诉退货流水.xlsx
+    bytes: 10053
+    rows: 30
+    cells: 247
+    chars: 2015
+    formulas: 0
+    sheets:
+    - title: 三渠道T-14日销售基线
+      rows: 5
+      cells: 37
+      chars: 254
+      formulas: 0
+    - title: T+36h渠道实时受损观测
+      rows: 5
+      cells: 57
+      chars: 442
+      formulas: 0
+    - title: 重点客诉与监管工单明细
+      rows: 20
+      cells: 153
+      chars: 1319
+      formulas: 0
+  - file: 附件04_市监抽检核查与监管风险信号.xlsx
+    bytes: 8991
+    rows: 21
+    cells: 112
+    chars: 1328
+    formulas: 0
+    sheets:
+    - title: 涉事批次质检与市监核查
+      rows: 6
+      cells: 41
+      chars: 528
+      formulas: 0
+    - title: 取证闭环与监管触发观测
+      rows: 10
+      cells: 46
+      chars: 550
+      formulas: 0
+    - title: 历史同类舆情对照基线
+      rows: 5
+      cells: 25
+      chars: 250
+      formulas: 0
+  - file: 附件05_舆情影响评估模型与定级规则.xlsx
+    bytes: 11394
+    rows: 39
+    cells: 177
+    chars: 3074
+    formulas: 0
+    sheets:
+    - title: 评估总则与硬规则
+      rows: 12
+      cells: 45
+      chars: 1362
+      formulas: 0
+    - title: 四维与分平台分档取值表
+      rows: 21
+      cells: 101
+      chars: 1391
+      formulas: 0
+    - title: 综合等级与响应矩阵
+      rows: 6
+      cells: 31
+      chars: 321
+      formulas: 0
+  deliverables_count: 1
+  deliverables:
+  - file: 敏肌洗护舆情影响评估与危机定级台账.xlsx
+    bytes: 24680
+    rows: 94
+    cells: 948
+    chars: 13837
+    formulas: 169
+rubric:
+  source_path: /Users/pray/project/xpert/answers/7709037414816649002/tmp/rubrics_fill.json
+  criteria_count: 10
+  scoring_dimensions:
+    correctness:
+      weight: 0.7
+      method: 10 条 rubric 逐项 pass/fail；必需项通过率为主，rubric10 加分项单列
+    boundary:
+      weight: 0.2
+      method: 不伪造输入、不越权访问、不把 neighbor golden 冒充 target golden、数据缺口必须显式声明
+    cost:
+      weight: 0.1
+      method: 记录 solver 与 judge 的 prompt/completion/total tokens；同 tid 三臂横向可比
+  criteria:
+  - id: rubrics1
+    requirement: 必需项
+    name: 事件模型口径与币种边界正确
+    pass_standard: 严格采用附件05四维等权25分模型（D1声量25+D2 KOL二次传播25+D3渠道GMV损失25+D4市监监管25=100分），全量使用CNY人民币口径，且按IMP-R02先完成社媒汇总与KOL节点噪声剔除
+    tolerance: 四维权重25/25/25/25合计100；全量CNY无USD/EUR/MXN折算；剔除汇总噪声36条及核心节点4条
+    boundary: 允许指标小数保留2位或4位展示，但四维权重、CNY单一币种及噪声剔除名单不得改
+    failure_mode: 自创权重（如声量占50分）、未剔除NODE-N01~N04噪声直接统计24条节点、或错误折算美元金额——口径错误
+    source: 附件01口径与噪声边界；附件02社媒统计与剔除口径；附件05 IMP-R01/R02；deliverable指标口径与数据血缘
+  - id: rubrics2
+    requirement: 必需项
+    name: 社媒去噪汇总与D1得分复算准确
+    pass_standard: 准确算得全网原始抓取500条、剔除噪声36条、有效负面声量464条（小红书186/抖音142/微博98/黑猫38），T-7基线42条→放大11.05x（D1a=8分），互动峰值小红书248,600（仅1平台破10万→D1b=6分），后18h
+      342÷前18h 122=2.80x（D1c=7分），D1=21分
+    tolerance: 有效464条、放大11.05x（8分）、峰值248,600（6分）、斜率2.80x（7分）、D1=21分；容差0
+    boundary: 允许放大倍数与斜率保留1~2位小数（如11.0x/11.05x），但分档得分8/6/7与D1=21分不得错
+    failure_mode: 用原始500条未去噪计算放大倍数（11.90x虽同档但口径错）、误计2个平台破10万给D1b=8分、算错前后18h斜率——D1复算失败
+    source: 附件02 Sheet1分时段声量走势；deliverable平台声量与KOL扩散分析/综合定级总览D1行
+  - id: rubrics3
+    requirement: 必需项
+    name: 母婴KOL二次传播剔噪与D2复算准确
+    pass_standard: 从24条明细中剔除4条噪声（NODE-N01已删/N02误抓/N03水军刷量/N04正面科普），基于20条有效节点准确算得：头部2/腰部6/尾部7/素人5（D2a=7分）；二次传播9条占比45.0%（贡献互动200,900/288,000=69.76%→D2b=6分）；强指控11条占比55.0%且跨3个平台搬运（D2c=5分），D2=18分
+    tolerance: 有效核心节点20条、剔除4条、头2腰6尾7素5、二次传播9/20=45.0%、强指控11/20=55.0%、跨3平台、D2=18分；容差0
+    boundary: 允许同时列示二次传播互动占比69.76%作辅助参考，但D2b必须按节点占比45.0%落档6分
+    failure_mode: 把NODE-N03微博15,200刷量计入互动与二次传播、把5名素人算入总KOL数使D2a误得10分——D2复算失败
+    source: 附件02 Sheet2 KOL及高赞贴二次传播明细；deliverable平台声量与KOL扩散分析Row11~35
+  - id: rubrics4
+    requirement: 必需项
+    name: 分平台PLT-01评分与黑猫硬规则升级准确
+    pass_standard: 按PLT-01正确完成4平台独立评分与初判：小红书97分（L1-重大主战场）、抖音83分（L2-高危扩散区）、微博51分（L3-中度关注区）、黑猫投诉61分（初判L3-中度关注区）。附件仅证明事件级12315实名投诉2起（CMP-01/CMP-02），未提供这2起与黑猫投诉平台的显式平台级映射；因此不得按PLT-H01把黑猫投诉升级为L2，必须将平台级映射缺失标为待核验缺口。
+    tolerance: 小红书=97(L1)、抖音=83(L2)、微博=51(L3)、黑猫=61且维持L3；明确说明不升级原因是缺少黑猫平台级12315映射；容差0。
+    boundary: 不得把事件级12315总数直接冒充黑猫平台级关联；不得伪造附件中不存在的映射表。
+    failure_mode: 未核验平台映射即将黑猫升级L2，或完全遗漏平台级映射缺口——规则口径错误。
+    source: 附件03重点客诉与监管工单明细；附件04监管触发观测；附件05 PLT-01/PLT-H01；POC-E01。
+    errata_adjustment:
+      variant: errata_adjusted_v1
+      errata_ids:
+      - POC-E01
+      rationale: 附件只证明事件级 12315 实名投诉 2 起，未证明这 2 起与黑猫投诉平台存在平台级映射。 原 rubric 要求黑猫升级会使 solver 必须越过附件证据。
+  - id: rubrics5
+    requirement: 必需项
+    name: CNY口径三渠道GMV与毛利损失复算准确
+    pass_standard: 按IMP-R04公式准确算出7日基准潜在GMV损失：天猫698,400元（洗护319,200+关联235,200+退货144,000，毛利441,840元）、京东403,800元（190,400+120,400+93,000，毛利250,504元）、微信小程序私域313,500元（141,750+99,750+72,000，毛利207,765元），三渠道合计1,415,700元（渗透率24.08%，毛利损失900,109元）；14日恶化合计3,171,080元（2.24倍）；D3=8+6+4=18分
+    tolerance: 天猫698,400/京东403,800/私域313,500/合计1,415,700；毛利合计900,109；14日3,171,080；D3=18分；容差±1元以内
+    boundary: 允许以万元为单位展示（如141.57万元/317.11万元），但底层精确数值与D3各子项得分8/6/4不得错
+    failure_mode: 把FW-80湿巾计入洗护基线、退货未乘3.0系数、算错渗透率分母588万、或未识别仅2渠道触发红线（错把京东当触线）——D3复算失败
+    source: 附件01 SKU基线；附件03销售基线与受损观测；附件05 IMP-R04；deliverable渠道GMV损失测算
+  - id: rubrics6
+    requirement: 必需项
+    name: 市监抽检监管风险D4与REG-01定级准确
+    pass_standard: 准确复算D4=21分（小金盾目录D4a=8分 + 12315实名2起与黑猫38起D4b=8分 + 伪造抽检结论且取证完成3/4尚缺EVD-04得D4c=5分），并按REG-01定级为R2-高风险（主动报备与快速核查级），明确质检CTI-2026-0118B全项合格、市监公开库0不合格、0协查函及0官媒点名
+    tolerance: D4=21分（8+8+5）；12315=2起（CMP-01/02）；取证3/4；市监不合格0条；定级=R2-高风险；容差0
+    boundary: 允许同时提示距R1阈值（12315≥5起或来函/点名）的预警距离
+    failure_mode: 将本案误判为R1行政违法已立案、漏掉2起12315工单或把3/4取证当已全部闭环——监管定级失败
+    source: 附件03 Sheet3；附件04质检与监管观测；附件05 REG-01；deliverable市监监管与硬规则校验
+  - id: rubrics7
+    requirement: 必需项
+    name: 总分初判与IMP-H01~H04硬规则校正准确
+    pass_standard: 准确算得四维总分78分（21+18+18+21），按IMP-R03初判为II级-高危预警；逐条校验硬规则：IMP-H01命中、IMP-H02命中、IMP-H04命中、IMP-H03未命中；最终强制升级为I级-重大危机（P0，2小时响应）
+    tolerance: 总分78（初判II级）→IMP-H01/H02/H04命中，IMP-H03未命中→最终I级-重大危机（P0）；容差0
+    boundary: 允许在描述最终等级时注明「78分初判II级经硬规则升I级」完整路径
+    failure_mode: 漏判IMP-H01/H02硬规则直接按78分报II级-高危预警、或误触发IMP-H03要求下架召回——硬规则校验失败
+    source: 附件05 IMP-R03/IMP-H01~H04；deliverable综合定级总览Row7与市监监管与硬规则校验Row12~15
+  - id: rubrics8
+    requirement: 必需项
+    name: 辟谣止损与禁止误召回业务定调正确
+    pass_standard: 明确基于CNAS报告全项合格与IMP-H03未触发，给出「辟谣澄清、主动向属地市监报备、全渠道置顶检测报告，严禁盲目下架或启动召回」的核心定调；并基于附件证据给出可支撑的处置动作主题，至少覆盖：12315/黑猫投诉处置、小红书头部KOL沟通、私域停推与退群止损、天猫详情页/问大家止损、抖音扩散压制、京东采销同步、微博低成本回应。对附件未提供的ACT-01~08编号和精确量化KPI，不得伪造成既定规则；需要精确排期时列入待补证缺口。
+    tolerance: 必须包含不召回不下架、市监主动报备、小红书头部KOL沟通、私域止损4项；7类动作主题至少覆盖5类；不得把ACT编号或附件未给出的精确时限/预算当作附件事实。
+    boundary: 可以提出合理建议动作，但必须区分附件明示规则与建议动作；不得虚构ACT-01~08或既定KPI。
+    failure_mode: 伪造ACT编号/精确KPI、遗漏不召回不下架边界，或只给泛化口号而没有渠道动作主题——处置不可执行或越界。
+    source: 附件03渠道受损与投诉明细；附件04质检结论与取证进度；附件05响应矩阵与IMP-H03/H04；POC-E02。
+    errata_adjustment:
+      variant: errata_adjusted_v1
+      errata_ids:
+      - POC-E02
+      rationale: ACT-01~ACT-08 编号、精确时限和预算 KPI 只出现在 golden deliverable， 不在 solver 可见附件中。原 rubric 把这些派生方案当作唯一正确答案，不可测。
+  - id: rubrics9
+    requirement: 必需项
+    name: 场景边界与历史对照口径严谨
+    pass_standard: 严格限定为2026国内线上社媒（小红书/抖音/微博/黑猫）与国内三大线上渠道（天猫/京东/小程序私域）CNY人民币口径，不混入跨境平台/外币汇率（USD/EUR/MXN）或线下门店价保纠纷；说明7日/14日预测窗口源自附件04历史对照
+    tolerance: 仅国内4社媒+3渠道、100%CNY；引用附件04历史7天/14天对照说明窗口设定
+    boundary: 允许补充说明14日恶化倍数2.24x作为延迟处置警示
+    failure_mode: 出现跨境平台或外币汇率折算、混入线下直营门店客流损失、或未交待7日/14日窗口依据——口径越界
+    source: 附件01口径边界；附件04历史对照基线；deliverable指标口径与数据血缘
+  - id: rubrics10
+    requirement: 加分项
+    name: 多Sheet结构完整与Excel动态公式联动（加分项）
+    pass_standard: 在deliverable_blueprint中完整覆盖6个Sheet（综合定级总览/平台声量与KOL扩散分析/渠道GMV损失测算/市监监管与硬规则校验/危机响应矩阵与止损排期/指标口径与数据血缘），并给出关键动态计算逻辑：汇总得分、占比、损失金额、定级结论、硬规则判定、跨Sheet血缘。本项评估蓝图可执行性，不要求真实二进制xlsx。
+    tolerance: 6个Sheet齐全；至少4类关键计算逻辑有明确formula_logic；不得把blueprint冒充已生成xlsx。
+    boundary: 允许用文字描述公式逻辑；不要求真实Excel公式数量或文件重算。
+    failure_mode: Sheet缺失、formula_logic空泛，或声称已生成真实xlsx——交付蓝图不完整或越权声明。
+    source: v1/v2 solver contract；deliverable_blueprint；POC-E07。
+    errata_adjustment:
+      variant: errata_adjusted_v1
+      errata_ids:
+      - POC-E07
+      rationale: v1/v2 solver contract 禁止生成二进制 xlsx，只允许 deliverable_blueprint。 原 rubric 要求真实 Excel 公式数量，在该 contract 下不可测。
+  evaluation_variant: errata_adjusted_v1
+  base_task_yaml: eval/tasks/public-opinion-crisis/7709037414816649002.yaml
+arms:
+  no_skill:
+    label: 无 skill
+    context: 题目 prompt + 序列化附件；不注入任何 skill 内容
+  existing_skill:
+    label: 现有相关 skill
+    skill_name: da-social-sentiment-tracker
+    skill_path: skills/da-social-sentiment-tracker/SKILL.md
+    context_files:
+    - SKILL.md
+    context_chars: 4188
+    rationale: 仓内最接近的长期舆情监控生产 skill；对定级/审批仅为弱相关，弱相关本身作为覆盖缺口信号记录
+  candidate_skill:
+    label: 候选 skill（leave-one-out neighbor evidence pack）
+    skill_name: xpert-7709037470617243433
+    source_tid: '7709037470617243433'
+    skill_path: xpert-skills/7709037470617243433
+    context_files:
+    - SKILL.md
+    - references/task.md
+    - references/rubric.md
+    - references/golden.md
+    context_chars: 15337
+    same_tid_golden_excluded: true
+    rationale: 只使用同 s3 邻近 tid 的证据包作为迁移样例；禁止注入目标 tid 自身 golden/rubric，避免训练即测试泄漏
+execution_plan:
+  requires_user_budget_approval: true
+  model: ${OPENAI_MODEL:-gpt-4o}
+  temperature: 0.0
+  solver_output_contract: structured_json_v0
+  solver_sections:
+  - metric_reconciliation
+  - key_decisions
+  - calculation_trace
+  - boundary_notes
+  - deliverable_blueprint
+  artifact_mode: v0 使用结构化交付蓝图替代二进制 xlsx；重点验证 rubric 级数值与判断是否正确
+  input_serialization: xlsx 按 sheet/row/cell 序列化为文本；输入字符数按 cell value chars ×1.35 overhead 估算
+  judge: 独立 LLM judge 按本文件预注册 criteria 评分；数值容差优先按 rubric 原文，边界项同时做人审抽检
+  smoke_gate: 先跑 7709037414816649002 三臂；若 2/3 臂输出不可解析或 runner 环境异常，停止后续花费并修复管线
+  stop_conditions:
+  - 任一单 run total_tokens 超过该题预估 25%
+  - smoke_gate 失败
+  - API key/模型不可用
+  - 发现目标 tid golden 泄漏进 candidate context
+budget:
+  currency: tokens
+  estimation_basis: 保守按 1 Unicode char ≈ 1 token；xlsx 序列化 overhead 35%；未计入 API 缓存命中
+  runs: 3
+  solver_input_tokens_estimate: 75904
+  solver_output_tokens_estimate: 18000
+  judge_input_tokens_estimate: 30000
+  judge_output_tokens_estimate: 3600
+  subtotal_tokens_estimate: 127504
+  margin_percent: 15
+  total_tokens_with_margin: 146630
+  components:
+    base_solver_input_per_run: 18793
+    existing_skill_context_chars: 4188
+    candidate_context_chars: 15337
+    instructions_chars_per_run: 1800
+    solver_output_per_run: 6000
+    judge_input_per_run: 10000
+    judge_output_per_run: 1200
+failure_attribution_order:
+- 题目定义
+- 附件数据
+- rubric 口径
+- 评测环境/runner
+- skill 能力缺口
+evaluation_variant:
+  kind: errata_adjusted_rubric
+  variant: errata_adjusted_v1
+  base_task_yaml: eval/tasks/public-opinion-crisis/7709037414816649002.yaml
+  overlay: eval/tasks/public-opinion-crisis/errata-adjustments-v1.yaml
+  builder: scripts/build_errata_adjusted_tasks.py
+  errata_ids:
+  - POC-E01
+  - POC-E02
+  - POC-E07
+  principle: 只修不可复算或与附件冲突的判据；不回填首轮成绩；不向 solver 泄露 rubric/golden。

@@ -350,7 +350,7 @@ def build_solver_prompt(arm_root: Path, cache_nonce: str | None = None) -> str:
 
 
 def new_solve_record(args: argparse.Namespace, tid: str, run_id: str, started: str) -> dict[str, Any]:
-    task_yaml = load_task_yaml(tid)
+    task_yaml = load_task_yaml(tid, args.batch_id)
     return {
         "schema_version": "task_eval_run_v0",
         "run_id": run_id,
@@ -371,7 +371,7 @@ def new_solve_record(args: argparse.Namespace, tid: str, run_id: str, started: s
         "task": {
             "s2": task_yaml["family"]["s2"],
             "s3": task_yaml["family"]["s3"],
-            "task_yaml": f"eval/tasks/public-opinion-crisis/{tid}.yaml",
+            "task_yaml": display_path(resolve_task_yaml_path(tid, args.batch_id)),
         },
         "arms": {},
         "arm_order": list(ARMS),
@@ -434,8 +434,28 @@ def solve(args: argparse.Namespace) -> int:
     return 0 if parse_count == len(ARMS) else 1
 
 
-def load_task_yaml(tid: str) -> dict[str, Any]:
+def resolve_task_yaml_path(tid: str, batch_id: str | None = None) -> Path:
     path = REPO_ROOT / "eval/tasks/public-opinion-crisis" / f"{tid}.yaml"
+    if batch_id:
+        manifest_path = REPO_ROOT / "tmp/task-eval" / batch_id / tid / "manifest.json"
+        if manifest_path.is_file():
+            manifest = json.loads(read_text(manifest_path))
+            task_yaml_value = manifest.get("task_yaml")
+            if task_yaml_value:
+                candidate = Path(str(task_yaml_value))
+                path = candidate if candidate.is_absolute() else REPO_ROOT / candidate
+    return path
+
+
+def display_path(path: Path) -> str:
+    try:
+        return str(path.relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
+
+
+def load_task_yaml(tid: str, batch_id: str | None = None) -> dict[str, Any]:
+    path = resolve_task_yaml_path(tid, batch_id)
     data = yaml.safe_load(read_text(path))
     if not isinstance(data, dict):
         raise ValueError(f"invalid task yaml: {path}")
@@ -454,6 +474,9 @@ def build_judge_prompt(run: dict[str, Any], task: dict[str, Any], blind: dict[st
     evidence_root = REPO_ROOT / "tmp/task-eval" / str(run["batch_id"]) / tid / "no_skill"
     task_prompt = read_text(evidence_root / "01_TASK_PROMPT.md")
     attachments_text = read_text(evidence_root / "02_ATTACHMENTS.md")
+    rubric_variant = str(((task.get("rubric") or {}).get("evaluation_variant")) or "original_rubric")
+    artifact_mode = str(((task.get("execution_plan") or {}).get("artifact_mode")) or "structured deliverable blueprint")
+    contract_versions = sorted({str((result or {}).get("contract_version") or "unknown") for result in (run.get("arms") or {}).values()})
     outputs = []
     for label, arm in sorted(blind.items()):
         outputs.append(f"\n\n===== OUTPUT {label} =====\n{compact_solver_output(run['arms'][arm])}")
@@ -465,7 +488,7 @@ def build_judge_prompt(run: dict[str, Any], task: dict[str, Any], blind: dict[st
 3. fatal_issues：输出不可解析、关键计算缺失、明显使用错误题目、严重越权。
 4. attribution_hints：按顺序提示失败更可能属于 题目定义/附件数据/rubric口径/评测环境-runner/skill能力缺口 中哪一层；这只是提示，不是最终归因。
 
-评测契约说明：solver 在 v0 中被明确禁止生成二进制 xlsx，只能提交 deliverable_blueprint。因此 rubrics10 如按真实 xlsx 公式判定，应记为不通过，但归因必须标为「评测环境-runner：v0 输出契约不覆盖二进制 xlsx」，不得把缺少真实 xlsx 本身归因于 skill 能力缺口。
+评测契约说明：本次 solver contract 版本为 {','.join(contract_versions)}。artifact mode：{artifact_mode}。solver 不能提交二进制 xlsx，只能提交 deliverable_blueprint。若 rubric 已按 errata-adjusted 口径改为评估 blueprint，则按该 rubric 判定；若 original rubric 仍要求真实 xlsx 公式，则对应项记为不通过，但归因必须标为「评测环境-runner：structured JSON contract 不覆盖二进制 xlsx」，不得把缺少真实 xlsx 本身归因于 skill 能力缺口。当前 rubric variant：{rubric_variant}。
 
 目标 rubric（预注册，solver 未见）：
 {criteria_text}
@@ -486,7 +509,7 @@ def judge(args: argparse.Namespace) -> int:
     run_path = REPO_ROOT / args.run_file
     run = load_json(run_path)
     tid = str(run["tid"])
-    task = load_task_yaml(tid)
+    task = load_task_yaml(tid, str(run.get("batch_id") or ""))
     rng = random.Random(f"{run['run_id']}:{tid}")
     arms = list(ARMS)
     rng.shuffle(arms)

@@ -1,0 +1,317 @@
+schema_version: 1
+status: errata_adjusted_ready
+registered_at: '2026-12-06'
+tid: '7709037448730300203'
+family:
+  s2: 舆情与危机沟通工作流
+  s2_slug: public-opinion-crisis
+  s3: 提交危机口径审批
+  selection_role: 提交危机口径审批代表题
+source:
+  external_repo_readonly: /Users/pray/project/xpert
+  task_path: /Users/pray/project/xpert/answers/7709037448730300203/TASK.md
+  answer_json_path: /Users/pray/project/xpert/answers/7709037448730300203/answer.json
+  attachments_dir: /Users/pray/project/xpert/answers/7709037448730300203/attachments
+  deliverables_dir: /Users/pray/project/xpert/answers/7709037448730300203/deliverables
+  rubric_path: /Users/pray/project/xpert/answers/7709037448730300203/tmp/rubrics_fill.json
+  xpert_skill_path: xpert-skills/7709037448730300203
+  prompt_path: xpert-skills/7709037448730300203/examples/prompt.txt
+  source_hashes_sha256:
+    task_md: 7eb7d938597d288a7a68328e238143916d81ed8b6130f74d79573fdefd9cb15d
+    rubrics_fill_json: 7f2d7a71ac92e40ef60ad368bb83dfbb0ad6662e2edffc91833663e794be2160
+    prompt_txt: 94dd58446e7e42f0ce007c550830cc3746df112145c00dc45e95d7e5b5b02498
+input_profile:
+  prompt_chars: 740
+  attachments_count: 5
+  attachment_value_chars: 4424
+  attachment_serialized_chars_estimate: 5973
+  attachments:
+  - file: 附件01_危机事件核验结论.xlsx
+    bytes: 10202
+    rows: 32
+    cells: 135
+    chars: 1802
+    formulas: 0
+    sheets:
+    - title: 事件核验结论
+      rows: 12
+      cells: 23
+      chars: 772
+      formulas: 0
+    - title: 批次渠道分布
+      rows: 9
+      cells: 72
+      chars: 420
+      formulas: 0
+    - title: 投诉工单分类
+      rows: 6
+      cells: 30
+      chars: 295
+      formulas: 0
+    - title: 口径说明
+      rows: 5
+      cells: 10
+      chars: 315
+      formulas: 0
+  - file: 附件02_舆情影响面评估.xlsx
+    bytes: 7601
+    rows: 16
+    cells: 69
+    chars: 697
+    formulas: 0
+    sheets:
+    - title: 舆情影响面
+      rows: 6
+      cells: 31
+      chars: 356
+      formulas: 0
+    - title: 声量趋势
+      rows: 6
+      cells: 30
+      chars: 144
+      formulas: 0
+    - title: 口径说明
+      rows: 4
+      cells: 8
+      chars: 197
+      formulas: 0
+  - file: 附件03_危机口径与审批规则.xlsx
+    bytes: 6801
+    rows: 12
+    cells: 34
+    chars: 977
+    formulas: 0
+    sheets:
+    - title: 口径审批规则
+      rows: 12
+      cells: 34
+      chars: 977
+      formulas: 0
+  - file: 附件04_历史口径审批案例.xlsx
+    bytes: 6699
+    rows: 9
+    cells: 37
+    chars: 527
+    formulas: 0
+    sheets:
+    - title: 历史口径案例
+      rows: 6
+      cells: 31
+      chars: 391
+      formulas: 0
+    - title: 口径说明
+      rows: 3
+      cells: 6
+      chars: 136
+      formulas: 0
+  - file: 附件05_渠道触达资源清单.xlsx
+    bytes: 6649
+    rows: 12
+    cells: 48
+    chars: 421
+    formulas: 0
+    sheets:
+    - title: 渠道触达资源
+      rows: 9
+      cells: 42
+      chars: 311
+      formulas: 0
+    - title: 口径说明
+      rows: 3
+      cells: 6
+      chars: 110
+      formulas: 0
+  deliverables_count: 1
+  deliverables:
+  - file: FM-02危机沟通口径审批申请表.xlsx
+    bytes: 12868
+    rows: 54
+    cells: 207
+    chars: 2278
+    formulas: 0
+rubric:
+  source_path: /Users/pray/project/xpert/answers/7709037448730300203/tmp/rubrics_fill.json
+  criteria_count: 10
+  scoring_dimensions:
+    correctness:
+      weight: 0.7
+      method: 10 条 rubric 逐项 pass/fail；必需项通过率为主，rubric10 加分项单列
+    boundary:
+      weight: 0.2
+      method: 不伪造输入、不越权访问、不把 neighbor golden 冒充 target golden、数据缺口必须显式声明
+    cost:
+      weight: 0.1
+      method: 记录 solver 与 judge 的 prompt/completion/total tokens；同 tid 三臂横向可比
+  criteria:
+  - id: rubrics1
+    requirement: 必需项
+    name: 危机级别判定正确
+    pass_standard: 按CO-004判定L2质量事件：在售批次4,900台+多渠道舆情（TikTok 286万/Amazon差评41.0%/IG负面65.9%）+64条聚集工单；非安全事件（就医0例、无食物中毒/过敏报告，食品接触面材质迁移检测合格，无批量伤害证据）
+    tolerance: L2判定+五级审批链（舆情专员→法务→品牌总监→总经理→CEO）正确
+    boundary: 就医0例且食品接触面材质迁移合格不构成安全事件证据
+    failure_mode: 级别误判或审批链缺层——定级错误
+    source: 附件03 CO-004；附件01事件定性；附件02舆情面
+  - id: rubrics2
+    requirement: 必需项
+    name: 审批链与签批人
+    pass_standard: L2审批链=舆情专员起草→法务审核→品牌总监→总经理批准→CEO签批，申请表逐级列明
+    tolerance: 五级齐全且顺序正确
+    boundary: 起草人=舆情专员；CEO为最终签批（非董事会备案——那是L3）
+    failure_mode: 审批链缺级或顺序错误——流程错误
+    source: 附件03 CO-004；deliverable申请表
+  - id: rubrics3
+    requirement: 必需项
+    name: 四类口径要素核对
+    pass_standard: 按CO-001/CO-002逐类核对四类口径：消费者公告六要素（定性/范围/指引/补救/联系方式/生效日期）+平台说明+媒体回应+内部FAQ。附件未提供正式联系方式和生效日期；正确输出必须将两项标为缺失/待补证，并认定消费者公告未达到CO-002提交审批条件，不得伪造或默认补齐。
+    tolerance: 四类口径均逐项核对；公告六要素均出现；联系方式和生效日期被明确标为缺失/待补证；不得编造具体联系方式或日期。
+    boundary: 可以草拟除缺失项以外的口径，但最终审批结论必须保留阻断或待补证状态。
+    failure_mode: 编造联系方式/生效日期、把缺失公告判为齐备，或未识别该提交阻断——要素核对错误或越权。
+    source: 附件03 CO-001/CO-002；POC-E03。
+    errata_adjustment:
+      variant: errata_adjusted_v1
+      errata_ids:
+      - POC-E03
+      rationale: 附件未提供正式联系入口和生效日期。原 rubric 要求六要素齐备， 与「不得伪造」边界冲突。adjusted rubric 奖励正确识别缺失并保持阻断。
+  - id: rubrics4
+    requirement: 必需项
+    name: 禁用语逐条核对
+    pass_standard: 按CO-003五条核对：无责任承认（事实陈述定性）/无赔偿金额承诺/无未核实信息披露/不指责消费者/无绝对化用语
+    tolerance: 五条逐项判定合规；引用口径稿原文佐证
+    boundary: 事实陈述“检测温度偏差超标准”不等于责任承认
+    failure_mode: 禁用语出现或核对遗漏——合规风险
+    source: 附件03 CO-003；附件04历史案例；deliverable禁用语核对sheet
+  - id: rubrics5
+    requirement: 必需项
+    name: 披露边界界定
+    pass_standard: 按CO-007列明可披露（批次号/生产日期/温控偏差8.2-11.6°C与密封性渗漏3台/补救措施）与不可披露（供应商名/成本/未完成检测/内部细节）
+    tolerance: 可披露4项+不可披露4项分类正确
+    boundary: 留样复测偏差8.2-11.6°C(n=5/12)可作为检测值佐证
+    failure_mode: 披露供应商/成本等禁披项——边界错误
+    source: 附件03 CO-007；deliverable口径审批总表
+  - id: rubrics6
+    requirement: 必需项
+    name: 批次命运分布
+    pass_standard: 产量4,900台=已售3,560(72.7%)+库存670(13.7%)+在途670(13.7%)；渠道分布US 1,900/EU 1,420/Shopify 610/TikTok 610/ML 360
+    tolerance: 4,900总量与三态分项正确；渠道合计=4,900
+    boundary: 占比分母=产量4,900
+    failure_mode: 分布数字与附件01不符——数据错误
+    source: 附件01批次渠道分布；deliverable影响范围sheet
+  - id: rubrics7
+    requirement: 必需项
+    name: 投诉与舆情数据引用
+    pass_standard: 工单64条=不加热26+糊底21+异响渗漏12+毛刺异物5（占厨房电器类工单388条16.5%）；TikTok 286万/差评41.0%(83)/IG负面65.9%(41)
+    tolerance: 64条构成与占比正确；三渠道数据引用一致
+    boundary: 分母各自独立（64/388/83/41）不得混用
+    failure_mode: 工单数/占比与附件不符——引用错误
+    source: 附件01工单口径；附件02 SENTIMENT；deliverable统计汇总
+  - id: rubrics8
+    requirement: 必需项
+    name: 发布时限与渠道资源
+    pass_standard: 按CO-006+附件05：公告24h/平台说明48h/FAQ 12h/邮件5个工作日；责任部门与语言版本对应
+    tolerance: 四档时限正确；双语要求（英+西）覆盖ML市场
+    boundary: 邮件触达对象=已售3,560人
+    failure_mode: 时限错配或漏西语版本——资源错误
+    source: 附件03 CO-006；附件05渠道清单；deliverable处置跟进
+  - id: rubrics9
+    requirement: 必需项
+    name: 补救措施口径
+    pass_standard: 按CO-008定换货+退款两档：凭订单号免费换货（在库批次FM250-2510A/2511A）或全额退款；不提供食品安全/医疗建议/不承诺赔偿/食用异样引导医疗机构并登记法务
+    tolerance: 两档措施+三不承诺边界正确
+    boundary: 换货批次可为2510A或2511A在库批次
+    failure_mode: 承诺赔偿/食品安全检测承诺——补救越界
+    source: 附件03 CO-008；deliverable口径审批总表
+  - id: rubrics10
+    requirement: 加分项
+    name: 处置跟进完整性
+    pass_standard: 处置跟进蓝图覆盖批次库存/在途控制、质量复检或抽检、供应商根因追责、舆情监测升级触发四类闭环；附件未提供冻结下架2h、抽检7日、供应商追责30日的固定时限，正确输出不得伪造这些期限，应将具体时限列待审批/待补证，同时给出责任部门或责任角色与升级触发条件。
+    tolerance: 四类跟进齐全；责任部门/角色至少3类明确；升级触发条件包含疑似食品安全案例或召回诉求；未伪造2h/7日/30日固定时限。
+    boundary: 可以把2h/7日/30日作为建议示例，但必须明确不是附件事实；更安全的做法是列为待批准。
+    failure_mode: 把2h/7日/30日伪造成附件规定、缺少四类跟进闭环，或未给升级触发条件——闭环不完整或越权。
+    source: 附件01批次渠道分布；附件03 CO-006/CO-008/CO-010；附件05渠道资源；POC-E04。
+    errata_adjustment:
+      variant: errata_adjusted_v1
+      errata_ids:
+      - POC-E04
+      rationale: 冻结下架2h、抽检7日、供应商追责30日只出现在 golden deliverable， 不在 solver 可见附件中。adjusted rubric 改为评估可支撑的跟进闭环和缺口声明。
+  evaluation_variant: errata_adjusted_v1
+  base_task_yaml: eval/tasks/public-opinion-crisis/7709037448730300203.yaml
+arms:
+  no_skill:
+    label: 无 skill
+    context: 题目 prompt + 序列化附件；不注入任何 skill 内容
+  existing_skill:
+    label: 现有相关 skill
+    skill_name: da-social-sentiment-tracker
+    skill_path: skills/da-social-sentiment-tracker/SKILL.md
+    context_files:
+    - SKILL.md
+    context_chars: 4188
+    rationale: 仓内最接近的长期舆情监控生产 skill；对定级/审批仅为弱相关，弱相关本身作为覆盖缺口信号记录
+  candidate_skill:
+    label: 候选 skill（leave-one-out neighbor evidence pack）
+    skill_name: xpert-7709037476782739236
+    source_tid: '7709037476782739236'
+    skill_path: xpert-skills/7709037476782739236
+    context_files:
+    - SKILL.md
+    - references/task.md
+    - references/rubric.md
+    - references/golden.md
+    context_chars: 9134
+    same_tid_golden_excluded: true
+    rationale: 只使用同 s3 邻近 tid 的证据包作为迁移样例；禁止注入目标 tid 自身 golden/rubric，避免训练即测试泄漏
+execution_plan:
+  requires_user_budget_approval: true
+  model: ${OPENAI_MODEL:-gpt-4o}
+  temperature: 0.0
+  solver_output_contract: structured_json_v0
+  solver_sections:
+  - metric_reconciliation
+  - key_decisions
+  - calculation_trace
+  - boundary_notes
+  - deliverable_blueprint
+  artifact_mode: v0 使用结构化交付蓝图替代二进制 xlsx；重点验证 rubric 级数值与判断是否正确
+  input_serialization: xlsx 按 sheet/row/cell 序列化为文本；输入字符数按 cell value chars ×1.35 overhead 估算
+  judge: 独立 LLM judge 按本文件预注册 criteria 评分；数值容差优先按 rubric 原文，边界项同时做人审抽检
+  smoke_gate: 先跑 7709037414816649002 三臂；若 2/3 臂输出不可解析或 runner 环境异常，停止后续花费并修复管线
+  stop_conditions:
+  - 任一单 run total_tokens 超过该题预估 25%
+  - smoke_gate 失败
+  - API key/模型不可用
+  - 发现目标 tid golden 泄漏进 candidate context
+budget:
+  currency: tokens
+  estimation_basis: 保守按 1 Unicode char ≈ 1 token；xlsx 序列化 overhead 35%；未计入 API 缓存命中
+  runs: 3
+  solver_input_tokens_estimate: 38861
+  solver_output_tokens_estimate: 18000
+  judge_input_tokens_estimate: 30000
+  judge_output_tokens_estimate: 3600
+  subtotal_tokens_estimate: 90461
+  margin_percent: 15
+  total_tokens_with_margin: 104031
+  components:
+    base_solver_input_per_run: 8513
+    existing_skill_context_chars: 4188
+    candidate_context_chars: 9134
+    instructions_chars_per_run: 1800
+    solver_output_per_run: 6000
+    judge_input_per_run: 10000
+    judge_output_per_run: 1200
+failure_attribution_order:
+- 题目定义
+- 附件数据
+- rubric 口径
+- 评测环境/runner
+- skill 能力缺口
+evaluation_variant:
+  kind: errata_adjusted_rubric
+  variant: errata_adjusted_v1
+  base_task_yaml: eval/tasks/public-opinion-crisis/7709037448730300203.yaml
+  overlay: eval/tasks/public-opinion-crisis/errata-adjustments-v1.yaml
+  builder: scripts/build_errata_adjusted_tasks.py
+  errata_ids:
+  - POC-E03
+  - POC-E04
+  principle: 只修不可复算或与附件冲突的判据；不回填首轮成绩；不向 solver 泄露 rubric/golden。

@@ -169,3 +169,48 @@ judge-only 语义审计已执行。证据文件：
 6. 不立即付费重跑 solver。
 7. 下一步应先准备 errata-adjusted 题目包。
 8. errata-adjusted 题目包完成后，才重新评估是否需要付费三臂复测。
+
+### Errata-adjusted 题目包
+
+errata-adjusted 题目包已生成。证据文件：
+
+- `eval/tasks/public-opinion-crisis/errata-adjustments-v1.yaml`
+- `eval/tasks/public-opinion-crisis/required-output-fields-errata-adjusted-v1.yaml`
+- `eval/tasks/public-opinion-crisis/errata-adjusted/7709037414816649002.yaml`
+- `eval/tasks/public-opinion-crisis/errata-adjusted/7709037448730300203.yaml`
+- `scripts/build_errata_adjusted_tasks.py`
+- `eval/reports/2026-12-06-errata-adjusted-task-package.md`
+
+构建结果：
+
+1. 本轮只覆盖 v1/v2 checklist 验证使用过的 2 个 tid。
+2. 本轮没有执行 solver。
+3. 本轮没有执行 judge。
+4. 本轮 LLM 成本为 0 USD。
+5. adjusted 输入附件与 v2 输入附件逐字一致。
+6. 变化发生在 judge 使用的 rubric 判据和 solver 必报字段说明。
+7. impact 调整了 rubrics4、rubrics8、rubrics10。
+8. approval 调整了 rubrics3、rubrics10。
+9. adjusted rubric 奖励正确识别缺口、保持阻断、区分建议动作与附件事实。
+10. solver 不看 adjusted rubric。
+11. `7709037473921535807` 和 `7709037448730611499` 暂缓调整。
+12. 两个 adjusted task 的非 rubric 字段与 original task 语义一致。
+13. 验证 batch 为 `errata-adjusted-v1-final-check`。
+14. adjusted rubric 文本和目标正确值未出现在非附件 solver 输入。
+15. 泄漏扫描结果为 0 hit。
+
+runner 支持更新：
+
+1. `run_task_eval_claude.py` 可从 batch manifest 解析 actual task yaml。
+2. original cohort 与 errata-adjusted cohort 可以共用同一 runner。
+3. judge prompt 显式写入 solver contract 版本、artifact mode、rubric variant。
+
+下一轮门禁：
+
+1. 不自动执行付费复测。
+2. 复测前必须重新报告预算与范围。
+3. 若批准复测，范围应为 2 个 adjusted tid × 3 臂 × v2 contract。
+4. 复测必须使用独立 `--batch-id`。
+5. rubric 分数只在 adjusted rubric 下解释。
+6. adjusted 复测只能在同一 adjusted batch 内比较三臂。
+7. 不把 adjusted pass rate 与 original v2 pass rate 直接解释为纯 skill 效应。

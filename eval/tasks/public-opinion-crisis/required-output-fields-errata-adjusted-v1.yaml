@@ -1,0 +1,45 @@
+schema_version: 1
+status: active
+created_at: '2026-12-06'
+purpose: >-
+  errata-adjusted v2 solver contract 的必报字段清单。字段只规定必须显式报告的指标名和结构，
+  不提供正确数值，不复制 hidden rubric 的 pass_standard。与 original required-output-fields-v1
+  的差异只在于：当附件未提供精确 KPI、时限或必填事实时，solver 必须显式标注待补证，
+  不得把建议值写成附件事实。
+tasks:
+  '7709037414816649002':
+    required_output_fields:
+    - name: noise_removal_summary
+      description: 社媒与核心节点噪声剔除数量及口径
+    - name: d1_to_d4_scores
+      description: D1/D2/D3/D4 四项得分及关键子项
+    - name: platform_scores
+      description: 小红书/抖音/微博/黑猫四平台分数、初判等级、硬规则校正依据和最终等级
+    - name: channel_losses
+      description: 天猫/京东/私域 7日 GMV 与毛利损失、合计及14日恶化值
+    - name: hard_rule_status
+      description: IMP-H01~H04 逐项命中状态和最终等级
+    - name: action_kpi_matrix
+      description: P0/P1/P2 行动、责任窗口和量化 KPI；附件未提供精确时限/预算/KPI 时必须标注建议值或待补证，不得写成附件事实
+    - name: historical_window_basis
+      description: 7日/14日窗口与附件历史对照的关系
+  '7709037448730300203':
+    required_output_fields:
+    - name: crisis_level_and_chain
+      description: 事件级别、判定依据和完整审批链
+    - name: four_statement_completeness
+      description: 消费者公告/平台说明/媒体回应/内部FAQ逐项齐备状态
+    - name: missing_required_fields
+      description: 不得伪造的缺失必填项清单；附件未提供但事实必要的字段必须列入
+    - name: forbidden_language_check
+      description: 禁用语五项核对结果
+    - name: batch_closure
+      description: 批次产量、已售、库存、在途和渠道分布
+    - name: complaint_metrics
+      description: 工单分类数量、占比和平台舆情指标
+    - name: publication_sla
+      description: FAQ/公告/平台说明/邮件时限、责任部门和语言版本
+    - name: remediation_terms
+      description: 换货/退款条件与不可承诺事项
+    - name: followup_plan
+      description: 批次控制、复检/抽检、供应商追责和舆情升级触发安排；附件未提供固定期限时必须标注待审批/待补证

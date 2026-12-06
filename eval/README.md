@@ -37,16 +37,31 @@ python3 scripts/route_bench.py --tier lexical --changed --diff --gate
 
 - `eval/tasks/public-opinion-crisis/consistency-errata-v1.yaml` 是 rubric ↔ 附件一致性 errata overlay；不得回填首轮成绩。
 - `eval/tasks/public-opinion-crisis/required-output-fields-v1.yaml` 是 v1+ 必报字段 overlay；只列字段名，不泄露正确值。
+- `eval/tasks/public-opinion-crisis/required-output-fields-errata-adjusted-v1.yaml` 是 errata-adjusted v2 必报字段 overlay；附件缺失的精确 KPI、时限或事实必须标为待补证。
 - v0/v1 输入包保持原口径；v1/v2 输入包必须用独立 `--batch-id` 生成，不得覆盖旧输入包。
 - v1：长度约束 + 必报字段。
 - v2：v1 + 结构化 `decision_gap_ledger`。
+- `eval/tasks/public-opinion-crisis/errata-adjustments-v1.yaml` 是 errata-adjusted rubric overlay；只修不可复算或与附件冲突的判据。
+- `eval/tasks/public-opinion-crisis/errata-adjusted/` 是生成物目录；不要手改，跑 builder 更新。
 
 ```bash
+# 生成或校验 errata-adjusted 题目包
+python3 scripts/build_errata_adjusted_tasks.py
+python3 scripts/build_errata_adjusted_tasks.py --check
+
 # 生成 v2 输入包（示例）
 python3 scripts/prepare_task_eval_inputs.py \
   --cohort eval/tasks/public-opinion-crisis \
   --batch-id pilot-v2-$(date -u +%Y%m%dT%H%M%SZ) \
   --contract-version v2 \
+  --candidate-skills-overlay eval/tasks/public-opinion-crisis/candidate-checklist-v1.yaml
+
+# 生成 errata-adjusted v2 输入包（不执行 solver）
+python3 scripts/prepare_task_eval_inputs.py \
+  --cohort eval/tasks/public-opinion-crisis/errata-adjusted \
+  --batch-id errata-adjusted-v2-$(date -u +%Y%m%dT%H%M%SZ) \
+  --contract-version v2 \
+  --required-fields-overlay eval/tasks/public-opinion-crisis/required-output-fields-errata-adjusted-v1.yaml \
   --candidate-skills-overlay eval/tasks/public-opinion-crisis/candidate-checklist-v1.yaml
 
 # 单 tid solver；单臂完成即落盘，失败后可 --resume

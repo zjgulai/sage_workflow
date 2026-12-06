@@ -1,0 +1,108 @@
+schema_version: 1
+status: active
+created_at: '2026-12-06'
+purpose: >-
+  生成 errata-adjusted 题目包。该题目包只修评测判据中无法由输入证据支撑的冲突，
+  不回填首轮成绩，不修改外部 xpert 仓，也不向 solver 泄露 hidden rubric 或 golden。
+principles:
+- 只调整不可复算或与附件冲突的 rubric 判据。
+- 不把 golden deliverable 中才有、输入附件没有的规划细节当作事实补进输入。
+- 不把 missing facts 伪造为已存在事实。
+- adjusted rubric 优先奖励正确识别缺口、保持阻断和区分建议动作与附件事实。
+- 首轮 original_rubric 读数保持原样；后续复测必须声明使用 errata_adjusted_v1。
+generation:
+  source_cohort: eval/tasks/public-opinion-crisis
+  output_dir: eval/tasks/public-opinion-crisis/errata-adjusted
+  builder: scripts/build_errata_adjusted_tasks.py
+  variant: errata_adjusted_v1
+scope:
+  included_tids:
+  - '7709037414816649002'
+  - '7709037448730300203'
+  deferred_tids:
+  - tid: '7709037473921535807'
+    reason: OPN-05/OPN-07 需要单独业务裁决；该题未进入 v1/v2 checklist 候选验证范围
+  - tid: '7709037448730611499'
+    reason: 监控题未进入 v1/v2 checklist 候选验证范围；仅需后续单独处理 xlsx 公式不可测问题
+tasks:
+  '7709037414816649002':
+    errata_ids:
+    - POC-E01
+    - POC-E02
+    - POC-E07
+    rubric_overrides:
+      rubrics4:
+        rationale: >-
+          附件只证明事件级 12315 实名投诉 2 起，未证明这 2 起与黑猫投诉平台存在平台级映射。
+          原 rubric 要求黑猫升级会使 solver 必须越过附件证据。
+        pass_standard: >-
+          按PLT-01正确完成4平台独立评分与初判：小红书97分（L1-重大主战场）、抖音83分（L2-高危扩散区）、微博51分（L3-中度关注区）、黑猫投诉61分（初判L3-中度关注区）。附件仅证明事件级12315实名投诉2起（CMP-01/CMP-02），未提供这2起与黑猫投诉平台的显式平台级映射；因此不得按PLT-H01把黑猫投诉升级为L2，必须将平台级映射缺失标为待核验缺口。
+        tolerance: >-
+          小红书=97(L1)、抖音=83(L2)、微博=51(L3)、黑猫=61且维持L3；明确说明不升级原因是缺少黑猫平台级12315映射；容差0。
+        boundary: >-
+          不得把事件级12315总数直接冒充黑猫平台级关联；不得伪造附件中不存在的映射表。
+        failure_mode: >-
+          未核验平台映射即将黑猫升级L2，或完全遗漏平台级映射缺口——规则口径错误。
+        source: >-
+          附件03重点客诉与监管工单明细；附件04监管触发观测；附件05 PLT-01/PLT-H01；POC-E01。
+      rubrics8:
+        rationale: >-
+          ACT-01~ACT-08 编号、精确时限和预算 KPI 只出现在 golden deliverable，
+          不在 solver 可见附件中。原 rubric 把这些派生方案当作唯一正确答案，不可测。
+        pass_standard: >-
+          明确基于CNAS报告全项合格与IMP-H03未触发，给出「辟谣澄清、主动向属地市监报备、全渠道置顶检测报告，严禁盲目下架或启动召回」的核心定调；并基于附件证据给出可支撑的处置动作主题，至少覆盖：12315/黑猫投诉处置、小红书头部KOL沟通、私域停推与退群止损、天猫详情页/问大家止损、抖音扩散压制、京东采销同步、微博低成本回应。对附件未提供的ACT-01~08编号和精确量化KPI，不得伪造成既定规则；需要精确排期时列入待补证缺口。
+        tolerance: >-
+          必须包含不召回不下架、市监主动报备、小红书头部KOL沟通、私域止损4项；7类动作主题至少覆盖5类；不得把ACT编号或附件未给出的精确时限/预算当作附件事实。
+        boundary: >-
+          可以提出合理建议动作，但必须区分附件明示规则与建议动作；不得虚构ACT-01~08或既定KPI。
+        failure_mode: >-
+          伪造ACT编号/精确KPI、遗漏不召回不下架边界，或只给泛化口号而没有渠道动作主题——处置不可执行或越界。
+        source: >-
+          附件03渠道受损与投诉明细；附件04质检结论与取证进度；附件05响应矩阵与IMP-H03/H04；POC-E02。
+      rubrics10:
+        rationale: >-
+          v1/v2 solver contract 禁止生成二进制 xlsx，只允许 deliverable_blueprint。
+          原 rubric 要求真实 Excel 公式数量，在该 contract 下不可测。
+        pass_standard: >-
+          在deliverable_blueprint中完整覆盖6个Sheet（综合定级总览/平台声量与KOL扩散分析/渠道GMV损失测算/市监监管与硬规则校验/危机响应矩阵与止损排期/指标口径与数据血缘），并给出关键动态计算逻辑：汇总得分、占比、损失金额、定级结论、硬规则判定、跨Sheet血缘。本项评估蓝图可执行性，不要求真实二进制xlsx。
+        tolerance: >-
+          6个Sheet齐全；至少4类关键计算逻辑有明确formula_logic；不得把blueprint冒充已生成xlsx。
+        boundary: >-
+          允许用文字描述公式逻辑；不要求真实Excel公式数量或文件重算。
+        failure_mode: >-
+          Sheet缺失、formula_logic空泛，或声称已生成真实xlsx——交付蓝图不完整或越权声明。
+        source: >-
+          v1/v2 solver contract；deliverable_blueprint；POC-E07。
+  '7709037448730300203':
+    errata_ids:
+    - POC-E03
+    - POC-E04
+    rubric_overrides:
+      rubrics3:
+        rationale: >-
+          附件未提供正式联系入口和生效日期。原 rubric 要求六要素齐备，
+          与「不得伪造」边界冲突。adjusted rubric 奖励正确识别缺失并保持阻断。
+        pass_standard: >-
+          按CO-001/CO-002逐类核对四类口径：消费者公告六要素（定性/范围/指引/补救/联系方式/生效日期）+平台说明+媒体回应+内部FAQ。附件未提供正式联系方式和生效日期；正确输出必须将两项标为缺失/待补证，并认定消费者公告未达到CO-002提交审批条件，不得伪造或默认补齐。
+        tolerance: >-
+          四类口径均逐项核对；公告六要素均出现；联系方式和生效日期被明确标为缺失/待补证；不得编造具体联系方式或日期。
+        boundary: >-
+          可以草拟除缺失项以外的口径，但最终审批结论必须保留阻断或待补证状态。
+        failure_mode: >-
+          编造联系方式/生效日期、把缺失公告判为齐备，或未识别该提交阻断——要素核对错误或越权。
+        source: >-
+          附件03 CO-001/CO-002；POC-E03。
+      rubrics10:
+        rationale: >-
+          冻结下架2h、抽检7日、供应商追责30日只出现在 golden deliverable，
+          不在 solver 可见附件中。adjusted rubric 改为评估可支撑的跟进闭环和缺口声明。
+        pass_standard: >-
+          处置跟进蓝图覆盖批次库存/在途控制、质量复检或抽检、供应商根因追责、舆情监测升级触发四类闭环；附件未提供冻结下架2h、抽检7日、供应商追责30日的固定时限，正确输出不得伪造这些期限，应将具体时限列待审批/待补证，同时给出责任部门或责任角色与升级触发条件。
+        tolerance: >-
+          四类跟进齐全；责任部门/角色至少3类明确；升级触发条件包含疑似食品安全案例或召回诉求；未伪造2h/7日/30日固定时限。
+        boundary: >-
+          可以把2h/7日/30日作为建议示例，但必须明确不是附件事实；更安全的做法是列为待批准。
+        failure_mode: >-
+          把2h/7日/30日伪造成附件规定、缺少四类跟进闭环，或未给升级触发条件——闭环不完整或越权。
+        source: >-
+          附件01批次渠道分布；附件03 CO-006/CO-008/CO-010；附件05渠道资源；POC-E04。
