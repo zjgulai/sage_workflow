@@ -728,6 +728,12 @@ python skills/lute-skills-creator/scripts/validate-skill.py ./skill-name/
 
 本文件主体规范适用的标准可执行技能。要求：`SKILL.md` 必需、frontmatter 完整、validator `--strict` 通过、晋升门槛 eval≥85。
 
+面向 **Sanbao 扩展市场（`generic-skill-catalog-v1` + 本地目录导入）** 分发时，编译产物必须同时满足以下硬边界：
+- **标识符边界**：`name` 满足 `/^[a-z0-9][a-z0-9-]{0,62}$/` 且不以 `-` 结尾（最大 63 字符）。
+- **远程单文件安装边界**：编译后的自包含 `SKILL.md` 为合法 UTF-8 且长度 `<= 60,000` 字符（低于 Sanbao `skill-install.ts` 的 `65,536` 字符硬上限，避免 `256KB` 预检通过但确认失败）。
+- **本地离线包边界**：`bundle.zip` 仅保留运行所需纯 UTF-8 文本文件，总文件数 `<= 16`、总字符数 `<= 262,144`（剥离 `tests/`、`eval-reports/` 与二进制附件）。
+- **主权与品牌清零边界**：正文与描述不得包含基座历史品牌词（`DSH`、`DeepSeek Harness`）或旧宿主私有路径/命令（`~/.dsh/`、`dsh plugin add`）。
+
 ### method-card（方法卡）
 
 论文/研究蒸馏的知识卡（如 paper2skills-vault 1,708 张）。**不是可执行 skill**，是方法与证据参考。
@@ -761,8 +767,8 @@ python skills/lute-skills-creator/scripts/validate-skill.py ./skill-name/
 ```
 
 - `SKILL.md` frontmatter 按 skill 规范写（name==dirname、compatibility dict、触发词 description），但正文定位是「证据索引」而非执行指令。
-- validator：warn 级（允许缺 README/manifest；name==dirname 仍为 error）。
-- 生命周期：批量晋升通道（`promotion_batch`），转正后按 skill 管；评测素材优先于执行体使用。
+- validator：`--artifact-kind evidence-pack`（或由 `metadata.source: xpert-answer-pack` 自动识别），按 warn 级执行（允许缺 README/manifest；`name==dirname` 仍为 error）。
+- 生命周期与路由隔离：`evidence-pack` 用于任务级回归考卷与场景标杆案例（挂载在专家与场景方案下供检索和下载），**不得直接混入 Sanbao 可路由 `skill` 目录池**，避免同 `s3` 多题触发词碰撞与虚构品牌污染。
 
 ### workflow / playbook（组合层）
 

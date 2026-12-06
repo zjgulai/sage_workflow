@@ -66,8 +66,10 @@ class SkillValidator:
         re.IGNORECASE,
     )
     
-    def __init__(self, skill_path: Path):
+    def __init__(self, skill_path: Path, artifact_kind: str = "auto"):
         self.skill_path = Path(skill_path)
+        self.artifact_kind_arg = artifact_kind
+        self.artifact_kind: str = "skill"
         self.errors: List[ValidationError] = []
         self.warnings: List[ValidationError] = []
         self.infos: List[ValidationError] = []
@@ -86,18 +88,80 @@ class SkillValidator:
     def add_info(self, location: str, message: str):
         self.infos.append(ValidationError(location, message, "info"))
     
+    def _detect_artifact_kind(self) -> str:
+        if self.artifact_kind_arg != "auto":
+            return self.artifact_kind_arg
+        if self.skill_path.is_file() and self.skill_path.suffix.lower() == ".md":
+            return "method-card"
+        declared = str(self.frontmatter.get("artifact_kind") or "").strip()
+        if declared in {"skill", "evidence-pack", "method-card"}:
+            return declared
+        meta = self.frontmatter.get("metadata")
+        if isinstance(meta, dict) and meta.get("source") == "xpert-answer-pack":
+            return "evidence-pack"
+        if self.frontmatter.get("doc_type") == "knowledge":
+            return "method-card"
+        return "skill"
+
+    def _validate_method_card(self):
+        target = self.skill_path if self.skill_path.is_file() else (self.skill_path / "SKILL.md")
+        if not target.is_file():
+            self.add_warning("structure", "Method card markdown file not found")
+            return
+        content = target.read_text(encoding="utf-8", errors="replace")
+        if not content.startswith("---"):
+            self.add_warning("frontmatter", "Method card missing YAML frontmatter")
+            return
+        parts = content.split("---", 2)
+        if len(parts) < 3:
+            self.add_warning("frontmatter", "Method card has unclosed YAML frontmatter")
+            return
+        import yaml
+        try:
+            self.frontmatter = yaml.safe_load(parts[1]) or {}
+            self.body = parts[2].strip()
+        except yaml.YAMLError as e:
+            self.add_warning("frontmatter", f"Invalid YAML in method card: {e}")
+            return
+        if not isinstance(self.frontmatter, dict):
+            self.add_warning("frontmatter", "Method card frontmatter must be a mapping")
+            return
+        for key in ("title", "doc_type"):
+            if key not in self.frontmatter:
+                self.add_info("frontmatter", f"Method card missing recommended field '{key}'")
+        if not self.body:
+            self.add_warning("body", "Method card body is empty")
+        else:
+            self.add_info("body", f"Method card body length: {len(self.body)} chars")
+
     def validate(self, json_mode: bool = False) -> bool:
         """Run all validations. Returns True if valid."""
         if not json_mode:
             print(f"🔍 Validating Skill: {self.skill_path}\n")
 
+        if self.skill_path.is_file() or self.artifact_kind_arg == "method-card":
+            self.artifact_kind = "method-card"
+            self._validate_method_card()
+            self._print_results(suppress=json_mode)
+            return len(self.errors) == 0
+
+        skill_md = self.skill_path / "SKILL.md"
+        if not skill_md.exists():
+            self.add_error("structure", "SKILL.md not found (case-sensitive)")
+            self._print_results(suppress=json_mode)
+            return False
+
+        self._parse_skill_md()
+        self.artifact_kind = self._detect_artifact_kind()
+        if self.artifact_kind == "method-card":
+            self._validate_method_card()
+            self._print_results(suppress=json_mode)
+            return len(self.errors) == 0
+
         # 基本结构验证
         self._validate_structure()
 
         if not self.errors:  # 只在结构有效时继续
-            # 解析 SKILL.md
-            self._parse_skill_md()
-
             # Frontmatter 验证
             self._validate_frontmatter()
 
@@ -117,16 +181,13 @@ class SkillValidator:
     
     def _validate_structure(self):
         """Validate directory structure"""
-        # 检查 SKILL.md 是否存在
-        skill_md = self.skill_path / "SKILL.md"
-        if not skill_md.exists():
-            self.add_error("structure", "SKILL.md not found (case-sensitive)")
-            return
-        
-        # 检查 README.md（按 Schema 单一权威源：recommended，缺失为 warning，存在为 info）
+        is_evidence_pack = self.artifact_kind == "evidence-pack"
+        # 检查 README.md（evidence-pack 降级为 info；skill 保持 warning）
         readme_md = self.skill_path / "README.md"
         if readme_md.exists():
             self.add_info("structure", "README.md found (recommended)")
+        elif is_evidence_pack:
+            self.add_info("structure", "README.md omitted on evidence-pack (allowed)")
         else:
             self.add_warning("structure", "README.md is recommended (per Universal Skill Schema)")
         
@@ -136,6 +197,8 @@ class SkillValidator:
             manifest = meta_dir / "manifest.yaml"
             if manifest.exists():
                 self.add_info("structure", f"Metadata manifest found (recommended for MCP)")
+        elif is_evidence_pack:
+            self.add_info("structure", ".skill-meta/ omitted on evidence-pack (allowed)")
         else:
             self.add_warning("structure", ".skill-meta/ is recommended for future MCP integration")
         
@@ -226,16 +289,20 @@ class SkillValidator:
                 self.add_warning("name", 
                     f"Name contains reserved word '{reserved}'")
         
-        # 检查长度
-        if len(name) > 64:
-            self.add_warning("name", f"Name is long ({len(name)} chars), consider shortening")
+        # 检查长度（Sanbao SKILL_ID 要求 <= 63 字符）
+        if len(name) > 63:
+            self.add_error("name", f"Name '{name}' exceeds Sanbao 63-char SKILL_ID limit ({len(name)} chars)")
         
-        # 检查是否与目录名匹配（考虑 kebab-case 与 snake_case 的映射）
+        # 检查是否与目录名匹配（evidence-pack 中 name==dirname 仍为 error）
         dir_name = self.skill_path.name
         expected_from_dir = dir_name.replace('_', '-')
         if name != dir_name and name != expected_from_dir:
-            self.add_warning("name",
-                f"Name '{name}' doesn't match directory name '{dir_name}' (expected '{expected_from_dir}')")
+            if self.artifact_kind == "evidence-pack":
+                self.add_error("name",
+                    f"Evidence-pack name '{name}' doesn't match directory name '{dir_name}'")
+            else:
+                self.add_warning("name",
+                    f"Name '{name}' doesn't match directory name '{dir_name}' (expected '{expected_from_dir}')")
     
     def _validate_description(self, description: str):
         """Validate description field"""
@@ -277,10 +344,17 @@ class SkillValidator:
         else:
             self.add_info("complexity", f"Complexity level: {complexity}")
     
-    def _validate_compatibility(self, compatibility: Dict):
+    def _validate_compatibility(self, compatibility):
         """Validate compatibility field"""
+        if not isinstance(compatibility, dict):
+            self.add_warning(
+                "compatibility",
+                f"Compatibility should be a mapping of model -> status, got {type(compatibility).__name__}",
+            )
+            return
+
         valid_models = {'claude', 'kimi', 'cursor', 'gpt', 'minimax'}
-        valid_statuses = {'native', 'bridge', 'unsupported'}
+        valid_statuses = {'native', 'bridge', 'adapted', 'unsupported'}
         
         for model, config in compatibility.items():
             if model not in valid_models:
@@ -451,6 +525,12 @@ def main():
         help='Treat warnings as errors')
     parser.add_argument('--json', action='store_true',
         help='Output results as JSON')
+    parser.add_argument(
+        '--artifact-kind',
+        choices=['auto', 'skill', 'evidence-pack', 'method-card'],
+        default='auto',
+        help='Artifact class per Universal Skill Schema v1.2 (default: auto)',
+    )
     
     args = parser.parse_args()
     
@@ -459,18 +539,19 @@ def main():
         print(f"Error: Path not found: {args.skill_path}")
         sys.exit(1)
     
-    if not args.skill_path.is_dir():
+    if not args.skill_path.is_dir() and args.artifact_kind not in ('auto', 'method-card'):
         print(f"Error: Path is not a directory: {args.skill_path}")
         sys.exit(1)
     
     # 运行验证
-    validator = SkillValidator(args.skill_path)
+    validator = SkillValidator(args.skill_path, artifact_kind=args.artifact_kind)
     is_valid = validator.validate(json_mode=args.json)
 
     # JSON 输出
     if args.json:
         result = {
             'valid': is_valid,
+            'artifact_kind': validator.artifact_kind,
             'score': validator.score,
             'status': 'excellent' if validator.score >= 90 else 'good' if validator.score >= 70 else 'needs_improvement' if validator.score >= 50 else 'major_issues',
             'errors': [{'location': e.location, 'message': e.message}

@@ -160,45 +160,177 @@ def extract_core_function(body: str) -> str:
     return ""
 
 
-SECTION_HEADER_RE_TEMPLATE = r"(?im)^#{{1,6}}\s*{names}\s*(?:/[^\n]*)?\n(.*?)(?=^#{{1,6}}\s|\Z)"
-
-
 def extract_section(body: str, *names: str) -> str:
-    """提取章节内容（不含标题）。支持多个别名，先匹配先返回。"""
-    for n in names:
-        pattern = SECTION_HEADER_RE_TEMPLATE.format(names=re.escape(n))
-        m = re.search(pattern, body, re.DOTALL | re.MULTILINE)
-        if m:
-            return m.group(1).strip()
+    """提取章节内容（不含标题），保留同章节下的更深子标题（如 ## 输出格式 下的 ### 1. ...）。"""
+    lines = body.splitlines()
+    for target in names:
+        target_low = target.lower()
+        start_idx: Optional[int] = None
+        start_level = 0
+        for idx, raw in enumerate(lines):
+            m = re.match(r"^(#{1,6})\s+(.+?)\s*$", raw)
+            if not m:
+                continue
+            level = len(m.group(1))
+            heading = re.sub(r"\s*/.*$", "", m.group(2)).strip()
+            heading_clean = re.sub(r"[：:]\s*$", "", heading).strip()
+            if heading_clean.lower() == target_low:
+                start_idx = idx + 1
+                start_level = level
+                break
+        if start_idx is None:
+            continue
+        collected: List[str] = []
+        in_fence = False
+        for raw in lines[start_idx:]:
+            stripped = raw.strip()
+            if stripped.startswith("```"):
+                in_fence = not in_fence
+            if not in_fence:
+                hm = re.match(r"^(#{1,6})\s+", raw)
+                if hm and len(hm.group(1)) <= start_level:
+                    break
+            collected.append(raw)
+        section = "\n".join(collected).strip()
+        if section:
+            return section
     return ""
 
 
-def extract_bullets(section: str, limit: int = 3) -> List[str]:
-    """从一段文本中提取 bullet 列表。"""
+def extract_bullets(section: str, limit: int = 4) -> List[str]:
+    """从章节中提取 bullet 列表、编号子标题或关键条目。"""
     if not section:
         return []
-    bullets = re.findall(r"^[-*+]\s+(.+)$", section, re.MULTILINE)
-    return [b.strip()[:80] for b in bullets[:limit]]
+    bullets = [
+        re.sub(r"\*\*|`", "", b).strip()[:80]
+        for b in re.findall(r"^[-*+]\s+(.+)$", section, re.MULTILINE)
+        if b.strip()
+    ]
+    if bullets:
+        return bullets[:limit]
+    subheadings = [
+        re.sub(r"^(?:\d+[\.\、]\s*|方案\s*[A-Z0-9]+\s*[｜|:-]\s*)", "", h).strip()[:80]
+        for h in re.findall(r"^#{2,6}\s+(.+)$", section, re.MULTILINE)
+        if h.strip()
+    ]
+    if subheadings:
+        return subheadings[:limit]
+    numbered = [
+        re.sub(r"\*\*|`", "", n).strip()[:80]
+        for n in re.findall(r"^\d+\.\s+(.+)$", section, re.MULTILINE)
+        if n.strip()
+    ]
+    return numbered[:limit]
+
+
+def _schema_summary(schema: object) -> str:
+    if not isinstance(schema, dict):
+        return ""
+    props = schema.get("properties")
+    req = set(schema.get("required") or []) if isinstance(schema.get("required"), list) else set()
+    if not isinstance(props, dict) or not props:
+        return ""
+    items: List[str] = []
+    for k, v in list(props.items())[:5]:
+        t = v.get("type", "any") if isinstance(v, dict) else "any"
+        mark = "*" if k in req else ""
+        items.append(f"{k}{mark} ({t})")
+    return "JSON Schema: " + " | ".join(items)
+
+
+def _prose_fallback(section: str, max_len: int = 150) -> str:
+    if not section:
+        return ""
+    in_code = False
+    parts: List[str] = []
+    for raw in section.splitlines():
+        s = raw.strip()
+        if s.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code or not s or s.startswith(("---", "|", "<!--")):
+            continue
+        s = re.sub(r"^>+\s*", "", s)
+        s = re.sub(r"\*\*|`", "", s).strip()
+        if s:
+            parts.append(s)
+        if len(" ".join(parts)) >= max_len:
+            break
+    return " ".join(parts)[:max_len]
 
 
 def extract_use_cases(body: str) -> str:
-    section = extract_section(body, "When to Use", "何时使用", "When to use", "Use Cases")
+    section = extract_section(
+        body, "When to Use", "何时使用", "When to use", "Use Cases", "适用场景", "触发场景"
+    )
     bullets = extract_bullets(section, limit=3)
     if bullets:
         return " | ".join(bullets)
-    return section[:150]
+    return _prose_fallback(section, 150)
 
 
-def extract_input(body: str) -> str:
-    section = extract_section(body, "Input", "输入", "Inputs")
-    bullets = extract_bullets(section, limit=3)
-    return " | ".join(bullets) if bullets else section[:150]
+def extract_input(body: str, frontmatter: Optional[Dict] = None) -> str:
+    typed = _schema_summary((frontmatter or {}).get("input_schema"))
+    if typed:
+        return typed
+    section = extract_section(
+        body,
+        "Input",
+        "Inputs",
+        "输入",
+        "输入要求",
+        "输入数据",
+        "输入参数",
+        "所需输入",
+        "输入规范",
+        "使用方法",
+        "使用方式",
+        "基本用法",
+    )
+    bullets = extract_bullets(section, limit=4)
+    if bullets:
+        return " | ".join(bullets)
+    prose = _prose_fallback(section, 150)
+    if prose:
+        return prose
+    wf_section = extract_section(body, "标准工作流", "核心工作流", "工作流程", "执行步骤", "执行规则")
+    wf_bullets = extract_bullets(wf_section, limit=2)
+    if wf_bullets:
+        return f"业务目标与上下文（起始步骤：{wf_bullets[0]}）"
+    return "用户业务目标描述与相关结构化上下文数据"
 
 
-def extract_output(body: str) -> str:
-    section = extract_section(body, "Output", "输出", "Outputs")
-    bullets = extract_bullets(section, limit=3)
-    return " | ".join(bullets) if bullets else section[:150]
+def extract_output(body: str, frontmatter: Optional[Dict] = None) -> str:
+    typed = _schema_summary((frontmatter or {}).get("output_schema"))
+    if typed:
+        return typed
+    section = extract_section(
+        body,
+        "Output",
+        "Outputs",
+        "输出",
+        "输出格式",
+        "标准输出格式",
+        "推荐输出结构",
+        "输出结构",
+        "输出产物",
+        "交付物",
+        "报告结构",
+    )
+    bullets = extract_bullets(section, limit=4)
+    if bullets:
+        return " | ".join(bullets)
+    prose = _prose_fallback(section, 150)
+    if prose:
+        return prose
+    # 扫描顶层编号章节（如 A. 全球销售趋势 | B. 价格段分布 ...）
+    lettered = [
+        h.strip()[:60]
+        for h in re.findall(r"^##\s+([A-Z1-9][\.\、]\s*.+)$", body, re.MULTILINE)
+    ]
+    if lettered:
+        return " | ".join(lettered[:4])
+    return "结构化分析报告与可执行决策建议"
 
 
 def extract_dependencies(body: str) -> str:
@@ -245,8 +377,8 @@ def parse_skill_md(skill_path: Path) -> Optional[SkillInfo]:
     info.compatibility = normalize_compatibility(frontmatter.get("compatibility"))
 
     info.core_function = extract_core_function(body)
-    info.input = extract_input(body)
-    info.output = extract_output(body)
+    info.input = extract_input(body, frontmatter)
+    info.output = extract_output(body, frontmatter)
     info.use_cases = extract_use_cases(body)
     info.dependencies = extract_dependencies(body)
     info.related_skills = extract_related_skills(body)

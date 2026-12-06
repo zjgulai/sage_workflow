@@ -83,6 +83,10 @@ jobs:
           python3 scripts/evaluate_voc_execution_quality.py --check
           python3 scripts/validate_voc_execution_review.py --check
           python3 scripts/evaluate_skill_graph_scales.py --require-s0
+          python3 ../scripts/route_bench.py --tier lexical --gate --threshold 0.94 --out /tmp/ci-route-bench.json
+          if [ -f ../scripts/compile_sanbao_market.py ]; then
+            python3 ../scripts/compile_sanbao_market.py --check
+          fi
           python3 -m unittest discover -s scripts/tests -p 'test_*.py' -v
           PYTHONPATH=.. npx --yes pyright@1.1.411 \
             scripts/_common.py \
