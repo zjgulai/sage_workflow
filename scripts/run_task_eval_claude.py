@@ -239,7 +239,7 @@ def usage_summary(cli_result: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int, base_url: str | None = None, effort: str = "medium") -> dict[str, Any]:
+def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int, base_url: str | None = None, effort: str = "medium", model: str | None = None) -> dict[str, Any]:
     cmd = [
         "claude",
         "-p",
@@ -254,6 +254,8 @@ def claude_call(prompt: str, schema: dict[str, Any], timeout_seconds: int, base_
         "--json-schema",
         json.dumps(schema, separators=(",", ":")),
     ]
+    if model:
+        cmd.extend(["--model", model])
     env = None
     if base_url:
         import os
@@ -319,12 +321,12 @@ def solver_contract_violations(result: dict[str, Any], contract_version: str) ->
     return violations
 
 
-def solve_arm(args: tuple[Path, str, int, str | None, str, str | None]) -> tuple[str, dict[str, Any], str]:
-    arm_root, arm, timeout_seconds, base_url, effort, cache_nonce = args
+def solve_arm(args: tuple[Path, str, int, str | None, str, str | None, str | None]) -> tuple[str, dict[str, Any], str]:
+    arm_root, arm, timeout_seconds, base_url, effort, cache_nonce, model = args
     prompt = build_solver_prompt(arm_root, cache_nonce)
     schema, contract_version = solver_schema_for_contract(arm_root)
     try:
-        result = claude_call(prompt, schema, timeout_seconds, base_url, effort)
+        result = claude_call(prompt, schema, timeout_seconds, base_url, effort, model)
     except Exception as exc:
         result = {"error": f"unhandled_solver_exception: {type(exc).__name__}: {exc}"}
     result["prompt_sha256"] = sha256_text(prompt)
@@ -361,7 +363,7 @@ def new_solve_record(args: argparse.Namespace, tid: str, run_id: str, started: s
         "completed_at": None,
         "executor": {
             "kind": "claude_cli_print",
-            "model": "configured default",
+            "model": args.model or "configured default",
             "arm_parallelism": args.parallel,
             "anthropic_base_url_override": bool(args.base_url),
             "effort": args.effort,
@@ -393,6 +395,7 @@ def solve(args: argparse.Namespace) -> int:
         record.setdefault("executor", {})["cache_isolated"] = bool(args.cache_isolated)
         record["executor"]["arm_parallelism"] = args.parallel
         record["executor"]["effort"] = args.effort
+        record["executor"]["model"] = args.model or "configured default"
     else:
         record = new_solve_record(args, tid, run_id, started)
     write_json(out_path, record)
@@ -408,7 +411,7 @@ def solve(args: argparse.Namespace) -> int:
             skipped.append(arm)
             continue
         cache_nonce = f"{run_id}:{arm}" if args.cache_isolated else None
-        arm_jobs.append((arm_root, arm, args.timeout_seconds, args.base_url, args.effort, cache_nonce))
+        arm_jobs.append((arm_root, arm, args.timeout_seconds, args.base_url, args.effort, cache_nonce, args.model))
 
     if arm_jobs:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.parallel) as pool:
@@ -516,7 +519,7 @@ def judge(args: argparse.Namespace) -> int:
     labels = ["X", "Y", "Z"]
     blind = {label: arm for label, arm in zip(labels, arms)}
     prompt = build_judge_prompt(run, task, blind)
-    result = claude_call(prompt, JUDGE_SCHEMA, args.timeout_seconds, args.base_url, args.effort)
+    result = claude_call(prompt, JUDGE_SCHEMA, args.timeout_seconds, args.base_url, args.effort, args.model)
     result["prompt_sha256"] = sha256_text(prompt)
     result["prompt_chars"] = len(prompt)
 
@@ -546,6 +549,7 @@ def main() -> int:
     solve_parser.add_argument("--timeout-seconds", type=int, default=1800)
     solve_parser.add_argument("--base-url", default=None)
     solve_parser.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
+    solve_parser.add_argument("--model", default=None)
     solve_parser.add_argument("--resume", action="store_true")
     solve_parser.add_argument("--cache-isolated", action="store_true")
     solve_parser.set_defaults(func=solve)
@@ -555,6 +559,7 @@ def main() -> int:
     judge_parser.add_argument("--timeout-seconds", type=int, default=1800)
     judge_parser.add_argument("--base-url", default=None)
     judge_parser.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
+    judge_parser.add_argument("--model", default=None)
     judge_parser.set_defaults(func=judge)
     args = parser.parse_args()
     return int(args.func(args))
