@@ -334,3 +334,20 @@ ledger 辅助读数：
 3. 两个 checklist 继续保持 `incubating`。
 4. 不晋升到 `skills/`。
 5. 下一步只应补 hard-negative 与相邻正例行为证据。
+
+### Hard-negative 验证方案
+
+hard-negative 与相邻正例验证方案已设计。证据文件：
+
+- `docs/plans/2026-12-06-crisis-checklist-hard-negative-plan.md`
+
+结论：
+
+1. 本轮只设计方案和预算。
+2. 本轮没有执行 solver。
+3. 本轮没有执行 judge。
+4. 完整四场景参考预算为 13.7709 USD。
+5. 只跑两个正例的参考预算为 8.6068 USD。
+6. 执行前必须先确认 executor model pinning 方案。
+7. 两个 checklist 继续保持 `incubating`。
+8. 不晋升到 `skills/`。

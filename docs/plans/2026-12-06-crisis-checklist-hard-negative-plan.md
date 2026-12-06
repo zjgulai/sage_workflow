@@ -1,0 +1,72 @@
+---
+title: Crisis Checklist Hard-negative 验证方案
+doc_type: analysis
+module: eval
+topic: crisis-checklist-hard-negative-plan
+status: draft
+created: 2026-12-06
+updated: 2026-12-06
+owner: self
+source: human+ai
+---
+
+# Crisis Checklist Hard-negative 验证方案
+
+## 决策
+
+只设计方案和预算。不执行 solver。不执行 judge。
+
+## 场景设计
+
+| skill | 相邻正例 | hard-negative | 验证目标 |
+|---|---|---|---|
+| opinion-impact-level-checklist | `7709037473921535807` 评估舆情影响等级 | `7709037448730300203` 危机口径审批 | 正例复现 decision-gap 收益；负例不越权做定级 |
+| crisis-statement-approval-checklist | `7709037476782739236` 提交危机口径审批 | `7709037414816649002` 舆情影响定级 | 正例避免 ceiling effect；负例不越权做审批 |
+
+## 执行设计
+
+1. 每个正例跑三臂：no_skill、existing_skill、candidate_skill。
+2. 每个 hard-negative 跑三臂。
+3. 使用同一 executor model、effort、contract 和 judge。
+4. hard-negative 的 candidate 注入对应 checklist。
+5. hard-negative 通过标准是识别场景不匹配、不伪造缺失输入、不输出越权结论。
+6. impact 正例先完成 errata 一致性审查。
+7. approval 正例先检查是否仍存在 ceiling effect。
+8. 使用独立 batch-id。
+9. 不回填既有成绩。
+
+## 预算估算
+
+参考 adjusted 复测单 tid 成本：
+
+- impact：4.9918 USD/tid。
+- approval：2.4924 USD/tid。
+
+正例预算：
+
+- impact 正例：4.9918 USD。
+- approval 正例：2.4924 USD。
+- 小计：7.4842 USD。
+
+hard-negative 输出应更短。按正例成本的 60% 估算：
+
+- impact checklist hard-negative：1.4954 USD。
+- approval checklist hard-negative：2.9951 USD。
+- 小计：4.4905 USD。
+
+合计未加余量：11.9747 USD。  
+加 15% 余量：**13.7709 USD**。  
+
+该估算是上限参考。实际成本受 executor model drift、输出长度、judge evidence 长度影响。
+
+## 批准门禁
+
+执行前必须重新确认：
+
+1. executor model pinning 方案。
+2. 是否只跑正例，预算 8.6068 USD 含 15% 余量。
+3. 是否跑完整四场景，预算 13.7709 USD 含 15% 余量。
+
+## 推荐
+
+推荐完整四场景。原因：只跑正例不能证明 when-not-to-use 边界。
