@@ -11,12 +11,22 @@
 
 | skill | version | 归位专家 |
 |---|---|---|
+| `com-knowledge-extractor` | 1.0.0 | AGT-006, AGT-046, AGT-048 |
+| `data-web-scrapy-designer` | 1.0.0 | AGT-046, AGT-047 |
 | `file-history-manager` | 1.0.0 | AGT-031 |
+| `kee-anchor-based-text-splitter` | 1.0.0 | AGT-048 |
 | `kee-knowledge-similarity-analyzer` | 1.0.0 | AGT-048 |
 | `kee-mece-knowledge-extractor` | 1.0.0 | AGT-048 |
 | `kee-semantic-bucketer` | 1.0.0 | AGT-048 |
 | `kee-semantic-density-analyzer` | 1.0.0 | AGT-048 |
+| `kee-semantic-document-chunker` | 1.0.0 | AGT-048 |
+| `kee-taxonomy-normalizer` | 1.0.0 | AGT-028, AGT-045, AGT-048 |
 | `lute-llm-tech-research` | 1.0.0 | AGT-048 |
+| `lute-skills-creator` | 3.1.0 | AGT-048 |
+| `lute-skills-doctor` | 1.0.0 | AGT-048 |
+| `lute-skills-eval` | 2.1.0 | AGT-048 |
+| `lute-skills-manage` | 1.0.0 | AGT-002, AGT-048 |
+| `lute-skills-opt` | 2.0.0 | AGT-048 |
 
 ## 待物化供给（30 项，P4 物化后并入）
 

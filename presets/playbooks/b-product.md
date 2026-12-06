@@ -13,7 +13,10 @@
 |---|---|---|
 | `cbec-ai-product-designer` | 1.0.0 | AGT-009, AGT-010 |
 | `cbec-amazon-listing-expert` | 1.0.0 | AGT-022 |
+| `cbec-logo-designer` | 1.0.0 | AGT-029, AGT-031 |
 | `cbec-tech-pack-generator` | 1.0.0 | AGT-010, AGT-011, AGT-044 |
+| `so-amazon-listing-optimizer` | 1.0.0 | AGT-022 |
+| `so-multi-platform-listing-generator` | 1.0.0 | AGT-022, AGT-024 |
 
 ## 待物化供给（17 项，P4 物化后并入）
 

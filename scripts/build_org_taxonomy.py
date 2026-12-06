@@ -27,6 +27,10 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from skills._shared.market_compiler import LUTE_TO_SANBAO_BRIDGE, ALL_LUTE_PREFIXES  # noqa: E402
+
 OUT_PATH = REPO_ROOT / "src/backend/app/data/org_taxonomy.json"
 CACHE_DIR = REPO_ROOT / ".tmp/taxonomy_sources"
 
@@ -112,13 +116,67 @@ def clip(s, n=160):
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def _build_lute_skills_list(sanbao_assignments: dict, alias_map: dict, skill_experts_map: dict) -> list[dict]:
+    sanbao_names = set(sanbao_assignments)
+
+    def bridge(name: str):
+        if name in sanbao_names:
+            return name
+        if name in LUTE_TO_SANBAO_BRIDGE and LUTE_TO_SANBAO_BRIDGE[name] in sanbao_names:
+            return LUTE_TO_SANBAO_BRIDGE[name]
+        if name in alias_map and alias_map[name] in sanbao_names:
+            return alias_map[name]
+        for p in ALL_LUTE_PREFIXES:
+            if name.startswith(p) and name[len(p):] in sanbao_names:
+                return name[len(p):]
+        return None
+
+    lute_skills = []
+    with open(REPO_ROOT / "layout/skills_structure.csv", newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            canon = bridge(row["name"])
+            hit = sanbao_assignments.get(canon) if canon else None
+            bridged = hit.get("roles", []) if hit else []
+            extra = [e for e in skill_experts_map.get(row["name"], []) if e not in bridged]
+            lute_skills.append({
+                "name": row["name"],
+                "business_domain": row.get("business_domain", ""),
+                "tech_type": row.get("tech_type", ""),
+                "complexity": row.get("complexity", ""),
+                "description": clip(row.get("description"), 200),
+                "sanbao_name": canon,
+                "scenario": hit.get("scenario") if hit else None,
+                "sub": hit.get("sub") if hit else None,
+                "experts": bridged + extra,
+            })
+    return lute_skills
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--xpert-dir", default=str(Path.home() / "project/xpert"))
     ap.add_argument("--sanbao-snapshot",
                     default=str(Path.home() / "project/Sage_hub/Sanbao/repository-snapshot/packages/capabilities/dsh-overseas-skills"))
     ap.add_argument("--no-gh", action="store_true", help="use cached GitHub files only")
+    ap.add_argument("--in-repo-refresh", action="store_true",
+                    help="refresh lute_skills bridge in existing org_taxonomy.json using only in-repo files")
     args = ap.parse_args()
+
+    if args.in_repo_refresh and OUT_PATH.is_file():
+        existing = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        mappings_path = REPO_ROOT / "scripts/taxonomy_mappings.json"
+        skill_experts_map = (
+            json.loads(mappings_path.read_text(encoding="utf-8")).get("lute_skill_experts", {})
+            if mappings_path.is_file() else {}
+        )
+        existing["lute_skills"] = _build_lute_skills_list(
+            existing.get("sanbao_assignments", {}), {}, skill_experts_map
+        )
+        existing.setdefault("meta", {}).setdefault("counts", {})["lute_skills"] = len(existing["lute_skills"])
+        OUT_PATH.write_text(json.dumps(existing, ensure_ascii=False, indent=1), encoding="utf-8")
+        bridged_cnt = sum(1 for s in existing["lute_skills"] if s.get("sanbao_name"))
+        print(f"refreshed {OUT_PATH} lute_skills={len(existing['lute_skills'])} bridged={bridged_cnt}")
+        return
 
     xpert = Path(args.xpert_dir)
     snap = Path(args.sanbao_snapshot)
@@ -218,44 +276,11 @@ def main() -> None:
                       for s2, subs in sorted(tree.items())]
 
     # ---- L5 lute skills ----
-    # 名桥接（机械层）：lute 前缀名 → Sanbao canonical → 继承 scenario/sub/experts
     alias_map = {}
     alias_path = snap / "scripts/81-mapping.json"
     if alias_path.is_file():
         alias_map = json.loads(alias_path.read_text(encoding="utf-8")).get("aliases", {})
-    sanbao_names = set(sanbao_assignments)
-    PREFIXES = ("cbec-", "mkt-", "da-", "bm-", "kee-", "seo-", "voc-", "lute-skills-",
-                "lute-skills-creator-", "lute-skills-eval-", "lute-skills-opt-",
-                "lute-skills-manage-", "lute-")
-
-    def bridge(name: str):
-        if name in sanbao_names:
-            return name
-        if name in alias_map and alias_map[name] in sanbao_names:
-            return alias_map[name]
-        for p in PREFIXES:
-            if name.startswith(p) and name[len(p):] in sanbao_names:
-                return name[len(p):]
-        return None
-
-    lute_skills = []
-    with open(REPO_ROOT / "layout/skills_structure.csv", newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            canon = bridge(row["name"])
-            hit = sanbao_assignments.get(canon) if canon else None
-            bridged = hit.get("roles", []) if hit else []
-            extra = [e for e in skill_experts_map.get(row["name"], []) if e not in bridged]
-            lute_skills.append({
-                "name": row["name"],
-                "business_domain": row.get("business_domain", ""),
-                "tech_type": row.get("tech_type", ""),
-                "complexity": row.get("complexity", ""),
-                "description": clip(row.get("description"), 200),
-                "sanbao_name": canon,
-                "scenario": hit.get("scenario") if hit else None,
-                "sub": hit.get("sub") if hit else None,
-                "experts": bridged + extra,
-            })
+    lute_skills = _build_lute_skills_list(sanbao_assignments, alias_map, skill_experts_map)
 
     out = {
         "meta": {

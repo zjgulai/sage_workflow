@@ -11,8 +11,10 @@
 
 | skill | version | 归位专家 |
 |---|---|---|
+| `bm-brand-voice-extractor` | 1.0.0 | AGT-028, AGT-029, AGT-030 |
 | `bm-marketing-content-suite` | 1.0.0 | AGT-030, AGT-031 |
 | `bm-viral-video-analyzer` | 1.0.0 | AGT-031, AGT-035 |
+| `da-social-sentiment-tracker` | 1.0.2 | AGT-029, AGT-038 |
 | `mkt-copywriting` | 1.0.0 | AGT-030 |
 | `mkt-social-content` | 1.0.0 | AGT-030, AGT-031 |
 

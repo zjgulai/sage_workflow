@@ -11,7 +11,9 @@
 
 | skill | version | 归位专家 |
 |---|---|---|
-| （本家族暂无已安装 lute skill，供给在 pending_supply） | - | - |
+| `scm-inventory-forecaster` | 1.0.0 | AGT-016, AGT-017 |
+| `scm-logistics-optimizer` | 1.0.0 | AGT-019, AGT-020 |
+| `scm-main-hub` | 2.0.0 | AGT-016, AGT-019 |
 
 ## 待物化供给（12 项，P4 物化后并入）
 

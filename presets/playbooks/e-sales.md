@@ -11,8 +11,10 @@
 
 | skill | version | 归位专家 |
 |---|---|---|
+| `ecom-promo-analysis` | 1.1.0 | AGT-026, AGT-035 |
 | `mkt-cro-optimization` | 1.0.0 | AGT-010, AGT-023 |
 | `mkt-launch-strategy` | 1.0.0 | AGT-029, AGT-035 |
+| `mkt-main-hub` | 2.0.0 | AGT-030, AGT-032 |
 
 ## 待物化供给（30 项，P4 物化后并入）
 

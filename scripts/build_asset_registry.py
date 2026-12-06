@@ -163,14 +163,14 @@ def scan_xpert(xpert_skills_dir: Path):
                 pass
         tid = meta.get("tid") or tid_dir.name
         entries.append({
-            "id": f"skill/xpert-{tid}",
-            "kind": "skill",
+            "id": f"evidence-pack/xpert-{tid}",
+            "kind": "evidence-pack",
             "name": f"xpert-{tid}",
             "title": meta.get("三级skill") or meta.get("二级skill") or tid,
             "description": (meta.get("skill描述") or "")[:500],
             "version": "1.0.0",
-            "state": "pending-promotion",
-            "spec_compliance": "pending-retrofit",
+            "state": "registered",
+            "spec_compliance": "evidence-pack-v1",
             "promotion_batch": "xpert-wave-01",
             "source": "xpert-answers",
             "path": f"xpert-skills/{tid_dir.name}",
@@ -302,9 +302,43 @@ def build_collections(args, sanbao_name_count: int = 0) -> list:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-external", action="store_true", help="只扫描本仓目录")
+    ap.add_argument("--refresh-local", action="store_true",
+                    help="保留已有外部条目与 collections，刷新本仓四目录与 Sanbao 对齐状态")
     for key, default in DEFAULTS.items():
         ap.add_argument(f"--{key.replace('_', '-')}-dir", dest=key, default=str(default))
     args = ap.parse_args()
+
+    if args.refresh_local and OUT_PATH.is_file():
+        prev = yaml.safe_load(OUT_PATH.read_text(encoding="utf-8")) or {}
+        ext_assets = [
+            a for a in (prev.get("assets") or [])
+            if a.get("source") in ("paper2skills-vault", "sanbao-catalog")
+        ]
+        local_assets = []
+        for d, state in LUTE_DIRS:
+            local_assets.extend(scan_skill_dirs(REPO_ROOT / d, state, "lute-native"))
+        local_assets.extend(scan_xpert(REPO_ROOT / "xpert-skills"))
+        assets = local_assets + ext_assets
+        if ALIGNMENT_PATH.is_file():
+            align = json.loads(ALIGNMENT_PATH.read_text(encoding="utf-8")).get("entries", {})
+            for a in assets:
+                if a.get("source") == "sanbao-catalog" and a["name"] in align:
+                    e = align[a["name"]]
+                    a["alignment_status"] = e.get("status")
+                    a["canonical_path"] = (e.get("canonical") or {}).get("path")
+                    if e.get("status") == "already-in-lute":
+                        a["state"] = "materialized-in-lute"
+        prev["assets"] = assets
+        prev.setdefault("meta", {})["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        with OUT_PATH.open("w", encoding="utf-8") as f:
+            yaml.safe_dump(prev, f, allow_unicode=True, sort_keys=False, width=120)
+        by_kind = {}
+        by_state = {}
+        for a in assets:
+            by_kind[a["kind"]] = by_kind.get(a["kind"], 0) + 1
+            by_state[a["state"]] = by_state.get(a["state"], 0) + 1
+        print(f"refreshed {OUT_PATH} assets={len(assets)} kind={by_kind} state={by_state}")
+        return
 
     assets = []
     for d, state in LUTE_DIRS:

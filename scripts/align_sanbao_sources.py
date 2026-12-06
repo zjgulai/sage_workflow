@@ -28,10 +28,15 @@
 import argparse
 import json
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from skills._shared.market_compiler import LUTE_TO_SANBAO_BRIDGE, ALL_LUTE_PREFIXES  # noqa: E402
+
 OUT_PATH = REPO_ROOT / "assets/sanbao-alignment.json"
 
 HOME = Path.home()
@@ -226,6 +231,76 @@ def load_rename_events(trial_home: Path):
     return names
 
 
+def _build_lute_native_map() -> dict[str, str]:
+    """Map Sanbao canonical/bridged skill names -> existing Lute `skills/<dir>`."""
+    skills_dir = REPO_ROOT / "skills"
+    mapping: dict[str, str] = {}
+    if not skills_dir.is_dir():
+        return mapping
+    for d in sorted(skills_dir.iterdir()):
+        if not d.is_dir() or not (d / "SKILL.md").is_file():
+            continue
+        lname = d.name
+        mapping[lname] = f"skills/{lname}"
+        if lname in LUTE_TO_SANBAO_BRIDGE:
+            mapping[LUTE_TO_SANBAO_BRIDGE[lname]] = f"skills/{lname}"
+        for p in ALL_LUTE_PREFIXES:
+            if lname.startswith(p):
+                mapping.setdefault(lname[len(p):], f"skills/{lname}")
+    return mapping
+
+
+def _enrich_existing_alignment(out_path: Path) -> None:
+    """Deterministically disambiguate existing `sanbao-alignment.json` using Lute-81 bridge & root priority."""
+    data = json.loads(out_path.read_text(encoding="utf-8"))
+    entries = data.get("entries", {})
+    lute_map = _build_lute_native_map()
+    tier_order = ("sage-pilot", "skill-lib-genspark", "voa-accio", "sanbao-backup-pre81", "sanbao-backup-intake")
+
+    counts = {"already-in-lute": 0, "governed": 0, "resolved": 0, "ambiguous": 0, "missing": 0}
+    for name, entry in entries.items():
+        n = norm(name)
+        lute_rel = lute_map.get(name) or lute_map.get(n)
+        if lute_rel:
+            entry["status"] = "already-in-lute"
+            entry["canonical"] = {"path": lute_rel, "via": "lute-native-bridge"}
+        elif entry.get("governed"):
+            entry["status"] = "governed"
+        else:
+            cands = entry.get("candidates") or []
+            non_qoder = [c for c in cands if c.get("root") != "skill-lib-qoder"]
+            picked = None
+            for root_tag in tier_order:
+                hits = [c for c in non_qoder if c.get("root") == root_tag]
+                if len(hits) == 1:
+                    picked = (hits[0]["path"], f"tier-priority:{root_tag}")
+                    break
+            if picked is None:
+                career_hits = [c for c in non_qoder if c.get("root") == "career-library"]
+                if len(career_hits) == 1 and len(non_qoder) == 1:
+                    picked = (career_hits[0]["path"], "single-package-candidate")
+            if picked is not None:
+                entry["status"] = "resolved"
+                entry["canonical"] = {"path": picked[0], "via": picked[1]}
+            elif len(cands) == 1:
+                entry["status"] = "resolved"
+                entry["canonical"] = {"path": cands[0]["path"], "via": "single-candidate"}
+            elif len(cands) > 1:
+                entry["status"] = "ambiguous"
+                entry["canonical"] = None
+            else:
+                entry["status"] = "missing"
+                entry["canonical"] = None
+        counts[entry["status"]] = counts.get(entry["status"], 0) + 1
+
+    data.setdefault("meta", {})["counts"] = counts
+    roots_list = data["meta"].get("candidate_roots", [])
+    if "lute-native" not in roots_list:
+        data["meta"]["candidate_roots"] = ["lute-native", *roots_list]
+    out_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"enriched {out_path} -> {counts}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sanbao-manifest-dir", dest="sanbao_manifest", default=str(DEFAULTS["sanbao_manifest"]))
@@ -235,7 +310,13 @@ def main():
     ap.add_argument("--voa-dir", dest="voa", default=str(DEFAULTS["voa"]))
     ap.add_argument("--sage-pilot-dir", dest="sage_pilot", default=str(DEFAULTS["sage_pilot"]))
     ap.add_argument("--out", default=str(OUT_PATH))
+    ap.add_argument("--enrich-existing", action="store_true",
+                    help="Disambiguate existing alignment JSON in-place with Lute-81 bridge and tier precedence")
     args = ap.parse_args()
+
+    if args.enrich_existing and Path(args.out).is_file():
+        _enrich_existing_alignment(Path(args.out))
+        return
 
     sanbao = load_sanbao(Path(args.sanbao_manifest))
     print(f"sanbao names: {len(sanbao)}")
