@@ -1,0 +1,420 @@
+{
+ "tid": "7709037508730277673",
+ "entity": "棉朵BloomBaby",
+ "company": "棉朵（上海）母婴科技有限公司",
+ "monitor_date": "2026-12-06",
+ "monitor_end": "2026-12-06T21:00:00",
+ "partitions": 12,
+ "stores": 29,
+ "slots": 28,
+ "orders": 664,
+ "coverage_rows": 2836,
+ "riders": 114,
+ "anomaly": {
+  "unassigned": 33,
+  "assign_timeout": 114,
+  "pickup_stuck": 23,
+  "rider_overload": 33,
+  "cross": 79,
+  "cancel": 73,
+  "urge": 79
+ },
+ "gap_cells": 8,
+ "gap_cell_total": 135,
+ "peak_cell_intransit": 22,
+ "risk": {
+  "红色分区": 4,
+  "橙色分区": 4,
+  "黄色分区": 3,
+  "绿色分区": 1
+ },
+ "overflow_rows": 8,
+ "overloaded_riders": 7,
+ "total_distance_km": 3280.79,
+ "thresholds": {
+  "assign_limit": 30,
+  "pickup_limit": 15,
+  "load_cap": 3,
+  "red": {
+   "load": 1.3,
+   "gap": 5,
+   "unassigned": 5,
+   "stuck_and_load": [
+    4,
+    1.15
+   ]
+  },
+  "orange": {
+   "load": 1.15,
+   "gap": 2,
+   "timeout": 10,
+   "stuck": 3,
+   "cross": 10
+  },
+  "yellow": {
+   "exc": 15,
+   "urge": 10
+  }
+ },
+ "per_partition": {
+  "SH-P01": {
+   "orders": 80,
+   "valid": 73,
+   "unassigned": 6,
+   "assign_timeout": 17,
+   "pickup_stuck": 2,
+   "rider_overload": 4,
+   "cross": 14,
+   "cancel": 7,
+   "urge": 5,
+   "v_lunch": 20,
+   "v_dinner": 17,
+   "cap_lunch": 15,
+   "cap_dinner": 18,
+   "gap_lunch": 5,
+   "gap_dinner": 0,
+   "load": 1.3333333333333333,
+   "risk": "红色分区",
+   "peak_slots": [
+    "11:45",
+    "20:30"
+   ]
+  },
+  "SH-P02": {
+   "orders": 76,
+   "valid": 70,
+   "unassigned": 5,
+   "assign_timeout": 11,
+   "pickup_stuck": 1,
+   "rider_overload": 3,
+   "cross": 15,
+   "cancel": 6,
+   "urge": 8,
+   "v_lunch": 10,
+   "v_dinner": 21,
+   "cap_lunch": 12,
+   "cap_dinner": 15,
+   "gap_lunch": 0,
+   "gap_dinner": 6,
+   "load": 1.4,
+   "risk": "红色分区",
+   "peak_slots": [
+    "13:00",
+    "20:45"
+   ]
+  },
+  "SH-P03": {
+   "orders": 51,
+   "valid": 45,
+   "unassigned": 3,
+   "assign_timeout": 8,
+   "pickup_stuck": 2,
+   "rider_overload": 2,
+   "cross": 5,
+   "cancel": 6,
+   "urge": 9,
+   "v_lunch": 12,
+   "v_dinner": 20,
+   "cap_lunch": 15,
+   "cap_dinner": 18,
+   "gap_lunch": 0,
+   "gap_dinner": 2,
+   "load": 1.1111111111111112,
+   "risk": "橙色分区",
+   "peak_slots": [
+    "12:30",
+    "20:30"
+   ]
+  },
+  "SH-P04": {
+   "orders": 37,
+   "valid": 31,
+   "unassigned": 3,
+   "assign_timeout": 5,
+   "pickup_stuck": 2,
+   "rider_overload": 2,
+   "cross": 5,
+   "cancel": 6,
+   "urge": 2,
+   "v_lunch": 9,
+   "v_dinner": 12,
+   "cap_lunch": 12,
+   "cap_dinner": 15,
+   "gap_lunch": 0,
+   "gap_dinner": 0,
+   "load": 0.8,
+   "risk": "黄色分区",
+   "peak_slots": [
+    "12:30",
+    "19:15"
+   ]
+  },
+  "HZ-P01": {
+   "orders": 81,
+   "valid": 71,
+   "unassigned": 4,
+   "assign_timeout": 11,
+   "pickup_stuck": 4,
+   "rider_overload": 8,
+   "cross": 9,
+   "cancel": 10,
+   "urge": 14,
+   "v_lunch": 15,
+   "v_dinner": 18,
+   "cap_lunch": 12,
+   "cap_dinner": 15,
+   "gap_lunch": 3,
+   "gap_dinner": 3,
+   "load": 1.25,
+   "risk": "红色分区",
+   "peak_slots": [
+    "12:45",
+    "18:15"
+   ]
+  },
+  "HZ-P02": {
+   "orders": 46,
+   "valid": 43,
+   "unassigned": 1,
+   "assign_timeout": 11,
+   "pickup_stuck": 4,
+   "rider_overload": 4,
+   "cross": 5,
+   "cancel": 3,
+   "urge": 5,
+   "v_lunch": 11,
+   "v_dinner": 13,
+   "cap_lunch": 15,
+   "cap_dinner": 18,
+   "gap_lunch": 0,
+   "gap_dinner": 0,
+   "load": 0.7333333333333333,
+   "risk": "橙色分区",
+   "peak_slots": [
+    "12:30",
+    "19:30"
+   ]
+  },
+  "HZ-P03": {
+   "orders": 39,
+   "valid": 33,
+   "unassigned": 1,
+   "assign_timeout": 9,
+   "pickup_stuck": 2,
+   "rider_overload": 2,
+   "cross": 2,
+   "cancel": 6,
+   "urge": 5,
+   "v_lunch": 14,
+   "v_dinner": 11,
+   "cap_lunch": 12,
+   "cap_dinner": 15,
+   "gap_lunch": 2,
+   "gap_dinner": 0,
+   "load": 1.1666666666666667,
+   "risk": "橙色分区",
+   "peak_slots": [
+    "12:30",
+    "20:45"
+   ]
+  },
+  "HZ-P04": {
+   "orders": 43,
+   "valid": 36,
+   "unassigned": 1,
+   "assign_timeout": 5,
+   "pickup_stuck": 1,
+   "rider_overload": 2,
+   "cross": 5,
+   "cancel": 7,
+   "urge": 2,
+   "v_lunch": 9,
+   "v_dinner": 12,
+   "cap_lunch": 12,
+   "cap_dinner": 15,
+   "gap_lunch": 0,
+   "gap_dinner": 0,
+   "load": 0.8,
+   "risk": "绿色分区",
+   "peak_slots": [
+    "11:45",
+    "19:15"
+   ]
+  },
+  "NJ-P01": {
+   "orders": 47,
+   "valid": 43,
+   "unassigned": 2,
+   "assign_timeout": 7,
+   "pickup_stuck": 0,
+   "rider_overload": 1,
+   "cross": 5,
+   "cancel": 4,
+   "urge": 4,
+   "v_lunch": 11,
+   "v_dinner": 14,
+   "cap_lunch": 12,
+   "cap_dinner": 15,
+   "gap_lunch": 0,
+   "gap_dinner": 0,
+   "load": 0.9333333333333333,
+   "risk": "黄色分区",
+   "peak_slots": [
+    "11:45",
+    "19:00"
+   ]
+  },
+  "NJ-P02": {
+   "orders": 73,
+   "valid": 66,
+   "unassigned": 3,
+   "assign_timeout": 16,
+   "pickup_stuck": 0,
+   "rider_overload": 2,
+   "cross": 7,
+   "cancel": 7,
+   "urge": 10,
+   "v_lunch": 16,
+   "v_dinner": 22,
+   "cap_lunch": 12,
+   "cap_dinner": 15,
+   "gap_lunch": 4,
+   "gap_dinner": 7,
+   "load": 1.4666666666666666,
+   "risk": "红色分区",
+   "peak_slots": [
+    "12:15",
+    "19:45"
+   ]
+  },
+  "NJ-P03": {
+   "orders": 45,
+   "valid": 38,
+   "unassigned": 1,
+   "assign_timeout": 6,
+   "pickup_stuck": 3,
+   "rider_overload": 3,
+   "cross": 5,
+   "cancel": 7,
+   "urge": 11,
+   "v_lunch": 7,
+   "v_dinner": 11,
+   "cap_lunch": 12,
+   "cap_dinner": 15,
+   "gap_lunch": 0,
+   "gap_dinner": 0,
+   "load": 0.7333333333333333,
+   "risk": "橙色分区",
+   "peak_slots": [
+    "12:15",
+    "18:30"
+   ]
+  },
+  "NJ-P04": {
+   "orders": 46,
+   "valid": 42,
+   "unassigned": 3,
+   "assign_timeout": 8,
+   "pickup_stuck": 2,
+   "rider_overload": 0,
+   "cross": 2,
+   "cancel": 4,
+   "urge": 4,
+   "v_lunch": 10,
+   "v_dinner": 14,
+   "cap_lunch": 12,
+   "cap_dinner": 15,
+   "gap_lunch": 0,
+   "gap_dinner": 0,
+   "load": 0.9333333333333333,
+   "risk": "黄色分区",
+   "peak_slots": [
+    "13:30",
+    "19:15"
+   ]
+  }
+ },
+ "gap_plan": [
+  {
+   "pid": "SH-P01",
+   "group": "午高峰",
+   "slot": "11:45",
+   "intransit": 20,
+   "cap": 15,
+   "gap": 5,
+   "take": "SH-P04"
+  },
+  {
+   "pid": "SH-P02",
+   "group": "晚高峰",
+   "slot": "20:45",
+   "intransit": 21,
+   "cap": 15,
+   "gap": 6,
+   "take": "SH-P01"
+  },
+  {
+   "pid": "SH-P03",
+   "group": "晚高峰",
+   "slot": "20:30",
+   "intransit": 20,
+   "cap": 18,
+   "gap": 2,
+   "take": "SH-P04"
+  },
+  {
+   "pid": "HZ-P01",
+   "group": "午高峰",
+   "slot": "12:45",
+   "intransit": 15,
+   "cap": 12,
+   "gap": 3,
+   "take": "HZ-P02"
+  },
+  {
+   "pid": "HZ-P01",
+   "group": "晚高峰",
+   "slot": "18:15",
+   "intransit": 18,
+   "cap": 15,
+   "gap": 3,
+   "take": "HZ-P03"
+  },
+  {
+   "pid": "HZ-P03",
+   "group": "午高峰",
+   "slot": "12:30",
+   "intransit": 14,
+   "cap": 12,
+   "gap": 2,
+   "take": "HZ-P04"
+  },
+  {
+   "pid": "NJ-P02",
+   "group": "午高峰",
+   "slot": "12:15",
+   "intransit": 16,
+   "cap": 12,
+   "gap": 4,
+   "take": "NJ-P03"
+  },
+  {
+   "pid": "NJ-P02",
+   "group": "晚高峰",
+   "slot": "19:45",
+   "intransit": 22,
+   "cap": 15,
+   "gap": 7,
+   "take": "NJ-P03"
+  }
+ ],
+ "attachments": [
+  "附件01_监控任务书与口径规则.xlsx",
+  "附件02_分区门店与时段台账.xlsx",
+  "附件03_即时订单分配台账.xlsx",
+  "附件04_骑手运力台账.xlsx",
+  "附件05_风险分级与升级规则矩阵.xlsx"
+ ],
+ "deliverable": "即时订单分配监控报告.xlsx",
+ "formula_semantics_max_error": 1.0244548320770264e-08
+}

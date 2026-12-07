@@ -1,0 +1,801 @@
+{
+ "tid": "7709037461355220777",
+ "scenario": "棉朵BloomBaby商品/供应商主数据专项质检：重复档案合并+关键字段缺失+跨表冲突+规格单位不一致",
+ "project": "MDM-DQ-2026-Q4",
+ "snapshot_date": "2026-11-30",
+ "meta": {
+  "meta_hit": false,
+  "skill_desc": "",
+  "roles": "",
+  "ability_options": "",
+  "ability_pick": []
+ },
+ "scope": {
+  "physical_products": 300,
+  "erp_rows": 360,
+  "pim_rows": 297,
+  "supplier_canonical": 80,
+  "supplier_rows": 98,
+  "mapping_rows": 421,
+  "total_records": 1176,
+  "matched_pim": 285,
+  "pim_only": 12,
+  "erp_only": 15,
+  "match_rate_pct": 95.0
+ },
+ "duplicates": {
+  "product_clusters": 48,
+  "product_exact_clusters": 28,
+  "product_fuzzy_clusters": 20,
+  "product_rows_in_clusters": 108,
+  "product_duplicate_excess": 60,
+  "supplier_clusters": 14,
+  "supplier_exact_clusters": 6,
+  "supplier_fuzzy_clusters": 8,
+  "supplier_rows_in_clusters": 32,
+  "supplier_duplicate_excess": 18,
+  "total_duplicate_excess": 78,
+  "product_cluster_details": [
+   {
+    "cluster_id": "PC-001",
+    "survivor": "ERP-P0008",
+    "duplicates": [
+     "ERP-P0301"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-002",
+    "survivor": "ERP-P0013",
+    "duplicates": [
+     "ERP-P0302"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-003",
+    "survivor": "ERP-P0018",
+    "duplicates": [
+     "ERP-P0303"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-004",
+    "survivor": "ERP-P0023",
+    "duplicates": [
+     "ERP-P0304"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-005",
+    "survivor": "ERP-P0028",
+    "duplicates": [
+     "ERP-P0305"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-006",
+    "survivor": "ERP-P0033",
+    "duplicates": [
+     "ERP-P0306"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-007",
+    "survivor": "ERP-P0038",
+    "duplicates": [
+     "ERP-P0307"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-008",
+    "survivor": "ERP-P0043",
+    "duplicates": [
+     "ERP-P0308"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-009",
+    "survivor": "ERP-P0048",
+    "duplicates": [
+     "ERP-P0309"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-010",
+    "survivor": "ERP-P0053",
+    "duplicates": [
+     "ERP-P0310"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-011",
+    "survivor": "ERP-P0058",
+    "duplicates": [
+     "ERP-P0311"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-012",
+    "survivor": "ERP-P0063",
+    "duplicates": [
+     "ERP-P0312"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-013",
+    "survivor": "ERP-P0068",
+    "duplicates": [
+     "ERP-P0313"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-014",
+    "survivor": "ERP-P0073",
+    "duplicates": [
+     "ERP-P0314"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-015",
+    "survivor": "ERP-P0078",
+    "duplicates": [
+     "ERP-P0315"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-016",
+    "survivor": "ERP-P0083",
+    "duplicates": [
+     "ERP-P0316"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-017",
+    "survivor": "ERP-P0088",
+    "duplicates": [
+     "ERP-P0317"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-018",
+    "survivor": "ERP-P0093",
+    "duplicates": [
+     "ERP-P0318"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-019",
+    "survivor": "ERP-P0098",
+    "duplicates": [
+     "ERP-P0319"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-020",
+    "survivor": "ERP-P0103",
+    "duplicates": [
+     "ERP-P0320"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-021",
+    "survivor": "ERP-P0108",
+    "duplicates": [
+     "ERP-P0321"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-022",
+    "survivor": "ERP-P0113",
+    "duplicates": [
+     "ERP-P0322"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-023",
+    "survivor": "ERP-P0118",
+    "duplicates": [
+     "ERP-P0323"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-024",
+    "survivor": "ERP-P0123",
+    "duplicates": [
+     "ERP-P0324"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-025",
+    "survivor": "ERP-P0128",
+    "duplicates": [
+     "ERP-P0325"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-026",
+    "survivor": "ERP-P0133",
+    "duplicates": [
+     "ERP-P0326"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-027",
+    "survivor": "ERP-P0138",
+    "duplicates": [
+     "ERP-P0327"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-028",
+    "survivor": "ERP-P0143",
+    "duplicates": [
+     "ERP-P0328"
+    ],
+    "match_type": "精确条码重复",
+    "confidence": 98
+   },
+   {
+    "cluster_id": "PC-029",
+    "survivor": "ERP-P0148",
+    "duplicates": [
+     "ERP-P0329"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-030",
+    "survivor": "ERP-P0153",
+    "duplicates": [
+     "ERP-P0330"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-031",
+    "survivor": "ERP-P0158",
+    "duplicates": [
+     "ERP-P0331"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-032",
+    "survivor": "ERP-P0163",
+    "duplicates": [
+     "ERP-P0332"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-033",
+    "survivor": "ERP-P0168",
+    "duplicates": [
+     "ERP-P0333"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-034",
+    "survivor": "ERP-P0173",
+    "duplicates": [
+     "ERP-P0334"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-035",
+    "survivor": "ERP-P0178",
+    "duplicates": [
+     "ERP-P0335"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-036",
+    "survivor": "ERP-P0183",
+    "duplicates": [
+     "ERP-P0336"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-037",
+    "survivor": "ERP-P0188",
+    "duplicates": [
+     "ERP-P0338",
+     "ERP-P0337"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-038",
+    "survivor": "ERP-P0193",
+    "duplicates": [
+     "ERP-P0339",
+     "ERP-P0340"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-039",
+    "survivor": "ERP-P0198",
+    "duplicates": [
+     "ERP-P0342",
+     "ERP-P0341"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-040",
+    "survivor": "ERP-P0203",
+    "duplicates": [
+     "ERP-P0343",
+     "ERP-P0344"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-041",
+    "survivor": "ERP-P0208",
+    "duplicates": [
+     "ERP-P0346",
+     "ERP-P0345"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-042",
+    "survivor": "ERP-P0213",
+    "duplicates": [
+     "ERP-P0347",
+     "ERP-P0348"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-043",
+    "survivor": "ERP-P0218",
+    "duplicates": [
+     "ERP-P0350",
+     "ERP-P0349"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-044",
+    "survivor": "ERP-P0223",
+    "duplicates": [
+     "ERP-P0351",
+     "ERP-P0352"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-045",
+    "survivor": "ERP-P0228",
+    "duplicates": [
+     "ERP-P0354",
+     "ERP-P0353"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-046",
+    "survivor": "ERP-P0233",
+    "duplicates": [
+     "ERP-P0355",
+     "ERP-P0356"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-047",
+    "survivor": "ERP-P0238",
+    "duplicates": [
+     "ERP-P0358",
+     "ERP-P0357"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   },
+   {
+    "cluster_id": "PC-048",
+    "survivor": "ERP-P0243",
+    "duplicates": [
+     "ERP-P0360",
+     "ERP-P0359"
+    ],
+    "match_type": "模糊规格重复",
+    "confidence": 91
+   }
+  ],
+  "supplier_cluster_details": [
+   {
+    "cluster_id": "SC-001",
+    "survivor": "SUP-0001",
+    "duplicates": [
+     "SUP-0081"
+    ],
+    "match_type": "精确信用代码重复",
+    "confidence": 97
+   },
+   {
+    "cluster_id": "SC-002",
+    "survivor": "SUP-0002",
+    "duplicates": [
+     "SUP-0082"
+    ],
+    "match_type": "精确信用代码重复",
+    "confidence": 97
+   },
+   {
+    "cluster_id": "SC-003",
+    "survivor": "SUP-0004",
+    "duplicates": [
+     "SUP-0084"
+    ],
+    "match_type": "模糊名称重复",
+    "confidence": 90
+   },
+   {
+    "cluster_id": "SC-004",
+    "survivor": "SUP-0005",
+    "duplicates": [
+     "SUP-0085"
+    ],
+    "match_type": "精确信用代码重复",
+    "confidence": 97
+   },
+   {
+    "cluster_id": "SC-005",
+    "survivor": "SUP-0006",
+    "duplicates": [
+     "SUP-0086"
+    ],
+    "match_type": "精确信用代码重复",
+    "confidence": 97
+   },
+   {
+    "cluster_id": "SC-006",
+    "survivor": "SUP-0007",
+    "duplicates": [
+     "SUP-0087"
+    ],
+    "match_type": "精确信用代码重复",
+    "confidence": 97
+   },
+   {
+    "cluster_id": "SC-007",
+    "survivor": "SUP-0008",
+    "duplicates": [
+     "SUP-0088"
+    ],
+    "match_type": "精确信用代码重复",
+    "confidence": 97
+   },
+   {
+    "cluster_id": "SC-008",
+    "survivor": "SUP-0010",
+    "duplicates": [
+     "SUP-0090"
+    ],
+    "match_type": "模糊名称重复",
+    "confidence": 90
+   },
+   {
+    "cluster_id": "SC-009",
+    "survivor": "SUP-0012",
+    "duplicates": [
+     "SUP-0094",
+     "SUP-0093"
+    ],
+    "match_type": "模糊名称重复",
+    "confidence": 90
+   },
+   {
+    "cluster_id": "SC-010",
+    "survivor": "SUP-0013",
+    "duplicates": [
+     "SUP-0095",
+     "SUP-0096"
+    ],
+    "match_type": "模糊名称重复",
+    "confidence": 90
+   },
+   {
+    "cluster_id": "SC-011",
+    "survivor": "SUP-0083",
+    "duplicates": [
+     "SUP-0003"
+    ],
+    "match_type": "模糊名称重复",
+    "confidence": 90
+   },
+   {
+    "cluster_id": "SC-012",
+    "survivor": "SUP-0089",
+    "duplicates": [
+     "SUP-0009"
+    ],
+    "match_type": "模糊名称重复",
+    "confidence": 90
+   },
+   {
+    "cluster_id": "SC-013",
+    "survivor": "SUP-0091",
+    "duplicates": [
+     "SUP-0011",
+     "SUP-0092"
+    ],
+    "match_type": "模糊名称重复",
+    "confidence": 90
+   },
+   {
+    "cluster_id": "SC-014",
+    "survivor": "SUP-0097",
+    "duplicates": [
+     "SUP-0014",
+     "SUP-0098"
+    ],
+    "match_type": "模糊名称重复",
+    "confidence": 90
+   }
+  ]
+ },
+ "missing": {
+  "total_instances": 238,
+  "affected_records": 195,
+  "by_system": {
+   "ERP": 93,
+   "PIM": 56,
+   "SRM": 89
+  },
+  "by_entity": {
+   "ERP商品": 93,
+   "PIM商品": 56,
+   "供应商": 62,
+   "供货关系": 27
+  },
+  "by_system_field": {
+   "ERP|barcode": 24,
+   "ERP|brand": 6,
+   "ERP|case_qty": 10,
+   "ERP|category_l2": 8,
+   "ERP|primary_supplier_id": 9,
+   "ERP|sales_unit": 7,
+   "ERP|spec_qty": 12,
+   "ERP|spec_unit": 9,
+   "ERP|status": 3,
+   "ERP|tax_rate": 5,
+   "PIM|barcode": 11,
+   "PIM|brand": 8,
+   "PIM|category_l2": 7,
+   "PIM|display_title": 3,
+   "PIM|online_status": 2,
+   "PIM|sales_unit": 5,
+   "PIM|spec_qty": 10,
+   "PIM|spec_unit": 6,
+   "PIM|tax_rate": 4,
+   "SRM|contact": 8,
+   "SRM|credit_code": 9,
+   "SRM|lead_time_days": 10,
+   "SRM|moq": 8,
+   "SRM|phone": 7,
+   "SRM|purchase_price": 6,
+   "SRM|qualification_expire": 15,
+   "SRM|qualification_no": 12,
+   "SRM|status": 5,
+   "SRM|supplier_type": 4,
+   "SRM|tax_rate": 5
+  },
+  "by_entity_field": {
+   "ERP商品|barcode": 24,
+   "ERP商品|brand": 6,
+   "ERP商品|case_qty": 10,
+   "ERP商品|category_l2": 8,
+   "ERP商品|primary_supplier_id": 9,
+   "ERP商品|sales_unit": 7,
+   "ERP商品|spec_qty": 12,
+   "ERP商品|spec_unit": 9,
+   "ERP商品|status": 3,
+   "ERP商品|tax_rate": 5,
+   "PIM商品|barcode": 11,
+   "PIM商品|brand": 8,
+   "PIM商品|category_l2": 7,
+   "PIM商品|display_title": 3,
+   "PIM商品|online_status": 2,
+   "PIM商品|sales_unit": 5,
+   "PIM商品|spec_qty": 10,
+   "PIM商品|spec_unit": 6,
+   "PIM商品|tax_rate": 4,
+   "供应商|contact": 8,
+   "供应商|credit_code": 9,
+   "供应商|phone": 7,
+   "供应商|qualification_expire": 15,
+   "供应商|qualification_no": 12,
+   "供应商|status": 2,
+   "供应商|supplier_type": 4,
+   "供应商|tax_rate": 5,
+   "供货关系|lead_time_days": 10,
+   "供货关系|moq": 8,
+   "供货关系|purchase_price": 6,
+   "供货关系|status": 3
+  }
+ },
+ "conflicts": {
+  "total": 154,
+  "by_rule": {
+   "CONF-P01": 8,
+   "CONF-P02": 12,
+   "CONF-P03": 9,
+   "CONF-P04": 22,
+   "CONF-P05": 25,
+   "CONF-P06": 9,
+   "CONF-P07": 12,
+   "CONF-P08": 12,
+   "CONF-R01": 11,
+   "CONF-R02": 12,
+   "CONF-R03": 14,
+   "CONF-R04": 8
+  },
+  "product_conflict_count": 109,
+  "relation_conflict_count": 45,
+  "orphan_reference_count": 11
+ },
+ "unit_standardization": {
+  "total": 61,
+  "affected_erp_rows": 61,
+  "by_rule": {
+   "UNIT-P01": 18,
+   "UNIT-P02": 14,
+   "UNIT-P03": 16,
+   "UNIT-P04": 13
+  }
+ },
+ "issues": {
+  "total": 531,
+  "by_dimension": {
+   "关键字段缺失": 238,
+   "规格单位不一致": 61,
+   "跨表冲突": 154,
+   "重复档案": 78
+  },
+  "by_severity": {
+   "中": 183,
+   "高": 348
+  },
+  "by_rule": {
+   "CONF-P01": 8,
+   "CONF-P02": 12,
+   "CONF-P03": 9,
+   "CONF-P04": 22,
+   "CONF-P05": 25,
+   "CONF-P06": 9,
+   "CONF-P07": 12,
+   "CONF-P08": 12,
+   "CONF-R01": 11,
+   "CONF-R02": 12,
+   "CONF-R03": 14,
+   "CONF-R04": 8,
+   "DUP-P01": 60,
+   "DUP-S01": 18,
+   "MISS-M01": 56,
+   "MISS-P01": 93,
+   "MISS-R01": 27,
+   "MISS-S01": 62,
+   "UNIT-P01": 18,
+   "UNIT-P02": 14,
+   "UNIT-P03": 16,
+   "UNIT-P04": 13
+  },
+  "weighted_points": 2106,
+  "quality_score": 64.2,
+  "sla": {
+   "高": 3,
+   "中": 5,
+   "低": 10
+  }
+ },
+ "sheets": {
+  "deliverable": "商品供应商主数据专项质检报告.xlsx",
+  "names": [
+   "质检总览",
+   "范围与完整性",
+   "重复档案簇",
+   "关键字段缺失明细",
+   "跨表冲突明细",
+   "规格单位异常明细",
+   "问题分级处置台账",
+   "合并建议与主档留存",
+   "规则复算与覆盖率",
+   "口径说明"
+  ],
+  "rows": {
+   "cluster": 62,
+   "missing": 238,
+   "conflict": 154,
+   "unit": 61,
+   "ledger": 531
+  }
+ },
+ "formulas": {
+  "duplicate_excess": "=SUM('重复档案簇'!F4:F65)",
+  "missing_count": "=COUNTA('关键字段缺失明细'!A4:A241)",
+  "conflict_count": "=COUNTA('跨表冲突明细'!A4:A157)",
+  "unit_count": "=COUNTA('规格单位异常明细'!A4:A64)",
+  "weighted_points": "=COUNTIF('问题分级处置台账'!H4:H534,\"高\")*5+COUNTIF('问题分级处置台账'!H4:H534,\"中\")*2+COUNTIF('问题分级处置台账'!H4:H534,\"低\")*1",
+  "quality_score": "=100-B18/(B4*5)*100"
+ }
+}

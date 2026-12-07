@@ -1,0 +1,501 @@
+{
+  "dealers": 12,
+  "skus": 20,
+  "weeks": 8,
+  "window_days": 56,
+  "report_date": "2026-11-08",
+  "window_start": "2026-09-07",
+  "window_end": "2026-11-01",
+  "dealer_sku_cells": 240,
+  "weekly_sales_rows": 1920,
+  "events": {
+    "returns": 58,
+    "transfer_legs": 72,
+    "stockout_weeks": 54
+  },
+  "totals": {
+    "sales_qty": 65449.0,
+    "sales_amt": 5135890.499999999,
+    "begin_qty": 71830.0,
+    "end_qty": 71518.0,
+    "avg_qty": 71674.0,
+    "end_cost_amt": 3801031.9,
+    "stag_cost_amt": 155828.4,
+    "net_stale_share": 0.04099634101992146,
+    "recon_cells": 12,
+    "stag_sku_cells": 15,
+    "overall_turn_days": 61.326284587999815
+  },
+  "grades": {
+    "优秀": 2,
+    "良好": 1,
+    "关注": 6,
+    "风险": 3
+  },
+  "risk_type_counts": {
+    "压货": 3,
+    "滞销": 3,
+    "断货": 4,
+    "数据缺失": 5
+  },
+  "risk_instances": 15,
+  "recon_cells_list": [
+    "D-04|SKU14",
+    "D-04|SKU15",
+    "D-06|SKU10",
+    "D-06|SKU16",
+    "D-06|SKU17",
+    "D-08|SKU12",
+    "D-08|SKU18",
+    "D-09|SKU10",
+    "D-09|SKU16",
+    "D-09|SKU17",
+    "D-12|SKU10",
+    "D-12|SKU16"
+  ],
+  "over_days_dealers": [
+    [
+      "D-08",
+      119.4
+    ],
+    [
+      "D-09",
+      101.1
+    ],
+    [
+      "D-10",
+      118.7
+    ]
+  ],
+  "stale_dealers": [
+    [
+      "D-07",
+      "18.459816%"
+    ],
+    [
+      "D-08",
+      "14.546361%"
+    ],
+    [
+      "D-12",
+      "19.981790%"
+    ]
+  ],
+  "stockout_dealers": [
+    [
+      "D-03",
+      "5.625000%"
+    ],
+    [
+      "D-05",
+      "7.500000%"
+    ],
+    [
+      "D-09",
+      "11.250000%"
+    ],
+    [
+      "D-12",
+      "6.875000%"
+    ]
+  ],
+  "recon_dealers": [
+    [
+      "D-04",
+      2
+    ],
+    [
+      "D-06",
+      3
+    ],
+    [
+      "D-08",
+      2
+    ],
+    [
+      "D-09",
+      3
+    ],
+    [
+      "D-12",
+      2
+    ]
+  ],
+  "per_dealer": [
+    {
+      "id": "D-01",
+      "name": "康贝母婴商贸（华东）",
+      "region": "华东",
+      "level": "战略",
+      "erp": "用友畅捷通T+",
+      "sales_qty": 7898,
+      "sales_amt": 627312.0,
+      "begin_qty": 5588,
+      "end_qty": 5610,
+      "avg_qty": 5599.0,
+      "turn_days": 39.6991643454039,
+      "turn_rate": 1.4106090373280944,
+      "end_cost_amt": 305383.50000000006,
+      "stag_cost_amt": 0.0,
+      "stale_share": 0.0,
+      "stag_skus": 0,
+      "stockout_weeks": 0,
+      "stockout_rate": 0.0,
+      "recon_skus": 0,
+      "risks": [],
+      "grade": "优秀",
+      "suggestion": "保持现行动销与库存政策，纳入下月常规监控"
+    },
+    {
+      "id": "D-02",
+      "name": "优婴实业（华南）",
+      "region": "华南",
+      "level": "核心",
+      "erp": "金蝶云星空",
+      "sales_qty": 7019,
+      "sales_amt": 554423.1000000001,
+      "begin_qty": 4778,
+      "end_qty": 4857,
+      "avg_qty": 4817.5,
+      "turn_days": 38.435674597521015,
+      "turn_rate": 1.4569797612869746,
+      "end_cost_amt": 269620.70000000007,
+      "stag_cost_amt": 0.0,
+      "stale_share": 0.0,
+      "stag_skus": 0,
+      "stockout_weeks": 0,
+      "stockout_rate": 0.0,
+      "recon_skus": 0,
+      "risks": [],
+      "grade": "优秀",
+      "suggestion": "保持现行动销与库存政策，纳入下月常规监控"
+    },
+    {
+      "id": "D-03",
+      "name": "安欣日用百货（华北）",
+      "region": "华北",
+      "level": "核心",
+      "erp": "管家婆分销ERP",
+      "sales_qty": 5741,
+      "sales_amt": 438699.9,
+      "begin_qty": 4031,
+      "end_qty": 3987,
+      "avg_qty": 4009.0,
+      "turn_days": 39.105382337571854,
+      "turn_rate": 1.4320279371414317,
+      "end_cost_amt": 221515.60000000003,
+      "stag_cost_amt": 0.0,
+      "stale_share": 0.0,
+      "stag_skus": 0,
+      "stockout_weeks": 9,
+      "stockout_rate": 0.05625,
+      "recon_skus": 0,
+      "risks": [
+        "断货"
+      ],
+      "grade": "关注",
+      "suggestion": "排查供应链与平台库存同步，优先恢复A类SKU现货，复核断货SKU周恢复情况"
+    },
+    {
+      "id": "D-04",
+      "name": "乐苗商贸（西南）",
+      "region": "西南",
+      "level": "成长",
+      "erp": "秦丝进销存",
+      "sales_qty": 4315,
+      "sales_amt": 342921.5,
+      "begin_qty": 3024,
+      "end_qty": 3089,
+      "avg_qty": 3056.5,
+      "turn_days": 39.66720741599073,
+      "turn_rate": 1.4117454604940292,
+      "end_cost_amt": 170805.9,
+      "stag_cost_amt": 0.0,
+      "stale_share": 0.0,
+      "stag_skus": 0,
+      "stockout_weeks": 0,
+      "stockout_rate": 0.0,
+      "recon_skus": 2,
+      "risks": [
+        "数据缺失"
+      ],
+      "grade": "关注",
+      "suggestion": "核对ERP/出库单/平台三口径差异SKU，补录或更正台账，复核推算销量"
+    },
+    {
+      "id": "D-05",
+      "name": "中贝供应链（华中）",
+      "region": "华中",
+      "level": "核心",
+      "erp": "聚水潭",
+      "sales_qty": 5071,
+      "sales_amt": 394862.70000000007,
+      "begin_qty": 3488,
+      "end_qty": 3472,
+      "avg_qty": 3480.0,
+      "turn_days": 38.43028988365214,
+      "turn_rate": 1.457183908045977,
+      "end_cost_amt": 201514.89999999997,
+      "stag_cost_amt": 0.0,
+      "stale_share": 0.0,
+      "stag_skus": 0,
+      "stockout_weeks": 12,
+      "stockout_rate": 0.075,
+      "recon_skus": 0,
+      "risks": [
+        "断货"
+      ],
+      "grade": "关注",
+      "suggestion": "排查供应链与平台库存同步，优先恢复A类SKU现货，复核断货SKU周恢复情况"
+    },
+    {
+      "id": "D-06",
+      "name": "童乐家商业（东北）",
+      "region": "东北",
+      "level": "成长",
+      "erp": "管家婆分销ERP",
+      "sales_qty": 4526,
+      "sales_amt": 357078.49999999994,
+      "begin_qty": 2996,
+      "end_qty": 3150,
+      "avg_qty": 3073.0,
+      "turn_days": 38.022094564737074,
+      "turn_rate": 1.4728278555157825,
+      "end_cost_amt": 178790.99999999997,
+      "stag_cost_amt": 0.0,
+      "stale_share": 0.0,
+      "stag_skus": 0,
+      "stockout_weeks": 0,
+      "stockout_rate": 0.0,
+      "recon_skus": 3,
+      "risks": [
+        "数据缺失"
+      ],
+      "grade": "关注",
+      "suggestion": "核对ERP/出库单/平台三口径差异SKU，补录或更正台账，复核推算销量"
+    },
+    {
+      "id": "D-07",
+      "name": "美孕选品（华东）",
+      "region": "华东",
+      "level": "成长",
+      "erp": "秦丝进销存",
+      "sales_qty": 3840,
+      "sales_amt": 304957.39999999997,
+      "begin_qty": 4081,
+      "end_qty": 4018,
+      "avg_qty": 4049.5,
+      "turn_days": 59.05520833333333,
+      "turn_rate": 0.9482652179281392,
+      "end_cost_amt": 172035.3,
+      "stag_cost_amt": 31757.399999999998,
+      "stale_share": 0.18459816095882647,
+      "stag_skus": 5,
+      "stockout_weeks": 0,
+      "stockout_rate": 0.0,
+      "recon_skus": 0,
+      "risks": [
+        "滞销"
+      ],
+      "grade": "关注",
+      "suggestion": "对呆滞SKU启动退换清退或临期处理，压降呆滞库存占比至10%以下"
+    },
+    {
+      "id": "D-08",
+      "name": "康达医药连锁（华南）",
+      "region": "华南",
+      "level": "核心",
+      "erp": "金蝶云星空",
+      "sales_qty": 6836,
+      "sales_amt": 542528.0,
+      "begin_qty": 14650,
+      "end_qty": 14496,
+      "avg_qty": 14573.0,
+      "turn_days": 119.38092451726156,
+      "turn_rate": 0.46908666712413366,
+      "end_cost_amt": 692261.1,
+      "stag_cost_amt": 100698.8,
+      "stale_share": 0.14546361192330468,
+      "stag_skus": 5,
+      "stockout_weeks": 0,
+      "stockout_rate": 0.0,
+      "recon_skus": 2,
+      "risks": [
+        "压货",
+        "滞销",
+        "数据缺失"
+      ],
+      "grade": "风险",
+      "suggestion": "控制新货投放与再订货，制定呆滞消化方案（搭赠/促销/调拨），30天内复测周转天数；对呆滞SKU启动退换清退或临期处理，压降呆滞库存占比至10%以下；核对ERP/出库单/平台三口径差异SKU，补录或更正台账，复核推算销量"
+    },
+    {
+      "id": "D-09",
+      "name": "汇婴网络（线上）",
+      "region": "线上",
+      "level": "战略",
+      "erp": "自研中台",
+      "sales_qty": 7275,
+      "sales_amt": 568221.9999999999,
+      "begin_qty": 13296,
+      "end_qty": 12962,
+      "avg_qty": 13129.0,
+      "turn_days": 101.06171821305841,
+      "turn_rate": 0.5541168405819179,
+      "end_cost_amt": 738528.0999999999,
+      "stag_cost_amt": 0.0,
+      "stale_share": 0.0,
+      "stag_skus": 0,
+      "stockout_weeks": 18,
+      "stockout_rate": 0.1125,
+      "recon_skus": 3,
+      "risks": [
+        "压货",
+        "断货",
+        "数据缺失"
+      ],
+      "grade": "风险",
+      "suggestion": "控制新货投放与再订货，制定呆滞消化方案（搭赠/促销/调拨），30天内复测周转天数；排查供应链与平台库存同步，优先恢复A类SKU现货，复核断货SKU周恢复情况；核对ERP/出库单/平台三口径差异SKU，补录或更正台账，复核推算销量"
+    },
+    {
+      "id": "D-10",
+      "name": "信迈商贸（西北）",
+      "region": "西北",
+      "level": "成长",
+      "erp": "秦丝进销存",
+      "sales_qty": 4031,
+      "sales_amt": 319015.2,
+      "begin_qty": 8546,
+      "end_qty": 8538,
+      "avg_qty": 8542.0,
+      "turn_days": 118.66832051600099,
+      "turn_rate": 0.4719035354717865,
+      "end_cost_amt": 479518.3,
+      "stag_cost_amt": 0.0,
+      "stale_share": 0.0,
+      "stag_skus": 0,
+      "stockout_weeks": 0,
+      "stockout_rate": 0.0,
+      "recon_skus": 0,
+      "risks": [
+        "压货"
+      ],
+      "grade": "关注",
+      "suggestion": "控制新货投放与再订货，制定呆滞消化方案（搭赠/促销/调拨），30天内复测周转天数"
+    },
+    {
+      "id": "D-11",
+      "name": "百悦母婴（华中）",
+      "region": "华中",
+      "level": "核心",
+      "erp": "用友畅捷通T+",
+      "sales_qty": 6155,
+      "sales_amt": 474603.10000000003,
+      "begin_qty": 4389,
+      "end_qty": 4504,
+      "avg_qty": 4446.5,
+      "turn_days": 40.45556458164094,
+      "turn_rate": 1.3842347914089734,
+      "end_cost_amt": 254089.99999999997,
+      "stag_cost_amt": 0.0,
+      "stale_share": 0.0,
+      "stag_skus": 0,
+      "stockout_weeks": 4,
+      "stockout_rate": 0.025,
+      "recon_skus": 0,
+      "risks": [],
+      "grade": "良好",
+      "suggestion": "保持现行动销与库存政策，纳入下月常规监控"
+    },
+    {
+      "id": "D-12",
+      "name": "益苗经销（西南）",
+      "region": "西南",
+      "level": "观察",
+      "erp": "管家婆分销ERP",
+      "sales_qty": 2742,
+      "sales_amt": 211267.1,
+      "begin_qty": 2963,
+      "end_qty": 2835,
+      "avg_qty": 2899.0,
+      "turn_days": 59.206418672501826,
+      "turn_rate": 0.9458433942738875,
+      "end_cost_amt": 116967.5,
+      "stag_cost_amt": 23372.2,
+      "stale_share": 0.1998178981340971,
+      "stag_skus": 5,
+      "stockout_weeks": 11,
+      "stockout_rate": 0.06875,
+      "recon_skus": 2,
+      "risks": [
+        "滞销",
+        "断货",
+        "数据缺失"
+      ],
+      "grade": "风险",
+      "suggestion": "对呆滞SKU启动退换清退或临期处理，压降呆滞库存占比至10%以下；排查供应链与平台库存同步，优先恢复A类SKU现货，复核断货SKU周恢复情况；核对ERP/出库单/平台三口径差异SKU，补录或更正台账，复核推算销量"
+    }
+  ],
+  "thresholds": {
+    "stagnant_days": 180,
+    "overstock_days": 90,
+    "severe_days": 120,
+    "stale_share": 0.1,
+    "severe_stale": 0.2,
+    "stockout_rate": 0.05,
+    "severe_stockout": 0.1,
+    "recon_min": 2,
+    "excellent_days": 45,
+    "excellent_stockout": 0.02,
+    "excellent_stale": 0.05,
+    "sales_tol": "max(2,3%)",
+    "ship_tol": "max(2,5%)"
+  },
+  "attachments": [
+    "附件01_监控任务书与口径规则.xlsx",
+    "附件02_经销商与SKU主数据.xlsx",
+    "附件03_平台周销售与出库单.xlsx",
+    "附件04_ERP库存台账.xlsx",
+    "附件05_退货串货断货事件.xlsx"
+  ],
+  "deliverable": "经销商进销存月度监控报告.xlsx",
+  "formula_semantics_max_error": 9.313225746154785e-10,
+  "tid": "7709037440187715371",
+  "generated_date": "2026-12-04",
+  "entity": "棉朵BloomBaby",
+  "company": "棉朵（上海）母婴科技有限公司",
+  "closure_differences": {
+    "dealer_cells": 0.0,
+    "weekly_rows": 0.0,
+    "stockout_events": 0.0,
+    "returns": 0.0,
+    "transfer_legs": 0.0,
+    "weekly_sales_sum": 0.0,
+    "grade_total": 0.0,
+    "risk_instances": 0.0,
+    "recon_cells": 0.0,
+    "sales_amt_diff": 0.0,
+    "trf_cells_net": 0.0,
+    "trf_events_net": 0.0,
+    "ret_cells": 0.0
+  },
+  "sales_amt_unrounded_diff": 1.0244548320770264e-08,
+  "formula_count": 8516,
+  "formula_cached_count": 8516,
+  "formula_readback_errors": 0,
+  "formula_semantics_errors": 0,
+  "deliverable_sheet_count": 9,
+  "deliverable_sheets": [
+    "监控说明",
+    "周销售底稿",
+    "经销商×SKU明细",
+    "三源口径对账",
+    "经销商健康度",
+    "风险清单",
+    "监控总览",
+    "口径与阈值",
+    "统计与核验"
+  ],
+  "percentage_precision": 6,
+  "money_rounding": "Decimal+ROUND_HALF_UP, 2dp",
+  "brand_scan_hits": []
+}

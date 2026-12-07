@@ -1,0 +1,158 @@
+{
+  "tid": "7709037519274266404",
+  "entity": "棉朵BloomBaby",
+  "campaign": "2027年货节",
+  "campaign_period": "2027-01-15~2027-02-05",
+  "campaign_days": 22,
+  "skus": 36,
+  "channels": 4,
+  "cells": 144,
+  "categories": 6,
+  "total_promo": 12963.87,
+  "total_deduction": 732.39,
+  "total_net": 12231.48,
+  "total_amin": 11567.89,
+  "amin_range": [
+    30.98,
+    161.25
+  ],
+  "promo_range": [
+    35.21,
+    180.78
+  ],
+  "margin_rate_range": [
+    0.06641,
+    0.479552
+  ],
+  "verdict_counts": {
+    "可上线": 44,
+    "需审批上线": 63,
+    "待整改": 37
+  },
+  "prot_risk_counts": {
+    "无风险": 84,
+    "低风险": 18,
+    "高风险": 42
+  },
+  "anomaly_counts": {
+    "f_margin": 23,
+    "f_low": 60,
+    "f_stack": 10,
+    "f_band_fail": 34,
+    "f_prot_high": 42,
+    "f_prot_low": 18,
+    "stock_lt_200": 27,
+    "invert_skus": 10
+  },
+  "invert_skus": [
+    "DB-01",
+    "DB-02",
+    "DB-03",
+    "DB-06",
+    "FEED-01",
+    "FEED-02",
+    "FEED-05",
+    "SLEEP-02",
+    "SLEEP-05",
+    "SLEEP-06"
+  ],
+  "anomaly_sku_count": 32,
+  "boundary_cases": {
+    "margin": {
+      "sku": "DB-04",
+      "ch": "DY",
+      "amin": 99.05,
+      "cost_floor": 99.05,
+      "floor": 0.2754,
+      "cost": 71.77,
+      "prot_risk": "无风险",
+      "verdict": "可上线"
+    },
+    "low30": {
+      "sku": "CARE-01",
+      "ch": "DY",
+      "amin": 46.6,
+      "low30": 46.6,
+      "prot_risk": "无风险"
+    },
+    "stack": {
+      "sku": "DB-01",
+      "ch": "MP",
+      "promo": 150.0,
+      "stack_rate": 0.22,
+      "ded": 33.0,
+      "base": 0.267207,
+      "daily": 199.0
+    },
+    "invert": {
+      "sku": "DB-05",
+      "spread": 0.12,
+      "base": 0.2561,
+      "flip": [
+        "TM",
+        "shallow"
+      ],
+      "stocks": {
+        "TM": 150,
+        "JD": 1576,
+        "DY": 643,
+        "MP": 529
+      }
+    }
+  },
+  "channel_sums": {
+    "TM": {
+      "promo": 3248.96,
+      "net": 3226.14,
+      "amin": 3042.05
+    },
+    "JD": {
+      "promo": 3238.72,
+      "net": 3219.71,
+      "amin": 3066.8
+    },
+    "DY": {
+      "promo": 3203.22,
+      "net": 2938.66,
+      "amin": 2705.47
+    },
+    "MP": {
+      "promo": 3272.97,
+      "net": 2846.97,
+      "amin": 2753.57
+    }
+  },
+  "attachments": [
+    "附件01_年货节促销价格配置任务总账.xlsx",
+    "附件02_渠道促销规则与价格政策.xlsx",
+    "附件03_SKU商品价格与库存主数据.xlsx",
+    "附件04_渠道库存分配明细.xlsx",
+    "附件05_价格校验规则与判定口径.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_2027年货节促销价格配置底稿.xlsx",
+  "assertions": {
+    "cells_eq_144": true,
+    "skus_eq_36": true,
+    "channels_eq_4": true,
+    "detail_net_eq_total": true,
+    "detail_promo_eq_total": true,
+    "detail_amin_eq_total": true,
+    "verdict_dist_match": true,
+    "closure_all_pass": true,
+    "boundary_margin": true,
+    "boundary_low30": true,
+    "boundary_stack": true,
+    "boundary_invert": true,
+    "verdict_all_online": true,
+    "invert_skus_exist": true,
+    "anomaly_counts_in_range": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 8158,
+    "cached_formula_nodes": 7585,
+    "empty_string_cached": 573,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

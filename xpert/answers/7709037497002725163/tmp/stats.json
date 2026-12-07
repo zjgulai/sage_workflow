@@ -1,0 +1,166 @@
+{
+ "tid": "7709037497002725163",
+ "scenario": "棉朵BloomBaby双11新客CAC测算：分渠道成本+LTV回收期+预算约束",
+ "history_window": "2026-09-01~10-30（60天）",
+ "promo_window": "2026-10-20~2026-11-15",
+ "promo_days": 27,
+ "ltv_params": {
+  "aov_first": 299.0,
+  "aov_repeat": 269.0,
+  "orders_y1": 3.8,
+  "repeat_n": 2.8,
+  "margin": 0.32,
+  "ltv_target": 2.5,
+  "repeat_dist": [
+   0.45,
+   0.38,
+   0.33,
+   0.29,
+   0.26,
+   0.23,
+   0.2,
+   0.18,
+   0.16,
+   0.14,
+   0.11,
+   0.07
+  ]
+ },
+ "ltv": 336.704,
+ "cac_cap": 134.6816,
+ "channels": {
+  "天猫关键词广告（万相台无界·搜索）": {
+   "cost": 355700.0,
+   "paid_orders": 2728,
+   "cac": 130.3886,
+   "verdict": "达标",
+   "ratio": 0.9681,
+   "payback_months": 1.896,
+   "m09_cac": 131.2676,
+   "m10_cac": 129.4343,
+   "promo_budget": 510628.01,
+   "promo_new": 3916.2
+  },
+  "抖音千川信息流": {
+   "cost": 332300.0,
+   "paid_orders": 2070,
+   "cac": 160.5314,
+   "verdict": "超标",
+   "ratio": 1.1919,
+   "payback_months": 2.7984,
+   "m09_cac": 160.0,
+   "m10_cac": 161.0784,
+   "promo_budget": 74767.5,
+   "promo_new": 465.75
+  },
+  "小红书聚光": {
+   "cost": 143000.0,
+   "paid_orders": 1230,
+   "cac": 116.2602,
+   "verdict": "达标",
+   "ratio": 0.8632,
+   "payback_months": 1.5313,
+   "m09_cac": 116.7742,
+   "m10_cac": 115.7377,
+   "promo_budget": 214500.0,
+   "promo_new": 1845.0
+  },
+  "微信生态投放（视频号+公众号）": {
+   "cost": 120000.0,
+   "paid_orders": 985,
+   "cac": 121.8274,
+   "verdict": "达标",
+   "ratio": 0.9046,
+   "payback_months": 1.675,
+   "m09_cac": 122.0833,
+   "m10_cac": 121.5842,
+   "promo_budget": 180000.0,
+   "promo_new": 1477.5
+  },
+  "抖音/快手达人直播带货佣金": {
+   "cost": 302400.0,
+   "paid_orders": 4200,
+   "cac": 72.0,
+   "verdict": "达标",
+   "ratio": 0.5346,
+   "payback_months": 0.7525,
+   "m09_cac": null,
+   "m10_cac": null,
+   "promo_budget": null,
+   "promo_new": null
+  }
+ },
+ "blended_cac": 111.781,
+ "organic": {
+  "base_60d": 2360,
+  "reclass_brand_defense": 72,
+  "total_60d": 2432,
+  "promo_extrapolated": 1094.4
+ },
+ "influencer": {
+  "new_orders": 4200,
+  "new_gmv": 1680000.0,
+  "rate": 0.18,
+  "cost_60d": 302400.0,
+  "old_comm_excluded": 28600.0,
+  "cac": 72.0,
+  "promo_new": 1890.0,
+  "promo_cost": 136080.0
+ },
+ "budget": {
+  "total": 1000000.0,
+  "over_keep_rule": "日均×27×0.5",
+  "cap_rule": "60天花费×1.5",
+  "alloc": {
+   "抖音千川信息流": 74767.5,
+   "天猫关键词广告（万相台无界·搜索）": 510628.01,
+   "小红书聚光": 214500.0,
+   "微信生态投放（视频号+公众号）": 180000.0
+  },
+  "reserve_pool": 20104.49,
+  "promo_paid_new": 7704.45,
+  "promo_total_new": 10688.85,
+  "promo_blended_cac": 116.3147,
+  "weighted_payback": 1.7113,
+  "payback_redline": 2.5
+ },
+ "monthly_contrib": [
+  95.68,
+  38.736,
+  32.7104,
+  28.406400000000005,
+  24.963199999999997,
+  22.3808,
+  19.7984,
+  17.216,
+  15.4944,
+  13.7728,
+  12.051200000000001,
+  9.4688,
+  6.025600000000001
+ ],
+ "cum_contrib": [
+  95.68,
+  134.416,
+  167.1264,
+  195.5328,
+  220.496,
+  242.8768,
+  262.6752,
+  279.8912,
+  295.3856,
+  309.1584,
+  321.2096,
+  330.6784,
+  336.704
+ ],
+ "checks": {
+  "alloc_plus_pool_eq_budget": true,
+  "promo_total_new": 10688.9,
+  "promo_blended_cac_le_cap": true,
+  "weighted_payback_le_redline": true,
+  "over_channels": [
+   "抖音千川信息流"
+  ]
+ }
+}

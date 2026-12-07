@@ -1,0 +1,611 @@
+{
+ "tickets": {
+  "raw_rows": 7400,
+  "excluded_test": 110,
+  "excluded_spam": 71,
+  "ts_bad": 42,
+  "valid_n": 7219,
+  "n_valid": 7219,
+  "n_frt": 6910,
+  "n_res": 6423,
+  "frt_mean": 5.54,
+  "frt_median": 4.52,
+  "frt_p90": 10.17,
+  "sla_rate": 93.1,
+  "res_mean": 17.13,
+  "res_median": 15.16,
+  "resolve_rate": 89.0,
+  "by_channel": {
+   "Amazon-EU": {
+    "n_valid": 1280,
+    "n_frt": 1235,
+    "n_res": 1160,
+    "frt_mean": 6.49,
+    "frt_median": 5.47,
+    "frt_p90": 11.53,
+    "sla_rate": 91.0,
+    "res_mean": 18.3,
+    "res_median": 16.13,
+    "resolve_rate": 90.6,
+    "sla_h": 12
+   },
+   "Amazon-US": {
+    "n_valid": 2138,
+    "n_frt": 2061,
+    "n_res": 1920,
+    "frt_mean": 5.2,
+    "frt_median": 4.53,
+    "frt_p90": 8.89,
+    "sla_rate": 96.6,
+    "res_mean": 16.6,
+    "res_median": 14.68,
+    "resolve_rate": 89.8,
+    "sla_h": 12
+   },
+   "MercadoLibre": {
+    "n_valid": 751,
+    "n_frt": 719,
+    "n_res": 673,
+    "frt_mean": 9.71,
+    "frt_median": 8.4,
+    "frt_p90": 16.63,
+    "sla_rate": 96.8,
+    "res_mean": 20.91,
+    "res_median": 18.9,
+    "resolve_rate": 89.6,
+    "sla_h": 24
+   },
+   "TikTok-Shop": {
+    "n_valid": 867,
+    "n_frt": 820,
+    "n_res": 756,
+    "frt_mean": 3.13,
+    "frt_median": 2.65,
+    "frt_p90": 5.39,
+    "sla_rate": 97.2,
+    "res_mean": 14.54,
+    "res_median": 12.43,
+    "resolve_rate": 87.2,
+    "sla_h": 8
+   },
+   "天猫国际/京东": {
+    "n_valid": 1131,
+    "n_frt": 1072,
+    "n_res": 999,
+    "frt_mean": 5.4,
+    "frt_median": 4.58,
+    "frt_p90": 9.49,
+    "sla_rate": 84.0,
+    "res_mean": 17.34,
+    "res_median": 15.42,
+    "resolve_rate": 88.3,
+    "sla_h": 8
+   },
+   "独立站Shopify": {
+    "n_valid": 1052,
+    "n_frt": 1003,
+    "n_res": 915,
+    "frt_mean": 4.19,
+    "frt_median": 3.42,
+    "frt_p90": 7.45,
+    "sla_rate": 92.4,
+    "res_mean": 15.89,
+    "res_median": 13.5,
+    "resolve_rate": 87.0,
+    "sla_h": 8
+   }
+  },
+  "by_month": {
+   "2025-07": {
+    "n_valid": 2281,
+    "n_frt": 2178,
+    "n_res": 2050,
+    "frt_mean": 5.02,
+    "frt_median": 4.01,
+    "frt_p90": 9.01,
+    "sla_rate": 95.0,
+    "res_mean": 16.58,
+    "res_median": 14.66,
+    "resolve_rate": 89.9
+   },
+   "2025-08": {
+    "n_valid": 2366,
+    "n_frt": 2270,
+    "n_res": 2106,
+    "frt_mean": 5.56,
+    "frt_median": 4.62,
+    "frt_p90": 10.0,
+    "sla_rate": 93.5,
+    "res_mean": 17.23,
+    "res_median": 15.07,
+    "resolve_rate": 89.0
+   },
+   "2025-09": {
+    "n_valid": 2572,
+    "n_frt": 2462,
+    "n_res": 2267,
+    "frt_mean": 5.98,
+    "frt_median": 4.92,
+    "frt_p90": 10.85,
+    "sla_rate": 91.1,
+    "res_mean": 17.53,
+    "res_median": 15.67,
+    "resolve_rate": 88.1
+   }
+  },
+  "weekly": [
+   {
+    "week": "W1",
+    "n_valid": 517,
+    "frt_mean": 4.7,
+    "frt_median": 3.83,
+    "sla_rate": 96.8
+   },
+   {
+    "week": "W2",
+    "n_valid": 515,
+    "frt_mean": 4.86,
+    "frt_median": 3.95,
+    "sla_rate": 95.7
+   },
+   {
+    "week": "W3",
+    "n_valid": 523,
+    "frt_mean": 5.16,
+    "frt_median": 4.08,
+    "sla_rate": 93.4
+   },
+   {
+    "week": "W4",
+    "n_valid": 496,
+    "frt_mean": 5.12,
+    "frt_median": 4.23,
+    "sla_rate": 94.9
+   },
+   {
+    "week": "W5",
+    "n_valid": 521,
+    "frt_mean": 5.54,
+    "frt_median": 4.42,
+    "sla_rate": 93.2
+   },
+   {
+    "week": "W6",
+    "n_valid": 546,
+    "frt_mean": 5.74,
+    "frt_median": 4.55,
+    "sla_rate": 92.5
+   },
+   {
+    "week": "W7",
+    "n_valid": 515,
+    "frt_mean": 5.59,
+    "frt_median": 4.72,
+    "sla_rate": 93.1
+   },
+   {
+    "week": "W8",
+    "n_valid": 546,
+    "frt_mean": 5.32,
+    "frt_median": 4.53,
+    "sla_rate": 95.8
+   },
+   {
+    "week": "W9",
+    "n_valid": 555,
+    "frt_mean": 5.73,
+    "frt_median": 4.68,
+    "sla_rate": 91.9
+   },
+   {
+    "week": "W10",
+    "n_valid": 585,
+    "frt_mean": 6.06,
+    "frt_median": 4.98,
+    "sla_rate": 91.4
+   },
+   {
+    "week": "W11",
+    "n_valid": 590,
+    "frt_mean": 5.8,
+    "frt_median": 4.64,
+    "sla_rate": 92.1
+   },
+   {
+    "week": "W12",
+    "n_valid": 638,
+    "frt_mean": 6.19,
+    "frt_median": 5.03,
+    "sla_rate": 88.6
+   },
+   {
+    "week": "W13",
+    "n_valid": 672,
+    "frt_mean": 5.83,
+    "frt_median": 4.89,
+    "sla_rate": 92.9
+   }
+  ],
+  "category_dist": {
+   "物流时效": 1429,
+   "订单查询": 1262,
+   "退换货咨询": 1090,
+   "商品咨询": 940,
+   "物流破损/丢件": 680,
+   "账号与支付": 583,
+   "产品质量": 496,
+   "优惠促销": 450,
+   "其他": 289
+  }
+ },
+ "nps": {
+  "2025Q3": {
+   "n": 755,
+   "promoters": 454,
+   "passives": 153,
+   "detractors": 148,
+   "nps": 41,
+   "pct_promoter": 60.1,
+   "pct_detractor": 19.6,
+   "by_channel": {
+    "App弹窗": {
+     "n": 230,
+     "nps": 40
+    },
+    "妥投卡二维码": {
+     "n": 96,
+     "nps": 44
+    },
+    "短信": {
+     "n": 87,
+     "nps": 46
+    },
+    "邮件调查": {
+     "n": 342,
+     "nps": 39
+    }
+   },
+   "by_month": {
+    "2025-07": {
+     "n": 252,
+     "nps": 46
+    },
+    "2025-08": {
+     "n": 248,
+     "nps": 44
+    },
+    "2025-09": {
+     "n": 255,
+     "nps": 33
+    }
+   }
+  },
+  "2025Q2": {
+   "n": 640,
+   "promoters": 405,
+   "passives": 117,
+   "detractors": 118,
+   "nps": 45,
+   "pct_promoter": 63.3,
+   "pct_detractor": 18.4
+  },
+  "2024Q3": {
+   "n": 430,
+   "promoters": 236,
+   "passives": 97,
+   "detractors": 97,
+   "nps": 32,
+   "pct_promoter": 54.9,
+   "pct_detractor": 22.6
+  }
+ },
+ "csat": {
+  "妥投回访": {
+   "n": 652,
+   "mean": 4.156,
+   "satisfied_pct": 80.5
+  },
+  "工单结案回访": {
+   "n": 1320,
+   "mean": 4.085,
+   "satisfied_pct": 78.0
+  },
+  "工单回访_by_channel": {
+   "Amazon-EU": {
+    "n": 248,
+    "mean": 4.11
+   },
+   "Amazon-US": {
+    "n": 400,
+    "mean": 4.12
+   },
+   "MercadoLibre": {
+    "n": 139,
+    "mean": 4.04
+   },
+   "TikTok-Shop": {
+    "n": 152,
+    "mean": 4.0
+   },
+   "天猫国际/京东": {
+    "n": 199,
+    "mean": 4.08
+   },
+   "独立站Shopify": {
+    "n": 182,
+    "mean": 4.07
+   }
+  }
+ },
+ "fulfillment": {
+  "total_orders": 30000,
+  "status_counts": {
+   "已妥投": 26781,
+   "运输中": 1707,
+   "已取消": 835,
+   "签收异常": 677
+  },
+  "delivered_n": 26781,
+  "ontime_n": 23950,
+  "ontime_rate": 89.43,
+  "abnormal_n": 677,
+  "abnormal_rate": 2.47,
+  "avg_delay_h_overdue": 61.9,
+  "by_channel": {
+   "Amazon-EU": {
+    "orders": 5391,
+    "delivered": 4792,
+    "ontime_rate": 85.93,
+    "abnormal": 119
+   },
+   "Amazon-US": {
+    "orders": 9038,
+    "delivered": 8052,
+    "ontime_rate": 92.04,
+    "abnormal": 212
+   },
+   "MercadoLibre": {
+    "orders": 3019,
+    "delivered": 2712,
+    "ontime_rate": 87.06,
+    "abnormal": 69
+   },
+   "TikTok-Shop": {
+    "orders": 3595,
+    "delivered": 3200,
+    "ontime_rate": 91.5,
+    "abnormal": 85
+   },
+   "天猫国际/京东": {
+    "orders": 4509,
+    "delivered": 4025,
+    "ontime_rate": 87.88,
+    "abnormal": 95
+   },
+   "独立站Shopify": {
+    "orders": 4448,
+    "delivered": 4000,
+    "ontime_rate": 89.88,
+    "abnormal": 97
+   }
+  },
+  "by_category": {
+   "喂养瓶具": {
+    "orders": 4528,
+    "delivered": 4075,
+    "ontime_rate": 89.64
+   },
+   "大件出行": {
+    "orders": 2963,
+    "delivered": 2638,
+    "ontime_rate": 88.7
+   },
+   "尿裤湿巾": {
+    "orders": 9119,
+    "delivered": 8141,
+    "ontime_rate": 89.83
+   },
+   "床品家居": {
+    "orders": 4436,
+    "delivered": 3960,
+    "ontime_rate": 89.04
+   },
+   "早教玩具": {
+    "orders": 4534,
+    "delivered": 4052,
+    "ontime_rate": 89.04
+   },
+   "洗护个护": {
+    "orders": 4420,
+    "delivered": 3915,
+    "ontime_rate": 89.66
+   }
+  },
+  "weekly": [
+   {
+    "week": "W1",
+    "orders": 2107,
+    "delivered": 1963,
+    "ontime_rate": 88.39
+   },
+   {
+    "week": "W2",
+    "orders": 2113,
+    "delivered": 1955,
+    "ontime_rate": 89.67
+   },
+   {
+    "week": "W3",
+    "orders": 2109,
+    "delivered": 1935,
+    "ontime_rate": 89.77
+   },
+   {
+    "week": "W4",
+    "orders": 2111,
+    "delivered": 1973,
+    "ontime_rate": 89.96
+   },
+   {
+    "week": "W5",
+    "orders": 2212,
+    "delivered": 2052,
+    "ontime_rate": 90.11
+   },
+   {
+    "week": "W6",
+    "orders": 2287,
+    "delivered": 2147,
+    "ontime_rate": 90.31
+   },
+   {
+    "week": "W7",
+    "orders": 2282,
+    "delivered": 2139,
+    "ontime_rate": 89.25
+   },
+   {
+    "week": "W8",
+    "orders": 2289,
+    "delivered": 2124,
+    "ontime_rate": 89.03
+   },
+   {
+    "week": "W9",
+    "orders": 2305,
+    "delivered": 2125,
+    "ontime_rate": 90.02
+   },
+   {
+    "week": "W10",
+    "orders": 2458,
+    "delivered": 2264,
+    "ontime_rate": 89.62
+   },
+   {
+    "week": "W11",
+    "orders": 2465,
+    "delivered": 1973,
+    "ontime_rate": 89.56
+   },
+   {
+    "week": "W12",
+    "orders": 2455,
+    "delivered": 1934,
+    "ontime_rate": 88.62
+   },
+   {
+    "week": "W13",
+    "orders": 2802,
+    "delivered": 2192,
+    "ontime_rate": 88.28
+   }
+  ],
+  "by_month": {
+   "2025-07": {
+    "orders": 9327,
+    "delivered": 8639,
+    "ontime_rate": 89.5
+   },
+   "2025-08": {
+    "orders": 10159,
+    "delivered": 9474,
+    "ontime_rate": 89.72
+   },
+   "2025-09": {
+    "orders": 10509,
+    "delivered": 8663,
+    "ontime_rate": 89.05
+   }
+  }
+ },
+ "returns": {
+  "q3_rows": 2243,
+  "q4_boundary_rows": 107,
+  "return_orders": 1472,
+  "return_rate": 4.91,
+  "exchange_orders": 420,
+  "exchange_rate": 1.4,
+  "refund_only_orders": 181,
+  "refund_cny": 1064622.34,
+  "refund_by_ccy": {
+   "CNY": 139596.79,
+   "EUR": 160174.33,
+   "GBP": 131732.5,
+   "MXN": 104082.03,
+   "USD": 529036.69
+  },
+  "by_category": {
+   "喂养瓶具": {
+    "orders": 4528,
+    "return_orders": 227,
+    "return_rate": 5.01
+   },
+   "大件出行": {
+    "orders": 2963,
+    "return_orders": 220,
+    "return_rate": 7.42
+   },
+   "尿裤湿巾": {
+    "orders": 9119,
+    "return_orders": 406,
+    "return_rate": 4.45
+   },
+   "床品家居": {
+    "orders": 4436,
+    "return_orders": 241,
+    "return_rate": 5.43
+   },
+   "早教玩具": {
+    "orders": 4534,
+    "return_orders": 212,
+    "return_rate": 4.68
+   },
+   "洗护个护": {
+    "orders": 4420,
+    "return_orders": 166,
+    "return_rate": 3.76
+   }
+  },
+  "by_channel": {
+   "Amazon-EU": {
+    "orders": 5391,
+    "return_orders": 249,
+    "return_rate": 4.62
+   },
+   "Amazon-US": {
+    "orders": 9038,
+    "return_orders": 446,
+    "return_rate": 4.93
+   },
+   "MercadoLibre": {
+    "orders": 3019,
+    "return_orders": 151,
+    "return_rate": 5.0
+   },
+   "TikTok-Shop": {
+    "orders": 3595,
+    "return_orders": 176,
+    "return_rate": 4.9
+   },
+   "天猫国际/京东": {
+    "orders": 4509,
+    "return_orders": 226,
+    "return_rate": 5.01
+   },
+   "独立站Shopify": {
+    "orders": 4448,
+    "return_orders": 224,
+    "return_rate": 5.04
+   }
+  },
+  "top_reasons": {
+   "物流破损/丢件": 287,
+   "不想要了": 264,
+   "商品质量问题": 226,
+   "与描述不符": 203,
+   "尺码/尺寸不符": 186,
+   "收到错误商品": 140
+  }
+ }
+}

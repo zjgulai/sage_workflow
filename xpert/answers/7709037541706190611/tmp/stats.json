@@ -1,0 +1,289 @@
+{
+  "tid": "7709037541706190611",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "plan_month": "2026-06",
+  "month_days": 30,
+  "skus": 24,
+  "categories": 6,
+  "supply_channels": 3,
+  "sales_channels": 5,
+  "plan_lines": 45,
+  "demand_qty": 59651,
+  "opening_qty": 10786,
+  "baseline_supply_qty": 13117,
+  "plan_supply_qty": 37364,
+  "available_qty": 61267,
+  "plan_sales_qty": 57796,
+  "baseline_sales_qty": 23786,
+  "incremental_sales_qty": 34010,
+  "end_inventory_qty": 3471,
+  "incremental_inventory_qty": 3354,
+  "costs": {
+    "purchase": 864878.57,
+    "self_capacity": 557069.2,
+    "outsourced_capacity": 1287684.17,
+    "capacity_subtotal": 1844753.37,
+    "logistics": 110361.1,
+    "plan_total": 2819993.04,
+    "unit_cost_weighted": 75.4735,
+    "purchase_share": 0.306695,
+    "capacity_share": 0.654169,
+    "logistics_share": 0.039135
+  },
+  "margin_impact": {
+    "incremental_revenue": 3914966.25,
+    "standard_incremental_gross_profit": 1701919.36,
+    "cost_difference_impact": 373712.47,
+    "net_financial_impact": 1328206.89,
+    "net_financial_impact_rate": 0.339264
+  },
+  "cash_flow": {
+    "purchase_prepay": 247079.82,
+    "purchase_credit_paid_in_month": 442830.81,
+    "purchase_unpaid_end": 174967.96,
+    "cash_outflow_month": 2087955.9,
+    "cash_inflow_month": 1312744.84,
+    "net_cash_outflow_month": 775211.06,
+    "ending_receivable": 2602221.41,
+    "ending_payable": 732037.16,
+    "incremental_inventory_amount": 202086.05,
+    "ending_net_capital_occupation": 2072270.3,
+    "plan_month_sales_amount": 6561397.0,
+    "capital_occupation_rate": 0.315828
+  },
+  "risk": {
+    "grade_counts": {
+      "高": 4,
+      "中": 2,
+      "低": 18
+    },
+    "flag_counts": {
+      "f1": 1,
+      "f2": 4,
+      "f3": 2,
+      "f4": 7
+    },
+    "severe_trigger_count": 4,
+    "high_skus": [
+      "FD-04",
+      "AP-01",
+      "AP-04",
+      "MT-01"
+    ],
+    "mid_skus": [
+      "CR-02",
+      "SL-03"
+    ],
+    "negative_margin_skus": [
+      "AP-01"
+    ],
+    "severe_overstock_skus": [
+      "AP-04",
+      "MT-01"
+    ],
+    "severe_gap_skus": [
+      "FD-04"
+    ],
+    "f4_skus": [
+      "CR-02",
+      "FD-01",
+      "SL-01",
+      "SL-03",
+      "AP-01",
+      "AP-02",
+      "AP-04"
+    ]
+  },
+  "boundary_cases": {
+    "AP-01": {
+      "kind": "negmargin",
+      "demand": 2805,
+      "plan_qty": 1957,
+      "sales_qty": 2805,
+      "incremental_qty": 1856,
+      "end_inv": 101,
+      "cover_rate": 1.0,
+      "over_rate": 0.036007,
+      "net_impact": -18781.79,
+      "risk_grade": "高"
+    },
+    "AP-04": {
+      "kind": "over35",
+      "demand": 1066,
+      "plan_qty": 1062,
+      "sales_qty": 1066,
+      "incremental_qty": 615,
+      "end_inv": 447,
+      "cover_rate": 1.0,
+      "over_rate": 0.419325,
+      "net_impact": 25467.15,
+      "risk_grade": "高"
+    },
+    "CR-02": {
+      "kind": "overmid",
+      "demand": 2453,
+      "plan_qty": 2395,
+      "sales_qty": 2453,
+      "incremental_qty": 1782,
+      "end_inv": 613,
+      "cover_rate": 1.0,
+      "over_rate": 0.249898,
+      "net_impact": 52978.86,
+      "risk_grade": "中"
+    },
+    "CR-03": {
+      "kind": "cover90",
+      "demand": 5620,
+      "plan_qty": 2683,
+      "sales_qty": 5058,
+      "incremental_qty": 2683,
+      "end_inv": 0,
+      "cover_rate": 0.9,
+      "over_rate": 0.0,
+      "net_impact": 109064.22,
+      "risk_grade": "低"
+    },
+    "DP-02": {
+      "kind": "exact",
+      "demand": 3095,
+      "plan_qty": 1899,
+      "sales_qty": 3095,
+      "incremental_qty": 1899,
+      "end_inv": 0,
+      "cover_rate": 1.0,
+      "over_rate": 0.0,
+      "net_impact": 87337.86,
+      "risk_grade": "低"
+    },
+    "DP-04": {
+      "kind": "moq",
+      "demand": 2110,
+      "plan_qty": 1323,
+      "sales_qty": 2060,
+      "incremental_qty": 1323,
+      "end_inv": 0,
+      "cover_rate": 0.976303,
+      "over_rate": 0.0,
+      "net_impact": 48855.74,
+      "risk_grade": "低"
+    },
+    "FD-01": {
+      "kind": "over20",
+      "demand": 3230,
+      "plan_qty": 2916,
+      "sales_qty": 3230,
+      "incremental_qty": 2270,
+      "end_inv": 646,
+      "cover_rate": 1.0,
+      "over_rate": 0.2,
+      "net_impact": 39122.77,
+      "risk_grade": "低"
+    },
+    "FD-04": {
+      "kind": "under80",
+      "demand": 2201,
+      "plan_qty": 778,
+      "sales_qty": 1650,
+      "incremental_qty": 778,
+      "end_inv": 0,
+      "cover_rate": 0.749659,
+      "over_rate": 0.0,
+      "net_impact": 29479.28,
+      "risk_grade": "高"
+    },
+    "MT-01": {
+      "kind": "noinc",
+      "demand": 2343,
+      "plan_qty": 749,
+      "sales_qty": 2343,
+      "incremental_qty": 0,
+      "end_inv": 866,
+      "cover_rate": 1.0,
+      "over_rate": 0.369612,
+      "net_impact": 0.0,
+      "risk_grade": "高"
+    },
+    "SL-02": {
+      "kind": "under",
+      "demand": 2115,
+      "plan_qty": 832,
+      "sales_qty": 1734,
+      "incremental_qty": 832,
+      "end_inv": 0,
+      "cover_rate": 0.819858,
+      "over_rate": 0.0,
+      "net_impact": 65084.45,
+      "risk_grade": "低"
+    },
+    "SL-03": {
+      "kind": "overmid",
+      "demand": 2016,
+      "plan_qty": 1806,
+      "sales_qty": 2016,
+      "incremental_qty": 1302,
+      "end_inv": 504,
+      "cover_rate": 1.0,
+      "over_rate": 0.25,
+      "net_impact": 81953.48,
+      "risk_grade": "中"
+    }
+  },
+  "operational_boundary_counts": {
+    "special_case_skus": 11,
+    "upside_down_skus": 1,
+    "month_end_purchase_due_skus": 5,
+    "zero_collection_in_month_skus": 11
+  },
+  "reconciliation": {
+    "items": 18,
+    "max_abs_difference": 0.0,
+    "all_closed": true,
+    "risk_count_closed": true
+  },
+  "attachments": [
+    "附件01_供需方案财务评估任务总账.xlsx",
+    "附件02_供需方案明细台账.xlsx",
+    "附件03_供需方案成本费率表.xlsx",
+    "附件04_销售毛利与库存基线台账.xlsx",
+    "附件05_财务影响评估与风险分级规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_供需方案财务影响评估底稿.xlsx",
+  "formula_verification": {
+    "formula_nodes": 2023,
+    "cached_formula_nodes": 2023,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  },
+  "assertions": {
+    "sku_count_closed": true,
+    "category_count_closed": true,
+    "plan_line_count_closed": true,
+    "supply_qty_closed": true,
+    "sku_channel_supply_closed": true,
+    "cost_three_segment_closed": true,
+    "line_cost_closed": true,
+    "line_supply_cost_closed": true,
+    "sku_line_reconcile_zero": true,
+    "cat_cost_closed": true,
+    "margin_amount_closed": true,
+    "cash_amount_closed": true,
+    "supply_demand_identity": true,
+    "incremental_sales_identity": true,
+    "margin_identity": true,
+    "cash_identity": true,
+    "risk_count_closed": true,
+    "risk_high_examples": true,
+    "boundary_exact_zero_inventory": true,
+    "boundary_cover90_not_triggered": true,
+    "boundary_over20_not_triggered": true,
+    "boundary_no_incremental_sale": true,
+    "boundary_moq_month_end": true,
+    "negative_margin_exists": true,
+    "closure_sheet_all_zero": true,
+    "formula_cache_complete": true,
+    "formula_cache_zero_error": true,
+    "semantic_recheck_zero_error": true,
+    "banned_token_scan_clean": true
+  }
+}

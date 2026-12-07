@@ -1,0 +1,273 @@
+{
+ "scenario": {
+  "brand": "棉朵BloomBaby",
+  "title": "年货节前置筹备周员工可用时段核验",
+  "week": "2026-01-19 ~ 2026-01-25",
+  "benchmark_time": "2026-01-13 09:00",
+  "cutoff_time": "2026-01-12 18:00",
+  "usd_cny": 7.1,
+  "stores": 5,
+  "days": 7,
+  "shifts_per_day": 3,
+  "total_slots": 105,
+  "total_employees": 52
+ },
+ "employees": {
+  "total": 52,
+  "by_type": {
+   "全职": 26,
+   "常态兼职": 16,
+   "寒假兼职": 10
+  },
+  "completeness": {
+   "完整申报": 32,
+   "部分申报": 15,
+   "未提交": 5
+  },
+  "submitted_total": 47,
+  "submitted_rate_pct": 90.4,
+  "complete_rate_pct": 61.5,
+  "unsubmitted_ids": [
+   "E-007",
+   "E-018",
+   "E-031",
+   "E-041",
+   "E-051"
+  ],
+  "partial_missing_days_ids": [
+   "E-006",
+   "E-012",
+   "E-017",
+   "E-029",
+   "E-042",
+   "E-052"
+  ],
+  "partial_invalid_only_ids": [
+   "E-008",
+   "E-010",
+   "E-019",
+   "E-021",
+   "E-023",
+   "E-030",
+   "E-033",
+   "E-039",
+   "E-050"
+  ]
+ },
+ "windows": {
+  "total_submission_rows": 315,
+  "schedulable_rows": 223,
+  "valid_window_rows": 214,
+  "invalid_window_rows": 9,
+  "valid_rate_pct": 96.0,
+  "invalid_by_code": {
+   "W1-起止倒挂/零时长": 2,
+   "W5-未成年工晚班禁止": 3,
+   "W2-格式缺失/无法解析": 1,
+   "W3-过短碎片窗口": 2,
+   "W4-越界闭店时段": 1
+  }
+ },
+ "constraints": {
+  "winter_pt_total": 10,
+  "winter_pt_cert_pass": 8,
+  "winter_pt_cert_fail": 2,
+  "winter_pt_minors": 3,
+  "winter_pt_active_usable": 8,
+  "annual_leave_emps": 7,
+  "annual_leave_days": 28,
+  "total_leave_days": 31,
+  "c3_conflict_person_days": 5,
+  "c3_blocked_shifts": 9,
+  "c4_blocked_shifts": 39,
+  "c4_cert_blocked_shifts": 35,
+  "c4_age_blocked_shifts": 4
+ },
+ "coverage": {
+  "total_slots": 105,
+  "compliant_slots": 90,
+  "sufficient_slots": 69,
+  "tight_slots": 21,
+  "gap_slots": 15,
+  "slot_compliance_rate_pct": 85.7,
+  "total_req_headshifts": 249,
+  "total_avail_headshifts": 378,
+  "total_capped_avail_headshifts": 233,
+  "capped_fill_rate_pct": 93.6,
+  "raw_supply_demand_ratio_pct": 151.8,
+  "total_gap_headshifts": 16,
+  "no_ft_risk_slots_cnt": 2,
+  "no_ft_risk_slot_ids": [
+   "SH-S01-0120-M",
+   "CD-S01-0124-M"
+  ],
+  "gap_slot_ids": [
+   "SH-S01-0120-E",
+   "SH-S01-0123-E",
+   "SH-S01-0125-E",
+   "CD-S01-0121-E",
+   "CD-S01-0123-E",
+   "CD-S01-0124-M",
+   "CD-S01-0125-E",
+   "LA-P01-0123-E",
+   "LA-P01-0124-E",
+   "LA-P01-0125-A",
+   "LA-P01-0125-E",
+   "NY-P01-0123-A",
+   "NY-P01-0124-E",
+   "SEA-P01-0123-E",
+   "SEA-P01-0124-E"
+  ]
+ },
+ "by_store": {
+  "SH-S01": {
+   "name": "上海直营旗舰店",
+   "region": "国内直营",
+   "currency": "CNY",
+   "emp_cnt": 12,
+   "winter_cnt": 4,
+   "slots": 21,
+   "compliant": 18,
+   "sufficient": 10,
+   "tight": 8,
+   "gap": 3,
+   "rate_pct": 85.7,
+   "req_shifts": 66,
+   "avail_shifts": 84,
+   "gap_headshifts": 3,
+   "no_ft_risk_cnt": 1
+  },
+  "CD-S01": {
+   "name": "成都直营旗舰店",
+   "region": "国内直营",
+   "currency": "CNY",
+   "emp_cnt": 11,
+   "winter_cnt": 4,
+   "slots": 21,
+   "compliant": 17,
+   "sufficient": 14,
+   "tight": 3,
+   "gap": 4,
+   "rate_pct": 81.0,
+   "req_shifts": 55,
+   "avail_shifts": 78,
+   "gap_headshifts": 5,
+   "no_ft_risk_cnt": 1
+  },
+  "LA-P01": {
+   "name": "洛杉矶合作店",
+   "region": "北美合作",
+   "currency": "USD",
+   "emp_cnt": 10,
+   "winter_cnt": 1,
+   "slots": 21,
+   "compliant": 17,
+   "sufficient": 11,
+   "tight": 6,
+   "gap": 4,
+   "rate_pct": 81.0,
+   "req_shifts": 45,
+   "avail_shifts": 65,
+   "gap_headshifts": 4,
+   "no_ft_risk_cnt": 0
+  },
+  "NY-P01": {
+   "name": "纽约合作店",
+   "region": "北美合作",
+   "currency": "USD",
+   "emp_cnt": 10,
+   "winter_cnt": 1,
+   "slots": 21,
+   "compliant": 19,
+   "sufficient": 17,
+   "tight": 2,
+   "gap": 2,
+   "rate_pct": 90.5,
+   "req_shifts": 45,
+   "avail_shifts": 81,
+   "gap_headshifts": 2,
+   "no_ft_risk_cnt": 0
+  },
+  "SEA-P01": {
+   "name": "西雅图合作店",
+   "region": "北美合作",
+   "currency": "USD",
+   "emp_cnt": 9,
+   "winter_cnt": 0,
+   "slots": 21,
+   "compliant": 19,
+   "sufficient": 17,
+   "tight": 2,
+   "gap": 2,
+   "rate_pct": 90.5,
+   "req_shifts": 38,
+   "avail_shifts": 70,
+   "gap_headshifts": 2,
+   "no_ft_risk_cnt": 0
+  }
+ },
+ "by_shift": {
+  "M": {
+   "name": "早班",
+   "window": "09:00-14:00",
+   "slots": 35,
+   "compliant": 34,
+   "gap": 1,
+   "tight": 8,
+   "rate_pct": 97.1,
+   "req_shifts": 80,
+   "avail_shifts": 128,
+   "gap_headshifts": 1
+  },
+  "A": {
+   "name": "中班",
+   "window": "13:00-18:00",
+   "slots": 35,
+   "compliant": 33,
+   "gap": 2,
+   "tight": 4,
+   "rate_pct": 94.3,
+   "req_shifts": 93,
+   "avail_shifts": 168,
+   "gap_headshifts": 2
+  },
+  "E": {
+   "name": "晚班",
+   "window": "17:00-22:00",
+   "slots": 35,
+   "compliant": 23,
+   "gap": 12,
+   "tight": 9,
+   "rate_pct": 65.7,
+   "req_shifts": 76,
+   "avail_shifts": 82,
+   "gap_headshifts": 13
+  }
+ },
+ "by_region": {
+  "国内直营": {
+   "stores": 2,
+   "slots": 42,
+   "compliant": 35,
+   "gap": 7,
+   "tight": 11,
+   "rate_pct": 83.3,
+   "gap_headshifts": 8
+  },
+  "北美合作": {
+   "stores": 3,
+   "slots": 63,
+   "compliant": 55,
+   "gap": 8,
+   "tight": 10,
+   "rate_pct": 87.3,
+   "gap_headshifts": 8
+  }
+ },
+ "gap_cause_agg": {
+  "年假返乡冲击": 6,
+  "寒假兼职受限(认证/年龄)": 1,
+  "常规休假/不可用": 6,
+  "窗口偏窄/无效/缺报": 2
+ }
+}

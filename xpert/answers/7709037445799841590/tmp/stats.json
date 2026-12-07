@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "tid": "7709037445799841590",
+    "brand": "棉朵BloomBaby",
+    "baseline_date": "2025-12-04",
+    "approval_id": "APV-TX-2025-118",
+    "supplier": "杭州初棉云织科技有限公司",
+    "supplier_code": "BB-SUP-HZ-TX-2025-0189",
+    "scenario": "新准入婴童纺织品供应商单建",
+    "differentiation": "全新供应商单建；不做集团多法人合并去重或冲突字段仲裁"
+  },
+  "encoding": {
+    "pattern": "BB-SUP-{注册地}-{类目}-{建档年份}-{全局流水}",
+    "existing_max_serial": 188,
+    "new_serial": 189,
+    "segments": {
+      "brand": "BB",
+      "object": "SUP",
+      "city": "HZ",
+      "category": "TX",
+      "year": "2025",
+      "serial": "0189"
+    }
+  },
+  "fields": {
+    "total": 48,
+    "required": 43,
+    "optional": 5,
+    "element_counts": {
+      "A基础信息": 10,
+      "B联系信息": 8,
+      "C财务结算": 9,
+      "D资质证照": 7,
+      "E合作条款": 8,
+      "F评级风控": 6
+    },
+    "initial_required_valid": 37,
+    "cleaning_actions": [
+      {
+        "code": "uscc",
+        "raw": "91330108MA8TXQW12q",
+        "final": "91330108MA8TXQW12Q"
+      },
+      {
+        "code": "registered_capital_cny",
+        "raw": "500万元人民币",
+        "final": "5000000"
+      },
+      {
+        "code": "contact_mobile",
+        "raw": "138-5716-2866",
+        "final": "13857162866"
+      },
+      {
+        "code": "primary_bank_account",
+        "raw": "3301 0166 8890 1234567",
+        "final": "3301016688901234567"
+      }
+    ],
+    "cleaning_count": 4,
+    "supplements": [
+      "invoice_phone",
+      "payment_terms"
+    ],
+    "supplement_count": 2,
+    "required_final_pass": 43,
+    "optional_filled": 3,
+    "optional_empty_allowed": 2,
+    "populated": 46,
+    "population_pct": 95.8
+  },
+  "identity": {
+    "uscc": "91330108MA8TXQW12Q",
+    "uscc_valid": true,
+    "exact_name_matches": 0,
+    "exact_uscc_matches": 0,
+    "exact_tax_matches": 0,
+    "exact_bank_matches": 0
+  },
+  "bank": {
+    "submitted_accounts": 2,
+    "active_accounts": 1,
+    "inactive_accounts": 1,
+    "primary": {
+      "account": "3301016688901234567",
+      "length": 19,
+      "cnaps": "104331000013",
+      "passed": 5,
+      "total_checks": 5
+    },
+    "backup": {
+      "account": "330101668890123456",
+      "length": 18,
+      "cnaps": "104331000014",
+      "passed": 2,
+      "total_checks": 5,
+      "failed_checks": [
+        "B02账号长度=19位",
+        "B03联行号校验位合法",
+        "B04联行号命中开户行目录"
+      ]
+    }
+  },
+  "certificates": {
+    "total": 8,
+    "required": 6,
+    "optional": 2,
+    "required_attached": 6,
+    "all_attached": 8,
+    "required_completeness_pct": 100.0,
+    "expired": 0,
+    "warning_within_90d": 1,
+    "warning_items": [
+      {
+        "id": "CERT-OET-005",
+        "name": "OEKO-TEX Standard 100证书",
+        "days_left": 71
+      }
+    ],
+    "initial_hash_pass": 7,
+    "final_hash_pass": 8,
+    "reuploaded_files": 1
+  },
+  "dedupe": {
+    "existing_suppliers": 188,
+    "exact_match_total": 0,
+    "fuzzy_hits": 1,
+    "fuzzy_top_name": "杭州初棉云纺科技有限公司",
+    "fuzzy_similarity_pct": 91.7,
+    "manual_result": "独立法人；不合并"
+  },
+  "rating": {
+    "components": [
+      {
+        "name": "资质合规",
+        "score": 28,
+        "max": 30
+      },
+      {
+        "name": "质量能力",
+        "score": 23,
+        "max": 30
+      },
+      {
+        "name": "交付能力",
+        "score": 16,
+        "max": 20
+      },
+      {
+        "name": "财务稳健",
+        "score": 8,
+        "max": 10
+      },
+      {
+        "name": "协同与ESG",
+        "score": 7,
+        "max": 10
+      }
+    ],
+    "total_score": 82,
+    "level": "B（试单级）",
+    "trial_quota_cny": 300000,
+    "probation_days": 90,
+    "payment_terms": "30%预付款；70%货到验收合格后30天"
+  },
+  "timeline": {
+    "accepted_at": "2025-12-01 09:00",
+    "activated_at": "2025-12-04 17:00",
+    "elapsed_hours": 80,
+    "first_po_deadline": "2025-12-08 18:00:00",
+    "po_buffer_hours": 97
+  }
+}

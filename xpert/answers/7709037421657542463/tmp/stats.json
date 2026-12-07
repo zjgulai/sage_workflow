@@ -1,0 +1,80 @@
+{
+ "tid": "7709037421657542463",
+ "entity": "棉朵BloomBaby",
+ "batch": "XS-2026Q2",
+ "period": "2026-04-01~2026-06-30",
+ "period_days": 91,
+ "skus": 42,
+ "categories": 7,
+ "warehouses": 5,
+ "cells": 210,
+ "stocked_cells": 166,
+ "unstocked_cells": 44,
+ "total_qty": 56606,
+ "total_daily": 597,
+ "total_cost_amt": 2260730.01,
+ "total_revenue": 4453473.57,
+ "total_margin_amt": 2235763.53,
+ "overall_margin_rate": 0.502027,
+ "price_verdicts": {
+  "竞品对标生效": 30,
+  "毛利率约束触发": 10,
+  "加成率越界-待复核": 2
+ },
+ "stock_verdicts": {
+  "正常": 29,
+  "缺货风险": 6,
+  "积压风险": 7
+ },
+ "linkage_verdicts": {
+  "正常-标准价执行": 28,
+  "缺货风险-价格冻结": 6,
+  "积压风险-清货评估": 6,
+  "价格复核-暂缓上架": 2
+ },
+ "cell_verdicts": {
+  "正常": 101,
+  "未铺货": 44,
+  "积压风险": 53,
+  "缺货风险": 12
+ },
+ "leak_flag_skus": 15,
+ "boundary_price_tie": 1,
+ "boundary_rounding": 1,
+ "boundary_stock": 2,
+ "attachments": [
+  "附件01_上新批次定价与库存配置任务总账.xlsx",
+  "附件02_新品定价策略与毛利率规范.xlsx",
+  "附件03_新品SKU成本与竞品对标台账.xlsx",
+  "附件04_新品采购与库存水位台账.xlsx",
+  "附件05_价格库存联动校验与判定规范.xlsx"
+ ],
+ "deliverable": "棉朵BloomBaby_新品上新定价与库存配置底稿.xlsx",
+ "assertions": {
+  "skus_eq_42": true,
+  "cells_eq_210": true,
+  "period_days_eq_91": true,
+  "cell_layer_qty_eq_sku": true,
+  "cell_layer_cost_eq_sku": true,
+  "cell_layer_daily_eq_sku": true,
+  "cell_layer_revenue_eq_sku": true,
+  "cell_layer_margin_eq_sku": true,
+  "cat_layer_qty_eq_total": true,
+  "wh_layer_qty_eq_total": true,
+  "wh_layer_revenue_eq_total": true,
+  "alloc_sum_eq_qty": true,
+  "wh_daily_sum_eq_daily": true,
+  "closure_all_zero": true,
+  "outlier_skus_eq_2": true,
+  "trigger_skus_eq_10": true,
+  "bench_skus_eq_30": true,
+  "stock_normal_eq_29": true,
+  "stock_low_eq_6": true,
+  "stock_over_eq_7": true,
+  "banned_token_scan_clean": true
+ },
+ "formula_verification": {
+  "formula_nodes": 2642,
+  "cache_readback": "all cached values verified vs expected"
+ }
+}

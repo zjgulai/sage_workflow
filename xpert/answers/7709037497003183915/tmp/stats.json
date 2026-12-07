@@ -1,0 +1,201 @@
+{
+ "asof": "2025-12-19",
+ "cny": "2026-01-10",
+ "dist_cny": 22,
+ "projects": {
+  "WP-01": {
+   "name": "商品主数据系统改造",
+   "owner": "陈曦",
+   "upstream": "—",
+   "launch": "2025-12-26",
+   "role": "专项源头",
+   "cur_stage": "实施",
+   "cur_ms": "M3",
+   "cur_ms_name": "历史数据迁移与清洗",
+   "next_ms": "M4",
+   "max_od": 9,
+   "done_devs": [
+    [
+     "M2",
+     3
+    ],
+    [
+     "M3",
+     4
+    ]
+   ],
+   "blocked_ms": [],
+   "inversion": false,
+   "status": "严重偏差",
+   "casc": false,
+   "pending_cr": [
+    "CR-03"
+   ],
+   "rebase_cr": [],
+   "pending_flag": true,
+   "rebase_flag": false,
+   "dist": 7,
+   "dist_cny": 22,
+   "risk": "高"
+  },
+  "WP-02": {
+   "name": "新品详情页模板引擎",
+   "owner": "林晚",
+   "upstream": "WP-01",
+   "launch": "2026-01-02",
+   "role": "专项中游",
+   "cur_stage": "实施",
+   "cur_ms": "M3",
+   "cur_ms_name": "前端开发",
+   "next_ms": "M4",
+   "max_od": 0,
+   "done_devs": [
+    [
+     "M2",
+     4
+    ],
+    [
+     "M3",
+     3
+    ]
+   ],
+   "blocked_ms": [],
+   "inversion": false,
+   "status": "按计划",
+   "casc": true,
+   "pending_cr": [
+    "CR-05"
+   ],
+   "rebase_cr": [
+    "CR-04",
+    "CR-11"
+   ],
+   "pending_flag": true,
+   "rebase_flag": true,
+   "dist": 14,
+   "dist_cny": 22,
+   "risk": "中"
+  },
+  "WP-03": {
+   "name": "站内外联跳链路",
+   "owner": "赵航",
+   "upstream": "WP-02",
+   "launch": "2026-01-08",
+   "role": "专项末端",
+   "cur_stage": "联调",
+   "cur_ms": "M4",
+   "cur_ms_name": "站外投放渠道H5联调",
+   "next_ms": "M5",
+   "max_od": 3,
+   "done_devs": [
+    [
+     "M1",
+     3
+    ],
+    [
+     "M4",
+     -12
+    ]
+   ],
+   "blocked_ms": [
+    "M3"
+   ],
+   "inversion": true,
+   "status": "阻塞",
+   "casc": false,
+   "pending_cr": [
+    "CR-07"
+   ],
+   "rebase_cr": [],
+   "pending_flag": true,
+   "rebase_flag": false,
+   "dist": 20,
+   "dist_cny": 22,
+   "risk": "高"
+  }
+ },
+ "status_counts": {
+  "严重偏差": 1,
+  "按计划": 1,
+  "阻塞": 1
+ },
+ "risk_counts": {
+  "高": 2,
+  "中": 1
+ },
+ "overdue_ms_total": 3,
+ "overdue_days_total": 14,
+ "overdue_ms": {
+  "WP-01": [
+   [
+    "M4",
+    9
+   ],
+   [
+    "M5",
+    2
+   ]
+  ],
+  "WP-02": [],
+  "WP-03": [
+   [
+    "M3",
+    3
+   ]
+  ]
+ },
+ "done_dev": {
+  "WP-01": [
+   [
+    "M2",
+    3
+   ],
+   [
+    "M3",
+    4
+   ]
+  ],
+  "WP-02": [
+   [
+    "M2",
+    4
+   ],
+   [
+    "M3",
+    3
+   ]
+  ],
+  "WP-03": [
+   [
+    "M1",
+    3
+   ],
+   [
+    "M4",
+    -12
+   ]
+  ]
+ },
+ "cr_counts": {
+  "待评审": 3,
+  "已批准": 5,
+  "已驳回": 2,
+  "已撤回": 1,
+  "状态汇报": 1,
+  "total": 12
+ },
+ "pending_cr": [
+  "CR-03",
+  "CR-05",
+  "CR-07"
+ ],
+ "rebase_cr": {
+  "WP-02": [
+   "CR-04",
+   "CR-11"
+  ]
+ },
+ "casc_n": 1,
+ "inv_n": 1,
+ "diff_n": 1
+}

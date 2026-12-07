@@ -1,0 +1,193 @@
+{
+  "tid": "7709037484982292278",
+  "scenario": "棉朵BloomBaby FW-80湿巾复合包装卷膜2026年框三家国内工厂RFQ比价；统一口径换算+账期资金成本+MOQ匹配+综合评分",
+  "meta": {
+    "meta_hit": true,
+    "ability_options_source": "参考包7705056716091002666 ability文本5个条目，去除旧后缀[4/6]后pick全选合成[5/5]",
+    "ability_pick": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "input_counts": {
+    "suppliers": 3,
+    "eligible_suppliers": 2,
+    "eliminated": [
+      "SUP-C"
+    ],
+    "scored": 2,
+    "lanes": 3
+  },
+  "demand": {
+    "material": "FW-80湿巾复合包装卷膜 PET12/PE75 卷宽620mm",
+    "annual_qty": 24000,
+    "monthly_avg": 2000,
+    "batches": [
+      12000,
+      4000,
+      4000,
+      4000
+    ],
+    "first_qty": 12000,
+    "vol_m3": 0.012,
+    "weight_kg": 0.45,
+    "target_tco": 5.8,
+    "vat": 0.13,
+    "fund_rate": 0.06
+  },
+  "suppliers": {
+    "SUP-A": {
+      "name": "华塑新材料",
+      "base": "广东东莞",
+      "raw": 4.1,
+      "tax_price": 4.633,
+      "freight": 0.744,
+      "landed": 5.377,
+      "D": 6.2,
+      "fund_cost": 0.0055,
+      "tco_base": 5.3825,
+      "tco_po1": 5.8825,
+      "tco_ann": 5.6325,
+      "moq": 12000,
+      "lead": 38,
+      "prepay": 0.4,
+      "credit": 15,
+      "valid": "2026-03-31",
+      "valid_days": 150,
+      "capacity": 12000,
+      "mold_fee": 6000.0,
+      "punctuality": 91.5,
+      "yield_rate": 98.6,
+      "gates": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true
+      },
+      "eligible": true,
+      "first_fail": null,
+      "fail_reasons": ""
+    },
+    "SUP-B": {
+      "name": "恒力包装材料",
+      "base": "浙江绍兴",
+      "raw": 4.45,
+      "tax_price": 5.0285,
+      "freight": 0.36,
+      "landed": 5.3885,
+      "D": -45.0,
+      "fund_cost": -0.0399,
+      "tco_base": 5.3486,
+      "tco_po1": 5.3486,
+      "tco_ann": 5.3486,
+      "moq": 4000,
+      "lead": 15,
+      "prepay": 0.2,
+      "credit": 60,
+      "valid": "2026-06-30",
+      "valid_days": 241,
+      "capacity": 9000,
+      "mold_fee": 0.0,
+      "punctuality": 96.8,
+      "yield_rate": 99.4,
+      "gates": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true
+      },
+      "eligible": true,
+      "first_fail": null,
+      "fail_reasons": ""
+    },
+    "SUP-C": {
+      "name": "天成高分子材料",
+      "base": "江苏苏州",
+      "raw": 4.6,
+      "tax_price": 5.198,
+      "freight": 0.396,
+      "landed": 5.594,
+      "D": -79.2,
+      "fund_cost": -0.0728,
+      "tco_base": 5.5212,
+      "tco_po1": 5.8545,
+      "tco_ann": 5.6879,
+      "moq": 2000,
+      "lead": 18,
+      "prepay": 0.1,
+      "credit": 90,
+      "valid": "2025-12-31",
+      "valid_days": 60,
+      "capacity": 2500,
+      "mold_fee": 4000.0,
+      "punctuality": 89.0,
+      "yield_rate": 98.2,
+      "gates": {
+        "G1": false,
+        "G2": true,
+        "G3": true,
+        "G4": false,
+        "G5": true,
+        "G6": true
+      },
+      "eligible": false,
+      "first_fail": "G1",
+      "fail_reasons": "G1报价有效期未过；G4可承接产能未过"
+    }
+  },
+  "scores": {
+    "SUP-B": {
+      "name": "恒力包装材料",
+      "scores": {
+        "S1": 100,
+        "S2": 100,
+        "S3": 100,
+        "S4": 90,
+        "S5": 100
+      },
+      "total": 98.0,
+      "rank": 1
+    },
+    "SUP-A": {
+      "name": "华塑新材料",
+      "scores": {
+        "S1": 70,
+        "S2": 60,
+        "S3": 60,
+        "S4": 70,
+        "S5": 85
+      },
+      "total": 68.0,
+      "rank": 2
+    }
+  },
+  "equations": {
+    "tax": "含税单价=裸价×1.13：A 4.10→4.6330 / B 4.45→5.0285 / C 4.60→5.1980",
+    "freight": "单位运费=0.012m³×线路运价：A 0.744 / B 0.360 / C 0.396",
+    "landed": "含税到岸价=含税+运费：A 5.3770 / B 5.3885 / C 5.5940",
+    "D": "D=预付×交期−尾款×账期：A +6.2 / B −45.0 / C −79.2",
+    "fund": "资金成本=到岸×6.0%×D/365：A +0.0055 / B −0.0399 / C −0.0728",
+    "tco_po1": "TCO-PO1=到岸+资金成本+一次性费用÷12,000：A 5.8825 / B 5.3486 / C 5.8545",
+    "tco_ann": "TCO-ANN=到岸+资金成本+一次性费用÷24,000：A 5.6325 / B 5.3486 / C 5.6879",
+    "score": "总分=0.35S1+0.20S2+0.15S3+0.20S4+0.10S5：A 68.00 / B 98.00"
+  },
+  "boundary_cases": [
+    "反转判例：SUP-A裸价4.10最低、含税到岸5.3770最低，但D=+6.2资金成本为正+打样费6000分摊→TCO-ANN 5.6325>SUP-B 5.3486",
+    "首批超支判例：SUP-A TCO-PO1=5.8825、SUP-C TCO-PO1=5.8545均超¥5.80目标线；年化口径全部达标",
+    "MOQ判例：SUP-A MOQ=12,000仅覆盖首批，后续3批各4,000卷<MOQ无法下单，须合并为第二批12,000",
+    "边界判例：SUP-A G2 MOQ=12,000恰=首批量、G3交期38天接近40天上限；均判通过",
+    "落选判例：SUP-C G1有效期2025-12-31<2026-01-31（另G4产能2,500<3,000）"
+  ],
+  "decision": {
+    "main": "SUP-B恒力包装材料（总分98.00，TCO-ANN最低5.3486）",
+    "backup": "SUP-A华塑新材料（总分68.00，价格锚点，启用前须解决MOQ合批/打样费分摊/付款条款）",
+    "eliminated": "SUP-C天成高分子材料（G1有效期不足+G4产能不达门槛）"
+  }
+}

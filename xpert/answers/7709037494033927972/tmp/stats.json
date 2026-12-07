@@ -1,0 +1,586 @@
+{
+ "tid": "7709037494033927972",
+ "scenario": {
+  "brand": "棉朵BloomBaby",
+  "scope": "国内全链路（微信小程序商城 / SH-S01与CD-S01门店POS / 会员CRM / 国内WMS仓配）",
+  "window": "2026-01-12 ~ 2026-01-18",
+  "asof": "2026-01-19 10:00",
+  "currency": "CNY",
+  "deliverable": "年货节国内全链路技术事件定级报告.xlsx"
+ },
+ "intake": {
+  "raw_total": 15,
+  "valid_total": 12,
+  "invalid_total": 3,
+  "intake_counts": {
+   "已受理": 12,
+   "剔除-计划内演练": 1,
+   "剔除-重复上报": 2
+  },
+  "invalid_ids": [
+   "INC-CN-2604",
+   "INC-CN-2608",
+   "INC-CN-2613"
+  ],
+  "invalid_details": [
+   {
+    "id": "INC-CN-2604",
+    "status": "剔除-计划内演练",
+    "parent": "—",
+    "self": "P2"
+   },
+   {
+    "id": "INC-CN-2608",
+    "status": "剔除-重复上报",
+    "parent": "INC-CN-2607",
+    "self": "P1"
+   },
+   {
+    "id": "INC-CN-2613",
+    "status": "剔除-重复上报",
+    "parent": "INC-CN-2612",
+    "self": "P3"
+   }
+  ]
+ },
+ "levels": {
+  "final_counts": {
+   "P1": 3,
+   "P2": 4,
+   "P3": 3,
+   "P4": 2
+  },
+  "matrix_counts": {
+   "P1": 1,
+   "P2": 2,
+   "P3": 6,
+   "P4": 3
+  },
+  "breakdown": {
+   "P1": {
+    "count": 3,
+    "share_pct": 25.0,
+    "orders": 860,
+    "gmv": 279780.0,
+    "loss": 59400.0,
+    "users": 2965,
+    "pii": 320,
+    "ids": [
+     "INC-CN-2601",
+     "INC-CN-2602",
+     "INC-CN-2603"
+    ]
+   },
+   "P2": {
+    "count": 4,
+    "share_pct": 33.3,
+    "orders": 418,
+    "gmv": 110150.0,
+    "loss": 15000.0,
+    "users": 1408,
+    "pii": 38,
+    "ids": [
+     "INC-CN-2605",
+     "INC-CN-2606",
+     "INC-CN-2607",
+     "INC-CN-2609"
+    ]
+   },
+   "P3": {
+    "count": 3,
+    "share_pct": 25.0,
+    "orders": 254,
+    "gmv": 46000.0,
+    "loss": 3200.0,
+    "users": 253,
+    "pii": 0,
+    "ids": [
+     "INC-CN-2610",
+     "INC-CN-2612",
+     "INC-CN-2615"
+    ]
+   },
+   "P4": {
+    "count": 2,
+    "share_pct": 16.7,
+    "orders": 17,
+    "gmv": 5118.0,
+    "loss": 0.0,
+    "users": 34,
+    "pii": 0,
+    "ids": [
+     "INC-CN-2611",
+     "INC-CN-2614"
+    ]
+   }
+  }
+ },
+ "upgrades": {
+  "upgraded_count": 5,
+  "upgraded_ids": [
+   "INC-CN-2602",
+   "INC-CN-2603",
+   "INC-CN-2605",
+   "INC-CN-2606",
+   "INC-CN-2609"
+  ],
+  "items": [
+   {
+    "id": "INC-CN-2602",
+    "matrix": "P2",
+    "final": "P1",
+    "clause": "SPEC-02A优惠券资损升P1（直接资损¥59,400.00>=¥50,000）",
+    "loss": 59400.0,
+    "pii": 0
+   },
+   {
+    "id": "INC-CN-2603",
+    "matrix": "P3",
+    "final": "P1",
+    "clause": "SPEC-01A母婴隐私保底P1（公网未鉴权暴露320人>=100人）",
+    "loss": 0.0,
+    "pii": 320
+   },
+   {
+    "id": "INC-CN-2605",
+    "matrix": "P4",
+    "final": "P2",
+    "clause": "SPEC-01B母婴隐私保底P2（内部日志未脱敏暴露38人<100人）",
+    "loss": 0.0,
+    "pii": 38
+   },
+   {
+    "id": "INC-CN-2606",
+    "matrix": "P3",
+    "final": "P2",
+    "clause": "SPEC-02B优惠券资损升1级保底P2（直接资损¥15,000.00∈[1万,5万)）",
+    "loss": 15000.0,
+    "pii": 0
+   },
+   {
+    "id": "INC-CN-2609",
+    "matrix": "P3",
+    "final": "P2",
+    "clause": "SPEC-03晚高峰核心中断加权升P2（19:00-22:00完全中断18min>=15min）",
+    "loss": 0.0,
+    "pii": 0
+   }
+  ],
+  "boundary_no_upgrade": {
+   "id": "INC-CN-2615",
+   "loss": 3200.0,
+   "matrix": "P3",
+   "final": "P3"
+  }
+ },
+ "totals": {
+  "orders": 1549,
+  "affected_gmv": 441048.0,
+  "outage_blocked_gmv": 325298.0,
+  "coupon_abnormal_gmv": 115750.0,
+  "direct_loss": 77600.0,
+  "affected_users": 4660,
+  "pii_exposed_users": 358
+ },
+ "deviations": {
+  "all_15": {
+   "定级一致": 4,
+   "漏报低估": 5,
+   "虚报高估": 3,
+   "无效虚报": 3
+  },
+  "valid_12": {
+   "定级一致": 4,
+   "漏报低估": 5,
+   "虚报高估": 3
+  },
+  "all_accuracy_pct": 26.7,
+  "valid_accuracy_pct": 33.3,
+  "valid_under_pct": 41.7,
+  "valid_over_pct": 25.0,
+  "by_type_ids": {
+   "定级一致": [
+    "INC-CN-2607",
+    "INC-CN-2612",
+    "INC-CN-2614",
+    "INC-CN-2615"
+   ],
+   "漏报低估": [
+    "INC-CN-2601",
+    "INC-CN-2602",
+    "INC-CN-2603",
+    "INC-CN-2605",
+    "INC-CN-2606"
+   ],
+   "虚报高估": [
+    "INC-CN-2609",
+    "INC-CN-2610",
+    "INC-CN-2611"
+   ],
+   "无效虚报": [
+    "INC-CN-2604",
+    "INC-CN-2608",
+    "INC-CN-2613"
+   ]
+  }
+ },
+ "nodes": {
+  "微信小程序商城": {
+   "raw_count": 5,
+   "valid_count": 4,
+   "invalid_count": 1,
+   "highest_level": "P1",
+   "orders": 952,
+   "gmv": 288528.0,
+   "loss": 62600.0,
+   "users": 2749,
+   "pii": 0
+  },
+  "SH-S01 上海旗舰店 POS": {
+   "raw_count": 2,
+   "valid_count": 1,
+   "invalid_count": 1,
+   "highest_level": "P2",
+   "orders": 48,
+   "gmv": 19200.0,
+   "loss": 0.0,
+   "users": 56,
+   "pii": 0
+  },
+  "CD-S01 成都旗舰店 POS": {
+   "raw_count": 2,
+   "valid_count": 2,
+   "invalid_count": 0,
+   "highest_level": "P2",
+   "orders": 55,
+   "gmv": 24340.0,
+   "loss": 15000.0,
+   "users": 40,
+   "pii": 0
+  },
+  "会员 CRM 系统": {
+   "raw_count": 4,
+   "valid_count": 4,
+   "invalid_count": 0,
+   "highest_level": "P1",
+   "orders": 384,
+   "gmv": 82580.0,
+   "loss": 0.0,
+   "users": 1723,
+   "pii": 358
+  },
+  "国内 WMS 仓配中台": {
+   "raw_count": 2,
+   "valid_count": 1,
+   "invalid_count": 1,
+   "highest_level": "P3",
+   "orders": 110,
+   "gmv": 26400.0,
+   "loss": 0.0,
+   "users": 92,
+   "pii": 0
+  }
+ },
+ "records": [
+  {
+   "id": "INC-CN-2601",
+   "node": "微信小程序商城",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I1",
+   "scope": "S1",
+   "matrix": "P1",
+   "final": "P1",
+   "self": "P2",
+   "dev_type": "漏报低估",
+   "orders": 640,
+   "gmv": 192000.0,
+   "loss": 0.0,
+   "users": 2450,
+   "pii": 0,
+   "upgraded": false,
+   "clause": "无（维持矩阵基础等级）"
+  },
+  {
+   "id": "INC-CN-2602",
+   "node": "微信小程序商城",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I1",
+   "scope": "S3",
+   "matrix": "P2",
+   "final": "P1",
+   "self": "P3",
+   "dev_type": "漏报低估",
+   "orders": 220,
+   "gmv": 87780.0,
+   "loss": 59400.0,
+   "users": 195,
+   "pii": 0,
+   "upgraded": true,
+   "clause": "SPEC-02A优惠券资损升P1（直接资损¥59,400.00>=¥50,000）"
+  },
+  {
+   "id": "INC-CN-2603",
+   "node": "会员 CRM 系统",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I3",
+   "scope": "S3",
+   "matrix": "P3",
+   "final": "P1",
+   "self": "P3",
+   "dev_type": "漏报低估",
+   "orders": 0,
+   "gmv": 0.0,
+   "loss": 0.0,
+   "users": 320,
+   "pii": 320,
+   "upgraded": true,
+   "clause": "SPEC-01A母婴隐私保底P1（公网未鉴权暴露320人>=100人）"
+  },
+  {
+   "id": "INC-CN-2604",
+   "node": "国内 WMS 仓配中台",
+   "valid": false,
+   "intake_status": "剔除-计划内演练",
+   "parent_id": "—",
+   "impact": "—",
+   "scope": "—",
+   "matrix": "—",
+   "final": "无效-剔除",
+   "self": "P2",
+   "dev_type": "无效虚报",
+   "orders": 0,
+   "gmv": 0.0,
+   "loss": 0.0,
+   "users": 0,
+   "pii": 0,
+   "upgraded": false,
+   "clause": "SPEC-04无效单剔除"
+  },
+  {
+   "id": "INC-CN-2605",
+   "node": "会员 CRM 系统",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I4",
+   "scope": "S4",
+   "matrix": "P4",
+   "final": "P2",
+   "self": "P4",
+   "dev_type": "漏报低估",
+   "orders": 0,
+   "gmv": 0.0,
+   "loss": 0.0,
+   "users": 38,
+   "pii": 38,
+   "upgraded": true,
+   "clause": "SPEC-01B母婴隐私保底P2（内部日志未脱敏暴露38人<100人）"
+  },
+  {
+   "id": "INC-CN-2606",
+   "node": "CD-S01 成都旗舰店 POS",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I2",
+   "scope": "S4",
+   "matrix": "P3",
+   "final": "P2",
+   "self": "P3",
+   "dev_type": "漏报低估",
+   "orders": 50,
+   "gmv": 22450.0,
+   "loss": 15000.0,
+   "users": 34,
+   "pii": 0,
+   "upgraded": true,
+   "clause": "SPEC-02B优惠券资损升1级保底P2（直接资损¥15,000.00∈[1万,5万)）"
+  },
+  {
+   "id": "INC-CN-2607",
+   "node": "会员 CRM 系统",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I2",
+   "scope": "S2",
+   "matrix": "P2",
+   "final": "P2",
+   "self": "P2",
+   "dev_type": "定级一致",
+   "orders": 320,
+   "gmv": 68500.0,
+   "loss": 0.0,
+   "users": 1280,
+   "pii": 0,
+   "upgraded": false,
+   "clause": "无（维持矩阵基础等级）"
+  },
+  {
+   "id": "INC-CN-2608",
+   "node": "微信小程序商城",
+   "valid": false,
+   "intake_status": "剔除-重复上报",
+   "parent_id": "INC-CN-2607",
+   "impact": "—",
+   "scope": "—",
+   "matrix": "—",
+   "final": "无效-剔除",
+   "self": "P1",
+   "dev_type": "无效虚报",
+   "orders": 0,
+   "gmv": 0.0,
+   "loss": 0.0,
+   "users": 0,
+   "pii": 0,
+   "upgraded": false,
+   "clause": "SPEC-04无效单剔除"
+  },
+  {
+   "id": "INC-CN-2609",
+   "node": "SH-S01 上海旗舰店 POS",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I3",
+   "scope": "S3",
+   "matrix": "P3",
+   "final": "P2",
+   "self": "P1",
+   "dev_type": "虚报高估",
+   "orders": 48,
+   "gmv": 19200.0,
+   "loss": 0.0,
+   "users": 56,
+   "pii": 0,
+   "upgraded": true,
+   "clause": "SPEC-03晚高峰核心中断加权升P2（19:00-22:00完全中断18min>=15min）"
+  },
+  {
+   "id": "INC-CN-2610",
+   "node": "国内 WMS 仓配中台",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I3",
+   "scope": "S2",
+   "matrix": "P3",
+   "final": "P3",
+   "self": "P1",
+   "dev_type": "虚报高估",
+   "orders": 110,
+   "gmv": 26400.0,
+   "loss": 0.0,
+   "users": 92,
+   "pii": 0,
+   "upgraded": false,
+   "clause": "无（维持矩阵基础等级）"
+  },
+  {
+   "id": "INC-CN-2611",
+   "node": "微信小程序商城",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I4",
+   "scope": "S4",
+   "matrix": "P4",
+   "final": "P4",
+   "self": "P2",
+   "dev_type": "虚报高估",
+   "orders": 12,
+   "gmv": 3228.0,
+   "loss": 0.0,
+   "users": 28,
+   "pii": 0,
+   "upgraded": false,
+   "clause": "无（维持矩阵基础等级）"
+  },
+  {
+   "id": "INC-CN-2612",
+   "node": "会员 CRM 系统",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I3",
+   "scope": "S2",
+   "matrix": "P3",
+   "final": "P3",
+   "self": "P3",
+   "dev_type": "定级一致",
+   "orders": 64,
+   "gmv": 14080.0,
+   "loss": 0.0,
+   "users": 85,
+   "pii": 0,
+   "upgraded": false,
+   "clause": "无（维持矩阵基础等级）"
+  },
+  {
+   "id": "INC-CN-2613",
+   "node": "SH-S01 上海旗舰店 POS",
+   "valid": false,
+   "intake_status": "剔除-重复上报",
+   "parent_id": "INC-CN-2612",
+   "impact": "—",
+   "scope": "—",
+   "matrix": "—",
+   "final": "无效-剔除",
+   "self": "P3",
+   "dev_type": "无效虚报",
+   "orders": 0,
+   "gmv": 0.0,
+   "loss": 0.0,
+   "users": 0,
+   "pii": 0,
+   "upgraded": false,
+   "clause": "SPEC-04无效单剔除"
+  },
+  {
+   "id": "INC-CN-2614",
+   "node": "CD-S01 成都旗舰店 POS",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I4",
+   "scope": "S4",
+   "matrix": "P4",
+   "final": "P4",
+   "self": "P4",
+   "dev_type": "定级一致",
+   "orders": 5,
+   "gmv": 1890.0,
+   "loss": 0.0,
+   "users": 6,
+   "pii": 0,
+   "upgraded": false,
+   "clause": "无（维持矩阵基础等级）"
+  },
+  {
+   "id": "INC-CN-2615",
+   "node": "微信小程序商城",
+   "valid": true,
+   "intake_status": "已受理",
+   "parent_id": "—",
+   "impact": "I3",
+   "scope": "S3",
+   "matrix": "P3",
+   "final": "P3",
+   "self": "P3",
+   "dev_type": "定级一致",
+   "orders": 80,
+   "gmv": 5520.0,
+   "loss": 3200.0,
+   "users": 76,
+   "pii": 0,
+   "upgraded": false,
+   "clause": "核查未触发SPEC-02（直接资损¥3,200.00<¥10,000升级门槛，维持P3）"
+  }
+ ]
+}

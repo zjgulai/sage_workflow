@@ -1,0 +1,72 @@
+{
+  "tid": "7709037440187387691",
+  "entity": "棉朵BloomBaby",
+  "deliverable": "棉朵BloomBaby_常规周度补货建议.xlsx",
+  "attachments": [
+    "附件01_周度补货任务总账.xlsx",
+    "附件02_SKU主数据与库存快照.xlsx",
+    "附件03_在途订单与近8周销量台账.xlsx",
+    "附件04_供应商产能与采购约束.xlsx",
+    "附件05_补货规则与优先级判定规范.xlsx"
+  ],
+  "assertions": {
+    "sku_count_20": true,
+    "order_skus_15": true,
+    "zero_skus_5": true,
+    "risk_skus_6": true,
+    "immediate_skus_5": true,
+    "weekly_stockout_3": true,
+    "moq_case": true,
+    "box_exact_case": true,
+    "backup_case": true,
+    "zero_stock_case": true,
+    "boundary_pair": true,
+    "risk_no_order": true,
+    "window_boundary_po": true,
+    "supplier_cap_ok": true,
+    "scores_distinct": true,
+    "it_window_consistent": true,
+    "formula_cache_zero_error": true,
+    "banned_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_cells": 1212,
+    "errors": []
+  },
+  "banned_scan": {
+    "files_scanned": 6,
+    "hits": []
+  },
+  "metrics": {
+    "total_sales_8w": 63924,
+    "total_sum4": 32209,
+    "total_q": 850,
+    "total_m": 45226.0,
+    "total_ga": 36383.0,
+    "total_bs": 15170.0,
+    "total_gm": 348277.25,
+    "total_ltd": 12271.72,
+    "total_gap": 689,
+    "total_oh": 18224,
+    "total_it_win": 22472,
+    "total_it_out": 12,
+    "total_z": 225.0,
+    "total_score": 96464.0,
+    "n_pos": 61,
+    "pos_win": 60,
+    "pos_out": 1
+  },
+  "priority_top5": [
+    "BB-FM-002",
+    "BB-FM-001",
+    "BB-DP-001",
+    "BB-SL-002",
+    "BB-DP-002"
+  ],
+  "backup_allocation": {
+    "sku": "BB-WP-002",
+    "to": "SUP-07",
+    "qty": 42,
+    "score": 1295.0
+  }
+}

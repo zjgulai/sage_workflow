@@ -1,0 +1,941 @@
+{
+ "total_refs": 686,
+ "total_custs": 436,
+ "total_amt": 25618.75,
+ "type_cnt": {
+  "仅退款": 238,
+  "退货退款": 448
+ },
+ "rule_hit": {
+  "RF-01": [
+   3,
+   10,
+   188.0
+  ],
+  "RF-02": [
+   3,
+   7,
+   1190.0
+  ],
+  "RF-03": [
+   34,
+   33,
+   1672.87
+  ],
+  "RF-04": [
+   11,
+   11,
+   1899.89
+  ],
+  "RF-05": [
+   4,
+   6,
+   64.71
+  ],
+  "RF-06": [
+   13,
+   12,
+   606.95
+  ],
+  "RF-07": [
+   3,
+   2,
+   925.0
+  ],
+  "RF-08": [
+   8,
+   8,
+   158.63
+  ]
+ },
+ "flagged_n": 56,
+ "flagged_amt": 4626.75,
+ "flag_share": 0.1806,
+ "cust_rules": {
+  "CUS-D01": [
+   "RF-01"
+  ],
+  "CUS-D02": [
+   "RF-01"
+  ],
+  "CUS-D03": [
+   "RF-01"
+  ],
+  "CUS-E01": [
+   "RF-02"
+  ],
+  "CUS-E02": [
+   "RF-02"
+  ],
+  "CUS-G01": [
+   "RF-05"
+  ],
+  "CUS-G02": [
+   "RF-05"
+  ],
+  "CUS-G03": [
+   "RF-05"
+  ],
+  "CUS-G04": [
+   "RF-05"
+  ],
+  "CUS-I01": [
+   "RF-02"
+  ],
+  "CUS-J01": [
+   "RF-08"
+  ],
+  "CUS-J02": [
+   "RF-08"
+  ],
+  "CUS-J03": [
+   "RF-08"
+  ],
+  "CUS-J04": [
+   "RF-08"
+  ],
+  "CUS-J05": [
+   "RF-08"
+  ],
+  "CUS-J06": [
+   "RF-08"
+  ],
+  "CUS-J07": [
+   "RF-08"
+  ],
+  "CUS-J08": [
+   "RF-08"
+  ]
+ },
+ "rf05_groups": {
+  "AD-GRP-9001": [
+   "CUS-G01",
+   "CUS-G02",
+   "CUS-G03",
+   "CUS-G04"
+  ]
+ },
+ "cust_list": [
+  {
+   "cid": "CUS-D01",
+   "rules": [
+    "RF-01"
+   ],
+   "oct_cnt": 4,
+   "oct_amt": 103.6,
+   "ratio": 0.2969,
+   "risk": "普通",
+   "action": "限制仅退款通道，转人工审核"
+  },
+  {
+   "cid": "CUS-D02",
+   "rules": [
+    "RF-01"
+   ],
+   "oct_cnt": 3,
+   "oct_amt": 24.7,
+   "ratio": 0.1261,
+   "risk": "普通",
+   "action": "限制仅退款通道，转人工审核"
+  },
+  {
+   "cid": "CUS-D03",
+   "rules": [
+    "RF-01"
+   ],
+   "oct_cnt": 3,
+   "oct_amt": 59.7,
+   "ratio": 0.214,
+   "risk": "关注",
+   "action": "限制仅退款通道，转人工审核"
+  },
+  {
+   "cid": "CUS-E01",
+   "rules": [
+    "RF-02"
+   ],
+   "oct_cnt": 3,
+   "oct_amt": 330.0,
+   "ratio": 0.6669,
+   "risk": "普通",
+   "action": "列入退款观察，退款方案财务复核"
+  },
+  {
+   "cid": "CUS-E02",
+   "rules": [
+    "RF-02"
+   ],
+   "oct_cnt": 2,
+   "oct_amt": 355.0,
+   "ratio": 0.7194,
+   "risk": "关注",
+   "action": "列入退款观察，退款方案财务复核"
+  },
+  {
+   "cid": "CUS-G01",
+   "rules": [
+    "RF-05"
+   ],
+   "oct_cnt": 2,
+   "oct_amt": 20.17,
+   "ratio": 0.0635,
+   "risk": "普通",
+   "action": "关联账号合并处置，法务评估"
+  },
+  {
+   "cid": "CUS-G02",
+   "rules": [
+    "RF-05"
+   ],
+   "oct_cnt": 2,
+   "oct_amt": 26.83,
+   "ratio": 0.0854,
+   "risk": "普通",
+   "action": "关联账号合并处置，法务评估"
+  },
+  {
+   "cid": "CUS-G03",
+   "rules": [
+    "RF-05"
+   ],
+   "oct_cnt": 1,
+   "oct_amt": 10.41,
+   "ratio": 0.052,
+   "risk": "普通",
+   "action": "关联账号合并处置，法务评估"
+  },
+  {
+   "cid": "CUS-G04",
+   "rules": [
+    "RF-05"
+   ],
+   "oct_cnt": 1,
+   "oct_amt": 7.3,
+   "ratio": 0.0212,
+   "risk": "普通",
+   "action": "关联账号合并处置，法务评估"
+  },
+  {
+   "cid": "CUS-I01",
+   "rules": [
+    "RF-02"
+   ],
+   "oct_cnt": 2,
+   "oct_amt": 505.0,
+   "ratio": 0.6532,
+   "risk": "黑名单",
+   "action": "升级风控专员，冻结退款权限复核"
+  },
+  {
+   "cid": "CUS-J01",
+   "rules": [
+    "RF-08"
+   ],
+   "oct_cnt": 1,
+   "oct_amt": 8.32,
+   "ratio": 0.0278,
+   "risk": "关注",
+   "action": "按原处置升级一级复核"
+  },
+  {
+   "cid": "CUS-J02",
+   "rules": [
+    "RF-08"
+   ],
+   "oct_cnt": 1,
+   "oct_amt": 7.39,
+   "ratio": 0.0121,
+   "risk": "关注",
+   "action": "按原处置升级一级复核"
+  },
+  {
+   "cid": "CUS-J03",
+   "rules": [
+    "RF-08"
+   ],
+   "oct_cnt": 1,
+   "oct_amt": 5.38,
+   "ratio": 0.018,
+   "risk": "关注",
+   "action": "按原处置升级一级复核"
+  },
+  {
+   "cid": "CUS-J04",
+   "rules": [
+    "RF-08"
+   ],
+   "oct_cnt": 1,
+   "oct_amt": 5.46,
+   "ratio": 0.0113,
+   "risk": "关注",
+   "action": "按原处置升级一级复核"
+  },
+  {
+   "cid": "CUS-J05",
+   "rules": [
+    "RF-08"
+   ],
+   "oct_cnt": 1,
+   "oct_amt": 21.26,
+   "ratio": 0.1318,
+   "risk": "关注",
+   "action": "按原处置升级一级复核"
+  },
+  {
+   "cid": "CUS-J06",
+   "rules": [
+    "RF-08"
+   ],
+   "oct_cnt": 1,
+   "oct_amt": 75.45,
+   "ratio": 0.2428,
+   "risk": "关注",
+   "action": "按原处置升级一级复核"
+  },
+  {
+   "cid": "CUS-J07",
+   "rules": [
+    "RF-08"
+   ],
+   "oct_cnt": 1,
+   "oct_amt": 17.13,
+   "ratio": 0.0635,
+   "risk": "关注",
+   "action": "按原处置升级一级复核"
+  },
+  {
+   "cid": "CUS-J08",
+   "rules": [
+    "RF-08"
+   ],
+   "oct_cnt": 1,
+   "oct_amt": 18.24,
+   "ratio": 0.057,
+   "risk": "关注",
+   "action": "按原处置升级一级复核"
+  }
+ ],
+ "flag_records": [
+  {
+   "rid": "REF-20251000007",
+   "cid": "CUS-B089",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 21.96,
+   "type": "退货退款",
+   "hours": 396,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000032",
+   "cid": "CUS-B167",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 33.61,
+   "type": "退货退款",
+   "hours": 299,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000063",
+   "cid": "CUS-D01",
+   "rules": [
+    "RF-06"
+   ],
+   "amt": 39.9,
+   "type": "仅退款",
+   "hours": 18,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000081",
+   "cid": "CUS-H01",
+   "rules": [
+    "RF-06"
+   ],
+   "amt": 171.51,
+   "type": "仅退款",
+   "hours": 6,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000102",
+   "cid": "CUS-F10",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 41.94,
+   "type": "退货退款",
+   "hours": 150,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000103",
+   "cid": "CUS-I01",
+   "rules": [
+    "RF-07"
+   ],
+   "amt": 295.0,
+   "type": "退货退款",
+   "hours": 280,
+   "track": "已签收"
+  },
+  {
+   "rid": "REF-20251000118",
+   "cid": "CUS-B259",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 48.4,
+   "type": "退货退款",
+   "hours": 635,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000155",
+   "cid": "CUS-F20",
+   "rules": [
+    "RF-04"
+   ],
+   "amt": 191.04,
+   "type": "仅退款",
+   "hours": 60,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000156",
+   "cid": "CUS-H02",
+   "rules": [
+    "RF-06"
+   ],
+   "amt": 6.97,
+   "type": "仅退款",
+   "hours": 14,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000166",
+   "cid": "CUS-B155",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 18.87,
+   "type": "退货退款",
+   "hours": 71,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000180",
+   "cid": "CUS-F11",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 241.61,
+   "type": "退货退款",
+   "hours": 170,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000185",
+   "cid": "CUS-B038",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 17.15,
+   "type": "退货退款",
+   "hours": 133,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000193",
+   "cid": "CUS-B132",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 35.31,
+   "type": "退货退款",
+   "hours": 387,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000208",
+   "cid": "CUS-D01",
+   "rules": [
+    "RF-06"
+   ],
+   "amt": 27.9,
+   "type": "仅退款",
+   "hours": 9,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000210",
+   "cid": "CUS-F21",
+   "rules": [
+    "RF-04"
+   ],
+   "amt": 190.08,
+   "type": "仅退款",
+   "hours": 85,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000212",
+   "cid": "CUS-I02",
+   "rules": [
+    "RF-07"
+   ],
+   "amt": 420.0,
+   "type": "退货退款",
+   "hours": 350,
+   "track": "已签收"
+  },
+  {
+   "rid": "REF-20251000222",
+   "cid": "CUS-B128",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 18.58,
+   "type": "退货退款",
+   "hours": 347,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000236",
+   "cid": "CUS-H03",
+   "rules": [
+    "RF-03",
+    "RF-06"
+   ],
+   "amt": 22.82,
+   "type": "退货退款",
+   "hours": 9,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000252",
+   "cid": "CUS-B377",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 32.0,
+   "type": "退货退款",
+   "hours": 382,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000254",
+   "cid": "CUS-F12",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 6.91,
+   "type": "退货退款",
+   "hours": 190,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000255",
+   "cid": "CUS-F22",
+   "rules": [
+    "RF-04"
+   ],
+   "amt": 198.72,
+   "type": "仅退款",
+   "hours": 110,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000297",
+   "cid": "CUS-F23",
+   "rules": [
+    "RF-04"
+   ],
+   "amt": 167.33,
+   "type": "仅退款",
+   "hours": 135,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000298",
+   "cid": "CUS-H04",
+   "rules": [
+    "RF-06"
+   ],
+   "amt": 28.48,
+   "type": "仅退款",
+   "hours": 21,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000306",
+   "cid": "CUS-B098",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 13.62,
+   "type": "退货退款",
+   "hours": 700,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000322",
+   "cid": "CUS-D02",
+   "rules": [
+    "RF-06"
+   ],
+   "amt": 4.9,
+   "type": "仅退款",
+   "hours": 15,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000324",
+   "cid": "CUS-F13",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 11.64,
+   "type": "退货退款",
+   "hours": 210,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000337",
+   "cid": "CUS-B155",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 9.98,
+   "type": "退货退款",
+   "hours": 448,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000353",
+   "cid": "CUS-F24",
+   "rules": [
+    "RF-04"
+   ],
+   "amt": 153.22,
+   "type": "仅退款",
+   "hours": 160,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000355",
+   "cid": "CUS-B026",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 9.94,
+   "type": "退货退款",
+   "hours": 511,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000371",
+   "cid": "CUS-H05",
+   "rules": [
+    "RF-03",
+    "RF-06"
+   ],
+   "amt": 29.21,
+   "type": "退货退款",
+   "hours": 4,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000372",
+   "cid": "CUS-I01",
+   "rules": [
+    "RF-04",
+    "RF-07"
+   ],
+   "amt": 210.0,
+   "type": "仅退款",
+   "hours": 120,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000387",
+   "cid": "CUS-B321",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 15.4,
+   "type": "退货退款",
+   "hours": 31,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000391",
+   "cid": "CUS-F14",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 7.06,
+   "type": "退货退款",
+   "hours": 230,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000392",
+   "cid": "CUS-F25",
+   "rules": [
+    "RF-04"
+   ],
+   "amt": 157.34,
+   "type": "仅退款",
+   "hours": 185,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000401",
+   "cid": "CUS-B194",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 20.39,
+   "type": "退货退款",
+   "hours": 529,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000433",
+   "cid": "CUS-F26",
+   "rules": [
+    "RF-04"
+   ],
+   "amt": 152.83,
+   "type": "仅退款",
+   "hours": 210,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000434",
+   "cid": "CUS-H06",
+   "rules": [
+    "RF-06"
+   ],
+   "amt": 7.62,
+   "type": "仅退款",
+   "hours": 18,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000461",
+   "cid": "CUS-F15",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 58.31,
+   "type": "退货退款",
+   "hours": 250,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000492",
+   "cid": "CUS-F27",
+   "rules": [
+    "RF-04"
+   ],
+   "amt": 157.92,
+   "type": "仅退款",
+   "hours": 235,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000509",
+   "cid": "CUS-H07",
+   "rules": [
+    "RF-03",
+    "RF-06"
+   ],
+   "amt": 182.62,
+   "type": "退货退款",
+   "hours": 12,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000520",
+   "cid": "CUS-B244",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 348.84,
+   "type": "退货退款",
+   "hours": 498,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000530",
+   "cid": "CUS-F16",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 173.14,
+   "type": "退货退款",
+   "hours": 270,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000531",
+   "cid": "CUS-F28",
+   "rules": [
+    "RF-04"
+   ],
+   "amt": 153.89,
+   "type": "仅退款",
+   "hours": 260,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000565",
+   "cid": "CUS-B363",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 34.53,
+   "type": "退货退款",
+   "hours": 53,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000566",
+   "cid": "CUS-F29",
+   "rules": [
+    "RF-04"
+   ],
+   "amt": 167.52,
+   "type": "仅退款",
+   "hours": 285,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000568",
+   "cid": "CUS-H08",
+   "rules": [
+    "RF-06"
+   ],
+   "amt": 28.24,
+   "type": "仅退款",
+   "hours": 23,
+   "track": "不适用"
+  },
+  {
+   "rid": "REF-20251000573",
+   "cid": "CUS-B082",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 37.67,
+   "type": "退货退款",
+   "hours": 293,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000591",
+   "cid": "CUS-B379",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 39.04,
+   "type": "退货退款",
+   "hours": 232,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000592",
+   "cid": "CUS-F17",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 8.96,
+   "type": "退货退款",
+   "hours": 290,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000606",
+   "cid": "CUS-B246",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 9.23,
+   "type": "退货退款",
+   "hours": 188,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000635",
+   "cid": "CUS-H09",
+   "rules": [
+    "RF-03",
+    "RF-06"
+   ],
+   "amt": 33.31,
+   "type": "退货退款",
+   "hours": 7,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000641",
+   "cid": "CUS-B148",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 22.63,
+   "type": "退货退款",
+   "hours": 617,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000664",
+   "cid": "CUS-B322",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 20.37,
+   "type": "退货退款",
+   "hours": 465,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000666",
+   "cid": "CUS-B345",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 29.74,
+   "type": "退货退款",
+   "hours": 96,
+   "track": "异常签收"
+  },
+  {
+   "rid": "REF-20251000675",
+   "cid": "CUS-B105",
+   "rules": [
+    "RF-03"
+   ],
+   "amt": 18.08,
+   "type": "退货退款",
+   "hours": 280,
+   "track": "未签收"
+  },
+  {
+   "rid": "REF-20251000686",
+   "cid": "CUS-H10",
+   "rules": [
+    "RF-06"
+   ],
+   "amt": 23.47,
+   "type": "仅退款",
+   "hours": 16,
+   "track": "不适用"
+  }
+ ]
+}

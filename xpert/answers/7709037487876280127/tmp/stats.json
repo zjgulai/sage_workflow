@@ -1,0 +1,113 @@
+{
+ "tid": "7709037487876280127",
+ "generated_date": "2026-12-04",
+ "base_time": "2026-11-30 18:00",
+ "order_total": 42,
+ "type_counts": {
+  "退货退款": 20,
+  "换货": 12,
+  "维修": 10
+ },
+ "event_total": 247,
+ "sla_stage_rows": 242,
+ "terminal_dist": {
+  "正常完成": 18,
+  "审核驳回关闭": 4,
+  "客户撤销关闭": 3,
+  "超时未退货关闭": 6,
+  "进行中": 9,
+  "质检争议关闭": 1,
+  "超时未寄修关闭": 1
+ },
+ "sla_status_dist": {
+  "达标": 159,
+  "不适用": 30,
+  "进行中-超时": 16,
+  "未到达": 33,
+  "数据异常": 3,
+  "超时": 1
+ },
+ "need_update_ids": [
+  "AS-2409",
+  "AS-2410",
+  "AS-2411",
+  "AS-2412",
+  "AS-2413",
+  "AS-2415",
+  "AS-2417",
+  "AS-2427",
+  "AS-2428",
+  "AS-2429",
+  "AS-2439"
+ ],
+ "need_update_count": 11,
+ "no_update_count": 31,
+ "auto_close": {
+  "超时未退货": [
+   "AS-2409",
+   "AS-2410",
+   "AS-2411",
+   "AS-2412",
+   "AS-2427",
+   "AS-2428"
+  ],
+  "超时未寄修": [
+   "AS-2439"
+  ]
+ },
+ "illegal_migration": {
+  "events": 2,
+  "orders": [
+   "AS-2419",
+   "AS-2442"
+  ]
+ },
+ "time_reversal": {
+  "events": 1,
+  "orders": [
+   "AS-2420"
+  ]
+ },
+ "seq_gap_orders": [
+  "AS-2414"
+ ],
+ "partial_refund_orders": [
+  "AS-2403",
+  "AS-2404",
+  "AS-2417"
+ ],
+ "amount_inverted_orders": [
+  "AS-2405"
+ ],
+ "duplicate_apply_orders": [
+  "AS-2403",
+  "AS-2416",
+  "AS-2421",
+  "AS-2433"
+ ],
+ "dispute_orders": [
+  "AS-2413",
+  "AS-2429"
+ ],
+ "exception_order_count": 26,
+ "sla_over_stage_total": 20,
+ "sla_over_order_count": 19,
+ "money": {
+  "goods_amount": 10108.0,
+  "refund_registered": 3465.8,
+  "refund_executed": 1366.8,
+  "refund_outstanding": 707.0,
+  "refund_closed": 1392.0,
+  "repair_fee": 200.0
+ },
+ "formula_count": 3280,
+ "formula_semantic_maxerr": 1.1641532182693481e-10,
+ "attachments": [
+  "附件01_售后任务书与状态机规则.xlsx",
+  "附件02_售后单主数据台账.xlsx",
+  "附件03_状态流转事件流水.xlsx",
+  "附件04_SLA时效规则与自动关闭规则.xlsx",
+  "附件05_终态与异常边界判定矩阵.xlsx"
+ ],
+ "deliverable": "棉朵BloomBaby_售后状态更新与SLA核验报告.xlsx"
+}

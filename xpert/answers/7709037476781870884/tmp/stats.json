@@ -1,0 +1,104 @@
+{
+ "tid": "7709037476781870884",
+ "s3": "更新退货库存状态",
+ "entity": "棉朵BloomBaby",
+ "scale": {
+  "rma": 88,
+  "sku": 40,
+  "cat": 8,
+  "period": [
+   "2026-02-10",
+   "2026-03-31"
+  ],
+  "as_of": "2026-04-03"
+ },
+ "records": [
+  {
+   "item": "退货单",
+   "count": 88,
+   "note": "RMA-2026-001~088"
+  },
+  {
+   "item": "SKU",
+   "count": 40,
+   "note": "8品类×5"
+  },
+  {
+   "item": "已执行处置",
+   "count": 61,
+   "note": "回架/残品/报废/返修"
+  },
+  {
+   "item": "处置不一致",
+   "count": 2,
+   "rma": [
+    "RMA-2026-038",
+    "RMA-2026-076"
+   ]
+  },
+  {
+   "item": "账实差异SKU",
+   "count": 4,
+   "note": "盘点差异"
+  },
+  {
+   "item": "退货管道占用件数",
+   "count": 55,
+   "note": "在途+待检+待处置+异常"
+  }
+ ],
+ "distributions": {
+  "grade": {
+   "A": 27,
+   "未检": 19,
+   "B": 13,
+   "C": 17,
+   "D": 12
+  },
+  "state": {
+   "已回架可售": 25,
+   "仓内待质检": 6,
+   "异常核实中": 5,
+   "逆向在途": 8,
+   "质检完成待处置": 8,
+   "返修在制": 10,
+   "已入残品": 16,
+   "已报废核销": 10
+  },
+  "disp": {
+   "可售回架": 25,
+   "返修": 10,
+   "残品": 16,
+   "报废": 10
+  }
+ },
+ "amounts": {
+  "exec_cost": 8322.36,
+  "book": 5895.34,
+  "scrap_loss": 735.36,
+  "sec_loss": 1691.66,
+  "recon_diff": 0.0
+ },
+ "assertions": {
+  "rma_total_88": true,
+  "sku_total_40": true,
+  "states_sum_88": true,
+  "exec_total_61": true,
+  "amount_recon_zero": true,
+  "ledger_nonneg": true,
+  "diff_sku_count": true
+ },
+ "formula_verification": {
+  "formula_cells": 2251,
+  "readback_errors": 0,
+  "semantic_errors": 0
+ },
+ "files": [
+  "附件01_退货逆向履约批次总账.xlsx",
+  "附件02_退货质检分级与处置规则.xlsx",
+  "附件03_退货单明细台账.xlsx",
+  "附件04_逆向物流与在途监控参数.xlsx",
+  "附件05_SKU库存台账与盘点.xlsx",
+  "deliverables/棉朵BloomBaby_退货逆向履约回库上架状态机与库存台账更新方案.xlsx"
+ ]
+}

@@ -1,0 +1,583 @@
+{
+ "tid": "7709037476783066916",
+ "scenario": "纸尿裤新品首发单品推广冷启动：测品期→放量期→稳定期三阶段目标定义+CPA容忍度爬坡",
+ "plan_date": "2026-02-18",
+ "window": "2026-03-01~2026-04-30",
+ "window_days": 61,
+ "entity": "棉朵BloomBaby",
+ "company": "棉朵（上海）母婴科技有限公司",
+ "currency": "CNY",
+ "differentiation": "区别于黑五大促/开学季既有单品/年货节全品类/东南亚跨境：本题为国内三渠道新品无历史数据冷启动，核心是三阶段CPA容忍爬坡与类目+竞品+利润率三口径锚定",
+ "product": {
+  "sku": "AS-01",
+  "name": "云感柔纸尿裤",
+  "category": "纸尿裤/婴儿尿裤",
+  "aov": 109.0,
+  "gross_margin": 0.58,
+  "platform_commission": 0.05,
+  "fulfillment_aftersales": 0.08,
+  "launch_inventory": 6000
+ },
+ "economics": {
+  "first_order_contrib_rate": 0.45,
+  "first_order_contrib": 49.05,
+  "first_order_breakeven_cpa": 49.05,
+  "first_order_breakeven_roas": 2.222222,
+  "repeat_rate_90d": 0.52,
+  "repeat_orders_per_repurchaser": 1.55,
+  "repeat_increment_contrib": 39.5343,
+  "ltv_contrib_90d": 88.5843,
+  "retention_required": 0.3,
+  "stable_cpa_cap_exact": 62.00901,
+  "stable_cpa_cap": 62.01
+ },
+ "rules": {
+  "stage_budget_weights": {
+   "测品期": 0.25,
+   "放量期": 0.45,
+   "稳定期": 0.3
+  },
+  "cpa_tolerance": {
+   "测品期": 1.25,
+   "放量期": 1.12,
+   "稳定期": 1.0
+  },
+  "retention_floor": {
+   "测品期": 0.1,
+   "放量期": 0.2,
+   "稳定期": 0.3
+  },
+  "cold_start_coef": 1.15,
+  "anchor_weight_category": 0.5,
+  "anchor_weight_competitor": 0.5,
+  "min_channel_share_in_stage": 0.2,
+  "max_channel_share_in_stage": 0.45,
+  "allocation_weights": {
+   "测品期": {
+    "cold": 0.45,
+    "content": 0.25,
+    "conv": 0.2,
+    "valid": 0.1
+   },
+   "放量期": {
+    "cold": 0.3,
+    "content": 0.2,
+    "conv": 0.35,
+    "valid": 0.15
+   },
+   "稳定期": {
+    "cold": 0.2,
+    "content": 0.1,
+    "conv": 0.5,
+    "valid": 0.2
+   }
+  },
+  "kpi_formula": "orders=ROUND(budget/target_cpa,0); gmv=orders*AOV; clicks=ROUNDUP(orders/CVR,0); impressions=ROUNDUP(clicks/CTR,0)"
+ },
+ "stages": [
+  {
+   "name": "测品期",
+   "dates": "2026-03-01~2026-03-14",
+   "days": 14,
+   "share": 0.25,
+   "budget": 60000.0,
+   "tolerance": 1.25,
+   "cpa_cap": 77.51,
+   "goal": "冷启动学习验证",
+   "focus": "验证素材/人群/价格带，形成可放量信号",
+   "orders": 805,
+   "gmv": 87745.0,
+   "clicks": 23039,
+   "impressions": 1588184,
+   "weighted_cpa": 74.534161,
+   "roas": 1.462417,
+   "retention": 0.158608,
+   "net_contrib_per_order": 14.050139
+  },
+  {
+   "name": "放量期",
+   "dates": "2026-03-15~2026-04-04",
+   "days": 21,
+   "share": 0.45,
+   "budget": 108000.0,
+   "tolerance": 1.12,
+   "cpa_cap": 69.45,
+   "goal": "拉新获客扩张",
+   "focus": "放大优胜素材与人群包，控制CPA爬坡不超过容忍线",
+   "orders": 1618,
+   "gmv": 176362.0,
+   "clicks": 45526,
+   "impressions": 3193484,
+   "weighted_cpa": 66.749073,
+   "roas": 1.632981,
+   "retention": 0.246491,
+   "net_contrib_per_order": 21.835227
+  },
+  {
+   "name": "稳定期",
+   "dates": "2026-04-05~2026-04-30",
+   "days": 26,
+   "share": 0.3,
+   "budget": 72000.0,
+   "tolerance": 1.0,
+   "cpa_cap": 62.01,
+   "goal": "销量转化与效率收口",
+   "focus": "稳定转化效率，沉淀复购人群与会员召回资产",
+   "orders": 1209,
+   "gmv": 131781.0,
+   "clicks": 33419,
+   "impressions": 2387467,
+   "weighted_cpa": 59.55335,
+   "roas": 1.830292,
+   "retention": 0.327721,
+   "net_contrib_per_order": 29.03095
+  }
+ ],
+ "channels": {
+  "抖音电商": {
+   "ctr": 0.02,
+   "cvr": 0.026,
+   "cpc": 1.15,
+   "cat_aov": 99.0,
+   "cold_fit": 0.95,
+   "content_fit": 0.96,
+   "conv_eff": 0.68,
+   "comp_valid": 0.9,
+   "budget": 87516.0,
+   "budget_share": 0.36465,
+   "orders": 1326,
+   "gmv": 144534.0,
+   "clicks": 51002,
+   "impressions": 2550100,
+   "weighted_cpa": 66.0,
+   "roas": 1.651515
+  },
+  "天猫": {
+   "ctr": 0.012,
+   "cvr": 0.04,
+   "cpc": 2.1,
+   "cat_aov": 99.0,
+   "cold_fit": 0.76,
+   "content_fit": 0.58,
+   "conv_eff": 0.86,
+   "comp_valid": 0.78,
+   "budget": 78993.0,
+   "budget_share": 0.329138,
+   "orders": 1150,
+   "gmv": 125350.0,
+   "clicks": 28750,
+   "impressions": 2395835,
+   "weighted_cpa": 68.689565,
+   "roas": 1.586849
+  },
+  "京东": {
+   "ctr": 0.01,
+   "cvr": 0.052,
+   "cpc": 2.55,
+   "cat_aov": 99.0,
+   "cold_fit": 0.62,
+   "content_fit": 0.45,
+   "conv_eff": 0.95,
+   "comp_valid": 0.66,
+   "budget": 73491.0,
+   "budget_share": 0.306212,
+   "orders": 1156,
+   "gmv": 126004.0,
+   "clicks": 22232,
+   "impressions": 2223200,
+   "weighted_cpa": 63.573529,
+   "roas": 1.71455
+  }
+ },
+ "anchors": {
+  "抖音电商": {
+   "cat_cpa": 44.230769,
+   "price_factor_cat": 1.10101,
+   "cat_anchor": 56.003302,
+   "comp_spend": 212000,
+   "comp_orders": 3535,
+   "comp_cpa": 59.971711,
+   "comp_aov": 104.482603,
+   "comp_anchor": 62.564641,
+   "benchmark_anchor": 59.283972,
+   "stable_cpa_cap": 62.01,
+   "stable_base": 59.28,
+   "binding": "类目/竞品锚定",
+   "target_cpa_by_stage": {
+    "测品期": 74.1,
+    "放量期": 66.39,
+    "稳定期": 59.28
+   }
+  },
+  "天猫": {
+   "cat_cpa": 52.5,
+   "price_factor_cat": 1.10101,
+   "cat_anchor": 66.473485,
+   "comp_spend": 152000,
+   "comp_orders": 2706,
+   "comp_cpa": 56.171471,
+   "comp_aov": 104.948633,
+   "comp_anchor": 58.339877,
+   "benchmark_anchor": 62.406681,
+   "stable_cpa_cap": 62.01,
+   "stable_base": 62.01,
+   "binding": "利润率倒推上限约束",
+   "target_cpa_by_stage": {
+    "测品期": 77.51,
+    "放量期": 69.45,
+    "稳定期": 62.01
+   }
+  },
+  "京东": {
+   "cat_cpa": 49.038462,
+   "price_factor_cat": 1.10101,
+   "cat_anchor": 62.090618,
+   "comp_spend": 85000,
+   "comp_orders": 1676,
+   "comp_cpa": 50.71599,
+   "comp_aov": 104.412888,
+   "comp_anchor": 52.944067,
+   "benchmark_anchor": 57.517343,
+   "stable_cpa_cap": 62.01,
+   "stable_base": 57.52,
+   "binding": "类目/竞品锚定",
+   "target_cpa_by_stage": {
+    "测品期": 71.9,
+    "放量期": 64.42,
+    "稳定期": 57.52
+   }
+  }
+ },
+ "allocation": {
+  "测品期": {
+   "抖音电商": {
+    "score": 0.8935,
+    "share": 0.39223003,
+    "raw_budget": 23533.8016,
+    "budget": 23534
+   },
+   "天猫": {
+    "score": 0.737,
+    "share": 0.32352941,
+    "raw_budget": 19411.7647,
+    "budget": 19412
+   },
+   "京东": {
+    "score": 0.6475,
+    "share": 0.28424056,
+    "raw_budget": 17054.4337,
+    "budget": 17054
+   }
+  },
+  "放量期": {
+   "抖音电商": {
+    "score": 0.85,
+    "share": 0.36645829,
+    "raw_budget": 39577.4951,
+    "budget": 39578
+   },
+   "天猫": {
+    "score": 0.762,
+    "share": 0.32851908,
+    "raw_budget": 35480.0604,
+    "budget": 35480
+   },
+   "京东": {
+    "score": 0.7075,
+    "share": 0.30502263,
+    "raw_budget": 32942.4445,
+    "budget": 32942
+   }
+  },
+  "稳定期": {
+   "抖音电商": {
+    "score": 0.806,
+    "share": 0.33894029,
+    "raw_budget": 24403.7006,
+    "budget": 24404
+   },
+   "天猫": {
+    "score": 0.796,
+    "share": 0.33473507,
+    "raw_budget": 24100.9251,
+    "budget": 24101
+   },
+   "京东": {
+    "score": 0.776,
+    "share": 0.32632464,
+    "raw_budget": 23495.3743,
+    "budget": 23495
+   }
+  }
+ },
+ "units": [
+  {
+   "unit": "S1-1",
+   "stage": "测品期",
+   "channel": "抖音电商",
+   "target_type": "冷启动学习验证",
+   "budget": 23534.0,
+   "base_cpa": 59.28,
+   "tolerance": 1.25,
+   "target_cpa": 74.1,
+   "orders": 318,
+   "gmv": 34662.0,
+   "roas": 1.472848,
+   "clicks": 12231,
+   "impressions": 611550,
+   "ctr": 0.02,
+   "cvr": 0.026
+  },
+  {
+   "unit": "S1-2",
+   "stage": "测品期",
+   "channel": "天猫",
+   "target_type": "冷启动学习验证",
+   "budget": 19412.0,
+   "base_cpa": 62.01,
+   "tolerance": 1.25,
+   "target_cpa": 77.51,
+   "orders": 250,
+   "gmv": 27250.0,
+   "roas": 1.403771,
+   "clicks": 6250,
+   "impressions": 520834,
+   "ctr": 0.012,
+   "cvr": 0.04
+  },
+  {
+   "unit": "S1-3",
+   "stage": "测品期",
+   "channel": "京东",
+   "target_type": "冷启动学习验证",
+   "budget": 17054.0,
+   "base_cpa": 57.52,
+   "tolerance": 1.25,
+   "target_cpa": 71.9,
+   "orders": 237,
+   "gmv": 25833.0,
+   "roas": 1.514777,
+   "clicks": 4558,
+   "impressions": 455800,
+   "ctr": 0.01,
+   "cvr": 0.052
+  },
+  {
+   "unit": "S2-1",
+   "stage": "放量期",
+   "channel": "抖音电商",
+   "target_type": "拉新获客扩张",
+   "budget": 39578.0,
+   "base_cpa": 59.28,
+   "tolerance": 1.12,
+   "target_cpa": 66.39,
+   "orders": 596,
+   "gmv": 64964.0,
+   "roas": 1.641417,
+   "clicks": 22924,
+   "impressions": 1146200,
+   "ctr": 0.02,
+   "cvr": 0.026
+  },
+  {
+   "unit": "S2-2",
+   "stage": "放量期",
+   "channel": "天猫",
+   "target_type": "拉新获客扩张",
+   "budget": 35480.0,
+   "base_cpa": 62.01,
+   "tolerance": 1.12,
+   "target_cpa": 69.45,
+   "orders": 511,
+   "gmv": 55699.0,
+   "roas": 1.56987,
+   "clicks": 12775,
+   "impressions": 1064584,
+   "ctr": 0.012,
+   "cvr": 0.04
+  },
+  {
+   "unit": "S2-3",
+   "stage": "放量期",
+   "channel": "京东",
+   "target_type": "拉新获客扩张",
+   "budget": 32942.0,
+   "base_cpa": 57.52,
+   "tolerance": 1.12,
+   "target_cpa": 64.42,
+   "orders": 511,
+   "gmv": 55699.0,
+   "roas": 1.69082,
+   "clicks": 9827,
+   "impressions": 982700,
+   "ctr": 0.01,
+   "cvr": 0.052
+  },
+  {
+   "unit": "S3-1",
+   "stage": "稳定期",
+   "channel": "抖音电商",
+   "target_type": "销量转化与效率收口",
+   "budget": 24404.0,
+   "base_cpa": 59.28,
+   "tolerance": 1.0,
+   "target_cpa": 59.28,
+   "orders": 412,
+   "gmv": 44908.0,
+   "roas": 1.84019,
+   "clicks": 15847,
+   "impressions": 792350,
+   "ctr": 0.02,
+   "cvr": 0.026
+  },
+  {
+   "unit": "S3-2",
+   "stage": "稳定期",
+   "channel": "天猫",
+   "target_type": "销量转化与效率收口",
+   "budget": 24101.0,
+   "base_cpa": 62.01,
+   "tolerance": 1.0,
+   "target_cpa": 62.01,
+   "orders": 389,
+   "gmv": 42401.0,
+   "roas": 1.759305,
+   "clicks": 9725,
+   "impressions": 810417,
+   "ctr": 0.012,
+   "cvr": 0.04
+  },
+  {
+   "unit": "S3-3",
+   "stage": "稳定期",
+   "channel": "京东",
+   "target_type": "销量转化与效率收口",
+   "budget": 23495.0,
+   "base_cpa": 57.52,
+   "tolerance": 1.0,
+   "target_cpa": 57.52,
+   "orders": 408,
+   "gmv": 44472.0,
+   "roas": 1.892828,
+   "clicks": 7847,
+   "impressions": 784700,
+   "ctr": 0.01,
+   "cvr": 0.052
+  }
+ ],
+ "totals": {
+  "budget": 240000.0,
+  "orders": 3632,
+  "gmv": 395888.0,
+  "clicks": 101984,
+  "impressions": 7169135,
+  "weighted_cpa": 66.079295,
+  "roas": 1.649533,
+  "first_order_contrib": 178149.6,
+  "ltv_contrib": 321738.18,
+  "ltv_net_after_ads": 81738.18,
+  "ltv_retention": 0.254052,
+  "inventory_cover": 1.651982
+ },
+ "competitor_rows": [
+  {
+   "comp": "竞品A·高端超薄纸尿裤",
+   "ch": "抖音电商",
+   "spend": 92000,
+   "orders": 1518,
+   "aov": 105.0,
+   "launch": "2025-09",
+   "note": "内容种草强、首发评价基数从0爬升"
+  },
+  {
+   "comp": "竞品A·高端超薄纸尿裤",
+   "ch": "天猫",
+   "spend": 61000,
+   "orders": 1065,
+   "aov": 105.0,
+   "launch": "2025-09",
+   "note": "搜索承接稳定、价格带接近"
+  },
+  {
+   "comp": "竞品A·高端超薄纸尿裤",
+   "ch": "京东",
+   "spend": 28000,
+   "orders": 540,
+   "aov": 105.0,
+   "launch": "2025-09",
+   "note": "高意向转化较好"
+  },
+  {
+   "comp": "竞品B·中端柔护纸尿裤",
+   "ch": "抖音电商",
+   "spend": 74000,
+   "orders": 1275,
+   "aov": 96.0,
+   "launch": "2025-06",
+   "note": "价格偏低、性价比素材占比高"
+  },
+  {
+   "comp": "竞品B·中端柔护纸尿裤",
+   "ch": "天猫",
+   "spend": 52000,
+   "orders": 976,
+   "aov": 96.0,
+   "launch": "2025-06",
+   "note": "搜索词竞争激烈"
+  },
+  {
+   "comp": "竞品B·中端柔护纸尿裤",
+   "ch": "京东",
+   "spend": 35000,
+   "orders": 716,
+   "aov": 96.0,
+   "launch": "2025-06",
+   "note": "转化效率好但客单偏低"
+  },
+  {
+   "comp": "竞品C·高端夜用纸尿裤",
+   "ch": "抖音电商",
+   "spend": 46000,
+   "orders": 742,
+   "aov": 118.0,
+   "launch": "2025-11",
+   "note": "高端夜用场景、内容教育成本高"
+  },
+  {
+   "comp": "竞品C·高端夜用纸尿裤",
+   "ch": "天猫",
+   "spend": 39000,
+   "orders": 665,
+   "aov": 118.0,
+   "launch": "2025-11",
+   "note": "高端价格带、搜索转化较弱"
+  },
+  {
+   "comp": "竞品C·高端夜用纸尿裤",
+   "ch": "京东",
+   "spend": 22000,
+   "orders": 420,
+   "aov": 118.0,
+   "launch": "2025-11",
+   "note": "高端人群匹配、样本量较小"
+  }
+ ],
+ "deliverable": {
+  "file": "AS-01云感柔纸尿裤新品首发广告投放目标定义表.xlsx",
+  "formula_cells": 283,
+  "cached_formula_cells": 283
+ },
+ "validation": {
+  "budget_sum": 240000.0,
+  "budget_sum_ok": true,
+  "stage_budget_sum_ok": true,
+  "allocation_bounds_ok": true,
+  "cpa_caps_ok": true,
+  "stable_retention": 0.327721,
+  "stable_retention_ok": true,
+  "overall_retention": 0.254052,
+  "inventory_cover": 1.651982,
+  "inventory_ok": true,
+  "formula_cache_ok": true
+ }
+}

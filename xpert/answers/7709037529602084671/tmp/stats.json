@@ -1,0 +1,350 @@
+{
+  "sku_total": 20,
+  "stage_counts": {
+    "衰退期": 12,
+    "导入期": 1,
+    "成长期": 2,
+    "成熟期": 5
+  },
+  "stage_ids": {
+    "导入期": [
+      "SKU-2612"
+    ],
+    "成长期": [
+      "SKU-2613",
+      "SKU-2614"
+    ],
+    "成熟期": [
+      "SKU-2615",
+      "SKU-2616",
+      "SKU-2617",
+      "SKU-2619",
+      "SKU-2620"
+    ],
+    "衰退期": [
+      "SKU-2601",
+      "SKU-2602",
+      "SKU-2603",
+      "SKU-2604",
+      "SKU-2605",
+      "SKU-2606",
+      "SKU-2607",
+      "SKU-2608",
+      "SKU-2609",
+      "SKU-2610",
+      "SKU-2611",
+      "SKU-2621"
+    ]
+  },
+  "exiting_sku_total": 12,
+  "plan_counts": {
+    "工厂退货": 4,
+    "残值清仓": 5,
+    "限时清仓": 2,
+    "直接退出": 1
+  },
+  "plan_ids": {
+    "直接退出": [
+      "SKU-2608"
+    ],
+    "限时清仓": [
+      "SKU-2604",
+      "SKU-2621"
+    ],
+    "工厂退货": [
+      "SKU-2601",
+      "SKU-2602",
+      "SKU-2605",
+      "SKU-2609"
+    ],
+    "残值清仓": [
+      "SKU-2603",
+      "SKU-2606",
+      "SKU-2607",
+      "SKU-2610",
+      "SKU-2611"
+    ]
+  },
+  "final_counts": {
+    "退出执行": 7,
+    "退出挂起": 5,
+    "维持不退出": 8
+  },
+  "final_ids": {
+    "退出执行": [
+      "SKU-2601",
+      "SKU-2602",
+      "SKU-2604",
+      "SKU-2607",
+      "SKU-2608",
+      "SKU-2609",
+      "SKU-2621"
+    ],
+    "退出挂起": [
+      "SKU-2603",
+      "SKU-2605",
+      "SKU-2606",
+      "SKU-2610",
+      "SKU-2611"
+    ],
+    "维持不退出": [
+      "SKU-2612",
+      "SKU-2613",
+      "SKU-2614",
+      "SKU-2615",
+      "SKU-2616",
+      "SKU-2617",
+      "SKU-2619",
+      "SKU-2620"
+    ]
+  },
+  "suspended": {
+    "SKU-2603": [
+      "归档材料缺口"
+    ],
+    "SKU-2605": [
+      "归档材料缺口",
+      "风险预案缺失"
+    ],
+    "SKU-2606": [
+      "渠道时效不足"
+    ],
+    "SKU-2610": [
+      "归档材料缺口"
+    ],
+    "SKU-2611": [
+      "渠道时效不足"
+    ]
+  },
+  "liquidation": {
+    "q_clear_total": 461,
+    "residual_total": 4309,
+    "book_cost_total": 128985.0,
+    "rev_total": 10480.17,
+    "cogs_total": 9422.2,
+    "fee_total": 826.3,
+    "net_total": 231.67
+  },
+  "channel": {
+    "rows": 66,
+    "verdicts": {
+      "可行": 63,
+      "不可行": 2,
+      "临界": 1
+    },
+    "infeasible_skus": [
+      "SKU-2606",
+      "SKU-2611"
+    ],
+    "critical_skus": [
+      "SKU-2607"
+    ]
+  },
+  "archive": {
+    "complete": 9,
+    "gap": 3,
+    "na": 8,
+    "gap_details": {
+      "SKU-2603": "D渠道通知回执待补",
+      "SKU-2610": "C清算方案书缺失",
+      "SKU-2605": "G风险预案待补"
+    }
+  },
+  "risk": {
+    "events": 7,
+    "high_blocked_skus": [
+      "SKU-2605"
+    ]
+  },
+  "boundary_cases": {
+    "stage_qoq": "SKU-2611环比-30.000000%判衰退期；SKU-2620环比-29.000000%判成熟期",
+    "clear_net": "SKU-2621清算净收益+2.15元判限时清仓（净收益临界）",
+    "channel_timing": "SKU-2607线下分配50件=容量50件判临界可行；SKU-2606/2611超容量判不可行",
+    "archive": "SKU-2603/2610/2605归档缺口判挂起"
+  },
+  "tid": "7709037529602084671",
+  "generated_date": "2026-12-03",
+  "review_date": "2026-12-26",
+  "clear_deadline": "2027-01-15",
+  "archive_due": "2027-01-31",
+  "sku_summary": {
+    "SKU-2601": {
+      "stage": "衰退期",
+      "plan": "工厂退货",
+      "final": "退出执行",
+      "net": 13.62,
+      "gaps": []
+    },
+    "SKU-2602": {
+      "stage": "衰退期",
+      "plan": "工厂退货",
+      "final": "退出执行",
+      "net": 107.17,
+      "gaps": []
+    },
+    "SKU-2603": {
+      "stage": "衰退期",
+      "plan": "残值清仓",
+      "final": "退出挂起",
+      "net": 12.3,
+      "gaps": [
+        "归档材料缺口"
+      ]
+    },
+    "SKU-2604": {
+      "stage": "衰退期",
+      "plan": "限时清仓",
+      "final": "退出执行",
+      "net": 252.13,
+      "gaps": []
+    },
+    "SKU-2605": {
+      "stage": "衰退期",
+      "plan": "工厂退货",
+      "final": "退出挂起",
+      "net": -173.5,
+      "gaps": [
+        "归档材料缺口",
+        "风险预案缺失"
+      ]
+    },
+    "SKU-2606": {
+      "stage": "衰退期",
+      "plan": "残值清仓",
+      "final": "退出挂起",
+      "net": -95.2,
+      "gaps": [
+        "渠道时效不足"
+      ]
+    },
+    "SKU-2607": {
+      "stage": "衰退期",
+      "plan": "残值清仓",
+      "final": "退出执行",
+      "net": 117.28,
+      "gaps": []
+    },
+    "SKU-2608": {
+      "stage": "衰退期",
+      "plan": "直接退出",
+      "final": "退出执行",
+      "net": 0.0,
+      "gaps": []
+    },
+    "SKU-2609": {
+      "stage": "衰退期",
+      "plan": "工厂退货",
+      "final": "退出执行",
+      "net": -76.22,
+      "gaps": []
+    },
+    "SKU-2610": {
+      "stage": "衰退期",
+      "plan": "残值清仓",
+      "final": "退出挂起",
+      "net": 228.7,
+      "gaps": [
+        "归档材料缺口"
+      ]
+    },
+    "SKU-2611": {
+      "stage": "衰退期",
+      "plan": "残值清仓",
+      "final": "退出挂起",
+      "net": -156.76,
+      "gaps": [
+        "渠道时效不足"
+      ]
+    },
+    "SKU-2612": {
+      "stage": "导入期",
+      "plan": "维持不退出",
+      "final": "维持不退出",
+      "net": null,
+      "gaps": []
+    },
+    "SKU-2613": {
+      "stage": "成长期",
+      "plan": "维持不退出",
+      "final": "维持不退出",
+      "net": null,
+      "gaps": []
+    },
+    "SKU-2614": {
+      "stage": "成长期",
+      "plan": "维持不退出",
+      "final": "维持不退出",
+      "net": null,
+      "gaps": []
+    },
+    "SKU-2615": {
+      "stage": "成熟期",
+      "plan": "维持不退出",
+      "final": "维持不退出",
+      "net": null,
+      "gaps": []
+    },
+    "SKU-2616": {
+      "stage": "成熟期",
+      "plan": "维持不退出",
+      "final": "维持不退出",
+      "net": null,
+      "gaps": []
+    },
+    "SKU-2617": {
+      "stage": "成熟期",
+      "plan": "维持不退出",
+      "final": "维持不退出",
+      "net": null,
+      "gaps": []
+    },
+    "SKU-2619": {
+      "stage": "成熟期",
+      "plan": "维持不退出",
+      "final": "维持不退出",
+      "net": null,
+      "gaps": []
+    },
+    "SKU-2620": {
+      "stage": "成熟期",
+      "plan": "维持不退出",
+      "final": "维持不退出",
+      "net": null,
+      "gaps": []
+    },
+    "SKU-2621": {
+      "stage": "衰退期",
+      "plan": "限时清仓",
+      "final": "退出执行",
+      "net": 2.15,
+      "gaps": []
+    }
+  },
+  "closure_differences": {
+    "stage_count": 0.0,
+    "plan_count": 0.0,
+    "final_count": 0.0,
+    "archive_count": 0.0,
+    "channel_rows": 0.0,
+    "net_bridge": 0.0,
+    "sku_unique": 0.0
+  },
+  "formula_count": 999,
+  "formula_cached_count": 999,
+  "formula_readback_errors": 0,
+  "formula_semantics_max_error": 5.115907697472721e-13,
+  "formula_semantics_errors": 0,
+  "deliverable_sheet_count": 7,
+  "deliverable_sheets": [
+    "评审结论总览",
+    "阶段判定复算",
+    "SKU逐项评审",
+    "渠道清库核验",
+    "归档与风险核验",
+    "执行队列",
+    "评审说明"
+  ],
+  "percentage_precision": 6,
+  "money_rounding": "Decimal+ROUND_HALF_UP, 2dp",
+  "brand_scan_hits": []
+}

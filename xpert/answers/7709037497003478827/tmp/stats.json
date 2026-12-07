@@ -1,0 +1,1277 @@
+{
+  "tid": "7709037497003478827",
+  "scenario": "棉朵BloomBaby欧洲四国含税价跨站采集与本地货币/VAT剔除净价对标",
+  "bench_date": "2025-11-14",
+  "valid_window": "2025-11-08~2025-11-14",
+  "fx": {
+    "eur_cny": 7.8,
+    "gbp_cny": 9.15,
+    "gbp_to_eur": 1.1731
+  },
+  "arbitrage_threshold_pct": 12.0,
+  "min_sample_threshold": 3,
+  "counts": {
+    "sku_count": 10,
+    "raw_samples": 44,
+    "valid_samples": 36,
+    "dirty_samples": 8,
+    "dirty_by_reason": {
+      "OUT_OF_STOCK_SPIKE": [
+        "P06",
+        "P18"
+      ],
+      "STALE_SNAPSHOT": [
+        "P10",
+        "P40"
+      ],
+      "REFURBISHED_USED": [
+        "P17",
+        "P31"
+      ],
+      "CURRENCY_MISLABEL": [
+        "P26",
+        "P35"
+      ]
+    },
+    "arbitrage_skus": [
+      "NB-DB01",
+      "BS-300",
+      "CS-200",
+      "SW-01"
+    ],
+    "normal_skus": [
+      "FW-80",
+      "BF-150",
+      "FM-02",
+      "CM-50",
+      "BB-1000",
+      "FC-400"
+    ],
+    "insufficient_countries": [
+      "IT"
+    ],
+    "insufficient_skus": [
+      "FM-02"
+    ],
+    "supplemental_tasks": 9
+  },
+  "country_summary": {
+    "DE": {
+      "country": "DE",
+      "raw_count": 15,
+      "dirty_count": 1,
+      "valid_count": 14,
+      "insufficient": false,
+      "covered_sku_count": 10,
+      "covered_skus": [
+        "BB-1000",
+        "BF-150",
+        "BS-300",
+        "CM-50",
+        "CS-200",
+        "FC-400",
+        "FM-02",
+        "FW-80",
+        "NB-DB01",
+        "SW-01"
+      ],
+      "missing_skus": [],
+      "p25": 4.26,
+      "p50": 14.31,
+      "p75": 56.64
+    },
+    "FR": {
+      "country": "FR",
+      "raw_count": 11,
+      "dirty_count": 1,
+      "valid_count": 10,
+      "insufficient": false,
+      "covered_sku_count": 9,
+      "covered_skus": [
+        "BB-1000",
+        "BF-150",
+        "BS-300",
+        "CM-50",
+        "CS-200",
+        "FC-400",
+        "FW-80",
+        "NB-DB01",
+        "SW-01"
+      ],
+      "missing_skus": [
+        "FM-02"
+      ],
+      "p25": 4.3,
+      "p50": 15.6,
+      "p75": 24.8
+    },
+    "IT": {
+      "country": "IT",
+      "raw_count": 7,
+      "dirty_count": 5,
+      "valid_count": 2,
+      "insufficient": true,
+      "covered_sku_count": 2,
+      "covered_skus": [
+        "FC-400",
+        "SW-01"
+      ],
+      "missing_skus": [
+        "NB-DB01",
+        "FW-80",
+        "BF-150",
+        "FM-02",
+        "BS-300",
+        "CM-50",
+        "CS-200",
+        "BB-1000"
+      ],
+      "p25": 8.55,
+      "p50": 13.87,
+      "p75": 19.19
+    },
+    "UK": {
+      "country": "UK",
+      "raw_count": 11,
+      "dirty_count": 1,
+      "valid_count": 10,
+      "insufficient": false,
+      "covered_sku_count": 10,
+      "covered_skus": [
+        "BB-1000",
+        "BF-150",
+        "BS-300",
+        "CM-50",
+        "CS-200",
+        "FC-400",
+        "FM-02",
+        "FW-80",
+        "NB-DB01",
+        "SW-01"
+      ],
+      "missing_skus": [],
+      "p25": 4.34,
+      "p50": 14.21,
+      "p75": 54.84
+    }
+  },
+  "sku_summary": {
+    "NB-DB01": {
+      "sku": "NB-DB01",
+      "name": "纸尿裤日用NB",
+      "vat_cat": "标准母婴用品",
+      "std_unit": "每100片",
+      "raw_count": 6,
+      "valid_count": 5,
+      "dirty_count": 1,
+      "covered_countries": [
+        "DE",
+        "FR",
+        "UK"
+      ],
+      "country_counts": {
+        "DE": 2,
+        "FR": 2,
+        "IT": 0,
+        "UK": 1
+      },
+      "country_net": {
+        "DE": 19.81,
+        "FR": 21.33,
+        "IT": null,
+        "UK": 18.65
+      },
+      "country_gross": {
+        "DE": 23.57,
+        "FR": 25.59,
+        "IT": null,
+        "UK": 22.38
+      },
+      "p25": 18.65,
+      "p50": 20.71,
+      "p75": 20.99,
+      "min_net": 18.62,
+      "max_net": 21.95,
+      "pan_eu_spread_pct": 7.7,
+      "uk_eu_spread_pct": 14.4,
+      "max_net_spread_pct": 14.4,
+      "max_gross_spread_pct": 14.4,
+      "max_country": "FR",
+      "min_country": "UK",
+      "arbitrage_alert": true,
+      "alert_type": "英欧间>12%(14.4%)"
+    },
+    "FW-80": {
+      "sku": "FW-80",
+      "name": "婴儿湿巾80抽",
+      "vat_cat": "标准母婴用品",
+      "std_unit": "每100抽",
+      "raw_count": 4,
+      "valid_count": 3,
+      "dirty_count": 1,
+      "covered_countries": [
+        "DE",
+        "FR",
+        "UK"
+      ],
+      "country_counts": {
+        "DE": 1,
+        "FR": 1,
+        "IT": 0,
+        "UK": 1
+      },
+      "country_net": {
+        "DE": 2.49,
+        "FR": 2.6,
+        "IT": null,
+        "UK": 2.44
+      },
+      "country_gross": {
+        "DE": 2.97,
+        "FR": 3.12,
+        "IT": null,
+        "UK": 2.93
+      },
+      "p25": 2.47,
+      "p50": 2.49,
+      "p75": 2.55,
+      "min_net": 2.44,
+      "max_net": 2.6,
+      "pan_eu_spread_pct": 4.4,
+      "uk_eu_spread_pct": 6.5,
+      "max_net_spread_pct": 6.5,
+      "max_gross_spread_pct": 6.5,
+      "max_country": "FR",
+      "min_country": "UK",
+      "arbitrage_alert": false,
+      "alert_type": "正常可控"
+    },
+    "BF-150": {
+      "sku": "BF-150",
+      "name": "防胀气奶瓶150ml",
+      "vat_cat": "标准母婴用品",
+      "std_unit": "每支",
+      "raw_count": 4,
+      "valid_count": 4,
+      "dirty_count": 0,
+      "covered_countries": [
+        "DE",
+        "FR",
+        "UK"
+      ],
+      "country_counts": {
+        "DE": 2,
+        "FR": 1,
+        "IT": 0,
+        "UK": 1
+      },
+      "country_net": {
+        "DE": 8.42,
+        "FR": 7.71,
+        "IT": null,
+        "UK": 8.02
+      },
+      "country_gross": {
+        "DE": 10.02,
+        "FR": 9.25,
+        "IT": null,
+        "UK": 9.62
+      },
+      "p25": 7.94,
+      "p50": 8.17,
+      "p75": 8.37,
+      "min_net": 7.71,
+      "max_net": 8.53,
+      "pan_eu_spread_pct": 9.3,
+      "uk_eu_spread_pct": 5.1,
+      "max_net_spread_pct": 9.3,
+      "max_gross_spread_pct": 8.4,
+      "max_country": "DE",
+      "min_country": "FR",
+      "arbitrage_alert": false,
+      "alert_type": "正常可控"
+    },
+    "FM-02": {
+      "sku": "FM-02",
+      "name": "辅食料理机",
+      "vat_cat": "标准母婴用品",
+      "std_unit": "每台",
+      "raw_count": 4,
+      "valid_count": 2,
+      "dirty_count": 2,
+      "covered_countries": [
+        "DE",
+        "UK"
+      ],
+      "country_counts": {
+        "DE": 1,
+        "FR": 0,
+        "IT": 0,
+        "UK": 1
+      },
+      "country_net": {
+        "DE": 67.14,
+        "FR": null,
+        "IT": null,
+        "UK": 63.53
+      },
+      "country_gross": {
+        "DE": 79.9,
+        "FR": null,
+        "IT": null,
+        "UK": 76.24
+      },
+      "p25": 64.44,
+      "p50": 65.34,
+      "p75": 66.24,
+      "min_net": 63.53,
+      "max_net": 67.14,
+      "pan_eu_spread_pct": null,
+      "uk_eu_spread_pct": 5.7,
+      "max_net_spread_pct": 5.7,
+      "max_gross_spread_pct": 4.8,
+      "max_country": "DE",
+      "min_country": "UK",
+      "arbitrage_alert": false,
+      "alert_type": "正常可控(仅剩2条有效样本<3)"
+    },
+    "BS-300": {
+      "sku": "BS-300",
+      "name": "二类婴儿洗发沐浴",
+      "vat_cat": "标准母婴用品",
+      "std_unit": "每100ml",
+      "raw_count": 4,
+      "valid_count": 4,
+      "dirty_count": 0,
+      "covered_countries": [
+        "DE",
+        "FR",
+        "UK"
+      ],
+      "country_counts": {
+        "DE": 2,
+        "FR": 1,
+        "IT": 0,
+        "UK": 1
+      },
+      "country_net": {
+        "DE": 2.57,
+        "FR": 3.16,
+        "IT": null,
+        "UK": 2.6
+      },
+      "country_gross": {
+        "DE": 3.06,
+        "FR": 3.8,
+        "IT": null,
+        "UK": 3.12
+      },
+      "p25": 2.58,
+      "p50": 2.62,
+      "p75": 2.77,
+      "min_net": 2.5,
+      "max_net": 3.16,
+      "pan_eu_spread_pct": 23.2,
+      "uk_eu_spread_pct": 21.5,
+      "max_net_spread_pct": 23.2,
+      "max_gross_spread_pct": 24.2,
+      "max_country": "FR",
+      "min_country": "DE",
+      "arbitrage_alert": true,
+      "alert_type": "泛欧内部>12%(23.2%) + 英欧间>12%(21.5%)"
+    },
+    "CM-50": {
+      "sku": "CM-50",
+      "name": "护臀膏50ml",
+      "vat_cat": "标准母婴用品",
+      "std_unit": "每100ml",
+      "raw_count": 4,
+      "valid_count": 3,
+      "dirty_count": 1,
+      "covered_countries": [
+        "DE",
+        "FR",
+        "UK"
+      ],
+      "country_counts": {
+        "DE": 1,
+        "FR": 1,
+        "IT": 0,
+        "UK": 1
+      },
+      "country_net": {
+        "DE": 10.0,
+        "FR": 10.48,
+        "IT": null,
+        "UK": 9.77
+      },
+      "country_gross": {
+        "DE": 11.9,
+        "FR": 12.58,
+        "IT": null,
+        "UK": 11.72
+      },
+      "p25": 9.88,
+      "p50": 10.0,
+      "p75": 10.24,
+      "min_net": 9.77,
+      "max_net": 10.48,
+      "pan_eu_spread_pct": 4.8,
+      "uk_eu_spread_pct": 7.3,
+      "max_net_spread_pct": 7.3,
+      "max_gross_spread_pct": 7.3,
+      "max_country": "FR",
+      "min_country": "UK",
+      "arbitrage_alert": false,
+      "alert_type": "正常可控"
+    },
+    "CS-200": {
+      "sku": "CS-200",
+      "name": "提篮式安全座椅",
+      "vat_cat": "安全座椅",
+      "std_unit": "每台",
+      "raw_count": 5,
+      "valid_count": 4,
+      "dirty_count": 1,
+      "covered_countries": [
+        "DE",
+        "FR",
+        "UK"
+      ],
+      "country_counts": {
+        "DE": 2,
+        "FR": 1,
+        "IT": 0,
+        "UK": 1
+      },
+      "country_net": {
+        "DE": 124.37,
+        "FR": 124.92,
+        "IT": null,
+        "UK": 144.12
+      },
+      "country_gross": {
+        "DE": 148.0,
+        "FR": 149.9,
+        "IT": null,
+        "UK": 151.33
+      },
+      "p25": 124.57,
+      "p50": 125.06,
+      "p75": 129.94,
+      "min_net": 123.53,
+      "max_net": 144.12,
+      "pan_eu_spread_pct": 0.4,
+      "uk_eu_spread_pct": 15.9,
+      "max_net_spread_pct": 15.9,
+      "max_gross_spread_pct": 2.2,
+      "max_country": "UK",
+      "min_country": "DE",
+      "arbitrage_alert": true,
+      "alert_type": "英欧间>12%(15.9%)"
+    },
+    "BB-1000": {
+      "sku": "BB-1000",
+      "name": "轻便婴儿车",
+      "vat_cat": "标准母婴用品",
+      "std_unit": "每台",
+      "raw_count": 4,
+      "valid_count": 3,
+      "dirty_count": 1,
+      "covered_countries": [
+        "DE",
+        "FR",
+        "UK"
+      ],
+      "country_counts": {
+        "DE": 1,
+        "FR": 1,
+        "IT": 0,
+        "UK": 1
+      },
+      "country_net": {
+        "DE": 184.03,
+        "FR": 190.83,
+        "IT": null,
+        "UK": 190.63
+      },
+      "country_gross": {
+        "DE": 219.0,
+        "FR": 229.0,
+        "IT": null,
+        "UK": 228.75
+      },
+      "p25": 187.33,
+      "p50": 190.63,
+      "p75": 190.73,
+      "min_net": 184.03,
+      "max_net": 190.83,
+      "pan_eu_spread_pct": 3.7,
+      "uk_eu_spread_pct": 3.6,
+      "max_net_spread_pct": 3.7,
+      "max_gross_spread_pct": 4.6,
+      "max_country": "FR",
+      "min_country": "DE",
+      "arbitrage_alert": false,
+      "alert_type": "正常可控"
+    },
+    "SW-01": {
+      "sku": "SW-01",
+      "name": "防惊跳睡袋",
+      "vat_cat": "婴童睡袋服饰",
+      "std_unit": "每件",
+      "raw_count": 5,
+      "valid_count": 4,
+      "dirty_count": 1,
+      "covered_countries": [
+        "DE",
+        "FR",
+        "IT",
+        "UK"
+      ],
+      "country_counts": {
+        "DE": 1,
+        "FR": 1,
+        "IT": 1,
+        "UK": 1
+      },
+      "country_net": {
+        "DE": 25.13,
+        "FR": 25.75,
+        "IT": 24.51,
+        "UK": 28.74
+      },
+      "country_gross": {
+        "DE": 29.9,
+        "FR": 30.9,
+        "IT": 29.9,
+        "UK": 28.74
+      },
+      "p25": 24.97,
+      "p50": 25.44,
+      "p75": 26.5,
+      "min_net": 24.51,
+      "max_net": 28.74,
+      "pan_eu_spread_pct": 5.1,
+      "uk_eu_spread_pct": 17.3,
+      "max_net_spread_pct": 17.3,
+      "max_gross_spread_pct": 7.5,
+      "max_country": "UK",
+      "min_country": "IT",
+      "arbitrage_alert": true,
+      "alert_type": "英欧间>12%(17.3%)"
+    },
+    "FC-400": {
+      "sku": "FC-400",
+      "name": "婴幼儿有机高铁米粉400g",
+      "vat_cat": "婴幼儿辅食",
+      "std_unit": "每100g",
+      "raw_count": 4,
+      "valid_count": 4,
+      "dirty_count": 0,
+      "covered_countries": [
+        "DE",
+        "FR",
+        "IT",
+        "UK"
+      ],
+      "country_counts": {
+        "DE": 1,
+        "FR": 1,
+        "IT": 1,
+        "UK": 1
+      },
+      "country_net": {
+        "DE": 2.91,
+        "FR": 2.99,
+        "IT": 3.23,
+        "UK": 3.11
+      },
+      "country_gross": {
+        "DE": 3.11,
+        "FR": 3.15,
+        "IT": 3.55,
+        "UK": 3.11
+      },
+      "p25": 2.97,
+      "p50": 3.05,
+      "p75": 3.14,
+      "min_net": 2.91,
+      "max_net": 3.23,
+      "pan_eu_spread_pct": 10.9,
+      "uk_eu_spread_pct": 6.9,
+      "max_net_spread_pct": 10.9,
+      "max_gross_spread_pct": 14.2,
+      "max_country": "IT",
+      "min_country": "DE",
+      "arbitrage_alert": false,
+      "alert_type": "税差假象消除(含税差14.2%->净价差10.9%)"
+    }
+  },
+  "sample_eval": {
+    "P01": {
+      "sku": "NB-DB01",
+      "country": "DE",
+      "site": "Amazon DE",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 10.99,
+      "vat_rate": 0.19,
+      "std_gross_eur": 24.98,
+      "std_net_eur": 20.99
+    },
+    "P02": {
+      "sku": "NB-DB01",
+      "country": "DE",
+      "site": "Windeln.de",
+      "date": "2025-11-11",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 19.5,
+      "vat_rate": 0.19,
+      "std_gross_eur": 22.16,
+      "std_net_eur": 18.62
+    },
+    "P03": {
+      "sku": "NB-DB01",
+      "country": "FR",
+      "site": "Amazon FR",
+      "date": "2025-11-13",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 11.59,
+      "vat_rate": 0.2,
+      "std_gross_eur": 26.34,
+      "std_net_eur": 21.95
+    },
+    "P04": {
+      "sku": "NB-DB01",
+      "country": "FR",
+      "site": "Aubert.fr",
+      "date": "2025-11-10",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 32.8,
+      "vat_rate": 0.2,
+      "std_gross_eur": 24.85,
+      "std_net_eur": 20.71
+    },
+    "P05": {
+      "sku": "NB-DB01",
+      "country": "UK",
+      "site": "Amazon UK",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 16.79,
+      "vat_rate": 0.2,
+      "std_gross_eur": 22.38,
+      "std_net_eur": 18.65
+    },
+    "P06": {
+      "sku": "NB-DB01",
+      "country": "IT",
+      "site": "Bimbostore.it",
+      "date": "2025-11-14",
+      "valid": false,
+      "reason": "OUT_OF_STOCK_SPIKE",
+      "price_basis": "无会员价:现价+运费",
+      "adopted_orig": 24.89,
+      "vat_rate": 0.22,
+      "std_gross_eur": 56.57,
+      "std_net_eur": 46.37
+    },
+    "P07": {
+      "sku": "FW-80",
+      "country": "DE",
+      "site": "Amazon DE",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 9.49,
+      "vat_rate": 0.19,
+      "std_gross_eur": 2.97,
+      "std_net_eur": 2.49
+    },
+    "P08": {
+      "sku": "FW-80",
+      "country": "FR",
+      "site": "Amazon FR",
+      "date": "2025-11-13",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 9.99,
+      "vat_rate": 0.2,
+      "std_gross_eur": 3.12,
+      "std_net_eur": 2.6
+    },
+    "P09": {
+      "sku": "FW-80",
+      "country": "UK",
+      "site": "Boots UK",
+      "date": "2025-11-11",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 11.99,
+      "vat_rate": 0.2,
+      "std_gross_eur": 2.93,
+      "std_net_eur": 2.44
+    },
+    "P10": {
+      "sku": "FW-80",
+      "country": "IT",
+      "site": "Prenatal.it",
+      "date": "2025-10-20",
+      "valid": false,
+      "reason": "STALE_SNAPSHOT",
+      "price_basis": "无会员价:现价+运费",
+      "adopted_orig": 6.79,
+      "vat_rate": 0.22,
+      "std_gross_eur": 8.49,
+      "std_net_eur": 6.96
+    },
+    "P11": {
+      "sku": "BF-150",
+      "country": "DE",
+      "site": "Amazon DE",
+      "date": "2025-11-08",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 9.9,
+      "vat_rate": 0.19,
+      "std_gross_eur": 9.9,
+      "std_net_eur": 8.32
+    },
+    "P12": {
+      "sku": "BF-150",
+      "country": "DE",
+      "site": "Windeln.de",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "会员受限回退:现价+运费",
+      "adopted_orig": 20.3,
+      "vat_rate": 0.19,
+      "std_gross_eur": 10.15,
+      "std_net_eur": 8.53
+    },
+    "P13": {
+      "sku": "BF-150",
+      "country": "FR",
+      "site": "Vertbaudet.fr",
+      "date": "2025-11-13",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 18.5,
+      "vat_rate": 0.2,
+      "std_gross_eur": 9.25,
+      "std_net_eur": 7.71
+    },
+    "P14": {
+      "sku": "BF-150",
+      "country": "UK",
+      "site": "Mamas&Papas UK",
+      "date": "2025-11-14",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 8.2,
+      "vat_rate": 0.2,
+      "std_gross_eur": 9.62,
+      "std_net_eur": 8.02
+    },
+    "P15": {
+      "sku": "FM-02",
+      "country": "DE",
+      "site": "Amazon DE",
+      "date": "2025-11-14",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 79.9,
+      "vat_rate": 0.19,
+      "std_gross_eur": 79.9,
+      "std_net_eur": 67.14
+    },
+    "P16": {
+      "sku": "FM-02",
+      "country": "UK",
+      "site": "Amazon UK",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 64.99,
+      "vat_rate": 0.2,
+      "std_gross_eur": 76.24,
+      "std_net_eur": 63.53
+    },
+    "P17": {
+      "sku": "FM-02",
+      "country": "FR",
+      "site": "Amazon FR",
+      "date": "2025-11-13",
+      "valid": false,
+      "reason": "REFURBISHED_USED",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 46.9,
+      "vat_rate": 0.2,
+      "std_gross_eur": 46.9,
+      "std_net_eur": 39.08
+    },
+    "P18": {
+      "sku": "FM-02",
+      "country": "IT",
+      "site": "Prenatal.it",
+      "date": "2025-11-11",
+      "valid": false,
+      "reason": "OUT_OF_STOCK_SPIKE",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 119.0,
+      "vat_rate": 0.22,
+      "std_gross_eur": 119.0,
+      "std_net_eur": 97.54
+    },
+    "P19": {
+      "sku": "BS-300",
+      "country": "DE",
+      "site": "Amazon DE",
+      "date": "2025-11-13",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 9.4,
+      "vat_rate": 0.19,
+      "std_gross_eur": 3.13,
+      "std_net_eur": 2.63
+    },
+    "P20": {
+      "sku": "BS-300",
+      "country": "DE",
+      "site": "BabyOne.de",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 14.9,
+      "vat_rate": 0.19,
+      "std_gross_eur": 2.98,
+      "std_net_eur": 2.5
+    },
+    "P21": {
+      "sku": "BS-300",
+      "country": "FR",
+      "site": "Vertbaudet.fr",
+      "date": "2025-11-14",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 9.49,
+      "vat_rate": 0.2,
+      "std_gross_eur": 3.8,
+      "std_net_eur": 3.16
+    },
+    "P22": {
+      "sku": "BS-300",
+      "country": "UK",
+      "site": "Boots UK",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 7.99,
+      "vat_rate": 0.2,
+      "std_gross_eur": 3.12,
+      "std_net_eur": 2.6
+    },
+    "P23": {
+      "sku": "CM-50",
+      "country": "DE",
+      "site": "BabyOne.de",
+      "date": "2025-11-13",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 11.9,
+      "vat_rate": 0.19,
+      "std_gross_eur": 11.9,
+      "std_net_eur": 10.0
+    },
+    "P24": {
+      "sku": "CM-50",
+      "country": "FR",
+      "site": "Amazon FR",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 6.29,
+      "vat_rate": 0.2,
+      "std_gross_eur": 12.58,
+      "std_net_eur": 10.48
+    },
+    "P25": {
+      "sku": "CM-50",
+      "country": "UK",
+      "site": "Amazon UK",
+      "date": "2025-11-11",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 9.99,
+      "vat_rate": 0.2,
+      "std_gross_eur": 11.72,
+      "std_net_eur": 9.77
+    },
+    "P26": {
+      "sku": "CM-50",
+      "country": "UK",
+      "site": "Mamas&Papas UK",
+      "date": "2025-11-14",
+      "valid": false,
+      "reason": "CURRENCY_MISLABEL",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 5.49,
+      "vat_rate": 0.2,
+      "std_gross_eur": null,
+      "std_net_eur": null
+    },
+    "P27": {
+      "sku": "CS-200",
+      "country": "DE",
+      "site": "Amazon DE",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 149.0,
+      "vat_rate": 0.19,
+      "std_gross_eur": 149.0,
+      "std_net_eur": 125.21
+    },
+    "P28": {
+      "sku": "CS-200",
+      "country": "DE",
+      "site": "BabyOne.de",
+      "date": "2025-11-11",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 147.0,
+      "vat_rate": 0.19,
+      "std_gross_eur": 147.0,
+      "std_net_eur": 123.53
+    },
+    "P29": {
+      "sku": "CS-200",
+      "country": "FR",
+      "site": "Amazon FR",
+      "date": "2025-11-13",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 149.9,
+      "vat_rate": 0.2,
+      "std_gross_eur": 149.9,
+      "std_net_eur": 124.92
+    },
+    "P30": {
+      "sku": "CS-200",
+      "country": "UK",
+      "site": "Amazon UK",
+      "date": "2025-11-14",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 129.0,
+      "vat_rate": 0.05,
+      "std_gross_eur": 151.33,
+      "std_net_eur": 144.12
+    },
+    "P31": {
+      "sku": "CS-200",
+      "country": "DE",
+      "site": "Amazon DE",
+      "date": "2025-11-10",
+      "valid": false,
+      "reason": "REFURBISHED_USED",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 92.0,
+      "vat_rate": 0.19,
+      "std_gross_eur": 92.0,
+      "std_net_eur": 77.31
+    },
+    "P32": {
+      "sku": "BB-1000",
+      "country": "DE",
+      "site": "Amazon DE",
+      "date": "2025-11-13",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 219.0,
+      "vat_rate": 0.19,
+      "std_gross_eur": 219.0,
+      "std_net_eur": 184.03
+    },
+    "P33": {
+      "sku": "BB-1000",
+      "country": "FR",
+      "site": "Aubert.fr",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 229.0,
+      "vat_rate": 0.2,
+      "std_gross_eur": 229.0,
+      "std_net_eur": 190.83
+    },
+    "P34": {
+      "sku": "BB-1000",
+      "country": "UK",
+      "site": "Mamas&Papas UK",
+      "date": "2025-11-14",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 195.0,
+      "vat_rate": 0.2,
+      "std_gross_eur": 228.75,
+      "std_net_eur": 190.63
+    },
+    "P35": {
+      "sku": "BB-1000",
+      "country": "IT",
+      "site": "Amazon IT",
+      "date": "2025-11-11",
+      "valid": false,
+      "reason": "CURRENCY_MISLABEL",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 189.0,
+      "vat_rate": 0.22,
+      "std_gross_eur": null,
+      "std_net_eur": null
+    },
+    "P36": {
+      "sku": "SW-01",
+      "country": "DE",
+      "site": "Amazon DE",
+      "date": "2025-11-13",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 29.9,
+      "vat_rate": 0.19,
+      "std_gross_eur": 29.9,
+      "std_net_eur": 25.13
+    },
+    "P37": {
+      "sku": "SW-01",
+      "country": "FR",
+      "site": "Vertbaudet.fr",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "采用会员/Prime专享价(免邮)",
+      "adopted_orig": 30.9,
+      "vat_rate": 0.2,
+      "std_gross_eur": 30.9,
+      "std_net_eur": 25.75
+    },
+    "P38": {
+      "sku": "SW-01",
+      "country": "IT",
+      "site": "Amazon IT",
+      "date": "2025-11-14",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 29.9,
+      "vat_rate": 0.22,
+      "std_gross_eur": 29.9,
+      "std_net_eur": 24.51
+    },
+    "P39": {
+      "sku": "SW-01",
+      "country": "UK",
+      "site": "Amazon UK",
+      "date": "2025-11-14",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 24.5,
+      "vat_rate": 0.0,
+      "std_gross_eur": 28.74,
+      "std_net_eur": 28.74
+    },
+    "P40": {
+      "sku": "SW-01",
+      "country": "IT",
+      "site": "Bimbostore.it",
+      "date": "2025-10-18",
+      "valid": false,
+      "reason": "STALE_SNAPSHOT",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 26.9,
+      "vat_rate": 0.22,
+      "std_gross_eur": 26.9,
+      "std_net_eur": 22.05
+    },
+    "P41": {
+      "sku": "FC-400",
+      "country": "DE",
+      "site": "Windeln.de",
+      "date": "2025-11-13",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 24.9,
+      "vat_rate": 0.07,
+      "std_gross_eur": 3.11,
+      "std_net_eur": 2.91
+    },
+    "P42": {
+      "sku": "FC-400",
+      "country": "FR",
+      "site": "Amazon FR",
+      "date": "2025-11-12",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 12.6,
+      "vat_rate": 0.055,
+      "std_gross_eur": 3.15,
+      "std_net_eur": 2.99
+    },
+    "P43": {
+      "sku": "FC-400",
+      "country": "IT",
+      "site": "Prenatal.it",
+      "date": "2025-11-14",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 14.2,
+      "vat_rate": 0.1,
+      "std_gross_eur": 3.55,
+      "std_net_eur": 3.23
+    },
+    "P44": {
+      "sku": "FC-400",
+      "country": "UK",
+      "site": "Boots UK",
+      "date": "2025-11-13",
+      "valid": true,
+      "reason": "保留(有效样本)",
+      "price_basis": "页面现价(免邮)",
+      "adopted_orig": 5.3,
+      "vat_rate": 0.0,
+      "std_gross_eur": 3.11,
+      "std_net_eur": 3.11
+    }
+  },
+  "supplemental_list": [
+    {
+      "sku": "FM-02",
+      "name": "辅食料理机",
+      "country": "IT",
+      "country_valid_total": 2,
+      "sku_valid_total": 2,
+      "gap_reason": "已采样本被清洗剔除(OUT_OF_STOCK_SPIKE)",
+      "priority": "P0(国家<3且SKU<3)",
+      "rec_sites": "Amazon IT / Prenatal.it / Bimbostore.it"
+    },
+    {
+      "sku": "NB-DB01",
+      "name": "纸尿裤日用NB",
+      "country": "IT",
+      "country_valid_total": 2,
+      "sku_valid_total": 5,
+      "gap_reason": "已采样本被清洗剔除(OUT_OF_STOCK_SPIKE)",
+      "priority": "P1(样本不足国家<3)",
+      "rec_sites": "Amazon IT / Prenatal.it / Bimbostore.it"
+    },
+    {
+      "sku": "FW-80",
+      "name": "婴儿湿巾80抽",
+      "country": "IT",
+      "country_valid_total": 2,
+      "sku_valid_total": 3,
+      "gap_reason": "已采样本被清洗剔除(STALE_SNAPSHOT)",
+      "priority": "P1(样本不足国家<3)",
+      "rec_sites": "Amazon IT / Prenatal.it / Bimbostore.it"
+    },
+    {
+      "sku": "BF-150",
+      "name": "防胀气奶瓶150ml",
+      "country": "IT",
+      "country_valid_total": 2,
+      "sku_valid_total": 4,
+      "gap_reason": "本轮未覆盖采集",
+      "priority": "P1(样本不足国家<3)",
+      "rec_sites": "Amazon IT / Prenatal.it / Bimbostore.it"
+    },
+    {
+      "sku": "BS-300",
+      "name": "二类婴儿洗发沐浴",
+      "country": "IT",
+      "country_valid_total": 2,
+      "sku_valid_total": 4,
+      "gap_reason": "本轮未覆盖采集",
+      "priority": "P1(样本不足国家<3)",
+      "rec_sites": "Amazon IT / Prenatal.it / Bimbostore.it"
+    },
+    {
+      "sku": "CM-50",
+      "name": "护臀膏50ml",
+      "country": "IT",
+      "country_valid_total": 2,
+      "sku_valid_total": 3,
+      "gap_reason": "本轮未覆盖采集",
+      "priority": "P1(样本不足国家<3)",
+      "rec_sites": "Amazon IT / Prenatal.it / Bimbostore.it"
+    },
+    {
+      "sku": "CS-200",
+      "name": "提篮式安全座椅",
+      "country": "IT",
+      "country_valid_total": 2,
+      "sku_valid_total": 4,
+      "gap_reason": "本轮未覆盖采集",
+      "priority": "P1(样本不足国家<3)",
+      "rec_sites": "Amazon IT / Prenatal.it / Bimbostore.it"
+    },
+    {
+      "sku": "BB-1000",
+      "name": "轻便婴儿车",
+      "country": "IT",
+      "country_valid_total": 2,
+      "sku_valid_total": 3,
+      "gap_reason": "已采样本被清洗剔除(CURRENCY_MISLABEL)",
+      "priority": "P1(样本不足国家<3)",
+      "rec_sites": "Amazon IT / Prenatal.it / Bimbostore.it"
+    },
+    {
+      "sku": "FM-02",
+      "name": "辅食料理机",
+      "country": "FR",
+      "country_valid_total": 10,
+      "sku_valid_total": 2,
+      "gap_reason": "已采样本被清洗剔除(REFURBISHED_USED)",
+      "priority": "P2(跨站补全)",
+      "rec_sites": "Amazon FR / Vertbaudet.fr / Aubert.fr"
+    }
+  ]
+}

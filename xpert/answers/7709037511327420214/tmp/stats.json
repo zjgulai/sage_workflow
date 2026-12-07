@@ -1,0 +1,168 @@
+{
+ "system": {
+  "name": "会员积分与价格引擎系统（MPE-CORE v1.0.0）",
+  "go_live": "2026-03-01",
+  "test_window": "2026-03-02~2026-03-31",
+  "days": 30,
+  "report_date": "2026-04-10",
+  "scope": "棉朵BloomBaby主站（APP/小程序）+棉朵闪送/棉朵同城速配"
+ },
+ "population": {
+  "itgc01": 52,
+  "itgc02": 36,
+  "itgc03_sample": 56,
+  "biz01_sample": 50,
+  "biz02_sample": 48,
+  "biz03_sample": 50,
+  "total": 292,
+  "iface_calls": 168000,
+  "issue_total": 17942,
+  "redeem_total": 9186,
+  "price_total": 27540
+ },
+ "sampling": {
+  "method": "ITGC-01/02全查；ITGC-03按8接口分层每接口7条；BIZ-01按活动标记分层；BIZ-02按标的类型分层；BIZ-03按命中规则组合分层",
+  "confidence": "95%",
+  "tolerable_deviation_rate": "5%"
+ },
+ "results": {
+  "ITGC-01": {
+   "tests": 52,
+   "deviations": 2,
+   "rate": "2/52=3.8%",
+   "verdict": "基本有效（关注）"
+  },
+  "ITGC-02": {
+   "tests": 36,
+   "deviations": 0,
+   "rate": "0/36=0.0%",
+   "verdict": "控制有效"
+  },
+  "ITGC-03": {
+   "tests": 56,
+   "deviations": 2,
+   "rate": "2/56=3.6%",
+   "verdict": "基本有效（关注）"
+  },
+  "BIZ-01": {
+   "tests": 50,
+   "deviations": 1,
+   "rate": "1/50=2.0%",
+   "verdict": "基本有效（关注）"
+  },
+  "BIZ-02": {
+   "tests": 48,
+   "deviations": 0,
+   "rate": "0/48=0.0%",
+   "verdict": "控制有效"
+  },
+  "BIZ-03": {
+   "tests": 50,
+   "deviations": 3,
+   "rate": "3/50=6.0%",
+   "verdict": "控制失效"
+  }
+ },
+ "layer_summary": {
+  "itgc": {
+   "effective": 1,
+   "attention": 2,
+   "failed": 0,
+   "tests": 144,
+   "devs": 4
+  },
+  "biz": {
+   "effective": 1,
+   "attention": 1,
+   "failed": 1,
+   "tests": 148,
+   "devs": 4
+  }
+ },
+ "total": {
+  "tests": 292,
+  "deviations": 8,
+  "effective": 2,
+  "attention": 3,
+  "failed": 1
+ },
+ "deviations": [
+  {
+   "id": "DEV-2026-001",
+   "cp": "ITGC-01",
+   "record": "U-2209 林悦",
+   "desc": "价格运营专员被授予价格规则配置-生产环境权限，超角色矩阵",
+   "grade": "重要"
+  },
+  {
+   "id": "DEV-2026-002",
+   "cp": "ITGC-01",
+   "record": "U-2225 赵琪",
+   "desc": "会员运营专员2026-03-20离职，权限未回收",
+   "grade": "重要"
+  },
+  {
+   "id": "DEV-2026-003",
+   "cp": "ITGC-03",
+   "record": "LOG26-0312-017",
+   "desc": "IF-PRC-01调用成功但订单号关键字段缺失",
+   "grade": "一般"
+  },
+  {
+   "id": "DEV-2026-004",
+   "cp": "ITGC-03",
+   "record": "LOG26-0309-041",
+   "desc": "IF-PTS-02调用超时未触发告警",
+   "grade": "重要"
+  },
+  {
+   "id": "DEV-2026-005",
+   "cp": "BIZ-01",
+   "record": "PTS26-0317-2088",
+   "desc": "实付4600×2.0应发5000封顶，实发5300超上限",
+   "grade": "一般"
+  },
+  {
+   "id": "DEV-2026-006",
+   "cp": "BIZ-03",
+   "record": "ORD26-0312-0456",
+   "desc": "秒杀商品叠加券：应59.00实49.00",
+   "grade": "重要"
+  },
+  {
+   "id": "DEV-2026-007",
+   "cp": "BIZ-03",
+   "record": "ORD26-0315-0789",
+   "desc": "非会员日误用金卡折扣：应199.00实189.05",
+   "grade": "重要"
+  },
+  {
+   "id": "DEV-2026-008",
+   "cp": "BIZ-03",
+   "record": "ORD26-0318-0234",
+   "desc": "会员日+会场双命中取P3价270.00，应取P2价285.00",
+   "grade": "重要"
+  }
+ ],
+ "rules": {
+  "points_base_rate": 1.0,
+  "points_boost": 2.0,
+  "points_cap": 5000,
+  "point_value": 0.01,
+  "member_days": [
+   8,
+   18,
+   28
+  ],
+  "venue_period": "2026-03-16~2026-03-22",
+  "boost_period": "2026-03-16~2026-03-22",
+  "level_discount": {
+   "普通会员": null,
+   "银卡": 0.98,
+   "金卡": 0.95,
+   "黑卡": 0.9
+  },
+  "price_priority": "P1>P2>P3>P5",
+  "review_floor": "2025-12-31"
+ }
+}

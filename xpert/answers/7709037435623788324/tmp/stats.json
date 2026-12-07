@@ -1,0 +1,553 @@
+{
+ "tid": "7709037435623788324",
+ "promo_date": "2026-11-11",
+ "window": "00:00-11:59",
+ "merchants": 64,
+ "hours": 12,
+ "merchant_hour_rows": 768,
+ "category_counts": {
+  "纸尿裤拉拉裤": 16,
+  "婴童洗护": 14,
+  "喂养用品": 12,
+  "棉品服饰": 12,
+  "玩具出行": 10
+ },
+ "latency_sec": {
+  "min": 42,
+  "max": 108,
+  "avg": 75.3555
+ },
+ "dynamic_threshold_ranges": {
+  "spike": [
+   1.832279,
+   2.151066
+  ],
+  "device": [
+   0.16,
+   0.1894
+  ],
+  "buyer_cov": [
+   0.7808,
+   0.8
+  ],
+  "coupon_use": [
+   0.62,
+   0.62
+  ],
+  "coupon_int": [
+   0.16,
+   0.1646
+  ]
+ },
+ "expected_orders_total": 49348.6741,
+ "actual_orders_total": 50535,
+ "gmv_total": 7461172.43,
+ "coupon_amount_total": 820164.36,
+ "hit": {
+  "events": 20,
+  "affected_merchants": 10,
+  "affected_merchant_ids": [
+   "M007",
+   "M011",
+   "M018",
+   "M023",
+   "M029",
+   "M034",
+   "M041",
+   "M047",
+   "M052",
+   "M061"
+  ],
+  "primary_distribution": {
+   "刷单": 6,
+   "套券": 5,
+   "价格": 5,
+   "复合": 4
+  },
+  "type_occurrence": {
+   "刷单": 8,
+   "套券": 9,
+   "价格": 7
+  },
+  "grade_distribution": {
+   "P1橙色": 5,
+   "P2黄色": 4,
+   "P0红色": 11
+  }
+ },
+ "actions": {
+  "total": 67,
+  "by_grade": {
+   "P1橙色": 15,
+   "P2黄色": 8,
+   "P0红色": 44
+  },
+  "by_channel": {
+   "系统": 51,
+   "人工": 16
+  },
+  "sla_within": 67,
+  "sla_rate": 1.0
+ },
+ "rules": {
+  "hit_threshold": 55,
+  "grade_cutoffs": {
+   "P0红色": ">=85或刷券复合或破价深度>=6%",
+   "P1橙色": "70-84",
+   "P2黄色": "55-69"
+  },
+  "composite_bonus": {
+   "2": 8,
+   "3": 12
+  }
+ },
+ "events": [
+  {
+   "event_id": "RT-001",
+   "merchant_id": "M007",
+   "hour": "00:00-00:59",
+   "primary": "刷单",
+   "hit_types": [
+    "刷单"
+   ],
+   "grade": "P1橙色",
+   "total_score": 70,
+   "brush_score": 70,
+   "coupon_score": 0,
+   "price_score": 0,
+   "order_spike": 2.243525,
+   "device_conc": 0.240469,
+   "buyer_cov": 0.829912,
+   "coupon_use": 0.390029,
+   "coupon_int": 0.091464,
+   "price_gap": 0.0,
+   "price_drop": 0.098987
+  },
+  {
+   "event_id": "RT-002",
+   "merchant_id": "M011",
+   "hour": "00:00-00:59",
+   "primary": "套券",
+   "hit_types": [
+    "套券"
+   ],
+   "grade": "P2黄色",
+   "total_score": 55,
+   "brush_score": 0,
+   "coupon_score": 55,
+   "price_score": 0,
+   "order_spike": 1.043238,
+   "device_conc": 0.104,
+   "buyer_cov": 0.96,
+   "coupon_use": 0.68,
+   "coupon_int": 0.15,
+   "price_gap": 0.0,
+   "price_drop": 0.076443
+  },
+  {
+   "event_id": "RT-003",
+   "merchant_id": "M052",
+   "hour": "00:00-00:59",
+   "primary": "价格",
+   "hit_types": [
+    "价格"
+   ],
+   "grade": "P0红色",
+   "total_score": 90,
+   "brush_score": 0,
+   "coupon_score": 0,
+   "price_score": 90,
+   "order_spike": 0.94875,
+   "device_conc": 0.047619,
+   "buyer_cov": 0.857143,
+   "coupon_use": 0.457143,
+   "coupon_int": 0.111656,
+   "price_gap": 0.030991,
+   "price_drop": 0.212907
+  },
+  {
+   "event_id": "RT-004",
+   "merchant_id": "M007",
+   "hour": "01:00-01:59",
+   "primary": "刷单",
+   "hit_types": [
+    "刷单"
+   ],
+   "grade": "P2黄色",
+   "total_score": 55,
+   "brush_score": 55,
+   "coupon_score": 0,
+   "price_score": 0,
+   "order_spike": 2.013251,
+   "device_conc": 0.141176,
+   "buyer_cov": 0.74902,
+   "coupon_use": 0.494118,
+   "coupon_int": 0.130711,
+   "price_gap": 0.0,
+   "price_drop": 0.070353
+  },
+  {
+   "event_id": "RT-005",
+   "merchant_id": "M011",
+   "hour": "01:00-01:59",
+   "primary": "套券",
+   "hit_types": [
+    "套券"
+   ],
+   "grade": "P1橙色",
+   "total_score": 80,
+   "brush_score": 0,
+   "coupon_score": 80,
+   "price_score": 0,
+   "order_spike": 1.091644,
+   "device_conc": 0.082569,
+   "buyer_cov": 0.889908,
+   "coupon_use": 0.779817,
+   "coupon_int": 0.21,
+   "price_gap": 0.0,
+   "price_drop": 0.087141
+  },
+  {
+   "event_id": "RT-006",
+   "merchant_id": "M018",
+   "hour": "01:00-01:59",
+   "primary": "复合",
+   "hit_types": [
+    "刷单",
+    "套券"
+   ],
+   "grade": "P0红色",
+   "total_score": 88,
+   "brush_score": 70,
+   "coupon_score": 80,
+   "price_score": 0,
+   "order_spike": 2.293512,
+   "device_conc": 0.241935,
+   "buyer_cov": 0.830645,
+   "coupon_use": 0.778226,
+   "coupon_int": 0.21,
+   "price_gap": 0.0,
+   "price_drop": 0.087595
+  },
+  {
+   "event_id": "RT-007",
+   "merchant_id": "M052",
+   "hour": "01:00-01:59",
+   "primary": "价格",
+   "hit_types": [
+    "价格"
+   ],
+   "grade": "P0红色",
+   "total_score": 90,
+   "brush_score": 0,
+   "coupon_score": 0,
+   "price_score": 90,
+   "order_spike": 0.985767,
+   "device_conc": 0.11236,
+   "buyer_cov": 0.865169,
+   "coupon_use": 0.438202,
+   "coupon_int": 0.088106,
+   "price_gap": 0.040053,
+   "price_drop": 0.220267
+  },
+  {
+   "event_id": "RT-008",
+   "merchant_id": "M018",
+   "hour": "02:00-02:59",
+   "primary": "复合",
+   "hit_types": [
+    "刷单",
+    "套券"
+   ],
+   "grade": "P0红色",
+   "total_score": 100,
+   "brush_score": 100,
+   "coupon_score": 100,
+   "price_score": 0,
+   "order_spike": 2.77441,
+   "device_conc": 0.378261,
+   "buyer_cov": 0.552174,
+   "coupon_use": 0.9,
+   "coupon_int": 0.3,
+   "price_gap": 0.0,
+   "price_drop": 0.038198
+  },
+  {
+   "event_id": "RT-009",
+   "merchant_id": "M047",
+   "hour": "02:00-02:59",
+   "primary": "复合",
+   "hit_types": [
+    "套券",
+    "价格"
+   ],
+   "grade": "P0红色",
+   "total_score": 98,
+   "brush_score": 0,
+   "coupon_score": 80,
+   "price_score": 90,
+   "order_spike": 0.909264,
+   "device_conc": 0.046154,
+   "buyer_cov": 0.876923,
+   "coupon_use": 0.784615,
+   "coupon_int": 0.210001,
+   "price_gap": 0.03099,
+   "price_drop": 0.186992
+  },
+  {
+   "event_id": "RT-010",
+   "merchant_id": "M052",
+   "hour": "02:00-02:59",
+   "primary": "价格",
+   "hit_types": [
+    "价格"
+   ],
+   "grade": "P0红色",
+   "total_score": 100,
+   "brush_score": 0,
+   "coupon_score": 0,
+   "price_score": 100,
+   "order_spike": 1.001458,
+   "device_conc": 0.085714,
+   "buyer_cov": 0.957143,
+   "coupon_use": 0.442857,
+   "coupon_int": 0.125931,
+   "price_gap": 0.079974,
+   "price_drop": 0.252693
+  },
+  {
+   "event_id": "RT-011",
+   "merchant_id": "M047",
+   "hour": "03:00-03:59",
+   "primary": "复合",
+   "hit_types": [
+    "套券",
+    "价格"
+   ],
+   "grade": "P0红色",
+   "total_score": 100,
+   "brush_score": 0,
+   "coupon_score": 100,
+   "price_score": 90,
+   "order_spike": 0.936505,
+   "device_conc": 0.037736,
+   "buyer_cov": 0.943396,
+   "coupon_use": 0.90566,
+   "coupon_int": 0.3,
+   "price_gap": 0.04004,
+   "price_drop": 0.194585
+  },
+  {
+   "event_id": "RT-012",
+   "merchant_id": "M023",
+   "hour": "07:00-07:59",
+   "primary": "刷单",
+   "hit_types": [
+    "刷单"
+   ],
+   "grade": "P1橙色",
+   "total_score": 70,
+   "brush_score": 70,
+   "coupon_score": 0,
+   "price_score": 0,
+   "order_spike": 2.410112,
+   "device_conc": 0.242424,
+   "buyer_cov": 0.833333,
+   "coupon_use": 0.401515,
+   "coupon_int": 0.106034,
+   "price_gap": 0.0,
+   "price_drop": 0.093383
+  },
+  {
+   "event_id": "RT-013",
+   "merchant_id": "M029",
+   "hour": "08:00-08:59",
+   "primary": "刷单",
+   "hit_types": [
+    "刷单"
+   ],
+   "grade": "P2黄色",
+   "total_score": 55,
+   "brush_score": 55,
+   "coupon_score": 0,
+   "price_score": 0,
+   "order_spike": 2.098237,
+   "device_conc": 0.142857,
+   "buyer_cov": 0.748299,
+   "coupon_use": 0.387755,
+   "coupon_int": 0.100154,
+   "price_gap": 0.0,
+   "price_drop": 0.049014
+  },
+  {
+   "event_id": "RT-014",
+   "merchant_id": "M041",
+   "hour": "08:00-08:59",
+   "primary": "套券",
+   "hit_types": [
+    "套券"
+   ],
+   "grade": "P2黄色",
+   "total_score": 55,
+   "brush_score": 0,
+   "coupon_score": 55,
+   "price_score": 0,
+   "order_spike": 0.945015,
+   "device_conc": 0.130435,
+   "buyer_cov": 0.913043,
+   "coupon_use": 0.695652,
+   "coupon_int": 0.150001,
+   "price_gap": 0.0,
+   "price_drop": 0.077716
+  },
+  {
+   "event_id": "RT-015",
+   "merchant_id": "M029",
+   "hour": "09:00-09:59",
+   "primary": "刷单",
+   "hit_types": [
+    "刷单"
+   ],
+   "grade": "P1橙色",
+   "total_score": 70,
+   "brush_score": 70,
+   "coupon_score": 0,
+   "price_score": 0,
+   "order_spike": 2.346416,
+   "device_conc": 0.241758,
+   "buyer_cov": 0.82967,
+   "coupon_use": 0.39011,
+   "coupon_int": 0.132309,
+   "price_gap": 0.0,
+   "price_drop": 0.029184
+  },
+  {
+   "event_id": "RT-016",
+   "merchant_id": "M029",
+   "hour": "10:00-10:59",
+   "primary": "刷单",
+   "hit_types": [
+    "刷单"
+   ],
+   "grade": "P0红色",
+   "total_score": 100,
+   "brush_score": 100,
+   "coupon_score": 0,
+   "price_score": 0,
+   "order_spike": 2.77414,
+   "device_conc": 0.381356,
+   "buyer_cov": 0.550847,
+   "coupon_use": 0.381356,
+   "coupon_int": 0.093537,
+   "price_gap": 0.0,
+   "price_drop": 0.025727
+  },
+  {
+   "event_id": "RT-017",
+   "merchant_id": "M034",
+   "hour": "10:00-10:59",
+   "primary": "套券",
+   "hit_types": [
+    "套券"
+   ],
+   "grade": "P1橙色",
+   "total_score": 80,
+   "brush_score": 0,
+   "coupon_score": 80,
+   "price_score": 0,
+   "order_spike": 0.975077,
+   "device_conc": 0.114943,
+   "buyer_cov": 0.931034,
+   "coupon_use": 0.781609,
+   "coupon_int": 0.21,
+   "price_gap": 0.0,
+   "price_drop": 0.057389
+  },
+  {
+   "event_id": "RT-018",
+   "merchant_id": "M061",
+   "hour": "10:00-10:59",
+   "primary": "价格",
+   "hit_types": [
+    "价格"
+   ],
+   "grade": "P0红色",
+   "total_score": 90,
+   "brush_score": 0,
+   "coupon_score": 0,
+   "price_score": 90,
+   "order_spike": 1.072733,
+   "device_conc": 0.08,
+   "buyer_cov": 0.92,
+   "coupon_use": 0.44,
+   "coupon_int": 0.094973,
+   "price_gap": 0.030996,
+   "price_drop": 0.188692
+  },
+  {
+   "event_id": "RT-019",
+   "merchant_id": "M034",
+   "hour": "11:00-11:59",
+   "primary": "套券",
+   "hit_types": [
+    "套券"
+   ],
+   "grade": "P0红色",
+   "total_score": 100,
+   "brush_score": 0,
+   "coupon_score": 100,
+   "price_score": 0,
+   "order_spike": 1.114879,
+   "device_conc": 0.064815,
+   "buyer_cov": 0.87963,
+   "coupon_use": 0.898148,
+   "coupon_int": 0.3,
+   "price_gap": 0.0,
+   "price_drop": 0.0741
+  },
+  {
+   "event_id": "RT-020",
+   "merchant_id": "M061",
+   "hour": "11:00-11:59",
+   "primary": "价格",
+   "hit_types": [
+    "价格"
+   ],
+   "grade": "P0红色",
+   "total_score": 90,
+   "brush_score": 0,
+   "coupon_score": 0,
+   "price_score": 90,
+   "order_spike": 0.998206,
+   "device_conc": 0.076923,
+   "buyer_cov": 0.961538,
+   "coupon_use": 0.384615,
+   "coupon_int": 0.103395,
+   "price_gap": 0.04,
+   "price_drop": 0.196231
+  }
+ ],
+ "formula_validation": {
+  "formula_count": 333,
+  "mismatches": 0,
+  "readback_zero_error": true
+ },
+ "count_closure": {
+  "primary_sum": 20,
+  "grade_sum": 20,
+  "action_grade_sum": 67,
+  "action_channel_sum": 67,
+  "hit_events": 20,
+  "action_rows": 67
+ },
+ "files": {
+  "attachments": [
+   "附件01_双11大促小时级交易明细.xlsx",
+   "附件02_大促基线与动态阈值规则.xlsx",
+   "附件03_优惠券核销风险明细.xlsx",
+   "附件04_商品价格巡检与红线价明细.xlsx",
+   "附件05_实时处置SLA与值守资源.xlsx"
+  ],
+  "deliverable": "双11大促商家异常经营实时监控与分级处置报告.xlsx"
+ }
+}

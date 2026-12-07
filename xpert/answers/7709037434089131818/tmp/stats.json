@@ -1,0 +1,236 @@
+{
+ "task": {
+  "tid": "7709037434089131818",
+  "brand": "棉朵BloomBaby",
+  "experiment_id": "EXP-2025-D11-COUPON-021",
+  "experiment_name": "双11结算页优惠券自动申领实验",
+  "monitor_start": "2025-11-10 00:00",
+  "monitor_hours": 48,
+  "rolling_window_hours": 6,
+  "rolling_windows": 43
+ },
+ "traffic": {
+  "total_uv_hours": 319196,
+  "a_uv_hours": 159277,
+  "b_uv_hours": 159919,
+  "a_share": 0.498994,
+  "b_share": 0.501006,
+  "planned_share": 0.5,
+  "reconcile_diff": 0,
+  "peak_uv_hours": 15561,
+  "peak_hour": "2025-11-11 21:00"
+ },
+ "srm": {
+  "counts": {
+   "稳定": 36,
+   "关注": 3,
+   "预警": 2,
+   "严重预警": 2
+  },
+  "count_diff": 0,
+  "overall_chi2": 1.291257,
+  "overall_p": 0.255816,
+  "max_chi2": 14.464512,
+  "max_chi2_window_end": "2025-11-10 23:00",
+  "critical_windows": [
+   {
+    "window": "2025-11-10 17:00~2025-11-10 22:00",
+    "chi2": 10.893985,
+    "p": 0.000965,
+    "a_share": 0.492737
+   },
+   {
+    "window": "2025-11-10 18:00~2025-11-10 23:00",
+    "chi2": 14.464512,
+    "p": 0.000143,
+    "a_share": 0.492
+   }
+  ],
+  "warning_windows": [
+   {
+    "window": "2025-11-10 19:00~2025-11-11 00:00",
+    "chi2": 8.979807,
+    "p": 0.00273,
+    "a_share": 0.494077
+   },
+   {
+    "window": "2025-11-10 20:00~2025-11-11 01:00",
+    "chi2": 6.925585,
+    "p": 0.008497,
+    "a_share": 0.495032
+   }
+  ]
+ },
+ "guardrails": {
+  "hour_status_counts": {
+   "常规": 44,
+   "预警": 3,
+   "熔断触发": 1
+  },
+  "count_diff": 0,
+  "warning_hours": [
+   "2025-11-10 21:00",
+   "2025-11-11 00:00",
+   "2025-11-11 21:00"
+  ],
+  "breaker_hours": [
+   "2025-11-11 01:00"
+  ],
+  "key_hours": {
+   "2025-11-10 21:00": {
+    "pay_reldeg_pct": 2.5577,
+    "a_pay_rate": 0.944732,
+    "b_pay_rate": 0.920569,
+    "a_err_pct": 0.6994,
+    "b_err_pct": 0.9974,
+    "err_diff_pp": 0.2979,
+    "b_p95_ms": 1097,
+    "lat_diff_ms": 190,
+    "b_complaints_per10k": 5.6455,
+    "comp_ratio": 2.9057,
+    "warning": true,
+    "breaker": false
+   },
+   "2025-11-11 00:00": {
+    "pay_reldeg_pct": 6.1956,
+    "a_pay_rate": 0.93022,
+    "b_pay_rate": 0.872587,
+    "a_err_pct": 0.7404,
+    "b_err_pct": 1.365,
+    "err_diff_pp": 0.6246,
+    "b_p95_ms": 1308,
+    "lat_diff_ms": 360,
+    "b_complaints_per10k": 9.4607,
+    "comp_ratio": 7.0274,
+    "warning": true,
+    "breaker": false
+   },
+   "2025-11-11 01:00": {
+    "pay_reldeg_pct": 8.4465,
+    "a_pay_rate": 0.92725,
+    "b_pay_rate": 0.84893,
+    "a_err_pct": 0.7703,
+    "b_err_pct": 1.6779,
+    "err_diff_pp": 0.9076,
+    "b_p95_ms": 1415,
+    "lat_diff_ms": 430,
+    "b_complaints_per10k": 14.9813,
+    "comp_ratio": 9.9191,
+    "warning": true,
+    "breaker": true
+   },
+   "2025-11-11 02:00": {
+    "pay_reldeg_pct": 1.2804,
+    "a_pay_rate": 0.951439,
+    "b_pay_rate": 0.939257,
+    "a_err_pct": 0.3846,
+    "b_err_pct": 0.3877,
+    "err_diff_pp": 0.0031,
+    "b_p95_ms": 802,
+    "lat_diff_ms": 120,
+    "b_complaints_per10k": 0.0,
+    "comp_ratio": 0.0,
+    "warning": false,
+    "breaker": false
+   },
+   "2025-11-11 06:00": {
+    "pay_reldeg_pct": 0.019,
+    "a_pay_rate": 0.955375,
+    "b_pay_rate": 0.955193,
+    "a_err_pct": 0.456,
+    "b_err_pct": 0.4579,
+    "err_diff_pp": 0.0019,
+    "b_p95_ms": 768,
+    "lat_diff_ms": 18,
+    "b_complaints_per10k": 0.0,
+    "comp_ratio": 0.0,
+    "warning": false,
+    "breaker": false
+   },
+   "2025-11-11 21:00": {
+    "pay_reldeg_pct": 2.3775,
+    "a_pay_rate": 0.931034,
+    "b_pay_rate": 0.908899,
+    "a_err_pct": 0.7552,
+    "b_err_pct": 1.0582,
+    "err_diff_pp": 0.303,
+    "b_p95_ms": 1245,
+    "lat_diff_ms": 240,
+    "b_complaints_per10k": 6.4524,
+    "comp_ratio": 5.0407,
+    "warning": true,
+    "breaker": false
+   }
+  }
+ },
+ "circuit_breaker": {
+  "warning_ack_minutes": 2,
+  "breaker_effect_minutes": 4,
+  "breaker_duration_minutes": 292,
+  "fallback_duration_minutes": 288,
+  "fallback_full_hours": 4,
+  "recovery_observation_hours": 3,
+  "post_recovery_breaker_count": 0
+ },
+ "anomalies": {
+  "confirmed_count": 3,
+  "excluded_count": 1,
+  "items": [
+   {
+    "code": "ANOM-01",
+    "start": "2025-11-10 18:00",
+    "end": "2025-11-10 23:00",
+    "type": "预热峰值+bucket缓存漂移",
+    "conclusion": "确认异常",
+    "duration_hours": 6,
+    "impact_uv_hours": 56498,
+    "warning_hours": 1,
+    "breaker_hours": 0,
+    "srm_critical_windows": 2
+   },
+   {
+    "code": "ANOM-02",
+    "start": "2025-11-11 00:00",
+    "end": "2025-11-11 01:00",
+    "type": "零点开场峰值+护栏熔断",
+    "conclusion": "确认异常",
+    "duration_hours": 2,
+    "impact_uv_hours": 28123,
+    "warning_hours": 1,
+    "breaker_hours": 1,
+    "srm_critical_windows": 0
+   },
+   {
+    "code": "ANOM-03",
+    "start": "2025-11-11 20:00",
+    "end": "2025-11-11 21:00",
+    "type": "晚间返场峰值+护栏预警",
+    "conclusion": "确认异常",
+    "duration_hours": 2,
+    "impact_uv_hours": 29866,
+    "warning_hours": 1,
+    "breaker_hours": 0,
+    "srm_critical_windows": 0
+   },
+   {
+    "code": "CAND-01",
+    "start": "2025-11-11 12:00",
+    "end": "2025-11-11 12:00",
+    "type": "支付渠道例行维护候选",
+    "conclusion": "候选排除",
+    "duration_hours": 1,
+    "impact_uv_hours": 5477,
+    "warning_hours": 0,
+    "breaker_hours": 0,
+    "srm_critical_windows": 0
+   }
+  ]
+ },
+ "quality": {
+  "formula_cells": 1533,
+  "formula_cache_errors": 0,
+  "attachments": 5,
+  "deliverables": 1,
+  "count_reconcile_diff": 0
+ }
+}

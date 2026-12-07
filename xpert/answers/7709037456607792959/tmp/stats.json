@@ -1,0 +1,674 @@
+{
+ "tid": "7709037456607792959",
+ "fy": 2027,
+ "entity": "棉朵BloomBaby",
+ "unit": "CNY",
+ "company": {
+  "sales": 186000000.0,
+  "sales_baseline": 168000000.0,
+  "cogs": 117420000.0,
+  "gp": 68580000.0,
+  "gp_margin": 0.36870967741935484,
+  "gp_baseline": 56280000.0,
+  "new_product": 40000000.0,
+  "new_product_share": 0.21505376344086022,
+  "new_product_baseline": 34000000.0,
+  "otif": 0.975,
+  "otif_baseline": 0.962,
+  "otif_orders": 120000,
+  "otif_orders_target": 117000.0,
+  "otif_orders_baseline": 115440.0,
+  "ccc_target": 72.0,
+  "ccc_baseline": 78.0,
+  "veto_target": 0
+ },
+ "sales_bridge": {
+  "new_customers": 45000,
+  "new_asp": 2000.0,
+  "repeat_customers": 48000,
+  "repeat_asp": 2000.0,
+  "mkt_gross": 94500000.0,
+  "mkt_refund": 3150000.0,
+  "mkt_cancel": 1350000.0,
+  "ops_gross": 100800000.0,
+  "ops_refund": 3360000.0,
+  "ops_cancel": 1440000.0,
+  "new_net": 90000000.0,
+  "repeat_net": 96000000.0,
+  "gross": 195300000.0,
+  "refunds": 6510000.0,
+  "cancels": 2790000.0,
+  "deductions": 9300000.0,
+  "reconciliation_diff": 0.0
+ },
+ "risk": {
+  "new_product_gross": 42000000.0,
+  "new_product_nonrev": 2000000.0,
+  "stockout_gmv": 2800000.0,
+  "stockout_lost_gp": 1032387.0967741936,
+  "paid_media": 1890000.0,
+  "paid_attributed": 36000,
+  "cac": 42.0,
+  "cac_draft": 52.5
+ },
+ "cash": {
+  "dso": 38.0,
+  "dio_base": 59.0,
+  "dpo": 27.0,
+  "ccc_base": 70.0,
+  "inventory_base": 18980219.17808219,
+  "safety_base": 7200000.0,
+  "safety_request": 8600000.0,
+  "safety_approved": 7800000.0,
+  "stock_increment": 600000.0,
+  "dio_approved": 60.86509964230965,
+  "ccc_approved": 71.86509964230964,
+  "ccc_request": 74.3518991653892
+ },
+ "counts": {
+  "departments": 5,
+  "metrics": 35,
+  "result": 15,
+  "process": 10,
+  "veto": 10,
+  "conflicts": 7,
+  "result_weight_per_dept": 0.7,
+  "process_weight_per_dept": 0.3
+ },
+ "departments": {
+  "商品": {
+   "metrics": [
+    {
+     "type": "结果",
+     "name": "新品净销售额",
+     "unit": "CNY",
+     "baseline": 34000000.0,
+     "target": 40000000.0,
+     "weight": 0.4,
+     "direction": "≥",
+     "definition": "剔除代收物流费等非收入项"
+    },
+    {
+     "type": "结果",
+     "name": "新品毛利率",
+     "unit": "%",
+     "baseline": 0.405,
+     "target": 0.42,
+     "weight": 0.2,
+     "direction": "≥",
+     "definition": "新品净销售额扣新品销售成本"
+    },
+    {
+     "type": "结果",
+     "name": "新品90天动销率",
+     "unit": "%",
+     "baseline": 0.68,
+     "target": 0.75,
+     "weight": 0.1,
+     "direction": "≥",
+     "definition": "上市90天内有销售SKU/应动销SKU"
+    },
+    {
+     "type": "过程",
+     "name": "年度新品上市数",
+     "unit": "个",
+     "baseline": 10,
+     "target": 12,
+     "weight": 0.15,
+     "direction": "≥",
+     "definition": "通过商品委员会评审并完成首单上架"
+    },
+    {
+     "type": "过程",
+     "name": "样品首检合格率",
+     "unit": "%",
+     "baseline": 0.918,
+     "target": 0.95,
+     "weight": 0.15,
+     "direction": "≥",
+     "definition": "首次检测合格批次数/送检总批次"
+    },
+    {
+     "type": "否决",
+     "name": "严重质量安全事故",
+     "unit": "起",
+     "baseline": 1,
+     "target": 0,
+     "weight": 0.0,
+     "direction": "=",
+     "definition": "监管通报、召回或重大媒体事件"
+    },
+    {
+     "type": "否决",
+     "name": "未批准物料替换",
+     "unit": "起",
+     "baseline": 2,
+     "target": 0,
+     "weight": 0.0,
+     "direction": "=",
+     "definition": "BOM/材质变更未走评审"
+    }
+   ],
+   "result_weight": 0.7000000000000001,
+   "process_weight": 0.3,
+   "veto_count": 2
+  },
+  "供应链": {
+   "metrics": [
+    {
+     "type": "结果",
+     "name": "订单按时足量交付率OTIF",
+     "unit": "%",
+     "baseline": 0.962,
+     "target": 0.975,
+     "weight": 0.3,
+     "direction": "≥",
+     "definition": "按时足量订单数/应交付订单数"
+    },
+    {
+     "type": "结果",
+     "name": "缺货损失GMV上限",
+     "unit": "CNY",
+     "baseline": 3400000.0,
+     "target": 2800000.0,
+     "weight": 0.25,
+     "direction": "≤",
+     "definition": "仅作风险敞口，不计入净销售目标"
+    },
+    {
+     "type": "结果",
+     "name": "采购降本金额",
+     "unit": "CNY",
+     "baseline": 4100000.0,
+     "target": 5200000.0,
+     "weight": 0.15,
+     "direction": "≥",
+     "definition": "经财务确认的同规格同质量降本"
+    },
+    {
+     "type": "过程",
+     "name": "供应商准时交付率",
+     "unit": "%",
+     "baseline": 0.941,
+     "target": 0.96,
+     "weight": 0.15,
+     "direction": "≥",
+     "definition": "按采购订单行加权"
+    },
+    {
+     "type": "过程",
+     "name": "库存账实准确率",
+     "unit": "%",
+     "baseline": 0.991,
+     "target": 0.995,
+     "weight": 0.15,
+     "direction": "≥",
+     "definition": "循环盘点一致SKU/盘点SKU"
+    },
+    {
+     "type": "否决",
+     "name": "过期物料投入使用",
+     "unit": "起",
+     "baseline": 1,
+     "target": 0,
+     "weight": 0.0,
+     "direction": "=",
+     "definition": "FEFO与批次追溯审计"
+    },
+    {
+     "type": "否决",
+     "name": "未批准供应商切换",
+     "unit": "起",
+     "baseline": 1,
+     "target": 0,
+     "weight": 0.0,
+     "direction": "=",
+     "definition": "合格供应商清单外采购"
+    }
+   ],
+   "result_weight": 0.7,
+   "process_weight": 0.3,
+   "veto_count": 2
+  },
+  "营销": {
+   "metrics": [
+    {
+     "type": "结果",
+     "name": "新客首单净销售额",
+     "unit": "CNY",
+     "baseline": 76000000.0,
+     "target": 90000000.0,
+     "weight": 0.4,
+     "direction": "≥",
+     "definition": "毛销售额减退款与取消"
+    },
+    {
+     "type": "结果",
+     "name": "新客CAC上限",
+     "unit": "CNY/人",
+     "baseline": 45.6,
+     "target": 42.0,
+     "weight": 0.2,
+     "direction": "≤",
+     "definition": "付费媒体支出/全部新客首单人数"
+    },
+    {
+     "type": "结果",
+     "name": "新客60天复购率",
+     "unit": "%",
+     "baseline": 0.155,
+     "target": 0.18,
+     "weight": 0.1,
+     "direction": "≥",
+     "definition": "首单后60天内二次购买新客/同期新客"
+    },
+    {
+     "type": "过程",
+     "name": "合格创意产出数",
+     "unit": "个",
+     "baseline": 64,
+     "target": 80,
+     "weight": 0.15,
+     "direction": "≥",
+     "definition": "过审且可投放素材"
+    },
+    {
+     "type": "过程",
+     "name": "落地页合规通过率",
+     "unit": "%",
+     "baseline": 0.96,
+     "target": 1.0,
+     "weight": 0.15,
+     "direction": "≥",
+     "definition": "法务/隐私/广告审查一次通过"
+    },
+    {
+     "type": "否决",
+     "name": "虚假或误导宣传",
+     "unit": "起",
+     "baseline": 1,
+     "target": 0,
+     "weight": 0.0,
+     "direction": "=",
+     "definition": "监管、平台或司法认定"
+    },
+    {
+     "type": "否决",
+     "name": "未授权使用客户数据",
+     "unit": "起",
+     "baseline": 0,
+     "target": 0,
+     "weight": 0.0,
+     "direction": "=",
+     "definition": "隐私与授权链路审计"
+    }
+   ],
+   "result_weight": 0.7000000000000001,
+   "process_weight": 0.3,
+   "veto_count": 2
+  },
+  "海外运营": {
+   "metrics": [
+    {
+     "type": "结果",
+     "name": "老客复购净销售额",
+     "unit": "CNY",
+     "baseline": 82000000.0,
+     "target": 96000000.0,
+     "weight": 0.4,
+     "direction": "≥",
+     "definition": "毛销售额减退款与取消"
+    },
+    {
+     "type": "结果",
+     "name": "复购客户数",
+     "unit": "人",
+     "baseline": 41000,
+     "target": 48000,
+     "weight": 0.2,
+     "direction": "≥",
+     "definition": "年度内≥2单且净支付客户"
+    },
+    {
+     "type": "结果",
+     "name": "复购业务毛利率",
+     "unit": "%",
+     "baseline": 0.368,
+     "target": 0.375,
+     "weight": 0.1,
+     "direction": "≥",
+     "definition": "复购净销售额扣复购销售成本"
+    },
+    {
+     "type": "过程",
+     "name": "会员年活跃率",
+     "unit": "%",
+     "baseline": 0.66,
+     "target": 0.72,
+     "weight": 0.15,
+     "direction": "≥",
+     "definition": "年内有互动或购买的会员/可触达会员"
+    },
+    {
+     "type": "过程",
+     "name": "投诉48小时闭环率",
+     "unit": "%",
+     "baseline": 0.88,
+     "target": 0.95,
+     "weight": 0.15,
+     "direction": "≥",
+     "definition": "48小时内完成处理并回访"
+    },
+    {
+     "type": "否决",
+     "name": "重大客户数据泄露",
+     "unit": "起",
+     "baseline": 0,
+     "target": 0,
+     "weight": 0.0,
+     "direction": "=",
+     "definition": "安全事件定级"
+    },
+    {
+     "type": "否决",
+     "name": "未授权折扣审批",
+     "unit": "起",
+     "baseline": 3,
+     "target": 0,
+     "weight": 0.0,
+     "direction": "=",
+     "definition": "价格系统与审批流审计"
+    }
+   ],
+   "result_weight": 0.7000000000000001,
+   "process_weight": 0.3,
+   "veto_count": 2
+  },
+  "财务": {
+   "metrics": [
+    {
+     "type": "结果",
+     "name": "公司毛利额",
+     "unit": "CNY",
+     "baseline": 56280000.0,
+     "target": 68580000.0,
+     "weight": 0.4,
+     "direction": "≥",
+     "definition": "净销售额减销售成本"
+    },
+    {
+     "type": "结果",
+     "name": "现金转换周期上限",
+     "unit": "天",
+     "baseline": 78.0,
+     "target": 72.0,
+     "weight": 0.2,
+     "direction": "≤",
+     "definition": "DSO+DIO-DPO"
+    },
+    {
+     "type": "结果",
+     "name": "期间费用率上限",
+     "unit": "%",
+     "baseline": 0.258,
+     "target": 0.24,
+     "weight": 0.1,
+     "direction": "≤",
+     "definition": "销售/管理/研发费用/净销售额"
+    },
+    {
+     "type": "过程",
+     "name": "滚动预测绝对误差",
+     "unit": "%",
+     "baseline": 0.046,
+     "target": 0.03,
+     "weight": 0.15,
+     "direction": "≤",
+     "definition": "12个月滚动预测平均绝对百分比误差"
+    },
+    {
+     "type": "过程",
+     "name": "月结完成天数上限",
+     "unit": "工作日",
+     "baseline": 7,
+     "target": 5,
+     "weight": 0.15,
+     "direction": "≤",
+     "definition": "关账日至管理报表签发日"
+    },
+    {
+     "type": "否决",
+     "name": "虚假收入确认",
+     "unit": "起",
+     "baseline": 0,
+     "target": 0,
+     "weight": 0.0,
+     "direction": "=",
+     "definition": "审计、税务或内控认定"
+    },
+    {
+     "type": "否决",
+     "name": "未授权资金支付",
+     "unit": "起",
+     "baseline": 1,
+     "target": 0,
+     "weight": 0.0,
+     "direction": "=",
+     "definition": "支付审批与银行流水审计"
+    }
+   ],
+   "result_weight": 0.7000000000000001,
+   "process_weight": 0.3,
+   "veto_count": 2
+  }
+ },
+ "conflicts": [
+  {
+   "id": "C-01",
+   "topic": "净销售分母",
+   "party_a": "营销用毛销售额94,500,000元",
+   "party_b": "财务/海外用扣退款取消后的净销售额",
+   "evidence": "新客94,500,000-3,150,000-1,350,000=90,000,000；老客100,800,000-3,360,000-1,440,000=96,000,000",
+   "rule": "统一采用净销售；毛额仅作流程检查",
+   "adopted": 186000000.0,
+   "unit": "CNY",
+   "owner": "财务"
+  },
+  {
+   "id": "C-02",
+   "topic": "新品范围",
+   "party_a": "商品草案新品销售42,000,000元",
+   "party_b": "财务认为含2,000,000元代收物流费",
+   "evidence": "42,000,000-2,000,000=40,000,000",
+   "rule": "代收物流费不属于收入，予以剔除",
+   "adopted": 40000000.0,
+   "unit": "CNY",
+   "owner": "商品+财务"
+  },
+  {
+   "id": "C-03",
+   "topic": "缺货损失口径",
+   "party_a": "供应链按损失GMV 2,800,000元",
+   "party_b": "营销建议按损失毛利1,032,387元",
+   "evidence": "GMV×毛利率2,800,000×0.368709677=1,032,387.10",
+   "rule": "否决门槛用GMV；损益影响另列毛利，不重复冲减销售",
+   "adopted": 1032387.0967741936,
+   "unit": "CNY",
+   "owner": "供应链+财务"
+  },
+  {
+   "id": "C-04",
+   "topic": "CAC人数分母",
+   "party_a": "营销草案仅用付费归因36,000人，CAC 52.50元",
+   "party_b": "财务要求覆盖全部45,000名新客",
+   "evidence": "1,890,000/45,000=42.00",
+   "rule": "CAC=付费媒体支出/全部新客首单人数",
+   "adopted": 42.0,
+   "unit": "CNY/人",
+   "owner": "营销+财务"
+  },
+  {
+   "id": "C-05",
+   "topic": "安全库存与现金",
+   "party_a": "供应链申请8,600,000元安全库存",
+   "party_b": "财务初始上限7,200,000元",
+   "evidence": "批准7,800,000元后DIO=60.865100天、CCC=71.865100天；申请值CCC=74.351899天",
+   "rule": "非核心营销工具预算转拨600,000元；安全库存批准7,800,000元",
+   "adopted": 7800000.0,
+   "unit": "CNY",
+   "owner": "供应链+财务"
+  },
+  {
+   "id": "C-06",
+   "topic": "共享客户洞察费用",
+   "party_a": "营销与海外各申请180,000元",
+   "party_b": "存在同一平台重复报销风险",
+   "evidence": "共享池360,000只计一次，营销216,000、海外144,000",
+   "rule": "按60%/40%分摊，总成本仅计一次",
+   "adopted": 360000.0,
+   "unit": "CNY",
+   "owner": "营销+海外+财务"
+  },
+  {
+   "id": "C-07",
+   "topic": "人力总量",
+   "party_a": "五部门需求合计100 FTE",
+   "party_b": "现有人力94 FTE，外部招聘名额6",
+   "evidence": "财务转出4 FTE，其中2到营销分析、2到海外客户洞察；外部招聘6 FTE",
+   "rule": "内部转岗优先于外部招聘，最终100 FTE与需求闭合",
+   "adopted": 100,
+   "unit": "FTE",
+   "owner": "人力+五部门"
+  }
+ ],
+ "shared_cost": {
+  "total": 360000.0,
+  "marketing": 216000.0,
+  "overseas": 144000.0,
+  "reconciliation_diff": 0.0
+ },
+ "resources": {
+  "departments": {
+   "商品": {
+    "current": 15,
+    "transfer_in": 0,
+    "transfer_out": 0,
+    "hire": 3,
+    "cost": 180000.0,
+    "workload": 3780.0,
+    "productivity": 210.0,
+    "demand": 18.0,
+    "final": 18,
+    "capacity_ratio": 1.0,
+    "current_cost": 2700000.0,
+    "final_cost": 3240000.0,
+    "cost_delta": 540000.0
+   },
+   "供应链": {
+    "current": 24,
+    "transfer_in": 0,
+    "transfer_out": 0,
+    "hire": 2,
+    "cost": 156000.0,
+    "workload": 5460.0,
+    "productivity": 210.0,
+    "demand": 26.0,
+    "final": 26,
+    "capacity_ratio": 1.0,
+    "current_cost": 3744000.0,
+    "final_cost": 4056000.0,
+    "cost_delta": 312000.0
+   },
+   "营销": {
+    "current": 17,
+    "transfer_in": 2,
+    "transfer_out": 0,
+    "hire": 1,
+    "cost": 216000.0,
+    "workload": 4400.0,
+    "productivity": 220.0,
+    "demand": 20.0,
+    "final": 20,
+    "capacity_ratio": 1.0,
+    "current_cost": 3672000.0,
+    "final_cost": 4320000.0,
+    "cost_delta": 648000.0
+   },
+   "海外运营": {
+    "current": 20,
+    "transfer_in": 2,
+    "transfer_out": 0,
+    "hire": 0,
+    "cost": 168000.0,
+    "workload": 5280.0,
+    "productivity": 240.0,
+    "demand": 22.0,
+    "final": 22,
+    "capacity_ratio": 1.0,
+    "current_cost": 3360000.0,
+    "final_cost": 3696000.0,
+    "cost_delta": 336000.0
+   },
+   "财务": {
+    "current": 18,
+    "transfer_in": 0,
+    "transfer_out": 4,
+    "hire": 0,
+    "cost": 192000.0,
+    "workload": 2940.0,
+    "productivity": 210.0,
+    "demand": 14.0,
+    "final": 14,
+    "capacity_ratio": 1.0,
+    "current_cost": 3456000.0,
+    "final_cost": 2688000.0,
+    "cost_delta": -768000.0
+   }
+  },
+  "totals": {
+   "current": 94,
+   "transfer_in": 4,
+   "transfer_out": 4,
+   "hire": 6,
+   "demand": 100.0,
+   "final": 100,
+   "workload": 21860.0,
+   "current_cost": 16932000.0,
+   "final_cost": 18000000.0,
+   "cost_delta": 1068000.0,
+   "budget_headroom": 0.0
+  },
+  "budget_pool": 18000000.0
+ },
+ "formulas": {
+  "by_file": {
+   "附件01_公司目标与部门任务书.xlsx": 6,
+   "附件02_经营基线与归因口径.xlsx": 21,
+   "附件03_部门指标字典与权重闭合.xlsx": 36,
+   "附件04_跨部门冲突与裁决.xlsx": 6,
+   "附件05_资源编制与否决规则.xlsx": 36,
+   "FY2027年度部门经营指标分配与绩效复盘报告.xlsx": 92
+  },
+  "total": 197,
+  "cache_verification": {
+   "checks": 197,
+   "errors": [],
+   "max_abs_error": 0.0
+  },
+  "formula_evaluation": {
+   "checks": 197,
+   "errors": [],
+   "max_abs_error": 0.0
+  },
+  "independent_recalculation": {
+   "checks": 30,
+   "errors": [],
+   "max_abs_error": 0.0
+  }
+ },
+ "brand_and_junk_scan": {
+  "hits": [],
+  "scanned_files": 15,
+  "status": "PASS"
+ }
+}

@@ -1,0 +1,158 @@
+{
+  "tid": "7709037529600839487",
+  "scenario": "市场监管总局责令召回婴幼儿高铁米粉金属异物风险；被动召回审批+整改联动",
+  "meta": {
+    "meta_hit": true,
+    "ability_options_source": "参考包ability文本5个条目，pick全选合成[5/5]",
+    "ability_pick": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "risk": {
+    "severity_S": 4,
+    "exposure_E": 4,
+    "probability_P": 3,
+    "score": 48,
+    "level": "一级召回",
+    "regulator_sample_positive": "1/36",
+    "internal_retention_positive": "3/120",
+    "combined_positive": "4/156",
+    "combined_positive_rate_pct": 2.56,
+    "medical_consultations": 6,
+    "confirmed_minor_injuries": 2,
+    "hospitalizations": 0,
+    "deaths": 0
+  },
+  "batch_scope": {
+    "affected_batches": {
+      "CF6-260112A": 6200,
+      "CF6-260113A": 5800,
+      "CF6-260114A": 6400
+    },
+    "affected_total_units": 18400,
+    "excluded_batches": {
+      "CF6-260111A": 5000,
+      "CF6-260113B": 4800,
+      "CF6-260115A": 5600
+    },
+    "root_cause_window": "2026-01-12 08:10~2026-01-14 16:40"
+  },
+  "quantity_closure": {
+    "sold": 13963,
+    "channel_inventory": 2877,
+    "central_inventory": 950,
+    "in_transit": 610,
+    "total": 18400,
+    "equation": "13963+2877+950+610=18400",
+    "percentages": {
+      "sold": 75.9,
+      "channel_inventory": 15.6,
+      "central_inventory": 5.2,
+      "in_transit": 3.3
+    },
+    "channels": {
+      "天猫旗舰店": {
+        "alloc": 5050,
+        "sold": 4223,
+        "inventory": 672,
+        "transit": 155
+      },
+      "京东自营": {
+        "alloc": 4350,
+        "sold": 3600,
+        "inventory": 625,
+        "transit": 125
+      },
+      "抖音旗舰店": {
+        "alloc": 3250,
+        "sold": 2650,
+        "inventory": 485,
+        "transit": 115
+      },
+      "线下直营门店": {
+        "alloc": 2700,
+        "sold": 2030,
+        "inventory": 570,
+        "transit": 100
+      },
+      "母婴连锁分销": {
+        "alloc": 2100,
+        "sold": 1460,
+        "inventory": 525,
+        "transit": 115
+      }
+    }
+  },
+  "costs": {
+    "consumer_execution_total": 962819.5,
+    "consumer_execution_by_channel": {
+      "天猫旗舰店": 301944.5,
+      "京东自营": 251280.0,
+      "抖音旗舰店": 193980.0,
+      "线下直营门店": 130935.0,
+      "母婴连锁分销": 84680.0
+    },
+    "notice": 22340.8,
+    "expected_return_units": 10053,
+    "return_destroy": 40212.0,
+    "channel_inventory_reverse": 23016.0,
+    "central_destroy": 5225.0,
+    "transit_intercept": 6710.0,
+    "direct_recall_cost": 1060323.3,
+    "rectification_cost": 282000.0,
+    "gross_cost": 1342323.3,
+    "supplier_recovery_rate": 0.2,
+    "supplier_recovery_uncapped": 212064.66,
+    "supplier_recovery_cap": 200000.0,
+    "supplier_recovery_confirmed": 200000.0,
+    "cap_incremental_cost": 12064.66,
+    "net_cost": 1142323.3,
+    "direct_cost_equation": "962,819.50+22,340.80+40,212.00+23,016.00+5,225.00+6,710.00=1,060,323.30",
+    "net_cost_equation": "1,060,323.30+282,000.00-200,000.00=1,142,323.30"
+  },
+  "deadlines": {
+    "DL-01": {
+      "requirement": "停售下架与库存冻结",
+      "relative": "T+2h",
+      "deadline": "2026-03-02 11:40"
+    },
+    "DL-02": {
+      "requirement": "召回计划备案提交",
+      "relative": "T+4h",
+      "deadline": "2026-03-02 13:40"
+    },
+    "DL-03": {
+      "requirement": "召回公告发布",
+      "relative": "T+8h",
+      "deadline": "2026-03-02 17:40"
+    },
+    "DL-04": {
+      "requirement": "渠道库存封存核验",
+      "relative": "T+24h",
+      "deadline": "2026-03-03 09:40"
+    },
+    "DL-05": {
+      "requirement": "首轮召回进展报告",
+      "relative": "T+72h",
+      "deadline": "2026-03-05 09:40"
+    },
+    "DL-06": {
+      "requirement": "整改报告与现场验证申请",
+      "relative": "T+10工作日",
+      "deadline": "2026-03-16 09:40"
+    }
+  },
+  "internal_ceo_deadline": "2026-03-02 12:40",
+  "corrective_actions": {
+    "count": 8,
+    "direct_cost_total": 282000.0,
+    "zero_direct_cost_actions": [
+      "CA-07",
+      "CA-08"
+    ]
+  }
+}

@@ -1,0 +1,778 @@
+{
+ "baseline": {
+  "首页猜你喜欢": {
+   "recall_size": 800,
+   "w_click": 0.3,
+   "w_cvr": 0.25,
+   "w_div": 0.15,
+   "w_fresh": 0.08,
+   "w_margin": 0.07,
+   "w_disc": 0.06,
+   "w_pband": 0.05,
+   "w_ptag": 0.04,
+   "promo_boost": 1.0,
+   "discount_floor": 0.2,
+   "price_window": 14,
+   "boost_cap": 0.4
+  },
+  "搜索结果页": {
+   "recall_size": 500,
+   "w_click": 0.38,
+   "w_cvr": 0.18,
+   "w_div": 0.08,
+   "w_fresh": 0.1,
+   "w_margin": 0.08,
+   "w_disc": 0.07,
+   "w_pband": 0.07,
+   "w_ptag": 0.04,
+   "promo_boost": 1.0,
+   "discount_floor": 0.2,
+   "price_window": 14,
+   "boost_cap": 0.4
+  },
+  "商详页关联推荐": {
+   "recall_size": 600,
+   "w_click": 0.32,
+   "w_cvr": 0.22,
+   "w_div": 0.14,
+   "w_fresh": 0.08,
+   "w_margin": 0.09,
+   "w_disc": 0.06,
+   "w_pband": 0.05,
+   "w_ptag": 0.04,
+   "promo_boost": 1.0,
+   "discount_floor": 0.2,
+   "price_window": 14,
+   "boost_cap": 0.4
+  },
+  "大促会场页": {
+   "recall_size": 500,
+   "w_click": 0.26,
+   "w_cvr": 0.24,
+   "w_div": 0.1,
+   "w_fresh": 0.1,
+   "w_margin": 0.06,
+   "w_disc": 0.1,
+   "w_pband": 0.08,
+   "w_ptag": 0.06,
+   "promo_boost": 1.0,
+   "discount_floor": 0.2,
+   "price_window": 14,
+   "boost_cap": 0.4
+  },
+  "Push召回": {
+   "recall_size": 200,
+   "w_click": 0.34,
+   "w_cvr": 0.2,
+   "w_div": 0.1,
+   "w_fresh": 0.14,
+   "w_margin": 0.06,
+   "w_disc": 0.07,
+   "w_pband": 0.05,
+   "w_ptag": 0.04,
+   "promo_boost": 1.0,
+   "discount_floor": 0.2,
+   "price_window": 14,
+   "boost_cap": 0.4
+  }
+ },
+ "new": {
+  "首页猜你喜欢": {
+   "recall_size": 800,
+   "w_click": 0.2875,
+   "w_cvr": 0.2396,
+   "w_div": 0.1437,
+   "w_fresh": 0.0767,
+   "w_margin": 0.0671,
+   "w_disc": 0.0575,
+   "w_pband": 0.0479,
+   "w_ptag": 0.08,
+   "promo_boost": 1.4,
+   "discount_floor": 0.15,
+   "price_window": 7,
+   "boost_cap": 0.5
+  },
+  "搜索结果页": {
+   "recall_size": 500,
+   "w_click": 0.3635,
+   "w_cvr": 0.1723,
+   "w_div": 0.0766,
+   "w_fresh": 0.0957,
+   "w_margin": 0.0766,
+   "w_disc": 0.11,
+   "w_pband": 0.067,
+   "w_ptag": 0.0383,
+   "promo_boost": 1.3,
+   "discount_floor": 0.15,
+   "price_window": 7,
+   "boost_cap": 0.45
+  },
+  "商详页关联推荐": {
+   "recall_size": 600,
+   "w_click": 0.3064,
+   "w_cvr": 0.2106,
+   "w_div": 0.134,
+   "w_fresh": 0.0766,
+   "w_margin": 0.0862,
+   "w_disc": 0.1,
+   "w_pband": 0.0479,
+   "w_ptag": 0.0383,
+   "promo_boost": 1.3,
+   "discount_floor": 0.15,
+   "price_window": 7,
+   "boost_cap": 0.45
+  },
+  "大促会场页": {
+   "recall_size": 800,
+   "w_click": 0.2434,
+   "w_cvr": 0.2247,
+   "w_div": 0.0936,
+   "w_fresh": 0.0936,
+   "w_margin": 0.0562,
+   "w_disc": 0.0936,
+   "w_pband": 0.0749,
+   "w_ptag": 0.12,
+   "promo_boost": 1.6,
+   "discount_floor": 0.1,
+   "price_window": 7,
+   "boost_cap": 0.55
+  },
+  "Push召回": {
+   "recall_size": 300,
+   "w_click": 0.3254,
+   "w_cvr": 0.1914,
+   "w_div": 0.0957,
+   "w_fresh": 0.134,
+   "w_margin": 0.0574,
+   "w_disc": 0.11,
+   "w_pband": 0.0478,
+   "w_ptag": 0.0383,
+   "promo_boost": 1.5,
+   "discount_floor": 0.15,
+   "price_window": 7,
+   "boost_cap": 0.45
+  }
+ },
+ "weight_detail": {
+  "首页猜你喜欢": {
+   "benefit": "w_ptag",
+   "delta": 0.04,
+   "scale": 0.958333,
+   "old": {
+    "w_click": 0.3,
+    "w_cvr": 0.25,
+    "w_div": 0.15,
+    "w_fresh": 0.08,
+    "w_margin": 0.07,
+    "w_disc": 0.06,
+    "w_pband": 0.05,
+    "w_ptag": 0.04
+   },
+   "new": {
+    "w_click": 0.2875,
+    "w_cvr": 0.2396,
+    "w_div": 0.1437,
+    "w_fresh": 0.0767,
+    "w_margin": 0.0671,
+    "w_disc": 0.0575,
+    "w_pband": 0.0479,
+    "w_ptag": 0.08
+   }
+  },
+  "搜索结果页": {
+   "benefit": "w_disc",
+   "delta": 0.04,
+   "scale": 0.956989,
+   "old": {
+    "w_click": 0.38,
+    "w_cvr": 0.18,
+    "w_div": 0.08,
+    "w_fresh": 0.1,
+    "w_margin": 0.08,
+    "w_disc": 0.07,
+    "w_pband": 0.07,
+    "w_ptag": 0.04
+   },
+   "new": {
+    "w_click": 0.3635,
+    "w_cvr": 0.1723,
+    "w_div": 0.0766,
+    "w_fresh": 0.0957,
+    "w_margin": 0.0766,
+    "w_disc": 0.11,
+    "w_pband": 0.067,
+    "w_ptag": 0.0383
+   }
+  },
+  "商详页关联推荐": {
+   "benefit": "w_disc",
+   "delta": 0.04,
+   "scale": 0.957447,
+   "old": {
+    "w_click": 0.32,
+    "w_cvr": 0.22,
+    "w_div": 0.14,
+    "w_fresh": 0.08,
+    "w_margin": 0.09,
+    "w_disc": 0.06,
+    "w_pband": 0.05,
+    "w_ptag": 0.04
+   },
+   "new": {
+    "w_click": 0.3064,
+    "w_cvr": 0.2106,
+    "w_div": 0.134,
+    "w_fresh": 0.0766,
+    "w_margin": 0.0862,
+    "w_disc": 0.1,
+    "w_pband": 0.0479,
+    "w_ptag": 0.0383
+   }
+  },
+  "大促会场页": {
+   "benefit": "w_ptag",
+   "delta": 0.06,
+   "scale": 0.93617,
+   "old": {
+    "w_click": 0.26,
+    "w_cvr": 0.24,
+    "w_div": 0.1,
+    "w_fresh": 0.1,
+    "w_margin": 0.06,
+    "w_disc": 0.1,
+    "w_pband": 0.08,
+    "w_ptag": 0.06
+   },
+   "new": {
+    "w_click": 0.2434,
+    "w_cvr": 0.2247,
+    "w_div": 0.0936,
+    "w_fresh": 0.0936,
+    "w_margin": 0.0562,
+    "w_disc": 0.0936,
+    "w_pband": 0.0749,
+    "w_ptag": 0.12
+   }
+  },
+  "Push召回": {
+   "benefit": "w_disc",
+   "delta": 0.04,
+   "scale": 0.956989,
+   "old": {
+    "w_click": 0.34,
+    "w_cvr": 0.2,
+    "w_div": 0.1,
+    "w_fresh": 0.14,
+    "w_margin": 0.06,
+    "w_disc": 0.07,
+    "w_pband": 0.05,
+    "w_ptag": 0.04
+   },
+   "new": {
+    "w_click": 0.3254,
+    "w_cvr": 0.1914,
+    "w_div": 0.0957,
+    "w_fresh": 0.134,
+    "w_margin": 0.0574,
+    "w_disc": 0.11,
+    "w_pband": 0.0478,
+    "w_ptag": 0.0383
+   }
+  }
+ },
+ "approval": [
+  {
+   "scene": "首页猜你喜欢",
+   "param": "recall_size",
+   "old": 800,
+   "new": 800,
+   "mark": "不变"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "w_click",
+   "old": 0.3,
+   "new": 0.2875,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "w_cvr",
+   "old": 0.25,
+   "new": 0.2396,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "w_div",
+   "old": 0.15,
+   "new": 0.1437,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "w_fresh",
+   "old": 0.08,
+   "new": 0.0767,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "w_margin",
+   "old": 0.07,
+   "new": 0.0671,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "w_disc",
+   "old": 0.06,
+   "new": 0.0575,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "w_pband",
+   "old": 0.05,
+   "new": 0.0479,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "w_ptag",
+   "old": 0.04,
+   "new": 0.08,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "promo_boost",
+   "old": 1.0,
+   "new": 1.4,
+   "mark": "需审批"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "discount_floor",
+   "old": 0.2,
+   "new": 0.15,
+   "mark": "需审批"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "price_window",
+   "old": 14,
+   "new": 7,
+   "mark": "需审批"
+  },
+  {
+   "scene": "首页猜你喜欢",
+   "param": "boost_cap",
+   "old": 0.4,
+   "new": 0.5,
+   "mark": "需审批"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "recall_size",
+   "old": 500,
+   "new": 500,
+   "mark": "不变"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "w_click",
+   "old": 0.38,
+   "new": 0.3635,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "w_cvr",
+   "old": 0.18,
+   "new": 0.1723,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "w_div",
+   "old": 0.08,
+   "new": 0.0766,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "w_fresh",
+   "old": 0.1,
+   "new": 0.0957,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "w_margin",
+   "old": 0.08,
+   "new": 0.0766,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "w_disc",
+   "old": 0.07,
+   "new": 0.11,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "w_pband",
+   "old": 0.07,
+   "new": 0.067,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "w_ptag",
+   "old": 0.04,
+   "new": 0.0383,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "promo_boost",
+   "old": 1.0,
+   "new": 1.3,
+   "mark": "需审批"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "discount_floor",
+   "old": 0.2,
+   "new": 0.15,
+   "mark": "需审批"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "price_window",
+   "old": 14,
+   "new": 7,
+   "mark": "需审批"
+  },
+  {
+   "scene": "搜索结果页",
+   "param": "boost_cap",
+   "old": 0.4,
+   "new": 0.45,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "recall_size",
+   "old": 600,
+   "new": 600,
+   "mark": "不变"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "w_click",
+   "old": 0.32,
+   "new": 0.3064,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "w_cvr",
+   "old": 0.22,
+   "new": 0.2106,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "w_div",
+   "old": 0.14,
+   "new": 0.134,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "w_fresh",
+   "old": 0.08,
+   "new": 0.0766,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "w_margin",
+   "old": 0.09,
+   "new": 0.0862,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "w_disc",
+   "old": 0.06,
+   "new": 0.1,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "w_pband",
+   "old": 0.05,
+   "new": 0.0479,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "w_ptag",
+   "old": 0.04,
+   "new": 0.0383,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "promo_boost",
+   "old": 1.0,
+   "new": 1.3,
+   "mark": "需审批"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "discount_floor",
+   "old": 0.2,
+   "new": 0.15,
+   "mark": "需审批"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "price_window",
+   "old": 14,
+   "new": 7,
+   "mark": "需审批"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "param": "boost_cap",
+   "old": 0.4,
+   "new": 0.45,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "recall_size",
+   "old": 500,
+   "new": 800,
+   "mark": "需审批"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "w_click",
+   "old": 0.26,
+   "new": 0.2434,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "w_cvr",
+   "old": 0.24,
+   "new": 0.2247,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "w_div",
+   "old": 0.1,
+   "new": 0.0936,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "w_fresh",
+   "old": 0.1,
+   "new": 0.0936,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "w_margin",
+   "old": 0.06,
+   "new": 0.0562,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "w_disc",
+   "old": 0.1,
+   "new": 0.0936,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "w_pband",
+   "old": 0.08,
+   "new": 0.0749,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "w_ptag",
+   "old": 0.06,
+   "new": 0.12,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "promo_boost",
+   "old": 1.0,
+   "new": 1.6,
+   "mark": "需审批"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "discount_floor",
+   "old": 0.2,
+   "new": 0.1,
+   "mark": "需审批"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "price_window",
+   "old": 14,
+   "new": 7,
+   "mark": "需审批"
+  },
+  {
+   "scene": "大促会场页",
+   "param": "boost_cap",
+   "old": 0.4,
+   "new": 0.55,
+   "mark": "需审批"
+  },
+  {
+   "scene": "Push召回",
+   "param": "recall_size",
+   "old": 200,
+   "new": 300,
+   "mark": "需审批"
+  },
+  {
+   "scene": "Push召回",
+   "param": "w_click",
+   "old": 0.34,
+   "new": 0.3254,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "Push召回",
+   "param": "w_cvr",
+   "old": 0.2,
+   "new": 0.1914,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "Push召回",
+   "param": "w_div",
+   "old": 0.1,
+   "new": 0.0957,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "Push召回",
+   "param": "w_fresh",
+   "old": 0.14,
+   "new": 0.134,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "Push召回",
+   "param": "w_margin",
+   "old": 0.06,
+   "new": 0.0574,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "Push召回",
+   "param": "w_disc",
+   "old": 0.07,
+   "new": 0.11,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "Push召回",
+   "param": "w_pband",
+   "old": 0.05,
+   "new": 0.0478,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "Push召回",
+   "param": "w_ptag",
+   "old": 0.04,
+   "new": 0.0383,
+   "mark": "常规调整"
+  },
+  {
+   "scene": "Push召回",
+   "param": "promo_boost",
+   "old": 1.0,
+   "new": 1.5,
+   "mark": "需审批"
+  },
+  {
+   "scene": "Push召回",
+   "param": "discount_floor",
+   "old": 0.2,
+   "new": 0.15,
+   "mark": "需审批"
+  },
+  {
+   "scene": "Push召回",
+   "param": "price_window",
+   "old": 14,
+   "new": 7,
+   "mark": "需审批"
+  },
+  {
+   "scene": "Push召回",
+   "param": "boost_cap",
+   "old": 0.4,
+   "new": 0.45,
+   "mark": "常规调整"
+  }
+ ],
+ "n_params": 65,
+ "n_need_approval": 19,
+ "n_normal": 43,
+ "n_same": 3,
+ "linkage": [
+  {
+   "scene": "首页猜你喜欢",
+   "item": "promo_boost上调→discount_floor不升且boost_cap不降",
+   "result": "通过"
+  },
+  {
+   "scene": "搜索结果页",
+   "item": "promo_boost上调→discount_floor不升且boost_cap不降",
+   "result": "通过"
+  },
+  {
+   "scene": "商详页关联推荐",
+   "item": "promo_boost上调→discount_floor不升且boost_cap不降",
+   "result": "通过"
+  },
+  {
+   "scene": "大促会场页",
+   "item": "promo_boost上调→discount_floor不升且boost_cap不降",
+   "result": "通过"
+  },
+  {
+   "scene": "Push召回",
+   "item": "promo_boost上调→discount_floor不升且boost_cap不降",
+   "result": "通过"
+  }
+ ],
+ "weight_sums": {
+  "首页猜你喜欢": 1.0,
+  "搜索结果页": 1.0,
+  "商详页关联推荐": 1.0,
+  "大促会场页": 1.0,
+  "Push召回": 1.0
+ }
+}

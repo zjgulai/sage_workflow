@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "tid": "7709037473922273087",
+    "brand": "棉朵BloomBaby",
+    "baseline_date": "2026-03-02",
+    "supply_window": "2026-04-01~2026-09-30",
+    "correction_deadline": "2026-03-23",
+    "report_due": "2026-03-13",
+    "required_channel": "线上电商"
+  },
+  "agents": {
+    "total": 10,
+    "pass": [
+      "AGT-01",
+      "AGT-02",
+      "AGT-10"
+    ],
+    "correction": [
+      "AGT-03",
+      "AGT-07",
+      "AGT-08"
+    ],
+    "veto": [
+      "AGT-04",
+      "AGT-05",
+      "AGT-06",
+      "AGT-09"
+    ],
+    "counts": {
+      "pass": 3,
+      "correction": 3,
+      "veto": 4
+    },
+    "distributors": 7,
+    "sku_by_agent": {
+      "AGT-01": 4,
+      "AGT-02": 3,
+      "AGT-03": 4,
+      "AGT-04": 3,
+      "AGT-05": 2,
+      "AGT-06": 5,
+      "AGT-07": 3,
+      "AGT-08": 3,
+      "AGT-09": 2,
+      "AGT-10": 3
+    }
+  },
+  "chain": {
+    "required_links": 17,
+    "present_links": 16,
+    "present_rate_pct": 94.1,
+    "missing_links": {
+      "AGT-09": [
+        "L-FLB-03"
+      ]
+    },
+    "expired_links": {
+      "AGT-05": {
+        "letter": "L-HNW-03",
+        "end": "2025-12-31",
+        "days_overdue": 61
+      }
+    },
+    "subauth_ok_distributors": 5,
+    "subauth_forbidden": {
+      "AGT-04": "羽联贸易L1载明禁止转授权"
+    },
+    "subauth_unverifiable": {
+      "AGT-09": "上级L1授权书缺环"
+    }
+  },
+  "scope": {
+    "total_skus": 32,
+    "covered_skus": 30,
+    "covered_rate_pct": 93.8,
+    "uncovered": {
+      "AGT-06": [
+        "NZB-R1",
+        "NZB-R2"
+      ]
+    }
+  },
+  "region": {
+    "covered_agents": 9,
+    "not_covered": [
+      "AGT-04"
+    ],
+    "agt04_eff_channels": [
+      "线下门店"
+    ]
+  },
+  "validity": {
+    "short_chain_end": {
+      "AGT-01": "2027-06-30",
+      "AGT-02": "2026-12-31",
+      "AGT-03": "2026-08-31",
+      "AGT-04": "2027-03-31",
+      "AGT-05": "2025-12-31",
+      "AGT-06": "2026-11-30",
+      "AGT-07": "2027-03-31",
+      "AGT-08": "2026-08-31",
+      "AGT-09": "2027-08-31",
+      "AGT-10": "2027-06-30"
+    },
+    "margin_days_vs_window_end": {
+      "AGT-01": 273,
+      "AGT-02": 92,
+      "AGT-03": -30,
+      "AGT-04": 182,
+      "AGT-05": -273,
+      "AGT-06": 61,
+      "AGT-07": 182,
+      "AGT-08": -30,
+      "AGT-09": 335,
+      "AGT-10": 273
+    },
+    "insufficient": {
+      "AGT-03": "2026-08-31短30天",
+      "AGT-08": "2026-08-31短30天（继承上游贝嘉L1）",
+      "AGT-05": "已过期61天"
+    }
+  },
+  "docs": {
+    "consistent_agents": 9,
+    "inconsistent": {
+      "AGT-07": [
+        "制造商不一致（COO=Nuzbon Nutrition Ltd.；卫生证=Nuzbon Nutrition Ltd.；报关单=NZ Pacific Packers Ltd.）"
+      ]
+    }
+  },
+  "verdict_items": {
+    "veto": {
+      "AGT-04": [
+        "V-SUBAUTH",
+        "V-REGION"
+      ],
+      "AGT-05": [
+        "V-CHAIN-EXP"
+      ],
+      "AGT-06": [
+        "V-SCOPE"
+      ],
+      "AGT-09": [
+        "V-CHAIN-MISS"
+      ]
+    },
+    "correction": {
+      "AGT-03": [
+        "C-AUTH-EXP"
+      ],
+      "AGT-07": [
+        "C-DOC"
+      ],
+      "AGT-08": [
+        "C-AUTH-EXP"
+      ]
+    }
+  }
+}

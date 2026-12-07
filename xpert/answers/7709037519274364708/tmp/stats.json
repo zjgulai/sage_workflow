@@ -1,0 +1,99 @@
+{
+ "tid": "7709037519274364708",
+ "entity": "棉朵BloomBaby",
+ "plan_date": "2025-11-20",
+ "promo_start": "2025-12-04",
+ "promo_end": "2025-12-15",
+ "promo_days": 12,
+ "peak_start": "2025-12-11",
+ "peak_end": "2025-12-13",
+ "peak_days": 3,
+ "categories": 8,
+ "skus": 16,
+ "order_sku_count": 13,
+ "no_gap_sku_count": 3,
+ "total_order_units": 3936,
+ "batch_count": 73,
+ "batch_units_by_window": {
+  "截仓前必达": 2819,
+  "峰值前到货": 480,
+  "峰值期到货": 300
+ },
+ "unreachable_units": 337,
+ "unreachable_skus": [
+  "BB-WP-120"
+ ],
+ "alt_enabled_skus": [
+  "BB-DP-M",
+  "BB-WP-120",
+  "BB-FE-BOT"
+ ],
+ "rush_counts": {
+  "常规": 9,
+  "加急": 6,
+  "缺口风险": 1
+ },
+ "priority_counts": {
+  "P0 峰值保障": 1,
+  "P1 加急": 6,
+  "P2 常规": 9
+ },
+ "express_batch_count": 66,
+ "purchase_amount": 194202.8,
+ "express_fee": 11110.02,
+ "total_procurement_value": 205312.82,
+ "platform_stockout": 799,
+ "own_stockout": 0,
+ "total_stockout": 799,
+ "stockout_loss": 7510.6,
+ "peak_full_cover_skus": 15,
+ "min_peak_cover": 0.796996,
+ "min_peak_cover_sku": "BB-WP-120",
+ "mean_peak_cover": 0.987312,
+ "promo_total_demand": 19673,
+ "peak_window_demand": 5903,
+ "platform_stock_total": 19914,
+ "attachments": [
+  "附件01_双12大促备货补货任务总账.xlsx",
+  "附件02_大促SKU主数据与预测参数.xlsx",
+  "附件03_大促库存与在途台账.xlsx",
+  "附件04_供应商产能与价格表.xlsx",
+  "附件05_大促补货测算与判定规范.xlsx"
+ ],
+ "deliverable": "双12大促备货补货建议.xlsx",
+ "file_sizes": {
+  "attachments/附件01_双12大促备货补货任务总账.xlsx": 9452,
+  "attachments/附件02_大促SKU主数据与预测参数.xlsx": 7197,
+  "attachments/附件03_大促库存与在途台账.xlsx": 6386,
+  "attachments/附件04_供应商产能与价格表.xlsx": 7430,
+  "attachments/附件05_大促补货测算与判定规范.xlsx": 7523,
+  "deliverables/双12大促备货补货建议.xlsx": 47886
+ },
+ "formula_verification": {
+  "formula_nodes": 1620,
+  "cached_formula_nodes": 1620,
+  "cache_mismatch_errors": [],
+  "semantic_errors": []
+ },
+ "closure": {
+  "checks": 26,
+  "passed": 26,
+  "max_abs_diff": 0
+ },
+ "assertions": {
+  "sku_count_eq_16": true,
+  "promo_days_eq_12": true,
+  "peak_days_eq_3": true,
+  "order_gap_counts_exact": true,
+  "order_total_eq_3936": true,
+  "batch_count_eq_73": true,
+  "window_units_close": true,
+  "unreachable_only_wp120": true,
+  "alt_rush_express_counts_exact": true,
+  "priority_counts_exact": true,
+  "stockout_loss_eq_7510_60": true,
+  "peak_cover_boundary_correct": true,
+  "amount_fee_exact": true,
+  "moq_case_multiple_all": true
+ }
+}

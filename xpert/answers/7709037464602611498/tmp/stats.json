@@ -1,0 +1,127 @@
+{
+ "tid": "7709037464602611498",
+ "scene": "年终会员日积分多倍规则解析：4级倍率/日封顶/券叠加禁忌/特殊品类排除/典型订单算例",
+ "campaign": {
+  "name": "年终会员日积分多倍促销",
+  "start": "2025-12-15",
+  "end": "2025-12-15"
+ },
+ "parse_date": "2025-12-12",
+ "tiers": {
+  "T1": {
+   "name": "棉苗会员",
+   "mult": 2,
+   "cap": 1000
+  },
+  "T2": {
+   "name": "棉芽会员",
+   "mult": 3,
+   "cap": 1500
+  },
+  "T3": {
+   "name": "棉花会员",
+   "mult": 4,
+   "cap": 2000
+  },
+  "T4": {
+   "name": "棉朵黑金",
+   "mult": 5,
+   "cap": 3000
+  }
+ },
+ "clauses": 16,
+ "pars": 8,
+ "stores": 6,
+ "participating_stores": 5,
+ "skus": 24,
+ "coupons": 6,
+ "coupon_effects": {
+  "share": 3,
+  "forbid": 2,
+  "neutral": 1
+ },
+ "examples": {
+  "EX-A": {
+   "store": "SH01",
+   "coupon": "V-02",
+   "reduction": "40.00",
+   "alloc": {
+    "CT-SLEEPBAG": "23.08",
+    "DL-XL44": "10.98",
+    "WC-CREAM": "5.94"
+   },
+   "paid": {
+    "CT-SLEEPBAG": "205.92",
+    "DL-XL44": "98.02",
+    "WC-CREAM": "53.06"
+   },
+   "points": {
+    "CT-SLEEPBAG": 823,
+    "DL-XL44": 392,
+    "WC-CREAM": 212
+   },
+   "raw_total": 1427,
+   "credited": 1427
+  },
+  "EX-B": {
+   "store": "BJ01",
+   "coupon": "V-03",
+   "reduction": "61.60",
+   "paid": {
+    "CT-BEDSET": "296.10",
+    "WC-LOTION": "142.20",
+    "TY-BLOCK": "116.10"
+   },
+   "points": {
+    "CT-BEDSET": 296,
+    "WC-LOTION": 142,
+    "TY-BLOCK": 116
+   },
+   "raw_total": 554,
+   "credited": 554,
+   "forbid": true
+  },
+  "EX-C": {
+   "tier_cap": 1500,
+   "first_raw": 1044,
+   "first_credited": 1044,
+   "second_raw": 969,
+   "second_credited": 456,
+   "second_truncated": 513,
+   "day_total": 1500
+  },
+  "EX-D": {
+   "store": "GZ01",
+   "coupon": "V-05",
+   "reduction": "60.00",
+   "points": {
+    "MK-1D800": 476,
+    "GC-200": 0,
+    "CT-HAT": 0,
+    "WC-SHAMPOO": 276,
+    "TR-BIB": 90
+   },
+   "raw_total": 842,
+   "credited": 842
+  },
+  "EX-E": {
+   "store": "SZ01",
+   "coupon": "V-01",
+   "reduction": "30.00",
+   "line_points": {
+    "DL-XL44": 752,
+    "WC-LOTION": 316
+   },
+   "refund_reversal": 376,
+   "net_points": 692
+  }
+ },
+ "exclusions": {
+  "milk": "奶粉限1倍",
+  "clearance": "清仓0分",
+  "gift_card": "礼卡储值0分",
+  "freight": "运费0分"
+ },
+ "exceptions": 10,
+ "work_orders": 10
+}

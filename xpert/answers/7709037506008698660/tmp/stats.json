@@ -1,0 +1,154 @@
+{
+ "plan": "店铺页面链路验证全案",
+ "brand": "棉朵BloomBaby",
+ "window": "2026-05-25~2026-06-04",
+ "channels": {
+  "total": 6,
+  "mobile": 3,
+  "pc": 3,
+  "traffic_share_pct": {
+   "C01": 38,
+   "C02": 22,
+   "C03": 18,
+   "C04": 12,
+   "C05": 6,
+   "C06": 4
+  }
+ },
+ "pages": {
+  "count": 12,
+  "floors": 42,
+  "modules": 113,
+  "page_instances": 72,
+  "floor_instances": 252,
+  "module_instances": 678
+ },
+ "jump_links": {
+  "edges": 28,
+  "cases": 168,
+  "per_channel": {
+   "C01": 28,
+   "C02": 28,
+   "C03": 28,
+   "C04": 28,
+   "C05": 28,
+   "C06": 28
+  }
+ },
+ "forms": {
+  "count": 10,
+  "fields_total": 33,
+  "validations_total": 46,
+  "cases": 60
+ },
+ "payments": {
+  "methods": 5,
+  "cases": 30
+ },
+ "cross_end": {
+  "total": 12,
+  "qr_pay": 9,
+  "share_landing": 3,
+  "qr_matrix": "3PC×3移动"
+ },
+ "exception_injection": {
+  "rules": 20,
+  "cases": 108,
+  "by_mask": {
+   "ALL": 96,
+   "M": 6,
+   "PC": 6
+  },
+  "gate_rules": [
+   "EX05",
+   "EX06",
+   "EX08",
+   "EX13",
+   "EX14",
+   "EX15"
+  ],
+  "gate_cases": 36
+ },
+ "cases": {
+  "total": 378,
+  "by_cat": {
+   "跳转": 168,
+   "表单": 60,
+   "支付": 30,
+   "跨端": 12,
+   "异常注入": 108
+  },
+  "func_cases": 258,
+  "smoke": 121,
+  "full": 257,
+  "side_split": {
+   "移动端功能": 129,
+   "PC端功能": 129,
+   "移动端异常": 54,
+   "PC端异常": 54,
+   "跨端": 12
+  },
+  "identity": "168+60+30+12+108=378"
+ },
+ "schedule": {
+  "days": 9,
+  "start": "2026-05-25",
+  "end": "2026-06-04",
+  "batches": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "D9"
+  ]
+ },
+ "staffing": {
+  "headcount": 6,
+  "person_days": 38,
+  "roles": [
+   [
+    "测试负责人",
+    1,
+    9
+   ],
+   [
+    "移动端测试工程师",
+    2,
+    7
+   ],
+   [
+    "PC端测试工程师",
+    1,
+    6
+   ],
+   [
+    "异常注入工程师",
+    1,
+    5
+   ],
+   [
+    "缺陷分析/用例评审",
+    1,
+    4
+   ]
+  ]
+ },
+ "gates": {
+  "pass_rate_min_pct": 98,
+  "max_fail_cases": 7,
+  "p0_gate": 0,
+  "p1_gate_max": 3,
+  "exec_rate": "100%",
+  "gate_ex_cases": 36
+ },
+ "defect_budget": {
+  "expected_lo": 8,
+  "expected_hi": 11,
+  "basis": "有效缺陷率2.0%~3.0%×378条",
+  "p0_expected_max": 1
+ }
+}

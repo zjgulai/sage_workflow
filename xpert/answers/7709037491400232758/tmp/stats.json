@@ -1,0 +1,90 @@
+{
+  "tid": "7709037491400232758",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "generated": "2026-12-04",
+  "snapshot_date": "2026-04-18",
+  "skus": 20,
+  "channels": 6,
+  "activities": 6,
+  "snapshots": 120,
+  "violating_snapshots": 34,
+  "clean_snapshots": 86,
+  "violation_events": 65,
+  "detail_violation_events": 60,
+  "sku_spread_violations": 5,
+  "rule_counts": {
+    "价保天数不足": 2,
+    "价盘偏离": 4,
+    "优惠券违规叠加": 7,
+    "低于毛利红线": 12,
+    "促销价未低于日常价": 1,
+    "促销折扣过深": 4,
+    "满减违规叠加": 6,
+    "穿透价保基准": 17,
+    "跨渠道价差超宽": 5,
+    "违规双重叠加": 7
+  },
+  "severity_counts": {
+    "严重": 19,
+    "中": 6,
+    "高": 40
+  },
+  "activity_counts": {
+    "ACT-COUPON": 12,
+    "ACT-DAILY": 47,
+    "ACT-FULL": 12,
+    "ACT-MEMBER": 13,
+    "ACT-SECKILL": 13,
+    "ACT-STRAIGHT": 23
+  },
+  "amounts": {
+    "channel_price_total": 9964.08,
+    "promo_price_total": 9136.72,
+    "full_reduction_total": 267.0,
+    "coupon_total": 284.0,
+    "discount_total": 551.0,
+    "effective_price_total": 8585.72,
+    "margin_amount_total": 3438.62,
+    "discount_reconciliation_diff": 0.0,
+    "violation_impact_total": 499.16
+  },
+  "boundary_cases": {
+    "price_deviation_exact_3pct_pass": "PR-0008",
+    "cross_channel_spread_exact_4pct_pass": "BB-WC001",
+    "margin_exact_18pct_pass": "PR-0115",
+    "promo_ratio_exact_70pct_pass": "PR-0091"
+  },
+  "attachments": [
+    "附件01_商品价格核验任务总账.xlsx",
+    "附件02_SKU成本与日常价目表.xlsx",
+    "附件03_渠道价格快照明细.xlsx",
+    "附件04_促销与优惠规则台账.xlsx",
+    "附件05_价格规则判定矩阵.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_商品价格规则核验底稿.xlsx",
+  "assertions": {
+    "snapshots_eq_120": true,
+    "skus_eq_20": true,
+    "channels_eq_6": true,
+    "activities_eq_6": true,
+    "detail_plus_sku_events_eq_list": true,
+    "violating_plus_clean_eq_snapshots": true,
+    "discount_reconciliation_zero": true,
+    "closure_rows_eq_10": true,
+    "price_boundary_exact_pass": true,
+    "spread_boundary_exact_pass": true,
+    "margin_boundary_exact_pass": true,
+    "promo_boundary_exact_pass": true,
+    "all_rule_types_present": true,
+    "formula_cache_complete": true,
+    "semantic_errors_empty": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 3103,
+    "cached_formula_nodes": 3103,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

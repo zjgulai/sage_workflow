@@ -1,0 +1,113 @@
+{
+  "event_id": "SIE-2026-0324-BB218",
+  "product": "BB-218 云柔婴儿纸尿裤 L码",
+  "trigger": {
+    "samples": 5,
+    "critical_positive": 2,
+    "positive_rate_pct": 40.0,
+    "values_mgkg": [
+      1.1,
+      1.3
+    ],
+    "annex_d_weak_positive": 2,
+    "lod_mgkg": 1.0,
+    "loq_mgkg": 3.0
+  },
+  "confirmation": {
+    "batch": "BB218-2603C",
+    "samples": 12,
+    "positive": 9,
+    "positive_rate_pct": 75.0,
+    "annex_d_positive": 9,
+    "positive_mean_mgkg": 1.24,
+    "positive_max_mgkg": 1.5,
+    "positive_by_day": {
+      "2026-03-18": "4/4",
+      "2026-03-19": "3/4",
+      "2026-03-20": "2/4"
+    }
+  },
+  "material_confirmation": {
+    "lot": "NW-2603-B",
+    "positive": 3,
+    "samples": 3,
+    "mean_mgkg": 1.7,
+    "values_mgkg": [
+      1.8,
+      1.6,
+      1.7
+    ]
+  },
+  "qc": {
+    "blank": "ND",
+    "spike_recovery_pct": 96.4,
+    "recovery_acceptance": "90%~110%",
+    "duplicate_values_mgkg": [
+      1.3,
+      1.24
+    ],
+    "duplicate_rpd_pct": 4.7,
+    "custody_complete": "20/20"
+  },
+  "batch_scope": {
+    "confirmed": {
+      "BB218-2603C": 132000
+    },
+    "suspected": {
+      "BB218-2603D": 84000,
+      "BB218-2603E-WIP": 36000
+    },
+    "excluded": [
+      "BB218-2603A",
+      "BB218-2603B"
+    ],
+    "finished_isolation_c_plus_d": 216000,
+    "sold_or_listed_units": 0
+  },
+  "c_batch_states": {
+    "supplier_finished_warehouse": 52800,
+    "in_transit": 26400,
+    "central_dc_inbound_pending": 39600,
+    "ecommerce_warehouse_isolated_unlisted": 13200,
+    "total": 132000,
+    "closure": "132000=52800+26400+39600+13200"
+  },
+  "material_balance": {
+    "lot": "NW-2603-B",
+    "receipt_kg": 1620.0,
+    "unit_use_g_per_piece": 6.0,
+    "bb218_2603c_kg": 792.0,
+    "bb218_2603d_kg": 504.0,
+    "bb218_2603e_wip_kg": 216.0,
+    "trial_retained_loss_kg": 108.0,
+    "closure": "1620=792+504+216+108"
+  },
+  "supplier_history": {
+    "pre_event_pass": 28,
+    "pre_event_total": 28,
+    "pre_event_rate_pct": 100.0,
+    "rolling_pass": 31,
+    "rolling_total": 32,
+    "rolling_rate_pct": 96.9,
+    "fluorescent_project_pre_event": "28/28"
+  },
+  "grading": {
+    "event_grade": "S2",
+    "hazard_h": 2,
+    "exposure_e": 1,
+    "probability_p": 3,
+    "risk_index": 6,
+    "risk_level": "中风险",
+    "uncontrolled_risk_index": 18,
+    "consumer_recall_required_now": false
+  },
+  "root_cause": {
+    "initial": "柔白新材料NW-2603-B面层非织造布带入可迁移性荧光增白剂",
+    "contributing": "未经批准二级供应商变更+进厂仅核对COA未逐批HPLC验证",
+    "excluded": [
+      "检验误差",
+      "线体交叉污染",
+      "包装污染"
+    ]
+  }
+}

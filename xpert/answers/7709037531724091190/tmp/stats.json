@@ -1,0 +1,392 @@
+{
+ "total": 18,
+ "claims": 36,
+ "mode_count": {
+  "BND": 8,
+  "EXP": 5,
+  "INTL": 5
+ },
+ "ch_count": {
+  "AMZ-US": 4,
+  "AMZ-JP": 4,
+  "AMZ-DE": 4,
+  "TT-US": 4,
+  "IND-US": 2
+ },
+ "claim_verdict": {
+  "属实": 14,
+  "部分属实": 7,
+  "不属实": 8,
+  "证据不足": 7
+ },
+ "overall_verdict": {
+  "属实": 4,
+  "部分属实": 11,
+  "不属实": 1,
+  "证据不足": 2
+ },
+ "ctype_verdict": {
+  "未收到货": {
+   "部分属实": 2,
+   "不属实": 2,
+   "属实": 1,
+   "证据不足": 1
+  },
+  "物流延误": {
+   "部分属实": 2,
+   "不属实": 1,
+   "属实": 2
+  },
+  "包裹破损": {
+   "属实": 2,
+   "证据不足": 1,
+   "不属实": 1,
+   "部分属实": 1
+  },
+  "少发错发": {
+   "属实": 2,
+   "不属实": 2,
+   "证据不足": 2
+  },
+  "保税履约异常": {
+   "属实": 4,
+   "证据不足": 2
+  },
+  "退款赔付未到账": {
+   "属实": 2,
+   "不属实": 1,
+   "部分属实": 1
+  },
+  "描述不符": {
+   "属实": 1,
+   "证据不足": 1,
+   "不属实": 1,
+   "部分属实": 1
+  }
+ },
+ "ticket_conf": {
+  "高": 8,
+  "中": 9,
+  "低": 1
+ },
+ "claim_conf": {
+  "高": 22,
+  "中": 7,
+  "低": 7
+ },
+ "done_rate": "29/36=80.6%",
+ "n_gap": 7,
+ "n_dispute": 9,
+ "n_platform": 5,
+ "tickets": {
+  "XB-001": {
+   "ono": "AMZ-US-77341",
+   "ch": "AMZ-US",
+   "mode": "BND",
+   "tier": "VIP",
+   "vs": [
+    "属实",
+    "属实"
+   ],
+   "overall": "属实",
+   "conf": "高",
+   "dispute": false,
+   "dispute_why": "",
+   "platform": "无介入"
+  },
+  "XB-002": {
+   "ono": "AMZ-JP-55208",
+   "ch": "AMZ-JP",
+   "mode": "EXP",
+   "tier": "普通",
+   "vs": [
+    "部分属实",
+    "部分属实"
+   ],
+   "overall": "部分属实",
+   "conf": "中",
+   "dispute": true,
+   "dispute_why": "未收到货诉求点部分属实（签收凭证争议或清关扣留未决）",
+   "platform": "无介入"
+  },
+  "XB-003": {
+   "ono": "AMZ-DE-31077",
+   "ch": "AMZ-DE",
+   "mode": "INTL",
+   "tier": "普通",
+   "vs": [
+    "不属实",
+    "不属实"
+   ],
+   "overall": "不属实",
+   "conf": "高",
+   "dispute": false,
+   "dispute_why": "",
+   "platform": "无介入"
+  },
+  "XB-004": {
+   "ono": "TT-US-1188",
+   "ch": "TT-US",
+   "mode": "BND",
+   "tier": "VIP",
+   "vs": [
+    "属实",
+    "不属实"
+   ],
+   "overall": "部分属实",
+   "conf": "高",
+   "dispute": true,
+   "dispute_why": "平台介入仲裁中且整体结论=部分属实",
+   "platform": "仲裁中"
+  },
+  "XB-005": {
+   "ono": "TT-US-1240",
+   "ch": "TT-US",
+   "mode": "EXP",
+   "tier": "普通",
+   "vs": [
+    "证据不足",
+    "证据不足"
+   ],
+   "overall": "证据不足",
+   "conf": "低",
+   "dispute": true,
+   "dispute_why": "平台介入申诉中且整体结论=证据不足",
+   "platform": "申诉中"
+  },
+  "XB-006": {
+   "ono": "AMZ-JP-44901",
+   "ch": "AMZ-JP",
+   "mode": "INTL",
+   "tier": "普通",
+   "vs": [
+    "属实",
+    "属实"
+   ],
+   "overall": "属实",
+   "conf": "高",
+   "dispute": false,
+   "dispute_why": "",
+   "platform": "无介入"
+  },
+  "XB-007": {
+   "ono": "AMZ-DE-29880",
+   "ch": "AMZ-DE",
+   "mode": "BND",
+   "tier": "VIP",
+   "vs": [
+    "属实",
+    "不属实"
+   ],
+   "overall": "部分属实",
+   "conf": "高",
+   "dispute": false,
+   "dispute_why": "",
+   "platform": "无介入"
+  },
+  "XB-008": {
+   "ono": "AMZ-US-66012",
+   "ch": "AMZ-US",
+   "mode": "EXP",
+   "tier": "普通",
+   "vs": [
+    "属实",
+    "属实"
+   ],
+   "overall": "属实",
+   "conf": "高",
+   "dispute": false,
+   "dispute_why": "",
+   "platform": "无介入"
+  },
+  "XB-009": {
+   "ono": "IND-US-3340",
+   "ch": "IND-US",
+   "mode": "INTL",
+   "tier": "普通",
+   "vs": [
+    "部分属实",
+    "不属实"
+   ],
+   "overall": "部分属实",
+   "conf": "中",
+   "dispute": true,
+   "dispute_why": "未收到货诉求点部分属实（签收凭证争议或清关扣留未决）",
+   "platform": "无介入"
+  },
+  "XB-010": {
+   "ono": "AMZ-US-78119",
+   "ch": "AMZ-US",
+   "mode": "BND",
+   "tier": "普通",
+   "vs": [
+    "不属实",
+    "证据不足"
+   ],
+   "overall": "证据不足",
+   "conf": "中",
+   "dispute": false,
+   "dispute_why": "",
+   "platform": "无介入"
+  },
+  "XB-011": {
+   "ono": "AMZ-JP-60114",
+   "ch": "AMZ-JP",
+   "mode": "EXP",
+   "tier": "VIP",
+   "vs": [
+    "属实",
+    "证据不足"
+   ],
+   "overall": "部分属实",
+   "conf": "中",
+   "dispute": true,
+   "dispute_why": "整体部分属实且含证据不足诉求点",
+   "platform": "无介入"
+  },
+  "XB-012": {
+   "ono": "AMZ-DE-32556",
+   "ch": "AMZ-DE",
+   "mode": "BND",
+   "tier": "普通",
+   "vs": [
+    "属实",
+    "属实"
+   ],
+   "overall": "属实",
+   "conf": "高",
+   "dispute": false,
+   "dispute_why": "",
+   "platform": "无介入"
+  },
+  "XB-013": {
+   "ono": "TT-US-1302",
+   "ch": "TT-US",
+   "mode": "INTL",
+   "tier": "普通",
+   "vs": [
+    "证据不足",
+    "部分属实"
+   ],
+   "overall": "部分属实",
+   "conf": "中",
+   "dispute": true,
+   "dispute_why": "整体部分属实且含证据不足诉求点",
+   "platform": "申诉中"
+  },
+  "XB-014": {
+   "ono": "AMZ-US-80234",
+   "ch": "AMZ-US",
+   "mode": "BND",
+   "tier": "VIP",
+   "vs": [
+    "属实",
+    "部分属实"
+   ],
+   "overall": "部分属实",
+   "conf": "中",
+   "dispute": true,
+   "dispute_why": "平台介入仲裁中且整体结论=部分属实",
+   "platform": "仲裁中"
+  },
+  "XB-015": {
+   "ono": "AMZ-JP-58770",
+   "ch": "AMZ-JP",
+   "mode": "INTL",
+   "tier": "普通",
+   "vs": [
+    "部分属实",
+    "不属实"
+   ],
+   "overall": "部分属实",
+   "conf": "中",
+   "dispute": false,
+   "dispute_why": "",
+   "platform": "无介入"
+  },
+  "XB-016": {
+   "ono": "IND-US-3501",
+   "ch": "IND-US",
+   "mode": "EXP",
+   "tier": "普通",
+   "vs": [
+    "不属实",
+    "属实"
+   ],
+   "overall": "部分属实",
+   "conf": "高",
+   "dispute": false,
+   "dispute_why": "",
+   "platform": "无介入"
+  },
+  "XB-017": {
+   "ono": "AMZ-DE-35102",
+   "ch": "AMZ-DE",
+   "mode": "BND",
+   "tier": "VIP",
+   "vs": [
+    "证据不足",
+    "属实"
+   ],
+   "overall": "部分属实",
+   "conf": "中",
+   "dispute": true,
+   "dispute_why": "整体部分属实且含证据不足诉求点",
+   "platform": "仲裁中"
+  },
+  "XB-018": {
+   "ono": "TT-US-1366",
+   "ch": "TT-US",
+   "mode": "BND",
+   "tier": "普通",
+   "vs": [
+    "证据不足",
+    "部分属实"
+   ],
+   "overall": "部分属实",
+   "conf": "中",
+   "dispute": true,
+   "dispute_why": "整体部分属实且含证据不足诉求点",
+   "platform": "无介入"
+  }
+ },
+ "ctype_detail": {
+  "未收到货": {
+   "部分属实": 2,
+   "不属实": 2,
+   "属实": 1,
+   "证据不足": 1
+  },
+  "物流延误": {
+   "部分属实": 2,
+   "不属实": 1,
+   "属实": 2
+  },
+  "包裹破损": {
+   "属实": 2,
+   "证据不足": 1,
+   "不属实": 1,
+   "部分属实": 1
+  },
+  "少发错发": {
+   "属实": 2,
+   "不属实": 2,
+   "证据不足": 2
+  },
+  "保税履约异常": {
+   "属实": 4,
+   "证据不足": 2
+  },
+  "退款赔付未到账": {
+   "属实": 2,
+   "不属实": 1,
+   "部分属实": 1
+  },
+  "描述不符": {
+   "属实": 1,
+   "证据不足": 1,
+   "不属实": 1,
+   "部分属实": 1
+  }
+ }
+}

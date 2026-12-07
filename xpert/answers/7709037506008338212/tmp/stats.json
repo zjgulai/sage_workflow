@@ -1,0 +1,137 @@
+{
+  "tid": "7709037506008338212",
+  "scenario": "棉朵BloomBaby双11订单高峰批量检索：SKU关键词消歧+订单状态口径透传+合并/拆单识别",
+  "baseline_ts": "2025-11-12 10:00",
+  "data_scope": {
+    "inquiries": 72,
+    "orders": 460,
+    "order_window_start": "2025-10-20 00:00",
+    "order_window_end": "2025-11-12 09:59",
+    "sku_count": 25,
+    "keyword_count": 11,
+    "status_code_count": 13
+  },
+  "match_counts": {
+    "L1": 24,
+    "L2": 12,
+    "L2-SKU": 16,
+    "L2-X": 4,
+    "L3": 10,
+    "L4": 6
+  },
+  "match_percent": {
+    "L1": 33.3,
+    "L2": 16.7,
+    "L2-SKU": 22.2,
+    "L2-X": 5.6,
+    "L3": 13.9,
+    "L4": 8.3
+  },
+  "matched": 56,
+  "matched_percent": 77.8,
+  "unmatched_or_ambiguous": 16,
+  "review_count": 24,
+  "review_percent": 33.3,
+  "review_reason_counts": {
+    "咨询渠道与订单渠道不一致": 3,
+    "手机号后4位不一致": 2,
+    "异常拦截状态须人工核查": 1,
+    "未完成实名核验": 2,
+    "同渠道同标识候选2单且无SKU线索": 2,
+    "同渠道同标识候选3单且无SKU线索": 1,
+    "同渠道同标识候选4单且无SKU线索": 1,
+    "SKU关键词仍命中2个候选订单": 3,
+    "跨渠道同标识候选2单且无SKU线索": 2,
+    "SKU关键词未命中候选订单": 1,
+    "订单号无效且客户标识无命中": 2,
+    "仅提供物流单号，物流单号不属于订单号体系": 1,
+    "无有效客户标识": 1,
+    "订单号落在快照窗口外": 1,
+    "客户标识无命中": 1
+  },
+  "sku": {
+    "inquiries_with_keyword": 20,
+    "l2_sku_locked": 16,
+    "exact_attr_cases": 8,
+    "broad_order_unique_followup_cases": 5,
+    "precise_unique_keyword_cases": 3,
+    "followup_required": 9,
+    "followup_with_locked_order": 5,
+    "followup_unresolved": 4,
+    "l3_sku_cases": 4,
+    "l3_broad_multi_hit_cases": 3
+  },
+  "status_counts_internal": {
+    "OS160": 9,
+    "OS180": 8,
+    "OS120": 6,
+    "OS100": 1,
+    "OS140": 7,
+    "OS170": 5,
+    "OS190": 3,
+    "OS110": 4,
+    "OS200": 2,
+    "OS220": 1,
+    "OS130": 5,
+    "OS150": 4,
+    "OS210": 1
+  },
+  "status_counts_customer": {
+    "运输中": 9,
+    "已签收": 8,
+    "合并订单待统一发货": 6,
+    "待付款": 1,
+    "部分商品已发出": 7,
+    "派送中": 5,
+    "已取消": 3,
+    "已付款，排队出库中": 4,
+    "退款审核中": 2,
+    "订单核查中": 1,
+    "仓库拣货中": 5,
+    "已全部发出": 4,
+    "退款已完成": 1
+  },
+  "fulfillment_matched": {
+    "type_counts": {
+      "拆单履行": 6,
+      "普通单": 42,
+      "合并支付": 6,
+      "合并+拆单": 2
+    },
+    "merged_orders": 8,
+    "split_orders": 8,
+    "merge_and_split_orders": 2,
+    "normal_orders": 42
+  },
+  "l3_reason_counts": {
+    "同渠道同标识候选2单且无SKU线索": 2,
+    "同渠道同标识候选3单且无SKU线索": 1,
+    "同渠道同标识候选4单且无SKU线索": 1,
+    "SKU关键词仍命中2个候选订单": 3,
+    "跨渠道同标识候选2单且无SKU线索": 2,
+    "SKU关键词未命中候选订单": 1
+  },
+  "l4_reason_counts": {
+    "订单号无效且客户标识无命中": 2,
+    "仅提供物流单号，物流单号不属于订单号体系": 1,
+    "无有效客户标识": 1,
+    "订单号落在快照窗口外": 1,
+    "客户标识无命中": 1
+  },
+  "channel_mismatch_reviews": 9,
+  "identity_reviews": 4,
+  "deliverable_rows": {
+    "detail": 72,
+    "sku_detail": 20,
+    "review": 24,
+    "merge_split": 14
+  },
+  "attachments": {
+    "attachment01_rows": 72,
+    "attachment02_rows": 460,
+    "attachment03_sku_rows": 25,
+    "attachment03_keyword_rows": 11,
+    "attachment04_status_rows": 13,
+    "attachment05_rule_rows": 9
+  }
+}

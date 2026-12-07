@@ -1,0 +1,144 @@
+{
+ "window_days": 91,
+ "auth_devices": 600000,
+ "systems": [
+  {
+   "name": "营销中心",
+   "vendor": "厂商A",
+   "send": 10920000,
+   "arrive": 6879600,
+   "click": 481572,
+   "landing_fail": 40452,
+   "arrive_rate": 63.0,
+   "ctr": 7.0,
+   "landing_fail_rate": 8.4
+  },
+  {
+   "name": "订单履约",
+   "vendor": "厂商B",
+   "send": 2548000,
+   "arrive": 1949220,
+   "click": 224160,
+   "landing_fail": 2240,
+   "arrive_rate": 76.5,
+   "ctr": 11.5,
+   "landing_fail_rate": 1.0
+  },
+  {
+   "name": "客服中心",
+   "vendor": "厂商A",
+   "send": 546000,
+   "arrive": 453180,
+   "click": 28097,
+   "landing_fail": 561,
+   "arrive_rate": 83.0,
+   "ctr": 6.2,
+   "landing_fail_rate": 2.0
+  }
+ ],
+ "total": {
+  "send": 14014000,
+  "arrive": 9282000,
+  "click": 733829,
+  "landing_fail": 43253,
+  "day_send": 154000,
+  "arrive_rate": 66.2,
+  "ctr": 7.9,
+  "landing_fail_rate": 5.9
+ },
+ "opt_out": {
+  "n": 48600,
+  "rate": 8.1,
+  "seg_weighted": 48564,
+  "hf_over60_n": 96000,
+  "hf_over60_pct": 16.0
+ },
+ "complaints": {
+  "total": 1248,
+  "top3": [
+   [
+    "推送频次过高",
+    424,
+    "34%"
+   ],
+   [
+    "深夜/清晨打扰（22:00~08:00收到营销类推送）",
+    262,
+    "21%"
+   ],
+   [
+    "点击后落地页打不开或与内容不符",
+    212,
+    "17%"
+   ]
+  ]
+ },
+ "segments": [
+  {
+   "id": "SEG-01",
+   "name": "孕中晚期待产",
+   "n": 48000,
+   "close": "4.8%",
+   "cap": "营销≤1条/日"
+  },
+  {
+   "id": "SEG-02",
+   "name": "0-1岁宝妈高活",
+   "n": 132000,
+   "close": "6.5%",
+   "cap": "营销≤2条/日"
+  },
+  {
+   "id": "SEG-03",
+   "name": "1-3岁活跃家庭",
+   "n": 156000,
+   "close": "7.0%",
+   "cap": "营销≤2条/日"
+  },
+  {
+   "id": "SEG-04",
+   "name": "高价值会员（年消费≥3,000元）",
+   "n": 84000,
+   "close": "5.5%",
+   "cap": "营销≤2条/日"
+  },
+  {
+   "id": "SEG-05",
+   "name": "沉默30天+召回",
+   "n": 108000,
+   "close": "14.5%",
+   "cap": "营销≤3条/周"
+  },
+  {
+   "id": "SEG-06",
+   "name": "新注册7天内",
+   "n": 72000,
+   "close": "9.0%",
+   "cap": "营销≤1条/日"
+  }
+ ],
+ "cost": {
+  "cur_month": 53760.0,
+  "cur_a": 45360.0,
+  "cur_b": 8400.0,
+  "new_mkt_day": 78000.0,
+  "new_a": 30240.0,
+  "new_b": 8400.0,
+  "sms": 2025.0,
+  "new_month": 40665.0,
+  "budget": 42000,
+  "drop_pct": 24.4
+ },
+ "targets": {
+  "optout": "≤4.0%",
+  "mkt_ctr": "≥8.5%",
+  "landing_fail": "≤2.0%",
+  "arrive": "≥68%",
+  "peak": "≥20,000条/分钟",
+  "month_cost": "≤42,000元"
+ },
+ "milestones": {
+  "freeze": "2026-01-09",
+  "launch": "2026-03-02"
+ }
+}

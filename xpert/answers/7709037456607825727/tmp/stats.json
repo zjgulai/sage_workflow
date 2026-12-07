@@ -1,0 +1,143 @@
+{
+ "submit_date": "2025-12-05",
+ "gray_plan": "2025-12-08",
+ "build": "build-2.3.0-rc4",
+ "changes": {
+  "total": 12,
+  "high": 6,
+  "mid": 3,
+  "low": 3,
+  "uat_sum": 186
+ },
+ "offlist": [
+  "FLAG-AB-01"
+ ],
+ "uat": {
+  "total": 186,
+  "first_pass": 184,
+  "first_fail": 2,
+  "regressed": 2,
+  "final_rate": "100%"
+ },
+ "defects": [
+  {
+   "id": "BUG-103",
+   "level": "P3",
+   "waiver": "EX-01 已签（产品负责人 2025-12-03）"
+  },
+  {
+   "id": "BUG-104",
+   "level": "P3",
+   "waiver": "EX-02 已签（产品负责人 2025-12-03）"
+  }
+ ],
+ "perf": [
+  {
+   "name": "结算创建接口P99响应",
+   "threshold": "≤800ms",
+   "actual": "742ms",
+   "ok": true
+  },
+  {
+   "name": "支付回调接口P99响应",
+   "threshold": "≤500ms",
+   "actual": "380ms",
+   "ok": true
+  },
+  {
+   "name": "结算接口错误率",
+   "threshold": "≤0.1%",
+   "actual": "0.06%",
+   "ok": true
+  },
+  {
+   "name": "峰值TPS",
+   "threshold": "≥1200",
+   "actual": "1350",
+   "ok": true
+  }
+ ],
+ "stages": [
+  {
+   "s": "S1",
+   "ratio": "灰度5%（白名单+随机抽样）",
+   "obs": "24h"
+  },
+  {
+   "s": "S2",
+   "ratio": "灰度20%",
+   "obs": "48h"
+  },
+  {
+   "s": "S3",
+   "ratio": "灰度50%",
+   "obs": "48h"
+  },
+  {
+   "s": "S4",
+   "ratio": "全量100%",
+   "obs": "—"
+  }
+ ],
+ "circuit": {
+  "defined": 4,
+  "total": 5,
+  "missing": [
+   "库存扣减异常率"
+  ]
+ },
+ "signs": {
+  "required": 4,
+  "valid": 2,
+  "missing": [
+   "风控负责人"
+  ],
+  "out_of_order": [
+   "财务结算负责人(2025-11-29签署于风控之前)"
+  ]
+ },
+ "gates": [
+  {
+   "g": "GA-01",
+   "name": "受理范围与变更登记一致性",
+   "result": "不满足"
+  },
+  {
+   "g": "GA-02",
+   "name": "测试准入",
+   "result": "满足"
+  },
+  {
+   "g": "GA-03",
+   "name": "性能准入",
+   "result": "满足"
+  },
+  {
+   "g": "GA-04",
+   "name": "灰度阶段设计",
+   "result": "满足"
+  },
+  {
+   "g": "GA-05",
+   "name": "阶段门禁指标完整性",
+   "result": "满足"
+  },
+  {
+   "g": "GA-06",
+   "name": "熔断条件完整性",
+   "result": "不满足"
+  },
+  {
+   "g": "GA-07",
+   "name": "审批链路由与会签",
+   "result": "不满足"
+  },
+  {
+   "g": "GA-08",
+   "name": "回滚预案",
+   "result": "满足"
+  }
+ ],
+ "verdict": "不予放行（退回补正）",
+ "n_fail": 3
+}

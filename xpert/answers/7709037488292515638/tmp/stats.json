@@ -1,0 +1,147 @@
+{
+  "tid": "7709037488292515638",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "generated": "2026-12-04",
+  "snapshot_date": "2026-04-20",
+  "monitor_window": {
+    "start": "2026-02-18",
+    "end": "2026-05-08",
+    "days": 80
+  },
+  "suppliers": 6,
+  "skus": 12,
+  "categories": 6,
+  "alt_rows": 12,
+  "po_lines": 42,
+  "receipt_events": 49,
+  "shipment_rows": 42,
+  "order_qty": 245350,
+  "order_amount": 1035219.0,
+  "received_qty": 181850,
+  "received_amount": 788890.0,
+  "open_qty": 63500,
+  "open_amount": 246329.0,
+  "amount_reconciliation_diff": 0.0,
+  "status_counts": {
+    "已齐套": 27,
+    "部分到货": 7,
+    "未到货": 8
+  },
+  "grade_counts": {
+    "正常": 14,
+    "黄色预警": 8,
+    "橙色预警": 7,
+    "红色预警": 13
+  },
+  "closed_lines": 27,
+  "open_lines": 15,
+  "ontime_closed_lines": 12,
+  "closed_ontime_rate": 0.444444,
+  "avg_actual_deviation_days": 2.33,
+  "max_monitor_deviation_days": 37,
+  "orange_red_rate": 0.47619,
+  "shortage_qty": 3188,
+  "shortage_amount": 9989.8,
+  "expedite_open_lines": 13,
+  "red_open_lines": 9,
+  "orange_open_lines": 2,
+  "substitute_lines": 10,
+  "substitute_qty": 13305,
+  "supplier_verdicts": {
+    "SUP-BL": "重点整改",
+    "SUP-MT": "重点整改",
+    "SUP-AK": "重点整改",
+    "SUP-HX": "关注",
+    "SUP-RY": "重点整改",
+    "SUP-NO": "重点整改"
+  },
+  "supplier_ontime_rates": {
+    "SUP-BL": 0.4,
+    "SUP-MT": 0.25,
+    "SUP-AK": 0.4,
+    "SUP-HX": 0.833333,
+    "SUP-RY": 0.25,
+    "SUP-NO": 0.333333
+  },
+  "category_shortage_amounts": {
+    "纸尿裤与湿巾": 1367.4,
+    "婴童洗护": 0.0,
+    "喂养用品": 0.0,
+    "寝居用品": 4428.0,
+    "棉品服饰": 3366.0,
+    "益智玩具": 828.4
+  },
+  "riskiest_supplier": "SUP-RY",
+  "riskiest_category": "寝居用品",
+  "largest_open_line": "PL0023",
+  "worst_line": "PL0006",
+  "boundary_examples": {
+    "0": {
+      "line": "PL0002",
+      "days": 0,
+      "grade": "正常"
+    },
+    "3": {
+      "line": "PL0003",
+      "days": 3,
+      "grade": "黄色预警"
+    },
+    "4": {
+      "line": "PL0004",
+      "days": 4,
+      "grade": "橙色预警"
+    },
+    "7": {
+      "line": "PL0012",
+      "days": 7,
+      "grade": "橙色预警"
+    },
+    "8": {
+      "line": "PL0005",
+      "days": 8,
+      "grade": "红色预警"
+    }
+  },
+  "attachments": [
+    "附件01_在途PO与供应商主台账.xlsx",
+    "附件02_到货验收事件台账.xlsx",
+    "附件03_物流节点与最新ETA.xlsx",
+    "附件04_延期预警分级与催交规则.xlsx",
+    "附件05_替代供应商与可供性矩阵.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_供应商交期监控底稿.xlsx",
+  "closure_items": 10,
+  "formula_verification": {
+    "formula_nodes": 1605,
+    "cached_formula_nodes": 1605,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  },
+  "assertions": {
+    "po_lines_eq_42": true,
+    "receipt_events_eq_49": true,
+    "suppliers_eq_6": true,
+    "skus_eq_12": true,
+    "status_counts_close": true,
+    "grade_counts_close": true,
+    "supplier_count_close": true,
+    "category_count_close": true,
+    "amount_reconciliation_zero": true,
+    "supplier_amount_close": true,
+    "category_amount_close": true,
+    "supplier_open_amount_close": true,
+    "category_open_amount_close": true,
+    "receipt_event_count_close": true,
+    "receipt_qty_close": true,
+    "closure_all_zero": true,
+    "boundary_cases_exist": true,
+    "attachments_eq_5": true,
+    "deliverables_eq_1": true,
+    "formula_cache_complete": true,
+    "cache_recheck_zero_error": true,
+    "semantic_recheck_zero_error": true,
+    "banned_token_scan_clean": true,
+    "attempt_input_absent": true
+  }
+}

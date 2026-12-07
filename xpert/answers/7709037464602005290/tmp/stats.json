@@ -1,0 +1,180 @@
+{
+  "tid": "7709037464602005290",
+  "scenario": "棉朵BloomBaby Shopify US NB-DB01商详页首屏主图视频化单变量实验假设",
+  "meta": {
+    "meta_hit": true,
+    "ability_options_source": "参考包7705056375294480162 ability文本5个条目，去除旧后缀[5/6]后pick全选合成[5/5]",
+    "ability_pick": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "baseline": {
+    "window": "2025-10-04~2025-10-31",
+    "days": 28,
+    "raw_total": 75680,
+    "excluded_total": 2880,
+    "qualified_visitors": 72800,
+    "add_to_cart_visitors": 13104,
+    "p1": 0.18,
+    "daily_qualified": 2600.0,
+    "weekly": [
+      [
+        "W1",
+        "2025-10-04~2025-10-10",
+        17600,
+        3168
+      ],
+      [
+        "W2",
+        "2025-10-11~2025-10-17",
+        18000,
+        3294
+      ],
+      [
+        "W3",
+        "2025-10-18~2025-10-24",
+        18200,
+        3222
+      ],
+      [
+        "W4",
+        "2025-10-25~2025-10-31",
+        19000,
+        3420
+      ]
+    ],
+    "device": [
+      [
+        "移动端",
+        50960,
+        8765,
+        "移动Web占比70.00%；视频自动播放与LCP风险主要在此层"
+      ],
+      [
+        "桌面端",
+        21840,
+        4339,
+        "桌面Web占比30.00%；作为设备异质性观察层"
+      ]
+    ],
+    "channel": [
+      [
+        "付费社交",
+        23296,
+        3556,
+        "TikTok/Meta素材点击后进入PDP"
+      ],
+      [
+        "自然搜索",
+        18200,
+        3932,
+        "品牌词与纸尿裤品类词"
+      ],
+      [
+        "Direct/CRM",
+        16016,
+        3363,
+        "邮件、短信、直接访问"
+      ],
+      [
+        "付费搜索",
+        15288,
+        2253,
+        "Google/Bing购物与搜索广告"
+      ]
+    ],
+    "daily_rows_sum": {
+      "visitors": 72800,
+      "adds": 13104,
+      "raw": 75680
+    }
+  },
+  "evidence": {
+    "weighted_direct_positive_lift": 0.08879999999999999,
+    "industry_midpoint_lift": 0.09,
+    "business_action_threshold": 0.06,
+    "selected_mde_relative": 0.08,
+    "p2": 0.19440000000000002,
+    "absolute_delta": 0.014400000000000024
+  },
+  "sample_size": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "two_sided": true,
+    "split": 0.5,
+    "z_alpha_2": 1.9599639845400534,
+    "z_power": 0.8416212335729144,
+    "n_exact": 11514.742619164203,
+    "n_per_arm": 11515,
+    "total_required": 23030,
+    "raw_days": 9,
+    "duration_days": 14,
+    "planned_total_exposure": 36400.0,
+    "planned_per_arm": 18200.0,
+    "achieved_power_same_approximation": 0.9408822735884801
+  },
+  "ice": {
+    "daily_incremental_at_mde": 37.44000000000006,
+    "impact": 9,
+    "confidence": 8,
+    "ease": 8,
+    "effort_person_days": 9.0,
+    "ice": 576,
+    "band": "P0优先立项"
+  },
+  "schedule": {
+    "start": "2025-11-03",
+    "end": "2025-11-16",
+    "duration_days": 14,
+    "campaign_overlap": "2025-11-08~2025-11-16双11流量占9/14天；同期随机对照设计"
+  },
+  "guardrails": {
+    "G-01": {
+      "metric": "PDP立即退出率",
+      "baseline": 0.425989010989011,
+      "trigger": "B-A绝对差>+1.00pp且连续2天同向",
+      "threshold": "上限43.60%"
+    },
+    "G-02": {
+      "metric": "加购→开始结算率",
+      "baseline": 0.61996336996337,
+      "trigger": "B-A绝对差<-1.00pp且连续2天同向",
+      "threshold": "下限61.00%"
+    },
+    "G-03": {
+      "metric": "移动端LCP p75",
+      "baseline": 2.18,
+      "trigger": "B组-A组>+0.20s且连续2天同向",
+      "threshold": "上限2.38s"
+    },
+    "G-04": {
+      "metric": "B组视频渲染失败率",
+      "baseline": 0.006,
+      "trigger": "渲染失败÷B组PDP曝光>2.00%",
+      "threshold": "上限2.00%"
+    }
+  },
+  "equations": {
+    "baseline": "13,104÷72,800=18.00%；日均合格PDP访客=72,800÷28=2,600",
+    "mde": "p2=18.00%×1.08=19.44%；Δ=1.44pp",
+    "sample": "n/组=⌈(1.959964+0.841621)²×[0.18×0.82+0.1944×0.8056]÷0.0144²⌉=11,515；总样本23,030",
+    "duration": "⌈11,515÷(2,600×50%)⌉=9天；⌈9÷7⌉×7=14天",
+    "ice": "Impact9×Confidence8×Ease8=576，P0优先立项"
+  },
+  "boundary_cases": [
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-05",
+    "B-06",
+    "B-07",
+    "B-08",
+    "B-09",
+    "B-10"
+  ]
+}

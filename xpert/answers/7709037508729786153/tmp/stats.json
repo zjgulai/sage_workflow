@@ -1,0 +1,587 @@
+{
+ "tid": "7709037508729786153",
+ "scenario": "FY2025年终财报编制季：合并报表关键指标字段级血缘核查与财务域×业务域双口径冲突裁决",
+ "asof": "2026-01-20",
+ "period": "FY2025（2025-01-01~2025-12-31）",
+ "scope": {
+  "metrics": 4,
+  "channels": 6,
+  "lineage_chains": 24,
+  "monthly_rows": 72
+ },
+ "assets": {
+  "total": 38,
+  "status": {
+   "在用": 37,
+   "未登记": 1
+  }
+ },
+ "jobs": {
+  "total": 24,
+  "status": {
+   "正常": 21,
+   "停用": 1,
+   "失败": 1,
+   "部分失败": 1
+  },
+  "execution_logs": 24
+ },
+ "field_mappings": {
+  "total": 152,
+  "defective": 9,
+  "valid": 143,
+  "registration_status": {
+   "已登记": 148,
+   "缺失": 4
+  },
+  "mapping_status": {
+   "有效": 147,
+   "口径不一致": 3,
+   "失效": 2
+  }
+ },
+ "lineage_status": {
+  "完整": 13,
+  "口径冲突": 3,
+  "断链": 5,
+  "未登记": 3
+ },
+ "lineage_matrix": {
+  "GMV": {
+   "完整": 3,
+   "口径冲突": 1,
+   "断链": 1,
+   "未登记": 1
+  },
+  "REV": {
+   "口径冲突": 1,
+   "完整": 3,
+   "未登记": 1,
+   "断链": 1
+  },
+  "GP": {
+   "完整": 3,
+   "断链": 1,
+   "口径冲突": 1,
+   "未登记": 1
+  },
+  "RET": {
+   "完整": 4,
+   "断链": 2
+  }
+ },
+ "broken_chains": [
+  "LIN-GMV-C04",
+  "LIN-REV-C06",
+  "LIN-GP-C02",
+  "LIN-RET-C03",
+  "LIN-RET-C06"
+ ],
+ "unregistered_chains": [
+  "LIN-GMV-C05",
+  "LIN-REV-C05",
+  "LIN-GP-C05"
+ ],
+ "conflict_chains": [
+  "LIN-GMV-C02",
+  "LIN-REV-C01",
+  "LIN-GP-C04"
+ ],
+ "chain_values": {
+  "LIN-GMV-C01": {
+   "metric": "GMV",
+   "channel_id": "C01",
+   "channel": "天猫旗舰",
+   "status": "完整",
+   "authoritative": 12249224.56,
+   "current_output": 12249224.56,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-GMV-C02": {
+   "metric": "GMV",
+   "channel_id": "C02",
+   "channel": "京东自营",
+   "status": "口径冲突",
+   "authoritative": 8521596.88,
+   "current_output": 7464918.89,
+   "difference": -1056677.99,
+   "unit": "CNY"
+  },
+  "LIN-GMV-C03": {
+   "metric": "GMV",
+   "channel_id": "C03",
+   "channel": "抖音电商",
+   "status": "完整",
+   "authoritative": 6975798.25,
+   "current_output": 6975798.25,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-GMV-C04": {
+   "metric": "GMV",
+   "channel_id": "C04",
+   "channel": "Amazon US",
+   "status": "断链",
+   "authoritative": 12873176.42,
+   "current_output": 11602013.14,
+   "difference": -1271163.28,
+   "unit": "CNY"
+  },
+  "LIN-GMV-C05": {
+   "metric": "GMV",
+   "channel_id": "C05",
+   "channel": "Shopify独立站",
+   "status": "未登记",
+   "authoritative": 6769654.7,
+   "current_output": 6769654.7,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-GMV-C06": {
+   "metric": "GMV",
+   "channel_id": "C06",
+   "channel": "TikTok Shop UK",
+   "status": "完整",
+   "authoritative": 6986466.32,
+   "current_output": 6986466.32,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-REV-C01": {
+   "metric": "营业收入",
+   "channel_id": "C01",
+   "channel": "天猫旗舰",
+   "status": "口径冲突",
+   "authoritative": 9947350.27,
+   "current_output": 9396135.16,
+   "difference": -551215.11,
+   "unit": "CNY"
+  },
+  "LIN-REV-C02": {
+   "metric": "营业收入",
+   "channel_id": "C02",
+   "channel": "京东自营",
+   "status": "完整",
+   "authoritative": 7038157.29,
+   "current_output": 7038157.29,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-REV-C03": {
+   "metric": "营业收入",
+   "channel_id": "C03",
+   "channel": "抖音电商",
+   "status": "完整",
+   "authoritative": 5537109.61,
+   "current_output": 5537109.61,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-REV-C04": {
+   "metric": "营业收入",
+   "channel_id": "C04",
+   "channel": "Amazon US",
+   "status": "完整",
+   "authoritative": 11910794.94,
+   "current_output": 11910794.94,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-REV-C05": {
+   "metric": "营业收入",
+   "channel_id": "C05",
+   "channel": "Shopify独立站",
+   "status": "未登记",
+   "authoritative": 6230049.68,
+   "current_output": 6230049.68,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-REV-C06": {
+   "metric": "营业收入",
+   "channel_id": "C06",
+   "channel": "TikTok Shop UK",
+   "status": "断链",
+   "authoritative": 5166604.15,
+   "current_output": 5055028.11,
+   "difference": -111576.04,
+   "unit": "CNY"
+  },
+  "LIN-GP-C01": {
+   "metric": "毛利",
+   "channel_id": "C01",
+   "channel": "天猫旗舰",
+   "status": "完整",
+   "authoritative": 4153467.07,
+   "current_output": 4153467.07,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-GP-C02": {
+   "metric": "毛利",
+   "channel_id": "C02",
+   "channel": "京东自营",
+   "status": "断链",
+   "authoritative": 2871096.4,
+   "current_output": 3143787.5,
+   "difference": 272691.1,
+   "unit": "CNY"
+  },
+  "LIN-GP-C03": {
+   "metric": "毛利",
+   "channel_id": "C03",
+   "channel": "抖音电商",
+   "status": "完整",
+   "authoritative": 2314290.85,
+   "current_output": 2314290.85,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-GP-C04": {
+   "metric": "毛利",
+   "channel_id": "C04",
+   "channel": "Amazon US",
+   "status": "口径冲突",
+   "authoritative": 5358338.63,
+   "current_output": 5989125.11,
+   "difference": 630786.48,
+   "unit": "CNY"
+  },
+  "LIN-GP-C05": {
+   "metric": "毛利",
+   "channel_id": "C05",
+   "channel": "Shopify独立站",
+   "status": "未登记",
+   "authoritative": 2926419.94,
+   "current_output": 2926419.94,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-GP-C06": {
+   "metric": "毛利",
+   "channel_id": "C06",
+   "channel": "TikTok Shop UK",
+   "status": "完整",
+   "authoritative": 2001780.28,
+   "current_output": 2001780.28,
+   "difference": 0.0,
+   "unit": "CNY"
+  },
+  "LIN-RET-C01": {
+   "metric": "退货率",
+   "channel_id": "C01",
+   "channel": "天猫旗舰",
+   "status": "完整",
+   "authoritative": 0.045005,
+   "current_output": 0.045005,
+   "difference": 0.0,
+   "unit": "百分点"
+  },
+  "LIN-RET-C02": {
+   "metric": "退货率",
+   "channel_id": "C02",
+   "channel": "京东自营",
+   "status": "完整",
+   "authoritative": 0.037975,
+   "current_output": 0.037975,
+   "difference": 0.0,
+   "unit": "百分点"
+  },
+  "LIN-RET-C03": {
+   "metric": "退货率",
+   "channel_id": "C03",
+   "channel": "抖音电商",
+   "status": "断链",
+   "authoritative": 0.057984,
+   "current_output": 0.041748,
+   "difference": -1.6236,
+   "unit": "百分点"
+  },
+  "LIN-RET-C04": {
+   "metric": "退货率",
+   "channel_id": "C04",
+   "channel": "Amazon US",
+   "status": "完整",
+   "authoritative": 0.051993,
+   "current_output": 0.051993,
+   "difference": 0.0,
+   "unit": "百分点"
+  },
+  "LIN-RET-C05": {
+   "metric": "退货率",
+   "channel_id": "C05",
+   "channel": "Shopify独立站",
+   "status": "完整",
+   "authoritative": 0.034983,
+   "current_output": 0.034983,
+   "difference": 0.0,
+   "unit": "百分点"
+  },
+  "LIN-RET-C06": {
+   "metric": "退货率",
+   "channel_id": "C06",
+   "channel": "TikTok Shop UK",
+   "status": "断链",
+   "authoritative": 0.063767,
+   "current_output": 0.061023,
+   "difference": -0.2744,
+   "unit": "百分点"
+  }
+ },
+ "gaps": {
+  "total": 10,
+  "broken_related": 5,
+  "unregistered_related": 2,
+  "caliber_break_related": 3,
+  "details": {
+   "GAP-01": {
+    "type": "断链-作业失败",
+    "chain": "LIN-GMV-C04",
+    "location": "JOB-DWS-BIZ-GMV",
+    "impact": 1271163.28,
+    "unit": "CNY",
+    "priority": "P0",
+    "deadline": "2026-01-21"
+   },
+   "GAP-02": {
+    "type": "断链-期末截止",
+    "chain": "LIN-REV-C06",
+    "location": "JOB-ING-GL-UK",
+    "impact": 111576.04,
+    "unit": "CNY",
+    "priority": "P0",
+    "deadline": "2026-01-21"
+   },
+   "GAP-03": {
+    "type": "断链-接口停用",
+    "chain": "LIN-RET-C06",
+    "location": "JOB-ING-RMA-UK",
+    "impact": 0.2744,
+    "unit": "百分点",
+    "priority": "P0",
+    "deadline": "2026-01-22"
+   },
+   "GAP-04": {
+    "type": "断链-字段失效",
+    "chain": "LIN-GP-C02",
+    "location": "FM: inbound_freight_alloc",
+    "impact": 272691.1,
+    "unit": "CNY",
+    "priority": "P1",
+    "deadline": "2026-01-22"
+   },
+   "GAP-05": {
+    "type": "断链-字段失效",
+    "chain": "LIN-RET-C03",
+    "location": "FM: aftersale_order_cnt",
+    "impact": 1.6236,
+    "unit": "百分点",
+    "priority": "P1",
+    "deadline": "2026-01-22"
+   },
+   "GAP-06": {
+    "type": "未登记-手工直连",
+    "chain": "LIN-GMV-C05；LIN-REV-C05",
+    "location": "Shopify手工CSV",
+    "impact": 0.0,
+    "unit": "CNY",
+    "priority": "P1",
+    "deadline": "2026-01-24"
+   },
+   "GAP-07": {
+    "type": "未登记-人工成本调整",
+    "chain": "LIN-GP-C05",
+    "location": "SRC-MANUAL-ADJ",
+    "impact": 0.0,
+    "unit": "CNY",
+    "priority": "P1",
+    "deadline": "2026-01-24"
+   },
+   "GAP-08": {
+    "type": "口径断点-CAL-01",
+    "chain": "LIN-REV-C01",
+    "location": "RPT-CONSOL-FIN.consolidated_revenue",
+    "impact": 551215.11,
+    "unit": "CNY",
+    "priority": "P1",
+    "deadline": "2026-01-23"
+   },
+   "GAP-09": {
+    "type": "口径断点-CAL-02",
+    "chain": "LIN-GMV-C02",
+    "location": "RPT-MGMT-DASH.consolidated_gmv",
+    "impact": 1056677.99,
+    "unit": "CNY",
+    "priority": "P1",
+    "deadline": "2026-01-23"
+   },
+   "GAP-10": {
+    "type": "口径断点-CAL-03",
+    "chain": "LIN-GP-C04",
+    "location": "RPT-CONSOL-FIN.consolidated_gross_profit",
+    "impact": 630786.48,
+    "unit": "CNY",
+    "priority": "P1",
+    "deadline": "2026-01-23"
+   }
+  }
+ },
+ "conflicts": {
+  "total": 6,
+  "open": 3,
+  "closed": 3,
+  "impact": {
+   "CAL-01": {
+    "value": 551215.11,
+    "unit": "CNY"
+   },
+   "CAL-02": {
+    "value": 1056677.99,
+    "unit": "CNY"
+   },
+   "CAL-03": {
+    "value": 630786.48,
+    "unit": "CNY"
+   },
+   "CAL-04": {
+    "value": 0.6386,
+    "unit": "百分点"
+   },
+   "CAL-05": {
+    "value": 99.79,
+    "unit": "CNY"
+   },
+   "CAL-06": {
+    "value": 105184.6,
+    "unit": "CNY"
+   }
+  }
+ },
+ "financials": {
+  "authoritative": {
+   "gmv_cny": 54375917.13,
+   "revenue_cny": 45830065.94,
+   "cogs_cny": 26204672.77,
+   "gross_profit_cny": 19625393.17,
+   "gross_margin": 0.428221,
+   "return_rate": 0.048426,
+   "paid_orders": 296517,
+   "return_orders": 14359
+  },
+  "current_output": {
+   "gmv_cny": 52048075.86,
+   "revenue_cny": 45167274.79,
+   "gross_profit_cny": 20528870.75,
+   "return_rate_weighted": 0.045144
+  },
+  "difference": {
+   "gmv_cny": -2327841.27,
+   "revenue_cny": -662791.15,
+   "gross_profit_cny": 903477.58,
+   "return_rate_pp": -0.3282
+  },
+  "channel": {
+   "C01": {
+    "gmv": 12249224.56,
+    "revenue": 9947350.27,
+    "biz_revenue": 11012052.9,
+    "cogs": 5793883.2,
+    "gp": 4153467.07,
+    "margin": 0.417545,
+    "paid_orders": 77592,
+    "return_orders": 3492,
+    "ret_rate": 0.045005,
+    "ret_amt_rate": 0.041,
+    "fx_delta": 0.0
+   },
+   "C02": {
+    "gmv": 8521596.88,
+    "revenue": 7038157.29,
+    "biz_revenue": 7660915.57,
+    "cogs": 4167060.89,
+    "gp": 2871096.4,
+    "margin": 0.407933,
+    "paid_orders": 49533,
+    "return_orders": 1881,
+    "ret_rate": 0.037975,
+    "ret_amt_rate": 0.034,
+    "fx_delta": 0.0
+   },
+   "C03": {
+    "gmv": 6975798.25,
+    "revenue": 5537109.61,
+    "biz_revenue": 6034065.54,
+    "cogs": 3222818.76,
+    "gp": 2314290.85,
+    "margin": 0.41796,
+    "paid_orders": 55274,
+    "return_orders": 3205,
+    "ret_rate": 0.057984,
+    "ret_amt_rate": 0.052,
+    "fx_delta": 0.0
+   },
+   "C04": {
+    "gmv": 12873176.42,
+    "revenue": 11910794.94,
+    "biz_revenue": 10195555.65,
+    "cogs": 6552456.31,
+    "gp": 5358338.63,
+    "margin": 0.449872,
+    "paid_orders": 58431,
+    "return_orders": 3038,
+    "ret_rate": 0.051993,
+    "ret_amt_rate": 0.048,
+    "fx_delta": -18.72
+   },
+   "C05": {
+    "gmv": 6769654.7,
+    "revenue": 6230049.68,
+    "biz_revenue": 6261930.77,
+    "cogs": 3303629.74,
+    "gp": 2926419.94,
+    "margin": 0.469727,
+    "paid_orders": 28071,
+    "return_orders": 982,
+    "ret_rate": 0.034983,
+    "ret_amt_rate": 0.031,
+    "fx_delta": -77.94
+   },
+   "C06": {
+    "gmv": 6986466.32,
+    "revenue": 5166604.15,
+    "biz_revenue": 5917947.03,
+    "cogs": 3164823.87,
+    "gp": 2001780.28,
+    "margin": 0.387446,
+    "paid_orders": 27616,
+    "return_orders": 1761,
+    "ret_rate": 0.063767,
+    "ret_amt_rate": 0.056935,
+    "fx_delta": 99.79
+   }
+  }
+ },
+ "deliverable": {
+  "file": "棉朵BloomBaby年终合并报表关键指标血缘核查与口径断点报告.xlsx",
+  "formula_count": 745,
+  "sheets": [
+   "底稿数据",
+   "合并指标复算",
+   "字段级血缘核查",
+   "血缘链路总表",
+   "断链与缺口登记",
+   "口径冲突判例",
+   "治理建议",
+   "汇总统计",
+   "口径说明"
+  ]
+ },
+ "attachments": [
+  "附件01_年终血缘核查规则与合并口径手册.xlsx",
+  "附件02_财务业务数据资产目录.xlsx",
+  "附件03_FY2025合并指标月度底稿.xlsx",
+  "附件04_ETL作业与字段映射清单.xlsx",
+  "附件05_期末变更与双口径冲突证据.xlsx"
+ ]
+}

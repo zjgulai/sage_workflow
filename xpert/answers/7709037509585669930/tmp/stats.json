@@ -1,0 +1,269 @@
+{
+  "tid": "7709037509585669930",
+  "entity": "棉朵BloomBaby",
+  "event_date": "2026-03-14",
+  "window": "18:00-20:30下单/23:00前完结复盘",
+  "orders": 420,
+  "zones": 6,
+  "zone_stats": {
+    "ZN-PD01": {
+      "n": 76,
+      "signed": 72,
+      "delayed_n": 72,
+      "cancelled_n": 4,
+      "exc_n": 76,
+      "exc_rate": 1.0,
+      "delay_min_total": 1075,
+      "delay_amt": 11906.12,
+      "total_amt": 12514.92,
+      "cancelled_amt": 608.8,
+      "peak": 54,
+      "required": 54,
+      "available": 34,
+      "gap": 20,
+      "close": true,
+      "reinforce": false
+    },
+    "ZN-XH02": {
+      "n": 70,
+      "signed": 68,
+      "delayed_n": 44,
+      "cancelled_n": 2,
+      "exc_n": 46,
+      "exc_rate": 0.657143,
+      "delay_min_total": 542,
+      "delay_amt": 6500.6,
+      "total_amt": 10195.29,
+      "cancelled_amt": 226.72,
+      "peak": 43,
+      "required": 43,
+      "available": 28,
+      "gap": 15,
+      "close": false,
+      "reinforce": true
+    },
+    "ZN-JA03": {
+      "n": 76,
+      "signed": 74,
+      "delayed_n": 50,
+      "cancelled_n": 2,
+      "exc_n": 52,
+      "exc_rate": 0.684211,
+      "delay_min_total": 220,
+      "delay_amt": 8025.8,
+      "total_amt": 11985.18,
+      "cancelled_amt": 223.57,
+      "peak": 51,
+      "required": 51,
+      "available": 36,
+      "gap": 15,
+      "close": false,
+      "reinforce": false
+    },
+    "ZN-PT04": {
+      "n": 66,
+      "signed": 66,
+      "delayed_n": 37,
+      "cancelled_n": 0,
+      "exc_n": 37,
+      "exc_rate": 0.560606,
+      "delay_min_total": 197,
+      "delay_amt": 6540.51,
+      "total_amt": 11269.03,
+      "cancelled_amt": 0.0,
+      "peak": 39,
+      "required": 39,
+      "available": 33,
+      "gap": 6,
+      "close": false,
+      "reinforce": false
+    },
+    "ZN-MH05": {
+      "n": 62,
+      "signed": 59,
+      "delayed_n": 59,
+      "cancelled_n": 3,
+      "exc_n": 62,
+      "exc_rate": 1.0,
+      "delay_min_total": 1369,
+      "delay_amt": 9734.69,
+      "total_amt": 10426.11,
+      "cancelled_amt": 691.42,
+      "peak": 42,
+      "required": 42,
+      "available": 24,
+      "gap": 18,
+      "close": true,
+      "reinforce": false
+    },
+    "ZN-BS06": {
+      "n": 70,
+      "signed": 64,
+      "delayed_n": 58,
+      "cancelled_n": 6,
+      "exc_n": 64,
+      "exc_rate": 0.914286,
+      "delay_min_total": 373,
+      "delay_amt": 8242.32,
+      "total_amt": 9869.25,
+      "cancelled_amt": 865.89,
+      "peak": 45,
+      "required": 45,
+      "available": 33,
+      "gap": 12,
+      "close": false,
+      "reinforce": false
+    }
+  },
+  "closed_zones": [
+    "ZN-PD01",
+    "ZN-MH05"
+  ],
+  "reinforce_zones": [
+    "ZN-XH02"
+  ],
+  "donors": {
+    "ZN-XH02": "普陀长寿路分区、静安寺商圈分区"
+  },
+  "causes": {
+    "天气不可抗力": 202,
+    "运力不足": 45,
+    "门店备货慢": 53,
+    "派单路径异常": 37
+  },
+  "actions": {
+    "可豁免延误": 148,
+    "需主动安抚": 67,
+    "常规异常跟进": 122,
+    "正常履约": 83
+  },
+  "delayed_orders": 320,
+  "cancelled_orders": 17,
+  "exception_orders": 337,
+  "delay_amount": 50950.04,
+  "cancel_amount": 2616.4,
+  "total_amount": 66259.78,
+  "delay_min_total": 3776,
+  "delay_rate": 0.794045,
+  "bands": {
+    "轻度延误(1-15min)": 225,
+    "中度延误(16-30min)": 86,
+    "重度延误(>30min)": 9
+  },
+  "boundary_cases": {
+    "delay0": {
+      "cause": "—",
+      "action": "正常履约",
+      "delay": 0,
+      "dispatch_wait": 10,
+      "pickup_leg": 14,
+      "urge": 1
+    },
+    "exempt60": {
+      "cause": "天气不可抗力",
+      "action": "可豁免延误",
+      "delay": 60,
+      "dispatch_wait": 11,
+      "pickup_leg": 20,
+      "urge": 0
+    },
+    "delay61": {
+      "cause": "天气不可抗力",
+      "action": "常规异常跟进",
+      "delay": 61,
+      "dispatch_wait": 14,
+      "pickup_leg": 15,
+      "urge": 0
+    },
+    "dispatch45": {
+      "cause": "运力不足",
+      "action": "常规异常跟进",
+      "delay": 36,
+      "dispatch_wait": 45,
+      "pickup_leg": 13,
+      "urge": 0
+    },
+    "dispatch46": {
+      "cause": "派单路径异常",
+      "action": "常规异常跟进",
+      "delay": 31,
+      "dispatch_wait": 46,
+      "pickup_leg": 12,
+      "urge": 0
+    },
+    "pickup22": {
+      "cause": "派单路径异常",
+      "action": "常规异常跟进",
+      "delay": 13,
+      "dispatch_wait": 11,
+      "pickup_leg": 22,
+      "urge": 0
+    },
+    "pickup23": {
+      "cause": "门店备货慢",
+      "action": "常规异常跟进",
+      "delay": 15,
+      "dispatch_wait": 12,
+      "pickup_leg": 23,
+      "urge": 1
+    },
+    "urge2": {
+      "cause": "派单路径异常",
+      "action": "需主动安抚",
+      "delay": 6,
+      "dispatch_wait": 6,
+      "pickup_leg": 18,
+      "urge": 2
+    },
+    "emerg30": {
+      "cause": "派单路径异常",
+      "action": "常规异常跟进",
+      "delay": 30,
+      "dispatch_wait": 12,
+      "pickup_leg": 12,
+      "urge": 0
+    },
+    "emerg35": {
+      "cause": "天气不可抗力",
+      "action": "需主动安抚",
+      "delay": 35,
+      "dispatch_wait": 10,
+      "pickup_leg": 13,
+      "urge": 0
+    }
+  },
+  "attachments": [
+    "附件01_暴雨延误专项监控任务总账.xlsx",
+    "附件02_分区气象管制与运力基线.xlsx",
+    "附件03_即时订单监控明细台账.xlsx",
+    "附件04_应急商品与订单紧急度规范.xlsx",
+    "附件05_延误识别与处置判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_暴雨延误识别与处置底稿.xlsx",
+  "assertions": {
+    "orders_eq_420": true,
+    "zones_eq_6": true,
+    "delayed_eq_320": true,
+    "cancelled_eq_17": true,
+    "delay_amt_eq_50950_04": true,
+    "total_amt_eq_66259_78": true,
+    "causes_all_present": true,
+    "actions_all_present": true,
+    "closed_zones_eq_2": true,
+    "reinforce_zones_eq_1": true,
+    "xuhui_reinforce": true,
+    "mh05_closed": true,
+    "pd01_closed": true,
+    "bs06_not_closed": true,
+    "closure_all_zero": true,
+    "list_counts_match": true,
+    "summary_all_closed": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 5433,
+    "cached_formula_nodes": 5433,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

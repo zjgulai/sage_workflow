@@ -1,0 +1,885 @@
+{
+ "scenario": {
+  "brand": "棉朵BloomBaby",
+  "region": "北美合作门店网络（LA-P01 / NY-P01 / SEA-P01）",
+  "window": "2026-04-27 ~ 2026-05-10",
+  "days": 14,
+  "base_time": "2026-04-24 09:00 PST",
+  "currency": "USD",
+  "usd_cny": 7.1,
+  "shift_hours": 4.0,
+  "pt_frontline_factor": 0.8,
+  "tight_tol": 0.2
+ },
+ "workforce": {
+  "total_store_staff": 38,
+  "ft_count": 20,
+  "pt_count": 18,
+  "rovers_count": 3,
+  "pt_base_shifts": 166,
+  "pt_actual_shifts": 75,
+  "pt_exam_blocked_shifts": 91,
+  "pt_oncall_shifts": 15,
+  "pt_drop_pct": 54.8,
+  "pt_by_store": {
+   "LA-P01": {
+    "pt_headcount": 7,
+    "base_shifts": 66,
+    "actual_shifts": 31,
+    "exam_blocked_shifts": 35,
+    "oncall_shifts": 7,
+    "drop_pct": 53.0
+   },
+   "NY-P01": {
+    "pt_headcount": 7,
+    "base_shifts": 64,
+    "actual_shifts": 29,
+    "exam_blocked_shifts": 35,
+    "oncall_shifts": 6,
+    "drop_pct": 54.7
+   },
+   "SEA-P01": {
+    "pt_headcount": 4,
+    "base_shifts": 36,
+    "actual_shifts": 15,
+    "exam_blocked_shifts": 21,
+    "oncall_shifts": 2,
+    "drop_pct": 58.3
+   }
+  }
+ },
+ "totals": {
+  "grid_cells": 378,
+  "slot_cells": 126,
+  "total_traffic": 5234,
+  "total_demand_shifts": 601,
+  "demand_by_pool": {
+   "一线": 349,
+   "收银": 162,
+   "支持": 90
+  },
+  "total_ft_shifts": 400,
+  "total_pt_raw_shifts": 75,
+  "total_eff_supply": 466.2,
+  "eff_supply_by_pool": {
+   "一线": 215.2,
+   "收银": 137.0,
+   "支持": 114.0
+  },
+  "net_balance": -134.8,
+  "total_gross_gap": 192.6,
+  "gross_gap_by_pool": {
+   "一线": 138.6,
+   "收银": 33.0,
+   "支持": 21.0
+  },
+  "total_need_fill_shifts": 188,
+  "total_phys_fill_shifts": 188,
+  "uncovered_count": 0,
+  "inc_cost_usd": 22732.0,
+  "inc_cost_cny": 161397.2,
+  "agency_baseline_usd": 32152.0,
+  "savings_usd": 9420.0,
+  "savings_pct": 29.3
+ },
+ "gap_levels": {
+  "富余": 54,
+  "平衡": 172,
+  "轻度缺口": 104,
+  "严重缺口": 48
+ },
+ "tight_slots_count": 8,
+ "tight_slots_sample": [
+  {
+   "store": "LA-P01",
+   "date": "2026-04-27",
+   "slot": "PEAK",
+   "pool": "一线",
+   "dem": 3,
+   "eff_sup": 2.8,
+   "gross_gap": 0.2
+  },
+  {
+   "store": "SEA-P01",
+   "date": "2026-04-27",
+   "slot": "PM",
+   "pool": "一线",
+   "dem": 1,
+   "eff_sup": 0.8,
+   "gross_gap": 0.2
+  },
+  {
+   "store": "NY-P01",
+   "date": "2026-04-28",
+   "slot": "PEAK",
+   "pool": "一线",
+   "dem": 2,
+   "eff_sup": 1.8,
+   "gross_gap": 0.2
+  },
+  {
+   "store": "LA-P01",
+   "date": "2026-04-29",
+   "slot": "PEAK",
+   "pool": "一线",
+   "dem": 3,
+   "eff_sup": 2.8,
+   "gross_gap": 0.2
+  },
+  {
+   "store": "NY-P01",
+   "date": "2026-04-29",
+   "slot": "PM",
+   "pool": "一线",
+   "dem": 2,
+   "eff_sup": 1.8,
+   "gross_gap": 0.2
+  },
+  {
+   "store": "LA-P01",
+   "date": "2026-04-30",
+   "slot": "PM",
+   "pool": "一线",
+   "dem": 2,
+   "eff_sup": 1.8,
+   "gross_gap": 0.2
+  },
+  {
+   "store": "NY-P01",
+   "date": "2026-04-30",
+   "slot": "PEAK",
+   "pool": "一线",
+   "dem": 3,
+   "eff_sup": 2.8,
+   "gross_gap": 0.2
+  },
+  {
+   "store": "NY-P01",
+   "date": "2026-04-30",
+   "slot": "PM",
+   "pool": "一线",
+   "dem": 2,
+   "eff_sup": 1.8,
+   "gross_gap": 0.2
+  }
+ ],
+ "cashier_zero_gaps_count": 15,
+ "cashier_zero_gaps": [
+  {
+   "store": "SEA-P01",
+   "date": "2026-04-27",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "LA-P01",
+   "date": "2026-04-28",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "SEA-P01",
+   "date": "2026-04-29",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "LA-P01",
+   "date": "2026-04-30",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "SEA-P01",
+   "date": "2026-04-30",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "LA-P01",
+   "date": "2026-05-04",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "NY-P01",
+   "date": "2026-05-04",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "SEA-P01",
+   "date": "2026-05-04",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "LA-P01",
+   "date": "2026-05-05",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "SEA-P01",
+   "date": "2026-05-05",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "LA-P01",
+   "date": "2026-05-06",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "NY-P01",
+   "date": "2026-05-06",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "SEA-P01",
+   "date": "2026-05-06",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "LA-P01",
+   "date": "2026-05-07",
+   "slot": "PM",
+   "dem": 1
+  },
+  {
+   "store": "SEA-P01",
+   "date": "2026-05-07",
+   "slot": "PM",
+   "dem": 1
+  }
+ ],
+ "store_totals": {
+  "LA-P01": {
+   "dem": 219,
+   "eff_sup": 186.8,
+   "net_diff": -32.2,
+   "gross_gap": 57.4,
+   "need_fill": 55,
+   "inc_cost": 6608.0,
+   "agency_base": 9344.0,
+   "t5_shifts": 22
+  },
+  "NY-P01": {
+   "dem": 212,
+   "eff_sup": 166.0,
+   "net_diff": -46.0,
+   "gross_gap": 68.0,
+   "need_fill": 67,
+   "inc_cost": 7878.0,
+   "agency_base": 12336.0,
+   "t5_shifts": 23
+  },
+  "SEA-P01": {
+   "dem": 170,
+   "eff_sup": 113.4,
+   "net_diff": -56.6,
+   "gross_gap": 67.2,
+   "need_fill": 66,
+   "inc_cost": 8246.0,
+   "agency_base": 10472.0,
+   "t5_shifts": 28
+  }
+ },
+ "store_pool_stats": [
+  {
+   "store": "LA-P01",
+   "pool": "一线",
+   "dem": 133,
+   "ft_sup": 80,
+   "pt_raw_sup": 21,
+   "eff_sup": 96.8,
+   "net_diff": -36.2,
+   "gross_gap": 39.4,
+   "tight_slots": 3,
+   "severe_slots": 10,
+   "mild_slots": 17,
+   "need_fill": 37,
+   "tier_shifts": {
+    "1": 11,
+    "2": 2,
+    "3": 0,
+    "4": 11,
+    "5": 13
+   },
+   "inc_cost": 3922.0,
+   "agency_base": 6216.0
+  },
+  {
+   "store": "LA-P01",
+   "pool": "收银",
+   "dem": 56,
+   "ft_sup": 40,
+   "pt_raw_sup": 5,
+   "eff_sup": 45.0,
+   "net_diff": -11.0,
+   "gross_gap": 14.0,
+   "tight_slots": 0,
+   "severe_slots": 6,
+   "mild_slots": 8,
+   "need_fill": 14,
+   "tier_shifts": {
+    "1": 0,
+    "2": 2,
+    "3": 0,
+    "4": 6,
+    "5": 6
+   },
+   "inc_cost": 2086.0,
+   "agency_base": 2520.0
+  },
+  {
+   "store": "LA-P01",
+   "pool": "支持",
+   "dem": 30,
+   "ft_sup": 40,
+   "pt_raw_sup": 5,
+   "eff_sup": 45.0,
+   "net_diff": 15.0,
+   "gross_gap": 4.0,
+   "tight_slots": 0,
+   "severe_slots": 0,
+   "mild_slots": 4,
+   "need_fill": 4,
+   "tier_shifts": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 1,
+    "5": 3
+   },
+   "inc_cost": 600.0,
+   "agency_base": 608.0
+  },
+  {
+   "store": "NY-P01",
+   "pool": "一线",
+   "dem": 127,
+   "ft_sup": 60,
+   "pt_raw_sup": 15,
+   "eff_sup": 72.0,
+   "net_diff": -55.0,
+   "gross_gap": 55.0,
+   "tight_slots": 4,
+   "severe_slots": 13,
+   "mild_slots": 25,
+   "need_fill": 54,
+   "tier_shifts": {
+    "1": 16,
+    "2": 2,
+    "3": 4,
+    "4": 13,
+    "5": 19
+   },
+   "inc_cost": 6196.0,
+   "agency_base": 9936.0
+  },
+  {
+   "store": "NY-P01",
+   "pool": "收银",
+   "dem": 55,
+   "ft_sup": 40,
+   "pt_raw_sup": 9,
+   "eff_sup": 49.0,
+   "net_diff": -6.0,
+   "gross_gap": 9.0,
+   "tight_slots": 0,
+   "severe_slots": 2,
+   "mild_slots": 7,
+   "need_fill": 9,
+   "tier_shifts": {
+    "1": 1,
+    "2": 3,
+    "3": 2,
+    "4": 2,
+    "5": 1
+   },
+   "inc_cost": 1022.0,
+   "agency_base": 1728.0
+  },
+  {
+   "store": "NY-P01",
+   "pool": "支持",
+   "dem": 30,
+   "ft_sup": 40,
+   "pt_raw_sup": 5,
+   "eff_sup": 45.0,
+   "net_diff": 15.0,
+   "gross_gap": 4.0,
+   "tight_slots": 0,
+   "severe_slots": 0,
+   "mild_slots": 4,
+   "need_fill": 4,
+   "tier_shifts": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 1,
+    "5": 3
+   },
+   "inc_cost": 660.0,
+   "agency_base": 672.0
+  },
+  {
+   "store": "SEA-P01",
+   "pool": "一线",
+   "dem": 89,
+   "ft_sup": 40,
+   "pt_raw_sup": 8,
+   "eff_sup": 46.4,
+   "net_diff": -42.6,
+   "gross_gap": 44.2,
+   "tight_slots": 1,
+   "severe_slots": 10,
+   "mild_slots": 23,
+   "need_fill": 43,
+   "tier_shifts": {
+    "1": 7,
+    "2": 1,
+    "3": 14,
+    "4": 7,
+    "5": 14
+   },
+   "inc_cost": 5036.0,
+   "agency_base": 6880.0
+  },
+  {
+   "store": "SEA-P01",
+   "pool": "收银",
+   "dem": 51,
+   "ft_sup": 40,
+   "pt_raw_sup": 3,
+   "eff_sup": 43.0,
+   "net_diff": -8.0,
+   "gross_gap": 10.0,
+   "tight_slots": 0,
+   "severe_slots": 7,
+   "mild_slots": 3,
+   "need_fill": 10,
+   "tier_shifts": {
+    "1": 0,
+    "2": 0,
+    "3": 4,
+    "4": 5,
+    "5": 1
+   },
+   "inc_cost": 1338.0,
+   "agency_base": 1720.0
+  },
+  {
+   "store": "SEA-P01",
+   "pool": "支持",
+   "dem": 30,
+   "ft_sup": 20,
+   "pt_raw_sup": 4,
+   "eff_sup": 24.0,
+   "net_diff": -6.0,
+   "gross_gap": 13.0,
+   "tight_slots": 0,
+   "severe_slots": 0,
+   "mild_slots": 13,
+   "need_fill": 13,
+   "tier_shifts": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 13
+   },
+   "inc_cost": 1872.0,
+   "agency_base": 1872.0
+  }
+ ],
+ "tier_stats": {
+  "T1": {
+   "name": "Tier 1｜店内跨池借调",
+   "phys_shifts": 35,
+   "eff_shifts": 35.0,
+   "share_pct": 18.6,
+   "cost_usd": 0.0,
+   "cost_cny": 0.0,
+   "avg_unit_usd": 0.0
+  },
+  "T2": {
+   "name": "Tier 2｜内部平价加排",
+   "phys_shifts": 10,
+   "eff_shifts": 9.0,
+   "share_pct": 5.3,
+   "cost_usd": 840.0,
+   "cost_cny": 5964.0,
+   "avg_unit_usd": 84.0
+  },
+  "T3": {
+   "name": "Tier 3｜跨店巡回支援",
+   "phys_shifts": 24,
+   "eff_shifts": 24.0,
+   "share_pct": 12.8,
+   "cost_usd": 3048.0,
+   "cost_cny": 21640.8,
+   "avg_unit_usd": 127.0
+  },
+  "T4": {
+   "name": "Tier 4｜全职1.5x加班",
+   "phys_shifts": 46,
+   "eff_shifts": 46.0,
+   "share_pct": 24.5,
+   "cost_usd": 6648.0,
+   "cost_cny": 47200.8,
+   "avg_unit_usd": 144.52
+  },
+  "T5": {
+   "name": "Tier 5｜第三方外包代理",
+   "phys_shifts": 73,
+   "eff_shifts": 73.0,
+   "share_pct": 38.8,
+   "cost_usd": 12196.0,
+   "cost_cny": 86591.6,
+   "avg_unit_usd": 167.07
+  }
+ },
+ "rover_usage": {
+  "FL-W01": {
+   "days": [
+    "2026-05-01",
+    "2026-05-02",
+    "2026-05-03",
+    "2026-05-05",
+    "2026-05-06"
+   ],
+   "shifts": 10,
+   "cost_usd": 1250.0
+  },
+  "FL-W02": {
+   "days": [
+    "2026-04-28",
+    "2026-04-29",
+    "2026-05-08",
+    "2026-05-09"
+   ],
+   "shifts": 8,
+   "cost_usd": 1000.0
+  },
+  "FL-E01": {
+   "days": [
+    "2026-05-01",
+    "2026-05-02",
+    "2026-05-03"
+   ],
+   "shifts": 6,
+   "cost_usd": 798.0
+  }
+ },
+ "peak_days": {
+  "count": 6,
+  "s_grade_count": 3,
+  "a_grade_count": 3,
+  "dates": [
+   "2026-05-01",
+   "2026-05-02",
+   "2026-05-03",
+   "2026-05-08",
+   "2026-05-09",
+   "2026-05-10"
+  ],
+  "peak_traffic": 3093,
+  "peak_traffic_share_pct": 59.1,
+  "peak_dem": 355,
+  "peak_dem_share_pct": 59.1,
+  "peak_gross_gap": 112.8,
+  "peak_gap_share_pct": 58.6,
+  "top_day": {
+   "date": "2026-05-09",
+   "wd": "周六",
+   "week": 2,
+   "day_type": "母亲节预热高峰",
+   "traffic": 586,
+   "dem": 65,
+   "eff_sup": 45.2,
+   "net_diff": -19.8,
+   "gross_gap": 23.8,
+   "need_fill": 23,
+   "inc_cost": 3010.0,
+   "is_peak": true,
+   "peak_grade": "S级高峰"
+  },
+  "daily_list": [
+   {
+    "date": "2026-04-27",
+    "wd": "周一",
+    "week": 1,
+    "day_type": "平日",
+    "traffic": 248,
+    "dem": 29,
+    "eff_sup": 26.2,
+    "net_diff": -2.8,
+    "gross_gap": 6.8,
+    "need_fill": 6,
+    "inc_cost": 604.0,
+    "is_peak": false,
+    "peak_grade": "平日/备货"
+   },
+   {
+    "date": "2026-04-28",
+    "wd": "周二",
+    "week": 1,
+    "day_type": "平日",
+    "traffic": 253,
+    "dem": 29,
+    "eff_sup": 25.6,
+    "net_diff": -3.4,
+    "gross_gap": 8.8,
+    "need_fill": 9,
+    "inc_cost": 826.0,
+    "is_peak": false,
+    "peak_grade": "平日/备货"
+   },
+   {
+    "date": "2026-04-29",
+    "wd": "周三",
+    "week": 1,
+    "day_type": "平日",
+    "traffic": 265,
+    "dem": 30,
+    "eff_sup": 26.0,
+    "net_diff": -4.0,
+    "gross_gap": 8.4,
+    "need_fill": 8,
+    "inc_cost": 994.0,
+    "is_peak": false,
+    "peak_grade": "平日/备货"
+   },
+   {
+    "date": "2026-04-30",
+    "wd": "周四",
+    "week": 1,
+    "day_type": "春促备货日",
+    "traffic": 299,
+    "dem": 35,
+    "eff_sup": 29.4,
+    "net_diff": -5.6,
+    "gross_gap": 8.6,
+    "need_fill": 8,
+    "inc_cost": 1030.0,
+    "is_peak": false,
+    "peak_grade": "平日/备货"
+   },
+   {
+    "date": "2026-05-01",
+    "wd": "周五",
+    "week": 1,
+    "day_type": "五一春促高峰",
+    "traffic": 442,
+    "dem": 58,
+    "eff_sup": 40.8,
+    "net_diff": -17.2,
+    "gross_gap": 19.2,
+    "need_fill": 19,
+    "inc_cost": 2412.0,
+    "is_peak": true,
+    "peak_grade": "A级高峰"
+   },
+   {
+    "date": "2026-05-02",
+    "wd": "周六",
+    "week": 1,
+    "day_type": "五一春促高峰",
+    "traffic": 547,
+    "dem": 62,
+    "eff_sup": 41.6,
+    "net_diff": -20.4,
+    "gross_gap": 22.4,
+    "need_fill": 22,
+    "inc_cost": 2938.0,
+    "is_peak": true,
+    "peak_grade": "S级高峰"
+   },
+   {
+    "date": "2026-05-03",
+    "wd": "周日",
+    "week": 1,
+    "day_type": "五一春促高峰",
+    "traffic": 503,
+    "dem": 55,
+    "eff_sup": 49.8,
+    "net_diff": -5.2,
+    "gross_gap": 14.2,
+    "need_fill": 14,
+    "inc_cost": 1132.0,
+    "is_peak": true,
+    "peak_grade": "A级高峰"
+   },
+   {
+    "date": "2026-05-04",
+    "wd": "周一",
+    "week": 2,
+    "day_type": "平日",
+    "traffic": 242,
+    "dem": 28,
+    "eff_sup": 21.0,
+    "net_diff": -7.0,
+    "gross_gap": 11.0,
+    "need_fill": 11,
+    "inc_cost": 1336.0,
+    "is_peak": false,
+    "peak_grade": "平日/备货"
+   },
+   {
+    "date": "2026-05-05",
+    "wd": "周二",
+    "week": 2,
+    "day_type": "平日",
+    "traffic": 253,
+    "dem": 29,
+    "eff_sup": 17.0,
+    "net_diff": -12.0,
+    "gross_gap": 14.0,
+    "need_fill": 14,
+    "inc_cost": 1794.0,
+    "is_peak": false,
+    "peak_grade": "平日/备货"
+   },
+   {
+    "date": "2026-05-06",
+    "wd": "周三",
+    "week": 2,
+    "day_type": "平日",
+    "traffic": 271,
+    "dem": 30,
+    "eff_sup": 20.0,
+    "net_diff": -10.0,
+    "gross_gap": 12.0,
+    "need_fill": 12,
+    "inc_cost": 1502.0,
+    "is_peak": false,
+    "peak_grade": "平日/备货"
+   },
+   {
+    "date": "2026-05-07",
+    "wd": "周四",
+    "week": 2,
+    "day_type": "母亲节备货日",
+    "traffic": 310,
+    "dem": 36,
+    "eff_sup": 28.8,
+    "net_diff": -7.2,
+    "gross_gap": 10.2,
+    "need_fill": 10,
+    "inc_cost": 1298.0,
+    "is_peak": false,
+    "peak_grade": "平日/备货"
+   },
+   {
+    "date": "2026-05-08",
+    "wd": "周五",
+    "week": 2,
+    "day_type": "母亲节预热高峰",
+    "traffic": 458,
+    "dem": 59,
+    "eff_sup": 44.2,
+    "net_diff": -14.8,
+    "gross_gap": 18.4,
+    "need_fill": 18,
+    "inc_cost": 2400.0,
+    "is_peak": true,
+    "peak_grade": "A级高峰"
+   },
+   {
+    "date": "2026-05-09",
+    "wd": "周六",
+    "week": 2,
+    "day_type": "母亲节预热高峰",
+    "traffic": 586,
+    "dem": 65,
+    "eff_sup": 45.2,
+    "net_diff": -19.8,
+    "gross_gap": 23.8,
+    "need_fill": 23,
+    "inc_cost": 3010.0,
+    "is_peak": true,
+    "peak_grade": "S级高峰"
+   },
+   {
+    "date": "2026-05-10",
+    "wd": "周日",
+    "week": 2,
+    "day_type": "母亲节当日高峰",
+    "traffic": 557,
+    "dem": 56,
+    "eff_sup": 50.6,
+    "net_diff": -5.4,
+    "gross_gap": 14.8,
+    "need_fill": 14,
+    "inc_cost": 1456.0,
+    "is_peak": true,
+    "peak_grade": "S级高峰"
+   }
+  ]
+ },
+ "slot_structure": {
+  "AM": {
+   "slot_name": "早班(10:00-14:00)",
+   "traffic": 1266,
+   "dem": 190,
+   "dem_share_pct": 31.6,
+   "eff_sup": 156.0,
+   "gross_gap": 47.0,
+   "gap_share_pct": 24.4,
+   "deficit_rate_pct": 24.7,
+   "need_fill": 47,
+   "inc_cost": 5970.0
+  },
+  "PEAK": {
+   "slot_name": "中峰班(14:00-18:00)",
+   "traffic": 2401,
+   "dem": 234,
+   "dem_share_pct": 38.9,
+   "eff_sup": 224.0,
+   "gross_gap": 51.0,
+   "gap_share_pct": 26.5,
+   "deficit_rate_pct": 21.8,
+   "need_fill": 48,
+   "inc_cost": 2736.0
+  },
+  "PM": {
+   "slot_name": "晚班(18:00-22:00)",
+   "traffic": 1567,
+   "dem": 177,
+   "dem_share_pct": 29.5,
+   "eff_sup": 86.2,
+   "gross_gap": 94.6,
+   "gap_share_pct": 49.1,
+   "deficit_rate_pct": 53.4,
+   "need_fill": 93,
+   "inc_cost": 14026.0
+  }
+ },
+ "outsource_warnings_count": 2,
+ "outsource_warnings": [
+  {
+   "date": "2026-05-02",
+   "wd": "周六",
+   "store": "SEA-P01",
+   "dem": 18,
+   "t5_shifts": 6,
+   "ratio_pct": 33.3,
+   "warn": true
+  },
+  {
+   "date": "2026-05-09",
+   "wd": "周六",
+   "store": "SEA-P01",
+   "dem": 19,
+   "t5_shifts": 6,
+   "ratio_pct": 31.6,
+   "warn": true
+  }
+ ],
+ "dispatch_events_count": 188
+}

@@ -1,0 +1,241 @@
+{
+  "tid": "7709037547015704374",
+  "scenario": "棉朵BloomBaby湿巾FW-80水刺无纺布基材紧急二供：双11前30天确定主备2+1+溢价容忍度",
+  "project": "SRC-2025-EMG",
+  "meta": {
+    "meta_hit": false,
+    "skill_desc": "",
+    "roles": "",
+    "ability_options": "",
+    "ability_pick": [],
+    "note": "P2无参考包，meta全部留空，领题后回填（spec-pending）"
+  },
+  "timeline": {
+    "event_E0": "2025-09-08",
+    "sourcing_start_T0": "2025-09-09",
+    "nomination_D0": "2025-10-09",
+    "d11_start": "2025-11-08",
+    "d11_end": "2025-11-21",
+    "sourcing_window_days": 30,
+    "days_before_d11": 30,
+    "milestones": {
+      "pre_screen": "2025-09-12",
+      "sample": "2025-09-13~09-19",
+      "test_done": "2025-10-03",
+      "small_batch_window": "PO09-30→10-01~10-07→放行10-08",
+      "switch_parallel": "2025-10-10~11-05",
+      "stock_due": "2025-11-05"
+    }
+  },
+  "demand": {
+    "unit_kg_per_pack": 0.1,
+    "production_wan_packs": {
+      "2025-10": 100.0,
+      "2025-11": 180.0,
+      "2025-12": 120.0
+    },
+    "month_tons": {
+      "2025-10": 100.0,
+      "2025-11": 180.0,
+      "2025-12": 120.0
+    },
+    "q4_total_t": 400.0,
+    "month_avg_t": 133.33,
+    "peak_month_t": 180.0,
+    "d11_days": 14,
+    "d11_consume_t": 84.0,
+    "safety_stock_t": 16.0,
+    "stock_11_t": 100.0,
+    "d11_daily_t": 6.0
+  },
+  "commercial": {
+    "old_price": 18750.0,
+    "hike": 0.12,
+    "bench_B": 21000.000000000004,
+    "normal_band": [
+      19950.0,
+      22050.0
+    ],
+    "urgent_cap_rate": 0.08,
+    "price_cap": 22680.0,
+    "premium_budget": 100000.0,
+    "retail_price": 42.9,
+    "cost_price": 19.8,
+    "margin_floor": 0.5,
+    "margin_base": 0.5385,
+    "margin_at_cap": 0.5345,
+    "substrate_per_pack": 2.1000000000000005
+  },
+  "capacity": {
+    "main_share": 0.5,
+    "main2_share": 0.3,
+    "backup_share": 0.2,
+    "cap_main_raw": 117.0,
+    "cap_main": 120,
+    "cap_backup_raw": 46.800000000000004,
+    "cap_backup": 50,
+    "moq_max": 40.0,
+    "lead_max_d": 21,
+    "first_batch_max_d": 7
+  },
+  "scoring": {
+    "weights": {
+      "S1 价格竞争力": 0.4,
+      "S2 交付能力": 0.25,
+      "S3 质量与合规": 0.2,
+      "S4 产能保障": 0.15
+    },
+    "weight_sum": 1.0,
+    "cap_norm": 200.0,
+    "candidates_scored": 5
+  },
+  "results": {
+    "appointed": [
+      "S-02",
+      "S-03",
+      "S-10"
+    ],
+    "roles": {
+      "S-02": "主供A",
+      "S-03": "主供B",
+      "S-10": "备供C"
+    },
+    "shares": {
+      "S-02": 0.5,
+      "S-03": 0.3,
+      "S-10": 0.2
+    },
+    "scores": {
+      "S-02": {
+        "P": 100.0,
+        "D": 100.0,
+        "Q": 100.0,
+        "K": 100.0,
+        "total": 100.0
+      },
+      "S-03": {
+        "P": 93.75,
+        "D": 100.0,
+        "Q": 80.0,
+        "K": 100.0,
+        "total": 93.5
+      },
+      "S-04": {
+        "P": 97.22,
+        "D": 80.0,
+        "Q": 80.0,
+        "K": 75.0,
+        "total": 86.14
+      },
+      "S-08": {
+        "P": 92.59,
+        "D": 80.0,
+        "Q": 80.0,
+        "K": 100.0,
+        "total": 88.04
+      },
+      "S-10": {
+        "P": 96.33,
+        "D": 80.0,
+        "Q": 80.0,
+        "K": 45.0,
+        "total": 81.28
+      }
+    },
+    "backup_pool": [
+      "S-10"
+    ],
+    "watch": [
+      "S-05"
+    ],
+    "eliminated": [
+      "S-01",
+      "S-06",
+      "S-07",
+      "S-09",
+      "S-11",
+      "S-12",
+      "S-13",
+      "S-14"
+    ],
+    "eliminated_reasons": {
+      "S-01": "质量:小批量QC不合格(克重CV=6.2%>5.0%(TS-07)；克重批次77.8g/m²<78(TS-01))",
+      "S-06": "门槛:G5+G6",
+      "S-07": "门槛:G8",
+      "S-09": "门槛:G7",
+      "S-11": "门槛:G1+G3",
+      "S-12": "门槛:G1+G3",
+      "S-13": "门槛:G2+G3+G8",
+      "S-14": "门槛:G4"
+    },
+    "stage_counts": {
+      "appointed": 3,
+      "backup_substitute": 2,
+      "watch": 1,
+      "eliminated": 8,
+      "total": 14
+    }
+  },
+  "premium": {
+    "per_supplier": {
+      "S-02": -0.71,
+      "S-03": 6.67,
+      "S-10": 3.81
+    },
+    "portfolio_total_yuan": 50500.0,
+    "portfolio_weighted_rate": 2.405,
+    "budget_limit_yuan": 100000.0,
+    "within_budget": true,
+    "detail": [
+      {
+        "id": "S-02",
+        "role": "主供A",
+        "share": 0.5,
+        "qty_t": 50.0,
+        "prem_per_t": -150.00000000000364,
+        "amount_yuan": -7500.0,
+        "rate_pct": -0.71
+      },
+      {
+        "id": "S-03",
+        "role": "主供B",
+        "share": 0.3,
+        "qty_t": 30.0,
+        "prem_per_t": 1399.9999999999964,
+        "amount_yuan": 42000.0,
+        "rate_pct": 6.67
+      },
+      {
+        "id": "S-10",
+        "role": "备供C",
+        "share": 0.2,
+        "qty_t": 20.0,
+        "prem_per_t": 799.9999999999964,
+        "amount_yuan": 16000.0,
+        "rate_pct": 3.81
+      }
+    ]
+  },
+  "equations": {
+    "month_tons": "100万包×0.10×10=100吨；180万包→180吨；120万包→120吨",
+    "q4": "100+180+120=400吨",
+    "d11_consume": "180×14/30=84吨",
+    "stock11": "84+16=100吨",
+    "bench_B": "18,750×1.12=21,000元/吨",
+    "price_cap": "21,000×1.08=22,680元/吨",
+    "cap_main": "180×0.5×1.3=117→取整120吨/月",
+    "cap_backup": "180×0.2×1.3=46.8→取整50吨/月",
+    "weights": "40%+25%+20%+15%=100%",
+    "portfolio_premium": "-150×50+1,400×30+800×20=50,500元",
+    "weighted_rate": "50,500÷(100×21,000)=2.40%"
+  },
+  "boundary_cases": [
+    "双11备货100吨=消耗84吨+安全库存16吨；84=180×14/30可复算，16吨为政策缓冲",
+    "S-05质量优异但小批量交付9天>7天窗口→观察名单，时间窗不满足不压缩质量",
+    "S-01现有主供小批量克重CV6.2%>5%+克重77.8<78两项关键项不达标→淘汰，质量门槛不可压缩",
+    "S-08报价22,680=B×1.08恰=溢价上限→G6边界通过但得分第3→递补",
+    "S-01报告13月超期走复验豁免R-03（复验10-02完成在切换窗口前）→G3附条件通过",
+    "溢价率可为负：S-02报价20,850<B=21,000→溢价率-0.71%（折价）",
+    "S-06报价23,200>22,680且MOQ45>40双因→淘汰（G5+G6）"
+  ]
+}

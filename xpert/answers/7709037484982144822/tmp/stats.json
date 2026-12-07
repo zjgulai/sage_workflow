@@ -1,0 +1,160 @@
+{
+  "tid": "7709037484982144822",
+  "incident_id": "INC-2025-1224-009",
+  "scenario": "棉朵BloomBaby圣诞大促夜跨境支付与库存联动故障全链路技术事件证据固化与审计取证",
+  "currency": "USD",
+  "usd_cny_rate": 7.1,
+  "window": {
+    "pst": "2025-12-24 19:15:00.000 ~ 21:40:00.000 PST",
+    "utc": "2025-12-25 03:15:00.000 ~ 05:40:00.000 UTC",
+    "bjt": "2025-12-25 11:15:00.000 ~ 13:40:00.000 BJT",
+    "duration_min": 145,
+    "audit_cutoff_utc": "2025-12-25 18:00:00.000 UTC"
+  },
+  "timeline": {
+    "total_nodes": 16,
+    "ntp_warn_nodes": [
+      "EV-03",
+      "EV-05"
+    ],
+    "order_shifted_nodes": [
+      "EV-03",
+      "EV-05"
+    ],
+    "first_corr_utc": "2025-12-25 02:58:12.435 UTC",
+    "last_corr_utc": "2025-12-25 05:40:00.000 UTC"
+  },
+  "evidence_audit": {
+    "total_items": 22,
+    "mandatory_items": 17,
+    "seal_pass_items": 17,
+    "seal_pass_rate_pct": 77.3,
+    "mandatory_pass_items": 13,
+    "mandatory_pass_rate_pct": 76.5,
+    "archived_items": 20,
+    "hash_match_items": 19,
+    "archived_hash_hit_rate_pct": 95.0,
+    "catalog_hash_hit_rate_pct": 86.4,
+    "hash_mismatch_eids": [
+      "E-011"
+    ],
+    "partial_eids": [
+      "E-003",
+      "E-019"
+    ],
+    "missing_eids": [
+      "E-014",
+      "E-017"
+    ],
+    "retention_bad_eids": [
+      "E-005"
+    ],
+    "retention_pass_rate_pct": 95.5,
+    "sla_late_eids": [
+      "E-004"
+    ],
+    "by_category": {
+      "C1-系统运行与监控日志": {
+        "total": 5,
+        "mandatory": 4,
+        "pass_cnt": 4,
+        "pass_rate": 80.0
+      },
+      "C2-代码变更与发布记录": {
+        "total": 3,
+        "mandatory": 2,
+        "pass_cnt": 3,
+        "pass_rate": 100.0
+      },
+      "C3-数据库与交易快照": {
+        "total": 4,
+        "mandatory": 4,
+        "pass_cnt": 3,
+        "pass_rate": 75.0
+      },
+      "C4-沟通决策与值班指令": {
+        "total": 3,
+        "mandatory": 2,
+        "pass_cnt": 2,
+        "pass_rate": 66.7
+      },
+      "C5-外部平台与三方回执": {
+        "total": 4,
+        "mandatory": 3,
+        "pass_cnt": 2,
+        "pass_rate": 50.0
+      },
+      "C6-客户影响与索赔凭据": {
+        "total": 3,
+        "mandatory": 2,
+        "pass_cnt": 3,
+        "pass_rate": 100.0
+      }
+    }
+  },
+  "sanitization": {
+    "total_samples": 24,
+    "compliant_samples": 19,
+    "violation_samples": 5,
+    "compliance_rate_pct": 79.2,
+    "pci_violation_samples": [
+      "SMP-11",
+      "SMP-14"
+    ],
+    "pci_leak_records": 7,
+    "pii_violation_samples": [
+      "SMP-03",
+      "SMP-05",
+      "SMP-21"
+    ],
+    "pii_leak_records": 25,
+    "total_leak_records": 32,
+    "re_seal_eids": [
+      "E-002",
+      "E-003",
+      "E-009",
+      "E-011",
+      "E-020"
+    ]
+  },
+  "orders": {
+    "total_orders": 16,
+    "total_usd": 5260.8,
+    "total_cny_ref": 37351.68,
+    "complete_orders": 7,
+    "complete_usd": 1430.0,
+    "restricted_orders": 5,
+    "restricted_usd": 1186.8,
+    "broken_orders": 4,
+    "broken_usd": 2644.0,
+    "exposure_usd": 3830.8,
+    "exposure_pct": 72.8
+  },
+  "gaps": {
+    "total_gaps": 14,
+    "p0_count": 4,
+    "p1_count": 5,
+    "p2_count": 5,
+    "p0_ids": [
+      "GAP-E-011-HASH",
+      "GAP-E-011-PCI",
+      "GAP-E-017-MISS",
+      "GAP-E-009-PCI"
+    ],
+    "p1_ids": [
+      "GAP-E-019-PART",
+      "GAP-E-003-PART",
+      "GAP-E-003-PII",
+      "GAP-E-020-PII",
+      "GAP-E-002-PII"
+    ],
+    "p2_ids": [
+      "GAP-E-004-SLA",
+      "GAP-E-005-RET",
+      "GAP-E-014-MISS",
+      "GAP-EV-03-NTP",
+      "GAP-EV-05-NTP"
+    ]
+  },
+  "audit_verdict": "有条件通过 · 暂缓结案归档（需闭环P0/P1追补与脱敏重封存）"
+}

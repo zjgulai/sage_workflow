@@ -1,0 +1,100 @@
+{
+ "approval_type": "存量EU运营延伸·低风险增量审批",
+ "approval_level": "VP级绿色通道",
+ "vp_cap": 1000000,
+ "budget_cap": 600000,
+ "weights": {
+  "市场规模": 0.3,
+  "渠道可达性": 0.25,
+  "合规复用度": 0.25,
+  "物流时效": 0.2
+ },
+ "scores": {
+  "SE": 86.9,
+  "DK": 83.6,
+  "NO": 75.9,
+  "FI": 74.3,
+  "IS": 50.6
+ },
+ "bands": {
+  "SE": "进入",
+  "DK": "进入",
+  "NO": "进入",
+  "FI": "进入",
+  "IS": "暂缓"
+ },
+ "phase_a": {
+  "markets": [
+   "SE",
+   "DK"
+  ],
+  "launch": "2026-05-01",
+  "budget": 309000
+ },
+ "phase_b": {
+  "markets": [
+   "NO",
+   "FI"
+  ],
+  "launch": "2026-08-01",
+  "budget": 253000,
+  "gate": "90天+GMV达成率≥80%+退货率≤8%+店铺评分≥4.5"
+ },
+ "deferred": {
+  "markets": [
+   "IS"
+  ],
+  "reason": "总分<55",
+  "review": "2027-04-01"
+ },
+ "budget": {
+  "phase_a": 309000,
+  "phase_b": 253000,
+  "total": 562000,
+  "headroom": 38000,
+  "within_cap": true
+ },
+ "roi": {
+  "gmv_by_market": {
+   "SE": 560000,
+   "DK": 360000,
+   "NO": 240000,
+   "FI": 220000
+  },
+  "gmv_total": 1380000,
+  "gmv_floor": 1200000,
+  "margin_rate": 0.28,
+  "contrib": 386400,
+  "payback_months": 17.5,
+  "payback_max": 18
+ },
+ "risks": {
+  "scores": {
+   "R-01": 9,
+   "R-02": 12,
+   "R-03": 9,
+   "R-04": 8,
+   "R-05": 6,
+   "R-06": 3
+  },
+  "bands": {
+   "R-01": "黄",
+   "R-02": "黄",
+   "R-03": "黄",
+   "R-04": "黄",
+   "R-05": "绿",
+   "R-06": "绿"
+  },
+  "yellow": 4,
+  "green": 2,
+  "red": 0
+ },
+ "reuse_scores": {
+  "SE": 92,
+  "DK": 92,
+  "NO": 82,
+  "FI": 92,
+  "IS": 82
+ },
+ "closure": "五国=进入4(SE/DK/NO/FI)+暂缓1(IS)；预算562k≤600k；GMV1380k≥1200k；回收期17.5月≤18；无红色风险"
+}

@@ -1,0 +1,242 @@
+{
+  "tid": "7709037367747120939",
+  "scenario": "棉朵BloomBaby抖音日播中场实时商品顺序调整",
+  "sku_count": 14,
+  "pre_windows": 5,
+  "post_windows": 4,
+  "performance_rows": 126,
+  "minute_rows": 110,
+  "final_order": [
+    "FW-80",
+    "BF-150",
+    "NB-DB01",
+    "TK-100",
+    "CM-50",
+    "SC-250",
+    "NB-DB02",
+    "FM-02",
+    "MP-60",
+    "SW-60",
+    "BB-1000",
+    "BS-300",
+    "CM-90",
+    "CS-200"
+  ],
+  "active_moves": [
+    {
+      "time": "20:34:30",
+      "sku": "FW-80",
+      "from_pos": 2,
+      "to_pos": 1
+    },
+    {
+      "time": "20:34:50",
+      "sku": "BF-150",
+      "from_pos": 5,
+      "to_pos": 2
+    },
+    {
+      "time": "20:35:10",
+      "sku": "TK-100",
+      "from_pos": 10,
+      "to_pos": 4
+    },
+    {
+      "time": "20:35:30",
+      "sku": "BS-300",
+      "from_pos": 4,
+      "to_pos": 12
+    }
+  ],
+  "traffic": {
+    "target": 2200,
+    "p4_avg_online": 1960,
+    "p5_avg_online": 1820,
+    "p4_achieve_pct": 89.1,
+    "p5_achieve_pct": 82.7,
+    "peak_drop_pct": 23.5,
+    "trough_to_a4_uplift_pct": 26.9,
+    "pre_last2_avg": 1890.0,
+    "post_last2_avg": 2250.0,
+    "last2_uplift_pct": 19.0,
+    "warning": "黄色预警；无连续5分钟零进场；未触发红色/中断"
+  },
+  "totals": {
+    "pre": {
+      "exposure": 191201,
+      "clicks": 7578,
+      "orders": 935,
+      "gmv": 75364.66,
+      "refund": 1712.65,
+      "ctr_pct": 3.96,
+      "cvr_pct": 12.34,
+      "card_gpm": 394.2,
+      "refund_rate_pct": 2.27
+    },
+    "post": {
+      "exposure": 152684,
+      "clicks": 7025,
+      "orders": 941,
+      "gmv": 72372.32,
+      "refund": 1616.7,
+      "ctr_pct": 4.6,
+      "cvr_pct": 13.4,
+      "card_gpm": 474.0,
+      "refund_rate_pct": 2.23
+    }
+  },
+  "effect": {
+    "gmv_per_window_before": 15072.93,
+    "gmv_per_window_after": 18093.08,
+    "gmv_per_window_uplift_pct": 20.0,
+    "orders_per_window_before": 187.0,
+    "orders_per_window_after": 235.2,
+    "orders_per_window_uplift_pct": 25.8,
+    "ctr_pp": 0.64,
+    "cvr_pp": 1.06,
+    "card_gpm_uplift_pct": 20.3
+  },
+  "up_group": {
+    "skus": [
+      "FW-80",
+      "BF-150",
+      "TK-100"
+    ],
+    "ctr_before_pct": 5.58,
+    "ctr_after_pct": 6.64,
+    "ctr_pp": 1.06,
+    "cvr_before_pct": 14.94,
+    "cvr_after_pct": 15.88,
+    "card_gpm_before": 366.8,
+    "card_gpm_after": 534.3,
+    "card_gpm_uplift_pct": 45.6
+  },
+  "key_sku": {
+    "FW-80": {
+      "initial_pos": 2,
+      "final_pos": 1,
+      "pre_ctr": 5.81,
+      "bench_ctr": 5.1,
+      "ctr_ratio": 1.14,
+      "pre_gpm": 176.0,
+      "bench_gpm": 145.4,
+      "gpm_ratio": 1.21,
+      "pre_cvr": 16.99,
+      "pre_refund_rate": 1.0,
+      "stock_available": 860,
+      "decision": "主动前置"
+    },
+    "BF-150": {
+      "initial_pos": 5,
+      "final_pos": 2,
+      "pre_ctr": 4.9,
+      "bench_ctr": 4.3,
+      "ctr_ratio": 1.14,
+      "pre_gpm": 400.6,
+      "bench_gpm": 329.8,
+      "gpm_ratio": 1.21,
+      "pre_cvr": 13.85,
+      "pre_refund_rate": 1.5,
+      "stock_available": 480,
+      "decision": "主动前置"
+    },
+    "TK-100": {
+      "initial_pos": 10,
+      "final_pos": 4,
+      "pre_ctr": 6.12,
+      "bench_ctr": 4.9,
+      "ctr_ratio": 1.25,
+      "pre_gpm": 729.6,
+      "bench_gpm": 509.4,
+      "gpm_ratio": 1.43,
+      "pre_cvr": 12.05,
+      "pre_refund_rate": 2.0,
+      "stock_available": 380,
+      "decision": "主动前置"
+    },
+    "BS-300": {
+      "initial_pos": 4,
+      "final_pos": 12,
+      "pre_ctr": 2.3,
+      "bench_ctr": 3.9,
+      "ctr_ratio": 0.59,
+      "pre_gpm": 59.5,
+      "bench_gpm": 129.3,
+      "gpm_ratio": 0.46,
+      "pre_cvr": 6.62,
+      "pre_refund_rate": 2.0,
+      "stock_available": 390,
+      "decision": "主动下沉"
+    },
+    "BB-1000": {
+      "initial_pos": 12,
+      "final_pos": 11,
+      "pre_ctr": 2.71,
+      "bench_ctr": 2.4,
+      "ctr_ratio": 1.13,
+      "pre_gpm": 1106.7,
+      "bench_gpm": 819.9,
+      "gpm_ratio": 1.35,
+      "pre_cvr": 4.55,
+      "pre_refund_rate": 4.5,
+      "stock_available": 125,
+      "decision": "高GPM但库存/退款约束，禁止主动进前5"
+    },
+    "CM-90": {
+      "initial_pos": 13,
+      "final_pos": 13,
+      "pre_ctr": 1.81,
+      "bench_ctr": 2.0,
+      "ctr_ratio": 0.9,
+      "pre_gpm": 305.9,
+      "bench_gpm": 255.4,
+      "gpm_ratio": 1.2,
+      "pre_cvr": 4.24,
+      "pre_refund_rate": 6.8,
+      "stock_available": 110,
+      "decision": "退款率超6%质量红线，保留后段"
+    },
+    "CS-200": {
+      "initial_pos": 14,
+      "final_pos": 14,
+      "pre_ctr": 2.11,
+      "bench_ctr": 2.0,
+      "ctr_ratio": 1.05,
+      "pre_gpm": 575.9,
+      "bench_gpm": 461.3,
+      "gpm_ratio": 1.25,
+      "pre_cvr": 3.91,
+      "pre_refund_rate": 3.8,
+      "stock_available": 65,
+      "decision": "可售库存低于80件，禁止前置"
+    },
+    "FM-02": {
+      "initial_pos": 8,
+      "final_pos": 8,
+      "pre_ctr": 3.41,
+      "bench_ctr": 3.0,
+      "ctr_ratio": 1.14,
+      "pre_gpm": 551.2,
+      "bench_gpm": 448.5,
+      "gpm_ratio": 1.23,
+      "pre_cvr": 5.41,
+      "pre_refund_rate": 3.5,
+      "stock_available": 420,
+      "decision": "爆款锚点保持，前移会破坏爆款间隔"
+    }
+  },
+  "rhythm": {
+    "front3_roles": [
+      "引流款",
+      "引流款",
+      "引流款"
+    ],
+    "burst_positions": [
+      4,
+      8,
+      11
+    ],
+    "active_move_count": 4,
+    "adjacent_same_category_count": 0
+  }
+}

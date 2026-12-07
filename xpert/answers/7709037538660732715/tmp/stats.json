@@ -1,0 +1,743 @@
+{
+ "tid": "7709037538660732715",
+ "entity": "棉朵BloomBaby",
+ "legal_entity": "棉朵（上海）母婴科技有限公司",
+ "generated_date": "2026-12-04",
+ "cur_period": "2025-07-01~2026-06-30",
+ "cur_days": 365,
+ "pri_period": "2024-07-01~2025-06-30",
+ "base_date": "2026-07-10",
+ "pri_base_date": "2025-07-10",
+ "scenario": "经销商经营层级划分：8指标加权评分+四层分档+上期迁移+退出观察+区域勾稽+资源建议",
+ "rules": {
+  "indicators": 8,
+  "weights": {
+   "SALES": "0.15",
+   "GROWTH": "0.10",
+   "GP": "0.15",
+   "COVER": "0.15",
+   "TURN": "0.10",
+   "PRICE": "0.10",
+   "PAY": "0.15",
+   "DATA": "0.10"
+  },
+  "weight_sum": "1.00",
+  "targets": {
+   "SALES": "8000000",
+   "GROWTH": "0.15",
+   "GP": "2800000",
+   "COVER": "0.95",
+   "TURN": "6.0",
+   "PRICE": "0.98",
+   "PAY": "0.97",
+   "DATA": "0.98"
+  },
+  "tier_bands": [
+   {
+    "tier": "战略经销商",
+    "lo": "85",
+    "hi": "101",
+    "rule": "综合评分≥85.00"
+   },
+   {
+    "tier": "核心得销商",
+    "lo": "75",
+    "hi": "85",
+    "rule": "75.00≤评分<85.00"
+   },
+   {
+    "tier": "成长经销商",
+    "lo": "65",
+    "hi": "75",
+    "rule": "65.00≤评分<75.00"
+   },
+   {
+    "tier": "观察经销商",
+    "lo": "0",
+    "hi": "65",
+    "rule": "评分<65.00"
+   }
+  ],
+  "exit_score": "55",
+  "score_decimals": 2,
+  "ind_score_decimals": 4,
+  "ratio_decimals": 6,
+  "money_decimals": 2
+ },
+ "pool": {
+  "distributors": 12,
+  "regions": 6,
+  "indicators": 8
+ },
+ "tier": {
+  "distribution": {
+   "战略经销商": 2,
+   "核心得销商": 3,
+   "成长经销商": 4,
+   "观察经销商": 3
+  },
+  "members": {
+   "战略经销商": [
+    "D01",
+    "D02"
+   ],
+   "核心得销商": [
+    "D03",
+    "D04",
+    "D05"
+   ],
+   "成长经销商": [
+    "D06",
+    "D07",
+    "D08",
+    "D09"
+   ],
+   "观察经销商": [
+    "D10",
+    "D11",
+    "D12"
+   ]
+  }
+ },
+ "migration": {
+  "distribution": {
+   "升级": 3,
+   "维持": 5,
+   "降级": 4
+  },
+  "up": [
+   "D01",
+   "D03",
+   "D08"
+  ],
+  "down": [
+   "D05",
+   "D06",
+   "D11",
+   "D12"
+  ],
+  "same": [
+   "D02",
+   "D04",
+   "D07",
+   "D09",
+   "D10"
+  ],
+  "matrix": {
+   "战略经销商": {
+    "战略经销商": 1,
+    "核心得销商": 1,
+    "成长经销商": 0,
+    "观察经销商": 0
+   },
+   "核心得销商": {
+    "战略经销商": 1,
+    "核心得销商": 1,
+    "成长经销商": 1,
+    "观察经销商": 1
+   },
+   "成长经销商": {
+    "战略经销商": 0,
+    "核心得销商": 1,
+    "成长经销商": 2,
+    "观察经销商": 1
+   },
+   "观察经销商": {
+    "战略经销商": 0,
+    "核心得销商": 0,
+    "成长经销商": 1,
+    "观察经销商": 1
+   }
+  }
+ },
+ "exit_watch": {
+  "exit_list": [
+   "D10",
+   "D11"
+  ],
+  "stay_list": [
+   "D12"
+  ],
+  "reasons": {
+   "D10": "连续两期观察经销商",
+   "D11": "本期综合评分54.99≤55.00"
+  },
+  "observe_count": 3
+ },
+ "totals": {
+  "sales": 64335000.0,
+  "prior": 58899809.36,
+  "gross": 21851776.0,
+  "cogs": 43147800.0,
+  "due": 58100000.0,
+  "ontime": 49800964.77,
+  "inv_o": 9950000.0,
+  "inv_c": 10770000.0,
+  "ontime_rate": 0.857159,
+  "avg_score": 72.6,
+  "score_min": 54.99,
+  "score_max": 97.77,
+  "max_score_dealer": "D02",
+  "min_score_dealer": "D11"
+ },
+ "regions": {
+  "华东": {
+   "n": 2,
+   "sales": 15665000.0,
+   "gross": 4817278.0,
+   "due": 17500000.0,
+   "ontime": 15371748.93,
+   "avg_score": 91.39,
+   "tiers": {
+    "战略经销商": 2,
+    "核心得销商": 0,
+    "成长经销商": 0,
+    "观察经销商": 0
+   }
+  },
+  "华北": {
+   "n": 2,
+   "sales": 11360000.0,
+   "gross": 3864128.0,
+   "due": 10500000.0,
+   "ontime": 8837645.97,
+   "avg_score": 77.88,
+   "tiers": {
+    "战略经销商": 0,
+    "核心得销商": 2,
+    "成长经销商": 0,
+    "观察经销商": 0
+   }
+  },
+  "华南": {
+   "n": 2,
+   "sales": 11200000.0,
+   "gross": 3835776.0,
+   "due": 12500000.0,
+   "ontime": 11005051.9,
+   "avg_score": 76.15,
+   "tiers": {
+    "战略经销商": 0,
+    "核心得销商": 1,
+    "成长经销商": 1,
+    "观察经销商": 0
+   }
+  },
+  "华中": {
+   "n": 2,
+   "sales": 9200000.0,
+   "gross": 3360200.0,
+   "due": 7000000.0,
+   "ontime": 5554200.0,
+   "avg_score": 70.35,
+   "tiers": {
+    "战略经销商": 0,
+    "核心得销商": 0,
+    "成长经销商": 2,
+    "观察经销商": 0
+   }
+  },
+  "西南": {
+   "n": 2,
+   "sales": 8800000.0,
+   "gross": 3115344.0,
+   "due": 5400000.0,
+   "ontime": 4602524.3,
+   "avg_score": 61.08,
+   "tiers": {
+    "战略经销商": 0,
+    "核心得销商": 0,
+    "成长经销商": 1,
+    "观察经销商": 1
+   }
+  },
+  "西北": {
+   "n": 2,
+   "sales": 8110000.0,
+   "gross": 2859050.0,
+   "due": 5200000.0,
+   "ontime": 4429793.67,
+   "avg_score": 58.78,
+   "tiers": {
+    "战略经销商": 0,
+    "核心得销商": 0,
+    "成长经销商": 0,
+    "观察经销商": 2
+   }
+  }
+ },
+ "boundary_cases": {
+  "D01": "综合评分恰=85.00→战略（战略下限恰压线）",
+  "D03": "综合评分恰=75.00→核心（核心下限恰压线）",
+  "D06": "综合评分恰=74.99→成长（核心下限下侧恰压线）",
+  "D09": "综合评分恰=65.00→成长（成长下限恰压线）",
+  "D11": "综合评分恰=54.99→观察且≤55→退出观察名单（条件②）"
+ },
+ "formula_verification": {
+  "formula_cells": 637,
+  "cached_formula_nodes": 637,
+  "cache_errors": 0,
+  "semantic_errors": 0,
+  "zero_error": true,
+  "semantic_zero_error": true
+ },
+ "files": {
+  "attachments": [
+   "附件01_经销商经营层级评估任务总账.xlsx",
+   "附件02_经销商经营评分与分层规范.xlsx",
+   "附件03_经销商主数据与上期层级评定.xlsx",
+   "附件04_经销商经营指标明细台账.xlsx",
+   "附件05_区域市场潜力与政策约束.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_经销商经营层级评估方案.xlsx",
+  "attachment_count": 5,
+  "deliverable_count": 1
+ },
+ "items": [
+  {
+   "code": "D01",
+   "name": "上海棉禾商贸有限公司",
+   "region": "华东",
+   "years": 8,
+   "prior_tier": "核心得销商",
+   "prior_score": 78.4,
+   "sales": 7040000.0,
+   "prior_sales": 6162809.36,
+   "margin": 0.3182,
+   "growth": 0.142336,
+   "gross": 2240128.0,
+   "cover": 0.808,
+   "turn": 5.1,
+   "price": 0.862,
+   "pay": 0.760094,
+   "data": 0.833333,
+   "scores": {
+    "SALES": 88.0,
+    "GROWTH": 94.8907,
+    "GP": 80.0046,
+    "COVER": 85.0526,
+    "TURN": 85.0,
+    "PRICE": 87.9592,
+    "PAY": 78.3602,
+    "DATA": 85.034
+   },
+   "score": 85.0,
+   "tier": "战略经销商",
+   "mig": "升级",
+   "exit": "否",
+   "weak": "PAY",
+   "weak_name": "回款及时",
+   "stay": ""
+  },
+  {
+   "code": "D02",
+   "name": "杭州优婴实业有限公司",
+   "region": "华东",
+   "years": 7,
+   "prior_tier": "战略经销商",
+   "prior_score": 86.5,
+   "sales": 8625000.0,
+   "prior_sales": 7500000.0,
+   "margin": 0.2988,
+   "growth": 0.15,
+   "gross": 2577150.0,
+   "cover": 0.9125,
+   "turn": 6.0,
+   "price": 0.95,
+   "pay": 0.978,
+   "data": 0.966667,
+   "scores": {
+    "SALES": 100.0,
+    "GROWTH": 100.0,
+    "GP": 92.0411,
+    "COVER": 96.0526,
+    "TURN": 100.0,
+    "PRICE": 96.9388,
+    "PAY": 100.0,
+    "DATA": 98.6395
+   },
+   "score": 97.77,
+   "tier": "战略经销商",
+   "mig": "维持",
+   "exit": "否",
+   "weak": "GP",
+   "weak_name": "毛利贡献",
+   "stay": ""
+  },
+  {
+   "code": "D03",
+   "name": "北京康贝商贸有限公司",
+   "region": "华北",
+   "years": 6,
+   "prior_tier": "成长经销商",
+   "prior_score": 71.2,
+   "sales": 5760000.0,
+   "prior_sales": 5140000.0,
+   "margin": 0.3403,
+   "growth": 0.120623,
+   "gross": 1960128.0,
+   "cover": 0.7125,
+   "turn": 4.2,
+   "price": 0.735417,
+   "pay": 0.825255,
+   "data": 0.7,
+   "scores": {
+    "SALES": 72.0,
+    "GROWTH": 80.4153,
+    "GP": 70.0046,
+    "COVER": 75.0,
+    "TURN": 70.0,
+    "PRICE": 75.0426,
+    "PAY": 85.0778,
+    "DATA": 71.4286
+   },
+   "score": 75.0,
+   "tier": "核心得销商",
+   "mig": "升级",
+   "exit": "否",
+   "weak": "TURN",
+   "weak_name": "库存周转",
+   "stay": ""
+  },
+  {
+   "code": "D04",
+   "name": "济南惠民母婴连锁有限公司",
+   "region": "华北",
+   "years": 5,
+   "prior_tier": "核心得销商",
+   "prior_score": 76.8,
+   "sales": 5600000.0,
+   "prior_sales": 5035000.0,
+   "margin": 0.34,
+   "growth": 0.112214,
+   "gross": 1904000.0,
+   "cover": 0.95,
+   "turn": 4.32,
+   "price": 0.9,
+   "pay": 0.854,
+   "data": 0.783333,
+   "scores": {
+    "SALES": 70.0,
+    "GROWTH": 74.8093,
+    "GP": 68.0,
+    "COVER": 100.0,
+    "TURN": 72.0,
+    "PRICE": 91.8367,
+    "PAY": 88.0412,
+    "DATA": 79.9319
+   },
+   "score": 80.76,
+   "tier": "核心得销商",
+   "mig": "维持",
+   "exit": "否",
+   "weak": "GP",
+   "weak_name": "毛利贡献",
+   "stay": ""
+  },
+  {
+   "code": "D05",
+   "name": "广州乐安商贸有限公司",
+   "region": "华南",
+   "years": 9,
+   "prior_tier": "战略经销商",
+   "prior_score": 85.2,
+   "sales": 5280000.0,
+   "prior_sales": 4780000.0,
+   "margin": 0.3447,
+   "growth": 0.104603,
+   "gross": 1820016.0,
+   "cover": 0.76,
+   "turn": 4.5,
+   "price": 0.803636,
+   "pay": 0.97,
+   "data": 0.783333,
+   "scores": {
+    "SALES": 66.0,
+    "GROWTH": 69.7353,
+    "GP": 65.0006,
+    "COVER": 80.0,
+    "TURN": 75.0,
+    "PRICE": 82.0037,
+    "PAY": 100.0,
+    "DATA": 79.9319
+   },
+   "score": 77.32,
+   "tier": "核心得销商",
+   "mig": "降级",
+   "exit": "否",
+   "weak": "GP",
+   "weak_name": "毛利贡献",
+   "stay": ""
+  },
+  {
+   "code": "D06",
+   "name": "深圳美婴供应链有限公司",
+   "region": "华南",
+   "years": 4,
+   "prior_tier": "核心得销商",
+   "prior_score": 76.1,
+   "sales": 5920000.0,
+   "prior_sales": 5302000.0,
+   "margin": 0.3405,
+   "growth": 0.11656,
+   "gross": 2015760.0,
+   "cover": 0.722917,
+   "turn": 4.2,
+   "price": 0.725,
+   "pay": 0.766373,
+   "data": 0.75,
+   "scores": {
+    "SALES": 74.0,
+    "GROWTH": 77.7067,
+    "GP": 71.9914,
+    "COVER": 76.0965,
+    "TURN": 70.0,
+    "PRICE": 73.9796,
+    "PAY": 79.0075,
+    "DATA": 76.5306
+   },
+   "score": 74.99,
+   "tier": "成长经销商",
+   "mig": "降级",
+   "exit": "否",
+   "weak": "TURN",
+   "weak_name": "库存周转",
+   "stay": ""
+  },
+  {
+   "code": "D07",
+   "name": "武汉欣婴实业有限公司",
+   "region": "华中",
+   "years": 6,
+   "prior_tier": "成长经销商",
+   "prior_score": 69.5,
+   "sales": 4800000.0,
+   "prior_sales": 4333000.0,
+   "margin": 0.3617,
+   "growth": 0.107778,
+   "gross": 1736160.0,
+   "cover": 0.646512,
+   "turn": 3.9,
+   "price": 0.98,
+   "pay": 0.825,
+   "data": 0.683333,
+   "scores": {
+    "SALES": 60.0,
+    "GROWTH": 71.852,
+    "GP": 62.0057,
+    "COVER": 68.0539,
+    "TURN": 65.0,
+    "PRICE": 100.0,
+    "PAY": 85.0515,
+    "DATA": 69.7279
+   },
+   "score": 71.92,
+   "tier": "成长经销商",
+   "mig": "维持",
+   "exit": "否",
+   "weak": "SALES",
+   "weak_name": "销售规模",
+   "stay": ""
+  },
+  {
+   "code": "D08",
+   "name": "长沙康泰商贸有限公司",
+   "region": "华中",
+   "years": 3,
+   "prior_tier": "观察经销商",
+   "prior_score": 63.2,
+   "sales": 4400000.0,
+   "prior_sales": 3993000.0,
+   "margin": 0.3691,
+   "growth": 0.101928,
+   "gross": 1624040.0,
+   "cover": 0.58913,
+   "turn": 3.6,
+   "price": 0.8,
+   "pay": 0.756,
+   "data": 0.966667,
+   "scores": {
+    "SALES": 55.0,
+    "GROWTH": 67.952,
+    "GP": 58.0014,
+    "COVER": 62.0137,
+    "TURN": 60.0,
+    "PRICE": 81.6327,
+    "PAY": 77.9381,
+    "DATA": 98.6395
+   },
+   "score": 68.77,
+   "tier": "成长经销商",
+   "mig": "升级",
+   "exit": "否",
+   "weak": "SALES",
+   "weak_name": "销售规模",
+   "stay": ""
+  },
+  {
+   "code": "D09",
+   "name": "成都佳贝商贸有限公司",
+   "region": "西南",
+   "years": 5,
+   "prior_tier": "成长经销商",
+   "prior_score": 66.8,
+   "sales": 4640000.0,
+   "prior_sales": 4246000.0,
+   "margin": 0.3621,
+   "growth": 0.092793,
+   "gross": 1680144.0,
+   "cover": 0.589583,
+   "turn": 3.48,
+   "price": 0.628,
+   "pay": 0.88233,
+   "data": 0.583333,
+   "scores": {
+    "SALES": 58.0,
+    "GROWTH": 61.862,
+    "GP": 60.0051,
+    "COVER": 62.0614,
+    "TURN": 58.0,
+    "PRICE": 64.0816,
+    "PAY": 90.9619,
+    "DATA": 59.5238
+   },
+   "score": 65.0,
+   "tier": "成长经销商",
+   "mig": "维持",
+   "exit": "否",
+   "weak": "SALES",
+   "weak_name": "销售规模",
+   "stay": ""
+  },
+  {
+   "code": "D10",
+   "name": "重庆联婴实业有限公司",
+   "region": "西南",
+   "years": 7,
+   "prior_tier": "观察经销商",
+   "prior_score": 61.4,
+   "sales": 4160000.0,
+   "prior_sales": 4380000.0,
+   "margin": 0.345,
+   "growth": -0.050228,
+   "gross": 1435200.0,
+   "cover": 0.55,
+   "turn": 3.3,
+   "price": 0.8,
+   "pay": 0.82,
+   "data": 0.65,
+   "scores": {
+    "SALES": 52.0,
+    "GROWTH": 0.0,
+    "GP": 51.2571,
+    "COVER": 57.8947,
+    "TURN": 55.0,
+    "PRICE": 81.6327,
+    "PAY": 84.5361,
+    "DATA": 66.3265
+   },
+   "score": 57.15,
+   "tier": "观察经销商",
+   "mig": "维持",
+   "exit": "是",
+   "weak": "GROWTH",
+   "weak_name": "增长率",
+   "stay": ""
+  },
+  {
+   "code": "D11",
+   "name": "西安禾苗商贸有限公司",
+   "region": "西北",
+   "years": 4,
+   "prior_tier": "成长经销商",
+   "prior_score": 68.9,
+   "sales": 4110000.0,
+   "prior_sales": 4348000.0,
+   "margin": 0.355,
+   "growth": -0.054738,
+   "gross": 1459050.0,
+   "cover": 0.475,
+   "turn": 3.12,
+   "price": 0.675,
+   "pay": 0.955361,
+   "data": 0.5,
+   "scores": {
+    "SALES": 51.375,
+    "GROWTH": 0.0,
+    "GP": 52.1089,
+    "COVER": 50.0,
+    "TURN": 52.0,
+    "PRICE": 68.8776,
+    "PAY": 98.4908,
+    "DATA": 51.0204
+   },
+   "score": 54.99,
+   "tier": "观察经销商",
+   "mig": "降级",
+   "exit": "是",
+   "weak": "GROWTH",
+   "weak_name": "增长率",
+   "stay": ""
+  },
+  {
+   "code": "D12",
+   "name": "兰州润泽商贸有限公司",
+   "region": "西北",
+   "years": 3,
+   "prior_tier": "核心得销商",
+   "prior_score": 77.3,
+   "sales": 4000000.0,
+   "prior_sales": 3680000.0,
+   "margin": 0.35,
+   "growth": 0.086957,
+   "gross": 1400000.0,
+   "cover": 0.57,
+   "turn": 3.3,
+   "price": 0.78,
+   "pay": 0.776,
+   "data": 0.716667,
+   "scores": {
+    "SALES": 50.0,
+    "GROWTH": 57.9713,
+    "GP": 50.0,
+    "COVER": 60.0,
+    "TURN": 55.0,
+    "PRICE": 79.5918,
+    "PAY": 80.0,
+    "DATA": 73.1293
+   },
+   "score": 62.57,
+   "tier": "观察经销商",
+   "mig": "降级",
+   "exit": "否",
+   "weak": "SALES",
+   "weak_name": "销售规模",
+   "stay": "留观整改"
+  }
+ ],
+ "assertions": {
+  "distributor_count_is_12": true,
+  "region_count_is_6": true,
+  "indicator_count_is_8": true,
+  "weight_sum_is_1": true,
+  "score_cells_is_96": true,
+  "tier_sum_is_12": true,
+  "tier_dist_is_2345": true,
+  "mig_sum_is_12": true,
+  "mig_dist_is_345": true,
+  "exit_plus_stay_is_observe": true,
+  "exit_count_is_2": true,
+  "stay_count_is_1": true,
+  "boundary_hits_is_5": true,
+  "region_amount_closure": true,
+  "region_count_closure": true,
+  "mig_matrix_closure": true,
+  "attachment_count_is_5": true,
+  "deliverable_count_is_1": true,
+  "attachments_formula_free": true,
+  "formula_zero_error": true,
+  "formula_cache_count_matches": true,
+  "formula_semantics_zero_error": true,
+  "banned_token_scan_clean": true
+ }
+}

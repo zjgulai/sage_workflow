@@ -1,0 +1,341 @@
+{
+ "tid": "7709037487876312895",
+ "entity": "棉朵BloomBaby",
+ "legal_entity": "棉朵（上海）母婴科技有限公司",
+ "warehouse": "棉朵BloomBaby华东退货仓（上海）",
+ "generated_date": "2026-12-04",
+ "period_start": "2026-03-01",
+ "period_end": "2026-03-31",
+ "verify_date": "2026-04-05",
+ "open_stock_date": "2026-03-01",
+ "scenario": "换货/补发联动库存核验：退货入库↔换货出库联动+占用释放+六桶库存滚动+状态一致性核验",
+ "differentiation": "与同波T2区隔：T2=退货回库上架四态流转状态机；本题=换货/补发联动库存闭环核验",
+ "sku": {
+  "total": 12,
+  "categories": 6,
+  "per_category": {
+   "纸尿裤": 2,
+   "喂养用品": 2,
+   "器皿用品": 2,
+   "洗护用品": 2,
+   "服饰寝居": 2,
+   "玩具益智": 2
+  }
+ },
+ "orders": {
+  "total": 96,
+  "exchange": 64,
+  "replenish": 32,
+  "ex_recorded": {
+   "已完成": 45,
+   "待出库": 8,
+   "退货在途": 3,
+   "已取消": 2,
+   "挂起核实": 6
+  },
+  "ex_derived": {
+   "已完成": 44,
+   "待出库": 9,
+   "退货在途": 3,
+   "已取消": 2,
+   "挂起核实": 6
+  },
+  "rp_recorded": {
+   "已出库": 28,
+   "已取消": 2,
+   "待出库": 2
+  },
+  "rp_derived": {
+   "已出库": 27,
+   "待出库": 3,
+   "已取消": 2
+  },
+  "anomalies": {
+   "exchange": [
+    "EX2026-3007"
+   ],
+   "replenish": [
+    "RP2026-4005"
+   ]
+  },
+  "channels": {
+   "天猫旗舰店": 25,
+   "微信小程序": 12,
+   "抖音小店": 14,
+   "京东自营": 29,
+   "线下门店": 16
+  },
+  "reasons": {
+   "漏发": 12,
+   "错发": 10,
+   "破损": 6,
+   "赠品缺失": 4
+  }
+ },
+ "flows": {
+  "inbound": 59,
+  "outbound": 71,
+  "occupancy": 171,
+  "inbound_qty": 73,
+  "outbound_qty": 109,
+  "outbound_ex": 62,
+  "outbound_rp": 47,
+  "occupancy_increase": 96,
+  "occupancy_release": 75
+ },
+ "diff_verdict": {
+  "一致": 44,
+  "短少容差内": 9,
+  "不适用": 5,
+  "短少超差": 3,
+  "多收": 3
+ },
+ "disposition": {
+  "可售回架": 33,
+  "报废": 10,
+  "返修": 4,
+  "残品": 10,
+  "无实物": 2
+ },
+ "boundary_cases": {
+  "diff_zero": "diff=0判一致",
+  "diff_minus1": "diff=-1且实收≥1判短少容差内",
+  "diff_minus1_zero": "diff=-1且实收=0判短少超差",
+  "diff_plus": "diff≥+1判多收挂起",
+  "t0_ship": "出库日=签收日判通过",
+  "same_sku_exchange": "退货SKU=换货SKU",
+  "qty_diff": "换货数量≠RMA数量",
+  "linked_rma": "补发关联RMA先发后收",
+  "status_field_anomaly": "记录状态≠事实推导状态（2张判例）"
+ },
+ "inventory": {
+  "per_sku": {
+   "MD-DP-S": {
+    "open_sell": 320,
+    "open_occ": 22,
+    "end_sell": 320,
+    "end_occ": 25,
+    "end_transit": 0,
+    "end_res": 10,
+    "end_scrap": 5,
+    "end_rep": 5,
+    "sell_in": 7,
+    "out_ex": 4,
+    "out_rp": 3,
+    "out_total": 7
+   },
+   "MD-DP-M": {
+    "open_sell": 380,
+    "open_occ": 26,
+    "end_sell": 361,
+    "end_occ": 27,
+    "end_transit": 0,
+    "end_res": 12,
+    "end_scrap": 8,
+    "end_rep": 5,
+    "sell_in": 3,
+    "out_ex": 12,
+    "out_rp": 10,
+    "out_total": 22
+   },
+   "MD-FD-1": {
+    "open_sell": 150,
+    "open_occ": 12,
+    "end_sell": 147,
+    "end_occ": 14,
+    "end_transit": 2,
+    "end_res": 4,
+    "end_scrap": 3,
+    "end_rep": 2,
+    "sell_in": 1,
+    "out_ex": 3,
+    "out_rp": 1,
+    "out_total": 4
+   },
+   "MD-FD-2": {
+    "open_sell": 210,
+    "open_occ": 15,
+    "end_sell": 204,
+    "end_occ": 18,
+    "end_transit": 0,
+    "end_res": 7,
+    "end_scrap": 3,
+    "end_rep": 2,
+    "sell_in": 1,
+    "out_ex": 1,
+    "out_rp": 6,
+    "out_total": 7
+   },
+   "MD-BB-1": {
+    "open_sell": 180,
+    "open_occ": 14,
+    "end_sell": 171,
+    "end_occ": 14,
+    "end_transit": 0,
+    "end_res": 6,
+    "end_scrap": 5,
+    "end_rep": 2,
+    "sell_in": 6,
+    "out_ex": 11,
+    "out_rp": 4,
+    "out_total": 15
+   },
+   "MD-BB-2": {
+    "open_sell": 260,
+    "open_occ": 18,
+    "end_sell": 254,
+    "end_occ": 22,
+    "end_transit": 0,
+    "end_res": 8,
+    "end_scrap": 5,
+    "end_rep": 5,
+    "sell_in": 5,
+    "out_ex": 5,
+    "out_rp": 6,
+    "out_total": 11
+   },
+   "MD-WP-1": {
+    "open_sell": 420,
+    "open_occ": 30,
+    "end_sell": 419,
+    "end_occ": 30,
+    "end_transit": 0,
+    "end_res": 12,
+    "end_scrap": 6,
+    "end_rep": 4,
+    "sell_in": 6,
+    "out_ex": 5,
+    "out_rp": 2,
+    "out_total": 7
+   },
+   "MD-WP-2": {
+    "open_sell": 140,
+    "open_occ": 10,
+    "end_sell": 128,
+    "end_occ": 19,
+    "end_transit": 1,
+    "end_res": 4,
+    "end_scrap": 4,
+    "end_rep": 2,
+    "sell_in": 3,
+    "out_ex": 8,
+    "out_rp": 7,
+    "out_total": 15
+   },
+   "MD-AP-1": {
+    "open_sell": 160,
+    "open_occ": 12,
+    "end_sell": 154,
+    "end_occ": 12,
+    "end_transit": 0,
+    "end_res": 7,
+    "end_scrap": 3,
+    "end_rep": 2,
+    "sell_in": 0,
+    "out_ex": 6,
+    "out_rp": 0,
+    "out_total": 6
+   },
+   "MD-SL-1": {
+    "open_sell": 90,
+    "open_occ": 8,
+    "end_sell": 88,
+    "end_occ": 10,
+    "end_transit": 0,
+    "end_res": 3,
+    "end_scrap": 2,
+    "end_rep": 1,
+    "sell_in": 2,
+    "out_ex": 2,
+    "out_rp": 2,
+    "out_total": 4
+   },
+   "MD-TY-1": {
+    "open_sell": 200,
+    "open_occ": 16,
+    "end_sell": 201,
+    "end_occ": 18,
+    "end_transit": 0,
+    "end_res": 6,
+    "end_scrap": 3,
+    "end_rep": 3,
+    "sell_in": 7,
+    "out_ex": 3,
+    "out_rp": 3,
+    "out_total": 6
+   },
+   "MD-TY-2": {
+    "open_sell": 170,
+    "open_occ": 14,
+    "end_sell": 165,
+    "end_occ": 19,
+    "end_transit": 2,
+    "end_res": 6,
+    "end_scrap": 8,
+    "end_rep": 2,
+    "sell_in": 0,
+    "out_ex": 2,
+    "out_rp": 3,
+    "out_total": 5
+   }
+  },
+  "totals": {
+   "end_sell": 2612,
+   "end_occ": 228,
+   "end_transit": 5,
+   "end_res": 85,
+   "end_scrap": 55,
+   "end_rep": 35
+  }
+ },
+ "financial": {
+  "inbound_qty": 73,
+  "inbound_amount": 3440.0,
+  "outbound_qty": 109,
+  "outbound_amount": 6511.9,
+  "net_outflow_amount": 3071.9,
+  "sellable_closure": 0.0
+ },
+ "formula_verification": {
+  "formula_cells": 1868,
+  "cached_formula_nodes": 1868,
+  "cache_errors": 0,
+  "semantic_errors": 0,
+  "zero_error": true,
+  "semantic_zero_error": true
+ },
+ "files": {
+  "attachments": [
+   "附件01_换货补发联动任务总账.xlsx",
+   "附件02_换货补发联动规则规范.xlsx",
+   "附件03_换货补发订单明细台账.xlsx",
+   "附件04_库存与占用流水台账.xlsx",
+   "附件05_质检分级与渠道政策证据.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_换货补发联动库存核验与更新方案.xlsx",
+  "attachment_count": 5,
+  "deliverable_count": 1
+ },
+ "assertions": {
+  "order_total_is_96": true,
+  "ex_count_is_64": true,
+  "rp_count_is_32": true,
+  "inbound_flows_59": true,
+  "inbound_eq_signed": true,
+  "outbound_flows_71": true,
+  "outbound_eq_shipped": true,
+  "occ_flows_171": true,
+  "occ_net_closure": true,
+  "transit_closure": true,
+  "sellable_positive": true,
+  "status_anomalies_2": true,
+  "linked_rma_8": true,
+  "financial_closure": true,
+  "attachment_count_is_5": true,
+  "deliverable_count_is_1": true,
+  "formula_zero_error": true,
+  "formula_cache_count_matches": true,
+  "formula_semantics_zero_error": true,
+  "banned_token_scan_clean": true
+ }
+}

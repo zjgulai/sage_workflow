@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "tid": "7709037497003560747",
+    "brand": "棉朵BloomBaby",
+    "baseline_date": "2026-01-15",
+    "supply_window": "2026-02-01~2026-06-30",
+    "correction_deadline": "2026-02-05",
+    "license_warn_days": 120,
+    "report_warn_days": 90,
+    "report_valid_months": 24
+  },
+  "suppliers": {
+    "total": 10,
+    "pass": [
+      "FCM-01",
+      "FCM-06",
+      "FCM-10"
+    ],
+    "correction": [
+      "FCM-02",
+      "FCM-03",
+      "FCM-04",
+      "FCM-09"
+    ],
+    "veto": [
+      "FCM-05",
+      "FCM-07",
+      "FCM-08"
+    ],
+    "counts": {
+      "pass": 3,
+      "correction": 4,
+      "veto": 3
+    },
+    "qty_by_grade": {
+      "pass": 46000,
+      "correction": 65000,
+      "veto": 32000
+    }
+  },
+  "license": {
+    "official_valid_count": 9,
+    "scope_full_count": 9,
+    "valid_scope_full_count": 8,
+    "warning_count": 1,
+    "fcm02_days_to_expiry": 95,
+    "scope_violation": {
+      "FCM-05": {
+        "missing_products": [
+          "奶瓶"
+        ],
+        "missing_materials": []
+      }
+    },
+    "forged_or_invalid": [
+      "FCM-07"
+    ]
+  },
+  "reports": {
+    "total": 13,
+    "valid_at_baseline": 12,
+    "expired_at_baseline": [
+      "R0801"
+    ],
+    "warning": [
+      {
+        "report_id": "R0201",
+        "valid_until": "2026-04-05",
+        "days_to_expiry": 80
+      }
+    ],
+    "standard_ok_count": 12,
+    "cma_valid_count": 13,
+    "cnas_valid_count": 12,
+    "valid_until": {
+      "R0101": "2026-08-09",
+      "R0102": "2026-09-04",
+      "R0201": "2026-04-05",
+      "R0301": "2026-11-19",
+      "R0401": "2026-10-14",
+      "R0501": "2027-02-28",
+      "R0601": "2026-09-09",
+      "R0701": "2027-01-09",
+      "R0801": "2025-12-20",
+      "R0901": "2026-10-31",
+      "R0902": "2026-12-04",
+      "R1001": "2027-02-14",
+      "R1002": "2027-01-19"
+    },
+    "r0801_days_to_expiry": -26
+  },
+  "batches": {
+    "total_batches": 19,
+    "total_qty": 143000,
+    "linked_count": 18,
+    "linked_rate_pct": 94.7,
+    "effective_count": 14,
+    "effective_rate_pct": 73.7,
+    "missing_link": [
+      "B0903"
+    ],
+    "expired_report_still_supplied": [
+      {
+        "batch_id": "B0801",
+        "supplier_id": "FCM-08",
+        "ship_date": "2026-01-06",
+        "qty": 5000
+      },
+      {
+        "batch_id": "B0802",
+        "supplier_id": "FCM-08",
+        "ship_date": "2026-01-13",
+        "qty": 7000
+      }
+    ],
+    "expired_report_still_supplied_qty": 12000
+  },
+  "disposition": {
+    "affected_batches": {
+      "FCM-01": [],
+      "FCM-02": [],
+      "FCM-03": [
+        "B0301",
+        "B0302"
+      ],
+      "FCM-04": [],
+      "FCM-05": [
+        "B0501"
+      ],
+      "FCM-06": [],
+      "FCM-07": [
+        "B0701"
+      ],
+      "FCM-08": [
+        "B0801",
+        "B0802"
+      ],
+      "FCM-09": [
+        "B0903"
+      ],
+      "FCM-10": []
+    },
+    "affected_qty": {
+      "FCM-01": 0,
+      "FCM-02": 0,
+      "FCM-03": 14000,
+      "FCM-04": 0,
+      "FCM-05": 12000,
+      "FCM-06": 0,
+      "FCM-07": 8000,
+      "FCM-08": 12000,
+      "FCM-09": 4000,
+      "FCM-10": 0
+    },
+    "veto_freeze_qty": 32000,
+    "correction_hold_qty": 18000,
+    "immediate_control_qty": 50000,
+    "immediate_control_rate_pct": 35.0
+  },
+  "recall": {
+    "unresolved_count": 0,
+    "closed_non_safety_count": 1,
+    "closed_cases": [
+      "FCM-06"
+    ]
+  },
+  "correction_items": {
+    "FCM-02": [
+      "C-LIC-EXP",
+      "C-RPT-EXP"
+    ],
+    "FCM-03": [
+      "C-STD"
+    ],
+    "FCM-04": [
+      "C-CNAS"
+    ],
+    "FCM-09": [
+      "C-BATCH-LINK"
+    ]
+  },
+  "veto_items": {
+    "FCM-05": [
+      "V2"
+    ],
+    "FCM-07": [
+      "V1"
+    ],
+    "FCM-08": [
+      "V3"
+    ]
+  }
+}

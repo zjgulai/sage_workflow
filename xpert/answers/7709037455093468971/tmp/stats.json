@@ -1,0 +1,318 @@
+{
+  "tid": "7709037455093468971",
+  "incident_id": "INC-20251212-REC",
+  "scenario": "棉朵BloomBaby双12大促主库切换后6小时黄金观察期核心微服务恢复监控",
+  "observation_window": "2025-12-12 22:00 ~ 2025-12-13 04:00",
+  "currency": "CNY",
+  "windows_per_service": 24,
+  "total_timeseries_rows": 96,
+  "services": {
+    "SVC-OMS": {
+      "name": "OMS订单中台",
+      "tier": "Tier-0",
+      "pass_windows": 20,
+      "pass_rate_pct": 83.3,
+      "stage1_pass": 5,
+      "stage2_pass": 7,
+      "stage3_pass": 8,
+      "stage3_pass_rate_pct": 100.0,
+      "last4_pass": 4,
+      "max_streak": 15,
+      "trailing_streak": 15,
+      "bounce_count": 0,
+      "bounces": [],
+      "minor_glitches": [
+        {
+          "wid": "W09",
+          "span": "00:00-00:15",
+          "pre_glitch_streak": 5
+        }
+      ],
+      "w24_avail_pct": 99.9692,
+      "w24_p99_ms": 212,
+      "w24_backlog": 42,
+      "max_backlog_limit": 200,
+      "w24_dlq": 0,
+      "stage3_max_cpu_pct": 44.2,
+      "stage3_max_db_pool_pct": 50.2,
+      "overall_avail_pct": 99.9098,
+      "total_requests": 688500,
+      "total_failed_requests": 621
+    },
+    "SVC-PAY": {
+      "name": "微信/支付宝支付回调",
+      "tier": "Tier-0",
+      "pass_windows": 23,
+      "pass_rate_pct": 95.8,
+      "stage1_pass": 7,
+      "stage2_pass": 8,
+      "stage3_pass": 8,
+      "stage3_pass_rate_pct": 100.0,
+      "last4_pass": 4,
+      "max_streak": 23,
+      "trailing_streak": 23,
+      "bounce_count": 0,
+      "bounces": [],
+      "minor_glitches": [],
+      "w24_avail_pct": 99.9778,
+      "w24_p99_ms": 132,
+      "w24_backlog": 18,
+      "max_backlog_limit": 100,
+      "w24_dlq": 0,
+      "stage3_max_cpu_pct": 35.1,
+      "stage3_max_db_pool_pct": 41.8,
+      "overall_avail_pct": 99.963,
+      "total_requests": 723500,
+      "total_failed_requests": 268
+    },
+    "SVC-INV": {
+      "name": "全渠道库存扣减",
+      "tier": "Tier-0",
+      "pass_windows": 15,
+      "pass_rate_pct": 62.5,
+      "stage1_pass": 4,
+      "stage2_pass": 4,
+      "stage3_pass": 7,
+      "stage3_pass_rate_pct": 87.5,
+      "last4_pass": 4,
+      "max_streak": 6,
+      "trailing_streak": 6,
+      "bounce_count": 1,
+      "bounces": [
+        {
+          "start_wid": "W11",
+          "end_wid": "W14",
+          "time_range": "00:30~01:30",
+          "length_windows": 4,
+          "pre_bounce_streak": 6,
+          "severe_redline": true
+        }
+      ],
+      "minor_glitches": [
+        {
+          "wid": "W18",
+          "span": "02:15-02:30",
+          "pre_glitch_streak": 3
+        }
+      ],
+      "w24_avail_pct": 99.9583,
+      "w24_p99_ms": 155,
+      "w24_backlog": 92,
+      "max_backlog_limit": 150,
+      "w24_dlq": 6,
+      "stage3_max_cpu_pct": 64.8,
+      "stage3_max_db_pool_pct": 71.2,
+      "overall_avail_pct": 99.7965,
+      "total_requests": 1111000,
+      "total_failed_requests": 2261
+    },
+    "SVC-MINI": {
+      "name": "微信小程序详情页",
+      "tier": "Tier-1",
+      "pass_windows": 20,
+      "pass_rate_pct": 83.3,
+      "stage1_pass": 5,
+      "stage2_pass": 7,
+      "stage3_pass": 8,
+      "stage3_pass_rate_pct": 100.0,
+      "last4_pass": 4,
+      "max_streak": 15,
+      "trailing_streak": 15,
+      "bounce_count": 1,
+      "bounces": [
+        {
+          "start_wid": "W08",
+          "end_wid": "W09",
+          "time_range": "23:45~00:15",
+          "length_windows": 2,
+          "pre_bounce_streak": 5,
+          "severe_redline": true
+        }
+      ],
+      "minor_glitches": [],
+      "w24_avail_pct": 99.9391,
+      "w24_p99_ms": 295,
+      "w24_backlog": 12,
+      "max_backlog_limit": 500,
+      "w24_dlq": 0,
+      "stage3_max_cpu_pct": 38.4,
+      "stage3_max_db_pool_pct": 40.8,
+      "overall_avail_pct": 99.8223,
+      "total_requests": 1298500,
+      "total_failed_requests": 2308
+    }
+  },
+  "alerts": {
+    "raw_total": 28,
+    "excluded_drill": 2,
+    "excluded_duplicate": 1,
+    "valid_total": 25,
+    "valid_cleared": 24,
+    "valid_uncleared": 1,
+    "uncleared_p1": 0,
+    "uncleared_p2": 1,
+    "uncleared_ids": [
+      "ALT-027"
+    ],
+    "clearance_rate_pct": 96.0,
+    "mttr_min": 31.9
+  },
+  "stage3_emergency_ops_count": 0,
+  "gates": {
+    "G1": {
+      "passed": false,
+      "name": "末尾连续稳态与全期达标率门禁",
+      "actual": "SVC-PAY(23窗/95.8%)、SVC-OMS(15窗/83.3%)、SVC-MINI(15窗/83.3%)达标；SVC-INV末尾仅6窗且全期15/24=62.5%"
+    },
+    "G2": {
+      "passed": false,
+      "name": "实时积压收敛与死信清零门禁",
+      "actual": "4服务实时积压全部<=阈值(SVC-INV=92<=150)，但SVC-INV仍有6条死信待核销重放"
+    },
+    "G3": {
+      "passed": true,
+      "name": "阶段3资源水位冗余门禁",
+      "actual": "阶段3全服务单窗最高CPU=64.8%<=70.0%，最高DB连接池=71.2%<=75.0%"
+    },
+    "G4": {
+      "passed": true,
+      "name": "有效告警消警与高危清零门禁",
+      "actual": "剔除3条噪声后有效25条已消警24条(96.0%)，遗留P1=0条、P2=1条(ALT-027)"
+    },
+    "G5": {
+      "passed": true,
+      "name": "收口期无P1应急干预与零反弹门禁",
+      "actual": "02:00-04:00 P1应急干预=0次，最后4窗4服务全部4/4达标无反弹"
+    }
+  },
+  "gates_passed_count": 3,
+  "gates_failed_ids": [
+    "G1",
+    "G2"
+  ],
+  "decision": "延长观察",
+  "loss": {
+    "currency": "CNY",
+    "direct_affected_orders": 1141,
+    "direct_canceled_orders": 122,
+    "direct_payout_cny": 16260.0,
+    "direct_gmv_loss_cny": 39458.0,
+    "direct_total_loss_cny": 55718.0,
+    "potential_mini_affected_visits": 294,
+    "potential_mini_lost_orders": 70,
+    "potential_mini_gmv_cny": 53936.0,
+    "by_service": {
+      "SVC-OMS": {
+        "affected_orders": 336,
+        "canceled_orders": 8,
+        "payout_cny": 2730.0,
+        "gmv_loss_cny": 5260.0,
+        "direct_total_cny": 7990.0,
+        "potential_gmv_cny": 0.0
+      },
+      "SVC-PAY": {
+        "affected_orders": 70,
+        "canceled_orders": 6,
+        "payout_cny": 730.0,
+        "gmv_loss_cny": 1290.0,
+        "direct_total_cny": 2020.0,
+        "potential_gmv_cny": 0.0
+      },
+      "SVC-INV": {
+        "affected_orders": 735,
+        "canceled_orders": 108,
+        "payout_cny": 12800.0,
+        "gmv_loss_cny": 32908.0,
+        "direct_total_cny": 45708.0,
+        "potential_gmv_cny": 0.0
+      },
+      "SVC-MINI": {
+        "affected_orders": 294,
+        "canceled_orders": 70,
+        "payout_cny": 0.0,
+        "gmv_loss_cny": 0.0,
+        "direct_total_cny": 0.0,
+        "potential_gmv_cny": 53936.0
+      }
+    },
+    "by_channel": {
+      "天猫旗舰店": {
+        "affected": 325,
+        "canceled": 52,
+        "payout": 5650.0,
+        "gmv_loss": 14252.0,
+        "total": 19902.0
+      },
+      "微信小程序": {
+        "affected": 340,
+        "canceled": 43,
+        "payout": 4740.0,
+        "gmv_loss": 10790.0,
+        "total": 15530.0
+      },
+      "京东自营": {
+        "affected": 150,
+        "canceled": 3,
+        "payout": 1170.0,
+        "gmv_loss": 4170.0,
+        "total": 5340.0
+      },
+      "SH-S01云仓": {
+        "affected": 140,
+        "canceled": 17,
+        "payout": 2960.0,
+        "gmv_loss": 8594.0,
+        "total": 11554.0
+      },
+      "CD-S01云仓": {
+        "affected": 186,
+        "canceled": 7,
+        "payout": 1740.0,
+        "gmv_loss": 1652.0,
+        "total": 3392.0
+      }
+    },
+    "by_type": {
+      "严重超时(>60min)": {
+        "caliber": "直接业务损失",
+        "affected": 310,
+        "canceled": 35,
+        "payout": 6200.0,
+        "gmv_loss": 19748.0,
+        "total": 25948.0
+      },
+      "延迟履约(15-60min)": {
+        "caliber": "直接业务损失",
+        "affected": 572,
+        "canceled": 0,
+        "payout": 2860.0,
+        "gmv_loss": 0.0,
+        "total": 2860.0
+      },
+      "支付回调超时退单": {
+        "caliber": "直接业务损失",
+        "affected": 38,
+        "canceled": 6,
+        "payout": 570.0,
+        "gmv_loss": 1290.0,
+        "total": 1860.0
+      },
+      "库存超卖锁单回滚": {
+        "caliber": "直接业务损失",
+        "affected": 221,
+        "canceled": 81,
+        "payout": 6630.0,
+        "gmv_loss": 18420.0,
+        "total": 25050.0
+      },
+      "详情页白屏跳转流失": {
+        "caliber": "潜在导购跳失参考",
+        "affected": 294,
+        "canceled": 70,
+        "payout": 0.0,
+        "gmv_loss": 53936.0,
+        "total": 53936.0
+      }
+    }
+  }
+}

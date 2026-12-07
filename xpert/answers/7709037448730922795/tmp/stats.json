@@ -1,0 +1,197 @@
+{
+  "tid": "7709037448730922795",
+  "scenario": "棉朵BloomBaby会员体系贡献评估：会员vs非会员复购/客单/频次/LTV同口径对比+自选择偏差分层控制+增量归因+权益成本摘要",
+  "meta": {
+    "meta_hit": false,
+    "ability_options": "",
+    "ability_pick": [],
+    "note": "P2题，skill_desc/roles/ability_options留空，领题后回填"
+  },
+  "windows": {
+    "W": "2024-11-01~2025-10-31(365d)",
+    "B": "2023-11-01~2024-10-31(366d)",
+    "report_date": "2025-11-01"
+  },
+  "rules": {
+    "strata": {
+      "L0": "B期无消费记录（新客）",
+      "S1": "B期低消费 0<GMV<800",
+      "S2": "B期中消费 800≤GMV<3000",
+      "S3": "B期高消费 GMV≥3000"
+    },
+    "tenures": {
+      "T1": "新会员 入会≤90天",
+      "T2": "成长会员 入会91~365天",
+      "T3": "老会员 入会>365天"
+    },
+    "attrib_factor": 0.7,
+    "margin_rate": 0.3
+  },
+  "cohorts": {
+    "nonmembers": {
+      "n": 41260,
+      "orders": 74542,
+      "gmv": 58780000,
+      "rep": 17121,
+      "ltv_ann": 1424.6,
+      "freq_ann": 1.807,
+      "rep_rate": 0.415,
+      "aov": 788.5
+    },
+    "members": {
+      "n": 40200,
+      "orders": 93228,
+      "gmv": 100230000,
+      "rep": 23569,
+      "ltv_ann": 4839.5,
+      "freq_ann": 5.36,
+      "rep_rate": 0.5863,
+      "aov": 1075.1
+    },
+    "members_t3": {
+      "n": 15720,
+      "ltv_ann": 3602.4,
+      "freq_ann": 2.962,
+      "rep_rate": 0.7523,
+      "aov": 1216.3
+    },
+    "members_t2": {
+      "n": 14220,
+      "ltv_ann": 3256.5,
+      "freq_ann": 3.277,
+      "rep_rate": 0.5632
+    },
+    "members_t1": {
+      "n": 10260,
+      "ltv_ann": 8929.0,
+      "freq_ann": 11.924,
+      "rep_rate": 0.364,
+      "note": "窗口≤90天，仅描述不入归因"
+    }
+  },
+  "composition": {
+    "非会员": {
+      "L0": 0.2012,
+      "S1": 0.3936,
+      "S2": 0.2874,
+      "S3": 0.1178
+    },
+    "会员": {
+      "L0": 0.2234,
+      "S1": 0.1796,
+      "S2": 0.3458,
+      "S3": 0.2512
+    }
+  },
+  "compare_t3_vs_nm": {
+    "ltv_ann": {
+      "member": 3602.4,
+      "nonmember": 1424.6,
+      "gap": 2177.8,
+      "gap_pct": 152.9
+    },
+    "rep_rate": {
+      "member": 0.7523,
+      "nonmember": 0.415
+    },
+    "freq_ann": {
+      "member": 2.962,
+      "nonmember": 1.807
+    },
+    "aov": {
+      "member": 1216.3,
+      "nonmember": 788.5
+    },
+    "stratified_ltv_gap": {
+      "L0": 702.4,
+      "S1": 900.0,
+      "S2": 507.0,
+      "S3": 1827.1
+    }
+  },
+  "attribution": {
+    "method_a_total_t3": 17072490.0,
+    "method_b_total_t2": 19391336.0,
+    "gross_increment_gmv": 36463826.0,
+    "conservative_increment_gmv": 25524678.0,
+    "increment_margin_30pct": 7657403.0,
+    "net_contribution": 6041724.0,
+    "method_a_by_stratum": {
+      "L0": {
+        "n": 180,
+        "d_ltv": 702.4,
+        "d_gmv": 126434.0
+      },
+      "S1": {
+        "n": 3120,
+        "d_ltv": 900.0,
+        "d_gmv": 2808000.0
+      },
+      "S2": {
+        "n": 6480,
+        "d_ltv": 507.0,
+        "d_gmv": 3285167.0
+      },
+      "S3": {
+        "n": 5940,
+        "d_ltv": 1827.1,
+        "d_gmv": 10852889.0
+      }
+    },
+    "method_b_by_stratum": {
+      "L0": {
+        "n": 2940,
+        "d_ltv_did": 1107.4,
+        "d_freq_did": 1.52,
+        "d_gmv": 3255834.0
+      },
+      "S1": {
+        "n": 2860,
+        "d_ltv_did": 572.3,
+        "d_freq_did": 1.064,
+        "d_gmv": 1636762.0
+      },
+      "S2": {
+        "n": 5240,
+        "d_ltv_did": 983.4,
+        "d_freq_did": 1.071,
+        "d_gmv": 5153120.0
+      },
+      "S3": {
+        "n": 3180,
+        "d_ltv_did": 2938.9,
+        "d_freq_did": 1.574,
+        "d_gmv": 9345620.0
+      }
+    }
+  },
+  "cost": {
+    "total_cost": 1615679.0,
+    "benefits": {
+      "B-01": 288000.0,
+      "B-02": 892864.0,
+      "B-03": 75335.0,
+      "B-04": 127800.0,
+      "B-05": 231680.0
+    },
+    "registered_members": 68500,
+    "sleeping_members": 28300
+  },
+  "equations": {
+    "ltv_ann": "年化LTV=窗口GMV÷n÷窗口天数×365",
+    "freq_ann": "年化频次=窗口订单÷n÷窗口天数×365",
+    "method_a": "增量GMV_A=Σ_s n_T3,s×(MB_T3,s年化LTV-NM_s年化LTV)",
+    "method_b": "增量GMV_B=Σ_s n_T2,s×[(MB_T2 W年化LTV-B年化LTV)-(NM_s W年化LTV-B年化LTV)]",
+    "conservative": "可归因增量=(17072490.0+19391336.0)×0.7",
+    "net": "净贡献=增量GMV×0.7×0.30-权益总成本"
+  },
+  "boundary_cases": [
+    "T3老会员B期已是会员期，其B指标不用于DiD（DiD仅T2，B期全部入会前）",
+    "T1新会员窗口≤90天，年化LTV受短窗口放大，不入归因仅描述",
+    "T2复购率为窗口口径（91~365天不等），不与365天口径直接比较",
+    "分层后同层LTV差仍为正但显著小于raw差，自选择偏差使raw差不可直接归因",
+    "会员专属活动（ACT-01~04）未单独剔除订单，保守系数0.7覆盖混杂",
+    "权益成本=近12月实发口径，增量GMV=归因年化口径，量级对齐明细属T6",
+    "增量归因给可归因下限区间，不作因果断言（相关性≠因果，EV-14）"
+  ]
+}

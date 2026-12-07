@@ -1,0 +1,144 @@
+{
+  "tid": "7709037511326699318",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "generated": "2026-12-12",
+  "period": "2026-12-01~2026-12-12",
+  "period_days": 12,
+  "skus": 32,
+  "roles": 5,
+  "positions": 3,
+  "sku_days": 356,
+  "ledger_rows": 676,
+  "total_gmv": 2809809.2,
+  "total_orders": 33398,
+  "total_commission": 235846.87,
+  "total_margin": 1090560.62,
+  "total_qc_cost": 436249.41,
+  "total_net": 418464.34,
+  "net_rate": 0.14893,
+  "total_cons": 19853,
+  "day_scores": {
+    "2026-12-01": {
+      "score": 84.6,
+      "grade": "关注"
+    },
+    "2026-12-02": {
+      "score": 88.8,
+      "grade": "健康"
+    },
+    "2026-12-03": {
+      "score": 89.5,
+      "grade": "健康"
+    },
+    "2026-12-04": {
+      "score": 87.5,
+      "grade": "健康"
+    },
+    "2026-12-05": {
+      "score": 89.5,
+      "grade": "健康"
+    },
+    "2026-12-06": {
+      "score": 89.3,
+      "grade": "健康"
+    },
+    "2026-12-07": {
+      "score": 81.2,
+      "grade": "关注"
+    },
+    "2026-12-08": {
+      "score": 88.6,
+      "grade": "健康"
+    },
+    "2026-12-09": {
+      "score": 87.6,
+      "grade": "健康"
+    },
+    "2026-12-10": {
+      "score": 87.6,
+      "grade": "健康"
+    },
+    "2026-12-11": {
+      "score": 84.7,
+      "grade": "关注"
+    },
+    "2026-12-12": {
+      "score": 82.9,
+      "grade": "关注"
+    }
+  },
+  "score_dist": {
+    "关注": 4,
+    "健康": 8
+  },
+  "avg_score": 86.8,
+  "min_score_day": "2026-12-07",
+  "max_score_day": "2026-12-03",
+  "warn_sku_days": 8,
+  "stockout_sku_days": 1,
+  "conflict_sku_days": 35,
+  "floor_conflicts": 9,
+  "spread_conflicts": 26,
+  "boundary_cover_eq_safe": 1,
+  "exact_boundary_case": {
+    "sku": "SKU-1022",
+    "day_index": 9,
+    "opening": 629,
+    "target_closing": 240,
+    "safe": 6
+  },
+  "pair_period": {
+    "直播间×短视频": {
+      "inter": 72,
+      "union": 356,
+      "overlap": 0.202247,
+      "comp": 0.797753
+    },
+    "直播间×商城": {
+      "inter": 248,
+      "union": 320,
+      "overlap": 0.775,
+      "comp": 0.225
+    },
+    "短视频×商城": {
+      "inter": 0,
+      "union": 356,
+      "overlap": 0.0,
+      "comp": 1.0
+    }
+  },
+  "attachments": [
+    "附件01_双12货盘监控任务总账.xlsx",
+    "附件02_货盘角色坑位与指标口径规范.xlsx",
+    "附件03_每日货盘监控明细台账.xlsx",
+    "附件04_SKU档案与阵地排期.xlsx",
+    "附件05_健康评分与判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_双12抖音直播货盘健康监控底稿.xlsx",
+  "assertions": {
+    "period_days_eq_12": true,
+    "skus_eq_32": true,
+    "sku_days_eq_356": true,
+    "ledger_rows_eq_676": true,
+    "roles_all_days_ge_4": true,
+    "full_roles_mid_days": true,
+    "gmv_closure_lt_001": true,
+    "closure_sheet_all_zero": true,
+    "warn_exists": true,
+    "stockout_exists": true,
+    "conflict_exists": true,
+    "floor_conflict_exists": true,
+    "boundary_case_exact": true,
+    "vm_pair_fully_complementary": true,
+    "all_scores_in_range": true,
+    "grades_valid": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 9513,
+    "cached_formula_nodes": 9513,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

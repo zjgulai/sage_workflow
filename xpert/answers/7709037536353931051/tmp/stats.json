@@ -1,0 +1,412 @@
+{
+ "tid": "7709037536353931051",
+ "entity": "棉朵BloomBaby",
+ "legal_entity": "棉朵（上海）母婴科技有限公司",
+ "quarter": "2025Q4",
+ "generated_date": "2026-12-03",
+ "review_date": "2026-01-16",
+ "data_freeze": "2026-01-09",
+ "param_effective": "2026-01-26",
+ "scenario": "2025Q4季度需求预测误差复盘：三版本并行预测版本对比+品类分层归因+参数调整建议",
+ "differentiation": "与T6(7709037491400101686)区隔：T6=月度执行误差评估(按月MAPE/Bias分SKU分层支持当月纠偏)；本题=季度模型版本对比复盘(版本间对比/品类分层/参数建议)，统计口径不同",
+ "versions": {
+  "V1": {
+   "name": "V1 基线模型",
+   "status": "冻结基线·影子运行",
+   "release": "2025-06-30"
+  },
+  "V2": {
+   "name": "V2 季节修正模型",
+   "status": "现行生产版本",
+   "release": "2025-07-01"
+  },
+  "V3": {
+   "name": "V3 大促系数模型",
+   "status": "现行生产版本",
+   "release": "2025-11-10"
+  }
+ },
+ "months": [
+  {
+   "month": "2025-10",
+   "type": "常规月",
+   "promo": "无",
+   "switch": "否",
+   "scope": "纳入"
+  },
+  {
+   "month": "2025-11",
+   "type": "大促月",
+   "promo": "双11(11-11~11-13)",
+   "switch": "是",
+   "scope": "剔除观察"
+  },
+  {
+   "month": "2025-12",
+   "type": "大促月",
+   "promo": "双12(12-12~12-14)",
+   "switch": "否",
+   "scope": "纳入"
+  }
+ ],
+ "batch_scope": {
+  "total_skus": 48,
+  "sku_month_rows": 144,
+  "included_sku_months": 96,
+  "excluded_sku_months": 48,
+  "categories": {
+   "婴童洗护": 8,
+   "喂养用品": 8,
+   "益智玩具": 8,
+   "寝居用品": 8,
+   "出行用品": 8,
+   "棉品服饰": 8
+  },
+  "tiers": {
+   "畅销": 12,
+   "平销": 18,
+   "长尾": 18
+  },
+  "per_category_sku_months": {
+   "婴童洗护": 16,
+   "喂养用品": 16,
+   "益智玩具": 16,
+   "寝居用品": 16,
+   "出行用品": 16,
+   "棉品服饰": 16
+  }
+ },
+ "version_month_metrics": {
+  "V1_常规月": {
+   "n": 48,
+   "actual": 7516,
+   "abs_err": 232,
+   "signed": -108,
+   "mape": 0.030867,
+   "bias": -0.014369,
+   "amt_abs_wan": 2.53,
+   "amt_net_wan": -0.97,
+   "sales_wan": 74.82
+  },
+  "V1_大促月": {
+   "n": 48,
+   "actual": 11638,
+   "abs_err": 4219,
+   "signed": -4219,
+   "mape": 0.362519,
+   "bias": -0.362519,
+   "amt_abs_wan": 41.87,
+   "amt_net_wan": -41.87,
+   "sales_wan": 115.87
+  },
+  "V1_切换月观察": {
+   "n": 48,
+   "actual": 12888,
+   "abs_err": 5479,
+   "signed": -5479,
+   "mape": 0.425124,
+   "bias": -0.425124,
+   "amt_abs_wan": 54.31,
+   "amt_net_wan": -54.31,
+   "sales_wan": 128.23
+  },
+  "V1_纳入合计": {
+   "n": 96,
+   "actual": 19154,
+   "abs_err": 4451,
+   "signed": -4327,
+   "mape": 0.23238,
+   "bias": -0.225906,
+   "amt_abs_wan": 44.41,
+   "amt_net_wan": -42.84,
+   "sales_wan": 190.69
+  },
+  "V2_常规月": {
+   "n": 48,
+   "actual": 7516,
+   "abs_err": 137,
+   "signed": 107,
+   "mape": 0.018228,
+   "bias": 0.014236,
+   "amt_abs_wan": 1.35,
+   "amt_net_wan": 1.11,
+   "sales_wan": 74.82
+  },
+  "V2_大促月": {
+   "n": 48,
+   "actual": 11638,
+   "abs_err": 1417,
+   "signed": -1417,
+   "mape": 0.121756,
+   "bias": -0.121756,
+   "amt_abs_wan": 14.33,
+   "amt_net_wan": -14.33,
+   "sales_wan": 115.87
+  },
+  "V2_切换月观察": {
+   "n": 48,
+   "actual": 12888,
+   "abs_err": 2035,
+   "signed": -2035,
+   "mape": 0.157899,
+   "bias": -0.157899,
+   "amt_abs_wan": 20.27,
+   "amt_net_wan": -20.27,
+   "sales_wan": 128.23
+  },
+  "V2_纳入合计": {
+   "n": 96,
+   "actual": 19154,
+   "abs_err": 1554,
+   "signed": -1310,
+   "mape": 0.081132,
+   "bias": -0.068393,
+   "amt_abs_wan": 15.68,
+   "amt_net_wan": -13.22,
+   "sales_wan": 190.69
+  },
+  "V3_常规月": {
+   "n": 48,
+   "actual": 7516,
+   "abs_err": 168,
+   "signed": 106,
+   "mape": 0.022352,
+   "bias": 0.014103,
+   "amt_abs_wan": 1.66,
+   "amt_net_wan": 1.08,
+   "sales_wan": 74.82
+  },
+  "V3_大促月": {
+   "n": 48,
+   "actual": 11638,
+   "abs_err": 337,
+   "signed": -147,
+   "mape": 0.028957,
+   "bias": -0.012631,
+   "amt_abs_wan": 3.63,
+   "amt_net_wan": -1.75,
+   "sales_wan": 115.87
+  },
+  "V3_切换月观察": {
+   "n": 48,
+   "actual": 12888,
+   "abs_err": 247,
+   "signed": -89,
+   "mape": 0.019165,
+   "bias": -0.006906,
+   "amt_abs_wan": 2.59,
+   "amt_net_wan": -0.88,
+   "sales_wan": 128.23
+  },
+  "V3_纳入合计": {
+   "n": 96,
+   "actual": 19154,
+   "abs_err": 505,
+   "signed": -41,
+   "mape": 0.026365,
+   "bias": -0.002141,
+   "amt_abs_wan": 5.29,
+   "amt_net_wan": -0.67,
+   "sales_wan": 190.69
+  }
+ },
+ "pooled_counterfactual": {
+  "V1": {
+   "mape": 0.309906,
+   "abs_err": 9930
+  },
+  "V2": {
+   "mape": 0.112009,
+   "abs_err": 3589
+  },
+  "V3": {
+   "mape": 0.023469,
+   "abs_err": 752
+  }
+ },
+ "category_attribution": {
+  "V1": {
+   "total_abs_err": 4451,
+   "contributions": {
+    "婴童洗护": 0.181083,
+    "喂养用品": 0.297911,
+    "益智玩具": 0.165356,
+    "寝居用品": 0.127162,
+    "出行用品": 0.068973,
+    "棉品服饰": 0.159515
+   },
+   "triggered": {
+    "喂养用品": 0.297911
+   },
+   "closure": true
+  },
+  "V2": {
+   "total_abs_err": 1554,
+   "contributions": {
+    "婴童洗护": 0.173102,
+    "喂养用品": 0.259974,
+    "益智玩具": 0.166023,
+    "寝居用品": 0.140283,
+    "出行用品": 0.093308,
+    "棉品服饰": 0.16731
+   },
+   "triggered": {
+    "喂养用品": 0.259974
+   },
+   "closure": true
+  },
+  "V3": {
+   "total_abs_err": 505,
+   "contributions": {
+    "婴童洗护": 0.130693,
+    "喂养用品": 0.19604,
+    "益智玩具": 0.2,
+    "寝居用品": 0.184158,
+    "出行用品": 0.154455,
+    "棉品服饰": 0.134653
+   },
+   "triggered": {
+    "益智玩具": 0.2
+   },
+   "closure": true
+  }
+ },
+ "boundary_cases": {
+  "switch_month_exclusion": "2025-11剔除48个SKU月，仅观察",
+  "contribution_exact_line": "V3×益智玩具=0.200000恰压线触发专项归因",
+  "promo_regular_separation": "常规月vs大促月分列；V1合并MAPE=0.309906掩盖大促月0.362519",
+  "max_sku_month_error_rate": {
+   "sku": "SKU26-018",
+   "cat": "益智玩具",
+   "month": "2025-12",
+   "version": "V1",
+   "rate": 0.460938,
+   "forecast": 138,
+   "actual": 256
+  },
+  "top_amount_deviation_skus": [
+   {
+    "sku": "SKU26-025",
+    "cat": "寝居用品",
+    "month": "2025-12",
+    "net_wan": -0.28
+   },
+   {
+    "sku": "SKU26-033",
+    "cat": "出行用品",
+    "month": "2025-12",
+    "net_wan": -0.24
+   },
+   {
+    "sku": "SKU26-034",
+    "cat": "出行用品",
+    "month": "2025-12",
+    "net_wan": -0.23
+   }
+  ]
+ },
+ "parameter_adjustments": {
+  "v3_coef": {
+   "婴童洗护": {
+    "current": 1.12,
+    "suggested": 1.12,
+    "adj_pct": 0.0,
+    "bias_dec": 0.002264
+   },
+   "喂养用品": {
+    "current": 1.14,
+    "suggested": 1.14,
+    "adj_pct": 0.0,
+    "bias_dec": 0.015542
+   },
+   "益智玩具": {
+    "current": 1.16,
+    "suggested": 1.16,
+    "adj_pct": 0.0,
+    "bias_dec": -0.015337
+   },
+   "寝居用品": {
+    "current": 1.1,
+    "suggested": 1.144,
+    "adj_pct": 4.0,
+    "bias_dec": -0.039551
+   },
+   "出行用品": {
+    "current": 1.08,
+    "suggested": 1.157,
+    "adj_pct": 7.13,
+    "bias_dec": -0.071274
+   },
+   "棉品服饰": {
+    "current": 1.11,
+    "suggested": 1.135,
+    "adj_pct": 2.252,
+    "bias_dec": -0.022415
+   }
+  },
+  "v3_coef_changed": {
+   "寝居用品": 1.144,
+   "出行用品": 1.157,
+   "棉品服饰": 1.135
+  },
+  "sku_manual_review": [
+   "SKU26-025",
+   "SKU26-033",
+   "SKU26-034"
+  ],
+  "process_params": [
+   "PAR-PROC-01",
+   "PAR-PROC-02",
+   "PAR-PROC-03",
+   "PAR-PROC-04"
+  ],
+  "effective": "2026-01-26"
+ },
+ "financial_wan": {
+  "V1_amt_abs": 44.41,
+  "V2_amt_abs": 15.68,
+  "V3_amt_abs": 5.29,
+  "V1_amt_net": -42.84,
+  "V2_amt_net": -13.22,
+  "V3_amt_net": -0.67,
+  "closure_difference": 0.0
+ },
+ "formula_verification": {
+  "formula_cells": 2127,
+  "cached_formula_nodes": 2127,
+  "cache_errors": 0,
+  "semantic_errors": 0,
+  "zero_error": true,
+  "semantic_zero_error": true
+ },
+ "files": {
+  "attachments": [
+   "附件01_评估批次SKU主数据与版本台账.xlsx",
+   "附件02_模型版本参数台账.xlsx",
+   "附件03_SKU月度预测与实际销量台账.xlsx",
+   "附件04_品类结构与大促日历.xlsx",
+   "附件05_误差指标与评估规则矩阵.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_2025Q4需求预测误差季度复盘报告.xlsx",
+  "attachment_count": 5,
+  "deliverable_count": 1
+ },
+ "assertions": {
+  "total_sku_months_144": true,
+  "included_96": true,
+  "excluded_48": true,
+  "per_version_included_96": true,
+  "per_cat_included_16": true,
+  "contribution_tuned_exact": true,
+  "contribution_closure_all": true,
+  "switch_month_excluded": true,
+  "v1_promo_month_over_threshold": true,
+  "v3_coef_adjustments_present": true,
+  "attachment_count_is_5": true,
+  "deliverable_count_is_1": true,
+  "formula_zero_error": true,
+  "formula_cache_count_matches": true,
+  "formula_semantics_zero_error": true,
+  "banned_token_scan_clean": true
+ }
+}

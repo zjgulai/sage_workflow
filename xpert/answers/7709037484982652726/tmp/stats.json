@@ -1,0 +1,127 @@
+{
+  "tid": "7709037484982652726",
+  "entity": "棉朵BloomBaby",
+  "scan_date": "2026-04-06",
+  "scan_end": "2026-04-19",
+  "horizon_days": 14,
+  "warehouses": 6,
+  "skus": 8,
+  "scan_rows": 48,
+  "water_counts": {
+    "gap": 19,
+    "surplus": 16,
+    "balanced": 13
+  },
+  "total_gap_units": 6347,
+  "total_surplus_units": 7590,
+  "gap_cases": 595,
+  "release_cases": 690,
+  "rounded_gap_units": 6408,
+  "pair_candidates": 38,
+  "route_candidates": 58,
+  "screen_pass": 21,
+  "screen_reject": 37,
+  "screen_rejections": {
+    "时效超窗": 17,
+    "成本率超限": 18,
+    "路径停运": 2,
+    "批次不符": 0
+  },
+  "opportunity_count": 13,
+  "transfer_cases": 374,
+  "transfer_units": 4369,
+  "transfer_value": 139487.6,
+  "freight_cost": 5562.0,
+  "margin_protection": 46298.58,
+  "weighted_cost_ratio": 0.039875,
+  "benefit_cost_ratio": 8.324088,
+  "transfer_coverage_of_rounded_gap": 0.681804,
+  "deficit_status_counts": {
+    "full": 9,
+    "partial": 2,
+    "unpaired": 8
+  },
+  "unmet_cases": 221,
+  "unmet_rounded_units": 2039,
+  "priority_counts": {
+    "P0 紧急": 9,
+    "P1 高优先": 2,
+    "P2 常规": 2
+  },
+  "top_opportunities": [
+    {
+      "id": "OPP-001",
+      "sku": "BB-BED-SET",
+      "src": "WH-NJ",
+      "dst": "WH-SH",
+      "qty": 75,
+      "score": 77.37,
+      "priority": "P0 紧急"
+    },
+    {
+      "id": "OPP-002",
+      "sku": "BB-DIA-NB",
+      "src": "WH-SH",
+      "dst": "WH-HZ",
+      "qty": 420,
+      "score": 76.91,
+      "priority": "P0 紧急"
+    },
+    {
+      "id": "OPP-003",
+      "sku": "BB-TOY-BLK",
+      "src": "WH-SZ",
+      "dst": "WH-HZ",
+      "qty": 168,
+      "score": 71.79,
+      "priority": "P0 紧急"
+    }
+  ],
+  "attachments": [
+    "附件01_跨仓调拨机会扫描任务总账.xlsx",
+    "附件02_SKU需求与库存政策.xlsx",
+    "附件03_多仓库存水位台账.xlsx",
+    "附件04_仓间调拨路径成本时效表.xlsx",
+    "附件05_调拨机会识别与初筛规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_跨仓调拨机会识别底稿.xlsx",
+  "file_sizes": {
+    "attachments/附件01_跨仓调拨机会扫描任务总账.xlsx": 7472,
+    "attachments/附件02_SKU需求与库存政策.xlsx": 10810,
+    "attachments/附件03_多仓库存水位台账.xlsx": 9843,
+    "attachments/附件04_仓间调拨路径成本时效表.xlsx": 10085,
+    "attachments/附件05_调拨机会识别与初筛规范.xlsx": 8316,
+    "deliverables/棉朵BloomBaby_跨仓调拨机会识别底稿.xlsx": 56362
+  },
+  "formula_verification": {
+    "formula_nodes": 1963,
+    "cached_formula_nodes": 1963,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  },
+  "closure": {
+    "checks": 12,
+    "passed": 12,
+    "max_abs_diff": 0,
+    "amount_reconciliation_diff": 0.0
+  },
+  "assertions": {
+    "scan_rows_eq_48": true,
+    "water_counts_exact": true,
+    "gap_surplus_units_exact": true,
+    "case_closure_exact": true,
+    "pair_route_counts_exact": true,
+    "screen_counts_exact": true,
+    "opportunity_count_eq_13": true,
+    "transfer_cases_units_exact": true,
+    "amounts_exact": true,
+    "deficit_status_exact": true,
+    "unmet_units_exact": true,
+    "priority_counts_exact": true,
+    "closure_all_zero": true,
+    "formula_cache_complete": true,
+    "semantic_recheck_clean": true,
+    "banned_token_scan_clean": true,
+    "no_pycache_or_ds_store": true
+  }
+}

@@ -1,0 +1,184 @@
+{
+ "brand": "棉朵BloomBaby",
+ "version": "V1.0",
+ "kickoff": "2025-11-03",
+ "cutoff": "2025-12-17",
+ "committee": "2025-12-19",
+ "first_shipment": "2026-01-30",
+ "scope": {
+  "suppliers": 3,
+  "items_total": 27,
+  "committee_items": 24,
+  "pre_shipment_items": 3,
+  "countries": [
+   "日本",
+   "德国",
+   "越南"
+  ]
+ },
+ "completeness": {
+  "raw_received_committee": 14,
+  "raw_received_pct": 58.3,
+  "accepted_archive": 5,
+  "accepted_pct": 20.8,
+  "action_required": 19,
+  "action_type_counts": {
+   "缺失补齐": 10,
+   "翻译认证": 2,
+   "有效期风险": 5,
+   "字段/翻译修正": 2
+  }
+ },
+ "translation_auth": {
+  "translated_documents": 23,
+  "auth_documents": 8,
+  "pages_total": 98,
+  "pages_committee": 95,
+  "key_fields_committee": 150,
+  "key_fields_all": 168,
+  "translation_seal_cost": 12335,
+  "apostille_documents": 6,
+  "consular_documents": 2
+ },
+ "costs": {
+  "committee_cost": 25125,
+  "pre_shipment_cost": 1080,
+  "grand_cost": 26205,
+  "by_supplier": {
+   "SUP-JP-001": {
+    "committee": 8275,
+    "pre_shipment": 365
+   },
+   "SUP-DE-002": {
+    "committee": 9540,
+    "pre_shipment": 405
+   },
+   "SUP-VN-003": {
+    "committee": 7310,
+    "pre_shipment": 310
+   }
+  },
+  "stage_costs": {
+   "SUP-JP-001": {
+    "证照签发/更新": 1580,
+    "当地公证": 1140,
+    "认证/加签与代理": 1160,
+    "国际寄送": 420,
+    "翻译与盖章": 3975
+   },
+   "SUP-DE-002": {
+    "证照签发/更新": 1420,
+    "当地公证": 1380,
+    "认证/加签与代理": 1430,
+    "国际寄送": 480,
+    "翻译与盖章": 4830
+   },
+   "SUP-VN-003": {
+    "证照签发/更新": 1290,
+    "当地公证": 600,
+    "认证/加签与代理": 2160,
+    "国际寄送": 380,
+    "翻译与盖章": 2880
+   }
+  }
+ },
+ "timeline": {
+  "SUP-JP-001": {
+   "cycle_bd": 22,
+   "latest_start": "2025-11-14",
+   "planned_finish": "2025-12-04",
+   "start_slack_bd": 9,
+   "freeze_margin_bd": 9,
+   "auth_track_bd": 20,
+   "parallel_nonauth_track_bd": 13,
+   "schedule": {
+    "auth_collect": "2025-11-12",
+    "notary": "2025-11-14",
+    "authority": "2025-11-21",
+    "courier": "2025-11-27",
+    "auth_translate": "2025-11-28",
+    "field_qa": "2025-12-02"
+   },
+   "parallel_nonauth_qa_done": "2025-11-20"
+  },
+  "SUP-DE-002": {
+   "cycle_bd": 24,
+   "latest_start": "2025-11-13",
+   "planned_finish": "2025-12-05",
+   "start_slack_bd": 8,
+   "freeze_margin_bd": 8,
+   "auth_track_bd": 22,
+   "parallel_nonauth_track_bd": 15,
+   "schedule": {
+    "auth_collect": "2025-11-13",
+    "notary": "2025-11-17",
+    "authority": "2025-11-25",
+    "courier": "2025-11-28",
+    "auth_translate": "2025-12-01",
+    "field_qa": "2025-12-03"
+   },
+   "parallel_nonauth_qa_done": "2025-11-24"
+  },
+  "SUP-VN-003": {
+   "cycle_bd": 30,
+   "latest_start": "2025-11-05",
+   "planned_finish": "2025-12-15",
+   "start_slack_bd": 2,
+   "freeze_margin_bd": 2,
+   "auth_track_bd": 28,
+   "parallel_nonauth_track_bd": 13,
+   "schedule": {
+    "auth_collect": "2025-11-11",
+    "notary": "2025-11-13",
+    "authority": "2025-12-03",
+    "courier": "2025-12-08",
+    "auth_translate": "2025-12-09",
+    "field_qa": "2025-12-11"
+   },
+   "parallel_nonauth_qa_done": "2025-11-20"
+  }
+ },
+ "validity": {
+  "exception_items": 5,
+  "hard_expiry_items": 3,
+  "buffer_days_after_first_shipment": 30,
+  "buffer_end": "2026-03-01",
+  "exceptions": [
+   {
+    "id": "JP-06",
+    "risks": [
+     "评审前失效"
+    ]
+   },
+   {
+    "id": "DE-07",
+    "risks": [
+     "评审前失效"
+    ]
+   },
+   {
+    "id": "VN-01",
+    "risks": [
+     "提取件超90日 freshness"
+    ]
+   },
+   {
+    "id": "VN-04",
+    "risks": [
+     "首运后30日缓冲不足"
+    ]
+   },
+   {
+    "id": "VN-08",
+    "risks": [
+     "评审前失效"
+    ]
+   }
+  ]
+ },
+ "defects": {
+  "total": 7,
+  "blocking": 5,
+  "warning": 2
+ }
+}

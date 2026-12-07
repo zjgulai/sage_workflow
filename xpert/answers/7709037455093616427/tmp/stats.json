@@ -1,0 +1,487 @@
+{
+ "review_date": "2025-11-16",
+ "window": "2025-11-09~11-15",
+ "n_entities": 38,
+ "n_cust": 31,
+ "n_merch": 7,
+ "dist0": {
+  "NORM": 20,
+  "WATCH": 7,
+  "LIMITED": 7,
+  "FROZEN": 4
+ },
+ "dist1": {
+  "NORM": 12,
+  "WATCH": 9,
+  "LIMITED": 11,
+  "FROZEN": 6
+ },
+ "dist0_cust": {
+  "NORM": 16,
+  "WATCH": 6,
+  "LIMITED": 6,
+  "FROZEN": 3
+ },
+ "dist1_cust": {
+  "NORM": 11,
+  "WATCH": 8,
+  "LIMITED": 8,
+  "FROZEN": 4
+ },
+ "dist0_merch": {
+  "NORM": 4,
+  "WATCH": 1,
+  "LIMITED": 1,
+  "FROZEN": 1
+ },
+ "dist1_merch": {
+  "NORM": 1,
+  "WATCH": 1,
+  "LIMITED": 3,
+  "FROZEN": 2
+ },
+ "n_events": 22,
+ "n_evt_entities": 18,
+ "multi_trigger": [
+  "C-1014",
+  "C-1021",
+  "C-1027",
+  "M-2005"
+ ],
+ "sev_cnt_accounts": {
+  "S1": 8,
+  "S2": 6,
+  "S3": 3,
+  "S4": 1
+ },
+ "sev_cnt_events": {
+  "S1": 12,
+  "S2": 6,
+  "S3": 3,
+  "S4": 1
+ },
+ "transitions": {
+  "维持": 14,
+  "升级-观察": 7,
+  "升级-限制": 5,
+  "升级-冻结": 4,
+  "维持-观察期重计": 1,
+  "降级-观察期满恢复": 3,
+  "降级-限制期满复核通过": 1,
+  "维持-限制期重计": 1,
+  "申诉回滚-误伤成立": 1,
+  "申诉降级-部分成立": 1
+ },
+ "changed": 22,
+ "kept": 16,
+ "upgrade": 16,
+ "downgrade": 4,
+ "appeal_changed": 2,
+ "reset_cnt": 2,
+ "new_frozen": [
+  "C-1014",
+  "C-1023",
+  "C-1028",
+  "M-2004"
+ ],
+ "new_frozen_amt": {
+  "C-1014": 356.4,
+  "C-1023": 210.75,
+  "C-1028": 128.0,
+  "M-2004": 3280.0
+ },
+ "new_frozen_amt_total": 3975.15,
+ "appeals": {
+  "C-1007": {
+   "case": "AP-2025-041",
+   "concl": "不成立",
+   "eff": null,
+   "rollback": null,
+   "frozen_since": "2025-09-02"
+  },
+  "C-1015": {
+   "case": "AP-2025-052",
+   "concl": "成立（误伤）",
+   "eff": "2025-11-13",
+   "rollback": "WATCH",
+   "frozen_since": "2025-10-05"
+  },
+  "C-1031": {
+   "case": "AP-2025-058",
+   "concl": "部分成立",
+   "eff": "2025-11-15",
+   "rollback": "LIMITED",
+   "frozen_since": "2025-10-28"
+  },
+  "M-2007": {
+   "case": "AP-2025-049",
+   "concl": "不成立",
+   "eff": null,
+   "rollback": null,
+   "frozen_since": "2025-10-12"
+  }
+ },
+ "appeal_cnt": {
+  "成立（误伤）": 1,
+  "部分成立": 1,
+  "不成立": 2
+ },
+ "reviews_pass": [
+  "C-1026"
+ ],
+ "frozen_orders": {
+  "total_orders": 27,
+  "total_amt": 5294.1,
+  "restore_orders": 8,
+  "restore_amt": 1467.6,
+  "review_orders": 2,
+  "review_amt": 1140.7,
+  "frozen_orders": 17,
+  "frozen_amt": 2685.8,
+  "limit_cap": 500.0
+ },
+ "per_entity": {
+  "C-1001": {
+   "st0": "NORM",
+   "st1": "NORM",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "本周期无触发事件，维持正常"
+  },
+  "C-1002": {
+   "st0": "NORM",
+   "st1": "WATCH",
+   "ttype": "升级-观察",
+   "sev": "S1",
+   "eff": "2025-11-12",
+   "reset": "",
+   "basis": "S1触发（S1-2 新设备/异地登录），流转至观察"
+  },
+  "C-1003": {
+   "st0": "NORM",
+   "st1": "WATCH",
+   "ttype": "升级-观察",
+   "sev": "S1",
+   "eff": "2025-11-13",
+   "reset": "",
+   "basis": "S1触发（S1-1 单笔金额偏离），流转至观察"
+  },
+  "C-1004": {
+   "st0": "NORM",
+   "st1": "NORM",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "本周期无触发事件，维持正常"
+  },
+  "C-1005": {
+   "st0": "NORM",
+   "st1": "LIMITED",
+   "ttype": "升级-限制",
+   "sev": "S2",
+   "eff": "2025-11-09",
+   "reset": "",
+   "basis": "S2触发（S2-1 拒付确认≥1笔），流转至限制"
+  },
+  "C-1006": {
+   "st0": "NORM",
+   "st1": "WATCH",
+   "ttype": "升级-观察",
+   "sev": "S1",
+   "eff": "2025-11-11",
+   "reset": "",
+   "basis": "S1触发（S1-3 30天拦截累计≥3），流转至观察"
+  },
+  "C-1008": {
+   "st0": "NORM",
+   "st1": "NORM",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "本周期无触发事件，维持正常"
+  },
+  "C-1009": {
+   "st0": "NORM",
+   "st1": "WATCH",
+   "ttype": "升级-观察",
+   "sev": "S1",
+   "eff": "2025-11-14",
+   "reset": "",
+   "basis": "S1触发（S1-4 名单疑似命中），流转至观察"
+  },
+  "C-1010": {
+   "st0": "NORM",
+   "st1": "NORM",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "本周期无触发事件，维持正常"
+  },
+  "C-1011": {
+   "st0": "NORM",
+   "st1": "WATCH",
+   "ttype": "升级-观察",
+   "sev": "S1",
+   "eff": "2025-11-10",
+   "reset": "",
+   "basis": "S1触发（S1-5 退款率≥10%且<20%），流转至观察"
+  },
+  "C-1012": {
+   "st0": "NORM",
+   "st1": "NORM",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "本周期无触发事件，维持正常"
+  },
+  "C-1013": {
+   "st0": "NORM",
+   "st1": "LIMITED",
+   "ttype": "升级-限制",
+   "sev": "S2",
+   "eff": "2025-11-12",
+   "reset": "",
+   "basis": "S2触发（S2-3 羊毛党疑似确认），流转至限制"
+  },
+  "C-1014": {
+   "st0": "NORM",
+   "st1": "FROZEN",
+   "ttype": "升级-冻结",
+   "sev": "S3",
+   "eff": "2025-11-14",
+   "reset": "",
+   "basis": "S3触发（S3-1 盗刷确认≥1笔），确认欺诈直达冻结"
+  },
+  "C-1016": {
+   "st0": "NORM",
+   "st1": "NORM",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "本周期无触发事件，维持正常"
+  },
+  "C-1017": {
+   "st0": "NORM",
+   "st1": "WATCH",
+   "ttype": "升级-观察",
+   "sev": "S1",
+   "eff": "2025-11-13",
+   "reset": "",
+   "basis": "S1触发（S1-6 深夜批量≥3笔），流转至观察"
+  },
+  "C-1018": {
+   "st0": "NORM",
+   "st1": "NORM",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "本周期无触发事件，维持正常"
+  },
+  "C-1019": {
+   "st0": "WATCH",
+   "st1": "WATCH",
+   "ttype": "维持-观察期重计",
+   "sev": "S1",
+   "eff": "",
+   "reset": "2025-11-12",
+   "basis": "WATCH内新增S1触发，观察期自触发确认次日重计30天（TRANS-05）"
+  },
+  "C-1020": {
+   "st0": "WATCH",
+   "st1": "NORM",
+   "ttype": "降级-观察期满恢复",
+   "sev": null,
+   "eff": "2025-11-16",
+   "reset": "",
+   "basis": "观察57天≥30天且本周期无S1+触发，自动恢复正常（TRANS-04）"
+  },
+  "C-1021": {
+   "st0": "WATCH",
+   "st1": "LIMITED",
+   "ttype": "升级-限制",
+   "sev": "S2",
+   "eff": "2025-11-13",
+   "reset": "",
+   "basis": "S2触发（S2-1 拒付确认≥1笔），流转至限制"
+  },
+  "C-1022": {
+   "st0": "WATCH",
+   "st1": "NORM",
+   "ttype": "降级-观察期满恢复",
+   "sev": null,
+   "eff": "2025-11-16",
+   "reset": "",
+   "basis": "观察93天≥30天且本周期无S1+触发，自动恢复正常（TRANS-04）"
+  },
+  "C-1023": {
+   "st0": "WATCH",
+   "st1": "FROZEN",
+   "ttype": "升级-冻结",
+   "sev": "S3",
+   "eff": "2025-11-15",
+   "reset": "",
+   "basis": "S3触发（S3-2 账号接管确认），确认欺诈直达冻结"
+  },
+  "C-1024": {
+   "st0": "WATCH",
+   "st1": "NORM",
+   "ttype": "降级-观察期满恢复",
+   "sev": null,
+   "eff": "2025-11-16",
+   "reset": "",
+   "basis": "观察72天≥30天且本周期无S1+触发，自动恢复正常（TRANS-04）"
+  },
+  "C-1025": {
+   "st0": "LIMITED",
+   "st1": "LIMITED",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "限制67天<90天、无复核通过记录，维持限制"
+  },
+  "C-1026": {
+   "st0": "LIMITED",
+   "st1": "NORM",
+   "ttype": "降级-限制期满复核通过",
+   "sev": null,
+   "eff": "2025-11-16",
+   "reset": "",
+   "basis": "限制98天≥90天+人工复核通过+无S1+触发，恢复正常（TRANS-04）"
+  },
+  "C-1027": {
+   "st0": "LIMITED",
+   "st1": "LIMITED",
+   "ttype": "维持-限制期重计",
+   "sev": "S2",
+   "eff": "",
+   "reset": "2025-11-15",
+   "basis": "LIMITED内新增S2触发，限制期自触发确认次日重计90天（TRANS-05）"
+  },
+  "C-1028": {
+   "st0": "LIMITED",
+   "st1": "FROZEN",
+   "ttype": "升级-冻结",
+   "sev": "S3",
+   "eff": "2025-11-12",
+   "reset": "",
+   "basis": "S3触发（S3-1 盗刷确认≥1笔），确认欺诈直达冻结"
+  },
+  "C-1029": {
+   "st0": "LIMITED",
+   "st1": "LIMITED",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "限制42天<90天、无复核通过记录，维持限制"
+  },
+  "C-1030": {
+   "st0": "LIMITED",
+   "st1": "LIMITED",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "限制83天<90天、无复核通过记录，维持限制"
+  },
+  "C-1007": {
+   "st0": "FROZEN",
+   "st1": "FROZEN",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "AP-2025-041申诉不成立，维持冻结"
+  },
+  "C-1015": {
+   "st0": "FROZEN",
+   "st1": "WATCH",
+   "ttype": "申诉回滚-误伤成立",
+   "sev": null,
+   "eff": "2025-11-13",
+   "reset": "",
+   "basis": "AP-2025-052申诉成立，回滚至冻结前状态观察"
+  },
+  "C-1031": {
+   "st0": "FROZEN",
+   "st1": "LIMITED",
+   "ttype": "申诉降级-部分成立",
+   "sev": null,
+   "eff": "2025-11-15",
+   "reset": "",
+   "basis": "AP-2025-058部分成立，降级至限制，限制期自生效日重计90天"
+  },
+  "M-2001": {
+   "st0": "NORM",
+   "st1": "LIMITED",
+   "ttype": "升级-限制",
+   "sev": "S2",
+   "eff": "2025-11-12",
+   "reset": "",
+   "basis": "S2触发（M-S2-2 商家恶意刷单疑似），流转至限制"
+  },
+  "M-2002": {
+   "st0": "NORM",
+   "st1": "WATCH",
+   "ttype": "升级-观察",
+   "sev": "S1",
+   "eff": "2025-11-13",
+   "reset": "",
+   "basis": "S1触发（M-S1-1 商家地址集中异常），流转至观察"
+  },
+  "M-2003": {
+   "st0": "NORM",
+   "st1": "NORM",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "本周期无触发事件，维持正常"
+  },
+  "M-2004": {
+   "st0": "NORM",
+   "st1": "FROZEN",
+   "ttype": "升级-冻结",
+   "sev": "S4",
+   "eff": "2025-11-15",
+   "reset": "",
+   "basis": "S4触发（S4-1 黑名单复核确认），特批直达冻结（TRANS-07特批）"
+  },
+  "M-2005": {
+   "st0": "WATCH",
+   "st1": "LIMITED",
+   "ttype": "升级-限制",
+   "sev": "S2",
+   "eff": "2025-11-10",
+   "reset": "",
+   "basis": "S2触发（M-S2-1 商家差评投诉超阈），流转至限制"
+  },
+  "M-2006": {
+   "st0": "LIMITED",
+   "st1": "LIMITED",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "限制78天<90天、无复核通过记录，维持限制"
+  },
+  "M-2007": {
+   "st0": "FROZEN",
+   "st1": "FROZEN",
+   "ttype": "维持",
+   "sev": null,
+   "eff": "-",
+   "reset": "",
+   "basis": "AP-2025-049申诉不成立，维持冻结"
+  }
+ }
+}

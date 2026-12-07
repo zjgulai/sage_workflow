@@ -1,0 +1,352 @@
+{
+  "tid": "7709037531724418870",
+  "scenario": "棉朵BloomBaby天猫/京东/抖音/微信小程序四端跨平台规则库差异适配——同案异判映射（批次PA-2025-1108）",
+  "batch": "PA-2025-1108",
+  "base_date": "2025-11-10",
+  "rule_snapshot": "2025-10-31",
+  "meta": {
+    "meta_hit": true,
+    "ability_options_source": "参考包7705055873123946280 ability文本4个条目去除旧后缀[3/6]，pick全选合成[4/4]",
+    "ability_pick": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "matrix": {
+    "cases": 12,
+    "platforms": 4,
+    "cells": 48,
+    "verdict_distribution": {
+      "hit": 36,
+      "boundary": 5,
+      "miss": 2,
+      "evidence": 2,
+      "na": 3
+    },
+    "same_cases": [
+      "CS-01",
+      "CS-04",
+      "CS-06",
+      "CS-08",
+      "CS-09"
+    ],
+    "diff_cases": [
+      "CS-02",
+      "CS-03",
+      "CS-05",
+      "CS-07",
+      "CS-10",
+      "CS-11",
+      "CS-12"
+    ],
+    "n_same": 5,
+    "n_diff": 7,
+    "per_case": [
+      {
+        "case": "CS-01",
+        "result": "同判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "hit",
+          "DY": "hit",
+          "WX": "hit"
+        }
+      },
+      {
+        "case": "CS-02",
+        "result": "异判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "boundary",
+          "DY": "hit",
+          "WX": "boundary"
+        }
+      },
+      {
+        "case": "CS-03",
+        "result": "异判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "miss",
+          "DY": "evidence",
+          "WX": "miss"
+        }
+      },
+      {
+        "case": "CS-04",
+        "result": "同判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "hit",
+          "DY": "hit",
+          "WX": "hit"
+        }
+      },
+      {
+        "case": "CS-05",
+        "result": "异判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "hit",
+          "DY": "hit",
+          "WX": "boundary"
+        }
+      },
+      {
+        "case": "CS-06",
+        "result": "同判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "hit",
+          "DY": "hit",
+          "WX": "hit"
+        }
+      },
+      {
+        "case": "CS-07",
+        "result": "异判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "hit",
+          "DY": "hit",
+          "WX": "boundary"
+        }
+      },
+      {
+        "case": "CS-08",
+        "result": "同判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "hit",
+          "DY": "hit",
+          "WX": "hit"
+        }
+      },
+      {
+        "case": "CS-09",
+        "result": "同判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "hit",
+          "DY": "hit",
+          "WX": "hit"
+        }
+      },
+      {
+        "case": "CS-10",
+        "result": "异判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "evidence",
+          "DY": "hit",
+          "WX": "hit"
+        }
+      },
+      {
+        "case": "CS-11",
+        "result": "异判",
+        "verdicts": {
+          "TM": "na",
+          "JD": "na",
+          "DY": "na",
+          "WX": "hit"
+        }
+      },
+      {
+        "case": "CS-12",
+        "result": "异判",
+        "verdicts": {
+          "TM": "hit",
+          "JD": "boundary",
+          "DY": "hit",
+          "WX": "hit"
+        }
+      }
+    ]
+  },
+  "platforms": {
+    "TM": {
+      "name": "天猫",
+      "hit_cells": 11,
+      "points_total": 74,
+      "appeal_ok": 10,
+      "appeal_no": 1,
+      "hit_share": 22.9
+    },
+    "JD": {
+      "name": "京东",
+      "hit_cells": 7,
+      "points_total": 34,
+      "appeal_ok": 7,
+      "appeal_no": 0,
+      "hit_share": 14.6
+    },
+    "DY": {
+      "name": "抖音",
+      "hit_cells": 10,
+      "points_total": 74,
+      "appeal_ok": 10,
+      "appeal_no": 0,
+      "hit_share": 20.8
+    },
+    "WX": {
+      "name": "微信小程序",
+      "hit_cells": 8,
+      "points_total": 0,
+      "appeal_ok": 7,
+      "appeal_no": 1,
+      "hit_share": 16.7
+    }
+  },
+  "rule_usage": {
+    "DY-01": 1,
+    "DY-02": 3,
+    "DY-03": 1,
+    "DY-04": 2,
+    "DY-05": 2,
+    "DY-06": 1,
+    "JD-01": 1,
+    "JD-03": 2,
+    "JD-04": 2,
+    "JD-05": 1,
+    "JD-06": 1,
+    "TM-01": 2,
+    "TM-02": 3,
+    "TM-03": 2,
+    "TM-04": 2,
+    "TM-05": 1,
+    "TM-06": 1,
+    "WX-01": 3,
+    "WX-02": 2,
+    "WX-03": 2,
+    "WX-04": 1
+  },
+  "history": {
+    "TM": {
+      "虚假宣传": 2,
+      "资质检测": 1,
+      "价格促销": 0,
+      "导流外链": 1,
+      "诱导好评": 0,
+      "类目管理": 0
+    },
+    "JD": {
+      "虚假宣传": 1,
+      "检测资质": 0,
+      "价格价保": 2,
+      "导流": 0,
+      "诱导好评": 1,
+      "类目": 0
+    },
+    "DY": {
+      "虚假宣传": 1,
+      "功效资质": 1,
+      "商品资质挂车": 1,
+      "私域导流": 0,
+      "价格活动": 0,
+      "诱导互动": 0
+    },
+    "WX": {
+      "虚假宣传": 0,
+      "资质备案": 0,
+      "导流跳转": 1,
+      "价格展示": 0,
+      "诱导分享": 0,
+      "内容合规": 0
+    }
+  },
+  "disposals": {
+    "CS-01-TM": "L3清退扣12分",
+    "CS-01-JD": "J2下架扣10分",
+    "CS-01-DY": "D2扣8分下架",
+    "CS-01-WX": "下架链接+冻结保证金10%",
+    "CS-02-TM": "L3清退扣12分",
+    "CS-02-DY": "D2下架扣10分",
+    "CS-03-TM": "L2下架扣8分",
+    "CS-04-TM": "L2下架扣6分",
+    "CS-04-JD": "J2下架扣4分",
+    "CS-04-DY": "D3扣12分+限制权限7天",
+    "CS-04-WX": "驳回审核+冻结版本更新",
+    "CS-05-TM": "L2下架扣6分",
+    "CS-05-JD": "J2下架扣4分",
+    "CS-05-DY": "D3扣12分+限制权限7天",
+    "CS-06-TM": "L1警告",
+    "CS-06-JD": "J1扣2分",
+    "CS-06-DY": "D1扣4分+下架活动页",
+    "CS-06-WX": "警告+整改通知15个自然日",
+    "CS-07-TM": "L2下架扣8分",
+    "CS-07-JD": "J2下架扣8分",
+    "CS-07-DY": "D1扣4分+限流",
+    "CS-08-TM": "L2下架扣6分",
+    "CS-08-JD": "扣4分+下架活动页",
+    "CS-08-DY": "D1扣4分+下架活动页",
+    "CS-08-WX": "下架链接+冻结保证金10%",
+    "CS-09-TM": "强制移类+L1警告",
+    "CS-09-JD": "强制移类+扣2分",
+    "CS-09-DY": "下架商品+限制关联视频",
+    "CS-09-WX": "下架+限期15个自然日补办",
+    "CS-10-TM": "L2下架扣8分",
+    "CS-10-DY": "D2下架扣10分",
+    "CS-10-WX": "下架链接+冻结保证金10%",
+    "CS-11-WX": "驳回审核+冻结版本更新",
+    "CS-12-TM": "L2下架扣8分",
+    "CS-12-DY": "D2下架扣10分",
+    "CS-12-WX": "下架+限期15个自然日补办"
+  },
+  "evidence_gaps": [
+    {
+      "case": "CS-03",
+      "plat": "DY",
+      "rule": "DY-03"
+    },
+    {
+      "case": "CS-10",
+      "plat": "JD",
+      "rule": "JD-02"
+    }
+  ],
+  "boundary_reviews": [
+    {
+      "case": "CS-02",
+      "plat": "JD",
+      "rule": "JD-01"
+    },
+    {
+      "case": "CS-02",
+      "plat": "WX",
+      "rule": "WX-06"
+    },
+    {
+      "case": "CS-05",
+      "plat": "WX",
+      "rule": "WX-03"
+    },
+    {
+      "case": "CS-07",
+      "plat": "WX",
+      "rule": "WX-05"
+    },
+    {
+      "case": "CS-12",
+      "plat": "JD",
+      "rule": "JD-02"
+    }
+  ],
+  "equations": {
+    "cells": "12案×4端=48格",
+    "verdicts": "36命中+5边界+2证据不足+2未命中+3不适用=48",
+    "same_diff": "同判5案（CS-01/04/06/08/09）+异判7案=12案",
+    "points": "TM74=12+12+8+8+8+6+6+8+6+8+8；JD34=10+4+4+2+8+4+2；DY74=8+10+12+12+4+4+4+10+10",
+    "count": "计次=历史次数+本批次同类合并计1次（仅命中格计次）"
+  },
+  "boundary_cases": [
+    "na与miss区分：CS-11小程序H5收银台在天猫/京东/抖音记不适用（载体不存在），CS-03京东/小程序记未命中（规则不构成违规）",
+    "报告时效四端口径不同：天猫≤6个月/京东≤12个月/抖音看备案/小程序备案制无时效",
+    "同批次同类合并计1次：天猫CS-01+CS-02虚假宣传合并计次→累计3次判L3清退扣12分",
+    "JD-03价格与价保按情节定档不按次数升级；DY-02等恒定档位规则不随次数变化",
+    "CS-08虚假倒计时情节较重上调：天猫L2扣6/京东扣4分下架活动页/抖音D1扣4下架活动页/小程序联动WX-01冻结10%",
+    "TM-05诱导好评申诉终裁不受理；WX-04整改通知制无申诉"
+  ]
+}

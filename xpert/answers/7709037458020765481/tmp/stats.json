@@ -1,0 +1,96 @@
+{
+ "sku_n": 20,
+ "categories": {
+  "一般消费品": 4,
+  "化妆品": 6,
+  "食品": 4,
+  "营养补充剂": 2,
+  "医疗器械": 3,
+  "食品接触": 1
+ },
+ "claims": {
+  "hits": {
+   "SKU-08": "R-02",
+   "SKU-09": "R-01",
+   "SKU-14": "R-04"
+  },
+  "precondition": [
+   "SKU-09",
+   "SKU-14"
+  ],
+  "extra_doc": [
+   "SKU-08"
+  ],
+  "rectify_days": 20
+ },
+ "singapore": {
+  "actions": {
+   "免办": 13,
+   "产品通知": 6,
+   "产品注册": 1
+  },
+  "product_level": 7,
+  "fee_sgd": 5480,
+  "max_days": 60,
+  "register_skus": [
+   "SKU-18"
+  ],
+  "responsible_n": 7,
+  "label": "英文"
+ },
+ "thailand": {
+  "actions": {
+   "免办": 5,
+   "产品通知": 9,
+   "产品注册": 6
+  },
+  "product_level": 15,
+  "fee_thb": 72000,
+  "max_days": 45,
+  "responsible_n": 15,
+  "thai_label_n": 15
+ },
+ "compare": {
+  "same_action": [
+   "SKU-01",
+   "SKU-02",
+   "SKU-03",
+   "SKU-04",
+   "SKU-05",
+   "SKU-06",
+   "SKU-07",
+   "SKU-08",
+   "SKU-09",
+   "SKU-10",
+   "SKU-20"
+  ],
+  "diff_action": [
+   "SKU-11",
+   "SKU-12",
+   "SKU-13",
+   "SKU-14",
+   "SKU-15",
+   "SKU-16",
+   "SKU-17",
+   "SKU-18",
+   "SKU-19"
+  ],
+  "product_level_diff": 8
+ },
+ "dimensions": {
+  "total": 12,
+  "material_diff": 8,
+  "same_shape_diff_detail": 1,
+  "convergent": 3
+ },
+ "critical_path": {
+  "sku": "SKU-18",
+  "days": 60,
+  "note": "SKU-18：SG Class B注册60>TH Class2通知45，唯一SG端慢于TH；SKU-14=50/SKU-09=30；整改20日并行"
+ },
+ "enterprise": {
+  "sg_sfa_license": "SGD 195/15日",
+  "th_fda_importer": "THB 2,000/20日"
+ },
+ "closure": "SG免办13+通知6+注册1=TH免办5+通知9+注册6=20；产品级SG7vsTH15；维度8+1+3=12"
+}

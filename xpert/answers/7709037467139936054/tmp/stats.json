@@ -1,0 +1,145 @@
+{
+  "tid": "7709037467139936054",
+  "scenario": "棉朵BloomBaby 品牌侧单链接违规波及面评估：同款/同供应商/同类目/历史关联四维扩散，直接/间接/疑似三级波及+风险分级+处置优先级（商品/SKU维度）",
+  "case": {
+    "id": "GV-2025-1105-017",
+    "date": "2025-11-05",
+    "sku": "BS-300",
+    "link": "L-8842",
+    "platform": "天猫国际·棉朵旗舰店",
+    "violation": "虚假宣传/功效宣称违规",
+    "platform_sla_h": 24,
+    "report_sla_h": 48,
+    "deadlines": {
+      "P0": "2025-11-06",
+      "P1": "2025-11-08",
+      "P2": "2025-11-12"
+    }
+  },
+  "meta": {
+    "meta_hit": false,
+    "skill_desc": "",
+    "roles": "",
+    "ability_options": "",
+    "ability_pick": [],
+    "note": "P2无参考包：meta全部留空，领题后回填（spec-pending）"
+  },
+  "impact": {
+    "direct": {
+      "skus": 1,
+      "links": 7,
+      "items": [
+        "BS-300"
+      ]
+    },
+    "indirect": {
+      "skus": 4,
+      "links": 12,
+      "items": [
+        "BS-310",
+        "FW-80",
+        "BS-320",
+        "CM-50"
+      ]
+    },
+    "suspect": {
+      "skus": 2,
+      "links": 8,
+      "items": [
+        "LB-80",
+        "NB-DB01"
+      ]
+    },
+    "total_skus": 7,
+    "total_links": 27,
+    "channels": 5,
+    "shops": 5,
+    "suppliers": 5,
+    "categories": 2
+  },
+  "similarity": {
+    "threshold_indirect": 60,
+    "threshold_suspect": 45,
+    "high_risk": 80,
+    "scores": {
+      "BS-300": "—（违规本体）",
+      "BS-310": 68,
+      "FW-80": 58,
+      "BS-320": 74,
+      "CM-50": 85,
+      "LB-80": 48,
+      "NB-DB01": "—（历史关联）"
+    }
+  },
+  "risk": {
+    "high": [
+      "BS-300",
+      "BS-310",
+      "CM-50"
+    ],
+    "mid": [
+      "FW-80",
+      "BS-320",
+      "NB-DB01"
+    ],
+    "low": [
+      "LB-80"
+    ],
+    "by_sku": {
+      "BS-300": "高",
+      "BS-310": "高",
+      "FW-80": "中",
+      "BS-320": "中",
+      "CM-50": "高",
+      "LB-80": "低",
+      "NB-DB01": "中"
+    }
+  },
+  "history": {
+    "window_12m": [
+      "2024-11-05",
+      "2025-11-05"
+    ],
+    "window_90d_start": "2025-08-07",
+    "total_12m": 4,
+    "claim_12m": 3,
+    "claim_90d": 2,
+    "bs300_recurrence": "GV-2025-0812-011"
+  },
+  "actions": [
+    {
+      "priority": "P0",
+      "deadline": "24h内（2025-11-06 10:00平台整改窗口前）",
+      "topic": "违规链接处置与同款同步排查"
+    },
+    {
+      "priority": "P1",
+      "deadline": "72h内（2025-11-08 10:00前）",
+      "topic": "间接波及SKU宣称合规核查"
+    },
+    {
+      "priority": "P2",
+      "deadline": "5个工作日（2025-11-12前）",
+      "topic": "疑似波及核验与制度化"
+    }
+  ],
+  "equations": {
+    "direct": "SKU1=1；链接7=7",
+    "indirect": "SKU4=BS-310,FW-80(同供应商)∪BS-320,CM-50(相似≥60)去重；链接12=4+3+3+2",
+    "suspect": "SKU2=LB-80(相似48)∪NB-DB01(历史关联)；链接8=3+5",
+    "total_links": "7+12+8=27",
+    "risk": "高3(BS-300/BS-310/CM-50)+中3(FW-80/BS-320/NB-DB01)+低1(LB-80)=7",
+    "history": "12月4起=宣称类3+资质类1；90天宣称类2起"
+  },
+  "boundary_cases": [
+    "同款口径",
+    "已下架缓存链接",
+    "相似度临界",
+    "双路径去重",
+    "供应商≠宣称",
+    "历史时效",
+    "SKU与链接口径",
+    "疑似升级规则",
+    "与舆情评估差异"
+  ]
+}

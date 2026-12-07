@@ -1,0 +1,358 @@
+{
+  "tid": "7709037484981636918",
+  "scenario": "棉朵BloomBaby跨境多语种工单规则匹配：英/泰/马文、保税仓/直邮、DDP/DDU关税、清关扣留/查验/资料请求、跨时区首次响应与升级路由",
+  "meta": {
+    "meta_hit": true,
+    "ability_options_source": "参考包7705056404918734619 ability文本6个条目，去除后缀[6/6]后pick全选合成[6/6]",
+    "ability_pick": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "coverage": {
+    "tickets": 20,
+    "rules_hit": 16,
+    "rule_counts": {
+      "XR-01": 1,
+      "XR-02": 1,
+      "XR-03": 2,
+      "XR-04": 1,
+      "XR-05": 1,
+      "XR-06": 1,
+      "XR-07": 1,
+      "XR-08": 2,
+      "XR-09": 2,
+      "XR-10": 1,
+      "XR-11": 2,
+      "XR-12": 1,
+      "XR-13": 1,
+      "XR-14": 1,
+      "XR-15": 1,
+      "XR-16": 1
+    },
+    "priority_counts": {
+      "P0": 2,
+      "P1": 7,
+      "P2": 7,
+      "P3": 4
+    },
+    "language_counts": {
+      "泰语": 7,
+      "英语": 7,
+      "马来语": 6
+    },
+    "mode_counts": {
+      "保税仓": 10,
+      "直邮": 10
+    },
+    "primary_intent_counts": {
+      "INT-01": 5,
+      "INT-02": 4,
+      "INT-03": 2,
+      "INT-04": 2,
+      "INT-05": 4,
+      "INT-06": 1,
+      "INT-07": 1,
+      "INT-08": 1
+    },
+    "secondary_intent_counts": {
+      "INT-01": 3,
+      "INT-02": 5,
+      "INT-04": 1,
+      "INT-05": 2,
+      "无": 9
+    },
+    "escalated": 13,
+    "not_escalated": 7
+  },
+  "deadlines": {
+    "same_beijing_date": 17,
+    "cross_beijing_date": 3,
+    "earliest": {
+      "ticket": "CB1103",
+      "beijing": "2025-11-03 09:25"
+    },
+    "latest": {
+      "ticket": "CB1119",
+      "beijing": "2025-11-04 11:30"
+    },
+    "rows": {
+      "CB1101": {
+        "sla": 12,
+        "local_end": "2025-11-03 20:10",
+        "beijing_end": "2025-11-03 20:10",
+        "utc_offset": "8:00:00"
+      },
+      "CB1102": {
+        "sla": 1,
+        "local_end": "2025-11-03 09:05",
+        "beijing_end": "2025-11-03 10:05",
+        "utc_offset": "7:00:00"
+      },
+      "CB1103": {
+        "sla": 1,
+        "local_end": "2025-11-03 09:25",
+        "beijing_end": "2025-11-03 09:25",
+        "utc_offset": "8:00:00"
+      },
+      "CB1104": {
+        "sla": 4,
+        "local_end": "2025-11-03 13:10",
+        "beijing_end": "2025-11-03 21:10",
+        "utc_offset": "0:00:00"
+      },
+      "CB1105": {
+        "sla": 4,
+        "local_end": "2025-11-03 13:00",
+        "beijing_end": "2025-11-03 14:00",
+        "utc_offset": "7:00:00"
+      },
+      "CB1106": {
+        "sla": 12,
+        "local_end": "2025-11-03 21:20",
+        "beijing_end": "2025-11-03 21:20",
+        "utc_offset": "8:00:00"
+      },
+      "CB1107": {
+        "sla": 4,
+        "local_end": "2025-11-03 13:45",
+        "beijing_end": "2025-11-03 13:45",
+        "utc_offset": "8:00:00"
+      },
+      "CB1108": {
+        "sla": 12,
+        "local_end": "2025-11-03 22:05",
+        "beijing_end": "2025-11-03 23:05",
+        "utc_offset": "7:00:00"
+      },
+      "CB1109": {
+        "sla": 12,
+        "local_end": "2025-11-03 22:30",
+        "beijing_end": "2025-11-03 22:30",
+        "utc_offset": "8:00:00"
+      },
+      "CB1110": {
+        "sla": 4,
+        "local_end": "2025-11-03 14:50",
+        "beijing_end": "2025-11-03 14:50",
+        "utc_offset": "8:00:00"
+      },
+      "CB1111": {
+        "sla": 4,
+        "local_end": "2025-11-03 15:15",
+        "beijing_end": "2025-11-03 16:15",
+        "utc_offset": "7:00:00"
+      },
+      "CB1112": {
+        "sla": 8,
+        "local_end": "2025-11-03 19:40",
+        "beijing_end": "2025-11-03 19:40",
+        "utc_offset": "8:00:00"
+      },
+      "CB1113": {
+        "sla": 4,
+        "local_end": "2025-11-03 16:05",
+        "beijing_end": "2025-11-03 17:05",
+        "utc_offset": "7:00:00"
+      },
+      "CB1114": {
+        "sla": 4,
+        "local_end": "2025-11-03 16:20",
+        "beijing_end": "2025-11-03 17:20",
+        "utc_offset": "7:00:00"
+      },
+      "CB1115": {
+        "sla": 8,
+        "local_end": "2025-11-03 21:00",
+        "beijing_end": "2025-11-03 21:00",
+        "utc_offset": "8:00:00"
+      },
+      "CB1116": {
+        "sla": 12,
+        "local_end": "2025-11-04 01:30",
+        "beijing_end": "2025-11-04 01:30",
+        "utc_offset": "8:00:00"
+      },
+      "CB1117": {
+        "sla": 8,
+        "local_end": "2025-11-03 22:10",
+        "beijing_end": "2025-11-03 23:10",
+        "utc_offset": "7:00:00"
+      },
+      "CB1118": {
+        "sla": 8,
+        "local_end": "2025-11-03 22:40",
+        "beijing_end": "2025-11-03 22:40",
+        "utc_offset": "8:00:00"
+      },
+      "CB1119": {
+        "sla": 12,
+        "local_end": "2025-11-04 03:30",
+        "beijing_end": "2025-11-04 11:30",
+        "utc_offset": "0:00:00"
+      },
+      "CB1120": {
+        "sla": 8,
+        "local_end": "2025-11-03 23:05",
+        "beijing_end": "2025-11-04 00:05",
+        "utc_offset": "7:00:00"
+      }
+    }
+  },
+  "windows": {
+    "CB1101": {
+      "mode": "保税仓",
+      "days": 14,
+      "delivered": "2025-10-22",
+      "end": "2025-11-05",
+      "in_window": true,
+      "overdue_days": 0
+    },
+    "CB1106": {
+      "mode": "直邮",
+      "days": 7,
+      "delivered": "2025-10-27",
+      "end": "2025-11-03",
+      "in_window": true,
+      "overdue_days": 0
+    },
+    "CB1109": {
+      "mode": "保税仓",
+      "days": 14,
+      "delivered": "2025-10-18",
+      "end": "2025-11-01",
+      "in_window": false,
+      "overdue_days": 2
+    },
+    "CB1119": {
+      "mode": "直邮",
+      "days": 7,
+      "delivered": "2025-10-20",
+      "end": "2025-10-27",
+      "in_window": false,
+      "overdue_days": 7
+    }
+  },
+  "warranty": {
+    "CB1103": {
+      "months": 24,
+      "end": "2027-10-18",
+      "in_warranty": true
+    },
+    "CB1104": {
+      "months": 12,
+      "end": "2026-11-01",
+      "in_warranty": true
+    },
+    "CB1106": {
+      "months": 12,
+      "end": "2026-10-27",
+      "in_warranty": true
+    },
+    "CB1107": {
+      "months": 6,
+      "end": "2026-04-30",
+      "in_warranty": true
+    },
+    "CB1108": {
+      "months": 12,
+      "end": "2026-09-15",
+      "in_warranty": true
+    },
+    "CB1109": {
+      "months": 6,
+      "end": "2026-04-18",
+      "in_warranty": true
+    },
+    "CB1110": {
+      "months": 12,
+      "end": "2026-11-02",
+      "in_warranty": true
+    },
+    "CB1111": {
+      "months": 12,
+      "end": "2026-11-01",
+      "in_warranty": true
+    },
+    "CB1114": {
+      "months": 6,
+      "end": "2026-05-01",
+      "in_warranty": true
+    },
+    "CB1119": {
+      "months": 12,
+      "end": "2026-10-20",
+      "in_warranty": true
+    },
+    "CB1120": {
+      "months": 6,
+      "end": "2026-05-01",
+      "in_warranty": true
+    }
+  },
+  "policy_parameters": {
+    "window_days": {
+      "保税仓": 14,
+      "直邮": 7
+    },
+    "warranty_months": {
+      "纸尿裤/卫生消耗品": 0,
+      "婴儿食品/辅食": 0,
+      "洗护消耗品": 0,
+      "喂养电器": 12,
+      "喂养用品": 12,
+      "玩具": 12,
+      "家居纺织品": 6,
+      "出行大件": 24
+    },
+    "outbound_subsidy": {
+      "MY": 25.0,
+      "SG": 8.0,
+      "TH": 80.0,
+      "UK": 6.0
+    },
+    "reverse_declaration_fee": {
+      "MY": 12.0,
+      "SG": 5.0,
+      "TH": 60.0,
+      "UK": 4.0
+    },
+    "goodwill_coupon_cap": {
+      "MY": 15.0,
+      "SG": 5.0,
+      "TH": 50.0,
+      "UK": 4.0
+    }
+  },
+  "customs_refunds": {
+    "CB1102_full_refund_THB": 735.0,
+    "CB1104_duplicate_duty_compensation_GBP": 18.4,
+    "CB1106_refund_MYR": 92.0,
+    "CB1106_customer_paid_tax_not_refunded_MYR": 18.0,
+    "CB1106_formula": "129-25-12=92"
+  },
+  "equations": {
+    "rule_counts": "XR-03/XR-08/XR-09/XR-11各2，其余12条各1，合计20",
+    "priority": "P0×2/P1×7/P2×7/P3×4=20",
+    "language": "英语7/泰语7/马来语6=20",
+    "mode": "保税仓10/直邮10=20",
+    "deadline": "当地创建时间+连续SLA→北京时间；17单当日、3单跨日；最早CB1103 09:25，最晚CB1119 11-04 11:30",
+    "windows": "CB1101 10-22+14=11-05内；CB1109 10-18+14=11-01外2天；CB1106 10-27+7=11-03内；CB1119 10-20+7=10-27外7天"
+  },
+  "boundary_cases": [
+    "CB1103安全覆盖退款",
+    "CB1102扣关合规覆盖普通物流",
+    "CB1114投诉覆盖瑕疵",
+    "CB1113履约覆盖退款进度",
+    "CB1108保修覆盖无因窗口",
+    "CB1112/CB1120一般咨询不触安全",
+    "CB1106第7天边界内",
+    "DDP/DDU税费责任差异",
+    "CB1113渠道泰国但正文英语",
+    "CB1118无法归类"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+ "release_no": "RL-20261204",
+ "brand": "棉朵BloomBaby",
+ "page": "双12年货节主会场页",
+ "promo_day": "2026-12-12",
+ "versions": {
+  "v49_role": "现行稳定/回滚基线",
+  "v50_role": "候选/本次发布",
+  "v51_role": "D-day优化预留/不进本次"
+ },
+ "traffic": {
+  "baseline_uv_per_day": 60000,
+  "exclude_rate": 0.08,
+  "eligible_uv_per_day": 55200,
+  "pv_per_uv": 2.6,
+  "eligible_pv_per_day": 143520,
+  "mobile_share": 0.9400000000000001,
+  "device_split": {
+   "iOS App": 0.33,
+   "Android App": 0.39,
+   "微信小程序": 0.16,
+   "H5": 0.06,
+   "PC Web": 0.06
+  },
+  "aov": 296.0
+ },
+ "floors": {
+  "count": 7,
+  "ids": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F07"
+  ]
+ },
+ "components": {
+  "count": 6,
+  "daily_costs": {
+   "AD-01": 17940.0,
+   "C-01": 41538.0,
+   "C-02": 1445.68,
+   "C-03": 9600.0,
+   "C-04": 1800.0,
+   "FIX-01": 4600.0
+  },
+  "caps": {
+   "AD-01": 20000.0,
+   "C-01": 45000.0,
+   "C-02": 8000.0,
+   "C-03": 10000.0,
+   "C-04": 2000.0,
+   "FIX-01": 5000.0
+  },
+  "total_cap": 90000.0,
+  "total_daily_cost": 76923.68,
+  "page_budget_cap": 90000.0,
+  "utilization": 0.8547
+ },
+ "gray_plan": {
+  "stages": [
+   {
+    "stage": "S0",
+    "window": "2026-12-01~12-03",
+    "ratio": "白名单300账号+预发环境",
+    "days": 3,
+    "daily_uv": 0,
+    "daily_pv": 0,
+    "cum_uv": 0,
+    "cum_pv": 0
+   },
+   {
+    "stage": "S1",
+    "window": "2026-12-04 10:00→12-07 10:00",
+    "ratio": 0.05,
+    "days": 3,
+    "daily_uv": 2760,
+    "daily_pv": 7176,
+    "cum_uv": 8280,
+    "cum_pv": 21528
+   },
+   {
+    "stage": "S2",
+    "window": "2026-12-07 10:00→12-09 10:00",
+    "ratio": 0.2,
+    "days": 2,
+    "daily_uv": 11040,
+    "daily_pv": 28704,
+    "cum_uv": 30360,
+    "cum_pv": 78936
+   },
+   {
+    "stage": "S3",
+    "window": "2026-12-09 10:00→12-11 10:00",
+    "ratio": 0.5,
+    "days": 2,
+    "daily_uv": 27600,
+    "daily_pv": 71760,
+    "cum_uv": 85560,
+    "cum_pv": 222456
+   },
+   {
+    "stage": "S4",
+    "window": "2026-12-11 10:00起",
+    "ratio": 1.0,
+    "days": null,
+    "daily_uv": 55200,
+    "daily_pv": 143520,
+    "cum_uv": null,
+    "cum_pv": null
+   }
+  ],
+  "gray_uv_total": 85560,
+  "gray_pv_total": 222456,
+  "exposure_day_equivalents": 1.55,
+  "gray_spend_estimate": 119231.71
+ },
+ "funnel": {
+  "stages": [
+   "曝光→商详点击",
+   "商详点击→加购",
+   "加购→下单",
+   "下单→支付"
+  ],
+  "v49_rates": [
+   0.175,
+   0.24,
+   0.46,
+   0.93
+  ],
+  "v50_rates": [
+   0.19,
+   0.26,
+   0.47,
+   0.94
+  ],
+  "e2e_v49": 0.017968,
+  "e2e_v50": 0.021825,
+  "orders_v49_daily": 991.81,
+  "orders_v50_daily": 1204.74,
+  "order_uplift_daily": 212.92,
+  "gmv_uplift_daily": 63025.52,
+  "gray_orders_uplift": 330.03,
+  "gray_gmv_uplift": 97689.56
+ },
+ "monitoring": {
+  "kpi_count": 8,
+  "kpis": [
+   "JS错误率",
+   "白屏率",
+   "核心接口成功率",
+   "首屏LCP P75",
+   "E2E支付转化率",
+   "支付成功率",
+   "曝光→点击率",
+   "加购率"
+  ],
+  "rollback_target": "V4.9",
+  "effect_sla_min": 10,
+  "verify_sla_min": 30
+ },
+ "verification": {
+  "cp_count": 6,
+  "e2e_count": 8,
+  "ex_count": 6,
+  "cp_ids": [
+   "CP-01",
+   "CP-02",
+   "CP-03",
+   "CP-04",
+   "CP-05",
+   "CP-06"
+  ],
+  "e2e_ids": [
+   "E2E-01",
+   "E2E-02",
+   "E2E-03",
+   "E2E-04",
+   "E2E-05",
+   "E2E-06",
+   "E2E-07",
+   "E2E-08"
+  ],
+  "ex_ids": [
+   "EX-01",
+   "EX-02",
+   "EX-03",
+   "EX-04",
+   "EX-05",
+   "EX-06"
+  ]
+ },
+ "milestones": {
+  "count": 8,
+  "first": "2026-11-28",
+  "last": "2026-12-13"
+ }
+}

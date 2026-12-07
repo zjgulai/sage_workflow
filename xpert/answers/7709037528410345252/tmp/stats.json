@@ -1,0 +1,154 @@
+{
+  "tid": "7709037528410345252",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "period": "2026-02-01~2026-03-31",
+  "period_days": 59,
+  "base_date": "2026-04-05",
+  "products": 12,
+  "channels": 4,
+  "pages": 20,
+  "live_pages": 16,
+  "delisted_pages": 4,
+  "change_types": 5,
+  "changes": 96,
+  "versions": 91,
+  "delist_events": 4,
+  "status_counts": {
+    "已生效": 71,
+    "已驳回": 11,
+    "审核中": 9,
+    "已撤销": 5
+  },
+  "type_counts": {
+    "PRICE": 20,
+    "STOCK": 18,
+    "DETAIL": 30,
+    "IMG": 14,
+    "SPEC": 14
+  },
+  "chan_counts": {
+    "TM": 47,
+    "JD": 16,
+    "DY": 27,
+    "SB": 6
+  },
+  "total_effective": 71,
+  "total_impact_orders": 7853,
+  "total_impact_sales": 1366335.79,
+  "total_anomaly_requests": 12,
+  "total_anomaly_items": 12,
+  "anomaly_share": 0.125,
+  "impact_levels": {
+    "高": 25,
+    "中": 49,
+    "低": 22
+  },
+  "type_shares": {
+    "PRICE": 0.208333,
+    "STOCK": 0.1875,
+    "DETAIL": 0.3125,
+    "IMG": 0.145833,
+    "SPEC": 0.145833
+  },
+  "chan_shares": {
+    "TM": 0.489583,
+    "JD": 0.166667,
+    "DY": 0.28125,
+    "SB": 0.0625
+  },
+  "main_type": "DETAIL",
+  "main_type_name": "详情文案更新",
+  "main_chan": "TM",
+  "main_chan_name": "天猫旗舰店",
+  "delist_verdicts": {
+    "OFF-001": "联动异常",
+    "OFF-002": "联动异常",
+    "OFF-003": "联动异常",
+    "OFF-004": "联动完成"
+  },
+  "page_verdicts": {
+    "CB-1001-TM": "需整改",
+    "CB-1001-JD": "需整改",
+    "CB-1002-TM": "已下架",
+    "CB-1003-TM": "需整改",
+    "CB-1003-DY": "正常",
+    "CB-1004-JD": "正常",
+    "CB-1004-DY": "正常",
+    "CB-1005-TM": "正常",
+    "CB-1005-SB": "正常",
+    "CB-1006-DY": "需整改",
+    "CB-1007-TM": "正常",
+    "CB-1007-JD": "正常",
+    "CB-1008-TM": "需整改",
+    "CB-1009-JD": "需整改",
+    "CB-1009-SB": "已下架",
+    "CB-1010-DY": "需整改",
+    "CB-1010-TM": "需整改",
+    "CB-1011-TM": "正常",
+    "CB-1011-SB": "正常",
+    "CB-1012-DY": "正常"
+  },
+  "boundary_cases": {
+    "price_exact_15pct": {
+      "page": "CB-1008-TM",
+      "before": 199.0,
+      "after": 228.85,
+      "required": "标准",
+      "actual": "标准"
+    },
+    "price_exact_30pct": {
+      "page": "CB-1005-TM",
+      "before": 89.0,
+      "after": 115.7,
+      "required": "复核",
+      "actual": "复核"
+    },
+    "stock_exact_50pct": {
+      "page": "CB-1012-DY",
+      "before": 2400,
+      "after": 1200,
+      "required": "标准",
+      "actual": "标准"
+    },
+    "zero_impact": "CHG-0004",
+    "period_first_day": "CHG-0003",
+    "period_last_day": "CHG-0093"
+  },
+  "attachments": [
+    "附件01_页面更新与下架联动任务总账.xlsx",
+    "附件02_商品与渠道主数据.xlsx",
+    "附件03_页面变更申请台账.xlsx",
+    "附件04_页面版本与下架记录台账.xlsx",
+    "附件05_页面变更联动与判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_商品页面更新与下架联动核算底稿.xlsx",
+  "assertions": {
+    "products_eq_12": true,
+    "pages_eq_20": true,
+    "channels_eq_4": true,
+    "types_eq_5": true,
+    "changes_eq_96": true,
+    "delist_eq_4": true,
+    "detail_sales_eq_total": true,
+    "type_layer_sales_eq_total": true,
+    "chan_layer_sales_eq_total": true,
+    "page_layer_sales_eq_total": true,
+    "versions_eq_pages_plus_effective": true,
+    "closure_all_zero": true,
+    "boundary_15pct": true,
+    "boundary_30pct": true,
+    "boundary_50pct": true,
+    "post_delist_effective_eq_3": true,
+    "zero_impact_exists": true,
+    "main_type_is_detail": true,
+    "delist_mixed_verdicts": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 1030,
+    "cached_formula_nodes": 1030,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

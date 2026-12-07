@@ -1,0 +1,222 @@
+{
+  "tid": "7709037381387849508",
+  "scenario": "棉朵BloomBaby国内多账号同人识别核验",
+  "audit_date": "2025-11-25",
+  "clusters": 8,
+  "accounts": 20,
+  "evidence": {
+    "C1": {
+      "device": 30,
+      "phone": 15,
+      "address": 20,
+      "address_sim": 0.9,
+      "payment": 15,
+      "ip": 10,
+      "total": 90,
+      "band": "确认同人",
+      "hard": [
+        "IDM-04"
+      ],
+      "route": "分数≥75+IDM-04",
+      "confidence": "确认同人",
+      "decision": "合并",
+      "reg_window_h": 12883.3,
+      "slot_overlap": 0.95
+    },
+    "C2": {
+      "device": 30,
+      "phone": 5,
+      "address": 12,
+      "address_sim": 0.75,
+      "payment": 10,
+      "ip": 10,
+      "total": 67,
+      "band": "疑似同人",
+      "hard": [
+        "IDM-07"
+      ],
+      "route": "IDM-07升级",
+      "confidence": "确认同人（风控口径）",
+      "decision": "合并+风控标记",
+      "reg_window_h": 35.4,
+      "slot_overlap": 1.0
+    },
+    "C3": {
+      "device": 30,
+      "phone": 5,
+      "address": 12,
+      "address_sim": 0.8,
+      "payment": 0,
+      "ip": 10,
+      "total": 57,
+      "band": "疑似同人",
+      "hard": [
+        "IDM-05/08"
+      ],
+      "route": "IDM-05/08硬排除→家庭边界复核",
+      "confidence": "疑似同人",
+      "decision": "人工复核",
+      "reg_window_h": 14827.2,
+      "slot_overlap": 0.93
+    },
+    "C4": {
+      "device": 0,
+      "phone": 0,
+      "address": 0,
+      "address_sim": 0.0,
+      "payment": 0,
+      "ip": 5,
+      "total": 5,
+      "band": "独立账户",
+      "hard": [],
+      "route": "分数<50",
+      "confidence": "独立账户",
+      "decision": "保留",
+      "reg_window_h": 5671.2,
+      "slot_overlap": 0.86
+    },
+    "C5": {
+      "device": 0,
+      "phone": 25,
+      "address": 20,
+      "address_sim": 1.0,
+      "payment": 10,
+      "ip": 5,
+      "total": 60,
+      "band": "疑似同人",
+      "hard": [
+        "IDM-04"
+      ],
+      "route": "IDM-04升级",
+      "confidence": "确认同人",
+      "decision": "合并",
+      "reg_window_h": 11315.7,
+      "slot_overlap": 0.83
+    },
+    "C6": {
+      "device": 30,
+      "phone": 5,
+      "address": 6,
+      "address_sim": 0.55,
+      "payment": 0,
+      "ip": 10,
+      "total": 51,
+      "band": "疑似同人",
+      "hard": [
+        "IDM-05/08"
+      ],
+      "route": "IDM-05/08硬排除→人工复核",
+      "confidence": "疑似同人",
+      "decision": "人工复核",
+      "reg_window_h": 12271.8,
+      "slot_overlap": 0.95
+    },
+    "C7": {
+      "device": 0,
+      "phone": 5,
+      "address": 0,
+      "address_sim": 0.0,
+      "payment": 0,
+      "ip": 5,
+      "total": 10,
+      "band": "独立账户",
+      "hard": [],
+      "route": "分数<50",
+      "confidence": "独立账户",
+      "decision": "保留",
+      "reg_window_h": 14977.8,
+      "slot_overlap": 0.94
+    },
+    "C8": {
+      "device": 30,
+      "phone": 15,
+      "address": 20,
+      "address_sim": 1.0,
+      "payment": 15,
+      "ip": 10,
+      "total": 90,
+      "band": "确认同人",
+      "hard": [
+        "IDM-04"
+      ],
+      "route": "分数≥75+IDM-04",
+      "confidence": "确认同人",
+      "decision": "合并",
+      "reg_window_h": 15602.2,
+      "slot_overlap": 0.97
+    }
+  },
+  "decision_summary": {
+    "merge": [
+      "C1",
+      "C2",
+      "C5",
+      "C8"
+    ],
+    "review": [
+      "C3",
+      "C6"
+    ],
+    "retain": [
+      "C4",
+      "C7"
+    ],
+    "merged_accounts_after": 13,
+    "deactivated": 7
+  },
+  "merge": {
+    "C1": {
+      "master": "A-1001",
+      "subs": [
+        "A-1002"
+      ],
+      "points": 1920,
+      "stage_conflict": "否",
+      "stage_final": "婴幼4-12月"
+    },
+    "C2": {
+      "master": "A-2001",
+      "subs": [
+        "A-2002",
+        "A-2003",
+        "A-2004"
+      ],
+      "points": 215,
+      "stage_conflict": "是",
+      "stage_final": "新生儿0-3月"
+    },
+    "C5": {
+      "master": "A-5001",
+      "subs": [
+        "A-5002"
+      ],
+      "points": 980,
+      "stage_conflict": "否",
+      "stage_final": "1-3岁"
+    },
+    "C8": {
+      "master": "A-8001",
+      "subs": [
+        "A-8002",
+        "A-8003"
+      ],
+      "points": 4610,
+      "stage_conflict": "是",
+      "stage_final": "婴幼4-12月"
+    }
+  },
+  "wool": {
+    "cluster": "C2",
+    "accounts": 4,
+    "gift_value": 99.0,
+    "reclaim": 3,
+    "device": "D-9900",
+    "card_tail": "8831"
+  },
+  "family": {
+    "cluster": "C3",
+    "accounts": 3,
+    "device": "D-5501",
+    "tag": "FAMILY-C3"
+  }
+}

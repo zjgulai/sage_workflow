@@ -1,0 +1,879 @@
+{
+ "n": 59,
+ "verdicts": {
+  "异常-P0": 4,
+  "核验通过": 48,
+  "异常-P1": 5,
+  "异常-P2": 1,
+  "豁免-COD": 1
+ },
+ "rule_hits": {
+  "PAY-06": 1,
+  "PAY-05": 2,
+  "PAY-07": 1,
+  "PAY-02": 4,
+  "PAY-08": 1,
+  "PAY-03": 2,
+  "PAY-04": 1,
+  "PAY-01": 1
+ },
+ "results": [
+  {
+   "order_no": "AMZ-US-251028-001",
+   "ch": "AMZ-US",
+   "ch_name": "Amazon US",
+   "paid": 83.56,
+   "ccy": "USD",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "异常-P0",
+   "sev": "P0",
+   "n_txn": 3,
+   "bad": [
+    {
+     "rule": "PAY-06",
+     "detail": "成功扣款/托管笔数=2",
+     "sev": "P0"
+    }
+   ]
+  },
+  {
+   "order_no": "AMZ-US-251028-002",
+   "ch": "AMZ-US",
+   "ch_name": "Amazon US",
+   "paid": 86.02,
+   "ccy": "USD",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-US-251028-003",
+   "ch": "AMZ-US",
+   "ch_name": "Amazon US",
+   "paid": 61.51,
+   "ccy": "USD",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-US-251028-004",
+   "ch": "AMZ-US",
+   "ch_name": "Amazon US",
+   "paid": 234.32,
+   "ccy": "USD",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-US-251029-001",
+   "ch": "AMZ-US",
+   "ch_name": "Amazon US",
+   "paid": 150.65,
+   "ccy": "USD",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-US-251029-002",
+   "ch": "AMZ-US",
+   "ch_name": "Amazon US",
+   "paid": 82.06,
+   "ccy": "USD",
+   "channel_status": "支付失败",
+   "expected": "支付失败",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-US-251029-003",
+   "ch": "AMZ-US",
+   "ch_name": "Amazon US",
+   "paid": 330.62,
+   "ccy": "USD",
+   "channel_status": "支付处理中",
+   "expected": "支付处理中",
+   "verdict": "异常-P1",
+   "sev": "P1",
+   "n_txn": 1,
+   "bad": [
+    {
+     "rule": "PAY-05",
+     "detail": "已发货2025-10-31超24h未capture",
+     "sev": "P1"
+    }
+   ]
+  },
+  {
+   "order_no": "AMZ-US-251029-004",
+   "ch": "AMZ-US",
+   "ch_name": "Amazon US",
+   "paid": 244.81,
+   "ccy": "USD",
+   "channel_status": "已退款",
+   "expected": "状态冲突",
+   "verdict": "异常-P0",
+   "sev": "P0",
+   "n_txn": 3,
+   "bad": [
+    {
+     "rule": "PAY-07",
+     "detail": "退款2025-10-30 15:40后仍有成功扣款capture@2025-10-31 08:20",
+     "sev": "P0"
+    },
+    {
+     "rule": "PAY-02",
+     "detail": "渠道状态=已退款 vs 网关推导=状态冲突",
+     "sev": "P0"
+    }
+   ]
+  },
+  {
+   "order_no": "AMZ-DE-251028-005",
+   "ch": "AMZ-DE",
+   "ch_name": "Amazon DE",
+   "paid": 74.42,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-DE-251028-006",
+   "ch": "AMZ-DE",
+   "ch_name": "Amazon DE",
+   "paid": 121.74,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-DE-251028-007",
+   "ch": "AMZ-DE",
+   "ch_name": "Amazon DE",
+   "paid": 85.28,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-DE-251029-005",
+   "ch": "AMZ-DE",
+   "ch_name": "Amazon DE",
+   "paid": 128.97,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-DE-251029-006",
+   "ch": "AMZ-DE",
+   "ch_name": "Amazon DE",
+   "paid": 110.05,
+   "ccy": "EUR",
+   "channel_status": "已退款",
+   "expected": "已退款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 3,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-DE-251030-001",
+   "ch": "AMZ-DE",
+   "ch_name": "Amazon DE",
+   "paid": 112.66,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-DE-251030-002",
+   "ch": "AMZ-DE",
+   "ch_name": "Amazon DE",
+   "paid": 86.12,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "支付处理中",
+   "verdict": "异常-P0",
+   "sev": "P0",
+   "n_txn": 2,
+   "bad": [
+    {
+     "rule": "PAY-02",
+     "detail": "渠道状态=已支付 vs 网关推导=支付处理中",
+     "sev": "P0"
+    }
+   ]
+  },
+  {
+   "order_no": "AMZ-UK-251028-008",
+   "ch": "AMZ-UK",
+   "ch_name": "Amazon UK",
+   "paid": 75.24,
+   "ccy": "GBP",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-UK-251028-009",
+   "ch": "AMZ-UK",
+   "ch_name": "Amazon UK",
+   "paid": 76.72,
+   "ccy": "GBP",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-UK-251029-007",
+   "ch": "AMZ-UK",
+   "ch_name": "Amazon UK",
+   "paid": 48.06,
+   "ccy": "GBP",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-UK-251029-008",
+   "ch": "AMZ-UK",
+   "ch_name": "Amazon UK",
+   "paid": 52.79,
+   "ccy": "GBP",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-UK-251030-003",
+   "ch": "AMZ-UK",
+   "ch_name": "Amazon UK",
+   "paid": 113.51,
+   "ccy": "GBP",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-UK-251030-004",
+   "ch": "AMZ-UK",
+   "ch_name": "Amazon UK",
+   "paid": 51.85,
+   "ccy": "GBP",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-UK-251030-005",
+   "ch": "AMZ-UK",
+   "ch_name": "Amazon UK",
+   "paid": 58.93,
+   "ccy": "GBP",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "TT-US-251028-010",
+   "ch": "TT-US",
+   "ch_name": "TikTok Shop US",
+   "paid": 65.79,
+   "ccy": "USD",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-US-251028-011",
+   "ch": "TT-US",
+   "ch_name": "TikTok Shop US",
+   "paid": 87.41,
+   "ccy": "USD",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-US-251028-012",
+   "ch": "TT-US",
+   "ch_name": "TikTok Shop US",
+   "paid": 78.85,
+   "ccy": "USD",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-US-251028-013",
+   "ch": "TT-US",
+   "ch_name": "TikTok Shop US",
+   "paid": 97.36,
+   "ccy": "USD",
+   "channel_status": "待付款",
+   "expected": "待付款",
+   "verdict": "异常-P1",
+   "sev": "P1",
+   "n_txn": 1,
+   "bad": [
+    {
+     "rule": "PAY-05",
+     "detail": "TT待付款138h>24h应自动取消",
+     "sev": "P1"
+    }
+   ]
+  },
+  {
+   "order_no": "TT-US-251029-009",
+   "ch": "TT-US",
+   "ch_name": "TikTok Shop US",
+   "paid": 234.32,
+   "ccy": "USD",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-US-251029-010",
+   "ch": "TT-US",
+   "ch_name": "TikTok Shop US",
+   "paid": 121.76,
+   "ccy": "USD",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-US-251030-006",
+   "ch": "TT-US",
+   "ch_name": "TikTok Shop US",
+   "paid": 109.86,
+   "ccy": "USD",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-US-251031-001",
+   "ch": "TT-US",
+   "ch_name": "TikTok Shop US",
+   "paid": 156.64,
+   "ccy": "USD",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-UK-251028-014",
+   "ch": "TT-UK",
+   "ch_name": "TikTok Shop UK",
+   "paid": 86.74,
+   "ccy": "GBP",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-UK-251028-015",
+   "ch": "TT-UK",
+   "ch_name": "TikTok Shop UK",
+   "paid": 75.3,
+   "ccy": "GBP",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-UK-251029-011",
+   "ch": "TT-UK",
+   "ch_name": "TikTok Shop UK",
+   "paid": 63.82,
+   "ccy": "GBP",
+   "channel_status": "已付款",
+   "expected": "部分退款",
+   "verdict": "异常-P2",
+   "sev": "P2",
+   "n_txn": 2,
+   "bad": [
+    {
+     "rule": "PAY-08",
+     "detail": "部分退款25.53/63.82，渠道状态=已付款",
+     "sev": "P2"
+    },
+    {
+     "rule": "PAY-02",
+     "detail": "渠道状态=已付款 vs 网关推导=部分退款",
+     "sev": "P2"
+    }
+   ]
+  },
+  {
+   "order_no": "TT-UK-251029-012",
+   "ch": "TT-UK",
+   "ch_name": "TikTok Shop UK",
+   "paid": 70.21,
+   "ccy": "GBP",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-UK-251030-007",
+   "ch": "TT-UK",
+   "ch_name": "TikTok Shop UK",
+   "paid": 70.74,
+   "ccy": "GBP",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "异常-P1",
+   "sev": "P1",
+   "n_txn": 1,
+   "bad": [
+    {
+     "rule": "PAY-03",
+     "detail": "escrow_hold金额68.74 vs 实付70.74 差-2.00",
+     "sev": "P1"
+    }
+   ]
+  },
+  {
+   "order_no": "TT-UK-251031-002",
+   "ch": "TT-UK",
+   "ch_name": "TikTok Shop UK",
+   "paid": 74.0,
+   "ccy": "GBP",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-UK-251101-001",
+   "ch": "TT-UK",
+   "ch_name": "TikTok Shop UK",
+   "paid": 74.42,
+   "ccy": "GBP",
+   "channel_status": "已付款",
+   "expected": "已付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "ML-MX-251028-016",
+   "ch": "ML-MX",
+   "ch_name": "MercadoLibre MX",
+   "paid": 1333.26,
+   "ccy": "MXN",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "ML-MX-251028-017",
+   "ch": "ML-MX",
+   "ch_name": "MercadoLibre MX",
+   "paid": 1564.7,
+   "ccy": "MXN",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "ML-MX-251028-018",
+   "ch": "ML-MX",
+   "ch_name": "MercadoLibre MX",
+   "paid": 1966.12,
+   "ccy": "MXN",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "ML-MX-251029-013",
+   "ch": "ML-MX",
+   "ch_name": "MercadoLibre MX",
+   "paid": 2430.06,
+   "ccy": "MXN",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "异常-P1",
+   "sev": "P1",
+   "n_txn": 1,
+   "bad": [
+    {
+     "rule": "PAY-04",
+     "detail": "币种不一致流水1条（USD≠MXN）",
+     "sev": "P1"
+    }
+   ]
+  },
+  {
+   "order_no": "ML-MX-251030-008",
+   "ch": "ML-MX",
+   "ch_name": "MercadoLibre MX",
+   "paid": 1505.61,
+   "ccy": "MXN",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "ML-MX-251030-009",
+   "ch": "ML-MX",
+   "ch_name": "MercadoLibre MX",
+   "paid": 1101.78,
+   "ccy": "MXN",
+   "channel_status": "待付款",
+   "expected": "待付款",
+   "verdict": "豁免-COD",
+   "sev": null,
+   "n_txn": 0,
+   "bad": []
+  },
+  {
+   "order_no": "ML-MX-251031-003",
+   "ch": "ML-MX",
+   "ch_name": "MercadoLibre MX",
+   "paid": 1727.05,
+   "ccy": "MXN",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "SF-US-251028-019",
+   "ch": "SF-US",
+   "ch_name": "Shopify US",
+   "paid": 116.51,
+   "ccy": "USD",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "SF-US-251028-020",
+   "ch": "SF-US",
+   "ch_name": "Shopify US",
+   "paid": 134.81,
+   "ccy": "USD",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "SF-US-251028-021",
+   "ch": "SF-US",
+   "ch_name": "Shopify US",
+   "paid": 150.22,
+   "ccy": "USD",
+   "channel_status": "已支付",
+   "expected": "待付款",
+   "verdict": "异常-P0",
+   "sev": "P0",
+   "n_txn": 0,
+   "bad": [
+    {
+     "rule": "PAY-01",
+     "detail": "支付类成功流水0条/退款流水0条/渠道状态=已支付",
+     "sev": "P1"
+    },
+    {
+     "rule": "PAY-02",
+     "detail": "渠道状态=已支付 vs 网关推导=待付款",
+     "sev": "P0"
+    }
+   ]
+  },
+  {
+   "order_no": "SF-US-251029-014",
+   "ch": "SF-US",
+   "ch_name": "Shopify US",
+   "paid": 186.06,
+   "ccy": "USD",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "SF-US-251030-010",
+   "ch": "SF-US",
+   "ch_name": "Shopify US",
+   "paid": 107.73,
+   "ccy": "USD",
+   "channel_status": "支付处理中",
+   "expected": "支付处理中",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "SF-US-251031-004",
+   "ch": "SF-US",
+   "ch_name": "Shopify US",
+   "paid": 79.17,
+   "ccy": "USD",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "SF-US-251101-002",
+   "ch": "SF-US",
+   "ch_name": "Shopify US",
+   "paid": 72.54,
+   "ccy": "USD",
+   "channel_status": "支付处理中",
+   "expected": "支付处理中",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "SF-EU-251028-022",
+   "ch": "SF-EU",
+   "ch_name": "Shopify EU",
+   "paid": 60.55,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "SF-EU-251028-023",
+   "ch": "SF-EU",
+   "ch_name": "Shopify EU",
+   "paid": 86.84,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "SF-EU-251029-015",
+   "ch": "SF-EU",
+   "ch_name": "Shopify EU",
+   "paid": 100.16,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "异常-P1",
+   "sev": "P1",
+   "n_txn": 2,
+   "bad": [
+    {
+     "rule": "PAY-03",
+     "detail": "capture金额103.36 vs 实付100.16 差+3.20",
+     "sev": "P1"
+    }
+   ]
+  },
+  {
+   "order_no": "SF-EU-251030-011",
+   "ch": "SF-EU",
+   "ch_name": "Shopify EU",
+   "paid": 75.05,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "SF-EU-251031-005",
+   "ch": "SF-EU",
+   "ch_name": "Shopify EU",
+   "paid": 92.33,
+   "ccy": "EUR",
+   "channel_status": "已支付",
+   "expected": "已支付",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 2,
+   "bad": []
+  },
+  {
+   "order_no": "SF-EU-251101-003",
+   "ch": "SF-EU",
+   "ch_name": "Shopify EU",
+   "paid": 83.78,
+   "ccy": "EUR",
+   "channel_status": "支付处理中",
+   "expected": "支付处理中",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "AMZ-UK-251102-001",
+   "ch": "AMZ-UK",
+   "ch_name": "Amazon UK",
+   "paid": 90.08,
+   "ccy": "GBP",
+   "channel_status": "支付处理中",
+   "expected": "支付处理中",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  },
+  {
+   "order_no": "TT-US-251102-002",
+   "ch": "TT-US",
+   "ch_name": "TikTok Shop US",
+   "paid": 42.47,
+   "ccy": "USD",
+   "channel_status": "待付款",
+   "expected": "待付款",
+   "verdict": "核验通过",
+   "sev": null,
+   "n_txn": 1,
+   "bad": []
+  }
+ ],
+ "anomalies": {
+  "void_vs_paid": "AMZ-DE-251030-002",
+  "dup_capture": "AMZ-US-251028-001",
+  "amt_mismatch": "SF-EU-251029-015",
+  "ccy_mismatch": "ML-MX-251029-013",
+  "refund_then_capture": "AMZ-US-251029-004",
+  "partial_refund_stale": "TT-UK-251029-011",
+  "missing_txn": "SF-US-251028-021",
+  "tt_pending_stale": "TT-US-251028-013",
+  "shipped_uncaptured": "AMZ-US-251029-003",
+  "cod_exempt": "ML-MX-251030-009",
+  "pay_failed": "AMZ-US-251029-002",
+  "full_refund_ok": "AMZ-DE-251029-006",
+  "amt_mismatch2": "TT-UK-251030-007"
+ }
+}

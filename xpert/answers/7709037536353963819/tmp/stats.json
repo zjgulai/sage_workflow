@@ -1,0 +1,774 @@
+{
+  "entry_total": 36,
+  "gate_count": 6,
+  "gate_evaluations": 216,
+  "gate_pass_total": 203,
+  "gate_fail_total": 13,
+  "result_counts": {
+    "首发准入": 24,
+    "修复后准入": 7,
+    "西语复审阻断": 3,
+    "版本对齐阻断": 1,
+    "合规暂缓": 1
+  },
+  "result_ids": {
+    "首发准入": [
+      "E-001",
+      "E-002",
+      "E-003",
+      "E-004",
+      "E-006",
+      "E-008",
+      "E-009",
+      "E-010",
+      "E-012",
+      "E-015",
+      "E-016",
+      "E-017",
+      "E-019",
+      "E-021",
+      "E-023",
+      "E-024",
+      "E-025",
+      "E-027",
+      "E-028",
+      "E-030",
+      "E-032",
+      "E-033",
+      "E-035",
+      "E-036"
+    ],
+    "修复后准入": [
+      "E-005",
+      "E-011",
+      "E-014",
+      "E-020",
+      "E-026",
+      "E-031",
+      "E-034"
+    ],
+    "西语复审阻断": [
+      "E-007",
+      "E-018",
+      "E-029"
+    ],
+    "版本对齐阻断": [
+      "E-022"
+    ],
+    "合规暂缓": [
+      "E-013"
+    ]
+  },
+  "result_pct6": {
+    "首发准入": "66.666667%",
+    "修复后准入": "19.444444%",
+    "西语复审阻断": "8.333333%",
+    "版本对齐阻断": "2.777778%",
+    "合规暂缓": "2.777778%"
+  },
+  "gates_pass_counts": {
+    "G1": 33,
+    "G2": 33,
+    "G3": 35,
+    "G4": 33,
+    "G5": 35,
+    "G6": 34
+  },
+  "gates_fail_counts": {
+    "G1": 3,
+    "G2": 3,
+    "G3": 1,
+    "G4": 3,
+    "G5": 1,
+    "G6": 2
+  },
+  "gates_pass_pct6": {
+    "G1": "91.666667%",
+    "G2": "91.666667%",
+    "G3": "97.222222%",
+    "G4": "91.666667%",
+    "G5": "97.222222%",
+    "G6": "94.444444%"
+  },
+  "gates_fail_ids": {
+    "G1": "E-005、E-020、E-034",
+    "G2": "E-007、E-018、E-029",
+    "G3": "E-013",
+    "G4": "E-011、E-020、E-031",
+    "G5": "E-022",
+    "G6": "E-014、E-026"
+  },
+  "pass_count_distribution": {
+    "6": 24,
+    "5": 11,
+    "4": 1
+  },
+  "locale_rows_total": 72,
+  "locale_rows_relevant": 70,
+  "locale_rows_irrelevant": 2,
+  "locale_aligned_relevant": 69,
+  "locale_translation_done_relevant": 70,
+  "locale_review_approved_relevant": 68,
+  "locale_quality_pass_relevant": 66,
+  "locale_quality_fail_relevant": 4,
+  "locale_alignment_pct6": "98.571429%",
+  "locale_quality_pass_pct6": "94.285714%",
+  "quality_score_min": 84.7,
+  "quality_score_max": 96.1,
+  "quality_score_mean": 93.19444444444444,
+  "quality_score_stdev": 1.9942091438828995,
+  "channel_assignments_total": 240,
+  "channel_assignments_active": 165,
+  "channel_assignments_withheld": 75,
+  "channel_activation_pct6": "68.750000%",
+  "target_by_channel": {
+    "MX_APP": 34,
+    "MX_WEB": 34,
+    "MX_WA": 34,
+    "CL_APP": 34,
+    "CL_WEB": 34,
+    "CL_WA": 34,
+    "AGENT_CONSOLE": 36
+  },
+  "active_by_channel": {
+    "MX_APP": 24,
+    "MX_WEB": 24,
+    "MX_WA": 24,
+    "CL_APP": 23,
+    "CL_WEB": 23,
+    "CL_WA": 23,
+    "AGENT_CONSOLE": 24
+  },
+  "wave_first_exposure_assignments": {
+    "W0": 24,
+    "W1": 48,
+    "W2": 93
+  },
+  "wave_cumulative_assignments": {
+    "W0": 24,
+    "W1": 72,
+    "W2": 165,
+    "W3": 165
+  },
+  "rollback_units_total": 8,
+  "rollback_ready": 7,
+  "rollback_pending": 1,
+  "rollback_ready_pct6": "87.500000%",
+  "rollback_max_rto_minutes": 30,
+  "translation_cost_total": 16803.0,
+  "review_cost_total": 6411.0,
+  "regulatory_cost_total": 4600.0,
+  "localization_cost_total": 27814.0,
+  "nonpass_cases": {
+    "E-005": {
+      "result": "修复后准入",
+      "failed_gates": [
+        "G1"
+      ]
+    },
+    "E-007": {
+      "result": "西语复审阻断",
+      "failed_gates": [
+        "G2"
+      ]
+    },
+    "E-011": {
+      "result": "修复后准入",
+      "failed_gates": [
+        "G4"
+      ]
+    },
+    "E-013": {
+      "result": "合规暂缓",
+      "failed_gates": [
+        "G3"
+      ]
+    },
+    "E-014": {
+      "result": "修复后准入",
+      "failed_gates": [
+        "G6"
+      ]
+    },
+    "E-018": {
+      "result": "西语复审阻断",
+      "failed_gates": [
+        "G2"
+      ]
+    },
+    "E-020": {
+      "result": "修复后准入",
+      "failed_gates": [
+        "G1",
+        "G4"
+      ]
+    },
+    "E-022": {
+      "result": "版本对齐阻断",
+      "failed_gates": [
+        "G5"
+      ]
+    },
+    "E-026": {
+      "result": "修复后准入",
+      "failed_gates": [
+        "G6"
+      ]
+    },
+    "E-029": {
+      "result": "西语复审阻断",
+      "failed_gates": [
+        "G2"
+      ]
+    },
+    "E-031": {
+      "result": "修复后准入",
+      "failed_gates": [
+        "G4"
+      ]
+    },
+    "E-034": {
+      "result": "修复后准入",
+      "failed_gates": [
+        "G1"
+      ]
+    }
+  },
+  "tid": "7709037536353963819",
+  "generated_date": "2026-12-03",
+  "freeze_date": "2026-01-20",
+  "publish_target": "2026-02-02",
+  "full_target": "2026-02-16",
+  "quality_min": 88.0,
+  "minor_error_max": 2,
+  "critical_error_max": 0,
+  "entry_summary": {
+    "E-001": {
+      "category": "配送与履约",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 713.0
+    },
+    "E-002": {
+      "category": "配送与履约",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 726.5
+    },
+    "E-003": {
+      "category": "配送与履约",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 23,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 767.25
+    },
+    "E-004": {
+      "category": "配送与履约",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 732.5
+    },
+    "E-005": {
+      "category": "配送与履约",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G1"
+      ],
+      "result": "修复后准入",
+      "owner": "知识库管理员",
+      "sla_hours": 96,
+      "due_date": "2026-01-24",
+      "total_cost": 785.0
+    },
+    "E-006": {
+      "category": "配送与履约",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 23,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 684.75
+    },
+    "E-007": {
+      "category": "配送与履约",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G2"
+      ],
+      "result": "西语复审阻断",
+      "owner": "西语审核负责人",
+      "sla_hours": 72,
+      "due_date": "2026-01-23",
+      "total_cost": 737.0
+    },
+    "E-008": {
+      "category": "退换与退款",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 702.5
+    },
+    "E-009": {
+      "category": "退换与退款",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 743.25
+    },
+    "E-010": {
+      "category": "退换与退款",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 23,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 756.5
+    },
+    "E-011": {
+      "category": "退换与退款",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G4"
+      ],
+      "result": "修复后准入",
+      "owner": "知识库管理员",
+      "sla_hours": 96,
+      "due_date": "2026-01-24",
+      "total_cost": 809.0
+    },
+    "E-012": {
+      "category": "退换与退款",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 660.75
+    },
+    "E-013": {
+      "category": "商品与安全",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G3"
+      ],
+      "result": "合规暂缓",
+      "owner": "拉美合规专员",
+      "sla_hours": 24,
+      "due_date": "2026-01-21",
+      "total_cost": 813.0
+    },
+    "E-014": {
+      "category": "退换与退款",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G6"
+      ],
+      "result": "修复后准入",
+      "owner": "知识库管理员",
+      "sla_hours": 96,
+      "due_date": "2026-01-24",
+      "total_cost": 726.5
+    },
+    "E-015": {
+      "category": "支付与票据",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 847.25
+    },
+    "E-016": {
+      "category": "支付与票据",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 23,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 852.5
+    },
+    "E-017": {
+      "category": "支付与票据",
+      "scope": "MX",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 905.0
+    },
+    "E-018": {
+      "category": "支付与票据",
+      "scope": "CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G2"
+      ],
+      "result": "西语复审阻断",
+      "owner": "西语审核负责人",
+      "sla_hours": 72,
+      "due_date": "2026-01-23",
+      "total_cost": 784.75
+    },
+    "E-019": {
+      "category": "支付与票据",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 23,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 837.0
+    },
+    "E-020": {
+      "category": "支付与票据",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 4,
+      "failed_gates": [
+        "G1",
+        "G4"
+      ],
+      "result": "修复后准入",
+      "owner": "知识库管理员",
+      "sla_hours": 96,
+      "due_date": "2026-01-24",
+      "total_cost": 842.5
+    },
+    "E-021": {
+      "category": "账户与隐私",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 823.25
+    },
+    "E-022": {
+      "category": "账户与隐私",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G5"
+      ],
+      "result": "版本对齐阻断",
+      "owner": "多语言版本管理员",
+      "sla_hours": 48,
+      "due_date": "2026-01-22",
+      "total_cost": 876.5
+    },
+    "E-023": {
+      "category": "账户与隐私",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 23,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 929.0
+    },
+    "E-024": {
+      "category": "账户与隐私",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 760.75
+    },
+    "E-025": {
+      "category": "会员与权益",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 653.0
+    },
+    "E-026": {
+      "category": "会员与权益",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G6"
+      ],
+      "result": "修复后准入",
+      "owner": "知识库管理员",
+      "sla_hours": 96,
+      "due_date": "2026-01-24",
+      "total_cost": 686.5
+    },
+    "E-027": {
+      "category": "商品与安全",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 847.25
+    },
+    "E-028": {
+      "category": "商品与安全",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 852.5
+    },
+    "E-029": {
+      "category": "商品与安全",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G2"
+      ],
+      "result": "西语复审阻断",
+      "owner": "西语审核负责人",
+      "sla_hours": 72,
+      "due_date": "2026-01-23",
+      "total_cost": 905.0
+    },
+    "E-030": {
+      "category": "商品与安全",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 23,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 784.75
+    },
+    "E-031": {
+      "category": "商品与安全",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G4"
+      ],
+      "result": "修复后准入",
+      "owner": "知识库管理员",
+      "sla_hours": 96,
+      "due_date": "2026-01-24",
+      "total_cost": 837.0
+    },
+    "E-032": {
+      "category": "售后与升级",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 662.5
+    },
+    "E-033": {
+      "category": "售后与升级",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 683.25
+    },
+    "E-034": {
+      "category": "售后与升级",
+      "scope": "MX+CL",
+      "audience": "内部客服",
+      "master_version": 24,
+      "criteria_pass_count": 5,
+      "failed_gates": [
+        "G1"
+      ],
+      "result": "修复后准入",
+      "owner": "知识库管理员",
+      "sla_hours": 96,
+      "due_date": "2026-01-24",
+      "total_cost": 716.5
+    },
+    "E-035": {
+      "category": "服务与渠道",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 749.0
+    },
+    "E-036": {
+      "category": "服务与渠道",
+      "scope": "MX+CL",
+      "audience": "客户+客服",
+      "master_version": 24,
+      "criteria_pass_count": 6,
+      "failed_gates": [],
+      "result": "首发准入",
+      "owner": "客服知识运营",
+      "sla_hours": 0,
+      "due_date": "2026-02-02",
+      "total_cost": 620.75
+    }
+  },
+  "closure_differences": {
+    "result_count": 0.0,
+    "gate_count": 0.0,
+    "gate_pass_cross": 0.0,
+    "locale_row_split": 0.0,
+    "locale_quality_split": 0.0,
+    "channel_activation_split": 0.0,
+    "wave_assignment_closure": 0.0,
+    "rollback_split": 0.0,
+    "cost_components": 0.0,
+    "pass_count_distribution": 0.0
+  },
+  "formula_count": 4173,
+  "formula_cached_count": 4173,
+  "formula_readback_errors": 0,
+  "formula_semantics_max_error": 0.0,
+  "formula_semantics_errors": 0,
+  "deliverable_sheet_count": 11,
+  "deliverable_sheets": [
+    "发布决策总览",
+    "条目准入明细",
+    "门槛统计与结论",
+    "西语质量门槛",
+    "多语言版本编排",
+    "渠道生效矩阵",
+    "灰度发布编排",
+    "回滚预案核验",
+    "变更日志追溯",
+    "成本统计与勾稽",
+    "口径与快照"
+  ],
+  "percentage_precision": 6,
+  "money_rounding": "Decimal+ROUND_HALF_UP, 2dp",
+  "brand_scan_hits": []
+}

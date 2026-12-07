@@ -1,0 +1,377 @@
+{
+  "tid": "7709037456608612159",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "period": "2026-10",
+  "assess_date": "2026-11-05",
+  "rect_start": "2026-11-06",
+  "deadline": "2026-11-20",
+  "review_date": "2026-11-27",
+  "carriers": 6,
+  "indicators": 4,
+  "perf_records": 24,
+  "failing_pairs": 8,
+  "boundary_cases": 4,
+  "slice_rows": 96,
+  "root_rows": 24,
+  "items": 8,
+  "closure_checks": 61,
+  "total_waybills": 120100,
+  "total_settlement": 7181000.0,
+  "total_penalty": 83900.0,
+  "per_carrier": {
+    "C01": {
+      "name": "燕达速运",
+      "type": "干线零担",
+      "waybills": 24600,
+      "settlement": 1476000.0,
+      "fail_count": 1,
+      "penalty_rate": 0.01,
+      "penalty": 14760.0
+    },
+    "C02": {
+      "name": "顺捷物流",
+      "type": "合同物流",
+      "waybills": 18500,
+      "settlement": 1295000.0,
+      "fail_count": 1,
+      "penalty_rate": 0.01,
+      "penalty": 12950.0
+    },
+    "C03": {
+      "name": "恒信快运",
+      "type": "区域快运",
+      "waybills": 21000,
+      "settlement": 1050000.0,
+      "fail_count": 1,
+      "penalty_rate": 0.01,
+      "penalty": 10500.0
+    },
+    "C04": {
+      "name": "瑞丰配送",
+      "type": "区域配送",
+      "waybills": 15700,
+      "settlement": 942000.0,
+      "fail_count": 1,
+      "penalty_rate": 0.01,
+      "penalty": 9420.0
+    },
+    "C05": {
+      "name": "通达联运",
+      "type": "多式联运",
+      "waybills": 27800,
+      "settlement": 1668000.0,
+      "fail_count": 2,
+      "penalty_rate": 0.015,
+      "penalty": 25020.0
+    },
+    "C06": {
+      "name": "迅捷货运",
+      "type": "仓配一体",
+      "waybills": 12500,
+      "settlement": 750000.0,
+      "fail_count": 2,
+      "penalty_rate": 0.015,
+      "penalty": 11250.0
+    }
+  },
+  "fail_pairs": [
+    [
+      "C01",
+      "K-OT"
+    ],
+    [
+      "C02",
+      "K-DMG"
+    ],
+    [
+      "C03",
+      "K-LOSS"
+    ],
+    [
+      "C04",
+      "K-POD"
+    ],
+    [
+      "C05",
+      "K-OT"
+    ],
+    [
+      "C05",
+      "K-DMG"
+    ],
+    [
+      "C06",
+      "K-LOSS"
+    ],
+    [
+      "C06",
+      "K-POD"
+    ]
+  ],
+  "boundary_pairs": [
+    [
+      "C01",
+      "K-POD"
+    ],
+    [
+      "C02",
+      "K-LOSS"
+    ],
+    [
+      "C03",
+      "K-DMG"
+    ],
+    [
+      "C04",
+      "K-OT"
+    ]
+  ],
+  "root_causes": [
+    {
+      "carrier": "C01",
+      "indicator": "K-OT",
+      "dim": "线路",
+      "dim_code": "RT02",
+      "dim_name": "华东仓→华南大区",
+      "metric": 0.840056
+    },
+    {
+      "carrier": "C01",
+      "indicator": "K-OT",
+      "dim": "仓库",
+      "dim_code": "WH-EC",
+      "dim_name": "华东仓",
+      "metric": 0.891445
+    },
+    {
+      "carrier": "C01",
+      "indicator": "K-OT",
+      "dim": "品类",
+      "dim_code": "CAT-COLD",
+      "dim_name": "冷链辅食",
+      "metric": 0.849932
+    },
+    {
+      "carrier": "C02",
+      "indicator": "K-DMG",
+      "dim": "线路",
+      "dim_code": "RT03",
+      "dim_name": "华南仓→西北大区",
+      "metric": 0.019958
+    },
+    {
+      "carrier": "C02",
+      "indicator": "K-DMG",
+      "dim": "仓库",
+      "dim_code": "WH-SC",
+      "dim_name": "华南仓",
+      "metric": 0.019958
+    },
+    {
+      "carrier": "C02",
+      "indicator": "K-DMG",
+      "dim": "品类",
+      "dim_code": "CAT-HEAVY",
+      "dim_name": "奶粉纸尿裤重货",
+      "metric": 0.011986
+    },
+    {
+      "carrier": "C03",
+      "indicator": "K-LOSS",
+      "dim": "线路",
+      "dim_code": "RT04",
+      "dim_name": "华北仓→西南大区",
+      "metric": 0.005952
+    },
+    {
+      "carrier": "C03",
+      "indicator": "K-LOSS",
+      "dim": "仓库",
+      "dim_code": "WH-NC",
+      "dim_name": "华北仓",
+      "metric": 0.005952
+    },
+    {
+      "carrier": "C03",
+      "indicator": "K-LOSS",
+      "dim": "品类",
+      "dim_code": "CAT-AMB",
+      "dim_name": "常温标品",
+      "metric": 0.004497
+    },
+    {
+      "carrier": "C04",
+      "indicator": "K-POD",
+      "dim": "线路",
+      "dim_code": "RT03",
+      "dim_name": "华南仓→西北大区",
+      "metric": 0.919892
+    },
+    {
+      "carrier": "C04",
+      "indicator": "K-POD",
+      "dim": "仓库",
+      "dim_code": "WH-SC",
+      "dim_name": "华南仓",
+      "metric": 0.919892
+    },
+    {
+      "carrier": "C04",
+      "indicator": "K-POD",
+      "dim": "品类",
+      "dim_code": "CAT-AMB",
+      "dim_name": "常温标品",
+      "metric": 0.929936
+    },
+    {
+      "carrier": "C05",
+      "indicator": "K-OT",
+      "dim": "线路",
+      "dim_code": "RT05",
+      "dim_name": "西南仓→华东大区",
+      "metric": 0.849949
+    },
+    {
+      "carrier": "C05",
+      "indicator": "K-OT",
+      "dim": "仓库",
+      "dim_code": "WH-SW",
+      "dim_name": "西南仓",
+      "metric": 0.849949
+    },
+    {
+      "carrier": "C05",
+      "indicator": "K-OT",
+      "dim": "品类",
+      "dim_code": "CAT-COLD",
+      "dim_name": "冷链辅食",
+      "metric": 0.860012
+    },
+    {
+      "carrier": "C05",
+      "indicator": "K-DMG",
+      "dim": "线路",
+      "dim_code": "RT01",
+      "dim_name": "华东仓→华北大区",
+      "metric": 0.011936
+    },
+    {
+      "carrier": "C05",
+      "indicator": "K-DMG",
+      "dim": "仓库",
+      "dim_code": "WH-EC",
+      "dim_name": "华东仓",
+      "metric": 0.008453
+    },
+    {
+      "carrier": "C05",
+      "indicator": "K-DMG",
+      "dim": "品类",
+      "dim_code": "CAT-HEAVY",
+      "dim_name": "奶粉纸尿裤重货",
+      "metric": 0.008012
+    },
+    {
+      "carrier": "C06",
+      "indicator": "K-LOSS",
+      "dim": "线路",
+      "dim_code": "RT04",
+      "dim_name": "华北仓→西南大区",
+      "metric": 0.005538
+    },
+    {
+      "carrier": "C06",
+      "indicator": "K-LOSS",
+      "dim": "仓库",
+      "dim_code": "WH-NC",
+      "dim_name": "华北仓",
+      "metric": 0.005538
+    },
+    {
+      "carrier": "C06",
+      "indicator": "K-LOSS",
+      "dim": "品类",
+      "dim_code": "CAT-COLD",
+      "dim_name": "冷链辅食",
+      "metric": 0.006
+    },
+    {
+      "carrier": "C06",
+      "indicator": "K-POD",
+      "dim": "线路",
+      "dim_code": "RT05",
+      "dim_name": "西南仓→华东大区",
+      "metric": 0.930182
+    },
+    {
+      "carrier": "C06",
+      "indicator": "K-POD",
+      "dim": "仓库",
+      "dim_code": "WH-SW",
+      "dim_name": "西南仓",
+      "metric": 0.930182
+    },
+    {
+      "carrier": "C06",
+      "indicator": "K-POD",
+      "dim": "品类",
+      "dim_code": "CAT-AMB",
+      "dim_name": "常温标品",
+      "metric": 0.95
+    }
+  ],
+  "sample_sizes": {
+    "ZG-01": 1230,
+    "ZG-02": 925,
+    "ZG-03": 1050,
+    "ZG-04": 785,
+    "ZG-05": 1390,
+    "ZG-06": 1390,
+    "ZG-07": 625,
+    "ZG-08": 625
+  },
+  "attachments": [
+    "附件01_承运商整改任务总账.xlsx",
+    "附件02_考核指标与整改规范.xlsx",
+    "附件03_承运商绩效考核台账.xlsx",
+    "附件04_问题定位明细台账.xlsx",
+    "附件05_整改闭环与升级规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_承运商月度整改闭环台账.xlsx",
+  "assertions": {
+    "carriers_eq_6": true,
+    "indicators_eq_4": true,
+    "perf_records_eq_24": true,
+    "failing_eq_8": true,
+    "boundary_eq_4": true,
+    "slice_rows_eq_96": true,
+    "root_rows_eq_24": true,
+    "items_eq_8": true,
+    "closure_checks_eq_61": true,
+    "total_waybills_eq_120100": true,
+    "total_settlement_eq_7181000": true,
+    "total_penalty_eq_83900": true,
+    "penalty_c05_c06_1_5pct": true,
+    "penalty_single_1pct": true,
+    "sample_sizes_rule": true,
+    "targets_buffered": true,
+    "deadline_before_review": true,
+    "detail_fail_eq_8": true,
+    "detail_boundary_eq_4": true,
+    "car_penalty_sum_eq_total": true,
+    "slice_rows_96": true,
+    "root_slices_24": true,
+    "root_all_verified": true,
+    "items_8": true,
+    "closure_all_closed": true,
+    "overview_all_closed": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 941,
+    "cached_formula_nodes": 941,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

@@ -1,0 +1,118 @@
+{
+ "submit_date": "2025-12-05",
+ "release_date": "2025-12-15",
+ "features_total": 12,
+ "deferred": [
+  "F-09"
+ ],
+ "scope_n": 11,
+ "verified_n": 10,
+ "comp_rate": 90.9,
+ "p0_n": 5,
+ "p0_all_verified": true,
+ "conflict": [
+  "F-07"
+ ],
+ "uat_designed": 404,
+ "uat_executed": 372,
+ "uat_passed": 372,
+ "defects": {
+  "total": 47,
+  "fixed": 46,
+  "open": 1,
+  "by_level": {
+   "S1-致命": {
+    "found": 2,
+    "fixed": 2,
+    "open": 0
+   },
+   "S2-严重": {
+    "found": 9,
+    "fixed": 8,
+    "open": 1
+   },
+   "S3-一般": {
+    "found": 21,
+    "fixed": 21,
+    "open": 0
+   },
+   "S4-轻微": {
+    "found": 15,
+    "fixed": 15,
+    "open": 0
+   }
+  }
+ },
+ "perf": {
+  "in_scope": 7,
+  "passed": 7,
+  "boundary": [
+   "M-05"
+  ],
+  "na": [
+   "M-08"
+  ]
+ },
+ "compat": {
+  "total": 24,
+  "passed": 24
+ },
+ "compliance": {
+  "total": 10,
+  "passed": 8,
+  "na": 1,
+  "conditional": 1,
+  "cond_item": "C-06"
+ },
+ "rollback": {
+  "elements": 7,
+  "complete": true
+ },
+ "risk": {
+  "total": 95,
+  "level": "高",
+  "factors": [
+   {
+    "name": "积分资产规则变更",
+    "score": 25,
+    "counted": true
+   },
+   {
+    "name": "结算/支付链路变更",
+    "score": 30,
+    "counted": true
+   },
+   {
+    "name": "推荐算法上线",
+    "score": 15,
+    "counted": true
+   },
+   {
+    "name": "服务端接口变更",
+    "score": 10,
+    "counted": true
+   },
+   {
+    "name": "第三方SDK升级",
+    "score": 10,
+    "counted": true
+   },
+   {
+    "name": "纯UI/交互优化",
+    "score": 5,
+    "counted": true
+   },
+   {
+    "name": "虚拟商品兑换支付变更",
+    "score": 30,
+    "counted": false
+   }
+  ]
+ },
+ "approval_chain": "产品VP审核 → 研发VP审核 → CTO签批（大版本+高风险全量发布，REL-08③）",
+ "preconditions": [
+  "PC-01 F-07积分补签功能处置：发布前确认功能开关关闭（默认不放量），补验收排入4.2.1；若签批前补齐UAT验收可重新纳入范围",
+  "PC-02 C-06未成年人个人信息保护规则正式签署回执（排期2025-12-09）须于CTO签批前取得",
+  "PC-03 M-05首页滑动帧率边界达标（55.0fps=阈值），发布后72h纳入重点监控指标"
+ ]
+}

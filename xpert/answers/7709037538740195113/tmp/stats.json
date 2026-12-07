@@ -1,0 +1,1029 @@
+{
+ "tid": "7709037538740195113",
+ "entity": "棉朵BloomBaby",
+ "legal_entity": "棉朵（上海）母婴科技有限公司",
+ "batch": "2026-03履约网络成本",
+ "generated_date": "2026-12-03",
+ "scenario": "2026-02至2026-03全履约网络成本结构化测算",
+ "period": {
+  "prev": "2026-02",
+  "curr": "2026-03",
+  "data_cutoff": "2026-03-31",
+  "close_date": "2026-04-05"
+ },
+ "scope": {
+  "warehouse_count": 8,
+  "month_count": 2,
+  "warehouse_month_rows": 16,
+  "order_input_rows": 16,
+  "cost_entry_rows": 210,
+  "direct_cost_entry_rows": 208,
+  "shared_pool_entry_rows": 2
+ },
+ "warehouses": [
+  {
+   "code": "WH-SH",
+   "name": "上海青浦仓",
+   "region": "华东",
+   "tier": "中心仓",
+   "shared_user": true,
+   "cost_center": "CC-SH01",
+   "orders": {
+    "2026-02": 30000,
+    "2026-03": 31500
+   },
+   "allocation_base": {
+    "2026-02": 30000,
+    "2026-03": 31500
+   },
+   "reverse_orders": {
+    "2026-02": 1120,
+    "2026-03": 1210
+   },
+   "reverse_pieces": {
+    "2026-02": 1260,
+    "2026-03": 1365
+   }
+  },
+  {
+   "code": "WH-HZ",
+   "name": "杭州钱塘仓",
+   "region": "华东",
+   "tier": "区域仓",
+   "shared_user": true,
+   "cost_center": "CC-HZ02",
+   "orders": {
+    "2026-02": 14500,
+    "2026-03": 15100
+   },
+   "allocation_base": {
+    "2026-02": 14500,
+    "2026-03": 14800
+   },
+   "reverse_orders": {
+    "2026-02": 610,
+    "2026-03": 650
+   },
+   "reverse_pieces": {
+    "2026-02": 690,
+    "2026-03": 735
+   }
+  },
+  {
+   "code": "WH-SZ",
+   "name": "深圳宝安仓",
+   "region": "华南",
+   "tier": "中心仓",
+   "shared_user": false,
+   "cost_center": "CC-SZ03",
+   "orders": {
+    "2026-02": 21000,
+    "2026-03": 21800
+   },
+   "allocation_base": {
+    "2026-02": 0,
+    "2026-03": 0
+   },
+   "reverse_orders": {
+    "2026-02": 900,
+    "2026-03": 965
+   },
+   "reverse_pieces": {
+    "2026-02": 1015,
+    "2026-03": 1085
+   }
+  },
+  {
+   "code": "WH-BJ",
+   "name": "北京通州仓",
+   "region": "华北",
+   "tier": "区域仓",
+   "shared_user": false,
+   "cost_center": "CC-BJ04",
+   "orders": {
+    "2026-02": 16000,
+    "2026-03": 17100
+   },
+   "allocation_base": {
+    "2026-02": 0,
+    "2026-03": 0
+   },
+   "reverse_orders": {
+    "2026-02": 700,
+    "2026-03": 790
+   },
+   "reverse_pieces": {
+    "2026-02": 790,
+    "2026-03": 890
+   }
+  },
+  {
+   "code": "WH-WH",
+   "name": "武汉江夏仓",
+   "region": "华中",
+   "tier": "区域仓",
+   "shared_user": false,
+   "cost_center": "CC-WH05",
+   "orders": {
+    "2026-02": 12500,
+    "2026-03": 13200
+   },
+   "allocation_base": {
+    "2026-02": 0,
+    "2026-03": 0
+   },
+   "reverse_orders": {
+    "2026-02": 560,
+    "2026-03": 620
+   },
+   "reverse_pieces": {
+    "2026-02": 630,
+    "2026-03": 700
+   }
+  },
+  {
+   "code": "WH-CD",
+   "name": "成都双流仓",
+   "region": "西南",
+   "tier": "区域仓",
+   "shared_user": false,
+   "cost_center": "CC-CD06",
+   "orders": {
+    "2026-02": 11000,
+    "2026-03": 12100
+   },
+   "allocation_base": {
+    "2026-02": 0,
+    "2026-03": 0
+   },
+   "reverse_orders": {
+    "2026-02": 490,
+    "2026-03": 555
+   },
+   "reverse_pieces": {
+    "2026-02": 550,
+    "2026-03": 625
+   }
+  },
+  {
+   "code": "WH-XA",
+   "name": "西安沣东仓",
+   "region": "西北",
+   "tier": "前置仓",
+   "shared_user": false,
+   "cost_center": "CC-XA07",
+   "orders": {
+    "2026-02": 6500,
+    "2026-03": 7200
+   },
+   "allocation_base": {
+    "2026-02": 0,
+    "2026-03": 0
+   },
+   "reverse_orders": {
+    "2026-02": 330,
+    "2026-03": 420
+   },
+   "reverse_pieces": {
+    "2026-02": 372,
+    "2026-03": 475
+   }
+  },
+  {
+   "code": "WH-SY",
+   "name": "沈阳浑南仓",
+   "region": "东北",
+   "tier": "前置仓",
+   "shared_user": false,
+   "cost_center": "CC-SY08",
+   "orders": {
+    "2026-02": 5800,
+    "2026-03": 6400
+   },
+   "allocation_base": {
+    "2026-02": 0,
+    "2026-03": 0
+   },
+   "reverse_orders": {
+    "2026-02": 280,
+    "2026-03": 330
+   },
+   "reverse_pieces": {
+    "2026-02": 315,
+    "2026-03": 370
+   }
+  }
+ ],
+ "network_monthly": {
+  "2026-02": {
+   "forward_orders": 117300,
+   "allocation_base": 44500,
+   "reverse_orders": 4990,
+   "total_cost": 2666000.0,
+   "unit_cost": 22.728048,
+   "group_costs": {
+    "仓储成本": 1397000.0,
+    "运输成本": 489000.0,
+    "末端配送": 627000.0,
+    "逆向物流": 153000.0
+   },
+   "group_shares": {
+    "仓储成本": 0.524006,
+    "运输成本": 0.183421,
+    "末端配送": 0.235184,
+    "逆向物流": 0.057389
+   },
+   "category_costs": {
+    "仓储租金": 449000.0,
+    "仓储人力": 628000.0,
+    "直接设备折旧": 140000.0,
+    "分摊设备折旧": 180000.0,
+    "干线运输": 309000.0,
+    "支线运输": 180000.0,
+    "末端配送": 627000.0,
+    "逆向物流": 153000.0
+   }
+  },
+  "2026-03": {
+   "forward_orders": 124400,
+   "allocation_base": 46300,
+   "reverse_orders": 5540,
+   "total_cost": 2834383.28,
+   "unit_cost": 22.784432,
+   "group_costs": {
+    "仓储成本": 1452000.0,
+    "运输成本": 531500.0,
+    "末端配送": 677408.0,
+    "逆向物流": 173475.28
+   },
+   "group_shares": {
+    "仓储成本": 0.512281,
+    "运输成本": 0.187519,
+    "末端配送": 0.238997,
+    "逆向物流": 0.061204
+   },
+   "category_costs": {
+    "仓储租金": 454000.0,
+    "仓储人力": 669000.0,
+    "直接设备折旧": 143000.0,
+    "分摊设备折旧": 186000.0,
+    "干线运输": 335500.0,
+    "支线运输": 196000.0,
+    "末端配送": 677408.0,
+    "逆向物流": 173475.28
+   }
+  }
+ },
+ "network_change": {
+  "cost_change": 168383.28,
+  "cost_change_rate": 0.06316,
+  "unit_change": 0.056384,
+  "unit_change_rate": 0.002481,
+  "order_change": 7100,
+  "order_change_rate": 0.060529
+ },
+ "attribution": {
+  "仓储成本": {
+   "prev_cost": 1397000.0,
+   "curr_cost": 1452000.0,
+   "change": 55000.0,
+   "unit_prev": 11.909633,
+   "unit_curr": 11.672026,
+   "volume_effect": 84558.4,
+   "rate_effect": -29558.4,
+   "closure": 0.0,
+   "change_share": 0.326636
+  },
+  "运输成本": {
+   "prev_cost": 489000.0,
+   "curr_cost": 531500.0,
+   "change": 42500.0,
+   "unit_prev": 4.168798,
+   "unit_curr": 4.272508,
+   "volume_effect": 29598.47,
+   "rate_effect": 12901.53,
+   "closure": 0.0,
+   "change_share": 0.2524
+  },
+  "末端配送": {
+   "prev_cost": 627000.0,
+   "curr_cost": 677408.0,
+   "change": 50408.0,
+   "unit_prev": 5.345269,
+   "unit_curr": 5.445402,
+   "volume_effect": 37951.41,
+   "rate_effect": 12456.59,
+   "closure": 0.0,
+   "change_share": 0.299365
+  },
+  "逆向物流": {
+   "prev_cost": 153000.0,
+   "curr_cost": 173475.28,
+   "change": 20475.28,
+   "unit_prev": 1.304348,
+   "unit_curr": 1.394496,
+   "volume_effect": 9260.87,
+   "rate_effect": 11214.41,
+   "closure": 0.0,
+   "change_share": 0.121599
+  }
+ },
+ "attribution_total": {
+  "prev_cost": 2666000.0,
+  "curr_cost": 2834383.28,
+  "change": 168383.28,
+  "volume_effect": 161369.15,
+  "rate_effect": 7014.13,
+  "closure": 0.0
+ },
+ "allocation": {
+  "rule": "按物理经过华东共享分拣中心的正向订单分摊；越库与逆向订单排除；分位残差归最大基数仓库",
+  "months": {
+   "2026-02": {
+    "pool": 180000.0,
+    "denominator": 44500,
+    "residual_wh": "WH-SH",
+    "non_residual": "WH-HZ",
+    "non_residual_alloc": 58651.69,
+    "residual_alloc": 121348.31
+   },
+   "2026-03": {
+    "pool": 186000.0,
+    "denominator": 46300,
+    "residual_wh": "WH-SH",
+    "non_residual": "WH-HZ",
+    "non_residual_alloc": 59455.72,
+    "residual_alloc": 126544.28
+   }
+  },
+  "warehouse_allocations": {
+   "WH-HZ|2026-02": 58651.69,
+   "WH-SH|2026-02": 121348.31,
+   "WH-HZ|2026-03": 59455.72,
+   "WH-SH|2026-03": 126544.28
+  },
+  "crossdock_bypass_hz_curr": 300,
+  "wrong_inclusion": {
+   "denominator": 46600,
+   "hz_base": 15100,
+   "hz_alloc": 60270.39,
+   "sh_alloc": 125729.61,
+   "hz_overallocation": 814.67,
+   "sh_underallocation": -814.67
+  }
+ },
+ "reverse": {
+  "thresholds": {
+   "per_order_line": 1.8,
+   "ratio_line": 0.08,
+   "strict_greater": true
+  },
+  "current_counts": {
+   "正常": 6,
+   "压线观察": 1,
+   "异常仓": 1
+  },
+  "all_counts": {
+   "正常": 14,
+   "压线观察": 1,
+   "异常仓": 1
+  },
+  "abnormal_ids": [
+   "WH-XA"
+  ],
+  "boundary_cases": {
+   "xa_curr": {
+    "per_order": 2.222222,
+    "ratio": 0.081218,
+    "status": "异常仓"
+   },
+   "wh_curr_exact": {
+    "per_order": 1.8,
+    "ratio": 0.075031,
+    "status": "压线观察"
+   },
+   "xa_prev": {
+    "per_order": 1.769231,
+    "ratio": 0.06267,
+    "status": "正常"
+   }
+  }
+ },
+ "unit_cost": {
+  "control_line": 24.0,
+  "near_line_lower": 23.95,
+  "current_counts": {
+   "低于控制线": 3,
+   "压线达标": 1,
+   "超线": 3,
+   "压线下方观察": 1
+  },
+  "all_counts": {
+   "低于控制线": 9,
+   "压线达标": 1,
+   "超线": 5,
+   "压线下方观察": 1
+  },
+  "over_ids": [
+   "WH-BJ",
+   "WH-XA",
+   "WH-SY"
+  ],
+  "exact_ids": [
+   "WH-HZ"
+  ],
+  "near_ids": [
+   "WH-WH"
+  ],
+  "boundary_cases": {
+   "hz_exact": {
+    "unit": 24.0,
+    "gap": 0.0,
+    "status": "压线达标"
+   },
+   "bj_over": {
+    "unit": 24.01,
+    "gap": 0.01,
+    "status": "超线"
+   },
+   "wh_near": {
+    "unit": 23.99,
+    "gap": -0.01,
+    "status": "压线下方观察"
+   }
+  }
+ },
+ "optimization": {
+  "items": [
+   {
+    "id": "OPP-01",
+    "theme": "逆向物流异常仓治理",
+    "scope": "WH-XA 西安沣东仓",
+    "baseline": 16000.0,
+    "method": "把逆向单均成本压回1.80元/单控制线：逆向物流成本-1.80×正向订单数",
+    "savings": 3040.0,
+    "priority": "高",
+    "owner": "逆向物流运营",
+    "evidence": "附件05逆向成本明细与退件证据",
+    "action": "合并远端逆向揽收班次，退件集中至西安城际集货点，复核高破损类目",
+    "annual_savings": 36480.0
+   },
+   {
+    "id": "OPP-02",
+    "theme": "华北运输干线支线整合",
+    "scope": "WH-BJ 北京通州仓",
+    "baseline": 80000.0,
+    "method": "干线+支线运输成本×6%整合节省率",
+    "savings": 4800.0,
+    "priority": "高",
+    "owner": "运输采购",
+    "evidence": "附件03线路成本明细",
+    "action": "合并低装载仓间补货班次，重谈工厂至仓干线月度阶梯价",
+    "annual_savings": 57600.0
+   },
+   {
+    "id": "OPP-03",
+    "theme": "波峰临时人力压降",
+    "scope": "全网络仓储人力",
+    "baseline": 669000.0,
+    "method": "仓储人力成本×12%波峰临时人力占比×15%压降率",
+    "savings": 12042.0,
+    "priority": "中高",
+    "owner": "仓储运营",
+    "evidence": "附件02仓储人力成本明细",
+    "action": "把波峰排班改为跨仓共享池，优先覆盖上海、北京和武汉峰值时段",
+    "annual_savings": 144504.0
+   },
+   {
+    "id": "OPP-04",
+    "theme": "末端配送合同重价",
+    "scope": "WH-WH 武汉江夏仓",
+    "baseline": 83908.0,
+    "method": "末端配送成本×4%重价节省率",
+    "savings": 3356.32,
+    "priority": "中",
+    "owner": "末端配送采购",
+    "evidence": "附件03末端配送结算明细",
+    "action": "按站点密度重谈派送单价，低密度片区切换共同配送",
+    "annual_savings": 40275.84
+   },
+   {
+    "id": "OPP-05",
+    "theme": "非异常仓退件处理损耗压降",
+    "scope": "除WH-XA外的逆向物流",
+    "baseline": 157475.28,
+    "method": "非异常仓逆向物流成本×40%退件检测处理占比×8%损耗压降率",
+    "savings": 5039.21,
+    "priority": "中",
+    "owner": "逆向物流运营",
+    "evidence": "附件05退件检测处理成本",
+    "action": "统一退回包装防护规范，减少二次破损导致的检测与搬运成本",
+    "annual_savings": 60470.52
+   }
+  ],
+  "monthly_savings": 28277.53,
+  "annual_savings": 339330.36,
+  "cost_ratio": 0.009977,
+  "post_optimization_unit": 22.55712
+ },
+ "warehouse_months": [
+  {
+   "warehouse_code": "WH-BJ",
+   "warehouse_name": "北京通州仓",
+   "region": "华北",
+   "month": "2026-02",
+   "forward_orders": 16000,
+   "allocation_base": 0,
+   "crossdock_bypass": 16000,
+   "reverse_orders": 700,
+   "rent": 62000.0,
+   "labor": 90000.0,
+   "dep_direct": 21000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 173000.0,
+   "trunk": 45000.0,
+   "branch": 27000.0,
+   "transport_cost": 72000.0,
+   "lastmile": 106000.0,
+   "reverse": 22000.0,
+   "total_cost": 373000.0,
+   "unit_cost": 23.3125,
+   "cost_share": 0.13991,
+   "reverse_ratio": 0.058981,
+   "reverse_per_order": 1.375,
+   "unit_status": "低于控制线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-BJ",
+   "warehouse_name": "北京通州仓",
+   "region": "华北",
+   "month": "2026-03",
+   "forward_orders": 17100,
+   "allocation_base": 0,
+   "crossdock_bypass": 17100,
+   "reverse_orders": 790,
+   "rent": 64000.0,
+   "labor": 98000.0,
+   "dep_direct": 22000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 184000.0,
+   "trunk": 50000.0,
+   "branch": 30000.0,
+   "transport_cost": 80000.0,
+   "lastmile": 122000.0,
+   "reverse": 24571.0,
+   "total_cost": 410571.0,
+   "unit_cost": 24.01,
+   "cost_share": 0.144854,
+   "reverse_ratio": 0.059846,
+   "reverse_per_order": 1.436901,
+   "unit_status": "超线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-CD",
+   "warehouse_name": "成都双流仓",
+   "region": "西南",
+   "month": "2026-02",
+   "forward_orders": 11000,
+   "allocation_base": 0,
+   "crossdock_bypass": 11000,
+   "reverse_orders": 490,
+   "rent": 46000.0,
+   "labor": 62000.0,
+   "dep_direct": 15000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 123000.0,
+   "trunk": 32000.0,
+   "branch": 18000.0,
+   "transport_cost": 50000.0,
+   "lastmile": 67000.0,
+   "reverse": 18000.0,
+   "total_cost": 258000.0,
+   "unit_cost": 23.454545,
+   "cost_share": 0.096774,
+   "reverse_ratio": 0.069767,
+   "reverse_per_order": 1.636364,
+   "unit_status": "低于控制线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-CD",
+   "warehouse_name": "成都双流仓",
+   "region": "西南",
+   "month": "2026-03",
+   "forward_orders": 12100,
+   "allocation_base": 0,
+   "crossdock_bypass": 12100,
+   "reverse_orders": 555,
+   "rent": 46000.0,
+   "labor": 68000.0,
+   "dep_direct": 15000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 129000.0,
+   "trunk": 36000.0,
+   "branch": 20000.0,
+   "transport_cost": 56000.0,
+   "lastmile": 73000.0,
+   "reverse": 21000.0,
+   "total_cost": 279000.0,
+   "unit_cost": 23.057851,
+   "cost_share": 0.098434,
+   "reverse_ratio": 0.075269,
+   "reverse_per_order": 1.735537,
+   "unit_status": "低于控制线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-HZ",
+   "warehouse_name": "杭州钱塘仓",
+   "region": "华东",
+   "month": "2026-02",
+   "forward_orders": 14500,
+   "allocation_base": 14500,
+   "crossdock_bypass": 0,
+   "reverse_orders": 610,
+   "rent": 56000.0,
+   "labor": 76000.0,
+   "dep_direct": 17000.0,
+   "shared_alloc": 58651.69,
+   "warehouse_cost": 207651.69,
+   "trunk": 35000.0,
+   "branch": 19000.0,
+   "transport_cost": 54000.0,
+   "lastmile": 62000.0,
+   "reverse": 17000.0,
+   "total_cost": 340651.69,
+   "unit_cost": 23.49322,
+   "cost_share": 0.127776,
+   "reverse_ratio": 0.049904,
+   "reverse_per_order": 1.172414,
+   "unit_status": "低于控制线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-HZ",
+   "warehouse_name": "杭州钱塘仓",
+   "region": "华东",
+   "month": "2026-03",
+   "forward_orders": 15100,
+   "allocation_base": 14800,
+   "crossdock_bypass": 300,
+   "reverse_orders": 650,
+   "rent": 58000.0,
+   "labor": 82000.0,
+   "dep_direct": 18000.0,
+   "shared_alloc": 59455.72,
+   "warehouse_cost": 217455.72,
+   "trunk": 38000.0,
+   "branch": 21000.0,
+   "transport_cost": 59000.0,
+   "lastmile": 67000.0,
+   "reverse": 18944.28,
+   "total_cost": 362400.0,
+   "unit_cost": 24.0,
+   "cost_share": 0.127859,
+   "reverse_ratio": 0.052275,
+   "reverse_per_order": 1.254588,
+   "unit_status": "压线达标",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-SH",
+   "warehouse_name": "上海青浦仓",
+   "region": "华东",
+   "month": "2026-02",
+   "forward_orders": 30000,
+   "allocation_base": 30000,
+   "crossdock_bypass": 0,
+   "reverse_orders": 1120,
+   "rent": 92000.0,
+   "labor": 139000.0,
+   "dep_direct": 26000.0,
+   "shared_alloc": 121348.31,
+   "warehouse_cost": 378348.31,
+   "trunk": 68000.0,
+   "branch": 36000.0,
+   "transport_cost": 104000.0,
+   "lastmile": 136000.0,
+   "reverse": 29000.0,
+   "total_cost": 647348.31,
+   "unit_cost": 21.578277,
+   "cost_share": 0.242816,
+   "reverse_ratio": 0.044798,
+   "reverse_per_order": 0.966667,
+   "unit_status": "低于控制线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-SH",
+   "warehouse_name": "上海青浦仓",
+   "region": "华东",
+   "month": "2026-03",
+   "forward_orders": 31500,
+   "allocation_base": 31500,
+   "crossdock_bypass": 0,
+   "reverse_orders": 1210,
+   "rent": 92000.0,
+   "labor": 146000.0,
+   "dep_direct": 26000.0,
+   "shared_alloc": 126544.28,
+   "warehouse_cost": 390544.28,
+   "trunk": 72000.0,
+   "branch": 38500.0,
+   "transport_cost": 110500.0,
+   "lastmile": 143000.0,
+   "reverse": 31000.0,
+   "total_cost": 675044.28,
+   "unit_cost": 21.429977,
+   "cost_share": 0.238163,
+   "reverse_ratio": 0.045923,
+   "reverse_per_order": 0.984127,
+   "unit_status": "低于控制线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-SY",
+   "warehouse_name": "沈阳浑南仓",
+   "region": "东北",
+   "month": "2026-02",
+   "forward_orders": 5800,
+   "allocation_base": 0,
+   "crossdock_bypass": 5800,
+   "reverse_orders": 280,
+   "rent": 30000.0,
+   "labor": 36000.0,
+   "dep_direct": 10000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 76000.0,
+   "trunk": 19000.0,
+   "branch": 13000.0,
+   "transport_cost": 32000.0,
+   "lastmile": 36000.0,
+   "reverse": 9500.0,
+   "total_cost": 153500.0,
+   "unit_cost": 26.465517,
+   "cost_share": 0.057577,
+   "reverse_ratio": 0.061889,
+   "reverse_per_order": 1.637931,
+   "unit_status": "超线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-SY",
+   "warehouse_name": "沈阳浑南仓",
+   "region": "东北",
+   "month": "2026-03",
+   "forward_orders": 6400,
+   "allocation_base": 0,
+   "crossdock_bypass": 6400,
+   "reverse_orders": 330,
+   "rent": 30000.0,
+   "labor": 39000.0,
+   "dep_direct": 10000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 79000.0,
+   "trunk": 21000.0,
+   "branch": 14500.0,
+   "transport_cost": 35500.0,
+   "lastmile": 39500.0,
+   "reverse": 11200.0,
+   "total_cost": 165200.0,
+   "unit_cost": 25.8125,
+   "cost_share": 0.058284,
+   "reverse_ratio": 0.067797,
+   "reverse_per_order": 1.75,
+   "unit_status": "超线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-SZ",
+   "warehouse_name": "深圳宝安仓",
+   "region": "华南",
+   "month": "2026-02",
+   "forward_orders": 21000,
+   "allocation_base": 0,
+   "crossdock_bypass": 21000,
+   "reverse_orders": 900,
+   "rent": 78000.0,
+   "labor": 108000.0,
+   "dep_direct": 22000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 208000.0,
+   "trunk": 51000.0,
+   "branch": 30000.0,
+   "transport_cost": 81000.0,
+   "lastmile": 97000.0,
+   "reverse": 25000.0,
+   "total_cost": 411000.0,
+   "unit_cost": 19.571429,
+   "cost_share": 0.154164,
+   "reverse_ratio": 0.060827,
+   "reverse_per_order": 1.190476,
+   "unit_status": "低于控制线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-SZ",
+   "warehouse_name": "深圳宝安仓",
+   "region": "华南",
+   "month": "2026-03",
+   "forward_orders": 21800,
+   "allocation_base": 0,
+   "crossdock_bypass": 21800,
+   "reverse_orders": 965,
+   "rent": 78000.0,
+   "labor": 113000.0,
+   "dep_direct": 22000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 213000.0,
+   "trunk": 54500.0,
+   "branch": 32000.0,
+   "transport_cost": 86500.0,
+   "lastmile": 102000.0,
+   "reverse": 27000.0,
+   "total_cost": 428500.0,
+   "unit_cost": 19.655963,
+   "cost_share": 0.151179,
+   "reverse_ratio": 0.063011,
+   "reverse_per_order": 1.238532,
+   "unit_status": "低于控制线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-WH",
+   "warehouse_name": "武汉江夏仓",
+   "region": "华中",
+   "month": "2026-02",
+   "forward_orders": 12500,
+   "allocation_base": 0,
+   "crossdock_bypass": 12500,
+   "reverse_orders": 560,
+   "rent": 50000.0,
+   "labor": 74000.0,
+   "dep_direct": 17000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 141000.0,
+   "trunk": 36000.0,
+   "branch": 21000.0,
+   "transport_cost": 57000.0,
+   "lastmile": 80000.0,
+   "reverse": 21000.0,
+   "total_cost": 299000.0,
+   "unit_cost": 23.92,
+   "cost_share": 0.112153,
+   "reverse_ratio": 0.070234,
+   "reverse_per_order": 1.68,
+   "unit_status": "低于控制线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-WH",
+   "warehouse_name": "武汉江夏仓",
+   "region": "华中",
+   "month": "2026-03",
+   "forward_orders": 13200,
+   "allocation_base": 0,
+   "crossdock_bypass": 13200,
+   "reverse_orders": 620,
+   "rent": 51000.0,
+   "labor": 78000.0,
+   "dep_direct": 18000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 147000.0,
+   "trunk": 39000.0,
+   "branch": 23000.0,
+   "transport_cost": 62000.0,
+   "lastmile": 83908.0,
+   "reverse": 23760.0,
+   "total_cost": 316668.0,
+   "unit_cost": 23.99,
+   "cost_share": 0.111724,
+   "reverse_ratio": 0.075031,
+   "reverse_per_order": 1.8,
+   "unit_status": "压线下方观察",
+   "reverse_status": "压线观察",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-XA",
+   "warehouse_name": "西安沣东仓",
+   "region": "西北",
+   "month": "2026-02",
+   "forward_orders": 6500,
+   "allocation_base": 0,
+   "crossdock_bypass": 6500,
+   "reverse_orders": 330,
+   "rent": 35000.0,
+   "labor": 43000.0,
+   "dep_direct": 12000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 90000.0,
+   "trunk": 23000.0,
+   "branch": 16000.0,
+   "transport_cost": 39000.0,
+   "lastmile": 43000.0,
+   "reverse": 11500.0,
+   "total_cost": 183500.0,
+   "unit_cost": 28.230769,
+   "cost_share": 0.06883,
+   "reverse_ratio": 0.06267,
+   "reverse_per_order": 1.769231,
+   "unit_status": "超线",
+   "reverse_status": "正常",
+   "closure_diff": 0.0
+  },
+  {
+   "warehouse_code": "WH-XA",
+   "warehouse_name": "西安沣东仓",
+   "region": "西北",
+   "month": "2026-03",
+   "forward_orders": 7200,
+   "allocation_base": 0,
+   "crossdock_bypass": 7200,
+   "reverse_orders": 420,
+   "rent": 35000.0,
+   "labor": 45000.0,
+   "dep_direct": 12000.0,
+   "shared_alloc": 0.0,
+   "warehouse_cost": 92000.0,
+   "trunk": 25000.0,
+   "branch": 17000.0,
+   "transport_cost": 42000.0,
+   "lastmile": 47000.0,
+   "reverse": 16000.0,
+   "total_cost": 197000.0,
+   "unit_cost": 27.361111,
+   "cost_share": 0.069504,
+   "reverse_ratio": 0.081218,
+   "reverse_per_order": 2.222222,
+   "unit_status": "超线",
+   "reverse_status": "异常仓",
+   "closure_diff": 0.0
+  }
+ ],
+ "formula_verification": {
+  "formula_cells": 674,
+  "cached_formula_nodes": 674,
+  "cache_errors": 0,
+  "semantic_errors": 0,
+  "zero_error": true,
+  "semantic_zero_error": true
+ },
+ "files": {
+  "attachments": [
+   "附件01_履约网络成本测算批次总账.xlsx",
+   "附件02_仓储成本明细台账.xlsx",
+   "附件03_运输与末端配送成本明细.xlsx",
+   "附件04_成本分摊口径与判线规则矩阵.xlsx",
+   "附件05_逆向物流成本与退件证据索引.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_2026-03履约网络成本结构化测算报告.xlsx",
+  "attachment_count": 5,
+  "deliverable_count": 1
+ },
+ "assertions": {
+  "warehouse_count_is_8": true,
+  "month_count_is_2": true,
+  "warehouse_month_rows_is_16": true,
+  "cost_entry_rows_is_210": true,
+  "direct_cost_entries_is_208": true,
+  "shared_pool_entries_is_2": true,
+  "direct_entry_costs_reconcile": true,
+  "group_cost_closure_prev": true,
+  "group_cost_closure_curr": true,
+  "allocation_closure_all_months": true,
+  "every_row_cost_closure_zero": true,
+  "attribution_closure_zero": true,
+  "unit_status_count_closure": true,
+  "reverse_status_count_closure": true,
+  "hz_unit_exact_line": true,
+  "bj_unit_over_by_one_cent": true,
+  "wh_unit_under_by_one_cent": true,
+  "wh_reverse_exact_line_not_abnormal": true,
+  "xa_reverse_abnormal": true,
+  "allocation_wrong_impact_nonzero": true,
+  "optimization_savings_closure": true,
+  "attachment_count_is_5": true,
+  "deliverable_count_is_1": true,
+  "attachment_formula_scan_clean": true,
+  "formula_zero_error": true,
+  "formula_cache_count_matches": true,
+  "formula_semantics_zero_error": true,
+  "banned_token_scan_clean": true
+ }
+}

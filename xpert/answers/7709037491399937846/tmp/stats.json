@@ -1,0 +1,874 @@
+{
+ "tid": "7709037491399937846",
+ "entity": "棉朵BloomBaby",
+ "company": "棉朵（上海）母婴科技有限公司",
+ "review_date": "2026-12-15",
+ "dict_versions": {
+  "historical_export": "v3.1",
+  "review_baseline": "v3.2",
+  "dict_v_new_effective": "2026-11-20"
+ },
+ "export_batch": "EXP-2026-1202",
+ "export_date": "2026-12-02",
+ "skus": 38,
+ "markets": 3,
+ "fields": 6,
+ "total_cells": 684,
+ "required_cells": 654,
+ "na_cells": 30,
+ "skus_without_capacity": 10,
+ "verdicts": {
+  "OK": 601,
+  "OK_NA": 30,
+  "DEFECT": 53
+ },
+ "defects_total": 53,
+ "defects_by_code": {
+  "OZ_FLOZ_MIXUP": 7,
+  "UNIT_NOT_CONVERTED": 8,
+  "WRONG_MARKET_RULE": 6,
+  "DECIMAL_TRUNCATION": 12,
+  "DOUBLE_CONVERSION": 6,
+  "MANUAL_OVERRIDE_LOST": 6,
+  "EMPTY_VALUE": 4,
+  "TEXT_FORMAT": 4
+ },
+ "defects_by_market": {
+  "AMZ-US": 20,
+  "WMT-US": 18,
+  "AMZ-CA": 15
+ },
+ "defects_by_field": {
+  "capacity": 11,
+  "net_weight": 9,
+  "ship_weight": 6,
+  "dim_L": 9,
+  "dim_W": 9,
+  "dim_H": 9
+ },
+ "platform_defects": 35,
+ "silent_defects": 18,
+ "silent_breakdown": {
+  "DECIMAL_TRUNCATION": 12,
+  "MANUAL_OVERRIDE_LOST": 6
+ },
+ "manual_overrides": 6,
+ "error_log_rows": 41,
+ "error_log_unresolved": 35,
+ "error_log_resolved": 6,
+ "regression": {
+  "recompute_rows": 654,
+  "diff_tolerance": 1e-06,
+  "max_abs_diff": 0.0,
+  "unit_checks": 9,
+  "unit_checks_pass": 9
+ },
+ "deliverable_formulas": 3360,
+ "deliverable_cache": 3360,
+ "formula_semantics_max_error": 0.0,
+ "attachments": [
+  "附件01_源规格主数据与平台字段模板.xlsx",
+  "附件02_历史本地化导出.xlsx",
+  "附件03_人工改值记录.xlsx",
+  "附件04_单位字典版本与换算规则.xlsx",
+  "附件05_最近90天刊登报错.xlsx"
+ ],
+ "deliverable": "本地化商品规格导出修正与回归校验.xlsx",
+ "defect_cells": [
+  {
+   "sku": "BB-BF-120",
+   "market": "AMZ-US",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "OZ_FLOZ_MIXUP",
+   "export": [
+    "4.1",
+    "OZ"
+   ],
+   "corrected": [
+    "4.1",
+    "FLOZ"
+   ]
+  },
+  {
+   "sku": "BB-FD-300",
+   "market": "AMZ-US",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "OZ_FLOZ_MIXUP",
+   "export": [
+    "10.1",
+    "OZ"
+   ],
+   "corrected": [
+    "10.1",
+    "FLOZ"
+   ]
+  },
+  {
+   "sku": "BB-SC-250",
+   "market": "AMZ-US",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "OZ_FLOZ_MIXUP",
+   "export": [
+    "8.5",
+    "OZ"
+   ],
+   "corrected": [
+    "8.5",
+    "FLOZ"
+   ]
+  },
+  {
+   "sku": "BB-BF-120",
+   "market": "WMT-US",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "OZ_FLOZ_MIXUP",
+   "export": [
+    "4.1",
+    "OZ"
+   ],
+   "corrected": [
+    "4.1",
+    "FLOZ"
+   ]
+  },
+  {
+   "sku": "BB-FD-300",
+   "market": "WMT-US",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "OZ_FLOZ_MIXUP",
+   "export": [
+    "10.1",
+    "OZ"
+   ],
+   "corrected": [
+    "10.1",
+    "FLOZ"
+   ]
+  },
+  {
+   "sku": "BB-SC-250",
+   "market": "WMT-US",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "OZ_FLOZ_MIXUP",
+   "export": [
+    "8.5",
+    "OZ"
+   ],
+   "corrected": [
+    "8.5",
+    "FLOZ"
+   ]
+  },
+  {
+   "sku": "BB-BF-150",
+   "market": "AMZ-US",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "OZ_FLOZ_MIXUP",
+   "export": [
+    "5.1",
+    "OZ"
+   ],
+   "corrected": [
+    "5.1",
+    "FLOZ"
+   ]
+  },
+  {
+   "sku": "BB-BF-300",
+   "market": "AMZ-US",
+   "field": "dim_H",
+   "field_label": "包装高",
+   "code": "UNIT_NOT_CONVERTED",
+   "export": [
+    "7.5",
+    "CM"
+   ],
+   "corrected": [
+    "2.95",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-CL-200",
+   "market": "WMT-US",
+   "field": "dim_W",
+   "field_label": "包装宽",
+   "code": "UNIT_NOT_CONVERTED",
+   "export": [
+    "6",
+    "CM"
+   ],
+   "corrected": [
+    "2.4",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-CL-300",
+   "market": "AMZ-US",
+   "field": "dim_L",
+   "field_label": "包装长",
+   "code": "UNIT_NOT_CONVERTED",
+   "export": [
+    "11",
+    "CM"
+   ],
+   "corrected": [
+    "4.33",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-FD-120",
+   "market": "AMZ-CA",
+   "field": "ship_weight",
+   "field_label": "物流重量",
+   "code": "UNIT_NOT_CONVERTED",
+   "export": [
+    "155",
+    "G"
+   ],
+   "corrected": [
+    "0.16",
+    "KG"
+   ]
+  },
+  {
+   "sku": "BB-FD-200",
+   "market": "WMT-US",
+   "field": "net_weight",
+   "field_label": "商品净重",
+   "code": "UNIT_NOT_CONVERTED",
+   "export": [
+    "206",
+    "G"
+   ],
+   "corrected": [
+    "7.3",
+    "OZ"
+   ]
+  },
+  {
+   "sku": "BB-CL-150",
+   "market": "AMZ-US",
+   "field": "dim_H",
+   "field_label": "包装高",
+   "code": "UNIT_NOT_CONVERTED",
+   "export": [
+    "10",
+    "CM"
+   ],
+   "corrected": [
+    "3.94",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-FB-360",
+   "market": "WMT-US",
+   "field": "dim_W",
+   "field_label": "包装宽",
+   "code": "UNIT_NOT_CONVERTED",
+   "export": [
+    "8",
+    "CM"
+   ],
+   "corrected": [
+    "3.1",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-BB-150",
+   "market": "AMZ-US",
+   "field": "dim_L",
+   "field_label": "包装长",
+   "code": "UNIT_NOT_CONVERTED",
+   "export": [
+    "14",
+    "CM"
+   ],
+   "corrected": [
+    "5.51",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-FD-250",
+   "market": "AMZ-CA",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "WRONG_MARKET_RULE",
+   "export": [
+    "8.5",
+    "FLOZ"
+   ],
+   "corrected": [
+    "250",
+    "ML"
+   ]
+  },
+  {
+   "sku": "BB-CL-100",
+   "market": "AMZ-CA",
+   "field": "dim_H",
+   "field_label": "包装高",
+   "code": "WRONG_MARKET_RULE",
+   "export": [
+    "3.94",
+    "IN"
+   ],
+   "corrected": [
+    "10.0",
+    "CM"
+   ]
+  },
+  {
+   "sku": "BB-TP-200",
+   "market": "AMZ-CA",
+   "field": "dim_L",
+   "field_label": "包装长",
+   "code": "WRONG_MARKET_RULE",
+   "export": [
+    "3.94",
+    "IN"
+   ],
+   "corrected": [
+    "10.0",
+    "CM"
+   ]
+  },
+  {
+   "sku": "BB-SC-180",
+   "market": "AMZ-CA",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "WRONG_MARKET_RULE",
+   "export": [
+    "6.1",
+    "FLOZ"
+   ],
+   "corrected": [
+    "180",
+    "ML"
+   ]
+  },
+  {
+   "sku": "BB-UT-6",
+   "market": "AMZ-CA",
+   "field": "dim_H",
+   "field_label": "包装高",
+   "code": "WRONG_MARKET_RULE",
+   "export": [
+    "1.18",
+    "IN"
+   ],
+   "corrected": [
+    "3.0",
+    "CM"
+   ]
+  },
+  {
+   "sku": "BB-BF-330",
+   "market": "AMZ-CA",
+   "field": "dim_W",
+   "field_label": "包装宽",
+   "code": "WRONG_MARKET_RULE",
+   "export": [
+    "3.07",
+    "IN"
+   ],
+   "corrected": [
+    "7.8",
+    "CM"
+   ]
+  },
+  {
+   "sku": "BB-FD-150",
+   "market": "AMZ-US",
+   "field": "ship_weight",
+   "field_label": "物流重量",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "0.41",
+    "LB"
+   ],
+   "corrected": [
+    "0.42",
+    "LB"
+   ]
+  },
+  {
+   "sku": "BB-SP-100",
+   "market": "AMZ-US",
+   "field": "dim_H",
+   "field_label": "包装高",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "1.37",
+    "IN"
+   ],
+   "corrected": [
+    "1.38",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-BF-300",
+   "market": "WMT-US",
+   "field": "dim_H",
+   "field_label": "包装高",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "2.9",
+    "IN"
+   ],
+   "corrected": [
+    "3.0",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-CL-250",
+   "market": "AMZ-US",
+   "field": "dim_W",
+   "field_label": "包装宽",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "2.55",
+    "IN"
+   ],
+   "corrected": [
+    "2.56",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-FD-150",
+   "market": "WMT-US",
+   "field": "ship_weight",
+   "field_label": "物流重量",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "0.41",
+    "LB"
+   ],
+   "corrected": [
+    "0.42",
+    "LB"
+   ]
+  },
+  {
+   "sku": "BB-SP-100",
+   "market": "WMT-US",
+   "field": "dim_H",
+   "field_label": "包装高",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "1.3",
+    "IN"
+   ],
+   "corrected": [
+    "1.4",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-TP-200",
+   "market": "AMZ-US",
+   "field": "dim_W",
+   "field_label": "包装宽",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "3.93",
+    "IN"
+   ],
+   "corrected": [
+    "3.94",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-SC-180",
+   "market": "AMZ-US",
+   "field": "net_weight",
+   "field_label": "商品净重",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "3.3",
+    "OZ"
+   ],
+   "corrected": [
+    "3.4",
+    "OZ"
+   ]
+  },
+  {
+   "sku": "BB-CL-250",
+   "market": "WMT-US",
+   "field": "dim_W",
+   "field_label": "包装宽",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "2.5",
+    "IN"
+   ],
+   "corrected": [
+    "2.6",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-CL-400",
+   "market": "AMZ-US",
+   "field": "dim_L",
+   "field_label": "包装长",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "4.52",
+    "IN"
+   ],
+   "corrected": [
+    "4.53",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-CL-200",
+   "market": "AMZ-US",
+   "field": "dim_H",
+   "field_label": "包装高",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "7.08",
+    "IN"
+   ],
+   "corrected": [
+    "7.09",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-SC-180",
+   "market": "WMT-US",
+   "field": "net_weight",
+   "field_label": "商品净重",
+   "code": "DECIMAL_TRUNCATION",
+   "export": [
+    "3.3",
+    "OZ"
+   ],
+   "corrected": [
+    "3.4",
+    "OZ"
+   ]
+  },
+  {
+   "sku": "BB-FD-100",
+   "market": "WMT-US",
+   "field": "dim_L",
+   "field_label": "包装长",
+   "code": "DOUBLE_CONVERSION",
+   "export": [
+    "2.3",
+    "IN"
+   ],
+   "corrected": [
+    "5.9",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-CL-400",
+   "market": "AMZ-CA",
+   "field": "ship_weight",
+   "field_label": "物流重量",
+   "code": "DOUBLE_CONVERSION",
+   "export": [
+    "0.00",
+    "KG"
+   ],
+   "corrected": [
+    "0.49",
+    "KG"
+   ]
+  },
+  {
+   "sku": "BB-SC-90",
+   "market": "WMT-US",
+   "field": "net_weight",
+   "field_label": "商品净重",
+   "code": "DOUBLE_CONVERSION",
+   "export": [
+    "0.1",
+    "OZ"
+   ],
+   "corrected": [
+    "3.1",
+    "OZ"
+   ]
+  },
+  {
+   "sku": "BB-FD-90",
+   "market": "AMZ-US",
+   "field": "dim_W",
+   "field_label": "包装宽",
+   "code": "DOUBLE_CONVERSION",
+   "export": [
+    "1.40",
+    "IN"
+   ],
+   "corrected": [
+    "3.54",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-CL-300",
+   "market": "WMT-US",
+   "field": "dim_L",
+   "field_label": "包装长",
+   "code": "DOUBLE_CONVERSION",
+   "export": [
+    "1.7",
+    "IN"
+   ],
+   "corrected": [
+    "4.3",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-CL-500",
+   "market": "AMZ-US",
+   "field": "ship_weight",
+   "field_label": "物流重量",
+   "code": "DOUBLE_CONVERSION",
+   "export": [
+    "0.00",
+    "LB"
+   ],
+   "corrected": [
+    "1.23",
+    "LB"
+   ]
+  },
+  {
+   "sku": "BB-FD-250",
+   "market": "AMZ-US",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "MANUAL_OVERRIDE_LOST",
+   "export": [
+    "8.5",
+    "FLOZ"
+   ],
+   "corrected": [
+    "8.1",
+    "FLOZ"
+   ]
+  },
+  {
+   "sku": "BB-CL-300",
+   "market": "WMT-US",
+   "field": "capacity",
+   "field_label": "规格容量",
+   "code": "MANUAL_OVERRIDE_LOST",
+   "export": [
+    "10.1",
+    "FLOZ"
+   ],
+   "corrected": [
+    "10.5",
+    "FLOZ"
+   ]
+  },
+  {
+   "sku": "BB-SC-250",
+   "market": "AMZ-CA",
+   "field": "net_weight",
+   "field_label": "商品净重",
+   "code": "MANUAL_OVERRIDE_LOST",
+   "export": [
+    "110",
+    "G"
+   ],
+   "corrected": [
+    "115",
+    "G"
+   ]
+  },
+  {
+   "sku": "BB-BF-240",
+   "market": "AMZ-US",
+   "field": "ship_weight",
+   "field_label": "物流重量",
+   "code": "MANUAL_OVERRIDE_LOST",
+   "export": [
+    "0.45",
+    "LB"
+   ],
+   "corrected": [
+    "0.50",
+    "LB"
+   ]
+  },
+  {
+   "sku": "BB-FD-400",
+   "market": "AMZ-CA",
+   "field": "dim_L",
+   "field_label": "包装长",
+   "code": "MANUAL_OVERRIDE_LOST",
+   "export": [
+    "18.5",
+    "CM"
+   ],
+   "corrected": [
+    "19.0",
+    "CM"
+   ]
+  },
+  {
+   "sku": "BB-CL-100",
+   "market": "WMT-US",
+   "field": "net_weight",
+   "field_label": "商品净重",
+   "code": "MANUAL_OVERRIDE_LOST",
+   "export": [
+    "3.7",
+    "OZ"
+   ],
+   "corrected": [
+    "4.0",
+    "OZ"
+   ]
+  },
+  {
+   "sku": "BB-CL-200",
+   "market": "AMZ-CA",
+   "field": "dim_W",
+   "field_label": "包装宽",
+   "code": "EMPTY_VALUE",
+   "export": [
+    "None",
+    null
+   ],
+   "corrected": [
+    "6.0",
+    "CM"
+   ]
+  },
+  {
+   "sku": "BB-FD-200",
+   "market": "AMZ-CA",
+   "field": "net_weight",
+   "field_label": "商品净重",
+   "code": "EMPTY_VALUE",
+   "export": [
+    "None",
+    null
+   ],
+   "corrected": [
+    "206",
+    "G"
+   ]
+  },
+  {
+   "sku": "BB-CL-150",
+   "market": "WMT-US",
+   "field": "dim_H",
+   "field_label": "包装高",
+   "code": "EMPTY_VALUE",
+   "export": [
+    "None",
+    null
+   ],
+   "corrected": [
+    "3.9",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-FB-360",
+   "market": "AMZ-CA",
+   "field": "dim_W",
+   "field_label": "包装宽",
+   "code": "EMPTY_VALUE",
+   "export": [
+    "None",
+    null
+   ],
+   "corrected": [
+    "8.0",
+    "CM"
+   ]
+  },
+  {
+   "sku": "BB-BB-150",
+   "market": "WMT-US",
+   "field": "dim_L",
+   "field_label": "包装长",
+   "code": "TEXT_FORMAT",
+   "export": [
+    "5.5",
+    "in."
+   ],
+   "corrected": [
+    "5.5",
+    "IN"
+   ]
+  },
+  {
+   "sku": "BB-FD-100",
+   "market": "AMZ-CA",
+   "field": "dim_L",
+   "field_label": "包装长",
+   "code": "TEXT_FORMAT",
+   "export": [
+    "15.0",
+    "cm."
+   ],
+   "corrected": [
+    "15.0",
+    "CM"
+   ]
+  },
+  {
+   "sku": "BB-FD-250",
+   "market": "AMZ-US",
+   "field": "net_weight",
+   "field_label": "商品净重",
+   "code": "TEXT_FORMAT",
+   "export": [
+    "9.1",
+    "oz."
+   ],
+   "corrected": [
+    "9.1",
+    "OZ"
+   ]
+  },
+  {
+   "sku": "BB-SC-90",
+   "market": "AMZ-CA",
+   "field": "net_weight",
+   "field_label": "商品净重",
+   "code": "TEXT_FORMAT",
+   "export": [
+    "88",
+    "g."
+   ],
+   "corrected": [
+    "88",
+    "G"
+   ]
+  }
+ ]
+}

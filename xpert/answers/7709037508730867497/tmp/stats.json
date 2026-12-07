@@ -1,0 +1,113 @@
+{
+ "asof": "2025-12-26",
+ "scene": "独立站详情页关联推荐位",
+ "window": "train 2025-09-01~11-30 / valid 2025-12-01~12-20",
+ "sample": {
+  "raw": 486000,
+  "dedup_rm": 14580,
+  "deduped": 471420,
+  "dedup_rate": 0.03,
+  "labels": {
+   "0": 438000,
+   "1": 21220,
+   "2": 8180,
+   "3": 4020
+  },
+  "pos": 33420,
+  "pos_rate": 0.0709,
+  "neg_sampled": 133680,
+  "neg_pos": 4.0,
+  "train": 167100,
+  "seg_sep_oct": [
+   312600,
+   19694
+  ],
+  "seg_nov": [
+   158820,
+   13726
+  ],
+  "nov_share": 0.3369
+ },
+ "features": {
+  "candidates": 12,
+  "selected": [
+   "cat_match",
+   "anchor_complement",
+   "price_fit",
+   "recency",
+   "popularity",
+   "user_30d_detail_pv",
+   "user_pref_brand",
+   "item_14d_cart_rate",
+   "anchor_same_cat"
+  ],
+  "dropped": {
+   "item_7d_ctr": "FT-02：PSI0.31>0.25（双11/黑五大促漂移）",
+   "user_reg_days": "FT-01：IV0.011<0.02",
+   "item_future_14d_sales": "FT-04：泄漏黑名单，未来信息不可用于训练"
+  }
+ },
+ "valid": {
+  "users": 36,
+  "items_per_user": 10,
+  "n": 360,
+  "grade_dist": {
+   "0": 237,
+   "1": 72,
+   "2": 37,
+   "3": 14
+  },
+  "rel1": 123,
+  "rel2": 51
+ },
+ "metrics": {
+  "v0": {
+   "auc": 0.6565,
+   "gauc": 0.6635,
+   "gauc_n": 35,
+   "ndcg5": 0.5831,
+   "ndcg10": 0.6932,
+   "hr5": 0.7222,
+   "hr10": 0.8889,
+   "div5": 3.75,
+   "g_auc": "不达标",
+   "g_gauc": "达标",
+   "g_ndcg5": "达标",
+   "g_hr5": "达标"
+  },
+  "v1": {
+   "auc": 0.7263,
+   "gauc": 0.7205,
+   "gauc_n": 35,
+   "ndcg5": 0.6541,
+   "ndcg10": 0.7329,
+   "hr5": 0.8056,
+   "hr10": 0.8889,
+   "div5": 3.56,
+   "g_auc": "达标",
+   "g_gauc": "达标",
+   "g_ndcg5": "达标",
+   "g_hr5": "达标"
+  }
+ },
+ "uplift_pct": {
+  "ndcg5": 12.18,
+  "gauc": 8.59,
+  "auc": 10.63,
+  "hr5": 11.55
+ },
+ "thresholds": {
+  "auc": 0.72,
+  "gauc": 0.6,
+  "ndcg5": 0.5,
+  "hr5": 0.65
+ },
+ "v1_offline_ok": true,
+ "v0_offline_ok": false,
+ "uplift_ok": true,
+ "ranked": [
+  "v1",
+  "v0"
+ ],
+ "decision": "GATE-01批准AB上线(10%×7天)，回退目标V4.0"
+}

@@ -1,0 +1,162 @@
+{
+  "tid": "7709037491399692086",
+  "entity": "棉朵BloomBaby",
+  "scenario": "2026年618/双11大促渠道需求专项（分渠道峰值预测+节庆结构拆分+铺货深度匹配）",
+  "channels": 5,
+  "skus": 14,
+  "gift_sets": 3,
+  "promos": 2,
+  "demand_rows": 140,
+  "promo_days": {
+    "P618": {
+      "pre": 7,
+      "main": 18,
+      "post": 2,
+      "total": 27
+    },
+    "P11": {
+      "pre": 12,
+      "main": 15,
+      "post": 4,
+      "total": 31
+    }
+  },
+  "total_demand_amount": 19551628.8,
+  "p618_amount": 8207559.5,
+  "p11_amount": 11344069.3,
+  "channel_amounts": {
+    "CH-TM": 5248096.7,
+    "CH-JD": 4604407.3,
+    "CH-DY": 4053976.9,
+    "CH-PB": 2832238.5,
+    "CH-CB": 2812909.4
+  },
+  "peak_amount_total": 1488262.67,
+  "peak_amount_by_promo": {
+    "P618": 579275.51,
+    "P11": 908987.16
+  },
+  "coverage_verdicts": {
+    "中铺": 67,
+    "深铺": 28,
+    "严重不足": 9,
+    "浅铺": 20,
+    "无需求": 13,
+    "未铺货缺口": 3
+  },
+  "fulfill_verdicts": {
+    "峰值充足": 63,
+    "峰值基本满足": 35,
+    "峰值紧张": 14,
+    "峰值缺口": 12,
+    "—": 16
+  },
+  "gift_set_qty": {
+    "SET-618|P618": 1258,
+    "SET-BB|P618": 2042,
+    "SET-11|P11": 2127,
+    "SET-BB|P11": 2986
+  },
+  "gift_total_sets": 8413,
+  "component_gift_consumption_qty": 36263,
+  "component_total_amount": 20287253.9,
+  "component_ind_amount": 16570021.8,
+  "component_gift_amount": 3717232.1,
+  "stage_amounts": {
+    "pre": 4405959.0,
+    "main": 12963028.3,
+    "post": 2182641.5
+  },
+  "demand_positive_count": 127,
+  "coverage_gap_total": 32,
+  "fulfill_gap_total": 26,
+  "coverage_gap_by_channel": {
+    "CH-TM": 6,
+    "CH-JD": 2,
+    "CH-DY": 6,
+    "CH-PB": 9,
+    "CH-CB": 9
+  },
+  "fulfill_gap_by_channel": {
+    "CH-TM": 7,
+    "CH-JD": 4,
+    "CH-DY": 5,
+    "CH-PB": 3,
+    "CH-CB": 7
+  },
+  "peak_concentrated_count": 6,
+  "channel_shares": {
+    "CH-TM": 0.268422,
+    "CH-JD": 0.2355,
+    "CH-DY": 0.207347,
+    "CH-PB": 0.144859,
+    "CH-CB": 0.143871
+  },
+  "promo_stage_amounts": {
+    "P618": {
+      "pre": 1228673.5,
+      "main": 6157295.9,
+      "post": 821590.1
+    },
+    "P11": {
+      "pre": 3177285.5,
+      "main": 6805732.4,
+      "post": 1361051.4
+    }
+  },
+  "stock_totals": {
+    "open_amount": 12861074.9,
+    "transit_amount": 6359812.6,
+    "avail_amount": 19220887.5
+  },
+  "boundary_cases": {
+    "coverage_exact_0.8": "CH-JD×D-M×P11",
+    "coverage_exact_1.2": "CH-TM×W-01×P618",
+    "coverage_exact_0.5": "CH-DY×SET-BB×P618",
+    "fulfill_exact_1.0": "CH-PB×F-0×P618",
+    "peak_coef_exact_0.11": "CH-PB×P11"
+  },
+  "attachments": [
+    "附件01_大促渠道需求核算任务总账.xlsx",
+    "附件02_渠道需求预测与节庆结构规范.xlsx",
+    "附件03_分渠道分SKU大促需求明细台账.xlsx",
+    "附件04_渠道SKU铺货与库存台账.xlsx",
+    "附件05_渠道铺货深度匹配与异常判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_大促渠道需求核算底稿.xlsx",
+  "assertions": {
+    "demand_rows_eq_140": true,
+    "channels_eq_5": true,
+    "skus_eq_14": true,
+    "gift_sets_eq_3": true,
+    "promos_eq_2": true,
+    "stage_split_closed": true,
+    "detail_amount_eq_total": true,
+    "sku_layer_amount_eq_total": true,
+    "channel_layer_amount_eq_total": true,
+    "promo_layer_amount_eq_total": true,
+    "match_layer_amount_eq_total": true,
+    "match_open_amount_eq_total": true,
+    "closure_all_zero": true,
+    "boundary_cov_08_mid": true,
+    "boundary_cov_12_deep": true,
+    "boundary_cov_05_shallow": true,
+    "boundary_fulfill_10": true,
+    "stock_zero_cases_exist": true,
+    "severe_cases_exist": true,
+    "zero_demand_rows_exist": true,
+    "coverage_verdict_count_closed": true,
+    "fulfill_verdict_count_closed": true,
+    "demand_positive_zero_count_closed": true,
+    "p11_gt_p618": true,
+    "component_closure": true,
+    "gift_bom_qty_closed": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 3069,
+    "cached_formula_nodes": 3069,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

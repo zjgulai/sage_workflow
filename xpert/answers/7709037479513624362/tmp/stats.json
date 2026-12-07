@@ -1,0 +1,299 @@
+{
+  "tid": "7709037479513624362",
+  "asof": "2025-11-18",
+  "ticket_count": 20,
+  "channel_counts": {
+    "天猫": 7,
+    "抖音": 5,
+    "京东": 4,
+    "小程序": 4
+  },
+  "level_counts": {
+    "普通": 10,
+    "VIP": 5,
+    "银卡": 5
+  },
+  "category_counts": {
+    "纸尿裤": 4,
+    "洗护": 3,
+    "玩具": 5,
+    "出行装备": 3,
+    "奶粉": 3,
+    "辅食": 2
+  },
+  "rule_hit_counts": {
+    "BB-R01": 1,
+    "BB-R02": 1,
+    "BB-R03": 3,
+    "BB-R04": 1,
+    "BB-R05": 1,
+    "BB-R06": 4,
+    "BB-R07": 2,
+    "BB-R08": 1,
+    "BB-R09": 2,
+    "BB-R10": 1,
+    "BB-R11": 1,
+    "BB-R12": 1,
+    "BB-R13": 1
+  },
+  "rule_hit_total": 20,
+  "rules_hit_at_least_once": 13,
+  "priority_counts": {
+    "P2": 7,
+    "P1": 9,
+    "P3": 2,
+    "P0": 2
+  },
+  "primary_intent_counts": {
+    "I1安全隐患": 1,
+    "I2投诉舆情": 1,
+    "I3履约物流": 3,
+    "I6商品差错": 2,
+    "I7退款账务": 1,
+    "I5质量保修": 3,
+    "I4售后退换": 7,
+    "I8咨询及其他": 2
+  },
+  "multi_intent_ticket_count": 7,
+  "multi_intent_ticket_ids": [
+    "BB1111",
+    "BB1112",
+    "BB1113",
+    "BB1114",
+    "BB1117",
+    "BB1118",
+    "BB1120"
+  ],
+  "return_exchange_counts": {
+    "window_in_return": 4,
+    "window_out_return": 2,
+    "window_in_exchange": 1
+  },
+  "warranty_counts": {
+    "in_warranty": 2,
+    "out_of_warranty": 1
+  },
+  "boundary_cases": {
+    "return_exact": [
+      "BB1103",
+      "BB1105"
+    ],
+    "exchange_exact": [
+      "BB1107"
+    ],
+    "warranty_exact": [
+      "BB1109"
+    ],
+    "count": 4
+  },
+  "reply_language_counts": {
+    "中文": 20
+  },
+  "first_response": {
+    "same_day_count": 18,
+    "cross_day_count": 2,
+    "final_hour_distribution": {
+      "1": 2,
+      "1.5": 2,
+      "2": 5,
+      "3": 3,
+      "4": 6,
+      "6": 2
+    },
+    "earliest_deadline": "2025-11-18 10:50",
+    "latest_deadline": "2025-11-19 01:55",
+    "cross_day_ticket_ids": [
+      "BB1116",
+      "BB1120"
+    ]
+  },
+  "escalation": {
+    "yes": 11,
+    "no": 9,
+    "yes_ticket_ids": [
+      "BB1102",
+      "BB1104",
+      "BB1108",
+      "BB1109",
+      "BB1112",
+      "BB1114",
+      "BB1115",
+      "BB1117",
+      "BB1118",
+      "BB1119",
+      "BB1120"
+    ],
+    "path_counts": {
+      "售后主管": 2,
+      "产品质量专员": 2,
+      "物流专员": 2,
+      "仓储主管": 1,
+      "财务复核组": 1,
+      "质量安全组→客服主管": 1,
+      "客服主管→品牌合规联络员": 1,
+      "二线客服专家组": 1
+    }
+  },
+  "key_ticket_results": {
+    "BB1101": {
+      "rule": "BB-R06",
+      "deadline": "2025-11-18 12:35",
+      "escalate": false,
+      "path": "不升级",
+      "primary_intent": "I4售后退换",
+      "secondary_intents": "无"
+    },
+    "BB1102": {
+      "rule": "BB-R07",
+      "deadline": "2025-11-18 11:05",
+      "escalate": true,
+      "path": "售后主管",
+      "primary_intent": "I4售后退换",
+      "secondary_intents": "无"
+    },
+    "BB1103": {
+      "rule": "BB-R06",
+      "deadline": "2025-11-18 10:50",
+      "escalate": false,
+      "path": "不升级",
+      "primary_intent": "I4售后退换",
+      "secondary_intents": "无"
+    },
+    "BB1104": {
+      "rule": "BB-R06",
+      "deadline": "2025-11-18 14:05",
+      "escalate": true,
+      "path": "售后主管",
+      "primary_intent": "I4售后退换",
+      "secondary_intents": "无"
+    },
+    "BB1105": {
+      "rule": "BB-R06",
+      "deadline": "2025-11-18 16:40",
+      "escalate": false,
+      "path": "不升级",
+      "primary_intent": "I4售后退换",
+      "secondary_intents": "无"
+    },
+    "BB1106": {
+      "rule": "BB-R07",
+      "deadline": "2025-11-18 14:10",
+      "escalate": false,
+      "path": "不升级",
+      "primary_intent": "I4售后退换",
+      "secondary_intents": "无"
+    },
+    "BB1107": {
+      "rule": "BB-R08",
+      "deadline": "2025-11-18 13:35",
+      "escalate": false,
+      "path": "不升级",
+      "primary_intent": "I4售后退换",
+      "secondary_intents": "无"
+    },
+    "BB1108": {
+      "rule": "BB-R09",
+      "deadline": "2025-11-18 14:05",
+      "escalate": true,
+      "path": "产品质量专员",
+      "primary_intent": "I5质量保修",
+      "secondary_intents": "无"
+    },
+    "BB1109": {
+      "rule": "BB-R09",
+      "deadline": "2025-11-18 17:00",
+      "escalate": true,
+      "path": "产品质量专员",
+      "primary_intent": "I5质量保修",
+      "secondary_intents": "无"
+    },
+    "BB1110": {
+      "rule": "BB-R10",
+      "deadline": "2025-11-18 18:20",
+      "escalate": false,
+      "path": "不升级",
+      "primary_intent": "I5质量保修",
+      "secondary_intents": "无"
+    },
+    "BB1111": {
+      "rule": "BB-R03",
+      "deadline": "2025-11-18 11:50",
+      "escalate": false,
+      "path": "不升级",
+      "primary_intent": "I3履约物流",
+      "secondary_intents": "I7退款账务"
+    },
+    "BB1112": {
+      "rule": "BB-R03",
+      "deadline": "2025-11-18 14:15",
+      "escalate": true,
+      "path": "物流专员",
+      "primary_intent": "I3履约物流",
+      "secondary_intents": "I7退款账务"
+    },
+    "BB1113": {
+      "rule": "BB-R04",
+      "deadline": "2025-11-18 19:05",
+      "escalate": false,
+      "path": "不升级",
+      "primary_intent": "I6商品差错",
+      "secondary_intents": "I4售后退换"
+    },
+    "BB1114": {
+      "rule": "BB-R05",
+      "deadline": "2025-11-18 17:10",
+      "escalate": true,
+      "path": "仓储主管",
+      "primary_intent": "I6商品差错",
+      "secondary_intents": "I4售后退换"
+    },
+    "BB1115": {
+      "rule": "BB-R11",
+      "deadline": "2025-11-18 20:30",
+      "escalate": true,
+      "path": "财务复核组",
+      "primary_intent": "I7退款账务",
+      "secondary_intents": "无"
+    },
+    "BB1116": {
+      "rule": "BB-R12",
+      "deadline": "2025-11-19 00:20",
+      "escalate": false,
+      "path": "不升级",
+      "primary_intent": "I8咨询及其他",
+      "secondary_intents": "无"
+    },
+    "BB1117": {
+      "rule": "BB-R01",
+      "deadline": "2025-11-18 20:05",
+      "escalate": true,
+      "path": "质量安全组→客服主管",
+      "primary_intent": "I1安全隐患",
+      "secondary_intents": "I7退款账务"
+    },
+    "BB1118": {
+      "rule": "BB-R02",
+      "deadline": "2025-11-18 22:10",
+      "escalate": true,
+      "path": "客服主管→品牌合规联络员",
+      "primary_intent": "I2投诉舆情",
+      "secondary_intents": "I5质量保修"
+    },
+    "BB1119": {
+      "rule": "BB-R13",
+      "deadline": "2025-11-18 23:10",
+      "escalate": true,
+      "path": "二线客服专家组",
+      "primary_intent": "I8咨询及其他",
+      "secondary_intents": "无"
+    },
+    "BB1120": {
+      "rule": "BB-R03",
+      "deadline": "2025-11-19 01:55",
+      "escalate": true,
+      "path": "物流专员",
+      "primary_intent": "I3履约物流",
+      "secondary_intents": "I7退款账务"
+    }
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "tid": "7709037488291090230",
+  "window": "2025-12-18 ~ 2025-12-24",
+  "fx_anchor": {
+    "USD": 7.1,
+    "EUR": 7.8,
+    "MXN": 0.41
+  },
+  "total_orders": 60,
+  "true_anomaly_count": 48,
+  "true_anomaly_rate_pct": 80.0,
+  "false_positive_count": 12,
+  "false_positive_rate_pct": 20.0,
+  "single_anomaly_count": 38,
+  "compound_anomaly_count": 10,
+  "triple_anomaly_count": 1,
+  "compound_share_of_anom_pct": 20.8,
+  "total_gmv_usd": 11243.97,
+  "affected_anomaly_gmv_usd": 9441.95,
+  "false_positive_released_gmv_usd": 1802.02,
+  "compound_gmv_usd": 2400.93,
+  "oms_exact_match_count": 42,
+  "oms_mismatch_in_anom_count": 6,
+  "by_primary": {
+    "E01_疑似欺诈/高危盗刷": {
+      "count": 9,
+      "pct_of_anom": 18.8,
+      "gmv_usd": 3710.0,
+      "auto_block": 7,
+      "manual_review": 2
+    },
+    "E02_支付状态冲突": {
+      "count": 9,
+      "pct_of_anom": 18.8,
+      "gmv_usd": 1422.02,
+      "auto_block": 5,
+      "manual_review": 4
+    },
+    "E03_重复下单": {
+      "count": 8,
+      "pct_of_anom": 16.7,
+      "gmv_usd": 728.02,
+      "auto_block": 0,
+      "manual_review": 8
+    },
+    "E04_超卖缺货": {
+      "count": 8,
+      "pct_of_anom": 16.7,
+      "gmv_usd": 1996.98,
+      "auto_block": 5,
+      "manual_review": 3
+    },
+    "E05_清关税号缺失": {
+      "count": 7,
+      "pct_of_anom": 14.6,
+      "gmv_usd": 937.93,
+      "auto_block": 0,
+      "manual_review": 7
+    },
+    "E06_地址/邮编不可达": {
+      "count": 7,
+      "pct_of_anom": 14.6,
+      "gmv_usd": 647.0,
+      "auto_block": 0,
+      "manual_review": 7
+    }
+  },
+  "by_hit_freq": {
+    "E01_疑似欺诈/高危盗刷": 9,
+    "E02_支付状态冲突": 11,
+    "E03_重复下单": 9,
+    "E04_超卖缺货": 10,
+    "E05_清关税号缺失": 8,
+    "E06_地址/邮编不可达": 12
+  },
+  "by_channel": {
+    "Amazon US": {
+      "total": 13,
+      "true_anom": 10,
+      "false_pos": 3,
+      "total_gmv_usd": 2416.0,
+      "anom_gmv_usd": 1716.0
+    },
+    "Shopify独立站": {
+      "total": 13,
+      "true_anom": 10,
+      "false_pos": 3,
+      "total_gmv_usd": 3751.0,
+      "anom_gmv_usd": 3249.0
+    },
+    "TikTok Shop US": {
+      "total": 9,
+      "true_anom": 8,
+      "false_pos": 1,
+      "total_gmv_usd": 1480.0,
+      "anom_gmv_usd": 1336.0
+    },
+    "TikTok Shop UK": {
+      "total": 7,
+      "true_anom": 5,
+      "false_pos": 2,
+      "total_gmv_usd": 904.0,
+      "anom_gmv_usd": 776.0
+    },
+    "Amazon EU(DE)": {
+      "total": 9,
+      "true_anom": 7,
+      "false_pos": 2,
+      "total_gmv_usd": 1280.98,
+      "anom_gmv_usd": 1036.98
+    },
+    "Mercado Libre MX": {
+      "total": 9,
+      "true_anom": 8,
+      "false_pos": 1,
+      "total_gmv_usd": 1411.99,
+      "anom_gmv_usd": 1327.97
+    }
+  },
+  "by_confidence": {
+    "高置信(≥85)": {
+      "count": 33,
+      "gmv_usd": 7346.93
+    },
+    "中置信(70-84)": {
+      "count": 13,
+      "gmv_usd": 1943.02
+    },
+    "低置信(<70)": {
+      "count": 2,
+      "gmv_usd": 152.0
+    },
+    "误报排除(自动放行)": {
+      "count": 12,
+      "gmv_usd": 1802.02
+    }
+  },
+  "by_disposition": {
+    "系统自动拦截": {
+      "count": 17,
+      "pct_of_total": 28.3,
+      "gmv_usd": 5545.99
+    },
+    "人工复核挂起": {
+      "count": 31,
+      "pct_of_total": 51.7,
+      "gmv_usd": 3895.96
+    },
+    "自动放行(误报解除)": {
+      "count": 12,
+      "pct_of_total": 20.0,
+      "gmv_usd": 1802.02
+    }
+  },
+  "by_team": {
+    "WMS自动放行": {
+      "count": 12,
+      "gmv_usd": 1802.02
+    },
+    "客服运营组": {
+      "count": 15,
+      "gmv_usd": 1375.02
+    },
+    "风控审核组": {
+      "count": 9,
+      "gmv_usd": 3710.0
+    },
+    "关务合规组": {
+      "count": 7,
+      "gmv_usd": 937.93
+    },
+    "财务结算组": {
+      "count": 9,
+      "gmv_usd": 1422.02
+    },
+    "供应链计划组": {
+      "count": 8,
+      "gmv_usd": 1996.98
+    }
+  },
+  "compound_orders": [
+    {
+      "oid": "ORD-XM-037",
+      "channel": "Shopify独立站",
+      "gmv_usd": 438.0,
+      "primary": "E01_疑似欺诈/高危盗刷",
+      "secondary": "E02_支付状态冲突",
+      "conf_score": 100,
+      "conf_tier": "高置信(≥85)",
+      "disposition": "系统自动拦截"
+    },
+    {
+      "oid": "ORD-XM-038",
+      "channel": "TikTok Shop US",
+      "gmv_usd": 338.0,
+      "primary": "E01_疑似欺诈/高危盗刷",
+      "secondary": "E06_地址/邮编不可达",
+      "conf_score": 100,
+      "conf_tier": "高置信(≥85)",
+      "disposition": "系统自动拦截"
+    },
+    {
+      "oid": "ORD-XM-042",
+      "channel": "TikTok Shop UK",
+      "gmv_usd": 108.0,
+      "primary": "E02_支付状态冲突",
+      "secondary": "E03_重复下单",
+      "conf_score": 100,
+      "conf_tier": "高置信(≥85)",
+      "disposition": "人工复核挂起"
+    },
+    {
+      "oid": "ORD-XM-045",
+      "channel": "Shopify独立站",
+      "gmv_usd": 657.0,
+      "primary": "E01_疑似欺诈/高危盗刷",
+      "secondary": "E02_支付状态冲突+E06_地址/邮编不可达",
+      "conf_score": 100,
+      "conf_tier": "高置信(≥85)",
+      "disposition": "系统自动拦截"
+    },
+    {
+      "oid": "ORD-XM-046",
+      "channel": "Amazon US",
+      "gmv_usd": 178.0,
+      "primary": "E02_支付状态冲突",
+      "secondary": "E04_超卖缺货",
+      "conf_score": 100,
+      "conf_tier": "高置信(≥85)",
+      "disposition": "系统自动拦截"
+    },
+    {
+      "oid": "ORD-XM-049",
+      "channel": "Amazon US",
+      "gmv_usd": 144.0,
+      "primary": "E03_重复下单",
+      "secondary": "E04_超卖缺货",
+      "conf_score": 100,
+      "conf_tier": "高置信(≥85)",
+      "disposition": "人工复核挂起"
+    },
+    {
+      "oid": "ORD-XM-051",
+      "channel": "Mercado Libre MX",
+      "gmv_usd": 114.97,
+      "primary": "E05_清关税号缺失",
+      "secondary": "E06_地址/邮编不可达",
+      "conf_score": 100,
+      "conf_tier": "高置信(≥85)",
+      "disposition": "人工复核挂起"
+    },
+    {
+      "oid": "ORD-XM-053",
+      "channel": "TikTok Shop US",
+      "gmv_usd": 68.0,
+      "primary": "E03_重复下单",
+      "secondary": "E06_地址/邮编不可达",
+      "conf_score": 100,
+      "conf_tier": "高置信(≥85)",
+      "disposition": "人工复核挂起"
+    },
+    {
+      "oid": "ORD-XM-056",
+      "channel": "Mercado Libre MX",
+      "gmv_usd": 218.97,
+      "primary": "E04_超卖缺货",
+      "secondary": "E05_清关税号缺失",
+      "conf_score": 100,
+      "conf_tier": "高置信(≥85)",
+      "disposition": "系统自动拦截"
+    },
+    {
+      "oid": "ORD-XM-058",
+      "channel": "Amazon EU(DE)",
+      "gmv_usd": 135.99,
+      "primary": "E05_清关税号缺失",
+      "secondary": "E06_地址/邮编不可达",
+      "conf_score": 100,
+      "conf_tier": "高置信(≥85)",
+      "disposition": "人工复核挂起"
+    }
+  ],
+  "false_positive_orders": [
+    {
+      "oid": "ORD-XM-001",
+      "channel": "Amazon US",
+      "gmv_usd": 438.0,
+      "oms_tag": "E01_疑似欺诈/高危盗刷",
+      "evidence": "高客单误报：风控分76<80且AVS/CVV/3DS全过"
+    },
+    {
+      "oid": "ORD-XM-002",
+      "channel": "Shopify独立站",
+      "gmv_usd": 338.0,
+      "oms_tag": "E01_疑似欺诈/高危盗刷",
+      "evidence": "高客单误报：风控分74<80且AVS/CVV/3DS全过"
+    },
+    {
+      "oid": "ORD-XM-003",
+      "channel": "TikTok Shop US",
+      "gmv_usd": 144.0,
+      "oms_tag": "E01_疑似欺诈/高危盗刷",
+      "evidence": "高客单误报：风控分78<80且AVS/CVV/3DS全过"
+    },
+    {
+      "oid": "ORD-XM-005",
+      "channel": "Amazon US",
+      "gmv_usd": 84.0,
+      "oms_tag": "E03_重复下单",
+      "evidence": "重复豁免：关联ORD-PRE-005间隔12分钟但买家已确认双份购买"
+    },
+    {
+      "oid": "ORD-XM-011",
+      "channel": "Shopify独立站",
+      "gmv_usd": 96.0,
+      "oms_tag": "E03_重复下单",
+      "evidence": "重复豁免：关联ORD-PRE-011间隔8分钟但买家已确认双份购买"
+    },
+    {
+      "oid": "ORD-XM-012",
+      "channel": "TikTok Shop UK",
+      "gmv_usd": 72.0,
+      "oms_tag": "E03_重复下单",
+      "evidence": "重复豁免：关联ORD-PRE-012间隔22分钟但买家已确认双份购买"
+    },
+    {
+      "oid": "ORD-XM-016",
+      "channel": "Amazon EU(DE)",
+      "gmv_usd": 115.0,
+      "oms_tag": "E04_超卖缺货",
+      "evidence": "缺货豁免：ATP=0<1但48h内有确定在途调拨补齐"
+    },
+    {
+      "oid": "ORD-XM-021",
+      "channel": "Shopify独立站",
+      "gmv_usd": 68.0,
+      "oms_tag": "E06_地址/邮编不可达",
+      "evidence": "地址豁免：API=Corrected_Minor/可达，属可派送范围"
+    },
+    {
+      "oid": "ORD-XM-022",
+      "channel": "TikTok Shop UK",
+      "gmv_usd": 56.0,
+      "oms_tag": "E06_地址/邮编不可达",
+      "evidence": "地址豁免：API=Verified/偏远附加费可达，属可派送范围"
+    },
+    {
+      "oid": "ORD-XM-024",
+      "channel": "Amazon EU(DE)",
+      "gmv_usd": 129.0,
+      "oms_tag": "E05_清关税号缺失",
+      "evidence": "税号豁免：强制=否，校验=无需，海关放行"
+    },
+    {
+      "oid": "ORD-XM-025",
+      "channel": "Mercado Libre MX",
+      "gmv_usd": 84.02,
+      "oms_tag": "E05_清关税号缺失",
+      "evidence": "税号豁免：强制=是，校验=有效，海关放行"
+    },
+    {
+      "oid": "ORD-XM-059",
+      "channel": "Amazon US",
+      "gmv_usd": 178.0,
+      "oms_tag": "E04_超卖缺货",
+      "evidence": "缺货豁免：ATP=0<2但48h内有确定在途调拨补齐"
+    }
+  ],
+  "low_conf_orders": [
+    {
+      "oid": "ORD-XM-048",
+      "primary": "E03_重复下单",
+      "conf_score": 65,
+      "conf_detail": "基础80+边界-15=65"
+    },
+    {
+      "oid": "ORD-XM-052",
+      "primary": "E06_地址/邮编不可达",
+      "conf_score": 65,
+      "conf_detail": "基础80+边界-15=65"
+    }
+  ]
+}

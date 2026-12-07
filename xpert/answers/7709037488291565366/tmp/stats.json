@@ -1,0 +1,167 @@
+{
+ "live_id": "LIVE-DY-20251111-EM01",
+ "trigger_time": "21:12",
+ "frozen_positions": {
+  "executed": "1-7",
+  "in_progress": 8,
+  "adjustable": "9-18"
+ },
+ "triggers": {
+  "stockout": {
+   "sku": "NB-DB03",
+   "net_available": 36,
+   "threshold": 80,
+   "formula": "128-62-30=36"
+  },
+  "violation": {
+   "sku": "TOY-BL01",
+   "status": "违规下架"
+  },
+  "traffic_drop": {
+   "online_from": 18600,
+   "online_to": 12840,
+   "drop_pct": 31.0,
+   "ctr_last2_pct": [
+    5.5,
+    5.1
+   ],
+   "gpm_last2": [
+    330,
+    310
+   ],
+   "ctr_target": 8.0,
+   "gpm_target": 500
+  }
+ },
+ "priority_scores": {
+  "NB-DB04": 98.1,
+  "BF-250": 94.1,
+  "TOY-MC01": 92.4,
+  "TS-03": 85.7,
+  "SW-60": 56.1,
+  "BB-Rain": 65.0,
+  "BS-4P": 74.3,
+  "CM-90": 94.0,
+  "MB-300": 81.8,
+  "CS-200": 86.0,
+  "FM-01": 97.2,
+  "NP-01": 91.3
+ },
+ "candidate_scores": {
+  "NB-DB04": 98.1,
+  "TOY-MC01": 92.4,
+  "BF-250": 94.1,
+  "TS-03": 85.7,
+  "BC-01": 75.3,
+  "HT-02": 73.1,
+  "FS-09": 74.7,
+  "SK-06": 86.6
+ },
+ "candidate_eligibility": {
+  "NB-DB04": {
+   "eligible": true,
+   "reason": "基础合格",
+   "net": 340,
+   "rescue_eligible": true
+  },
+  "TOY-MC01": {
+   "eligible": true,
+   "reason": "基础合格",
+   "net": 240,
+   "rescue_eligible": false
+  },
+  "BF-250": {
+   "eligible": true,
+   "reason": "基础合格",
+   "net": 450,
+   "rescue_eligible": false
+  },
+  "TS-03": {
+   "eligible": true,
+   "reason": "基础合格",
+   "net": 510,
+   "rescue_eligible": true
+  },
+  "BC-01": {
+   "eligible": true,
+   "reason": "基础合格",
+   "net": 180,
+   "rescue_eligible": false
+  },
+  "HT-02": {
+   "eligible": true,
+   "reason": "基础合格",
+   "net": 132,
+   "rescue_eligible": false
+  },
+  "FS-09": {
+   "eligible": false,
+   "reason": "净可售65低于普通基础线80",
+   "net": 65,
+   "rescue_eligible": false
+  },
+  "SK-06": {
+   "eligible": false,
+   "reason": "合规状态=资质复核中",
+   "net": 150,
+   "rescue_eligible": false
+  }
+ },
+ "direct_replacements": {
+  "NB-DB03": "NB-DB04",
+  "TOY-BL01": "TOY-MC01"
+ },
+ "low_score_substitutions": {
+  "out": [
+   "SW-60",
+   "BB-Rain"
+  ],
+  "in": [
+   "BF-250",
+   "TS-03"
+  ],
+  "threshold": 70,
+  "max_count": 2
+ },
+ "final_order": {
+  "9": "NB-DB04",
+  "10": "CM-90",
+  "11": "TOY-MC01",
+  "12": "MB-300",
+  "13": "BF-250",
+  "14": "CS-200",
+  "15": "FM-01",
+  "16": "BS-4P",
+  "17": "TS-03",
+  "18": "NP-01"
+ },
+ "coupon_resolution": {
+  "BF-250_before22": 170,
+  "BF-250_replenish": 240,
+  "BF-250_after22": 410,
+  "rescue_normal_coupon_min": 200,
+  "position": 13
+ },
+ "inventory_resolution": {
+  "HT-02_net": 132,
+  "rescue_normal_stock_min": 200,
+  "FS-09_net": 65,
+  "base_normal_stock_min": 80
+ },
+ "continuity": {
+  "executable_before": "8/10",
+  "executable_after": "10/10",
+  "pinned_preserved": "2/2",
+  "category_conflicts_before": 1,
+  "category_conflicts_after": 0,
+  "high_ticket_conflicts_before": 0,
+  "high_ticket_conflicts_after": 0,
+  "welfare_gap_before": 5,
+  "welfare_gap_after": 4,
+  "rescue_avg_before": 87.6,
+  "rescue_avg_after": 96.1,
+  "inventory_coupon_conflicts_after": 0
+ },
+ "backup_plan": "若22:00补券未到账，BF-250取消券后价首发并与TS-03换位；若BF-250券量亦低于100，则由BC-01兜底并重跑ER-08",
+ "closure": "三触发源闭合：缺货36<80+违规下架+流量降幅31.0%；最终10/10可执行，类目冲突1→0，救急均分87.6→96.1"
+}

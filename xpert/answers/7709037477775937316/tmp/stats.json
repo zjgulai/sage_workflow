@@ -1,0 +1,139 @@
+{
+  "tid": "7709037477775937316",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "scenario": "常规采购下单（非大促/新品备货）",
+  "order_date": "2026-03-16",
+  "requisition_window": [
+    "2026-03-09",
+    "2026-03-13"
+  ],
+  "delivery_waves": [
+    "2026-03-27",
+    "2026-04-03"
+  ],
+  "input": {
+    "requisition_lines": 72,
+    "requisition_qty": 10368,
+    "sku_count": 12,
+    "warehouse_count": 4,
+    "supplier_master_count": 5,
+    "quote_rows": 24,
+    "eligible_quote_rows": 18,
+    "excluded_quote_rows": 6
+  },
+  "conversion": {
+    "converted_requisition_lines": 66,
+    "held_requisition_lines": 6,
+    "converted_requisition_qty": 10008,
+    "held_requisition_qty": 360,
+    "conversion_rate": 0.916667,
+    "po_count": 20,
+    "po_line_count": 55,
+    "demand_qty_in_po": 10008,
+    "purchase_qty": 10524,
+    "moq_pack_excess_qty": 516,
+    "moq_pack_adjusted_lines": 21,
+    "no_eligible_supplier_skus": [
+      "BB-TY-002"
+    ]
+  },
+  "amounts": {
+    "net": 233490.48,
+    "tax": 30353.76,
+    "gross": 263844.24,
+    "max_order_line_header_diff": 0.0,
+    "by_supplier_gross": {
+      "SUP01": 85590.72,
+      "SUP02": 89173.81,
+      "SUP03": 58941.25,
+      "SUP04": 30138.46
+    }
+  },
+  "supplier_selection": {
+    "selected_suppliers": [
+      "SUP01",
+      "SUP02",
+      "SUP03",
+      "SUP04"
+    ],
+    "selected_sku_count_by_supplier": {
+      "SUP01": 2,
+      "SUP02": 4,
+      "SUP03": 3,
+      "SUP04": 2
+    },
+    "po_line_count_by_supplier": {
+      "SUP01": 10,
+      "SUP02": 20,
+      "SUP03": 15,
+      "SUP04": 10
+    },
+    "tie_selected_skus": [
+      "BB-AP-001",
+      "BB-CR-001",
+      "BB-FD-001"
+    ],
+    "price_exception_lines": 5,
+    "max_price_deviation": 0.052415,
+    "performance_warning_lines": 10
+  },
+  "preapproval": {
+    "pass_orders": 12,
+    "blocked_orders": 8,
+    "pass_by_supplier": {
+      "SUP01": 5,
+      "SUP02": 5,
+      "SUP03": 2,
+      "SUP04": 0
+    },
+    "blocked_by_supplier": {
+      "SUP01": 0,
+      "SUP02": 0,
+      "SUP03": 3,
+      "SUP04": 5
+    },
+    "incomplete_orders": 5,
+    "delivery_infeasible_orders": 3,
+    "trace_missing_lines": 0,
+    "approval_counts": {
+      "采购经理": 10,
+      "供应链总监": 8,
+      "分管VP+供应链总监": 2
+    }
+  },
+  "attachments": [
+    "附件01_常规采购需求池.xlsx",
+    "附件02_SKU主数据与采购规则.xlsx",
+    "附件03_供应商主数据与资质.xlsx",
+    "附件04_供应商报价与历史价格.xlsx",
+    "附件05_草稿创建与审批校验规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_常规采购订单草稿创建底稿.xlsx",
+  "assertions": {
+    "req_lines_eq_72": true,
+    "converted_plus_held_eq_total": true,
+    "req_qty_closure": true,
+    "po_lines_eq_55": true,
+    "po_count_eq_20": true,
+    "source_trace_lines_eq_66": true,
+    "po_demand_qty_eq_converted": true,
+    "purchase_qty_eq_10524": true,
+    "moq_pack_adjusted_lines_eq_21": true,
+    "amount_layer_closure": true,
+    "amount_diff_zero": true,
+    "pass_eq_12_block_eq_8": true,
+    "incomplete_eq_5": true,
+    "delivery_infeasible_eq_3": true,
+    "price_exception_lines_eq_5": true,
+    "performance_warning_lines_eq_10": true,
+    "no_eligible_sku_eq_ty002": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 1317,
+    "cached_formula_nodes": 1317,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

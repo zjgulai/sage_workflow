@@ -1,0 +1,211 @@
+{
+ "base_date": "2025-12-15",
+ "session_count": 12,
+ "turn_count": 72,
+ "speaker_turns": {
+  "客户": 36,
+  "客服": 36
+ },
+ "channel_count": {
+  "天猫": 3,
+  "京东": 3,
+  "抖音": 2,
+  "小程序": 3,
+  "Amazon EU": 1
+ },
+ "category_count": {
+  "售后服务": 4,
+  "物流配送": 2,
+  "投诉建议": 2,
+  "订单服务": 2,
+  "售前咨询": 1,
+  "会员与门店": 1
+ },
+ "priority_count": {
+  "P2": 4,
+  "P3": 3,
+  "P1": 4,
+  "P0": 1
+ },
+ "link_status_count": {
+  "电商订单核验通过": 7,
+  "人工复核": 2,
+  "无需订单": 1,
+  "门店小票核验通过": 1,
+  "跨境订单核验通过": 1
+ },
+ "manual_review_sessions": [
+  "DIA-06",
+  "DIA-10"
+ ],
+ "emotion_initial_intensity": {
+  "中": 5,
+  "低": 3,
+  "高": 4
+ },
+ "emotion_final_intensity": {
+  "低": 9,
+  "中": 3
+ },
+ "promise_count": 17,
+ "noncompliant_promise_count": 1,
+ "todo_count": 24,
+ "todo_actor_count": {
+  "客服": 11,
+  "客户": 10,
+  "客服/专员": 1,
+  "仓库": 1,
+  "系统": 1
+ },
+ "timeliness": {
+  "status_count": {
+   "及时": 8,
+   "轻微超时": 3,
+   "严重超时": 1
+  },
+  "first_timeout_sessions": [
+   "DIA-03",
+   "DIA-09",
+   "DIA-11"
+  ],
+  "process_timeout_events": 4,
+  "per_session": {
+   "DIA-01": {
+    "first_response_sec": 18,
+    "first_target_sec": 30,
+    "process_timeout_n": 0,
+    "status": "及时"
+   },
+   "DIA-02": {
+    "first_response_sec": 25,
+    "first_target_sec": 30,
+    "process_timeout_n": 0,
+    "status": "及时"
+   },
+   "DIA-03": {
+    "first_response_sec": 55,
+    "first_target_sec": 30,
+    "process_timeout_n": 1,
+    "status": "轻微超时"
+   },
+   "DIA-04": {
+    "first_response_sec": 20,
+    "first_target_sec": 30,
+    "process_timeout_n": 2,
+    "status": "严重超时"
+   },
+   "DIA-05": {
+    "first_response_sec": 12,
+    "first_target_sec": 30,
+    "process_timeout_n": 0,
+    "status": "及时"
+   },
+   "DIA-06": {
+    "first_response_sec": 27,
+    "first_target_sec": 30,
+    "process_timeout_n": 0,
+    "status": "及时"
+   },
+   "DIA-07": {
+    "first_response_sec": 22,
+    "first_target_sec": 30,
+    "process_timeout_n": 0,
+    "status": "及时"
+   },
+   "DIA-08": {
+    "first_response_sec": 18,
+    "first_target_sec": 30,
+    "process_timeout_n": 0,
+    "status": "及时"
+   },
+   "DIA-09": {
+    "first_response_sec": 26,
+    "first_target_sec": 20,
+    "process_timeout_n": 1,
+    "status": "轻微超时"
+   },
+   "DIA-10": {
+    "first_response_sec": 28,
+    "first_target_sec": 30,
+    "process_timeout_n": 0,
+    "status": "及时"
+   },
+   "DIA-11": {
+    "first_response_sec": 34,
+    "first_target_sec": 30,
+    "process_timeout_n": 0,
+    "status": "轻微超时"
+   },
+   "DIA-12": {
+    "first_response_sec": 100,
+    "first_target_sec": 120,
+    "process_timeout_n": 0,
+    "status": "及时"
+   }
+  }
+ },
+ "qc": {
+  "item_sessions": 3,
+  "item_instances": 4,
+  "grade_count": {
+   "A": 10,
+   "D": 1,
+   "B": 1
+  },
+  "score": {
+   "DIA-01": 100,
+   "DIA-02": 95,
+   "DIA-03": 95,
+   "DIA-04": 65,
+   "DIA-05": 100,
+   "DIA-06": 100,
+   "DIA-07": 100,
+   "DIA-08": 100,
+   "DIA-09": 80,
+   "DIA-10": 100,
+   "DIA-11": 95,
+   "DIA-12": 100
+  },
+  "items": {
+   "DIA-02": [
+    "QC-06"
+   ],
+   "DIA-04": [
+    "QC-03",
+    "QC-04"
+   ],
+   "DIA-09": [
+    "QC-05"
+   ]
+  }
+ },
+ "sensitive": {
+  "total": 16,
+  "type_count": {
+   "手机号（境内）": 9,
+   "详细地址": 3,
+   "身份证号": 2,
+   "手机号（境外）": 1,
+   "邮箱": 1
+  },
+  "masked_total": 16,
+  "sessions_with_sensitive": [
+   "DIA-01",
+   "DIA-03",
+   "DIA-04",
+   "DIA-05",
+   "DIA-06",
+   "DIA-07",
+   "DIA-09",
+   "DIA-10",
+   "DIA-11",
+   "DIA-12"
+  ]
+ },
+ "ticket_status_count": {
+  "待执行": 9,
+  "待人工复核": 2,
+  "已答复待确认": 1
+ },
+ "order_docs": 13
+}

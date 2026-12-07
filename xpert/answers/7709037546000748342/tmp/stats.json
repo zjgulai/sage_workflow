@@ -1,0 +1,962 @@
+{
+  "scenario": {
+    "brand": "棉朵BloomBaby",
+    "asof": "2026-03-01",
+    "currency": "CNY",
+    "centers": 4,
+    "positions": 30,
+    "target_existing_hc": 106,
+    "current_hc": 104,
+    "valid_evaluated_emp": 101,
+    "pending_probation_emp": 3,
+    "pending_eval_rows": 12,
+    "total_eval_rows": 416,
+    "pos_cap_items": 120,
+    "existing_vacancy_hc": 5,
+    "existing_overstaff_hc": 3,
+    "net_existing_hc_diff": -2,
+    "new_digital_roles": 8,
+    "new_digital_hc": 12,
+    "new_internal_transfer_hc": 3,
+    "new_external_recruit_hc": 9,
+    "total_external_recruit_hc": 14,
+    "post_plan_total_hc": 118
+  },
+  "eval_quality": {
+    "avg_self_minus_calib_all": 0.22,
+    "avg_self_minus_calib_ai": 0.53,
+    "capped_at_5_A": 0,
+    "capped_at_5_B": 1,
+    "capped_at_5_combined": 2,
+    "surplus_items_n": 5,
+    "surplus_items": [
+      {
+        "pos_id": "POS-08",
+        "pos_title": "客服质检与AI知识库协同主管",
+        "cname": "国内全渠道零售中心",
+        "cap_id": "CAP-03",
+        "cap_name": "母婴合规与质量风控意识",
+        "cur_score": 4.75,
+        "eff_comb": 4.0,
+        "gap_comb": -0.75
+      },
+      {
+        "pos_id": "POS-15",
+        "pos_title": "母婴营养/安全合规审核专员",
+        "cname": "数智商品与内容中心",
+        "cap_id": "CAP-01",
+        "cap_name": "跨部门协同与项目推进",
+        "cur_score": 4.5,
+        "eff_comb": 4.0,
+        "gap_comb": -0.5
+      },
+      {
+        "pos_id": "POS-22",
+        "pos_title": "母婴品控入库与批次追溯质检员",
+        "cname": "数智供应链与履约中心",
+        "cap_id": "CAP-03",
+        "cap_name": "母婴合规与质量风控意识",
+        "cur_score": 5.0,
+        "eff_comb": 4.5,
+        "gap_comb": -0.5
+      },
+      {
+        "pos_id": "POS-25",
+        "pos_title": "智能客服Copilot系统与RPA架构师",
+        "cname": "AI与数智运营中台",
+        "cap_id": "CAP-03",
+        "cap_name": "母婴合规与质量风控意识",
+        "cur_score": 4.5,
+        "eff_comb": 4.0,
+        "gap_comb": -0.5
+      },
+      {
+        "pos_id": "POS-30",
+        "pos_title": "数字化项目推进与流程自动化PMO",
+        "cname": "AI与数智运营中台",
+        "cap_id": "CAP-02",
+        "cap_name": "零售经营指标与财务测算",
+        "cur_score": 4.5,
+        "eff_comb": 4.0,
+        "gap_comb": -0.5
+      }
+    ]
+  },
+  "scene_A": {
+    "pos_tier_dist": {
+      "中度缺口": 11,
+      "重度缺口": 5,
+      "轻度缺口": 8,
+      "达标": 6
+    },
+    "item_tier_dist": {
+      "中度缺口": 18,
+      "轻度缺口": 36,
+      "达标": 60,
+      "重度缺口": 6
+    },
+    "affected_hc": 88,
+    "avg_pos_gap_overall": 0.38,
+    "by_center": {
+      "DC-01": {
+        "name": "国内全渠道零售中心",
+        "pos_n": 9,
+        "cur_hc": 37,
+        "avg_gap": 0.58,
+        "heavy_pos": 4,
+        "mid_pos": 3
+      },
+      "DC-02": {
+        "name": "数智商品与内容中心",
+        "pos_n": 7,
+        "cur_hc": 24,
+        "avg_gap": 0.34,
+        "heavy_pos": 0,
+        "mid_pos": 3
+      },
+      "DC-03": {
+        "name": "数智供应链与履约中心",
+        "pos_n": 8,
+        "cur_hc": 26,
+        "avg_gap": 0.34,
+        "heavy_pos": 1,
+        "mid_pos": 3
+      },
+      "DC-04": {
+        "name": "AI与数智运营中台",
+        "pos_n": 6,
+        "cur_hc": 17,
+        "avg_gap": 0.17,
+        "heavy_pos": 0,
+        "mid_pos": 2
+      }
+    },
+    "top_caps": [
+      {
+        "cap_id": "CAP-06",
+        "cap_name": "直营旗舰店(SH-S01/CD-S01)融合运营",
+        "cat": "新零售全渠道",
+        "n_pos": 5,
+        "avg_pos_gap": 1.35,
+        "max_gap": 1.6
+      },
+      {
+        "cap_id": "CAP-05",
+        "cap_name": "O2O同城即时配送与前置仓履约调度",
+        "cat": "新零售全渠道",
+        "n_pos": 8,
+        "avg_pos_gap": 1.19,
+        "max_gap": 1.83
+      },
+      {
+        "cap_id": "CAP-04",
+        "cap_name": "微信小程序私域运营与会员复购",
+        "cat": "新零售全渠道",
+        "n_pos": 9,
+        "avg_pos_gap": 1.05,
+        "max_gap": 1.75
+      },
+      {
+        "cap_id": "CAP-08",
+        "cap_name": "本地化内容种草与企微1v1育儿顾问转化",
+        "cat": "新零售全渠道",
+        "n_pos": 6,
+        "avg_pos_gap": 0.69,
+        "max_gap": 0.83
+      },
+      {
+        "cap_id": "CAP-07",
+        "cap_name": "全渠道统一库存与店仓配协同",
+        "cat": "新零售全渠道",
+        "n_pos": 15,
+        "avg_pos_gap": 0.34,
+        "max_gap": 0.83
+      }
+    ],
+    "all_caps": [
+      {
+        "cap_id": "CAP-06",
+        "cap_name": "直营旗舰店(SH-S01/CD-S01)融合运营",
+        "cat": "新零售全渠道",
+        "n_pos": 5,
+        "avg_pos_gap": 1.35,
+        "max_gap": 1.6
+      },
+      {
+        "cap_id": "CAP-05",
+        "cap_name": "O2O同城即时配送与前置仓履约调度",
+        "cat": "新零售全渠道",
+        "n_pos": 8,
+        "avg_pos_gap": 1.19,
+        "max_gap": 1.83
+      },
+      {
+        "cap_id": "CAP-04",
+        "cap_name": "微信小程序私域运营与会员复购",
+        "cat": "新零售全渠道",
+        "n_pos": 9,
+        "avg_pos_gap": 1.05,
+        "max_gap": 1.75
+      },
+      {
+        "cap_id": "CAP-08",
+        "cap_name": "本地化内容种草与企微1v1育儿顾问转化",
+        "cat": "新零售全渠道",
+        "n_pos": 6,
+        "avg_pos_gap": 0.69,
+        "max_gap": 0.83
+      },
+      {
+        "cap_id": "CAP-07",
+        "cap_name": "全渠道统一库存与店仓配协同",
+        "cat": "新零售全渠道",
+        "n_pos": 15,
+        "avg_pos_gap": 0.34,
+        "max_gap": 0.83
+      },
+      {
+        "cap_id": "CAP-02",
+        "cap_name": "零售经营指标与财务测算",
+        "cat": "通用基础",
+        "n_pos": 12,
+        "avg_pos_gap": 0.27,
+        "max_gap": 0.5
+      },
+      {
+        "cap_id": "CAP-09",
+        "cap_name": "AI智能客服Copilot配置与知识库调优",
+        "cat": "AI与数智化",
+        "n_pos": 4,
+        "avg_pos_gap": 0.25,
+        "max_gap": 1.0
+      },
+      {
+        "cap_id": "CAP-11",
+        "cap_name": "数智供应链需求预测与自动补货模型应用",
+        "cat": "AI与数智化",
+        "n_pos": 5,
+        "avg_pos_gap": 0.23,
+        "max_gap": 1.0
+      },
+      {
+        "cap_id": "CAP-12",
+        "cap_name": "AIGC内容生成与自动化工作流编排",
+        "cat": "AI与数智化",
+        "n_pos": 9,
+        "avg_pos_gap": 0.2,
+        "max_gap": 1.25
+      },
+      {
+        "cap_id": "CAP-10",
+        "cap_name": "VOC评论NLP自动打标与情绪归因分析",
+        "cat": "AI与数智化",
+        "n_pos": 8,
+        "avg_pos_gap": 0.16,
+        "max_gap": 0.67
+      },
+      {
+        "cap_id": "CAP-01",
+        "cap_name": "跨部门协同与项目推进",
+        "cat": "通用基础",
+        "n_pos": 23,
+        "avg_pos_gap": 0.08,
+        "max_gap": 0.25
+      },
+      {
+        "cap_id": "CAP-03",
+        "cap_name": "母婴合规与质量风控意识",
+        "cat": "通用基础",
+        "n_pos": 16,
+        "avg_pos_gap": 0.0,
+        "max_gap": 0.0
+      }
+    ]
+  },
+  "scene_B": {
+    "pos_tier_dist": {
+      "轻度缺口": 12,
+      "中度缺口": 9,
+      "重度缺口": 4,
+      "达标": 5
+    },
+    "item_tier_dist": {
+      "轻度缺口": 42,
+      "达标": 60,
+      "中度缺口": 14,
+      "重度缺口": 4
+    },
+    "affected_hc": 92,
+    "avg_pos_gap_overall": 0.35,
+    "by_center": {
+      "DC-01": {
+        "name": "国内全渠道零售中心",
+        "pos_n": 9,
+        "cur_hc": 37,
+        "avg_gap": 0.38,
+        "heavy_pos": 1,
+        "mid_pos": 2
+      },
+      "DC-02": {
+        "name": "数智商品与内容中心",
+        "pos_n": 7,
+        "cur_hc": 24,
+        "avg_gap": 0.44,
+        "heavy_pos": 2,
+        "mid_pos": 3
+      },
+      "DC-03": {
+        "name": "数智供应链与履约中心",
+        "pos_n": 8,
+        "cur_hc": 26,
+        "avg_gap": 0.32,
+        "heavy_pos": 1,
+        "mid_pos": 2
+      },
+      "DC-04": {
+        "name": "AI与数智运营中台",
+        "pos_n": 6,
+        "cur_hc": 17,
+        "avg_gap": 0.26,
+        "heavy_pos": 0,
+        "mid_pos": 2
+      }
+    },
+    "top_caps": [
+      {
+        "cap_id": "CAP-11",
+        "cap_name": "数智供应链需求预测与自动补货模型应用",
+        "cat": "AI与数智化",
+        "n_pos": 5,
+        "avg_pos_gap": 1.13,
+        "max_gap": 2.0
+      },
+      {
+        "cap_id": "CAP-12",
+        "cap_name": "AIGC内容生成与自动化工作流编排",
+        "cat": "AI与数智化",
+        "n_pos": 9,
+        "avg_pos_gap": 0.83,
+        "max_gap": 2.25
+      },
+      {
+        "cap_id": "CAP-10",
+        "cap_name": "VOC评论NLP自动打标与情绪归因分析",
+        "cat": "AI与数智化",
+        "n_pos": 8,
+        "avg_pos_gap": 0.82,
+        "max_gap": 1.67
+      },
+      {
+        "cap_id": "CAP-08",
+        "cap_name": "本地化内容种草与企微1v1育儿顾问转化",
+        "cat": "新零售全渠道",
+        "n_pos": 6,
+        "avg_pos_gap": 0.69,
+        "max_gap": 0.83
+      },
+      {
+        "cap_id": "CAP-09",
+        "cap_name": "AI智能客服Copilot配置与知识库调优",
+        "cat": "AI与数智化",
+        "n_pos": 4,
+        "avg_pos_gap": 0.63,
+        "max_gap": 2.0
+      }
+    ],
+    "all_caps": [
+      {
+        "cap_id": "CAP-11",
+        "cap_name": "数智供应链需求预测与自动补货模型应用",
+        "cat": "AI与数智化",
+        "n_pos": 5,
+        "avg_pos_gap": 1.13,
+        "max_gap": 2.0
+      },
+      {
+        "cap_id": "CAP-12",
+        "cap_name": "AIGC内容生成与自动化工作流编排",
+        "cat": "AI与数智化",
+        "n_pos": 9,
+        "avg_pos_gap": 0.83,
+        "max_gap": 2.25
+      },
+      {
+        "cap_id": "CAP-10",
+        "cap_name": "VOC评论NLP自动打标与情绪归因分析",
+        "cat": "AI与数智化",
+        "n_pos": 8,
+        "avg_pos_gap": 0.82,
+        "max_gap": 1.67
+      },
+      {
+        "cap_id": "CAP-08",
+        "cap_name": "本地化内容种草与企微1v1育儿顾问转化",
+        "cat": "新零售全渠道",
+        "n_pos": 6,
+        "avg_pos_gap": 0.69,
+        "max_gap": 0.83
+      },
+      {
+        "cap_id": "CAP-09",
+        "cap_name": "AI智能客服Copilot配置与知识库调优",
+        "cat": "AI与数智化",
+        "n_pos": 4,
+        "avg_pos_gap": 0.63,
+        "max_gap": 2.0
+      },
+      {
+        "cap_id": "CAP-06",
+        "cap_name": "直营旗舰店(SH-S01/CD-S01)融合运营",
+        "cat": "新零售全渠道",
+        "n_pos": 5,
+        "avg_pos_gap": 0.38,
+        "max_gap": 0.6
+      },
+      {
+        "cap_id": "CAP-07",
+        "cap_name": "全渠道统一库存与店仓配协同",
+        "cat": "新零售全渠道",
+        "n_pos": 15,
+        "avg_pos_gap": 0.34,
+        "max_gap": 0.83
+      },
+      {
+        "cap_id": "CAP-05",
+        "cap_name": "O2O同城即时配送与前置仓履约调度",
+        "cat": "新零售全渠道",
+        "n_pos": 8,
+        "avg_pos_gap": 0.29,
+        "max_gap": 0.83
+      },
+      {
+        "cap_id": "CAP-03",
+        "cap_name": "母婴合规与质量风控意识",
+        "cat": "通用基础",
+        "n_pos": 16,
+        "avg_pos_gap": 0.22,
+        "max_gap": 0.5
+      },
+      {
+        "cap_id": "CAP-04",
+        "cap_name": "微信小程序私域运营与会员复购",
+        "cat": "新零售全渠道",
+        "n_pos": 9,
+        "avg_pos_gap": 0.16,
+        "max_gap": 0.75
+      },
+      {
+        "cap_id": "CAP-01",
+        "cap_name": "跨部门协同与项目推进",
+        "cat": "通用基础",
+        "n_pos": 23,
+        "avg_pos_gap": 0.08,
+        "max_gap": 0.25
+      },
+      {
+        "cap_id": "CAP-02",
+        "cap_name": "零售经营指标与财务测算",
+        "cat": "通用基础",
+        "n_pos": 12,
+        "avg_pos_gap": 0.0,
+        "max_gap": 0.0
+      }
+    ]
+  },
+  "combined": {
+    "pos_tier_dist": {
+      "中度缺口": 12,
+      "重度缺口": 9,
+      "达标": 4,
+      "轻度缺口": 5
+    },
+    "item_tier_dist": {
+      "中度缺口": 36,
+      "轻度缺口": 52,
+      "重度缺口": 10,
+      "达标": 22
+    },
+    "affected_hc": 95,
+    "avg_pos_gap_overall": 0.71,
+    "by_center": {
+      "DC-01": {
+        "name": "国内全渠道零售中心",
+        "pos_n": 9,
+        "cur_hc": 37,
+        "avg_gap": 0.86,
+        "heavy_pos": 5,
+        "mid_pos": 3
+      },
+      "DC-02": {
+        "name": "数智商品与内容中心",
+        "pos_n": 7,
+        "cur_hc": 24,
+        "avg_gap": 0.71,
+        "heavy_pos": 2,
+        "mid_pos": 3
+      },
+      "DC-03": {
+        "name": "数智供应链与履约中心",
+        "pos_n": 8,
+        "cur_hc": 26,
+        "avg_gap": 0.71,
+        "heavy_pos": 2,
+        "mid_pos": 3
+      },
+      "DC-04": {
+        "name": "AI与数智运营中台",
+        "pos_n": 6,
+        "cur_hc": 17,
+        "avg_gap": 0.48,
+        "heavy_pos": 0,
+        "mid_pos": 3
+      }
+    },
+    "top_caps": [
+      {
+        "cap_id": "CAP-06",
+        "cap_name": "直营旗舰店(SH-S01/CD-S01)融合运营",
+        "cat": "新零售全渠道",
+        "n_pos": 5,
+        "avg_pos_gap": 1.35,
+        "max_gap": 1.6
+      },
+      {
+        "cap_id": "CAP-05",
+        "cap_name": "O2O同城即时配送与前置仓履约调度",
+        "cat": "新零售全渠道",
+        "n_pos": 8,
+        "avg_pos_gap": 1.19,
+        "max_gap": 1.83
+      },
+      {
+        "cap_id": "CAP-08",
+        "cap_name": "本地化内容种草与企微1v1育儿顾问转化",
+        "cat": "新零售全渠道",
+        "n_pos": 6,
+        "avg_pos_gap": 1.19,
+        "max_gap": 1.33
+      },
+      {
+        "cap_id": "CAP-11",
+        "cap_name": "数智供应链需求预测与自动补货模型应用",
+        "cat": "AI与数智化",
+        "n_pos": 5,
+        "avg_pos_gap": 1.13,
+        "max_gap": 2.0
+      },
+      {
+        "cap_id": "CAP-04",
+        "cap_name": "微信小程序私域运营与会员复购",
+        "cat": "新零售全渠道",
+        "n_pos": 9,
+        "avg_pos_gap": 1.05,
+        "max_gap": 1.75
+      }
+    ],
+    "all_caps": [
+      {
+        "cap_id": "CAP-06",
+        "cap_name": "直营旗舰店(SH-S01/CD-S01)融合运营",
+        "cat": "新零售全渠道",
+        "n_pos": 5,
+        "avg_pos_gap": 1.35,
+        "max_gap": 1.6
+      },
+      {
+        "cap_id": "CAP-05",
+        "cap_name": "O2O同城即时配送与前置仓履约调度",
+        "cat": "新零售全渠道",
+        "n_pos": 8,
+        "avg_pos_gap": 1.19,
+        "max_gap": 1.83
+      },
+      {
+        "cap_id": "CAP-08",
+        "cap_name": "本地化内容种草与企微1v1育儿顾问转化",
+        "cat": "新零售全渠道",
+        "n_pos": 6,
+        "avg_pos_gap": 1.19,
+        "max_gap": 1.33
+      },
+      {
+        "cap_id": "CAP-11",
+        "cap_name": "数智供应链需求预测与自动补货模型应用",
+        "cat": "AI与数智化",
+        "n_pos": 5,
+        "avg_pos_gap": 1.13,
+        "max_gap": 2.0
+      },
+      {
+        "cap_id": "CAP-04",
+        "cap_name": "微信小程序私域运营与会员复购",
+        "cat": "新零售全渠道",
+        "n_pos": 9,
+        "avg_pos_gap": 1.05,
+        "max_gap": 1.75
+      },
+      {
+        "cap_id": "CAP-12",
+        "cap_name": "AIGC内容生成与自动化工作流编排",
+        "cat": "AI与数智化",
+        "n_pos": 9,
+        "avg_pos_gap": 0.83,
+        "max_gap": 2.25
+      },
+      {
+        "cap_id": "CAP-10",
+        "cap_name": "VOC评论NLP自动打标与情绪归因分析",
+        "cat": "AI与数智化",
+        "n_pos": 8,
+        "avg_pos_gap": 0.82,
+        "max_gap": 1.67
+      },
+      {
+        "cap_id": "CAP-07",
+        "cap_name": "全渠道统一库存与店仓配协同",
+        "cat": "新零售全渠道",
+        "n_pos": 15,
+        "avg_pos_gap": 0.81,
+        "max_gap": 1.33
+      },
+      {
+        "cap_id": "CAP-09",
+        "cap_name": "AI智能客服Copilot配置与知识库调优",
+        "cat": "AI与数智化",
+        "n_pos": 4,
+        "avg_pos_gap": 0.63,
+        "max_gap": 2.0
+      },
+      {
+        "cap_id": "CAP-01",
+        "cap_name": "跨部门协同与项目推进",
+        "cat": "通用基础",
+        "n_pos": 23,
+        "avg_pos_gap": 0.48,
+        "max_gap": 0.75
+      },
+      {
+        "cap_id": "CAP-02",
+        "cap_name": "零售经营指标与财务测算",
+        "cat": "通用基础",
+        "n_pos": 12,
+        "avg_pos_gap": 0.27,
+        "max_gap": 0.5
+      },
+      {
+        "cap_id": "CAP-03",
+        "cap_name": "母婴合规与质量风控意识",
+        "cat": "通用基础",
+        "n_pos": 16,
+        "avg_pos_gap": 0.22,
+        "max_gap": 0.5
+      }
+    ]
+  },
+  "dual_bottleneck": {
+    "count": 8,
+    "pos_ids": [
+      "POS-02",
+      "POS-06",
+      "POS-11",
+      "POS-12",
+      "POS-16",
+      "POS-18",
+      "POS-19",
+      "POS-27"
+    ],
+    "titles": [
+      "POS-02(微信小程序私域运营专员)",
+      "POS-06(传统热线与在线人工客服专员)",
+      "POS-11(小红书/抖音本地种草内容运营)",
+      "POS-12(品牌视觉设计与AIGC物料专员)",
+      "POS-16(私域直播与达人本地联播运营)",
+      "POS-18(O2O同城配送与区域前置云仓运营)",
+      "POS-19(供应链计划与智能补货专员)",
+      "POS-27(企微CRM与私域CDP平台开发工程师)"
+    ],
+    "hc": 33
+  },
+  "new_headcounts": {
+    "roles": [
+      {
+        "nid": "NEW-01",
+        "title": "小程序私域增长运营专家",
+        "cname": "国内全渠道零售中心",
+        "hc": 2,
+        "it": 1,
+        "ext": 1,
+        "src": "POS-06",
+        "scene": "场景A",
+        "prio": "P1",
+        "impl_opt": 30000.0,
+        "sal_opt": 400000.0,
+        "tot_opt": 430000.0
+      },
+      {
+        "nid": "NEW-02",
+        "title": "直营旗舰店全渠道体验顾问",
+        "cname": "国内全渠道零售中心",
+        "hc": 2,
+        "it": 1,
+        "ext": 1,
+        "src": "POS-09",
+        "scene": "场景A",
+        "prio": "P1",
+        "impl_opt": 20000.0,
+        "sal_opt": 190000.0,
+        "tot_opt": 210000.0
+      },
+      {
+        "nid": "NEW-03",
+        "title": "O2O前置云仓履约调度专员",
+        "cname": "数智供应链与履约中心",
+        "hc": 2,
+        "it": 1,
+        "ext": 1,
+        "src": "POS-06",
+        "scene": "场景A",
+        "prio": "P1",
+        "impl_opt": 20000.0,
+        "sal_opt": 220000.0,
+        "tot_opt": 240000.0
+      },
+      {
+        "nid": "NEW-04",
+        "title": "AIGC视觉与内容工作流工程师",
+        "cname": "数智商品与内容中心",
+        "hc": 1,
+        "it": 0,
+        "ext": 1,
+        "src": "-",
+        "scene": "双场景AB",
+        "prio": "P0",
+        "impl_opt": 22000.0,
+        "sal_opt": 300000.0,
+        "tot_opt": 322000.0
+      },
+      {
+        "nid": "NEW-05",
+        "title": "智能母婴客服Copilot训练师",
+        "cname": "AI与数智运营中台",
+        "hc": 2,
+        "it": 0,
+        "ext": 2,
+        "src": "-",
+        "scene": "场景B",
+        "prio": "P0",
+        "impl_opt": 44000.0,
+        "sal_opt": 520000.0,
+        "tot_opt": 564000.0
+      },
+      {
+        "nid": "NEW-06",
+        "title": "VOC/NLP自动打标算法工程师",
+        "cname": "AI与数智运营中台",
+        "hc": 1,
+        "it": 0,
+        "ext": 1,
+        "src": "-",
+        "scene": "场景B",
+        "prio": "P0",
+        "impl_opt": 38000.0,
+        "sal_opt": 460000.0,
+        "tot_opt": 498000.0
+      },
+      {
+        "nid": "NEW-07",
+        "title": "数智供应链智能补货建模师",
+        "cname": "数智供应链与履约中心",
+        "hc": 1,
+        "it": 0,
+        "ext": 1,
+        "src": "-",
+        "scene": "场景B",
+        "prio": "P0",
+        "impl_opt": 38000.0,
+        "sal_opt": 440000.0,
+        "tot_opt": 478000.0
+      },
+      {
+        "nid": "NEW-08",
+        "title": "全渠道数据与AI产品经理",
+        "cname": "AI与数智运营中台",
+        "hc": 1,
+        "it": 0,
+        "ext": 1,
+        "src": "-",
+        "scene": "双场景AB",
+        "prio": "P0",
+        "impl_opt": 22000.0,
+        "sal_opt": 340000.0,
+        "tot_opt": 362000.0
+      }
+    ],
+    "slots_count": 12
+  },
+  "budget_and_costs": {
+    "opt_train_cost": 1128300.0,
+    "opt_vacancy_impl_cost": 80000.0,
+    "opt_vacancy_sal_cost": 1040000.0,
+    "opt_new_impl_cost": 234000.0,
+    "opt_new_sal_cost": 2870000.0,
+    "opt_impl_total": 1442300.0,
+    "opt_sal_total": 3910000.0,
+    "opt_grand_total": 5352300.0,
+    "naive_train_cost": 1866000.0,
+    "naive_heavy_impl_cost": 315000.0,
+    "naive_heavy_sal_cost": 1650000.0,
+    "naive_new_impl_cost": 256000.0,
+    "naive_new_sal_cost": 3220000.0,
+    "naive_impl_total": 2517000.0,
+    "naive_sal_total": 5910000.0,
+    "naive_grand_total": 8427000.0,
+    "redundant_sal_kept_in_naive": 350000.0,
+    "savings_impl": 1074700.0,
+    "savings_total": 3074700.0,
+    "savings_pct": 36.49,
+    "cap_impl": 1600000.0,
+    "cap_sal": 4200000.0,
+    "cap_total": 5800000.0,
+    "impl_utilization_pct": 90.14,
+    "total_utilization_pct": 92.28
+  },
+  "action_dist": {
+    "内部标杆训练营+业务伴跑": {
+      "items": 26,
+      "hc_times": 94,
+      "cost": 300800.0
+    },
+    "微课与AI工具SOP自驱赋能": {
+      "items": 52,
+      "hc_times": 180,
+      "cost": 216000.0
+    },
+    "脱产集训+外部顾问导师带教(业务类)": {
+      "items": 6,
+      "hc_times": 26,
+      "cost": 221000.0
+    },
+    "外部AI实战工作坊+平台训战": {
+      "items": 10,
+      "hc_times": 37,
+      "cost": 203500.0
+    },
+    "无需处置": {
+      "items": 22,
+      "hc_times": 62,
+      "cost": 0.0
+    },
+    "脱产集训+外部顾问导师带教(AI数智类)": {
+      "items": 4,
+      "hc_times": 17,
+      "cost": 187000.0
+    }
+  },
+  "priority": {
+    "existing_pos_dist": {
+      "P1": 9,
+      "P0": 12,
+      "P2": 9
+    },
+    "unified_queue_dist": {
+      "P0": 21,
+      "P1": 13,
+      "P2": 9
+    },
+    "unified_queue_count": 43,
+    "top5_p0": [
+      {
+        "rank": 1,
+        "id": "NEW-05",
+        "type": "新增数字化编制",
+        "name": "智能母婴客服Copilot训练师",
+        "risk_score": 12.0,
+        "tot_cost": 564000.0
+      },
+      {
+        "rank": 2,
+        "id": "POS-05",
+        "type": "现有岗位能力提升",
+        "name": "门店全渠道导购与企微育儿顾问",
+        "risk_score": 11.04,
+        "tot_cost": 129000.0
+      },
+      {
+        "rank": 3,
+        "id": "NEW-07",
+        "type": "新增数字化编制",
+        "name": "数智供应链智能补货建模师",
+        "risk_score": 6.75,
+        "tot_cost": 478000.0
+      },
+      {
+        "rank": 4,
+        "id": "NEW-06",
+        "type": "新增数字化编制",
+        "name": "VOC/NLP自动打标算法工程师",
+        "risk_score": 6.5,
+        "tot_cost": 498000.0
+      },
+      {
+        "rank": 5,
+        "id": "NEW-08",
+        "type": "新增数字化编制",
+        "name": "全渠道数据与AI产品经理",
+        "risk_score": 6.26,
+        "tot_cost": 362000.0
+      }
+    ]
+  },
+  "top5_existing_gaps_comb": [
+    {
+      "pos_id": "POS-05",
+      "title": "门店全渠道导购与企微育儿顾问",
+      "cname": "国内全渠道零售中心",
+      "avg_gap_c": 0.92,
+      "max_gap_c": 1.56,
+      "tier_c": "重度缺口",
+      "risk_score": 11.04,
+      "train_cost": 129000.0
+    },
+    {
+      "pos_id": "POS-06",
+      "title": "传统热线与在线人工客服专员",
+      "cname": "国内全渠道零售中心",
+      "avg_gap_c": 1.0,
+      "max_gap_c": 2.0,
+      "tier_c": "重度缺口",
+      "risk_score": 6.0,
+      "train_cost": 99600.0
+    },
+    {
+      "pos_id": "POS-11",
+      "title": "小红书/抖音本地种草内容运营",
+      "cname": "数智商品与内容中心",
+      "avg_gap_c": 1.0,
+      "max_gap_c": 1.4,
+      "tier_c": "中度缺口",
+      "risk_score": 6.0,
+      "train_cost": 65500.0
+    },
+    {
+      "pos_id": "POS-18",
+      "title": "O2O同城配送与区域前置云仓运营",
+      "cname": "数智供应链与履约中心",
+      "avg_gap_c": 1.21,
+      "max_gap_c": 1.83,
+      "tier_c": "重度缺口",
+      "risk_score": 5.45,
+      "train_cost": 55200.0
+    },
+    {
+      "pos_id": "POS-02",
+      "title": "微信小程序私域运营专员",
+      "cname": "国内全渠道零售中心",
+      "avg_gap_c": 1.06,
+      "max_gap_c": 1.75,
+      "tier_c": "重度缺口",
+      "risk_score": 5.09,
+      "train_cost": 73600.0
+    }
+  ]
+}

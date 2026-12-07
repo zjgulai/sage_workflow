@@ -1,0 +1,240 @@
+{
+  "tid": "7709037509498408740",
+  "snapshot_time": "2025-12-12 22:00:00",
+  "currency": "CNY",
+  "orders_total": 42,
+  "orders_total_qty": 114,
+  "orders_total_amount": 54726,
+  "locks_total": 48,
+  "locks_active": 43,
+  "locks_released": 5,
+  "wh_sku_combos": 18,
+  "anomalies_total_records": 15,
+  "zombie": {
+    "records": 6,
+    "qty": 18,
+    "amount": 5392,
+    "oids": [
+      "ORD-1212-003",
+      "ORD-1212-012",
+      "ORD-1212-021",
+      "ORD-1212-029",
+      "ORD-1212-034",
+      "ORD-1212-036"
+    ]
+  },
+  "orphan": {
+    "records": 4,
+    "qty": 10,
+    "amount": 3960,
+    "oids": [
+      "ORD-1212-004",
+      "ORD-1212-016",
+      "ORD-1212-026",
+      "ORD-1212-042"
+    ]
+  },
+  "duplicate": {
+    "records": 3,
+    "qty": 9,
+    "amount": 1221,
+    "oids": [
+      "ORD-1212-005",
+      "ORD-1212-031",
+      "ORD-1212-035"
+    ]
+  },
+  "releasable_total": {
+    "records": 13,
+    "qty": 37,
+    "amount": 10573
+  },
+  "missing_lock": {
+    "records": 2,
+    "qty": 3,
+    "amount": 2767,
+    "oids": [
+      "ORD-1212-009",
+      "ORD-1212-041"
+    ]
+  },
+  "non_timeout_pending": [
+    {
+      "oid": "ORD-1212-006",
+      "order_type": "常规订单",
+      "qty": 2,
+      "elapsed_min": 17.8,
+      "threshold": 30
+    },
+    {
+      "oid": "ORD-1212-011",
+      "order_type": "预售尾款",
+      "qty": 1,
+      "elapsed_min": 84.8,
+      "threshold": 120
+    },
+    {
+      "oid": "ORD-1212-037",
+      "order_type": "同城达急单",
+      "qty": 1,
+      "elapsed_min": 9.8,
+      "threshold": 15
+    }
+  ],
+  "fake_oversell_combos": [
+    {
+      "wh": "HZ-DC01",
+      "sku": "NB-DB01-L",
+      "book_sellable": -8,
+      "rel_total": 15,
+      "clean_sellable": 7
+    },
+    {
+      "wh": "SH-S01",
+      "sku": "BF-150",
+      "book_sellable": -1,
+      "rel_total": 4,
+      "clean_sellable": 3
+    }
+  ],
+  "real_oversell_combos": [
+    {
+      "wh": "HZ-DC01",
+      "sku": "CS-200",
+      "avail_total": 7,
+      "clean_locked": 9,
+      "gap": 2,
+      "amount": 2598
+    },
+    {
+      "wh": "CD-DC02",
+      "sku": "BB-1000",
+      "avail_total": 4,
+      "clean_locked": 6,
+      "gap": 2,
+      "amount": 3798
+    },
+    {
+      "wh": "SH-S01",
+      "sku": "FM-02",
+      "avail_total": 1,
+      "clean_locked": 2,
+      "gap": 1,
+      "amount": 499
+    },
+    {
+      "wh": "CD-S01",
+      "sku": "NB-DB01-L",
+      "avail_total": 4,
+      "clean_locked": 6,
+      "gap": 2,
+      "amount": 338
+    }
+  ],
+  "real_oversell_total_gap_qty": 7,
+  "real_oversell_total_gap_amount": 7233,
+  "book_diff_combos": [
+    {
+      "wh": "HZ-DC01",
+      "sku": "BF-150",
+      "oms_book_locked": 7,
+      "actual_locked": 4,
+      "diff": 3
+    },
+    {
+      "wh": "CD-DC02",
+      "sku": "NB-DB01-L",
+      "oms_book_locked": 7,
+      "actual_locked": 9,
+      "diff": -2
+    },
+    {
+      "wh": "CD-S01",
+      "sku": "NB-DB01-L",
+      "oms_book_locked": 6,
+      "actual_locked": 5,
+      "diff": 1
+    }
+  ],
+  "low_stock_warn_combos": [
+    {
+      "wh": "HZ-DC01",
+      "sku": "FW-80",
+      "clean_sellable": 3,
+      "safety": 5
+    }
+  ],
+  "dispositions": {
+    "direct_transfer": [
+      {
+        "oid": "ORD-1212-025",
+        "from": "CD-DC02",
+        "to": "HZ-DC01",
+        "sku": "BB-1000",
+        "qty": 2,
+        "fee": 36
+      },
+      {
+        "oid": "ORD-1212-040",
+        "from": "CD-S01",
+        "to": "CD-DC02",
+        "sku": "NB-DB01-L",
+        "qty": 3,
+        "fee": 30
+      }
+    ],
+    "sameday_comm_transfer": [
+      {
+        "oid": "ORD-1212-033",
+        "from": "SH-S01",
+        "to": "HZ-DC01",
+        "sku": "FM-02",
+        "qty": 1,
+        "fee": 12
+      }
+    ],
+    "inbound_delay": [
+      {
+        "oid": "ORD-1212-010",
+        "wh": "HZ-DC01",
+        "sku": "CS-200",
+        "qty": 2,
+        "result": "延迟发货+次日在途补发"
+      }
+    ],
+    "refund_count": 0,
+    "total_transfer_qty": 6,
+    "total_transfer_fee": 78,
+    "total_inbound_delay_qty": 2
+  },
+  "warehouse_summary": {
+    "HZ-DC01": {
+      "sku_count": 8,
+      "rel_qty": 22,
+      "miss_qty": 2,
+      "oversell_gap": 2,
+      "book_diff_cnt": 1
+    },
+    "CD-DC02": {
+      "sku_count": 5,
+      "rel_qty": 8,
+      "miss_qty": 0,
+      "oversell_gap": 2,
+      "book_diff_cnt": 1
+    },
+    "SH-S01": {
+      "sku_count": 3,
+      "rel_qty": 5,
+      "miss_qty": 0,
+      "oversell_gap": 1,
+      "book_diff_cnt": 0
+    },
+    "CD-S01": {
+      "sku_count": 2,
+      "rel_qty": 2,
+      "miss_qty": 1,
+      "oversell_gap": 2,
+      "book_diff_cnt": 1
+    }
+  }
+}

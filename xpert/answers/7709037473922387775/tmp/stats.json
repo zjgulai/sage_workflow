@@ -1,0 +1,927 @@
+{
+  "tid": "7709037473922387775",
+  "scenario": "棉朵BloomBaby国内2直营旗舰店常态周排班计划发布管控",
+  "stores": [
+    "SH-S01",
+    "CD-S01"
+  ],
+  "period": "2025-11-17~2025-11-23",
+  "push_time": "2025-11-12 10:00",
+  "audit_time": "2025-11-14 10:00",
+  "currency": "CNY",
+  "employee_count": 28,
+  "schedule_rows": 196,
+  "publish_decision": "暂缓锁定发布（HOLD）",
+  "gates_summary": {
+    "total_gates": 6,
+    "passed": 1,
+    "failed": 5,
+    "total_fail_items": 8,
+    "gates": [
+      {
+        "gate": "Gate 1｜劳动合规清零",
+        "status": "FAIL",
+        "fail_count": 2
+      },
+      {
+        "gate": "Gate 2｜核心槽位零缺口",
+        "status": "FAIL",
+        "fail_count": 1
+      },
+      {
+        "gate": "Gate 3｜工时预算达标",
+        "status": "PASS",
+        "fail_count": 0
+      },
+      {
+        "gate": "Gate 4｜可用时段闭环",
+        "status": "FAIL",
+        "fail_count": 2
+      },
+      {
+        "gate": "Gate 5｜调休审批齐全",
+        "status": "FAIL",
+        "fail_count": 1
+      },
+      {
+        "gate": "Gate 6｜资质证书有效",
+        "status": "FAIL",
+        "fail_count": 2
+      }
+    ],
+    "gate1": {
+      "gate": "Gate 1｜劳动合规清零",
+      "status": "FAIL",
+      "fail_count": 2,
+      "violations": [
+        {
+          "store": "SH-S01",
+          "emp": "E04",
+          "name": "陈思琪",
+          "rule": "L3连续休息间隔<11h",
+          "date": "2025-11-18->2025-11-19",
+          "detail": "2025-11-18 E(22:30)接2025-11-19 M(09:00)仅间隔10.5h < 11.0h"
+        },
+        {
+          "store": "CD-S01",
+          "emp": "E23",
+          "name": "潘子轩",
+          "rule": "L2无批复加班",
+          "date": "全周",
+          "detail": "全职周工时48.0h含8.0h加班，审批台账无已批加班单"
+        }
+      ],
+      "boundary_notes": [
+        {
+          "store": "SH-S01",
+          "emp": "E09",
+          "name": "宋子墨",
+          "detail": "全职周工时48.0h含8.0h加班，持有效审批单OT-202511-001（合规PASS）"
+        },
+        {
+          "store": "SH-S01",
+          "emp": "E14",
+          "name": "吴思远",
+          "detail": "兼职周工时24.0h（卡线24h上限，合规PASS）"
+        },
+        {
+          "store": "CD-S01",
+          "emp": "E27",
+          "name": "袁梦琪",
+          "detail": "兼职周工时24.0h（卡线24h上限，合规PASS）"
+        }
+      ]
+    },
+    "gate2": {
+      "gate": "Gate 2｜核心槽位零缺口",
+      "status": "FAIL",
+      "total_checks": 84,
+      "pass_checks": 83,
+      "fail_count": 1,
+      "gaps": [
+        {
+          "store": "CD-S01",
+          "date": "2025-11-22",
+          "weekday": "周六",
+          "slot": "晚间收银(CSH_EVE)",
+          "req": "E+P4≥1",
+          "actual": 0,
+          "gap": 1
+        }
+      ]
+    },
+    "gate3": {
+      "gate": "Gate 3｜工时预算达标",
+      "status": "PASS",
+      "fail_count": 0,
+      "stores": {
+        "SH-S01": {
+          "name": "上海旗舰店",
+          "headcount": 15,
+          "total_hours": 524.0,
+          "reg_hours": 516.0,
+          "ot_hours": 8.0,
+          "hour_budget": 540.0,
+          "hour_ratio_pct": 97.0,
+          "total_cost": 20256.0,
+          "cost_budget": 21000.0,
+          "cost_ratio_pct": 96.5,
+          "cost_headroom": 744.0,
+          "role_breakdown": {
+            "MGR": {
+              "hours": 120.0,
+              "ot": 0.0,
+              "cost": 6600.0,
+              "headcount": 3
+            },
+            "ADV": {
+              "hours": 140.0,
+              "ot": 0.0,
+              "cost": 5200.0,
+              "headcount": 4
+            },
+            "CSH": {
+              "hours": 104.0,
+              "ot": 8.0,
+              "cost": 3576.0,
+              "headcount": 3
+            },
+            "STK": {
+              "hours": 160.0,
+              "ot": 0.0,
+              "cost": 4880.0,
+              "headcount": 5
+            }
+          },
+          "status": "PASS"
+        },
+        "CD-S01": {
+          "name": "成都旗舰店",
+          "headcount": 13,
+          "total_hours": 444.0,
+          "reg_hours": 436.0,
+          "ot_hours": 8.0,
+          "hour_budget": 460.0,
+          "hour_ratio_pct": 96.5,
+          "total_cost": 17752.0,
+          "cost_budget": 18500.0,
+          "cost_ratio_pct": 96.0,
+          "cost_headroom": 748.0,
+          "role_breakdown": {
+            "MGR": {
+              "hours": 120.0,
+              "ot": 0.0,
+              "cost": 6600.0,
+              "headcount": 3
+            },
+            "ADV": {
+              "hours": 120.0,
+              "ot": 0.0,
+              "cost": 4560.0,
+              "headcount": 3
+            },
+            "CSH": {
+              "hours": 96.0,
+              "ot": 8.0,
+              "cost": 3304.0,
+              "headcount": 3
+            },
+            "STK": {
+              "hours": 108.0,
+              "ot": 0.0,
+              "cost": 3288.0,
+              "headcount": 4
+            }
+          },
+          "status": "PASS"
+        }
+      },
+      "total": {
+        "hours": 968.0,
+        "hour_budget": 1000.0,
+        "hour_ratio_pct": 96.8,
+        "cost": 38008.0,
+        "cost_budget": 39500.0,
+        "cost_ratio_pct": 96.2,
+        "cost_headroom": 1492.0
+      },
+      "warnings": [
+        "SH-S01 成本预算执行率 96.5% ≥ 95.0% 预警线（未超支，正常放行）",
+        "CD-S01 成本预算执行率 96.0% ≥ 95.0% 预警线（未超支，正常放行）"
+      ]
+    },
+    "gate4": {
+      "gate": "Gate 4｜可用时段闭环",
+      "status": "FAIL",
+      "fail_count": 2,
+      "conflicts": [
+        {
+          "store": "SH-S01",
+          "emp": "E07",
+          "name": "陆敏",
+          "date": "2025-11-19",
+          "shift": "P4(17:30-21:30)",
+          "avail": "不可用",
+          "sub_status": "已提交",
+          "reason": "当日申报状态为「不可用」"
+        },
+        {
+          "store": "CD-S01",
+          "emp": "E28",
+          "name": "蒋一鸣",
+          "date": "2025-11-21",
+          "shift": "P4(17:30-21:30)",
+          "avail": "未提交",
+          "sub_status": "未提交",
+          "reason": "未提交周可用时段申报（不默认可用）"
+        }
+      ]
+    },
+    "gate5": {
+      "gate": "Gate 5｜调休审批齐全",
+      "status": "FAIL",
+      "fail_count": 1,
+      "conflicts": [
+        {
+          "store": "SH-S01",
+          "emp": "E12",
+          "name": "钱伟杰",
+          "date": "2025-11-20",
+          "app_id": "LV-202511-003",
+          "shift": "M",
+          "reason": "已批准调休单LV-202511-003，排班表当日却错排M(8.0h)"
+        }
+      ],
+      "valid_leaves": [
+        {
+          "store": "CD-S01",
+          "emp": "E22",
+          "name": "胡俊凯",
+          "date": "2025-11-22",
+          "app_id": "LV-202511-004",
+          "shift": "LV",
+          "reason": "已批准调休单LV-202511-004，排班表正确标注LV"
+        },
+        {
+          "store": "SH-S01",
+          "emp": "E08",
+          "name": "许嘉怡",
+          "date": "2025-11-18",
+          "app_id": "LV-202511-005",
+          "shift": "OFF",
+          "reason": "待审批调休单LV-202511-005未提前标LV（当日排OFF，边界合规PASS）"
+        }
+      ]
+    },
+    "gate6": {
+      "gate": "Gate 6｜资质证书有效",
+      "status": "FAIL",
+      "fail_count": 2,
+      "expired": [
+        {
+          "store": "SH-S01",
+          "emp": "E11",
+          "name": "赵天宇",
+          "role": "STK",
+          "cert": "健康证",
+          "cert_no": "SH-JK-2024031",
+          "expiry": "2025-11-15",
+          "detail": "《健康证》已于2025-11-15过期（早于周期起始2025-11-17），仍被排班"
+        },
+        {
+          "store": "CD-S01",
+          "emp": "E19",
+          "name": "高雅文",
+          "role": "ADV",
+          "cert": "母婴顾问上岗证",
+          "cert_no": "CD-ADV-2023009",
+          "expiry": "2025-11-20",
+          "detail": "《母婴顾问上岗证》于2025-11-20周中失效（早于周期结束2025-11-23），失效后仍被排班"
+        }
+      ],
+      "expiring_warn": [
+        {
+          "store": "CD-S01",
+          "emp": "E25",
+          "name": "曾志强",
+          "role": "STK",
+          "cert": "健康证",
+          "cert_no": "CD-JK-2024041",
+          "expiry": "2025-11-28",
+          "detail": "《健康证》有效期至2025-11-28（完整覆盖11-23但14天内到期，临期预警放行）"
+        }
+      ]
+    }
+  },
+  "receipts": {
+    "push_time": "2025-11-12 10:00",
+    "audit_time": "2025-11-14 10:00",
+    "target_rate_pct": 90.0,
+    "total": 28,
+    "signed": 23,
+    "unsigned": 5,
+    "rate_pct": 82.1,
+    "pass_90": false,
+    "by_store": {
+      "SH-S01": {
+        "name": "上海旗舰店",
+        "total": 15,
+        "signed": 12,
+        "unsigned": 3,
+        "rate_pct": 80.0,
+        "pass_90": false,
+        "core_unsigned": 1
+      },
+      "CD-S01": {
+        "name": "成都旗舰店",
+        "total": 13,
+        "signed": 11,
+        "unsigned": 2,
+        "rate_pct": 84.6,
+        "pass_90": false,
+        "core_unsigned": 1
+      }
+    },
+    "chase_list": [
+      {
+        "emp": "E23",
+        "name": "潘子轩",
+        "store": "CD-S01",
+        "store_name": "成都旗舰店",
+        "role": "CSH",
+        "title": "收银专员",
+        "phone": "13980020023",
+        "status": "已读未签",
+        "note": "11-13 20:10已读未确认",
+        "prio": "P0-核心岗位强催",
+        "sla": "2025-11-14 12:00前店长电话直接确认",
+        "owner": "成都旗舰店店长"
+      },
+      {
+        "emp": "E09",
+        "name": "宋子墨",
+        "store": "SH-S01",
+        "store_name": "上海旗舰店",
+        "role": "CSH",
+        "title": "收银专员",
+        "phone": "13816010009",
+        "status": "已读未签",
+        "note": "11-13 18:20已查看排班但未点确认",
+        "prio": "P0-核心岗位强催",
+        "sla": "2025-11-14 12:00前店长电话直接确认",
+        "owner": "上海旗舰店店长"
+      },
+      {
+        "emp": "E12",
+        "name": "钱伟杰",
+        "store": "SH-S01",
+        "store_name": "上海旗舰店",
+        "role": "STK",
+        "title": "理货与O2O专员",
+        "phone": "13816010012",
+        "status": "异议待处理",
+        "note": "本人11-20调休已批但班表错排早班M，拒签待更正",
+        "prio": "P0-整改联动催签",
+        "sla": "2025-11-14 12:00前先改错排班次再重推签收",
+        "owner": "排班专员+店长"
+      },
+      {
+        "emp": "E28",
+        "name": "蒋一鸣",
+        "store": "CD-S01",
+        "store_name": "成都旗舰店",
+        "role": "STK",
+        "title": "兼职理货专员",
+        "phone": "13980020028",
+        "status": "未读未签",
+        "note": "未提交可用时段且未确认排班",
+        "prio": "P1-常规未读催办",
+        "sla": "2025-11-14 14:00前企微+电话催办并补全可用时段",
+        "owner": "成都旗舰店值班主管"
+      },
+      {
+        "emp": "E07",
+        "name": "陆敏",
+        "store": "SH-S01",
+        "store_name": "上海旗舰店",
+        "role": "ADV",
+        "title": "兼职母婴顾问",
+        "phone": "13816010007",
+        "status": "未读未签",
+        "note": "尚未打开排班消息",
+        "prio": "P1-常规未读催办",
+        "sla": "2025-11-14 14:00前企微+电话催办并补全可用时段",
+        "owner": "上海旗舰店值班主管"
+      }
+    ]
+  },
+  "swaps": {
+    "total": 5,
+    "counts": {
+      "同意": 1,
+      "有条件批准": 1,
+      "驳回": 3
+    },
+    "items": [
+      {
+        "id": "SW-01",
+        "apply_time": "2025-11-13 09:20",
+        "store": "SH-S01",
+        "stype": "同岗班次互换",
+        "emp_a": "E05(顾若琳/ADV)",
+        "emp_b": "E06(唐若涵/ADV)",
+        "date": "2025-11-19",
+        "change": "E05:M->E | E06:E->M",
+        "s1": "PASS",
+        "s2": "PASS",
+        "s3": "PASS",
+        "s4": "PASS",
+        "hours_delta": 0.0,
+        "cost_delta": 0.0,
+        "new_store_hours": 524.0,
+        "new_store_cost": 20256.0,
+        "slot_note": "同日同岗等时互换，核心槽位配置零变化",
+        "decision": "同意",
+        "reason": "S1资质/S2可用/S3合规/S4预算与槽位全通过，成本增量0.00元"
+      },
+      {
+        "id": "SW-02",
+        "apply_time": "2025-11-13 15:25",
+        "store": "SH-S01",
+        "stype": "兼职单向替班",
+        "emp_a": "E15(郑雨桐/STK)",
+        "emp_b": "E14(吴思远/STK)",
+        "date": "2025-11-23",
+        "change": "E15:P4->OFF | E14:OFF->P4",
+        "s1": "PASS",
+        "s2": "PASS",
+        "s3": "FAIL",
+        "s4": "PASS",
+        "hours_delta": 0.0,
+        "cost_delta": 0.0,
+        "new_store_hours": 524.0,
+        "new_store_cost": 20256.0,
+        "slot_note": "同岗单向替班，目标槽位人数不变",
+        "decision": "驳回",
+        "reason": "E14周工时将达28.0h > 24.0h上限；E14连续出勤将达7天 > 6天上限"
+      },
+      {
+        "id": "SW-03",
+        "apply_time": "2025-11-13 16:10",
+        "store": "CD-S01",
+        "stype": "同岗班次互换",
+        "emp_a": "E20(邓心怡/ADV)",
+        "emp_b": "E21(梁诗雨/ADV)",
+        "date": "2025-11-21",
+        "change": "E20:E->M | E21:M->E",
+        "s1": "PASS",
+        "s2": "PASS",
+        "s3": "FAIL",
+        "s4": "PASS",
+        "hours_delta": 0.0,
+        "cost_delta": 0.0,
+        "new_store_hours": 444.0,
+        "new_store_cost": 17752.0,
+        "slot_note": "同日同岗等时互换，核心槽位配置零变化",
+        "decision": "驳回",
+        "reason": "E21 2025-11-21E接2025-11-22M间隔仅10.5h < 11.0h"
+      },
+      {
+        "id": "SW-04",
+        "apply_time": "2025-11-13 18:05",
+        "store": "SH-S01",
+        "stype": "跨岗单向替班",
+        "emp_a": "E08(许嘉怡/CSH)",
+        "emp_b": "E13(孙浩然/STK)",
+        "date": "2025-11-23",
+        "change": "E08:M->OFF | E13:OFF->M",
+        "s1": "FAIL",
+        "s2": "PASS",
+        "s3": "PASS",
+        "s4": "FAIL",
+        "hours_delta": 0.0,
+        "cost_delta": 112.0,
+        "new_store_hours": 524.0,
+        "new_store_cost": 20368.0,
+        "slot_note": "接替人缺目标岗位必备资质，无法计入有效核心槽位",
+        "decision": "驳回",
+        "reason": "E13(孙浩然)缺少有效《POS收银与合规培训证》；E13周工时由40.0h增至48.0h(含8.0h加班，须补签加班审批单)"
+      },
+      {
+        "id": "SW-05",
+        "apply_time": "2025-11-14 09:10",
+        "store": "CD-S01",
+        "stype": "跨岗持证补位加班",
+        "emp_a": "E22(胡俊凯/CSH)",
+        "emp_b": "E26(肖宇航/STK)",
+        "date": "2025-11-22",
+        "change": "E22:LV->LV | E26:OFF->E",
+        "s1": "PASS",
+        "s2": "PASS",
+        "s3": "PASS",
+        "s4": "PASS",
+        "hours_delta": 8.0,
+        "cost_delta": 384.0,
+        "new_store_hours": 452.0,
+        "new_store_cost": 18136.0,
+        "slot_note": "跨岗补位填补CD-S01 11-22晚班CSH缺口(0->1)，同时未减少STK早晚最低在岗",
+        "decision": "有条件批准",
+        "reason": "E26周工时由40.0h增至48.0h(含8.0h加班，须补签加班审批单)；增加1.5x加班成本384.00元后门店工时452.0h≤460.0h、成本18136.00元≤预算18500.00元，且关闭Gate 2周六晚班收银缺口"
+      }
+    ]
+  },
+  "employees": [
+    {
+      "id": "E01",
+      "name": "林致远",
+      "store": "SH-S01",
+      "role": "MGR",
+      "etype": "全职",
+      "rate": 65.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 2600.0,
+      "max_consec": 3,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E02",
+      "name": "周晓萌",
+      "store": "SH-S01",
+      "role": "MGR",
+      "etype": "全职",
+      "rate": 50.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 2000.0,
+      "max_consec": 3,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E03",
+      "name": "沈佳宁",
+      "store": "SH-S01",
+      "role": "MGR",
+      "etype": "全职",
+      "rate": 50.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 2000.0,
+      "max_consec": 5,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E04",
+      "name": "陈思琪",
+      "store": "SH-S01",
+      "role": "ADV",
+      "etype": "全职",
+      "rate": 38.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1520.0,
+      "max_consec": 4,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E05",
+      "name": "顾若琳",
+      "store": "SH-S01",
+      "role": "ADV",
+      "etype": "全职",
+      "rate": 38.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1520.0,
+      "max_consec": 4,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E06",
+      "name": "唐若涵",
+      "store": "SH-S01",
+      "role": "ADV",
+      "etype": "全职",
+      "rate": 38.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1520.0,
+      "max_consec": 3,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E07",
+      "name": "陆敏",
+      "store": "SH-S01",
+      "role": "ADV",
+      "etype": "兼职",
+      "rate": 32.0,
+      "total_hours": 20.0,
+      "reg_hours": 20.0,
+      "ot_hours": 0.0,
+      "cost": 640.0,
+      "max_consec": 5,
+      "receipt": "未读未签"
+    },
+    {
+      "id": "E08",
+      "name": "许嘉怡",
+      "store": "SH-S01",
+      "role": "CSH",
+      "etype": "全职",
+      "rate": 34.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1360.0,
+      "max_consec": 2,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E09",
+      "name": "宋子墨",
+      "store": "SH-S01",
+      "role": "CSH",
+      "etype": "全职",
+      "rate": 34.0,
+      "total_hours": 48.0,
+      "reg_hours": 40.0,
+      "ot_hours": 8.0,
+      "cost": 1768.0,
+      "max_consec": 6,
+      "receipt": "已读未签"
+    },
+    {
+      "id": "E10",
+      "name": "何书瑶",
+      "store": "SH-S01",
+      "role": "CSH",
+      "etype": "兼职",
+      "rate": 28.0,
+      "total_hours": 16.0,
+      "reg_hours": 16.0,
+      "ot_hours": 0.0,
+      "cost": 448.0,
+      "max_consec": 2,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E11",
+      "name": "赵天宇",
+      "store": "SH-S01",
+      "role": "STK",
+      "etype": "全职",
+      "rate": 32.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1280.0,
+      "max_consec": 3,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E12",
+      "name": "钱伟杰",
+      "store": "SH-S01",
+      "role": "STK",
+      "etype": "全职",
+      "rate": 32.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1280.0,
+      "max_consec": 2,
+      "receipt": "异议待处理"
+    },
+    {
+      "id": "E13",
+      "name": "孙浩然",
+      "store": "SH-S01",
+      "role": "STK",
+      "etype": "全职",
+      "rate": 32.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1280.0,
+      "max_consec": 4,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E14",
+      "name": "吴思远",
+      "store": "SH-S01",
+      "role": "STK",
+      "etype": "兼职",
+      "rate": 26.0,
+      "total_hours": 24.0,
+      "reg_hours": 24.0,
+      "ot_hours": 0.0,
+      "cost": 624.0,
+      "max_consec": 6,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E15",
+      "name": "郑雨桐",
+      "store": "SH-S01",
+      "role": "STK",
+      "etype": "兼职",
+      "rate": 26.0,
+      "total_hours": 16.0,
+      "reg_hours": 16.0,
+      "ot_hours": 0.0,
+      "cost": 416.0,
+      "max_consec": 2,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E16",
+      "name": "罗景行",
+      "store": "CD-S01",
+      "role": "MGR",
+      "etype": "全职",
+      "rate": 65.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 2600.0,
+      "max_consec": 3,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E17",
+      "name": "杨清妍",
+      "store": "CD-S01",
+      "role": "MGR",
+      "etype": "全职",
+      "rate": 50.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 2000.0,
+      "max_consec": 3,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E18",
+      "name": "徐明哲",
+      "store": "CD-S01",
+      "role": "MGR",
+      "etype": "全职",
+      "rate": 50.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 2000.0,
+      "max_consec": 5,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E19",
+      "name": "高雅文",
+      "store": "CD-S01",
+      "role": "ADV",
+      "etype": "全职",
+      "rate": 38.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1520.0,
+      "max_consec": 4,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E20",
+      "name": "邓心怡",
+      "store": "CD-S01",
+      "role": "ADV",
+      "etype": "全职",
+      "rate": 38.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1520.0,
+      "max_consec": 4,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E21",
+      "name": "梁诗雨",
+      "store": "CD-S01",
+      "role": "ADV",
+      "etype": "全职",
+      "rate": 38.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1520.0,
+      "max_consec": 3,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E22",
+      "name": "胡俊凯",
+      "store": "CD-S01",
+      "role": "CSH",
+      "etype": "全职",
+      "rate": 34.0,
+      "total_hours": 32.0,
+      "reg_hours": 32.0,
+      "ot_hours": 0.0,
+      "cost": 1088.0,
+      "max_consec": 3,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E23",
+      "name": "潘子轩",
+      "store": "CD-S01",
+      "role": "CSH",
+      "etype": "全职",
+      "rate": 34.0,
+      "total_hours": 48.0,
+      "reg_hours": 40.0,
+      "ot_hours": 8.0,
+      "cost": 1768.0,
+      "max_consec": 6,
+      "receipt": "已读未签"
+    },
+    {
+      "id": "E24",
+      "name": "廖可欣",
+      "store": "CD-S01",
+      "role": "CSH",
+      "etype": "兼职",
+      "rate": 28.0,
+      "total_hours": 16.0,
+      "reg_hours": 16.0,
+      "ot_hours": 0.0,
+      "cost": 448.0,
+      "max_consec": 2,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E25",
+      "name": "曾志强",
+      "store": "CD-S01",
+      "role": "STK",
+      "etype": "全职",
+      "rate": 32.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1280.0,
+      "max_consec": 3,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E26",
+      "name": "肖宇航",
+      "store": "CD-S01",
+      "role": "STK",
+      "etype": "全职",
+      "rate": 32.0,
+      "total_hours": 40.0,
+      "reg_hours": 40.0,
+      "ot_hours": 0.0,
+      "cost": 1280.0,
+      "max_consec": 4,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E27",
+      "name": "袁梦琪",
+      "store": "CD-S01",
+      "role": "STK",
+      "etype": "兼职",
+      "rate": 26.0,
+      "total_hours": 24.0,
+      "reg_hours": 24.0,
+      "ot_hours": 0.0,
+      "cost": 624.0,
+      "max_consec": 5,
+      "receipt": "已签收"
+    },
+    {
+      "id": "E28",
+      "name": "蒋一鸣",
+      "store": "CD-S01",
+      "role": "STK",
+      "etype": "兼职",
+      "rate": 26.0,
+      "total_hours": 4.0,
+      "reg_hours": 4.0,
+      "ot_hours": 0.0,
+      "cost": 104.0,
+      "max_consec": 1,
+      "receipt": "未读未签"
+    }
+  ]
+}

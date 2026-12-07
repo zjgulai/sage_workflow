@@ -1,0 +1,247 @@
+{
+ "tid": "7709037371006078756",
+ "brand": "棉朵BloomBaby",
+ "window": "2025-09-01~2025-09-30",
+ "n_members": 120,
+ "funnel": {
+  "交易订单": {
+   "raw": 437,
+   "excluded": 5,
+   "deduped": 6,
+   "valid": 426,
+   "matched": 400,
+   "conflict": 5,
+   "unmatched": 21,
+   "rate": 0.9389671361502347,
+   "match_rate_pct": 93.9
+  },
+  "浏览行为": {
+   "raw": 301,
+   "excluded": 3,
+   "deduped": 5,
+   "valid": 293,
+   "matched": 219,
+   "conflict": 14,
+   "unmatched": 60,
+   "rate": 0.7474402730375427,
+   "match_rate_pct": 74.7
+  },
+  "客服咨询": {
+   "raw": 62,
+   "excluded": 0,
+   "deduped": 0,
+   "valid": 62,
+   "matched": 55,
+   "conflict": 1,
+   "unmatched": 6,
+   "rate": 0.8870967741935484,
+   "match_rate_pct": 88.7
+  },
+  "门店POS": {
+   "raw": 95,
+   "excluded": 4,
+   "deduped": 2,
+   "valid": 89,
+   "matched": 71,
+   "conflict": 0,
+   "unmatched": 18,
+   "rate": 0.797752808988764,
+   "match_rate_pct": 79.8
+  }
+ },
+ "totals": {
+  "raw": 895,
+  "excluded": 12,
+  "deduped": 13,
+  "valid": 870,
+  "matched": 745,
+  "conflict": 20,
+  "unmatched": 105,
+  "match_rate_pct": 85.6
+ },
+ "conflict_detail": [
+  {
+   "key": "DEV-CF01",
+   "source": "浏览行为",
+   "members": [
+    "MB-0055",
+    "MB-0056"
+   ],
+   "count": 14
+  },
+  {
+   "key": "13900005678",
+   "source": "交易订单",
+   "members": [
+    "MB-0021",
+    "MB-0034"
+   ],
+   "count": 5
+  },
+  {
+   "key": "13900005678",
+   "source": "客服咨询",
+   "members": [
+    "MB-0021",
+    "MB-0034"
+   ],
+   "count": 1
+  }
+ ],
+ "unmatched_summary": {
+  "交易订单": {
+   "天猫·13728196535": 1,
+   "天猫·13724279837": 1,
+   "京东·13730779237": 1,
+   "抖音·13708340848": 1,
+   "私域·wx_guest_9582a4": 1,
+   "私域·wx_guest_c888e3": 1,
+   "抖音·13715915389": 1,
+   "天猫·13729963817": 1,
+   "抖音·dy_guest_d83952": 1,
+   "抖音·dy_guest_9cdf3e": 1,
+   "抖音·13718354909": 1,
+   "天猫·13718354909": 1,
+   "抖音·dy_guest_5a3862": 1,
+   "京东·jd_guest_2849f6": 1,
+   "京东·jd_guest_941b20": 1,
+   "天猫·13735919380": 1,
+   "私域·13739122075": 1,
+   "天猫·13730779237": 1,
+   "京东·jd_guest_4f6417": 1,
+   "抖音·13709509326": 1,
+   "抖音·13728196535": 1
+  },
+  "浏览行为": {
+   "DEV-V07": 8,
+   "DEV-V04": 9,
+   "DEV-V01": 6,
+   "DEV-V06": 7,
+   "DEV-V03": 8,
+   "DEV-V05": 6,
+   "DEV-V08": 9,
+   "DEV-V02": 7
+  },
+  "客服咨询": {
+   "13779585550": 1,
+   "13751049182": 1,
+   "13778305069": 1,
+   "13784279338": 1,
+   "WX20250900424": 1,
+   "wx_guest_2ea7f0": 1
+  },
+  "门店POS": {
+   "棉朵BloomBaby深圳南山店·匿名流水": 6,
+   "棉朵BloomBaby杭州湖滨店·匿名流水": 4,
+   "棉朵BloomBaby徐汇店·匿名流水": 3,
+   "棉朵BloomBaby静安店·匿名流水": 5
+  }
+ },
+ "boundary_cases": [
+  {
+   "case": "抖音UTC入窗口",
+   "raw": "2025-08-31T16:20:00Z",
+   "beijing": "2025-09-01 00:20",
+   "result": "计入窗口"
+  },
+  {
+   "case": "抖音UTC越界",
+   "raw": "2025-09-30T17:30:00Z",
+   "beijing": "2025-10-01 01:30",
+   "result": "BD-008剔除"
+  },
+  {
+   "case": "京东账期陷阱",
+   "raw": "支付2025-10-01 00:30/账期2025-09-30",
+   "result": "按支付时间越界剔除"
+  },
+  {
+   "case": "POS营业日入窗口",
+   "raw": "营业日2025-08-31 时刻02:10",
+   "natural": "2025-09-01",
+   "result": "计入窗口"
+  },
+  {
+   "case": "POS营业日越界",
+   "raw": "营业日2025-09-30 时刻01:20",
+   "natural": "2025-10-01",
+   "result": "BD-008剔除"
+  }
+ ],
+ "customer_agg": {
+  "n_customers": 120,
+  "source_count_dist": {
+   "1": 3,
+   "2": 40,
+   "3": 58,
+   "4": 19
+  },
+  "top1_dist": {
+   "洗护": 7,
+   "奶粉": 35,
+   "纸尿裤": 53,
+   "辅食": 15,
+   "出行装备": 3,
+   "玩具": 5,
+   "—": 2
+  },
+  "hero": {
+   "member_no": "MB-0048",
+   "total_events": 25,
+   "n_sources": 4,
+   "last": "2025-09-29",
+   "top1": "奶粉"
+  },
+  "max_events_customer": {
+   "member_no": "MB-0048",
+   "total_events": 25
+  },
+  "zero_sku_customers": [
+   "MB-0055",
+   "MB-0056"
+  ],
+  "all_covered": true
+ },
+ "per_source": {
+  "交易订单": {
+   "raw": 437,
+   "excluded": 5,
+   "deduped": 6,
+   "valid": 426,
+   "matched": 400,
+   "conflict": 5,
+   "unmatched": 21,
+   "match_rate": 0.939
+  },
+  "浏览行为": {
+   "raw": 301,
+   "excluded": 3,
+   "deduped": 5,
+   "valid": 293,
+   "matched": 219,
+   "conflict": 14,
+   "unmatched": 60,
+   "match_rate": 0.7474
+  },
+  "客服咨询": {
+   "raw": 62,
+   "excluded": 0,
+   "deduped": 0,
+   "valid": 62,
+   "matched": 55,
+   "conflict": 1,
+   "unmatched": 6,
+   "match_rate": 0.8871
+  },
+  "门店POS": {
+   "raw": 95,
+   "excluded": 4,
+   "deduped": 2,
+   "valid": 89,
+   "matched": 71,
+   "conflict": 0,
+   "unmatched": 18,
+   "match_rate": 0.7978
+  }
+ }
+}

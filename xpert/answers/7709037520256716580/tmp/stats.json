@@ -1,0 +1,113 @@
+{
+  "tid": "7709037520256716580",
+  "entity": "棉朵BloomBaby",
+  "generated": "2026-03-20",
+  "plan_month": "2026-04",
+  "period_days": 30,
+  "plan_lines_total": 96,
+  "plan_lines_normal": 94,
+  "plan_lines_abnormal": 2,
+  "cover_rate": 0.979167,
+  "sku_master": 26,
+  "sku_converted": 24,
+  "suppliers": 5,
+  "warehouses": 2,
+  "merged_rows": 61,
+  "merged_multi_src": 21,
+  "merge_compress_rate": 0.351064,
+  "batch_rows": 62,
+  "split_merged_rows": 1,
+  "split_batch_rows": 2,
+  "po_count": 28,
+  "po_max_lines": 8,
+  "po_line_limit": 8,
+  "po_split_buckets": 1,
+  "moq_fill_rows": 16,
+  "moq_edge_rows": 1,
+  "zero_overflow_lines": 19,
+  "demand_total": 40738,
+  "qty_total": 2781,
+  "conv_stock_total": 43812,
+  "overflow_total": 3074,
+  "overflow_rate": 0.075458,
+  "amt_total": 861908.4,
+  "ex_amt_total": 762750.8,
+  "tax_total": 99157.6,
+  "disc_total": 2279.78,
+  "payable_total": 859628.62,
+  "top_supplier": "SUP-HR01",
+  "top_supplier_share": 0.5209,
+  "sup_agg": {
+    "SUP-HR01": {
+      "n_po": 7,
+      "n_lines": 30,
+      "amt": 448968.0,
+      "share": 0.5209
+    },
+    "SUP-MJ02": {
+      "n_po": 6,
+      "n_lines": 13,
+      "amt": 80913.6,
+      "share": 0.093877
+    },
+    "SUP-BE03": {
+      "n_po": 6,
+      "n_lines": 10,
+      "amt": 245434.8,
+      "share": 0.284757
+    },
+    "SUP-NM04": {
+      "n_po": 5,
+      "n_lines": 5,
+      "amt": 44100.0,
+      "share": 0.051166
+    },
+    "SUP-QZ05": {
+      "n_po": 4,
+      "n_lines": 4,
+      "amt": 42492.0,
+      "share": 0.0493
+    }
+  },
+  "hr01_late_pos": [
+    "PO-2026-0003",
+    "PO-2026-0004"
+  ],
+  "attachments": [
+    "附件01_采购计划转换任务总账.xlsx",
+    "附件02_量纲换算与合并拆分规则.xlsx",
+    "附件03_采购计划需求明细台账.xlsx",
+    "附件04_SKU主数据与供应商目录.xlsx",
+    "附件05_转换完整性与异常判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_采购计划需求转换核算底稿.xlsx",
+  "assertions": {
+    "plan_lines_eq_96": true,
+    "normal_eq_94": true,
+    "abnormal_eq_2": true,
+    "count_conserved": true,
+    "sku_all_conserved": true,
+    "sku_demand_cross_conserved": true,
+    "amt_closure_zero": true,
+    "batch_rows_eq_merged_split_sum": true,
+    "split_case_exists": true,
+    "edge_limit_case": true,
+    "over_limit_case": true,
+    "moq_edge_case": true,
+    "moq_fill_case": true,
+    "zero_overflow_case": true,
+    "po_split_case": true,
+    "period_boundary_case": true,
+    "po_max_lines_le_8": true,
+    "sku_converted_eq_24": true,
+    "disc_gt_zero": true,
+    "tax_closure": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 1562,
+    "cached_formula_nodes": 1562,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

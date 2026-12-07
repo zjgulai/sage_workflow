@@ -1,0 +1,151 @@
+{
+  "tid": "7709037519274250020",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "batch": "2026-11-01~2026-11-30",
+  "batch_days": 30,
+  "applications": 132,
+  "orders": 130,
+  "reason_codes": 10,
+  "types": 5,
+  "channels": 5,
+  "conclusion": {
+    "提交审批": 106,
+    "不予受理": 17,
+    "退回补件": 9
+  },
+  "levels": {
+    "L1": 34,
+    "L2": 61,
+    "L3": 11,
+    "未提交": 26
+  },
+  "level_amounts": {
+    "L1": 7772.2,
+    "L2": 101031.37,
+    "L3": 85591.92,
+    "未提交": 23324.11
+  },
+  "precheck_rejects": {
+    "BJ-04": 6,
+    "BJ-05": 6,
+    "BJ-01": 1,
+    "BJ-02": 2,
+    "BJ-03": 2
+  },
+  "total_apply_amount": 217719.6,
+  "total_missing_items": 10,
+  "upgrade_triggered": 27,
+  "submit_rate": 0.80303,
+  "boundary_cases": {
+    "amount_eq_500": [
+      {
+        "aid": "RK-0045",
+        "tag": "E15_L1恰压线500.00",
+        "level": "L1"
+      },
+      {
+        "aid": "RK-0054",
+        "tag": "E16_L1压线+SVIP升L2",
+        "level": "L2"
+      }
+    ],
+    "amount_eq_5000": [
+      {
+        "aid": "RK-0063",
+        "tag": "E17_L2恰压线5000.00",
+        "level": "L2"
+      }
+    ],
+    "amount_500_01": [
+      "RK-0069"
+    ],
+    "over_5000": [
+      {
+        "aid": "RK-0003",
+        "amount": 6943.1
+      },
+      {
+        "aid": "RK-0007",
+        "amount": 10626.35
+      },
+      {
+        "aid": "RK-0036",
+        "amount": 12033.37
+      },
+      {
+        "aid": "RK-0041",
+        "amount": 6315.8
+      },
+      {
+        "aid": "RK-0072",
+        "amount": 5064.52
+      },
+      {
+        "aid": "RK-0074",
+        "amount": 8800.0
+      },
+      {
+        "aid": "RK-0077",
+        "amount": 6200.0
+      },
+      {
+        "aid": "RK-0082",
+        "amount": 5797.17
+      },
+      {
+        "aid": "RK-0111",
+        "amount": 6454.59
+      },
+      {
+        "aid": "RK-0127",
+        "amount": 5065.36
+      },
+      {
+        "aid": "RK-0131",
+        "amount": 12291.66
+      }
+    ],
+    "time_boundary": {
+      "E24_Q7时效恰7天通过": "提交审批",
+      "E25_SH时效恰15天通过": "提交审批",
+      "E26_ZLQ时效恰90天通过": "提交审批"
+    }
+  },
+  "attachments": [
+    "附件01_退款审批批次任务总账.xlsx",
+    "附件02_退款审批路由与凭证规范.xlsx",
+    "附件03_退款申请明细台账.xlsx",
+    "附件04_订单与会员基础台账.xlsx",
+    "附件05_审批材料清单与提交规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_客户退款审批提交底稿.xlsx",
+  "assertions": {
+    "apps_eq_132": true,
+    "orders_eq_130": true,
+    "dup_orders_eq_2": true,
+    "all_codes_present": true,
+    "all_types_present": true,
+    "all_channels_present": true,
+    "amt500_eq_2": true,
+    "amt5000_eq_1": true,
+    "eng_expect_all_pass": true,
+    "closure_all_zero": true,
+    "reject_check_consistent": true,
+    "levels_all_present": true,
+    "l3_exists": true,
+    "upgrade_exists": true,
+    "missing_exists": true,
+    "concl_all_present": true,
+    "top_amount_app": "RK-0131",
+    "top_amount": 12291.66,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 2536,
+    "cached_formula_nodes": 2295,
+    "expected_cache_entries": 2536,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

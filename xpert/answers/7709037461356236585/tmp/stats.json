@@ -1,0 +1,213 @@
+{
+  "tid": "7709037461356236585",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "scenario": "棉朵BloomBaby 常规日配即时配送延误识别（3城12分区43门店，96个15分钟批次）",
+  "monitor_day": "2026-11-10",
+  "snapshot": "2026-11-11 01:00:00",
+  "window": [
+    "2026-11-10 00:00:00",
+    "2026-11-11 00:00:00"
+  ],
+  "cities": [
+    "上海",
+    "杭州",
+    "南京"
+  ],
+  "zones": 12,
+  "stores": 43,
+  "orders_per_zone": 100,
+  "orders": 1200,
+  "slots": 96,
+  "delayed_orders": 143,
+  "delay_rate": 0.119167,
+  "delay_rate_pct": 11.9167,
+  "by_type": {
+    "未分配超时": 26,
+    "到店滞留": 56,
+    "配送中超时": 33,
+    "签收超时": 14,
+    "异常取消": 14
+  },
+  "by_root": {
+    "门店缺货备货不足": 47,
+    "派单系统异常重试": 20,
+    "签收链路确认延迟": 9,
+    "交通拥堵配送路径异常": 9,
+    "门店备货打包慢": 9,
+    "高峰运力紧张配送超时": 9,
+    "运力不足配送超时": 7,
+    "定位回传中断疑似绕路": 7,
+    "骑手途中放弃配送": 6,
+    "风控异常取消": 6,
+    "顾客不在线签收延迟": 5,
+    "骑手响应慢": 4,
+    "分区运力供给不足": 1,
+    "顾客签收确认偏慢": 1,
+    "运力紧张抢单延迟": 1,
+    "系统超时自动取消": 1,
+    "重复下单取消": 1
+  },
+  "by_pri": {
+    "P0": 54,
+    "P1": 74,
+    "P2": 8,
+    "P3": 7
+  },
+  "delayed_amount": 19155.93,
+  "delayed_minutes": 9100,
+  "p0_n": 54,
+  "p1_n": 74,
+  "p2_n": 8,
+  "p3_n": 7,
+  "cancel_n": 14,
+  "zone_verdicts": {
+    "SH-01": {
+      "n": 100,
+      "nd": 7,
+      "rate": 0.07,
+      "verdict": "正常分区"
+    },
+    "SH-02": {
+      "n": 100,
+      "nd": 18,
+      "rate": 0.18,
+      "verdict": "高风险分区"
+    },
+    "SH-03": {
+      "n": 100,
+      "nd": 13,
+      "rate": 0.13,
+      "verdict": "高风险分区"
+    },
+    "SH-04": {
+      "n": 100,
+      "nd": 12,
+      "rate": 0.12,
+      "verdict": "关注分区"
+    },
+    "HZ-01": {
+      "n": 100,
+      "nd": 12,
+      "rate": 0.12,
+      "verdict": "关注分区"
+    },
+    "HZ-02": {
+      "n": 100,
+      "nd": 12,
+      "rate": 0.12,
+      "verdict": "关注分区"
+    },
+    "HZ-03": {
+      "n": 100,
+      "nd": 18,
+      "rate": 0.18,
+      "verdict": "高风险分区"
+    },
+    "HZ-04": {
+      "n": 100,
+      "nd": 12,
+      "rate": 0.12,
+      "verdict": "关注分区"
+    },
+    "NJ-01": {
+      "n": 100,
+      "nd": 12,
+      "rate": 0.12,
+      "verdict": "关注分区"
+    },
+    "NJ-02": {
+      "n": 100,
+      "nd": 10,
+      "rate": 0.1,
+      "verdict": "关注分区"
+    },
+    "NJ-03": {
+      "n": 100,
+      "nd": 9,
+      "rate": 0.09,
+      "verdict": "关注分区"
+    },
+    "NJ-04": {
+      "n": 100,
+      "nd": 8,
+      "rate": 0.08,
+      "verdict": "关注分区"
+    }
+  },
+  "zone_high": 3,
+  "zone_mid": 8,
+  "zone_ok": 1,
+  "store_high": 3,
+  "store_mid": 6,
+  "store_ok": 4,
+  "root_kinds": 17,
+  "peak_batch": 87,
+  "peak_batch_n": 8,
+  "boundary_cases": {
+    "B1": "ORD-0001",
+    "B2": "ORD-0501",
+    "B3": "ORD-0901",
+    "B4": "ORD-0252",
+    "B6": "ORD-0406",
+    "B7": "ORD-1033",
+    "B9": "ORD-0319",
+    "B5": "ORD-0757",
+    "B8": "ORD-0883"
+  },
+  "deliverable_sheets": [
+    "监控结论总览",
+    "分区延误监控",
+    "门店延误汇总",
+    "订单延误明细",
+    "延误类型分布",
+    "根因分类统计",
+    "处置优先级分布",
+    "归集闭合校验",
+    "延误监控报告与建议"
+  ],
+  "formula_nodes": 9245,
+  "cached_formula_nodes": 9245,
+  "cache_errors": [],
+  "semantic_errors": [],
+  "attachments": [
+    "附件01_即时配送延误监控任务总账.xlsx",
+    "附件02_延误判定SLA与阈值规范.xlsx",
+    "附件03_即时订单履约时间戳台账.xlsx",
+    "附件04_分区门店运力备货快照.xlsx",
+    "附件05_延误根因分类与处置路由规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_即时配送延误识别监控底稿.xlsx",
+  "assertions": {
+    "orders_eq_1200": true,
+    "zones_eq_12": true,
+    "stores_eq_43": true,
+    "slots_eq_96": true,
+    "delayed_positive": true,
+    "by_type_sum_eq_delayed": true,
+    "pri_sum_eq_delayed": true,
+    "zone_nd_sum_eq_delayed": true,
+    "store_nd_sum_eq_delayed": true,
+    "root_sum_eq_delayed": true,
+    "cancel_eq_by_type": true,
+    "closure_six_metrics": true,
+    "zone_high_exists": true,
+    "zone_mid_exists": true,
+    "store_high_exists": true,
+    "all_five_types_present": true,
+    "p0_p1_positive": true,
+    "cancel_positive": true,
+    "boundary_b1": true,
+    "boundary_b2": true,
+    "boundary_b3": true,
+    "boundary_b4": true,
+    "boundary_b5": true,
+    "boundary_b6": true,
+    "boundary_b7": true,
+    "boundary_b8": true,
+    "boundary_b9": true,
+    "formula_cache_complete": true,
+    "banned_token_scan_clean": true
+  },
+  "banned_hits": []
+}

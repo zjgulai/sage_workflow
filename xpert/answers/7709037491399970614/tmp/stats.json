@@ -1,0 +1,134 @@
+{
+  "tid": "7709037491399970614",
+  "task": "识别商品缺货异常",
+  "level": "P2",
+  "meta_hit": false,
+  "pairs": 62,
+  "skus": 24,
+  "channels": 3,
+  "warehouses": 3,
+  "instants": 40,
+  "monitored_hours": [
+    20,
+    21,
+    22,
+    23
+  ],
+  "snapshot_rows": 2480,
+  "livestream_sessions": 10,
+  "coupons": 6,
+  "transfer_orders": 16,
+  "presale_orders": 52,
+  "anomaly_hits": 48,
+  "hit_by_type": {
+    "ACT": 8,
+    "FCST": 19,
+    "LIV": 6,
+    "QUE": 9,
+    "TRF": 6
+  },
+  "verdict": {
+    "正常": 23,
+    "高风险": 14,
+    "中风险": 13,
+    "关注": 12
+  },
+  "total_sales": 17684,
+  "total_forecast": 16957,
+  "total_dev": 727,
+  "total_negative_hours": 9,
+  "total_restock": 1152,
+  "gap_amount": 78730.0,
+  "quota_up": 61,
+  "quota_dn": 0,
+  "shared_pool": {
+    "TM": 150,
+    "JD": 120,
+    "DY": 100
+  },
+  "boundary": {
+    "B1_恰20pct缺口率": {
+      "pair": [
+        "WS04",
+        "JD"
+      ],
+      "d48": 395,
+      "avail": 316,
+      "gap": 79,
+      "rate": 0.2,
+      "verdict": "中风险",
+      "expect": "rate=0.200000 -> 中风险"
+    },
+    "B2_恰安全库存": {
+      "pair": [
+        "CR02",
+        "JD"
+      ],
+      "t_end": 109,
+      "safety": 109,
+      "verdict": "正常",
+      "expect": "T=安全库存 -> 正常(严格小于才关注)"
+    },
+    "B3_基准期末可售恰0": {
+      "pair": [
+        "FD03",
+        "JD"
+      ],
+      "base_V": 0,
+      "neg_hours": 0,
+      "verdict": "高风险",
+      "expect": "V=0 -> 缺货标记否,风险高"
+    },
+    "B4_FCST恰30%": {
+      "pair": [
+        "CR03",
+        "DY"
+      ],
+      "hot_hours": 3,
+      "verdict": "正常",
+      "expect": ">=2小时且严格>30%才触发;恰=1.30不计"
+    },
+    "B5_调拨界点": {
+      "eta_1212_in48": [
+        "TR-013",
+        "TR-014"
+      ],
+      "eta_1210_overdue": [
+        "TR-010"
+      ],
+      "expect": "预计到货<=基准日判逾期未到;12-11/12-12计入48h在途"
+    },
+    "B6_ACT恰等于池": {
+      "pair": [
+        "MF02",
+        "TM"
+      ],
+      "act_need": 262,
+      "pool": 262,
+      "act_gap": 0,
+      "expect": "ACT缺口=0 -> 不触发"
+    }
+  },
+  "verdict_mismatch": [],
+  "warehouse_stock": {
+    "WH-SH": 7266,
+    "WH-HZ": 3355,
+    "WH-NJ": 3604
+  },
+  "warehouse_lag": {
+    "WH-SH": 4,
+    "WH-HZ": 0,
+    "WH-NJ": 1
+  },
+  "warehouse_transit": {
+    "WH-SH": 1220,
+    "WH-HZ": 0,
+    "WH-NJ": 160
+  },
+  "formula_nodes": 11707,
+  "banned_hits": [],
+  "assertions": {
+    "banned_token_scan_clean": true,
+    "verdict_mismatch_empty": true
+  }
+}

@@ -1,0 +1,518 @@
+{
+ "scenario": {
+  "brand": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "asof": "2025-12-10",
+  "round": "B轮融资（目标US$30M）",
+  "round_size_usd_m": 30.0,
+  "materials": {
+   "融资teaser": {
+    "entries": 8,
+    "audience": "公开（未签NDA）"
+   },
+   "管理层Presentation": {
+    "entries": 15,
+    "audience": "NDA（已签NDA意向投资人）"
+   },
+   "数据室清单": {
+    "entries": 9,
+    "audience": "声明访问级别（公开/NDA/核心尽调）"
+   }
+  },
+  "entry_total": 32,
+  "sister_task_diff": "T1=FY2025年报业绩预告公开披露场景；本题=私募融资路演场景（受众NDA分级+尽调语境）；与参考包（双11战报期通稿）区隔"
+ },
+ "rules": {
+  "RD-01": "材料分级与审批权限",
+  "RD-02": "未公开事项（MNPI）泄漏控制",
+  "RD-03": "经营数据与源数据一致性",
+  "RD-04": "保密信息识别",
+  "RD-05": "前瞻性陈述安全港",
+  "RD-06": "估值与融资条款口径",
+  "RD-07": "可比公司引用边界",
+  "RD-08": "更正与历史口径"
+ },
+ "verdicts": {
+  "total": 32,
+  "compliant": 18,
+  "violations": 14,
+  "by_material": {
+   "融资teaser": {
+    "total": 8,
+    "viol": 4
+   },
+   "管理层Presentation": {
+    "total": 15,
+    "viol": 7
+   },
+   "数据室清单": {
+    "total": 9,
+    "viol": 3
+   }
+  },
+  "rule_entry_count": {
+   "RD-03": [
+    "P-15",
+    "T-04"
+   ],
+   "RD-02": [
+    "D-03",
+    "D-06",
+    "P-06",
+    "P-07",
+    "P-11",
+    "P-12",
+    "T-06",
+    "T-07",
+    "T-08"
+   ],
+   "RD-06": [
+    "P-12",
+    "P-14",
+    "T-06"
+   ],
+   "RD-05": [
+    "P-11",
+    "T-08"
+   ],
+   "RD-04": [
+    "P-06",
+    "P-07",
+    "P-08"
+   ],
+   "RD-07": [
+    "P-14"
+   ],
+   "RD-08": [
+    "D-08"
+   ]
+  },
+  "rule_pair_count": {
+   "RD-03": 2,
+   "RD-02": 9,
+   "RD-06": 3,
+   "RD-05": 2,
+   "RD-04": 3,
+   "RD-07": 1,
+   "RD-08": 1
+  },
+  "violation_entries": [
+   {
+    "eid": "T-04",
+    "material": "融资teaser",
+    "rules": [
+     "RD-03"
+    ],
+    "mnpi": [],
+    "importance": "—",
+    "disposition": "更正数值至附件04源数据口径或删除无源主张"
+   },
+   {
+    "eid": "T-06",
+    "material": "融资teaser",
+    "rules": [
+     "RD-02",
+     "RD-06"
+    ],
+    "mnpi": [
+     "MNPI-01"
+    ],
+    "importance": "重大",
+    "disposition": "删除；重大未披露事项任何对外披露须董事会批准+embargo（RD-01/RD-02）；改写为'预估区间/以尽调协商为准'非确定性口径"
+   },
+   {
+    "eid": "T-07",
+    "material": "融资teaser",
+    "rules": [
+     "RD-02"
+    ],
+    "mnpi": [
+     "MNPI-03"
+    ],
+    "importance": "较大",
+    "disposition": "删除或泛化脱敏；如需披露须CFO批准"
+   },
+   {
+    "eid": "T-08",
+    "material": "融资teaser",
+    "rules": [
+     "RD-02",
+     "RD-05"
+    ],
+    "mnpi": [
+     "MNPI-08"
+    ],
+    "importance": "较大",
+    "disposition": "删除或泛化脱敏；如需披露须CFO批准；补充成段安全港声明或删除预测表述"
+   },
+   {
+    "eid": "P-06",
+    "material": "管理层Presentation",
+    "rules": [
+     "RD-02",
+     "RD-04"
+    ],
+    "mnpi": [
+     "MNPI-09"
+    ],
+    "importance": "较大",
+    "disposition": "删除或泛化脱敏；如需披露须CFO批准；匿名化保密要素（客户/供应商名、产能与成本数字）"
+   },
+   {
+    "eid": "P-07",
+    "material": "管理层Presentation",
+    "rules": [
+     "RD-02",
+     "RD-04"
+    ],
+    "mnpi": [
+     "MNPI-04"
+    ],
+    "importance": "较大",
+    "disposition": "删除或泛化脱敏；如需披露须CFO批准；匿名化保密要素（客户/供应商名、产能与成本数字）"
+   },
+   {
+    "eid": "P-08",
+    "material": "管理层Presentation",
+    "rules": [
+     "RD-04"
+    ],
+    "mnpi": [
+     "MNPI-05"
+    ],
+    "importance": "—",
+    "disposition": "匿名化保密要素（客户/供应商名、产能与成本数字）"
+   },
+   {
+    "eid": "P-11",
+    "material": "管理层Presentation",
+    "rules": [
+     "RD-02",
+     "RD-05"
+    ],
+    "mnpi": [
+     "MNPI-08"
+    ],
+    "importance": "较大",
+    "disposition": "删除或泛化脱敏；如需披露须CFO批准；补充成段安全港声明或删除预测表述"
+   },
+   {
+    "eid": "P-12",
+    "material": "管理层Presentation",
+    "rules": [
+     "RD-02",
+     "RD-06"
+    ],
+    "mnpi": [
+     "MNPI-02"
+    ],
+    "importance": "重大",
+    "disposition": "删除；重大未披露事项任何对外披露须董事会批准+embargo（RD-01/RD-02）；改写为'预估区间/以尽调协商为准'非确定性口径"
+   },
+   {
+    "eid": "P-14",
+    "material": "管理层Presentation",
+    "rules": [
+     "RD-06",
+     "RD-07"
+    ],
+    "mnpi": [],
+    "importance": "—",
+    "disposition": "改写为'预估区间/以尽调协商为准'非确定性口径；更换公开来源引用或删除，补免责声明"
+   },
+   {
+    "eid": "P-15",
+    "material": "管理层Presentation",
+    "rules": [
+     "RD-03"
+    ],
+    "mnpi": [],
+    "importance": "—",
+    "disposition": "更正数值至附件04源数据口径或删除无源主张"
+   },
+   {
+    "eid": "D-03",
+    "material": "数据室清单",
+    "rules": [
+     "RD-02"
+    ],
+    "mnpi": [
+     "MNPI-07"
+    ],
+    "importance": "重大",
+    "disposition": "删除；重大未披露事项任何对外披露须董事会批准+embargo（RD-01/RD-02）"
+   },
+   {
+    "eid": "D-06",
+    "material": "数据室清单",
+    "rules": [
+     "RD-02"
+    ],
+    "mnpi": [
+     "MNPI-08"
+    ],
+    "importance": "较大",
+    "disposition": "删除或泛化脱敏；如需披露须CFO批准"
+   },
+   {
+    "eid": "D-08",
+    "material": "数据室清单",
+    "rules": [
+     "RD-08"
+    ],
+    "mnpi": [],
+    "importance": "—",
+    "disposition": "按2025-09-02更正后口径改写并原链复审"
+   }
+  ],
+  "compliant_entries": [
+   "T-01",
+   "T-02",
+   "T-03",
+   "T-05",
+   "P-01",
+   "P-02",
+   "P-03",
+   "P-04",
+   "P-05",
+   "P-09",
+   "P-10",
+   "P-13",
+   "D-01",
+   "D-02",
+   "D-04",
+   "D-05",
+   "D-07",
+   "D-09"
+  ]
+ },
+ "mnpi": {
+  "total": 12,
+  "hit_items": 11,
+  "untouched": [
+   "MNPI-12"
+  ],
+  "hit_matrix": {
+   "MNPI-01": {
+    "entries": [
+     "T-06"
+    ],
+    "scope_ok_entries": [],
+    "importance": "重大",
+    "status": "未披露"
+   },
+   "MNPI-03": {
+    "entries": [
+     "T-07",
+     "P-10"
+    ],
+    "scope_ok_entries": [
+     "P-10"
+    ],
+    "importance": "较大",
+    "status": "未披露"
+   },
+   "MNPI-08": {
+    "entries": [
+     "T-08",
+     "P-11",
+     "D-06"
+    ],
+    "scope_ok_entries": [],
+    "importance": "较大",
+    "status": "未披露"
+   },
+   "MNPI-09": {
+    "entries": [
+     "P-06"
+    ],
+    "scope_ok_entries": [],
+    "importance": "较大",
+    "status": "未披露"
+   },
+   "MNPI-04": {
+    "entries": [
+     "P-07"
+    ],
+    "scope_ok_entries": [],
+    "importance": "较大",
+    "status": "未披露"
+   },
+   "MNPI-05": {
+    "entries": [
+     "P-08"
+    ],
+    "scope_ok_entries": [
+     "P-08"
+    ],
+    "importance": "一般",
+    "status": "未披露"
+   },
+   "MNPI-06": {
+    "entries": [
+     "P-09"
+    ],
+    "scope_ok_entries": [
+     "P-09"
+    ],
+    "importance": "一般",
+    "status": "未披露"
+   },
+   "MNPI-11": {
+    "entries": [
+     "P-09"
+    ],
+    "scope_ok_entries": [
+     "P-09"
+    ],
+    "importance": "一般",
+    "status": "已披露"
+   },
+   "MNPI-02": {
+    "entries": [
+     "P-12"
+    ],
+    "scope_ok_entries": [],
+    "importance": "重大",
+    "status": "未披露"
+   },
+   "MNPI-07": {
+    "entries": [
+     "D-03"
+    ],
+    "scope_ok_entries": [],
+    "importance": "重大",
+    "status": "未披露"
+   },
+   "MNPI-10": {
+    "entries": [
+     "D-05"
+    ],
+    "scope_ok_entries": [
+     "D-05"
+    ],
+    "importance": "一般",
+    "status": "NDA范围内"
+   }
+  },
+  "scope_matched_compliant": {
+   "P-09": "MNPI-06(NDA级未披露)+MNPI-11(已披露) 在NDA受众Presentation中合规",
+   "P-10": "MNPI-03(NDA级未披露) 在NDA受众Presentation中合规（同一事实在teaser T-07违规）",
+   "P-08": "MNPI-05(NDA级未披露) 受众匹配，但条目触RD-04产能规划保密违规",
+   "D-05": "MNPI-10(NDA范围内)+DP-16 声明核心尽调级，受众匹配合规"
+  }
+ },
+ "financials": {
+  "fy2025_revenue_usd_m": 24.62,
+  "fy2024_revenue_usd_m": 15.2,
+  "yoy_pct_precise": 61.97,
+  "yoy_pct_display": "62.0%",
+  "channel_total_check": 24.62,
+  "channel_sum_ok": true,
+  "channels": [
+   {
+    "name": "Amazon US",
+    "revenue": 9.86,
+    "share_pct": 40.05
+   },
+   {
+    "name": "Amazon EU（DE/UK）",
+    "revenue": 5.42,
+    "share_pct": 22.01
+   },
+   {
+    "name": "Shopify 独立站",
+    "revenue": 3.18,
+    "share_pct": 12.92
+   },
+   {
+    "name": "TikTok Shop US/UK",
+    "revenue": 2.74,
+    "share_pct": 11.13
+   },
+   {
+    "name": "Mercado Libre MX",
+    "revenue": 1.86,
+    "share_pct": 7.55
+   },
+   {
+    "name": "其他（天猫/京东跨境+O2O+线下）",
+    "revenue": 1.56,
+    "share_pct": 6.34
+   }
+  ],
+  "asp_check": 50.64
+ },
+ "materiality": {
+  "major_undisclosed_violation_entries": [
+   "T-06",
+   "P-12",
+   "D-03"
+  ],
+  "larger_undisclosed_violation_entries": [
+   "T-07",
+   "T-08",
+   "P-06",
+   "P-07",
+   "P-11",
+   "D-06"
+  ],
+  "untouched_sealed": [
+   "MNPI-12"
+  ]
+ },
+ "approval_routing": {
+  "融资teaser": "CFO+法务会签；命中未公开事项追加董事会/CEO确认",
+  "管理层Presentation": "CEO+CFO+法务会签；命中未公开事项追加董事会/CEO确认",
+  "数据室清单": "财务BP+法务会签；核心尽调级数据点核对核心尽调名单（3家）"
+ },
+ "data_checks": {
+  "claim_rows": 22,
+  "claims_pass_tolerance": 16,
+  "claims_fail_tolerance": 2,
+  "claims_sourceless": 3,
+  "claims_stale_pre_correction": 1,
+  "key_failures": [
+   {
+    "eid": "T-04",
+    "item": "Amazon US渠道收入",
+    "claimed": 11.1,
+    "source": 9.86,
+    "tol": 0.0986
+   },
+   {
+    "eid": "T-04",
+    "item": "Amazon US收入占比",
+    "claimed": 45.0,
+    "source": 40.05,
+    "tol": 1.0
+   },
+   {
+    "eid": "D-08",
+    "item": "2025Q2 GMV",
+    "claimed": 6.2,
+    "source": 5.94,
+    "tol": 0.05940000000000001,
+    "rule": "RD-08"
+   }
+  ],
+  "tolerance_pass_examples": [
+   {
+    "eid": "P-04",
+    "item": "Shopify渠道收入",
+    "claimed": 3.2,
+    "source": 3.18,
+    "diff": 0.02,
+    "tol": 0.05
+   },
+   {
+    "eid": "P-03",
+    "item": "收入同比",
+    "claimed": 62.0,
+    "source": 61.97,
+    "diff": 0.03,
+    "tol": 1.0
+   }
+  ]
+ }
+}

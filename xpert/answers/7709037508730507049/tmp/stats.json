@@ -1,0 +1,303 @@
+{
+ "tid": "7709037508730507049",
+ "brand": "棉朵BloomBaby",
+ "s2": "交易反欺诈工作流",
+ "s3": "提交高风险交易复核",
+ "queue_window": "2026-11-08~2026-11-12（双11大促后复核批次）",
+ "snapshot": "2026-11-15 10:00",
+ "queue": {
+  "total": 44,
+  "concluded": 41,
+  "pending": 3,
+  "pending_rids": [
+   "FR-202611-023",
+   "FR-202611-027",
+   "FR-202611-037"
+  ],
+  "urgency": {
+   "紧急": 12,
+   "普通": 18,
+   "延迟": 11
+  },
+  "conclusion": {
+   "放行": 7,
+   "拦截": 15,
+   "观察": 19
+  },
+  "concl_amount_yuan": {
+   "放行": 11118.0,
+   "拦截": 26567.0,
+   "观察": 27414.0
+  },
+  "total_concluded_amount_yuan": 65099.0,
+  "urg_concl": {
+   "紧急": {
+    "放行": 1,
+    "拦截": 10,
+    "观察": 1
+   },
+   "普通": {
+    "放行": 0,
+    "拦截": 5,
+    "观察": 13
+   },
+   "延迟": {
+    "放行": 6,
+    "拦截": 0,
+    "观察": 5
+   }
+  },
+  "by_channel": {
+   "ZY": {
+    "total": 9,
+    "concluded": 9,
+    "concl": {
+     "放行": 2,
+     "拦截": 3,
+     "观察": 4
+    }
+   },
+   "TM": {
+    "total": 10,
+    "concluded": 10,
+    "concl": {
+     "放行": 2,
+     "拦截": 4,
+     "观察": 4
+    }
+   },
+   "DY": {
+    "total": 6,
+    "concluded": 6,
+    "concl": {
+     "放行": 0,
+     "拦截": 2,
+     "观察": 4
+    }
+   },
+   "KS": {
+    "total": 9,
+    "concluded": 7,
+    "concl": {
+     "放行": 1,
+     "拦截": 3,
+     "观察": 3
+    }
+   },
+   "OFF": {
+    "total": 4,
+    "concluded": 4,
+    "concl": {
+     "放行": 1,
+     "拦截": 0,
+     "观察": 3
+    }
+   },
+   "GI": {
+    "total": 6,
+    "concluded": 5,
+    "concl": {
+     "放行": 1,
+     "拦截": 3,
+     "观察": 1
+    }
+   }
+  }
+ },
+ "sla": {
+  "rules": {
+   "紧急": 2,
+   "普通": 8,
+   "延迟": 24
+  },
+  "on_time": 29,
+  "overtime": 12,
+  "on_time_rate_pct": 70.7,
+  "by_tier": {
+   "紧急": {
+    "total": 12,
+    "on_time": 8,
+    "overtime": 4,
+    "on_time_rate_pct": 66.7
+   },
+   "普通": {
+    "total": 18,
+    "on_time": 13,
+    "overtime": 5,
+    "on_time_rate_pct": 72.2
+   },
+   "延迟": {
+    "total": 11,
+    "on_time": 8,
+    "overtime": 3,
+    "on_time_rate_pct": 72.7
+   }
+  },
+  "overtime_rids": [
+   "FR-202611-002",
+   "FR-202611-005",
+   "FR-202611-009",
+   "FR-202611-012",
+   "FR-202611-013",
+   "FR-202611-015",
+   "FR-202611-020",
+   "FR-202611-022",
+   "FR-202611-026",
+   "FR-202611-034",
+   "FR-202611-036",
+   "FR-202611-044"
+  ]
+ },
+ "escalation": {
+  "timeout_escalations": 12,
+  "authority_reroutes": 1,
+  "total_records": 13,
+  "reroute_detail": [
+   {
+    "rid": "FR-202611-009",
+    "ono": "GI-261110-001",
+    "amt": 11200.0,
+    "init": "RV03",
+    "final": "RV06"
+   }
+  ]
+ },
+ "rollback": {
+  "cases": [
+   {
+    "id": "RB-01",
+    "type": "申诉成立回滚",
+    "items": [
+     "FR-202611-009"
+    ],
+    "result": "拦截→放行"
+   },
+   {
+    "id": "RB-02",
+    "type": "支付侧证据回滚",
+    "items": [
+     "FR-202611-010"
+    ],
+    "result": "拦截→放行"
+   },
+   {
+    "id": "RB-03",
+    "type": "名单误伤批量回滚",
+    "items": [
+     "FR-202611-001",
+     "FR-202611-007",
+     "FR-202611-012"
+    ],
+    "result": "拦截→放行×3"
+   },
+   {
+    "id": "RB-04",
+    "type": "观察期满处置",
+    "items": [
+     "FR-202611-026"
+    ],
+    "result": "观察→放行"
+   }
+  ],
+  "block_conclusions": 15,
+  "block_rolled_back": 5,
+  "rollback_rate_pct": 33.3,
+  "observe_to_release": [
+   "FR-202611-026"
+  ]
+ },
+ "evidence": {
+  "components": [
+   "交易特征命中明细",
+   "风险评分与分级依据",
+   "买家历史行为摘要",
+   "名单命中凭证",
+   "渠道订单与支付流水",
+   "收货地址与物流信息"
+  ],
+  "complete": 41,
+  "incomplete": 3,
+  "incomplete_detail": [
+   {
+    "rid": "FR-202611-023",
+    "ono": "GI-261111-001",
+    "missing": "E5"
+   },
+   {
+    "rid": "FR-202611-027",
+    "ono": "KS-261110-004",
+    "missing": "E6"
+   },
+   {
+    "rid": "FR-202611-037",
+    "ono": "KS-261111-002",
+    "missing": "E4"
+   }
+  ]
+ },
+ "reviewers": {
+  "RV01": {
+   "name": "林悦",
+   "lvl": "L1",
+   "cap": 8,
+   "load": 6
+  },
+  "RV02": {
+   "name": "陈默",
+   "lvl": "L1",
+   "cap": 8,
+   "load": 5
+  },
+  "RV03": {
+   "name": "赵倩",
+   "lvl": "L2",
+   "cap": 10,
+   "load": 5
+  },
+  "RV04": {
+   "name": "孙浩",
+   "lvl": "L2",
+   "cap": 10,
+   "load": 5
+  },
+  "RV05": {
+   "name": "周婷",
+   "lvl": "L2",
+   "cap": 10,
+   "load": 7
+  },
+  "RV06": {
+   "name": "吴昊",
+   "lvl": "L3",
+   "cap": 6,
+   "load": 7
+  },
+  "RV07": {
+   "name": "郑珂",
+   "lvl": "L3",
+   "cap": 6,
+   "load": 2
+  },
+  "RV08": {
+   "name": "钱进",
+   "lvl": "L1",
+   "cap": 6,
+   "load": 4
+  }
+ },
+ "feature_stats": {
+  "F1": 37,
+  "F2": 24,
+  "F3": 14,
+  "F4": 27,
+  "F5": 10,
+  "F6": 10,
+  "F7": 25,
+  "F8": 11
+ },
+ "score_stats": {
+  "min": 20,
+  "max": 100,
+  "mean": 58.9
+ }
+}

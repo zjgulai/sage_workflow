@@ -1,0 +1,307 @@
+{
+ "tid": "7709037470617521961",
+ "scenario": {
+  "brand": "棉朵BloomBaby",
+  "incident_id": "INC-2025-1212-OMS-01",
+  "playbook_id": "DR-OMS-01",
+  "window": "2025-12-12 20:08:00~22:45:00 CST",
+  "audit_base_time": "2025-12-13 10:00:00",
+  "currency": "CNY",
+  "channels_count": 6,
+  "assessed_level": "P1"
+ },
+ "telemetry_peaks": {
+  "peak_cpu_pct": 98.4,
+  "peak_lock_wait": 89,
+  "peak_deadlock_pm": 112,
+  "peak_fail_rate_pct": 41.6,
+  "peak_pay_queue": 1840,
+  "peak_mq_depth": 2960
+ },
+ "playbook_steps": {
+  "total": 12,
+  "executed": 12,
+  "on_time_pass": 10,
+  "deviations": 2,
+  "pass_pct": 83.3,
+  "deviation_ids": [
+   "S-03",
+   "S-11"
+  ]
+ },
+ "sla": {
+  "total": 11,
+  "passed": 9,
+  "failed": 2,
+  "pass_pct": 81.8,
+  "failed_ids": [
+   "SLA-06",
+   "SLA-09"
+  ],
+  "items": {
+   "SLA-01": {
+    "actual": 2.0,
+    "threshold": 3.0,
+    "unit": "分钟",
+    "passed": true,
+    "delta": -1.0
+   },
+   "SLA-02": {
+    "actual": 3.0,
+    "threshold": 5.0,
+    "unit": "分钟",
+    "passed": true,
+    "delta": -2.0
+   },
+   "SLA-03": {
+    "actual": 4.0,
+    "threshold": 5.0,
+    "unit": "分钟",
+    "passed": true,
+    "delta": -1.0
+   },
+   "SLA-04": {
+    "actual": 7.0,
+    "threshold": 10.0,
+    "unit": "分钟",
+    "passed": true,
+    "delta": -3.0
+   },
+   "SLA-05": {
+    "actual": 3.0,
+    "threshold": 5.0,
+    "unit": "分钟",
+    "passed": true,
+    "delta": -2.0
+   },
+   "SLA-06": {
+    "actual": 8.0,
+    "threshold": 5.0,
+    "unit": "分钟",
+    "passed": false,
+    "delta": 3.0
+   },
+   "SLA-07": {
+    "actual": 31.0,
+    "threshold": 35.0,
+    "unit": "分钟",
+    "passed": true,
+    "delta": -4.0
+   },
+   "SLA-08": {
+    "actual": 54.0,
+    "threshold": 60.0,
+    "unit": "分钟",
+    "passed": true,
+    "delta": -6.0
+   },
+   "SLA-09": {
+    "actual": 92.0,
+    "threshold": 90.0,
+    "unit": "分钟",
+    "passed": false,
+    "delta": 2.0
+   },
+   "SLA-10": {
+    "actual": 0.0,
+    "threshold": 0.0,
+    "unit": "笔",
+    "passed": true,
+    "delta": 0.0
+   },
+   "SLA-11": {
+    "actual": 645.0,
+    "threshold": 720.0,
+    "unit": "分钟",
+    "passed": true,
+    "delta": -75.0
+   }
+  }
+ },
+ "escalation": {
+  "total_layers": 3,
+  "passed_layers": 2,
+  "l2_first_cond_ts": "2025-12-12 20:12:00",
+  "l2_actual_ts": "2025-12-12 20:15:00",
+  "l2_delay_min": 3.0,
+  "l3_first_cond_ts": "2025-12-12 20:18:00",
+  "l3_first_cond_gmv_cny": 143975.0,
+  "l3_actual_ts": "2025-12-12 20:26:00",
+  "l3_delay_min": 8.0,
+  "l3_overrun_min": 3.0
+ },
+ "roles": {
+  "required": 7,
+  "present": 7,
+  "on_time": 6,
+  "late": 1,
+  "on_time_pct": 85.7,
+  "late_roles": [
+   "支付网关工程师(赵鹏,+2.0min)"
+  ]
+ },
+ "recovery": {
+  "mttd_min": 2.0,
+  "mtta_min": 3.0,
+  "plan_start_min": 7.0,
+  "stop_bleed_min": 31.0,
+  "rto_min": 54.0,
+  "queue_clear_after_mit_min": 92.0,
+  "mttr_full_lifecycle_min": 157.0,
+  "mttr_from_detect_min": 155.0,
+  "rpo_lost_orders": 0,
+  "capa_submit_hours": 10.75
+ },
+ "business_impact": {
+  "total_req_orders": 11600,
+  "direct_ok_orders": 8180,
+  "affected_orders": 3420,
+  "mq_recovered_orders": 3093,
+  "net_lost_orders": 327,
+  "order_recovery_pct": 90.4,
+  "affected_gmv_cny": 714620.0,
+  "recovered_gmv_cny": 647472.0,
+  "net_lost_gmv_cny": 67148.0,
+  "gmv_recovery_pct": 90.6,
+  "channels": [
+   {
+    "channel": "微信小程序商城",
+    "ch_type": "私域直播主入口",
+    "skus": "NB-DB01, BF-150, FM-02, BB-1000",
+    "total_req": 4820,
+    "direct_ok": 3280,
+    "affected_orders": 1540,
+    "mq_recovered": 1385,
+    "net_lost": 155,
+    "avg_price": 188.0,
+    "affected_gmv": 289520.0,
+    "recovered_gmv": 260380.0,
+    "net_lost_gmv": 29140.0,
+    "recovery_rate_pct": 89.9,
+    "remark": "直播间秒杀流量主承接，开启降级与MQ削峰后大部分排队落单成功"
+   },
+   {
+    "channel": "天猫国际/全球购旗舰店",
+    "ch_type": "跨境保税/杭州直发",
+    "skus": "CS-200, NB-Pull, BS-300",
+    "total_req": 2650,
+    "direct_ok": 1890,
+    "affected_orders": 760,
+    "mq_recovered": 692,
+    "net_lost": 68,
+    "avg_price": 245.0,
+    "affected_gmv": 186200.0,
+    "recovered_gmv": 169540.0,
+    "net_lost_gmv": 16660.0,
+    "recovery_rate_pct": 91.1,
+    "remark": "杭州保税仓与OMS订单池共用主库，CNY结算口径"
+   },
+   {
+    "channel": "京东自营/全球购旗舰店",
+    "ch_type": "平台跨境/自营仓配",
+    "skus": "CM-90, BB-1000, TP-02",
+    "total_req": 1940,
+    "direct_ok": 1410,
+    "affected_orders": 530,
+    "mq_recovered": 486,
+    "net_lost": 44,
+    "avg_price": 290.0,
+    "affected_gmv": 153700.0,
+    "recovered_gmv": 140940.0,
+    "net_lost_gmv": 12760.0,
+    "recovery_rate_pct": 91.7,
+    "remark": "高客单价大件及安全类目订单，MQ重放后优先保供"
+   },
+   {
+    "channel": "SH-S01（上海门店同城达）",
+    "ch_type": "线下门店前置履约",
+    "skus": "NB-DB01, FW-80, BF-150",
+    "total_req": 720,
+    "direct_ok": 495,
+    "affected_orders": 225,
+    "mq_recovered": 198,
+    "net_lost": 27,
+    "avg_price": 142.0,
+    "affected_gmv": 31950.0,
+    "recovered_gmv": 28116.0,
+    "net_lost_gmv": 3834.0,
+    "recovery_rate_pct": 88.0,
+    "remark": "同城达实时分单依赖OMS主库锁库存，21:50恢复T+30min出库"
+   },
+   {
+    "channel": "CD-S01（成都门店同城达）",
+    "ch_type": "线下门店前置履约",
+    "skus": "NB-Pull, FW-80, SC-250",
+    "total_req": 580,
+    "direct_ok": 405,
+    "affected_orders": 175,
+    "mq_recovered": 156,
+    "net_lost": 19,
+    "avg_price": 136.0,
+    "affected_gmv": 23800.0,
+    "recovered_gmv": 21216.0,
+    "net_lost_gmv": 2584.0,
+    "recovery_rate_pct": 89.1,
+    "remark": "西南同城达波次受阻，开启读写分离与重放后追平"
+   },
+   {
+    "channel": "官网自营及社群直发（HZ-DC01）",
+    "ch_type": "自有电商直发",
+    "skus": "BS-4P, HT-01, MP-60",
+    "total_req": 890,
+    "direct_ok": 700,
+    "affected_orders": 190,
+    "mq_recovered": 176,
+    "net_lost": 14,
+    "avg_price": 155.0,
+    "affected_gmv": 29450.0,
+    "recovered_gmv": 27280.0,
+    "net_lost_gmv": 2170.0,
+    "recovery_rate_pct": 92.6,
+    "remark": "杭州中心仓直发链路，CNY结算"
+   }
+  ]
+ },
+ "reconciliation": {
+  "direct_paid_verified": 8180,
+  "mq_replayed_verified": 3093,
+  "verified_paid_orders": 11273,
+  "dup_callbacks_blocked": 14,
+  "stock_locks_reversed": 3,
+  "rpo_lost_orders": 0
+ },
+ "capa": {
+  "total": 10,
+  "short_term": 4,
+  "long_term": 6,
+  "complete": 7,
+  "incomplete": 3,
+  "completeness_pct": 70.0,
+  "incomplete_ids": [
+   "CAPA-08",
+   "CAPA-09",
+   "CAPA-10"
+  ],
+  "defects": {
+   "CAPA-08": "责任人未具体到姓名+岗位",
+   "CAPA-09": "验收标准(DoD)不可量化；缺失防复发验证方式",
+   "CAPA-10": "截止日期超30天上限(距基准日64天)"
+  }
+ },
+ "anchors": {
+  "T0": "2025-12-12 20:08:00",
+  "T_detect": "2025-12-12 20:10:00",
+  "T_L2_cond": "2025-12-12 20:12:00",
+  "T_ack": "2025-12-12 20:13:00",
+  "T_L2_act": "2025-12-12 20:15:00",
+  "T_plan": "2025-12-12 20:17:00",
+  "T_L3_cond": "2025-12-12 20:18:00",
+  "T_L3_act": "2025-12-12 20:26:00",
+  "T_mitigate": "2025-12-12 20:48:00",
+  "T_recover": "2025-12-12 21:02:00",
+  "T_clear": "2025-12-12 22:20:00",
+  "T_close": "2025-12-12 22:45:00",
+  "T_capa": "2025-12-13 09:30:00",
+  "T_triage": "2025-12-12 20:17:00"
+ }
+}

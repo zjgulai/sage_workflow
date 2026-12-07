@@ -1,0 +1,472 @@
+{
+  "order_total": 64,
+  "effective_orders": 59,
+  "window_excluded": 2,
+  "status_excluded": 3,
+  "window_excluded_ids": [
+    "R-040",
+    "R-041"
+  ],
+  "status_excluded_ids": [
+    "R-042",
+    "R-043",
+    "R-044"
+  ],
+  "abnormal_orders": 12,
+  "abnormal_order_ids": [
+    "R-002",
+    "R-004",
+    "R-010",
+    "R-015",
+    "R-020",
+    "R-022",
+    "R-031",
+    "R-034",
+    "R-046",
+    "R-047",
+    "R-048",
+    "R-053"
+  ],
+  "order_signal_hits": {
+    "o1": 3,
+    "o2": 8,
+    "o3": 7,
+    "o4": 1
+  },
+  "order_signal_hit_total": 19,
+  "customer_total": 20,
+  "hit_customers": 10,
+  "hit_customer_ids": [
+    "C-01",
+    "C-02",
+    "C-03",
+    "C-07",
+    "C-08",
+    "C-11",
+    "C-13",
+    "C-14",
+    "C-19",
+    "C-20"
+  ],
+  "customer_signal_hits": {
+    "c1": 4,
+    "c2": 3,
+    "c3": 7
+  },
+  "customer_signal_hit_total": 14,
+  "disposition_counts": {
+    "暂停退款通道": 4,
+    "人工审核限流": 6,
+    "纳入观察名单": 2,
+    "正常": 8
+  },
+  "disposition_ids": {
+    "暂停退款通道": "C-01、C-03、C-08、C-11",
+    "人工审核限流": "C-02、C-07、C-13、C-14、C-19、C-20",
+    "纳入观察名单": "C-04、C-05",
+    "正常": "C-06、C-09、C-10、C-12、C-15、C-16、C-17、C-18"
+  },
+  "refund_total": 15450.5,
+  "sales_total": 78000.0,
+  "refund_rate": 0.19808333333333333,
+  "channel_refund": {
+    "天猫": 4919.0,
+    "京东": 3047.5,
+    "抖音": 3207.0,
+    "小红书": 2004.0,
+    "拼多多": 1318.0,
+    "淘宝": 955.0
+  },
+  "type_refund": {
+    "退货退款": 12718.0,
+    "仅退款": 2732.5
+  },
+  "category_refund": {
+    "奶粉": 5429.0,
+    "纸尿裤": 2824.5,
+    "辅食": 2002.0,
+    "洗护": 1440.0,
+    "服饰": 200.0,
+    "玩具": 1185.0,
+    "推车配件": 2370.0
+  },
+  "status_counts": {
+    "已完成": 61,
+    "已撤销": 1,
+    "处理中": 1,
+    "已拒绝": 1
+  },
+  "all_record_amount": 16564.5,
+  "boundary_total": 15,
+  "boundary_verdicts": {
+    "计入": 8,
+    "不计入": 6,
+    "待核验": 1
+  },
+  "boundary_pending_id": "R-043",
+  "closure_differences": {
+    "order_partition": 0,
+    "channel_refund_sum": 0.0,
+    "type_refund_sum": 0.0,
+    "category_refund_sum": 0.0,
+    "customer_disposition_sum": 0,
+    "boundary_verdict_sum": 0,
+    "channel_sales_vs_customer_sales": 0.0
+  },
+  "tid": "7709037448730349355",
+  "generated_date": "2026-12-03",
+  "window_start": "2026-08-01",
+  "window_end": "2026-10-29",
+  "as_of": "2026-10-31",
+  "window_days": 90,
+  "thresholds": {
+    "o1_amount": 500.0,
+    "o2_price": 200.0,
+    "o3_o4_amount": 300.0,
+    "c1_rate": 0.3,
+    "c2_count": 6,
+    "c3_ratio": 0.4
+  },
+  "customer_summary": {
+    "C-01": {
+      "name": "晴空妈咪",
+      "channel": "天猫",
+      "order_count": 42,
+      "sales": 9800.0,
+      "refund_count": 7,
+      "refund_total": 1908.0,
+      "reasonless_total": 837.0,
+      "rate": 0.1946938775510204,
+      "reason_ratio": 0.4386792452830189,
+      "nc": 2,
+      "no": 2,
+      "disp": "暂停退款通道",
+      "abnormal_rids": [
+        "R-002",
+        "R-004"
+      ]
+    },
+    "C-02": {
+      "name": "豆豆的妈",
+      "channel": "京东",
+      "order_count": 35,
+      "sales": 8200.0,
+      "refund_count": 5,
+      "refund_total": 1339.0,
+      "reasonless_total": 730.0,
+      "rate": 0.16329268292682927,
+      "reason_ratio": 0.5451829723674384,
+      "nc": 1,
+      "no": 1,
+      "disp": "人工审核限流",
+      "abnormal_rids": [
+        "R-010"
+      ]
+    },
+    "C-03": {
+      "name": "安安宝妈",
+      "channel": "抖音",
+      "order_count": 28,
+      "sales": 6500.0,
+      "refund_count": 6,
+      "refund_total": 1693.0,
+      "reasonless_total": 995.0,
+      "rate": 0.26046153846153847,
+      "reason_ratio": 0.5877141169521559,
+      "nc": 2,
+      "no": 1,
+      "disp": "暂停退款通道",
+      "abnormal_rids": [
+        "R-015"
+      ]
+    },
+    "C-04": {
+      "name": "糖糖麻麻",
+      "channel": "小红书",
+      "order_count": 22,
+      "sales": 5400.0,
+      "refund_count": 3,
+      "refund_total": 805.0,
+      "reasonless_total": 236.0,
+      "rate": 0.14907407407407408,
+      "reason_ratio": 0.29316770186335406,
+      "nc": 0,
+      "no": 1,
+      "disp": "纳入观察名单",
+      "abnormal_rids": [
+        "R-020"
+      ]
+    },
+    "C-05": {
+      "name": "贝贝爸爸",
+      "channel": "拼多多",
+      "order_count": 18,
+      "sales": 4100.0,
+      "refund_count": 3,
+      "refund_total": 908.0,
+      "reasonless_total": 0.0,
+      "rate": 0.22146341463414634,
+      "reason_ratio": 0.0,
+      "nc": 0,
+      "no": 1,
+      "disp": "纳入观察名单",
+      "abnormal_rids": [
+        "R-022"
+      ]
+    },
+    "C-06": {
+      "name": "蒂蒂妈妈",
+      "channel": "天猫",
+      "order_count": 25,
+      "sales": 6000.0,
+      "refund_count": 3,
+      "refund_total": 735.0,
+      "reasonless_total": 218.0,
+      "rate": 0.1225,
+      "reason_ratio": 0.2965986394557823,
+      "nc": 0,
+      "no": 0,
+      "disp": "正常",
+      "abnormal_rids": []
+    },
+    "C-07": {
+      "name": "悠悠宝妈",
+      "channel": "抖音",
+      "order_count": 20,
+      "sales": 4800.0,
+      "refund_count": 4,
+      "refund_total": 1440.0,
+      "reasonless_total": 300.0,
+      "rate": 0.3,
+      "reason_ratio": 0.20833333333333334,
+      "nc": 1,
+      "no": 1,
+      "disp": "人工审核限流",
+      "abnormal_rids": [
+        "R-031"
+      ]
+    },
+    "C-08": {
+      "name": "乐乐妈妈",
+      "channel": "天猫",
+      "order_count": 30,
+      "sales": 7000.0,
+      "refund_count": 6,
+      "refund_total": 1703.0,
+      "reasonless_total": 940.0,
+      "rate": 0.2432857142857143,
+      "reason_ratio": 0.551967116852613,
+      "nc": 2,
+      "no": 1,
+      "disp": "暂停退款通道",
+      "abnormal_rids": [
+        "R-034"
+      ]
+    },
+    "C-09": {
+      "name": "菲菲妈咪",
+      "channel": "京东",
+      "order_count": 15,
+      "sales": 3600.0,
+      "refund_count": 2,
+      "refund_total": 593.0,
+      "reasonless_total": 205.0,
+      "rate": 0.16472222222222221,
+      "reason_ratio": 0.3456998313659359,
+      "nc": 0,
+      "no": 0,
+      "disp": "正常",
+      "abnormal_rids": []
+    },
+    "C-10": {
+      "name": "楚楚妈妈",
+      "channel": "小红书",
+      "order_count": 12,
+      "sales": 2900.0,
+      "refund_count": 1,
+      "refund_total": 150.0,
+      "reasonless_total": 0.0,
+      "rate": 0.05172413793103448,
+      "reason_ratio": 0.0,
+      "nc": 0,
+      "no": 0,
+      "disp": "正常",
+      "abnormal_rids": []
+    },
+    "C-11": {
+      "name": "丹丹宝妈",
+      "channel": "拼多多",
+      "order_count": 10,
+      "sales": 2400.0,
+      "refund_count": 3,
+      "refund_total": 788.5,
+      "reasonless_total": 478.5,
+      "rate": 0.3285416666666667,
+      "reason_ratio": 0.6068484464172479,
+      "nc": 2,
+      "no": 3,
+      "disp": "暂停退款通道",
+      "abnormal_rids": [
+        "R-046",
+        "R-047",
+        "R-048"
+      ]
+    },
+    "C-12": {
+      "name": "安琪妈妈",
+      "channel": "淘宝",
+      "order_count": 16,
+      "sales": 3800.0,
+      "refund_count": 4,
+      "refund_total": 885.0,
+      "reasonless_total": 180.0,
+      "rate": 0.23289473684210527,
+      "reason_ratio": 0.2033898305084746,
+      "nc": 0,
+      "no": 0,
+      "disp": "正常",
+      "abnormal_rids": []
+    },
+    "C-13": {
+      "name": "米娅妈妈",
+      "channel": "抖音",
+      "order_count": 8,
+      "sales": 1900.0,
+      "refund_count": 2,
+      "refund_total": 460.0,
+      "reasonless_total": 200.0,
+      "rate": 0.24210526315789474,
+      "reason_ratio": 0.43478260869565216,
+      "nc": 1,
+      "no": 1,
+      "disp": "人工审核限流",
+      "abnormal_rids": [
+        "R-053"
+      ]
+    },
+    "C-14": {
+      "name": "可可爸爸",
+      "channel": "天猫",
+      "order_count": 5,
+      "sales": 1200.0,
+      "refund_count": 2,
+      "refund_total": 510.0,
+      "reasonless_total": 0.0,
+      "rate": 0.425,
+      "reason_ratio": 0.0,
+      "nc": 1,
+      "no": 0,
+      "disp": "人工审核限流",
+      "abnormal_rids": []
+    },
+    "C-15": {
+      "name": "小宝弟弟",
+      "channel": "京东",
+      "order_count": 9,
+      "sales": 2100.0,
+      "refund_count": 1,
+      "refund_total": 120.0,
+      "reasonless_total": 0.0,
+      "rate": 0.05714285714285714,
+      "reason_ratio": 0.0,
+      "nc": 0,
+      "no": 0,
+      "disp": "正常",
+      "abnormal_rids": []
+    },
+    "C-16": {
+      "name": "乐乐妹妹",
+      "channel": "拼多多",
+      "order_count": 7,
+      "sales": 1600.0,
+      "refund_count": 0,
+      "refund_total": 0.0,
+      "reasonless_total": 0.0,
+      "rate": 0.0,
+      "reason_ratio": 0.0,
+      "nc": 0,
+      "no": 0,
+      "disp": "正常",
+      "abnormal_rids": []
+    },
+    "C-17": {
+      "name": "安安哥哥",
+      "channel": "抖音",
+      "order_count": 11,
+      "sales": 2600.0,
+      "refund_count": 2,
+      "refund_total": 495.0,
+      "reasonless_total": 0.0,
+      "rate": 0.19038461538461537,
+      "reason_ratio": 0.0,
+      "nc": 0,
+      "no": 0,
+      "disp": "正常",
+      "abnormal_rids": []
+    },
+    "C-18": {
+      "name": "菲菲姐姐",
+      "channel": "小红书",
+      "order_count": 6,
+      "sales": 1400.0,
+      "refund_count": 1,
+      "refund_total": 175.0,
+      "reasonless_total": 0.0,
+      "rate": 0.125,
+      "reason_ratio": 0.0,
+      "nc": 0,
+      "no": 0,
+      "disp": "正常",
+      "abnormal_rids": []
+    },
+    "C-19": {
+      "name": "豆豆妹妹",
+      "channel": "淘宝",
+      "order_count": 8,
+      "sales": 1800.0,
+      "refund_count": 3,
+      "refund_total": 463.0,
+      "reasonless_total": 205.0,
+      "rate": 0.25722222222222224,
+      "reason_ratio": 0.4427645788336933,
+      "nc": 1,
+      "no": 0,
+      "disp": "人工审核限流",
+      "abnormal_rids": []
+    },
+    "C-20": {
+      "name": "贝贝哥哥",
+      "channel": "天猫",
+      "order_count": 4,
+      "sales": 900.0,
+      "refund_count": 1,
+      "refund_total": 280.0,
+      "reasonless_total": 0.0,
+      "rate": 0.3111111111111111,
+      "reason_ratio": 0.0,
+      "nc": 1,
+      "no": 0,
+      "disp": "人工审核限流",
+      "abnormal_rids": []
+    }
+  },
+  "formula_count": 1689,
+  "formula_cached_count": 1689,
+  "formula_readback_errors": 0,
+  "formula_semantics_max_error": 0.0,
+  "formula_semantics_errors": 0,
+  "deliverable_sheet_count": 8,
+  "deliverable_sheets": [
+    "识别结论总览",
+    "规则判定复算",
+    "客户多维识别",
+    "处置分级归并",
+    "边界案例核验",
+    "结构化清单",
+    "金额勾稽",
+    "核验说明"
+  ],
+  "percentage_precision": 6,
+  "money_rounding": "Decimal+ROUND_HALF_UP, 2dp",
+  "brand_scan_hits": []
+}

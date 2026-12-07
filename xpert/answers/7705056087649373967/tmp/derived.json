@@ -1,0 +1,71 @@
+{
+ "base_date": "2025-11-01",
+ "page_sessions_30d": 72000,
+ "eligible_sessions": 69120,
+ "daily_eligible": 2304.0,
+ "exclusions": {
+  "bot": 1512,
+  "internal": 216,
+  "b2b": 864,
+  "dispute": 288,
+  "total": 2880
+ },
+ "arms": {
+  "CTRL": {
+   "ratio": 0.4,
+   "daily": 921.6,
+   "days100": 18,
+   "ramp_total": 23
+  },
+  "VAR-A": {
+   "ratio": 0.3,
+   "daily": 691.2,
+   "days100": 24,
+   "ramp_total": 29
+  },
+  "VAR-B": {
+   "ratio": 0.3,
+   "daily": 691.2,
+   "days100": 24,
+   "ramp_total": 29
+  }
+ },
+ "p1": 0.04375,
+ "p2": 0.050312,
+ "mde": 0.15,
+ "n_per_group": 16315,
+ "bottleneck": "VAR-A",
+ "bottleneck_total_days": 29,
+ "window": {
+  "start": "2025-12-08",
+  "end": "2026-01-06",
+  "days": 30
+ },
+ "brief_window": {
+  "start": "2025-11-25",
+  "end": "2025-12-29",
+  "days": 35
+ },
+ "conflict": {
+  "with": "EXP-R04",
+  "reason": "同互斥组PDP-BB1000，R04为P0优先",
+  "r04_end": "2025-12-07"
+ },
+ "segments": {
+  "新客-移动端": 31680,
+  "新客-桌面端": 12960,
+  "老客-移动端": 19440,
+  "老客-桌面端": 7920
+ },
+ "funnel": {
+  "atc_sessions": 3024,
+  "pay_submit": 1386,
+  "pay_success_orders": 1008,
+  "gmv": 217042,
+  "aov": 215.3,
+  "items": 1633,
+  "refund_orders": 58,
+  "refund_rate": 0.0575,
+  "cs_tickets": 41
+ }
+}

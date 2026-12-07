@@ -1,0 +1,327 @@
+{
+ "scope": {
+  "basis_date": "2025-12-01",
+  "test_period": "2025-01-01~2025-11-30",
+  "domains": {
+   "A": "报关单证管理",
+   "B": "收汇结汇与外汇合规",
+   "C": "关联交易定价",
+   "D": "跨境数据合规"
+  },
+  "processes": 8,
+  "controls": 45,
+  "assertions": 40,
+  "important_assertions": 28,
+  "materiality_usd": 620000
+ },
+ "classification": {
+  "key": 24,
+  "aux": 18,
+  "general": 3,
+  "key_by_process": {
+   "P1": [
+    "DC-01",
+    "DC-02",
+    "DC-03",
+    "DC-04",
+    "DC-05",
+    "DC-06"
+   ],
+   "P2": [
+    "IC-02",
+    "IC-05"
+   ],
+   "P3": [
+    "FX-01",
+    "FX-03",
+    "FX-04",
+    "FX-06"
+   ],
+   "P4": [
+    "FP-01",
+    "FP-03",
+    "FP-05"
+   ],
+   "P5": [
+    "TP-02",
+    "TP-05"
+   ],
+   "P6": [],
+   "P7": [
+    "XB-02",
+    "XB-03",
+    "XB-04",
+    "XB-05",
+    "XB-06",
+    "XB-07"
+   ],
+   "P8": [
+    "XS-03"
+   ]
+  },
+  "aux_by_process": {
+   "P1": [],
+   "P2": [
+    "IC-01",
+    "IC-03",
+    "IC-04"
+   ],
+   "P3": [
+    "FX-02",
+    "FX-05",
+    "FX-07"
+   ],
+   "P4": [
+    "FP-02",
+    "FP-04",
+    "FP-06"
+   ],
+   "P5": [
+    "TP-01",
+    "TP-03",
+    "TP-04"
+   ],
+   "P6": [],
+   "P7": [
+    "XB-01"
+   ],
+   "P8": [
+    "XS-01",
+    "XS-02",
+    "XS-04",
+    "XS-05",
+    "XS-06"
+   ]
+  },
+  "gen_by_process": {
+   "P1": [],
+   "P2": [],
+   "P3": [],
+   "P4": [],
+   "P5": [],
+   "P6": [
+    "TD-01",
+    "TD-02",
+    "TD-03"
+   ],
+   "P7": [],
+   "P8": []
+  },
+  "kc03_downgrades": [
+   "FX-07",
+   "XS-06"
+  ]
+ },
+ "coverage": {
+  "assessed": 28,
+  "covered": 25,
+  "gaps": [
+   {
+    "proc": "P2",
+    "assertion": "完整性",
+    "importance": "重",
+    "aux_coverage": "IC-01、IC-03"
+   },
+   {
+    "proc": "P5",
+    "assertion": "列报",
+    "importance": "重",
+    "aux_coverage": "TP-04"
+   },
+   {
+    "proc": "P8",
+    "assertion": "准确性",
+    "importance": "重",
+    "aux_coverage": "XS-04、XS-05"
+   }
+  ],
+  "covered_assertions": [
+   {
+    "proc": "P1",
+    "assertion": "存在性",
+    "key_controls": "DC-01、DC-06"
+   },
+   {
+    "proc": "P1",
+    "assertion": "准确性",
+    "key_controls": "DC-02、DC-03、DC-06"
+   },
+   {
+    "proc": "P1",
+    "assertion": "完整性",
+    "key_controls": "DC-01"
+   },
+   {
+    "proc": "P1",
+    "assertion": "截止性",
+    "key_controls": "DC-04"
+   },
+   {
+    "proc": "P1",
+    "assertion": "权利义务",
+    "key_controls": "DC-05、DC-06"
+   },
+   {
+    "proc": "P2",
+    "assertion": "存在性",
+    "key_controls": "IC-05"
+   },
+   {
+    "proc": "P2",
+    "assertion": "准确性",
+    "key_controls": "IC-02、IC-05"
+   },
+   {
+    "proc": "P2",
+    "assertion": "权利义务",
+    "key_controls": "IC-05"
+   },
+   {
+    "proc": "P3",
+    "assertion": "存在性",
+    "key_controls": "FX-01、FX-03、FX-06"
+   },
+   {
+    "proc": "P3",
+    "assertion": "准确性",
+    "key_controls": "FX-01、FX-06"
+   },
+   {
+    "proc": "P3",
+    "assertion": "完整性",
+    "key_controls": "FX-01"
+   },
+   {
+    "proc": "P3",
+    "assertion": "权利义务",
+    "key_controls": "FX-03、FX-04"
+   },
+   {
+    "proc": "P4",
+    "assertion": "存在性",
+    "key_controls": "FP-03"
+   },
+   {
+    "proc": "P4",
+    "assertion": "准确性",
+    "key_controls": "FP-01、FP-05"
+   },
+   {
+    "proc": "P4",
+    "assertion": "完整性",
+    "key_controls": "FP-05"
+   },
+   {
+    "proc": "P4",
+    "assertion": "权利义务",
+    "key_controls": "FP-01、FP-03"
+   },
+   {
+    "proc": "P5",
+    "assertion": "完整性",
+    "key_controls": "TP-05"
+   },
+   {
+    "proc": "P5",
+    "assertion": "准确性",
+    "key_controls": "TP-02、TP-05"
+   },
+   {
+    "proc": "P5",
+    "assertion": "权利义务",
+    "key_controls": "TP-02"
+   },
+   {
+    "proc": "P7",
+    "assertion": "存在性",
+    "key_controls": "XB-02、XB-07"
+   },
+   {
+    "proc": "P7",
+    "assertion": "完整性",
+    "key_controls": "XB-04"
+   },
+   {
+    "proc": "P7",
+    "assertion": "准确性",
+    "key_controls": "XB-04、XB-05、XB-07"
+   },
+   {
+    "proc": "P7",
+    "assertion": "权利义务",
+    "key_controls": "XB-02、XB-03、XB-05、XB-06"
+   },
+   {
+    "proc": "P8",
+    "assertion": "存在性",
+    "key_controls": "XS-03"
+   },
+   {
+    "proc": "P8",
+    "assertion": "权利义务",
+    "key_controls": "XS-03"
+   }
+  ]
+ },
+ "test_frequency": {
+  "half_year": 19,
+  "year": 5,
+  "yearly_controls": [
+   "DC-04",
+   "DC-05",
+   "FX-04",
+   "XB-03",
+   "XB-06"
+  ]
+ },
+ "defects": {
+  "total": 11,
+  "by_severity": {
+   "重大": [
+    "FX-01",
+    "XB-02",
+    "XB-04"
+   ],
+   "重要": [
+    "DC-01",
+    "DC-03",
+    "FP-01",
+    "IC-02",
+    "TP-02"
+   ],
+   "一般": [
+    "FX-07",
+    "IC-04",
+    "TP-04"
+   ]
+  },
+  "key_controls": [
+   "DC-01",
+   "DC-03",
+   "FP-01",
+   "FX-01",
+   "IC-02",
+   "TP-02",
+   "XB-02",
+   "XB-04"
+  ],
+  "aux_controls": [
+   "FX-07",
+   "IC-04",
+   "TP-04"
+  ],
+  "defect_ids": {
+   "DC-01": "IC-2025-101",
+   "DC-03": "IC-2025-102",
+   "IC-02": "IC-2025-103",
+   "IC-04": "IC-2025-104",
+   "FX-01": "IC-2025-105",
+   "FX-07": "IC-2025-106",
+   "FP-01": "IC-2025-107",
+   "TP-02": "IC-2025-108",
+   "TP-04": "IC-2025-109",
+   "XB-02": "IC-2025-110",
+   "XB-04": "IC-2025-111"
+  }
+ }
+}

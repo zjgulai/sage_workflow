@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "tid": "7709037538661338923",
+    "baseline_date": "2026-02-26",
+    "snapshot_date": "2026-02-27",
+    "page_window": "2026-03-01~2026-03-08",
+    "page_uv": 200000,
+    "scenario": "品类页三组件规则联动：CP-01券/RK-01榜单/ST-01紧张标",
+    "differentiation": "单品类页SKU级联动口径；非全站楼层排期、非首页大促版、无A/B分流"
+  },
+  "sku_pool": {
+    "total": 24,
+    "whitelist_yes": 22,
+    "whitelist_no": [
+      "DB-O01",
+      "DB-O02"
+    ],
+    "cover_bands": {
+      "ge15": 10,
+      "b10_15": 7,
+      "lt10": 5
+    }
+  },
+  "ranking": {
+    "candidates": 10,
+    "top8": [
+      "DB-M01",
+      "DB-S01",
+      "DB-S02",
+      "DB-M02",
+      "DB-XL01",
+      "DB-NB01",
+      "DB-XL02",
+      "DB-NB02"
+    ],
+    "reserve": [
+      [
+        "DB-XXL01",
+        52150
+      ],
+      [
+        "DB-P01",
+        38640
+      ]
+    ],
+    "gmv30": {
+      "DB-M01": 172220,
+      "DB-S01": 130680,
+      "DB-S02": 117720,
+      "DB-M02": 116620,
+      "DB-XL01": 92880,
+      "DB-NB01": 79210,
+      "DB-XL02": 70890,
+      "DB-NB02": 65340,
+      "DB-XXL01": 52150,
+      "DB-P01": 38640
+    }
+  },
+  "coupon": {
+    "eligible": [
+      "DB-S02",
+      "DB-M01",
+      "DB-M02",
+      "DB-XL01",
+      "DB-XL02",
+      "DB-XXL01",
+      "DB-XXL02",
+      "DB-G01",
+      "DB-G02",
+      "DB-G03",
+      "DB-T01",
+      "DB-T02"
+    ],
+    "eligible_count": 12,
+    "excluded_margin": [
+      [
+        "DB-NB01",
+        24.6
+      ],
+      [
+        "DB-NB02",
+        26.6
+      ],
+      [
+        "DB-S01",
+        26.6
+      ],
+      [
+        "DB-P01",
+        16.3
+      ],
+      [
+        "DB-P02",
+        20.3
+      ]
+    ],
+    "margin_min_pct": 28.000000000000004,
+    "cover_min_days": 10.0
+  },
+  "stress_tag": {
+    "tagged": [
+      {
+        "sku": "DB-S03",
+        "tag": "仅剩150件",
+        "cover": 4.2,
+        "stock": 150
+      },
+      {
+        "sku": "DB-L02",
+        "tag": "即将售罄",
+        "cover": 8.5,
+        "stock": 340
+      },
+      {
+        "sku": "DB-L03",
+        "tag": "仅剩180件",
+        "cover": 4.3,
+        "stock": 180
+      }
+    ],
+    "suppressed_transit": [
+      {
+        "sku": "DB-L01",
+        "eta": "2026-02-27",
+        "cover": 8.8
+      }
+    ],
+    "overstock_no_tag": [
+      {
+        "sku": "DB-B01",
+        "stock": 1500,
+        "cover": 7.5
+      }
+    ],
+    "dead_zone": [
+      "DB-B01",
+      "DB-L01"
+    ]
+  },
+  "linkage": {
+    "rank_inter_coupon": [
+      "DB-M01",
+      "DB-S02",
+      "DB-M02",
+      "DB-XL01",
+      "DB-XL02"
+    ],
+    "rank_no_coupon": [
+      "DB-S01",
+      "DB-NB01",
+      "DB-NB02"
+    ],
+    "stress_exclusive": true,
+    "same_card_multi_tag": false
+  },
+  "budget": {
+    "total": 150000,
+    "caps": {
+      "CP-01": 105000.0,
+      "RK-01": 30000.0,
+      "ST-01": 7500.0
+    },
+    "suggested": {
+      "CP-01": 112000,
+      "RK-01": 33000,
+      "ST-01": 5000
+    },
+    "final": {
+      "CP-01": 105000.0,
+      "RK-01": 30000.0,
+      "ST-01": 5000
+    },
+    "released": {
+      "CP-01": 7000.0,
+      "RK-01": 3000.0,
+      "ST-01": 0
+    },
+    "allocated": 140000.0,
+    "reserve": 10000.0,
+    "reserve_min": 7500
+  },
+  "coupon_estimate": {
+    "page_uv": 200000,
+    "claim_rate": 0.04,
+    "issued": 8000,
+    "redeem_rate": 0.42,
+    "redeemed": 3360,
+    "avg_face": 30.0,
+    "cost": 100800.0,
+    "budget_cap": 105000.0,
+    "utilization_pct": 96.0
+  },
+  "exposure": {
+    "f2_exposure": 184000,
+    "f3_exposure": 156000,
+    "cpn_clicks": 9200,
+    "rank_clicks": 4992,
+    "st_card_exposure": 6000,
+    "st_clicks": 216,
+    "st_clicks_normal": 168,
+    "st_uplift_clicks": 48
+  }
+}

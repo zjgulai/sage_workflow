@@ -1,0 +1,440 @@
+{
+  "tid": "7709037467470843684",
+  "snapshot": "2025-12-13 10:00 CST",
+  "currency": "CNY",
+  "total_orders": 54,
+  "total_gmv": 49466,
+  "archived_total_cnt": 45,
+  "archived_total_pct": 83.3,
+  "archived_total_gmv": 41984,
+  "archived_exact_cnt": 37,
+  "archived_exact_gmv": 30654,
+  "archived_fixed_cnt": 8,
+  "archived_fixed_gmv": 11330,
+  "pending_cnt": 9,
+  "pending_pct": 16.7,
+  "pending_gmv": 7482,
+  "pending_oids": [
+    "EXC-D12-007",
+    "EXC-D12-011",
+    "EXC-D12-017",
+    "EXC-D12-021",
+    "EXC-D12-026",
+    "EXC-D12-031",
+    "EXC-D12-037",
+    "EXC-D12-046",
+    "EXC-D12-052"
+  ],
+  "miscoded_cnt": 11,
+  "miscoded_pct": 20.4,
+  "miscoded_gmv": 14185,
+  "miscoded_oids": [
+    "EXC-D12-006",
+    "EXC-D12-009",
+    "EXC-D12-020",
+    "EXC-D12-021",
+    "EXC-D12-025",
+    "EXC-D12-035",
+    "EXC-D12-036",
+    "EXC-D12-042",
+    "EXC-D12-043",
+    "EXC-D12-046",
+    "EXC-D12-052"
+  ],
+  "miscoded_by_type": {
+    "责任转嫁误报": 4,
+    "同大类错码": 3,
+    "跨大类误报": 4
+  },
+  "miscoded_and_pending_cnt": 3,
+  "miscoded_and_pending_oids": [
+    "EXC-D12-021",
+    "EXC-D12-046",
+    "EXC-D12-052"
+  ],
+  "compound_cnt": 12,
+  "compound_pct": 22.2,
+  "compound_gmv": 11781,
+  "compound_oids": [
+    "EXC-D12-005",
+    "EXC-D12-008",
+    "EXC-D12-013",
+    "EXC-D12-015",
+    "EXC-D12-022",
+    "EXC-D12-026",
+    "EXC-D12-034",
+    "EXC-D12-040",
+    "EXC-D12-042",
+    "EXC-D12-047",
+    "EXC-D12-048",
+    "EXC-D12-052"
+  ],
+  "high_value_cnt": 11,
+  "high_value_gmv": 20684,
+  "high_value_gmv_pct": 41.8,
+  "high_value_oids": [
+    "EXC-D12-005",
+    "EXC-D12-006",
+    "EXC-D12-009",
+    "EXC-D12-012",
+    "EXC-D12-013",
+    "EXC-D12-017",
+    "EXC-D12-020",
+    "EXC-D12-035",
+    "EXC-D12-048",
+    "EXC-D12-049",
+    "EXC-D12-054"
+  ],
+  "internal_cnt": 43,
+  "internal_pct": 79.6,
+  "internal_gmv": 45616,
+  "internal_gmv_pct": 92.2,
+  "external_cnt": 11,
+  "external_pct": 20.4,
+  "external_gmv": 3850,
+  "external_gmv_pct": 7.8,
+  "dup_charge_total_amt": 3390.0,
+  "by_l1": {
+    "PAY": {
+      "name": "支付交易异常",
+      "count": 13,
+      "count_pct": 24.1,
+      "gmv": 15051,
+      "gmv_pct": 30.4,
+      "miscoded": 2,
+      "pending": 2,
+      "compound": 3,
+      "high_value": 5
+    },
+    "INV": {
+      "name": "库存与锁库异常",
+      "count": 14,
+      "count_pct": 25.9,
+      "gmv": 12920,
+      "gmv_pct": 26.1,
+      "miscoded": 3,
+      "pending": 3,
+      "compound": 3,
+      "high_value": 2
+    },
+    "ADR": {
+      "name": "收货地址与信息异常",
+      "count": 10,
+      "count_pct": 18.5,
+      "gmv": 6037,
+      "gmv_pct": 12.2,
+      "miscoded": 2,
+      "pending": 2,
+      "compound": 1,
+      "high_value": 1
+    },
+    "LCL": {
+      "name": "同城达履约与运力异常",
+      "count": 10,
+      "count_pct": 18.5,
+      "gmv": 6892,
+      "gmv_pct": 13.9,
+      "miscoded": 3,
+      "pending": 1,
+      "compound": 3,
+      "high_value": 0
+    },
+    "PRM": {
+      "name": "促销价格与活动配置异常",
+      "count": 7,
+      "count_pct": 13.0,
+      "gmv": 8566,
+      "gmv_pct": 17.3,
+      "miscoded": 1,
+      "pending": 1,
+      "compound": 2,
+      "high_value": 3
+    }
+  },
+  "by_l3": {
+    "PAY-01-01": {
+      "l1": "PAY",
+      "l3_name": "支付超时未付款（客户侧未完成支付）",
+      "resp_dept": "客户自因",
+      "count": 4,
+      "gmv": 1610,
+      "pending": 0,
+      "miscoded": 0,
+      "sec_hits": 0
+    },
+    "PAY-01-02": {
+      "l1": "PAY",
+      "l3_name": "支付网关回调超时/失败（已扣未入账）",
+      "resp_dept": "技术研发部（支付网关组）",
+      "count": 4,
+      "gmv": 5754,
+      "pending": 1,
+      "miscoded": 1,
+      "sec_hits": 0
+    },
+    "PAY-02-01": {
+      "l1": "PAY",
+      "l3_name": "重复扣款/支付状态冲突",
+      "resp_dept": "技术研发部（支付网关组）",
+      "count": 3,
+      "gmv": 3390,
+      "pending": 1,
+      "miscoded": 1,
+      "sec_hits": 0
+    },
+    "PAY-03-01": {
+      "l1": "PAY",
+      "l3_name": "大促风控规则拦截/误拦",
+      "resp_dept": "交易风控组",
+      "count": 2,
+      "gmv": 4297,
+      "pending": 0,
+      "miscoded": 0,
+      "sec_hits": 1
+    },
+    "INV-01-01": {
+      "l1": "INV",
+      "l3_name": "大促并发超卖/可售库存不足",
+      "resp_dept": "供应链中心（库存计划组）",
+      "count": 6,
+      "gmv": 5816,
+      "pending": 1,
+      "miscoded": 0,
+      "sec_hits": 1
+    },
+    "INV-01-02": {
+      "l1": "INV",
+      "l3_name": "OMS锁库超时/接口同步延迟",
+      "resp_dept": "技术研发部（OMS中台组）",
+      "count": 4,
+      "gmv": 4858,
+      "pending": 1,
+      "miscoded": 2,
+      "sec_hits": 1
+    },
+    "INV-02-01": {
+      "l1": "INV",
+      "l3_name": "门店实物盘亏/同城仓账实不符",
+      "resp_dept": "零售门店运营部",
+      "count": 4,
+      "gmv": 2246,
+      "pending": 1,
+      "miscoded": 1,
+      "sec_hits": 0
+    },
+    "ADR-01-01": {
+      "l1": "ADR",
+      "l3_name": "收货地址缺失/省市区不匹配",
+      "resp_dept": "客户自因",
+      "count": 4,
+      "gmv": 1161,
+      "pending": 1,
+      "miscoded": 0,
+      "sec_hits": 3
+    },
+    "ADR-01-02": {
+      "l1": "ADR",
+      "l3_name": "收货人手机号空号/无法联系",
+      "resp_dept": "客户自因",
+      "count": 3,
+      "gmv": 1079,
+      "pending": 0,
+      "miscoded": 0,
+      "sec_hits": 1
+    },
+    "ADR-02-01": {
+      "l1": "ADR",
+      "l3_name": "偏远/超区地址前端未配置拦截",
+      "resp_dept": "渠道运营中心",
+      "count": 3,
+      "gmv": 3797,
+      "pending": 1,
+      "miscoded": 2,
+      "sec_hits": 0
+    },
+    "LCL-01-01": {
+      "l1": "LCL",
+      "l3_name": "同城达高峰运力熔断/骑手超时无人接单",
+      "resp_dept": "同城履约调度组",
+      "count": 4,
+      "gmv": 2590,
+      "pending": 0,
+      "miscoded": 0,
+      "sec_hits": 3
+    },
+    "LCL-01-02": {
+      "l1": "LCL",
+      "l3_name": "门店拣货打包超时导致同城达延误",
+      "resp_dept": "零售门店运营部",
+      "count": 4,
+      "gmv": 3017,
+      "pending": 0,
+      "miscoded": 2,
+      "sec_hits": 1
+    },
+    "LCL-02-01": {
+      "l1": "LCL",
+      "l3_name": "同城达超距下单（>5.0km）前端未拦截",
+      "resp_dept": "渠道运营中心",
+      "count": 2,
+      "gmv": 1285,
+      "pending": 1,
+      "miscoded": 1,
+      "sec_hits": 0
+    },
+    "PRM-01-01": {
+      "l1": "PRM",
+      "l3_name": "双12满减/优惠券叠加配置错误致低价锁单",
+      "resp_dept": "渠道运营中心",
+      "count": 4,
+      "gmv": 5753,
+      "pending": 0,
+      "miscoded": 0,
+      "sec_hits": 0
+    },
+    "PRM-01-02": {
+      "l1": "PRM",
+      "l3_name": "赠品SKU缺货/错绑导致主单卡单",
+      "resp_dept": "商品运营中心",
+      "count": 3,
+      "gmv": 2813,
+      "pending": 1,
+      "miscoded": 1,
+      "sec_hits": 1
+    }
+  },
+  "by_channel": {
+    "天猫旗舰店": {
+      "count": 14,
+      "count_pct": 25.9,
+      "gmv": 18199,
+      "gmv_pct": 36.8,
+      "miscoded": 4,
+      "pending": 2
+    },
+    "微信小程序商城": {
+      "count": 13,
+      "count_pct": 24.1,
+      "gmv": 12168,
+      "gmv_pct": 24.6,
+      "miscoded": 1,
+      "pending": 1
+    },
+    "京东旗舰店": {
+      "count": 11,
+      "count_pct": 20.4,
+      "gmv": 8951,
+      "gmv_pct": 18.1,
+      "miscoded": 2,
+      "pending": 3
+    },
+    "SH-S01同城达": {
+      "count": 9,
+      "count_pct": 16.7,
+      "gmv": 6662,
+      "gmv_pct": 13.5,
+      "miscoded": 4,
+      "pending": 1
+    },
+    "CD-S01同城达": {
+      "count": 7,
+      "count_pct": 13.0,
+      "gmv": 3486,
+      "gmv_pct": 7.0,
+      "miscoded": 0,
+      "pending": 2
+    }
+  },
+  "by_dept": {
+    "渠道运营中心": {
+      "resp_type": "内部责任",
+      "count": 9,
+      "count_pct": 16.7,
+      "gmv": 10835,
+      "gmv_pct": 21.9,
+      "archived_gmv": 9317,
+      "pending_gmv": 1518,
+      "pending_cnt": 2
+    },
+    "技术研发部（支付网关组）": {
+      "resp_type": "内部责任",
+      "count": 7,
+      "count_pct": 13.0,
+      "gmv": 9144,
+      "gmv_pct": 18.5,
+      "archived_gmv": 7443,
+      "pending_gmv": 1701,
+      "pending_cnt": 2
+    },
+    "供应链中心（库存计划组）": {
+      "resp_type": "内部责任",
+      "count": 6,
+      "count_pct": 11.1,
+      "gmv": 5816,
+      "gmv_pct": 11.8,
+      "archived_gmv": 4298,
+      "pending_gmv": 1518,
+      "pending_cnt": 1
+    },
+    "零售门店运营部": {
+      "resp_type": "内部责任",
+      "count": 8,
+      "count_pct": 14.8,
+      "gmv": 5263,
+      "gmv_pct": 10.6,
+      "archived_gmv": 4866,
+      "pending_gmv": 397,
+      "pending_cnt": 1
+    },
+    "技术研发部（OMS中台组）": {
+      "resp_type": "内部责任",
+      "count": 4,
+      "count_pct": 7.4,
+      "gmv": 4858,
+      "gmv_pct": 9.8,
+      "archived_gmv": 3520,
+      "pending_gmv": 1338,
+      "pending_cnt": 1
+    },
+    "交易风控组": {
+      "resp_type": "内部责任",
+      "count": 2,
+      "count_pct": 3.7,
+      "gmv": 4297,
+      "gmv_pct": 8.7,
+      "archived_gmv": 4297,
+      "pending_gmv": 0,
+      "pending_cnt": 0
+    },
+    "客户自因": {
+      "resp_type": "外部/客户自因",
+      "count": 11,
+      "count_pct": 20.4,
+      "gmv": 3850,
+      "gmv_pct": 7.8,
+      "archived_gmv": 3598,
+      "pending_gmv": 252,
+      "pending_cnt": 1
+    },
+    "商品运营中心": {
+      "resp_type": "内部责任",
+      "count": 3,
+      "count_pct": 5.6,
+      "gmv": 2813,
+      "gmv_pct": 5.7,
+      "archived_gmv": 2055,
+      "pending_gmv": 758,
+      "pending_cnt": 1
+    },
+    "同城履约调度组": {
+      "resp_type": "内部责任",
+      "count": 4,
+      "count_pct": 7.4,
+      "gmv": 2590,
+      "gmv_pct": 5.2,
+      "archived_gmv": 2590,
+      "pending_gmv": 0,
+      "pending_cnt": 0
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "tid": "7709037488169864996",
+  "entity": "棉朵BloomBaby",
+  "generated": 2026,
+  "history_period": "2025-01~2025-12",
+  "target_period": "2026-01~2026-12",
+  "dealers": 12,
+  "regions": 7,
+  "categories": 6,
+  "monthly_detail_rows": 144,
+  "total_sales_12m": 148000000.0,
+  "total_base_target": 166756263.25,
+  "total_challenge_target": 174218987.95,
+  "base_growth_overall": 0.12673150844594594,
+  "chal_growth_overall": 0.044752290286164106,
+  "avg_base_target": 13896355.270833334,
+  "dealer_base_targets": {
+    "D01": 21348258.4,
+    "D02": 14869406.55,
+    "D03": 23785740.92,
+    "D04": 10889102.92,
+    "D05": 19408694.21,
+    "D06": 13062063.75,
+    "D07": 11867189.42,
+    "D08": 10125870.74,
+    "D09": 14581435.0,
+    "D10": 11358086.85,
+    "D11": 7377636.85,
+    "D12": 8082777.64
+  },
+  "dealer_base_growth_rates": {
+    "D01": 0.14775582805457066,
+    "D02": 0.1264701934801786,
+    "D03": 0.16028004512042365,
+    "D04": 0.11113295103455285,
+    "D05": 0.12841245403801188,
+    "D06": 0.10695455472164643,
+    "D07": 0.13020851641591596,
+    "D08": 0.10063812416780295,
+    "D09": 0.13917460903691117,
+    "D10": 0.11353792692331792,
+    "D11": 0.08494659496281617,
+    "D12": 0.09226724932308417
+  },
+  "dealer_verdicts": {
+    "D01": "可行",
+    "D02": "可行",
+    "D03": "可行",
+    "D04": "可行",
+    "D05": "可行",
+    "D06": "关注",
+    "D07": "可行",
+    "D08": "关注",
+    "D09": "可行",
+    "D10": "关注",
+    "D11": "高风险",
+    "D12": "高风险"
+  },
+  "check_counts": {
+    "通过": 49,
+    "预警": 8,
+    "不通过": 3
+  },
+  "verdict_counts": {
+    "可行": 7,
+    "关注": 3,
+    "高风险": 2
+  },
+  "region_base_shares": {
+    "华东": 0.21718923322059988,
+    "华南": 0.2079372802208675,
+    "华北": 0.19471987034945748,
+    "华中": 0.13188746096467835,
+    "西南": 0.1555535087225577,
+    "东北": 0.04424203748760843,
+    "西北": 0.048470609034230686
+  },
+  "region_bias": {
+    "华东": -0.009452317730407798,
+    "华南": -0.007918960089856127,
+    "华北": 8.418714086923265e-05,
+    "华中": 0.006664503422462266,
+    "西南": -0.0003750781850420448,
+    "东北": 0.005701638414445017,
+    "西北": 0.0052960270275294544
+  },
+  "region_verdicts": {
+    "华东": "正常",
+    "华南": "正常",
+    "华北": "正常",
+    "华中": "正常",
+    "西南": "正常",
+    "东北": "正常",
+    "西北": "正常"
+  },
+  "company_cat_targets": {
+    "DIAPER": 39375810.09,
+    "MILK": 37044452.78,
+    "CARE": 25184192.13,
+    "FEED": 21760574.54,
+    "SLEEP": 20178394.53,
+    "TOY": 23212839.17
+  },
+  "company_cat_shares": {
+    "DIAPER": 0.236128,
+    "MILK": 0.222147,
+    "CARE": 0.151024,
+    "FEED": 0.130493,
+    "SLEEP": 0.121005,
+    "TOY": 0.139202
+  },
+  "month_weights": [
+    0.076997,
+    0.07051,
+    0.074286,
+    0.076892,
+    0.081318,
+    0.087702,
+    0.071455,
+    0.081706,
+    0.08475,
+    0.093925,
+    0.106174,
+    0.094285
+  ],
+  "quarter_weights": [
+    0.221793,
+    0.245912,
+    0.237911,
+    0.294384
+  ],
+  "boundary_cases": {
+    "pay_eq_0.93_pass": [
+      "D02",
+      "D04"
+    ],
+    "f3_near_warn": [
+      "D10"
+    ],
+    "d12_f5_near_pass": "D12"
+  },
+  "attachments": [
+    "附件01_经销商销售目标设定任务总账.xlsx",
+    "附件02_经销商近12月销售明细台账.xlsx",
+    "附件03_经销商经营指标画像表.xlsx",
+    "附件04_品类结构与区域潜力数据.xlsx",
+    "附件05_目标设定规则与可行性校验规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_经销商年度销售目标设定底稿.xlsx",
+  "assertions": {
+    "dealers_eq_12": true,
+    "regions_eq_7": true,
+    "cats_eq_6": true,
+    "monthly_rows_eq_144": true,
+    "month_sales_close_per_dealer": true,
+    "company_sales_eq_148m": true,
+    "cat_shares_sum_1": true,
+    "month_weights_sum_1": true,
+    "quarter_weights_sum_1": true,
+    "base_total_eq_sum": true,
+    "chal_total_eq_sum": true,
+    "period_q_close": true,
+    "period_m_close": true,
+    "cat_close": true,
+    "region_base_share_sum_1": true,
+    "company_cat_exact": true,
+    "high_risk_two": true,
+    "ok_seven": true,
+    "d11_high_risk": true,
+    "d12_high_risk": true,
+    "d11_f4_f5_fail": true,
+    "d12_f3_fail": true,
+    "pay_boundary_two": true,
+    "avg_growth_10pct": true,
+    "base_growth_in_band": true,
+    "chal_growth_in_band": true,
+    "all_period_verdicts_closed": true,
+    "all_cat_verdicts_closed": true,
+    "all_chk_verdicts_match": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 974,
+    "cached_formula_nodes": 974,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

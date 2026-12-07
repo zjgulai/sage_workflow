@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "tid": "7709037442859110207",
+    "brand": "棉朵BloomBaby",
+    "baseline_date": "2025-12-15",
+    "report_due": "2025-12-22",
+    "supply_window": "2026-02-01~2026-12-31",
+    "correction_deadline": "2026-01-05",
+    "warn_days": 120,
+    "min_reg_capital": 1000,
+    "min_age_years": 3,
+    "insured_diff_limit": 0.2,
+    "water_coeff": {
+      "米粉": 3.5,
+      "果泥": 5.0,
+      "磨牙饼干": 2.0
+    }
+  },
+  "factories": {
+    "total": 11,
+    "pass": [
+      "FAC-01",
+      "FAC-02",
+      "FAC-11"
+    ],
+    "correction": [
+      "FAC-03",
+      "FAC-04",
+      "FAC-06"
+    ],
+    "veto": [
+      "FAC-05",
+      "FAC-07",
+      "FAC-08",
+      "FAC-09",
+      "FAC-10"
+    ],
+    "counts": {
+      "pass": 3,
+      "correction": 3,
+      "veto": 5
+    }
+  },
+  "certs": {
+    "total": 33,
+    "biz_valid": 11,
+    "sc_valid": 10,
+    "pe_valid": 11,
+    "official_valid_total": 32,
+    "expired": 0,
+    "warning": [
+      {
+        "factory": "FAC-03",
+        "cert": "排污许可证",
+        "days": 103
+      },
+      {
+        "factory": "FAC-06",
+        "cert": "SC证",
+        "days": 111
+      }
+    ],
+    "forged_or_invalid": {
+      "FAC-07": "SC证查无证号"
+    }
+  },
+  "scope": {
+    "biz_scope_full": 10,
+    "biz_scope_gap": {
+      "FAC-05": [
+        "果泥"
+      ]
+    },
+    "semantic_hit_cases": {
+      "FAC-02": "特殊膳食食品覆盖米粉/磨牙饼干",
+      "FAC-11": "特殊膳食食品+饼干覆盖全品类"
+    },
+    "sc_declared_full": 10,
+    "sc_valid_scope_full": 9,
+    "sc_scope_gap": {
+      "FAC-08": [
+        "婴幼儿罐装辅助食品"
+      ]
+    }
+  },
+  "capacity_pollution": {
+    "match_count": 10,
+    "total_capacity": 70000,
+    "total_water_required": 272000,
+    "total_quota": 353000,
+    "mismatch": {
+      "FAC-09": {
+        "required": 34000,
+        "quota": 22000,
+        "gap": 12000,
+        "ratio_pct": 154.5
+      }
+    }
+  },
+  "threshold": {
+    "age_ok": 10,
+    "reg_ok": 11,
+    "fac10_age_years": 1.49
+  },
+  "evidence": {
+    "insured_diff_over": [
+      {
+        "factory": "FAC-04",
+        "declared": 156,
+        "public": 118,
+        "diff_rate_pct": 24.4
+      }
+    ],
+    "undisclosed_minor": 1,
+    "undisclosed_major": 0,
+    "biz_exception": 0,
+    "dishonest": 0
+  },
+  "correction_items": {
+    "FAC-03": [
+      "C-EXP"
+    ],
+    "FAC-04": [
+      "C-INFO",
+      "C-INFO"
+    ],
+    "FAC-06": [
+      "C-EXP"
+    ]
+  },
+  "veto_items": {
+    "FAC-05": [
+      "V3"
+    ],
+    "FAC-07": [
+      "V1"
+    ],
+    "FAC-08": [
+      "V3"
+    ],
+    "FAC-09": [
+      "V4"
+    ],
+    "FAC-10": [
+      "V5"
+    ]
+  }
+}

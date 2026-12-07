@@ -1,0 +1,866 @@
+{
+ "tid": "7709037446717411108",
+ "entity": "棉朵BloomBaby",
+ "legal_entity": "棉朵（上海）母婴科技有限公司",
+ "batch": "2026-11开业系统联调",
+ "generated_date": "2026-12-03",
+ "scenario": "门店开业筹备工作流>验证门店系统链路：两家待开业门店（徐汇滨江2026-11-20/静安寺2026-11-27）四链路48条联调用例五维判定+异常注入事件核验+灰度回退演练+整改闭环与开业风险敞口",
+ "test_window": {
+  "start": "2026-11-02",
+  "end": "2026-11-13",
+  "track_date": "2026-11-19",
+  "observe_days": 7
+ },
+ "thresholds": {
+  "links": {
+   "POS收银链路": {
+    "p95_ms": 600,
+    "recover_sla_s": 30,
+    "faults": [
+     "断网离线收银",
+     "小票打印机断连",
+     "挂单超时",
+     "退单并发冲突",
+     "班结数据延迟"
+    ]
+   },
+   "库存同步链路": {
+    "p95_ms": 900,
+    "recover_sla_s": 45,
+    "faults": [
+     "库存同步延迟",
+     "负库存并发扣减",
+     "盘点差异回写",
+     "效期批次同步失败",
+     "调拨单同步丢失"
+    ]
+   },
+   "会员系统链路": {
+    "p95_ms": 700,
+    "recover_sla_s": 40,
+    "faults": [
+     "会员积分延迟入账",
+     "储值扣款超时",
+     "优惠券核销并发",
+     "等级权益不同步",
+     "会员识别失败"
+    ]
+   },
+   "支付通道链路": {
+    "p95_ms": 800,
+    "recover_sla_s": 60,
+    "faults": [
+     "支付回调丢失",
+     "退款原路失败",
+     "三方通道超时",
+     "日终对账文件延迟",
+     "支付重复回调"
+    ]
+   }
+  },
+  "exec_per_case": 200,
+  "roll_drills_per_case": 20,
+  "grade_rules": {
+   "FUNC": "失败率0/≤1%/≤5%/>5% → 一致/轻微/重大/阻断",
+   "CONS": "偏差0/≤2/≤5/≥6笔 → 一致/轻微/重大/阻断",
+   "RECOV": "恢复耗时≤1×/≤2×/≤4×SLA、>4×或未恢复 → 一致/轻微/重大/阻断",
+   "PERF": "P95≤阈值/≤1.2×/≤1.5×/>1.5× → 一致/轻微/重大/阻断",
+   "ROLL": "通过率100%/≥90%/≥75%/<75% → 一致/轻微/重大/阻断"
+  },
+  "failure_rate_by_grade": {
+   "一致": "0",
+   "轻微": "0.005",
+   "重大": "0.02",
+   "阻断": "0.08"
+  },
+  "correction_sla_days": {
+   "轻微": 7,
+   "重大": 3,
+   "阻断": 1
+  },
+  "review_sla_days": {
+   "轻微": 2,
+   "重大": 1,
+   "阻断": 1
+  }
+ },
+ "batch_scope": {
+  "stores": [
+   {
+    "id": "ST-A",
+    "name": "棉朵BloomBaby上海徐汇滨江店",
+    "open_date": "2026-11-20",
+    "daily_wan": {
+     "POS收银链路": "15.60",
+     "库存同步链路": "9.80",
+     "会员系统链路": "7.20",
+     "支付通道链路": "17.40"
+    }
+   },
+   {
+    "id": "ST-B",
+    "name": "棉朵BloomBaby上海静安寺店",
+    "open_date": "2026-11-27",
+    "daily_wan": {
+     "POS收银链路": "8.30",
+     "库存同步链路": "5.40",
+     "会员系统链路": "4.10",
+     "支付通道链路": "9.60"
+    }
+   }
+  ],
+  "links": [
+   "POS收银链路",
+   "库存同步链路",
+   "会员系统链路",
+   "支付通道链路"
+  ],
+  "total_cases": 48,
+  "injection_events": 98,
+  "cases_per_store_link": 6,
+  "test_types": [
+   "功能验证",
+   "功能验证",
+   "异常注入",
+   "功能验证",
+   "异常注入",
+   "回退演练"
+  ]
+ },
+ "grade_distribution": {
+  "counts": {
+   "轻微": 13,
+   "阻断": 5,
+   "一致": 20,
+   "重大": 10
+  },
+  "closure": true,
+  "rates": {
+   "一致": 0.416667,
+   "轻微": 0.270833,
+   "重大": 0.208333,
+   "阻断": 0.104167
+  },
+  "ids": {
+   "一致": [
+    "TC-004",
+    "TC-006",
+    "TC-013",
+    "TC-015",
+    "TC-017",
+    "TC-019",
+    "TC-020",
+    "TC-025",
+    "TC-027",
+    "TC-029",
+    "TC-032",
+    "TC-034",
+    "TC-036",
+    "TC-038",
+    "TC-041",
+    "TC-043",
+    "TC-045",
+    "TC-046",
+    "TC-047",
+    "TC-048"
+   ],
+   "轻微": [
+    "TC-001",
+    "TC-002",
+    "TC-007",
+    "TC-009",
+    "TC-011",
+    "TC-016",
+    "TC-018",
+    "TC-024",
+    "TC-026",
+    "TC-031",
+    "TC-035",
+    "TC-040",
+    "TC-044"
+   ],
+   "重大": [
+    "TC-005",
+    "TC-008",
+    "TC-010",
+    "TC-014",
+    "TC-022",
+    "TC-023",
+    "TC-028",
+    "TC-033",
+    "TC-037",
+    "TC-042"
+   ],
+   "阻断": [
+    "TC-003",
+    "TC-012",
+    "TC-021",
+    "TC-030",
+    "TC-039"
+   ]
+  }
+ },
+ "dimensions": {
+  "grade_counts": {
+   "FUNC": {
+    "一致": 41,
+    "轻微": 4,
+    "重大": 2,
+    "阻断": 1
+   },
+   "CONS": {
+    "一致": 39,
+    "轻微": 4,
+    "重大": 4,
+    "阻断": 1
+   },
+   "RECOV": {
+    "一致": 41,
+    "轻微": 5,
+    "重大": 1,
+    "阻断": 1
+   },
+   "PERF": {
+    "一致": 41,
+    "轻微": 3,
+    "重大": 3,
+    "阻断": 1
+   },
+   "ROLL": {
+    "一致": 42,
+    "轻微": 3,
+    "重大": 2,
+    "阻断": 1
+   }
+  },
+  "nonstd_items_per_dim": {
+   "FUNC": 7,
+   "CONS": 9,
+   "RECOV": 7,
+   "PERF": 7,
+   "ROLL": 6
+  },
+  "blocking_items_per_dim": {
+   "FUNC": 1,
+   "CONS": 1,
+   "RECOV": 1,
+   "PERF": 1,
+   "ROLL": 1
+  }
+ },
+ "blocking": {
+  "blocking_cases": [
+   "TC-003",
+   "TC-012",
+   "TC-021",
+   "TC-030",
+   "TC-039"
+  ],
+  "blocking_dim_cases": {
+   "FUNC": [
+    "TC-039"
+   ],
+   "CONS": [
+    "TC-003"
+   ],
+   "RECOV": [
+    "TC-012"
+   ],
+   "PERF": [
+    "TC-021"
+   ],
+   "ROLL": [
+    "TC-030"
+   ]
+  },
+  "unrecovered_events": [
+   "IE-0026"
+  ],
+  "over_sla_events": 6
+ },
+ "remediation": {
+  "correction_status_counts": {
+   "整改完成": 19,
+   "整改中": 4,
+   "整改逾期完成": 5
+  },
+  "closure_counts": {
+   "闭环": 15,
+   "整改中": 4,
+   "复核逾期": 3,
+   "待复核": 6
+  },
+  "rectification_overdue_count": 5,
+  "review_overdue_count": 3,
+  "closed_count": 15
+ },
+ "financial_wan": {
+  "exposure_total": 8.0108,
+  "exposure_by_store": {
+   "棉朵BloomBaby上海徐汇滨江店": 6.34095,
+   "棉朵BloomBaby上海静安寺店": 1.66985
+  },
+  "exposure_by_grade": {
+   "一致": 0.0,
+   "轻微": 0.7714,
+   "重大": 2.3226,
+   "阻断": 4.9168
+  },
+  "coverage_total": 77.41,
+  "reconciliation_difference": 0.0,
+  "observe_days": 7
+ },
+ "boundary_cases": {
+  "note": "恰压线判例：轻微/重大/阻断边界值用例",
+  "func_1pct_minor": "TC-001",
+  "func_5pct_major": "TC-005",
+  "func_6pct_block": "TC-039",
+  "cons_2_minor": "TC-002",
+  "cons_5_major": "TC-008",
+  "cons_6_block": "TC-003",
+  "recv_2x_minor": "TC-018",
+  "recv_4x_major": "TC-010",
+  "recv_unrecovered_block": "TC-012",
+  "perf_1_2x_minor": "TC-009",
+  "perf_1_5x_major": "TC-014",
+  "perf_1_6x_block": "TC-021",
+  "roll_90_minor": "TC-024",
+  "roll_75_major": "TC-022",
+  "roll_70_block": "TC-030"
+ },
+ "events": {
+  "total": 98,
+  "per_case_min": 2,
+  "per_case_max": 3,
+  "over_sla": 6,
+  "unrecovered": 1,
+  "by_link": {
+   "POS收银链路": 24,
+   "库存同步链路": 25,
+   "会员系统链路": 24,
+   "支付通道链路": 25
+  }
+ },
+ "formula_verification": {
+  "formula_cells": 1118,
+  "cached_formula_nodes": 1118,
+  "cache_errors": 0,
+  "semantic_errors": 0,
+  "zero_error": true,
+  "semantic_zero_error": true
+ },
+ "files": {
+  "attachments": [
+   "附件01_开业联调批次总账.xlsx",
+   "附件02_系统链路基准与验收阈值台账.xlsx",
+   "附件03_用例执行指标提取台账.xlsx",
+   "附件04_五维判定阻断整改SLA规则矩阵.xlsx",
+   "附件05_异常注入事件与回退演练台账.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_2026-11开业系统联调验证报告.xlsx",
+  "attachment_count": 5,
+  "deliverable_count": 1
+ },
+ "items": [
+  {
+   "case_id": "TC-001",
+   "store": "ST-A",
+   "link": "POS收银链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "2.50",
+   "expo_i": 0.08750000000000001
+  },
+  {
+   "case_id": "TC-002",
+   "store": "ST-A",
+   "link": "库存同步链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "整改中",
+   "coverage_wan": "1.57",
+   "expo_i": 0.054950000000000006
+  },
+  {
+   "case_id": "TC-003",
+   "store": "ST-A",
+   "link": "会员系统链路",
+   "overall_grade": "阻断",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "1.15",
+   "expo_i": 0.644
+  },
+  {
+   "case_id": "TC-004",
+   "store": "ST-A",
+   "link": "支付通道链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "2.78",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-005",
+   "store": "ST-A",
+   "link": "POS收银链路",
+   "overall_grade": "重大",
+   "deviation_count": 1,
+   "closure_status": "复核逾期",
+   "coverage_wan": "2.34",
+   "expo_i": 0.3276
+  },
+  {
+   "case_id": "TC-006",
+   "store": "ST-A",
+   "link": "库存同步链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.47",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-007",
+   "store": "ST-A",
+   "link": "会员系统链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "1.08",
+   "expo_i": 0.0378
+  },
+  {
+   "case_id": "TC-008",
+   "store": "ST-A",
+   "link": "支付通道链路",
+   "overall_grade": "重大",
+   "deviation_count": 1,
+   "closure_status": "整改中",
+   "coverage_wan": "2.61",
+   "expo_i": 0.36539999999999995
+  },
+  {
+   "case_id": "TC-009",
+   "store": "ST-A",
+   "link": "POS收银链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "2.81",
+   "expo_i": 0.09834999999999999
+  },
+  {
+   "case_id": "TC-010",
+   "store": "ST-A",
+   "link": "库存同步链路",
+   "overall_grade": "重大",
+   "deviation_count": 1,
+   "closure_status": "复核逾期",
+   "coverage_wan": "1.76",
+   "expo_i": 0.2464
+  },
+  {
+   "case_id": "TC-011",
+   "store": "ST-A",
+   "link": "会员系统链路",
+   "overall_grade": "轻微",
+   "deviation_count": 2,
+   "closure_status": "闭环",
+   "coverage_wan": "1.30",
+   "expo_i": 0.045500000000000006
+  },
+  {
+   "case_id": "TC-012",
+   "store": "ST-A",
+   "link": "支付通道链路",
+   "overall_grade": "阻断",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "3.13",
+   "expo_i": 1.7528000000000001
+  },
+  {
+   "case_id": "TC-013",
+   "store": "ST-A",
+   "link": "POS收银链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "2.18",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-014",
+   "store": "ST-A",
+   "link": "库存同步链路",
+   "overall_grade": "重大",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "1.37",
+   "expo_i": 0.19180000000000003
+  },
+  {
+   "case_id": "TC-015",
+   "store": "ST-A",
+   "link": "会员系统链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.01",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-016",
+   "store": "ST-A",
+   "link": "支付通道链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "2.44",
+   "expo_i": 0.0854
+  },
+  {
+   "case_id": "TC-017",
+   "store": "ST-A",
+   "link": "POS收银链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "2.65",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-018",
+   "store": "ST-A",
+   "link": "库存同步链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "整改中",
+   "coverage_wan": "1.67",
+   "expo_i": 0.05845
+  },
+  {
+   "case_id": "TC-019",
+   "store": "ST-A",
+   "link": "会员系统链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.22",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-020",
+   "store": "ST-A",
+   "link": "支付通道链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "2.96",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-021",
+   "store": "ST-A",
+   "link": "POS收银链路",
+   "overall_grade": "阻断",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "3.12",
+   "expo_i": 1.7472
+  },
+  {
+   "case_id": "TC-022",
+   "store": "ST-A",
+   "link": "库存同步链路",
+   "overall_grade": "重大",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "1.96",
+   "expo_i": 0.2744
+  },
+  {
+   "case_id": "TC-023",
+   "store": "ST-A",
+   "link": "会员系统链路",
+   "overall_grade": "重大",
+   "deviation_count": 2,
+   "closure_status": "闭环",
+   "coverage_wan": "1.44",
+   "expo_i": 0.2016
+  },
+  {
+   "case_id": "TC-024",
+   "store": "ST-A",
+   "link": "支付通道链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "整改中",
+   "coverage_wan": "3.48",
+   "expo_i": 0.12179999999999999
+  },
+  {
+   "case_id": "TC-025",
+   "store": "ST-B",
+   "link": "POS收银链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.33",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-026",
+   "store": "ST-B",
+   "link": "库存同步链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "0.86",
+   "expo_i": 0.030100000000000002
+  },
+  {
+   "case_id": "TC-027",
+   "store": "ST-B",
+   "link": "会员系统链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "0.66",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-028",
+   "store": "ST-B",
+   "link": "支付通道链路",
+   "overall_grade": "重大",
+   "deviation_count": 2,
+   "closure_status": "待复核",
+   "coverage_wan": "1.54",
+   "expo_i": 0.2156
+  },
+  {
+   "case_id": "TC-029",
+   "store": "ST-B",
+   "link": "POS收银链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.25",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-030",
+   "store": "ST-B",
+   "link": "库存同步链路",
+   "overall_grade": "阻断",
+   "deviation_count": 1,
+   "closure_status": "复核逾期",
+   "coverage_wan": "0.81",
+   "expo_i": 0.45360000000000006
+  },
+  {
+   "case_id": "TC-031",
+   "store": "ST-B",
+   "link": "会员系统链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "0.62",
+   "expo_i": 0.0217
+  },
+  {
+   "case_id": "TC-032",
+   "store": "ST-B",
+   "link": "支付通道链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.44",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-033",
+   "store": "ST-B",
+   "link": "POS收银链路",
+   "overall_grade": "重大",
+   "deviation_count": 2,
+   "closure_status": "待复核",
+   "coverage_wan": "1.49",
+   "expo_i": 0.2086
+  },
+  {
+   "case_id": "TC-034",
+   "store": "ST-B",
+   "link": "库存同步链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "0.97",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-035",
+   "store": "ST-B",
+   "link": "会员系统链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "闭环",
+   "coverage_wan": "0.74",
+   "expo_i": 0.0259
+  },
+  {
+   "case_id": "TC-036",
+   "store": "ST-B",
+   "link": "支付通道链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.73",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-037",
+   "store": "ST-B",
+   "link": "POS收银链路",
+   "overall_grade": "重大",
+   "deviation_count": 2,
+   "closure_status": "待复核",
+   "coverage_wan": "1.16",
+   "expo_i": 0.1624
+  },
+  {
+   "case_id": "TC-038",
+   "store": "ST-B",
+   "link": "库存同步链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "0.76",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-039",
+   "store": "ST-B",
+   "link": "会员系统链路",
+   "overall_grade": "阻断",
+   "deviation_count": 2,
+   "closure_status": "待复核",
+   "coverage_wan": "0.57",
+   "expo_i": 0.3192
+  },
+  {
+   "case_id": "TC-040",
+   "store": "ST-B",
+   "link": "支付通道链路",
+   "overall_grade": "轻微",
+   "deviation_count": 2,
+   "closure_status": "闭环",
+   "coverage_wan": "1.34",
+   "expo_i": 0.046900000000000004
+  },
+  {
+   "case_id": "TC-041",
+   "store": "ST-B",
+   "link": "POS收银链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.41",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-042",
+   "store": "ST-B",
+   "link": "库存同步链路",
+   "overall_grade": "重大",
+   "deviation_count": 2,
+   "closure_status": "待复核",
+   "coverage_wan": "0.92",
+   "expo_i": 0.1288
+  },
+  {
+   "case_id": "TC-043",
+   "store": "ST-B",
+   "link": "会员系统链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "0.70",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-044",
+   "store": "ST-B",
+   "link": "支付通道链路",
+   "overall_grade": "轻微",
+   "deviation_count": 1,
+   "closure_status": "待复核",
+   "coverage_wan": "1.63",
+   "expo_i": 0.05705
+  },
+  {
+   "case_id": "TC-045",
+   "store": "ST-B",
+   "link": "POS收银链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.66",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-046",
+   "store": "ST-B",
+   "link": "库存同步链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.08",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-047",
+   "store": "ST-B",
+   "link": "会员系统链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "0.82",
+   "expo_i": 0.0
+  },
+  {
+   "case_id": "TC-048",
+   "store": "ST-B",
+   "link": "支付通道链路",
+   "overall_grade": "一致",
+   "deviation_count": 0,
+   "closure_status": "无需闭环",
+   "coverage_wan": "1.92",
+   "expo_i": 0.0
+  }
+ ],
+ "assertions": {
+  "total_is_48": true,
+  "overall_grade_closure": true,
+  "overall_counts_match_plan": true,
+  "every_overall_grade_has_case": true,
+  "all_dimensions_have_blocking_cases": true,
+  "dimension_grade_closure": true,
+  "deviation_dimension_closure": true,
+  "events_count_is_98": true,
+  "unrecovered_events_is_1": true,
+  "event_case_recovery_closure": true,
+  "remediation_closure": true,
+  "exposure_closure": true,
+  "attachment_count_is_5": true,
+  "deliverable_count_is_1": true,
+  "formula_zero_error": true,
+  "formula_cache_count_matches": true,
+  "formula_semantics_zero_error": true,
+  "banned_token_scan_clean": true
+ }
+}

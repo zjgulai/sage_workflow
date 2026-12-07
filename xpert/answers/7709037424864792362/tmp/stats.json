@@ -1,0 +1,186 @@
+{
+ "task": {
+  "tid": "7709037424864792362",
+  "s3": "识别零售关键控制",
+  "meta_hit": true,
+  "brand": "棉朵BloomBaby",
+  "business": "同城即时零售「棉朵闪送」30分钟达"
+ },
+ "processes": {
+  "main_chain": [
+   "F1接单审核",
+   "F2取货交接核验",
+   "F3配送在途管控",
+   "F4签收确认",
+   "F5异常处理与赔付"
+  ],
+  "support": "F6履约数据统计",
+  "risk": {
+   "F1": "高",
+   "F2": "高",
+   "F3": "中",
+   "F4": "中",
+   "F5": "高",
+   "F6": "低"
+  }
+ },
+ "assertions": {
+  "total": 32,
+  "important": 20,
+  "general": 12,
+  "evaluated": 20,
+  "covered": 18,
+  "gaps": 2
+ },
+ "controls": {
+  "total": 36,
+  "key": 22,
+  "assist": 11,
+  "general": 3,
+  "key_ids": [
+   "OD-01",
+   "OD-02",
+   "OD-03",
+   "OD-05",
+   "OD-06",
+   "PK-01",
+   "PK-02",
+   "PK-03",
+   "PK-05",
+   "PK-06",
+   "PK-07",
+   "TR-01",
+   "TR-02",
+   "TR-06",
+   "DL-01",
+   "DL-03",
+   "DL-05",
+   "EX-01",
+   "EX-02",
+   "EX-03",
+   "EX-04",
+   "EX-06"
+  ],
+  "assist_ids": [
+   "OD-04",
+   "PK-04",
+   "TR-03",
+   "TR-04",
+   "TR-05",
+   "DL-02",
+   "DL-04",
+   "DL-06",
+   "DL-07",
+   "EX-05",
+   "EX-07"
+  ],
+  "general_ids": [
+   "DS-01",
+   "DS-02",
+   "DS-03"
+  ]
+ },
+ "key_by_process": {
+  "F1": [
+   "OD-01",
+   "OD-02",
+   "OD-03",
+   "OD-05",
+   "OD-06"
+  ],
+  "F2": [
+   "PK-01",
+   "PK-02",
+   "PK-03",
+   "PK-05",
+   "PK-06",
+   "PK-07"
+  ],
+  "F3": [
+   "TR-01",
+   "TR-02",
+   "TR-06"
+  ],
+  "F4": [
+   "DL-01",
+   "DL-03",
+   "DL-05"
+  ],
+  "F5": [
+   "EX-01",
+   "EX-02",
+   "EX-03",
+   "EX-04",
+   "EX-06"
+  ],
+  "F6": []
+ },
+ "fc_r03_downgrades": [
+  "OD-04",
+  "PK-04"
+ ],
+ "gaps": [
+  {
+   "process": "F3",
+   "assertion": "完整性",
+   "covering_assist": "TR-03"
+  },
+  {
+   "process": "F4",
+   "assertion": "完整性",
+   "covering_assist": "DL-04"
+  }
+ ],
+ "test_freq": {
+  "half_year": [
+   "OD-01",
+   "OD-02",
+   "PK-02",
+   "PK-03",
+   "PK-05",
+   "PK-06",
+   "TR-01",
+   "TR-06",
+   "DL-01",
+   "DL-03",
+   "EX-01",
+   "EX-04",
+   "EX-06"
+  ],
+  "yearly": [
+   "OD-03",
+   "OD-05",
+   "OD-06",
+   "PK-01",
+   "PK-07",
+   "TR-02",
+   "DL-05",
+   "EX-02",
+   "EX-03"
+  ]
+ },
+ "defects": {
+  "total": 5,
+  "ids": [
+   "OD-01",
+   "PK-01",
+   "PK-03",
+   "TR-02",
+   "EX-01"
+  ],
+  "all_key": true
+ },
+ "materiality": {
+  "overall": "¥8,000,000",
+  "performance": "¥6,000,000",
+  "trivial": "¥400,000",
+  "basis": "集团2024年度经审计收入¥800,000,000的1%/0.75%/5%",
+  "period": "2025年1-10月"
+ },
+ "business_rules": {
+  "rider_verify": "PK-01 骑手身份核验（人脸+工牌+授权范围，实时）",
+  "handover_photo": "PK-03 商品交接拍照留痕（四角+面单，按单，缺图不得签收）",
+  "timeout_comp": "EX-01 超时赔付自动核算（>15min赔¥3/单、>30min赔¥8/单；承诺时效30min达）",
+  "sign_code": "DL-01 签收码核验（6位动态码，单笔≥¥500须码+拍照双凭证）"
+ }
+}

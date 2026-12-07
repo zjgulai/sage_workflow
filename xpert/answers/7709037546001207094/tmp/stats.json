@@ -1,0 +1,309 @@
+{
+  "result_counts": {
+    "核验数据补正": 1,
+    "多路并行防护": 1,
+    "收银核对加强": 1,
+    "退换审批收紧": 1,
+    "高值品防护加强": 1,
+    "常规监控": 1
+  },
+  "result_ids": {
+    "核验数据补正": [
+      "S06"
+    ],
+    "多路并行防护": [
+      "S01"
+    ],
+    "收银核对加强": [
+      "S03"
+    ],
+    "退换审批收紧": [
+      "S04"
+    ],
+    "高值品防护加强": [
+      "S05"
+    ],
+    "常规监控": [
+      "S02"
+    ]
+  },
+  "result_pct6": {
+    "核验数据补正": "16.666667%",
+    "多路并行防护": "16.666667%",
+    "收银核对加强": "16.666667%",
+    "退换审批收紧": "16.666667%",
+    "高值品防护加强": "16.666667%",
+    "常规监控": "16.666667%"
+  },
+  "pass_count_distribution": {
+    "1": 1,
+    "6": 5
+  },
+  "candidate_distribution": {
+    "多路并行防护": 2,
+    "常规监控": 1,
+    "收银核对加强": 1,
+    "退换审批收紧": 1,
+    "高值品防护加强": 1
+  },
+  "issue_store_map": {
+    "issue_A": [
+      "S01",
+      "S03",
+      "S06"
+    ],
+    "issue_B": [
+      "S01",
+      "S04",
+      "S06"
+    ],
+    "issue_C": [
+      "S01",
+      "S05",
+      "S06"
+    ]
+  },
+  "tid": "7709037546001207094",
+  "generated_date": "2026-12-03",
+  "period": "2026-10-01至2026-10-31",
+  "base_date": "2026-11-02",
+  "cash_limit": 2000.0,
+  "discount_limit": 10,
+  "hv_cost_limit": 500.0,
+  "loss_rate_target": 0.0025,
+  "store_summary": {
+    "S01": {
+      "shop": "静安旗舰店",
+      "region": "静安区",
+      "result": "多路并行防护",
+      "candidate": "多路并行防护",
+      "issue_flags": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 6,
+      "failed_criteria": [],
+      "first_fail": "无",
+      "owner": "风控专员",
+      "sla_days": 7,
+      "priority": 2,
+      "loss_rate": "0.176367%"
+    },
+    "S02": {
+      "shop": "徐汇母婴店",
+      "region": "徐汇区",
+      "result": "常规监控",
+      "candidate": "常规监控",
+      "issue_flags": [
+        false,
+        false,
+        false
+      ],
+      "pass_count": 6,
+      "failed_criteria": [],
+      "first_fail": "无",
+      "owner": "运营经理",
+      "sla_days": 30,
+      "priority": 6,
+      "loss_rate": "0.040581%"
+    },
+    "S03": {
+      "shop": "浦东金桥店",
+      "region": "浦东新区",
+      "result": "收银核对加强",
+      "candidate": "收银核对加强",
+      "issue_flags": [
+        true,
+        false,
+        false
+      ],
+      "pass_count": 6,
+      "failed_criteria": [],
+      "first_fail": "无",
+      "owner": "收银主管",
+      "sla_days": 10,
+      "priority": 3,
+      "loss_rate": "0.040903%"
+    },
+    "S04": {
+      "shop": "杨浦五角场店",
+      "region": "杨浦区",
+      "result": "退换审批收紧",
+      "candidate": "退换审批收紧",
+      "issue_flags": [
+        false,
+        true,
+        false
+      ],
+      "pass_count": 6,
+      "failed_criteria": [],
+      "first_fail": "无",
+      "owner": "退换主管",
+      "sla_days": 10,
+      "priority": 4,
+      "loss_rate": "0.149630%"
+    },
+    "S05": {
+      "shop": "闵行店",
+      "region": "闵行区",
+      "result": "高值品防护加强",
+      "candidate": "高值品防护加强",
+      "issue_flags": [
+        false,
+        false,
+        true
+      ],
+      "pass_count": 6,
+      "failed_criteria": [],
+      "first_fail": "无",
+      "owner": "库存主管",
+      "sla_days": 14,
+      "priority": 5,
+      "loss_rate": "1.167073%"
+    },
+    "S06": {
+      "shop": "松江店",
+      "region": "松江区",
+      "result": "核验数据补正",
+      "candidate": "多路并行防护",
+      "issue_flags": [
+        true,
+        true,
+        true
+      ],
+      "pass_count": 1,
+      "failed_criteria": [
+        "C1",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "first_fail": "C1",
+      "owner": "门店运营经理",
+      "sla_days": 3,
+      "priority": 1,
+      "loss_rate": "0.643429%"
+    }
+  },
+  "tx_summary": {
+    "pool": 44,
+    "anomaly": 23,
+    "confirmed": 8,
+    "excluded": 13,
+    "unverified": 2,
+    "receipt_open": 0,
+    "type_flags": {
+      "f1": 10,
+      "f2": 7,
+      "f3": 3,
+      "f4": 3
+    }
+  },
+  "ret_summary": {
+    "total": 30,
+    "over_auth": 4,
+    "compliant": 26,
+    "no_goods": 6,
+    "fraud_confirmed": 2,
+    "fraud_excluded": 3,
+    "fraud_unchecked": 1,
+    "fraud_not_applicable": 0,
+    "unreviewed": 1
+  },
+  "loss_summary": {
+    "total": 27,
+    "recomputed": 10746.0,
+    "declared": 10777.0,
+    "diff": 31.0,
+    "unreviewed": 1,
+    "inconsistent": 1,
+    "pricing_flag": 2,
+    "cat": {
+      "收银差错": 214.0,
+      "退货欺诈": 950.0,
+      "高值品失窃": 6950.0,
+      "盘点差异": 1471.0,
+      "破损报损": 1161.0
+    }
+  },
+  "hv_summary": {
+    "total": 12,
+    "unprotected": 1,
+    "unchecked": 1
+  },
+  "chain_loss_rate": "0.258317%",
+  "total_sales": 4160000.0,
+  "kpi": [
+    {
+      "kpi": "KPI1 异常交易核验率",
+      "actual": 0.9130434782608696,
+      "target": "≥99.000000%",
+      "judge": "未达标"
+    },
+    {
+      "kpi": "KPI2 越权审批发生数",
+      "actual": 4.0,
+      "target": "0",
+      "judge": "未达标"
+    },
+    {
+      "kpi": "KPI3 月度损耗率",
+      "actual": 0.002583173076923077,
+      "target": "≤0.250000%",
+      "judge": "未达标"
+    },
+    {
+      "kpi": "KPI4 高值品防护覆盖率",
+      "actual": 0.9166666666666666,
+      "target": "100.000000%",
+      "judge": "未达标"
+    },
+    {
+      "kpi": "KPI5 计价复核一致率",
+      "actual": 0.962962962962963,
+      "target": "100.000000%",
+      "judge": "未达标"
+    },
+    {
+      "kpi": "KPI6 小票缺失补录率",
+      "actual": 1.0,
+      "target": "100.000000%",
+      "judge": "达标"
+    }
+  ],
+  "closure_differences": {
+    "result_count": 0.0,
+    "pass_total": 0.0,
+    "tx_anomaly_split": 0.0,
+    "tx_type_marks": 0.0,
+    "ret_over_split": 0.0,
+    "ret_nogoods_split": 0.0,
+    "loss_bridge": 0.0,
+    "loss_cat_sum": 0.0,
+    "hv_protection": 0.0,
+    "hv_check": 0.0,
+    "pass_count_distribution": 0.0
+  },
+  "formula_count": 1486,
+  "formula_cached_count": 1486,
+  "formula_readback_errors": 0,
+  "formula_semantics_max_error": 1.1102230246251565e-16,
+  "formula_semantics_errors": 0,
+  "deliverable_sheet_count": 9,
+  "deliverable_sheets": [
+    "防损结论总览",
+    "异常交易复算",
+    "退换审批复算",
+    "损耗计价勾稽",
+    "高值品防护核验",
+    "门店逐项核验",
+    "KPI与复盘机制",
+    "执行队列",
+    "核验说明"
+  ],
+  "percentage_precision": 6,
+  "money_rounding": "Decimal+ROUND_HALF_UP, 2dp",
+  "brand_scan_hits": []
+}

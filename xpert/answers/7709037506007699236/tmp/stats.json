@@ -1,0 +1,185 @@
+{
+  "tid": "7709037506007699236",
+  "entity": "棉朵BloomBaby",
+  "report_date": "2026-10-31",
+  "skus": 18,
+  "channels": 4,
+  "warehouses": 3,
+  "channel_pools": 72,
+  "pos": 18,
+  "total_gap_units": 167900,
+  "total_recovered_units": 69315,
+  "overall_recovery_ratio": 0.412835,
+  "total_remaining_loss": 15078886.1,
+  "cell_status": {
+    "未同步": 13,
+    "已同步": 58,
+    "同步异常": 1
+  },
+  "sku_verdicts": {
+    "BD-NF-01": "恢复滞后",
+    "BD-DP-01": "恢复滞后",
+    "BD-WS-01": "恢复滞后",
+    "BD-CR-01": "恢复中",
+    "BD-FD-01": "恢复中",
+    "BD-FE-01": "恢复中",
+    "BD-NF-02": "恢复达成",
+    "BD-DP-02": "恢复达成",
+    "BD-WS-02": "恢复达成",
+    "BD-CR-02": "恢复中",
+    "BD-FD-02": "恢复中",
+    "BD-FE-02": "恢复中",
+    "BD-NF-03": "恢复滞后",
+    "BD-DP-03": "恢复滞后",
+    "BD-WS-03": "恢复滞后",
+    "BD-CR-03": "恢复达成",
+    "BD-FD-03": "恢复滞后",
+    "BD-FE-03": "恢复滞后"
+  },
+  "sku_full_recovery": {
+    "BD-NF-01": null,
+    "BD-DP-01": "2026-10-28",
+    "BD-WS-01": null,
+    "BD-CR-01": null,
+    "BD-FD-01": null,
+    "BD-FE-01": "2026-10-30",
+    "BD-NF-02": "2026-10-26",
+    "BD-DP-02": "2026-10-31",
+    "BD-WS-02": "2026-10-28",
+    "BD-CR-02": null,
+    "BD-FD-02": null,
+    "BD-FE-02": null,
+    "BD-NF-03": "2026-10-29",
+    "BD-DP-03": null,
+    "BD-WS-03": null,
+    "BD-CR-03": "2026-10-21",
+    "BD-FD-03": null,
+    "BD-FE-03": null
+  },
+  "sku_fully_recovered_count": 7,
+  "sku_ratios": {
+    "BD-NF-01": 0.097662,
+    "BD-DP-01": 0.433942,
+    "BD-WS-01": 0.31748,
+    "BD-CR-01": 0.504378,
+    "BD-FD-01": 0.526622,
+    "BD-FE-01": 0.696977,
+    "BD-NF-02": 1.0,
+    "BD-DP-02": 0.96132,
+    "BD-WS-02": 1.0,
+    "BD-CR-02": 0.608456,
+    "BD-FD-02": 0.683864,
+    "BD-FE-02": 0.5625,
+    "BD-NF-03": 0.343629,
+    "BD-DP-03": 0.078521,
+    "BD-WS-03": 0.236295,
+    "BD-CR-03": 0.9,
+    "BD-FD-03": 0.054757,
+    "BD-FE-03": 0.387031
+  },
+  "po_nodes": {
+    "到仓收货": 8,
+    "质检上架": 3,
+    "渠道同步": 5,
+    "无逾期": 2
+  },
+  "channel_agg": {
+    "TMALL": {
+      "G": 41280,
+      "R": 15843,
+      "ratio": 0.383794,
+      "loss": 4356523.2
+    },
+    "JD": {
+      "G": 40284,
+      "R": 19567,
+      "ratio": 0.485726,
+      "loss": 2932822.4
+    },
+    "DOUYIN": {
+      "G": 43555,
+      "R": 17181,
+      "ratio": 0.394467,
+      "loss": 3951184.6
+    },
+    "MINI": {
+      "G": 42781,
+      "R": 16724,
+      "ratio": 0.390921,
+      "loss": 3838355.9
+    }
+  },
+  "warehouse_agg": {
+    "WH-SH": {
+      "G": 96725,
+      "R": 30999,
+      "ratio": 0.320486,
+      "loss": 11362964.4
+    },
+    "WH-GZ": {
+      "G": 23001,
+      "R": 16942,
+      "ratio": 0.736577,
+      "loss": 424404.7
+    },
+    "WH-TJ": {
+      "G": 48174,
+      "R": 21374,
+      "ratio": 0.443683,
+      "loss": 3291517.0
+    }
+  },
+  "escalation": {
+    "sku_level": 12,
+    "pool_level": 10,
+    "total": 22
+  },
+  "verify": {
+    "synced_cells": 58,
+    "pass": 26,
+    "weak": 20,
+    "bad": 5,
+    "wait": 7
+  },
+  "attachments": [
+    "附件01_缺货恢复跟踪任务总账.xlsx",
+    "附件02_缺货恢复口径与判定规范.xlsx",
+    "附件03_补货采购PO台账.xlsx",
+    "附件04_渠道库存池跟踪明细.xlsx",
+    "附件05_缺货恢复归集与升级判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_缺货恢复进度跟踪与复售验证底稿.xlsx",
+  "assertions": {
+    "skus_eq_18": true,
+    "cells_eq_72": true,
+    "pos_eq_18": true,
+    "detail_g_eq_total": true,
+    "detail_r_eq_total": true,
+    "detail_loss_eq_total": true,
+    "sku_layer_g_eq_total": true,
+    "ch_layer_g_eq_total": true,
+    "wh_layer_g_eq_total": true,
+    "closure_all_zero": true,
+    "has_recovered_sku": true,
+    "has_lagging_sku": true,
+    "has_mid_sku": true,
+    "has_unsynced_cell": true,
+    "has_abnormal_cell": true,
+    "node_coverage": true,
+    "edge_cr03_ratio_09": true,
+    "edge_fe03_mini_ratio": true,
+    "edge_ws01_jd_resume08": true,
+    "edge_pending_verify": true,
+    "edge_qc48": true,
+    "edge_ata_eq_eta": true,
+    "alloc_eq_po_qty": true,
+    "ratio_in_range": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 2317,
+    "cached_formula_nodes": 2317,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

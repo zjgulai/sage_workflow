@@ -1,0 +1,142 @@
+{
+ "report": "双11大促会场首页性能压测报告与降级预案",
+ "page_version": "PV-2026-1111-R3",
+ "page": "官方商城App与微信H5双11大促会场首页",
+ "window": "2026-10-21~10-24",
+ "report_date": "2026-10-25",
+ "floor_resources": {
+  "business_floors": 8,
+  "public_components": 1,
+  "images": 71,
+  "js": 15,
+  "apis": 14,
+  "first_screen": {
+   "floors": "F1~F5",
+   "images": 31,
+   "js": 7,
+   "apis": 7
+  },
+  "img_ratio_pct": 43.7,
+  "js_ratio_pct": 46.7,
+  "api_ratio_pct": 50.0,
+  "api_coeff_per_pv": 9.65,
+  "api_peak_qps_at_page_2000": 19300
+ },
+ "scenarios": {
+  "SCN-A": {
+   "name": "基线日常晚高峰",
+   "peak_qps": 300,
+   "coeff": 0.5,
+   "duration_s": 600,
+   "plan_pv": 90000.0,
+   "measured_pv": 88400,
+   "achieve_pct": 98.2,
+   "first_p75_ms": 1850,
+   "lcp_p75_ms": 2240,
+   "tti_p75_ms": 2980,
+   "err_pct": 0.02,
+   "verdict_pre": "通过",
+   "post_degraded": null,
+   "verdict_post": "—"
+  },
+  "SCN-B": {
+   "name": "大促常态高峰",
+   "peak_qps": 2000,
+   "coeff": 0.7,
+   "duration_s": 1800,
+   "plan_pv": 2520000.0,
+   "measured_pv": 2441000,
+   "achieve_pct": 96.9,
+   "first_p75_ms": 2420,
+   "lcp_p75_ms": 2890,
+   "tti_p75_ms": 3650,
+   "err_pct": 0.28,
+   "verdict_pre": "通过",
+   "post_degraded": null,
+   "verdict_post": "—"
+  },
+  "SCN-C": {
+   "name": "秒杀尖峰",
+   "peak_qps": 8000,
+   "coeff": 0.45,
+   "duration_s": 300,
+   "plan_pv": 1080000.0,
+   "measured_pv": 1052000,
+   "achieve_pct": 97.4,
+   "first_p75_ms": 4150,
+   "lcp_p75_ms": 5080,
+   "tti_p75_ms": 6210,
+   "err_pct": 2.1,
+   "verdict_pre": "不通过",
+   "post_degraded": {
+    "first": 2460,
+    "lcp": 2890,
+    "tti": 3380,
+    "err": 0.44
+   },
+   "verdict_post": "通过"
+  },
+  "SCN-D": {
+   "name": "降级恢复验证",
+   "peak_qps": 3000,
+   "coeff": 0.6,
+   "duration_s": 900,
+   "plan_pv": 1620000.0,
+   "measured_pv": 1548000,
+   "achieve_pct": 95.6,
+   "first_p75_ms": 3860,
+   "lcp_p75_ms": 4520,
+   "tti_p75_ms": 5400,
+   "err_pct": 1.15,
+   "verdict_pre": "不通过",
+   "post_degraded": {
+    "first": 2380,
+    "lcp": 2860,
+    "tti": 3300,
+    "err": 0.42
+   },
+   "verdict_post": "通过"
+  }
+ },
+ "api_summary": {
+  "window_s": 300,
+  "page_peak_qps": 2000,
+  "api_peak_qps": 19300,
+  "total_requests": 5790000,
+  "total_success": 5775171,
+  "total_fail": 14829,
+  "weighted_success_pct": 99.74,
+  "pass_count": 12,
+  "total_apis": 14,
+  "pass_by_priority": {
+   "P0": 4,
+   "P1": 5,
+   "P2": 3
+  },
+  "total_by_priority": {
+   "P0": 5,
+   "P1": 6,
+   "P2": 3
+  },
+  "failed_apis": [
+   "秒杀库存 seckill/stock",
+   "推荐瀑布流 recommend/feed"
+  ]
+ },
+ "degradation": {
+  "levels": "L0~L4",
+  "scn_c_l1_switch_s": 42,
+  "scn_c_l2_switch_s": 55,
+  "scn_c_post_first_ms": 2460,
+  "scn_d_l2_switch_s": 47,
+  "scn_d_l2_to_l1_s": 168,
+  "scn_d_l1_to_l0_s": 186,
+  "scn_d_recovered_first_ms": 2380
+ },
+ "injection": {
+  "cases": 10,
+  "passed": 9,
+  "rectify": 1
+ },
+ "verdict": "有条件通过"
+}

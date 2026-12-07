@@ -1,0 +1,103 @@
+{
+  "tid": "7709037491400216374",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "generated": "2026-04-15",
+  "snapshot": "2026-04-15 18:00",
+  "orders": 24,
+  "events": 117,
+  "warehouses": 8,
+  "lanes": 8,
+  "skus": 24,
+  "total_plan_qty": 5045,
+  "total_plan_amt": 451186.0,
+  "total_out_qty": 3935,
+  "total_out_amt": 375266.0,
+  "total_accept_qty": 2934,
+  "total_accept_amt": 267784.0,
+  "total_sign_qty": 2556,
+  "total_sign_amt": 214234.0,
+  "total_var_qty": -6,
+  "total_var_amt": -692.0,
+  "total_abs_var_amt": 1944.0,
+  "out_completed": 20,
+  "arrived": 16,
+  "inbound_done": 14,
+  "signed_reached": 12,
+  "out_rate": 0.833333,
+  "arrive_rate": 0.666667,
+  "inbound_rate": 0.583333,
+  "sign_rate": 0.5,
+  "closed_rate_signed": 0.666667,
+  "status_counts": {
+    "待出库": 2,
+    "出库中": 2,
+    "在途": 4,
+    "入库中": 2,
+    "待签收": 2,
+    "已签收": 4,
+    "已关闭": 8
+  },
+  "closure_counts": {
+    "已闭环": 8,
+    "待归档": 2,
+    "待签收": 2,
+    "异常未闭环": 2,
+    "未达签收": 10
+  },
+  "level_counts": {
+    "红色": 6,
+    "橙色": 4,
+    "黄色": 2,
+    "正常": 12
+  },
+  "delay_counts": {
+    "out": 3,
+    "transit": 4,
+    "inbound": 3,
+    "sign": 2
+  },
+  "delay_instances": 12,
+  "variance_warning_count": 3,
+  "variance_unclosed_count": 2,
+  "boundary_cases": [
+    "TRF-260320-003出库耗时恰=48.00小时，严格大于才触发",
+    "TRF-260318-002入库耗时恰=24.00小时，严格大于才触发",
+    "TRF-260326-006验收差异恰=容差2件，严格大于才触发",
+    "TRF-260406-014验收差异恰=容差2件且签收滞后触发"
+  ],
+  "attachments": [
+    "附件01_库存调拨跟踪任务总账.xlsx",
+    "附件02_调拨单状态机与节点口径.xlsx",
+    "附件03_调拨单主数据台账.xlsx",
+    "附件04_调拨节点事件流水.xlsx",
+    "附件05_调拨异常预警与签收闭环规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_库存调拨执行状态跟踪底稿.xlsx",
+  "assertions": {
+    "orders_eq_24": true,
+    "events_eq_117": true,
+    "warehouses_eq_8": true,
+    "lanes_eq_8": true,
+    "status_count_closed": true,
+    "level_count_closed": true,
+    "closure_count_closed": true,
+    "plan_amount_detail_eq_total": true,
+    "variance_detail_eq_total": true,
+    "closure_all_zero": true,
+    "amount_reconciliation_zero": true,
+    "out_sla_boundary_correct": true,
+    "inbound_sla_boundary_correct": true,
+    "variance_tolerance_boundary_correct": true,
+    "resolved_variance_can_close": true,
+    "red_orange_yellow_distribution": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 1691,
+    "cached_formula_nodes": 1691,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  },
+  "brand_scan_hits": []
+}

@@ -1,0 +1,501 @@
+{
+  "experiment_total": 12,
+  "running_experiment_total": 8,
+  "status_counts": {
+    "直接配置": 3,
+    "修正后配置": 6,
+    "重估后配置": 2,
+    "暂缓配置": 1
+  },
+  "status_ids": {
+    "直接配置": [
+      "N01",
+      "N02",
+      "N11"
+    ],
+    "修正后配置": [
+      "N03",
+      "N04",
+      "N05",
+      "N07",
+      "N09",
+      "N12"
+    ],
+    "重估后配置": [
+      "N06",
+      "N10"
+    ],
+    "暂缓配置": [
+      "N08"
+    ]
+  },
+  "status_pct6": {
+    "直接配置": "25.000000%",
+    "修正后配置": "50.000000%",
+    "重估后配置": "16.666667%",
+    "暂缓配置": "8.333333%"
+  },
+  "bucket_space": 10000,
+  "bucket_requested_conflict_experiments": 6,
+  "bucket_requested_conflict_ids": [
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08"
+  ],
+  "bucket_requested_overlap_pairs": 6,
+  "bucket_final_remapped_experiments": 8,
+  "bucket_final_remapped_ids": [
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10"
+  ],
+  "bucket_cascade_remap_ids": [
+    "N10"
+  ],
+  "bucket_width_mismatch_ids": [
+    "N09"
+  ],
+  "bucket_final_overlap_pairs": 0,
+  "mutex_required_pairs": 15,
+  "mutex_declared_required_pairs": 13,
+  "mutex_missing_pairs": 2,
+  "mutex_missing_experiment_ids": [
+    "N04",
+    "N07"
+  ],
+  "sample_pass_count": 10,
+  "sample_fail_count": 2,
+  "sample_fail_ids": [
+    "N06",
+    "N10"
+  ],
+  "required_participant_total": 611100,
+  "required_days_total": 238,
+  "required_days_avg": 19.833333333333332,
+  "required_days_max": 65,
+  "required_days_min": 5,
+  "gray_pass_count": 11,
+  "gray_fail_ids": [
+    "N12"
+  ],
+  "unit_pass_count": 11,
+  "unit_fail_ids": [
+    "N08"
+  ],
+  "split_pass_count": 12,
+  "width_pass_count": 11,
+  "resource_usage_buckets": {
+    "独立站|L1": 8500,
+    "APP|L1": 4500,
+    "APP|L2": 7500,
+    "独立站|L2": 6500,
+    "APP|L3": 2250,
+    "独立站|L3": 3700
+  },
+  "resource_total_capacity": 60000,
+  "resource_used_total": 32950,
+  "resource_used_pct6": "54.916667%",
+  "z_alpha_half": 1.9599639845400534,
+  "z_power": 0.8416212335729144,
+  "alpha": 0.05,
+  "power": 0.8,
+  "srm_min_per_arm": 500,
+  "srm_p_threshold": 0.001,
+  "tid": "7709037467601145636",
+  "generated_date": "2026-12-03",
+  "config_date": "2026-12-15",
+  "experiment_summary": {
+    "N01": {
+      "name": "独立站首页会员权益文案实验",
+      "surface": "独立站首页",
+      "scope": "独立站",
+      "layer": "L1",
+      "unit": "用户ID",
+      "required_unit": "用户ID",
+      "requested_bucket": [
+        6000,
+        8000
+      ],
+      "final_bucket": [
+        6000,
+        8000
+      ],
+      "required_mutex": [
+        "R01"
+      ],
+      "missing_mutex": [],
+      "required_total": 37202,
+      "required_days": 5,
+      "window_days": 21,
+      "sample_ok": true,
+      "gray_ok": true,
+      "status": "直接配置",
+      "issues": []
+    },
+    "N02": {
+      "name": "APP首页新手任务引导实验",
+      "surface": "APP首页",
+      "scope": "APP",
+      "layer": "L1",
+      "unit": "设备ID",
+      "required_unit": "设备ID",
+      "requested_bucket": [
+        1500,
+        3000
+      ],
+      "final_bucket": [
+        1500,
+        3000
+      ],
+      "required_mutex": [
+        "R03"
+      ],
+      "missing_mutex": [],
+      "required_total": 40644,
+      "required_days": 6,
+      "window_days": 21,
+      "sample_ok": true,
+      "gray_ok": true,
+      "status": "直接配置",
+      "issues": []
+    },
+    "N03": {
+      "name": "双端结账按钮精简实验",
+      "surface": "双端结账链路",
+      "scope": "双端",
+      "layer": "L2",
+      "unit": "用户ID",
+      "required_unit": "用户ID",
+      "requested_bucket": [
+        3000,
+        4000
+      ],
+      "final_bucket": [
+        0,
+        1000
+      ],
+      "required_mutex": [
+        "R05",
+        "R06"
+      ],
+      "missing_mutex": [],
+      "required_total": 45309,
+      "required_days": 17,
+      "window_days": 21,
+      "sample_ok": true,
+      "gray_ok": true,
+      "status": "修正后配置",
+      "issues": [
+        "bucket冲突"
+      ]
+    },
+    "N04": {
+      "name": "独立站商详页推荐模块实验",
+      "surface": "独立站商详页",
+      "scope": "独立站",
+      "layer": "L1",
+      "unit": "用户ID",
+      "required_unit": "用户ID",
+      "requested_bucket": [
+        2000,
+        3500
+      ],
+      "final_bucket": [
+        3500,
+        5000
+      ],
+      "required_mutex": [
+        "R02"
+      ],
+      "missing_mutex": [
+        "R02"
+      ],
+      "required_total": 51373,
+      "required_days": 10,
+      "window_days": 21,
+      "sample_ok": true,
+      "gray_ok": true,
+      "status": "修正后配置",
+      "issues": [
+        "bucket冲突",
+        "互斥遗漏"
+      ]
+    },
+    "N05": {
+      "name": "APP商详页视频导购实验",
+      "surface": "APP商详页",
+      "scope": "APP",
+      "layer": "L2",
+      "unit": "用户ID",
+      "required_unit": "用户ID",
+      "requested_bucket": [
+        2500,
+        4500
+      ],
+      "final_bucket": [
+        4500,
+        6500
+      ],
+      "required_mutex": [
+        "R04"
+      ],
+      "missing_mutex": [],
+      "required_total": 40497,
+      "required_days": 5,
+      "window_days": 21,
+      "sample_ok": true,
+      "gray_ok": true,
+      "status": "修正后配置",
+      "issues": [
+        "bucket冲突"
+      ]
+    },
+    "N06": {
+      "name": "独立站结算页免邮提示实验",
+      "surface": "独立站结算页",
+      "scope": "独立站",
+      "layer": "L2",
+      "unit": "用户ID",
+      "required_unit": "用户ID",
+      "requested_bucket": [
+        4500,
+        5500
+      ],
+      "final_bucket": [
+        1000,
+        2000
+      ],
+      "required_mutex": [
+        "R05",
+        "R06"
+      ],
+      "missing_mutex": [],
+      "required_total": 119064,
+      "required_days": 65,
+      "window_days": 21,
+      "sample_ok": false,
+      "gray_ok": true,
+      "status": "重估后配置",
+      "issues": [
+        "bucket冲突",
+        "达标超窗"
+      ]
+    },
+    "N07": {
+      "name": "APP会员中心权益外露实验",
+      "surface": "APP会员中心",
+      "scope": "APP",
+      "layer": "L3",
+      "unit": "用户ID",
+      "required_unit": "用户ID",
+      "requested_bucket": [
+        0,
+        1250
+      ],
+      "final_bucket": [
+        1000,
+        2250
+      ],
+      "required_mutex": [
+        "R07"
+      ],
+      "missing_mutex": [
+        "R07"
+      ],
+      "required_total": 28322,
+      "required_days": 19,
+      "window_days": 21,
+      "sample_ok": true,
+      "gray_ok": true,
+      "status": "修正后配置",
+      "issues": [
+        "bucket冲突",
+        "互斥遗漏"
+      ]
+    },
+    "N08": {
+      "name": "双端复购券触达实验",
+      "surface": "双端结账链路",
+      "scope": "双端",
+      "layer": "L2",
+      "unit": "设备ID",
+      "required_unit": "用户ID",
+      "requested_bucket": [
+        5000,
+        6500
+      ],
+      "final_bucket": [
+        6500,
+        8000
+      ],
+      "required_mutex": [
+        "R05",
+        "R06"
+      ],
+      "missing_mutex": [],
+      "required_total": 46882,
+      "required_days": 12,
+      "window_days": 21,
+      "sample_ok": true,
+      "gray_ok": true,
+      "status": "暂缓配置",
+      "issues": [
+        "bucket冲突",
+        "分流单元错误"
+      ]
+    },
+    "N09": {
+      "name": "独立站搜索排序实验",
+      "surface": "独立站搜索排序页",
+      "scope": "独立站",
+      "layer": "L3",
+      "unit": "用户ID",
+      "required_unit": "用户ID",
+      "requested_bucket": [
+        2200,
+        3200
+      ],
+      "final_bucket": [
+        2200,
+        3700
+      ],
+      "required_mutex": [
+        "R08"
+      ],
+      "missing_mutex": [],
+      "required_total": 42491,
+      "required_days": 12,
+      "window_days": 21,
+      "sample_ok": true,
+      "gray_ok": true,
+      "status": "修正后配置",
+      "issues": [
+        "桶宽不匹配"
+      ]
+    },
+    "N10": {
+      "name": "独立站搜索Query重写实验",
+      "surface": "独立站搜索Query页",
+      "scope": "独立站",
+      "layer": "L3",
+      "unit": "用户ID",
+      "required_unit": "用户ID",
+      "requested_bucket": [
+        3200,
+        4200
+      ],
+      "final_bucket": [
+        0,
+        1000
+      ],
+      "required_mutex": [
+        "R08"
+      ],
+      "missing_mutex": [],
+      "required_total": 96722,
+      "required_days": 61,
+      "window_days": 28,
+      "sample_ok": false,
+      "gray_ok": true,
+      "status": "重估后配置",
+      "issues": [
+        "级联重映射",
+        "达标超窗"
+      ]
+    },
+    "N11": {
+      "name": "APP推送新手券承接实验",
+      "surface": "APP推送着陆页",
+      "scope": "APP",
+      "layer": "L1",
+      "unit": "设备ID",
+      "required_unit": "设备ID",
+      "requested_bucket": [
+        7000,
+        8500
+      ],
+      "final_bucket": [
+        7000,
+        8500
+      ],
+      "required_mutex": [
+        "R03"
+      ],
+      "missing_mutex": [],
+      "required_total": 26287,
+      "required_days": 19,
+      "window_days": 21,
+      "sample_ok": true,
+      "gray_ok": true,
+      "status": "直接配置",
+      "issues": []
+    },
+    "N12": {
+      "name": "独立站商详页比价透明化实验",
+      "surface": "独立站商详页",
+      "scope": "独立站",
+      "layer": "L1",
+      "unit": "用户ID",
+      "required_unit": "用户ID",
+      "requested_bucket": [
+        8000,
+        9500
+      ],
+      "final_bucket": [
+        8000,
+        9500
+      ],
+      "required_mutex": [
+        "R02"
+      ],
+      "missing_mutex": [],
+      "required_total": 36307,
+      "required_days": 7,
+      "window_days": 21,
+      "sample_ok": true,
+      "gray_ok": false,
+      "status": "修正后配置",
+      "issues": [
+        "灰度回滚不合规"
+      ]
+    }
+  },
+  "closure_differences": {
+    "status_count": 0.0,
+    "mutex_pairs": 0.0,
+    "sample_split": 0.0,
+    "gray_split": 0.0,
+    "unit_split": 0.0,
+    "split_ratio_split": 0.0,
+    "width_split": 0.0,
+    "final_bucket_overlap": 0.0
+  },
+  "formula_count": 1975,
+  "formula_cached_count": 1975,
+  "formula_readback_errors": 0,
+  "formula_semantics_max_error": 0.0,
+  "formula_semantics_errors": 0,
+  "deliverable_sheet_count": 9,
+  "deliverable_sheets": [
+    "配置结论总览",
+    "分流机制核验",
+    "bucket映射明细",
+    "互斥排除核验",
+    "样本量达标估算",
+    "灰度护栏配置",
+    "实验逐项配置",
+    "边界判例矩阵",
+    "配置说明"
+  ],
+  "percentage_precision": 6,
+  "sample_rounding": "ceil/ROUNDUP for participants and days",
+  "brand_scan_hits": []
+}

@@ -1,0 +1,127 @@
+{
+ "tid": "7709037519274954532",
+ "batch": "2026-04月度动销健康度复盘",
+ "review_month": "2026-04",
+ "total_sku": 36,
+ "route_counts": {
+  "清仓去化": 12,
+  "产品返工": 8,
+  "促销拉动": 10,
+  "更换供应商": 6
+ },
+ "route_totals": {
+  "清仓去化": {
+   "count": 12,
+   "eff_c": -7.61,
+   "eff_o": 0.71,
+   "gap": 8.32
+  },
+  "产品返工": {
+   "count": 8,
+   "eff_c": -3.72,
+   "eff_o": 6.51,
+   "gap": 10.23
+  },
+  "促销拉动": {
+   "count": 10,
+   "eff_c": 0.27,
+   "eff_o": 0.71,
+   "gap": 0.44
+  },
+  "更换供应商": {
+   "count": 6,
+   "eff_c": 3.13,
+   "eff_o": 6.21,
+   "gap": 3.08
+  }
+ },
+ "total_eff_c": -7.93,
+ "total_eff_o": 14.14,
+ "total_gap": 22.07,
+ "avg_eff_per_sku_c": -0.22,
+ "edge_cases": 5,
+ "conflict_cases": 8,
+ "capacity_capped_skus": 3,
+ "capacity_capped_idx": [
+  5,
+  25,
+  35
+ ],
+ "edge_tags": [
+  "恰压线判例：周转120天不触发清仓",
+  "恰压线判例：投诉率3.0%不触发返工",
+  "恰压线判例：评价分3.8不触发返工",
+  "恰压线判例：达成率90%且成本偏差15%不触发供应商",
+  "恰压线判例：退货率8.0%不触发返工"
+ ],
+ "conflict_tags": [
+  "冲突判例：清仓优先于供应商",
+  "冲突判例：清仓优先于供应商-双信号",
+  "冲突判例：清仓优先于供应商-成本偏差",
+  "冲突判例：清仓优先于供应商-达成率",
+  "冲突判例：返工优先于供应商",
+  "冲突判例：返工优先于供应商-双信号",
+  "冲突判例：返工优先于供应商-成本偏差",
+  "冲突判例：返工优先于清仓与供应商三重触发"
+ ],
+ "max_gap_sku": "BD26-018",
+ "max_gap_value": 1.93,
+ "formula_cells": 527,
+ "schedule": {
+  "清仓去化": {
+   "offset_days": 0,
+   "plan_days": 49,
+   "start": "2026-05-10",
+   "end": "2026-06-27",
+   "review": "2026-07-11"
+  },
+  "产品返工": {
+   "offset_days": 14,
+   "plan_days": 70,
+   "start": "2026-05-24",
+   "end": "2026-08-01",
+   "review": "2026-08-15"
+  },
+  "促销拉动": {
+   "offset_days": 7,
+   "plan_days": 14,
+   "start": "2026-05-17",
+   "end": "2026-05-30",
+   "review": "2026-06-13"
+  },
+  "更换供应商": {
+   "offset_days": 21,
+   "plan_days": 84,
+   "start": "2026-05-31",
+   "end": "2026-08-22",
+   "review": "2026-09-05"
+  }
+ },
+ "supplier_quote_skus": 14,
+ "files": {
+  "attachments": [
+   "附件01_月度动销健康度复盘批次总账.xlsx",
+   "附件02_动销异常识别与四路分流规则矩阵.xlsx",
+   "附件03_异常品诊断信号与证据台账.xlsx",
+   "附件04_策略参数与双情景测算口径.xlsx",
+   "附件05_供应商与渠道资源登记.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_2026-04月度动销复盘商品经营策略调整报告.xlsx",
+  "answer_json_rows": 94
+ },
+ "assertions": {
+  "route_counts_close": true,
+  "all_routes_match_rules": true,
+  "optimistic_not_worse": true,
+  "money_reconcile_zero": true,
+  "route_sum_equals_total": true,
+  "supplier_route_has_quote": true,
+  "edge_count": true,
+  "conflict_count": true,
+  "formula_cache_zero_error": true,
+  "semantics_zero_error": true,
+  "attachments_formula_free": true,
+  "brand_scan_clean": true,
+  "p2_contract": true
+ }
+}

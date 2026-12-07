@@ -1,0 +1,249 @@
+{
+ "scenario": {
+  "biz_date": "2026-01-05",
+  "window": "春节备货季",
+  "currency": "CNY",
+  "conversion_window": "注册后30天内首单",
+  "core_timing": "T+0/1/3/7"
+ },
+ "engine": {
+  "decay": 0.7,
+  "f_limit": 2.0,
+  "freq_cap": "4次/7天滑动窗口",
+  "quiet_hours": "9:00-21:00",
+  "redeem": 0.55,
+  "fat_weights": {
+   "邮件": 0.6,
+   "Push": 1.0,
+   "SMS": 1.5,
+   "企微私信": 1.2,
+   "短视频私信": 1.0
+  },
+  "chan_cost": {
+   "邮件": 0.15,
+   "Push": 0.05,
+   "SMS": 0.6,
+   "企微私信": 0.3,
+   "短视频私信": 0.2
+  },
+  "chan_unsub": {
+   "邮件": 0.0025,
+   "Push": 0.0,
+   "SMS": 0.006,
+   "企微私信": 0.004,
+   "短视频私信": 0.003
+  }
+ },
+ "groups": {
+  "G1": {
+   "name": "高意向加购组",
+   "seq": "高意向首单转化序列",
+   "pool": 4800,
+   "reach_rate": 0.85,
+   "reach": 4080,
+   "base": 14.0,
+   "coef": 1.35,
+   "rate": 18.9,
+   "conv": 771,
+   "base_conv": 571,
+   "incr": 200,
+   "aov": 168.0,
+   "gmv": 129528.0,
+   "steps": 4,
+   "touch": 3468.0,
+   "avg_cpn": 10.0,
+   "cpn_cost": 4240.5,
+   "total": 7708.5,
+   "unsub": 34.68,
+   "peak_f": 1.9871,
+   "send_days": [
+    0,
+    1,
+    4,
+    7
+   ],
+   "freq_max": 3,
+   "defer": [
+    {
+     "rid": "R-03",
+     "day": 3,
+     "projected_f": 2.1958
+    }
+   ]
+  },
+  "G2": {
+   "name": "品类浏览深组",
+   "seq": "品类深耕首单序列",
+   "pool": 9600,
+   "reach_rate": 0.78,
+   "reach": 7488,
+   "base": 7.5,
+   "coef": 1.3,
+   "rate": 9.75,
+   "conv": 730,
+   "base_conv": 562,
+   "incr": 168,
+   "aov": 152.0,
+   "gmv": 110960.0,
+   "steps": 4,
+   "touch": 2995.2,
+   "avg_cpn": 8.0,
+   "cpn_cost": 3212.0,
+   "total": 6207.2,
+   "unsub": 37.44,
+   "peak_f": 1.42,
+   "send_days": [
+    0,
+    1,
+    3,
+    7
+   ],
+   "freq_max": 3,
+   "defer": []
+  },
+  "G3": {
+   "name": "渠道泛注册组",
+   "seq": "泛注册培育首单序列",
+   "pool": 11200,
+   "reach_rate": 0.7,
+   "reach": 7840,
+   "base": 4.2,
+   "coef": 1.2,
+   "rate": 5.04,
+   "conv": 395,
+   "base_conv": 329,
+   "incr": 66,
+   "aov": 138.0,
+   "gmv": 54510.0,
+   "steps": 4,
+   "touch": 7448.0,
+   "avg_cpn": 6.0,
+   "cpn_cost": 1303.5,
+   "total": 8751.5,
+   "unsub": 86.24,
+   "peak_f": 1.8601,
+   "send_days": [
+    0,
+    1,
+    3,
+    7
+   ],
+   "freq_max": 3,
+   "defer": []
+  },
+  "G4": {
+   "name": "沉默注册组",
+   "seq": "沉默唤醒首单序列",
+   "pool": 3400,
+   "reach_rate": 0.6,
+   "reach": 2040,
+   "base": 1.8,
+   "coef": 1.2,
+   "rate": 2.16,
+   "conv": 44,
+   "base_conv": 37,
+   "incr": 7,
+   "aov": 128.0,
+   "gmv": 5632.0,
+   "steps": 4,
+   "touch": 1020.0,
+   "avg_cpn": 0.0,
+   "cpn_cost": 0.0,
+   "total": 1020.0,
+   "unsub": 15.3,
+   "peak_f": 1.4998,
+   "send_days": [
+    0,
+    1,
+    3,
+    7
+   ],
+   "freq_max": 3,
+   "defer": []
+  }
+ },
+ "totals": {
+  "pool": 29000,
+  "reach": 21448,
+  "conv": 1940,
+  "incr": 441,
+  "touch": 14931.2,
+  "cpn": 8756.0,
+  "cost": 23687.2,
+  "unsub": 173.66,
+  "unsub_cap": 321.72,
+  "gmv": 300630.0,
+  "incr_gmv": 69140.0,
+  "cost_cap": 25000.0
+ },
+ "alternates": {
+  "R17": {
+   "plan": "T+5",
+   "verdict": "不纳入",
+   "reason": "T+5触达后F=2.39>2.0顺延至T+6(F=1.97)，连锁致T+7收口再顺延至T+8；发送日{0,1,4,6,8}频控max=4≤4、峰值F=1.99——疲劳度/频控经顺延均可满足，但与R-03同属G1序列且均为券步骤，违反CP-04同一序列限领1张券",
+   "sim_send_days": [
+    0,
+    1,
+    4,
+    6,
+    8
+   ],
+   "sim_peak_f": 1.9871,
+   "sim_freq_max": 4,
+   "sim_defers": [
+    [
+     "R-03",
+     3,
+     2.1958
+    ],
+    [
+     "R-17",
+     5,
+     2.3909
+    ],
+    [
+     "R-04",
+     7,
+     2.3816
+    ]
+   ]
+  },
+  "R18": {
+   "plan": "T+10",
+   "verdict": "列入下期A/B测试",
+   "reason": "T+10触达后F=1.33≤2.0、发送日{0,1,3,7,10}频控max=3≤4均合规；但与T+7内容收口定位重叠、边际增量低，本期不纳入",
+   "sim_send_days": [
+    0,
+    1,
+    3,
+    7,
+    10
+   ],
+   "sim_peak_f": 1.4998,
+   "sim_freq_max": 3,
+   "sim_defers": []
+  }
+ },
+ "rules": {
+  "configured": 16,
+  "candidates": 20,
+  "coupon_steps": [
+   "R-03",
+   "R-07",
+   "R-12"
+  ]
+ },
+ "kpi": {
+  "cost": "¥23,687.20≤¥25,000",
+  "lift": [
+   "35.0%",
+   "30.0%",
+   "20.0%",
+   "20.0%"
+  ],
+  "fatigue": "100%（G1 R-03顺延1天后峰值1.99≤2.0）",
+  "freq": "100%（各组任意7天窗口≤4次）",
+  "unsub": "173.66≤321.72（可触达×1.5%）",
+  "coverage": "G1~G4全覆盖"
+ }
+}

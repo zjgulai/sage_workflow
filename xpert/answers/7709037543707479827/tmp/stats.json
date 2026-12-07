@@ -1,0 +1,90 @@
+{
+ "tid": "7709037543707479827",
+ "scene": "奶粉产线金属探测仪校准失效：设备异常时间窗反查+工艺参数越界佐证+原料多线拆分漏判防护",
+ "event_id": "MF-2025-1019-002",
+ "product": "棉朵BloomBaby BF-1段婴儿配方奶粉 800g",
+ "sku": "MF-1D800",
+ "equipment": "MD-F2-03金属探测仪",
+ "window": {
+  "start": "2025-10-17 22:00",
+  "end": "2025-10-19 10:30",
+  "hours": 36.5,
+  "definition": "最近有效校准至复校合格的保守异常窗"
+ },
+ "counts": {
+  "candidate_batches": 10,
+  "affected_batches": 6,
+  "excluded_batches": 4,
+  "excluded_before": 1,
+  "excluded_after": 1,
+  "excluded_other_line": 2,
+  "process_deviation_rows": 6,
+  "direct_deviation_batches": 5,
+  "rules": 8
+ },
+ "affected": {
+  "batch_ids": [
+   "MF-F2-251017-C",
+   "MF-F2-251018-A",
+   "MF-F2-251018-B",
+   "MF-F2-251018-C",
+   "MF-F2-251019-A",
+   "MF-F2-251019-B"
+  ],
+  "overlap_minutes": {
+   "MF-F2-251017-C": 30,
+   "MF-F2-251018-A": 360,
+   "MF-F2-251018-B": 360,
+   "MF-F2-251018-C": 360,
+   "MF-F2-251019-A": 360,
+   "MF-F2-251019-B": 150
+  },
+  "production_qty": 13500,
+  "stock": 3680,
+  "transit": 900,
+  "sold": 8848,
+  "retention": 72,
+  "exposure": 13428,
+  "balance_check": "暴露13,428+留样72=生产量13,500",
+  "stock_by_warehouse": {
+   "华东嘉兴仓": 1400,
+   "华南东莞仓": 850,
+   "西南成都仓": 730,
+   "华中武汉仓": 700
+  },
+  "transit_by_destination": {
+   "华东门店仓": 240,
+   "华南门店仓": 200,
+   "西南门店仓": 210,
+   "华中门店仓": 250
+  },
+  "sold_by_channel": {
+   "天猫旗舰店": 2600,
+   "京东自营": 2300,
+   "抖音商城": 1500,
+   "线下母婴连锁": 1448,
+   "拼多多": 1000
+  }
+ },
+ "raw_material_split": {
+  "base_lot": "BP-251015-07",
+  "total_lot_kg": 12000,
+  "f1_kg": 2340,
+  "f2_kg": 7020,
+  "f3_kg": 2340,
+  "retained_kg": 300,
+  "split_total_kg": 12000,
+  "same_raw_other_line_output_cans": 9000,
+  "cross_line_transfer_kg": 0,
+  "base_kg_per_can": 0.52
+ },
+ "risk": {
+  "hazard": 5,
+  "exposure": 4,
+  "probability": 2,
+  "score": 40,
+  "grade": "高风险",
+  "recall_recommendation": "一级召回建议",
+  "logic": "金属异物危害严重(H5)×暴露13,428罐(E4)×无实物确认但控制失效(P2)=40"
+ }
+}

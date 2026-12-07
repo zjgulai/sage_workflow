@@ -1,0 +1,93 @@
+{
+  "tid": "7709037494033878820",
+  "entity": "棉朵BloomBaby",
+  "scenario": "T2 中心仓月度成本口径周转（区别于T3门店即时零售日粒度可售口径）",
+  "period": "2026-10-01~2026-10-31",
+  "period_days": 31,
+  "warehouses": 4,
+  "categories": 6,
+  "skus": 216,
+  "positions": 864,
+  "slow_cells": 194,
+  "slow_sku_count": 80,
+  "dead_cells": 11,
+  "special_cells": 19,
+  "total_sales_cost": 24425359.25,
+  "total_open_cost": 11291187.75,
+  "total_sellable_cost": 10096072.75,
+  "total_avg_cost": 10693630.26,
+  "total_net_units": 162512,
+  "total_sellable_units": 72635,
+  "total_close_units": 81384,
+  "total_intransit": 3020,
+  "total_locked": 4275,
+  "total_damaged": 1454,
+  "nonsell_share": 0.107503,
+  "overall_turnover": 2.2841,
+  "overall_days": "13.57",
+  "overall_cover": "13.86",
+  "overall_mom": "0.015607",
+  "wh_turnover": {
+    "WH-E": 2.5478,
+    "WH-S": 2.3813,
+    "WH-SW": 2.0095,
+    "WH-N": 2.1977
+  },
+  "cat_turnover": {
+    "MILK": 2.8706,
+    "DIAPER": 2.6517,
+    "WIPES": 2.0072,
+    "CARE": 1.7983,
+    "FOOD": 1.3701,
+    "FEED": 1.2044
+  },
+  "wh_slow": {
+    "WH-E": 38,
+    "WH-S": 43,
+    "WH-SW": 60,
+    "WH-N": 53
+  },
+  "cat_slow": {
+    "MILK": 9,
+    "DIAPER": 12,
+    "WIPES": 28,
+    "CARE": 36,
+    "FOOD": 47,
+    "FEED": 62
+  },
+  "attachments": [
+    "附件01_中心仓月度库存周转任务总账.xlsx",
+    "附件02_SKU主数据与单位成本表.xlsx",
+    "附件03_月度库存与出入库明细台账.xlsx",
+    "附件04_库存状态口径与不可售拆分规范.xlsx",
+    "附件05_周转指标口径与慢周转判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_中心仓月度库存周转测算底稿.xlsx",
+  "assertions": {
+    "positions_eq_864": true,
+    "skus_eq_216": true,
+    "warehouses_eq_4": true,
+    "categories_eq_6": true,
+    "detail_rows_eq_864": true,
+    "detail_sales_eq_total": true,
+    "wh_layer_sales_eq_total": true,
+    "cat_layer_sales_eq_total": true,
+    "whcat_layer_sales_eq_total": true,
+    "sku_layer_sales_eq_total": true,
+    "closure_all_zero": true,
+    "slow_list_rows_eq_slow": true,
+    "slow_cells_in_range": true,
+    "dead_cells_exist": true,
+    "special_cells_exist": true,
+    "turnover_in_range": true,
+    "period_days_eq_31": true,
+    "nonsell_share_in_range": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 16526,
+    "cached_formula_nodes": 16526,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

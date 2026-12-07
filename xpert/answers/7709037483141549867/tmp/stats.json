@@ -1,0 +1,609 @@
+{
+  "tid": "7709037483141549867",
+  "snapshot_pst": "2025-12-01 10:00",
+  "fx_usd_cny": 7.1,
+  "tolerance_usd": 0.5,
+  "total_orders": 62,
+  "total_gw_rows": 67,
+  "total_ref_rows": 10,
+  "normal_count": 36,
+  "normal_pct": 58.1,
+  "anomaly_count": 26,
+  "anomaly_pct": 41.9,
+  "severity_counts": {
+    "P0": 8,
+    "P1": 12,
+    "P2": 6,
+    "正常": 36
+  },
+  "severity_exposure_usd": {
+    "P0": 1492.0,
+    "P1": 1168.0,
+    "P2": 267.3,
+    "total": 2927.3
+  },
+  "severity_exposure_cny": {
+    "P0": 10593.2,
+    "P1": 8292.8,
+    "P2": 1897.83,
+    "total": 20783.83
+  },
+  "amounts_usd": {
+    "order_total": 8265.0,
+    "gross_captured": 7513.25,
+    "completed_refund": 784.0,
+    "net_received": 6729.25,
+    "gateway_fee": 243.41,
+    "total_exposure": 2927.3
+  },
+  "amounts_cny": {
+    "order_total": 58681.5,
+    "gross_captured": 53344.08,
+    "completed_refund": 5566.4,
+    "net_received": 47777.68,
+    "total_exposure": 20783.83
+  },
+  "by_type": {
+    "拒付争议": {
+      "count": 3,
+      "P0": 2,
+      "P1": 1,
+      "P2": 0,
+      "exposure_usd": 497.0,
+      "exposure_cny": 3528.7
+    },
+    "重复扣款": {
+      "count": 4,
+      "P0": 2,
+      "P1": 2,
+      "P2": 0,
+      "exposure_usd": 500.0,
+      "exposure_cny": 3550.0
+    },
+    "退款冲突": {
+      "count": 5,
+      "P0": 2,
+      "P1": 3,
+      "P2": 0,
+      "exposure_usd": 676.0,
+      "exposure_cny": 4799.6
+    },
+    "无流水虚标已付": {
+      "count": 3,
+      "P0": 2,
+      "P1": 1,
+      "P2": 0,
+      "exposure_usd": 466.0,
+      "exposure_cny": 3308.6
+    },
+    "预授权过期": {
+      "count": 4,
+      "P0": 0,
+      "P1": 2,
+      "P2": 2,
+      "exposure_usd": 360.0,
+      "exposure_cny": 2556.0
+    },
+    "金额偏差": {
+      "count": 3,
+      "P0": 0,
+      "P1": 1,
+      "P2": 2,
+      "exposure_usd": 36.3,
+      "exposure_cny": 257.73
+    },
+    "状态不同步/支付挂起": {
+      "count": 4,
+      "P0": 0,
+      "P1": 2,
+      "P2": 2,
+      "exposure_usd": 392.0,
+      "exposure_cny": 2783.2
+    },
+    "正常": {
+      "count": 36,
+      "P0": 0,
+      "P1": 0,
+      "P2": 0,
+      "exposure_usd": 0.0,
+      "exposure_cny": 0.0
+    }
+  },
+  "by_channel": {
+    "Shopify独立站": {
+      "orders": 27,
+      "normal": 16,
+      "anomaly": 11,
+      "order_amt_usd": 4561.0,
+      "gross_captured_usd": 4168.35,
+      "net_received_usd": 3671.35,
+      "exposure_usd": 1695.0,
+      "exposure_cny": 12034.5
+    },
+    "Amazon US": {
+      "orders": 18,
+      "normal": 11,
+      "anomaly": 7,
+      "order_amt_usd": 2143.0,
+      "gross_captured_usd": 1975.1,
+      "net_received_usd": 1718.1,
+      "exposure_usd": 635.5,
+      "exposure_cny": 4512.05
+    },
+    "TikTok Shop US": {
+      "orders": 17,
+      "normal": 9,
+      "anomaly": 8,
+      "order_amt_usd": 1561.0,
+      "gross_captured_usd": 1369.8,
+      "net_received_usd": 1339.8,
+      "exposure_usd": 596.8,
+      "exposure_cny": 4237.28
+    }
+  },
+  "by_gateway": {
+    "Stripe": {
+      "orders": 25,
+      "normal": 15,
+      "anomaly": 10,
+      "order_amt_usd": 3973.0,
+      "gross_captured_usd": 3614.35,
+      "net_received_usd": 3357.35,
+      "exposure_usd": 1333.0,
+      "exposure_cny": 9464.3
+    },
+    "PayPal": {
+      "orders": 20,
+      "normal": 11,
+      "anomaly": 9,
+      "order_amt_usd": 2390.0,
+      "gross_captured_usd": 1995.1,
+      "net_received_usd": 1696.1,
+      "exposure_usd": 966.5,
+      "exposure_cny": 6862.15
+    },
+    "Shop Pay": {
+      "orders": 17,
+      "normal": 10,
+      "anomaly": 7,
+      "order_amt_usd": 1902.0,
+      "gross_captured_usd": 1903.8,
+      "net_received_usd": 1675.8,
+      "exposure_usd": 627.8,
+      "exposure_cny": 4457.38
+    }
+  },
+  "p0_orders": [
+    {
+      "oid": "ORD-BF-2501",
+      "type": "拒付争议",
+      "channel": "Shopify独立站",
+      "gateway": "Stripe",
+      "vip": "普通",
+      "exposure_usd": 289.0,
+      "exposure_cny": 2051.9,
+      "reason": "拒付金额≥$150"
+    },
+    {
+      "oid": "ORD-BF-2508",
+      "type": "退款冲突",
+      "channel": "Shopify独立站",
+      "gateway": "PayPal",
+      "vip": "VIP",
+      "exposure_usd": 269.0,
+      "exposure_cny": 1909.9,
+      "reason": "已退款且已发货(货款两空)"
+    },
+    {
+      "oid": "ORD-BF-2504",
+      "type": "重复扣款",
+      "channel": "Shopify独立站",
+      "gateway": "Stripe",
+      "vip": "普通",
+      "exposure_usd": 219.0,
+      "exposure_cny": 1554.9,
+      "reason": "多扣金额≥$150"
+    },
+    {
+      "oid": "ORD-BF-2514",
+      "type": "无流水虚标已付",
+      "channel": "Shopify独立站",
+      "gateway": "PayPal",
+      "vip": "VIP",
+      "exposure_usd": 219.0,
+      "exposure_cny": 1554.9,
+      "reason": "无流水金额≥$200"
+    },
+    {
+      "oid": "ORD-BF-2509",
+      "type": "退款冲突",
+      "channel": "Amazon US",
+      "gateway": "Stripe",
+      "vip": "普通",
+      "exposure_usd": 149.0,
+      "exposure_cny": 1057.9,
+      "reason": "已退款且已发货(货款两空)"
+    },
+    {
+      "oid": "ORD-BF-2513",
+      "type": "无流水虚标已付",
+      "channel": "Amazon US",
+      "gateway": "Stripe",
+      "vip": "普通",
+      "exposure_usd": 139.0,
+      "exposure_cny": 986.9,
+      "reason": "无款已发货"
+    },
+    {
+      "oid": "ORD-BF-2502",
+      "type": "拒付争议",
+      "channel": "Amazon US",
+      "gateway": "PayPal",
+      "vip": "普通",
+      "exposure_usd": 119.0,
+      "exposure_cny": 844.9,
+      "reason": "距举证截止56h≤72h"
+    },
+    {
+      "oid": "ORD-BF-2505",
+      "type": "重复扣款",
+      "channel": "Shopify独立站",
+      "gateway": "Shop Pay",
+      "vip": "VIP",
+      "exposure_usd": 89.0,
+      "exposure_cny": 631.9,
+      "reason": "VIP客户重复扣款"
+    }
+  ],
+  "p1_orders": [
+    {
+      "oid": "ORD-BF-2516",
+      "type": "预授权过期",
+      "channel": "Shopify独立站",
+      "gateway": "Stripe",
+      "vip": "普通",
+      "exposure_usd": 149.0,
+      "exposure_cny": 1057.9,
+      "reason": "预授权过期(≥$100或VIP)"
+    },
+    {
+      "oid": "ORD-BF-2510",
+      "type": "退款冲突",
+      "channel": "Shopify独立站",
+      "gateway": "Shop Pay",
+      "vip": "普通",
+      "exposure_usd": 139.0,
+      "exposure_cny": 986.9,
+      "reason": "核心资金异常(退款冲突)"
+    },
+    {
+      "oid": "ORD-BF-2524",
+      "type": "状态不同步/支付挂起",
+      "channel": "TikTok Shop US",
+      "gateway": "Stripe",
+      "vip": "普通",
+      "exposure_usd": 139.0,
+      "exposure_cny": 986.9,
+      "reason": "已扣款漏发超24h"
+    },
+    {
+      "oid": "ORD-BF-2523",
+      "type": "状态不同步/支付挂起",
+      "channel": "Shopify独立站",
+      "gateway": "Shop Pay",
+      "vip": "VIP",
+      "exposure_usd": 119.0,
+      "exposure_cny": 844.9,
+      "reason": "已扣款漏发超24h"
+    },
+    {
+      "oid": "ORD-BF-2515",
+      "type": "无流水虚标已付",
+      "channel": "TikTok Shop US",
+      "gateway": "Shop Pay",
+      "vip": "普通",
+      "exposure_usd": 108.0,
+      "exposure_cny": 766.8,
+      "reason": "核心资金异常(无流水虚标已付)"
+    },
+    {
+      "oid": "ORD-BF-2506",
+      "type": "重复扣款",
+      "channel": "Amazon US",
+      "gateway": "PayPal",
+      "vip": "普通",
+      "exposure_usd": 100.0,
+      "exposure_cny": 710.0,
+      "reason": "核心资金异常(重复扣款)"
+    },
+    {
+      "oid": "ORD-BF-2507",
+      "type": "重复扣款",
+      "channel": "TikTok Shop US",
+      "gateway": "Shop Pay",
+      "vip": "普通",
+      "exposure_usd": 92.0,
+      "exposure_cny": 653.2,
+      "reason": "核心资金异常(重复扣款)"
+    },
+    {
+      "oid": "ORD-BF-2503",
+      "type": "拒付争议",
+      "channel": "TikTok Shop US",
+      "gateway": "Stripe",
+      "vip": "普通",
+      "exposure_usd": 89.0,
+      "exposure_cny": 631.9,
+      "reason": "核心资金异常(拒付争议)"
+    },
+    {
+      "oid": "ORD-BF-2512",
+      "type": "退款冲突",
+      "channel": "Shopify独立站",
+      "gateway": "Stripe",
+      "vip": "普通",
+      "exposure_usd": 89.0,
+      "exposure_cny": 631.9,
+      "reason": "核心资金异常(退款冲突)"
+    },
+    {
+      "oid": "ORD-BF-2517",
+      "type": "预授权过期",
+      "channel": "Shopify独立站",
+      "gateway": "PayPal",
+      "vip": "VIP",
+      "exposure_usd": 89.0,
+      "exposure_cny": 631.9,
+      "reason": "预授权过期(≥$100或VIP)"
+    },
+    {
+      "oid": "ORD-BF-2511",
+      "type": "退款冲突",
+      "channel": "TikTok Shop US",
+      "gateway": "PayPal",
+      "vip": "VIP",
+      "exposure_usd": 30.0,
+      "exposure_cny": 213.0,
+      "reason": "核心资金异常(退款冲突)"
+    },
+    {
+      "oid": "ORD-BF-2520",
+      "type": "金额偏差",
+      "channel": "Shopify独立站",
+      "gateway": "Stripe",
+      "vip": "普通",
+      "exposure_usd": 25.0,
+      "exposure_cny": 177.5,
+      "reason": "偏差|$25.00|≥$10"
+    }
+  ],
+  "p2_orders": [
+    {
+      "oid": "ORD-BF-2518",
+      "type": "预授权过期",
+      "channel": "TikTok Shop US",
+      "gateway": "Shop Pay",
+      "exposure_usd": 76.0,
+      "exposure_cny": 539.6,
+      "reason": "低额非VIP预授权过期"
+    },
+    {
+      "oid": "ORD-BF-2519",
+      "type": "预授权过期",
+      "channel": "Amazon US",
+      "gateway": "Stripe",
+      "exposure_usd": 46.0,
+      "exposure_cny": 326.6,
+      "reason": "低额非VIP预授权过期"
+    },
+    {
+      "oid": "ORD-BF-2521",
+      "type": "金额偏差",
+      "channel": "Amazon US",
+      "gateway": "PayPal",
+      "exposure_usd": 6.5,
+      "exposure_cny": 46.15,
+      "reason": "小额偏差(-6.50USD)"
+    },
+    {
+      "oid": "ORD-BF-2522",
+      "type": "金额偏差",
+      "channel": "TikTok Shop US",
+      "gateway": "Shop Pay",
+      "exposure_usd": 4.8,
+      "exposure_cny": 34.08,
+      "reason": "小额偏差(+4.80USD)"
+    },
+    {
+      "oid": "ORD-BF-2525",
+      "type": "状态不同步/支付挂起",
+      "channel": "Amazon US",
+      "gateway": "PayPal",
+      "exposure_usd": 76.0,
+      "exposure_cny": 539.6,
+      "reason": "Pending超窗(36h>24h)"
+    },
+    {
+      "oid": "ORD-BF-2526",
+      "type": "状态不同步/支付挂起",
+      "channel": "TikTok Shop US",
+      "gateway": "PayPal",
+      "exposure_usd": 58.0,
+      "exposure_cny": 411.8,
+      "reason": "Pending超窗(15h>12h)"
+    }
+  ],
+  "edge_cases_normal": [
+    {
+      "oid": "ORD-BF-2527",
+      "channel": "Shopify独立站",
+      "gateway": "Stripe",
+      "order_amt_usd": 279.0,
+      "net_received_usd": 279.0,
+      "edge_tag": "正常重试成功(排除重复扣款)"
+    },
+    {
+      "oid": "ORD-BF-2528",
+      "channel": "Amazon US",
+      "gateway": "PayPal",
+      "order_amt_usd": 219.0,
+      "net_received_usd": 219.0,
+      "edge_tag": "正常重试成功(排除重复扣款)"
+    },
+    {
+      "oid": "ORD-BF-2529",
+      "channel": "TikTok Shop US",
+      "gateway": "Shop Pay",
+      "order_amt_usd": 119.0,
+      "net_received_usd": 119.0,
+      "edge_tag": "正常重试成功(排除重复扣款)"
+    },
+    {
+      "oid": "ORD-BF-2530",
+      "channel": "Shopify独立站",
+      "gateway": "Stripe",
+      "order_amt_usd": 149.0,
+      "net_received_usd": 149.35,
+      "edge_tag": "尾差容忍放行(+0.35USD≤$0.50)"
+    },
+    {
+      "oid": "ORD-BF-2531",
+      "channel": "Amazon US",
+      "gateway": "PayPal",
+      "order_amt_usd": 139.0,
+      "net_received_usd": 138.6,
+      "edge_tag": "尾差容忍放行(-0.40USD≤$0.50)"
+    },
+    {
+      "oid": "ORD-BF-2532",
+      "channel": "Shopify独立站",
+      "gateway": "Shop Pay",
+      "order_amt_usd": 89.0,
+      "net_received_usd": 0.0,
+      "edge_tag": "正常全额退款四源一致"
+    },
+    {
+      "oid": "ORD-BF-2533",
+      "channel": "Amazon US",
+      "gateway": "Stripe",
+      "order_amt_usd": 108.0,
+      "net_received_usd": 0.0,
+      "edge_tag": "正常全额退款四源一致"
+    },
+    {
+      "oid": "ORD-BF-2534",
+      "channel": "Shopify独立站",
+      "gateway": "Stripe",
+      "order_amt_usd": 219.0,
+      "net_received_usd": 0.0,
+      "edge_tag": "正常预授权有效期内(剩余126h)"
+    },
+    {
+      "oid": "ORD-BF-2535",
+      "channel": "TikTok Shop US",
+      "gateway": "PayPal",
+      "order_amt_usd": 46.0,
+      "net_received_usd": 0.0,
+      "edge_tag": "正常预授权有效期内(剩余52h)"
+    }
+  ],
+  "duplicate_charge_orders": [
+    {
+      "oid": "ORD-BF-2504",
+      "channel": "Shopify独立站",
+      "gateway": "Stripe",
+      "vip": "普通",
+      "order_amt_usd": 219.0,
+      "gross_captured_usd": 438.0,
+      "overcharge_usd": 219.0,
+      "severity": "P0"
+    },
+    {
+      "oid": "ORD-BF-2505",
+      "channel": "Shopify独立站",
+      "gateway": "Shop Pay",
+      "vip": "VIP",
+      "order_amt_usd": 89.0,
+      "gross_captured_usd": 178.0,
+      "overcharge_usd": 89.0,
+      "severity": "P0"
+    },
+    {
+      "oid": "ORD-BF-2506",
+      "channel": "Amazon US",
+      "gateway": "PayPal",
+      "vip": "普通",
+      "order_amt_usd": 100.0,
+      "gross_captured_usd": 200.0,
+      "overcharge_usd": 100.0,
+      "severity": "P1"
+    },
+    {
+      "oid": "ORD-BF-2507",
+      "channel": "TikTok Shop US",
+      "gateway": "Shop Pay",
+      "vip": "普通",
+      "order_amt_usd": 92.0,
+      "gross_captured_usd": 184.0,
+      "overcharge_usd": 92.0,
+      "severity": "P1"
+    }
+  ],
+  "refund_conflict_orders": [
+    {
+      "oid": "ORD-BF-2508",
+      "channel": "Shopify独立站",
+      "gateway": "PayPal",
+      "oms_pay": "已支付",
+      "oms_ful": "已发货",
+      "refunded_usd": 269.0,
+      "exposure_usd": 269.0,
+      "severity": "P0",
+      "reason": "退款已完成但OMS未同步(已发货货款两空)"
+    },
+    {
+      "oid": "ORD-BF-2509",
+      "channel": "Amazon US",
+      "gateway": "Stripe",
+      "oms_pay": "已支付",
+      "oms_ful": "已发货",
+      "refunded_usd": 149.0,
+      "exposure_usd": 149.0,
+      "severity": "P0",
+      "reason": "退款已完成但OMS未同步(已发货货款两空)"
+    },
+    {
+      "oid": "ORD-BF-2510",
+      "channel": "Shopify独立站",
+      "gateway": "Shop Pay",
+      "oms_pay": "已支付",
+      "oms_ful": "待发货",
+      "refunded_usd": 139.0,
+      "exposure_usd": 139.0,
+      "severity": "P1",
+      "reason": "退款已完成但OMS未同步(待发货需拦截)"
+    },
+    {
+      "oid": "ORD-BF-2511",
+      "channel": "TikTok Shop US",
+      "gateway": "PayPal",
+      "oms_pay": "已支付",
+      "oms_ful": "待发货",
+      "refunded_usd": 30.0,
+      "exposure_usd": 30.0,
+      "severity": "P1",
+      "reason": "退款已完成但OMS未同步(待发货需拦截)"
+    },
+    {
+      "oid": "ORD-BF-2512",
+      "channel": "Shopify独立站",
+      "gateway": "Stripe",
+      "oms_pay": "已退款",
+      "oms_ful": "已取消",
+      "refunded_usd": 0.0,
+      "exposure_usd": 89.0,
+      "severity": "P1",
+      "reason": "OMS标已退款但网关退款失败"
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "tid": "7709037476782657316",
+  "scenario": "棉朵BloomBaby跨境多站点客户身份一致性核验：Lazada/Shopee/独立站×国内会员同人比对+置信度分级+合并/保留决策",
+  "batch": "IDV-2025-11",
+  "meta": {
+    "meta_hit": false,
+    "skill_desc": "",
+    "roles": "",
+    "ability_options": "",
+    "ability_pick": [],
+    "note": "P2无参考包，meta全部留空，领题后回填（spec-pending）"
+  },
+  "window": "2025-08-01~2025-10-31",
+  "pool": {
+    "site_accounts": 10,
+    "members": 8,
+    "candidate_pairs": 10,
+    "site_dist": {
+      "Lazada": 4,
+      "Shopee": 3,
+      "Shopify独立站": 3
+    }
+  },
+  "weights": {
+    "EV-PAY": 30,
+    "EV-DOC": 25,
+    "EV-PHN": 15,
+    "EV-DEV": 10,
+    "EV-EML": 8,
+    "EV-ADR": 7,
+    "EV-NAM": 5
+  },
+  "weight_sum": 100,
+  "thresholds": {
+    "merge_hi": 80,
+    "merge_cond": 55,
+    "watch": 40,
+    "strong_evs": [
+      "EV-PAY",
+      "EV-DOC"
+    ]
+  },
+  "evidence_hits": {
+    "EV-PAY": 6,
+    "EV-DOC": 6,
+    "EV-PHN": 6,
+    "EV-DEV": 5,
+    "EV-EML": 4,
+    "EV-ADR": 8,
+    "EV-NAM": 8
+  },
+  "pairs": {
+    "P-01": {
+      "xid": "X-01",
+      "did": "M-01",
+      "ev": {
+        "EV-EML": true,
+        "EV-PHN": true,
+        "EV-DOC": true,
+        "EV-NAM": true,
+        "EV-ADR": true,
+        "EV-PAY": true,
+        "EV-DEV": true
+      },
+      "raw": 100,
+      "family_flag": false,
+      "score": 100,
+      "strong": true,
+      "tier": "合并-高置信"
+    },
+    "P-02": {
+      "xid": "X-02",
+      "did": "M-01",
+      "ev": {
+        "EV-EML": false,
+        "EV-PHN": true,
+        "EV-DOC": true,
+        "EV-NAM": true,
+        "EV-ADR": true,
+        "EV-PAY": true,
+        "EV-DEV": false
+      },
+      "raw": 82,
+      "family_flag": false,
+      "score": 82,
+      "strong": true,
+      "tier": "合并-高置信"
+    },
+    "P-03": {
+      "xid": "X-03",
+      "did": "M-02",
+      "ev": {
+        "EV-EML": false,
+        "EV-PHN": true,
+        "EV-DOC": true,
+        "EV-NAM": true,
+        "EV-ADR": true,
+        "EV-PAY": false,
+        "EV-DEV": true
+      },
+      "raw": 62,
+      "family_flag": false,
+      "score": 62,
+      "strong": true,
+      "tier": "合并-条件"
+    },
+    "P-04": {
+      "xid": "X-04",
+      "did": "M-03",
+      "ev": {
+        "EV-EML": false,
+        "EV-PHN": "",
+        "EV-DOC": false,
+        "EV-NAM": false,
+        "EV-ADR": true,
+        "EV-PAY": true,
+        "EV-DEV": true
+      },
+      "raw": 47,
+      "family_flag": true,
+      "score": 40,
+      "strong": true,
+      "tier": "保留-非同人·家庭边界"
+    },
+    "P-05": {
+      "xid": "X-05",
+      "did": "M-04",
+      "ev": {
+        "EV-EML": true,
+        "EV-PHN": true,
+        "EV-DOC": true,
+        "EV-NAM": true,
+        "EV-ADR": true,
+        "EV-PAY": true,
+        "EV-DEV": false
+      },
+      "raw": 90,
+      "family_flag": false,
+      "score": 90,
+      "strong": true,
+      "tier": "合并-高置信"
+    },
+    "P-06": {
+      "xid": "X-06",
+      "did": "M-05",
+      "ev": {
+        "EV-EML": true,
+        "EV-PHN": true,
+        "EV-DOC": false,
+        "EV-NAM": true,
+        "EV-ADR": true,
+        "EV-PAY": false,
+        "EV-DEV": true
+      },
+      "raw": 45,
+      "family_flag": false,
+      "score": 45,
+      "strong": false,
+      "tier": "保留-观察池"
+    },
+    "P-07": {
+      "xid": "X-07",
+      "did": "M-06",
+      "ev": {
+        "EV-EML": true,
+        "EV-PHN": true,
+        "EV-DOC": true,
+        "EV-NAM": true,
+        "EV-ADR": false,
+        "EV-PAY": false,
+        "EV-DEV": true
+      },
+      "raw": 63,
+      "family_flag": false,
+      "score": 63,
+      "strong": true,
+      "tier": "合并-条件"
+    },
+    "P-08": {
+      "xid": "X-08",
+      "did": "M-07",
+      "ev": {
+        "EV-EML": false,
+        "EV-PHN": "",
+        "EV-DOC": false,
+        "EV-NAM": true,
+        "EV-ADR": false,
+        "EV-PAY": false,
+        "EV-DEV": false
+      },
+      "raw": 5,
+      "family_flag": false,
+      "score": 5,
+      "strong": false,
+      "tier": "保留-非同人"
+    },
+    "P-09": {
+      "xid": "X-09",
+      "did": "M-08",
+      "ev": {
+        "EV-EML": false,
+        "EV-PHN": false,
+        "EV-DOC": true,
+        "EV-NAM": true,
+        "EV-ADR": true,
+        "EV-PAY": true,
+        "EV-DEV": false
+      },
+      "raw": 67,
+      "family_flag": false,
+      "score": 67,
+      "strong": true,
+      "tier": "合并-条件"
+    },
+    "P-10": {
+      "xid": "X-10",
+      "did": "M-04",
+      "ev": {
+        "EV-EML": false,
+        "EV-PHN": false,
+        "EV-DOC": false,
+        "EV-NAM": false,
+        "EV-ADR": true,
+        "EV-PAY": true,
+        "EV-DEV": false
+      },
+      "raw": 37,
+      "family_flag": true,
+      "score": 30,
+      "strong": true,
+      "tier": "保留-非同人·家庭边界"
+    }
+  },
+  "verdicts": {
+    "merge_hi": [
+      "P-01",
+      "P-02",
+      "P-05"
+    ],
+    "merge_cond": [
+      "P-03",
+      "P-07",
+      "P-09"
+    ],
+    "watch": [
+      "P-06"
+    ],
+    "keep_diff": [
+      "P-08"
+    ],
+    "keep_family": [
+      "P-04",
+      "P-10"
+    ]
+  },
+  "merge_groups": {
+    "G-01": {
+      "master": "M-01",
+      "name": "张晓雯",
+      "sites": [
+        "X-01",
+        "X-02"
+      ]
+    },
+    "G-02": {
+      "master": "M-02",
+      "name": "李慧敏",
+      "sites": [
+        "X-03"
+      ]
+    },
+    "G-03": {
+      "master": "M-04",
+      "name": "陈雅琴",
+      "sites": [
+        "X-05"
+      ]
+    },
+    "G-04": {
+      "master": "M-06",
+      "name": "赵欣怡",
+      "sites": [
+        "X-07"
+      ]
+    },
+    "G-05": {
+      "master": "M-08",
+      "name": "周晓芸",
+      "sites": [
+        "X-09"
+      ]
+    }
+  },
+  "dedup": {
+    "before": 18,
+    "after": 12,
+    "merged_site_accounts": 6,
+    "kept_site_accounts": 4,
+    "dedup_rate": 33.33
+  },
+  "equations": {
+    "score": "Σ命中项权重（PAY30/DOC25/PHN15/DEV10/EML8/ADR7/NAM5=100），豁免对ADR置0",
+    "P-04": "原始47=PAY30+ADR7+DEV10→豁免ADR→40",
+    "P-10": "原始37=PAY30+ADR7→豁免ADR→30",
+    "dedup": "(18−12)/18=33.3%"
+  },
+  "boundary_cases": [
+    "B-01 P-04 家庭共享地址+共用设备+共用支付卡三项命中仍为非同人（配偶刘芳）",
+    "B-02 P-10 同姓亲属给定名不同仍触发FamilyFlag（配偶陈志强，共享万事达7788）",
+    "B-03 P-08 拼音重名+邮箱同前缀不同域=非同人（印尼客户SUN LI HUA vs 青岛孙丽华）",
+    "B-04 P-01+P-02 同人双站点（Lazada+Shopee）同时并入M-01主档",
+    "B-05 M-03/M-05/M-07无备案护照→EV-DOC结构性为0属缺口非否定证据",
+    "B-06 P-06 五项弱证据45分不升格→观察池"
+  ]
+}

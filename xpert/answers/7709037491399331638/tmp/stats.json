@@ -1,0 +1,324 @@
+{
+  "experiment": {
+    "id": "EXP-2026-PDP-VIDEO-118",
+    "name": "详情页视频化改版",
+    "start": "2026-10-05",
+    "end": "2026-11-01",
+    "freeze_time": "2026-11-02 09:00",
+    "days": 28
+  },
+  "group_totals": {
+    "control": {
+      "sessions": 48000,
+      "orders": 1536,
+      "addcarts": 4800,
+      "payment_attempts": 1600,
+      "refunds": 78,
+      "tickets": 40
+    },
+    "treatment": {
+      "sessions": 48500,
+      "orders": 1690,
+      "addcarts": 5150,
+      "payment_attempts": 1755,
+      "refunds": 91,
+      "tickets": 49
+    }
+  },
+  "srm": {
+    "nc": 48000,
+    "nt": 48500,
+    "total": 96500,
+    "expected": 48250.0,
+    "control_contrib": 1.2953367875647668,
+    "treatment_contrib": 1.2953367875647668,
+    "chi2": 2.5906735751295336,
+    "df": 1,
+    "p": 0.10749461284687505,
+    "pass": 1,
+    "inverse_imbalance": 500.0,
+    "actual_imbalance": 500,
+    "inverse_diff": 0.0
+  },
+  "ratio_tests": {
+    "cvr": {
+      "xc": 1536,
+      "nc": 48000,
+      "xt": 1690,
+      "nt": 48500,
+      "pc": 0.032,
+      "pt": 0.034845360824742266,
+      "diff": 0.0028453608247422657,
+      "pooled": 0.0334300518134715,
+      "se_pooled": 0.0011573303377490315,
+      "z": 2.458555463322941,
+      "p": 0.013949722739458416,
+      "rel": 0.08891752577319578,
+      "se_unpooled": 0.0011570476856259733,
+      "ci_lo": 0.000577589032519935,
+      "ci_hi": 0.005113132616964597,
+      "inverse_diff": 0.0,
+      "sig_pos": 1
+    },
+    "addcart": {
+      "xc": 4800,
+      "nc": 48000,
+      "xt": 5150,
+      "nt": 48500,
+      "pc": 0.1,
+      "pt": 0.10618556701030928,
+      "diff": 0.00618556701030927,
+      "pooled": 0.10310880829015544,
+      "se_pooled": 0.0019578974097160754,
+      "z": 3.159290665391028,
+      "p": 0.0015815367089709834,
+      "rel": 0.061855670103092786,
+      "se_unpooled": 0.001957526802592024,
+      "ci_lo": 0.0023488849784570553,
+      "ci_hi": 0.010022249042161485,
+      "inverse_diff": 0.0,
+      "sig_pos": 1
+    },
+    "payment_success": {
+      "xc": 1536,
+      "nc": 1600,
+      "xt": 1690,
+      "nt": 1755,
+      "pc": 0.96,
+      "pt": 0.9629629629629629,
+      "diff": 0.002962962962962945,
+      "pooled": 0.9615499254843517,
+      "se_pooled": 0.006646334925675937,
+      "z": 0.4458040402864003,
+      "p": 0.6557388030639204,
+      "rel": 0.0030864197530864335,
+      "se_unpooled": 0.0066574849132473735,
+      "ci_lo": -0.010085467694620672,
+      "ci_hi": 0.016011393620546564,
+      "inverse_diff": 0.0,
+      "sig_pos": 0
+    },
+    "refund_rate": {
+      "xc": 78,
+      "nc": 1536,
+      "xt": 91,
+      "nt": 1690,
+      "pc": 0.05078125,
+      "pt": 0.05384615384615385,
+      "diff": 0.003064903846153849,
+      "pooled": 0.05238685678859269,
+      "se_pooled": 0.007854525065919602,
+      "z": 0.39020867849188184,
+      "p": 0.696382244777096,
+      "rel": 0.06035502958579886,
+      "se_unpooled": 0.007843968942151955,
+      "ci_lo": -0.012308992776314729,
+      "ci_hi": 0.018438800468622427,
+      "inverse_diff": 0.0,
+      "sig_pos": 0
+    },
+    "ticket_rate": {
+      "xc": 40,
+      "nc": 1536,
+      "xt": 49,
+      "nt": 1690,
+      "pc": 0.026041666666666668,
+      "pt": 0.028994082840236687,
+      "diff": 0.002952416173570019,
+      "pooled": 0.02758834469931804,
+      "se_pooled": 0.00577405772035583,
+      "z": 0.5113243262466165,
+      "p": 0.6091239738595048,
+      "rel": 0.11337278106508863,
+      "se_unpooled": 0.005759472730656175,
+      "ci_lo": -0.008335942948456644,
+      "ci_hi": 0.014240775295596681,
+      "inverse_diff": 0.0,
+      "sig_pos": 0
+    }
+  },
+  "aov_welch": {
+    "nc": 1536,
+    "nt": 1690,
+    "mean_c": 268.00014322916667,
+    "mean_t": 279.9999053254438,
+    "sd_c": 76.33214501325604,
+    "sd_t": 79.32898204125718,
+    "diff": 11.999762096277152,
+    "se": 2.741728899224252,
+    "t": 4.376713576485399,
+    "df": 3213.5241653324197,
+    "p": 1.2431914967107488e-05,
+    "tcrit": 1.96070247277743,
+    "ci_lo": 6.624047463882819,
+    "ci_hi": 17.375476728671487,
+    "inverse_diff": 0.0,
+    "sig_pos": 1
+  },
+  "guardrails": {
+    "payment": {
+      "label": "支付成功率",
+      "threshold": -0.01,
+      "sig": 0,
+      "threshold_hit": 0,
+      "breach": 0
+    },
+    "refund": {
+      "label": "退款率",
+      "threshold": 0.01,
+      "sig": 0,
+      "threshold_hit": 0,
+      "breach": 0
+    },
+    "ticket": {
+      "label": "客服退款工单率",
+      "threshold": 0.2,
+      "sig": 0,
+      "threshold_hit": 0,
+      "breach": 0
+    }
+  },
+  "baseline_checks": {
+    "cvr": {
+      "control": 0.032,
+      "baseline": 0.0315,
+      "deviation": 0.015873015873015886,
+      "mode": "relative",
+      "tolerance": 0.05,
+      "pass": 1,
+      "inverse": 0.0
+    },
+    "addcart": {
+      "control": 0.1,
+      "baseline": 0.099,
+      "deviation": 0.010101010101010109,
+      "mode": "relative",
+      "tolerance": 0.05,
+      "pass": 1,
+      "inverse": 0.0
+    },
+    "aov": {
+      "control": 268.00014322916667,
+      "baseline": 267.46,
+      "deviation": 0.002019529010568638,
+      "mode": "relative",
+      "tolerance": 0.05,
+      "pass": 1,
+      "inverse": 0.0
+    },
+    "refund": {
+      "control": 0.05078125,
+      "baseline": 0.05026455026455026,
+      "deviation": 0.0005166997354497382,
+      "mode": "absolute",
+      "tolerance": 0.005,
+      "pass": 1,
+      "inverse": 0.0
+    },
+    "payment": {
+      "control": 0.96,
+      "baseline": 0.9569620253164557,
+      "deviation": 0.0030379746835442756,
+      "mode": "absolute",
+      "tolerance": 0.005,
+      "pass": 1,
+      "inverse": 0.0
+    },
+    "ticket": {
+      "control": 0.026041666666666668,
+      "baseline": 0.023809523809523808,
+      "deviation": 0.0022321428571428596,
+      "mode": "absolute",
+      "tolerance": 0.005,
+      "pass": 1,
+      "inverse": 0.0
+    }
+  },
+  "boundary_cases": {
+    "B01": {
+      "case": "临界显著性判例",
+      "srm_p": 1.0,
+      "cvr_z": 1.959964555398835,
+      "cvr_p": 0.049999933272274755,
+      "cvr_p_6dp": 0.05,
+      "refund_diff": 0.0005442241256921124,
+      "refund_p": 0.9795398401197596,
+      "refund_breach": 0,
+      "decision": "显著正向"
+    },
+    "B02": {
+      "case": "分流漂移判例",
+      "srm_p": 0.000802258690438651,
+      "cvr_z": 2.060758892243689,
+      "cvr_p": 0.0393260480518442,
+      "cvr_p_6dp": 0.039326,
+      "refund_diff": -0.00032258064516128837,
+      "refund_p": 0.9664324173042552,
+      "refund_breach": 0,
+      "decision": "SRM无效"
+    },
+    "B03": {
+      "case": "核心提升与护栏冲突判例",
+      "srm_p": 1.0,
+      "cvr_z": 5.006967662481737,
+      "cvr_p": 5.529421215148036e-07,
+      "cvr_p_6dp": 1e-06,
+      "refund_diff": 0.011999999999999997,
+      "refund_p": 0.03488353119986909,
+      "refund_breach": 1,
+      "decision": "核心提升但护栏恶化"
+    }
+  },
+  "decision": {
+    "primary_positive": 1,
+    "guard_pass": 1,
+    "baseline_pass": 1,
+    "final": "有效：建议全量上线"
+  },
+  "counts": {
+    "daily_rows": 56,
+    "order_rows": 3226,
+    "boundary_rows": 6,
+    "total_sessions": 96500,
+    "total_orders": 3226,
+    "refund_flags": 169,
+    "ticket_flags": 89
+  },
+  "revenue": {
+    "control": 411648.22,
+    "treatment": 473199.84,
+    "total": 884848.06,
+    "reconciliation_diff": 0.0
+  },
+  "tid": "7709037491399331638",
+  "generated_date": "2026-12-03",
+  "report_date": "2026-11-03",
+  "formula_count": 330,
+  "formula_cached_count": 330,
+  "formula_readback_errors": 0,
+  "formula_semantics_max_error": 0.0,
+  "formula_semantics_errors": 0,
+  "deliverable_sheet_count": 9,
+  "deliverable_sheets": [
+    "检验结论总览",
+    "SRM检验",
+    "比率指标检验",
+    "连续指标t检验",
+    "护栏与基线核验",
+    "边界判例复算",
+    "实验判定与建议",
+    "勾稽与审计",
+    "输入数据快照"
+  ],
+  "percentage_precision": 6,
+  "money_rounding": "Decimal+ROUND_HALF_UP, 2dp",
+  "closure_differences": {
+    "daily_rows": 0,
+    "order_rows": 0,
+    "refund_flags": 0,
+    "ticket_flags": 0,
+    "boundary_rows": 0,
+    "revenue": 0.0
+  },
+  "brand_scan_hits": []
+}

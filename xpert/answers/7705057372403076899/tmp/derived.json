@@ -1,0 +1,651 @@
+{
+ "asof": "2025-11-01",
+ "n_controls": 43,
+ "cnt": {
+  "关键控制": 21,
+  "辅助控制": 19,
+  "一般控制": 3
+ },
+ "kc": [
+  {
+   "id": "PM-01",
+   "pname": "采购与付款",
+   "risk": "高",
+   "freq": "按单",
+   "thr": "单笔≥US$10,000",
+   "asserts": "存在性、权利义务",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "PM-03",
+   "pname": "采购与付款",
+   "risk": "高",
+   "freq": "实时",
+   "thr": "—",
+   "asserts": "准确性、完整性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "PM-04",
+   "pname": "采购与付款",
+   "risk": "高",
+   "freq": "按单",
+   "thr": "超预算须CFO审批",
+   "asserts": "准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "PM-05",
+   "pname": "采购与付款",
+   "risk": "高",
+   "freq": "按单",
+   "thr": "—",
+   "asserts": "准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "OR-01",
+   "pname": "订单履约与结算",
+   "risk": "高",
+   "freq": "实时",
+   "thr": "—",
+   "asserts": "存在性、完整性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "OR-02",
+   "pname": "订单履约与结算",
+   "risk": "高",
+   "freq": "按单",
+   "thr": "单笔≥US$500",
+   "asserts": "准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "OR-04",
+   "pname": "订单履约与结算",
+   "risk": "高",
+   "freq": "实时",
+   "thr": "—",
+   "asserts": "完整性",
+   "freq_test": "每年1次"
+  },
+  {
+   "id": "OR-07",
+   "pname": "订单履约与结算",
+   "risk": "高",
+   "freq": "按单",
+   "thr": "单笔≥US$200",
+   "asserts": "准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "OP-01",
+   "pname": "价格与促销运营",
+   "risk": "中",
+   "freq": "按单",
+   "thr": "折扣<10%专员/<30%主管/≥30%总监",
+   "asserts": "准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "OP-04",
+   "pname": "价格与促销运营",
+   "risk": "中",
+   "freq": "实时",
+   "thr": "折扣偏离>15%预警",
+   "asserts": "准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "FS-01",
+   "pname": "渠道资金与汇率",
+   "risk": "中",
+   "freq": "日",
+   "thr": "单笔差异≥US$500预警",
+   "asserts": "存在性、准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "FS-03",
+   "pname": "渠道资金与汇率",
+   "risk": "中",
+   "freq": "按单",
+   "thr": "单笔≥US$50,000",
+   "asserts": "存在性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "INV-01",
+   "pname": "库存与仓储",
+   "risk": "中",
+   "freq": "按单",
+   "thr": "单笔≥US$5,000抽检",
+   "asserts": "存在性、准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "INV-04",
+   "pname": "库存与仓储",
+   "risk": "中",
+   "freq": "按单",
+   "thr": "差异≥1%须说明",
+   "asserts": "准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "IT-02",
+   "pname": "客户数据与IT权限",
+   "risk": "高",
+   "freq": "按单",
+   "thr": "—",
+   "asserts": "权利义务",
+   "freq_test": "每年1次"
+  },
+  {
+   "id": "IT-03",
+   "pname": "客户数据与IT权限",
+   "risk": "高",
+   "freq": "实时",
+   "thr": "—",
+   "asserts": "存在性、权利义务",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "IT-04",
+   "pname": "客户数据与IT权限",
+   "risk": "高",
+   "freq": "日",
+   "thr": "—",
+   "asserts": "完整性、准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "RV-03",
+   "pname": "销售与收入确认",
+   "risk": "高",
+   "freq": "日",
+   "thr": "—",
+   "asserts": "准确性、列报",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "RV-04",
+   "pname": "销售与收入确认",
+   "risk": "高",
+   "freq": "按单",
+   "thr": "单笔≥US$20,000",
+   "asserts": "存在性、准确性",
+   "freq_test": "每半年1次"
+  },
+  {
+   "id": "RV-06",
+   "pname": "销售与收入确认",
+   "risk": "高",
+   "freq": "日",
+   "thr": "—",
+   "asserts": "完整性",
+   "freq_test": "每年1次"
+  },
+  {
+   "id": "RV-07",
+   "pname": "销售与收入确认",
+   "risk": "高",
+   "freq": "按单",
+   "thr": "单笔≥US$1,000",
+   "asserts": "准确性",
+   "freq_test": "每半年1次"
+  }
+ ],
+ "asst": [
+  {
+   "id": "PM-02",
+   "pname": "采购与付款",
+   "freq": "年",
+   "thr": "—",
+   "asserts": "存在性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "PM-06",
+   "pname": "采购与付款",
+   "freq": "日",
+   "thr": "—",
+   "asserts": "截止性",
+   "reason": "KC-R03"
+  },
+  {
+   "id": "OR-03",
+   "pname": "订单履约与结算",
+   "freq": "月",
+   "thr": "—",
+   "asserts": "准确性、截止性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "OR-05",
+   "pname": "订单履约与结算",
+   "freq": "季",
+   "thr": "—",
+   "asserts": "准确性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "OR-06",
+   "pname": "订单履约与结算",
+   "freq": "月",
+   "thr": "—",
+   "asserts": "准确性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "OR-08",
+   "pname": "订单履约与结算",
+   "freq": "月",
+   "thr": "—",
+   "asserts": "截止性、列报",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "OP-02",
+   "pname": "价格与促销运营",
+   "freq": "按活动",
+   "thr": "—",
+   "asserts": "准确性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "OP-03",
+   "pname": "价格与促销运营",
+   "freq": "周",
+   "thr": "—",
+   "asserts": "准确性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "FS-02",
+   "pname": "渠道资金与汇率",
+   "freq": "月",
+   "thr": "—",
+   "asserts": "准确性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "FS-04",
+   "pname": "渠道资金与汇率",
+   "freq": "月",
+   "thr": "—",
+   "asserts": "准确性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "FS-05",
+   "pname": "渠道资金与汇率",
+   "freq": "月",
+   "thr": "—",
+   "asserts": "完整性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "INV-02",
+   "pname": "库存与仓储",
+   "freq": "周",
+   "thr": "—",
+   "asserts": "准确性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "INV-03",
+   "pname": "库存与仓储",
+   "freq": "月",
+   "thr": "—",
+   "asserts": "完整性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "INV-05",
+   "pname": "库存与仓储",
+   "freq": "日",
+   "thr": "—",
+   "asserts": "完整性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "IT-01",
+   "pname": "客户数据与IT权限",
+   "freq": "季",
+   "thr": "—",
+   "asserts": "权利义务",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "IT-05",
+   "pname": "客户数据与IT权限",
+   "freq": "月",
+   "thr": "—",
+   "asserts": "权利义务",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "RV-01",
+   "pname": "销售与收入确认",
+   "freq": "月",
+   "thr": "—",
+   "asserts": "截止性、列报",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "RV-02",
+   "pname": "销售与收入确认",
+   "freq": "季",
+   "thr": "—",
+   "asserts": "准确性",
+   "reason": "KC-R02"
+  },
+  {
+   "id": "RV-05",
+   "pname": "销售与收入确认",
+   "freq": "月",
+   "thr": "—",
+   "asserts": "截止性",
+   "reason": "KC-R02"
+  }
+ ],
+ "gen": [
+  "FA-01",
+  "FA-02",
+  "FA-03"
+ ],
+ "coverage": [
+  {
+   "pid": "P1",
+   "aname": "存在性",
+   "importance": "重",
+   "kc": [
+    "PM-01"
+   ],
+   "aux": [
+    "PM-02"
+   ],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P1",
+   "aname": "准确性",
+   "importance": "重",
+   "kc": [
+    "PM-03",
+    "PM-04",
+    "PM-05"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P1",
+   "aname": "完整性",
+   "importance": "重",
+   "kc": [
+    "PM-03"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P1",
+   "aname": "权利义务",
+   "importance": "重",
+   "kc": [
+    "PM-01"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P2",
+   "aname": "存在性",
+   "importance": "重",
+   "kc": [
+    "OR-01"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P2",
+   "aname": "准确性",
+   "importance": "重",
+   "kc": [
+    "OR-02",
+    "OR-07"
+   ],
+   "aux": [
+    "OR-03",
+    "OR-05",
+    "OR-06"
+   ],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P2",
+   "aname": "完整性",
+   "importance": "重",
+   "kc": [
+    "OR-01",
+    "OR-04"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P2",
+   "aname": "截止性",
+   "importance": "重",
+   "kc": [],
+   "aux": [
+    "OR-03",
+    "OR-08"
+   ],
+   "status": "缺口"
+  },
+  {
+   "pid": "P3",
+   "aname": "准确性",
+   "importance": "重",
+   "kc": [
+    "OP-01",
+    "OP-04"
+   ],
+   "aux": [
+    "OP-02",
+    "OP-03"
+   ],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P4",
+   "aname": "存在性",
+   "importance": "重",
+   "kc": [
+    "FS-01",
+    "FS-03"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P4",
+   "aname": "准确性",
+   "importance": "重",
+   "kc": [
+    "FS-01"
+   ],
+   "aux": [
+    "FS-02",
+    "FS-04"
+   ],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P4",
+   "aname": "完整性",
+   "importance": "重",
+   "kc": [],
+   "aux": [
+    "FS-05"
+   ],
+   "status": "缺口"
+  },
+  {
+   "pid": "P5",
+   "aname": "存在性",
+   "importance": "重",
+   "kc": [
+    "INV-01"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P5",
+   "aname": "准确性",
+   "importance": "重",
+   "kc": [
+    "INV-01",
+    "INV-04"
+   ],
+   "aux": [
+    "INV-02"
+   ],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P6",
+   "aname": "存在性",
+   "importance": "重",
+   "kc": [
+    "IT-03"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P6",
+   "aname": "准确性",
+   "importance": "重",
+   "kc": [
+    "IT-04"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P6",
+   "aname": "完整性",
+   "importance": "重",
+   "kc": [
+    "IT-04"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P6",
+   "aname": "权利义务",
+   "importance": "重",
+   "kc": [
+    "IT-02",
+    "IT-03"
+   ],
+   "aux": [
+    "IT-01",
+    "IT-05"
+   ],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P7",
+   "aname": "存在性",
+   "importance": "重",
+   "kc": [
+    "RV-04"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P7",
+   "aname": "准确性",
+   "importance": "重",
+   "kc": [
+    "RV-03",
+    "RV-04",
+    "RV-07"
+   ],
+   "aux": [
+    "RV-02"
+   ],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P7",
+   "aname": "完整性",
+   "importance": "重",
+   "kc": [
+    "RV-06"
+   ],
+   "aux": [],
+   "status": "已覆盖"
+  },
+  {
+   "pid": "P7",
+   "aname": "截止性",
+   "importance": "重",
+   "kc": [],
+   "aux": [
+    "RV-01",
+    "RV-05"
+   ],
+   "status": "缺口"
+  },
+  {
+   "pid": "P7",
+   "aname": "列报",
+   "importance": "重",
+   "kc": [
+    "RV-03"
+   ],
+   "aux": [
+    "RV-01"
+   ],
+   "status": "已覆盖"
+  }
+ ],
+ "gaps": [
+  {
+   "pid": "P2",
+   "aname": "截止性",
+   "covering_as": [
+    "OR-03",
+    "OR-08"
+   ]
+  },
+  {
+   "pid": "P4",
+   "aname": "完整性",
+   "covering_as": [
+    "FS-05"
+   ]
+  },
+  {
+   "pid": "P7",
+   "aname": "截止性",
+   "covering_as": [
+    "RV-01",
+    "RV-05"
+   ]
+  }
+ ],
+ "test_half": 18,
+ "test_year": 3
+}

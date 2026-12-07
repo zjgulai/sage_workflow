@@ -1,0 +1,188 @@
+{
+ "scenario": {
+  "brand": "棉朵BloomBaby",
+  "product": "NB-DB01夜用纸尿裤L码46片装",
+  "trigger_at": "2025-11-01 09:00",
+  "campaign_start": "2025-11-08",
+  "campaign_end": "2025-11-21",
+  "days_to_campaign": 7,
+  "campaign_days": 14,
+  "post_completion_days": 10,
+  "final_complete_deadline": "2025-12-01 18:00"
+ },
+ "demand_supply": {
+  "forecast_units": 96000,
+  "on_hand_units": 38400,
+  "confirmed_primary_units": 24000,
+  "safety_reserve_units": 6000,
+  "shortage_units": 39600,
+  "shortage_share_pct": 41.25,
+  "primary_recovery_units": 9000,
+  "residual_shortage_units": 7200,
+  "coverage_buffer_units": 1800
+ },
+ "risk_order": {
+  "risk_score_A": 76,
+  "risk_deduction_A": 24,
+  "cap_ratio": 0.35,
+  "risk_cap_units": 33600,
+  "daily_capacity": 12000,
+  "production_days": 3,
+  "usable_yield": 0.9,
+  "capacity_units": 32400,
+  "first_batch_units": 32400,
+  "first_batch_share_pct": 33.75,
+  "unit_price_yuan": 58.0,
+  "first_batch_value_yuan": 1879200.0,
+  "pay_after_accept_yuan": 1503360.0,
+  "pay_after_materials_yuan": 225504.0,
+  "guarantee_yuan": 150336.0,
+  "guarantee_release_at": "2025-12-07 18:00"
+ },
+ "materials": {
+  "minimum_set_count": 8,
+  "supplement_set_count": 8,
+  "total_material_count": 16,
+  "minimum_required_fields": 32,
+  "selected_min_complete": 8,
+  "selected_initial_complete_total": 12,
+  "supplement_complete": 4,
+  "supplement_missing": 4,
+  "supplement_missing_names": [
+   "C2 ISO14001环境管理体系证书",
+   "C5 产品责任险保单",
+   "C6 近两年财务报表与信用报告",
+   "C7 批次追溯与召回程序文件"
+  ]
+ },
+ "candidates": {
+  "CAND-A": {
+   "name": "嘉兴柔卫卫生用品有限公司",
+   "min_complete": 8,
+   "report_date": "2025-08-18",
+   "sample": "通过",
+   "hard_fail": "无",
+   "decision": "快速通道入选"
+  },
+  "CAND-B": {
+   "name": "湖州倍柔护理用品有限公司",
+   "min_complete": 7,
+   "report_date": "2025-07-10",
+   "sample": "失败",
+   "hard_fail": "快速样品复测失败；最小材料集未100%齐套",
+   "decision": "不得进入快速通道"
+  },
+  "CAND-C": {
+   "name": "宁波舒棉卫生科技有限公司",
+   "min_complete": 7,
+   "report_date": "2024-09-28",
+   "sample": "通过",
+   "hard_fail": "检测报告超出12个月；最小材料集未100%齐套",
+   "decision": "不得进入快速通道"
+  },
+  "CAND-D": {
+   "name": "佛山洁蓓日用品有限公司",
+   "min_complete": 6,
+   "report_date": "2025-06-12",
+   "sample": "通过",
+   "hard_fail": "24个月内重大质量行政处罚；最小材料集未100%齐套",
+   "decision": "不得进入快速通道"
+  }
+ },
+ "timeline": {
+  "pre_promotion": [
+   [
+    "T-7",
+    "2025-11-01 09:00",
+    "断供触发",
+    "原主力OEM热封线故障确认，启动紧急补位评估"
+   ],
+   [
+    "T-7",
+    "2025-11-01 18:00",
+    "适用性筛查",
+    "完成快速通道条件、类别边界与候选硬否决核验"
+   ],
+   [
+    "T-6",
+    "2025-11-02 12:00",
+    "最小材料集提交",
+    "8项最小材料100%提交，字段级完整性同步校验"
+   ],
+   [
+    "T-6",
+    "2025-11-02 20:00",
+    "快速样品与一票否决复核",
+    "检测报告有效期、样品复测、处罚名单交叉核验"
+   ],
+   [
+    "T-6",
+    "2025-11-02 22:00",
+    "风险审批与条件PO",
+    "风险分≥70后批准货到付款条件PO"
+   ],
+   [
+    "T-5~T-3",
+    "2025-11-03 08:00~11-05 20:00",
+    "首批生产",
+    "3天×12,000包/日×90%良品率=32,400包"
+   ],
+   [
+    "T-2",
+    "2025-11-06 18:00",
+    "到仓截止",
+    "首批货到杭州仓并完成收货预约"
+   ],
+   [
+    "T-1",
+    "2025-11-07 12:00",
+    "入仓验收完成",
+    "Critical=0、Major AQL 1.0、Minor AQL 2.5"
+   ],
+   [
+    "T-1",
+    "2025-11-07 20:00",
+    "库存分配锁定",
+    "双11渠道库存分配锁定，未验收批次不得上架"
+   ],
+   [
+    "T0",
+    "2025-11-08 00:00",
+    "双11正式期开始",
+    "快速通道批次仅可按验收合格数量放行"
+   ]
+  ],
+  "post_completion": [
+   [
+    "D+3",
+    "2025-11-24 18:00",
+    "质量与销售反馈",
+    "提交首批动销、客诉、退货与批次追溯复核数据"
+   ],
+   [
+    "D+5",
+    "2025-11-26 18:00",
+    "补充材料提交",
+    "C2/C5/C6/C7四项缺失补充材料全部提交"
+   ],
+   [
+    "D+7",
+    "2025-11-28 18:00",
+    "复核与补正完成",
+    "质量/财务/法务完成复核，补正闭环"
+   ],
+   [
+    "D+9",
+    "2025-11-30 18:00",
+    "逾期预警升级",
+    "仍未闭环则采购总监+质量负责人联合预警"
+   ],
+   [
+    "D+10",
+    "2025-12-01 18:00",
+    "最终补齐截止",
+    "16项材料齐套并归档；逾期自动停供"
+   ]
+  ]
+ }
+}

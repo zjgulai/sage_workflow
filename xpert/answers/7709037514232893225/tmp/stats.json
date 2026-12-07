@@ -1,0 +1,260 @@
+{
+ "tid": "7709037514232893225",
+ "entity": "棉朵BloomBaby",
+ "legal_entity": "棉朵（上海）母婴科技有限公司",
+ "generated": "2026-04-08",
+ "seed": 25,
+ "period": {
+  "start": "2026-03-01",
+  "end": "2026-03-31",
+  "days": 31
+ },
+ "records": 154,
+ "channels": 5,
+ "categories": 7,
+ "reasons": 6,
+ "dispositions": 4,
+ "cells": 35,
+ "cost_params": {
+  "rate_work": 32.0,
+  "fee_repair": 18.0,
+  "loss_discount": 0.35
+ },
+ "thresholds": {
+  "channel_rate_high": 0.42,
+  "category_rate_high": 0.45,
+  "reason_share_main": 0.3,
+  "cell_rate_high": 0.7,
+  "ticket_high": 250.0,
+  "disp_loss_high": 0.3
+ },
+ "totals": {
+  "goods": 61044.86,
+  "cost": 22514.87,
+  "freight": 4281.79,
+  "qc": 3133.07,
+  "loss": 14020.01,
+  "repair": 1080.0,
+  "qty": 577,
+  "overall_rate": 0.368825,
+  "component_sum": 22514.87,
+  "reconcile_diff": 0.0
+ },
+ "ticket": {
+  "mean": 146.2,
+  "median": 74.005,
+  "max": 2243.07,
+  "min": 15.65,
+  "high_count": 19,
+  "high_threshold": 250.0
+ },
+ "channel_verdicts": {
+  "TMALL": {
+   "rate": 0.369094,
+   "cost": 4315.31,
+   "goods": 11691.62,
+   "verdict": "正常",
+   "rank": 3
+  },
+  "JD": {
+   "rate": 0.423244,
+   "cost": 4569.24,
+   "goods": 10795.75,
+   "verdict": "高逆向成本渠道",
+   "rank": 1
+  },
+  "DOUYIN": {
+   "rate": 0.329541,
+   "cost": 3645.42,
+   "goods": 11062.11,
+   "verdict": "正常",
+   "rank": 4
+  },
+  "OFFLINE": {
+   "rate": 0.278991,
+   "cost": 3092.75,
+   "goods": 11085.5,
+   "verdict": "正常",
+   "rank": 5
+  },
+  "WEB": {
+   "rate": 0.42,
+   "cost": 6892.15,
+   "goods": 16409.88,
+   "verdict": "正常",
+   "rank": 2
+  }
+ },
+ "category_verdicts": {
+  "DIAPER": {
+   "rate": 0.761835,
+   "cost": 3901.29,
+   "goods": 5120.91,
+   "verdict": "高成本品类",
+   "rank": 1
+  },
+  "CARE": {
+   "rate": 0.550627,
+   "cost": 2846.02,
+   "goods": 5168.69,
+   "verdict": "高成本品类",
+   "rank": 2
+  },
+  "FEED": {
+   "rate": 0.423165,
+   "cost": 2175.67,
+   "goods": 5141.42,
+   "verdict": "正常",
+   "rank": 5
+  },
+  "SLEEP": {
+   "rate": 0.192125,
+   "cost": 4467.13,
+   "goods": 23251.22,
+   "verdict": "正常",
+   "rank": 7
+  },
+  "APPAREL": {
+   "rate": 0.45,
+   "cost": 5927.8,
+   "goods": 13172.88,
+   "verdict": "正常",
+   "rank": 4
+  },
+  "TOY": {
+   "rate": 0.257699,
+   "cost": 1434.48,
+   "goods": 5566.49,
+   "verdict": "正常",
+   "rank": 6
+  },
+  "MATER": {
+   "rate": 0.486436,
+   "cost": 1762.48,
+   "goods": 3623.25,
+   "verdict": "高成本品类",
+   "rank": 3
+  }
+ },
+ "reason_shares": {
+  "QUALITY": {
+   "share": 0.374165,
+   "cost": 8424.28,
+   "verdict": "主要退货原因"
+  },
+  "SIZE": {
+   "share": 0.114646,
+   "cost": 2581.24,
+   "verdict": "一般退货原因"
+  },
+  "DATE": {
+   "share": 0.19739,
+   "cost": 4444.2,
+   "verdict": "一般退货原因"
+  },
+  "WRONG": {
+   "share": 0.032494,
+   "cost": 731.6,
+   "verdict": "一般退货原因"
+  },
+  "DISLIKE": {
+   "share": 0.12429,
+   "cost": 2798.38,
+   "verdict": "一般退货原因"
+  },
+  "OTHER": {
+   "share": 0.157015,
+   "cost": 3535.17,
+   "verdict": "一般退货原因"
+  }
+ },
+ "disp_loss_rates": {
+  "RESELL": {
+   "loss_rate": 0.0,
+   "cost": 3314.19,
+   "verdict": "正常"
+  },
+  "REFURB": {
+   "loss_rate": 0.0,
+   "cost": 2320.35,
+   "verdict": "正常"
+  },
+  "SCRAP": {
+   "loss_rate": 1.0,
+   "cost": 12566.43,
+   "verdict": "折损显著"
+  },
+  "DISCOUNT": {
+   "loss_rate": 0.350002,
+   "cost": 4313.9,
+   "verdict": "折损显著"
+  }
+ },
+ "flagged_cells": [
+  "DIAPER×TMALL",
+  "DIAPER×JD",
+  "FEED×WEB",
+  "APPAREL×WEB",
+  "MATER×DOUYIN"
+ ],
+ "boundary_cases": {
+  "web_channel_rate_eq_042": true,
+  "apparel_cat_rate_eq_045": true,
+  "ticket_eq_250": true,
+  "zero_freight_count": 2,
+  "rounding_case_loss": "8.09",
+  "period_first_last": [
+   "2026-03-01",
+   "2026-03-31"
+  ]
+ },
+ "attachments": [
+  "附件01_退货逆向履约成本归集任务总账.xlsx",
+  "附件02_逆向履约成本分类与计价规范.xlsx",
+  "附件03_退货逆向履约明细台账.xlsx",
+  "附件04_退货渠道与品类主数据.xlsx",
+  "附件05_逆向履约成本归集与判定规范.xlsx"
+ ],
+ "deliverable": "棉朵BloomBaby_退货逆向履约成本归集底稿.xlsx",
+ "assertions": {
+  "records_eq_154": true,
+  "channels_eq_5": true,
+  "cats_eq_7": true,
+  "reasons_eq_6": true,
+  "disps_eq_4": true,
+  "cells_eq_35": true,
+  "period_days_eq_31": true,
+  "detail_cost_eq_total": true,
+  "channel_layer_cost_eq_total": true,
+  "cat_layer_cost_eq_total": true,
+  "reason_layer_cost_eq_total": true,
+  "disp_layer_cost_eq_total": true,
+  "cell_layer_cost_eq_total": true,
+  "component_sum_eq_total": true,
+  "closure_all_zero": true,
+  "reconcile_diff_zero": true,
+  "web_boundary_normal": true,
+  "apparel_boundary_normal": true,
+  "high_channel_exists": true,
+  "high_cat_exists": true,
+  "main_reason_exists": true,
+  "ticket_boundary_normal": true,
+  "zero_freight_two": true,
+  "rounding_case_809": true,
+  "overall_rate_in_range": true,
+  "loss_dominant": true,
+  "attachment_count_is_5": true,
+  "deliverable_count_is_1": true,
+  "formula_zero_error": true,
+  "formula_cache_count_matches": true,
+  "formula_semantics_zero_error": true,
+  "banned_token_scan_clean": true
+ },
+ "formula_verification": {
+  "formula_nodes": 1914,
+  "cached_formula_nodes": 1914,
+  "cache_mismatch_errors": [],
+  "semantic_errors": [],
+  "zero_error": true
+ }
+}

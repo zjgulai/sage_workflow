@@ -1,0 +1,759 @@
+{
+ "scenario": {
+  "brand": "棉朵BloomBaby",
+  "week": "2025-11-24 ~ 2025-11-30",
+  "context": "黑五感恩节大促周员工可用时段核验",
+  "cutoff": "2025-11-21 18:00",
+  "asof": "2025-11-22 09:00",
+  "stores": 5,
+  "days": 7,
+  "shifts": 3,
+  "total_slots": 105,
+  "total_employees": 48
+ },
+ "roster": {
+  "total": 48,
+  "emp_types": {
+   "全职": 23,
+   "兼职": 14,
+   "大促外援": 11
+  },
+  "completeness": {
+   "完整提交": 33,
+   "未提交": 6,
+   "部分提交": 9
+  },
+  "unsub_ids": [
+   "E-SH06",
+   "E-CD08",
+   "E-LA07",
+   "E-LA10",
+   "E-NY04",
+   "E-SEA06"
+  ],
+  "unsub_fulltime_ids": [
+   "E-SH06",
+   "E-NY04"
+  ],
+  "partial_ids": [
+   "E-SH09",
+   "E-SH11",
+   "E-CD05",
+   "E-LA04",
+   "E-NY06",
+   "E-NY08",
+   "E-SEA04",
+   "E-SEA07",
+   "E-SEA08"
+  ]
+ },
+ "submissions": {
+  "total_rows": 275,
+  "avail_rows": 243,
+  "leave_decl_rows": 32,
+  "valid_win_rows": 227,
+  "invalid_win_rows": 16,
+  "iw_code_counts": {
+   "IW-01": 2,
+   "IW-04": 4,
+   "IW-05": 3,
+   "IW-02": 4,
+   "IW-03": 3
+  },
+  "invalid_ids": [
+   "SUB-024",
+   "SUB-040",
+   "SUB-041",
+   "SUB-048",
+   "SUB-049",
+   "SUB-058",
+   "SUB-092",
+   "SUB-113",
+   "SUB-126",
+   "SUB-167",
+   "SUB-178",
+   "SUB-205",
+   "SUB-218",
+   "SUB-219",
+   "SUB-229",
+   "SUB-265"
+  ],
+  "staggered_valid_rows": 21,
+  "leave_conflict_avail_rows": 2,
+  "leave_conflict_sub_ids": [
+   "SUB-158",
+   "SUB-220"
+  ],
+  "approved_leave_records": 15,
+  "na_1127_leave_cnt": 12
+ },
+ "coverage": {
+  "total_slots": 105,
+  "ok_slots": 77,
+  "gap_slots": 28,
+  "overall_rate_pct": 73.3,
+  "gap_type_counts": {
+   "人数缺口": 17,
+   "双缺(人数+结构)": 9,
+   "结构性缺口": 2
+  },
+  "struct_only_gap_ids": [
+   "LA-P01_20251128_晚班",
+   "SEA-P01_20251127_中班"
+  ],
+  "cause_counts": {
+   "错时窗口不匹配": 8,
+   "无效窗口剔除": 3,
+   "未提交/漏报缺失": 6,
+   "大促峰值需求暴增": 2,
+   "感恩节休假冲击": 7,
+   "核心骨干/认证结构性缺口": 2
+  },
+  "by_store": {
+   "SH-S01": {
+    "name": "上海静安直营旗舰店",
+    "region": "中国大陆",
+    "emp_cnt": 11,
+    "unsub_cnt": 1,
+    "partial_cnt": 2,
+    "full_cnt": 8,
+    "total_slots": 21,
+    "ok_slots": 17,
+    "gap_slots": 4,
+    "rate_pct": 81.0
+   },
+   "CD-S01": {
+    "name": "成都春熙路直营旗舰店",
+    "region": "中国大陆",
+    "emp_cnt": 10,
+    "unsub_cnt": 1,
+    "partial_cnt": 1,
+    "full_cnt": 8,
+    "total_slots": 21,
+    "ok_slots": 15,
+    "gap_slots": 6,
+    "rate_pct": 71.4
+   },
+   "LA-P01": {
+    "name": "洛杉矶圣莫尼卡合作店",
+    "region": "北美",
+    "emp_cnt": 10,
+    "unsub_cnt": 2,
+    "partial_cnt": 1,
+    "full_cnt": 7,
+    "total_slots": 21,
+    "ok_slots": 16,
+    "gap_slots": 5,
+    "rate_pct": 76.2
+   },
+   "NY-P01": {
+    "name": "纽约苏荷合作店",
+    "region": "北美",
+    "emp_cnt": 9,
+    "unsub_cnt": 1,
+    "partial_cnt": 2,
+    "full_cnt": 6,
+    "total_slots": 21,
+    "ok_slots": 14,
+    "gap_slots": 7,
+    "rate_pct": 66.7
+   },
+   "SEA-P01": {
+    "name": "西雅图贝尔维尤合作店",
+    "region": "北美",
+    "emp_cnt": 8,
+    "unsub_cnt": 1,
+    "partial_cnt": 3,
+    "full_cnt": 4,
+    "total_slots": 21,
+    "ok_slots": 15,
+    "gap_slots": 6,
+    "rate_pct": 71.4
+   }
+  },
+  "by_region": {
+   "中国大陆": {
+    "total_slots": 42,
+    "ok_slots": 32,
+    "gap_slots": 10,
+    "rate_pct": 76.2
+   },
+   "北美": {
+    "total_slots": 63,
+    "ok_slots": 45,
+    "gap_slots": 18,
+    "rate_pct": 71.4
+   }
+  },
+  "by_date": {
+   "2025-11-24": {
+    "weekday": "周一",
+    "stage": "预热期",
+    "total_slots": 15,
+    "ok_slots": 14,
+    "gap_slots": 1,
+    "rate_pct": 93.3
+   },
+   "2025-11-25": {
+    "weekday": "周二",
+    "stage": "预热期",
+    "total_slots": 15,
+    "ok_slots": 11,
+    "gap_slots": 4,
+    "rate_pct": 73.3
+   },
+   "2025-11-26": {
+    "weekday": "周三",
+    "stage": "预热期",
+    "total_slots": 15,
+    "ok_slots": 13,
+    "gap_slots": 2,
+    "rate_pct": 86.7
+   },
+   "2025-11-27": {
+    "weekday": "周四",
+    "stage": "感恩节",
+    "total_slots": 15,
+    "ok_slots": 7,
+    "gap_slots": 8,
+    "rate_pct": 46.7
+   },
+   "2025-11-28": {
+    "weekday": "周五",
+    "stage": "黑五爆发",
+    "total_slots": 15,
+    "ok_slots": 12,
+    "gap_slots": 3,
+    "rate_pct": 80.0
+   },
+   "2025-11-29": {
+    "weekday": "周六",
+    "stage": "黑五周末",
+    "total_slots": 15,
+    "ok_slots": 9,
+    "gap_slots": 6,
+    "rate_pct": 60.0
+   },
+   "2025-11-30": {
+    "weekday": "周日",
+    "stage": "黑五周末",
+    "total_slots": 15,
+    "ok_slots": 11,
+    "gap_slots": 4,
+    "rate_pct": 73.3
+   }
+  },
+  "by_shift": {
+   "早班": {
+    "total_slots": 35,
+    "ok_slots": 29,
+    "gap_slots": 6,
+    "rate_pct": 82.9
+   },
+   "中班": {
+    "total_slots": 35,
+    "ok_slots": 27,
+    "gap_slots": 8,
+    "rate_pct": 77.1
+   },
+   "晚班": {
+    "total_slots": 35,
+    "ok_slots": 21,
+    "gap_slots": 14,
+    "rate_pct": 60.0
+   }
+  },
+  "na_1127": {
+   "total": 9,
+   "ok": 1,
+   "gap": 8,
+   "rate_pct": 11.1
+  },
+  "cn_1127": {
+   "total": 6,
+   "ok": 6,
+   "gap": 0,
+   "rate_pct": 100.0
+  },
+  "gap_slot_details": [
+   {
+    "slot_id": "SH-S01_20251124_早班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "错时窗口不匹配",
+    "sec": "未提交/漏报缺失(2人)",
+    "losses": [
+     0,
+     0,
+     3,
+     2
+    ]
+   },
+   {
+    "slot_id": "SH-S01_20251126_晚班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "无效窗口剔除",
+    "sec": "休假冲突损耗(1人)；未提交/漏报缺失(2人)",
+    "losses": [
+     1,
+     2,
+     0,
+     2
+    ]
+   },
+   {
+    "slot_id": "SH-S01_20251129_早班",
+    "eff": 2,
+    "need": 3,
+    "core": 2,
+    "pos": 2,
+    "gap_type": "人数缺口",
+    "cause": "未提交/漏报缺失",
+    "sec": "无效窗口剔除(1人)；错时窗口不匹配(1人)；大促峰值需求暴增(1人)",
+    "losses": [
+     0,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "slot_id": "SH-S01_20251129_中班",
+    "eff": 3,
+    "need": 4,
+    "core": 2,
+    "pos": 3,
+    "gap_type": "人数缺口",
+    "cause": "未提交/漏报缺失",
+    "sec": "错时窗口不匹配(1人)；大促峰值需求暴增(1人)",
+    "losses": [
+     0,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "slot_id": "CD-S01_20251125_中班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "错时窗口不匹配",
+    "sec": "休假冲突损耗(1人)；未提交/漏报缺失(1人)",
+    "losses": [
+     1,
+     0,
+     3,
+     1
+    ]
+   },
+   {
+    "slot_id": "CD-S01_20251125_晚班",
+    "eff": 0,
+    "need": 2,
+    "core": 0,
+    "pos": 0,
+    "gap_type": "双缺(人数+结构)",
+    "cause": "错时窗口不匹配",
+    "sec": "休假冲突损耗(1人)；未提交/漏报缺失(1人)；骨干=0/认证=0",
+    "losses": [
+     1,
+     0,
+     2,
+     1
+    ]
+   },
+   {
+    "slot_id": "CD-S01_20251128_晚班",
+    "eff": 2,
+    "need": 3,
+    "core": 0,
+    "pos": 2,
+    "gap_type": "双缺(人数+结构)",
+    "cause": "无效窗口剔除",
+    "sec": "未提交/漏报缺失(2人)；大促峰值需求暴增(1人)；骨干=0/认证=2",
+    "losses": [
+     0,
+     2,
+     0,
+     2
+    ]
+   },
+   {
+    "slot_id": "CD-S01_20251129_中班",
+    "eff": 2,
+    "need": 4,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "错时窗口不匹配",
+    "sec": "无效窗口剔除(1人)；未提交/漏报缺失(2人)；大促峰值需求暴增(2人)",
+    "losses": [
+     0,
+     1,
+     2,
+     2
+    ]
+   },
+   {
+    "slot_id": "CD-S01_20251129_晚班",
+    "eff": 1,
+    "need": 3,
+    "core": 0,
+    "pos": 1,
+    "gap_type": "双缺(人数+结构)",
+    "cause": "错时窗口不匹配",
+    "sec": "无效窗口剔除(1人)；未提交/漏报缺失(2人)；骨干=0/认证=1",
+    "losses": [
+     0,
+     1,
+     2,
+     2
+    ]
+   },
+   {
+    "slot_id": "CD-S01_20251130_中班",
+    "eff": 3,
+    "need": 4,
+    "core": 1,
+    "pos": 2,
+    "gap_type": "人数缺口",
+    "cause": "大促峰值需求暴增",
+    "sec": "未提交/漏报缺失(1人)",
+    "losses": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "slot_id": "LA-P01_20251127_早班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "感恩节休假冲击",
+    "sec": "未提交/漏报缺失(2人)",
+    "losses": [
+     4,
+     0,
+     0,
+     2
+    ]
+   },
+   {
+    "slot_id": "LA-P01_20251127_中班",
+    "eff": 1,
+    "need": 2,
+    "core": 0,
+    "pos": 1,
+    "gap_type": "双缺(人数+结构)",
+    "cause": "感恩节休假冲击",
+    "sec": "未提交/漏报缺失(2人)；骨干=0/认证=1",
+    "losses": [
+     4,
+     0,
+     0,
+     2
+    ]
+   },
+   {
+    "slot_id": "LA-P01_20251127_晚班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "感恩节休假冲击",
+    "sec": "未提交/漏报缺失(2人)",
+    "losses": [
+     4,
+     0,
+     0,
+     2
+    ]
+   },
+   {
+    "slot_id": "LA-P01_20251128_晚班",
+    "eff": 3,
+    "need": 3,
+    "core": 0,
+    "pos": 2,
+    "gap_type": "结构性缺口",
+    "cause": "核心骨干/认证结构性缺口",
+    "sec": "有效3人≥需求3人，但全职骨干=0、POS认证=2",
+    "losses": [
+     1,
+     0,
+     0,
+     3
+    ]
+   },
+   {
+    "slot_id": "LA-P01_20251130_晚班",
+    "eff": 2,
+    "need": 3,
+    "core": 0,
+    "pos": 2,
+    "gap_type": "双缺(人数+结构)",
+    "cause": "未提交/漏报缺失",
+    "sec": "大促峰值需求暴增(1人)；骨干=0/认证=2",
+    "losses": [
+     0,
+     0,
+     0,
+     3
+    ]
+   },
+   {
+    "slot_id": "NY-P01_20251125_晚班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "无效窗口剔除",
+    "sec": "未提交/漏报缺失(2人)",
+    "losses": [
+     0,
+     2,
+     0,
+     2
+    ]
+   },
+   {
+    "slot_id": "NY-P01_20251126_早班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "未提交/漏报缺失",
+    "sec": "无效窗口剔除(1人)",
+    "losses": [
+     0,
+     1,
+     0,
+     3
+    ]
+   },
+   {
+    "slot_id": "NY-P01_20251127_早班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "感恩节休假冲击",
+    "sec": "错时窗口不匹配(1人)；未提交/漏报缺失(1人)",
+    "losses": [
+     4,
+     0,
+     1,
+     1
+    ]
+   },
+   {
+    "slot_id": "NY-P01_20251127_晚班",
+    "eff": 0,
+    "need": 2,
+    "core": 0,
+    "pos": 0,
+    "gap_type": "双缺(人数+结构)",
+    "cause": "感恩节休假冲击",
+    "sec": "未提交/漏报缺失(1人)；骨干=0/认证=0",
+    "losses": [
+     4,
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "slot_id": "NY-P01_20251129_中班",
+    "eff": 3,
+    "need": 4,
+    "core": 1,
+    "pos": 2,
+    "gap_type": "人数缺口",
+    "cause": "大促峰值需求暴增",
+    "sec": "未提交/漏报缺失(1人)",
+    "losses": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "slot_id": "NY-P01_20251130_中班",
+    "eff": 3,
+    "need": 4,
+    "core": 2,
+    "pos": 2,
+    "gap_type": "人数缺口",
+    "cause": "错时窗口不匹配",
+    "sec": "未提交/漏报缺失(1人)；大促峰值需求暴增(2人)",
+    "losses": [
+     0,
+     0,
+     2,
+     1
+    ]
+   },
+   {
+    "slot_id": "NY-P01_20251130_晚班",
+    "eff": 2,
+    "need": 3,
+    "core": 0,
+    "pos": 2,
+    "gap_type": "双缺(人数+结构)",
+    "cause": "错时窗口不匹配",
+    "sec": "未提交/漏报缺失(1人)；大促峰值需求暴增(1人)；骨干=0/认证=2",
+    "losses": [
+     0,
+     0,
+     2,
+     1
+    ]
+   },
+   {
+    "slot_id": "SEA-P01_20251125_晚班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "未提交/漏报缺失",
+    "sec": "—",
+    "losses": [
+     0,
+     0,
+     0,
+     4
+    ]
+   },
+   {
+    "slot_id": "SEA-P01_20251127_早班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "感恩节休假冲击",
+    "sec": "未提交/漏报缺失(1人)",
+    "losses": [
+     4,
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "slot_id": "SEA-P01_20251127_中班",
+    "eff": 2,
+    "need": 2,
+    "core": 0,
+    "pos": 0,
+    "gap_type": "结构性缺口",
+    "cause": "核心骨干/认证结构性缺口",
+    "sec": "有效2人≥需求2人，但全职骨干=0、POS认证=0",
+    "losses": [
+     4,
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "slot_id": "SEA-P01_20251127_晚班",
+    "eff": 0,
+    "need": 2,
+    "core": 0,
+    "pos": 0,
+    "gap_type": "双缺(人数+结构)",
+    "cause": "感恩节休假冲击",
+    "sec": "未提交/漏报缺失(1人)；骨干=0/认证=0",
+    "losses": [
+     4,
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "slot_id": "SEA-P01_20251128_晚班",
+    "eff": 1,
+    "need": 3,
+    "core": 0,
+    "pos": 0,
+    "gap_type": "双缺(人数+结构)",
+    "cause": "错时窗口不匹配",
+    "sec": "未提交/漏报缺失(1人)；骨干=0/认证=0",
+    "losses": [
+     0,
+     0,
+     2,
+     1
+    ]
+   },
+   {
+    "slot_id": "SEA-P01_20251129_晚班",
+    "eff": 1,
+    "need": 2,
+    "core": 1,
+    "pos": 1,
+    "gap_type": "人数缺口",
+    "cause": "未提交/漏报缺失",
+    "sec": "—",
+    "losses": [
+     0,
+     0,
+     0,
+     2
+    ]
+   }
+  ],
+  "gap_slot_ids": [
+   "SH-S01_20251124_早班",
+   "SH-S01_20251126_晚班",
+   "SH-S01_20251129_早班",
+   "SH-S01_20251129_中班",
+   "CD-S01_20251125_中班",
+   "CD-S01_20251125_晚班",
+   "CD-S01_20251128_晚班",
+   "CD-S01_20251129_中班",
+   "CD-S01_20251129_晚班",
+   "CD-S01_20251130_中班",
+   "LA-P01_20251127_早班",
+   "LA-P01_20251127_中班",
+   "LA-P01_20251127_晚班",
+   "LA-P01_20251128_晚班",
+   "LA-P01_20251130_晚班",
+   "NY-P01_20251125_晚班",
+   "NY-P01_20251126_早班",
+   "NY-P01_20251127_早班",
+   "NY-P01_20251127_晚班",
+   "NY-P01_20251129_中班",
+   "NY-P01_20251130_中班",
+   "NY-P01_20251130_晚班",
+   "SEA-P01_20251125_晚班",
+   "SEA-P01_20251127_早班",
+   "SEA-P01_20251127_中班",
+   "SEA-P01_20251127_晚班",
+   "SEA-P01_20251128_晚班",
+   "SEA-P01_20251129_晚班"
+  ]
+ }
+}

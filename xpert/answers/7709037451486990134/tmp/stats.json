@@ -1,0 +1,105 @@
+{
+  "tid": "7709037451486990134",
+  "entity": "棉朵BloomBaby",
+  "generated": "2026-04-05",
+  "records": 840,
+  "channels": 4,
+  "provinces": 10,
+  "states": 4,
+  "period_days": 90,
+  "cutoff": "2026-04-05",
+  "total_amount": 373027.32,
+  "total_qty": 2102,
+  "deliv_count": 767,
+  "sign_count": 473,
+  "delv_count": 294,
+  "refu_count": 33,
+  "pend_count": 40,
+  "ontime_count": 694,
+  "credok_count": 441,
+  "anom_count": 104,
+  "deliv_rate": 0.9130952380952381,
+  "sign_share": 0.6166883963494133,
+  "time_rate": 0.9048239895697523,
+  "cred_rate": 0.9323467230443975,
+  "refu_rate": 0.039285714285714285,
+  "anomaly_counts": {
+    "A1": 39,
+    "A2": 33,
+    "A3": 32
+  },
+  "channel_verdicts": {
+    "SELF": {
+      "deliv": "妥投良好",
+      "time": "时效预警",
+      "cred": "凭证待整改",
+      "refu": "拒收正常"
+    },
+    "SF": {
+      "deliv": "妥投良好",
+      "time": "时效达标",
+      "cred": "凭证规范",
+      "refu": "拒收偏高"
+    },
+    "ZT": {
+      "deliv": "妥投良好",
+      "time": "时效达标",
+      "cred": "凭证待整改",
+      "refu": "拒收正常"
+    },
+    "YD": {
+      "deliv": "妥投预警",
+      "time": "时效预警",
+      "cred": "凭证待整改",
+      "refu": "拒收正常"
+    }
+  },
+  "province_verdicts": {
+    "SH": "妥投良好",
+    "JS": "妥投良好",
+    "ZJ": "妥投良好",
+    "GD": "妥投预警",
+    "BJ": "妥投良好",
+    "SD": "妥投良好",
+    "HUB": "妥投良好",
+    "HEN": "妥投良好",
+    "SC": "妥投预警",
+    "SN": "妥投优秀"
+  },
+  "attachments": [
+    "附件01_订单最终交付追踪任务总账.xlsx",
+    "附件02_派送渠道与时效承诺规范.xlsx",
+    "附件03_末端派送签收明细台账.xlsx",
+    "附件04_订单与货品信息台账.xlsx",
+    "附件05_妥投判定与异常归集规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_订单最终交付签收追踪底稿.xlsx",
+  "assertions": {
+    "records_eq_840": true,
+    "channels_eq_4": true,
+    "provinces_eq_10": true,
+    "states_eq_4": true,
+    "period_days_eq_90": true,
+    "state_partition_closed": true,
+    "ch_layer_closed": true,
+    "pv_layer_closed": true,
+    "st_layer_closed": true,
+    "deliv_rate_in_range": true,
+    "time_rate_in_range": true,
+    "sign_share_in_range": true,
+    "anom_three_families": true,
+    "boundary_on_time_exists": true,
+    "boundary_over_exists": true,
+    "boundary_linger_exact": true,
+    "boundary_linger_over": true,
+    "first_last_ship_exist": true,
+    "cred_variety": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 4442,
+    "cached_formula_nodes": 4442,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

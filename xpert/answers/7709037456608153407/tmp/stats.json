@@ -1,0 +1,129 @@
+{
+ "tid": "7709037456608153407",
+ "brand": "棉朵BloomBaby",
+ "channel": "星芽严选",
+ "asof": "2026-07-05 10:00",
+ "backend_leaf_total": 46,
+ "in_scope_leaf_count": 42,
+ "out_scope_or_inactive_count": 4,
+ "platform_leaf_total": 45,
+ "in_scope_sku_total": 1911,
+ "in_scope_gmv_wan": 6327.8,
+ "draft_rows": 46,
+ "draft_accepted_rows": 31,
+ "draft_isolated_rows": 15,
+ "draft_isolated_pct": 32.6,
+ "draft_valid_unique_leaves": 31,
+ "draft_valid_leaf_coverage_pct": 73.8,
+ "draft_missing_leaves": [
+  "B-DB-001",
+  "B-MK-005",
+  "B-TY-007"
+ ],
+ "draft_missing_leaf_count": 3,
+ "error_code_count": {
+  "E001_BACKEND_NOT_FOUND": 1,
+  "E002_BACKEND_OUT_OF_SCOPE": 4,
+  "E003_TARGET_NOT_FOUND": 1,
+  "E004_TARGET_NOT_LEAF": 2,
+  "E005_TARGET_INACTIVE": 1,
+  "E007_SPLIT_INCOMPLETE": 1,
+  "E008_SEMANTIC_MISMATCH": 2,
+  "E009_DUP_CONFLICT": 2,
+  "E010_DUP_IDENTICAL": 1
+ },
+ "corrected_error_leaf_count": 8,
+ "corrected_error_mapped_leaf_count": 7,
+ "canonical_fill_from_missing_count": 3,
+ "final_mapped_leaf_count": 41,
+ "final_manual_leaf_count": 1,
+ "final_leaf_coverage_pct": 97.6,
+ "mapping_relation_leaf_count": {
+  "many_to_one": 2,
+  "synonym": 8,
+  "exact": 27,
+  "fallback": 3,
+  "one_to_many": 1,
+  "manual_review": 1
+ },
+ "path_check_count": {
+  "三层语义一致": 35,
+  "多对一聚合": 2,
+  "兜底挂载": 3,
+  "条件拆分": 1,
+  "人工复核": 1
+ },
+ "final_mapping_output_rows": 43,
+ "committed_mapping_rows": 42,
+ "target_platform_leaf_count": 40,
+ "mapped_sku": 1897,
+ "mapped_sku_coverage_pct": 99.3,
+ "mapped_gmv_wan": 6284.6,
+ "mapped_gmv_coverage_pct": 99.3,
+ "ready_leaf_count": 38,
+ "hold_leaf_count": 3,
+ "attribute_hold_leaf_count": 1,
+ "qualification_hold_leaf_count": 2,
+ "manual_leaf_count": 1,
+ "ready_sku": 1796,
+ "ready_sku_coverage_pct": 94.0,
+ "hold_sku": 101,
+ "manual_sku": 14,
+ "ready_gmv_wan": 5950.3,
+ "ready_gmv_coverage_pct": 94.0,
+ "hold_gmv_wan": 334.3,
+ "manual_gmv_wan": 43.2,
+ "hold_detail": {
+  "attribute": [
+   {
+    "id": "B-FD-007",
+    "sku": 49,
+    "gmv_wan": 98.6
+   }
+  ],
+  "qualification": [
+   {
+    "id": "B-BA-005",
+    "sku": 33,
+    "gmv_wan": 58.9
+   },
+   {
+    "id": "B-TR-005",
+    "sku": 19,
+    "gmv_wan": 176.8
+   }
+  ],
+  "manual": [
+   {
+    "id": "B-TR-007",
+    "sku": 14,
+    "gmv_wan": 43.2
+   }
+  ]
+ },
+ "l1_one_to_many_backend_nodes": [
+  "洗护清洁",
+  "辅食喂养"
+ ],
+ "l2_one_to_many_backend_nodes": [
+  "洗护清洁>婴儿洗护",
+  "洗护清洁>清洁护理",
+  "辅食喂养>喂养用品"
+ ],
+ "publish_batch": "XY-PUB-20260705-W1",
+ "rollback_closure": {
+  "pre_import_rows": 0,
+  "committed_rows": 42,
+  "rollback_delete_rows": 42,
+  "post_rollback_rows": 0,
+  "status": "演练通过"
+ },
+ "validation_equations": {
+  "scope_sku": "148+96+132+28+44+62+74+88+36+42+31+58+66+42+35+72+54+49+38+45+51+47+39+33+68+52+29+24+26+34+31+24+37+18+32+21+16+12+19+27+14+17=1911",
+  "mapped_leaf": "31个草稿通过叶子+7个纠错后有合法映射叶子+3个草稿缺失叶子=41个",
+  "mapped_sku": "1911-14(安全座椅底座)=1897",
+  "ready_sku": "1911-49(吸管杯)-33(护臀膏)-19(新生儿提篮)-14(安全座椅底座)=1796",
+  "ready_gmv": "6327.8-98.6-58.9-176.8-43.2=5950.3万元",
+  "committed_rows": "41个有映射叶子-1个一对多叶子按1行计+2行条件拆分=42行；人工复核1行不提交"
+ }
+}

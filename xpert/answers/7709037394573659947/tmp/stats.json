@@ -1,0 +1,325 @@
+{
+ "t0": "2025-11-05 08:00",
+ "decision": "DL-2025-1105-01",
+ "event": "QE-2025-1103-02",
+ "affected_sku": [
+  "BT-240",
+  "TG-01",
+  "TG-02"
+ ],
+ "orders": {
+  "candidate": 47,
+  "in_pool": 43,
+  "excluded": 4,
+  "A": 15,
+  "B": 17,
+  "C": 11,
+  "C_ledger": 12,
+  "B_fail": 1,
+  "B_cross": 3,
+  "B_linehaul": 8,
+  "B_dispatch": 4,
+  "B_station": 2
+ },
+ "money": {
+  "A_refund": 1477.0,
+  "A_amt": 1645.0,
+  "B_intransit": 1922.0,
+  "B_refund_plan": 1873.0,
+  "B_cross_refund": 523.0,
+  "C_ledger_amt": 1143.0,
+  "C_normal": 1094.0,
+  "B12_amt": 49.0,
+  "gmv": 4661.0,
+  "recall_cost": 239
+ },
+ "units": {
+  "TG-02": 22,
+  "TG-01": 35,
+  "BT-240": 12
+ },
+ "mixed_orders": [
+  "OID-A11",
+  "OID-A12",
+  "OID-B06",
+  "OID-C06"
+ ],
+ "edge": {
+  "label_no_pickup": "OID-A14",
+  "presale": "OID-A13",
+  "cod": "OID-A15",
+  "snapshot_lag": "OID-C11",
+  "fail_signed": "OID-B12",
+  "cross": [
+   "OID-B15",
+   "OID-B16",
+   "OID-B17"
+  ],
+  "excluded": [
+   "OID-X01",
+   "OID-X02",
+   "OID-X03",
+   "OID-X04"
+  ]
+ },
+ "per_order": {
+  "OID-A01": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 98.0,
+   "refund": 98.0
+  },
+  "OID-A02": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 69.0,
+   "refund": 69.0
+  },
+  "OID-A03": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 119.0,
+   "refund": 119.0
+  },
+  "OID-A04": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 196.0,
+   "refund": 196.0
+  },
+  "OID-A05": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 119.0,
+   "refund": 119.0
+  },
+  "OID-A06": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 147.0,
+   "refund": 147.0
+  },
+  "OID-A07": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 138.0,
+   "refund": 138.0
+  },
+  "OID-A08": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 49.0,
+   "refund": 49.0
+  },
+  "OID-A09": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 168.0,
+   "refund": 168.0
+  },
+  "OID-A10": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 138.0,
+   "refund": 138.0
+  },
+  "OID-A11": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 49.0,
+   "refund": 49.0
+  },
+  "OID-A12": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 69.0,
+   "refund": 69.0
+  },
+  "OID-A13": {
+   "cls": "A",
+   "act": "拦截取消·退订金",
+   "a_amt": 119.0,
+   "refund": 20.0
+  },
+  "OID-A14": {
+   "cls": "A",
+   "act": "拦截取消·全额退款",
+   "a_amt": 98.0,
+   "refund": 98.0
+  },
+  "OID-A15": {
+   "cls": "A",
+   "act": "拦截取消·零退款",
+   "a_amt": 69.0,
+   "refund": 0.0
+  },
+  "OID-B01": {
+   "cls": "B",
+   "act": "干线召退",
+   "a_amt": 98.0,
+   "refund": 98.0
+  },
+  "OID-B02": {
+   "cls": "B",
+   "act": "干线召退",
+   "a_amt": 119.0,
+   "refund": 119.0
+  },
+  "OID-B03": {
+   "cls": "B",
+   "act": "干线召退",
+   "a_amt": 207.0,
+   "refund": 207.0
+  },
+  "OID-B04": {
+   "cls": "B",
+   "act": "干线召退",
+   "a_amt": 49.0,
+   "refund": 49.0
+  },
+  "OID-B05": {
+   "cls": "B",
+   "act": "干线召退",
+   "a_amt": 188.0,
+   "refund": 188.0
+  },
+  "OID-B06": {
+   "cls": "B",
+   "act": "干线召退",
+   "a_amt": 49.0,
+   "refund": 49.0
+  },
+  "OID-B07": {
+   "cls": "B",
+   "act": "干线召退",
+   "a_amt": 69.0,
+   "refund": 69.0
+  },
+  "OID-B08": {
+   "cls": "B",
+   "act": "干线召退",
+   "a_amt": 98.0,
+   "refund": 98.0
+  },
+  "OID-B09": {
+   "cls": "B",
+   "act": "派送中召退（高优先）",
+   "a_amt": 69.0,
+   "refund": 69.0
+  },
+  "OID-B10": {
+   "cls": "B",
+   "act": "派送中召退（高优先）",
+   "a_amt": 119.0,
+   "refund": 119.0
+  },
+  "OID-B11": {
+   "cls": "B",
+   "act": "派送中召退（高优先）",
+   "a_amt": 98.0,
+   "refund": 98.0
+  },
+  "OID-B12": {
+   "cls": "B",
+   "act": "召退失败·已签收转C台账+召回通知",
+   "a_amt": 49.0,
+   "refund": 0.0
+  },
+  "OID-B13": {
+   "cls": "B",
+   "act": "驿站待收取回",
+   "a_amt": 118.0,
+   "refund": 118.0
+  },
+  "OID-B14": {
+   "cls": "B",
+   "act": "驿站待收取回",
+   "a_amt": 69.0,
+   "refund": 69.0
+  },
+  "OID-B15": {
+   "cls": "B",
+   "act": "跨境在途不可拦截·拒收退运指引",
+   "a_amt": 238.0,
+   "refund": 238.0
+  },
+  "OID-B16": {
+   "cls": "B",
+   "act": "跨境在途不可拦截·拒收退运指引",
+   "a_amt": 138.0,
+   "refund": 138.0
+  },
+  "OID-B17": {
+   "cls": "B",
+   "act": "跨境在途不可拦截·拒收退运指引",
+   "a_amt": 147.0,
+   "refund": 147.0
+  },
+  "OID-C01": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 69.0,
+   "refund": 0.0
+  },
+  "OID-C02": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 119.0,
+   "refund": 0.0
+  },
+  "OID-C03": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 98.0,
+   "refund": 0.0
+  },
+  "OID-C04": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 138.0,
+   "refund": 0.0
+  },
+  "OID-C05": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 49.0,
+   "refund": 0.0
+  },
+  "OID-C06": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 119.0,
+   "refund": 0.0
+  },
+  "OID-C07": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 69.0,
+   "refund": 0.0
+  },
+  "OID-C08": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 147.0,
+   "refund": 0.0
+  },
+  "OID-C09": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 119.0,
+   "refund": 0.0
+  },
+  "OID-C10": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 98.0,
+   "refund": 0.0
+  },
+  "OID-C11": {
+   "cls": "C",
+   "act": "已签收·正常交付台账",
+   "a_amt": 69.0,
+   "refund": 0.0
+  }
+ }
+}

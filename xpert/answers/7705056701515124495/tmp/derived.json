@@ -1,0 +1,145 @@
+{
+ "routes": {
+  "M-2001": {
+   "route": "L1经理审批",
+   "why": "常规商家，经理初审",
+   "completeness": 1.0,
+   "sub_n": 7,
+   "req_n": 7,
+   "miss": [],
+   "pend": []
+  },
+  "M-2003": {
+   "route": "L2总监审批",
+   "why": "高风险类目、主体风险标记、材料不完整",
+   "completeness": 0.8333,
+   "sub_n": 5,
+   "req_n": 6,
+   "miss": [],
+   "pend": [
+    "G"
+   ]
+  },
+  "M-2004": {
+   "route": "L1经理审批",
+   "why": "常规商家，经理初审",
+   "completeness": 1.0,
+   "sub_n": 7,
+   "req_n": 7,
+   "miss": [],
+   "pend": []
+  },
+  "M-2005": {
+   "route": "L2总监审批",
+   "why": "材料不完整",
+   "completeness": 0.8333,
+   "sub_n": 5,
+   "req_n": 6,
+   "miss": [],
+   "pend": [
+    "E"
+   ]
+  },
+  "M-2008": {
+   "route": "退回补件",
+   "why": "关键材料缺失：G",
+   "completeness": 0.6667,
+   "sub_n": 4,
+   "req_n": 6,
+   "miss": [
+    "G"
+   ],
+   "pend": [
+    "C"
+   ]
+  },
+  "M-2009": {
+   "route": "L1经理审批",
+   "why": "常规商家，经理初审",
+   "completeness": 1.0,
+   "sub_n": 7,
+   "req_n": 7,
+   "miss": [],
+   "pend": []
+  },
+  "M-2014": {
+   "route": "L2总监审批",
+   "why": "高风险类目",
+   "completeness": 1.0,
+   "sub_n": 7,
+   "req_n": 7,
+   "miss": [],
+   "pend": []
+  },
+  "M-2016": {
+   "route": "L2总监审批",
+   "why": "高风险类目、计划GMV≥10万",
+   "completeness": 1.0,
+   "sub_n": 7,
+   "req_n": 7,
+   "miss": [],
+   "pend": []
+  },
+  "M-2017": {
+   "route": "L0自动审批",
+   "why": "资质≥90+计划GMV<5万+非高风险类目+主体干净+材料齐全+保证金充足",
+   "completeness": 1.0,
+   "sub_n": 7,
+   "req_n": 7,
+   "miss": [],
+   "pend": []
+  },
+  "M-2018": {
+   "route": "L2总监审批",
+   "why": "高风险类目",
+   "completeness": 1.0,
+   "sub_n": 7,
+   "req_n": 7,
+   "miss": [],
+   "pend": []
+  },
+  "M-2019": {
+   "route": "L2总监审批",
+   "why": "保证金缺口",
+   "completeness": 1.0,
+   "sub_n": 6,
+   "req_n": 6,
+   "miss": [],
+   "pend": []
+  },
+  "M-2021": {
+   "route": "L2总监审批",
+   "why": "高风险类目、主体风险标记",
+   "completeness": 1.0,
+   "sub_n": 7,
+   "req_n": 7,
+   "miss": [],
+   "pend": []
+  },
+  "M-2025": {
+   "route": "L1经理审批",
+   "why": "常规商家，经理初审",
+   "completeness": 1.0,
+   "sub_n": 7,
+   "req_n": 7,
+   "miss": [],
+   "pend": []
+  },
+  "M-2026": {
+   "route": "L0自动审批",
+   "why": "资质≥90+计划GMV<5万+非高风险类目+主体干净+材料齐全+保证金充足",
+   "completeness": 1.0,
+   "sub_n": 7,
+   "req_n": 7,
+   "miss": [],
+   "pend": []
+  }
+ },
+ "route_dist": {
+  "L0自动审批": 2,
+  "L1经理审批": 4,
+  "L2总监审批": 7,
+  "退回补件": 1
+ },
+ "n_selected": 14
+}

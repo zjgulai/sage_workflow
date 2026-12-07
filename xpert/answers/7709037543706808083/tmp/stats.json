@@ -1,0 +1,310 @@
+{
+ "tid": "7709037543706808083",
+ "scenario": "棉朵BloomBaby抖音双12母婴囤货节开播前链接配置：价格库存校验+合规标签+购物车排序+券标注+赠品承接+异常拦截",
+ "session": {
+  "session_id": "LIVE-DY-20251212-01",
+  "platform": "抖音",
+  "live_time": "2025-12-12 20:00 UTC+8",
+  "deadline": "2025-12-12 19:30 UTC+8",
+  "submit_time": "2025-12-12 18:46 UTC+8",
+  "snapshot_time": "2025-12-11 18:00 UTC+8",
+  "rule_version": "LK-2025-12"
+ },
+ "meta": {
+  "meta_hit": true,
+  "industry": "零售电商",
+  "ability_options_source": "参考包7705056070724816655 ability文本5个条目，去除旧后缀[5/6]后pick全选合成[5/5]",
+  "ability_pick": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "counts": {
+  "pool_rows": 24,
+  "normal_skus": 22,
+  "gift_rows": 2,
+  "linked": 18,
+  "blocked": 6,
+  "exception_blocked": 4,
+  "gift_blocked": 2,
+  "normal_link_rate": 0.8182,
+  "pool_link_rate": 0.75
+ },
+ "inventory": {
+  "formula": "平台可售=主仓可售+floor(前置仓可售×60%)；可挂=min(计划,max(0,平台可售-40))；在途/冻结不计；缺失=0",
+  "safety_stock": 40,
+  "linked_plan_total": 3800,
+  "linked_cap_total": 3706,
+  "fill_rate": 0.9753,
+  "gmv_cap_yuan": 404604.0,
+  "full_linked": 15,
+  "partial_linked": {
+   "NB-DB02": {
+    "plan": 350,
+    "available": 328,
+    "cap": 288
+   },
+   "CM-90": {
+    "plan": 60,
+    "available": 88,
+    "cap": 48
+   },
+   "BB-1000": {
+    "plan": 50,
+    "available": 70,
+    "cap": 30
+   }
+  },
+  "missing_snapshot": [
+   "SW-01"
+  ]
+ },
+ "price": {
+  "checked_normal_skus": 22,
+  "passed": 21,
+  "violated": 1,
+  "violations": {
+   "FM-02": {
+    "live": 529.0,
+    "site": 499.0,
+    "low30": 489.0
+   }
+  },
+  "equal_boundary_passed": [
+   "BF-150",
+   "SC-250",
+   "CM-50",
+   "SW-60"
+  ]
+ },
+ "limits": {
+  "rule": "大件1/敏感品2/消耗品4/其他3",
+  "distribution": {
+   "1": 2,
+   "2": 3,
+   "3": 7,
+   "4": 6
+  },
+  "limit1_skus": [
+   "CM-90",
+   "BB-1000"
+  ],
+  "limit2_skus": [
+   "MF-01",
+   "TP-02",
+   "MF-02"
+  ]
+ },
+ "coupon": {
+  "participate": 14,
+  "excluded": 4,
+  "excluded_skus": [
+   "MF-01",
+   "TP-02",
+   "MF-02",
+   "BB-1000"
+  ]
+ },
+ "compliance": {
+  "linked_special_label_count": 8,
+  "linked_comp_groups": {
+   "none": 10,
+   "formula": 2,
+   "cosmetic": 2,
+   "medical": 1,
+   "ccc": 3
+  },
+  "blocked": {
+   "CS-200": "CCC认证有效期至2025-11-30，开播日已过期",
+   "CB-D3": "跨境备案号与中文标签缺失"
+  }
+ },
+ "ordering": {
+  "positions": [
+   [
+    1,
+    1,
+    "FW-80"
+   ],
+   [
+    2,
+    2,
+    "NB-DB01"
+   ],
+   [
+    3,
+    3,
+    "SF-10"
+   ],
+   [
+    4,
+    4,
+    "MF-01"
+   ],
+   [
+    5,
+    5,
+    "BF-150"
+   ],
+   [
+    6,
+    7,
+    "NB-DB02"
+   ],
+   [
+    7,
+    8,
+    "SF-20"
+   ],
+   [
+    8,
+    10,
+    "SC-250"
+   ],
+   [
+    9,
+    11,
+    "BS-300"
+   ],
+   [
+    10,
+    12,
+    "CM-50"
+   ],
+   [
+    11,
+    13,
+    "TP-02"
+   ],
+   [
+    12,
+    14,
+    "PT-03"
+   ],
+   [
+    13,
+    16,
+    "TK-100"
+   ],
+   [
+    14,
+    17,
+    "SW-60"
+   ],
+   [
+    15,
+    18,
+    "NB-LL01"
+   ],
+   [
+    16,
+    20,
+    "MF-02"
+   ],
+   [
+    17,
+    21,
+    "CM-90"
+   ],
+   [
+    18,
+    22,
+    "BB-1000"
+   ]
+  ],
+  "continuous": true,
+  "skipped_explain_seq": [
+   6,
+   9,
+   15,
+   19,
+   23,
+   24
+  ]
+ },
+ "exceptions": [
+  {
+   "seq": 6,
+   "sku": "GIFT-DIAPER",
+   "type": "赠品不占位",
+   "rules": [
+    "LK-01",
+    "LK-08"
+   ],
+   "action": "转入赠品权益配置，不占购物车位"
+  },
+  {
+   "seq": 9,
+   "sku": "FM-02",
+   "type": "价格违规",
+   "rules": [
+    "LK-02",
+    "LK-09"
+   ],
+   "action": "退回运营改价并复核，本场不补位"
+  },
+  {
+   "seq": 15,
+   "sku": "GIFT-WASH",
+   "type": "赠品不占位",
+   "rules": [
+    "LK-01",
+    "LK-08"
+   ],
+   "action": "转入赠品权益配置，不占购物车位"
+  },
+  {
+   "seq": 19,
+   "sku": "SW-01",
+   "type": "库存不足",
+   "rules": [
+    "LK-03",
+    "LK-09"
+   ],
+   "action": "通知供应链补库存快照，本讲解位改推替代品"
+  },
+  {
+   "seq": 23,
+   "sku": "CS-200",
+   "type": "合规拦截",
+   "rules": [
+    "LK-04",
+    "LK-09"
+   ],
+   "action": "交法务/品控或跨境运营补证，未补证前禁止入池"
+  },
+  {
+   "seq": 24,
+   "sku": "CB-D3",
+   "type": "合规拦截",
+   "rules": [
+    "LK-04",
+    "LK-09"
+   ],
+   "action": "交法务/品控或跨境运营补证，未补证前禁止入池"
+  }
+ ],
+ "linked_skus": [
+  "FW-80",
+  "NB-DB01",
+  "SF-10",
+  "MF-01",
+  "BF-150",
+  "NB-DB02",
+  "SF-20",
+  "SC-250",
+  "BS-300",
+  "CM-50",
+  "TP-02",
+  "PT-03",
+  "TK-100",
+  "SW-60",
+  "NB-LL01",
+  "MF-02",
+  "CM-90",
+  "BB-1000"
+ ]
+}

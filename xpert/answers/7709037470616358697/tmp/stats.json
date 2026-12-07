@@ -1,0 +1,86 @@
+{
+ "tid": "7709037470616358697",
+ "generated_at": "2026-12-04",
+ "brand": "棉朵BloomBaby",
+ "company": "棉朵（上海）母婴科技有限公司",
+ "artifact_counts": {
+  "attachments": 5,
+  "deliverables": 1,
+  "expected_tmp_files": 7
+ },
+ "source_counts": {
+  "po_lines": 21,
+  "purchase_orders": 15,
+  "suppliers": 6,
+  "requisitions": 21,
+  "contracts": 15,
+  "lanes": 8,
+  "addresses": 6
+ },
+ "completeness": {
+  "complete_lines": 13,
+  "affected_lines": 8,
+  "missing_fields": 9,
+  "severe_lines": 1
+ },
+ "exceptions": {
+  "total": 55,
+  "severity_counts": {
+   "重大": 30,
+   "一般": 18,
+   "阻断": 7
+  },
+  "domain_instances": {
+   "参数完整性": 9,
+   "申请单追溯": 8,
+   "协议价与MOQ": 14,
+   "币种金额条款": 12,
+   "交期物流": 12
+  },
+  "domain_affected_lines": {
+   "参数完整性": 8,
+   "申请单追溯": 8,
+   "协议价与MOQ": 11,
+   "币种金额条款": 9,
+   "交期物流": 7
+  }
+ },
+ "domain_line_counts": {
+  "trace_pass_lines": 13,
+  "agreement_pass_lines": 10,
+  "terms_pass_lines": 12,
+  "logistics_pass_lines": 14
+ },
+ "final_result_counts": {
+  "整改后放行": 2,
+  "通过": 5,
+  "阻断": 14
+ },
+ "amounts": {
+  "calc_net_cny_total": 778547.4,
+  "recorded_net_cny_total": 779294.25,
+  "calc_tax_cny_total": 61097.24,
+  "recorded_tax_cny_total": 61210.77,
+  "calc_gross_cny_total": 839644.64,
+  "recorded_gross_cny_total": 840505.02,
+  "amount_reconciliation_diff": 0.0,
+  "currency_conversion": {
+   "standard_fx_available_lines": 20,
+   "unconvertible_line_ids": [
+    "L009"
+   ],
+   "basis": "逐行按标准汇率折算CNY；币种缺失行按0折算并列异常"
+  }
+ },
+ "formulas": {
+  "formula_count": 2564,
+  "cache_count": 2564,
+  "semantic_max_error": 0.0,
+  "readback_max_error": 0.0
+ },
+ "closure": {
+  "exception_instances_equals_exception_rows": true,
+  "final_results_equals_po_lines": true,
+  "amount_reconciliation_diff_zero": true
+ }
+}

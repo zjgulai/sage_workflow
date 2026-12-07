@@ -1,0 +1,323 @@
+{
+ "baseline": "2025-12-05",
+ "effective": "2025-12-08",
+ "scenes": [
+  "首页猜你喜欢",
+  "搜索结果页",
+  "商品详情页关联推荐"
+ ],
+ "params": [
+  "cat_gap",
+  "brand_gap",
+  "sim_thr",
+  "sim_decay",
+  "mmr_lambda"
+ ],
+ "base": {
+  "首页猜你喜欢": {
+   "params": {
+    "cat_gap": 1,
+    "brand_gap": 1,
+    "sim_thr": 0.95,
+    "sim_decay": 0.05,
+    "mmr_lambda": 0.9
+   },
+   "metrics": {
+    "ILD": 0.48,
+    "cov": 54.2,
+    "HHI": 0.28,
+    "pCTR": 5.2,
+    "pCVR": 6.8
+   }
+  },
+  "搜索结果页": {
+   "params": {
+    "cat_gap": 2,
+    "brand_gap": 2,
+    "sim_thr": 0.92,
+    "sim_decay": 0.08,
+    "mmr_lambda": 0.85
+   },
+   "metrics": {
+    "ILD": 0.52,
+    "cov": 61.3,
+    "HHI": 0.24,
+    "pCTR": 4.6,
+    "pCVR": 5.9
+   }
+  },
+  "商品详情页关联推荐": {
+   "params": {
+    "cat_gap": 1,
+    "brand_gap": 1,
+    "sim_thr": 0.97,
+    "sim_decay": 0.04,
+    "mmr_lambda": 0.92
+   },
+   "metrics": {
+    "ILD": 0.41,
+    "cov": 48.6,
+    "HHI": 0.31,
+    "pCTR": 3.8,
+    "pCVR": 7.4
+   }
+  }
+ },
+ "gate": {
+  "passed": 10,
+  "eliminated": 8,
+  "total": 18,
+  "elim_detail": {
+   "首页猜你喜欢": {
+    "C3": [
+     "pCTR降幅7.69%>5%",
+     "pCVR降幅5.88%>5%"
+    ],
+    "C5": [
+     "pCTR降幅5.77%>5%"
+    ],
+    "C6": [
+     "ILD提升0.01<0.02"
+    ]
+   },
+   "搜索结果页": {
+    "C3": [
+     "pCTR降幅8.70%>5%",
+     "pCVR降幅6.78%>5%"
+    ],
+    "C5": [
+     "pCTR降幅5.43%>5%"
+    ]
+   },
+   "商品详情页关联推荐": {
+    "C3": [
+     "pCTR降幅6.58%>5%"
+    ],
+    "C4": [
+     "pCTR降幅5.79%>5%"
+    ],
+    "C6": [
+     "pCTR降幅10.53%>5%",
+     "pCVR降幅6.76%>5%"
+    ]
+   }
+  }
+ },
+ "scores": {
+  "首页猜你喜欢/C1": 66.8,
+  "首页猜你喜欢/C2": 72.36,
+  "首页猜你喜欢/C3": 75.72,
+  "首页猜你喜欢/C4": 70.62,
+  "首页猜你喜欢/C5": 70.55,
+  "首页猜你喜欢/C6": 63.02,
+  "搜索结果页/C1": 71.1,
+  "搜索结果页/C2": 73.42,
+  "搜索结果页/C3": 75.98,
+  "搜索结果页/C4": 68.25,
+  "搜索结果页/C5": 71.11,
+  "搜索结果页/C6": 74.51,
+  "商品详情页关联推荐/C1": 63.2,
+  "商品详情页关联推荐/C2": 67.24,
+  "商品详情页关联推荐/C3": 70.59,
+  "商品详情页关联推荐/C4": 69.42,
+  "商品详情页关联推荐/C5": 61.3,
+  "商品详情页关联推荐/C6": 74.26
+ },
+ "winners": {
+  "首页猜你喜欢": {
+   "cid": "C2",
+   "params": [
+    3,
+    3,
+    0.85,
+    0.15,
+    0.78
+   ],
+   "score": 72.36
+  },
+  "搜索结果页": {
+   "cid": "C6",
+   "params": [
+    4,
+    4,
+    0.84,
+    0.18,
+    0.74
+   ],
+   "score": 74.51
+  },
+  "商品详情页关联推荐": {
+   "cid": "C2",
+   "params": [
+    2,
+    3,
+    0.88,
+    0.12,
+    0.84
+   ],
+   "score": 67.24
+  }
+ },
+ "flagged_over_score": [
+  {
+   "scene": "首页猜你喜欢",
+   "cid": "C3",
+   "score": 75.72
+  },
+  {
+   "scene": "搜索结果页",
+   "cid": "C3",
+   "score": 75.98
+  },
+  {
+   "scene": "商品详情页关联推荐",
+   "cid": "C3",
+   "score": 70.59
+  },
+  {
+   "scene": "商品详情页关联推荐",
+   "cid": "C4",
+   "score": 69.42
+  },
+  {
+   "scene": "商品详情页关联推荐",
+   "cid": "C6",
+   "score": 74.26
+  }
+ ],
+ "approval": {
+  "need": 11,
+  "normal": 4,
+  "same": 0,
+  "detail": [
+   {
+    "scene": "首页猜你喜欢",
+    "param": "cat_gap",
+    "old": 1,
+    "new": 3,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "首页猜你喜欢",
+    "param": "brand_gap",
+    "old": 1,
+    "new": 3,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "首页猜你喜欢",
+    "param": "sim_thr",
+    "old": 0.95,
+    "new": 0.85,
+    "mark": "常规调整",
+    "in_range": true
+   },
+   {
+    "scene": "首页猜你喜欢",
+    "param": "sim_decay",
+    "old": 0.05,
+    "new": 0.15,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "首页猜你喜欢",
+    "param": "mmr_lambda",
+    "old": 0.9,
+    "new": 0.78,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "搜索结果页",
+    "param": "cat_gap",
+    "old": 2,
+    "new": 4,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "搜索结果页",
+    "param": "brand_gap",
+    "old": 2,
+    "new": 4,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "搜索结果页",
+    "param": "sim_thr",
+    "old": 0.92,
+    "new": 0.84,
+    "mark": "常规调整",
+    "in_range": true
+   },
+   {
+    "scene": "搜索结果页",
+    "param": "sim_decay",
+    "old": 0.08,
+    "new": 0.18,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "搜索结果页",
+    "param": "mmr_lambda",
+    "old": 0.85,
+    "new": 0.74,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "商品详情页关联推荐",
+    "param": "cat_gap",
+    "old": 1,
+    "new": 2,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "商品详情页关联推荐",
+    "param": "brand_gap",
+    "old": 1,
+    "new": 3,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "商品详情页关联推荐",
+    "param": "sim_thr",
+    "old": 0.97,
+    "new": 0.88,
+    "mark": "常规调整",
+    "in_range": true
+   },
+   {
+    "scene": "商品详情页关联推荐",
+    "param": "sim_decay",
+    "old": 0.04,
+    "new": 0.12,
+    "mark": "需审批",
+    "in_range": true
+   },
+   {
+    "scene": "商品详情页关联推荐",
+    "param": "mmr_lambda",
+    "old": 0.92,
+    "new": 0.84,
+    "mark": "常规调整",
+    "in_range": true
+   }
+  ]
+ },
+ "goal_check": {
+  "G-01": "ILD提升 +0.15/+0.13/+0.15 ≥0.10 达成",
+  "G-02": "首页类目覆盖率 66.4% ≥65% 达成",
+  "G-03": "HHI下降 -0.08/-0.07/-0.08 ≥0.05 达成",
+  "G-04": "pCTR降幅 3.85%/4.78%/3.95% ≤5% 达成",
+  "G-05": "详情页 sim_thr 0.97→0.88、decay 0.04→0.12 达成",
+  "G-06": "pCVR降幅 2.94%/4.75%/2.70% ≤5% 达成"
+ }
+}

@@ -1,0 +1,288 @@
+{
+  "tid": "7709037519274757924",
+  "scenario": "员工入转离职联动权限变更专项：HR事件驱动入职批量开户、转岗权限平移、离职即时回收，并识别僵尸权限、越权未回收与职责分离冲突",
+  "brand": "棉朵BloomBaby",
+  "company": "棉朵（上海）母婴科技有限公司",
+  "asof": "2026-01-31",
+  "window": {
+    "start": "2026-01-05",
+    "end": "2026-01-30"
+  },
+  "hr_events": {
+    "total": 30,
+    "joiner": 10,
+    "mover": 10,
+    "leaver": 10,
+    "external_events": 3,
+    "event_ids": [
+      "HR-J-001",
+      "HR-J-002",
+      "HR-J-003",
+      "HR-J-004",
+      "HR-J-005",
+      "HR-J-006",
+      "HR-J-007",
+      "HR-J-008",
+      "HR-J-009",
+      "HR-J-010",
+      "HR-M-001",
+      "HR-M-002",
+      "HR-M-003",
+      "HR-M-004",
+      "HR-M-005",
+      "HR-M-006",
+      "HR-M-007",
+      "HR-M-008",
+      "HR-M-009",
+      "HR-M-010",
+      "HR-L-001",
+      "HR-L-002",
+      "HR-L-003",
+      "HR-L-004",
+      "HR-L-005",
+      "HR-L-006",
+      "HR-L-007",
+      "HR-L-008",
+      "HR-L-009",
+      "HR-L-010"
+    ]
+  },
+  "target_state": {
+    "active_accounts": 20,
+    "target_entitlement_rows": 73,
+    "transition_days": 14,
+    "transition_approved_total": 4,
+    "transition_active_count": 2,
+    "transition_expired_count": 2,
+    "transition_denied_count": 1
+  },
+  "current_snapshot": {
+    "account_state_rows": 36,
+    "pre_event_entitlement_rows": 61,
+    "current_entitlement_rows": 85,
+    "zombie_accounts_scanned": 6
+  },
+  "permission_changes": {
+    "total_change_rows": 50,
+    "add_rows": 12,
+    "adjust_rows": 14,
+    "revoke_rows": 24,
+    "recovery_related_rows": 31,
+    "priority_counts": {
+      "P0-2小时": 33,
+      "P1-24小时": 14,
+      "P2-3个工作日": 3
+    },
+    "by_category": {
+      "僵尸权限": 9,
+      "入职": 14,
+      "离职": 9,
+      "转岗": 18
+    },
+    "change_ids": [
+      "PC-001",
+      "PC-002",
+      "PC-003",
+      "PC-004",
+      "PC-005",
+      "PC-006",
+      "PC-007",
+      "PC-008",
+      "PC-009",
+      "PC-010",
+      "PC-011",
+      "PC-012",
+      "PC-013",
+      "PC-014",
+      "PC-015",
+      "PC-016",
+      "PC-017",
+      "PC-018",
+      "PC-019",
+      "PC-020",
+      "PC-021",
+      "PC-022",
+      "PC-023",
+      "PC-024",
+      "PC-025",
+      "PC-026",
+      "PC-027",
+      "PC-028",
+      "PC-029",
+      "PC-030",
+      "PC-031",
+      "PC-032",
+      "PC-033",
+      "PC-034",
+      "PC-035",
+      "PC-036",
+      "PC-037",
+      "PC-038",
+      "PC-039",
+      "PC-040",
+      "PC-041",
+      "PC-042",
+      "PC-043",
+      "PC-044",
+      "PC-045",
+      "PC-046",
+      "PC-047",
+      "PC-048",
+      "PC-049",
+      "PC-050"
+    ]
+  },
+  "recovery_cases": {
+    "total_cases": 23,
+    "zombie_account_cases": 6,
+    "leaver_residual_cases": 7,
+    "excess_active_cases": 10,
+    "zombie_entitlement_rows": 9,
+    "leaver_residual_entitlement_rows": 9,
+    "excess_active_entitlement_rows": 13,
+    "case_ids": [
+      "RC-01",
+      "RC-02",
+      "RC-03",
+      "RC-04",
+      "RC-05",
+      "RC-06",
+      "RC-07",
+      "RC-08",
+      "RC-09",
+      "RC-10",
+      "RC-11",
+      "RC-12",
+      "RC-13",
+      "RC-14",
+      "RC-15",
+      "RC-16",
+      "RC-17",
+      "RC-18",
+      "RC-19",
+      "RC-20",
+      "RC-21",
+      "RC-22",
+      "RC-23"
+    ],
+    "zombie_accounts": [
+      "BB-2023-301",
+      "BB-2023-305",
+      "BB-2024-302",
+      "BB-2024-303",
+      "BB-2025-304",
+      "BB-OPS-SHARE"
+    ],
+    "leaver_accounts": [
+      "BB-2023-203",
+      "BB-2023-206",
+      "BB-2023-209",
+      "BB-2023-210",
+      "BB-2024-202",
+      "BB-2024-207",
+      "BB-2025-204"
+    ],
+    "excess_accounts": [
+      "BB-2023-104",
+      "BB-2023-106",
+      "BB-2023-109",
+      "BB-2024-101",
+      "BB-2024-103",
+      "BB-2024-105",
+      "BB-2024-107",
+      "BB-2026-003",
+      "BB-2026-006",
+      "BB-2026-010"
+    ]
+  },
+  "sod_conflicts": {
+    "total_cases": 5,
+    "by_rule": {
+      "S1": 1,
+      "S4": 1,
+      "S3": 1,
+      "S2": 1,
+      "S5": 1
+    },
+    "cases": [
+      {
+        "conflict_id": "CF-01",
+        "rule": "S1",
+        "emp_id": "BB-2026-006",
+        "name": "何峻",
+        "evidence": "A00-IAM管理 × A01-ORD导出",
+        "resolution": "回收A01-ORD导出或拆分IAM管理账号",
+        "linked_change_ids": "PC-011"
+      },
+      {
+        "conflict_id": "CF-02",
+        "rule": "S4",
+        "emp_id": "BB-2024-101",
+        "name": "沈一",
+        "evidence": "A02-SKU售价修改 × A01-ORD退款/订单修改",
+        "resolution": "回收A01-ORD订单修改或A02-SKU售价修改",
+        "linked_change_ids": "PC-022、PC-023"
+      },
+      {
+        "conflict_id": "CF-03",
+        "rule": "S3",
+        "emp_id": "BB-2024-103",
+        "name": "魏然",
+        "evidence": "A04-AD预算修改 × A06-SET结算修改/审批",
+        "resolution": "回收A04-AD预算修改或A06-SET结算修改/审批",
+        "linked_change_ids": "PC-025、PC-026"
+      },
+      {
+        "conflict_id": "CF-04",
+        "rule": "S2",
+        "emp_id": "BB-2023-104",
+        "name": "郑洁",
+        "evidence": "A06-SET修改/审批 × A03-INV修改",
+        "resolution": "回收A03-INV库存修改权",
+        "linked_change_ids": "PC-027"
+      },
+      {
+        "conflict_id": "CF-05",
+        "rule": "S5",
+        "emp_id": "BB-2023-106",
+        "name": "许诺",
+        "evidence": "A08-EMP人事档案修改 × A08-PAY薪酬绩效导出",
+        "resolution": "回收A08-EMP修改或A08-PAY导出",
+        "linked_change_ids": "PC-030、PC-031"
+      }
+    ]
+  },
+  "outsourcing_control": {
+    "external_event_count": 3,
+    "external_violation_accounts": [
+      "BB-2025-204",
+      "BB-2026-003",
+      "BB-2026-010"
+    ],
+    "external_contracts": 4
+  },
+  "files": {
+    "attachments": [
+      "附件01_JML权限治理制度与SLA规则.xlsx",
+      "附件02_2026年1月HR事件流水.xlsx",
+      "附件03_数据资产分级与岗位权限基线.xlsx",
+      "附件04_账号状态与权限快照.xlsx",
+      "附件05_审批路径与外包临时授权参数.xlsx"
+    ],
+    "deliverable": "员工入转离职联动权限变更决议报告.xlsx",
+    "formula_cells_verified": 343
+  },
+  "equations": {
+    "hr_events": "30=10入职+10转岗+10离职",
+    "permission_changes": "50=12新增+14调整+24回收",
+    "recovery_cases": "23=6僵尸+7离职残留+10越权未回收",
+    "conflicts": "5=S1×1+S2×1+S3×1+S4×1+S5×1"
+  },
+  "boundary_cases": [
+    "过渡保留仅M007/M008仍在14天有效期内；M003/M005虽曾获批但截至基准日已到期，必须回收",
+    "M006人事档案修改保留申请被委员会拒绝，现行仍持修改权属于未授权越权",
+    "外包J003/J010只可持L1/L2查看或导出；PII视图与广告明细误配均按P0回收",
+    "离职残留与僵尸权限即使账号最后登录时间较早，也按有效授权事实即时回收",
+    "职责分离冲突不得通过审批放行，只能拆分职责或回收一侧权限"
+  ]
+}

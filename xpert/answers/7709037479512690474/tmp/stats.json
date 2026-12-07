@@ -1,0 +1,96 @@
+{
+  "tid": "7709037479512690474",
+  "entity": "棉朵BloomBaby",
+  "generated": "2026-11-30",
+  "records": 106,
+  "mechs": 7,
+  "channels": 5,
+  "causes": 15,
+  "stores": 5,
+  "paths": {
+    "IMMEDIATE": {
+      "name": "可立即入账",
+      "count": 40,
+      "diff": 11569.69,
+      "pending": 11236.72,
+      "abs_pending": 14494.84
+    },
+    "PLATFORM": {
+      "name": "需平台结算确认",
+      "count": 31,
+      "diff": 129439.9,
+      "pending": 128761.06,
+      "abs_pending": 128761.06
+    },
+    "FEE": {
+      "name": "需追补通道手续费",
+      "count": 11,
+      "diff": 319.13,
+      "pending": 319.13,
+      "abs_pending": 1562.07
+    },
+    "REVERSAL": {
+      "name": "需冲回重复收入",
+      "count": 11,
+      "diff": -32147.42,
+      "pending": -32147.42,
+      "abs_pending": 32147.42
+    },
+    "HOLD": {
+      "name": "需挂账观望",
+      "count": 13,
+      "diff": -6621.9,
+      "pending": -6671.25,
+      "abs_pending": 7170.73
+    }
+  },
+  "total_diff": 102559.4,
+  "total_pending": 101498.24,
+  "total_abs_pending": 184136.12,
+  "total_receipt": 1162216.03,
+  "total_sub_due": 9789.6,
+  "total_sub_got": 5541.36,
+  "cross_records": 19,
+  "high_risk_records": 5,
+  "risk_triggered": [
+    "R1 高风险单笔",
+    "R3 跨期结算",
+    "R5 重复收入",
+    "R6 平台时滞"
+  ],
+  "xb_batches": 14,
+  "closure_checks": 59,
+  "attachments": [
+    "附件01_大促支付差错专项调账任务总账.xlsx",
+    "附件02_复杂支付机制与差异类型规范.xlsx",
+    "附件03_支付差错明细台账.xlsx",
+    "附件04_支付通道回执与跨期批次台账.xlsx",
+    "附件05_调账勾稽与风险披露规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_双11支付差错专项调账建议底稿.xlsx",
+  "assertions": {
+    "records_eq_106": true,
+    "mechs_eq_7": true,
+    "channels_eq_5": true,
+    "causes_eq_15": true,
+    "all_5_paths_present": true,
+    "detail_diff_eq_total": true,
+    "detail_pending_eq_total": true,
+    "mech_layer_diff_eq_total": true,
+    "chan_layer_diff_eq_total": true,
+    "path_layer_diff_eq_total": true,
+    "closure_all_zero": true,
+    "batch_checks_all_zero": true,
+    "batches_ge_10": true,
+    "cross_period_exists": true,
+    "high_risk_exists": true,
+    "formula_cache_clean": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 1209,
+    "cached_formula_nodes": 1209,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "scenario": {
+    "brand": "棉朵BloomBaby",
+    "incident_id": "INC-2025-1127-SEC02",
+    "playbook": "SEC-EDGE-02 (v2.4)",
+    "sites": [
+      "Shopify US (shop-us.bloombaby.com)",
+      "Shopify EU (shop-eu.bloombaby.com)"
+    ],
+    "window_pst": "2025-11-27 18:10~21:05 PST",
+    "window_utc": "2025-11-28 02:10~05:05 UTC",
+    "window_cet": "2025-11-28 03:10~06:05 CET",
+    "currency": "USD",
+    "fx": {
+      "USD_CNY": 7.1,
+      "EUR_CNY": 7.8,
+      "EUR_USD": 1.098592
+    },
+    "initial_grade": "P2",
+    "final_grade": "P1",
+    "grade_fix_pst": "2025-11-27 18:22 PST"
+  },
+  "telemetry_peaks": {
+    "buckets": 40,
+    "peak_total_qps": 24600,
+    "peak_bot_qps": 18330,
+    "peak_bot_share_pct": 74.5,
+    "peak_waf_block_qps": 14810,
+    "peak_5xx_pct": 38.6,
+    "peak_p99_ms": 4820,
+    "peak_redis_cpu_pct": 98.2,
+    "peak_redis_pool_pct": 100.0,
+    "min_redis_hit_pct": 34.5,
+    "peak_auth_fail_pct": 44.5,
+    "peak_bw_gbps": 14.2
+  },
+  "sla": {
+    "total": 12,
+    "passed": 8,
+    "failed": 4,
+    "pass_rate_pct": 66.7,
+    "failed_ids": [
+      "SLA-03",
+      "SLA-04",
+      "SLA-05",
+      "SLA-07"
+    ],
+    "items": [
+      {
+        "id": "SLA-01",
+        "name": "MTTD 故障发现时延",
+        "actual": 4,
+        "thr": 5,
+        "op": "<=",
+        "delta": -1,
+        "status": "达标"
+      },
+      {
+        "id": "SLA-02",
+        "name": "MTTA 服务台首响建单时延",
+        "actual": 3,
+        "thr": 5,
+        "op": "<=",
+        "delta": -2,
+        "status": "达标"
+      },
+      {
+        "id": "SLA-03",
+        "name": "P1 定级确认与预案匹配时延",
+        "actual": 12,
+        "thr": 10,
+        "op": "<=",
+        "delta": 2,
+        "status": "未达标"
+      },
+      {
+        "id": "SLA-04",
+        "name": "5大核心应急角色全员到位时延",
+        "actual": 28,
+        "thr": 15,
+        "op": "<=",
+        "delta": 13,
+        "status": "未达标"
+      },
+      {
+        "id": "SLA-05",
+        "name": "WAF清洗与恶意IP封禁生效时延",
+        "actual": 32,
+        "thr": 25,
+        "op": "<=",
+        "delta": 7,
+        "status": "未达标"
+      },
+      {
+        "id": "SLA-06",
+        "name": "Redis降级免鉴权静态兜底上线时延",
+        "actual": 42,
+        "thr": 45,
+        "op": "<=",
+        "delta": -3,
+        "status": "达标"
+      },
+      {
+        "id": "SLA-07",
+        "name": "客户公告与状态页外部通知时延",
+        "actual": 52,
+        "thr": 45,
+        "op": "<=",
+        "delta": 7,
+        "status": "未达标"
+      },
+      {
+        "id": "SLA-08",
+        "name": "GDPR日志暴露关闭与上报评估时延",
+        "actual": 14,
+        "thr": 15,
+        "op": "<=",
+        "delta": -1,
+        "status": "达标"
+      },
+      {
+        "id": "SLA-09",
+        "name": "MTTR-Mitigation 核心交易止血恢复",
+        "actual": 55,
+        "thr": 60,
+        "op": "<=",
+        "delta": -5,
+        "status": "达标"
+      },
+      {
+        "id": "SLA-10",
+        "name": "RTO 核心购物/结账服务中断时长",
+        "actual": 50,
+        "thr": 60,
+        "op": "<=",
+        "delta": -10,
+        "status": "达标"
+      },
+      {
+        "id": "SLA-11",
+        "name": "MTTR-Full 全链路完全恢复与结案",
+        "actual": 175,
+        "thr": 180,
+        "op": "<=",
+        "delta": -5,
+        "status": "达标"
+      },
+      {
+        "id": "SLA-12",
+        "name": "恢复后连续绿灯观测窗时长",
+        "actual": 30,
+        "thr": 30,
+        "op": ">=",
+        "delta": 0,
+        "status": "达标"
+      }
+    ]
+  },
+  "escalations": {
+    "total": 6,
+    "should_trigger": 5,
+    "not_triggered": 1,
+    "ontime": 4,
+    "late": 1,
+    "late_ids": [
+      "ESC-05"
+    ],
+    "not_triggered_ids": [
+      "ESC-06"
+    ],
+    "items": [
+      {
+        "id": "ESC-01",
+        "name": "L1->L2 值班技术与SRE提级",
+        "should_trig": true,
+        "notify_min": 1,
+        "arr_min": 2,
+        "verdict": "已触发-全达标"
+      },
+      {
+        "id": "ESC-02",
+        "name": "安全应急线升级(SecOps/安全总监)",
+        "should_trig": true,
+        "notify_min": 4,
+        "arr_min": 7,
+        "verdict": "已触发-全达标"
+      },
+      {
+        "id": "ESC-03",
+        "name": "技术指挥线升级(CTO/技术VP+支付负责人)",
+        "should_trig": true,
+        "notify_min": 2,
+        "arr_min": 3,
+        "verdict": "已触发-全达标"
+      },
+      {
+        "id": "ESC-04",
+        "name": "欧洲GDPR法务合规升级(DPO)",
+        "should_trig": true,
+        "notify_min": 12,
+        "arr_min": 12,
+        "verdict": "已触发-全达标"
+      },
+      {
+        "id": "ESC-05",
+        "name": "PR公关与多区客服跨线升级",
+        "should_trig": true,
+        "notify_min": 5,
+        "arr_min": 37,
+        "verdict": "已触发-响应逾期"
+      },
+      {
+        "id": "ESC-06",
+        "name": "云厂商/Shopify Plus顶格厂商支援升级",
+        "should_trig": false,
+        "notify_min": null,
+        "arr_min": null,
+        "verdict": "正确未触发"
+      }
+    ]
+  },
+  "roles": {
+    "total": 8,
+    "core_total": 5,
+    "core_ontime": 4,
+    "cross_total": 3,
+    "ontime_total": 6,
+    "late_total": 2,
+    "late_roles": [
+      {
+        "id": "ROLE-05",
+        "role": "支付网关工程师",
+        "elapsed": 28,
+        "sla": 15,
+        "delay": 13
+      },
+      {
+        "id": "ROLE-08",
+        "role": "PR与品牌沟通专员",
+        "elapsed": 37,
+        "sla": 30,
+        "delay": 7
+      }
+    ],
+    "items": [
+      {
+        "id": "ROLE-01",
+        "role": "IT服务台记录员",
+        "cat": "核心角色",
+        "elapsed": 3,
+        "sla": 5,
+        "ontime": true
+      },
+      {
+        "id": "ROLE-02",
+        "role": "SRE工程师",
+        "cat": "核心角色",
+        "elapsed": 8,
+        "sla": 10,
+        "ontime": true
+      },
+      {
+        "id": "ROLE-03",
+        "role": "技术运营专员",
+        "cat": "核心角色",
+        "elapsed": 12,
+        "sla": 15,
+        "ontime": true
+      },
+      {
+        "id": "ROLE-04",
+        "role": "应急响应协调员",
+        "cat": "核心角色",
+        "elapsed": 14,
+        "sla": 15,
+        "ontime": true
+      },
+      {
+        "id": "ROLE-05",
+        "role": "支付网关工程师",
+        "cat": "核心角色",
+        "elapsed": 28,
+        "sla": 15,
+        "ontime": false
+      },
+      {
+        "id": "ROLE-06",
+        "role": "安全响应工程师(SecOps)",
+        "cat": "跨线升级",
+        "elapsed": 7,
+        "sla": 15,
+        "ontime": true
+      },
+      {
+        "id": "ROLE-07",
+        "role": "GDPR合规法务官",
+        "cat": "跨线升级",
+        "elapsed": 12,
+        "sla": 30,
+        "ontime": true
+      },
+      {
+        "id": "ROLE-08",
+        "role": "PR与品牌沟通专员",
+        "cat": "跨线升级",
+        "elapsed": 37,
+        "sla": 30,
+        "ontime": false
+      }
+    ]
+  },
+  "steps": {
+    "total": 12,
+    "passed": 7,
+    "defect_or_late": 5,
+    "order_inversion": [
+      "STEP-05",
+      "STEP-06"
+    ]
+  },
+  "recovery": {
+    "mttd_min": 4,
+    "mtta_min": 3,
+    "mttr_mitigation_min": 55,
+    "mttr_full_min": 175,
+    "rto_min": 50,
+    "rpo_min": 3.5,
+    "rpo_order_loss": 0,
+    "green_window_samples": 6,
+    "green_window_passed": 6
+  },
+  "business_impact": {
+    "us_lost_orders": 1012,
+    "eu_lost_orders": 177,
+    "total_lost_orders": 1189,
+    "us_gmv_loss_usd": 119922.0,
+    "eu_gmv_loss_eur": 16992.0,
+    "eu_gmv_loss_usd": 18667.27,
+    "total_gmv_loss_usd": 138589.27,
+    "total_ad_waste_usd": 2820.1,
+    "total_extra_cost_usd": 2480.0,
+    "total_econ_impact_usd": 143889.37,
+    "total_econ_impact_cny": 1021614.53
+  },
+  "capa": {
+    "total": 10,
+    "complete": 8,
+    "incomplete": 2,
+    "complete_rate_pct": 80.0,
+    "root_fix_count": 7,
+    "symptom_fix_count": 3,
+    "incomplete_items": [
+      {
+        "id": "CAPA-07",
+        "defect": "缺明确责任人；缺ISO截止日期"
+      },
+      {
+        "id": "CAPA-09",
+        "defect": "缺可量化验收指标"
+      }
+    ],
+    "evidence_total": 6,
+    "evidence_archived": 5,
+    "evidence_pending": 1,
+    "evidence_pending_ids": [
+      "EV-06"
+    ]
+  },
+  "deliverable_file": "黑五前夜跨境边缘安全与鉴权雪崩应急预案执行报告.xlsx"
+}

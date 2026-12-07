@@ -1,0 +1,129 @@
+{
+  "tid": "7709037405282996022",
+  "scenario": "棉朵BloomBaby纸尿裤SAP芯体新供应商首次准入评审会；结论=条件通过；整改条款+复核倒排",
+  "supplier": {
+    "candidate_id": "NC-SAP-003",
+    "name": "杭州澄芯高分子材料有限公司",
+    "batch": "ONB-SAP-2026-01",
+    "product": "纸尿裤SAP芯体材料（适配NB-DB01日用/夜用/拉拉裤）"
+  },
+  "meta": {
+    "meta_hit": true,
+    "ability_options_source": "参考包7705056510754606898 ability文本6个条目，去除旧后缀[5/6]后pick全选合成[6/6]",
+    "ability_pick": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "dates": {
+    "meeting_date": "2025-12-18",
+    "D0": "2025-12-19",
+    "D+15_major_due": "2026-01-03",
+    "D+21_evidence_due": "2026-01-09",
+    "D+28_review_date": "2026-01-16",
+    "D+30_status_switch_date": "2026-01-18",
+    "activation_valid_until_if_passed": "2026-07-17"
+  },
+  "score": {
+    "dimension_weights": {
+      "资质合规": 0.2,
+      "质量体系": 0.25,
+      "技术样品": 0.25,
+      "交付产能": 0.15,
+      "商务财务": 0.15
+    },
+    "dimension_scores": {
+      "资质合规": {
+        "weight": 0.2,
+        "score": 88.25,
+        "weighted": 17.65
+      },
+      "质量体系": {
+        "weight": 0.25,
+        "score": 81.0,
+        "weighted": 20.25
+      },
+      "技术样品": {
+        "weight": 0.25,
+        "score": 86.3,
+        "weighted": 21.575
+      },
+      "交付产能": {
+        "weight": 0.15,
+        "score": 76.65,
+        "weighted": 11.4975
+      },
+      "商务财务": {
+        "weight": 0.15,
+        "score": 81.1,
+        "weighted": 12.165
+      }
+    },
+    "weighted_total": 83.14,
+    "quality_doc_score": 84.0,
+    "quality_onsite_score": 79.0,
+    "quality_formula": "84.00×40%+79.00×60%=81.00"
+  },
+  "votes": {
+    "committee_size": 9,
+    "attendance": 9,
+    "distribution": {
+      "条件通过": 6,
+      "通过": 1,
+      "不通过": 1,
+      "弃权": 1
+    },
+    "valid_denominator": 8,
+    "support_count": 7,
+    "support_ratio_pct": 87.5,
+    "reject_ratio_pct": 12.5,
+    "quorum_ok": true
+  },
+  "veto": {
+    "items": [
+      "V-01",
+      "V-02",
+      "V-03",
+      "V-04",
+      "V-05"
+    ],
+    "triggered": [],
+    "all_clear": true
+  },
+  "capacity": {
+    "annual_capacity_t": 1600.0,
+    "utilization_cap": 0.8,
+    "effective_monthly_t": 106.67,
+    "external_load_t": 24.0,
+    "available_t": 82.67,
+    "peak_demand_t": 78.0,
+    "coverage_pct": 106.0,
+    "coverage_target_pct": 120.0,
+    "coverage_minimum_pct": 100.0,
+    "trial_cap_t": 23.4
+  },
+  "issues": {
+    "critical": 0,
+    "major": 3,
+    "minor": 5,
+    "rectification_count": 7
+  },
+  "conclusion": "条件通过",
+  "equations": {
+    "score": "83.14=88.25×20%+81.00×25%+86.30×25%+76.65×15%+81.10×15%",
+    "votes": "有效票8=通过1+条件通过6+不通过1；支持率7/8=87.5%；反对率1/8=12.5%",
+    "coverage": "106.0%=(1600÷12×80%-24)÷78",
+    "trial_cap": "23.4吨=78吨×30%",
+    "dates": "D0=2025-12-19；D+15=2026-01-03；D+21=2026-01-09；D+28=2026-01-16；D+30=2026-01-18"
+  },
+  "boundary_cases": [
+    "ISO14001有效期2026-01-15早于复核会2026-01-16，必须作为RC-04续证条件",
+    "可供给覆盖率106.0%高于100%最低线故未触发V-05，但低于120%目标线故进入RC-05",
+    "M09弃权计入出席但不计入有效票分母",
+    "M08投不通过但未达到1/3有效票，不能推翻条件通过"
+  ]
+}

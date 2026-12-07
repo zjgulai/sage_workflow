@@ -1,0 +1,522 @@
+{
+  "tid": "7709037528410181412",
+  "scenario": "棉朵BloomBaby 2026多轮谈判商业合同（V1.0→V2.0→V3.0）版本差异比对与签前放行核验",
+  "review_date": "2026-05-15",
+  "fx_rates": {
+    "CNY": 1.0,
+    "USD": 7.1,
+    "EUR": 7.8,
+    "MXN": 0.41
+  },
+  "contracts_count": 4,
+  "clauses_count": 28,
+  "thresholds": {
+    "green_max_cny": 50000.0,
+    "green_max_pct": 0.02,
+    "red_min_cny": 300000.0,
+    "red_min_pct": 0.1,
+    "cost_of_capital": 0.06
+  },
+  "portfolio": {
+    "baseline_cny": 11767000.0,
+    "total_exposure_cny": 1102775.98,
+    "total_exposure_pct": 0.093718,
+    "total_unagreed_excess_cny": 852665.0,
+    "unagreed_share_of_exposure": 0.773199,
+    "blocked_red_savings_cny": 740840.0,
+    "diff_summary": {
+      "无差异": 8,
+      "文字微调": 7,
+      "显性让步合意": 7,
+      "显性未决偏离": 1,
+      "隐蔽暗改(Silent Edit)": 3,
+      "已协商回退(Rollback)": 2
+    },
+    "verdict_summary": {
+      "red": [
+        "HT-2026-CN-01",
+        "HT-2026-CB-02"
+      ],
+      "yellow": [
+        "HT-2026-CB-04"
+      ],
+      "green": [
+        "HT-2026-CN-03"
+      ]
+    }
+  },
+  "contracts": {
+    "HT-2026-CN-01": {
+      "base_orig": 4800000.0,
+      "fx": 1.0,
+      "base_cny": 4800000.0,
+      "clause_count": 7,
+      "counts": {
+        "无差异": 2,
+        "文字微调": 2,
+        "显性让步合意": 1,
+        "显性未决偏离": 0,
+        "隐蔽暗改(Silent Edit)": 1,
+        "已协商回退(Rollback)": 1
+      },
+      "tot_orig": 426345.21,
+      "tot_cny": 426345.21,
+      "excess_orig": 312000.0,
+      "excess_cny": 312000.0,
+      "pct": 0.088822,
+      "bottom_line_hits": 2,
+      "verdict": "红灯阻断（退回重谈）",
+      "reason": "触发硬阻断：隐蔽暗改1条、已协商回退1条、命中法律底线2条、敞口426,345.21CNY(8.88%)超红线"
+    },
+    "HT-2026-CB-02": {
+      "base_orig": 320000.0,
+      "fx": 7.1,
+      "base_cny": 2272000.0,
+      "clause_count": 7,
+      "counts": {
+        "无差异": 2,
+        "文字微调": 1,
+        "显性让步合意": 1,
+        "显性未决偏离": 0,
+        "隐蔽暗改(Silent Edit)": 2,
+        "已协商回退(Rollback)": 1
+      },
+      "tot_orig": 72400.0,
+      "tot_cny": 514040.0,
+      "excess_orig": 60400.0,
+      "excess_cny": 428840.0,
+      "pct": 0.22625,
+      "bottom_line_hits": 2,
+      "verdict": "红灯阻断（退回重谈）",
+      "reason": "触发硬阻断：隐蔽暗改2条、已协商回退1条、命中法律底线2条、敞口514,040.00CNY(22.62%)超红线"
+    },
+    "HT-2026-CN-03": {
+      "base_orig": 1500000.0,
+      "fx": 1.0,
+      "base_cny": 1500000.0,
+      "clause_count": 7,
+      "counts": {
+        "无差异": 2,
+        "文字微调": 2,
+        "显性让步合意": 3,
+        "显性未决偏离": 0,
+        "隐蔽暗改(Silent Edit)": 0,
+        "已协商回退(Rollback)": 0
+      },
+      "tot_orig": 20609.59,
+      "tot_cny": 20609.59,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0,
+      "pct": 0.01374,
+      "bottom_line_hits": 0,
+      "verdict": "绿灯放行（可按V3.0直接用印）",
+      "reason": "0暗改/0回退/0未决，敞口20,609.59CNY(1.37%)在绿灯阈值内"
+    },
+    "HT-2026-CB-04": {
+      "base_orig": 450000.0,
+      "fx": 7.1,
+      "base_cny": 3195000.0,
+      "clause_count": 7,
+      "counts": {
+        "无差异": 2,
+        "文字微调": 2,
+        "显性让步合意": 2,
+        "显性未决偏离": 1,
+        "隐蔽暗改(Silent Edit)": 0,
+        "已协商回退(Rollback)": 0
+      },
+      "tot_orig": 19969.18,
+      "tot_cny": 141781.18,
+      "excess_orig": 15750.0,
+      "excess_cny": 111825.0,
+      "pct": 0.044376,
+      "bottom_line_hits": 0,
+      "verdict": "黄灯附条件放行（须CFO特批）",
+      "reason": "无暗改无回退，但须特批：显性未决偏离1条、敞口141,781.18CNY(4.44%)超绿灯容忍区"
+    }
+  },
+  "traps": {
+    "silent_edits": [
+      "DIFF-03",
+      "DIFF-10",
+      "DIFF-13"
+    ],
+    "rollbacks": [
+      "DIFF-02",
+      "DIFF-14"
+    ],
+    "open_deviations": [
+      "DIFF-25"
+    ],
+    "benign_reversions": [
+      "DIFF-04",
+      "DIFF-19"
+    ]
+  },
+  "clauses": {
+    "DIFF-01": {
+      "cid": "HT-2026-CN-01",
+      "clause_no": "CL-01",
+      "category": "付款账期",
+      "exp_model": "EXP-PAY",
+      "bottom_line": false,
+      "diff_type": "显性让步合意",
+      "round_loc": "V1→V2→V3合意定稿",
+      "exp_orig": 18345.21,
+      "exp_cny": 18345.21,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-02": {
+      "cid": "HT-2026-CN-01",
+      "clause_no": "CL-02",
+      "category": "违约赔偿",
+      "exp_model": "EXP-CAP",
+      "bottom_line": true,
+      "diff_type": "已协商回退(Rollback)",
+      "round_loc": "V2.5合意→V3回退",
+      "exp_orig": 336000.0,
+      "exp_cny": 336000.0,
+      "excess_orig": 240000.0,
+      "excess_cny": 240000.0
+    },
+    "DIFF-03": {
+      "cid": "HT-2026-CN-01",
+      "clause_no": "CL-03",
+      "category": "品控货损",
+      "exp_model": "EXP-SL",
+      "bottom_line": true,
+      "diff_type": "隐蔽暗改(Silent Edit)",
+      "round_loc": "V2→V3终稿暗改",
+      "exp_orig": 72000.0,
+      "exp_cny": 72000.0,
+      "excess_orig": 72000.0,
+      "excess_cny": 72000.0
+    },
+    "DIFF-04": {
+      "cid": "HT-2026-CN-01",
+      "clause_no": "CL-04",
+      "category": "保量回购",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "无差异",
+      "round_loc": "V1→V2修改后V2.5撤回恢复V1",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-05": {
+      "cid": "HT-2026-CN-01",
+      "clause_no": "CL-05",
+      "category": "知产授权",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "文字微调",
+      "round_loc": "V1→V2微调",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-06": {
+      "cid": "HT-2026-CN-01",
+      "clause_no": "CL-06",
+      "category": "解约续约",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "文字微调",
+      "round_loc": "V1→V2微调",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-07": {
+      "cid": "HT-2026-CN-01",
+      "clause_no": "CL-07",
+      "category": "争议管辖",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "无差异",
+      "round_loc": "无变动",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-08": {
+      "cid": "HT-2026-CB-02",
+      "clause_no": "CL-01",
+      "category": "付款账期",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "无差异",
+      "round_loc": "无变动",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-09": {
+      "cid": "HT-2026-CB-02",
+      "clause_no": "CL-02",
+      "category": "违约赔偿",
+      "exp_model": "EXP-CAP",
+      "bottom_line": false,
+      "diff_type": "显性让步合意",
+      "round_loc": "V1→V2→V3合意定稿",
+      "exp_orig": 12000.0,
+      "exp_cny": 85200.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-10": {
+      "cid": "HT-2026-CB-02",
+      "clause_no": "CL-03",
+      "category": "品控货损",
+      "exp_model": "EXP-SL",
+      "bottom_line": false,
+      "diff_type": "隐蔽暗改(Silent Edit)",
+      "round_loc": "V1→V2暗改延续至V3",
+      "exp_orig": 14400.0,
+      "exp_cny": 102240.0,
+      "excess_orig": 14400.0,
+      "excess_cny": 102240.0
+    },
+    "DIFF-11": {
+      "cid": "HT-2026-CB-02",
+      "clause_no": "CL-04",
+      "category": "保量回购",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "文字微调",
+      "round_loc": "V1→V2微调",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-12": {
+      "cid": "HT-2026-CB-02",
+      "clause_no": "CL-05",
+      "category": "知产授权",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "无差异",
+      "round_loc": "无变动",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-13": {
+      "cid": "HT-2026-CB-02",
+      "clause_no": "CL-06",
+      "category": "解约续约",
+      "exp_model": "EXP-TERM",
+      "bottom_line": true,
+      "diff_type": "隐蔽暗改(Silent Edit)",
+      "round_loc": "V2→V3终稿暗改",
+      "exp_orig": 40000.0,
+      "exp_cny": 284000.0,
+      "excess_orig": 40000.0,
+      "excess_cny": 284000.0
+    },
+    "DIFF-14": {
+      "cid": "HT-2026-CB-02",
+      "clause_no": "CL-07",
+      "category": "争议管辖",
+      "exp_model": "EXP-DISP",
+      "bottom_line": true,
+      "diff_type": "已协商回退(Rollback)",
+      "round_loc": "V2.5合意→V3回退",
+      "exp_orig": 6000.0,
+      "exp_cny": 42600.0,
+      "excess_orig": 6000.0,
+      "excess_cny": 42600.0
+    },
+    "DIFF-15": {
+      "cid": "HT-2026-CN-03",
+      "clause_no": "CL-01",
+      "category": "付款账期",
+      "exp_model": "EXP-PAY",
+      "bottom_line": false,
+      "diff_type": "显性让步合意",
+      "round_loc": "V1→V2→V3合意定稿",
+      "exp_orig": 1109.59,
+      "exp_cny": 1109.59,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-16": {
+      "cid": "HT-2026-CN-03",
+      "clause_no": "CL-02",
+      "category": "违约赔偿",
+      "exp_model": "EXP-CAP",
+      "bottom_line": false,
+      "diff_type": "显性让步合意",
+      "round_loc": "V1→V2→V3合意定稿",
+      "exp_orig": 7500.0,
+      "exp_cny": 7500.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-17": {
+      "cid": "HT-2026-CN-03",
+      "clause_no": "CL-03",
+      "category": "品控货损",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "文字微调",
+      "round_loc": "V1→V2微调",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-18": {
+      "cid": "HT-2026-CN-03",
+      "clause_no": "CL-04",
+      "category": "保量回购",
+      "exp_model": "EXP-RET",
+      "bottom_line": false,
+      "diff_type": "显性让步合意",
+      "round_loc": "V1→V2→V3合意定稿",
+      "exp_orig": 12000.0,
+      "exp_cny": 12000.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-19": {
+      "cid": "HT-2026-CN-03",
+      "clause_no": "CL-05",
+      "category": "知产授权",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "无差异",
+      "round_loc": "V1→V2修改后V2.5撤回恢复V1",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-20": {
+      "cid": "HT-2026-CN-03",
+      "clause_no": "CL-06",
+      "category": "解约续约",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "无差异",
+      "round_loc": "无变动",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-21": {
+      "cid": "HT-2026-CN-03",
+      "clause_no": "CL-07",
+      "category": "争议管辖",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "文字微调",
+      "round_loc": "V1→V2微调",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-22": {
+      "cid": "HT-2026-CB-04",
+      "clause_no": "CL-01",
+      "category": "付款账期",
+      "exp_model": "EXP-PAY",
+      "bottom_line": false,
+      "diff_type": "显性让步合意",
+      "round_loc": "V1→V2→V3合意定稿",
+      "exp_orig": 2219.18,
+      "exp_cny": 15756.18,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-23": {
+      "cid": "HT-2026-CB-04",
+      "clause_no": "CL-02",
+      "category": "违约赔偿",
+      "exp_model": "EXP-CAP",
+      "bottom_line": false,
+      "diff_type": "显性让步合意",
+      "round_loc": "V1→V2→V3合意定稿",
+      "exp_orig": 2000.0,
+      "exp_cny": 14200.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-24": {
+      "cid": "HT-2026-CB-04",
+      "clause_no": "CL-03",
+      "category": "品控货损",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "文字微调",
+      "round_loc": "V1→V2微调",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-25": {
+      "cid": "HT-2026-CB-04",
+      "clause_no": "CL-04",
+      "category": "保量回购",
+      "exp_model": "EXP-RET",
+      "bottom_line": false,
+      "diff_type": "显性未决偏离",
+      "round_loc": "V1→V2→V3待定保留",
+      "exp_orig": 15750.0,
+      "exp_cny": 111825.0,
+      "excess_orig": 15750.0,
+      "excess_cny": 111825.0
+    },
+    "DIFF-26": {
+      "cid": "HT-2026-CB-04",
+      "clause_no": "CL-05",
+      "category": "知产授权",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "无差异",
+      "round_loc": "无变动",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-27": {
+      "cid": "HT-2026-CB-04",
+      "clause_no": "CL-06",
+      "category": "解约续约",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "文字微调",
+      "round_loc": "V1→V2微调",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    },
+    "DIFF-28": {
+      "cid": "HT-2026-CB-04",
+      "clause_no": "CL-07",
+      "category": "争议管辖",
+      "exp_model": "EXP-ZERO",
+      "bottom_line": false,
+      "diff_type": "无差异",
+      "round_loc": "无变动",
+      "exp_orig": 0.0,
+      "exp_cny": 0.0,
+      "excess_orig": 0.0,
+      "excess_cny": 0.0
+    }
+  }
+}

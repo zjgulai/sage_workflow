@@ -1,0 +1,444 @@
+{
+ "tid": "7709037487876509503",
+ "entity": "棉朵BloomBaby",
+ "legal_entity": "棉朵（上海）母婴科技有限公司",
+ "batch": "2026Q2现有仓网整合",
+ "generated_date": "2026-12-03",
+ "baseline_month": "2026-04",
+ "decision_date": "2026-05-15",
+ "transition_start": "2026-06-01",
+ "cutover_date": "2026-07-01",
+ "transition_end": "2026-08-15",
+ "scenario": "现有8仓网络存量整合：低效仓关停并转、订单重分配、库存搬迁盈亏平衡与过渡期风险预案",
+ "scenario_boundary": "T2为存量整合减量重分配；T1为新开仓增量选址。本题不得新增仓。",
+ "thresholds": {
+  "low_utilization": 0.45,
+  "overlap_redundant": 0.7,
+  "cost_inversion": 1.2,
+  "max_post_utilization": 0.85,
+  "max_lane_time_degradation_hours": 4.0,
+  "inventory_payback_months": 3.0,
+  "program_payback_months": 6.0,
+  "ratio_precision": 6,
+  "money_precision": 4
+ },
+ "network_scope": {
+  "warehouse_count": 8,
+  "lane_count": 34,
+  "route_count": 272,
+  "baseline_orders": 541850,
+  "inventory_units": 1880000
+ },
+ "warehouse_diagnostics": [
+  {
+   "warehouse_id": "WH01",
+   "name": "上海青浦中心仓",
+   "capacity": 165000,
+   "baseline_orders": 124000,
+   "utilization": 0.751515,
+   "overlap": 0.62,
+   "fixed_cost_per_order": 15.322581,
+   "full_cost_per_order": 19.422581,
+   "cost_ratio": 0.813188,
+   "diagnosis": "保留",
+   "final_action": "保留并承接",
+   "post_orders": 133000,
+   "post_utilization": 0.806061,
+   "capacity_status": "通过"
+  },
+  {
+   "warehouse_id": "WH02",
+   "name": "苏州昆山仓",
+   "capacity": 90000,
+   "baseline_orders": 51000,
+   "utilization": 0.566667,
+   "overlap": 0.64,
+   "fixed_cost_per_order": 20.0,
+   "full_cost_per_order": 24.3,
+   "cost_ratio": 1.017397,
+   "diagnosis": "保留",
+   "final_action": "保留并承接",
+   "post_orders": 72600,
+   "post_utilization": 0.806667,
+   "capacity_status": "通过"
+  },
+  {
+   "warehouse_id": "WH03",
+   "name": "杭州萧山仓",
+   "capacity": 85000,
+   "baseline_orders": 30600,
+   "utilization": 0.36,
+   "overlap": 0.76,
+   "fixed_cost_per_order": 30.065359,
+   "full_cost_per_order": 34.665359,
+   "cost_ratio": 1.451375,
+   "diagnosis": "关停",
+   "final_action": "关停退出",
+   "post_orders": 0,
+   "post_utilization": 0.0,
+   "capacity_status": "关停不适用"
+  },
+  {
+   "warehouse_id": "WH04",
+   "name": "北京通州仓",
+   "capacity": 150000,
+   "baseline_orders": 91000,
+   "utilization": 0.606667,
+   "overlap": 0.48,
+   "fixed_cost_per_order": 17.582418,
+   "full_cost_per_order": 21.982418,
+   "cost_ratio": 0.920364,
+   "diagnosis": "保留",
+   "final_action": "保留并承接",
+   "post_orders": 122500,
+   "post_utilization": 0.816667,
+   "capacity_status": "通过"
+  },
+  {
+   "warehouse_id": "WH05",
+   "name": "天津武清仓",
+   "capacity": 70000,
+   "baseline_orders": 31500,
+   "utilization": 0.45,
+   "overlap": 0.82,
+   "fixed_cost_per_order": 25.396825,
+   "full_cost_per_order": 30.196825,
+   "cost_ratio": 1.264286,
+   "diagnosis": "关停",
+   "final_action": "关停退出",
+   "post_orders": 0,
+   "post_utilization": 0.0,
+   "capacity_status": "关停不适用"
+  },
+  {
+   "warehouse_id": "WH06",
+   "name": "广州黄埔仓",
+   "capacity": 130000,
+   "baseline_orders": 92500,
+   "utilization": 0.711538,
+   "overlap": 0.51,
+   "fixed_cost_per_order": 18.378378,
+   "full_cost_per_order": 22.578378,
+   "cost_ratio": 0.945316,
+   "diagnosis": "保留",
+   "final_action": "保留",
+   "post_orders": 92500,
+   "post_utilization": 0.711538,
+   "capacity_status": "通过"
+  },
+  {
+   "warehouse_id": "WH07",
+   "name": "深圳宝安仓",
+   "capacity": 85000,
+   "baseline_orders": 59500,
+   "utilization": 0.7,
+   "overlap": 0.58,
+   "fixed_cost_per_order": 24.369748,
+   "full_cost_per_order": 29.269748,
+   "cost_ratio": 1.225471,
+   "diagnosis": "转型",
+   "final_action": "转型为高频前置仓",
+   "post_orders": 59500,
+   "post_utilization": 0.7,
+   "capacity_status": "通过"
+  },
+  {
+   "warehouse_id": "WH08",
+   "name": "成都双流仓",
+   "capacity": 95000,
+   "baseline_orders": 61750,
+   "utilization": 0.65,
+   "overlap": 0.24,
+   "fixed_cost_per_order": 19.109312,
+   "full_cost_per_order": 23.509312,
+   "cost_ratio": 0.984292,
+   "diagnosis": "保留",
+   "final_action": "保留",
+   "post_orders": 61750,
+   "post_utilization": 0.65,
+   "capacity_status": "通过"
+  }
+ ],
+ "diagnosis_summary": {
+  "counts": {
+   "保留": 5,
+   "关停": 2,
+   "转型": 1
+  },
+  "closure": true,
+  "closing_ids": [
+   "WH03",
+   "WH05"
+  ],
+  "transform_ids": [
+   "WH07"
+  ],
+  "retained_ids": [
+   "WH01",
+   "WH02",
+   "WH04",
+   "WH06",
+   "WH08"
+  ],
+  "receiving_ids": [
+   "WH01",
+   "WH02",
+   "WH04"
+  ],
+  "network_avg_cost_yuan": 23.884488
+ },
+ "order_reallocation": {
+  "affected_orders": 62100,
+  "affected_ratio": 0.114607,
+  "outbound_transfer": {
+   "WH03": 30600,
+   "WH05": 31500
+  },
+  "inbound_transfer": {
+   "WH01": 9000,
+   "WH02": 21600,
+   "WH04": 31500
+  },
+  "bridge_difference": 0,
+  "concentration_counterfactual": {
+   "scenario": "WH03全部集中至WH02",
+   "post_orders": 81600,
+   "utilization": 0.906667,
+   "capacity_cap": 76500,
+   "shortfall_orders": 5100,
+   "verdict": "容量不足，拒绝"
+  },
+  "final_post_utilization": {
+   "WH01": 0.806061,
+   "WH02": 0.806667,
+   "WH04": 0.816667,
+   "WH06": 0.711538,
+   "WH07": 0.7,
+   "WH08": 0.65
+  },
+  "lane_assignments": [
+   {
+    "lane_id": "E11",
+    "region": "杭州都市圈",
+    "current_wh": "WH03",
+    "post_wh": "WH02",
+    "monthly_orders": 13600,
+    "cost_delta_yuan": 0.96,
+    "time_delta_hours": 4.0,
+    "post_promise_ok": true
+   },
+   {
+    "lane_id": "E12",
+    "region": "浙东沿海",
+    "current_wh": "WH03",
+    "post_wh": "WH01",
+    "monthly_orders": 9000,
+    "cost_delta_yuan": 0.09,
+    "time_delta_hours": 0.5,
+    "post_promise_ok": true
+   },
+   {
+    "lane_id": "E13",
+    "region": "浙中金衢",
+    "current_wh": "WH03",
+    "post_wh": "WH02",
+    "monthly_orders": 8000,
+    "cost_delta_yuan": 0.96,
+    "time_delta_hours": 4.0,
+    "post_promise_ok": true
+   },
+   {
+    "lane_id": "N06",
+    "region": "天津都市圈",
+    "current_wh": "WH05",
+    "post_wh": "WH04",
+    "monthly_orders": 15000,
+    "cost_delta_yuan": 0.54,
+    "time_delta_hours": 2.7,
+    "post_promise_ok": true
+   },
+   {
+    "lane_id": "N07",
+    "region": "冀东沿海",
+    "current_wh": "WH05",
+    "post_wh": "WH04",
+    "monthly_orders": 9000,
+    "cost_delta_yuan": 0.44,
+    "time_delta_hours": 2.3,
+    "post_promise_ok": true
+   },
+   {
+    "lane_id": "N08",
+    "region": "北京北部远郊",
+    "current_wh": "WH05",
+    "post_wh": "WH04",
+    "monthly_orders": 7500,
+    "cost_delta_yuan": -0.52,
+    "time_delta_hours": -2.7,
+    "post_promise_ok": true
+   }
+  ]
+ },
+ "service_impact": {
+  "max_lane_time_degradation_hours": 4.0,
+  "max_degradation_lanes": [
+   "E11",
+   "E13"
+  ],
+  "weighted_positive_degradation_hours": 2.449275,
+  "net_weighted_time_delta_affected_hours": 2.123188,
+  "network_time_delta_hours": 0.243333,
+  "promise_violation_count": 0
+ },
+ "financial_wan": {
+  "baseline_fixed": 1057.0,
+  "baseline_handling": 237.181,
+  "baseline_transport": 381.2245,
+  "baseline_total": 1675.4055,
+  "post_fixed": 857.0,
+  "post_handling": 234.823,
+  "post_transport": 384.1951,
+  "post_total": 1476.0181,
+  "fixed_saving": 200.0,
+  "handling_saving": 2.358,
+  "transport_increase": 2.9706,
+  "monthly_net_saving": 199.3874,
+  "monthly_saving_rate": 0.119008,
+  "reconciliation_difference": 0.0,
+  "action_savings": {
+   "WH03关停": {
+    "fixed": 92.0,
+    "handling": 1.098,
+    "transport": 2.1546,
+    "net": 90.9434
+   },
+   "WH05关停": {
+    "fixed": 80.0,
+    "handling": 1.26,
+    "transport": 0.816,
+    "net": 80.444
+   },
+   "WH07转型": {
+    "fixed": 28.0,
+    "handling": 0.0,
+    "transport": 0.0,
+    "net": 28.0
+   }
+  }
+ },
+ "inventory_relocation": {
+  "total_units": 252000,
+  "total_cost_wan": 598.1622,
+  "inventory_payback_months": 3.0,
+  "noninventory_oneoff_wan": 199.5,
+  "program_oneoff_wan": 797.6622,
+  "program_payback_months": 4.000565,
+  "paths": [
+   {
+    "source": "WH03",
+    "target": "WH02",
+    "units": 61439,
+    "unit_cost": 21.5,
+    "cost_wan": 132.09385,
+    "weekly_units": 15359.75,
+    "weekly_capacity": 18000,
+    "capacity_ok": true
+   },
+   {
+    "source": "WH03",
+    "target": "WH01",
+    "units": 33561,
+    "unit_cost": 23.5,
+    "cost_wan": 78.86835,
+    "weekly_units": 8390.25,
+    "weekly_capacity": 22000,
+    "capacity_ok": true
+   },
+   {
+    "source": "WH05",
+    "target": "WH04",
+    "units": 105000,
+    "unit_cost": 24.0,
+    "cost_wan": 252.0,
+    "weekly_units": 26250.0,
+    "weekly_capacity": 30000,
+    "capacity_ok": true
+   },
+   {
+    "source": "WH07",
+    "target": "WH06",
+    "units": 52000,
+    "unit_cost": 26.0,
+    "cost_wan": 135.2,
+    "weekly_units": 13000.0,
+    "weekly_capacity": 16000,
+    "capacity_ok": true
+   }
+  ]
+ },
+ "boundary_cases": {
+  "utilization_exact": "WH05 利用率45.000000%压线低效",
+  "time_degradation_exact": "E11/E13 关停后时效恶化4.000000小时压线",
+  "capacity_insufficient": "WH03全部集中至WH02缺口5100单，拒绝",
+  "inventory_payback_exact": "库存搬迁成本598.1622万元/月净节约199.3874万元=3.000000个月",
+  "transform_not_close": "WH07成本倒挂1.225471倍但服务关键性高，转型而非关停"
+ },
+ "transition_risk": {
+  "highest_post_utilization": 0.816667,
+  "yellow_items": [
+   "E11/E13时效恶化恰压线",
+   "库存搬迁回收期恰压线",
+   "库存差异率按0.15%黄色预警"
+  ],
+  "red_rules": [
+   "承接利用率>85%",
+   "单线路恶化>4小时",
+   "搬迁复盘差异率>0.20%",
+   "切换后30分钟无订单回传"
+  ]
+ },
+ "formula_verification": {
+  "formula_cells": 525,
+  "cached_formula_nodes": 525,
+  "cache_errors": 0,
+  "semantic_errors": 0,
+  "zero_error": true,
+  "semantic_zero_error": true
+ },
+ "files": {
+  "attachments": [
+   "附件01_现有8仓运营基线台账.xlsx",
+   "附件02_区域订单需求与候选履约路由.xlsx",
+   "附件03_仓间覆盖重叠与成本倒挂证据.xlsx",
+   "附件04_仓网整合判定规则与门槛矩阵.xlsx",
+   "附件05_库存搬迁与过渡期资源约束台账.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_2026Q2现有仓网整合优化报告.xlsx",
+  "attachment_count": 5,
+  "deliverable_count": 1
+ },
+ "assertions": {
+  "warehouse_count_is_8": true,
+  "lane_count_is_34": true,
+  "route_count_closed": true,
+  "warehouse_orders_match_lanes": true,
+  "diagnosis_counts_closed": true,
+  "diagnosis_counts_match_design": true,
+  "outbound_equals_inbound": true,
+  "post_orders_conserved": true,
+  "all_receiving_capacity_pass": true,
+  "max_time_degradation_exact": true,
+  "promise_zero_violation": true,
+  "financial_bridge_closed": true,
+  "financial_reconciliation_zero": true,
+  "inventory_cost_payback_exact": true,
+  "wh03_inventory_closed": true,
+  "wh05_inventory_closed": true,
+  "attachment_count_is_5": true,
+  "deliverable_count_is_1": true,
+  "formula_zero_error": true,
+  "formula_cache_count_matches": true,
+  "formula_semantics_zero_error": true,
+  "banned_token_scan_clean": true
+ }
+}

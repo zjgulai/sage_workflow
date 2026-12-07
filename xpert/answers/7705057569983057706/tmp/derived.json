@@ -1,0 +1,284 @@
+{
+ "asof": "2025-11-01",
+ "promo_start": "2025-11-08",
+ "promo_end": "2025-12-25",
+ "threshold": 500000,
+ "promo_gmv": 18000000,
+ "cnt": {
+  "大促关键控制": 11,
+  "大促观察项": 5,
+  "一般控制": 1
+ },
+ "kc": [
+  {
+   "id": "OP-01",
+   "name": "促销折扣审批",
+   "freq_p": "按单",
+   "risks": "PR-01,PR-03",
+   "max_expo": 1200000,
+   "special": "是"
+  },
+  {
+   "id": "OP-04",
+   "name": "大促价格异常预警",
+   "freq_p": "实时",
+   "risks": "PR-01",
+   "max_expo": 1200000,
+   "special": "是"
+  },
+  {
+   "id": "OR-01",
+   "name": "订单接收与库存锁定",
+   "freq_p": "实时",
+   "risks": "PR-02",
+   "max_expo": 800000,
+   "special": "否"
+  },
+  {
+   "id": "OR-02",
+   "name": "退款审批",
+   "freq_p": "按单",
+   "risks": "PR-03",
+   "max_expo": 650000,
+   "special": "否"
+  },
+  {
+   "id": "OR-03",
+   "name": "平台结算对账",
+   "freq_p": "日",
+   "risks": "PR-04",
+   "max_expo": 1500000,
+   "special": "否"
+  },
+  {
+   "id": "OR-04",
+   "name": "售后工单SLA升级",
+   "freq_p": "实时",
+   "risks": "PR-08",
+   "max_expo": 700000,
+   "special": "否"
+  },
+  {
+   "id": "OR-07",
+   "name": "客诉补偿审批",
+   "freq_p": "按单",
+   "risks": "PR-08",
+   "max_expo": 700000,
+   "special": "否"
+  },
+  {
+   "id": "INV-06",
+   "name": "大促库存日巡检",
+   "freq_p": "日",
+   "risks": "PR-02,PR-07",
+   "max_expo": 800000,
+   "special": "是"
+  },
+  {
+   "id": "FS-01",
+   "name": "平台回款到账核对",
+   "freq_p": "日",
+   "risks": "PR-04",
+   "max_expo": 1500000,
+   "special": "否"
+  },
+  {
+   "id": "IT-04",
+   "name": "数据导出日志审计",
+   "freq_p": "日",
+   "risks": "PR-10",
+   "max_expo": 1000000,
+   "special": "否"
+  },
+  {
+   "id": "RV-03",
+   "name": "GMV与确认收入口径核对",
+   "freq_p": "日",
+   "risks": "PR-01",
+   "max_expo": 1200000,
+   "special": "否"
+  }
+ ],
+ "obs": [
+  {
+   "id": "OP-05",
+   "name": "广告费预算日监控",
+   "freq_p": "日",
+   "risks": "PR-05",
+   "special": "是",
+   "miss": "覆盖风险最大敞口US$450,000<500,000"
+  },
+  {
+   "id": "OR-06",
+   "name": "库存月度盘点",
+   "freq_p": "停用",
+   "risks": "PR-02",
+   "special": "否",
+   "miss": "大促频率\"停用\"不在{实时,按单,日}"
+  },
+  {
+   "id": "FS-02",
+   "name": "汇率折算复核",
+   "freq_p": "周",
+   "risks": "PR-09",
+   "special": "否",
+   "miss": "大促频率\"周\"不在{实时,按单,日}"
+  },
+  {
+   "id": "TT-01",
+   "name": "达人佣金结算复核",
+   "freq_p": "按单",
+   "risks": "PR-06",
+   "special": "是",
+   "miss": "覆盖风险最大敞口US$380,000<500,000"
+  },
+  {
+   "id": "IT-01",
+   "name": "平台账号权限复核",
+   "freq_p": "月",
+   "risks": "PR-10",
+   "special": "否",
+   "miss": "大促频率\"月\"不在{实时,按单,日}"
+  }
+ ],
+ "gen": [
+  "PM-02"
+ ],
+ "risks": [
+  {
+   "rid": "PR-01",
+   "rname": "促销价错配/价格倒挂",
+   "expo": 1200000,
+   "need": true,
+   "kc": [
+    "OP-01",
+    "OP-04",
+    "RV-03"
+   ],
+   "obs": []
+  },
+  {
+   "rid": "PR-02",
+   "rname": "库存超卖/超配",
+   "expo": 800000,
+   "need": true,
+   "kc": [
+    "OR-01",
+    "INV-06"
+   ],
+   "obs": [
+    "OR-06"
+   ]
+  },
+  {
+   "rid": "PR-03",
+   "rname": "退款率异常激增",
+   "expo": 650000,
+   "need": true,
+   "kc": [
+    "OP-01",
+    "OR-02"
+   ],
+   "obs": []
+  },
+  {
+   "rid": "PR-04",
+   "rname": "平台结算延迟/账期拉长",
+   "expo": 1500000,
+   "need": true,
+   "kc": [
+    "OR-03",
+    "FS-01"
+   ],
+   "obs": []
+  },
+  {
+   "rid": "PR-05",
+   "rname": "广告费超支失控",
+   "expo": 450000,
+   "need": false,
+   "kc": [],
+   "obs": [
+    "OP-05"
+   ]
+  },
+  {
+   "rid": "PR-06",
+   "rname": "达人佣金错付/重复结算",
+   "expo": 380000,
+   "need": false,
+   "kc": [],
+   "obs": [
+    "TT-01"
+   ]
+  },
+  {
+   "rid": "PR-07",
+   "rname": "大促库存效期/临期发货",
+   "expo": 520000,
+   "need": true,
+   "kc": [
+    "INV-06"
+   ],
+   "obs": []
+  },
+  {
+   "rid": "PR-08",
+   "rname": "客服补偿超支",
+   "expo": 700000,
+   "need": true,
+   "kc": [
+    "OR-04",
+    "OR-07"
+   ],
+   "obs": []
+  },
+  {
+   "rid": "PR-09",
+   "rname": "汇率波动利润侵蚀",
+   "expo": 900000,
+   "need": true,
+   "kc": [],
+   "obs": [
+    "FS-02"
+   ]
+  },
+  {
+   "rid": "PR-10",
+   "rname": "平台账号权限/数据泄露",
+   "expo": 1000000,
+   "need": true,
+   "kc": [
+    "IT-04"
+   ],
+   "obs": [
+    "IT-01"
+   ]
+  },
+  {
+   "rid": "PR-11",
+   "rname": "达人合作坑位费与样品超支",
+   "expo": 550000,
+   "need": true,
+   "kc": [],
+   "obs": []
+  }
+ ],
+ "gaps": [
+  {
+   "rid": "PR-09",
+   "rname": "汇率波动利润侵蚀",
+   "expo": 900000,
+   "obs": [
+    "FS-02"
+   ]
+  },
+  {
+   "rid": "PR-11",
+   "rname": "达人合作坑位费与样品超支",
+   "expo": 550000,
+   "obs": []
+  }
+ ],
+ "n_risk_ge": 9
+}

@@ -1,0 +1,161 @@
+{
+  "tid": "7709037446130028329",
+  "scenario": "棉朵BloomBaby主动召回BB-NB240奶瓶；PPSU瓶身BPA迁移量超标；检测批次圈定+三级审批链+渠道范围+财务影响",
+  "meta": {
+    "meta_hit": true,
+    "ability_options_source": "参考包ability文本5个条目，pick全选合成[5/5]",
+    "ability_pick": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "trigger": {
+    "initial_detection": "2026-02-24 16:20",
+    "expanded_result": "2026-02-25 18:10",
+    "external_confirm": "2026-02-26 15:40",
+    "defect_conclusion": "2026-02-27 09:30",
+    "quality_hold": "2026-02-27 09:45",
+    "approval_due": "2026-02-28 09:30",
+    "report_target": "2026-03-02 12:00",
+    "statutory_plan_deadline": "2026-03-13",
+    "publication_deadline": "2026-03-05 12:00",
+    "first_progress_due": "2026-06-02"
+  },
+  "standards": {
+    "product_standard": "GB 38995-2020",
+    "migration_limit_standard": "GB 4806.7-2023",
+    "test_method": "GB 31604.10-2016",
+    "bpa_limit_mg_per_kg": 0.05
+  },
+  "risk": {
+    "severity_S": 3,
+    "exposure_E": 4,
+    "probability_P": 3,
+    "score": 36,
+    "level": "二级召回",
+    "approval_chain_levels": 3,
+    "internal_positive": "9/9",
+    "control_positive": "0/9",
+    "external_positive": "3/3",
+    "deaths": 0,
+    "hospitalizations": 0,
+    "confirmed_injuries": 0
+  },
+  "batch_scope": {
+    "affected_batches": {
+      "NB240-251118A": 6800,
+      "NB240-251119A": 7600,
+      "NB240-251120A": 6200
+    },
+    "affected_total_units": 20600,
+    "excluded_batches": {
+      "NB240-251117A": 5400,
+      "NB240-251119B": 4800,
+      "NB240-251121A": 6400
+    },
+    "root_cause_resin": "RS-PPSU-2511C",
+    "resin_input_kg": 2060.0,
+    "resin_finished_kg": 1895.2,
+    "resin_scrap_kg": 164.8,
+    "migration_mean_mg_per_kg": {
+      "NB240-251118A": 0.068,
+      "NB240-251119A": 0.081,
+      "NB240-251120A": 0.089
+    },
+    "external_confirm_mg_per_kg": {
+      "NB240-251118A": 0.069,
+      "NB240-251119A": 0.082,
+      "NB240-251120A": 0.09
+    }
+  },
+  "quantity_closure": {
+    "sold": 13910,
+    "channel_inventory": 3120,
+    "central_inventory": 2900,
+    "in_transit": 670,
+    "total": 20600,
+    "equation": "13910+3120+2900+670=20600",
+    "percentages": {
+      "sold": 67.5,
+      "channel_inventory": 15.1,
+      "central_inventory": 14.1,
+      "in_transit": 3.3
+    },
+    "channels": {
+      "天猫旗舰店": {
+        "alloc": 5400,
+        "sold": 4475,
+        "inventory": 745,
+        "transit": 180
+      },
+      "京东自营": {
+        "alloc": 4400,
+        "sold": 3660,
+        "inventory": 620,
+        "transit": 120
+      },
+      "抖音旗舰店": {
+        "alloc": 3250,
+        "sold": 2520,
+        "inventory": 595,
+        "transit": 135
+      },
+      "线下直营门店": {
+        "alloc": 2550,
+        "sold": 1835,
+        "inventory": 600,
+        "transit": 115
+      },
+      "母婴连锁分销": {
+        "alloc": 2100,
+        "sold": 1420,
+        "inventory": 560,
+        "transit": 120
+      }
+    }
+  },
+  "financial_impact": {
+    "consumer_execution_total": 1873415.5,
+    "consumer_execution_by_channel": {
+      "天猫旗舰店": 619787.5,
+      "京东自营": 500688.0,
+      "抖音旗舰店": 357840.0,
+      "线下直营门店": 227540.0,
+      "母婴连锁分销": 167560.0
+    },
+    "notice": 25038.0,
+    "expected_return_units": 8902,
+    "return_destroy": 28486.4,
+    "channel_inventory_reverse": 23400.0,
+    "central_destroy": 15080.0,
+    "transit_intercept": 7035.0,
+    "verification_testing": 68000.0,
+    "inventory_writeoff_units": 6690,
+    "inventory_writeoff": 284994.0,
+    "direct_impact": 2325448.9,
+    "supplier_recovery_rate": 0.4,
+    "supplier_recovery_uncapped": 930179.56,
+    "supplier_recovery_cap": 900000.0,
+    "supplier_recovery_confirmed": 900000.0,
+    "cap_incremental_cost": 30179.56,
+    "net_impact": 1425448.9,
+    "direct_equation": "1,873,415.50+25,038.00+28,486.40+23,400.00+15,080.00+7,035.00+68,000.00+284,994.00=2,325,448.90",
+    "net_equation": "2,325,448.90-900,000.00=1,425,448.90"
+  },
+  "approval": {
+    "chain": "质量法规负责人→法务合规负责人+供应链负责人联合会签→总经理（GM）",
+    "finance_role": "财务复核为GM审批输入，不构成第四级签批",
+    "ceo_not_triggered_reason": "二级召回且净财务影响1,425,448.90元≤1,500,000元",
+    "internal_gm_deadline": "2026-02-27 15:30"
+  },
+  "regulatory": {
+    "quality_hold_time": "2026-02-27 09:45",
+    "report_target": "2026-03-02 12:00",
+    "statutory_plan_deadline": "2026-03-13",
+    "publication_deadline": "2026-03-05 12:00",
+    "first_progress_due": "2026-06-02"
+  }
+}

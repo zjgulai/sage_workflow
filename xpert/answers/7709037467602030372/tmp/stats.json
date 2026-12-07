@@ -1,0 +1,175 @@
+{
+  "tid": "7709037467602030372",
+  "scenario": "棉朵BloomBaby保税仓物流服务商年度复评不通过、退出程序与切换新服务商联动",
+  "meta": {
+    "meta_hit": true,
+    "skill_meta_source": "answers/7705056510754606898/tmp/spec.json逐字复制",
+    "ability_options_source": "参考包旧格式ability文本6个条目；去除旧后缀[5/6]后pick全选合成[6/6]",
+    "ability_pick": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "evaluation_period": "2024-11-01~2025-10-31",
+  "decision": {
+    "review_id": "REV-LSP-2025-01",
+    "approval_id": "APV-REV-2025-001",
+    "conclusion": "年度复评不通过；启动退出程序",
+    "weighted_score": 67.0,
+    "redlines": [
+      "破损率",
+      "时效达成率"
+    ],
+    "vote": "同意4/弃权1/反对0",
+    "vote_valid": true,
+    "evidence_rate": 100.0
+  },
+  "kpi": {
+    "KPI-01": {
+      "name": "妥投率",
+      "numerator": 231400,
+      "denominator": 240000,
+      "value_pct": 96.417,
+      "weight": 0.3,
+      "score": 78,
+      "weighted": 23.4,
+      "redline": false,
+      "formula": "妥投订单÷出库订单"
+    },
+    "KPI-02": {
+      "name": "破损率",
+      "numerator": 2081,
+      "denominator": 612000,
+      "value_pct": 0.34,
+      "weight": 0.25,
+      "score": 65,
+      "weighted": 16.25,
+      "redline": true,
+      "formula": "破损件数÷出库件数"
+    },
+    "KPI-03": {
+      "name": "时效达成率",
+      "numerator": 212500,
+      "denominator": 231400,
+      "value_pct": 91.832,
+      "weight": 0.25,
+      "score": 55,
+      "weighted": 13.75,
+      "redline": true,
+      "formula": "时效内妥投÷妥投订单"
+    },
+    "KPI-04": {
+      "name": "账单差错率",
+      "numerator": 130,
+      "denominator": 18000,
+      "value_pct": 0.722,
+      "weight": 0.2,
+      "score": 68,
+      "weighted": 13.6,
+      "redline": false,
+      "formula": "差错账单行÷账单总行数"
+    }
+  },
+  "input_totals": {
+    "shipments": 240000,
+    "delivered": 231400,
+    "ontime": 212500,
+    "pieces": 612000,
+    "damaged": 2081,
+    "bill_lines": 18000,
+    "bill_errors": 130
+  },
+  "inventory": {
+    "physical_total": 75000,
+    "quality_hold": 800,
+    "near_expiry_return": 1600,
+    "transferable": 72600,
+    "exception_total": 2400,
+    "equation": "72,600可移仓+800封存销毁+1,600临期退运=75,000实物盘点",
+    "wms_before": 75006,
+    "customs_before": 75018,
+    "wms_after": 75000,
+    "customs_after": 75000
+  },
+  "transfer": {
+    "window": "2025-11-17~2025-11-28",
+    "business_days": 10,
+    "daily_capacity": 8000,
+    "daily_target": 7260,
+    "total_qty": 72600,
+    "required_days": 10,
+    "capacity_total": 80000,
+    "capacity_utilization_pct": 90.8,
+    "line_count": 17
+  },
+  "in_transit": {
+    "total": 1284,
+    "by_status": {
+      "已放行在途": 742,
+      "海关查验/待放行": 189,
+      "仓内待出库": 353
+    }
+  },
+  "customs": {
+    "adjustments": {
+      "ADJ-W01": {
+        "type": "WMS重复入库冲销",
+        "qty": 6,
+        "sku": "NF-900g"
+      },
+      "ADJ-C01": {
+        "type": "海关账册破损核减",
+        "qty": 12,
+        "sku": "NF-900g"
+      },
+      "ADJ-C02": {
+        "type": "海关账册临期退运核减",
+        "qty": 6,
+        "sku": "FW-80"
+      }
+    },
+    "old_book_out": 75000,
+    "new_book_in": 72600,
+    "destroy": 800,
+    "return": 1600,
+    "post_adjust_diff": 0
+  },
+  "deposit": {
+    "principal": 500000.0,
+    "damage_claim": 38600.0,
+    "billing_offset": 12480.0,
+    "sla_penalty": 9000.0,
+    "deductions": 60080.0,
+    "refund": 439920.0,
+    "due_date": "2026-01-15",
+    "internal_target": "2026-01-12"
+  },
+  "readiness": {
+    "interface_cases": "42/45通过，3缺陷D-11前关闭",
+    "staffing": "28/30到岗，2人D-6前补齐",
+    "successor_capacity_per_day": 9000,
+    "capacity_headroom_pct": 12.5
+  },
+  "timeline": {
+    "base_date": "2025-11-05",
+    "cutover_date": "2025-12-01",
+    "t0_is_d_minus_18_business_days": true,
+    "final_reconciliation": "2025-12-22",
+    "tail_review": "2025-12-08",
+    "inspection_close": "2025-12-15"
+  },
+  "assertions": [
+    "KPI分子分母合计与附件02月度明细一致",
+    "加权得分67.0=78×30%+65×25%+55×25%+68×20%",
+    "破损率0.340%与时效达成率91.832%触发红线",
+    "库存72,600+800+1,600=75,000",
+    "10个营业日移仓72,600件，日目标7,260件且不超过8,000件/日",
+    "在途单742+189+353=1,284",
+    "WMS/海关账册调整后均为75,000",
+    "保证金500,000-60,080=439,920"
+  ]
+}

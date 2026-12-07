@@ -1,0 +1,76 @@
+{
+  "tid": "7709037458021568297",
+  "entity": "棉朵BloomBaby",
+  "generated": "2026-03-05",
+  "records": 104,
+  "stores": 8,
+  "categories": 7,
+  "loss_types": 5,
+  "period_days": 60,
+  "total_net_loss": 109140.74,
+  "total_cost": 131401.33,
+  "total_recover": 22260.59,
+  "total_sales": 15120000.0,
+  "overall_loss_rate": 0.007218,
+  "store_verdicts": {
+    "MD-SH01": "正常",
+    "MD-SH02": "正常",
+    "MD-HZ01": "正常",
+    "MD-SH03": "高损耗门店",
+    "MD-HZ02": "严重损耗门店",
+    "MD-SZ01": "正常",
+    "MD-NJ01": "正常",
+    "MD-WX01": "正常"
+  },
+  "cat_verdicts": {
+    "DIAPER": "正常",
+    "CARE": "损耗率偏高",
+    "FEED": "正常",
+    "SLEEP": "正常",
+    "APPAREL": "正常",
+    "TOY": "正常",
+    "MATER": "正常"
+  },
+  "type_shares": {
+    "BRK": 0.1361,
+    "EXP": 0.369089,
+    "SHR": 0.191765,
+    "DMG": 0.134947,
+    "OTH": 0.168099
+  },
+  "sc_flagged_cells": 7,
+  "attachments": [
+    "附件01_门店损耗核算任务总账.xlsx",
+    "附件02_门店损耗分类与计价规范.xlsx",
+    "附件03_门店损耗明细台账.xlsx",
+    "附件04_门店销售与库存台账.xlsx",
+    "附件05_门店损耗归集与异常判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_多门店商品损耗核算底稿.xlsx",
+  "assertions": {
+    "records_eq_104": true,
+    "stores_eq_8": true,
+    "cats_eq_7": true,
+    "types_eq_5": true,
+    "detail_net_eq_total": true,
+    "store_layer_net_eq_total": true,
+    "cat_layer_net_eq_total": true,
+    "type_layer_net_eq_total": true,
+    "sc_layer_net_eq_total": true,
+    "closure_all_zero": true,
+    "severe_store_exists": true,
+    "high_cat_exists": true,
+    "main_type_share_ge_30": true,
+    "overall_rate_in_range": true,
+    "recover_rate_in_range": true,
+    "period_days_eq_60": true,
+    "boundary_nj01_normal": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 972,
+    "cached_formula_nodes": 972,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

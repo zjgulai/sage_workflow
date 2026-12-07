@@ -1,0 +1,149 @@
+{
+ "customer": {
+  "code": "C-3307",
+  "name": "杭州禾木母婴商贸有限公司",
+  "grade": "B（KA经销商，合作起始2024-09）",
+  "channel": "KA经销·浙北渠道"
+ },
+ "order": {
+  "rq_no": "SO11-RQ-2025-1028",
+  "so_no": "SO-2025-1028-001",
+  "apply_date": "2025-10-28",
+  "confirm_date": "2025-10-30",
+  "ship_date": "2025-11-03",
+  "arrival_date": "2025-11-08",
+  "currency": "CNY"
+ },
+ "promo": {
+  "price_valid": "2025-10-20~2025-11-05",
+  "promo_period": "2025-11-01~2025-11-11",
+  "pool_lock_end": "2025-11-15"
+ },
+ "lines": {
+  "request_rows": 12,
+  "request_qty": 3413,
+  "valid_rows": 8,
+  "valid_qty": 2100,
+  "excluded_rows": 4,
+  "excluded_qty": 1313
+ },
+ "pricing": {
+  "pref_value": "156,280.00",
+  "disc_rate": "8%",
+  "disc_amt": "12,502.40",
+  "net_value": "143,777.60",
+  "tiers": "≥300,000→12% / ≥150,000→8% / ≥80,000→5% / ≥30,000→3% / 其他0%"
+ },
+ "fees": {
+  "total_pcs": 2100,
+  "total_wt": "1332.00",
+  "freight": "2,930.40",
+  "ops_fee": "1,680.00",
+  "load_fee": "500.00",
+  "fees_total": "5,110.40",
+  "order_total": "148,888.00"
+ },
+ "credit": {
+  "limit": "600,000.00",
+  "in_transit": "470,000.00",
+  "exposure": "618,888.00",
+  "over_limit": "18,888.00",
+  "util_rate": "103.15%",
+  "temp_limit": "680,776.80",
+  "temp_rule": "敞口×110%",
+  "temp_until": "2025-11-15",
+  "verdict": "超限→草稿标记待审批+临时上调审批建议"
+ },
+ "payment": {
+  "deposit_rate": "50%",
+  "deposit_amt": "74,444.00",
+  "deposit_deadline": "2025-10-31",
+  "final_rate": "50%",
+  "final_amt": "74,444.00",
+  "final_deadline": "2025-11-02（发货前，发货日2025-11-03）"
+ },
+ "cases": {
+  "peak_moq_up": [
+   "NB-DB01 常规200→峰值500（爆款控量）",
+   "MP-800 常规50→峰值100（奶粉配给）"
+  ],
+  "peak_moq_down": [
+   "NB-Pull 常规100→峰值50（放宽）",
+   "FW-80 常规200→峰值100（放宽）"
+  ],
+  "inventory_shortage": "NB-DB01 可售8000×70%=池5600-已预占5300-安全200=可预占100<申请1200→整行剔除",
+  "credit_temp_increase": "敞口618,888.00>额度600,000.00，建议临时额度680,776.80至2025-11-15"
+ },
+ "valid": [
+  {
+   "sku": "NB-DB02",
+   "qty": 700,
+   "price": "82.00",
+   "amount": "57,400.00"
+  },
+  {
+   "sku": "NB-Pull",
+   "qty": 80,
+   "price": "88.00",
+   "amount": "7,040.00"
+  },
+  {
+   "sku": "CF-6M",
+   "qty": 200,
+   "price": "128.00",
+   "amount": "25,600.00"
+  },
+  {
+   "sku": "FW-80",
+   "qty": 800,
+   "price": "36.00",
+   "amount": "28,800.00"
+  },
+  {
+   "sku": "BF-250",
+   "qty": 120,
+   "price": "78.00",
+   "amount": "9,360.00"
+  },
+  {
+   "sku": "BS-4P",
+   "qty": 40,
+   "price": "320.00",
+   "amount": "12,800.00"
+  },
+  {
+   "sku": "TY-Set",
+   "qty": 60,
+   "price": "158.00",
+   "amount": "9,480.00"
+  },
+  {
+   "sku": "CL-3P",
+   "qty": 100,
+   "price": "58.00",
+   "amount": "5,800.00"
+  }
+ ],
+ "excluded": [
+  {
+   "sku": "NB-DB01",
+   "qty": 1200,
+   "reason": "申请数量1200>大促库存池可预占100（峰值期库存不足）"
+  },
+  {
+   "sku": "MP-800",
+   "qty": 80,
+   "reason": "申请数量80<峰值MOQ100（大促期间起订量）"
+  },
+  {
+   "sku": "CM-90",
+   "qty": 8,
+   "reason": "申请数量8<峰值MOQ10（大促期间起订量）"
+  },
+  {
+   "sku": "BB-CYB",
+   "qty": 25,
+   "reason": "不在BB-2025-11PRE价目表内"
+  }
+ ]
+}

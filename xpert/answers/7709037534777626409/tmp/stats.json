@@ -1,0 +1,54 @@
+{
+  "tid": "7709037534777626409",
+  "scenario": "出口/进口清关节点专项监控（单证齐备性/查验滞留/HS归类复核）",
+  "period": "2026-02-01~2026-04-15",
+  "corridors": 6,
+  "shipments": 48,
+  "node_events": 96,
+  "hs_lines": 105,
+  "hs_mismatch": 8,
+  "total_value_usd": "182109.71",
+  "inspect_events": 12,
+  "dwell_over": 4,
+  "sla_over": 9,
+  "doc_missing_nodes": 2,
+  "doc_most_nodes": 5,
+  "node_verdict": {
+    "异常": 12,
+    "关注": 14,
+    "正常": 70
+  },
+  "ship_verdict": {
+    "异常": 19,
+    "关注": 12,
+    "正常": 17
+  },
+  "corridor_verdict": {
+    "CR-SHA-LAX": "清关异常走廊",
+    "CR-SHA-JFK": "清关异常走廊",
+    "CR-NGB-HAM": "清关异常走廊",
+    "CR-SHA-FEL": "清关异常走廊",
+    "CR-NGB-SYD": "清关异常走廊",
+    "CR-SHA-NRT": "清关异常走廊"
+  },
+  "formula_cells": 2577,
+  "formula_nodes": 2577,
+  "cached_formula_nodes": 2577,
+  "cache_errors": 0,
+  "semantic_errors": 0,
+  "banned_hits": 0,
+  "assertions": {
+    "nodes_eq_96": true,
+    "hs_mm_eq_8": true,
+    "value_closure": true,
+    "boundary_ex_first_day": true,
+    "boundary_im_last_day": true,
+    "sla_boundary_normal": true,
+    "watch_boundary_normal": true,
+    "dwell_boundary_normal": true,
+    "doc_boundary_most": true,
+    "cache_zero_errors": true,
+    "semantic_zero_errors": true,
+    "banned_zero_hits": true
+  }
+}

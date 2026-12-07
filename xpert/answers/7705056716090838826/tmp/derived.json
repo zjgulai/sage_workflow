@@ -1,0 +1,432 @@
+{
+ "results": [
+  {
+   "eid": "INC-101",
+   "b": "B1",
+   "s": "S1",
+   "base": "P1",
+   "lvl": "P1",
+   "adj": [],
+   "diff": "自报P2→判定P1",
+   "hits": [
+    [
+     "rate",
+     "B1"
+    ],
+    [
+     "p95",
+     "B2"
+    ],
+    [
+     "err",
+     "B1"
+    ],
+    [
+     "usd",
+     "B1"
+    ],
+    [
+     "ord",
+     "B1"
+    ],
+    [
+     "usr",
+     "B1"
+    ]
+   ],
+   "consist": "一致",
+   "dur": 2.5,
+   "self_lv": "P2",
+   "sysc": "SYS-01",
+   "ch": "Shopify US;Shopify EU;TikTok Shop US",
+   "scope": "多渠道",
+   "rate": 34.2,
+   "p95": 11400,
+   "err": 41.8,
+   "loss": 86000,
+   "orders": 3850,
+   "users": 50000,
+   "status": "已恢复",
+   "summary": "PayCore支付网关上游Stripe API超时，三自营渠道支付成功率降至34.2%，22:00切备用通道恢复"
+  },
+  {
+   "eid": "INC-102",
+   "b": "B1",
+   "s": "S2",
+   "base": "P1",
+   "lvl": "P1",
+   "adj": [],
+   "diff": "自报P2→判定P1",
+   "hits": [
+    [
+     "rate",
+     "B2"
+    ],
+    [
+     "p95",
+     "B2"
+    ],
+    [
+     "err",
+     "B2"
+    ],
+    [
+     "usd",
+     "B2"
+    ],
+    [
+     "ord",
+     "B1"
+    ],
+    [
+     "usr",
+     "B2"
+    ]
+   ],
+   "consist": "一致",
+   "dur": 1.5,
+   "self_lv": "P2",
+   "sysc": "SYS-03",
+   "ch": "Shopify US;Shopify EU",
+   "scope": "双渠道",
+   "rate": 88.0,
+   "p95": 4200,
+   "err": 9.2,
+   "loss": 21000,
+   "orders": 1050,
+   "users": 26500,
+   "status": "已恢复",
+   "summary": "OMS订单中心写入延迟，接口错误率9.2%，下单受理排队，15:30恢复"
+  },
+  {
+   "eid": "INC-103",
+   "b": "B3",
+   "s": "S2",
+   "base": "P3",
+   "lvl": "P2",
+   "adj": [
+    "时长6.0h>2h且面向外部→P3升P2",
+    "数据一致性(库存数量不一致（超卖敞口）)→保底P2"
+   ],
+   "diff": "",
+   "hits": [
+    [
+     "usd",
+     "B3"
+    ],
+    [
+     "ord",
+     "B3"
+    ],
+    [
+     "usr",
+     "B3"
+    ]
+   ],
+   "consist": "库存数量不一致（超卖敞口）",
+   "dur": 6.0,
+   "self_lv": "P2",
+   "sysc": "SYS-04",
+   "ch": "FBA美西;FBA欧洲",
+   "scope": "双渠道",
+   "rate": "—",
+   "p95": "—",
+   "err": "—",
+   "loss": 8400,
+   "orders": 150,
+   "users": 8400,
+   "status": "已恢复",
+   "summary": "WMS库存同步任务失败，FBA美西/欧洲系统库存与实盘不一致，10-31盘点修正"
+  },
+  {
+   "eid": "INC-104",
+   "b": "B3",
+   "s": "S2",
+   "base": "P3",
+   "lvl": "P2",
+   "adj": [
+    "时长5.0h>2h且面向外部→P3升P2"
+   ],
+   "diff": "",
+   "hits": [
+    [
+     "p95",
+     "B3"
+    ],
+    [
+     "usd",
+     "B3"
+    ],
+    [
+     "ord",
+     "B3"
+    ],
+    [
+     "usr",
+     "B3"
+    ]
+   ],
+   "consist": "一致",
+   "dur": 5.0,
+   "self_lv": "P2",
+   "sysc": "SYS-05",
+   "ch": "Shopify EU",
+   "scope": "单渠道",
+   "rate": 99.1,
+   "p95": 2600,
+   "err": 0.3,
+   "loss": 3200,
+   "orders": 96,
+   "users": 4100,
+   "status": "已恢复",
+   "summary": "SF-Web欧洲节点性能下降，P95延迟2.6s，次日02:00节点重启恢复"
+  },
+  {
+   "eid": "INC-105",
+   "b": "B3",
+   "s": "S3",
+   "base": "P4",
+   "lvl": "P3",
+   "adj": [
+    "时长3.0h>2h且面向外部→P4升P3"
+   ],
+   "diff": "自报P4→判定P3",
+   "hits": [
+    [
+     "usd",
+     "B3"
+    ],
+    [
+     "usr",
+     "B3"
+    ]
+   ],
+   "consist": "一致",
+   "dur": 3.0,
+   "self_lv": "P4",
+   "sysc": "SYS-09",
+   "ch": "客服通知域（订单/物流触达客户）",
+   "scope": "单系统(支撑系统)",
+   "rate": "—",
+   "p95": "—",
+   "err": "—",
+   "loss": 800,
+   "orders": 0,
+   "users": 6200,
+   "status": "已恢复",
+   "summary": "Notify邮件短信队列积压，订单确认邮件延迟最长3小时，客服进线量上升"
+  },
+  {
+   "eid": "INC-106",
+   "b": "B3",
+   "s": "S3",
+   "base": "P4",
+   "lvl": "P4",
+   "adj": [],
+   "diff": "",
+   "hits": [],
+   "consist": "一致",
+   "dur": 4.0,
+   "self_lv": "P4",
+   "sysc": "SYS-08",
+   "ch": "内部",
+   "scope": "内部",
+   "rate": "—",
+   "p95": "—",
+   "err": "—",
+   "loss": 0,
+   "orders": 0,
+   "users": 0,
+   "status": "已恢复",
+   "summary": "BI日报ETL任务失败3个，次日08:00补跑完成，无客户影响"
+  },
+  {
+   "eid": "INC-107",
+   "b": "B3",
+   "s": "S2",
+   "base": "P3",
+   "lvl": "P3",
+   "adj": [],
+   "diff": "",
+   "hits": [
+    [
+     "p95",
+     "B3"
+    ],
+    [
+     "usd",
+     "B3"
+    ],
+    [
+     "ord",
+     "B3"
+    ]
+   ],
+   "consist": "一致",
+   "dur": 2.0,
+   "self_lv": "P3",
+   "sysc": "SYS-10",
+   "ch": "TikTok Shop US",
+   "scope": "单渠道",
+   "rate": 97.4,
+   "p95": 2200,
+   "err": 0.4,
+   "loss": 1800,
+   "orders": 199,
+   "users": 0,
+   "status": "已恢复",
+   "summary": "AdsAPI广告回传限流，重试后投放数据延迟2小时补齐"
+  },
+  {
+   "eid": "INC-108",
+   "b": "B3",
+   "s": "S2",
+   "base": "P3",
+   "lvl": "P3",
+   "adj": [],
+   "diff": "",
+   "hits": [
+    [
+     "p95",
+     "B3"
+    ],
+    [
+     "usd",
+     "B3"
+    ]
+   ],
+   "consist": "一致",
+   "dur": 2.0,
+   "self_lv": "P3",
+   "sysc": "SYS-11",
+   "ch": "MercadoLibre MX",
+   "scope": "单渠道",
+   "rate": "—",
+   "p95": 2400,
+   "err": "—",
+   "loss": 2600,
+   "orders": 0,
+   "users": 0,
+   "status": "已恢复",
+   "summary": "ML-API刊登同步积压，接口P95延迟2.4s，09:00追平"
+  },
+  {
+   "eid": "INC-109",
+   "b": "B3",
+   "s": "S2",
+   "base": "P3",
+   "lvl": "P2",
+   "adj": [
+    "数据一致性(结算金额/对账数据不一致)→保底P2"
+   ],
+   "diff": "自报P3→判定P2",
+   "hits": [],
+   "consist": "结算金额/对账数据不一致",
+   "dur": 4.0,
+   "self_lv": "P3",
+   "sysc": "SYS-01",
+   "ch": "内部（支付域·对账子服务）",
+   "scope": "单系统(核心交易链路)",
+   "rate": 99.6,
+   "p95": "—",
+   "err": "—",
+   "loss": 0,
+   "orders": 0,
+   "users": 0,
+   "status": "监控中",
+   "summary": "PayCore对账子服务中断4小时，交易走备用记账正常，但对账数据存在缺口待补"
+  },
+  {
+   "eid": "INC-110",
+   "b": "B3",
+   "s": "S3",
+   "base": "P4",
+   "lvl": "P4",
+   "adj": [],
+   "diff": "",
+   "hits": [],
+   "consist": "一致",
+   "dur": 2.5,
+   "self_lv": "P4",
+   "sysc": "SYS-14",
+   "ch": "内部（杭州仓作业）",
+   "scope": "内部",
+   "rate": "—",
+   "p95": "—",
+   "err": "—",
+   "loss": 0,
+   "orders": 0,
+   "users": 0,
+   "status": "已恢复",
+   "summary": "仓储手持终端批量离线，拣货改纸质单，未影响客户订单"
+  },
+  {
+   "eid": "INC-111",
+   "b": "B3",
+   "s": "S2",
+   "base": "P3",
+   "lvl": "P3",
+   "adj": [],
+   "diff": "自报P4→判定P3",
+   "hits": [
+    [
+     "usr",
+     "B3"
+    ]
+   ],
+   "consist": "一致",
+   "dur": 0.67,
+   "self_lv": "P4",
+   "sysc": "SYS-02",
+   "ch": "Shopify EU",
+   "scope": "单渠道",
+   "rate": 99.8,
+   "p95": "—",
+   "err": 0.2,
+   "loss": 0,
+   "orders": 0,
+   "users": 2300,
+   "status": "已恢复",
+   "summary": "SF-Checkout欧洲区结算币种显示错误（EUR显示为USD符号），金额正确，40分钟修复"
+  },
+  {
+   "eid": "INC-112",
+   "b": "B3",
+   "s": "S2",
+   "base": "P3",
+   "lvl": "P3",
+   "adj": [],
+   "diff": "",
+   "hits": [
+    [
+     "p95",
+     "B3"
+    ],
+    [
+     "usd",
+     "B3"
+    ]
+   ],
+   "consist": "一致",
+   "dur": 0.67,
+   "self_lv": "P3",
+   "sysc": "SYS-13",
+   "ch": "TikTok Shop US",
+   "scope": "单渠道",
+   "rate": "—",
+   "p95": 2800,
+   "err": "—",
+   "loss": 1100,
+   "orders": 0,
+   "users": 0,
+   "status": "已恢复",
+   "summary": "直播中控API超时，讲解商品卡加载延迟，自动重试兜底，40分钟恢复"
+  }
+ ],
+ "level_counts": {
+  "P1": 2,
+  "P2": 3,
+  "P3": 5,
+  "P4": 2
+ }
+}

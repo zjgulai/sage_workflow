@@ -1,0 +1,321 @@
+{
+ "tid": "7709037467140427574",
+ "scenario": "棉朵BloomBaby 2025Q4安全整改事项季度跟踪：60件事项状态机判定+逾期天数分级升级（提醒/督办/问责）+闭环率/按期完成率统计+瓶颈归因",
+ "company": "棉朵BloomBaby",
+ "base_date": "2025-12-31",
+ "meta": {
+  "meta_hit": true,
+  "industry": "零售电商",
+  "ability_options_source": "参考包7705057231335902976 ability文本4个条目，去除旧后缀[4/6]后pick全选合成[4/4]",
+  "ability_pick": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "rules": {
+  "sla_days": {
+   "S1": 14,
+   "S2": 30,
+   "S3": 45,
+   "S4": 60
+  },
+  "escalation": {
+   "提醒": "1~7天",
+   "督办": "8~14天",
+   "问责": ">=15天"
+  },
+  "review_window_workdays": 5,
+  "holidays": [
+   "2026-01-01",
+   "2026-01-02",
+   "2026-01-03"
+  ],
+  "lag_factor": 0.7,
+  "state_priority": [
+   "已闭环",
+   "复查不合格-退回整改",
+   "待复查",
+   "逾期",
+   "已下发未启动",
+   "滞后预警",
+   "正常整改中"
+  ]
+ },
+ "results": {
+  "total": 60,
+  "state_counts": {
+   "已闭环": 22,
+   "复查不合格-退回整改": 2,
+   "待复查": 5,
+   "逾期-问责": 7,
+   "逾期-督办": 8,
+   "逾期-提醒": 6,
+   "已下发未启动": 3,
+   "滞后预警": 2,
+   "正常整改中": 5
+  },
+  "overdue": {
+   "total": 21,
+   "tiers": {
+    "问责": 7,
+    "督办": 8,
+    "提醒": 6
+   },
+   "by_dept": {
+    "门店运营部": 10,
+    "仓储运营部": 5,
+    "冷链管理部": 3,
+    "物流分拣部": 3
+   },
+   "share_of_unclosed": 55.3
+  },
+  "pending_review": {
+   "total": 5,
+   "review_overdue": 4,
+   "workdays": {
+    "ZG-025": 17,
+    "ZG-026": 13,
+    "ZG-027": 12,
+    "ZG-028": 8,
+    "ZG-029": 3
+   }
+  },
+  "returned": {
+   "total": 2,
+   "ids": [
+    "ZG-023",
+    "ZG-024"
+   ]
+  },
+  "closed": {
+   "total": 22,
+   "ontime": 16,
+   "late_closed": 6
+  },
+  "not_started": {
+   "total": 3,
+   "sites": [
+    "华北仓",
+    "门店-成都春熙",
+    "华北仓"
+   ]
+  },
+  "lagging": {
+   "total": 2,
+   "ids": [
+    "ZG-054",
+    "ZG-055"
+   ]
+  },
+  "unclosed": 38,
+  "due_count": 50,
+  "rates": {
+   "closure": 36.7,
+   "ontime": 32.0,
+   "overdue_of_unclosed": 55.3
+  },
+  "severity_matrix": {
+   "S1": {
+    "已闭环": 2,
+    "待复查": 1,
+    "逾期-问责": 3
+   },
+   "S2": {
+    "已闭环": 7,
+    "复查不合格-退回整改": 1,
+    "待复查": 2,
+    "逾期-问责": 4,
+    "逾期-督办": 4,
+    "正常整改中": 1
+   },
+   "S3": {
+    "已闭环": 8,
+    "复查不合格-退回整改": 1,
+    "待复查": 2,
+    "逾期-督办": 4,
+    "逾期-提醒": 3,
+    "已下发未启动": 1,
+    "滞后预警": 1,
+    "正常整改中": 3
+   },
+   "S4": {
+    "已闭环": 5,
+    "逾期-提醒": 3,
+    "已下发未启动": 2,
+    "滞后预警": 1,
+    "正常整改中": 1
+   }
+  },
+  "dept_stats": {
+   "仓储运营部": {
+    "total": 22,
+    "closed": 9,
+    "closure_pct": 40.9,
+    "due": 18,
+    "ontime_closed": 7,
+    "ontime_pct": 38.9,
+    "overdue": 5,
+    "unclosed_od_pct": 38.5
+   },
+   "冷链管理部": {
+    "total": 7,
+    "closed": 2,
+    "closure_pct": 28.6,
+    "due": 6,
+    "ontime_closed": 1,
+    "ontime_pct": 16.7,
+    "overdue": 3,
+    "unclosed_od_pct": 60.0
+   },
+   "物流分拣部": {
+    "total": 6,
+    "closed": 2,
+    "closure_pct": 33.3,
+    "due": 5,
+    "ontime_closed": 1,
+    "ontime_pct": 20.0,
+    "overdue": 3,
+    "unclosed_od_pct": 75.0
+   },
+   "门店运营部": {
+    "total": 25,
+    "closed": 9,
+    "closure_pct": 36.0,
+    "due": 21,
+    "ontime_closed": 7,
+    "ontime_pct": 33.3,
+    "overdue": 10,
+    "unclosed_od_pct": 62.5
+   }
+  },
+  "site_stats": {
+   "冷链仓": {
+    "total": 7,
+    "closed": 2,
+    "closure_pct": 28.6,
+    "due": 6,
+    "ontime_closed": 1,
+    "ontime_pct": 16.7,
+    "overdue": 3,
+    "unclosed_od_pct": 60.0
+   },
+   "华东仓": {
+    "total": 9,
+    "closed": 3,
+    "closure_pct": 33.3,
+    "due": 8,
+    "ontime_closed": 2,
+    "ontime_pct": 25.0,
+    "overdue": 3,
+    "unclosed_od_pct": 50.0
+   },
+   "华北仓": {
+    "total": 7,
+    "closed": 3,
+    "closure_pct": 42.9,
+    "due": 5,
+    "ontime_closed": 2,
+    "ontime_pct": 40.0,
+    "overdue": 1,
+    "unclosed_od_pct": 25.0
+   },
+   "华南仓": {
+    "total": 6,
+    "closed": 3,
+    "closure_pct": 50.0,
+    "due": 5,
+    "ontime_closed": 3,
+    "ontime_pct": 60.0,
+    "overdue": 1,
+    "unclosed_od_pct": 33.3
+   },
+   "物流分拣中心": {
+    "total": 6,
+    "closed": 2,
+    "closure_pct": 33.3,
+    "due": 5,
+    "ontime_closed": 1,
+    "ontime_pct": 20.0,
+    "overdue": 3,
+    "unclosed_od_pct": 75.0
+   },
+   "线下门店": {
+    "total": 25,
+    "closed": 9,
+    "closure_pct": 36.0,
+    "due": 21,
+    "ontime_closed": 7,
+    "ontime_pct": 33.3,
+    "overdue": 10,
+    "unclosed_od_pct": 62.5
+   }
+  },
+  "sev_stats": {
+   "S1": {
+    "total": 6,
+    "closed": 2,
+    "closure_pct": 33.3,
+    "due": 6,
+    "ontime_closed": 2,
+    "ontime_pct": 33.3,
+    "overdue": 3,
+    "unclosed_od_pct": 75.0
+   },
+   "S2": {
+    "total": 19,
+    "closed": 7,
+    "closure_pct": 36.8,
+    "due": 18,
+    "ontime_closed": 6,
+    "ontime_pct": 33.3,
+    "overdue": 8,
+    "unclosed_od_pct": 66.7
+   },
+   "S3": {
+    "total": 23,
+    "closed": 8,
+    "closure_pct": 34.8,
+    "due": 18,
+    "ontime_closed": 5,
+    "ontime_pct": 27.8,
+    "overdue": 7,
+    "unclosed_od_pct": 46.7
+   },
+   "S4": {
+    "total": 12,
+    "closed": 5,
+    "closure_pct": 41.7,
+    "due": 8,
+    "ontime_closed": 3,
+    "ontime_pct": 37.5,
+    "overdue": 3,
+    "unclosed_od_pct": 42.9
+   }
+  },
+  "bottleneck": {
+   "top_overdue_dept": "门店运营部",
+   "top_overdue_rate_dept": "物流分拣部",
+   "unstarted_cluster": "华北仓新启用区域"
+  }
+ },
+ "weekly_snapshot": [
+  {
+   "week": "2025-12-04",
+   "avg_progress": 52.8
+  },
+  {
+   "week": "2025-12-11",
+   "avg_progress": 60.4
+  },
+  {
+   "week": "2025-12-18",
+   "avg_progress": 66.8
+  },
+  {
+   "week": "2025-12-25",
+   "avg_progress": 72.2
+  }
+ ]
+}

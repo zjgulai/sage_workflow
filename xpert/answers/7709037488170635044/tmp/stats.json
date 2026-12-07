@@ -1,0 +1,991 @@
+{
+ "tid": "7709037488170635044",
+ "entity": "棉朵BloomBaby",
+ "legal_entity": "棉朵（上海）母婴科技有限公司",
+ "batch": "2026-Q1-CLOSE",
+ "review_date": "2026-02-12",
+ "scenario": "清退执行权限关闭批次：商品下架/店铺冻结/权限回收/API密钥吊销",
+ "rules": {
+  "step_order": [
+   "商品下架",
+   "店铺冻结",
+   "权限回收",
+   "API密钥吊销"
+  ],
+  "max_attempts": 3,
+  "rollback_sla_hours": 4,
+  "dependency_edges": [
+   "商品下架→店铺冻结",
+   "店铺冻结→权限回收",
+   "权限回收→API密钥吊销"
+  ],
+  "closed_states": [
+   "首次成功",
+   "重试成功"
+  ],
+  "not_closed_states": [
+   "失败未关闭",
+   "已回滚",
+   "回滚失败",
+   "阻断未执行"
+  ]
+ },
+ "batch_scope": {
+  "total_merchants": 36,
+  "closure_types": {
+   "强制清退": 12,
+   "协商退出": 12,
+   "违规累积清退": 12
+  },
+  "categories": {
+   "喂养用品": 6,
+   "玩具教具": 6,
+   "寝居纺织": 6,
+   "洗护用品": 6,
+   "出行用品": 6,
+   "早教图书": 6
+  },
+  "active_listings": 1278,
+  "stores": 36,
+  "role_accounts": 180,
+  "api_keys": 109,
+  "permission_objects": 289
+ },
+ "outcomes": {
+  "counts": {
+   "关闭完成": 27,
+   "条件关闭": 4,
+   "未完成关闭": 5
+  },
+  "closure": true,
+  "close_ready_merchants": 31,
+  "close_ready_rate": 0.861111,
+  "rates": {
+   "关闭完成": 0.75,
+   "条件关闭": 0.111111,
+   "未完成关闭": 0.138889
+  }
+ },
+ "step_execution": {
+  "closed_counts": {
+   "listing": 35,
+   "freeze": 34,
+   "permission": 33,
+   "api": 31
+  },
+  "closed_instances": 133,
+  "not_closed_instances": 11,
+  "total_instances": 144,
+  "state_counts": {
+   "listing": {
+    "首次成功": 33,
+    "重试成功": 2,
+    "失败未关闭": 1
+   },
+   "freeze": {
+    "首次成功": 33,
+    "阻断未执行": 1,
+    "重试成功": 1,
+    "回滚失败": 1
+   },
+   "permission": {
+    "首次成功": 32,
+    "阻断未执行": 2,
+    "重试成功": 1,
+    "失败未关闭": 1
+   },
+   "api": {
+    "首次成功": 30,
+    "阻断未执行": 3,
+    "重试成功": 1,
+    "已回滚": 1,
+    "失败未关闭": 1
+   }
+  },
+  "unit_totals": {
+   "listing": {
+    "required": 1278,
+    "processed": 1272,
+    "rate": 0.995305
+   },
+   "freeze": {
+    "required": 36,
+    "processed": 34,
+    "rate": 0.944444
+   },
+   "permission": {
+    "required": 180,
+    "processed": 172,
+    "rate": 0.955556
+   },
+   "api": {
+    "required": 109,
+    "processed": 95,
+    "rate": 0.87156
+   }
+  },
+  "total_required_objects": 1603,
+  "total_processed_objects": 1573,
+  "object_closure_rate": 0.981285
+ },
+ "sequence": {
+  "violation_merchants": 4,
+  "violation_events": 5,
+  "violation_rate": 0.111111,
+  "edge_counts": {
+   "商品下架→店铺冻结": 2,
+   "店铺冻结→权限回收": 1,
+   "权限回收→API密钥吊销": 2
+  },
+  "violation_cases": [
+   {
+    "merchant_id": "MD26-004",
+    "edge": "商品下架→店铺冻结",
+    "early_start_minutes": 6
+   },
+   {
+    "merchant_id": "MD26-009",
+    "edge": "店铺冻结→权限回收",
+    "early_start_minutes": 5
+   },
+   {
+    "merchant_id": "MD26-016",
+    "edge": "权限回收→API密钥吊销",
+    "early_start_minutes": 6
+   },
+   {
+    "merchant_id": "MD26-024",
+    "edge": "商品下架→店铺冻结",
+    "early_start_minutes": 5
+   },
+   {
+    "merchant_id": "MD26-024",
+    "edge": "权限回收→API密钥吊销",
+    "early_start_minutes": 5
+   }
+  ]
+ },
+ "incidents": {
+  "retry_success": 5,
+  "final_failure": 3,
+  "rollback_events": 2,
+  "rollback_completed": 1,
+  "rollback_failed": 1,
+  "blocked_events": 6,
+  "incident_rows": 15,
+  "incident_type_counts": {
+   "重试成功": 5,
+   "顺序违规": 5,
+   "失败未关闭": 3,
+   "回滚失败": 1,
+   "已回滚": 1
+  },
+  "ticket_rows": 15,
+  "retry_cases": [
+   {
+    "merchant_id": "MD26-003",
+    "step": "商品下架",
+    "attempts": 2,
+    "ticket_id": "INC26-003-LI"
+   },
+   {
+    "merchant_id": "MD26-008",
+    "step": "店铺冻结",
+    "attempts": 2,
+    "ticket_id": "INC26-008-FR"
+   },
+   {
+    "merchant_id": "MD26-013",
+    "step": "权限回收",
+    "attempts": 2,
+    "ticket_id": "INC26-013-PE"
+   },
+   {
+    "merchant_id": "MD26-019",
+    "step": "API密钥吊销",
+    "attempts": 2,
+    "ticket_id": "INC26-019-AP"
+   },
+   {
+    "merchant_id": "MD26-027",
+    "step": "商品下架",
+    "attempts": 2,
+    "ticket_id": "INC26-027-LI"
+   }
+  ],
+  "failure_cases": [
+   {
+    "merchant_id": "MD26-006",
+    "step": "商品下架",
+    "attempts": 3,
+    "error": "LISTING_BATCH_PARTIAL",
+    "ticket_id": "INC26-006-LI"
+   },
+   {
+    "merchant_id": "MD26-018",
+    "step": "权限回收",
+    "attempts": 3,
+    "error": "ROLE_OWNER_LOCKED",
+    "ticket_id": "INC26-018-PE"
+   },
+   {
+    "merchant_id": "MD26-031",
+    "step": "API密钥吊销",
+    "attempts": 3,
+    "error": "API_KEY_REVOKE_DENIED",
+    "ticket_id": "INC26-031-AP"
+   }
+  ],
+  "rollback_cases": [
+   {
+    "merchant_id": "MD26-012",
+    "step": "店铺冻结",
+    "result": "回滚失败",
+    "error": "FREEZE_ROLLBACK_WRITE",
+    "ticket_id": "INC26-012-FR"
+   },
+   {
+    "merchant_id": "MD26-025",
+    "step": "API密钥吊销",
+    "result": "已回滚",
+    "error": "API_BREAKGLASS_REENABLE",
+    "ticket_id": "INC26-025-AP"
+   }
+  ]
+ },
+ "events": {
+  "total_rows": 159,
+  "event_type_counts": {
+   "执行": 130,
+   "首次执行": 8,
+   "重试": 5,
+   "最终失败重试": 6,
+   "阻断": 6,
+   "回滚触发": 2,
+   "回滚执行": 2
+  }
+ },
+ "formula_verification": {
+  "formula_cells": 802,
+  "cache_errors": 0,
+  "zero_error": true
+ },
+ "files": {
+  "attachments": [
+   "附件01_清退执行批次商家总账.xlsx",
+   "附件02_商品下架与店铺冻结执行日志.xlsx",
+   "附件03_权限回收与API密钥吊销台账.xlsx",
+   "附件04_关闭顺序依赖与回滚重试规则矩阵.xlsx",
+   "附件05_执行事件流水与补偿工单台账.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_2026-Q1商家经营权限关闭执行报告.xlsx",
+  "attachment_count": 5,
+  "deliverable_count": 1
+ },
+ "merchants": [
+  {
+   "merchant_id": "MD26-001",
+   "category": "喂养用品",
+   "closure_type": "强制清退",
+   "active_listings": 25,
+   "role_accounts": 5,
+   "api_keys": 4,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 35,
+   "object_required": 35
+  },
+  {
+   "merchant_id": "MD26-002",
+   "category": "玩具教具",
+   "closure_type": "协商退出",
+   "active_listings": 32,
+   "role_accounts": 7,
+   "api_keys": 2,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 42,
+   "object_required": 42
+  },
+  {
+   "merchant_id": "MD26-003",
+   "category": "寝居纺织",
+   "closure_type": "违规累积清退",
+   "active_listings": 39,
+   "role_accounts": 3,
+   "api_keys": 5,
+   "step_states": {
+    "listing": "重试成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 48,
+   "object_required": 48
+  },
+  {
+   "merchant_id": "MD26-004",
+   "category": "洗护用品",
+   "closure_type": "强制清退",
+   "active_listings": 46,
+   "role_accounts": 5,
+   "api_keys": 3,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 1,
+   "outcome": "条件关闭",
+   "object_processed": 55,
+   "object_required": 55
+  },
+  {
+   "merchant_id": "MD26-005",
+   "category": "出行用品",
+   "closure_type": "协商退出",
+   "active_listings": 53,
+   "role_accounts": 7,
+   "api_keys": 1,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 62,
+   "object_required": 62
+  },
+  {
+   "merchant_id": "MD26-006",
+   "category": "早教图书",
+   "closure_type": "违规累积清退",
+   "active_listings": 18,
+   "role_accounts": 3,
+   "api_keys": 4,
+   "step_states": {
+    "listing": "失败未关闭",
+    "freeze": "阻断未执行",
+    "permission": "阻断未执行",
+    "api": "阻断未执行"
+   },
+   "closed_steps": 0,
+   "sequence_events": 0,
+   "outcome": "未完成关闭",
+   "object_processed": 12,
+   "object_required": 26
+  },
+  {
+   "merchant_id": "MD26-007",
+   "category": "喂养用品",
+   "closure_type": "强制清退",
+   "active_listings": 25,
+   "role_accounts": 5,
+   "api_keys": 2,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 33,
+   "object_required": 33
+  },
+  {
+   "merchant_id": "MD26-008",
+   "category": "玩具教具",
+   "closure_type": "协商退出",
+   "active_listings": 32,
+   "role_accounts": 7,
+   "api_keys": 5,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "重试成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 45,
+   "object_required": 45
+  },
+  {
+   "merchant_id": "MD26-009",
+   "category": "寝居纺织",
+   "closure_type": "违规累积清退",
+   "active_listings": 39,
+   "role_accounts": 3,
+   "api_keys": 3,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 1,
+   "outcome": "条件关闭",
+   "object_processed": 46,
+   "object_required": 46
+  },
+  {
+   "merchant_id": "MD26-010",
+   "category": "洗护用品",
+   "closure_type": "强制清退",
+   "active_listings": 46,
+   "role_accounts": 5,
+   "api_keys": 1,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 53,
+   "object_required": 53
+  },
+  {
+   "merchant_id": "MD26-011",
+   "category": "出行用品",
+   "closure_type": "协商退出",
+   "active_listings": 53,
+   "role_accounts": 7,
+   "api_keys": 4,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 65,
+   "object_required": 65
+  },
+  {
+   "merchant_id": "MD26-012",
+   "category": "早教图书",
+   "closure_type": "违规累积清退",
+   "active_listings": 18,
+   "role_accounts": 3,
+   "api_keys": 2,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "回滚失败",
+    "permission": "阻断未执行",
+    "api": "阻断未执行"
+   },
+   "closed_steps": 1,
+   "sequence_events": 0,
+   "outcome": "未完成关闭",
+   "object_processed": 18,
+   "object_required": 24
+  },
+  {
+   "merchant_id": "MD26-013",
+   "category": "喂养用品",
+   "closure_type": "强制清退",
+   "active_listings": 25,
+   "role_accounts": 5,
+   "api_keys": 5,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "重试成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 36,
+   "object_required": 36
+  },
+  {
+   "merchant_id": "MD26-014",
+   "category": "玩具教具",
+   "closure_type": "协商退出",
+   "active_listings": 32,
+   "role_accounts": 7,
+   "api_keys": 3,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 43,
+   "object_required": 43
+  },
+  {
+   "merchant_id": "MD26-015",
+   "category": "寝居纺织",
+   "closure_type": "违规累积清退",
+   "active_listings": 39,
+   "role_accounts": 3,
+   "api_keys": 1,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 44,
+   "object_required": 44
+  },
+  {
+   "merchant_id": "MD26-016",
+   "category": "洗护用品",
+   "closure_type": "强制清退",
+   "active_listings": 46,
+   "role_accounts": 5,
+   "api_keys": 4,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 1,
+   "outcome": "条件关闭",
+   "object_processed": 56,
+   "object_required": 56
+  },
+  {
+   "merchant_id": "MD26-017",
+   "category": "出行用品",
+   "closure_type": "协商退出",
+   "active_listings": 53,
+   "role_accounts": 7,
+   "api_keys": 2,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 63,
+   "object_required": 63
+  },
+  {
+   "merchant_id": "MD26-018",
+   "category": "早教图书",
+   "closure_type": "违规累积清退",
+   "active_listings": 18,
+   "role_accounts": 3,
+   "api_keys": 5,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "失败未关闭",
+    "api": "阻断未执行"
+   },
+   "closed_steps": 2,
+   "sequence_events": 0,
+   "outcome": "未完成关闭",
+   "object_processed": 20,
+   "object_required": 27
+  },
+  {
+   "merchant_id": "MD26-019",
+   "category": "喂养用品",
+   "closure_type": "强制清退",
+   "active_listings": 25,
+   "role_accounts": 5,
+   "api_keys": 3,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "重试成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 34,
+   "object_required": 34
+  },
+  {
+   "merchant_id": "MD26-020",
+   "category": "玩具教具",
+   "closure_type": "协商退出",
+   "active_listings": 32,
+   "role_accounts": 7,
+   "api_keys": 1,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 41,
+   "object_required": 41
+  },
+  {
+   "merchant_id": "MD26-021",
+   "category": "寝居纺织",
+   "closure_type": "违规累积清退",
+   "active_listings": 39,
+   "role_accounts": 3,
+   "api_keys": 4,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 47,
+   "object_required": 47
+  },
+  {
+   "merchant_id": "MD26-022",
+   "category": "洗护用品",
+   "closure_type": "强制清退",
+   "active_listings": 46,
+   "role_accounts": 5,
+   "api_keys": 2,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 54,
+   "object_required": 54
+  },
+  {
+   "merchant_id": "MD26-023",
+   "category": "出行用品",
+   "closure_type": "协商退出",
+   "active_listings": 53,
+   "role_accounts": 7,
+   "api_keys": 5,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 66,
+   "object_required": 66
+  },
+  {
+   "merchant_id": "MD26-024",
+   "category": "早教图书",
+   "closure_type": "违规累积清退",
+   "active_listings": 18,
+   "role_accounts": 3,
+   "api_keys": 3,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 2,
+   "outcome": "条件关闭",
+   "object_processed": 25,
+   "object_required": 25
+  },
+  {
+   "merchant_id": "MD26-025",
+   "category": "喂养用品",
+   "closure_type": "强制清退",
+   "active_listings": 25,
+   "role_accounts": 5,
+   "api_keys": 1,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "已回滚"
+   },
+   "closed_steps": 3,
+   "sequence_events": 0,
+   "outcome": "未完成关闭",
+   "object_processed": 31,
+   "object_required": 32
+  },
+  {
+   "merchant_id": "MD26-026",
+   "category": "玩具教具",
+   "closure_type": "协商退出",
+   "active_listings": 32,
+   "role_accounts": 7,
+   "api_keys": 4,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 44,
+   "object_required": 44
+  },
+  {
+   "merchant_id": "MD26-027",
+   "category": "寝居纺织",
+   "closure_type": "违规累积清退",
+   "active_listings": 39,
+   "role_accounts": 3,
+   "api_keys": 2,
+   "step_states": {
+    "listing": "重试成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 45,
+   "object_required": 45
+  },
+  {
+   "merchant_id": "MD26-028",
+   "category": "洗护用品",
+   "closure_type": "强制清退",
+   "active_listings": 46,
+   "role_accounts": 5,
+   "api_keys": 5,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 57,
+   "object_required": 57
+  },
+  {
+   "merchant_id": "MD26-029",
+   "category": "出行用品",
+   "closure_type": "协商退出",
+   "active_listings": 53,
+   "role_accounts": 7,
+   "api_keys": 3,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 64,
+   "object_required": 64
+  },
+  {
+   "merchant_id": "MD26-030",
+   "category": "早教图书",
+   "closure_type": "违规累积清退",
+   "active_listings": 18,
+   "role_accounts": 3,
+   "api_keys": 1,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 23,
+   "object_required": 23
+  },
+  {
+   "merchant_id": "MD26-031",
+   "category": "喂养用品",
+   "closure_type": "强制清退",
+   "active_listings": 25,
+   "role_accounts": 5,
+   "api_keys": 4,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "失败未关闭"
+   },
+   "closed_steps": 3,
+   "sequence_events": 0,
+   "outcome": "未完成关闭",
+   "object_processed": 33,
+   "object_required": 35
+  },
+  {
+   "merchant_id": "MD26-032",
+   "category": "玩具教具",
+   "closure_type": "协商退出",
+   "active_listings": 32,
+   "role_accounts": 7,
+   "api_keys": 2,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 42,
+   "object_required": 42
+  },
+  {
+   "merchant_id": "MD26-033",
+   "category": "寝居纺织",
+   "closure_type": "违规累积清退",
+   "active_listings": 39,
+   "role_accounts": 3,
+   "api_keys": 5,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 48,
+   "object_required": 48
+  },
+  {
+   "merchant_id": "MD26-034",
+   "category": "洗护用品",
+   "closure_type": "强制清退",
+   "active_listings": 46,
+   "role_accounts": 5,
+   "api_keys": 3,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 55,
+   "object_required": 55
+  },
+  {
+   "merchant_id": "MD26-035",
+   "category": "出行用品",
+   "closure_type": "协商退出",
+   "active_listings": 53,
+   "role_accounts": 7,
+   "api_keys": 1,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 62,
+   "object_required": 62
+  },
+  {
+   "merchant_id": "MD26-036",
+   "category": "早教图书",
+   "closure_type": "违规累积清退",
+   "active_listings": 18,
+   "role_accounts": 3,
+   "api_keys": 4,
+   "step_states": {
+    "listing": "首次成功",
+    "freeze": "首次成功",
+    "permission": "首次成功",
+    "api": "首次成功"
+   },
+   "closed_steps": 4,
+   "sequence_events": 0,
+   "outcome": "关闭完成",
+   "object_processed": 26,
+   "object_required": 26
+  }
+ ],
+ "assertions": {
+  "total_is_36": true,
+  "outcome_closure": true,
+  "outcome_counts_match_plan": true,
+  "step_instance_closure": true,
+  "closed_step_counts_match": true,
+  "retry_failure_rollback_cases_present": true,
+  "rollback_split_present": true,
+  "blocked_closure": true,
+  "sequence_cases_present": true,
+  "sequence_case_rows": true,
+  "incident_count_closure": true,
+  "ticket_count_closure": true,
+  "object_unit_closure": true,
+  "event_rows_positive": true,
+  "attachment_count_is_5": true,
+  "deliverable_count_is_1": true,
+  "formula_zero_error": true,
+  "banned_token_scan_clean": true
+ }
+}

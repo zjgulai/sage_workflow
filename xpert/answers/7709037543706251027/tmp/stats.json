@@ -1,0 +1,451 @@
+{
+  "tid": "7709037543706251027",
+  "generated_date": "2026-12-03",
+  "freeze_date": "2026-11-25",
+  "batch": "2026-Q4主动退出协商清退批次",
+  "merchant_total": 15,
+  "ledger_total": 51,
+  "trigger_counts": {
+    "标准触发": 11,
+    "附条件触发": 4
+  },
+  "trigger_ids": {
+    "标准触发": [
+      "M-01",
+      "M-02",
+      "M-03",
+      "M-04",
+      "M-05",
+      "M-06",
+      "M-07",
+      "M-10",
+      "M-11",
+      "M-14",
+      "M-15"
+    ],
+    "附条件触发": [
+      "M-08",
+      "M-09",
+      "M-12",
+      "M-13"
+    ]
+  },
+  "level_counts": {
+    "L1快速协商": 4,
+    "L2标准协商": 8,
+    "L3审慎协商": 3
+  },
+  "level_ids": {
+    "L1快速协商": [
+      "M-01",
+      "M-02",
+      "M-04",
+      "M-11"
+    ],
+    "L2标准协商": [
+      "M-03",
+      "M-05",
+      "M-06",
+      "M-07",
+      "M-10",
+      "M-13",
+      "M-14",
+      "M-15"
+    ],
+    "L3审慎协商": [
+      "M-08",
+      "M-09",
+      "M-12"
+    ]
+  },
+  "coefficient_counts": {
+    "1.00": 4,
+    "0.95": 4,
+    "0.88": 4,
+    "0.80": 3
+  },
+  "coefficient_ids": {
+    "1.00": [
+      "M-01",
+      "M-02",
+      "M-03",
+      "M-14"
+    ],
+    "0.95": [
+      "M-04",
+      "M-05",
+      "M-06",
+      "M-15"
+    ],
+    "0.88": [
+      "M-07",
+      "M-08",
+      "M-09",
+      "M-10"
+    ],
+    "0.80": [
+      "M-11",
+      "M-12",
+      "M-13"
+    ]
+  },
+  "trigger_rates_pct6": {
+    "标准触发": "73.333333%",
+    "附条件触发": "26.666667%"
+  },
+  "level_rates_pct6": {
+    "L1快速协商": "26.666667%",
+    "L2标准协商": "53.333333%",
+    "L3审慎协商": "20.000000%"
+  },
+  "settlement": {
+    "weighted_positive_total": 254814.8,
+    "weighted_negative_total": 133676.1,
+    "net_total": 121138.7,
+    "positive_net_total": 169177.8,
+    "negative_net_total": 48039.1,
+    "negative_merchant_ids": [
+      "M-08",
+      "M-12"
+    ]
+  },
+  "deposit": {
+    "principal_total": 777000.0,
+    "offset_total": 47434.7,
+    "merchant_repayment_total": 604.4,
+    "repayment_merchant_ids": [
+      "M-12"
+    ],
+    "refundable_after_offset_total": 729565.3,
+    "immediate_refund_total": 685157.46,
+    "deferred_release_total": 44407.84,
+    "deferred_release_merchant_count": 10,
+    "forfeit_total": 0.0
+  },
+  "cash_now_total": 854335.26,
+  "nodes": {
+    "total": 100,
+    "per_level": {
+      "L1快速协商": 5,
+      "L2标准协商": 7,
+      "L3审慎协商": 8
+    },
+    "max_days": {
+      "L1快速协商": 21,
+      "L2标准协商": 35,
+      "L3审慎协商": 45
+    },
+    "latest_completion_date": "2027-01-09"
+  },
+  "archive": {
+    "total_items": 118,
+    "per_level": {
+      "L1快速协商": 6,
+      "L2标准协商": 8,
+      "L3审慎协商": 10
+    }
+  },
+  "closure_differences": {
+    "trigger_count": 0.0,
+    "level_count": 0.0,
+    "coeff_count": 0.0,
+    "ledger_net": 0.0,
+    "deposit_owner": 0.0,
+    "refund_split": 0.0,
+    "cash_bridge": 0.0,
+    "node_count": 0.0,
+    "archive_count": 0.0,
+    "forfeit_zero": 0.0
+  },
+  "formula_count": 1101,
+  "formula_cached_count": 1101,
+  "formula_readback_errors": 0,
+  "formula_semantics_max_error": 1.1641532182693481e-10,
+  "formula_semantics_errors": 0,
+  "deliverable_sheet_count": 8,
+  "deliverable_sheets": [
+    "方案总览",
+    "结算流水测算",
+    "商家逐户方案",
+    "保证金处置明细",
+    "级别节点编排",
+    "统计汇总与勾稽",
+    "风险与行动清单",
+    "口径说明与源数据快照"
+  ],
+  "percentage_precision": 6,
+  "money_rounding": "Decimal+ROUND_HALF_UP, 2dp",
+  "brand_scan_hits": [],
+  "merchants": [
+    {
+      "mid": "M-01",
+      "tenure_months": 51,
+      "coefficient": 1.0,
+      "trigger": "标准触发",
+      "level": "L1快速协商",
+      "net": 16279.85,
+      "deposit": 60000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 60000.0,
+      "immediate_refund": 60000.0,
+      "deferred_release": 0.0,
+      "cash_now": 76279.85,
+      "node_count": 5,
+      "archive_count": 6,
+      "completion_date": "2026-12-16"
+    },
+    {
+      "mid": "M-02",
+      "tenure_months": 45,
+      "coefficient": 1.0,
+      "trigger": "标准触发",
+      "level": "L1快速协商",
+      "net": 10500.35,
+      "deposit": 45000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 45000.0,
+      "immediate_refund": 45000.0,
+      "deferred_release": 0.0,
+      "cash_now": 55500.35,
+      "node_count": 5,
+      "archive_count": 6,
+      "completion_date": "2026-12-16"
+    },
+    {
+      "mid": "M-03",
+      "tenure_months": 36,
+      "coefficient": 1.0,
+      "trigger": "标准触发",
+      "level": "L2标准协商",
+      "net": 14526.35,
+      "deposit": 80000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 80000.0,
+      "immediate_refund": 80000.0,
+      "deferred_release": 0.0,
+      "cash_now": 94526.35,
+      "node_count": 7,
+      "archive_count": 8,
+      "completion_date": "2026-12-30"
+    },
+    {
+      "mid": "M-04",
+      "tenure_months": 34,
+      "coefficient": 0.95,
+      "trigger": "标准触发",
+      "level": "L1快速协商",
+      "net": 8349.7,
+      "deposit": 52000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 52000.0,
+      "immediate_refund": 49400.0,
+      "deferred_release": 2600.0,
+      "cash_now": 57749.7,
+      "node_count": 5,
+      "archive_count": 6,
+      "completion_date": "2026-12-16"
+    },
+    {
+      "mid": "M-05",
+      "tenure_months": 30,
+      "coefficient": 0.95,
+      "trigger": "标准触发",
+      "level": "L2标准协商",
+      "net": 21330.3,
+      "deposit": 38000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 38000.0,
+      "immediate_refund": 36100.0,
+      "deferred_release": 1900.0,
+      "cash_now": 57430.3,
+      "node_count": 7,
+      "archive_count": 8,
+      "completion_date": "2026-12-30"
+    },
+    {
+      "mid": "M-06",
+      "tenure_months": 26,
+      "coefficient": 0.95,
+      "trigger": "标准触发",
+      "level": "L2标准协商",
+      "net": 28213.35,
+      "deposit": 66000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 66000.0,
+      "immediate_refund": 62700.0,
+      "deferred_release": 3300.0,
+      "cash_now": 90913.35,
+      "node_count": 7,
+      "archive_count": 8,
+      "completion_date": "2026-12-30"
+    },
+    {
+      "mid": "M-07",
+      "tenure_months": 22,
+      "coefficient": 0.88,
+      "trigger": "标准触发",
+      "level": "L2标准协商",
+      "net": 10740.4,
+      "deposit": 55000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 55000.0,
+      "immediate_refund": 48400.0,
+      "deferred_release": 6600.0,
+      "cash_now": 59140.4,
+      "node_count": 7,
+      "archive_count": 8,
+      "completion_date": "2026-12-30"
+    },
+    {
+      "mid": "M-08",
+      "tenure_months": 19,
+      "coefficient": 0.88,
+      "trigger": "附条件触发",
+      "level": "L3审慎协商",
+      "net": -5434.7,
+      "deposit": 43000.0,
+      "offset": 5434.7,
+      "repayment": 0.0,
+      "refundable": 37565.3,
+      "immediate_refund": 33057.46,
+      "deferred_release": 4507.84,
+      "cash_now": 33057.46,
+      "node_count": 8,
+      "archive_count": 10,
+      "completion_date": "2027-01-09"
+    },
+    {
+      "mid": "M-09",
+      "tenure_months": 16,
+      "coefficient": 0.88,
+      "trigger": "附条件触发",
+      "level": "L3审慎协商",
+      "net": 6939.4,
+      "deposit": 30000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 30000.0,
+      "immediate_refund": 26400.0,
+      "deferred_release": 3600.0,
+      "cash_now": 33339.4,
+      "node_count": 8,
+      "archive_count": 10,
+      "completion_date": "2027-01-09"
+    },
+    {
+      "mid": "M-10",
+      "tenure_months": 13,
+      "coefficient": 0.88,
+      "trigger": "标准触发",
+      "level": "L2标准协商",
+      "net": 13697.3,
+      "deposit": 50000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 50000.0,
+      "immediate_refund": 44000.0,
+      "deferred_release": 6000.0,
+      "cash_now": 57697.3,
+      "node_count": 7,
+      "archive_count": 8,
+      "completion_date": "2026-12-30"
+    },
+    {
+      "mid": "M-11",
+      "tenure_months": 10,
+      "coefficient": 0.8,
+      "trigger": "标准触发",
+      "level": "L1快速协商",
+      "net": 6690.2,
+      "deposit": 36000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 36000.0,
+      "immediate_refund": 28800.0,
+      "deferred_release": 7200.0,
+      "cash_now": 35490.2,
+      "node_count": 5,
+      "archive_count": 6,
+      "completion_date": "2026-12-16"
+    },
+    {
+      "mid": "M-12",
+      "tenure_months": 6,
+      "coefficient": 0.8,
+      "trigger": "附条件触发",
+      "level": "L3审慎协商",
+      "net": -42604.4,
+      "deposit": 42000.0,
+      "offset": 42000.0,
+      "repayment": 604.4,
+      "refundable": 0.0,
+      "immediate_refund": 0.0,
+      "deferred_release": 0.0,
+      "cash_now": 0.0,
+      "node_count": 8,
+      "archive_count": 10,
+      "completion_date": "2027-01-09"
+    },
+    {
+      "mid": "M-13",
+      "tenure_months": 2,
+      "coefficient": 0.8,
+      "trigger": "附条件触发",
+      "level": "L2标准协商",
+      "net": 5319.8,
+      "deposit": 28000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 28000.0,
+      "immediate_refund": 22400.0,
+      "deferred_release": 5600.0,
+      "cash_now": 27719.8,
+      "node_count": 7,
+      "archive_count": 8,
+      "completion_date": "2026-12-30"
+    },
+    {
+      "mid": "M-14",
+      "tenure_months": 47,
+      "coefficient": 1.0,
+      "trigger": "标准触发",
+      "level": "L2标准协商",
+      "net": 17109.0,
+      "deposit": 90000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 90000.0,
+      "immediate_refund": 90000.0,
+      "deferred_release": 0.0,
+      "cash_now": 107109.0,
+      "node_count": 7,
+      "archive_count": 8,
+      "completion_date": "2026-12-30"
+    },
+    {
+      "mid": "M-15",
+      "tenure_months": 33,
+      "coefficient": 0.95,
+      "trigger": "标准触发",
+      "level": "L2标准协商",
+      "net": 9481.8,
+      "deposit": 62000.0,
+      "offset": 0.0,
+      "repayment": 0.0,
+      "refundable": 62000.0,
+      "immediate_refund": 58900.0,
+      "deferred_release": 3100.0,
+      "cash_now": 68381.8,
+      "node_count": 7,
+      "archive_count": 8,
+      "completion_date": "2026-12-30"
+    }
+  ]
+}

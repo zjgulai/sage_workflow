@@ -1,0 +1,99 @@
+{
+ "batch_id": "IMP-20260407-NEW02",
+ "base_date": "2026-04-07",
+ "brand": "棉朵BloomBaby",
+ "template_version": "V2026.04",
+ "input_rows": 120,
+ "input_by_group": {
+  "DP": 24,
+  "FM": 20,
+  "FD": 22,
+  "WC": 18,
+  "TY": 22,
+  "TR": 14
+ },
+ "prevalidation": {
+  "pass_rows": 109,
+  "quarantined_rows": 11,
+  "pass_rate_pct": 90.8,
+  "warning_rows": 15,
+  "warning_pass_rows": 13,
+  "warning_quarantined_rows": 2,
+  "error_counts": {
+   "ATTR_COND_MISSING": 1,
+   "ATTR_REQUIRED_MISSING": 3,
+   "CATEGORY_LEAF_INVALID": 1,
+   "CHANNEL_UNMAPPED": 1,
+   "EAN_CHECKSUM": 1,
+   "EAN_CONFLICT_MASTER": 1,
+   "EAN_DUP_FILE": 1,
+   "EFFECTIVE_WINDOW_INVALID": 1,
+   "SKU_DUP_FILE": 1
+  }
+ },
+ "ean_example": {
+  "ean": "6974100000984",
+  "base12": "697410000098",
+  "weighted_sum": 86,
+  "check_digit": 4,
+  "formula": "(10-(sum odd positions*1 + even positions*3) mod 10) mod 10"
+ },
+ "lots": {
+  "original_candidate_rows": 109,
+  "original_counts": {
+   "DP": 22,
+   "FM": 18,
+   "FD": 20,
+   "WC": 16,
+   "TY": 20,
+   "TR": 13
+  },
+  "first_pass_committed_rows": 89,
+  "rollback_rows": 20,
+  "postwrite_quarantined_rows": 1,
+  "replay_rows": 19,
+  "replay_committed_rows": 19
+ },
+ "final": {
+  "created_rows": 108,
+  "quarantined_rows": 12,
+  "residual_rows": 0,
+  "creation_success_rate_pct": 90.0,
+  "candidate_commit_rate_pct": 99.1,
+  "rollback_closure_rate_pct": 100.0,
+  "created_by_group": {
+   "DP": 22,
+   "FM": 18,
+   "FD": 20,
+   "WC": 16,
+   "TY": 19,
+   "TR": 13
+  },
+  "identity": "120=108+12; 109=89+20; 20=19+1"
+ },
+ "version_approval_channel": {
+  "v1_rows": 108,
+  "approval_task_created_rows": 108,
+  "approval_chain_counts": {
+   "普通链": 22,
+   "食品合规链": 38,
+   "质量合规链": 48
+  },
+  "channel_mapping_cells": 496,
+  "online_mapping_cells": 388,
+  "pos_mapping_cells": 108,
+  "online_effective_from": "2026-04-10 02:00",
+  "pos_effective_from": "2026-04-12 10:00"
+ },
+ "conflict": {
+  "snapshot_time": "2026-04-07 09:30",
+  "manual_create_time": "2026-04-07 09:47",
+  "write_conflict_time": "2026-04-07 10:04",
+  "ean": "6974100000984",
+  "manual_sku": "TY-MAN-0199",
+  "preexisting_snapshot_conflict": {
+   "ean": "6973001180085",
+   "sku": "FD-OLD-118"
+  }
+ }
+}

@@ -1,0 +1,1361 @@
+{
+  "raw_ticket_total": 72,
+  "valid_ticket_total": 60,
+  "invalid_ticket_total": 12,
+  "valid_rate_pct6": "83.333333%",
+  "invalid_reason_counts": {
+    "重复工单": 2,
+    "测试/演练": 2,
+    "短文本无信息": 2,
+    "营销/机器人": 2,
+    "证据缺失": 2,
+    "越界非售后": 2
+  },
+  "invalid_reason_ids": {
+    "重复工单": [
+      "T-260061",
+      "T-260062"
+    ],
+    "测试/演练": [
+      "T-260063",
+      "T-260064"
+    ],
+    "短文本无信息": [
+      "T-260065",
+      "T-260066"
+    ],
+    "营销/机器人": [
+      "T-260067",
+      "T-260068"
+    ],
+    "证据缺失": [
+      "T-260069",
+      "T-260070"
+    ],
+    "越界非售后": [
+      "T-260071",
+      "T-260072"
+    ]
+  },
+  "cluster_counts": {
+    "I01": 8,
+    "I02": 6,
+    "I03": 6,
+    "I04": 7,
+    "I05": 5,
+    "I06": 6,
+    "I07": 5,
+    "I08": 4,
+    "I09": 6,
+    "I10": 5,
+    "I99": 2
+  },
+  "cluster_pct6": {
+    "I01": "13.333333%",
+    "I02": "10.000000%",
+    "I03": "10.000000%",
+    "I04": "11.666667%",
+    "I05": "8.333333%",
+    "I06": "10.000000%",
+    "I07": "8.333333%",
+    "I08": "6.666667%",
+    "I09": "10.000000%",
+    "I10": "8.333333%",
+    "I99": "3.333333%"
+  },
+  "cluster_ticket_ids": {
+    "I01": [
+      "T-260001",
+      "T-260002",
+      "T-260003",
+      "T-260004",
+      "T-260005",
+      "T-260006",
+      "T-260007",
+      "T-260008"
+    ],
+    "I02": [
+      "T-260009",
+      "T-260010",
+      "T-260011",
+      "T-260012",
+      "T-260013",
+      "T-260014"
+    ],
+    "I03": [
+      "T-260015",
+      "T-260016",
+      "T-260017",
+      "T-260018",
+      "T-260019",
+      "T-260020"
+    ],
+    "I04": [
+      "T-260021",
+      "T-260022",
+      "T-260023",
+      "T-260024",
+      "T-260025",
+      "T-260026",
+      "T-260027"
+    ],
+    "I05": [
+      "T-260028",
+      "T-260029",
+      "T-260030",
+      "T-260031",
+      "T-260032"
+    ],
+    "I06": [
+      "T-260033",
+      "T-260034",
+      "T-260035",
+      "T-260036",
+      "T-260037",
+      "T-260038"
+    ],
+    "I07": [
+      "T-260039",
+      "T-260040",
+      "T-260041",
+      "T-260042",
+      "T-260043"
+    ],
+    "I08": [
+      "T-260044",
+      "T-260045",
+      "T-260046",
+      "T-260047"
+    ],
+    "I09": [
+      "T-260048",
+      "T-260049",
+      "T-260050",
+      "T-260051",
+      "T-260052",
+      "T-260053"
+    ],
+    "I10": [
+      "T-260054",
+      "T-260055",
+      "T-260056",
+      "T-260057",
+      "T-260058"
+    ],
+    "I99": [
+      "T-260059",
+      "T-260060"
+    ]
+  },
+  "cluster_type_counts": {
+    "既有意图": 47,
+    "新意图": 11,
+    "兜底簇": 2
+  },
+  "candidate_stats": {
+    "N01": {
+      "name": "夜间漏尿与防漏场景",
+      "semantic": "夜间漏尿",
+      "ticket_count": 6,
+      "core_hits": 5,
+      "purity": 0.8333333333333334,
+      "purity_pct6": "83.333333%",
+      "users": 5,
+      "channels": 3,
+      "similarity": 0.62,
+      "split_votes": 3,
+      "merge_votes": 0,
+      "adjudication": "拆分",
+      "disposition": "接受为新意图",
+      "final_cluster": "I09"
+    },
+    "N02": {
+      "name": "直播赠品权益核销",
+      "semantic": "直播赠品",
+      "ticket_count": 5,
+      "core_hits": 5,
+      "purity": 1.0,
+      "purity_pct6": "100.000000%",
+      "users": 5,
+      "channels": 2,
+      "similarity": 0.64,
+      "split_votes": 2,
+      "merge_votes": 1,
+      "adjudication": "拆分",
+      "disposition": "接受为新意图",
+      "final_cluster": "I10"
+    },
+    "N03": {
+      "name": "换货差价补退",
+      "semantic": "换货差价",
+      "ticket_count": 5,
+      "core_hits": 4,
+      "purity": 0.8,
+      "purity_pct6": "80.000000%",
+      "users": 5,
+      "channels": 4,
+      "similarity": 0.82,
+      "split_votes": 1,
+      "merge_votes": 2,
+      "adjudication": "归并",
+      "disposition": "归并既有意图",
+      "final_cluster": "I04"
+    },
+    "N04": {
+      "name": "批次气味差异反馈",
+      "semantic": "批次气味",
+      "ticket_count": 4,
+      "core_hits": 3,
+      "purity": 0.75,
+      "purity_pct6": "75.000000%",
+      "users": 4,
+      "channels": 2,
+      "similarity": 0.58,
+      "split_votes": 2,
+      "merge_votes": 1,
+      "adjudication": "拆分",
+      "disposition": "证据不足拒绝",
+      "final_cluster": "I02"
+    }
+  },
+  "candidate_disposition_counts": {
+    "接受为新意图": 2,
+    "归并既有意图": 1,
+    "证据不足拒绝": 1
+  },
+  "channel_totals": {
+    "微信小程序商城": 20,
+    "天猫旗舰店": 15,
+    "抖音旗舰店": 11,
+    "京东自营店": 8,
+    "线下门店企微": 6
+  },
+  "channel_matrix": {
+    "I01": {
+      "微信小程序商城": 3,
+      "天猫旗舰店": 2,
+      "抖音旗舰店": 2,
+      "京东自营店": 1,
+      "线下门店企微": 0
+    },
+    "I02": {
+      "微信小程序商城": 0,
+      "天猫旗舰店": 3,
+      "抖音旗舰店": 0,
+      "京东自营店": 3,
+      "线下门店企微": 0
+    },
+    "I03": {
+      "微信小程序商城": 1,
+      "天猫旗舰店": 2,
+      "抖音旗舰店": 0,
+      "京东自营店": 2,
+      "线下门店企微": 1
+    },
+    "I04": {
+      "微信小程序商城": 3,
+      "天猫旗舰店": 2,
+      "抖音旗舰店": 1,
+      "京东自营店": 1,
+      "线下门店企微": 0
+    },
+    "I05": {
+      "微信小程序商城": 2,
+      "天猫旗舰店": 1,
+      "抖音旗舰店": 2,
+      "京东自营店": 0,
+      "线下门店企微": 0
+    },
+    "I06": {
+      "微信小程序商城": 2,
+      "天猫旗舰店": 1,
+      "抖音旗舰店": 1,
+      "京东自营店": 0,
+      "线下门店企微": 2
+    },
+    "I07": {
+      "微信小程序商城": 2,
+      "天猫旗舰店": 1,
+      "抖音旗舰店": 0,
+      "京东自营店": 1,
+      "线下门店企微": 1
+    },
+    "I08": {
+      "微信小程序商城": 2,
+      "天猫旗舰店": 1,
+      "抖音旗舰店": 0,
+      "京东自营店": 0,
+      "线下门店企微": 1
+    },
+    "I09": {
+      "微信小程序商城": 2,
+      "天猫旗舰店": 2,
+      "抖音旗舰店": 2,
+      "京东自营店": 0,
+      "线下门店企微": 0
+    },
+    "I10": {
+      "微信小程序商城": 2,
+      "天猫旗舰店": 0,
+      "抖音旗舰店": 3,
+      "京东自营店": 0,
+      "线下门店企微": 0
+    },
+    "I99": {
+      "微信小程序商城": 1,
+      "天猫旗舰店": 0,
+      "抖音旗舰店": 0,
+      "京东自营店": 0,
+      "线下门店企微": 1
+    }
+  },
+  "sku_totals": {
+    "NB-DB01": 14,
+    "NB-DB02": 10,
+    "MB-300": 6,
+    "BT-240": 7,
+    "FM-02": 7,
+    "ST-01": 5,
+    "CM-90": 6,
+    "LT-06": 5
+  },
+  "sku_matrix": {
+    "I01": {
+      "NB-DB01": 4,
+      "NB-DB02": 3,
+      "CM-90": 0,
+      "MB-300": 1,
+      "FM-02": 0,
+      "BT-240": 0,
+      "ST-01": 0,
+      "LT-06": 0
+    },
+    "I02": {
+      "NB-DB01": 1,
+      "NB-DB02": 0,
+      "CM-90": 0,
+      "MB-300": 0,
+      "FM-02": 1,
+      "BT-240": 4,
+      "ST-01": 0,
+      "LT-06": 0
+    },
+    "I03": {
+      "NB-DB01": 0,
+      "NB-DB02": 0,
+      "CM-90": 2,
+      "MB-300": 1,
+      "FM-02": 1,
+      "BT-240": 0,
+      "ST-01": 2,
+      "LT-06": 0
+    },
+    "I04": {
+      "NB-DB01": 2,
+      "NB-DB02": 2,
+      "CM-90": 1,
+      "MB-300": 0,
+      "FM-02": 1,
+      "BT-240": 1,
+      "ST-01": 0,
+      "LT-06": 0
+    },
+    "I05": {
+      "NB-DB01": 2,
+      "NB-DB02": 0,
+      "CM-90": 1,
+      "MB-300": 1,
+      "FM-02": 0,
+      "BT-240": 0,
+      "ST-01": 0,
+      "LT-06": 1
+    },
+    "I06": {
+      "NB-DB01": 0,
+      "NB-DB02": 0,
+      "CM-90": 0,
+      "MB-300": 1,
+      "FM-02": 3,
+      "BT-240": 1,
+      "ST-01": 1,
+      "LT-06": 0
+    },
+    "I07": {
+      "NB-DB01": 1,
+      "NB-DB02": 0,
+      "CM-90": 0,
+      "MB-300": 0,
+      "FM-02": 1,
+      "BT-240": 1,
+      "ST-01": 0,
+      "LT-06": 2
+    },
+    "I08": {
+      "NB-DB01": 1,
+      "NB-DB02": 0,
+      "CM-90": 1,
+      "MB-300": 1,
+      "FM-02": 0,
+      "BT-240": 0,
+      "ST-01": 1,
+      "LT-06": 0
+    },
+    "I09": {
+      "NB-DB01": 1,
+      "NB-DB02": 5,
+      "CM-90": 0,
+      "MB-300": 0,
+      "FM-02": 0,
+      "BT-240": 0,
+      "ST-01": 0,
+      "LT-06": 0
+    },
+    "I10": {
+      "NB-DB01": 2,
+      "NB-DB02": 0,
+      "CM-90": 1,
+      "MB-300": 1,
+      "FM-02": 0,
+      "BT-240": 0,
+      "ST-01": 0,
+      "LT-06": 1
+    },
+    "I99": {
+      "NB-DB01": 0,
+      "NB-DB02": 0,
+      "CM-90": 0,
+      "MB-300": 0,
+      "FM-02": 0,
+      "BT-240": 0,
+      "ST-01": 1,
+      "LT-06": 1
+    }
+  },
+  "top_sku_pairs": [
+    {
+      "cluster": "I09",
+      "cluster_name": "夜间漏尿与防漏场景",
+      "sku": "NB-DB02",
+      "sku_name": "纸尿裤夜用NB",
+      "count": 5,
+      "share": 0.8333333333333334,
+      "refund": 0.0
+    },
+    {
+      "cluster": "I02",
+      "cluster_name": "产品质量与破损瑕疵",
+      "sku": "BT-240",
+      "sku_name": "PPSU奶瓶240ml",
+      "count": 4,
+      "share": 0.6666666666666666,
+      "refund": 258.0
+    },
+    {
+      "cluster": "I01",
+      "cluster_name": "尺码选择与穿戴适配",
+      "sku": "NB-DB01",
+      "sku_name": "纸尿裤日用NB",
+      "count": 4,
+      "share": 0.5,
+      "refund": 0.0
+    },
+    {
+      "cluster": "I06",
+      "cluster_name": "使用方法与操作指导",
+      "sku": "FM-02",
+      "sku_name": "辅食机",
+      "count": 3,
+      "share": 0.5,
+      "refund": 0.0
+    },
+    {
+      "cluster": "I01",
+      "cluster_name": "尺码选择与穿戴适配",
+      "sku": "NB-DB02",
+      "sku_name": "纸尿裤夜用NB",
+      "count": 3,
+      "share": 0.375,
+      "refund": 0.0
+    },
+    {
+      "cluster": "I10",
+      "cluster_name": "直播赠品权益核销",
+      "sku": "NB-DB01",
+      "sku_name": "纸尿裤日用NB",
+      "count": 2,
+      "share": 0.4,
+      "refund": 0.0
+    },
+    {
+      "cluster": "I07",
+      "cluster_name": "成分安全与适用年龄",
+      "sku": "LT-06",
+      "sku_name": "婴儿洗衣液",
+      "count": 2,
+      "share": 0.4,
+      "refund": 0.0
+    },
+    {
+      "cluster": "I05",
+      "cluster_name": "价格优惠与活动规则",
+      "sku": "NB-DB01",
+      "sku_name": "纸尿裤日用NB",
+      "count": 2,
+      "share": 0.4,
+      "refund": 25.0
+    }
+  ],
+  "refund_requested_total": 681.0,
+  "refund_paid_total": 244.0,
+  "refund_pending_total": 233.0,
+  "refund_rejected_total": 204.0,
+  "refund_positive_ticket_count": 14,
+  "boundary_counts": {
+    "duplicate_invalid_exact": 1,
+    "duplicate_valid_after": 1,
+    "text_valid_exact": 1,
+    "text_invalid_below": 2,
+    "robot_valid_below": 1,
+    "robot_invalid_exact": 1
+  },
+  "ticket_date_min": "2026-01-05",
+  "ticket_date_max": "2026-03-30",
+  "cluster_share_stdev": 0.026208179770229885,
+  "tid": "7709037347878915903",
+  "generated_date": "2026-12-03",
+  "quarter_start": "2026-01-01",
+  "quarter_end": "2026-03-31",
+  "rules": {
+    "duplicate_invalid_minutes": 1440,
+    "text_min_chars": 10,
+    "robot_invalid_score": 0.9,
+    "candidate_min_tickets": 5,
+    "candidate_min_purity": 0.8,
+    "candidate_min_users": 4,
+    "candidate_min_channels": 2,
+    "merge_similarity_threshold": 0.8
+  },
+  "row_summary": {
+    "T-260001": {
+      "channel": "微信小程序商城",
+      "sku": "NB-DB01",
+      "semantic": "尺码适配",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I01",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260002": {
+      "channel": "天猫旗舰店",
+      "sku": "NB-DB01",
+      "semantic": "尺码适配",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I01",
+      "boundary_note": "重复间隔1441分钟，超过窗口按有效",
+      "refund_requested": 0.0
+    },
+    "T-260003": {
+      "channel": "抖音旗舰店",
+      "sku": "NB-DB02",
+      "semantic": "尺码适配",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I01",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260004": {
+      "channel": "微信小程序商城",
+      "sku": "NB-DB01",
+      "semantic": "尺码适配",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I01",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260005": {
+      "channel": "天猫旗舰店",
+      "sku": "NB-DB02",
+      "semantic": "尺码适配",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I01",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260006": {
+      "channel": "抖音旗舰店",
+      "sku": "NB-DB01",
+      "semantic": "尺码适配",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I01",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260007": {
+      "channel": "京东自营店",
+      "sku": "NB-DB02",
+      "semantic": "尺码适配",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I01",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260008": {
+      "channel": "微信小程序商城",
+      "sku": "MB-300",
+      "semantic": "尺码适配",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I01",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260009": {
+      "channel": "天猫旗舰店",
+      "sku": "BT-240",
+      "semantic": "质量瑕疵",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I02",
+      "boundary_note": "常规样本",
+      "refund_requested": 129.0
+    },
+    "T-260010": {
+      "channel": "京东自营店",
+      "sku": "NB-DB01",
+      "semantic": "质量瑕疵",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I02",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260011": {
+      "channel": "天猫旗舰店",
+      "sku": "BT-240",
+      "semantic": "批次气味",
+      "candidate": "N04",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I02",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260012": {
+      "channel": "京东自营店",
+      "sku": "BT-240",
+      "semantic": "批次气味",
+      "candidate": "N04",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I02",
+      "boundary_note": "常规样本",
+      "refund_requested": 129.0
+    },
+    "T-260013": {
+      "channel": "天猫旗舰店",
+      "sku": "FM-02",
+      "semantic": "批次气味",
+      "candidate": "N04",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I02",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260014": {
+      "channel": "京东自营店",
+      "sku": "BT-240",
+      "semantic": "批次气味",
+      "candidate": "N04",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I02",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260015": {
+      "channel": "京东自营店",
+      "sku": "ST-01",
+      "semantic": "物流履约",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I03",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260016": {
+      "channel": "天猫旗舰店",
+      "sku": "CM-90",
+      "semantic": "物流履约",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I03",
+      "boundary_note": "常规样本",
+      "refund_requested": 50.0
+    },
+    "T-260017": {
+      "channel": "微信小程序商城",
+      "sku": "MB-300",
+      "semantic": "物流履约",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I03",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260018": {
+      "channel": "京东自营店",
+      "sku": "ST-01",
+      "semantic": "物流履约",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I03",
+      "boundary_note": "常规样本",
+      "refund_requested": 80.0
+    },
+    "T-260019": {
+      "channel": "天猫旗舰店",
+      "sku": "CM-90",
+      "semantic": "物流履约",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I03",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260020": {
+      "channel": "线下门店企微",
+      "sku": "FM-02",
+      "semantic": "物流履约",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I03",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260021": {
+      "channel": "微信小程序商城",
+      "sku": "NB-DB01",
+      "semantic": "退换退款",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I04",
+      "boundary_note": "常规样本",
+      "refund_requested": 69.0
+    },
+    "T-260022": {
+      "channel": "天猫旗舰店",
+      "sku": "NB-DB02",
+      "semantic": "退换退款",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I04",
+      "boundary_note": "常规样本",
+      "refund_requested": 79.0
+    },
+    "T-260023": {
+      "channel": "微信小程序商城",
+      "sku": "NB-DB01",
+      "semantic": "换货差价",
+      "candidate": "N03",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I04",
+      "boundary_note": "常规样本",
+      "refund_requested": 30.0
+    },
+    "T-260024": {
+      "channel": "天猫旗舰店",
+      "sku": "NB-DB02",
+      "semantic": "换货差价",
+      "candidate": "N03",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I04",
+      "boundary_note": "常规样本",
+      "refund_requested": 20.0
+    },
+    "T-260025": {
+      "channel": "抖音旗舰店",
+      "sku": "CM-90",
+      "semantic": "换货差价",
+      "candidate": "N03",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I04",
+      "boundary_note": "常规样本",
+      "refund_requested": 15.0
+    },
+    "T-260026": {
+      "channel": "微信小程序商城",
+      "sku": "BT-240",
+      "semantic": "换货差价",
+      "candidate": "N03",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I04",
+      "boundary_note": "常规样本",
+      "refund_requested": 25.0
+    },
+    "T-260027": {
+      "channel": "京东自营店",
+      "sku": "FM-02",
+      "semantic": "换货差价",
+      "candidate": "N03",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I04",
+      "boundary_note": "常规样本",
+      "refund_requested": 10.0
+    },
+    "T-260028": {
+      "channel": "抖音旗舰店",
+      "sku": "NB-DB01",
+      "semantic": "活动优惠",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I05",
+      "boundary_note": "常规样本",
+      "refund_requested": 10.0
+    },
+    "T-260029": {
+      "channel": "微信小程序商城",
+      "sku": "LT-06",
+      "semantic": "活动优惠",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I05",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260030": {
+      "channel": "天猫旗舰店",
+      "sku": "CM-90",
+      "semantic": "活动优惠",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I05",
+      "boundary_note": "常规样本",
+      "refund_requested": 20.0
+    },
+    "T-260031": {
+      "channel": "抖音旗舰店",
+      "sku": "MB-300",
+      "semantic": "活动优惠",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I05",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260032": {
+      "channel": "微信小程序商城",
+      "sku": "NB-DB01",
+      "semantic": "活动优惠",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I05",
+      "boundary_note": "常规样本",
+      "refund_requested": 15.0
+    },
+    "T-260033": {
+      "channel": "微信小程序商城",
+      "sku": "FM-02",
+      "semantic": "使用指导",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I06",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260034": {
+      "channel": "线下门店企微",
+      "sku": "FM-02",
+      "semantic": "使用指导",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I06",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260035": {
+      "channel": "天猫旗舰店",
+      "sku": "BT-240",
+      "semantic": "使用指导",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I06",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260036": {
+      "channel": "抖音旗舰店",
+      "sku": "ST-01",
+      "semantic": "使用指导",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I06",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260037": {
+      "channel": "微信小程序商城",
+      "sku": "MB-300",
+      "semantic": "使用指导",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I06",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260038": {
+      "channel": "线下门店企微",
+      "sku": "FM-02",
+      "semantic": "使用指导",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I06",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260039": {
+      "channel": "微信小程序商城",
+      "sku": "LT-06",
+      "semantic": "安全适用",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I07",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260040": {
+      "channel": "天猫旗舰店",
+      "sku": "LT-06",
+      "semantic": "安全适用",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I07",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260041": {
+      "channel": "京东自营店",
+      "sku": "BT-240",
+      "semantic": "安全适用",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I07",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260042": {
+      "channel": "线下门店企微",
+      "sku": "NB-DB01",
+      "semantic": "安全适用",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I07",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260043": {
+      "channel": "微信小程序商城",
+      "sku": "FM-02",
+      "semantic": "安全适用",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I07",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260044": {
+      "channel": "微信小程序商城",
+      "sku": "ST-01",
+      "semantic": "账户发票",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I08",
+      "boundary_note": "标准化字数恰为10，按有效",
+      "refund_requested": 0.0
+    },
+    "T-260045": {
+      "channel": "天猫旗舰店",
+      "sku": "CM-90",
+      "semantic": "账户发票",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I08",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260046": {
+      "channel": "线下门店企微",
+      "sku": "NB-DB01",
+      "semantic": "账户发票",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I08",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260047": {
+      "channel": "微信小程序商城",
+      "sku": "MB-300",
+      "semantic": "账户发票",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I08",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260048": {
+      "channel": "抖音旗舰店",
+      "sku": "NB-DB02",
+      "semantic": "夜间漏尿",
+      "candidate": "N01",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I09",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260049": {
+      "channel": "微信小程序商城",
+      "sku": "NB-DB02",
+      "semantic": "夜间漏尿",
+      "candidate": "N01",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I09",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260050": {
+      "channel": "天猫旗舰店",
+      "sku": "NB-DB02",
+      "semantic": "夜间漏尿",
+      "candidate": "N01",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I09",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260051": {
+      "channel": "抖音旗舰店",
+      "sku": "NB-DB02",
+      "semantic": "夜间漏尿",
+      "candidate": "N01",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I09",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260052": {
+      "channel": "微信小程序商城",
+      "sku": "NB-DB02",
+      "semantic": "夜间漏尿",
+      "candidate": "N01",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I09",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260053": {
+      "channel": "天猫旗舰店",
+      "sku": "NB-DB01",
+      "semantic": "夜间漏尿",
+      "candidate": "N01",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I09",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260054": {
+      "channel": "抖音旗舰店",
+      "sku": "NB-DB01",
+      "semantic": "直播赠品",
+      "candidate": "N02",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I10",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260055": {
+      "channel": "抖音旗舰店",
+      "sku": "CM-90",
+      "semantic": "直播赠品",
+      "candidate": "N02",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I10",
+      "boundary_note": "营销得分0.89，未达0.90阈值按有效",
+      "refund_requested": 0.0
+    },
+    "T-260056": {
+      "channel": "微信小程序商城",
+      "sku": "NB-DB01",
+      "semantic": "直播赠品",
+      "candidate": "N02",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I10",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260057": {
+      "channel": "抖音旗舰店",
+      "sku": "MB-300",
+      "semantic": "直播赠品",
+      "candidate": "N02",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I10",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260058": {
+      "channel": "微信小程序商城",
+      "sku": "LT-06",
+      "semantic": "直播赠品",
+      "candidate": "N02",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I10",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260059": {
+      "channel": "线下门店企微",
+      "sku": "LT-06",
+      "semantic": "零散杂项",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I99",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260060": {
+      "channel": "微信小程序商城",
+      "sku": "ST-01",
+      "semantic": "零散杂项",
+      "candidate": "",
+      "invalid_reason": "有效",
+      "valid": 1,
+      "final_cluster": "I99",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260061": {
+      "channel": "微信小程序商城",
+      "sku": "NB-DB01",
+      "semantic": "尺码适配",
+      "candidate": "",
+      "invalid_reason": "重复工单",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260062": {
+      "channel": "京东自营店",
+      "sku": "NB-DB01",
+      "semantic": "质量瑕疵",
+      "candidate": "",
+      "invalid_reason": "重复工单",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "重复间隔恰为1440分钟，按规则无效",
+      "refund_requested": 0.0
+    },
+    "T-260063": {
+      "channel": "京东自营店",
+      "sku": "LT-06",
+      "semantic": "账户发票",
+      "candidate": "",
+      "invalid_reason": "测试/演练",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260064": {
+      "channel": "线下门店企微",
+      "sku": "LT-06",
+      "semantic": "物流履约",
+      "candidate": "",
+      "invalid_reason": "测试/演练",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260065": {
+      "channel": "微信小程序商城",
+      "sku": "LT-06",
+      "semantic": "零散杂项",
+      "candidate": "",
+      "invalid_reason": "短文本无信息",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "标准化字数9，低于阈值无效",
+      "refund_requested": 0.0
+    },
+    "T-260066": {
+      "channel": "天猫旗舰店",
+      "sku": "LT-06",
+      "semantic": "零散杂项",
+      "candidate": "",
+      "invalid_reason": "短文本无信息",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "标准化字数9，低于阈值无效",
+      "refund_requested": 0.0
+    },
+    "T-260067": {
+      "channel": "抖音旗舰店",
+      "sku": "LT-06",
+      "semantic": "活动优惠",
+      "candidate": "",
+      "invalid_reason": "营销/机器人",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260068": {
+      "channel": "京东自营店",
+      "sku": "LT-06",
+      "semantic": "活动优惠",
+      "candidate": "",
+      "invalid_reason": "营销/机器人",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "营销得分恰为0.90，按无效",
+      "refund_requested": 0.0
+    },
+    "T-260069": {
+      "channel": "线下门店企微",
+      "sku": "LT-06",
+      "semantic": "质量瑕疵",
+      "candidate": "",
+      "invalid_reason": "证据缺失",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260070": {
+      "channel": "微信小程序商城",
+      "sku": "LT-06",
+      "semantic": "物流履约",
+      "candidate": "",
+      "invalid_reason": "证据缺失",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260071": {
+      "channel": "天猫旗舰店",
+      "sku": "LT-06",
+      "semantic": "零散杂项",
+      "candidate": "",
+      "invalid_reason": "越界非售后",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    },
+    "T-260072": {
+      "channel": "抖音旗舰店",
+      "sku": "LT-06",
+      "semantic": "零散杂项",
+      "candidate": "",
+      "invalid_reason": "越界非售后",
+      "valid": 0,
+      "final_cluster": "排除",
+      "boundary_note": "常规样本",
+      "refund_requested": 0.0
+    }
+  },
+  "closure_differences": {
+    "cleaning_count": 0.0,
+    "cluster_count": 0.0,
+    "refund_bridge": 0.0,
+    "row_refund_bridge_sum": 0.0,
+    "channel_cross": 0.0,
+    "sku_cross": 0.0,
+    "candidate_dispositions": 0.0
+  },
+  "formula_count": 2882,
+  "formula_cached_count": 2882,
+  "formula_readback_errors": 0,
+  "formula_semantics_max_error": 0.0,
+  "formula_semantics_errors": 0,
+  "deliverable_sheet_count": 9,
+  "deliverable_sheets": [
+    "复盘结论总览",
+    "工单清洗复算",
+    "候选工单逐项判定",
+    "新意图候选判定",
+    "聚类分布统计",
+    "渠道交叉统计",
+    "SKU关联分析",
+    "退款金额勾稽",
+    "口径说明与快照"
+  ],
+  "percentage_precision": 6,
+  "money_rounding": "Decimal+ROUND_HALF_UP, 2dp",
+  "brand_scan_hits": []
+}

@@ -1,0 +1,138 @@
+{
+ "change_id": "CATMIG-20260410-01",
+ "brand": "棉朵BloomBaby",
+ "base_version": "v2025.11.18",
+ "target_version": "v2026.04.10",
+ "snapshot_id": "SNAP-CATMIG-20260409-2230",
+ "scope": {
+  "candidate_skus": 480,
+  "eligible_skus": 462,
+  "quarantined_skus": 18,
+  "eligible_pct": 96.3,
+  "quarantine_pct": 3.8,
+  "source_leaf_count": 6,
+  "target_leaf_count": 7,
+  "mapping_groups": 5,
+  "directed_mapping_edges": 8,
+  "auto_assigned_skus": 477,
+  "ambiguous_skus": 3
+ },
+ "mapping_type_skus": {
+  "一对一": 204,
+  "一对多": 156,
+  "多对一": 120
+ },
+ "target_counts": {
+  "assigned": {
+   "N110201": 140,
+   "N130101": 55,
+   "N130102": 37,
+   "N140101": 120,
+   "N150201": 64,
+   "N160101": 33,
+   "N160202": 28
+  },
+  "eligible": {
+   "N110201": 137,
+   "N130101": 54,
+   "N130102": 35,
+   "N140101": 115,
+   "N150201": 62,
+   "N160101": 32,
+   "N160202": 27
+  }
+ },
+ "quarantine": {
+  "total": 18,
+  "by_reason": {
+   "条件必填属性缺失": 6,
+   "EAN-13校验位错误": 2,
+   "枚举/单位值非法": 4,
+   "存在未关闭版本冲突": 1,
+   "一对多映射歧义待人工判定": 3,
+   "条码跨SKU重复": 2
+  },
+  "links": 70
+ },
+ "barcode": {
+  "algorithm": "EAN-13前12位奇数位权重1、偶数位权重3；校验位=(10-加权和%10)%10",
+  "rows": 480,
+  "checkdigit_valid_rows": 478,
+  "checkdigit_invalid_rows": 2,
+  "duplicate_involved_rows": 2,
+  "unique_barcode_strings": 479
+ },
+ "channels": {
+  "dimension_count": 5,
+  "total_links": 1934,
+  "eligible_links": 1864,
+  "quarantined_links": 70,
+  "total_checks": 9320,
+  "canary_links": 94,
+  "canary_checks": 470
+ },
+ "waves": [
+  {
+   "wave": "W0金丝雀",
+   "skus": 24,
+   "links": 94,
+   "checks": 470
+  },
+  {
+   "wave": "W1",
+   "skus": 180,
+   "links": 851,
+   "checks": 4255
+  },
+  {
+   "wave": "W2",
+   "skus": 180,
+   "links": 685,
+   "checks": 3425
+  },
+  {
+   "wave": "W3",
+   "skus": 78,
+   "links": 234,
+   "checks": 1170
+  },
+  {
+   "wave": "Q隔离",
+   "skus": 18,
+   "links": 70,
+   "checks": 350
+  }
+ ],
+ "attributes": {
+  "target_templates": 7,
+  "attribute_definitions": 97,
+  "required_definitions": 50,
+  "conditional_definitions": 13,
+  "optional_definitions": 34,
+  "required_slots": 3489,
+  "conditional_slots": 889,
+  "optional_slots": 2286,
+  "total_slots": 6664,
+  "transformed_slots": 1931,
+  "direct_or_rename_slots": 2447,
+  "remap_rules": 25
+ },
+ "versioning": {
+  "new_version_records": 462,
+  "baseline_snapshot_rows": 480,
+  "audit_events": 1848,
+  "audit_event_formula": "462×4=1848",
+  "approval_nodes": 6,
+  "rto_minutes_max": 20,
+  "rehearsal_restore_minutes": 18,
+  "rpo": 0
+ },
+ "rehearsal": {
+  "canary_skus": 24,
+  "canary_links": 94,
+  "checks": 470,
+  "first_pass_passed": 465,
+  "final_passed": 470,
+  "reindex_minutes": 8
+ }
+}

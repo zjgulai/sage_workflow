@@ -1,0 +1,141 @@
+{
+  "tid": "7709037467600785188",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "scenario": "双12大促履约保障整改专项（事件驱动·峰值保障·日粒度跟踪）",
+  "wave": "wave_84",
+  "priority": "P2",
+  "as_of": "2026-11-24",
+  "rect_window": "2026-11-25~2026-11-30",
+  "svc_window": "2026-11-28~2026-12-13(16天)",
+  "act_window": "2026-12-01~2026-12-13(13天)",
+  "peak_date": "2026-12-12",
+  "retro_date": "2026-12-16",
+  "counts": {
+    "warehouses": 4,
+    "carriers": 6,
+    "products": 3,
+    "routes": 5,
+    "forecast_rows": 195,
+    "assignments": 8,
+    "measures": 34,
+    "emergency_plans": 7,
+    "monitor_metrics": 8
+  },
+  "peak": {
+    "peak_day_orders": 318000,
+    "peak_day_pieces": 916960,
+    "period_orders": 2982840,
+    "period_pieces": 8601080,
+    "route_peak_pieces": {
+      "RT01": 276480,
+      "RT02": 105640,
+      "RT03": 245280,
+      "RT04": 213120,
+      "RT05": 76440
+    },
+    "route_peak_orders": {
+      "RT01": 96000,
+      "RT02": 38000,
+      "RT03": 84000,
+      "RT04": 72000,
+      "RT05": 28000
+    }
+  },
+  "capacity": {
+    "contract_total": 770000,
+    "added_total": 162000,
+    "post_total": 932000,
+    "overall_coverage": 1.016402,
+    "pre_coverage_overall": 0.839731,
+    "vehicles_added": 56,
+    "headcount_added": 145,
+    "temp_hubs": 10,
+    "demand_total": 916960,
+    "gap_total": -15040
+  },
+  "status": {
+    "counts": {
+      "绿": 4,
+      "黄": 3,
+      "红": 1
+    },
+    "per_assignment": {
+      "A01": "绿",
+      "A02": "绿",
+      "A03": "黄",
+      "A04": "绿",
+      "A05": "黄",
+      "A06": "绿",
+      "A07": "黄",
+      "A08": "红"
+    },
+    "coverage": {
+      "A01": 1.060957,
+      "A02": 1.030816,
+      "A03": 0.993942,
+      "A04": 1.076321,
+      "A05": 0.978474,
+      "A06": 1.040814,
+      "A07": 0.96972,
+      "A08": 0.852957
+    },
+    "pre_coverage": {
+      "A01": 0.843943,
+      "A02": 0.904225,
+      "A03": 0.870882,
+      "A04": 0.815395,
+      "A05": 0.842574,
+      "A06": 0.836063,
+      "A07": 0.834168,
+      "A08": 0.758765
+    }
+  },
+  "budget": {
+    "vehicle_fee": 3404800,
+    "labor_fee": 649600,
+    "hub_fee": 1536000,
+    "total_fee": 5590400,
+    "svc_days": 16,
+    "rates": {
+      "vehicle": 3800,
+      "labor": 280,
+      "hub": 9600
+    }
+  },
+  "attachments": [
+    "附件01_双12履约保障任务总账.xlsx",
+    "附件02_峰值订单预测台账.xlsx",
+    "附件03_承运商运力与增配申报底表.xlsx",
+    "附件04_冷链辅食温控与逆向退货保障规范.xlsx",
+    "附件05_大促日监控指标与红黄绿判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_双12大促承运商履约保障整改计划.xlsx",
+  "assertions": {
+    "forecast_rows_eq_195": true,
+    "routes_eq_5": true,
+    "carriers_eq_6": true,
+    "products_eq_3": true,
+    "assignments_eq_8": true,
+    "measures_eq_34": true,
+    "plans_eq_7": true,
+    "act_days_eq_13": true,
+    "svc_days_eq_16": true,
+    "peak_date_is_1212": true,
+    "demand_sum_eq_peak_pieces": true,
+    "share_closure_per_route": true,
+    "status_distribution": true,
+    "all_pre_coverage_below_1": true,
+    "red_assignment_exists": true,
+    "green_exists": true,
+    "overall_cov_above_1": true,
+    "budget_reconcile_zero": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 567,
+    "cached_formula_nodes": 567,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "tid": "7709037498102075172",
+  "entity": "棉朵BloomBaby",
+  "company": "棉朵（上海）母婴科技有限公司",
+  "generated": "2026-12-05",
+  "monitor_window": "2026-12-10 20:00 ~ 2026-12-13 00:00",
+  "hours": 52,
+  "platforms": 3,
+  "skus": 30,
+  "cells": 75,
+  "records": 3900,
+  "live_sessions": 4,
+  "target_gmv": 10800000.0,
+  "actual_gmv": 11680429.79,
+  "overall_ach": 1.081521,
+  "time_gap": 0.081521,
+  "gap_total": 0.0,
+  "over_total": 880429.79,
+  "orders": 119944,
+  "visitors": 3133975,
+  "aov": 97.38,
+  "cvr": 0.038272,
+  "coupon": 564151.41,
+  "coupon_rate": 0.048299,
+  "refund": 426636.11,
+  "refund_rate": 0.036526,
+  "cons": 140922,
+  "alert_counts": {
+    "红色预警": 7,
+    "绿色正常": 55,
+    "黄色预警": 13
+  },
+  "risk_counts": {
+    "高": 2,
+    "低": 22,
+    "中": 6
+  },
+  "anomaly_hours": {
+    "18": "骤降异常",
+    "21": "放量异常",
+    "25": "放量异常"
+  },
+  "plat_anomaly_count": 7,
+  "sellout_sku": "MILK-01",
+  "sellout_stock": 612,
+  "sellout_remain": 0,
+  "sellout_cell_ach": {
+    "TM": 0.781111,
+    "JD": 0.743713
+  },
+  "max_gap_cell": "CELL-001",
+  "max_gap_amount": 49906.74,
+  "min_ach_cell": "CELL-002",
+  "min_ach": 0.743713,
+  "platform_metrics": {
+    "天猫": {
+      "tgt": 5880000.0,
+      "act": 6182214.67,
+      "ach": 1.051397,
+      "contrib": 0.52928,
+      "alert": "绿色正常"
+    },
+    "京东": {
+      "tgt": 3600000.0,
+      "act": 3766626.01,
+      "ach": 1.046285,
+      "contrib": 0.322473,
+      "alert": "绿色正常"
+    },
+    "抖音": {
+      "tgt": 1320000.0,
+      "act": 1731589.11,
+      "ach": 1.31181,
+      "contrib": 0.148247,
+      "alert": "绿色正常"
+    }
+  },
+  "attachments": [
+    "附件01_双12监控任务书与指标口径.xlsx",
+    "附件02_活动SKU主数据与库存盘点表.xlsx",
+    "附件03_平台监控单元与目标分解.xlsx",
+    "附件04_小时采集监控明细.xlsx",
+    "附件05_直播排期与预警判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_双12活动销售进度监控底稿.xlsx",
+  "assertions": {
+    "hours_eq_52": true,
+    "platforms_eq_3": true,
+    "skus_eq_30": true,
+    "cells_eq_75": true,
+    "records_eq_3900": true,
+    "target_eq_10800000": true,
+    "sku_target_sum_eq_grand": true,
+    "cell_target_sum_eq_grand": true,
+    "hour_target_sum_eq_grand": true,
+    "hour_ppm_sum_eq_1m": true,
+    "plat_hour_target_sum_eq_grand": true,
+    "detail_gmv_eq_cell_sum": true,
+    "detail_gmv_eq_plat_sum": true,
+    "detail_gmv_eq_sku_sum": true,
+    "detail_gmv_eq_hour_sum": true,
+    "orders_closure": true,
+    "cons_closure": true,
+    "sellout_cons_eq_stock": true,
+    "sellout_remain_zero": true,
+    "sellout_cells_red": true,
+    "alert_counts_sum_75": true,
+    "risk_counts_sum_30": true,
+    "red_exists": true,
+    "yellow_exists": true,
+    "green_exists": true,
+    "high_risk_exists": true,
+    "mid_risk_exists": true,
+    "low_risk_exists": true,
+    "anomaly_hours_ge3": true,
+    "plat_anomaly_ge5": true,
+    "closure_13_pass": true,
+    "ach_in_range": true,
+    "boundary_no_tie_alert": true,
+    "boundary_no_tie_risk": true,
+    "banned_token_scan_clean": true,
+    "amount_recon_diff_zero": true
+  },
+  "formula_verification": {
+    "formula_nodes": 15543,
+    "cached_formula_nodes": 15543,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

@@ -1,0 +1,239 @@
+{
+ "tid": "7709037414815567658",
+ "check_date": "2025-12-23",
+ "check_date_weekday": "周二",
+ "scenario": "棉朵BloomBaby供应商来料检验报告批量核验（8份/6品类/6供应商/8批次）",
+ "reports_total": 8,
+ "verdict": {
+  "通过": 2,
+  "不通过": 6
+ },
+ "product": {
+  "合格": 1,
+  "不合格": 2,
+  "待判定": 5
+ },
+ "anomaly": {
+  "依据过期": 1,
+  "项目缺失": 2,
+  "要素缺失": 1,
+  "结论不符": 1,
+  "时效超期": 1
+ },
+ "disposition": {
+  "准予放行": 1,
+  "退回供应商按现行标准GB 10765-2021重新送检": 1,
+  "补测缺项后复核，合格前不予放行": 2,
+  "报告退回补正（签章日期缺失，责任方：检测机构）": 1,
+  "报告不予采信，按检测结果判产品不合格退回并升级供应商质量异常": 1,
+  "退回供应商（产品不合格）": 1,
+  "退回供应商重新送检（检验日期超有效期）": 1
+ },
+ "timeliness": {
+  "arrival_max_days": 90,
+  "valid_days": 120,
+  "valid_floor": "2025-08-25",
+  "intervals": {
+   "IR-2025-1187": 81,
+   "IR-2025-1192": 65,
+   "IR-2025-1205": 43,
+   "IR-2025-1211": 54,
+   "IR-2025-1218": 79,
+   "IR-2025-1223": 30,
+   "IR-2025-1230": 126,
+   "IR-2025-1241": 27
+  },
+  "fail": [
+   "IR-2025-1230"
+  ]
+ },
+ "coverage": {
+  "IR-2025-1187": "7/7",
+  "IR-2025-1192": "7/7",
+  "IR-2025-1205": "5/6",
+  "IR-2025-1211": "4/4",
+  "IR-2025-1218": "10/10",
+  "IR-2025-1223": "7/7",
+  "IR-2025-1230": "5/5",
+  "IR-2025-1241": "6/7"
+ },
+ "element_fail": [
+  "IR-2025-1211"
+ ],
+ "basis_fail": [
+  "IR-2025-1192"
+ ],
+ "conclusion_mismatch": [
+  "IR-2025-1218"
+ ],
+ "per_report": {
+  "IR-2025-1187": {
+   "batch": "LB-2025-1201",
+   "sku": "BB-DP-M",
+   "cat": "纸尿裤",
+   "basis": "GB/T 28004-2011",
+   "basis_status": "现行有效",
+   "tested": 7,
+   "required": 7,
+   "missing_items": [],
+   "bad_items": [],
+   "declared": "合格",
+   "expected": "合格",
+   "interval_days": 81,
+   "valid_until": "2026-01-18",
+   "verdict": "通过",
+   "anomaly": null,
+   "product": "合格",
+   "disp": "准予放行"
+  },
+  "IR-2025-1192": {
+   "batch": "LB-2025-1202",
+   "sku": "BB-MF-3S",
+   "cat": "奶粉",
+   "basis": "GB 10765-2010",
+   "basis_status": "已废止",
+   "tested": 7,
+   "required": 7,
+   "missing_items": [],
+   "bad_items": [],
+   "declared": "合格",
+   "expected": "合格",
+   "interval_days": 65,
+   "valid_until": "2026-02-05",
+   "verdict": "不通过",
+   "anomaly": "依据过期",
+   "product": "待判定",
+   "disp": "退回供应商按现行标准GB 10765-2021重新送检"
+  },
+  "IR-2025-1205": {
+   "batch": "LB-2025-1203",
+   "sku": "BB-SP-B",
+   "cat": "辅食",
+   "basis": "GB 10769-2021",
+   "basis_status": "现行有效",
+   "tested": 5,
+   "required": 6,
+   "missing_items": [
+    "SP-VC"
+   ],
+   "bad_items": [],
+   "declared": "合格",
+   "expected": "合格",
+   "interval_days": 43,
+   "valid_until": "2026-03-02",
+   "verdict": "不通过",
+   "anomaly": "项目缺失",
+   "product": "待判定",
+   "disp": "补测缺项后复核，合格前不予放行"
+  },
+  "IR-2025-1211": {
+   "batch": "LB-2025-1204",
+   "sku": "BB-WI-L",
+   "cat": "洗护",
+   "basis": "GB/T 27728-2011",
+   "basis_status": "现行有效",
+   "tested": 4,
+   "required": 4,
+   "missing_items": [],
+   "bad_items": [],
+   "declared": "合格",
+   "expected": "合格",
+   "interval_days": 54,
+   "valid_until": "2026-02-22",
+   "verdict": "不通过",
+   "anomaly": "要素缺失",
+   "product": "待判定",
+   "disp": "报告退回补正（签章日期缺失，责任方：检测机构）"
+  },
+  "IR-2025-1218": {
+   "batch": "LB-2025-1205",
+   "sku": "BB-TY-R",
+   "cat": "玩具",
+   "basis": "GB 6675.2-2014",
+   "basis_status": "现行有效",
+   "tested": 10,
+   "required": 10,
+   "missing_items": [],
+   "bad_items": [
+    [
+     "铅",
+     95
+    ]
+   ],
+   "declared": "合格",
+   "expected": "不合格",
+   "interval_days": 79,
+   "valid_until": "2026-01-26",
+   "verdict": "不通过",
+   "anomaly": "结论不符",
+   "product": "不合格",
+   "disp": "报告不予采信，按检测结果判产品不合格退回并升级供应商质量异常"
+  },
+  "IR-2025-1223": {
+   "batch": "LB-2025-1206",
+   "sku": "BB-MF-2S",
+   "cat": "奶粉",
+   "basis": "GB 10765-2021",
+   "basis_status": "现行有效",
+   "tested": 7,
+   "required": 7,
+   "missing_items": [],
+   "bad_items": [
+    [
+     "蛋白质",
+     11.6
+    ]
+   ],
+   "declared": "不合格",
+   "expected": "不合格",
+   "interval_days": 30,
+   "valid_until": "2026-03-20",
+   "verdict": "通过",
+   "anomaly": null,
+   "product": "不合格",
+   "disp": "退回供应商（产品不合格）"
+  },
+  "IR-2025-1230": {
+   "batch": "LB-2025-1207",
+   "sku": "BB-SE-C",
+   "cat": "出行装备",
+   "basis": "GB 27887-2014",
+   "basis_status": "现行有效",
+   "tested": 5,
+   "required": 5,
+   "missing_items": [],
+   "bad_items": [],
+   "declared": "合格",
+   "expected": "合格",
+   "interval_days": 126,
+   "valid_until": "2025-12-13",
+   "verdict": "不通过",
+   "anomaly": "时效超期",
+   "product": "待判定",
+   "disp": "退回供应商重新送检（检验日期超有效期）"
+  },
+  "IR-2025-1241": {
+   "batch": "LB-2025-1208",
+   "sku": "BB-DP-XL",
+   "cat": "纸尿裤",
+   "basis": "GB/T 28004-2011",
+   "basis_status": "现行有效",
+   "tested": 6,
+   "required": 7,
+   "missing_items": [
+    "DP-FA"
+   ],
+   "bad_items": [],
+   "declared": "合格",
+   "expected": "合格",
+   "interval_days": 27,
+   "valid_until": "2026-03-25",
+   "verdict": "不通过",
+   "anomaly": "项目缺失",
+   "product": "待判定",
+   "disp": "补测缺项后复核，合格前不予放行"
+  }
+ },
+ "item_detail_rows": 51,
+ "element_check_rows": 56
+}

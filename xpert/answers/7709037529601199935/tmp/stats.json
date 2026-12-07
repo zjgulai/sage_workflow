@@ -1,0 +1,325 @@
+{
+ "tid": "7709037529601199935",
+ "base_date": "2025-11-03",
+ "base_weekday": "周一",
+ "campaign": "双11备货窗口2025-11-08~12-25",
+ "orders_total": 12,
+ "orders_new": 9,
+ "orders_resubmit": 3,
+ "docs_check": {
+  "pass": 12
+ },
+ "credit": {
+  "pass": 11,
+  "fail": [
+   "SO-2025-1103"
+  ],
+  "formula": "占用=订单总额×(1-预付比例)；同客户按订单号升序累计",
+  "tight_margins": {
+   "SO-2025-1105": 2800.0,
+   "SO-2025-1108": 8080.0,
+   "SO-2025-1109": 1200.0,
+   "SO-2025-1111": 11200.0
+  }
+ },
+ "clauses": {
+  "clean": 8,
+  "light_escalated": [
+   "SO-2025-1104",
+   "SO-2025-1107",
+   "SO-2025-1112"
+  ],
+  "severe": [
+   "SO-2025-1103"
+  ],
+  "escalation_areas": {
+   "SO-2025-1101": [
+    "合规",
+    "合规",
+    "合规"
+   ],
+   "SO-2025-1102": [
+    "合规",
+    "合规",
+    "合规"
+   ],
+   "SO-2025-1103": [
+    "严重越界",
+    "严重越界",
+    "严重越界"
+   ],
+   "SO-2025-1104": [
+    "轻度超限",
+    "合规",
+    "合规"
+   ],
+   "SO-2025-1105": [
+    "合规",
+    "合规",
+    "合规"
+   ],
+   "SO-2025-1106": [
+    "合规",
+    "合规",
+    "合规"
+   ],
+   "SO-2025-1107": [
+    "合规",
+    "轻度超限",
+    "合规"
+   ],
+   "SO-2025-1108": [
+    "合规",
+    "合规",
+    "合规"
+   ],
+   "SO-2025-1109": [
+    "合规",
+    "合规",
+    "合规"
+   ],
+   "SO-2025-1110": [
+    "合规",
+    "合规",
+    "合规"
+   ],
+   "SO-2025-1111": [
+    "合规",
+    "合规",
+    "合规"
+   ],
+   "SO-2025-1112": [
+    "合规",
+    "轻度超限",
+    "合规"
+   ]
+  }
+ },
+ "levels": {
+  "L1": 2,
+  "L2": 6,
+  "L3": 3,
+  "submittable": 11,
+  "blocked": 1
+ },
+ "sla_hours": {
+  "N1": 4,
+  "N2": 8,
+  "L1": 24,
+  "L2": 48,
+  "L3": 72,
+  "total": {
+   "L1": 36,
+   "L2": 60,
+   "L3": 84,
+   "blocked": 12
+  }
+ },
+ "work_calendar": "工作日9:00-12:00/13:00-18:00共8h/日；张伟2025-11-04休假",
+ "resubmit_cases": [
+  {
+   "no": "SO-2025-1108",
+   "reason": "资料缺失",
+   "reject_node": "N1资料完整性核查",
+   "reject_date": "2025-10-29",
+   "fix": "v2已补合同扫描件与开票信息确认函"
+  },
+  {
+   "no": "SO-2025-1109",
+   "reason": "额度不足",
+   "reject_node": "N2信用额度占用校验",
+   "reject_date": "2025-10-31",
+   "fix": "客户2025-11-01回款140,000.00，敞口降至100,000.00"
+  },
+  {
+   "no": "SO-2025-1110",
+   "reason": "条款不合规",
+   "reject_node": "提交受理条款预检",
+   "reject_date": "2025-10-31",
+   "fix": "v2条款修正为折扣5%/账期15天/预付30%"
+  }
+ ],
+ "per_order": {
+  "SO-2025-1101": {
+   "amount": 46800.0,
+   "version": "v1",
+   "credit_ok": true,
+   "occ": 35100.0,
+   "total_occ": 220100.0,
+   "margin": 79900.0,
+   "base_level": "L1",
+   "light": 0,
+   "severe": 0,
+   "final_level": "L1",
+   "status": "可提交",
+   "sla_hours": 36.0,
+   "finish": "2025-11-07 14:30"
+  },
+  "SO-2025-1102": {
+   "amount": 168000.0,
+   "version": "v1",
+   "credit_ok": true,
+   "occ": 134400.0,
+   "total_occ": 444400.0,
+   "margin": 55600.0,
+   "base_level": "L2",
+   "light": 0,
+   "severe": 0,
+   "final_level": "L2",
+   "status": "可提交",
+   "sla_hours": 60.0,
+   "finish": "2025-11-12 14:45"
+  },
+  "SO-2025-1103": {
+   "amount": 235000.0,
+   "version": "v1",
+   "credit_ok": false,
+   "occ": 211500.0,
+   "total_occ": 331500.0,
+   "margin": -51500.0,
+   "base_level": "L3",
+   "light": 0,
+   "severe": 3,
+   "final_level": null,
+   "status": "不予提交（额度不足+条款严重越界）",
+   "sla_hours": 12.0,
+   "finish": "2025-11-04 15:00"
+  },
+  "SO-2025-1104": {
+   "amount": 52300.0,
+   "version": "v1",
+   "credit_ok": true,
+   "occ": 41840.0,
+   "total_occ": 129840.0,
+   "margin": 20160.0,
+   "base_level": "L2",
+   "light": 1,
+   "severe": 0,
+   "final_level": "L3",
+   "status": "可提交",
+   "sla_hours": 84.0,
+   "finish": "2025-11-17 18:00"
+  },
+  "SO-2025-1105": {
+   "amount": 196000.0,
+   "version": "v1",
+   "credit_ok": true,
+   "occ": 137200.0,
+   "total_occ": 397200.0,
+   "margin": 2800.0,
+   "base_level": "L2",
+   "light": 0,
+   "severe": 0,
+   "final_level": "L2",
+   "status": "可提交",
+   "sla_hours": 60.0,
+   "finish": "2025-11-12 15:30"
+  },
+  "SO-2025-1106": {
+   "amount": 36900.0,
+   "version": "v1",
+   "credit_ok": true,
+   "occ": 25830.0,
+   "total_occ": 70830.0,
+   "margin": 49170.0,
+   "base_level": "L1",
+   "light": 0,
+   "severe": 0,
+   "final_level": "L1",
+   "status": "可提交",
+   "sla_hours": 36.0,
+   "finish": "2025-11-07 15:45"
+  },
+  "SO-2025-1107": {
+   "amount": 245000.0,
+   "version": "v1",
+   "credit_ok": true,
+   "occ": 183750.0,
+   "total_occ": 278750.0,
+   "margin": 101250.0,
+   "base_level": "L3",
+   "light": 1,
+   "severe": 0,
+   "final_level": "L3",
+   "status": "可提交",
+   "sla_hours": 84.0,
+   "finish": "2025-11-17 18:00"
+  },
+  "SO-2025-1108": {
+   "amount": 52400.0,
+   "version": "v2",
+   "credit_ok": true,
+   "occ": 41920.0,
+   "total_occ": 191920.0,
+   "margin": 8080.0,
+   "base_level": "L2",
+   "light": 0,
+   "severe": 0,
+   "final_level": "L2",
+   "status": "可提交",
+   "sla_hours": 60.0,
+   "finish": "2025-11-12 17:30"
+  },
+  "SO-2025-1109": {
+   "amount": 186000.0,
+   "version": "v2",
+   "credit_ok": true,
+   "occ": 148800.0,
+   "total_occ": 248800.0,
+   "margin": 1200.0,
+   "base_level": "L2",
+   "light": 0,
+   "severe": 0,
+   "final_level": "L2",
+   "status": "可提交",
+   "sla_hours": 60.0,
+   "finish": "2025-11-12 18:00"
+  },
+  "SO-2025-1110": {
+   "amount": 89000.0,
+   "version": "v2",
+   "credit_ok": true,
+   "occ": 62300.0,
+   "total_occ": 182300.0,
+   "margin": 97700.0,
+   "base_level": "L2",
+   "light": 0,
+   "severe": 0,
+   "final_level": "L2",
+   "status": "可提交",
+   "sla_hours": 60.0,
+   "finish": "2025-11-13 09:30"
+  },
+  "SO-2025-1111": {
+   "amount": 128000.0,
+   "version": "v1",
+   "credit_ok": true,
+   "occ": 108800.0,
+   "total_occ": 588800.0,
+   "margin": 11200.0,
+   "base_level": "L2",
+   "light": 0,
+   "severe": 0,
+   "final_level": "L2",
+   "status": "可提交",
+   "sla_hours": 60.0,
+   "finish": "2025-11-12 16:15"
+  },
+  "SO-2025-1112": {
+   "amount": 58600.0,
+   "version": "v1",
+   "credit_ok": true,
+   "occ": 43950.0,
+   "total_occ": 264050.0,
+   "margin": 35950.0,
+   "base_level": "L2",
+   "light": 1,
+   "severe": 0,
+   "final_level": "L3",
+   "status": "可提交",
+   "sla_hours": 84.0,
+   "finish": "2025-11-17 18:00"
+  }
+ },
+ "line_items_total": 67
+}

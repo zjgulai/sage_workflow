@@ -1,0 +1,265 @@
+{
+ "base_date": "2025-12-01",
+ "brand": "棉朵BloomBaby",
+ "platform": "Amazon全球开店",
+ "scenario": "跨境多站点账户矩阵：国内主体+香港主体双套账户+站点映射+重复开户拦截",
+ "applications_total": 14,
+ "entities": {
+  "BB-CN": "棉朵（杭州）母婴用品有限公司",
+  "BB-HK": "BloomBaby (Hong Kong) Limited（棉朵香港）"
+ },
+ "sites": {
+  "US": {
+   "name": "美国站",
+   "tier": "旗舰站点",
+   "entity": "BB-CN",
+   "deposit": 1000,
+   "qual_req": "销售税注册+产品责任险"
+  },
+  "UK": {
+   "name": "英国站",
+   "tier": "旗舰站点",
+   "entity": "BB-CN",
+   "deposit": 800,
+   "qual_req": "VAT注册"
+  },
+  "DE": {
+   "name": "德国站",
+   "tier": "标准站点",
+   "entity": "BB-CN",
+   "deposit": 800,
+   "qual_req": "VAT注册+EPR包装法"
+  },
+  "FR": {
+   "name": "法国站",
+   "tier": "标准站点",
+   "entity": "BB-CN",
+   "deposit": 800,
+   "qual_req": "VAT注册+EPR包装法"
+  },
+  "JP": {
+   "name": "日本站",
+   "tier": "旗舰站点",
+   "entity": "BB-HK",
+   "deposit": 1000,
+   "qual_req": "进口商备案(IOR)"
+  },
+  "SG": {
+   "name": "新加坡站",
+   "tier": "标准站点",
+   "entity": "BB-HK",
+   "deposit": 600,
+   "qual_req": "GST注册"
+  },
+  "AU": {
+   "name": "澳洲站",
+   "tier": "标准站点",
+   "entity": "BB-HK",
+   "deposit": 800,
+   "qual_req": "GST注册"
+  },
+  "AE": {
+   "name": "阿联酋站",
+   "tier": "标准站点",
+   "entity": "BB-HK",
+   "deposit": 1200,
+   "qual_req": "中东进口商备案"
+  }
+ },
+ "existing_accounts": [
+  {
+   "acct": "BB-CN-US-000",
+   "ent": "BB-CN",
+   "site": "US",
+   "store": "BloomBaby旗舰店",
+   "opened": "2024-03-15",
+   "status": "运营中",
+   "note": "存量账户沿用旧编号规则，不与本批次新编号段冲突"
+  },
+  {
+   "acct": "BB-HK-JP-000",
+   "ent": "BB-HK",
+   "site": "JP",
+   "store": "BloomBaby Japan Store",
+   "opened": "2024-11-02",
+   "status": "运营中",
+   "note": "存量账户沿用旧编号规则，不与本批次新编号段冲突"
+  }
+ ],
+ "created": [
+  {
+   "aid": "AP-2604",
+   "ent": "BB-CN",
+   "site": "FR",
+   "approved": "2025-11-22",
+   "acct": "BB-CN-FR-001",
+   "shop": "BB-SHOP-FR-001",
+   "admin": "admin_bbcnfr001",
+   "passwd": "Bloom@2604!",
+   "subs": 3,
+   "store": "BloomBaby旗舰店",
+   "final_store": "BloomBaby旗舰店-法国站",
+   "renamed": true
+  },
+  {
+   "aid": "AP-2603",
+   "ent": "BB-CN",
+   "site": "DE",
+   "approved": "2025-11-24",
+   "acct": "BB-CN-DE-002",
+   "shop": "BB-SHOP-DE-002",
+   "admin": "admin_bbcnde002",
+   "passwd": "Bloom@2603!",
+   "subs": 3,
+   "store": "BloomBaby德国旗舰店",
+   "final_store": "BloomBaby德国旗舰店",
+   "renamed": false
+  },
+  {
+   "aid": "AP-2602",
+   "ent": "BB-CN",
+   "site": "UK",
+   "approved": "2025-11-26",
+   "acct": "BB-CN-UK-003",
+   "shop": "BB-SHOP-UK-003",
+   "admin": "admin_bbcnuk003",
+   "passwd": "Bloom@2602!",
+   "subs": 4,
+   "store": "BloomBaby英国旗舰店",
+   "final_store": "BloomBaby英国旗舰店",
+   "renamed": false
+  },
+  {
+   "aid": "AP-2610",
+   "ent": "BB-HK",
+   "site": "SG",
+   "approved": "2025-11-28",
+   "acct": "BB-HK-SG-004",
+   "shop": "BB-SHOP-SG-004",
+   "admin": "admin_bbhksg004",
+   "passwd": "Bloom@2610!",
+   "subs": 3,
+   "store": "BloomBaby SG Store",
+   "final_store": "BloomBaby SG Store",
+   "renamed": false
+  }
+ ],
+ "deferred": [
+  {
+   "aid": "AP-2611",
+   "ent": "BB-HK",
+   "site": "AU",
+   "kind": "保证金未足额",
+   "reason": "保证金应缴$800实缴$500，缺口$300未足额（MX-06）",
+   "fix": "补足$300后并入下一批次"
+  },
+  {
+   "aid": "AP-2612",
+   "ent": "BB-HK",
+   "site": "AE",
+   "kind": "站点资质待复核",
+   "reason": "站点资质（中东进口商备案）核验=待复核（MX-06）",
+   "fix": "资质复核通过后并入下一批次"
+  }
+ ],
+ "blocked": [
+  {
+   "aid": "AP-2601",
+   "ent": "BB-CN",
+   "site": "US",
+   "kind": "存量重复",
+   "reason": "同主体同站点已有存量账户BB-CN-US-000（开通2024-03-15，运营中）",
+   "fix": "同一主体同一站点仅允许一个账户，撤单或沿用存量账户运营"
+  },
+  {
+   "aid": "AP-2605",
+   "ent": "BB-CN",
+   "site": "JP",
+   "kind": "站点映射不符",
+   "reason": "站点映射不符：日本站映射主体为BB-HK（MX-05）；同站点已被BloomBaby (Hong Kong) Limited（棉朵香港）存量账户BB-HK-JP-000占用（关联账户风险，双原因）",
+   "fix": "改用BB-HK主体重新提交申请"
+  },
+  {
+   "aid": "AP-2606",
+   "ent": "BB-CN",
+   "site": "SG",
+   "kind": "站点映射不符",
+   "reason": "站点映射不符：新加坡站映射主体为BB-HK（MX-05）",
+   "fix": "改用BB-HK主体重新提交申请"
+  },
+  {
+   "aid": "AP-2607",
+   "ent": "BB-HK",
+   "site": "US",
+   "kind": "站点映射不符",
+   "reason": "站点映射不符：美国站映射主体为BB-CN（MX-05）；同站点已被棉朵（杭州）母婴用品有限公司存量账户BB-CN-US-000占用（关联账户风险，双原因）",
+   "fix": "改用BB-CN主体重新提交申请"
+  },
+  {
+   "aid": "AP-2608",
+   "ent": "BB-HK",
+   "site": "UK",
+   "kind": "站点映射不符",
+   "reason": "站点映射不符：英国站映射主体为BB-CN（MX-05）",
+   "fix": "改用BB-CN主体重新提交申请"
+  },
+  {
+   "aid": "AP-2609",
+   "ent": "BB-HK",
+   "site": "JP",
+   "kind": "存量重复",
+   "reason": "同主体同站点已有存量账户BB-HK-JP-000（开通2024-11-02，运营中）",
+   "fix": "同一主体同一站点仅允许一个账户，撤单或沿用存量账户运营"
+  },
+  {
+   "aid": "AP-2613",
+   "ent": "BB-CN",
+   "site": "UK",
+   "kind": "批内重复",
+   "reason": "同主体同站点本批次重复申请：AP-2602（审批2025-11-26）先受理",
+   "fix": "以后受理申请自动拦截，撤单处理"
+  },
+  {
+   "aid": "AP-2614",
+   "ent": "BB-HK",
+   "site": "SG",
+   "kind": "批内重复",
+   "reason": "同主体同站点本批次重复申请：AP-2610（审批2025-11-28）先受理",
+   "fix": "以后受理申请自动拦截，撤单处理"
+  }
+ ],
+ "block_by_kind": {
+  "存量重复": 2,
+  "站点映射不符": 4,
+  "批内重复": 2
+ },
+ "subs_total": 13,
+ "renamed_n": 1,
+ "matrix": {
+  "target": 8,
+  "covered": 6,
+  "covered_sites": [
+   "DE",
+   "FR",
+   "JP",
+   "SG",
+   "UK",
+   "US"
+  ],
+  "gap_sites": [
+   "AE",
+   "AU"
+  ]
+ },
+ "activate_deadline": "2025-12-05 23:59",
+ "activate_hours": 96,
+ "batch_limit": 15,
+ "batch_ok": true,
+ "closure": {
+  "created": 4,
+  "deferred": 2,
+  "blocked": 8,
+  "total": 14,
+  "ok": true
+ }
+}

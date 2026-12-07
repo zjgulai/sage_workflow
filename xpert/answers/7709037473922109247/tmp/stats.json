@@ -1,0 +1,718 @@
+{
+ "base_date": "2025-12-05",
+ "n_scripts": 18,
+ "n_shots": 115,
+ "slots": {
+  "SLOT-A": {
+   "name": "抖音旗舰店主推位",
+   "lang": "zh",
+   "window": [
+    25,
+    40
+   ],
+   "pick": [
+    "SC-A01"
+   ],
+   "backup": [
+    "SC-A02"
+   ]
+  },
+  "SLOT-B": {
+   "name": "小红书种草位",
+   "lang": "zh",
+   "window": [
+    40,
+    60
+   ],
+   "pick": [
+    "SC-B01"
+   ],
+   "backup": [
+    "SC-B02"
+   ]
+  },
+  "SLOT-C": {
+   "name": "TikTok Shop美区",
+   "lang": "en",
+   "window": [
+    25,
+    40
+   ],
+   "pick": [
+    "SC-C01"
+   ],
+   "backup": [
+    "SC-C02"
+   ]
+  }
+ },
+ "grade_dist": {
+  "S": 6,
+  "A": 5,
+  "B": 4,
+  "C": 3
+ },
+ "action_dist": {
+  "可上线候选": 8,
+  "修改后复审": 4,
+  "退回重写": 3,
+  "退回（红线）": 3
+ },
+ "redline": {
+  "SC-A06": [
+   "禁用词:最安全"
+  ],
+  "SC-B06": [
+   "总时长65s越界(<15或>60)"
+  ],
+  "SC-C05": [
+   "语言不匹配:脚本zh/位需en"
+  ]
+ },
+ "scores": {
+  "SC-A01": {
+   "slot": "SLOT-A",
+   "agency": "自营组",
+   "dur": 30,
+   "lang": "zh",
+   "rate": 4.43,
+   "D1": 20,
+   "D2": 29,
+   "D3": 15,
+   "D4": 11,
+   "D5": 10,
+   "D6": 10,
+   "total": 95,
+   "grade": "S",
+   "action": "可上线候选",
+   "pick": "上线稿",
+   "elem": {
+    "hook": 1,
+    "pain": 1,
+    "demo": 1,
+    "sell": 4,
+    "cta": 6
+   },
+   "sell_shots": [
+    4,
+    5,
+    6
+   ],
+   "demo_shots": [
+    1,
+    3,
+    4
+   ],
+   "param_shots": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "SC-A02": {
+   "slot": "SLOT-A",
+   "agency": "橙意内容",
+   "dur": 32,
+   "lang": "zh",
+   "rate": 3.5,
+   "D1": 15,
+   "D2": 30,
+   "D3": 12,
+   "D4": 5,
+   "D5": 10,
+   "D6": 10,
+   "total": 82,
+   "grade": "A",
+   "action": "可上线候选",
+   "pick": "备选稿",
+   "elem": {
+    "hook": 1,
+    "pain": 1,
+    "demo": 3,
+    "sell": 3,
+    "cta": 6
+   },
+   "sell_shots": [
+    3,
+    4,
+    5
+   ],
+   "demo_shots": [
+    3,
+    5
+   ],
+   "param_shots": [
+    4
+   ]
+  },
+  "SC-A03": {
+   "slot": "SLOT-A",
+   "agency": "星桥传媒",
+   "dur": 29,
+   "lang": "zh",
+   "rate": 3.1,
+   "D1": 7,
+   "D2": 20,
+   "D3": 12,
+   "D4": 5,
+   "D5": 10,
+   "D6": 10,
+   "total": 64,
+   "grade": "B",
+   "action": "修改后复审",
+   "pick": "—",
+   "elem": {
+    "hook": null,
+    "pain": 2,
+    "demo": 3,
+    "sell": 2,
+    "cta": 4
+   },
+   "sell_shots": [
+    2,
+    4
+   ],
+   "demo_shots": [
+    3
+   ],
+   "param_shots": [
+    2,
+    3
+   ]
+  },
+  "SC-A04": {
+   "slot": "SLOT-A",
+   "agency": "自营组",
+   "dur": 38,
+   "lang": "zh",
+   "rate": 2.74,
+   "D1": 10,
+   "D2": 25,
+   "D3": 12,
+   "D4": 11,
+   "D5": 10,
+   "D6": 5,
+   "total": 73,
+   "grade": "B",
+   "action": "修改后复审",
+   "pick": "—",
+   "elem": {
+    "hook": 1,
+    "pain": 2,
+    "demo": 3,
+    "sell": 4,
+    "cta": 6
+   },
+   "sell_shots": [
+    4,
+    6
+   ],
+   "demo_shots": [
+    3
+   ],
+   "param_shots": [
+    3,
+    4,
+    5
+   ]
+  },
+  "SC-A05": {
+   "slot": "SLOT-A",
+   "agency": "橙意内容",
+   "dur": 35,
+   "lang": "zh",
+   "rate": 1.74,
+   "D1": 2,
+   "D2": 18,
+   "D3": 6,
+   "D4": 0,
+   "D5": 10,
+   "D6": 5,
+   "total": 41,
+   "grade": "C",
+   "action": "退回重写",
+   "pick": "—",
+   "elem": {
+    "hook": null,
+    "pain": 4,
+    "demo": 4,
+    "sell": 3,
+    "cta": null
+   },
+   "sell_shots": [
+    3,
+    4,
+    5
+   ],
+   "demo_shots": [
+    4
+   ],
+   "param_shots": []
+  },
+  "SC-A06": {
+   "slot": "SLOT-A",
+   "agency": "星桥传媒",
+   "dur": 32,
+   "lang": "zh",
+   "rate": 3.41,
+   "D1": 20,
+   "D2": 27,
+   "D3": 12,
+   "D4": 11,
+   "D5": 10,
+   "D6": 5,
+   "total": 85,
+   "grade": "S",
+   "action": "退回（红线）",
+   "pick": "—",
+   "elem": {
+    "hook": 1,
+    "pain": 2,
+    "demo": 3,
+    "sell": 1,
+    "cta": 6
+   },
+   "sell_shots": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "demo_shots": [
+    3
+   ],
+   "param_shots": [
+    3,
+    4,
+    5
+   ]
+  },
+  "SC-B01": {
+   "slot": "SLOT-B",
+   "agency": "橙意内容",
+   "dur": 55,
+   "lang": "zh",
+   "rate": 2.36,
+   "D1": 15,
+   "D2": 29,
+   "D3": 12,
+   "D4": 11,
+   "D5": 10,
+   "D6": 10,
+   "total": 87,
+   "grade": "S",
+   "action": "可上线候选",
+   "pick": "上线稿",
+   "elem": {
+    "hook": 1,
+    "pain": 2,
+    "demo": 3,
+    "sell": 3,
+    "cta": 8
+   },
+   "sell_shots": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "demo_shots": [
+    3
+   ],
+   "param_shots": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "SC-B02": {
+   "slot": "SLOT-B",
+   "agency": "星桥传媒",
+   "dur": 55,
+   "lang": "zh",
+   "rate": 2.4,
+   "D1": 15,
+   "D2": 25,
+   "D3": 12,
+   "D4": 15,
+   "D5": 10,
+   "D6": 10,
+   "total": 87,
+   "grade": "S",
+   "action": "可上线候选",
+   "pick": "备选稿",
+   "elem": {
+    "hook": 1,
+    "pain": 2,
+    "demo": 4,
+    "sell": 5,
+    "cta": 7
+   },
+   "sell_shots": [
+    5,
+    6
+   ],
+   "demo_shots": [
+    4
+   ],
+   "param_shots": [
+    4,
+    5,
+    7
+   ]
+  },
+  "SC-B03": {
+   "slot": "SLOT-B",
+   "agency": "自营组",
+   "dur": 47,
+   "lang": "zh",
+   "rate": 1.96,
+   "D1": 15,
+   "D2": 30,
+   "D3": 12,
+   "D4": 5,
+   "D5": 10,
+   "D6": 10,
+   "total": 82,
+   "grade": "A",
+   "action": "可上线候选",
+   "pick": "—",
+   "elem": {
+    "hook": 1,
+    "pain": 2,
+    "demo": 3,
+    "sell": 3,
+    "cta": 7
+   },
+   "sell_shots": [
+    3,
+    4,
+    6
+   ],
+   "demo_shots": [
+    3,
+    6
+   ],
+   "param_shots": [
+    4
+   ]
+  },
+  "SC-B04": {
+   "slot": "SLOT-B",
+   "agency": "橙意内容",
+   "dur": 43,
+   "lang": "zh",
+   "rate": 1.98,
+   "D1": 17,
+   "D2": 25,
+   "D3": 12,
+   "D4": 5,
+   "D5": 10,
+   "D6": 5,
+   "total": 74,
+   "grade": "B",
+   "action": "修改后复审",
+   "pick": "—",
+   "elem": {
+    "hook": 1,
+    "pain": 5,
+    "demo": 1,
+    "sell": 2,
+    "cta": 6
+   },
+   "sell_shots": [
+    2,
+    4
+   ],
+   "demo_shots": [
+    1,
+    5
+   ],
+   "param_shots": [
+    4
+   ]
+  },
+  "SC-B05": {
+   "slot": "SLOT-B",
+   "agency": "星桥传媒",
+   "dur": 43,
+   "lang": "zh",
+   "rate": 2.0,
+   "D1": 2,
+   "D2": 17,
+   "D3": 3,
+   "D4": 5,
+   "D5": 10,
+   "D6": 10,
+   "total": 47,
+   "grade": "C",
+   "action": "退回重写",
+   "pick": "—",
+   "elem": {
+    "hook": null,
+    "pain": 4,
+    "demo": null,
+    "sell": 2,
+    "cta": 6
+   },
+   "sell_shots": [
+    2,
+    3
+   ],
+   "demo_shots": [],
+   "param_shots": [
+    5
+   ]
+  },
+  "SC-B06": {
+   "slot": "SLOT-B",
+   "agency": "自营组",
+   "dur": 65,
+   "lang": "zh",
+   "rate": 1.37,
+   "D1": 15,
+   "D2": 29,
+   "D3": 6,
+   "D4": 11,
+   "D5": 8,
+   "D6": 10,
+   "total": 79,
+   "grade": "A",
+   "action": "退回（红线）",
+   "pick": "—",
+   "elem": {
+    "hook": 1,
+    "pain": 2,
+    "demo": 3,
+    "sell": 3,
+    "cta": 8
+   },
+   "sell_shots": [
+    3,
+    4,
+    5
+   ],
+   "demo_shots": [
+    3
+   ],
+   "param_shots": []
+  },
+  "SC-C01": {
+   "slot": "SLOT-C",
+   "agency": "自营组",
+   "dur": 36,
+   "lang": "en",
+   "rate": 1.83,
+   "D1": 15,
+   "D2": 27,
+   "D3": 12,
+   "D4": 11,
+   "D5": 10,
+   "D6": 10,
+   "total": 85,
+   "grade": "S",
+   "action": "可上线候选",
+   "pick": "上线稿",
+   "elem": {
+    "hook": 1,
+    "pain": 2,
+    "demo": 3,
+    "sell": 2,
+    "cta": 7
+   },
+   "sell_shots": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "demo_shots": [
+    3
+   ],
+   "param_shots": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "SC-C02": {
+   "slot": "SLOT-C",
+   "agency": "橙意内容",
+   "dur": 36,
+   "lang": "en",
+   "rate": 1.53,
+   "D1": 15,
+   "D2": 25,
+   "D3": 12,
+   "D4": 11,
+   "D5": 10,
+   "D6": 10,
+   "total": 83,
+   "grade": "A",
+   "action": "可上线候选",
+   "pick": "备选稿",
+   "elem": {
+    "hook": 1,
+    "pain": 2,
+    "demo": 3,
+    "sell": 2,
+    "cta": 7
+   },
+   "sell_shots": [
+    2,
+    5
+   ],
+   "demo_shots": [
+    3
+   ],
+   "param_shots": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "SC-C03": {
+   "slot": "SLOT-C",
+   "agency": "星桥传媒",
+   "dur": 38,
+   "lang": "en",
+   "rate": 1.29,
+   "D1": 15,
+   "D2": 27,
+   "D3": 12,
+   "D4": 5,
+   "D5": 10,
+   "D6": 10,
+   "total": 79,
+   "grade": "A",
+   "action": "可上线候选",
+   "pick": "—",
+   "elem": {
+    "hook": 1,
+    "pain": 2,
+    "demo": 3,
+    "sell": 4,
+    "cta": 7
+   },
+   "sell_shots": [
+    4,
+    5
+   ],
+   "demo_shots": [
+    3
+   ],
+   "param_shots": [
+    4,
+    5
+   ]
+  },
+  "SC-C04": {
+   "slot": "SLOT-C",
+   "agency": "自营组",
+   "dur": 34,
+   "lang": "en",
+   "rate": 1.09,
+   "D1": 7,
+   "D2": 18,
+   "D3": 12,
+   "D4": 11,
+   "D5": 10,
+   "D6": 10,
+   "total": 68,
+   "grade": "B",
+   "action": "修改后复审",
+   "pick": "—",
+   "elem": {
+    "hook": null,
+    "pain": 4,
+    "demo": 2,
+    "sell": 2,
+    "cta": 6
+   },
+   "sell_shots": [
+    2
+   ],
+   "demo_shots": [
+    2
+   ],
+   "param_shots": [
+    2,
+    3,
+    4
+   ]
+  },
+  "SC-C05": {
+   "slot": "SLOT-C",
+   "agency": "橙意内容",
+   "dur": 30,
+   "lang": "zh",
+   "rate": 2.3,
+   "D1": 15,
+   "D2": 28,
+   "D3": 12,
+   "D4": 11,
+   "D5": 10,
+   "D6": 10,
+   "total": 86,
+   "grade": "S",
+   "action": "退回（红线）",
+   "pick": "—",
+   "elem": {
+    "hook": 1,
+    "pain": 1,
+    "demo": 3,
+    "sell": 3,
+    "cta": 6
+   },
+   "sell_shots": [
+    3,
+    4
+   ],
+   "demo_shots": [
+    3
+   ],
+   "param_shots": [
+    3,
+    4
+   ]
+  },
+  "SC-C06": {
+   "slot": "SLOT-C",
+   "agency": "星桥传媒",
+   "dur": 34,
+   "lang": "en",
+   "rate": 0.91,
+   "D1": 2,
+   "D2": 16,
+   "D3": 0,
+   "D4": 5,
+   "D5": 10,
+   "D6": 10,
+   "total": 43,
+   "grade": "C",
+   "action": "退回重写",
+   "pick": "—",
+   "elem": {
+    "hook": null,
+    "pain": null,
+    "demo": null,
+    "sell": 1,
+    "cta": 6
+   },
+   "sell_shots": [
+    1,
+    2,
+    3
+   ],
+   "demo_shots": [],
+   "param_shots": []
+  }
+ },
+ "tie_slot_b": "SC-B01与SC-B02综合分均为87，按R-05比D-02：29>25→SC-B01上线稿、SC-B02备选稿"
+}

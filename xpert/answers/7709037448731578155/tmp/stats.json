@@ -1,0 +1,496 @@
+{
+ "window": {
+  "date": "2025-11-11",
+  "span": "07:00-23:00",
+  "sched_min": 960,
+  "slots": 32,
+  "units": 1152
+ },
+ "total": {
+  "sched_min_all": 34560,
+  "online_min": 34150,
+  "online_rate": 0.9881,
+  "disp": 8960,
+  "acc": 8765,
+  "acc_rate": 0.9782,
+  "forecast": 11112,
+  "actual_disp_all": 9817,
+  "attain": 0.8835,
+  "peak_slot_online_rate": 0.9987,
+  "e3_slot_acc_rate": 0.8938
+ },
+ "grades": {
+  "A": {
+   "cnt": 24,
+   "merchants": [
+    "DA-01",
+    "DA-03",
+    "DA-05",
+    "DA-06",
+    "HO-01",
+    "HO-02",
+    "HO-04",
+    "HO-06",
+    "HO-07",
+    "LA-01",
+    "LA-03",
+    "LA-04",
+    "LA-05",
+    "LA-07",
+    "LA-08",
+    "NY-02",
+    "NY-06",
+    "NY-07",
+    "NY-08",
+    "PH-01",
+    "PH-03",
+    "PH-04",
+    "PH-06",
+    "PH-07"
+   ]
+  },
+  "B": {
+   "cnt": 4,
+   "merchants": [
+    "DA-02",
+    "DA-04",
+    "HO-05",
+    "NY-01"
+   ]
+  },
+  "C": {
+   "cnt": 3,
+   "merchants": [
+    "HO-03",
+    "LA-02",
+    "PH-05"
+   ]
+  },
+  "D": {
+   "cnt": 5,
+   "merchants": [
+    "LA-06",
+    "NY-03",
+    "NY-04",
+    "NY-05",
+    "PH-02"
+   ]
+  }
+ },
+ "city": {
+  "LAX": {
+   "n": 8,
+   "online_rate": 0.9922,
+   "acc_rate": 0.9761,
+   "d_cnt": 1
+  },
+  "NYC": {
+   "n": 8,
+   "online_rate": 0.9766,
+   "acc_rate": 0.9801,
+   "d_cnt": 3
+  },
+  "HOU": {
+   "n": 7,
+   "online_rate": 0.997,
+   "acc_rate": 0.9737,
+   "d_cnt": 0
+  },
+  "PHX": {
+   "n": 7,
+   "online_rate": 0.9866,
+   "acc_rate": 0.9745,
+   "d_cnt": 1
+  },
+  "DAL": {
+   "n": 6,
+   "online_rate": 0.9896,
+   "acc_rate": 0.988,
+   "d_cnt": 0
+  }
+ },
+ "alerts": {
+  "offline_wo": 8,
+  "offline_l2": 5,
+  "accept_wo": 8,
+  "overtime": [
+   "ALT-01",
+   "ALT-02",
+   "ALT-03",
+   "ALT-04",
+   "ALT-06",
+   "ALT-09",
+   "ALT-10",
+   "ALT-11"
+  ],
+  "off_slots": 14,
+  "acc_abn_slots": 16
+ },
+ "events": {
+  "E1": "09:30-10:29 NYC光缆 NY-03/04/05离线60min（计入）",
+  "E2": "14:00-15:29 PH-02断电离线90min（计入）",
+  "E3": "19:00-19:59 网关抖动全员接单率≈88%（接单率考核剔除）"
+ },
+ "merchant": {
+  "LA-01": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 343,
+   "acc": 339,
+   "rate_acc": 0.9883,
+   "grade": "A"
+  },
+  "LA-02": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 252,
+   "acc": 223,
+   "rate_acc": 0.8849,
+   "grade": "C"
+  },
+  "LA-03": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 251,
+   "acc": 248,
+   "rate_acc": 0.988,
+   "grade": "A"
+  },
+  "LA-04": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 346,
+   "acc": 342,
+   "rate_acc": 0.9884,
+   "grade": "A"
+  },
+  "LA-05": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 254,
+   "acc": 250,
+   "rate_acc": 0.9843,
+   "grade": "A"
+  },
+  "LA-06": {
+   "online_min": 900,
+   "rate_on": 0.9375,
+   "off_min": 60,
+   "max_off": 60,
+   "disp": 244,
+   "acc": 240,
+   "rate_acc": 0.9836,
+   "grade": "D"
+  },
+  "LA-07": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 159,
+   "acc": 159,
+   "rate_acc": 1.0,
+   "grade": "A"
+  },
+  "LA-08": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 159,
+   "acc": 159,
+   "rate_acc": 1.0,
+   "grade": "A"
+  },
+  "NY-01": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 347,
+   "acc": 326,
+   "rate_acc": 0.9395,
+   "grade": "B"
+  },
+  "NY-02": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 343,
+   "acc": 338,
+   "rate_acc": 0.9854,
+   "grade": "A"
+  },
+  "NY-03": {
+   "online_min": 900,
+   "rate_on": 0.9375,
+   "off_min": 60,
+   "max_off": 60,
+   "disp": 237,
+   "acc": 234,
+   "rate_acc": 0.9873,
+   "grade": "D"
+  },
+  "NY-04": {
+   "online_min": 900,
+   "rate_on": 0.9375,
+   "off_min": 60,
+   "max_off": 60,
+   "disp": 237,
+   "acc": 234,
+   "rate_acc": 0.9873,
+   "grade": "D"
+  },
+  "NY-05": {
+   "online_min": 900,
+   "rate_on": 0.9375,
+   "off_min": 60,
+   "max_off": 60,
+   "disp": 239,
+   "acc": 236,
+   "rate_acc": 0.9874,
+   "grade": "D"
+  },
+  "NY-06": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 251,
+   "acc": 248,
+   "rate_acc": 0.988,
+   "grade": "A"
+  },
+  "NY-07": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 252,
+   "acc": 249,
+   "rate_acc": 0.9881,
+   "grade": "A"
+  },
+  "NY-08": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 158,
+   "acc": 158,
+   "rate_acc": 1.0,
+   "grade": "A"
+  },
+  "HO-01": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 345,
+   "acc": 339,
+   "rate_acc": 0.9826,
+   "grade": "A"
+  },
+  "HO-02": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 251,
+   "acc": 248,
+   "rate_acc": 0.988,
+   "grade": "A"
+  },
+  "HO-03": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 252,
+   "acc": 224,
+   "rate_acc": 0.8889,
+   "grade": "C"
+  },
+  "HO-04": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 159,
+   "acc": 159,
+   "rate_acc": 1.0,
+   "grade": "A"
+  },
+  "HO-05": {
+   "online_min": 940,
+   "rate_on": 0.9792,
+   "off_min": 20,
+   "max_off": 30,
+   "disp": 239,
+   "acc": 236,
+   "rate_acc": 0.9874,
+   "grade": "B"
+  },
+  "HO-06": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 252,
+   "acc": 249,
+   "rate_acc": 0.9881,
+   "grade": "A"
+  },
+  "HO-07": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 249,
+   "acc": 246,
+   "rate_acc": 0.988,
+   "grade": "A"
+  },
+  "PH-01": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 348,
+   "acc": 343,
+   "rate_acc": 0.9856,
+   "grade": "A"
+  },
+  "PH-02": {
+   "online_min": 870,
+   "rate_on": 0.9062,
+   "off_min": 90,
+   "max_off": 90,
+   "disp": 226,
+   "acc": 223,
+   "rate_acc": 0.9867,
+   "grade": "D"
+  },
+  "PH-03": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 248,
+   "acc": 245,
+   "rate_acc": 0.9879,
+   "grade": "A"
+  },
+  "PH-04": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 254,
+   "acc": 251,
+   "rate_acc": 0.9882,
+   "grade": "A"
+  },
+  "PH-05": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 254,
+   "acc": 226,
+   "rate_acc": 0.8898,
+   "grade": "C"
+  },
+  "PH-06": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 159,
+   "acc": 159,
+   "rate_acc": 1.0,
+   "grade": "A"
+  },
+  "PH-07": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 158,
+   "acc": 158,
+   "rate_acc": 1.0,
+   "grade": "A"
+  },
+  "DA-01": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 349,
+   "acc": 345,
+   "rate_acc": 0.9885,
+   "grade": "A"
+  },
+  "DA-02": {
+   "online_min": 930,
+   "rate_on": 0.9688,
+   "off_min": 30,
+   "max_off": 30,
+   "disp": 242,
+   "acc": 239,
+   "rate_acc": 0.9876,
+   "grade": "B"
+  },
+  "DA-03": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 251,
+   "acc": 248,
+   "rate_acc": 0.988,
+   "grade": "A"
+  },
+  "DA-04": {
+   "online_min": 930,
+   "rate_on": 0.9688,
+   "off_min": 30,
+   "max_off": 30,
+   "disp": 246,
+   "acc": 242,
+   "rate_acc": 0.9837,
+   "grade": "B"
+  },
+  "DA-05": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 249,
+   "acc": 245,
+   "rate_acc": 0.9839,
+   "grade": "A"
+  },
+  "DA-06": {
+   "online_min": 960,
+   "rate_on": 1.0,
+   "off_min": 0,
+   "max_off": 0,
+   "disp": 157,
+   "acc": 157,
+   "rate_acc": 1.0,
+   "grade": "A"
+  }
+ }
+}

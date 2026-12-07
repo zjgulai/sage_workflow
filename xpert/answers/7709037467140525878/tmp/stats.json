@@ -1,0 +1,170 @@
+{
+  "tid": "7709037467140525878",
+  "entity": "棉朵BloomBaby",
+  "generated": "2026-04-10",
+  "period_months": [
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03"
+  ],
+  "records": 140,
+  "channels": 5,
+  "categories": 7,
+  "channel_month_cells": 20,
+  "cat_month_cells": 28,
+  "cross_cells": 35,
+  "total_demand_qty": 2072000,
+  "total_calc_amount": 198998879.54,
+  "total_reg_amount": 198998807.54,
+  "month_qty": {
+    "2025-12": 520000,
+    "2026-01": 513000,
+    "2026-02": 461000,
+    "2026-03": 578000
+  },
+  "month_mom": {
+    "2026-01": -0.013462,
+    "2026-02": -0.101365,
+    "2026-03": 0.253796
+  },
+  "company_mom_verdict": "需求波动",
+  "channel_mom": {
+    "CH-TM": {
+      "2026-01": -0.038462,
+      "2026-02": -0.1,
+      "2026-03": 0.2
+    },
+    "CH-JD": {
+      "2026-01": -0.030449,
+      "2026-02": -0.082645,
+      "2026-03": 0.243243
+    },
+    "CH-DY": {
+      "2026-01": 0.0181,
+      "2026-02": -0.277778,
+      "2026-03": 0.923077
+    },
+    "CH-PV": {
+      "2026-01": 0.0,
+      "2026-02": -0.051282,
+      "2026-03": 0.027027
+    },
+    "CH-CB": {
+      "2026-01": 0.016484,
+      "2026-02": 0.027027,
+      "2026-03": 0.013158
+    }
+  },
+  "channel_verdicts": {
+    "CH-TM": "平稳",
+    "CH-JD": "需求波动",
+    "CH-DY": "需求波动",
+    "CH-PV": "平稳",
+    "CH-CB": "平稳"
+  },
+  "cat_mom": {
+    "DIAPER": {
+      "2026-01": 0.007726,
+      "2026-02": -0.098813,
+      "2026-03": 0.171741
+    },
+    "CARE": {
+      "2026-01": -0.024908,
+      "2026-02": -0.082562,
+      "2026-03": 0.197144
+    },
+    "FEED": {
+      "2026-01": -0.026483,
+      "2026-02": -0.170826,
+      "2026-03": 0.401634
+    },
+    "SLEEP": {
+      "2026-01": 0.018475,
+      "2026-02": -0.083202,
+      "2026-03": 0.007675
+    },
+    "APPAREL": {
+      "2026-01": -0.041398,
+      "2026-02": -0.111886,
+      "2026-03": 0.563429
+    },
+    "TOY": {
+      "2026-01": -0.030454,
+      "2026-02": -0.06378,
+      "2026-03": 0.324697
+    },
+    "MATER": {
+      "2026-01": -0.017151,
+      "2026-02": -0.084875,
+      "2026-03": 0.252573
+    }
+  },
+  "cat_verdicts": {
+    "DIAPER": "平稳",
+    "CARE": "平稳",
+    "FEED": "需求波动",
+    "SLEEP": "平稳",
+    "APPAREL": "需求波动",
+    "TOY": "需求波动",
+    "MATER": "需求波动"
+  },
+  "cross_wave_cells": 19,
+  "cross_ok_cells": 16,
+  "exact_boundary_cases": {
+    "channel_TM_2026-03": 0.2,
+    "cell_CB_MATER_2026-03": 0.2,
+    "cell_CB_CARE_2026-01": -0.2
+  },
+  "planted_discrepancy": {
+    "rid": "DQ-0001",
+    "calc_amt": 1946880.0,
+    "reg_amt": 1946808.0,
+    "diff": -72.0
+  },
+  "attachments": [
+    "附件01_渠道需求汇总任务总账.xlsx",
+    "附件02_渠道需求口径与波动判定规范.xlsx",
+    "附件03_渠道月度需求明细台账.xlsx",
+    "附件04_渠道经营基准数据.xlsx",
+    "附件05_渠道需求归集与波动识别规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_渠道月度需求汇总底稿.xlsx",
+  "assertions": {
+    "records_eq_140": true,
+    "channels_eq_5": true,
+    "cats_eq_7": true,
+    "months_eq_4": true,
+    "channel_row_sums_exact": true,
+    "detail_qty_eq_total": true,
+    "ch_layer_qty_eq_total": true,
+    "ct_layer_qty_eq_total": true,
+    "cc_layer_qty_eq_total": true,
+    "mo_layer_qty_eq_total": true,
+    "ch_layer_amt_eq_total": true,
+    "ct_layer_amt_eq_total": true,
+    "cc_layer_amt_eq_total": true,
+    "mo_layer_amt_eq_total": true,
+    "closure_all_zero": true,
+    "closure_verdicts_all_ok": true,
+    "discrepancy_count_eq_1": true,
+    "tm_channel_mom_exact_20": true,
+    "cb_mater_cell_mom_exact_20": true,
+    "cb_care_cell_mom_exact_neg20": true,
+    "tm_verdict_flat": true,
+    "jd_wave_exists": true,
+    "dy_wave_exists": true,
+    "sleep_cat_flat": true,
+    "apparel_cat_wave": true,
+    "company_mar_wave": true,
+    "wave_cells_19": true,
+    "boundary_cells_exactly_2": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 1198,
+    "cached_formula_nodes": 1198,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

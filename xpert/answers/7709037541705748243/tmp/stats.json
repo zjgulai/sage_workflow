@@ -1,0 +1,185 @@
+{
+  "tid": "7709037541705748243",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "generated": "2026-12-05",
+  "orders": 150,
+  "skus": 45,
+  "categories": 7,
+  "reasons": 6,
+  "pregrades": 3,
+  "urgencies": 3,
+  "rules": 8,
+  "lines": 3,
+  "peak_days": 9,
+  "digest_days": 15,
+  "batches": 3,
+  "total_qty": 653,
+  "total_amount": 80102.89,
+  "dest_counts": {
+    "直接回架": 44,
+    "需质检": 97,
+    "需质检·兜底复核": 9
+  },
+  "dest_qty": {
+    "直接回架": 125,
+    "需质检": 491,
+    "需质检·兜底复核": 37
+  },
+  "dest_amount": {
+    "直接回架": 16397.63,
+    "需质检": 59660.86,
+    "需质检·兜底复核": 4044.4
+  },
+  "rule_counts": {
+    "R01": 19,
+    "R02": 24,
+    "R03": 1,
+    "R04": 39,
+    "R05": 8,
+    "R06": 29,
+    "R07": 21,
+    "R08": 9
+  },
+  "line_counts": {
+    "自营质检线": 86,
+    "回架线": 44,
+    "外包质检线": 20
+  },
+  "line_qty": {
+    "自营质检线": 411,
+    "回架线": 125,
+    "外包质检线": 117
+  },
+  "line_amount": {
+    "自营质检线": 44823.05,
+    "回架线": 16397.63,
+    "外包质检线": 18882.21
+  },
+  "status_counts": {
+    "峰值期分流": 106,
+    "挂起转消化": 44
+  },
+  "status_qty": {
+    "峰值期分流": 462,
+    "挂起转消化": 191
+  },
+  "batch_counts": {
+    "消化批次1": 26,
+    "消化批次2": 10,
+    "消化批次3": 8
+  },
+  "batch_qty": {
+    "消化批次1": 97,
+    "消化批次2": 47,
+    "消化批次3": 47
+  },
+  "peak_cap": {
+    "自营质检线": 270,
+    "回架线": 90,
+    "外包质检线": 108
+  },
+  "peak_used": {
+    "自营质检线": 267,
+    "回架线": 90,
+    "外包质检线": 105
+  },
+  "peak_cap_total": 468,
+  "peak_used_total": 462,
+  "peak_utilization": 0.987179,
+  "digest_cap": {
+    "自营质检线": 150,
+    "回架线": 120,
+    "外包质检线": 150
+  },
+  "digest_used": {
+    "自营质检线": 144,
+    "回架线": 35,
+    "外包质检线": 12
+  },
+  "digest_cap_total": 420,
+  "digest_used_total": 191,
+  "digest_utilization": 0.454762,
+  "suspended_count": 44,
+  "suspended_qty": 191,
+  "suspended_amount": 13647.58,
+  "suspension_rate": 0.293333,
+  "outsource_orders": 20,
+  "outsource_peak_orders": 18,
+  "outsource_qty": 117,
+  "urgency_stats": {
+    "紧急": {
+      "count": 25,
+      "qty": 111,
+      "amount": "11909.94",
+      "susp": 0
+    },
+    "高": {
+      "count": 54,
+      "qty": 211,
+      "amount": "27679.78",
+      "susp": 0
+    },
+    "普通": {
+      "count": 71,
+      "qty": 331,
+      "amount": "40513.17",
+      "susp": 44
+    }
+  },
+  "exact_fit_case": {
+    "rid": "RTH-0078",
+    "day": "2026-11-20",
+    "line": "自营质检线",
+    "mode": "恰满",
+    "qty": 7,
+    "residual": 0
+  },
+  "inversion_pair": [
+    "RTH-0005",
+    "RTH-0004",
+    "72.08",
+    "772.80"
+  ],
+  "tie_pair": [
+    "RTH-0029",
+    "RTH-0026"
+  ],
+  "attachments": [
+    "附件01_退货洪峰分流任务总账.xlsx",
+    "附件02_分流优先级与产能约束规范.xlsx",
+    "附件03_退货订单台账.xlsx",
+    "附件04_退货分流规则库.xlsx",
+    "附件05_产能与消化计划台账.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_双11退货洪峰分流与产能匹配底稿.xlsx",
+  "assertions": {
+    "orders_eq_150": true,
+    "detail_qty_eq_total": true,
+    "detail_amount_eq_total": true,
+    "cat_layer_closed": true,
+    "rule_layer_closed": true,
+    "dest_layer_closed": true,
+    "line_layer_closed": true,
+    "status_layer_closed": true,
+    "batch_covers_digest": true,
+    "all_assigned": true,
+    "urgent_all_peak": true,
+    "capacity_never_exceeded": true,
+    "outsource_used": true,
+    "suspended_positive": true,
+    "all_three_batches_used": true,
+    "r08_hits_ge_2": true,
+    "r03_hit_ge_1": true,
+    "closure_all_zero": true,
+    "peak_util_high": true,
+    "suspension_rate_band": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 1842,
+    "cached_formula_nodes": 1842,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

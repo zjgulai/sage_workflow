@@ -1,0 +1,152 @@
+{
+ "tid": "7709037502481190710",
+ "entity": "棉朵BloomBaby",
+ "company": "棉朵（上海）母婴科技有限公司",
+ "period": "2026-11",
+ "report_date": "2026-11-30",
+ "sites": 5,
+ "channels": 5,
+ "combos": 16,
+ "batches_total": 64,
+ "batches_obtained": 63,
+ "batches_missing": 1,
+ "orders_total": 311,
+ "orders_billed": 295,
+ "orders_unbilled": 16,
+ "refunds_total": 23,
+ "refunds_billed": 20,
+ "refunds_unbilled": 3,
+ "bill_rows": 331,
+ "bill_pay_rows": 308,
+ "bill_ref_rows": 23,
+ "match_rows": 350,
+ "internal_rows": 19,
+ "diff_types": {
+  "账单缺失": 19,
+  "内部订单缺失": 11,
+  "金额不一致": 29,
+  "费率错误": 21,
+  "重复入账": 5,
+  "跨期差异": 17
+ },
+ "clean_rows": 248,
+ "txn_diff_total": 102,
+ "settle_diff_total": 6,
+ "diff_records": 108,
+ "settle_diffs": [
+  {
+   "layer": "结算",
+   "type": "批次未获取",
+   "batch": "DY-DYP-202611-W2",
+   "channel": "抖音支付",
+   "gap": 2921.48
+  },
+  {
+   "layer": "文件",
+   "type": "控制数不符",
+   "batch": "TM-WXP-202611-W3",
+   "channel": "微信支付",
+   "gap": 66.66
+  },
+  {
+   "layer": "结算",
+   "type": "到账差异",
+   "batch": "TM-WXP-202611-W1",
+   "channel": "微信支付",
+   "gap": 66.0
+  },
+  {
+   "layer": "结算",
+   "type": "到账差异",
+   "batch": "JD-UCP-202611-W3",
+   "channel": "银联云闪付",
+   "gap": 88.0
+  },
+  {
+   "layer": "结算",
+   "type": "到账差异",
+   "batch": "MP-ALI-202611-W1",
+   "channel": "支付宝",
+   "gap": -120.5
+  },
+  {
+   "layer": "结算",
+   "type": "到账差异",
+   "batch": "XHS-ALI-202611-W1",
+   "channel": "支付宝",
+   "gap": -35.2
+  }
+ ],
+ "bill_net": 82159.93,
+ "int_net": 83444.98,
+ "net_gap": -1285.05,
+ "contrib_by_type": {
+  "账单缺失": "-3837.99",
+  "内部订单缺失": "1750.38",
+  "金额不一致": "4.89",
+  "费率错误": "-7.51",
+  "重复入账": "805.18",
+  "跨期差异": "0.00"
+ },
+ "cross_records": 20,
+ "cross_net": 4287.78,
+ "dup_groups": 5,
+ "ctrl_bad_batch": "TM-WXP-202611-W3",
+ "missing_batch": "DY-DYP-202611-W2",
+ "per_channel": {
+  "支付宝": {
+   "bill_rows": 65,
+   "pay_rows": 64,
+   "ref_rows": 1,
+   "bill_net": 16642.23,
+   "int_net": 15960.17,
+   "net_gap": 682.06,
+   "cross_net": 1025.73
+  },
+  "微信支付": {
+   "bill_rows": 96,
+   "pay_rows": 95,
+   "ref_rows": 1,
+   "bill_net": 28929.63,
+   "int_net": 28088.97,
+   "net_gap": 840.66,
+   "cross_net": 1770.4
+  },
+  "京东支付": {
+   "bill_rows": 66,
+   "pay_rows": 51,
+   "ref_rows": 15,
+   "bill_net": 9112.44,
+   "int_net": 8808.57,
+   "net_gap": 303.87,
+   "cross_net": 450.44
+  },
+  "抖音支付": {
+   "bill_rows": 31,
+   "pay_rows": 25,
+   "ref_rows": 6,
+   "bill_net": 4940.94,
+   "int_net": 7972.72,
+   "net_gap": -3031.78,
+   "cross_net": 269.49
+  },
+  "银联云闪付": {
+   "bill_rows": 73,
+   "pay_rows": 73,
+   "ref_rows": 0,
+   "bill_net": 22534.69,
+   "int_net": 22614.55,
+   "net_gap": -79.86,
+   "cross_net": 771.72
+  }
+ },
+ "attachments": [
+  "附件01_支付对账任务书与口径规则.xlsx",
+  "附件02_渠道账单批次台账.xlsx",
+  "附件03_渠道账单流水明细.xlsx",
+  "附件04_内部订单与退款流水.xlsx",
+  "附件05_资金到账流水与差错规则.xlsx"
+ ],
+ "deliverable": "月末支付对账底稿.xlsx",
+ "formula_semantics_max_error": 9.094947017729282e-13
+}

@@ -1,0 +1,320 @@
+{
+ "tid": "7709037526644281107",
+ "scenario": {
+  "brand": "棉朵BloomBaby",
+  "period": "2025-12-29~2026-01-04",
+  "holiday_date": "2026-01-01",
+  "audit_base_time": "2025-12-28 18:00",
+  "fx_usd_cny": 7.1,
+  "stores": [
+   "SH-S01",
+   "CD-S01",
+   "LA-P01",
+   "NY-P01",
+   "SEA-P01"
+  ]
+ },
+ "counts": {
+  "total_employees": 50,
+  "emp_types": {
+   "全职": 38,
+   "兼职": 9,
+   "未成年实习生": 3
+  },
+  "total_cells": 350,
+  "worked_cells": 245,
+  "off_leave_cells": 105,
+  "cross_store_cells": 7,
+  "holiday_work_cells": 22,
+  "compliant_cells": 322,
+  "viol_cells": 28,
+  "cell_comp_rate": "322/350=92.0%",
+  "compliant_employees": 18,
+  "viol_employees": 32,
+  "emp_comp_rate": "18/50=36.0%",
+  "total_violations": 42,
+  "redline_violations": 39,
+  "medium_violations": 3
+ },
+ "approvals": {
+  "total": 35,
+  "valid": 27,
+  "invalid": 8,
+  "valid_rate": "27/35=77.1%",
+  "invalid_details": [
+   {
+    "aid": "APR-2026-028",
+    "eid": "E035",
+    "name": "Daniel Brown",
+    "type": "法定假日出勤",
+    "fail": "E1状态无效(待审批)"
+   },
+   {
+    "aid": "APR-2026-029",
+    "eid": "E015",
+    "name": "唐晓敏",
+    "type": "延时加班",
+    "fail": "E1状态无效(已驳回)"
+   },
+   {
+    "aid": "APR-2026-030",
+    "eid": "E005",
+    "name": "王俊杰",
+    "type": "法定假日出勤",
+    "fail": "E3日期/结算不合规(2026-01-01|调休抵扣)"
+   },
+   {
+    "aid": "APR-2026-031",
+    "eid": "E026",
+    "name": "Ryan Brooks",
+    "type": "延时加班",
+    "fail": "E3日期/结算不合规(2025-12-27|150%加班费)"
+   },
+   {
+    "aid": "APR-2026-032",
+    "eid": "E037",
+    "name": "Kevin Clark",
+    "type": "连班加班",
+    "fail": "E4核准时长不足(4.0h)"
+   },
+   {
+    "aid": "APR-2026-033",
+    "eid": "E043",
+    "name": "Nathan Reed",
+    "type": "连班加班",
+    "fail": "E5审批权限无效(Nathan Reed/资深顾问)"
+   },
+   {
+    "aid": "APR-2026-034",
+    "eid": "E016",
+    "name": "吴磊",
+    "type": "跨店借调",
+    "fail": "E5审批权限无效(赵婷/店长)"
+   },
+   {
+    "aid": "APR-2026-035",
+    "eid": "E027",
+    "name": "Chloe Kim",
+    "type": "连班加班",
+    "fail": "E5审批权限无效(Jason Miller/资深顾问)"
+   }
+  ]
+ },
+ "rules": {
+  "L1": {
+   "name": "单日净工时上限",
+   "gran": "日级",
+   "severity": "红线违规",
+   "events": 4,
+   "emps": 4,
+   "share": "4/42=9.5%",
+   "eids": "E007、E015、E017、E026",
+   "stores": "CD-S01、LA-P01、SH-S01"
+  },
+  "L2": {
+   "name": "同日多班与分裂班限制",
+   "gran": "日级",
+   "severity": "红线违规",
+   "events": 3,
+   "emps": 3,
+   "share": "3/42=7.1%",
+   "eids": "E017、E028、E036",
+   "stores": "CD-S01、LA-P01、NY-P01"
+  },
+  "L3": {
+   "name": "相邻班次最小休息间隔",
+   "gran": "日级",
+   "severity": "红线违规",
+   "events": 4,
+   "emps": 4,
+   "share": "4/42=9.5%",
+   "eids": "E008、E018、E029、E045",
+   "stores": "CD-S01、LA-P01、SEA-P01、SH-S01"
+  },
+  "L4": {
+   "name": "周累计净工时上限",
+   "gran": "周级",
+   "severity": "红线违规",
+   "events": 4,
+   "emps": 4,
+   "share": "4/42=9.5%",
+   "eids": "E009、E027、E037、E043",
+   "stores": "LA-P01、NY-P01、SEA-P01、SH-S01"
+  },
+  "L5": {
+   "name": "连续工作天数上限",
+   "gran": "周级",
+   "severity": "红线违规",
+   "events": 4,
+   "emps": 4,
+   "share": "4/42=9.5%",
+   "eids": "E019、E027、E037、E043",
+   "stores": "CD-S01、LA-P01、NY-P01、SEA-P01"
+  },
+  "L6": {
+   "name": "未成年员工特殊保护",
+   "gran": "日级",
+   "severity": "红线违规",
+   "events": 5,
+   "emps": 3,
+   "share": "5/42=11.9%",
+   "eids": "E012、E022、E041",
+   "stores": "CD-S01、NY-P01、SH-S01"
+  },
+  "L7": {
+   "name": "兼职员工工时上限",
+   "gran": "日级+周级",
+   "severity": "红线违规",
+   "events": 4,
+   "emps": 3,
+   "share": "4/42=9.5%",
+   "eids": "E011、E031、E049",
+   "stores": "LA-P01、SEA-P01、SH-S01"
+  },
+  "L8": {
+   "name": "用餐休息扣减标注规范",
+   "gran": "日级",
+   "severity": "中度违规",
+   "events": 3,
+   "emps": 3,
+   "share": "3/42=7.1%",
+   "eids": "E020、E030、E038",
+   "stores": "CD-S01、LA-P01、NY-P01"
+  },
+  "L9": {
+   "name": "可用时段与已批休假冲突",
+   "gran": "日级",
+   "severity": "红线违规",
+   "events": 4,
+   "emps": 4,
+   "share": "4/42=9.5%",
+   "eids": "E021、E039、E046、E047",
+   "stores": "CD-S01、NY-P01、SEA-P01"
+  },
+  "L10": {
+   "name": "元旦法定假日与跨店借调合规",
+   "gran": "日级",
+   "severity": "红线违规",
+   "events": 7,
+   "emps": 7,
+   "share": "7/42=16.7%",
+   "eids": "E005、E016、E017、E022、E035、E041、E048",
+   "stores": "CD-S01、NY-P01、SEA-P01、SH-S01"
+  }
+ },
+ "stores": {
+  "SH-S01": {
+   "store": "SH-S01",
+   "name": "上海直营旗舰店",
+   "region": "国内直营",
+   "currency": "CNY",
+   "emp_n": 12,
+   "cell_n": 84,
+   "worked_cells": 58,
+   "cross_cells": 2,
+   "comp_cells": 80,
+   "viol_cells": 4,
+   "cell_comp_rate": "80/84=95.2%",
+   "comp_emps": 6,
+   "viol_emps": 6,
+   "emp_comp_rate": "6/12=50.0%",
+   "viol_events": 6,
+   "total_net_h": 452.0,
+   "avg_net_h": 37.67,
+   "pay_local": 21373.5,
+   "pay_cny": 21373.5
+  },
+  "CD-S01": {
+   "store": "CD-S01",
+   "name": "成都直营旗舰店",
+   "region": "国内直营",
+   "currency": "CNY",
+   "emp_n": 10,
+   "cell_n": 70,
+   "worked_cells": 47,
+   "cross_cells": 2,
+   "comp_cells": 62,
+   "viol_cells": 8,
+   "cell_comp_rate": "62/70=88.6%",
+   "comp_emps": 2,
+   "viol_emps": 8,
+   "emp_comp_rate": "2/10=20.0%",
+   "viol_events": 12,
+   "total_net_h": 356.0,
+   "avg_net_h": 35.6,
+   "pay_local": 17209.5,
+   "pay_cny": 17209.5
+  },
+  "LA-P01": {
+   "store": "LA-P01",
+   "name": "洛杉矶合作店",
+   "region": "北美合作",
+   "currency": "USD",
+   "emp_n": 10,
+   "cell_n": 70,
+   "worked_cells": 49,
+   "cross_cells": 1,
+   "comp_cells": 65,
+   "viol_cells": 5,
+   "cell_comp_rate": "65/70=92.9%",
+   "comp_emps": 4,
+   "viol_emps": 6,
+   "emp_comp_rate": "4/10=40.0%",
+   "viol_events": 7,
+   "total_net_h": 371.0,
+   "avg_net_h": 37.1,
+   "pay_local": 10052.0,
+   "pay_cny": 71369.2
+  },
+  "NY-P01": {
+   "store": "NY-P01",
+   "name": "纽约合作店",
+   "region": "北美合作",
+   "currency": "USD",
+   "emp_n": 9,
+   "cell_n": 63,
+   "worked_cells": 46,
+   "cross_cells": 1,
+   "comp_cells": 57,
+   "viol_cells": 6,
+   "cell_comp_rate": "57/63=90.5%",
+   "comp_emps": 3,
+   "viol_emps": 6,
+   "emp_comp_rate": "3/9=33.3%",
+   "viol_events": 9,
+   "total_net_h": 356.0,
+   "avg_net_h": 39.56,
+   "pay_local": 9960.0,
+   "pay_cny": 70716.0
+  },
+  "SEA-P01": {
+   "store": "SEA-P01",
+   "name": "西雅图合作店",
+   "region": "北美合作",
+   "currency": "USD",
+   "emp_n": 9,
+   "cell_n": 63,
+   "worked_cells": 45,
+   "cross_cells": 1,
+   "comp_cells": 58,
+   "viol_cells": 5,
+   "cell_comp_rate": "58/63=92.1%",
+   "comp_emps": 3,
+   "viol_emps": 6,
+   "emp_comp_rate": "3/9=33.3%",
+   "viol_events": 8,
+   "total_net_h": 336.0,
+   "avg_net_h": 37.33,
+   "pay_local": 9028.0,
+   "pay_cny": 64098.8
+  }
+ },
+ "hours_and_cost": {
+  "total_net_h": 1871.0,
+  "avg_net_h_per_emp": 37.42,
+  "dom_pay_cny": 38583.0,
+  "na_pay_usd": 29040.0,
+  "na_pay_cny": 206184.0,
+  "total_pay_cny": 244767.0
+ }
+}

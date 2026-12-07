@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "brand": "棉朵BloomBaby",
+  "batch": "ONB-2026-03",
+  "as_of": "2025-12-22",
+  "gate_date": "2026-01-09",
+  "expiry_horizon": "2026-04-09",
+  "holidays": [
+   "2026-01-01"
+  ],
+  "scenario": "常规新材料供应商清单化收集+完整性门禁+缺失项补齐时序"
+ },
+ "scope": {
+  "suppliers": 8,
+  "material_types": 12,
+  "material_instances": 96,
+  "field_types_per_supplier": 73,
+  "field_checks_total": 584
+ },
+ "collection": {
+  "submitted_rows": 91,
+  "unsubmitted_rows": 5,
+  "submitted_pct": 94.8,
+  "complete_rows": 66,
+  "open_rows": 30,
+  "complete_pct": 68.8,
+  "row_status_counts": {
+   "完整通过": 66,
+   "提示缺口": 13,
+   "一般缺口": 11,
+   "致命缺口": 6
+  }
+ },
+ "fields": {
+  "received": 523,
+  "missing": 61,
+  "completeness_pct": 89.6,
+  "missing_by_severity": {
+   "prompt": 24,
+   "general": 25,
+   "fatal": 12
+  }
+ },
+ "validity": {
+  "defects": 4,
+  "by_severity": {
+   "fatal": 3,
+   "general": 1
+  },
+  "details": [
+   {
+    "supplier": "S03",
+    "material": "M11",
+    "item": "M11_TEMPLATE",
+    "severity": "fatal",
+    "evidence": "合规承诺书模板V2025.1，要求V2025.2"
+   },
+   {
+    "supplier": "S06",
+    "material": "M03",
+    "item": "M03_EXPIRED",
+    "severity": "fatal",
+    "evidence": "生产许可有效期2025-12-31早于门禁日2026-01-09"
+   },
+   {
+    "supplier": "S06",
+    "material": "M05",
+    "item": "M05_STALE",
+    "severity": "fatal",
+    "evidence": "检测报告签发日2024-11-20超过12个月"
+   },
+   {
+    "supplier": "S07",
+    "material": "M03",
+    "item": "M03_NEAR_EXPIRY",
+    "severity": "general",
+    "evidence": "生产许可有效期2026-02-15早于门禁后90天2026-04-09"
+   }
+  ]
+ },
+ "gate": {
+  "counts": {
+   "绿灯放行": 3,
+   "黄灯补正": 3,
+   "红灯拦截": 2
+  },
+  "suppliers": {
+   "S01": {
+    "gate": "绿灯放行",
+    "complete_rows": 9,
+    "fatal_rows": 0,
+    "general_rows": 0,
+    "prompt_rows": 3,
+    "field_completeness_pct": 94.5
+   },
+   "S02": {
+    "gate": "黄灯补正",
+    "complete_rows": 8,
+    "fatal_rows": 0,
+    "general_rows": 3,
+    "prompt_rows": 1,
+    "field_completeness_pct": 87.7
+   },
+   "S03": {
+    "gate": "红灯拦截",
+    "complete_rows": 8,
+    "fatal_rows": 3,
+    "general_rows": 0,
+    "prompt_rows": 1,
+    "field_completeness_pct": 84.9
+   },
+   "S04": {
+    "gate": "绿灯放行",
+    "complete_rows": 9,
+    "fatal_rows": 0,
+    "general_rows": 0,
+    "prompt_rows": 3,
+    "field_completeness_pct": 94.5
+   },
+   "S05": {
+    "gate": "黄灯补正",
+    "complete_rows": 8,
+    "fatal_rows": 0,
+    "general_rows": 3,
+    "prompt_rows": 1,
+    "field_completeness_pct": 87.7
+   },
+   "S06": {
+    "gate": "红灯拦截",
+    "complete_rows": 8,
+    "fatal_rows": 3,
+    "general_rows": 1,
+    "prompt_rows": 0,
+    "field_completeness_pct": 84.9
+   },
+   "S07": {
+    "gate": "黄灯补正",
+    "complete_rows": 7,
+    "fatal_rows": 0,
+    "general_rows": 4,
+    "prompt_rows": 1,
+    "field_completeness_pct": 86.3
+   },
+   "S08": {
+    "gate": "绿灯放行",
+    "complete_rows": 9,
+    "fatal_rows": 0,
+    "general_rows": 0,
+    "prompt_rows": 3,
+    "field_completeness_pct": 95.9
+   }
+  }
+ },
+ "timeline": {
+  "first_response_due": "2025-12-11",
+  "first_response_overdue_workdays": 7,
+  "fatal_due": "2025-12-18",
+  "fatal_overdue_workdays": 2,
+  "general_due": "2025-12-25",
+  "general_remaining_workdays": 3,
+  "prompt_due": "2026-01-02",
+  "prompt_remaining_workdays": 8,
+  "gate_remaining_workdays": 13
+ },
+ "assertions": {
+  "instance_check": "8×12=96",
+  "field_check": "8×73=584",
+  "field_balance": "523+61=584",
+  "row_status_balance": "66+6+11+13=96",
+  "gate_balance": "3+3+2=8",
+  "missing_balance": "12+25+24=61",
+  "validity_balance": "3+1=4"
+ }
+}

@@ -1,0 +1,635 @@
+{
+  "tid": "7709037494034452260",
+  "scenario": "举报线索驱动定向核查：消费者投诉/竞品举报/内部风控线索三类触发",
+  "asof": "2025-12-08",
+  "window": "2025-11-08~2025-12-07",
+  "brand": "棉朵BloomBaby",
+  "company": "棉朵（上海）母婴科技有限公司",
+  "lead_counts": {
+    "total": 24,
+    "source_distribution": {
+      "消费者投诉": 10,
+      "竞品举报": 8,
+      "内部风控线索": 6
+    },
+    "screen_pass": 17,
+    "screen_reject": 7,
+    "screen_pass_rate": 0.708333,
+    "pass_by_source": {
+      "消费者投诉": 8,
+      "竞品举报": 4,
+      "内部风控线索": 5
+    },
+    "reject_by_source": {
+      "消费者投诉": 2,
+      "竞品举报": 4,
+      "内部风控线索": 1
+    },
+    "reject_reasons": {
+      "证据超出45天有效期": 1,
+      "重复线索合并至先收线索": 2,
+      "对象或问题描述不具体": 2,
+      "初筛命中协同举报或材料篡改特征": 1,
+      "证据材料完整度不足50": 1
+    }
+  },
+  "targeted_review": {
+    "evaluated_leads": 17,
+    "evidence_items": 51,
+    "evidence_items_per_lead": 3,
+    "evidence_outcomes": {
+      "支持": 29,
+      "反驳": 10,
+      "不足": 12
+    },
+    "conclusion_distribution": {
+      "异常确认": 8,
+      "排除": 5,
+      "存疑": 4
+    },
+    "conclusion_by_source": {
+      "消费者投诉": {
+        "异常确认": 4,
+        "排除": 2,
+        "存疑": 2
+      },
+      "竞品举报": {
+        "异常确认": 1,
+        "排除": 2,
+        "存疑": 1
+      },
+      "内部风控线索": {
+        "异常确认": 3,
+        "排除": 1,
+        "存疑": 1
+      }
+    },
+    "severity_distribution": {
+      "高": 6,
+      "中": 2
+    },
+    "action_distribution": {
+      "立即限制营销资源位与新增上架7日，冻结相关券或补贴结算，移交复审": 6,
+      "线索结案归档，反证口径写入商家风险档案": 3,
+      "补充平台原始日志与商家凭证，进入7日观察名单": 4,
+      "限期72小时整改，复核保证金与违规单量，14日后复查": 2,
+      "线索结案归档，同步启动举报人信用治理": 2
+    }
+  },
+  "malicious_reports": {
+    "case_count": 3,
+    "initial_screening": 1,
+    "after_targeted_evidence": 2,
+    "case_ids": [
+      "MR-2025-12-01",
+      "MR-2025-12-02",
+      "MR-2025-12-03"
+    ],
+    "lead_ids": [
+      "RL-2025-1215",
+      "RL-2025-1212",
+      "RL-2025-1216"
+    ]
+  },
+  "score_table": {
+    "RL-2025-1201": {
+      "source": "消费者投诉",
+      "merchant": "M-3101",
+      "issue": "虚假发货/物流异常",
+      "score": 94.638889,
+      "evidence_strength": 9,
+      "conclusion": "异常确认",
+      "severity": "高",
+      "rates": {
+        "A": 0.091667,
+        "B": 0.15,
+        "C": 0.016667,
+        "D": 0.175,
+        "E": 0.12,
+        "F": 0.9
+      },
+      "contrib": {
+        "A": 7.638889,
+        "B": 10.0,
+        "C": 0.0,
+        "D": 60.0,
+        "E": 8.0,
+        "F": 9.0
+      }
+    },
+    "RL-2025-1202": {
+      "source": "消费者投诉",
+      "merchant": "M-3102",
+      "issue": "价格异常",
+      "score": 41.25,
+      "evidence_strength": 8,
+      "conclusion": "排除",
+      "severity": "不适用",
+      "rates": {
+        "A": 0.04,
+        "B": 0.06,
+        "C": 0.03,
+        "D": 0.02,
+        "E": 0.05,
+        "F": 0.8
+      },
+      "contrib": {
+        "A": 1.666667,
+        "B": 2.0,
+        "C": 26.25,
+        "D": 0.0,
+        "E": 3.333333,
+        "F": 8.0
+      }
+    },
+    "RL-2025-1203": {
+      "source": "消费者投诉",
+      "merchant": "M-3103",
+      "issue": "异常退款/售后",
+      "score": 58.05506,
+      "evidence_strength": 4,
+      "conclusion": "存疑",
+      "severity": "不适用",
+      "rates": {
+        "A": 0.05,
+        "B": 0.1,
+        "C": 0.0125,
+        "D": 0.0375,
+        "E": 0.085714,
+        "F": 0.4
+      },
+      "contrib": {
+        "A": 4.166667,
+        "B": 40.0,
+        "C": 0.78125,
+        "D": 6.25,
+        "E": 2.857143,
+        "F": 4.0
+      }
+    },
+    "RL-2025-1204": {
+      "source": "消费者投诉",
+      "merchant": "M-3104",
+      "issue": "套券套利",
+      "score": 85.878788,
+      "evidence_strength": 8,
+      "conclusion": "异常确认",
+      "severity": "高",
+      "rates": {
+        "A": 0.090909,
+        "B": 0.072727,
+        "C": 0.145455,
+        "D": 0.018182,
+        "E": 0.1,
+        "F": 0.8
+      },
+      "contrib": {
+        "A": 11.363636,
+        "B": 4.848485,
+        "C": 55.0,
+        "D": 0.0,
+        "E": 6.666667,
+        "F": 8.0
+      }
+    },
+    "RL-2025-1206": {
+      "source": "消费者投诉",
+      "merchant": "M-3106",
+      "issue": "虚假发货/物流异常",
+      "score": 82.925926,
+      "evidence_strength": 7,
+      "conclusion": "异常确认",
+      "severity": "中",
+      "rates": {
+        "A": 0.066667,
+        "B": 0.088889,
+        "C": 0.011111,
+        "D": 0.122222,
+        "E": 0.066667,
+        "F": 0.7
+      },
+      "contrib": {
+        "A": 5.555556,
+        "B": 5.925926,
+        "C": 0.0,
+        "D": 60.0,
+        "E": 4.444444,
+        "F": 7.0
+      }
+    },
+    "RL-2025-1208": {
+      "source": "消费者投诉",
+      "merchant": "M-3108",
+      "issue": "价格异常",
+      "score": 20.888889,
+      "evidence_strength": 7,
+      "conclusion": "排除",
+      "severity": "不适用",
+      "rates": {
+        "A": 0.03,
+        "B": 0.05,
+        "C": 0.01,
+        "D": 0.01,
+        "E": 0.033333,
+        "F": 0.7
+      },
+      "contrib": {
+        "A": 1.25,
+        "B": 1.666667,
+        "C": 8.75,
+        "D": 0.0,
+        "E": 2.222222,
+        "F": 7.0
+      }
+    },
+    "RL-2025-1209": {
+      "source": "消费者投诉",
+      "merchant": "M-3109",
+      "issue": "异常退款/售后",
+      "score": 57.357143,
+      "evidence_strength": 5,
+      "conclusion": "存疑",
+      "severity": "不适用",
+      "rates": {
+        "A": 0.08,
+        "B": 0.08,
+        "C": 0.04,
+        "D": 0.05,
+        "E": 0.085714,
+        "F": 0.5
+      },
+      "contrib": {
+        "A": 6.666667,
+        "B": 32.0,
+        "C": 2.5,
+        "D": 8.333333,
+        "E": 2.857143,
+        "F": 5.0
+      }
+    },
+    "RL-2025-1210": {
+      "source": "消费者投诉",
+      "merchant": "M-3110",
+      "issue": "虚假发货/物流异常",
+      "score": 90.279202,
+      "evidence_strength": 8,
+      "conclusion": "异常确认",
+      "severity": "高",
+      "rates": {
+        "A": 0.092308,
+        "B": 0.107692,
+        "C": 0.023077,
+        "D": 0.123077,
+        "E": 0.111111,
+        "F": 0.8
+      },
+      "contrib": {
+        "A": 7.692308,
+        "B": 7.179487,
+        "C": 0.0,
+        "D": 60.0,
+        "E": 7.407407,
+        "F": 8.0
+      }
+    },
+    "RL-2025-1211": {
+      "source": "竞品举报",
+      "merchant": "M-3101",
+      "issue": "刷单炒信",
+      "score": 89.777778,
+      "evidence_strength": 7,
+      "conclusion": "异常确认",
+      "severity": "高",
+      "rates": {
+        "A": 0.16,
+        "B": 0.066667,
+        "C": 0.053333,
+        "D": 0.053333,
+        "E": 0.2,
+        "F": 0.7
+      },
+      "contrib": {
+        "A": 50.0,
+        "B": 2.222222,
+        "C": 6.666667,
+        "D": 8.888889,
+        "E": 15.0,
+        "F": 7.0
+      }
+    },
+    "RL-2025-1212": {
+      "source": "竞品举报",
+      "merchant": "M-3111",
+      "issue": "刷单炒信",
+      "score": 35.833333,
+      "evidence_strength": 6,
+      "conclusion": "排除",
+      "severity": "不适用",
+      "rates": {
+        "A": 0.04,
+        "B": 0.04,
+        "C": 0.02,
+        "D": 0.02,
+        "E": 0.06,
+        "F": 0.6
+      },
+      "contrib": {
+        "A": 16.666667,
+        "B": 1.333333,
+        "C": 2.5,
+        "D": 3.333333,
+        "E": 6.0,
+        "F": 6.0
+      }
+    },
+    "RL-2025-1214": {
+      "source": "竞品举报",
+      "merchant": "M-3113",
+      "issue": "资质/履约信息异常",
+      "score": 64.777778,
+      "evidence_strength": 4,
+      "conclusion": "存疑",
+      "severity": "不适用",
+      "rates": {
+        "A": 0.05,
+        "B": 0.075,
+        "C": 0.05,
+        "D": 0.0625,
+        "E": 0.066667,
+        "F": 0.4
+      },
+      "contrib": {
+        "A": 2.083333,
+        "B": 5.0,
+        "C": 6.25,
+        "D": 35.0,
+        "E": 4.444444,
+        "F": 12.0
+      }
+    },
+    "RL-2025-1216": {
+      "source": "竞品举报",
+      "merchant": "M-3105",
+      "issue": "刷单炒信",
+      "score": 28.240741,
+      "evidence_strength": 5,
+      "conclusion": "排除",
+      "severity": "不适用",
+      "rates": {
+        "A": 0.033333,
+        "B": 0.033333,
+        "C": 0.011111,
+        "D": 0.011111,
+        "E": 0.05,
+        "F": 0.5
+      },
+      "contrib": {
+        "A": 13.888889,
+        "B": 1.111111,
+        "C": 1.388889,
+        "D": 1.851852,
+        "E": 5.0,
+        "F": 5.0
+      }
+    },
+    "RL-2025-1219": {
+      "source": "内部风控线索",
+      "merchant": "M-3108",
+      "issue": "异常退款/售后",
+      "score": 77.356061,
+      "evidence_strength": 8,
+      "conclusion": "异常确认",
+      "severity": "中",
+      "rates": {
+        "A": 0.054545,
+        "B": 0.136364,
+        "C": 0.027273,
+        "D": 0.036364,
+        "E": 0.075,
+        "F": 0.8
+      },
+      "contrib": {
+        "A": 4.545455,
+        "B": 54.545455,
+        "C": 1.704545,
+        "D": 6.060606,
+        "E": 2.5,
+        "F": 8.0
+      }
+    },
+    "RL-2025-1220": {
+      "source": "内部风控线索",
+      "merchant": "M-3109",
+      "issue": "套券套利",
+      "score": 91.380952,
+      "evidence_strength": 9,
+      "conclusion": "异常确认",
+      "severity": "高",
+      "rates": {
+        "A": 0.128571,
+        "B": 0.085714,
+        "C": 0.15,
+        "D": 0.028571,
+        "E": 0.1,
+        "F": 0.9
+      },
+      "contrib": {
+        "A": 15.0,
+        "B": 5.714286,
+        "C": 55.0,
+        "D": 0.0,
+        "E": 6.666667,
+        "F": 9.0
+      }
+    },
+    "RL-2025-1221": {
+      "source": "内部风控线索",
+      "merchant": "M-3110",
+      "issue": "关联经营/同控店铺",
+      "score": 91.352431,
+      "evidence_strength": 9,
+      "conclusion": "异常确认",
+      "severity": "高",
+      "rates": {
+        "A": 0.2375,
+        "B": 0.0625,
+        "C": 0.04375,
+        "D": 0.04375,
+        "E": 0.133333,
+        "F": 0.9
+      },
+      "contrib": {
+        "A": 65.0,
+        "B": 2.083333,
+        "C": 2.734375,
+        "D": 3.645833,
+        "E": 8.888889,
+        "F": 9.0
+      }
+    },
+    "RL-2025-1223": {
+      "source": "内部风控线索",
+      "merchant": "M-3102",
+      "issue": "异常退款/售后",
+      "score": 41.953704,
+      "evidence_strength": 7,
+      "conclusion": "排除",
+      "severity": "不适用",
+      "rates": {
+        "A": 0.033333,
+        "B": 0.066667,
+        "C": 0.011111,
+        "D": 0.022222,
+        "E": 0.033333,
+        "F": 0.7
+      },
+      "contrib": {
+        "A": 2.777778,
+        "B": 26.666667,
+        "C": 0.694444,
+        "D": 3.703704,
+        "E": 1.111111,
+        "F": 7.0
+      }
+    },
+    "RL-2025-1224": {
+      "source": "内部风控线索",
+      "merchant": "M-3114",
+      "issue": "评价操控",
+      "score": 65.25,
+      "evidence_strength": 4,
+      "conclusion": "存疑",
+      "severity": "不适用",
+      "rates": {
+        "A": 0.04,
+        "B": 0.05,
+        "C": 0.02,
+        "D": 0.02,
+        "E": 0.1125,
+        "F": 0.4
+      },
+      "contrib": {
+        "A": 3.333333,
+        "B": 1.666667,
+        "C": 0.0,
+        "D": 0.0,
+        "E": 56.25,
+        "F": 4.0
+      }
+    }
+  },
+  "rules": {
+    "evidence_valid_days": 45,
+    "screen_min_evidence_complete": 50,
+    "screen_min_reporter_credibility": 50,
+    "confirm_score_min": 60,
+    "confirm_evidence_min": 6,
+    "high_severity_score_min": 85,
+    "thresholds": {
+      "A": 0.12,
+      "B": 0.15,
+      "C": 0.08,
+      "D": 0.06,
+      "E": 0.15
+    },
+    "issue_weights": {
+      "虚假发货/物流异常": {
+        "A": 10,
+        "B": 10,
+        "C": 0,
+        "D": 60,
+        "E": 10,
+        "F": 10
+      },
+      "刷单炒信": {
+        "A": 50,
+        "B": 5,
+        "C": 10,
+        "D": 10,
+        "E": 15,
+        "F": 10
+      },
+      "套券套利": {
+        "A": 15,
+        "B": 10,
+        "C": 55,
+        "D": 0,
+        "E": 10,
+        "F": 10
+      },
+      "异常退款/售后": {
+        "A": 10,
+        "B": 60,
+        "C": 5,
+        "D": 10,
+        "E": 5,
+        "F": 10
+      },
+      "价格异常": {
+        "A": 5,
+        "B": 5,
+        "C": 70,
+        "D": 0,
+        "E": 10,
+        "F": 10
+      },
+      "评价操控": {
+        "A": 10,
+        "B": 5,
+        "C": 0,
+        "D": 0,
+        "E": 75,
+        "F": 10
+      },
+      "关联经营/同控店铺": {
+        "A": 65,
+        "B": 5,
+        "C": 5,
+        "D": 5,
+        "E": 10,
+        "F": 10
+      },
+      "资质/履约信息异常": {
+        "A": 5,
+        "B": 10,
+        "C": 10,
+        "D": 35,
+        "E": 10,
+        "F": 30
+      }
+    }
+  },
+  "closure_assertions": {
+    "source_sum_equals_total": true,
+    "pass_reject_sum_equals_total": true,
+    "reject_reason_sum_equals_rejected": true,
+    "conclusion_sum_equals_evaluated": true,
+    "evidence_outcome_sum_equals_items": true,
+    "severity_sum_equals_confirmed": true,
+    "action_sum_equals_evaluated": true,
+    "weights_all_sum_100": true
+  },
+  "deliverable_validation": {
+    "formula_count": 444,
+    "cached_formula_count": 444,
+    "missing_cache_count": 0,
+    "cached_value_mismatches": 0,
+    "readback_zero_error": true
+  },
+  "brand_scan": {
+    "forbidden_hits": 0,
+    "scanned_package_root": "/Users/pray/project/xpert/answers/7709037494034452260"
+  },
+  "files": {
+    "attachments": [
+      "附件01_举报线索台账与初筛规则.xlsx",
+      "附件02_定向取证指标与证据动作.xlsx",
+      "附件03_交易退款物流交叉数据.xlsx",
+      "附件04_异常判定规则与分级矩阵.xlsx",
+      "附件05_举报人可信度与恶意举报判例.xlsx"
+    ],
+    "deliverables": [
+      "举报线索驱动商家异常经营定向核查报告.xlsx"
+    ]
+  }
+}

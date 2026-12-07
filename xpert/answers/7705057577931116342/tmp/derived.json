@@ -1,0 +1,586 @@
+{
+ "batch": "ONB-2026-03",
+ "base_date": "2025-12-15",
+ "delivery_floor": "2026-06-30",
+ "report_max_months": 12,
+ "evidence_max_months": 24,
+ "items": {
+  "US-01": {
+   "name": "CPSIA儿童产品证书CPC",
+   "rule": "CPC证书（16 CFR 1110）+CPSC认可实验室测试报告齐备",
+   "cat": "硬性",
+   "ev": "法规符合性"
+  },
+  "US-02": {
+   "name": "ASTM F963玩具安全",
+   "rule": "ASTM F963全项测试（含小零件/磁铁/追踪标签）+儿童产品标签",
+   "cat": "硬性",
+   "ev": "法规符合性"
+  },
+  "US-03": {
+   "name": "FCC Part 15电磁兼容",
+   "rule": "FCC SDoC（Supplier Declaration of Conformity）报告基准日有效",
+   "cat": "硬性",
+   "ev": "法规符合性"
+  },
+  "US-04": {
+   "name": "FDA食品接触符合性",
+   "rule": "21 CFR 175-178 regulation符合性或有效FCN编号+迁移量/提取物检测",
+   "cat": "硬性",
+   "ev": "法规符合性"
+  },
+  "US-05": {
+   "name": "CPSIA有害物质限量",
+   "rule": "总铅≤100ppm+邻苯二甲酸盐限值测试报告+追踪标签",
+   "cat": "硬性",
+   "ev": "有害物质"
+  },
+  "US-06": {
+   "name": "化妆品MoCRA备案",
+   "rule": "Facility Registration+Product Listing确认编号（MoCRA 2022）",
+   "cat": "硬性",
+   "ev": "法规符合性"
+  },
+  "US-07": {
+   "name": "证据有效性补正",
+   "rule": "测试报告≤12个月或注明持续有效；实验室CPSC/ILAC-MRA认可；覆盖型号与申报SKU一致；确认编号在途→补正",
+   "cat": "补正",
+   "ev": "时效预警"
+  },
+  "US-08": {
+   "name": "CPSC召回与SaferProducts记录",
+   "rule": "近3年无CPSC召回/SaferProducts.gov高风险报告（附件05查询为准）",
+   "cat": "硬性",
+   "ev": "市场监管"
+  },
+  "US-09": {
+   "name": "标签合规补正",
+   "rule": "英文标签+追踪标签（批次号+生产日期+厂商）+适用警示语（choking hazard/年龄分级）",
+   "cat": "补正",
+   "ev": "标签合规"
+  },
+  "US-10": {
+   "name": "加州65号提案Prop65",
+   "rule": "列名物质检测报告，无超MADL物质或已按法规加Prop65警示",
+   "cat": "硬性",
+   "ev": "法规符合性"
+  }
+ },
+ "applicable": {
+  "BF-150": [
+   "US-01",
+   "US-04",
+   "US-05",
+   "US-08",
+   "US-09",
+   "US-10"
+  ],
+  "NB-DB01": [
+   "US-01",
+   "US-05",
+   "US-08",
+   "US-09",
+   "US-10"
+  ],
+  "TK-100": [
+   "US-01",
+   "US-02",
+   "US-05",
+   "US-08",
+   "US-09",
+   "US-10"
+  ],
+  "FM-02": [
+   "US-01",
+   "US-03",
+   "US-04",
+   "US-05",
+   "US-08",
+   "US-09",
+   "US-10"
+  ],
+  "BS-300": [
+   "US-01",
+   "US-05",
+   "US-06",
+   "US-08",
+   "US-09",
+   "US-10"
+  ],
+  "SC-250": [
+   "US-01",
+   "US-04",
+   "US-05",
+   "US-08",
+   "US-09",
+   "US-10"
+  ]
+ },
+ "hard_items": [
+  "US-01",
+  "US-02",
+  "US-03",
+  "US-04",
+  "US-05",
+  "US-06",
+  "US-08",
+  "US-10"
+ ],
+ "soft_items": [
+  "US-07",
+  "US-09"
+ ],
+ "suppliers": [
+  {
+   "code": "US-01",
+   "name": "恒温奶瓶实业有限公司",
+   "cat": "BF-150",
+   "sku": "BF-150",
+   "prov": "浙江省",
+   "applicable": [
+    "US-01",
+    "US-04",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-04": "pass",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "pass",
+    "US-10": "pass",
+    "US-07": "pass"
+   },
+   "grade": "合规",
+   "hard_fail": [],
+   "soft_cond": [],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-04": "FDA食品接触regulation/FCN齐备",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "英文标签+追踪标签+警示语齐全",
+    "US-10": "证据齐备且有效",
+    "US-07": "全部证据时效/型号/机构认可合规"
+   }
+  },
+  {
+   "code": "US-02",
+   "name": "安舒宝纸业有限公司",
+   "cat": "NB-DB01",
+   "sku": "NB-DB01",
+   "prov": "山东省",
+   "applicable": [
+    "US-01",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "fail",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "pass",
+    "US-10": "pass",
+    "US-07": "pass"
+   },
+   "grade": "不合规",
+   "hard_fail": [
+    "US-01"
+   ],
+   "soft_cond": [],
+   "reasons": {
+    "US-01": "申报缺失：未提供CPC证书与CPSC认可实验室报告",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "英文标签+追踪标签+警示语齐全",
+    "US-10": "证据齐备且有效",
+    "US-07": "全部证据时效/型号/机构认可合规"
+   }
+  },
+  {
+   "code": "US-03",
+   "name": "趣拼教育科技有限公司",
+   "cat": "TK-100",
+   "sku": "TK-100",
+   "prov": "广东省",
+   "applicable": [
+    "US-01",
+    "US-02",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-02": "pass",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "cond",
+    "US-10": "pass",
+    "US-07": "cond"
+   },
+   "grade": "有条件合规",
+   "hard_fail": [],
+   "soft_cond": [
+    "US-07",
+    "US-09"
+   ],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-02": "ASTM F963全项测试（含小零件/磁铁）",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "标签不全：英文标签齐全；追踪标签含批次号与厂商，缺生产日期字段",
+    "US-10": "证据齐备且有效",
+    "US-07": "US-02机构认可状态：ILAC-MRA认可证书2025-12-31到期，续期已提交"
+   }
+  },
+  {
+   "code": "US-04",
+   "name": "洁柔纸品有限公司",
+   "cat": "NB-DB01",
+   "sku": "NB-DB01",
+   "prov": "江苏省",
+   "applicable": [
+    "US-01",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "pass",
+    "US-10": "pass",
+    "US-07": "pass"
+   },
+   "grade": "合规",
+   "hard_fail": [],
+   "soft_cond": [],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "英文标签+追踪标签+警示语齐全",
+    "US-10": "证据齐备且有效",
+    "US-07": "全部证据时效/型号/机构认可合规"
+   }
+  },
+  {
+   "code": "US-05",
+   "name": "乐奇积木有限公司",
+   "cat": "TK-100",
+   "sku": "TK-100",
+   "prov": "福建省",
+   "applicable": [
+    "US-01",
+    "US-02",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-02": "fail",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "pass",
+    "US-10": "pass",
+    "US-07": "pass"
+   },
+   "grade": "不合规",
+   "hard_fail": [
+    "US-02"
+   ],
+   "soft_cond": [],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-02": "缺小零件/磁铁测试项目",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "英文标签+追踪标签+警示语齐全",
+    "US-10": "证据齐备且有效",
+    "US-07": "全部证据时效/型号/机构认可合规"
+   }
+  },
+  {
+   "code": "US-06",
+   "name": "初棉电器有限公司",
+   "cat": "FM-02",
+   "sku": "FM-02-110V",
+   "prov": "浙江省",
+   "applicable": [
+    "US-01",
+    "US-03",
+    "US-04",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-03": "pass",
+    "US-04": "pass",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "pass",
+    "US-10": "pass",
+    "US-07": "cond"
+   },
+   "grade": "有条件合规",
+   "hard_fail": [],
+   "soft_cond": [
+    "US-07"
+   ],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-03": "FCC SDoC报告有效",
+    "US-04": "FDA食品接触regulation/FCN齐备",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "英文标签+追踪标签+警示语齐全",
+    "US-10": "证据齐备且有效",
+    "US-07": "US-03覆盖型号FM-02-220V与申报FM-02-110V不一致"
+   }
+  },
+  {
+   "code": "US-07",
+   "name": "嘉年华玩具有限公司",
+   "cat": "TK-100",
+   "sku": "TK-100",
+   "prov": "广东省",
+   "applicable": [
+    "US-01",
+    "US-02",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-02": "pass",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "pass",
+    "US-10": "pass",
+    "US-07": "pass"
+   },
+   "grade": "合规",
+   "hard_fail": [],
+   "soft_cond": [],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-02": "ASTM F963全项测试（含小零件/磁铁）",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "英文标签+追踪标签+警示语齐全",
+    "US-10": "证据齐备且有效",
+    "US-07": "全部证据时效/型号/机构认可合规"
+   }
+  },
+  {
+   "code": "US-08",
+   "name": "智炊电器有限公司",
+   "cat": "FM-02",
+   "sku": "FM-02",
+   "prov": "江苏省",
+   "applicable": [
+    "US-01",
+    "US-03",
+    "US-04",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-03": "fail",
+    "US-04": "pass",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "pass",
+    "US-10": "pass",
+    "US-07": "pass"
+   },
+   "grade": "不合规",
+   "hard_fail": [
+    "US-03"
+   ],
+   "soft_cond": [],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-03": "申报缺失：仅有中国CCC强制认证，无FCC SDoC",
+    "US-04": "FDA食品接触regulation/FCN齐备",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "英文标签+追踪标签+警示语齐全",
+    "US-10": "证据齐备且有效",
+    "US-07": "全部证据时效/型号/机构认可合规"
+   }
+  },
+  {
+   "code": "US-09",
+   "name": "纯净日化有限公司",
+   "cat": "BS-300",
+   "sku": "BS-300",
+   "prov": "上海市",
+   "applicable": [
+    "US-01",
+    "US-05",
+    "US-06",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-05": "pass",
+    "US-06": "pass",
+    "US-08": "pass",
+    "US-09": "pass",
+    "US-10": "pass",
+    "US-07": "cond"
+   },
+   "grade": "有条件合规",
+   "hard_fail": [],
+   "soft_cond": [
+    "US-07"
+   ],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-05": "证据齐备且有效",
+    "US-06": "已提交在途，确认编号待出具（US-07补正）",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "英文标签+追踪标签+警示语齐全",
+    "US-10": "证据齐备且有效",
+    "US-07": "US-06确认编号在途（Product Listing已提交，确认编号在途（预计2025-12-22））"
+   }
+  },
+  {
+   "code": "US-10",
+   "name": "顺洁纸业有限公司",
+   "cat": "NB-DB01",
+   "sku": "NB-DB01",
+   "prov": "河北省",
+   "applicable": [
+    "US-01",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "pass",
+    "US-10": "pass",
+    "US-07": "pass"
+   },
+   "grade": "合规",
+   "hard_fail": [],
+   "soft_cond": [],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "英文标签+追踪标签+警示语齐全",
+    "US-10": "证据齐备且有效",
+    "US-07": "全部证据时效/型号/机构认可合规"
+   }
+  },
+  {
+   "code": "US-11",
+   "name": "柔棉乳业有限公司",
+   "cat": "BF-150",
+   "sku": "BF-150",
+   "prov": "浙江省",
+   "applicable": [
+    "US-01",
+    "US-04",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-04": "fail",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "pass",
+    "US-10": "pass",
+    "US-07": "pass"
+   },
+   "grade": "不合规",
+   "hard_fail": [
+    "US-04"
+   ],
+   "soft_cond": [],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-04": "仅中国GB标准，无21 CFR/FCN",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "英文标签+追踪标签+警示语齐全",
+    "US-10": "证据齐备且有效",
+    "US-07": "全部证据时效/型号/机构认可合规"
+   }
+  },
+  {
+   "code": "US-12",
+   "name": "儿童水杯实业有限公司",
+   "cat": "SC-250",
+   "sku": "SC-250",
+   "prov": "广东省",
+   "applicable": [
+    "US-01",
+    "US-04",
+    "US-05",
+    "US-08",
+    "US-09",
+    "US-10"
+   ],
+   "res": {
+    "US-01": "pass",
+    "US-04": "pass",
+    "US-05": "pass",
+    "US-08": "pass",
+    "US-09": "cond",
+    "US-10": "pass",
+    "US-07": "pass"
+   },
+   "grade": "有条件合规",
+   "hard_fail": [],
+   "soft_cond": [
+    "US-09"
+   ],
+   "reasons": {
+    "US-01": "证据齐备且有效",
+    "US-04": "FDA食品接触regulation/FCN齐备",
+    "US-05": "证据齐备且有效",
+    "US-08": "近3年无CPSC召回/SaferProducts.gov高风险报告",
+    "US-09": "标签不全：英文标签+追踪标签齐全；缺choking hazard警示语（适用3岁以下）",
+    "US-10": "证据齐备且有效",
+    "US-07": "全部证据时效/型号/机构认可合规"
+   }
+  }
+ ],
+ "grade_counts": {
+  "合规": 4,
+  "不合规": 4,
+  "有条件合规": 4
+ }
+}

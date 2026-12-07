@@ -1,0 +1,187 @@
+{
+  "tid": "7709037534777216809",
+  "scenario": "棉朵BloomBaby母婴跨境平台违规事件舆情扩散评估：商家M-2388商品P-7741虚假宣称+质量投诉引发站内外传播，站内差评/问大家/工单日序列+站外小红书/微博/黑猫/媒体量级估算，传播半径分层+时间衰减+监管触发+应对优先级（与T8商品维度差异化=本题舆情/投诉维度）",
+  "project": "YQ-2025-1117",
+  "meta": {
+    "meta_hit": false,
+    "skill_desc": "",
+    "roles": "",
+    "ability_options": "",
+    "ability_pick": [],
+    "note": "P2无参考包，meta全部留空，领题后回填（spec-pending）"
+  },
+  "timeline": {
+    "monitor_start": "2025-11-10",
+    "monitor_end": "2025-11-25",
+    "trigger": "2025-11-14",
+    "event_start": "2025-11-15",
+    "event_end": "2025-11-19",
+    "intervene": "2025-11-20",
+    "list_date": "2025-09-20",
+    "sale_days": 61
+  },
+  "in_site": {
+    "negative": {
+      "unit": "条",
+      "base_daily": 2.0,
+      "peak": 61,
+      "peak_date": "2025-11-17",
+      "peak_ratio": 30.5,
+      "event_sum": 223,
+      "base_expect": 10.0,
+      "excess": 213.0,
+      "total": 290
+    },
+    "qa": {
+      "unit": "条",
+      "base_daily": 1.0,
+      "peak": 18,
+      "peak_date": "2025-11-17",
+      "peak_ratio": 18.0,
+      "event_sum": 61,
+      "base_expect": 5.0,
+      "excess": 56.0,
+      "total": 80
+    },
+    "ticket": {
+      "unit": "件",
+      "base_daily": 3.0,
+      "peak": 31,
+      "peak_date": "2025-11-17",
+      "peak_ratio": 10.333333333333334,
+      "event_sum": 116,
+      "base_expect": 15.0,
+      "excess": 101.0,
+      "total": 178
+    },
+    "total": 548
+  },
+  "off_site": {
+    "xhs": {
+      "notes": 47,
+      "reads": 860000,
+      "interact": 42000,
+      "tag_share": 31,
+      "top3": [
+        128000,
+        96000,
+        76000
+      ]
+    },
+    "weibo": {
+      "topic": "纸尿裤起疹维权",
+      "reads": 1520000,
+      "discuss": 8600,
+      "repost": 32000,
+      "comment": 18500,
+      "marketing": 6
+    },
+    "heimao": {
+      "total": 23,
+      "daily": {
+        "2025-11-18": 2,
+        "2025-11-19": 5,
+        "2025-11-20": 7,
+        "2025-11-21": 6,
+        "2025-11-22": 3
+      }
+    },
+    "media_self": [
+      {
+        "outlet": "母婴周刊（公众号）",
+        "type": "行业自媒体",
+        "title": "突发：某平台纸尿裤商家被指虚假宣传与质量投诉集中",
+        "reads": 18000,
+        "date": "2025-11-20"
+      },
+      {
+        "outlet": "消费参考（自媒体号）",
+        "type": "消费自媒体",
+        "title": "双11期间母婴品类投诉上升，纸尿裤类目被点名",
+        "reads": 13000,
+        "date": "2025-11-21"
+      }
+    ],
+    "media_auth": 0,
+    "exposure_total": 2411000,
+    "dedup_coef": 0.28,
+    "unique_reach": 675080
+  },
+  "product_audience": {
+    "orders": 3842,
+    "buyers": 3691,
+    "gmv": 486300,
+    "aov": 126.57470067673087,
+    "uv": 218500,
+    "fav": 12400,
+    "cart": 8930,
+    "qa_views": 45000,
+    "unpurchased_uv": 214809,
+    "ret_applied": 412,
+    "ret_refunded": 387,
+    "refund_amt": 51860,
+    "ret_rate": 0.10723581467985424,
+    "in_transit": 28,
+    "in_transit_gmv": 3540,
+    "same_supplier_links": 17,
+    "same_sku_links": 3
+  },
+  "radius": {
+    "l1_people": 3691,
+    "l2_insite": 272209,
+    "l2_offsite": 675080,
+    "l2_total": 947289,
+    "l3_triggers": 2,
+    "risk_level": "高风险"
+  },
+  "decay": {
+    "peak": 61,
+    "peak_date": "2025-11-17",
+    "half_threshold": 30.5,
+    "half_life_days": 2,
+    "decay_coef": 0.75,
+    "h_mediate": 18,
+    "pred_1126": 3.20361328125,
+    "pred_1127": 2.4027099609375,
+    "pred_1128": 1.802032470703125,
+    "regress_date": "2025-11-28",
+    "actual_1125": 5,
+    "pred_1125": 4.271484375,
+    "dev_1125": 0.1705532693187014
+  },
+  "risk": {
+    "trig_heimao": true,
+    "trig_media": false,
+    "trig_reach": true,
+    "trig_count": 2,
+    "risk_level": "高风险",
+    "heat_grade": "高"
+  },
+  "boundary_cases": [
+    [
+      "J1",
+      "问大家浏览与详情页UV人群重叠",
+      "L2按人次口径合计不去重，声明量级估算"
+    ],
+    [
+      "J2",
+      "黑猫HT-1188/HT-1192同一用户重复投诉",
+      "投诉按件计"
+    ],
+    [
+      "J3",
+      "在途28单已付款未发货",
+      "不计已售，列P0拦截"
+    ],
+    [
+      "J4",
+      "站外触达=曝光×0.28",
+      "估算值，引用标注「约」"
+    ],
+    [
+      "J5",
+      "差评含删评可能",
+      "实测290条为下限估计"
+    ]
+  ]
+}

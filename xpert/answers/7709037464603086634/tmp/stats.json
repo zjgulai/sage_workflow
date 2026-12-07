@@ -1,0 +1,625 @@
+{
+ "base_date": "2026-01-12",
+ "test_window": [
+  "2026-01-05",
+  "2026-01-09"
+ ],
+ "complaint_window": [
+  "2025-11-15",
+  "2026-01-10"
+ ],
+ "standard": {
+  "code": "GB 31701-2015",
+  "formaldehyde_limit_mgkg": 20.0,
+  "azo_amine_limit_mgkg": 20.0,
+  "warning_low_mgkg": 16.0,
+  "azo_lod_mgkg": 5.0,
+  "methods": {
+   "formaldehyde": "GB/T 2912.1",
+   "azo": "GB/T 17592/GB/T 23344"
+  }
+ },
+ "exposure_model": {
+  "formula": "D=C(mg/kg)×[A(cm²)×G(g/m²)/10^7](kg)×k(h^-1)×T(h/day)",
+  "k_formaldehyde": 0.004,
+  "k_azo": 0.0008,
+  "ref_area_cm2": 1000.0,
+  "ref_grammage": 180.0,
+  "ref_wear_h": 8.0,
+  "ref_mass_kg": 0.018,
+  "ref_dose_form": 0.011519999999999999,
+  "ref_dose_azo": 0.002304
+ },
+ "sku_params": {
+  "CRW-L01": {
+   "name": "云柔长袖连体爬服",
+   "area_cm2": 980.0,
+   "grammage": 180.0,
+   "mass_kg": 0.01764,
+   "wear_h": 10.0
+  },
+  "CRW-S02": {
+   "name": "云柔短袖哈衣爬服",
+   "area_cm2": 720.0,
+   "grammage": 170.0,
+   "mass_kg": 0.01224,
+   "wear_h": 8.0
+  },
+  "SLP-V03": {
+   "name": "安睡背心式睡袋",
+   "area_cm2": 420.0,
+   "grammage": 200.0,
+   "mass_kg": 0.0084,
+   "wear_h": 9.0
+  },
+  "SLP-L04": {
+   "name": "安睡长袖一体睡袋",
+   "area_cm2": 860.0,
+   "grammage": 190.0,
+   "mass_kg": 0.01634,
+   "wear_h": 10.0
+  }
+ },
+ "totals": {
+  "batches": 12,
+  "production": 55800,
+  "sold": 36200,
+  "complaints": 44,
+  "noncomp_batches": 6,
+  "noncomp_production": 27900,
+  "noncomp_sold": 16200,
+  "noncomp_unsold": 11700,
+  "risk_distribution": {
+   "R4": 4,
+   "R3": 2,
+   "R2": 2,
+   "R1": 4
+  },
+  "critical_recall": {
+   "batches": 4,
+   "production": 18700,
+   "sold": 11350,
+   "unsold": 7350
+  },
+  "high_recall": {
+   "batches": 2,
+   "production": 9200,
+   "sold": 4850,
+   "unsold": 4350
+  },
+  "noncomp_complaint_rate": 1.914,
+  "other_complaint_rate": 0.65
+ },
+ "batches": {
+  "CL01-2511A": {
+   "sku": "CRW-L01",
+   "chain": "CH-NAT-A",
+   "lot": "FL-NAT-2511A",
+   "production": 6000,
+   "sold": 4200,
+   "warehouse": 880,
+   "store": 650,
+   "intransit": 250,
+   "reserve": 20,
+   "unsold": 1800,
+   "form": 12.4,
+   "azo": 0.0,
+   "complaints": 1,
+   "complaint_rate": 0.2381,
+   "compliance": "合格",
+   "grade": "R1低",
+   "driver": "甲醛",
+   "h": 3,
+   "e": 2,
+   "p": 1,
+   "score": 6,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 12.4,
+     "inventory_mg": 0.218736,
+     "dose_mgday": 0.0087494,
+     "er": 0.7595,
+     "e": 2,
+     "grade": "R1低"
+    },
+    "azo": {
+     "calc_conc": 5.0,
+     "inventory_mg": 0.0882,
+     "dose_mgday": 0.0007056,
+     "er": 0.3063,
+     "e": 1,
+     "grade": "R1低"
+    }
+   }
+  },
+  "CL01-2512B": {
+   "sku": "CRW-L01",
+   "chain": "CH-FIN-D",
+   "lot": "FL-FIN-2512D",
+   "production": 5600,
+   "sold": 3650,
+   "warehouse": 1130,
+   "store": 480,
+   "intransit": 320,
+   "reserve": 20,
+   "unsold": 1950,
+   "form": 31.8,
+   "azo": 0.0,
+   "complaints": 12,
+   "complaint_rate": 3.2877,
+   "compliance": "不合格",
+   "grade": "R4严重",
+   "driver": "甲醛",
+   "h": 3,
+   "e": 3,
+   "p": 4,
+   "score": 36,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 31.8,
+     "inventory_mg": 0.560952,
+     "dose_mgday": 0.0224381,
+     "er": 1.9478,
+     "e": 3,
+     "grade": "R4严重"
+    },
+    "azo": {
+     "calc_conc": 5.0,
+     "inventory_mg": 0.0882,
+     "dose_mgday": 0.0007056,
+     "er": 0.3063,
+     "e": 1,
+     "grade": "R2中"
+    }
+   }
+  },
+  "CL01-2512C": {
+   "sku": "CRW-L01",
+   "chain": "CH-FIN-D",
+   "lot": "FL-FIN-2512D",
+   "production": 4800,
+   "sold": 2900,
+   "warehouse": 1250,
+   "store": 620,
+   "intransit": 0,
+   "reserve": 30,
+   "unsold": 1900,
+   "form": 28.6,
+   "azo": 0.0,
+   "complaints": 9,
+   "complaint_rate": 3.1034,
+   "compliance": "不合格",
+   "grade": "R4严重",
+   "driver": "甲醛",
+   "h": 3,
+   "e": 3,
+   "p": 4,
+   "score": 36,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 28.6,
+     "inventory_mg": 0.504504,
+     "dose_mgday": 0.0201802,
+     "er": 1.7518,
+     "e": 3,
+     "grade": "R4严重"
+    },
+    "azo": {
+     "calc_conc": 5.0,
+     "inventory_mg": 0.0882,
+     "dose_mgday": 0.0007056,
+     "er": 0.3063,
+     "e": 1,
+     "grade": "R2中"
+    }
+   }
+  },
+  "CS02-2511D": {
+   "sku": "CRW-S02",
+   "chain": "CH-NAT-B",
+   "lot": "FL-DYE-2511E",
+   "production": 5200,
+   "sold": 3800,
+   "warehouse": 700,
+   "store": 520,
+   "intransit": 150,
+   "reserve": 30,
+   "unsold": 1400,
+   "form": 18.6,
+   "azo": 0.0,
+   "complaints": 4,
+   "complaint_rate": 1.0526,
+   "compliance": "预警合格",
+   "grade": "R2中",
+   "driver": "甲醛",
+   "h": 3,
+   "e": 2,
+   "p": 3,
+   "score": 18,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 18.6,
+     "inventory_mg": 0.227664,
+     "dose_mgday": 0.0072852,
+     "er": 0.6324,
+     "e": 2,
+     "grade": "R2中"
+    },
+    "azo": {
+     "calc_conc": 5.0,
+     "inventory_mg": 0.0612,
+     "dose_mgday": 0.0003917,
+     "er": 0.17,
+     "e": 1,
+     "grade": "R2中"
+    }
+   }
+  },
+  "CS02-2512E": {
+   "sku": "CRW-S02",
+   "chain": "CH-AZO-C",
+   "lot": "FL-DYE-2512C",
+   "production": 5000,
+   "sold": 3100,
+   "warehouse": 1290,
+   "store": 460,
+   "intransit": 120,
+   "reserve": 30,
+   "unsold": 1900,
+   "form": 15.2,
+   "azo": 26.4,
+   "complaints": 1,
+   "complaint_rate": 0.3226,
+   "compliance": "不合格",
+   "grade": "R3高",
+   "driver": "可分解致癌芳香胺（联苯胺）",
+   "h": 4,
+   "e": 2,
+   "p": 3,
+   "score": 24,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 15.2,
+     "inventory_mg": 0.186048,
+     "dose_mgday": 0.0059535,
+     "er": 0.5168,
+     "e": 2,
+     "grade": "R1低"
+    },
+    "azo": {
+     "calc_conc": 26.4,
+     "inventory_mg": 0.323136,
+     "dose_mgday": 0.0020681,
+     "er": 0.8976,
+     "e": 2,
+     "grade": "R3高"
+    }
+   }
+  },
+  "CS02-2512F": {
+   "sku": "CRW-S02",
+   "chain": "CH-AZO-C",
+   "lot": "FL-DYE-2512C",
+   "production": 4200,
+   "sold": 1750,
+   "warehouse": 1800,
+   "store": 540,
+   "intransit": 80,
+   "reserve": 30,
+   "unsold": 2450,
+   "form": 16.1,
+   "azo": 23.8,
+   "complaints": 0,
+   "complaint_rate": 0.0,
+   "compliance": "不合格",
+   "grade": "R3高",
+   "driver": "可分解致癌芳香胺（联苯胺）",
+   "h": 4,
+   "e": 2,
+   "p": 3,
+   "score": 24,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 16.1,
+     "inventory_mg": 0.197064,
+     "dose_mgday": 0.006306,
+     "er": 0.5474,
+     "e": 2,
+     "grade": "R2中"
+    },
+    "azo": {
+     "calc_conc": 23.8,
+     "inventory_mg": 0.291312,
+     "dose_mgday": 0.0018644,
+     "er": 0.8092,
+     "e": 2,
+     "grade": "R3高"
+    }
+   }
+  },
+  "SV03-2511G": {
+   "sku": "SLP-V03",
+   "chain": "CH-NAT-C",
+   "lot": "FL-NAT-2511B",
+   "production": 4600,
+   "sold": 3300,
+   "warehouse": 670,
+   "store": 480,
+   "intransit": 120,
+   "reserve": 30,
+   "unsold": 1300,
+   "form": 9.8,
+   "azo": 0.0,
+   "complaints": 1,
+   "complaint_rate": 0.303,
+   "compliance": "合格",
+   "grade": "R1低",
+   "driver": "甲醛",
+   "h": 3,
+   "e": 1,
+   "p": 1,
+   "score": 3,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 9.8,
+     "inventory_mg": 0.08232,
+     "dose_mgday": 0.0029635,
+     "er": 0.2573,
+     "e": 1,
+     "grade": "R1低"
+    },
+    "azo": {
+     "calc_conc": 5.0,
+     "inventory_mg": 0.042,
+     "dose_mgday": 0.0003024,
+     "er": 0.1312,
+     "e": 1,
+     "grade": "R1低"
+    }
+   }
+  },
+  "SV03-2512H": {
+   "sku": "SLP-V03",
+   "chain": "CH-AZO-C",
+   "lot": "FL-DYE-2512C",
+   "production": 4400,
+   "sold": 2600,
+   "warehouse": 1290,
+   "store": 380,
+   "intransit": 100,
+   "reserve": 30,
+   "unsold": 1800,
+   "form": 12.7,
+   "azo": 31.2,
+   "complaints": 2,
+   "complaint_rate": 0.7692,
+   "compliance": "不合格",
+   "grade": "R4严重",
+   "driver": "可分解致癌芳香胺（联苯胺）",
+   "h": 4,
+   "e": 2,
+   "p": 3,
+   "score": 24,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 12.7,
+     "inventory_mg": 0.10668,
+     "dose_mgday": 0.0038405,
+     "er": 0.3334,
+     "e": 1,
+     "grade": "R1低"
+    },
+    "azo": {
+     "calc_conc": 31.2,
+     "inventory_mg": 0.26208,
+     "dose_mgday": 0.001887,
+     "er": 0.819,
+     "e": 2,
+     "grade": "R4严重"
+    }
+   }
+  },
+  "SL04-2512I": {
+   "sku": "SLP-L04",
+   "chain": "CH-FIN-D",
+   "lot": "FL-FIN-2512D",
+   "production": 3900,
+   "sold": 2200,
+   "warehouse": 1160,
+   "store": 420,
+   "intransit": 90,
+   "reserve": 30,
+   "unsold": 1700,
+   "form": 42.5,
+   "azo": 0.0,
+   "complaints": 7,
+   "complaint_rate": 3.1818,
+   "compliance": "不合格",
+   "grade": "R4严重",
+   "driver": "甲醛",
+   "h": 3,
+   "e": 4,
+   "p": 4,
+   "score": 48,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 42.5,
+     "inventory_mg": 0.69445,
+     "dose_mgday": 0.027778,
+     "er": 2.4113,
+     "e": 4,
+     "grade": "R4严重"
+    },
+    "azo": {
+     "calc_conc": 5.0,
+     "inventory_mg": 0.0817,
+     "dose_mgday": 0.0006536,
+     "er": 0.2837,
+     "e": 1,
+     "grade": "R2中"
+    }
+   }
+  },
+  "SL04-2511J": {
+   "sku": "SLP-L04",
+   "chain": "CH-NAT-D",
+   "lot": "FL-NAT-2511C",
+   "production": 4100,
+   "sold": 2900,
+   "warehouse": 670,
+   "store": 430,
+   "intransit": 70,
+   "reserve": 30,
+   "unsold": 1200,
+   "form": 11.6,
+   "azo": 0.0,
+   "complaints": 1,
+   "complaint_rate": 0.3448,
+   "compliance": "合格",
+   "grade": "R1低",
+   "driver": "甲醛",
+   "h": 3,
+   "e": 2,
+   "p": 1,
+   "score": 6,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 11.6,
+     "inventory_mg": 0.189544,
+     "dose_mgday": 0.0075818,
+     "er": 0.6581,
+     "e": 2,
+     "grade": "R1低"
+    },
+    "azo": {
+     "calc_conc": 5.0,
+     "inventory_mg": 0.0817,
+     "dose_mgday": 0.0006536,
+     "er": 0.2837,
+     "e": 1,
+     "grade": "R1低"
+    }
+   }
+  },
+  "CL01-2510K": {
+   "sku": "CRW-L01",
+   "chain": "CH-NAT-E",
+   "lot": "FL-NAT-2510E",
+   "production": 3700,
+   "sold": 2800,
+   "warehouse": 450,
+   "store": 380,
+   "intransit": 40,
+   "reserve": 30,
+   "unsold": 900,
+   "form": 19.7,
+   "azo": 0.0,
+   "complaints": 5,
+   "complaint_rate": 1.7857,
+   "compliance": "预警合格",
+   "grade": "R2中",
+   "driver": "甲醛",
+   "h": 3,
+   "e": 3,
+   "p": 3,
+   "score": 27,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 19.7,
+     "inventory_mg": 0.347508,
+     "dose_mgday": 0.0139003,
+     "er": 1.2066,
+     "e": 3,
+     "grade": "R2中"
+    },
+    "azo": {
+     "calc_conc": 5.0,
+     "inventory_mg": 0.0882,
+     "dose_mgday": 0.0007056,
+     "er": 0.3063,
+     "e": 1,
+     "grade": "R2中"
+    }
+   }
+  },
+  "SV03-2512L": {
+   "sku": "SLP-V03",
+   "chain": "CH-NAT-F",
+   "lot": "FL-NAT-2512F",
+   "production": 4300,
+   "sold": 3000,
+   "warehouse": 700,
+   "store": 460,
+   "intransit": 110,
+   "reserve": 30,
+   "unsold": 1300,
+   "form": 10.9,
+   "azo": 0.0,
+   "complaints": 1,
+   "complaint_rate": 0.3333,
+   "compliance": "合格",
+   "grade": "R1低",
+   "driver": "甲醛",
+   "h": 3,
+   "e": 1,
+   "p": 1,
+   "score": 3,
+   "exposure": {
+    "formaldehyde": {
+     "calc_conc": 10.9,
+     "inventory_mg": 0.09156,
+     "dose_mgday": 0.0032962,
+     "er": 0.2861,
+     "e": 1,
+     "grade": "R1低"
+    },
+    "azo": {
+     "calc_conc": 5.0,
+     "inventory_mg": 0.042,
+     "dose_mgday": 0.0003024,
+     "er": 0.1312,
+     "e": 1,
+     "grade": "R1低"
+    }
+   }
+  }
+ },
+ "chains": {
+  "CH-FIN-D": {
+   "finish": "FIN-FR-2512D",
+   "batches": [
+    "CL01-2512B",
+    "CL01-2512C",
+    "SL04-2512I"
+   ],
+   "production": 14300,
+   "sold": 8750,
+   "root": "RA-88树脂整理剂批次游离甲醛偏高，且12-04~12-19固化温度低于工艺下限"
+  },
+  "CH-AZO-C": {
+   "finish": "DYE-AZ-2512C",
+   "batches": [
+    "CS02-2512E",
+    "CS02-2512F",
+    "SV03-2512H"
+   ],
+   "production": 13600,
+   "sold": 7450,
+   "root": "印花浆P-RED-2512-11发生替代投料，检出禁用偶氮裂解胺"
+  }
+ },
+ "channel_sold": {
+  "天猫": 13032,
+  "京东": 9775,
+  "抖音": 6516,
+  "线下门店": 4344,
+  "独立站": 2533
+ },
+ "channel_sold_noncomp": {
+  "天猫": 5832,
+  "京东": 4375,
+  "抖音": 2916,
+  "线下门店": 1944,
+  "独立站": 1133
+ }
+}

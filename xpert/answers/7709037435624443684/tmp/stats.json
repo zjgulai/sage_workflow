@@ -1,0 +1,423 @@
+{
+  "tid": "7709037435624443684",
+  "scenario": "棉朵BloomBaby 2026年全司零售数据资产大盘点：物理数据资产/表级目录编制、无主资产识别、密级错标与重复登记判例治理",
+  "cutoff_time": "2026-01-31 18:00:00 CST",
+  "inventory_window": "2026-01-05~2026-01-31",
+  "scan_version": "asset-scan-v2.7",
+  "scope": {
+    "registered_entries": 118,
+    "unique_physical_assets": 107,
+    "redundant_entries": 11,
+    "data_domains": 11,
+    "systems": 15,
+    "owner_groups": 12
+  },
+  "domain_distribution": {
+    "商品域": 12,
+    "交易域": 14,
+    "履约域": 10,
+    "库存域": 9,
+    "会员域": 12,
+    "营销域": 9,
+    "财务域": 11,
+    "供应商域": 8,
+    "门店域": 8,
+    "客服域": 7,
+    "组织权限域": 7
+  },
+  "domain_code_distribution": {
+    "GOODS": 12,
+    "TRADE": 14,
+    "FULFILL": 10,
+    "INVENTORY": 9,
+    "MEMBER": 12,
+    "MARKETING": 9,
+    "FINANCE": 11,
+    "SUPPLIER": 8,
+    "STORE": 8,
+    "SERVICE": 7,
+    "ORGSEC": 7
+  },
+  "system_distribution": {
+    "ERP": 17,
+    "DWH": 19,
+    "SCM": 8,
+    "OMS": 4,
+    "PAY": 4,
+    "POS": 10,
+    "MKT": 8,
+    "WMS": 10,
+    "TMS": 4,
+    "CRM": 7,
+    "CDP": 2,
+    "BI": 1,
+    "CS": 6,
+    "IAM": 4,
+    "HR": 3
+  },
+  "domain_system_matrix": {
+    "GOODS": {
+      "ERP": 8,
+      "OMS": 0,
+      "POS": 0,
+      "WMS": 0,
+      "TMS": 0,
+      "PAY": 0,
+      "CRM": 0,
+      "CDP": 0,
+      "MKT": 0,
+      "SCM": 1,
+      "CS": 0,
+      "DWH": 3,
+      "BI": 0,
+      "IAM": 0,
+      "HR": 0
+    },
+    "TRADE": {
+      "ERP": 1,
+      "OMS": 4,
+      "POS": 2,
+      "WMS": 0,
+      "TMS": 0,
+      "PAY": 2,
+      "CRM": 0,
+      "CDP": 0,
+      "MKT": 1,
+      "SCM": 0,
+      "CS": 0,
+      "DWH": 4,
+      "BI": 0,
+      "IAM": 0,
+      "HR": 0
+    },
+    "FULFILL": {
+      "ERP": 0,
+      "OMS": 0,
+      "POS": 0,
+      "WMS": 5,
+      "TMS": 4,
+      "PAY": 0,
+      "CRM": 0,
+      "CDP": 0,
+      "MKT": 0,
+      "SCM": 0,
+      "CS": 0,
+      "DWH": 1,
+      "BI": 0,
+      "IAM": 0,
+      "HR": 0
+    },
+    "INVENTORY": {
+      "ERP": 1,
+      "OMS": 0,
+      "POS": 1,
+      "WMS": 5,
+      "TMS": 0,
+      "PAY": 0,
+      "CRM": 0,
+      "CDP": 0,
+      "MKT": 0,
+      "SCM": 0,
+      "CS": 0,
+      "DWH": 2,
+      "BI": 0,
+      "IAM": 0,
+      "HR": 0
+    },
+    "MEMBER": {
+      "ERP": 0,
+      "OMS": 0,
+      "POS": 1,
+      "WMS": 0,
+      "TMS": 0,
+      "PAY": 0,
+      "CRM": 7,
+      "CDP": 2,
+      "MKT": 0,
+      "SCM": 0,
+      "CS": 0,
+      "DWH": 2,
+      "BI": 0,
+      "IAM": 0,
+      "HR": 0
+    },
+    "MARKETING": {
+      "ERP": 0,
+      "OMS": 0,
+      "POS": 0,
+      "WMS": 0,
+      "TMS": 0,
+      "PAY": 0,
+      "CRM": 0,
+      "CDP": 0,
+      "MKT": 7,
+      "SCM": 0,
+      "CS": 0,
+      "DWH": 2,
+      "BI": 0,
+      "IAM": 0,
+      "HR": 0
+    },
+    "FINANCE": {
+      "ERP": 7,
+      "OMS": 0,
+      "POS": 0,
+      "WMS": 0,
+      "TMS": 0,
+      "PAY": 2,
+      "CRM": 0,
+      "CDP": 0,
+      "MKT": 0,
+      "SCM": 0,
+      "CS": 0,
+      "DWH": 2,
+      "BI": 0,
+      "IAM": 0,
+      "HR": 0
+    },
+    "SUPPLIER": {
+      "ERP": 0,
+      "OMS": 0,
+      "POS": 0,
+      "WMS": 0,
+      "TMS": 0,
+      "PAY": 0,
+      "CRM": 0,
+      "CDP": 0,
+      "MKT": 0,
+      "SCM": 7,
+      "CS": 0,
+      "DWH": 1,
+      "BI": 0,
+      "IAM": 0,
+      "HR": 0
+    },
+    "STORE": {
+      "ERP": 0,
+      "OMS": 0,
+      "POS": 6,
+      "WMS": 0,
+      "TMS": 0,
+      "PAY": 0,
+      "CRM": 0,
+      "CDP": 0,
+      "MKT": 0,
+      "SCM": 0,
+      "CS": 0,
+      "DWH": 1,
+      "BI": 1,
+      "IAM": 0,
+      "HR": 0
+    },
+    "SERVICE": {
+      "ERP": 0,
+      "OMS": 0,
+      "POS": 0,
+      "WMS": 0,
+      "TMS": 0,
+      "PAY": 0,
+      "CRM": 0,
+      "CDP": 0,
+      "MKT": 0,
+      "SCM": 0,
+      "CS": 6,
+      "DWH": 1,
+      "BI": 0,
+      "IAM": 0,
+      "HR": 0
+    },
+    "ORGSEC": {
+      "ERP": 0,
+      "OMS": 0,
+      "POS": 0,
+      "WMS": 0,
+      "TMS": 0,
+      "PAY": 0,
+      "CRM": 0,
+      "CDP": 0,
+      "MKT": 0,
+      "SCM": 0,
+      "CS": 0,
+      "DWH": 0,
+      "BI": 0,
+      "IAM": 4,
+      "HR": 3
+    }
+  },
+  "owner": {
+    "confirmed_assets": 93,
+    "pending_confirmation_assets": 6,
+    "hard_ownerless_assets": 8,
+    "owner_coverage_rate": 0.869159,
+    "owner_closed_loop_rate": 0.925234,
+    "ownerless_ids": [
+      "AST-TRADE-004",
+      "AST-INVENTORY-007",
+      "AST-MARKETING-005",
+      "AST-SUPPLIER-006",
+      "AST-STORE-004",
+      "AST-SERVICE-003",
+      "AST-ORGSEC-006",
+      "AST-ORGSEC-007"
+    ],
+    "pending_ids": [
+      "AST-GOODS-012",
+      "AST-TRADE-009",
+      "AST-FULFILL-009",
+      "AST-MEMBER-012",
+      "AST-STORE-008",
+      "AST-ORGSEC-002"
+    ],
+    "ownerless_by_domain": {
+      "交易域": 1,
+      "库存域": 1,
+      "营销域": 1,
+      "供应商域": 1,
+      "门店域": 1,
+      "客服域": 1,
+      "组织权限域": 2
+    }
+  },
+  "sensitivity": {
+    "correct_assets": 92,
+    "mismatch_total": 15,
+    "under_labeled": 9,
+    "over_labeled": 3,
+    "missing_label": 3,
+    "mismatch_ids": [
+      "AST-GOODS-003",
+      "AST-TRADE-003",
+      "AST-TRADE-011",
+      "AST-INVENTORY-002",
+      "AST-MEMBER-001",
+      "AST-MEMBER-003",
+      "AST-MARKETING-008",
+      "AST-MARKETING-009",
+      "AST-FINANCE-001",
+      "AST-FINANCE-006",
+      "AST-FINANCE-011",
+      "AST-SUPPLIER-005",
+      "AST-SERVICE-003",
+      "AST-SERVICE-007",
+      "AST-ORGSEC-006"
+    ],
+    "label_conflict_assets": 6,
+    "label_conflict_ids": [
+      "AST-TRADE-003",
+      "AST-TRADE-006",
+      "AST-MEMBER-001",
+      "AST-MEMBER-010",
+      "AST-FINANCE-001",
+      "AST-SERVICE-002"
+    ],
+    "final_level_distribution": {
+      "L2": 35,
+      "L1": 2,
+      "L3": 65,
+      "L4": 5
+    },
+    "registered_level_distribution": {
+      "L2": 40,
+      "L3": 61,
+      "未标密": 3,
+      "L4": 3
+    },
+    "high_sensitive_l3_l4": 70,
+    "mismatch_rate": 0.140187
+  },
+  "duplicates": {
+    "duplicate_groups": 9,
+    "assets_in_duplicate_groups": 9,
+    "entries_in_duplicate_groups": 20,
+    "redundant_entries": 11,
+    "duplicate_rate_by_unique_assets": 0.084112,
+    "groups": {
+      "DUP-01": {
+        "entries": 3,
+        "asset_id": "AST-TRADE-003",
+        "physical_key": "DWH.dw.dwd_trade_order_fact"
+      },
+      "DUP-02": {
+        "entries": 2,
+        "asset_id": "AST-MEMBER-001",
+        "physical_key": "CRM.crm.crm_member_master"
+      },
+      "DUP-03": {
+        "entries": 2,
+        "asset_id": "AST-INVENTORY-001",
+        "physical_key": "WMS.wms.wms_inventory_balance"
+      },
+      "DUP-04": {
+        "entries": 3,
+        "asset_id": "AST-FINANCE-001",
+        "physical_key": "ERP.erp.erp_gl_journal"
+      },
+      "DUP-05": {
+        "entries": 2,
+        "asset_id": "AST-TRADE-006",
+        "physical_key": "POS.pos.pos_receipt_detail"
+      },
+      "DUP-06": {
+        "entries": 2,
+        "asset_id": "AST-MARKETING-001",
+        "physical_key": "MKT.mkt.mkt_campaign"
+      },
+      "DUP-07": {
+        "entries": 2,
+        "asset_id": "AST-SERVICE-002",
+        "physical_key": "CS.cs.cs_ticket_message"
+      },
+      "DUP-08": {
+        "entries": 2,
+        "asset_id": "AST-ORGSEC-001",
+        "physical_key": "IAM.iam.iam_user_account"
+      },
+      "DUP-09": {
+        "entries": 2,
+        "asset_id": "AST-MEMBER-010",
+        "physical_key": "DWH.dw.ads_member_retention"
+      }
+    }
+  },
+  "quality": {
+    "required_fields": 8,
+    "average_catalog_completeness": 0.992991,
+    "complete_assets": 101,
+    "incomplete_assets": 6,
+    "total_physical_rows": 10435052,
+    "total_fields": 4307,
+    "downstream_refs": 2330
+  },
+  "remediation": {
+    "total_tasks": 38,
+    "by_priority": {
+      "P0": 4,
+      "P1": 13,
+      "P2": 21,
+      "P3": 0
+    },
+    "by_type": {
+      "密级错标纠正": 15,
+      "owner待确认闭环": 6,
+      "无主资产认领": 8,
+      "重复登记合并": 9
+    }
+  },
+  "deliverable": {
+    "file": "全司零售数据资产目录与治理整改台账.xlsx",
+    "formula_count": 1047,
+    "cached_formula_cells_verified": 1047,
+    "cached_value_checks": 26,
+    "sheets": [
+      "目录编制总览",
+      "正式数据资产目录",
+      "登记条目去重审计",
+      "数据域系统矩阵",
+      "owner责任覆盖与无主资产",
+      "密级错标判例",
+      "重复登记判例",
+      "整改优先级与SLA台账",
+      "口径说明与复算"
+    ]
+  }
+}

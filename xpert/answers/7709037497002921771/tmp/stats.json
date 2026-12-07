@@ -1,0 +1,229 @@
+{
+  "tid": "7709037497002921771",
+  "wave": "wave_78",
+  "priority": "P2",
+  "scenario": "日常销售周期常规分配",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "generated": "2026-12-04",
+  "cycle": {
+    "start": "2026-04-06",
+    "end": "2026-05-03",
+    "days": 28,
+    "weeks": 4
+  },
+  "counts": {
+    "channels": 6,
+    "warehouses": 3,
+    "categories": 6,
+    "objects": 36,
+    "supply_pools": 18,
+    "forecast_rows": 144,
+    "attachments": 5,
+    "deliverables": 1,
+    "rubrics": 10
+  },
+  "demand": {
+    "forecast_qty": 17793,
+    "forecast_sales_amount": 2031097.75,
+    "forecast_margin_amount": 634520.35
+  },
+  "supply": {
+    "allocatable_qty": 12268,
+    "overall_coverage_weeks": 2.7579,
+    "coverage_class_counts": {
+      "极低覆盖": 5,
+      "偏低覆盖": 5,
+      "警戒覆盖": 4,
+      "健康覆盖": 4
+    }
+  },
+  "allocation": {
+    "recommended_qty": 11907,
+    "unmet_qty": 5886,
+    "remaining_qty": 361,
+    "fill_rate": 0.669196,
+    "allocated_margin_amount": 456265.84,
+    "status_counts": {
+      "足额分配": 12,
+      "部分分配": 14,
+      "未分配": 9,
+      "无需求不分配": 1
+    },
+    "tier_counts": {
+      "A-优先保障": 8,
+      "B-常规分配": 12,
+      "C-尾量观察": 16
+    }
+  },
+  "risk": {
+    "high": 9,
+    "medium": 17,
+    "low": 10,
+    "weights": {
+      "pool_shortage": 0.5,
+      "volatility": 0.18,
+      "leadtime": 0.17,
+      "fill_rate": 0.15
+    }
+  },
+  "priority_model": {
+    "weights": {
+      "demand": 0.3,
+      "coverage": 0.25,
+      "margin": 0.2,
+      "risk": 0.25
+    },
+    "top10": [
+      {
+        "rank": 1,
+        "key": "CH-JD-DIAPER",
+        "composite": 66.74908,
+        "forecast_qty": 1403,
+        "allocated_qty": 796,
+        "unmet_qty": 607,
+        "status": "部分分配"
+      },
+      {
+        "rank": 2,
+        "key": "CH-TM-DIAPER",
+        "composite": 61.781607,
+        "forecast_qty": 1688,
+        "allocated_qty": 1688,
+        "unmet_qty": 0,
+        "status": "足额分配"
+      },
+      {
+        "rank": 3,
+        "key": "CH-TM-FEED",
+        "composite": 50.098053,
+        "forecast_qty": 724,
+        "allocated_qty": 497,
+        "unmet_qty": 227,
+        "status": "部分分配"
+      },
+      {
+        "rank": 4,
+        "key": "CH-TM-CARE",
+        "composite": 48.004846,
+        "forecast_qty": 1028,
+        "allocated_qty": 943,
+        "unmet_qty": 85,
+        "status": "部分分配"
+      },
+      {
+        "rank": 5,
+        "key": "CH-DY-DIAPER",
+        "composite": 47.176777,
+        "forecast_qty": 1200,
+        "allocated_qty": 1200,
+        "unmet_qty": 0,
+        "status": "足额分配"
+      },
+      {
+        "rank": 6,
+        "key": "CH-DY-CARE",
+        "composite": 46.839572,
+        "forecast_qty": 753,
+        "allocated_qty": 454,
+        "unmet_qty": 299,
+        "status": "部分分配"
+      },
+      {
+        "rank": 7,
+        "key": "CH-JD-APPAREL",
+        "composite": 44.591521,
+        "forecast_qty": 489,
+        "allocated_qty": 338,
+        "unmet_qty": 151,
+        "status": "部分分配"
+      },
+      {
+        "rank": 8,
+        "key": "CH-JD-FEED",
+        "composite": 41.049976,
+        "forecast_qty": 658,
+        "allocated_qty": 606,
+        "unmet_qty": 52,
+        "status": "部分分配"
+      },
+      {
+        "rank": 9,
+        "key": "CH-DY-MATER",
+        "composite": 38.965273,
+        "forecast_qty": 253,
+        "allocated_qty": 148,
+        "unmet_qty": 105,
+        "status": "部分分配"
+      },
+      {
+        "rank": 10,
+        "key": "CH-TM-MATER",
+        "composite": 38.940532,
+        "forecast_qty": 388,
+        "allocated_qty": 368,
+        "unmet_qty": 20,
+        "status": "部分分配"
+      }
+    ]
+  },
+  "boundary_cases": {
+    "coverage_exact_3w_pool": "WH-EA×DIAPER",
+    "coverage_exact_3w_value": 3.0,
+    "zero_demand_object": "CH-MS-MATER",
+    "zero_demand_allocated_qty": 0
+  },
+  "amount_reconciliation": {
+    "forecast_sales_diff": 0.0,
+    "forecast_margin_diff": 0.0,
+    "allocated_margin_diff": 0.0,
+    "max_abs_diff": 0.0
+  },
+  "quantity_reconciliation": {
+    "forecast_minus_allocated_minus_unmet": 0,
+    "supply_minus_allocated_minus_remaining": 0,
+    "over_allocation_qty": 0,
+    "pool_count_closed": 18
+  },
+  "attachments": [
+    "附件01_常规库存分配任务总账.xlsx",
+    "附件02_日常销售销量预测明细.xlsx",
+    "附件03_仓组库存与在途台账.xlsx",
+    "附件04_毛利贡献与断货风险参数.xlsx",
+    "附件05_常规分配优先级规则.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_常规库存分配优先级评估底稿.xlsx",
+  "formula_verification": {
+    "formula_nodes": 2019,
+    "cached_formula_nodes": 2019,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  },
+  "assertions": {
+    "objects_eq_36": true,
+    "forecast_rows_eq_144": true,
+    "pools_eq_18": true,
+    "attachments_eq_5": true,
+    "deliverable_eq_1": true,
+    "rubrics_eq_10x7": true,
+    "forecast_qty_closure": true,
+    "supply_qty_closure": true,
+    "forecast_sales_diff_zero": true,
+    "forecast_margin_diff_zero": true,
+    "allocated_margin_diff_zero": true,
+    "closure_all_zero": true,
+    "pool_closure_all_zero": true,
+    "no_over_allocation": true,
+    "boundary_coverage_exact": true,
+    "boundary_coverage_verdict": true,
+    "zero_demand_preserved": true,
+    "risk_counts_closed": true,
+    "status_counts_closed": true,
+    "tier_counts_closed": true,
+    "ranks_continuous": true,
+    "formula_cache_complete": true,
+    "semantic_recheck_clean": true,
+    "banned_token_scan_clean": true,
+    "meta_hit_false": true
+  }
+}

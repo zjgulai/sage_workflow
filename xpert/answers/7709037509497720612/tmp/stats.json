@@ -1,0 +1,428 @@
+{
+ "base_date": "2025-12-05",
+ "recall_start": "2025-11-19",
+ "sku": "云柔纱布安抚巾",
+ "batch": "BP-2025-08",
+ "price": 89.0,
+ "orders": 30,
+ "units": 40,
+ "check_points": 120,
+ "channels": {
+  "自营商城": 10,
+  "天猫旗舰": 10,
+  "京东旗舰": 10
+ },
+ "notify": {
+  "wave1": 27,
+  "wave2": 3,
+  "reached": 28,
+  "unreachable": 2,
+  "reach_rate": 93.3
+ },
+ "ship": {
+  "orders": 22,
+  "units": 29
+ },
+ "recv": {
+  "orders": 17,
+  "units": 22,
+  "qc_pass_units": 21,
+  "reject": 1,
+  "shortage_discrepancy": 1
+ },
+ "refund": {
+  "txns": 17,
+  "units": 22,
+  "amount": 1958.0,
+  "late": 1,
+  "sla_days": 3
+ },
+ "transit": {
+  "orders": 5,
+  "units": 6,
+  "overdue": [
+   "RT-8022"
+  ]
+ },
+ "pending": {
+  "in_window": [
+   "RT-8023",
+   "RT-8024",
+   "RT-8025"
+  ],
+  "overdue": [
+   "RT-8026",
+   "RT-8027"
+  ],
+  "sla_days": 14
+ },
+ "unreachable": [
+  "RT-8028",
+  "RT-8029"
+ ],
+ "discarded": [
+  "RT-8030"
+ ],
+ "closed_orders": [
+  "RT-8001",
+  "RT-8002",
+  "RT-8003",
+  "RT-8004",
+  "RT-8005",
+  "RT-8006",
+  "RT-8007",
+  "RT-8008",
+  "RT-8009",
+  "RT-8010",
+  "RT-8011",
+  "RT-8012",
+  "RT-8013",
+  "RT-8014",
+  "RT-8015",
+  "RT-8030"
+ ],
+ "partial": [
+  "RT-8016"
+ ],
+ "rejected_open": [
+  "RT-8017"
+ ],
+ "recon": {
+  "sold": 40,
+  "settled": 22,
+  "open_": 18,
+  "open_detail": {
+   "transit": 6,
+   "pending": 4,
+   "overdue": 3,
+   "unreachable": 3,
+   "exception": 2
+  }
+ },
+ "state_dist": {
+  "闭环": [
+   "RT-8001",
+   "RT-8002",
+   "RT-8003",
+   "RT-8004",
+   "RT-8005",
+   "RT-8006",
+   "RT-8007",
+   "RT-8008",
+   "RT-8009",
+   "RT-8010",
+   "RT-8011",
+   "RT-8012",
+   "RT-8013",
+   "RT-8014",
+   "RT-8015",
+   "RT-8030"
+  ],
+  "部分闭环": [
+   "RT-8016"
+  ],
+  "验收异常-回退待退": [
+   "RT-8017"
+  ],
+  "退回在途": [
+   "RT-8018",
+   "RT-8019",
+   "RT-8020",
+   "RT-8021"
+  ],
+  "退回在途-滞留": [
+   "RT-8022"
+  ],
+  "已通知待退回": [
+   "RT-8023",
+   "RT-8024",
+   "RT-8025"
+  ],
+  "逾期未退": [
+   "RT-8026",
+   "RT-8027"
+  ],
+  "未触达": [
+   "RT-8028",
+   "RT-8029"
+  ]
+ },
+ "issues": [
+  {
+   "oid": "RT-8016",
+   "stage": "退仓验收",
+   "item": "应退2件实收1件",
+   "action": "短缺1件物流核查",
+   "ticket": "LOG-1201",
+   "status": "在办"
+  },
+  {
+   "oid": "RT-8017",
+   "stage": "退仓验收",
+   "item": "退回件批次BP-2025-05非召回批次",
+   "action": "原件退还客户+订单回退待退回",
+   "ticket": "2025-12-01退还",
+   "status": "在办"
+  },
+  {
+   "oid": "RT-8022",
+   "stage": "退回在途",
+   "item": "在途9天无新扫描（滞留武汉转运中心）",
+   "action": "物流异常工单+承运商催派",
+   "ticket": "LOG-1204",
+   "status": "在办"
+  },
+  {
+   "oid": "RT-8026",
+   "stage": "待退回",
+   "item": "触达后16天未寄回（>14天）",
+   "action": "12-04二次通知+10元补偿券",
+   "ticket": "二次触达已发",
+   "status": "在办"
+  },
+  {
+   "oid": "RT-8027",
+   "stage": "待退回",
+   "item": "触达后15天未寄回（>14天）",
+   "action": "12-04二次通知+10元补偿券",
+   "ticket": "二次触达已发",
+   "status": "在办"
+  },
+  {
+   "oid": "RT-8028",
+   "stage": "通知触达",
+   "item": "短信停机+APP未注册+外呼无人接听",
+   "action": "人工外呼排班+EMS挂号信",
+   "ticket": "12-03寄出回执销号",
+   "status": "在办"
+  },
+  {
+   "oid": "RT-8029",
+   "stage": "通知触达",
+   "item": "短信未读+APP未读+外呼无人接听",
+   "action": "人工外呼排班+EMS挂号信",
+   "ticket": "12-03寄出回执销号",
+   "status": "在办"
+  },
+  {
+   "oid": "RT-8007",
+   "stage": "退款核销",
+   "item": "验收后第4天退款（SLA 3天）",
+   "action": "催办登记+客户致歉",
+   "ticket": "RF-2025-1207",
+   "status": "已办结"
+  }
+ ],
+ "per_order": {
+  "RT-8001": {
+   "qty": 1,
+   "bucket": "closed",
+   "notify": "2025-11-19",
+   "state": "闭环",
+   "refund": 89.0
+  },
+  "RT-8002": {
+   "qty": 2,
+   "bucket": "closed",
+   "notify": "2025-11-19",
+   "state": "闭环",
+   "refund": 178.0
+  },
+  "RT-8003": {
+   "qty": 1,
+   "bucket": "closed",
+   "notify": "2025-11-19",
+   "state": "闭环",
+   "refund": 89.0
+  },
+  "RT-8004": {
+   "qty": 1,
+   "bucket": "closed",
+   "notify": "2025-11-19",
+   "state": "闭环",
+   "refund": 89.0
+  },
+  "RT-8005": {
+   "qty": 2,
+   "bucket": "closed",
+   "notify": "2025-11-19",
+   "state": "闭环",
+   "refund": 178.0
+  },
+  "RT-8006": {
+   "qty": 1,
+   "bucket": "closed",
+   "notify": "2025-11-19",
+   "state": "闭环",
+   "refund": 89.0
+  },
+  "RT-8007": {
+   "qty": 1,
+   "bucket": "closed",
+   "notify": "2025-11-19",
+   "state": "闭环",
+   "refund": 89.0
+  },
+  "RT-8008": {
+   "qty": 2,
+   "bucket": "closed",
+   "notify": "2025-11-19",
+   "state": "闭环",
+   "refund": 178.0
+  },
+  "RT-8009": {
+   "qty": 1,
+   "bucket": "closed",
+   "notify": "2025-11-19",
+   "state": "闭环",
+   "refund": 89.0
+  },
+  "RT-8010": {
+   "qty": 1,
+   "bucket": "closed",
+   "notify": "2025-11-19",
+   "state": "闭环",
+   "refund": 89.0
+  },
+  "RT-8011": {
+   "qty": 2,
+   "bucket": "closed",
+   "notify": "2025-11-20",
+   "state": "闭环",
+   "refund": 178.0
+  },
+  "RT-8012": {
+   "qty": 1,
+   "bucket": "closed",
+   "notify": "2025-11-20",
+   "state": "闭环",
+   "refund": 89.0
+  },
+  "RT-8013": {
+   "qty": 1,
+   "bucket": "closed",
+   "notify": "2025-11-20",
+   "state": "闭环",
+   "refund": 89.0
+  },
+  "RT-8014": {
+   "qty": 2,
+   "bucket": "closed",
+   "notify": "2025-11-20",
+   "state": "闭环",
+   "refund": 178.0
+  },
+  "RT-8015": {
+   "qty": 1,
+   "bucket": "closed",
+   "notify": "2025-11-20",
+   "state": "闭环",
+   "refund": 89.0
+  },
+  "RT-8016": {
+   "qty": 2,
+   "bucket": "qc_short",
+   "notify": "2025-11-20",
+   "state": "部分闭环",
+   "refund": 89.0
+  },
+  "RT-8017": {
+   "qty": 1,
+   "bucket": "qc_wrongbatch",
+   "notify": "2025-11-20",
+   "state": "验收异常-回退待退",
+   "refund": 0
+  },
+  "RT-8018": {
+   "qty": 1,
+   "bucket": "transit",
+   "notify": "2025-11-21",
+   "state": "退回在途",
+   "refund": 0
+  },
+  "RT-8019": {
+   "qty": 1,
+   "bucket": "transit",
+   "notify": "2025-11-21",
+   "state": "退回在途",
+   "refund": 0
+  },
+  "RT-8020": {
+   "qty": 2,
+   "bucket": "transit",
+   "notify": "2025-11-21",
+   "state": "退回在途",
+   "refund": 0
+  },
+  "RT-8021": {
+   "qty": 1,
+   "bucket": "transit",
+   "notify": "2025-11-21",
+   "state": "退回在途",
+   "refund": 0
+  },
+  "RT-8022": {
+   "qty": 1,
+   "bucket": "transit_late",
+   "notify": "2025-11-21",
+   "state": "退回在途-滞留",
+   "refund": 0
+  },
+  "RT-8023": {
+   "qty": 1,
+   "bucket": "pending",
+   "notify": "2025-12-01",
+   "state": "已通知待退回",
+   "refund": 0
+  },
+  "RT-8024": {
+   "qty": 2,
+   "bucket": "pending",
+   "notify": "2025-12-02",
+   "state": "已通知待退回",
+   "refund": 0
+  },
+  "RT-8025": {
+   "qty": 1,
+   "bucket": "pending",
+   "notify": "2025-11-29",
+   "state": "已通知待退回",
+   "refund": 0
+  },
+  "RT-8026": {
+   "qty": 2,
+   "bucket": "pending_late",
+   "notify": "2025-11-19",
+   "state": "逾期未退",
+   "refund": 0
+  },
+  "RT-8027": {
+   "qty": 1,
+   "bucket": "pending_late",
+   "notify": "2025-11-20",
+   "state": "逾期未退",
+   "refund": 0
+  },
+  "RT-8028": {
+   "qty": 1,
+   "bucket": "unreachable",
+   "notify": "2025-11-19",
+   "state": "未触达",
+   "refund": 0
+  },
+  "RT-8029": {
+   "qty": 2,
+   "bucket": "unreachable",
+   "notify": "2025-11-20",
+   "state": "未触达",
+   "refund": 0
+  },
+  "RT-8030": {
+   "qty": 1,
+   "bucket": "discarded",
+   "notify": "2025-11-20",
+   "state": "闭环",
+   "refund": 89.0
+  }
+ }
+}

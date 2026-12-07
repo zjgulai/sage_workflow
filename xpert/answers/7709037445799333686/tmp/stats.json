@@ -1,0 +1,485 @@
+{
+ "meta": {
+  "brand": "棉朵BloomBaby",
+  "batch": "2026年货节前置转化实验批",
+  "freeze_at": "2025-11-24 18:00",
+  "debug_window": "2025-11-25 10:00~2025-11-27 20:00",
+  "launch_at": "2025-12-01 10:00",
+  "phase_end": "2025-12-14 24:00",
+  "phase_days": 14,
+  "scope": "实验启动前平台配置与校验；不含效果显著性检验"
+ },
+ "traffic": {
+  "total_daily_uv": 480000,
+  "platform_uv": {
+   "App": 240000,
+   "小程序": 144000,
+   "H5": 96000
+  },
+  "bucket_count": 10000,
+  "cap_total_buckets": 9000,
+  "cap_total_pct": 90.0,
+  "cap_total_uv": 432000,
+  "experiment_exposure_uv": 292800,
+  "holdout_uv": 76800,
+  "layers": {
+   "L1": {
+    "cap": 3500,
+    "cap_uv": 168000,
+    "used": 2950,
+    "used_uv": 141600,
+    "headroom": 550,
+    "cap_usage_pct": 84.3
+   },
+   "L2": {
+    "cap": 2500,
+    "cap_uv": 120000,
+    "used": 2250,
+    "used_uv": 108000,
+    "headroom": 250,
+    "cap_usage_pct": 90.0
+   },
+   "L3": {
+    "cap": 2000,
+    "cap_uv": 96000,
+    "used": 1800,
+    "used_uv": 86400,
+    "headroom": 200,
+    "cap_usage_pct": 90.0
+   },
+   "L4": {
+    "cap": 1000,
+    "cap_uv": 48000,
+    "used": 700,
+    "used_uv": 33600,
+    "headroom": 300,
+    "cap_usage_pct": 70.0
+   }
+  }
+ },
+ "experiments": {
+  "EXP-P01": {
+   "name": "商详首屏信息密度重组",
+   "layer": "L1",
+   "range": [
+    0,
+    1399
+   ],
+   "buckets": 1400,
+   "traffic_pct": 14.0,
+   "uv": 67200,
+   "groups": {
+    "control": {
+     "pct": 50,
+     "width": 700,
+     "uv": 33600,
+     "pos_range": [
+      0,
+      699
+     ]
+    },
+    "A": {
+     "pct": 30,
+     "width": 420,
+     "uv": 20160,
+     "pos_range": [
+      700,
+      1119
+     ]
+    },
+    "B": {
+     "pct": 20,
+     "width": 280,
+     "uv": 13440,
+     "pos_range": [
+      1120,
+      1399
+     ]
+    }
+   }
+  },
+  "EXP-P02": {
+   "name": "分类页筛选路径缩短",
+   "layer": "L1",
+   "range": [
+    1400,
+    2449
+   ],
+   "buckets": 1050,
+   "traffic_pct": 10.5,
+   "uv": 50400,
+   "groups": {
+    "control": {
+     "pct": 50,
+     "width": 525,
+     "uv": 25200,
+     "pos_range": [
+      0,
+      524
+     ]
+    },
+    "A": {
+     "pct": 50,
+     "width": 525,
+     "uv": 25200,
+     "pos_range": [
+      525,
+      1049
+     ]
+    }
+   }
+  },
+  "EXP-I01": {
+   "name": "会员券门槛梯度",
+   "layer": "L2",
+   "range": [
+    0,
+    999
+   ],
+   "buckets": 1000,
+   "traffic_pct": 10.0,
+   "uv": 48000,
+   "groups": {
+    "control": {
+     "pct": 40,
+     "width": 400,
+     "uv": 19200,
+     "pos_range": [
+      0,
+      399
+     ]
+    },
+    "A": {
+     "pct": 30,
+     "width": 300,
+     "uv": 14400,
+     "pos_range": [
+      400,
+      699
+     ]
+    },
+    "B": {
+     "pct": 30,
+     "width": 300,
+     "uv": 14400,
+     "pos_range": [
+      700,
+      999
+     ]
+    }
+   }
+  },
+  "EXP-I02": {
+   "name": "运费门槛提示简化",
+   "layer": "L2",
+   "range": [
+    1000,
+    1749
+   ],
+   "buckets": 750,
+   "traffic_pct": 7.5,
+   "uv": 36000,
+   "groups": {
+    "control": {
+     "pct": 60,
+     "width": 450,
+     "uv": 21600,
+     "pos_range": [
+      0,
+      449
+     ]
+    },
+    "A": {
+     "pct": 40,
+     "width": 300,
+     "uv": 14400,
+     "pos_range": [
+      450,
+      749
+     ]
+    }
+   }
+  },
+  "EXP-C01": {
+   "name": "结算页地址智能填充",
+   "layer": "L3",
+   "range": [
+    0,
+    799
+   ],
+   "buckets": 800,
+   "traffic_pct": 8.0,
+   "uv": 38400,
+   "groups": {
+    "control": {
+     "pct": 50,
+     "width": 400,
+     "uv": 19200,
+     "pos_range": [
+      0,
+      399
+     ]
+    },
+    "A": {
+     "pct": 50,
+     "width": 400,
+     "uv": 19200,
+     "pos_range": [
+      400,
+      799
+     ]
+    }
+   }
+  },
+  "EXP-C02": {
+   "name": "支付方式排序优化",
+   "layer": "L3",
+   "range": [
+    800,
+    1399
+   ],
+   "buckets": 600,
+   "traffic_pct": 6.0,
+   "uv": 28800,
+   "groups": {
+    "control": {
+     "pct": 50,
+     "width": 300,
+     "uv": 14400,
+     "pos_range": [
+      0,
+      299
+     ]
+    },
+    "A": {
+     "pct": 25,
+     "width": 150,
+     "uv": 7200,
+     "pos_range": [
+      300,
+      449
+     ]
+    },
+    "B": {
+     "pct": 25,
+     "width": 150,
+     "uv": 7200,
+     "pos_range": [
+      450,
+      599
+     ]
+    }
+   }
+  },
+  "EXP-T01": {
+   "name": "搜索评价摘要卡前置",
+   "layer": "L4",
+   "range": [
+    0,
+    499
+   ],
+   "buckets": 500,
+   "traffic_pct": 5.0,
+   "uv": 24000,
+   "groups": {
+    "control": {
+     "pct": 70,
+     "width": 350,
+     "uv": 16800,
+     "pos_range": [
+      0,
+      349
+     ]
+    },
+    "A": {
+     "pct": 30,
+     "width": 150,
+     "uv": 7200,
+     "pos_range": [
+      350,
+      499
+     ]
+    }
+   }
+  }
+ },
+ "hash": {
+  "algorithm": "SHA256前12位转整数 mod 10000；layer_salt:canonical_user_key",
+  "vectors": [
+   {
+    "user": "bb_u_10023",
+    "layer": "L1",
+    "digest16": "7afb8817cd31506e",
+    "bucket": 1201,
+    "exp_id": "EXP-P01",
+    "group_id": "B",
+    "group_name": "卖点强化版",
+    "pos": 1201
+   },
+   {
+    "user": "bb_u_10040",
+    "layer": "L1",
+    "digest16": "655d27b783dc244a",
+    "bucket": 2172,
+    "exp_id": "EXP-P02",
+    "group_id": "A",
+    "group_name": "短路径版",
+    "pos": 772
+   },
+   {
+    "user": "bb_u_10001",
+    "layer": "L2",
+    "digest16": "0c93fadfb4e7923e",
+    "bucket": 663,
+    "exp_id": "EXP-I01",
+    "group_id": "A",
+    "group_name": "低门槛版",
+    "pos": 663
+   },
+   {
+    "user": "bb_u_10031",
+    "layer": "L2",
+    "digest16": "695fdca774afbba7",
+    "bucket": 1503,
+    "exp_id": "EXP-I02",
+    "group_id": "A",
+    "group_name": "简化提示版",
+    "pos": 503
+   },
+   {
+    "user": "bb_u_10018",
+    "layer": "L3",
+    "digest16": "7d0dfae4b9eac1e4",
+    "bucket": 650,
+    "exp_id": "EXP-C01",
+    "group_id": "A",
+    "group_name": "智能填充版",
+    "pos": 650
+   },
+   {
+    "user": "bb_u_10027",
+    "layer": "L3",
+    "digest16": "2f880c464bd99225",
+    "bucket": 1257,
+    "exp_id": "EXP-C02",
+    "group_id": "B",
+    "group_name": "补贴优先版",
+    "pos": 457
+   },
+   {
+    "user": "bb_u_10051",
+    "layer": "L4",
+    "digest16": "b3f25de4e87fd1e5",
+    "bucket": 351,
+    "exp_id": "EXP-T01",
+    "group_id": "A",
+    "group_name": "摘要卡前置版",
+    "pos": 351
+   }
+  ],
+  "orthogonal_user": "bb_u_10010",
+  "orthogonal_rows": [
+   {
+    "user": "bb_u_10010",
+    "layer": "L1",
+    "digest16": "772eeadc0cc72698",
+    "bucket": 695,
+    "exp_id": "EXP-P01",
+    "group_id": "control",
+    "group_name": "对照组",
+    "pos": 695
+   },
+   {
+    "user": "bb_u_10010",
+    "layer": "L2",
+    "digest16": "1a9f54a2af848cb4",
+    "bucket": 148,
+    "exp_id": "EXP-I01",
+    "group_id": "control",
+    "group_name": "对照组",
+    "pos": 148
+   },
+   {
+    "user": "bb_u_10010",
+    "layer": "L3",
+    "digest16": "cdfcf922d016745f",
+    "bucket": 950,
+    "exp_id": "EXP-C02",
+    "group_id": "control",
+    "group_name": "对照组",
+    "pos": 150
+   },
+   {
+    "user": "bb_u_10010",
+    "layer": "L4",
+    "digest16": "304bee5fb717cc62",
+    "bucket": 647,
+    "exp_id": "HOLDOUT-L4",
+    "group_id": "holdout",
+    "group_name": "层内空白预留",
+    "pos": 147
+   }
+  ]
+ },
+ "params": {
+  "cookie_seconds": 2592000,
+  "qa_force_seconds": 7200,
+  "max_ctx_entries": 10,
+  "max_ctx_len": 512,
+  "max_url_len": 1024,
+  "prod_url_len": 76,
+  "qa_url_len": 89,
+  "ctx": "EXP-C01:A@650|EXP-I01:A@663|EXP-P01:B@1201",
+  "ctx_len": 42
+ },
+ "events": {
+  "schema_counts": {
+   "exp_impression": {
+    "required": 13,
+    "optional": 4
+   },
+   "exp_click": {
+    "required": 13,
+    "optional": 3
+   },
+   "exp_conversion": {
+    "required": 16,
+    "optional": 5
+   }
+  },
+  "exposures": 12000,
+  "clicks": 3600,
+  "conversions": 540,
+  "click_rate_pct": 30.0,
+  "click_to_conversion_pct": 15.0,
+  "exposure_to_conversion_pct": 4.5,
+  "case_total": 18,
+  "case_positive": 12,
+  "case_negative": 6
+ },
+ "checklist": {
+  "total": 24,
+  "passed": 24,
+  "by_category": {
+   "实验元信息": 3,
+   "流量分层": 5,
+   "哈希与身份": 4,
+   "参数透传": 4,
+   "埋点联调": 5,
+   "发布治理": 3
+  },
+  "blocking": 19,
+  "warning": 5
+ },
+ "conflicts": {
+  "cf01_overlap_p01": 200,
+  "cf01_overlap_p02": 200,
+  "cf01_overlap_total": 400,
+  "cf01_alternative_range": [
+   2950,
+   3349
+  ],
+  "cf02_expected_overlap_uv": 3360,
+  "case_count": 6
+ }
+}

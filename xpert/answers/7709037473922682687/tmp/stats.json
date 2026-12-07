@@ -1,0 +1,115 @@
+{
+  "base_date": "2026-03-02",
+  "sku_total": 24,
+  "template_slots": 370,
+  "evidence_required_slots": 250,
+  "conditional_active_slots": 34,
+  "evidence_docs": 105,
+  "defects_total": 32,
+  "defects_by_level": {
+    "P0": 17,
+    "P1": 12,
+    "P2": 3
+  },
+  "defects_by_rule": {
+    "EV-01": 3,
+    "EV-02": 7,
+    "EV-03": 3,
+    "EV-04": 4,
+    "EV-05": 1,
+    "EV-06": 7,
+    "EV-07": 7
+  },
+  "defects_by_type": {
+    "影像不可检索": 1,
+    "影像包不完整": 3,
+    "必填属性缺失": 3,
+    "条件必填缺失": 7,
+    "检测证据老旧": 1,
+    "证据主体不一致": 1,
+    "证据值不一致": 7,
+    "证据失效/效期不足": 3,
+    "证据晚于送审日签发": 1,
+    "证据缺失/未登记": 3,
+    "证据范围不覆盖": 1,
+    "证据近效期": 1
+  },
+  "defective_skus": 19,
+  "zero_defect_skus": 5,
+  "gate_counts": {
+    "放行": 5,
+    "条件放行": 3,
+    "阻断建档": 16
+  },
+  "wave_gate": {
+    "W1": {
+      "放行": 1,
+      "条件放行": 1,
+      "阻断建档": 6,
+      "total": 8,
+      "evidence_valid_until": "2026-06-14"
+    },
+    "W2": {
+      "放行": 2,
+      "条件放行": 0,
+      "阻断建档": 6,
+      "total": 8,
+      "evidence_valid_until": "2026-06-21"
+    },
+    "W3": {
+      "放行": 2,
+      "条件放行": 2,
+      "阻断建档": 4,
+      "total": 8,
+      "evidence_valid_until": "2026-06-28"
+    }
+  },
+  "gate_sku_lists": {
+    "放行": [
+      "FW-080P",
+      "WS-B500",
+      "TY-R018",
+      "CL-S003",
+      "HT-O201"
+    ],
+    "条件放行": [
+      "NB-D028",
+      "CL-P080",
+      "HT-G301"
+    ],
+    "阻断建档": [
+      "NB-M052",
+      "FW-120S",
+      "BF-G180",
+      "BF-P240",
+      "SC-T300",
+      "FM-E150",
+      "WS-L200",
+      "SS-S50",
+      "WS-I300",
+      "TY-B108",
+      "TY-M060",
+      "TY-T012",
+      "CL-R066",
+      "CL-H002",
+      "HT-T102",
+      "HT-B401"
+    ]
+  },
+  "conditional_trigger_breakdown": {
+    "消耗品": 1,
+    "喂养": 3,
+    "洗护": 3,
+    "玩具": 5,
+    "服饰": 5,
+    "健康": 17
+  },
+  "formulas": {
+    "template_slots": "24×(11基础必填+3类目必填)+34条件触发=370",
+    "evidence_required_slots": "24×(6基础证据属性+3类目证据属性)+34条件触发=250",
+    "defects_total": "P0 17+P1 12+P2 3=32",
+    "defective_sku_pct": "19/24=79.2%",
+    "zero_defect_pct": "5/24=20.8%",
+    "blocked_pct": "16/24=66.7%"
+  }
+}

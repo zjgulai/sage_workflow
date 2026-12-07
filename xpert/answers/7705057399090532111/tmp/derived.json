@@ -1,0 +1,963 @@
+{
+ "base_gmv": {
+  "ST-AMZ-US": {
+   "2025-11": 596400,
+   "2025-12": 613400,
+   "2026-01": 522600
+  },
+  "ST-AMZ-DE": {
+   "2025-11": 333900,
+   "2025-12": 343400,
+   "2026-01": 292600
+  },
+  "ST-AMZ-UK": {
+   "2025-11": 194200,
+   "2025-12": 199800,
+   "2026-01": 170200
+  },
+  "ST-SHOP": {
+   "2025-11": 152000,
+   "2025-12": 156400,
+   "2026-01": 134100
+  },
+  "ST-TT-US": {
+   "2025-11": 136200,
+   "2025-12": 145000,
+   "2026-01": 119800
+  },
+  "ST-TT-UK": {
+   "2025-11": 25700,
+   "2025-12": 27400,
+   "2026-01": 22600
+  },
+  "ST-ML-MX": {
+   "2025-11": 33800,
+   "2025-12": 32300,
+   "2026-01": 30900
+  }
+ },
+ "base_factor": {
+  "Amazon": {
+   "2025-11": 1.05,
+   "2025-12": 1.08,
+   "2026-01": 0.92
+  },
+  "TikTok": {
+   "2025-11": 1.08,
+   "2025-12": 1.15,
+   "2026-01": 0.95
+  },
+  "DTC": {
+   "2025-11": 1.02,
+   "2025-12": 1.05,
+   "2026-01": 0.9
+  },
+  "ML": {
+   "2025-11": 1.15,
+   "2025-12": 1.1,
+   "2026-01": 1.05
+  }
+ },
+ "plat": [
+  {
+   "id": "PE-01",
+   "name": "Amazon黑五网一",
+   "stores": [
+    "ST-AMZ-US",
+    "ST-AMZ-DE",
+    "ST-AMZ-UK"
+   ],
+   "d1": "2025-11-28",
+   "d2": "2025-12-02",
+   "days": 5,
+   "uplift": 0.35,
+   "rate": 0.045,
+   "base": 187069.35,
+   "expected": 252543.63,
+   "budget": 11364.46,
+   "incr": 65474.27,
+   "eff": 5.76
+  },
+  {
+   "id": "PE-02",
+   "name": "Amazon Holiday Deals",
+   "stores": [
+    "ST-AMZ-US",
+    "ST-AMZ-DE",
+    "ST-AMZ-UK"
+   ],
+   "d1": "2025-12-15",
+   "d2": "2025-12-25",
+   "days": 11,
+   "uplift": 0.22,
+   "rate": 0.035,
+   "base": 410406.45,
+   "expected": 500695.87,
+   "budget": 17524.36,
+   "incr": 90289.42,
+   "eff": 5.15
+  },
+  {
+   "id": "PE-03",
+   "name": "TikTok 12.12大促",
+   "stores": [
+    "ST-TT-US",
+    "ST-TT-UK"
+   ],
+   "d1": "2025-12-12",
+   "d2": "2025-12-14",
+   "days": 3,
+   "uplift": 0.3,
+   "rate": 0.04,
+   "base": 16683.87,
+   "expected": 21689.03,
+   "budget": 867.56,
+   "incr": 5005.16,
+   "eff": 5.77
+  },
+  {
+   "id": "PE-04",
+   "name": "TikTok新春年货节",
+   "stores": [
+    "ST-TT-US",
+    "ST-TT-UK"
+   ],
+   "d1": "2026-01-15",
+   "d2": "2026-01-25",
+   "days": 11,
+   "uplift": 0.25,
+   "rate": 0.038,
+   "base": 50529.03,
+   "expected": 63161.29,
+   "budget": 2400.13,
+   "incr": 12632.26,
+   "eff": 5.26
+  },
+  {
+   "id": "PE-05",
+   "name": "Shopify BFCM独立站狂欢",
+   "stores": [
+    "ST-SHOP"
+   ],
+   "d1": "2025-11-28",
+   "d2": "2025-12-02",
+   "days": 5,
+   "uplift": 0.35,
+   "rate": 0.042,
+   "base": 25290.32,
+   "expected": 34141.94,
+   "budget": 1433.96,
+   "incr": 8851.61,
+   "eff": 6.17
+  },
+  {
+   "id": "PE-06",
+   "name": "Shopify圣诞礼品季",
+   "stores": [
+    "ST-SHOP"
+   ],
+   "d1": "2025-12-15",
+   "d2": "2025-12-25",
+   "days": 11,
+   "uplift": 0.22,
+   "rate": 0.032,
+   "base": 55496.77,
+   "expected": 67706.06,
+   "budget": 2166.59,
+   "incr": 12209.29,
+   "eff": 5.64
+  },
+  {
+   "id": "PE-07",
+   "name": "Mercado Libre El Buen Fin",
+   "stores": [
+    "ST-ML-MX"
+   ],
+   "d1": "2025-11-14",
+   "d2": "2025-11-16",
+   "days": 3,
+   "uplift": 0.3,
+   "rate": 0.03,
+   "base": 3380.0,
+   "expected": 4394.0,
+   "budget": 131.82,
+   "incr": 1014.0,
+   "eff": 7.69
+  },
+  {
+   "id": "PE-08",
+   "name": "Mercado Libre圣诞季Nochebuena",
+   "stores": [
+    "ST-ML-MX"
+   ],
+   "d1": "2025-12-18",
+   "d2": "2025-12-24",
+   "days": 7,
+   "uplift": 0.25,
+   "rate": 0.03,
+   "base": 7293.55,
+   "expected": 9116.94,
+   "budget": 273.51,
+   "incr": 1823.39,
+   "eff": 6.67
+  }
+ ],
+ "cand": [
+  {
+   "id": "BR-01",
+   "name": "棉朵会员日",
+   "typ": "品牌自营",
+   "scope": [
+    "ST-AMZ-US",
+    "ST-AMZ-DE",
+    "ST-AMZ-UK",
+    "ST-SHOP",
+    "ST-TT-US",
+    "ST-TT-UK",
+    "ST-ML-MX"
+   ],
+   "d1": "2025-11-08",
+   "d2": "2025-11-10",
+   "days": 3,
+   "tier": "中促",
+   "cap": 0.25,
+   "uplift": 0.18,
+   "rate": 0.035,
+   "pri": 1
+  },
+  {
+   "id": "BR-02",
+   "name": "纸尿裤囤货节",
+   "typ": "品类主题",
+   "scope": [
+    "ST-AMZ-US",
+    "ST-AMZ-DE",
+    "ST-AMZ-UK",
+    "ST-SHOP"
+   ],
+   "d1": "2025-11-19",
+   "d2": "2025-11-21",
+   "days": 3,
+   "tier": "中促",
+   "cap": 0.25,
+   "uplift": 0.15,
+   "rate": 0.032,
+   "pri": 2
+  },
+  {
+   "id": "BR-03",
+   "name": "新品首发·辅食机FM-02",
+   "typ": "新品首发",
+   "scope": [
+    "ST-AMZ-US",
+    "ST-SHOP",
+    "ST-TT-US"
+   ],
+   "d1": "2025-12-08",
+   "d2": "2025-12-10",
+   "days": 3,
+   "tier": "浅促",
+   "cap": 0.15,
+   "uplift": 0.12,
+   "rate": 0.03,
+   "pri": 4
+  },
+  {
+   "id": "BR-04",
+   "name": "圣诞送礼季自营",
+   "typ": "品牌自营",
+   "scope": [
+    "ST-TT-US",
+    "ST-TT-UK",
+    "ST-ML-MX"
+   ],
+   "d1": "2025-12-27",
+   "d2": "2025-12-29",
+   "days": 3,
+   "tier": "中促",
+   "cap": 0.25,
+   "uplift": 0.14,
+   "rate": 0.03,
+   "pri": 5
+  },
+  {
+   "id": "BR-05",
+   "name": "满赠买赠活动",
+   "typ": "买赠",
+   "scope": [
+    "ST-SHOP"
+   ],
+   "d1": "2025-12-08",
+   "d2": "2025-12-10",
+   "days": 3,
+   "tier": "买赠",
+   "cap": 0.0,
+   "uplift": 0.08,
+   "rate": 0.025,
+   "pri": 6
+  },
+  {
+   "id": "BR-06",
+   "name": "年货节·母婴好物",
+   "typ": "品牌自营",
+   "scope": [
+    "ST-AMZ-US",
+    "ST-AMZ-DE",
+    "ST-AMZ-UK",
+    "ST-SHOP",
+    "ST-ML-MX"
+   ],
+   "d1": "2026-01-10",
+   "d2": "2026-01-20",
+   "days": 11,
+   "tier": "中促",
+   "cap": 0.25,
+   "uplift": 0.16,
+   "rate": 0.033,
+   "pri": 2
+  },
+  {
+   "id": "BR-07",
+   "name": "达人专场直播",
+   "typ": "达人营销",
+   "scope": [
+    "ST-TT-US",
+    "ST-TT-UK"
+   ],
+   "d1": "2025-12-19",
+   "d2": "2025-12-21",
+   "days": 3,
+   "tier": "浅促",
+   "cap": 0.15,
+   "uplift": 0.2,
+   "rate": 0.04,
+   "pri": 3
+  },
+  {
+   "id": "BR-08",
+   "name": "家居清仓特卖",
+   "typ": "清仓",
+   "scope": [
+    "ST-AMZ-US",
+    "ST-AMZ-DE",
+    "ST-SHOP"
+   ],
+   "d1": "2025-12-26",
+   "d2": "2025-12-30",
+   "days": 5,
+   "tier": "深促",
+   "cap": 0.4,
+   "uplift": 0.25,
+   "rate": 0.028,
+   "pri": 7
+  },
+  {
+   "id": "BR-09",
+   "name": "双旦跨年夜场",
+   "typ": "品牌自营",
+   "scope": [
+    "ST-SHOP",
+    "ST-TT-US"
+   ],
+   "d1": "2026-01-03",
+   "d2": "2026-01-05",
+   "days": 3,
+   "tier": "浅促",
+   "cap": 0.15,
+   "uplift": 0.1,
+   "rate": 0.028,
+   "pri": 5
+  }
+ ],
+ "survivors": [
+  {
+   "id": "BR-01",
+   "eff_stores": [
+    "ST-AMZ-US",
+    "ST-AMZ-DE",
+    "ST-AMZ-UK",
+    "ST-SHOP",
+    "ST-TT-US",
+    "ST-TT-UK"
+   ],
+   "dropped": [
+    [
+     "ST-ML-MX",
+     "PE-07"
+    ]
+   ],
+   "budget": 5940.59,
+   "eff": 4.3584,
+   "base": 143840.0,
+   "expected": 169731.2,
+   "incr": 25891.2
+  },
+  {
+   "id": "BR-06",
+   "eff_stores": [
+    "ST-AMZ-US",
+    "ST-AMZ-DE",
+    "ST-AMZ-UK",
+    "ST-SHOP",
+    "ST-ML-MX"
+   ],
+   "dropped": [],
+   "budget": 15626.14,
+   "eff": 4.1797,
+   "base": 408206.45,
+   "expected": 473519.48,
+   "incr": 65313.03
+  },
+  {
+   "id": "BR-07",
+   "eff_stores": [
+    "ST-TT-US",
+    "ST-TT-UK"
+   ],
+   "dropped": [],
+   "budget": 800.83,
+   "eff": 4.1667,
+   "base": 16683.87,
+   "expected": 20020.65,
+   "incr": 3336.77
+  },
+  {
+   "id": "BR-04",
+   "eff_stores": [
+    "ST-TT-US",
+    "ST-TT-UK"
+   ],
+   "dropped": [
+    [
+     "ST-ML-MX",
+     "PE-08"
+    ]
+   ],
+   "budget": 570.59,
+   "eff": 4.0936,
+   "base": 16683.87,
+   "expected": 19019.61,
+   "incr": 2335.74
+  },
+  {
+   "id": "BR-02",
+   "eff_stores": [
+    "ST-AMZ-US",
+    "ST-AMZ-DE",
+    "ST-AMZ-UK",
+    "ST-SHOP"
+   ],
+   "dropped": [],
+   "budget": 4697.52,
+   "eff": 4.0761,
+   "base": 127650.0,
+   "expected": 146797.5,
+   "incr": 19147.5
+  },
+  {
+   "id": "BR-03",
+   "eff_stores": [
+    "ST-AMZ-US",
+    "ST-SHOP"
+   ],
+   "dropped": [
+    [
+     "ST-TT-US",
+     "PE-03"
+    ]
+   ],
+   "budget": 2503.09,
+   "eff": 3.5714,
+   "base": 74496.77,
+   "expected": 83436.39,
+   "incr": 8939.61
+  },
+  {
+   "id": "BR-09",
+   "eff_stores": [
+    "ST-SHOP",
+    "ST-TT-US"
+   ],
+   "dropped": [],
+   "budget": 756.79,
+   "eff": 3.2468,
+   "base": 24570.97,
+   "expected": 27028.06,
+   "incr": 2457.1
+  }
+ ],
+ "selected": [
+  "BR-01",
+  "BR-06",
+  "BR-07",
+  "BR-04",
+  "BR-09"
+ ],
+ "rejected": [
+  {
+   "id": "BR-05",
+   "reason": "全部店铺冲突",
+   "detail": "适用店铺1个均与已排活动冲突或间隔<5天"
+  },
+  {
+   "id": "BR-08",
+   "reason": "折扣违规",
+   "detail": "自营活动折扣档「深促」上限40%，规则限定自营≤中促25%，仅平台大促可用深促"
+  },
+  {
+   "id": "BR-02",
+   "reason": "预算不足",
+   "detail": "效率4.08测算预算USD 4,698超出剩余额度USD 899（总额上限USD 60,000）"
+  },
+  {
+   "id": "BR-03",
+   "reason": "预算不足",
+   "detail": "效率3.57测算预算USD 2,503超出剩余额度USD 899（总额上限USD 60,000）"
+  }
+ ],
+ "calendar": [
+  {
+   "kind": "品牌自营",
+   "id": "BR-01",
+   "name": "棉朵会员日",
+   "store": "ST-AMZ-DE",
+   "d1": "2025-11-08",
+   "d2": "2025-11-10",
+   "days": 3,
+   "uplift": 0.18,
+   "rate": 0.035,
+   "base": 33390.0,
+   "expected": 39400.2,
+   "budget": 1379.01
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-01",
+   "name": "棉朵会员日",
+   "store": "ST-AMZ-UK",
+   "d1": "2025-11-08",
+   "d2": "2025-11-10",
+   "days": 3,
+   "uplift": 0.18,
+   "rate": 0.035,
+   "base": 19420.0,
+   "expected": 22915.6,
+   "budget": 802.05
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-01",
+   "name": "棉朵会员日",
+   "store": "ST-AMZ-US",
+   "d1": "2025-11-08",
+   "d2": "2025-11-10",
+   "days": 3,
+   "uplift": 0.18,
+   "rate": 0.035,
+   "base": 59640.0,
+   "expected": 70375.2,
+   "budget": 2463.13
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-01",
+   "name": "棉朵会员日",
+   "store": "ST-SHOP",
+   "d1": "2025-11-08",
+   "d2": "2025-11-10",
+   "days": 3,
+   "uplift": 0.18,
+   "rate": 0.035,
+   "base": 15200.0,
+   "expected": 17936.0,
+   "budget": 627.76
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-01",
+   "name": "棉朵会员日",
+   "store": "ST-TT-UK",
+   "d1": "2025-11-08",
+   "d2": "2025-11-10",
+   "days": 3,
+   "uplift": 0.18,
+   "rate": 0.035,
+   "base": 2570.0,
+   "expected": 3032.6,
+   "budget": 106.14
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-01",
+   "name": "棉朵会员日",
+   "store": "ST-TT-US",
+   "d1": "2025-11-08",
+   "d2": "2025-11-10",
+   "days": 3,
+   "uplift": 0.18,
+   "rate": 0.035,
+   "base": 13620.0,
+   "expected": 16071.6,
+   "budget": 562.51
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-07",
+   "name": "Mercado Libre El Buen Fin",
+   "store": "ST-ML-MX",
+   "d1": "2025-11-14",
+   "d2": "2025-11-16",
+   "days": 3,
+   "uplift": 0.3,
+   "rate": 0.03,
+   "base": 3380.0,
+   "expected": 4394.0,
+   "budget": 131.82
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-01",
+   "name": "Amazon黑五网一",
+   "store": "ST-AMZ-DE",
+   "d1": "2025-11-28",
+   "d2": "2025-12-02",
+   "days": 5,
+   "uplift": 0.35,
+   "rate": 0.045,
+   "base": 55544.84,
+   "expected": 74985.53,
+   "budget": 3374.35
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-01",
+   "name": "Amazon黑五网一",
+   "store": "ST-AMZ-UK",
+   "d1": "2025-11-28",
+   "d2": "2025-12-02",
+   "days": 5,
+   "uplift": 0.35,
+   "rate": 0.045,
+   "base": 32310.32,
+   "expected": 43618.94,
+   "budget": 1962.85
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-01",
+   "name": "Amazon黑五网一",
+   "store": "ST-AMZ-US",
+   "d1": "2025-11-28",
+   "d2": "2025-12-02",
+   "days": 5,
+   "uplift": 0.35,
+   "rate": 0.045,
+   "base": 99214.19,
+   "expected": 133939.16,
+   "budget": 6027.26
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-05",
+   "name": "Shopify BFCM独立站狂欢",
+   "store": "ST-SHOP",
+   "d1": "2025-11-28",
+   "d2": "2025-12-02",
+   "days": 5,
+   "uplift": 0.35,
+   "rate": 0.042,
+   "base": 25290.32,
+   "expected": 34141.94,
+   "budget": 1433.96
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-03",
+   "name": "TikTok 12.12大促",
+   "store": "ST-TT-UK",
+   "d1": "2025-12-12",
+   "d2": "2025-12-14",
+   "days": 3,
+   "uplift": 0.3,
+   "rate": 0.04,
+   "base": 2651.61,
+   "expected": 3447.1,
+   "budget": 137.88
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-03",
+   "name": "TikTok 12.12大促",
+   "store": "ST-TT-US",
+   "d1": "2025-12-12",
+   "d2": "2025-12-14",
+   "days": 3,
+   "uplift": 0.3,
+   "rate": 0.04,
+   "base": 14032.26,
+   "expected": 18241.94,
+   "budget": 729.68
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-02",
+   "name": "Amazon Holiday Deals",
+   "store": "ST-AMZ-DE",
+   "d1": "2025-12-15",
+   "d2": "2025-12-25",
+   "days": 11,
+   "uplift": 0.22,
+   "rate": 0.035,
+   "base": 121851.61,
+   "expected": 148658.97,
+   "budget": 5203.06
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-02",
+   "name": "Amazon Holiday Deals",
+   "store": "ST-AMZ-UK",
+   "d1": "2025-12-15",
+   "d2": "2025-12-25",
+   "days": 11,
+   "uplift": 0.22,
+   "rate": 0.035,
+   "base": 70896.77,
+   "expected": 86494.06,
+   "budget": 3027.29
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-02",
+   "name": "Amazon Holiday Deals",
+   "store": "ST-AMZ-US",
+   "d1": "2025-12-15",
+   "d2": "2025-12-25",
+   "days": 11,
+   "uplift": 0.22,
+   "rate": 0.035,
+   "base": 217658.06,
+   "expected": 265542.84,
+   "budget": 9294.0
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-06",
+   "name": "Shopify圣诞礼品季",
+   "store": "ST-SHOP",
+   "d1": "2025-12-15",
+   "d2": "2025-12-25",
+   "days": 11,
+   "uplift": 0.22,
+   "rate": 0.032,
+   "base": 55496.77,
+   "expected": 67706.06,
+   "budget": 2166.59
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-08",
+   "name": "Mercado Libre圣诞季Nochebuena",
+   "store": "ST-ML-MX",
+   "d1": "2025-12-18",
+   "d2": "2025-12-24",
+   "days": 7,
+   "uplift": 0.25,
+   "rate": 0.03,
+   "base": 7293.55,
+   "expected": 9116.94,
+   "budget": 273.51
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-07",
+   "name": "达人专场直播",
+   "store": "ST-TT-UK",
+   "d1": "2025-12-19",
+   "d2": "2025-12-21",
+   "days": 3,
+   "uplift": 0.2,
+   "rate": 0.04,
+   "base": 2651.61,
+   "expected": 3181.94,
+   "budget": 127.28
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-07",
+   "name": "达人专场直播",
+   "store": "ST-TT-US",
+   "d1": "2025-12-19",
+   "d2": "2025-12-21",
+   "days": 3,
+   "uplift": 0.2,
+   "rate": 0.04,
+   "base": 14032.26,
+   "expected": 16838.71,
+   "budget": 673.55
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-04",
+   "name": "圣诞送礼季自营",
+   "store": "ST-TT-UK",
+   "d1": "2025-12-27",
+   "d2": "2025-12-29",
+   "days": 3,
+   "uplift": 0.14,
+   "rate": 0.03,
+   "base": 2651.61,
+   "expected": 3022.84,
+   "budget": 90.69
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-04",
+   "name": "圣诞送礼季自营",
+   "store": "ST-TT-US",
+   "d1": "2025-12-27",
+   "d2": "2025-12-29",
+   "days": 3,
+   "uplift": 0.14,
+   "rate": 0.03,
+   "base": 14032.26,
+   "expected": 15996.77,
+   "budget": 479.9
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-09",
+   "name": "双旦跨年夜场",
+   "store": "ST-SHOP",
+   "d1": "2026-01-03",
+   "d2": "2026-01-05",
+   "days": 3,
+   "uplift": 0.1,
+   "rate": 0.028,
+   "base": 12977.42,
+   "expected": 14275.16,
+   "budget": 399.7
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-09",
+   "name": "双旦跨年夜场",
+   "store": "ST-TT-US",
+   "d1": "2026-01-03",
+   "d2": "2026-01-05",
+   "days": 3,
+   "uplift": 0.1,
+   "rate": 0.028,
+   "base": 11593.55,
+   "expected": 12752.9,
+   "budget": 357.08
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-06",
+   "name": "年货节·母婴好物",
+   "store": "ST-AMZ-DE",
+   "d1": "2026-01-10",
+   "d2": "2026-01-20",
+   "days": 11,
+   "uplift": 0.16,
+   "rate": 0.033,
+   "base": 103825.81,
+   "expected": 120437.94,
+   "budget": 3974.45
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-06",
+   "name": "年货节·母婴好物",
+   "store": "ST-AMZ-UK",
+   "d1": "2026-01-10",
+   "d2": "2026-01-20",
+   "days": 11,
+   "uplift": 0.16,
+   "rate": 0.033,
+   "base": 60393.55,
+   "expected": 70056.52,
+   "budget": 2311.87
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-06",
+   "name": "年货节·母婴好物",
+   "store": "ST-AMZ-US",
+   "d1": "2026-01-10",
+   "d2": "2026-01-20",
+   "days": 11,
+   "uplift": 0.16,
+   "rate": 0.033,
+   "base": 185438.71,
+   "expected": 215108.9,
+   "budget": 7098.59
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-06",
+   "name": "年货节·母婴好物",
+   "store": "ST-ML-MX",
+   "d1": "2026-01-10",
+   "d2": "2026-01-20",
+   "days": 11,
+   "uplift": 0.16,
+   "rate": 0.033,
+   "base": 10964.52,
+   "expected": 12718.84,
+   "budget": 419.72
+  },
+  {
+   "kind": "品牌自营",
+   "id": "BR-06",
+   "name": "年货节·母婴好物",
+   "store": "ST-SHOP",
+   "d1": "2026-01-10",
+   "d2": "2026-01-20",
+   "days": 11,
+   "uplift": 0.16,
+   "rate": 0.033,
+   "base": 47583.87,
+   "expected": 55197.29,
+   "budget": 1821.51
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-04",
+   "name": "TikTok新春年货节",
+   "store": "ST-TT-UK",
+   "d1": "2026-01-15",
+   "d2": "2026-01-25",
+   "days": 11,
+   "uplift": 0.25,
+   "rate": 0.038,
+   "base": 8019.35,
+   "expected": 10024.19,
+   "budget": 380.92
+  },
+  {
+   "kind": "平台大促",
+   "id": "PE-04",
+   "name": "TikTok新春年货节",
+   "store": "ST-TT-US",
+   "d1": "2026-01-15",
+   "d2": "2026-01-25",
+   "days": 11,
+   "uplift": 0.25,
+   "rate": 0.038,
+   "base": 42509.68,
+   "expected": 53137.1,
+   "budget": 2019.21
+  }
+ ],
+ "tot_base": 1366134.5,
+ "tot_expected": 1662767.78,
+ "tot_budget": 59857.32,
+ "tot_incr": 296633.28,
+ "plat_budget": 36162.39,
+ "budget_cap": 60000.0,
+ "min_gap": 5,
+ "plat_rows": 14,
+ "self_rows": 17
+}

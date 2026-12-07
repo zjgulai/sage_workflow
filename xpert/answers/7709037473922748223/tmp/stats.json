@@ -1,0 +1,542 @@
+{
+ "tid": "7709037473922748223",
+ "entity": "棉朵BloomBaby",
+ "legal_entity": "棉朵（上海）母婴科技有限公司",
+ "batch": "2023-2025三年销量清洗",
+ "generated_date": "2026-12-03",
+ "clean_date": "2026-01-20",
+ "extract_date": "2026-01-15",
+ "review_date": "2026-01-22",
+ "issue_date": "2026-01-25",
+ "window": {
+  "start": "2023-01",
+  "end": "2025-12",
+  "months": 36
+ },
+ "scenario": "10个SKU×36个月月度销量历史清洗：缺失值/异常值/退货冲正/口径还原，输出基线序列与命中台账",
+ "thresholds": {
+  "outlier_mult": 3,
+  "median_window": 6,
+  "return_rate_limit": 0.15,
+  "amount_tolerance": 0.01,
+  "interp_method": "相邻有效月线性插值取整",
+  "ratio_precision": 6,
+  "money_precision": 2
+ },
+ "grid": {
+  "total_cells": 360,
+  "on_market": 316,
+  "prelaunch": 44,
+  "missing": 10,
+  "reported": 306,
+  "baseline": 316,
+  "hit_cells": 69,
+  "closures": {
+   "total_is_360": true,
+   "market_plus_prelaunch": true,
+   "market_eq_missing_plus_reported": true,
+   "baseline_eq_market": true
+  }
+ },
+ "rule_hits": {
+  "counts": {
+   "MISS-01": 5,
+   "CAL-02": 2,
+   "OUT-04": 1,
+   "OUT-01": 1,
+   "RET-02": 1,
+   "RET-01": 1,
+   "MISS-04": 3,
+   "OUT-03": 1,
+   "CAL-04": 1,
+   "MISS-02": 44,
+   "MISS-03": 2,
+   "OUT-02": 3,
+   "CAL-03": 1,
+   "RET-03": 1,
+   "CAL-01": 2
+  },
+  "ledger_rows": 69,
+  "closures": {
+   "MISS-01": true,
+   "MISS-02": true,
+   "MISS-03": true,
+   "MISS-04": true,
+   "OUT-01": true,
+   "OUT-02": true,
+   "OUT-03": true,
+   "OUT-04": true,
+   "CAL-01": true,
+   "CAL-02": true,
+   "CAL-03": true,
+   "CAL-04": true,
+   "RET-01": true,
+   "RET-02": true,
+   "RET-03": true
+  }
+ },
+ "adjust_types": {
+  "无调整": 291,
+  "断货归零": 5,
+  "金额还原": 2,
+  "复核保留": 5,
+  "录入还原": 1,
+  "退货冲正": 1,
+  "插值填充": 5,
+  "列错位还原": 1,
+  "未上市": 44,
+  "大单剔除": 3,
+  "口径还原": 2
+ },
+ "baseline_totals": {
+  "gross_units": 145469,
+  "gross_amount": 12442505.0,
+  "return_units": 5664,
+  "return_amount": 584324.8,
+  "net_units": 139805,
+  "net_amount": 11858180.2,
+  "avg_monthly_gross_units_per_cell": 460.34
+ },
+ "reconciliation": {
+  "raw": {
+   "units": 164722.3,
+   "amount": 13130296.4,
+   "ret_units": 5623,
+   "ret_amount": 579897.0
+  },
+  "adjustments": {
+   "units": -19253.3,
+   "amount": -687791.4,
+   "ret_units": 41
+  },
+  "units_closure_diff": 0.0,
+  "amount_closure_diff": 0.0,
+  "ret_closure_diff": 0,
+  "net_identity_units": true,
+  "net_identity_amount": true
+ },
+ "events": {
+  "bulk_orders": [
+   {
+    "sku_id": "BB-F03",
+    "ym": "2025-06",
+    "qty": 600,
+    "evidence": "E-BULK-03"
+   },
+   {
+    "sku_id": "BB-T01",
+    "ym": "2024-11",
+    "qty": 240,
+    "evidence": "E-BULK-01"
+   },
+   {
+    "sku_id": "BB-T02",
+    "ym": "2025-11",
+    "qty": 220,
+    "evidence": "E-BULK-02"
+   }
+  ],
+  "bulk_units_total": 1060,
+  "return_reversals": [
+   {
+    "sku_id": "BB-F01",
+    "ym": "2025-06",
+    "excess": 100,
+    "evidence": "E-RET-01"
+   }
+  ],
+  "reversal_excess": 100
+ },
+ "boundary_cases": {
+  "missing_fill_strategy_conflict": "BB-F02 2024-10断货归零 vs 2024-11漏采插值",
+  "new_launch_boundary": "BB-T02 2025-02未上市 vs 2025-03上架首月",
+  "outlier_exact_threshold": "BB-F02 2024-12 =3倍中位数保留(OUT-03)",
+  "outlier_no_evidence": "BB-W01 2025-11 超3倍无证据保留(OUT-04)",
+  "return_rate_exact": "BB-W02 2025-12 退货率15.000%保留(RET-02)",
+  "return_rate_reversal": "BB-F01 2025-06 批量退货冲正(RET-01)",
+  "return_rate_no_evidence": "BB-B02 2025-09 约16%无证据保留(RET-03)",
+  "caliber_colshift": "BB-F02 2025-07 件数列错位还原(CAL-04)"
+ },
+ "formula_verification": {
+  "formula_cells": 3541,
+  "cached_formula_nodes": 3541,
+  "cache_errors": 0,
+  "semantic_errors": 0,
+  "zero_error": true,
+  "semantic_zero_error": true
+ },
+ "files": {
+  "attachments": [
+   "附件01_销量历史批次总账.xlsx",
+   "附件02_清洗规则与口径基准.xlsx",
+   "附件03_原始销量提取明细.xlsx",
+   "附件04_异常与事件证据台账.xlsx",
+   "附件05_复核分派与数据血缘索引.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_2023-2025三年销量清洗基线报告.xlsx",
+  "attachment_count": 5,
+  "deliverable_count": 1
+ },
+ "sku_summary": [
+  {
+   "sku_id": "BB-W01",
+   "name": "婴儿洗发沐浴二合一(200ml)",
+   "cat": "洗护",
+   "launch": "2022-06",
+   "on_market": 36,
+   "missing": 2,
+   "hits": 4,
+   "clean_units": 16828,
+   "clean_amount": 671437.2
+  },
+  {
+   "sku_id": "BB-W02",
+   "name": "婴儿润肤乳(150ml)",
+   "cat": "洗护",
+   "launch": "2022-06",
+   "on_market": 36,
+   "missing": 0,
+   "hits": 2,
+   "clean_units": 14792,
+   "clean_amount": 665640.0
+  },
+  {
+   "sku_id": "BB-F01",
+   "name": "玻璃奶瓶(240ml)",
+   "cat": "喂养",
+   "launch": "2022-06",
+   "on_market": 36,
+   "missing": 0,
+   "hits": 2,
+   "clean_units": 20480,
+   "clean_amount": 1413120.0
+  },
+  {
+   "sku_id": "BB-F02",
+   "name": "辅食碗勺套装",
+   "cat": "喂养",
+   "launch": "2022-06",
+   "on_market": 36,
+   "missing": 2,
+   "hits": 4,
+   "clean_units": 24630,
+   "clean_amount": 736437.0
+  },
+  {
+   "sku_id": "BB-F03",
+   "name": "恒温水壶",
+   "cat": "喂养",
+   "launch": "2024-07",
+   "on_market": 18,
+   "missing": 1,
+   "hits": 20,
+   "clean_units": 4592,
+   "clean_amount": 730128.0
+  },
+  {
+   "sku_id": "BB-B01",
+   "name": "婴儿纯棉连体衣",
+   "cat": "寝居",
+   "launch": "2022-06",
+   "on_market": 36,
+   "missing": 0,
+   "hits": 1,
+   "clean_units": 13852,
+   "clean_amount": 1232828.0
+  },
+  {
+   "sku_id": "BB-B02",
+   "name": "婴儿睡袋",
+   "cat": "寝居",
+   "launch": "2022-06",
+   "on_market": 36,
+   "missing": 2,
+   "hits": 3,
+   "clean_units": 10343,
+   "clean_amount": 2058257.0
+  },
+  {
+   "sku_id": "BB-B03",
+   "name": "安抚巾3条装",
+   "cat": "寝居",
+   "launch": "2022-06",
+   "on_market": 36,
+   "missing": 2,
+   "hits": 3,
+   "clean_units": 35522,
+   "clean_amount": 706887.8
+  },
+  {
+   "sku_id": "BB-T01",
+   "name": "轻便婴儿推车",
+   "cat": "出行",
+   "launch": "2022-06",
+   "on_market": 36,
+   "missing": 0,
+   "hits": 2,
+   "clean_units": 3817,
+   "clean_amount": 3431483.0
+  },
+  {
+   "sku_id": "BB-T02",
+   "name": "车载安全座椅",
+   "cat": "出行",
+   "launch": "2025-03",
+   "on_market": 10,
+   "missing": 1,
+   "hits": 28,
+   "clean_units": 613,
+   "clean_amount": 796287.0
+  }
+ ],
+ "defect_cells": [
+  {
+   "sku_id": "BB-W01",
+   "ym": "2024-03",
+   "rule": "MISS-01",
+   "adj": "断货归零",
+   "reported": null,
+   "clean": 0,
+   "evidence": "E-OOS-01"
+  },
+  {
+   "sku_id": "BB-W01",
+   "ym": "2024-04",
+   "rule": "MISS-01",
+   "adj": "断货归零",
+   "reported": null,
+   "clean": 0,
+   "evidence": "E-OOS-01"
+  },
+  {
+   "sku_id": "BB-W01",
+   "ym": "2024-10",
+   "rule": "CAL-02",
+   "adj": "金额还原",
+   "reported": 485,
+   "clean": 485,
+   "evidence": "E-ENT-03"
+  },
+  {
+   "sku_id": "BB-W01",
+   "ym": "2025-11",
+   "rule": "OUT-04",
+   "adj": "复核保留",
+   "reported": 1598,
+   "clean": 1598,
+   "evidence": "E-REV-01"
+  },
+  {
+   "sku_id": "BB-W02",
+   "ym": "2024-08",
+   "rule": "OUT-01",
+   "adj": "录入还原",
+   "reported": 3970,
+   "clean": 397,
+   "evidence": "E-ENT-01"
+  },
+  {
+   "sku_id": "BB-W02",
+   "ym": "2025-12",
+   "rule": "RET-02",
+   "adj": "复核保留",
+   "reported": 540,
+   "clean": 540,
+   "evidence": "E-RET-02"
+  },
+  {
+   "sku_id": "BB-F01",
+   "ym": "2025-05",
+   "rule": "CAL-02",
+   "adj": "金额还原",
+   "reported": 567,
+   "clean": 567,
+   "evidence": "E-ENT-02"
+  },
+  {
+   "sku_id": "BB-F01",
+   "ym": "2025-06",
+   "rule": "RET-01",
+   "adj": "退货冲正",
+   "reported": 530,
+   "clean": 530,
+   "evidence": "E-RET-01"
+  },
+  {
+   "sku_id": "BB-F02",
+   "ym": "2024-10",
+   "rule": "MISS-01",
+   "adj": "断货归零",
+   "reported": null,
+   "clean": 0,
+   "evidence": "E-OOS-03"
+  },
+  {
+   "sku_id": "BB-F02",
+   "ym": "2024-11",
+   "rule": "MISS-04",
+   "adj": "插值填充",
+   "reported": null,
+   "clean": 1447,
+   "evidence": "E-GAP-01"
+  },
+  {
+   "sku_id": "BB-F02",
+   "ym": "2024-12",
+   "rule": "OUT-03",
+   "adj": "复核保留",
+   "reported": 1857,
+   "clean": 1857,
+   "evidence": "E-REV-02"
+  },
+  {
+   "sku_id": "BB-F02",
+   "ym": "2025-07",
+   "rule": "CAL-04",
+   "adj": "列错位还原",
+   "reported": 18747.3,
+   "clean": 627,
+   "evidence": "E-CAL-03"
+  },
+  {
+   "sku_id": "BB-F03",
+   "ym": "2024-08",
+   "rule": "MISS-03",
+   "adj": "插值填充",
+   "reported": null,
+   "clean": 139,
+   "evidence": "E-RAMP-01"
+  },
+  {
+   "sku_id": "BB-F03",
+   "ym": "2025-06",
+   "rule": "OUT-02",
+   "adj": "大单剔除",
+   "reported": 844,
+   "clean": 244,
+   "evidence": "E-BULK-03"
+  },
+  {
+   "sku_id": "BB-B01",
+   "ym": "2025-06",
+   "rule": "CAL-03",
+   "adj": "复核保留",
+   "reported": 383,
+   "clean": 383,
+   "evidence": "E-CAL-04"
+  },
+  {
+   "sku_id": "BB-B02",
+   "ym": "2025-06",
+   "rule": "MISS-01",
+   "adj": "断货归零",
+   "reported": null,
+   "clean": 0,
+   "evidence": "E-OOS-02"
+  },
+  {
+   "sku_id": "BB-B02",
+   "ym": "2025-07",
+   "rule": "MISS-01",
+   "adj": "断货归零",
+   "reported": null,
+   "clean": 0,
+   "evidence": "E-OOS-02"
+  },
+  {
+   "sku_id": "BB-B02",
+   "ym": "2025-09",
+   "rule": "RET-03",
+   "adj": "复核保留",
+   "reported": 314,
+   "clean": 314,
+   "evidence": "E-RET-03"
+  },
+  {
+   "sku_id": "BB-B03",
+   "ym": "2025-02",
+   "rule": "MISS-04",
+   "adj": "插值填充",
+   "reported": null,
+   "clean": 886,
+   "evidence": "E-GAP-02"
+  },
+  {
+   "sku_id": "BB-B03",
+   "ym": "2025-03",
+   "rule": "MISS-04",
+   "adj": "插值填充",
+   "reported": null,
+   "clean": 895,
+   "evidence": "E-GAP-02"
+  },
+  {
+   "sku_id": "BB-B03",
+   "ym": "2025-04",
+   "rule": "CAL-01",
+   "adj": "口径还原",
+   "reported": 853,
+   "clean": 904,
+   "evidence": "E-CAL-01"
+  },
+  {
+   "sku_id": "BB-T01",
+   "ym": "2024-11",
+   "rule": "OUT-02",
+   "adj": "大单剔除",
+   "reported": 351,
+   "clean": 111,
+   "evidence": "E-BULK-01"
+  },
+  {
+   "sku_id": "BB-T01",
+   "ym": "2025-02",
+   "rule": "CAL-01",
+   "adj": "口径还原",
+   "reported": 101,
+   "clean": 108,
+   "evidence": "E-CAL-02"
+  },
+  {
+   "sku_id": "BB-T02",
+   "ym": "2025-09",
+   "rule": "MISS-03",
+   "adj": "插值填充",
+   "reported": null,
+   "clean": 75,
+   "evidence": "E-RAMP-02"
+  },
+  {
+   "sku_id": "BB-T02",
+   "ym": "2025-11",
+   "rule": "OUT-02",
+   "adj": "大单剔除",
+   "reported": 308,
+   "clean": 88,
+   "evidence": "E-BULK-02"
+  }
+ ],
+ "assertions": {
+  "total_is_360": true,
+  "market_eq_316": true,
+  "prelaunch_eq_44": true,
+  "missing_eq_10": true,
+  "reported_eq_306": true,
+  "baseline_eq_316": true,
+  "hit_cells_eq_69": true,
+  "rule_counts_match": true,
+  "units_reconciliation": true,
+  "amount_reconciliation": true,
+  "ret_reconciliation": true,
+  "net_units_identity": true,
+  "net_amount_identity": true,
+  "bulk_events_eq_3": true,
+  "reversal_events_eq_1": true,
+  "attachment_count_is_5": true,
+  "deliverable_count_is_1": true,
+  "formula_zero_error": true,
+  "formula_cache_count_matches": true,
+  "formula_semantics_zero_error": true,
+  "banned_token_scan_clean": true
+ }
+}

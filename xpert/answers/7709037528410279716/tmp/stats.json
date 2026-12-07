@@ -1,0 +1,257 @@
+{
+ "parse_date": "2025-12-29",
+ "act_window": "2026-01-05~01-18",
+ "stores": [
+  "SH",
+  "CD",
+  "LA",
+  "SEA",
+  "AUS"
+ ],
+ "acts": [
+  "ACT-G1",
+  "ACT-G2",
+  "ACT-G3",
+  "ACT-G4"
+ ],
+ "clauses": [
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-04",
+  "G-05",
+  "G-06",
+  "G-07",
+  "G-08",
+  "G-09",
+  "G-10",
+  "G-11",
+  "G-12",
+  "G-13",
+  "G-14",
+  "G-15"
+ ],
+ "pars": [
+  "PAR-01",
+  "PAR-02",
+  "PAR-03",
+  "PAR-04",
+  "PAR-05",
+  "PAR-06",
+  "PAR-07",
+  "PAR-08"
+ ],
+ "rules_total": 23,
+ "amb_total": 8,
+ "tiers": [
+  {
+   "tier": "档1",
+   "thr_cny": 399,
+   "thr_usd": 55,
+   "gift_cn": "FW-80",
+   "gift_na": "FW-80"
+  },
+  {
+   "tier": "档2",
+   "thr_cny": 899,
+   "thr_usd": 125,
+   "gift_cn": "MP-60",
+   "gift_na": "MP-60"
+  },
+  {
+   "tier": "档3",
+   "thr_cny": 1599,
+   "thr_usd": 225,
+   "gift_cn": "SW-01",
+   "gift_na": "BS-4P"
+  }
+ ],
+ "gift_pool": {
+  "FW-80": {
+   "cost_u": 2.6,
+   "cost_cny": 18,
+   "list_u": 4.9,
+   "list_cny": 35,
+   "equiv": "—"
+  },
+  "MP-60": {
+   "cost_u": 6.0,
+   "cost_cny": 43,
+   "list_u": 10.9,
+   "list_cny": 77,
+   "equiv": "SC-250"
+  },
+  "SC-250": {
+   "cost_u": 7.0,
+   "cost_cny": 50,
+   "list_u": 12.9,
+   "list_cny": 92,
+   "equiv": "—"
+  },
+  "SW-01": {
+   "cost_u": 15.5,
+   "cost_cny": 110,
+   "list_u": 27.9,
+   "list_cny": 198,
+   "equiv": "BS-4P"
+  },
+  "BS-4P": {
+   "cost_u": 20.0,
+   "cost_cny": 142,
+   "list_u": 39.9,
+   "list_cny": 283,
+   "equiv": "—"
+  },
+  "BB-Rain": {
+   "cost_u": 8.2,
+   "cost_cny": 58,
+   "list_u": 14.9,
+   "list_cny": 106,
+   "equiv": "SC-250"
+  },
+  "NB-DB01": {
+   "cost_u": 5.4,
+   "cost_cny": 38,
+   "list_u": 9.9,
+   "list_cny": 70,
+   "equiv": "—（同款赠品）"
+  },
+  "TK-100": {
+   "cost_u": 13.8,
+   "cost_cny": 98,
+   "list_u": 24.9,
+   "list_cny": 177,
+   "equiv": "—（同款赠品）"
+  }
+ },
+ "stock_rows": 31,
+ "substitutions": [
+  {
+   "store": "SEA",
+   "gift": "MP-60",
+   "to": "SC-250",
+   "reason": "SKU状态=临期冻结不可作赠品→SC-250"
+  },
+  {
+   "store": "AUS",
+   "gift": "MP-60",
+   "to": "SC-250",
+   "reason": "期初4<安全库存5→SC-250"
+  },
+  {
+   "store": "CD",
+   "gift": "SW-01",
+   "to": "BS-4P",
+   "reason": "SKU状态=清仓不可作赠品→BS-4P"
+  }
+ ],
+ "planned_equiv": [
+  "北美档3:SW-01→BS-4P",
+  "北美B1:BB-Rain→SC-250"
+ ],
+ "quota_ok": false,
+ "floor_checks_095": 27,
+ "floor_triggers_095": 0,
+ "exclusions": [
+  {
+   "store": "SH",
+   "sku": "BB-1100",
+   "status": "清仓"
+  },
+  {
+   "store": "SH",
+   "sku": "NB-DB02",
+   "status": "临期冻结"
+  },
+  {
+   "store": "CD",
+   "sku": "SW-01",
+   "status": "清仓"
+  },
+  {
+   "store": "LA",
+   "sku": "FM-02",
+   "status": "下架整改"
+  },
+  {
+   "store": "SEA",
+   "sku": "CM-90",
+   "status": "下架整改"
+  },
+  {
+   "store": "SEA",
+   "sku": "MP-60",
+   "status": "临期冻结"
+  },
+  {
+   "store": "AUS",
+   "sku": "BS-300",
+   "status": "临期冻结"
+  },
+  {
+   "store": "AUS",
+   "sku": "TK-Xmas",
+   "status": "清仓"
+  }
+ ],
+ "examples": [
+  {
+   "no": 1,
+   "store": "SH",
+   "date": "2026-01-08",
+   "base": 1723,
+   "tier": "档3",
+   "gifts": [
+    "SW-01×1",
+    "BB-Rain×1",
+    "FW-80×1"
+   ],
+   "pay": 1723,
+   "gcost": 186,
+   "ccy": "CNY"
+  },
+  {
+   "no": 2,
+   "store": "LA",
+   "date": "2026-01-08",
+   "base": 272.7,
+   "tier": "档3",
+   "gifts": [
+    "BS-4P×1"
+   ],
+   "pay": 272.7,
+   "gcost": 20.0,
+   "ccy": "USD"
+  },
+  {
+   "no": 3,
+   "store": "CD",
+   "date": "2026-01-15",
+   "base": 1196,
+   "tier": "档2",
+   "gifts": [
+    "MP-60×1",
+    "NB-DB01×1"
+   ],
+   "member_disc": 936.7,
+   "pay": 1146.7,
+   "gcost": 81,
+   "ccy": "CNY"
+  },
+  {
+   "no": 4,
+   "store": "AUS",
+   "date": "2026-01-08",
+   "base": 148.7,
+   "tier": "档2",
+   "gifts": [
+    "SC-250×1"
+   ],
+   "pay": 148.7,
+   "gcost": 7.0,
+   "refund": 86.1,
+   "comp": 12.9,
+   "ccy": "USD"
+  }
+ ]
+}

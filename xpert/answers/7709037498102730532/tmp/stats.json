@@ -1,0 +1,350 @@
+{
+ "release_no": "RL-PDPTRUST-20251203",
+ "brand": "棉朵BloomBaby",
+ "page": "App与小程序商品详情页",
+ "module": "信任背书模块",
+ "christmas_peak": "2025-12-15~12-25",
+ "traffic": {
+  "baseline_uv_per_day": 180000,
+  "exclude_rate": 0.12,
+  "eligible_uv_per_day": 158400,
+  "pv_per_uv": 1.4,
+  "eligible_pv_per_day": 221760,
+  "mobile_share": 0.9500000000000001,
+  "device_split": {
+   "iOS App": 0.34,
+   "Android App": 0.37,
+   "微信小程序": 0.17,
+   "移动H5": 0.07,
+   "PC Web": 0.05
+  },
+  "channel_split": {
+   "自然搜索": 0.28,
+   "站内推荐": 0.24,
+   "付费广告": 0.22,
+   "CRM/私域召回": 0.16,
+   "线下门店扫码": 0.1
+  },
+  "logged_in_share": 0.52,
+  "anon_device_coverage": 0.991,
+  "cross_end_consistency_target": 0.98,
+  "aov": 286.0
+ },
+ "categories": {
+  "count": 6,
+  "sku_total": 42,
+  "daily_uv": {
+   "纸尿裤": 54000,
+   "洗护": 18000,
+   "玩具": 16200,
+   "出行装备": 12000,
+   "奶粉": 36000,
+   "辅食": 22200
+  },
+  "batch_uv": {
+   "B1": 72000,
+   "B2": 28200,
+   "B3": 58200
+  },
+  "batch_order": [
+   "B1",
+   "B2",
+   "B3"
+  ]
+ },
+ "evidence_assets": {
+  "quality_reports": 42,
+  "genuine_auth_docs": 42,
+  "applicable_certificates": 34,
+  "evidence_file_total": 118,
+  "legal_review_items": 60,
+  "content_asset_total": 184
+ },
+ "versions": {
+  "ids": [
+   "V0",
+   "V1",
+   "V2",
+   "V3"
+  ],
+  "control": "V0",
+  "fallback": "V1",
+  "winner": "V2",
+  "deferred": "V3"
+ },
+ "experiment": {
+  "baseline_conversion_assumption": 0.048,
+  "mde": 0.006,
+  "alpha": 0.05,
+  "power": 0.8,
+  "required_n_per_arm": 21104,
+  "m1_per_arm_daily": 1800,
+  "m2_per_arm_daily": 7200,
+  "min_test_days": 3,
+  "per_arm_sample": 23400,
+  "total_enrollment": 93600,
+  "candidate_exposure": 70200,
+  "stage_rows": [
+   {
+    "stage": "M1",
+    "window": "2025-12-03 10:00→12-04 10:00",
+    "label": "B1实验曝光10%",
+    "days": 1,
+    "share": 0.1,
+    "enrolled_daily": 7200,
+    "per_arm_daily": 1800,
+    "per_arm_total": 1800,
+    "candidate_exposure": 5400,
+    "note": "24h冒烟；四版本等分"
+   },
+   {
+    "stage": "M2",
+    "window": "2025-12-04 10:00→12-07 10:00",
+    "label": "B1实验曝光40%",
+    "days": 3,
+    "share": 0.4,
+    "enrolled_daily": 28800,
+    "per_arm_daily": 7200,
+    "per_arm_total": 21600,
+    "candidate_exposure": 64800,
+    "note": "72h多版本对比；达到样本量下限"
+   }
+  ]
+ },
+ "midterm": {
+  "version_metrics": {
+   "V0": {
+    "name": "现行分散信息版",
+    "sample": 23400,
+    "interactions": 1404,
+    "add_cart": 3744,
+    "pay_orders": 1123,
+    "lcp": 2.05,
+    "render_fail": 0.0
+   },
+   "V1": {
+    "name": "纯图标版",
+    "sample": 23400,
+    "interactions": 2808,
+    "add_cart": 3861,
+    "pay_orders": 1181,
+    "lcp": 2.08,
+    "render_fail": 0.0018
+   },
+   "V2": {
+    "name": "图文版",
+    "sample": 23400,
+    "interactions": 3276,
+    "add_cart": 4095,
+    "pay_orders": 1236,
+    "lcp": 2.12,
+    "render_fail": 0.0022
+   },
+   "V3": {
+    "name": "可展开详情版",
+    "sample": 23400,
+    "interactions": 3744,
+    "add_cart": 4014,
+    "pay_orders": 1213,
+    "lcp": 2.31,
+    "render_fail": 0.0035
+   }
+  },
+  "pair_tests": {
+   "V1 vs V0": {
+    "rate_a": 0.05047008547008547,
+    "rate_b": 0.04799145299145299,
+    "diff": 0.0024786324786324754,
+    "z": 1.2392222342158397,
+    "p": 0.21526320866496773,
+    "ci_low": -0.0014416005654332561,
+    "ci_high": 0.006398865522698207
+   },
+   "V2 vs V0": {
+    "rate_a": 0.05282051282051282,
+    "rate_b": 0.04799145299145299,
+    "diff": 0.004829059829059824,
+    "z": 2.3875115882686577,
+    "p": 0.01696286797188784,
+    "ci_low": 0.0008649405004312423,
+    "ci_high": 0.008793179157688406
+   },
+   "V3 vs V0": {
+    "rate_a": 0.05183760683760684,
+    "rate_b": 0.04799145299145299,
+    "diff": 0.0038461538461538464,
+    "z": 1.910401946893046,
+    "p": 0.056081480377331294,
+    "ci_low": -9.970037921192693e-05,
+    "ci_high": 0.00779200807151962
+   },
+   "V2 vs V3": {
+    "rate_a": 0.05282051282051282,
+    "rate_b": 0.05183760683760684,
+    "diff": 0.000982905982905978,
+    "z": 0.47742445581585885,
+    "p": 0.6330599029763211,
+    "ci_low": -0.003052268612010851,
+    "ci_high": 0.005018080577822807
+   }
+  },
+  "v2_vs_v0_diff_pp": 0.4829,
+  "v2_vs_v0_z": 2.3875,
+  "v2_vs_v0_p": 0.016963,
+  "v2_vs_v0_ci95_pp": [
+   0.0865,
+   0.8793
+  ],
+  "novelty_decay_pp": -0.2778,
+  "steady_uplift_pp": 0.375
+ },
+ "rollout": {
+  "stages": [
+   {
+    "stage": "R1",
+    "window": "2025-12-08 10:00→12-09 10:00",
+    "days": 1,
+    "coverage": {
+     "B1": 0.5,
+     "B2": 0.0,
+     "B3": 0.0
+    },
+    "daily_by_batch": {
+     "B1": 36000,
+     "B2": 0,
+     "B3": 0
+    },
+    "daily_uv": 36000,
+    "cum_uv": 36000,
+    "cum_pv": 50400,
+    "gate": "期中决策通过；B1护栏全绿"
+   },
+   {
+    "stage": "R2",
+    "window": "2025-12-09 10:00→12-11 10:00",
+    "days": 2,
+    "coverage": {
+     "B1": 0.8,
+     "B2": 0.3,
+     "B3": 0.0
+    },
+    "daily_by_batch": {
+     "B1": 57600,
+     "B2": 8460,
+     "B3": 0
+    },
+    "daily_uv": 66060,
+    "cum_uv": 132120,
+    "cum_pv": 184968,
+    "gate": "B1 24h无告警；B2法务与素材就绪"
+   },
+   {
+    "stage": "R3",
+    "window": "2025-12-11 10:00→12-13 10:00",
+    "days": 2,
+    "coverage": {
+     "B1": 1.0,
+     "B2": 1.0,
+     "B3": 0.3
+    },
+    "daily_by_batch": {
+     "B1": 72000,
+     "B2": 28200,
+     "B3": 17460
+    },
+    "daily_uv": 117660,
+    "cum_uv": 235320,
+    "cum_pv": 329448,
+    "gate": "B2 48h无告警；B3食品合规终审完成"
+   },
+   {
+    "stage": "R4",
+    "window": "2025-12-13 10:00→12-15 10:00",
+    "days": 2,
+    "coverage": {
+     "B1": 0.95,
+     "B2": 0.95,
+     "B3": 0.95
+    },
+    "daily_by_batch": {
+     "B1": 68400,
+     "B2": 26790,
+     "B3": 55290
+    },
+    "daily_uv": 150480,
+    "cum_uv": 300960,
+    "cum_pv": 421344,
+    "gate": "圣诞峰值前进入95%覆盖+5%长期对照"
+   }
+  ],
+  "post_decision_exposure_uv": 704400,
+  "post_decision_exposure_pv": 986160,
+  "total_candidate_exposure_uv": 774600,
+  "total_candidate_exposure_pv": 1084440,
+  "exposure_day_equivalents": 4.8902,
+  "raw_projected_orders": 3401.59,
+  "raw_projected_gmv": 972854.67,
+  "conservative_projected_orders": 2641.5,
+  "conservative_projected_gmv": 755469.0,
+  "final_coverage": 0.95,
+  "holdout": 0.05
+ },
+ "guardrails": {
+  "kpi_count": 8,
+  "kpis": [
+   "E2E支付转化率",
+   "PDP UV→加购率",
+   "首屏LCP P75",
+   "模块渲染失败率",
+   "证书图片加载失败率",
+   "JS错误率",
+   "支付成功率",
+   "合规投诉与文案缺陷"
+  ],
+  "control_e2e": 0.04799145,
+  "e2e_warn": 0.04319231,
+  "e2e_rollback": 0.03839316,
+  "rollback_target": "V0",
+  "effect_sla_min": 5,
+  "verify_sla_min": 30,
+  "rollback_chain_steps": 7
+ },
+ "verification": {
+  "cp_count": 6,
+  "e2e_count": 8,
+  "ex_count": 6,
+  "event_count": 8,
+  "cp_ids": [
+   "CP-01",
+   "CP-02",
+   "CP-03",
+   "CP-04",
+   "CP-05",
+   "CP-06"
+  ],
+  "e2e_ids": [
+   "E2E-01",
+   "E2E-02",
+   "E2E-03",
+   "E2E-04",
+   "E2E-05",
+   "E2E-06",
+   "E2E-07",
+   "E2E-08"
+  ],
+  "ex_ids": [
+   "EX-01",
+   "EX-02",
+   "EX-03",
+   "EX-04",
+   "EX-05",
+   "EX-06"
+  ]
+ },
+ "calendar": {
+  "milestone_count": 13,
+  "first": "2025-11-28 18:00",
+  "last": "2025-12-22",
+  "dependency_count": 9
+ }
+}

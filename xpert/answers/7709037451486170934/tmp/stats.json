@@ -1,0 +1,1159 @@
+{
+ "tid": "7709037451486170934",
+ "scene": "棉朵BloomBaby客户咨询8类意图体系批量判定：复合意图优先级+次意图标注+边界案例判例+一致性自检",
+ "batch": {
+  "total": 56,
+  "channels": {
+   "天猫": 10,
+   "京东": 9,
+   "抖音": 8,
+   "小程序": 7,
+   "跨境英文": 7,
+   "跨境泰文": 4,
+   "VIP专线": 8,
+   "跨境马来文": 3
+  },
+  "languages": {
+   "zh": 42,
+   "en": 7,
+   "th": 4,
+   "ms": 3
+  },
+  "tiers": {
+   "普通": 36,
+   "银卡": 7,
+   "金卡": 5,
+   "VIP": 8
+  }
+ },
+ "intent_system": {
+  "I05": {
+   "name": "质量安全与投诉升级",
+   "rank": 1,
+   "queue": "质量安全与投诉专家组",
+   "sla": 15,
+   "risk": "P0"
+  },
+  "I04": {
+   "name": "售后退换退款",
+   "rank": 2,
+   "queue": "售后退换退款组",
+   "sla": 30,
+   "risk": "P1"
+  },
+  "I07": {
+   "name": "跨境关税与多语服务",
+   "rank": 3,
+   "queue": "跨境关税与多语服务组",
+   "sla": 30,
+   "risk": "P1"
+  },
+  "I03": {
+   "name": "订单履约与物流",
+   "rank": 4,
+   "queue": "订单履约与物流组",
+   "sla": 45,
+   "risk": "P2"
+  },
+  "I02": {
+   "name": "价格优惠与活动咨询",
+   "rank": 5,
+   "queue": "活动价格咨询组",
+   "sla": 60,
+   "risk": "P2"
+  },
+  "I01": {
+   "name": "商品与库存咨询",
+   "rank": 6,
+   "queue": "售前商品咨询组",
+   "sla": 60,
+   "risk": "P2"
+  },
+  "I06": {
+   "name": "账户会员与发票",
+   "rank": 7,
+   "queue": "账户会员与发票组",
+   "sla": 120,
+   "risk": "P3"
+  },
+  "I08": {
+   "name": "门店服务与其他业务",
+   "rank": 8,
+   "queue": "门店与其他业务组",
+   "sla": 240,
+   "risk": "P3"
+  }
+ },
+ "primary_distribution": {
+  "I05": 7,
+  "I04": 8,
+  "I07": 7,
+  "I03": 7,
+  "I02": 5,
+  "I01": 9,
+  "I06": 7,
+  "I08": 6
+ },
+ "secondary_distribution": {
+  "I05": 1,
+  "I04": 3,
+  "I07": 1,
+  "I03": 2,
+  "I02": 1,
+  "I01": 2,
+  "I06": 1,
+  "I08": 1
+ },
+ "composite": {
+  "count": 12,
+  "rate": 0.21428571428571427,
+  "ids": [
+   "C012",
+   "C018",
+   "C021",
+   "C022",
+   "C024",
+   "C026",
+   "C030",
+   "C045",
+   "C047",
+   "C051",
+   "C052",
+   "C053"
+  ],
+  "priority_exception_ids": [
+   "C009",
+   "C047",
+   "C051",
+   "C052",
+   "C053",
+   "C055",
+   "C056"
+  ]
+ },
+ "boundary": {
+  "count": 28,
+  "rate": 0.5,
+  "ids": [
+   "C005",
+   "C006",
+   "C009",
+   "C011",
+   "C016",
+   "C017",
+   "C018",
+   "C019",
+   "C020",
+   "C023",
+   "C024",
+   "C025",
+   "C026",
+   "C027",
+   "C030",
+   "C031",
+   "C037",
+   "C038",
+   "C043",
+   "C044",
+   "C047",
+   "C048",
+   "C051",
+   "C052",
+   "C053",
+   "C054",
+   "C055",
+   "C056"
+  ],
+  "precedent_counts": {
+   "B-05": 9,
+   "B-04": 1,
+   "B-09": 1,
+   "B-06": 4,
+   "B-11": 1,
+   "B-07": 4,
+   "B-08": 4,
+   "B-10": 1,
+   "B-02": 3,
+   "B-01": 1,
+   "B-03": 1,
+   "B-12": 1
+  }
+ },
+ "confidence": {
+  "counts": {
+   "高": 37,
+   "中": 17,
+   "低": 2
+  },
+  "manual_review_count": 2,
+  "manual_review_ids": [
+   "C054",
+   "C056"
+  ],
+  "average": 0.8692857142857143,
+  "formula": "0.58+min(0.24,primary_score*0.04)+(0.14 if single else 0.05)-(0.03 if B-02/B-03)-(0.24 if B-01/B-12)-(0.04 if R-08), clipped to [0.35,0.98] and rounded to 2 decimals"
+ },
+ "routing": {
+  "high_risk_i05_count": 7,
+  "vip_count": 8,
+  "nonzh_count": 14,
+  "average_sla_minutes": 67.80357142857143
+ },
+ "consistency": {
+  "checks": [
+   {
+    "id": "QC-01",
+    "name": "主意图合法性",
+    "total": 56,
+    "passed": 56,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "detail": "无",
+    "note": ""
+   },
+   {
+    "id": "QC-02",
+    "name": "主次不重复",
+    "total": 56,
+    "passed": 56,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "detail": "无",
+    "note": ""
+   },
+   {
+    "id": "QC-03",
+    "name": "次意图数量",
+    "total": 56,
+    "passed": 56,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "detail": "无",
+    "note": ""
+   },
+   {
+    "id": "QC-04",
+    "name": "默认优先级一致",
+    "total": 56,
+    "passed": 56,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "detail": "无",
+    "note": ""
+   },
+   {
+    "id": "QC-05",
+    "name": "边界可追溯",
+    "total": 56,
+    "passed": 56,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "detail": "无",
+    "note": ""
+   },
+   {
+    "id": "QC-06",
+    "name": "路由完整",
+    "total": 56,
+    "passed": 56,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "detail": "无",
+    "note": ""
+   },
+   {
+    "id": "QC-07",
+    "name": "高风险时限",
+    "total": 56,
+    "passed": 56,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "detail": "无",
+    "note": ""
+   },
+   {
+    "id": "QC-08",
+    "name": "同义复核对一致",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "detail": "无",
+    "note": ""
+   }
+  ],
+  "pair_total": 6,
+  "pair_pass": 6,
+  "pair_rows": [
+   [
+    "P01",
+    "C001、C005",
+    "C001=I01、C005=I01",
+    "一致",
+    "商品与库存咨询"
+   ],
+   [
+    "P02",
+    "C013、C016",
+    "C013=I03、C016=I03",
+    "一致",
+    "订单履约与物流"
+   ],
+   [
+    "P03",
+    "C026、C030",
+    "C026=I05、C030=I05",
+    "一致",
+    "质量安全与投诉升级"
+   ],
+   [
+    "P04",
+    "C039、C041",
+    "C039=I07、C041=I07",
+    "一致",
+    "跨境关税与多语服务"
+   ],
+   [
+    "P05",
+    "C033、C038",
+    "C033=I06、C038=I06",
+    "一致",
+    "账户会员与发票"
+   ],
+   [
+    "P06",
+    "C046、C049",
+    "C046=I08、C049=I08",
+    "一致",
+    "门店服务与其他业务"
+   ]
+  ]
+ },
+ "results": [
+  {
+   "id": "C001",
+   "primary": "I01",
+   "secondary": [],
+   "confidence": 0.92,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "售前商品咨询组",
+   "sla": 60,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C002",
+   "primary": "I01",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "售前商品咨询组",
+   "sla": 60,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C003",
+   "primary": "I01",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "售前商品咨询组",
+   "sla": 60,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C004",
+   "primary": "I01",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "售前商品咨询组",
+   "sla": 60,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C005",
+   "primary": "I01",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-05"
+   ],
+   "exceptions": [],
+   "queue": "售前商品咨询组×跨境多语支持",
+   "sla": 75,
+   "reason": "默认优先级仲裁；语言/渠道本身不触发跨境意图"
+  },
+  {
+   "id": "C006",
+   "primary": "I01",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-05"
+   ],
+   "exceptions": [],
+   "queue": "售前商品咨询组×跨境多语支持",
+   "sla": 75,
+   "reason": "默认优先级仲裁；语言/渠道本身不触发跨境意图"
+  },
+  {
+   "id": "C007",
+   "primary": "I01",
+   "secondary": [],
+   "confidence": 0.8,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "VIP客户团队×售前商品咨询组",
+   "sla": 30,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C008",
+   "primary": "I02",
+   "secondary": [],
+   "confidence": 0.8,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "活动价格咨询组",
+   "sla": 60,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C009",
+   "primary": "I02",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-04"
+   ],
+   "exceptions": [
+    "R-06价保补差归价格活动"
+   ],
+   "queue": "活动价格咨询组",
+   "sla": 60,
+   "reason": "价保补差例外"
+  },
+  {
+   "id": "C010",
+   "primary": "I02",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "活动价格咨询组",
+   "sla": 60,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C011",
+   "primary": "I02",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-05"
+   ],
+   "exceptions": [],
+   "queue": "活动价格咨询组×跨境多语支持",
+   "sla": 75,
+   "reason": "默认优先级仲裁；语言/渠道本身不触发跨境意图"
+  },
+  {
+   "id": "C012",
+   "primary": "I02",
+   "secondary": [
+    "I06"
+   ],
+   "confidence": 0.75,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "VIP客户团队×活动价格咨询组",
+   "sla": 30,
+   "reason": "默认优先级仲裁；其余有效意图降为次意图"
+  },
+  {
+   "id": "C013",
+   "primary": "I03",
+   "secondary": [],
+   "confidence": 0.84,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "订单履约与物流组",
+   "sla": 45,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C014",
+   "primary": "I03",
+   "secondary": [],
+   "confidence": 0.92,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "订单履约与物流组",
+   "sla": 45,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C015",
+   "primary": "I03",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "订单履约与物流组",
+   "sla": 45,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C016",
+   "primary": "I03",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-05"
+   ],
+   "exceptions": [],
+   "queue": "订单履约与物流组×跨境多语支持",
+   "sla": 60,
+   "reason": "默认优先级仲裁；语言/渠道本身不触发跨境意图"
+  },
+  {
+   "id": "C017",
+   "primary": "I03",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-05"
+   ],
+   "exceptions": [],
+   "queue": "订单履约与物流组×跨境多语支持",
+   "sla": 60,
+   "reason": "默认优先级仲裁；语言/渠道本身不触发跨境意图"
+  },
+  {
+   "id": "C018",
+   "primary": "I03",
+   "secondary": [
+    "I08"
+   ],
+   "confidence": 0.79,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-09"
+   ],
+   "exceptions": [],
+   "queue": "VIP客户团队×订单履约与物流组",
+   "sla": 22,
+   "reason": "默认优先级仲裁；其余有效意图降为次意图"
+  },
+  {
+   "id": "C019",
+   "primary": "I04",
+   "secondary": [],
+   "confidence": 0.84,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-06"
+   ],
+   "exceptions": [],
+   "queue": "售后退换退款组",
+   "sla": 30,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C020",
+   "primary": "I04",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-06"
+   ],
+   "exceptions": [],
+   "queue": "售后退换退款组",
+   "sla": 30,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C021",
+   "primary": "I04",
+   "secondary": [
+    "I03"
+   ],
+   "confidence": 0.79,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "售后退换退款组",
+   "sla": 30,
+   "reason": "默认优先级仲裁；其余有效意图降为次意图"
+  },
+  {
+   "id": "C022",
+   "primary": "I04",
+   "secondary": [
+    "I01"
+   ],
+   "confidence": 0.71,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "售后退换退款组",
+   "sla": 30,
+   "reason": "默认优先级仲裁；其余有效意图降为次意图"
+  },
+  {
+   "id": "C023",
+   "primary": "I04",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-05",
+    "B-06"
+   ],
+   "exceptions": [],
+   "queue": "售后退换退款组×跨境多语支持",
+   "sla": 45,
+   "reason": "默认优先级仲裁；语言/渠道本身不触发跨境意图"
+  },
+  {
+   "id": "C024",
+   "primary": "I04",
+   "secondary": [
+    "I07"
+   ],
+   "confidence": 0.71,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-11"
+   ],
+   "exceptions": [],
+   "queue": "售后退换退款组×跨境多语支持",
+   "sla": 45,
+   "reason": "默认优先级仲裁；其余有效意图降为次意图"
+  },
+  {
+   "id": "C025",
+   "primary": "I04",
+   "secondary": [],
+   "confidence": 0.92,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-06"
+   ],
+   "exceptions": [],
+   "queue": "VIP客户团队×售后退换退款组",
+   "sla": 15,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C026",
+   "primary": "I05",
+   "secondary": [
+    "I04"
+   ],
+   "confidence": 0.79,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-07"
+   ],
+   "exceptions": [],
+   "queue": "质量安全与投诉专家组",
+   "sla": 15,
+   "reason": "默认优先级仲裁；其余有效意图降为次意图"
+  },
+  {
+   "id": "C027",
+   "primary": "I05",
+   "secondary": [],
+   "confidence": 0.84,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-07"
+   ],
+   "exceptions": [],
+   "queue": "质量安全与投诉专家组",
+   "sla": 15,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C028",
+   "primary": "I05",
+   "secondary": [],
+   "confidence": 0.92,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "质量安全与投诉专家组",
+   "sla": 15,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C029",
+   "primary": "I05",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "质量安全与投诉专家组",
+   "sla": 15,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C030",
+   "primary": "I05",
+   "secondary": [
+    "I04"
+   ],
+   "confidence": 0.79,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-05",
+    "B-07"
+   ],
+   "exceptions": [],
+   "queue": "质量安全与投诉专家组×跨境多语支持",
+   "sla": 15,
+   "reason": "默认优先级仲裁；其余有效意图降为次意图；语言/渠道本身不触发跨境意图"
+  },
+  {
+   "id": "C031",
+   "primary": "I05",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-05"
+   ],
+   "exceptions": [],
+   "queue": "质量安全与投诉专家组×跨境多语支持",
+   "sla": 15,
+   "reason": "默认优先级仲裁；语言/渠道本身不触发跨境意图"
+  },
+  {
+   "id": "C032",
+   "primary": "I05",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "VIP客户团队×质量安全与投诉专家组",
+   "sla": 10,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C033",
+   "primary": "I06",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "账户会员与发票组",
+   "sla": 120,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C034",
+   "primary": "I06",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "账户会员与发票组",
+   "sla": 120,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C035",
+   "primary": "I06",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "账户会员与发票组",
+   "sla": 120,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C036",
+   "primary": "I06",
+   "secondary": [],
+   "confidence": 0.92,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "账户会员与发票组",
+   "sla": 120,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C037",
+   "primary": "I06",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-08"
+   ],
+   "exceptions": [],
+   "queue": "VIP客户团队×账户会员与发票组",
+   "sla": 60,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C038",
+   "primary": "I06",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-05"
+   ],
+   "exceptions": [],
+   "queue": "账户会员与发票组×跨境多语支持",
+   "sla": 135,
+   "reason": "默认优先级仲裁；语言/渠道本身不触发跨境意图"
+  },
+  {
+   "id": "C039",
+   "primary": "I07",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "跨境关税与多语服务组×跨境多语支持",
+   "sla": 30,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C040",
+   "primary": "I07",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "跨境关税与多语服务组×跨境多语支持",
+   "sla": 30,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C041",
+   "primary": "I07",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "跨境关税与多语服务组×跨境多语支持",
+   "sla": 30,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C042",
+   "primary": "I07",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "跨境关税与多语服务组",
+   "sla": 30,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C043",
+   "primary": "I07",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-08"
+   ],
+   "exceptions": [],
+   "queue": "跨境关税与多语服务组",
+   "sla": 30,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C044",
+   "primary": "I07",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-08"
+   ],
+   "exceptions": [],
+   "queue": "跨境关税与多语服务组",
+   "sla": 30,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C045",
+   "primary": "I07",
+   "secondary": [
+    "I03"
+   ],
+   "confidence": 0.87,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "跨境关税与多语服务组×跨境多语支持",
+   "sla": 30,
+   "reason": "默认优先级仲裁；其余有效意图降为次意图"
+  },
+  {
+   "id": "C046",
+   "primary": "I08",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "门店与其他业务组",
+   "sla": 240,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C047",
+   "primary": "I08",
+   "secondary": [
+    "I01"
+   ],
+   "confidence": 0.71,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-10"
+   ],
+   "exceptions": [
+    "B-10门店现场服务主导"
+   ],
+   "queue": "门店与其他业务组",
+   "sla": 240,
+   "reason": "门店现场服务主导；其余有效意图降为次意图"
+  },
+  {
+   "id": "C048",
+   "primary": "I08",
+   "secondary": [],
+   "confidence": 0.92,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [
+    "B-08"
+   ],
+   "exceptions": [],
+   "queue": "门店与其他业务组",
+   "sla": 240,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C049",
+   "primary": "I08",
+   "secondary": [],
+   "confidence": 0.88,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "门店与其他业务组",
+   "sla": 240,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C050",
+   "primary": "I08",
+   "secondary": [],
+   "confidence": 0.96,
+   "level": "高",
+   "manual_review": false,
+   "precedents": [],
+   "exceptions": [],
+   "queue": "VIP客户团队×门店与其他业务组",
+   "sla": 120,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C051",
+   "primary": "I06",
+   "secondary": [
+    "I04"
+   ],
+   "confidence": 0.76,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-02"
+   ],
+   "exceptions": [
+    "R-05最终轮转向优先"
+   ],
+   "queue": "账户会员与发票组",
+   "sla": 120,
+   "reason": "最后一轮明示转向优先；其余有效意图降为次意图"
+  },
+  {
+   "id": "C052",
+   "primary": "I03",
+   "secondary": [
+    "I02"
+   ],
+   "confidence": 0.84,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-02"
+   ],
+   "exceptions": [
+    "R-05最终轮转向优先"
+   ],
+   "queue": "订单履约与物流组",
+   "sla": 45,
+   "reason": "最后一轮明示转向优先；其余有效意图降为次意图"
+  },
+  {
+   "id": "C053",
+   "primary": "I04",
+   "secondary": [
+    "I05"
+   ],
+   "confidence": 0.76,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-02",
+    "B-07"
+   ],
+   "exceptions": [
+    "R-05最终轮转向优先"
+   ],
+   "queue": "售后退换退款组",
+   "sla": 30,
+   "reason": "最后一轮明示转向优先；其余有效意图降为次意图"
+  },
+  {
+   "id": "C054",
+   "primary": "I01",
+   "secondary": [],
+   "confidence": 0.6,
+   "level": "低",
+   "manual_review": true,
+   "precedents": [
+    "B-01"
+   ],
+   "exceptions": [],
+   "queue": "售前商品咨询组",
+   "sla": 60,
+   "reason": "默认优先级仲裁"
+  },
+  {
+   "id": "C055",
+   "primary": "I01",
+   "secondary": [],
+   "confidence": 0.77,
+   "level": "中",
+   "manual_review": false,
+   "precedents": [
+    "B-03"
+   ],
+   "exceptions": [
+    "R-08条件式售后不激活"
+   ],
+   "queue": "VIP客户团队×售前商品咨询组",
+   "sla": 30,
+   "reason": "默认优先级仲裁；条件式售后未激活"
+  },
+  {
+   "id": "C056",
+   "primary": "I08",
+   "secondary": [],
+   "confidence": 0.48,
+   "level": "低",
+   "manual_review": true,
+   "precedents": [
+    "B-12"
+   ],
+   "exceptions": [
+    "R-09无有效证据兜底"
+   ],
+   "queue": "门店与其他业务组",
+   "sla": 240,
+   "reason": "无有效业务证据，按其他业务低置信兜底"
+  }
+ ]
+}

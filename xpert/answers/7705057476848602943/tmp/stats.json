@@ -1,0 +1,2176 @@
+{
+ "total": 83,
+ "defects": [
+  {
+   "sku": "NB-DB06",
+   "name": "日用纸尿裤 XL码 28片",
+   "rule": "MT-002",
+   "typ": "V1类目挂载非叶子节点",
+   "loc": "ERP",
+   "cur_val": "消耗品>纸尿裤",
+   "sug_val": "消耗品>纸尿裤>日用纸尿裤",
+   "sev": "P1",
+   "advice": "ERP类目下沉至V1叶子节点后再映射V2"
+  },
+  {
+   "sku": "NB-DB08",
+   "name": "超大码纸尿裤 XL+ 20片",
+   "rule": "MT-002",
+   "typ": "V1节点已下线无映射",
+   "loc": "ERP",
+   "cur_val": "消耗品>纸尿裤>超大码纸尿裤",
+   "sug_val": "V2无对应节点，须重新归类",
+   "sev": "P0",
+   "advice": "该V1节点已下线：产品线调整，按商品属性重新判定V2叶子并同步平台"
+  },
+  {
+   "sku": "NB-DB09",
+   "name": "日用纸尿裤 M码 76片",
+   "rule": "MT-001",
+   "typ": "V1类目待归类",
+   "loc": "ERP",
+   "cur_val": "待归类",
+   "sug_val": "按MT-002判定归属并回填V1→V2映射",
+   "sev": "P1",
+   "advice": "类目运营补录V1类目，经节点对照表映射至V2叶子"
+  },
+  {
+   "sku": "NB-DB10",
+   "name": "日用纸尿裤 S码 80片",
+   "rule": "MT-005",
+   "typ": "平台挂载节点映射回不同本地叶子（跨站不一致）",
+   "loc": "平台挂载",
+   "cur_val": "Amazon US:Baby Products>Diapering>Diapers>Overnight Diapers",
+   "sug_val": "Amazon US:Baby Products>Diapering>Diapers>Disposable Diapers",
+   "sev": "P1",
+   "advice": "回写平台节点至本地V2叶子对应节点，保证跨站一致"
+  },
+  {
+   "sku": "NB-DB11",
+   "name": "夜用纸尿裤 M码 40片",
+   "rule": "MT-008",
+   "typ": "必填属性缺失",
+   "loc": "商品属性",
+   "cur_val": "包装片数（空）",
+   "sug_val": "数值+单位片（如12片）",
+   "sev": "P2",
+   "advice": "补齐属性值后重新提交类目审核"
+  },
+  {
+   "sku": "NB-DB12",
+   "name": "日用纸尿裤 S码 变体A",
+   "rule": "MT-003",
+   "typ": "V1映射叶子与目标不符（近义误分）",
+   "loc": "ERP",
+   "cur_val": "消耗品>纸尿裤>夜用纸尿裤→消耗品>纸尿裤>夜用纸尿裤",
+   "sug_val": "消耗品>纸尿裤>日用纸尿裤",
+   "sev": "P1",
+   "advice": "更正ERP类目至正确V1节点；核查同系列SKU是否同错"
+  },
+  {
+   "sku": "NB-LD02",
+   "name": "婴儿洗衣液 2L装",
+   "rule": "MT-006",
+   "typ": "目标站点不支持该类目",
+   "loc": "目标站点",
+   "cur_val": "Mercado Libre",
+   "sug_val": "移除该站点或改挂支持类目",
+   "sev": "P1",
+   "advice": "从目标站点列表剔除，或评估是否上架至平台支持的同义叶子"
+  },
+  {
+   "sku": "BF-160",
+   "name": "恒温水壶 1.2L",
+   "rule": "MT-002",
+   "typ": "V1节点已下线无映射",
+   "loc": "ERP",
+   "cur_val": "喂养>水具>保温杯垫",
+   "sug_val": "V2无对应节点，须重新归类",
+   "sev": "P0",
+   "advice": "该V1节点已下线：产品线调整，按商品属性重新判定V2叶子并同步平台"
+  },
+  {
+   "sku": "BF-170",
+   "name": "吸管杯 300ml 不锈钢",
+   "rule": "MT-001",
+   "typ": "V1类目待归类",
+   "loc": "ERP",
+   "cur_val": "待归类",
+   "sug_val": "按MT-002判定归属并回填V1→V2映射",
+   "sev": "P1",
+   "advice": "类目运营补录V1类目，经节点对照表映射至V2叶子"
+  },
+  {
+   "sku": "NP-01",
+   "name": "硅胶奶嘴 慢流 0-3月",
+   "rule": "MT-003",
+   "typ": "V1映射叶子与目标不符（近义误分）",
+   "loc": "ERP",
+   "cur_val": "喂养>奶瓶→喂养>奶瓶与奶嘴>奶瓶",
+   "sug_val": "喂养>奶瓶与奶嘴>奶嘴",
+   "sev": "P1",
+   "advice": "更正ERP类目至正确V1节点；核查同系列SKU是否同错"
+  },
+  {
+   "sku": "SP-02",
+   "name": "吸管杯 250ml PPSU",
+   "rule": "MT-004",
+   "typ": "平台节点已废弃/不存在",
+   "loc": "平台挂载",
+   "cur_val": "Mercado Libre:Bebé>Alimentación>Vasos de Aprendizaje",
+   "sug_val": "Bebé>Alimentación>Vasos para Beber",
+   "sev": "P0",
+   "advice": "V2平台树无此节点，须迁移至Bebé>Alimentación>Vasos para Beber"
+  },
+  {
+   "sku": "BS-6P",
+   "name": "床品套装 四件套 120×150",
+   "rule": "MT-002",
+   "typ": "V1节点已下线无映射",
+   "loc": "ERP",
+   "cur_val": "家居>床品>床单",
+   "sug_val": "V2无对应节点，须重新归类",
+   "sev": "P0",
+   "advice": "该V1节点已下线：产品线调整，按商品属性重新判定V2叶子并同步平台"
+  },
+  {
+   "sku": "BS-7P",
+   "name": "床笠 防水款 130×190",
+   "rule": "MT-001",
+   "typ": "V1类目待归类",
+   "loc": "ERP",
+   "cur_val": "待归类",
+   "sug_val": "按MT-002判定归属并回填V1→V2映射",
+   "sev": "P1",
+   "advice": "类目运营补录V1类目，经节点对照表映射至V2叶子"
+  },
+  {
+   "sku": "CM-90",
+   "name": "婴儿床垫 椰棕+乳胶 60×120",
+   "rule": "MT-004",
+   "typ": "平台挂载非叶子节点",
+   "loc": "平台挂载",
+   "cur_val": "TikTok Shop US:Baby & Maternity>Nursery>Mattresses",
+   "sug_val": "Baby & Maternity>Nursery>Mattresses>Crib Mattresses",
+   "sev": "P0",
+   "advice": "平台挂载必须为叶子节点，迁移至Baby & Maternity>Nursery>Mattresses>Crib Mattresses"
+  },
+  {
+   "sku": "CM-95",
+   "name": "婴儿床 免安装 折叠款",
+   "rule": "MT-002",
+   "typ": "V1类目挂载非叶子节点",
+   "loc": "ERP",
+   "cur_val": "家居>床品",
+   "sug_val": "家居>婴儿床",
+   "sev": "P1",
+   "advice": "ERP类目下沉至V1叶子节点后再映射V2"
+  },
+  {
+   "sku": "CM-96",
+   "name": "婴儿床垫 乳胶款 70×130",
+   "rule": "MT-008",
+   "typ": "属性值不规范",
+   "loc": "商品属性",
+   "cur_val": "硬度=婴幼儿通用",
+   "sug_val": "枚举值：软/适中/硬",
+   "sev": "P2",
+   "advice": "按V2属性规范改写属性值"
+  },
+  {
+   "sku": "SH-330",
+   "name": "护臀膏 100g 氧化锌",
+   "rule": "MT-003",
+   "typ": "V1映射叶子与目标不符（近义误分）",
+   "loc": "ERP",
+   "cur_val": "洗护>洗护>沐浴露→洗护>洗护用品>沐浴露",
+   "sug_val": "洗护>洗护用品>护臀膏",
+   "sev": "P1",
+   "advice": "更正ERP类目至正确V1节点；核查同系列SKU是否同错"
+  },
+  {
+   "sku": "SH-350",
+   "name": "洗发沐浴二合一 750ml",
+   "rule": "MT-005",
+   "typ": "平台挂载节点映射回不同本地叶子（跨站不一致）",
+   "loc": "平台挂载",
+   "cur_val": "TikTok Shop US:Baby & Maternity>Bath & Skincare>Body Wash",
+   "sug_val": "TikTok Shop US:Baby & Maternity>Bath & Skincare>2-in-1 Wash",
+   "sev": "P1",
+   "advice": "回写平台节点至本地V2叶子对应节点，保证跨站一致"
+  },
+  {
+   "sku": "SH-360",
+   "name": "婴儿洗发水 250ml",
+   "rule": "MT-008",
+   "typ": "属性值不规范",
+   "loc": "商品属性",
+   "cur_val": "适用月龄=全年龄",
+   "sug_val": "枚举值：0月+/3月+/6月+",
+   "sev": "P2",
+   "advice": "按V2属性规范改写属性值"
+  },
+  {
+   "sku": "SH-370",
+   "name": "婴儿沐浴露 500ml",
+   "rule": "MT-002",
+   "typ": "V1类目挂载非叶子节点",
+   "loc": "ERP",
+   "cur_val": "洗护",
+   "sug_val": "洗护>洗护>沐浴露",
+   "sev": "P1",
+   "advice": "ERP类目下沉至V1叶子节点后再映射V2"
+  },
+  {
+   "sku": "BS-300",
+   "name": "婴儿洗发沐浴二合一 600ml",
+   "rule": "MT-004",
+   "typ": "平台挂载非叶子节点",
+   "loc": "平台挂载",
+   "cur_val": "TikTok Shop US:Baby & Maternity>Bath & Skincare",
+   "sug_val": "Baby & Maternity>Bath & Skincare>2-in-1 Wash",
+   "sev": "P0",
+   "advice": "平台挂载必须为叶子节点，迁移至Baby & Maternity>Bath & Skincare>2-in-1 Wash"
+  },
+  {
+   "sku": "TK-200",
+   "name": "婴儿布书 翻翻书",
+   "rule": "MT-003",
+   "typ": "V1映射叶子与目标不符（近义误分）",
+   "loc": "ERP",
+   "cur_val": "玩具>益智玩具>早教机→玩具>益智玩具>早教机",
+   "sug_val": "玩具>益智玩具>布书",
+   "sev": "P1",
+   "advice": "更正ERP类目至正确V1节点；核查同系列SKU是否同错"
+  },
+  {
+   "sku": "TK-310",
+   "name": "爬行垫 加厚款",
+   "rule": "MT-002",
+   "typ": "V1类目挂载非叶子节点",
+   "loc": "ERP",
+   "cur_val": "玩具",
+   "sug_val": "玩具>感统玩具>感统球",
+   "sev": "P1",
+   "advice": "ERP类目下沉至V1叶子节点后再映射V2"
+  },
+  {
+   "sku": "TK-320",
+   "name": "早教布书 启蒙款",
+   "rule": "MT-001",
+   "typ": "V1类目待归类",
+   "loc": "ERP",
+   "cur_val": "待归类",
+   "sug_val": "按MT-002判定归属并回填V1→V2映射",
+   "sev": "P1",
+   "advice": "类目运营补录V1类目，经节点对照表映射至V2叶子"
+  },
+  {
+   "sku": "TK-330",
+   "name": "数字拼图 50片",
+   "rule": "MT-005",
+   "typ": "平台挂载节点映射回不同本地叶子（跨站不一致）",
+   "loc": "平台挂载",
+   "cur_val": "Mercado Libre:Bebé>Juguetes>Juguetes Educativos",
+   "sug_val": "Mercado Libre:Bebé>Juguetes>Rompecabezas",
+   "sev": "P1",
+   "advice": "回写平台节点至本地V2叶子对应节点，保证跨站一致"
+  },
+  {
+   "sku": "TK-340",
+   "name": "点阵早教机",
+   "rule": "MT-005",
+   "typ": "平台挂载节点映射回不同本地叶子（跨站不一致）",
+   "loc": "平台挂载",
+   "cur_val": "TikTok Shop US:Baby & Maternity>Toys>Building Toys",
+   "sug_val": "TikTok Shop US:Baby & Maternity>Toys>Educational Toys",
+   "sev": "P1",
+   "advice": "回写平台节点至本地V2叶子对应节点，保证跨站一致"
+  },
+  {
+   "sku": "TK-350",
+   "name": "积木套装 200pcs",
+   "rule": "MT-008",
+   "typ": "必填属性缺失",
+   "loc": "商品属性",
+   "cur_val": "是否含小零件（空）",
+   "sug_val": "枚举值：Y/N",
+   "sev": "P2",
+   "advice": "补齐属性值后重新提交类目审核"
+  },
+  {
+   "sku": "SW-60",
+   "name": "感统触觉球 20cm",
+   "rule": "MT-004",
+   "typ": "平台节点已废弃/不存在",
+   "loc": "平台挂载",
+   "cur_val": "Amazon EU:Baby Products>Toys>Activity Balls & Gyms",
+   "sug_val": "Baby Products>Toys>Activity & Sensory Toys",
+   "sev": "P0",
+   "advice": "V2平台树无此节点，须迁移至Baby Products>Toys>Activity & Sensory Toys"
+  },
+  {
+   "sku": "SW-60",
+   "name": "感统触觉球 20cm",
+   "rule": "MT-004",
+   "typ": "平台节点已废弃/不存在",
+   "loc": "平台挂载",
+   "cur_val": "Amazon US:Baby Products>Toys>Activity Balls & Gyms",
+   "sug_val": "Baby Products>Toys>Activity & Sensory Toys",
+   "sev": "P0",
+   "advice": "V2平台树无此节点，须迁移至Baby Products>Toys>Activity & Sensory Toys"
+  },
+  {
+   "sku": "SW-61",
+   "name": "感统球 套装3只",
+   "rule": "MT-003",
+   "typ": "V1映射叶子与目标不符（近义误分）",
+   "loc": "ERP",
+   "cur_val": "玩具>益智玩具>积木→玩具>益智玩具>积木",
+   "sug_val": "玩具>游乐与感统>感统球",
+   "sev": "P1",
+   "advice": "更正ERP类目至正确V1节点；核查同系列SKU是否同错"
+  },
+  {
+   "sku": "BB-1200",
+   "name": "超轻便婴儿车 4.9kg",
+   "rule": "MT-005",
+   "typ": "平台挂载节点映射回不同本地叶子（跨站不一致）",
+   "loc": "平台挂载",
+   "cur_val": "TikTok Shop US:Baby & Maternity>Gear>Strollers>Double Strollers",
+   "sug_val": "TikTok Shop US:Baby & Maternity>Gear>Strollers>Lightweight Strollers",
+   "sev": "P1",
+   "advice": "回写平台节点至本地V2叶子对应节点，保证跨站一致"
+  },
+  {
+   "sku": "BB-1210",
+   "name": "双人婴儿车 并排款",
+   "rule": "MT-008",
+   "typ": "属性值不规范",
+   "loc": "商品属性",
+   "cur_val": "承重=25KG",
+   "sug_val": "数值+单位kg（如12kg）",
+   "sev": "P2",
+   "advice": "按V2属性规范改写属性值"
+  },
+  {
+   "sku": "CS-310",
+   "name": "安全座椅底座 ISOFIX",
+   "rule": "MT-004",
+   "typ": "平台挂载非叶子节点",
+   "loc": "平台挂载",
+   "cur_val": "Amazon EU:Baby Products>Gear>Strollers",
+   "sug_val": "Baby Products>Gear>Car Seats>Car Seat Bases",
+   "sev": "P0",
+   "advice": "平台挂载必须为叶子节点，迁移至Baby Products>Gear>Car Seats>Car Seat Bases"
+  },
+  {
+   "sku": "CS-310",
+   "name": "安全座椅底座 ISOFIX",
+   "rule": "MT-004",
+   "typ": "平台挂载非叶子节点",
+   "loc": "平台挂载",
+   "cur_val": "Amazon US:Baby Products>Gear>Strollers",
+   "sug_val": "Baby Products>Gear>Car Seats>Car Seat Bases",
+   "sev": "P0",
+   "advice": "平台挂载必须为叶子节点，迁移至Baby Products>Gear>Car Seats>Car Seat Bases"
+  },
+  {
+   "sku": "MB-300",
+   "name": "新生儿提篮 手提款",
+   "rule": "MT-003",
+   "typ": "V1映射叶子与目标不符（近义误分）",
+   "loc": "ERP",
+   "cur_val": "出行>安全座椅>提篮式安全座椅→出行>婴儿车与出行>安全座椅",
+   "sug_val": "出行>婴儿车与出行>新生儿提篮",
+   "sev": "P1",
+   "advice": "更正ERP类目至正确V1节点；核查同系列SKU是否同错"
+  },
+  {
+   "sku": "HT-03",
+   "name": "血氧仪 婴幼儿款",
+   "rule": "MT-001",
+   "typ": "V1类目待归类",
+   "loc": "ERP",
+   "cur_val": "待归类",
+   "sug_val": "按MT-002判定归属并回填V1→V2映射",
+   "sev": "P1",
+   "advice": "类目运营补录V1类目，经节点对照表映射至V2叶子"
+  },
+  {
+   "sku": "HT-04",
+   "name": "血氧仪 成人婴通用",
+   "rule": "MT-006",
+   "typ": "目标站点不支持该类目",
+   "loc": "目标站点",
+   "cur_val": "Mercado Libre",
+   "sug_val": "移除该站点或改挂支持类目",
+   "sev": "P1",
+   "advice": "从目标站点列表剔除，或评估是否上架至平台支持的同义叶子"
+  },
+  {
+   "sku": "HT-04",
+   "name": "血氧仪 成人婴通用",
+   "rule": "MT-006",
+   "typ": "目标站点不支持该类目",
+   "loc": "目标站点",
+   "cur_val": "TikTok Shop US",
+   "sug_val": "移除该站点或改挂支持类目",
+   "sev": "P1",
+   "advice": "从目标站点列表剔除，或评估是否上架至平台支持的同义叶子"
+  },
+  {
+   "sku": "AP-01",
+   "name": "连体睡衣 纯棉 12M",
+   "rule": "MT-001",
+   "typ": "V1类目待归类",
+   "loc": "ERP",
+   "cur_val": "待归类",
+   "sug_val": "按MT-002判定归属并回填V1→V2映射",
+   "sev": "P1",
+   "advice": "类目运营补录V1类目，经节点对照表映射至V2叶子"
+  },
+  {
+   "sku": "SS-10",
+   "name": "连体睡衣 加厚保暖款",
+   "rule": "MT-003",
+   "typ": "V1映射叶子与目标不符（近义误分）",
+   "loc": "ERP",
+   "cur_val": "服饰>连体衣→服饰>服饰>连体衣",
+   "sug_val": "服饰>服饰>连体睡衣",
+   "sev": "P1",
+   "advice": "更正ERP类目至正确V1节点；核查同系列SKU是否同错"
+  },
+  {
+   "sku": "NB-DB12",
+   "name": "日用纸尿裤 S码 变体A",
+   "rule": "MT-007",
+   "typ": "变体组内类目不一致",
+   "loc": "ERP",
+   "cur_val": "消耗品>纸尿裤>夜用纸尿裤",
+   "sug_val": "与同组变体一致→消耗品>纸尿裤>日用纸尿裤",
+   "sev": "P1",
+   "advice": "同组变体须挂同一本地叶子，更正后复核"
+  }
+ ],
+ "skus": [
+  {
+   "code": "NB-DB01",
+   "name": "日用纸尿裤 NB码 52片",
+   "v2": "消耗品>纸尿裤>日用纸尿裤",
+   "attrs": {
+    "适用月龄": "NB",
+    "尺码": "NB",
+    "单件净重": "42g",
+    "包装片数": "52片",
+    "材质": "无香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>日用纸尿裤",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-DB02",
+   "name": "日用纸尿裤 S码 64片",
+   "v2": "消耗品>纸尿裤>日用纸尿裤",
+   "attrs": {
+    "适用月龄": "S",
+    "尺码": "S",
+    "单件净重": "38g",
+    "包装片数": "64片",
+    "材质": "无香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>日用纸尿裤",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-DB03",
+   "name": "夜用纸尿裤 L码 36片",
+   "v2": "消耗品>纸尿裤>夜用纸尿裤",
+   "attrs": {
+    "适用月龄": "L",
+    "尺码": "L",
+    "单件净重": "55g",
+    "包装片数": "36片",
+    "材质": "淡香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>夜用纸尿裤",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-DB04",
+   "name": "拉拉裤 M码 26片",
+   "v2": "消耗品>纸尿裤>拉拉裤",
+   "attrs": {
+    "适用月龄": "M",
+    "尺码": "M",
+    "单件净重": "36g",
+    "包装片数": "26片",
+    "材质": "无香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>拉拉裤",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-DB05",
+   "name": "拉拉裤 L码 22片",
+   "v2": "消耗品>纸尿裤>拉拉裤",
+   "attrs": {
+    "适用月龄": "L",
+    "尺码": "L",
+    "单件净重": "40g",
+    "包装片数": "22片",
+    "材质": "草本型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>拉拉裤",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-DB06",
+   "name": "日用纸尿裤 XL码 28片",
+   "v2": "消耗品>纸尿裤>日用纸尿裤",
+   "attrs": {
+    "适用月龄": "XL",
+    "尺码": "XL",
+    "单件净重": "48g",
+    "包装片数": "28片",
+    "材质": "无香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-DB07",
+   "name": "日用纸尿裤 NB码 44片",
+   "v2": "消耗品>纸尿裤>日用纸尿裤",
+   "attrs": {
+    "适用月龄": "NB",
+    "尺码": "NB",
+    "单件净重": "40g",
+    "包装片数": "44片",
+    "材质": "草本型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>日用纸尿裤",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-DB08",
+   "name": "超大码纸尿裤 XL+ 20片",
+   "v2": "消耗品>纸尿裤>日用纸尿裤",
+   "attrs": {
+    "适用月龄": "XL",
+    "尺码": "XL",
+    "单件净重": "52g",
+    "包装片数": "20片",
+    "材质": "无香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>超大码纸尿裤",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-DB09",
+   "name": "日用纸尿裤 M码 76片",
+   "v2": "消耗品>纸尿裤>日用纸尿裤",
+   "attrs": {
+    "适用月龄": "M",
+    "尺码": "M",
+    "单件净重": "36g",
+    "包装片数": "76片",
+    "材质": "淡香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify"
+   ],
+   "cur": "待归类",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-DB10",
+   "name": "日用纸尿裤 S码 80片",
+   "v2": "消耗品>纸尿裤>日用纸尿裤",
+   "attrs": {
+    "适用月龄": "S",
+    "尺码": "S",
+    "单件净重": "34g",
+    "包装片数": "80片",
+    "材质": "无香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>日用纸尿裤",
+   "mounts": {
+    "Amazon US": "Baby Products>Diapering>Diapers>Overnight Diapers"
+   },
+   "grp": null
+  },
+  {
+   "code": "NB-DB11",
+   "name": "夜用纸尿裤 M码 40片",
+   "v2": "消耗品>纸尿裤>夜用纸尿裤",
+   "attrs": {
+    "适用月龄": "M",
+    "尺码": "M",
+    "单件净重": "52g",
+    "材质": "淡香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>夜用纸尿裤",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-DB12",
+   "name": "日用纸尿裤 S码 变体A",
+   "v2": "消耗品>纸尿裤>日用纸尿裤",
+   "attrs": {
+    "适用月龄": "S",
+    "尺码": "S",
+    "单件净重": "38g",
+    "包装片数": "64片",
+    "材质": "无香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>夜用纸尿裤",
+   "mounts": {},
+   "grp": "G-DIAP1"
+  },
+  {
+   "code": "NB-DB13",
+   "name": "日用纸尿裤 M码 变体B",
+   "v2": "消耗品>纸尿裤>日用纸尿裤",
+   "attrs": {
+    "适用月龄": "M",
+    "尺码": "M",
+    "单件净重": "36g",
+    "包装片数": "76片",
+    "材质": "无香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>日用纸尿裤",
+   "mounts": {},
+   "grp": "G-DIAP1"
+  },
+  {
+   "code": "NB-DB14",
+   "name": "日用纸尿裤 L码 变体C",
+   "v2": "消耗品>纸尿裤>日用纸尿裤",
+   "attrs": {
+    "适用月龄": "L",
+    "尺码": "L",
+    "单件净重": "40g",
+    "包装片数": "56片",
+    "材质": "淡香型"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>纸尿裤>日用纸尿裤",
+   "mounts": {},
+   "grp": "G-DIAP1"
+  },
+  {
+   "code": "NB-WI01",
+   "name": "婴儿湿巾 80抽装",
+   "v2": "消耗品>湿巾与洗护>婴儿湿巾",
+   "attrs": {
+    "适用月龄": "婴儿",
+    "抽数": "80抽",
+    "材质": "棉柔",
+    "是否含酒精": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>湿巾>婴儿湿巾",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-WI02",
+   "name": "婴儿湿巾 120抽装",
+   "v2": "消耗品>湿巾与洗护>婴儿湿巾",
+   "attrs": {
+    "适用月龄": "婴儿",
+    "抽数": "120抽",
+    "材质": "植萃棉",
+    "是否含酒精": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>湿巾>婴儿湿巾",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-WI03",
+   "name": "大包装湿巾 200抽",
+   "v2": "消耗品>湿巾与洗护>婴儿湿巾",
+   "attrs": {
+    "适用月龄": "幼儿",
+    "抽数": "200抽",
+    "材质": "无纺布",
+    "是否含酒精": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>湿巾>婴儿湿巾",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-LD01",
+   "name": "婴儿洗衣液 凝珠 40粒",
+   "v2": "消耗品>湿巾与洗护>婴儿洗衣液",
+   "attrs": {
+    "容量": "1000ml",
+    "类型": "洗衣凝珠",
+    "是否婴幼儿专用": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>洗衣液>婴儿洗衣液",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-LD02",
+   "name": "婴儿洗衣液 2L装",
+   "v2": "消耗品>湿巾与洗护>婴儿洗衣液",
+   "attrs": {
+    "容量": "2000ml",
+    "类型": "洗衣液",
+    "是否婴幼儿专用": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>洗衣液>婴儿洗衣液",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NB-CL01",
+   "name": "奶瓶清洗剂 500ml",
+   "v2": "消耗品>湿巾与洗护>奶瓶清洗剂",
+   "attrs": {
+    "容量": "500ml",
+    "成分": "植物酶",
+    "是否食品接触级": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "消耗品>清洁>奶瓶清洗剂",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BF-150",
+   "name": "防胀气奶瓶 250ml PPSU",
+   "v2": "喂养>奶瓶与奶嘴>奶瓶",
+   "attrs": {
+    "容量": "250ml",
+    "材质": "PPSU",
+    "奶嘴流速": "慢流",
+    "是否防胀气": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "喂养>奶瓶",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BF-160",
+   "name": "恒温水壶 1.2L",
+   "v2": "喂养>奶瓶与奶嘴>恒温水壶",
+   "attrs": {
+    "容量": "1.2L",
+    "功率": "600W",
+    "保温时长": "8h",
+    "材质": "PP"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "喂养>水具>保温杯垫",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BF-170",
+   "name": "吸管杯 300ml 不锈钢",
+   "v2": "喂养>奶瓶与奶嘴>吸管杯",
+   "attrs": {
+    "容量": "300ml",
+    "材质": "不锈钢",
+    "吸管材质": "不锈钢",
+    "适用月龄": "1岁+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "待归类",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "KW-01",
+   "name": "恒温水壶 0.8L 保温",
+   "v2": "喂养>奶瓶与奶嘴>恒温水壶",
+   "attrs": {
+    "容量": "0.8L",
+    "功率": "500W",
+    "保温时长": "6h",
+    "材质": "不锈钢"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "喂养>恒温水壶",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NP-01",
+   "name": "硅胶奶嘴 慢流 0-3月",
+   "v2": "喂养>奶瓶与奶嘴>奶嘴",
+   "attrs": {
+    "适用月龄": "0-3月",
+    "流速": "慢流",
+    "材质": "硅胶",
+    "口径": "21mm"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "喂养>奶瓶",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "NP-02",
+   "name": "硅胶奶嘴 中流 3-6月",
+   "v2": "喂养>奶瓶与奶嘴>奶嘴",
+   "attrs": {
+    "适用月龄": "3-6月",
+    "流速": "中流",
+    "材质": "硅胶",
+    "口径": "21mm"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "喂养>奶嘴",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "FM-02",
+   "name": "多功能辅食机",
+   "v2": "喂养>奶瓶与奶嘴>辅食电器",
+   "attrs": {
+    "功率": "300W",
+    "容量": "600ml",
+    "材质": "PPSU",
+    "适用月龄": "6月+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "喂养>辅食电器",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SP-01",
+   "name": "吸管杯 200ml PP",
+   "v2": "喂养>奶瓶与奶嘴>吸管杯",
+   "attrs": {
+    "容量": "200ml",
+    "材质": "PP",
+    "吸管材质": "PP",
+    "适用月龄": "6月+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "喂养>吸管杯",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SP-02",
+   "name": "吸管杯 250ml PPSU",
+   "v2": "喂养>奶瓶与奶嘴>吸管杯",
+   "attrs": {
+    "容量": "250ml",
+    "材质": "PPSU",
+    "吸管材质": "硅胶",
+    "适用月龄": "1岁+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "喂养>吸管杯",
+   "mounts": {
+    "Mercado Libre": "Bebé>Alimentación>Vasos de Aprendizaje"
+   },
+   "grp": null
+  },
+  {
+   "code": "BS-4P",
+   "name": "床品套装 五件套 140×200",
+   "v2": "家居>寝具>床品套装",
+   "attrs": {
+    "尺寸": "140×200cm",
+    "件数": "5件",
+    "材质": "纯棉",
+    "适用床型": "成人床通用"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "家居>床品>床品套装",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BS-5P",
+   "name": "床笠 纯棉 150×200",
+   "v2": "家居>寝具>床笠",
+   "attrs": {
+    "尺寸": "150×200cm",
+    "材质": "纯棉",
+    "是否防水": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "家居>床品>床笠",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BS-6P",
+   "name": "床品套装 四件套 120×150",
+   "v2": "家居>寝具>床品套装",
+   "attrs": {
+    "尺寸": "120×150cm",
+    "件数": "4件",
+    "材质": "竹纤维",
+    "适用床型": "婴儿床"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "家居>床品>床单",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BS-7P",
+   "name": "床笠 防水款 130×190",
+   "v2": "家居>寝具>床笠",
+   "attrs": {
+    "尺寸": "130×190cm",
+    "材质": "混纺",
+    "是否防水": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify"
+   ],
+   "cur": "待归类",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "CM-90",
+   "name": "婴儿床垫 椰棕+乳胶 60×120",
+   "v2": "家居>寝具>婴儿床垫",
+   "attrs": {
+    "尺寸": "60×120cm",
+    "材质": "椰棕+乳胶",
+    "厚度": "8cm",
+    "硬度": "适中"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "家居>床垫>婴儿床垫",
+   "mounts": {
+    "TikTok Shop US": "Baby & Maternity>Nursery>Mattresses"
+   },
+   "grp": null
+  },
+  {
+   "code": "CM-95",
+   "name": "婴儿床 免安装 折叠款",
+   "v2": "家居>寝具>婴儿床",
+   "attrs": {
+    "尺寸": "125×65cm",
+    "材质": "原木",
+    "是否可折叠": "Y",
+    "承重": "30kg"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "家居>床品",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "CM-96",
+   "name": "婴儿床垫 乳胶款 70×130",
+   "v2": "家居>寝具>婴儿床垫",
+   "attrs": {
+    "尺寸": "70×130cm",
+    "材质": "乳胶",
+    "厚度": "10cm",
+    "硬度": "婴幼儿通用"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "家居>床垫>婴儿床垫",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "CR-01",
+   "name": "实木婴儿床 静音轮",
+   "v2": "家居>寝具>婴儿床",
+   "attrs": {
+    "尺寸": "130×70cm",
+    "材质": "松木",
+    "是否可折叠": "N",
+    "承重": "35kg"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "家居>婴儿床",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SS-01",
+   "name": "防惊跳睡袋 M码 1.0tog",
+   "v2": "家居>寝具>防惊跳睡袋",
+   "attrs": {
+    "尺码": "M",
+    "TOG值": "1.0tog",
+    "材质": "纯棉"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "家居>睡袋>防惊跳睡袋",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SS-02",
+   "name": "防惊跳睡袋 L码 2.5tog",
+   "v2": "家居>寝具>防惊跳睡袋",
+   "attrs": {
+    "尺码": "L",
+    "TOG值": "2.5tog",
+    "材质": "竹纤维"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "家居>睡袋>防惊跳睡袋",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BR-01",
+   "name": "床围护栏 通用款",
+   "v2": "家居>寝具>床围护栏",
+   "attrs": {
+    "长度": "180cm",
+    "材质": "棉",
+    "适用床围长度": "150cm"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "家居>安全护栏>床围护栏",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SH-300",
+   "name": "洗发沐浴二合一 500ml",
+   "v2": "洗护>洗护用品>洗发沐浴二合一",
+   "attrs": {
+    "容量": "500ml",
+    "成分类型": "氨基酸",
+    "适用月龄": "0月+",
+    "是否含酒精": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "洗护>洗护>洗发沐浴二合一",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SH-310",
+   "name": "婴儿沐浴露 400ml",
+   "v2": "洗护>洗护用品>沐浴露",
+   "attrs": {
+    "容量": "400ml",
+    "成分类型": "无硅油",
+    "适用月龄": "3月+",
+    "是否含酒精": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "洗护>洗护>沐浴露",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SH-320",
+   "name": "婴儿洗发水 300ml",
+   "v2": "洗护>洗护用品>洗发水",
+   "attrs": {
+    "容量": "300ml",
+    "成分类型": "草本",
+    "适用月龄": "3月+",
+    "是否含酒精": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "洗护>洗护>洗发水",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SH-330",
+   "name": "护臀膏 100g 氧化锌",
+   "v2": "洗护>洗护用品>护臀膏",
+   "attrs": {
+    "容量": "100g",
+    "含氧化锌": "Y",
+    "适用月龄": "0月+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "洗护>洗护>沐浴露",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SH-335",
+   "name": "润肤乳 200ml 低敏",
+   "v2": "洗护>洗护用品>润肤乳",
+   "attrs": {
+    "容量": "200ml",
+    "成分": "低敏",
+    "适用月龄": "0月+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "洗护>护肤>润肤乳",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SH-340",
+   "name": "护臀粉 50g 玉米淀粉",
+   "v2": "洗护>洗护用品>护臀粉",
+   "attrs": {
+    "容量": "50g",
+    "成分": "玉米淀粉",
+    "是否扑粉型": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "洗护>护肤>护臀粉",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SH-350",
+   "name": "洗发沐浴二合一 750ml",
+   "v2": "洗护>洗护用品>洗发沐浴二合一",
+   "attrs": {
+    "容量": "750ml",
+    "成分类型": "无添加",
+    "适用月龄": "6月+",
+    "是否含酒精": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "洗护>洗护>洗发沐浴二合一",
+   "mounts": {
+    "TikTok Shop US": "Baby & Maternity>Bath & Skincare>Body Wash"
+   },
+   "grp": null
+  },
+  {
+   "code": "SH-360",
+   "name": "婴儿洗发水 250ml",
+   "v2": "洗护>洗护用品>洗发水",
+   "attrs": {
+    "容量": "250ml",
+    "成分类型": "无硅油",
+    "适用月龄": "全年龄",
+    "是否含酒精": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "洗护>洗护>洗发水",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SH-370",
+   "name": "婴儿沐浴露 500ml",
+   "v2": "洗护>洗护用品>沐浴露",
+   "attrs": {
+    "容量": "500ml",
+    "成分类型": "氨基酸",
+    "适用月龄": "0月+",
+    "是否含酒精": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "洗护",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BS-300",
+   "name": "婴儿洗发沐浴二合一 600ml",
+   "v2": "洗护>洗护用品>洗发沐浴二合一",
+   "attrs": {
+    "容量": "600ml",
+    "成分类型": "草本",
+    "适用月龄": "3月+",
+    "是否含酒精": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "洗护>洗护>洗发沐浴二合一",
+   "mounts": {
+    "TikTok Shop US": "Baby & Maternity>Bath & Skincare"
+   },
+   "grp": null
+  },
+  {
+   "code": "TK-100",
+   "name": "早教积木 100pcs",
+   "v2": "玩具>益智玩具>积木",
+   "attrs": {
+    "件数": "100pcs",
+    "材质": "木质",
+    "适用年龄": "3岁+",
+    "是否含小零件": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具>益智玩具>积木",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "TK-200",
+   "name": "婴儿布书 翻翻书",
+   "v2": "玩具>益智玩具>布书",
+   "attrs": {
+    "页数": "10页",
+    "材质": "布书",
+    "适用月龄": "0月+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具>益智玩具>早教机",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "TK-210",
+   "name": "点读早教机 双语",
+   "v2": "玩具>益智玩具>早教机",
+   "attrs": {
+    "功能": "点读+跟读",
+    "屏幕尺寸": "5inch",
+    "适用年龄": "1岁+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具>益智玩具>早教机",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "TK-220",
+   "name": "动物拼图 24片",
+   "v2": "玩具>益智玩具>拼图",
+   "attrs": {
+    "件数": "24pcs",
+    "材质": "木质",
+    "适用年龄": "3岁+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具>益智玩具>拼图",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "TK-310",
+   "name": "爬行垫 加厚款",
+   "v2": "玩具>游乐与感统>感统球",
+   "attrs": {
+    "直径": "120cm",
+    "材质": "TPE",
+    "是否防爆": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "TK-320",
+   "name": "早教布书 启蒙款",
+   "v2": "玩具>益智玩具>布书",
+   "attrs": {
+    "页数": "8页",
+    "材质": "洞洞书",
+    "适用月龄": "3月+"
+   },
+   "sites": [
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "待归类",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "TK-330",
+   "name": "数字拼图 50片",
+   "v2": "玩具>益智玩具>拼图",
+   "attrs": {
+    "件数": "50pcs",
+    "材质": "纸质",
+    "适用年龄": "6岁+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具>益智玩具>拼图",
+   "mounts": {
+    "Mercado Libre": "Bebé>Juguetes>Juguetes Educativos"
+   },
+   "grp": null
+  },
+  {
+   "code": "TK-340",
+   "name": "点阵早教机",
+   "v2": "玩具>益智玩具>早教机",
+   "attrs": {
+    "功能": "点阵",
+    "屏幕尺寸": "4inch",
+    "适用年龄": "1岁+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具>益智玩具>早教机",
+   "mounts": {
+    "TikTok Shop US": "Baby & Maternity>Toys>Building Toys"
+   },
+   "grp": null
+  },
+  {
+   "code": "TK-350",
+   "name": "积木套装 200pcs",
+   "v2": "玩具>益智玩具>积木",
+   "attrs": {
+    "件数": "200pcs",
+    "材质": "ABS",
+    "适用年龄": "6岁+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具>益智玩具>积木",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SW-60",
+   "name": "感统触觉球 20cm",
+   "v2": "玩具>游乐与感统>感统球",
+   "attrs": {
+    "直径": "20cm",
+    "材质": "TPE",
+    "是否防爆": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具>感统玩具>感统球",
+   "mounts": {
+    "Amazon US": "Baby Products>Toys>Activity Balls & Gyms",
+    "Amazon EU": "Baby Products>Toys>Activity Balls & Gyms"
+   },
+   "grp": null
+  },
+  {
+   "code": "SW-61",
+   "name": "感统球 套装3只",
+   "v2": "玩具>游乐与感统>感统球",
+   "attrs": {
+    "直径": "15cm",
+    "材质": "PVC",
+    "是否防爆": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具>益智玩具>积木",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SW-62",
+   "name": "婴儿健身架 可折叠",
+   "v2": "玩具>游乐与感统>健身架",
+   "attrs": {
+    "适用月龄": "0月+",
+    "材质": "PP",
+    "是否可折叠": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "玩具>感统玩具>健身架",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BB-1000",
+   "name": "轻便婴儿车 一键折叠",
+   "v2": "出行>婴儿车与出行>轻便婴儿车",
+   "attrs": {
+    "折叠尺寸": "80×45×30cm",
+    "承重": "25kg",
+    "轮径": "6inch",
+    "是否可坐躺": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "出行>婴儿车>轻便婴儿车",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BB-1200",
+   "name": "超轻便婴儿车 4.9kg",
+   "v2": "出行>婴儿车与出行>轻便婴儿车",
+   "attrs": {
+    "折叠尺寸": "75×40×28cm",
+    "承重": "22kg",
+    "轮径": "5.5inch",
+    "是否可坐躺": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "出行>婴儿车>轻便婴儿车",
+   "mounts": {
+    "TikTok Shop US": "Baby & Maternity>Gear>Strollers>Double Strollers"
+   },
+   "grp": null
+  },
+  {
+   "code": "BB-1210",
+   "name": "双人婴儿车 并排款",
+   "v2": "出行>婴儿车与出行>双人婴儿车",
+   "attrs": {
+    "折叠尺寸": "85×50×35cm",
+    "承重": "25KG",
+    "轮径": "7inch",
+    "是否可坐躺": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "出行>婴儿车>双人婴儿车",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "CS-200",
+   "name": "提篮式安全座椅 0-13kg",
+   "v2": "出行>婴儿车与出行>安全座椅",
+   "attrs": {
+    "重量": "4.8kg",
+    "身高范围": "45-75cm",
+    "是否ISOFIX": "N",
+    "认证": "ECE R44-04"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "出行>安全座椅>提篮式安全座椅",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "CS-300",
+   "name": "安全座椅 isofix款",
+   "v2": "出行>婴儿车与出行>安全座椅",
+   "attrs": {
+    "重量": "7.5kg",
+    "身高范围": "50-87cm",
+    "是否ISOFIX": "Y",
+    "认证": "ECE R129"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "出行>安全座椅>提篮式安全座椅",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "CS-310",
+   "name": "安全座椅底座 ISOFIX",
+   "v2": "出行>婴儿车与出行>安全座椅配件>安全座椅底座",
+   "attrs": {
+    "适配座椅": "CS-200",
+    "固定方式": "ISOFIX"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify"
+   ],
+   "cur": "出行>安全座椅配件>安全座椅底座",
+   "mounts": {
+    "Amazon US": "Baby Products>Gear>Strollers",
+    "Amazon EU": "Baby Products>Gear>Strollers"
+   },
+   "grp": null
+  },
+  {
+   "code": "MB-300",
+   "name": "新生儿提篮 手提款",
+   "v2": "出行>婴儿车与出行>新生儿提篮",
+   "attrs": {
+    "重量": "3.2kg",
+    "适用月龄": "0-6月",
+    "约束方式": "手提背带"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "出行>安全座椅>提篮式安全座椅",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "MB-310",
+   "name": "新生儿提篮 汽车安全带款",
+   "v2": "出行>婴儿车与出行>新生儿提篮",
+   "attrs": {
+    "重量": "3.5kg",
+    "适用月龄": "0-9月",
+    "约束方式": "汽车安全带"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify"
+   ],
+   "cur": "出行>提篮>新生儿提篮",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BC-01",
+   "name": "婴儿背带 四季款",
+   "v2": "出行>婴儿车与出行>婴儿背带",
+   "attrs": {
+    "承重": "20kg",
+    "适用月龄": "3月+",
+    "携带方式": "前抱+后抱"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "出行>背带>婴儿背带",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "RA-01",
+   "name": "婴儿车雨罩 通用",
+   "v2": "出行>婴儿车与出行>婴儿车配件>婴儿车雨罩",
+   "attrs": {
+    "适配车型": "通用",
+    "材质": "牛津布",
+    "防水等级": "3000mm"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "出行>婴儿车配件>婴儿车雨罩",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "MN-01",
+   "name": "婴儿车防蚊网",
+   "v2": "出行>婴儿车与出行>婴儿车配件>防蚊网",
+   "attrs": {
+    "适配车型": "BB-1000",
+    "网眼密度": "300目",
+    "材质": "涤纶"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "出行>婴儿车配件>防蚊网",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "BK-01",
+   "name": "婴儿车收纳篮",
+   "v2": "出行>婴儿车与出行>婴儿车配件>收纳篮",
+   "attrs": {
+    "适配车型": "BB-1100",
+    "容量": "5L",
+    "材质": "帆布"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "出行>婴儿车配件>收纳篮",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "HT-01",
+   "name": "额温枪 医用级",
+   "v2": "健康>健康监测>额温枪",
+   "attrs": {
+    "测温精度": "0.1°C",
+    "是否医用认证": "Y",
+    "适用月龄": "全年龄"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "健康>监测>额温枪",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "HT-02",
+   "name": "婴儿体重秤 20kg",
+   "v2": "健康>健康监测>体重秤",
+   "attrs": {
+    "量程": "20kg",
+    "精度": "5g",
+    "是否医用认证": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "健康>监测>体重秤",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "HT-03",
+   "name": "血氧仪 婴幼儿款",
+   "v2": "健康>健康监测>血氧仪",
+   "attrs": {
+    "测量参数": "血氧+脉率+灌注指数",
+    "适用月龄": "1岁+",
+    "是否医用认证": "Y"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify"
+   ],
+   "cur": "待归类",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "HT-04",
+   "name": "血氧仪 成人婴通用",
+   "v2": "健康>健康监测>血氧仪",
+   "attrs": {
+    "测量参数": "血氧+脉率",
+    "适用月龄": "全年龄",
+    "是否医用认证": "N"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "健康>监测>血氧仪",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "AP-01",
+   "name": "连体睡衣 纯棉 12M",
+   "v2": "服饰>服饰>连体睡衣",
+   "attrs": {
+    "尺码": "XL",
+    "材质": "纯棉",
+    "适用月龄": "6月+",
+    "产品形态": "连体睡衣"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "待归类",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "AP-02",
+   "name": "连体衣 短袖 6-9M",
+   "v2": "服饰>服饰>连体衣",
+   "attrs": {
+    "尺码": "M",
+    "材质": "纯棉",
+    "适用月龄": "6月+",
+    "袖型": "短袖"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "服饰>连体衣",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "AP-03",
+   "name": "婴儿帽 防晒款",
+   "v2": "服饰>服饰>帽子",
+   "attrs": {
+    "尺码": "M",
+    "材质": "防晒布",
+    "UPF等级": "UPF50+"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "服饰>帽子",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "AP-04",
+   "name": "婴儿袜 3双装",
+   "v2": "服饰>服饰>袜子",
+   "attrs": {
+    "尺码": "M",
+    "材质": "竹纤维",
+    "双数": "3双"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Mercado Libre",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "服饰>袜子",
+   "mounts": {},
+   "grp": null
+  },
+  {
+   "code": "SS-10",
+   "name": "连体睡衣 加厚保暖款",
+   "v2": "服饰>服饰>连体睡衣",
+   "attrs": {
+    "尺码": "L",
+    "材质": "加厚保暖棉",
+    "适用月龄": "3月+",
+    "产品形态": "连体睡衣"
+   },
+   "sites": [
+    "Amazon EU",
+    "Amazon US",
+    "Shopify",
+    "TikTok Shop US"
+   ],
+   "cur": "服饰>连体衣",
+   "mounts": {},
+   "grp": null
+  }
+ ]
+}

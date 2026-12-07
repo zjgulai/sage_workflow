@@ -1,0 +1,92 @@
+{
+  "tid": "7709037461355351849",
+  "entity": "棉朵BloomBaby",
+  "period": "2025-09-01~2025-10-30",
+  "period_days": 60,
+  "decl_count": 180,
+  "anomaly_count": 26,
+  "channels": 5,
+  "destinations": 9,
+  "ports": 6,
+  "anomaly_types": {
+    "DOC": 8,
+    "INS": 7,
+    "TAX": 6,
+    "HS": 5
+  },
+  "grades": {
+    "严重": 4,
+    "重要": 10,
+    "一般": 12
+  },
+  "routes": {
+    "R1": 4,
+    "R2": 10,
+    "R3": 12
+  },
+  "total_value_usd": 1422300.8,
+  "total_tax_diff_usd": 16437.74,
+  "total_hold_days": 53,
+  "total_missing_docs": 17,
+  "overall_anomaly_rate": 0.144444,
+  "main_type": "DOC",
+  "main_type_share": 0.307692,
+  "high_rate_channels": [
+    "Amazon US",
+    "Amazon EU",
+    "独立站",
+    "Mercado Libre"
+  ],
+  "high_rate_dests": [
+    "US",
+    "FR",
+    "UK",
+    "IT",
+    "JP",
+    "BR",
+    "MX"
+  ],
+  "boundary_tiktok_rate": 0.05,
+  "rounding_case": {
+    "eid": "EX-2025-0010",
+    "did": "EB202500018",
+    "amount": 185125.0,
+    "rate": 0.001,
+    "raw": "185.12500",
+    "diff": 185.13
+  },
+  "attachments": [
+    "附件01_出口清关异常识别任务总账.xlsx",
+    "附件02_出口清关异常分类与判定规范.xlsx",
+    "附件03_出口报关单明细台账.xlsx",
+    "附件04_清关异常事件台账.xlsx",
+    "附件05_出口清关单证与查验规则规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_出口清关异常识别与分级处置底稿.xlsx",
+  "assertions": {
+    "decls_eq_180": true,
+    "anoms_eq_26": true,
+    "channels_eq_5": true,
+    "dests_eq_9": true,
+    "grades_fixed": true,
+    "types_fixed": true,
+    "routes_fixed": true,
+    "detail_value_eq_total": true,
+    "five_layer_value_closed": true,
+    "closure_all_zero": true,
+    "tiktok_boundary_normal": true,
+    "high_channels_eq_4": true,
+    "main_type_is_doc": true,
+    "taxhs_recheck_all_match": true,
+    "boundary_cases_exist": true,
+    "period_days_eq_60": true,
+    "one_decl_one_anomaly": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 872,
+    "cached_formula_nodes": 872,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

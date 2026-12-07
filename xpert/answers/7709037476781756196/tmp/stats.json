@@ -1,0 +1,1244 @@
+{
+ "scenario": {
+  "brand": "棉朵BloomBaby",
+  "entity": "棉朵BloomBaby（棉朵科技有限公司/棉朵（上海）母婴科技有限公司）",
+  "window": {
+   "start": "2026-02-01",
+   "end": "2026-02-28",
+   "baseline": "2026-01"
+  },
+  "task": "2026年2月「商品描述不符/尺码偏差」类差评专项根因（单一问题域VOC文本下钻）",
+  "differentiation": "与T2(7709037448730677035)全渠道宏观指标贡献度归因区隔：本题为VOC文本聚类+SKU/供应商/详情页要素下钻口径",
+  "sku_pool": 30,
+  "channels": 14,
+  "suppliers": 8
+ },
+ "voc_summary": {
+  "reviews_total": 1500,
+  "reviews_domain": 705,
+  "reviews_domain_pct": 47.0,
+  "returns_total": 2400,
+  "returns_domain": 600,
+  "returns_domain_pct": 25.0,
+  "tickets_total": 1500,
+  "tickets_domain": 405,
+  "tickets_domain_pct": 27.0,
+  "domain_total": 1710,
+  "all_voc_total": 5400,
+  "domain_share_of_voc": 31.67,
+  "total_orders_feb": 163540,
+  "total_reviews_feb": 17440,
+  "total_tickets_channel_feb": 18642,
+  "special_neg_rate": 4.0424,
+  "domain_return_rate": 0.3669,
+  "ticket_share": 2.1725,
+  "refund_cny_total": 367256.93,
+  "mom_signal": {
+   "feb_domain_neg": 705,
+   "jan_domain_neg_baseline": 441,
+   "mom_growth_pct": 59.86,
+   "feb_domain_ret": 600,
+   "jan_domain_ret_baseline": 396
+  }
+ },
+ "clusters": {
+  "RC-1": {
+   "name": "尺码表标注错误（供应商尺码对照失真）",
+   "owner": "供应链中心+商品中心",
+   "defect_elements": [
+    "E-SIZE-ERR"
+   ],
+   "review": 195,
+   "return": 155,
+   "ticket": 106,
+   "total": 456,
+   "share_pct": 26.67,
+   "refund_cny": 92538.76,
+   "sku_count": 6,
+   "suppliers": [
+    "SUP-01",
+    "SUP-04",
+    "SUP-05",
+    "SUP-06"
+   ],
+   "themes": [
+    "T-PARAM",
+    "T-SIZE-NUM"
+   ],
+   "sources_covered": 3
+  },
+  "RC-2": {
+   "name": "尺码表与规格参数换版后未同步",
+   "owner": "商品运营+内容运营",
+   "defect_elements": [
+    "E-SIZE-LAG"
+   ],
+   "review": 149,
+   "return": 162,
+   "ticket": 92,
+   "total": 403,
+   "share_pct": 23.57,
+   "refund_cny": 104286.92,
+   "sku_count": 8,
+   "suppliers": [
+    "SUP-01",
+    "SUP-02",
+    "SUP-03",
+    "SUP-05",
+    "SUP-06"
+   ],
+   "themes": [
+    "T-PARAM",
+    "T-SIZE-NUM",
+    "T-SIZE-REF"
+   ],
+   "sources_covered": 3
+  },
+  "RC-3": {
+   "name": "面料成分与功能宣称不实",
+   "owner": "商品中心+品牌营销中心",
+   "defect_elements": [
+    "E-FABRIC"
+   ],
+   "review": 135,
+   "return": 101,
+   "ticket": 47,
+   "total": 283,
+   "share_pct": 16.55,
+   "refund_cny": 58911.46,
+   "sku_count": 4,
+   "suppliers": [
+    "SUP-02",
+    "SUP-07",
+    "SUP-08"
+   ],
+   "themes": [
+    "T-FABRIC"
+   ],
+   "sources_covered": 3
+  },
+  "RC-4": {
+   "name": "实物对比图与尺码参照信息缺失/失真",
+   "owner": "品牌营销中心+内容运营",
+   "defect_elements": [
+    "E-IMAGE"
+   ],
+   "review": 116,
+   "return": 97,
+   "ticket": 66,
+   "total": 279,
+   "share_pct": 16.32,
+   "refund_cny": 63277.34,
+   "sku_count": 6,
+   "suppliers": [
+    "SUP-01",
+    "SUP-02",
+    "SUP-03",
+    "SUP-04"
+   ],
+   "themes": [
+    "T-IMAGE-COLOR",
+    "T-SIZE-NUM",
+    "T-SIZE-REF"
+   ],
+   "sources_covered": 3
+  },
+  "RC-5": {
+   "name": "跨渠道尺码口径不一致",
+   "owner": "海外运营中心+平台运营",
+   "defect_elements": [
+    "E-CHANNEL"
+   ],
+   "review": 74,
+   "return": 58,
+   "ticket": 42,
+   "total": 174,
+   "share_pct": 10.18,
+   "refund_cny": 30972.39,
+   "sku_count": 4,
+   "suppliers": [
+    "SUP-02",
+    "SUP-04",
+    "SUP-05"
+   ],
+   "themes": [
+    "T-CHANNEL",
+    "T-SIZE-NUM"
+   ],
+   "sources_covered": 3
+  },
+  "RC-9": {
+   "name": "表述歧义与待核（未命中详情页要素缺陷）",
+   "owner": "VOC团队+客服质量",
+   "defect_elements": [],
+   "review": 36,
+   "return": 27,
+   "ticket": 52,
+   "total": 115,
+   "share_pct": 6.73,
+   "refund_cny": 17270.06,
+   "sku_count": 26,
+   "suppliers": [
+    "SUP-01",
+    "SUP-02",
+    "SUP-03",
+    "SUP-04",
+    "SUP-05",
+    "SUP-06",
+    "SUP-07",
+    "SUP-08"
+   ],
+   "themes": [
+    "T-CHANNEL",
+    "T-FABRIC",
+    "T-IMAGE-COLOR",
+    "T-PARAM",
+    "T-SIZE-NUM",
+    "T-SIZE-REF"
+   ],
+   "sources_covered": 3
+  }
+ },
+ "sub_themes": {
+  "T-SIZE-NUM": {
+   "name": "尺码/码数标注与实物不符",
+   "count": 505
+  },
+  "T-SIZE-REF": {
+   "name": "尺码参照信息缺失",
+   "count": 274
+  },
+  "T-FABRIC": {
+   "name": "面料成分与功能宣称不实",
+   "count": 314
+  },
+  "T-IMAGE-COLOR": {
+   "name": "图片呈现与实物色差",
+   "count": 127
+  },
+  "T-CHANNEL": {
+   "name": "跨渠道尺码口径不一致",
+   "count": 123
+  },
+  "T-PARAM": {
+   "name": "规格参数描述不符",
+   "count": 367
+  }
+ },
+ "skus": [
+  {
+   "sku": "YC-01",
+   "name": "婴儿连体衣·A类纯棉",
+   "cat": "服饰",
+   "sup": "SUP-02",
+   "sup_name": "佛山婴棉家纺有限公司",
+   "de": [
+    "E-FABRIC",
+    "E-IMAGE"
+   ],
+   "channels_n": 14,
+   "review_dom": 88,
+   "return_dom": 81,
+   "ticket_dom": 41,
+   "dom_total": 210,
+   "cluster_dist": {
+    "RC-3": 109,
+    "RC-4": 98,
+    "RC-9": 3
+   },
+   "main_cluster": "RC-3",
+   "orders_feb": 7910,
+   "reviews_feb": 1330,
+   "special_neg_rate": 6.6165,
+   "return_rate": 1.024,
+   "refund_dom_cny": 50944.49,
+   "rv_all": 137,
+   "ret_all": 169,
+   "tk_all": 70,
+   "jan_dom_neg": 47,
+   "jan_dom_ret": 47
+  },
+  {
+   "sku": "NB-DB01",
+   "name": "日用纸尿裤·云朵款",
+   "cat": "纸尿裤",
+   "sup": "SUP-06",
+   "sup_name": "青岛蓝海包装制品有限公司",
+   "de": [
+    "E-SIZE-ERR"
+   ],
+   "channels_n": 12,
+   "review_dom": 59,
+   "return_dom": 52,
+   "ticket_dom": 36,
+   "dom_total": 147,
+   "cluster_dist": {
+    "RC-1": 137,
+    "RC-9": 10
+   },
+   "main_cluster": "RC-1",
+   "orders_feb": 9730,
+   "reviews_feb": 1500,
+   "special_neg_rate": 3.9333,
+   "return_rate": 0.5344,
+   "refund_dom_cny": 34727.33,
+   "rv_all": 133,
+   "ret_all": 142,
+   "tk_all": 77,
+   "jan_dom_neg": 31,
+   "jan_dom_ret": 39
+  },
+  {
+   "sku": "BF-150",
+   "name": "防胀气奶瓶·双阀120ml",
+   "cat": "喂养",
+   "sup": "SUP-03",
+   "sup_name": "宁波海川塑胶制品有限公司",
+   "de": [
+    "E-IMAGE",
+    "E-SIZE-LAG"
+   ],
+   "channels_n": 14,
+   "review_dom": 44,
+   "return_dom": 42,
+   "ticket_dom": 36,
+   "dom_total": 122,
+   "cluster_dist": {
+    "RC-4": 68,
+    "RC-2": 53,
+    "RC-9": 1
+   },
+   "main_cluster": "RC-4",
+   "orders_feb": 9640,
+   "reviews_feb": 990,
+   "special_neg_rate": 4.4444,
+   "return_rate": 0.4357,
+   "refund_dom_cny": 25772.6,
+   "rv_all": 89,
+   "ret_all": 156,
+   "tk_all": 75,
+   "jan_dom_neg": 24,
+   "jan_dom_ret": 26
+  },
+  {
+   "sku": "NB-Pull",
+   "name": "夜用拉拉裤·安睡裤",
+   "cat": "纸尿裤",
+   "sup": "SUP-06",
+   "sup_name": "青岛蓝海包装制品有限公司",
+   "de": [
+    "E-SIZE-ERR",
+    "E-SIZE-LAG"
+   ],
+   "channels_n": 12,
+   "review_dom": 50,
+   "return_dom": 47,
+   "ticket_dom": 22,
+   "dom_total": 119,
+   "cluster_dist": {
+    "RC-2": 47,
+    "RC-1": 67,
+    "RC-9": 5
+   },
+   "main_cluster": "RC-1",
+   "orders_feb": 9830,
+   "reviews_feb": 1090,
+   "special_neg_rate": 4.5872,
+   "return_rate": 0.4781,
+   "refund_dom_cny": 28693.07,
+   "rv_all": 94,
+   "ret_all": 159,
+   "tk_all": 55,
+   "jan_dom_neg": 27,
+   "jan_dom_ret": 28
+  },
+  {
+   "sku": "YC-04",
+   "name": "婴儿纯棉裤·两件装",
+   "cat": "服饰",
+   "sup": "SUP-05",
+   "sup_name": "义乌童乐制衣有限公司",
+   "de": [
+    "E-SIZE-ERR"
+   ],
+   "channels_n": 14,
+   "review_dom": 48,
+   "return_dom": 30,
+   "ticket_dom": 21,
+   "dom_total": 99,
+   "cluster_dist": {
+    "RC-1": 92,
+    "RC-9": 7
+   },
+   "main_cluster": "RC-1",
+   "orders_feb": 7360,
+   "reviews_feb": 940,
+   "special_neg_rate": 5.1064,
+   "return_rate": 0.4076,
+   "refund_dom_cny": 20076.11,
+   "rv_all": 79,
+   "ret_all": 96,
+   "tk_all": 45,
+   "jan_dom_neg": 37,
+   "jan_dom_ret": 18
+  },
+  {
+   "sku": "YC-02",
+   "name": "婴儿哈衣·两件装",
+   "cat": "服饰",
+   "sup": "SUP-02",
+   "sup_name": "佛山婴棉家纺有限公司",
+   "de": [
+    "E-FABRIC"
+   ],
+   "channels_n": 14,
+   "review_dom": 46,
+   "return_dom": 24,
+   "ticket_dom": 15,
+   "dom_total": 85,
+   "cluster_dist": {
+    "RC-3": 80,
+    "RC-9": 5
+   },
+   "main_cluster": "RC-3",
+   "orders_feb": 5400,
+   "reviews_feb": 790,
+   "special_neg_rate": 5.8228,
+   "return_rate": 0.4444,
+   "refund_dom_cny": 14684.64,
+   "rv_all": 65,
+   "ret_all": 92,
+   "tk_all": 27,
+   "jan_dom_neg": 28,
+   "jan_dom_ret": 18
+  },
+  {
+   "sku": "SW-01",
+   "name": "婴儿睡袋·云朵小熊0-6月",
+   "cat": "服饰",
+   "sup": "SUP-05",
+   "sup_name": "义乌童乐制衣有限公司",
+   "de": [
+    "E-SIZE-LAG"
+   ],
+   "channels_n": 14,
+   "review_dom": 34,
+   "return_dom": 27,
+   "ticket_dom": 21,
+   "dom_total": 82,
+   "cluster_dist": {
+    "RC-9": 5,
+    "RC-2": 77
+   },
+   "main_cluster": "RC-2",
+   "orders_feb": 8850,
+   "reviews_feb": 840,
+   "special_neg_rate": 4.0476,
+   "return_rate": 0.3051,
+   "refund_dom_cny": 16909.33,
+   "rv_all": 71,
+   "ret_all": 138,
+   "tk_all": 55,
+   "jan_dom_neg": 21,
+   "jan_dom_ret": 20
+  },
+  {
+   "sku": "SW-02",
+   "name": "婴儿睡袋·星月小兔6-12月",
+   "cat": "服饰",
+   "sup": "SUP-05",
+   "sup_name": "义乌童乐制衣有限公司",
+   "de": [
+    "E-SIZE-LAG"
+   ],
+   "channels_n": 14,
+   "review_dom": 28,
+   "return_dom": 37,
+   "ticket_dom": 16,
+   "dom_total": 81,
+   "cluster_dist": {
+    "RC-2": 76,
+    "RC-9": 5
+   },
+   "main_cluster": "RC-2",
+   "orders_feb": 6330,
+   "reviews_feb": 680,
+   "special_neg_rate": 4.1176,
+   "return_rate": 0.5845,
+   "refund_dom_cny": 24080.35,
+   "rv_all": 65,
+   "ret_all": 128,
+   "tk_all": 40,
+   "jan_dom_neg": 19,
+   "jan_dom_ret": 28
+  },
+  {
+   "sku": "BB-1000",
+   "name": "婴儿推车·可坐可躺",
+   "cat": "出行",
+   "sup": "SUP-04",
+   "sup_name": "苏州精工母婴用品有限公司",
+   "de": [
+    "E-CHANNEL"
+   ],
+   "channels_n": 10,
+   "review_dom": 34,
+   "return_dom": 24,
+   "ticket_dom": 21,
+   "dom_total": 79,
+   "cluster_dist": {
+    "RC-5": 75,
+    "RC-9": 4
+   },
+   "main_cluster": "RC-5",
+   "orders_feb": 6190,
+   "reviews_feb": 680,
+   "special_neg_rate": 5.0,
+   "return_rate": 0.3877,
+   "refund_dom_cny": 13292.09,
+   "rv_all": 66,
+   "ret_all": 101,
+   "tk_all": 45,
+   "jan_dom_neg": 25,
+   "jan_dom_ret": 18
+  },
+  {
+   "sku": "CS-200",
+   "name": "安全提篮式汽车安全座椅",
+   "cat": "出行安全",
+   "sup": "SUP-04",
+   "sup_name": "苏州精工母婴用品有限公司",
+   "de": [
+    "E-SIZE-ERR"
+   ],
+   "channels_n": 10,
+   "review_dom": 27,
+   "return_dom": 22,
+   "ticket_dom": 19,
+   "dom_total": 68,
+   "cluster_dist": {
+    "RC-1": 68
+   },
+   "main_cluster": "RC-1",
+   "orders_feb": 4360,
+   "reviews_feb": 520,
+   "special_neg_rate": 5.1923,
+   "return_rate": 0.5046,
+   "refund_dom_cny": 14076.26,
+   "rv_all": 46,
+   "ret_all": 57,
+   "tk_all": 30,
+   "jan_dom_neg": 20,
+   "jan_dom_ret": 14
+  },
+  {
+   "sku": "BS-401",
+   "name": "婴儿床品四件套·云朵印花",
+   "cat": "床品",
+   "sup": "SUP-01",
+   "sup_name": "杭州恒彩纺织有限公司",
+   "de": [
+    "E-IMAGE",
+    "E-SIZE-LAG"
+   ],
+   "channels_n": 14,
+   "review_dom": 26,
+   "return_dom": 27,
+   "ticket_dom": 14,
+   "dom_total": 67,
+   "cluster_dist": {
+    "RC-4": 44,
+    "RC-2": 20,
+    "RC-9": 3
+   },
+   "main_cluster": "RC-4",
+   "orders_feb": 4840,
+   "reviews_feb": 570,
+   "special_neg_rate": 4.5614,
+   "return_rate": 0.5579,
+   "refund_dom_cny": 17839.96,
+   "rv_all": 52,
+   "ret_all": 88,
+   "tk_all": 38,
+   "jan_dom_neg": 14,
+   "jan_dom_ret": 19
+  },
+  {
+   "sku": "SH-01",
+   "name": "婴儿学步鞋·软底护足",
+   "cat": "鞋帽",
+   "sup": "SUP-05",
+   "sup_name": "义乌童乐制衣有限公司",
+   "de": [
+    "E-SIZE-ERR"
+   ],
+   "channels_n": 14,
+   "review_dom": 22,
+   "return_dom": 21,
+   "ticket_dom": 16,
+   "dom_total": 59,
+   "cluster_dist": {
+    "RC-1": 57,
+    "RC-9": 2
+   },
+   "main_cluster": "RC-1",
+   "orders_feb": 3790,
+   "reviews_feb": 580,
+   "special_neg_rate": 3.7931,
+   "return_rate": 0.5541,
+   "refund_dom_cny": 9840.35,
+   "rv_all": 45,
+   "ret_all": 72,
+   "tk_all": 30,
+   "jan_dom_neg": 12,
+   "jan_dom_ret": 14
+  },
+  {
+   "sku": "SW-03",
+   "name": "婴儿睡袋·森林历险12-24月",
+   "cat": "服饰",
+   "sup": "SUP-05",
+   "sup_name": "义乌童乐制衣有限公司",
+   "de": [
+    "E-SIZE-LAG"
+   ],
+   "channels_n": 14,
+   "review_dom": 24,
+   "return_dom": 21,
+   "ticket_dom": 10,
+   "dom_total": 55,
+   "cluster_dist": {
+    "RC-2": 53,
+    "RC-9": 2
+   },
+   "main_cluster": "RC-2",
+   "orders_feb": 6940,
+   "reviews_feb": 680,
+   "special_neg_rate": 3.5294,
+   "return_rate": 0.3026,
+   "refund_dom_cny": 13491.08,
+   "rv_all": 50,
+   "ret_all": 105,
+   "tk_all": 33,
+   "jan_dom_neg": 15,
+   "jan_dom_ret": 12
+  },
+  {
+   "sku": "TK-100",
+   "name": "早教积木·100粒装",
+   "cat": "玩具",
+   "sup": "SUP-05",
+   "sup_name": "义乌童乐制衣有限公司",
+   "de": [
+    "E-CHANNEL"
+   ],
+   "channels_n": 14,
+   "review_dom": 22,
+   "return_dom": 20,
+   "ticket_dom": 13,
+   "dom_total": 55,
+   "cluster_dist": {
+    "RC-5": 48,
+    "RC-9": 7
+   },
+   "main_cluster": "RC-5",
+   "orders_feb": 3730,
+   "reviews_feb": 450,
+   "special_neg_rate": 4.8889,
+   "return_rate": 0.5362,
+   "refund_dom_cny": 8151.15,
+   "rv_all": 45,
+   "ret_all": 48,
+   "tk_all": 32,
+   "jan_dom_neg": 17,
+   "jan_dom_ret": 13
+  },
+  {
+   "sku": "HT-01",
+   "name": "婴儿背带·腰凳款",
+   "cat": "服饰",
+   "sup": "SUP-02",
+   "sup_name": "佛山婴棉家纺有限公司",
+   "de": [
+    "E-CHANNEL",
+    "E-SIZE-LAG"
+   ],
+   "channels_n": 14,
+   "review_dom": 20,
+   "return_dom": 22,
+   "ticket_dom": 12,
+   "dom_total": 54,
+   "cluster_dist": {
+    "RC-2": 32,
+    "RC-5": 21,
+    "RC-9": 1
+   },
+   "main_cluster": "RC-2",
+   "orders_feb": 6160,
+   "reviews_feb": 520,
+   "special_neg_rate": 3.8462,
+   "return_rate": 0.3571,
+   "refund_dom_cny": 14376.98,
+   "rv_all": 53,
+   "ret_all": 93,
+   "tk_all": 23,
+   "jan_dom_neg": 15,
+   "jan_dom_ret": 18
+  },
+  {
+   "sku": "BS-300",
+   "name": "婴儿洗发沐浴露·温和款",
+   "cat": "洗护",
+   "sup": "SUP-08",
+   "sup_name": "上海美沐日化有限公司",
+   "de": [
+    "E-FABRIC"
+   ],
+   "channels_n": 12,
+   "review_dom": 21,
+   "return_dom": 18,
+   "ticket_dom": 14,
+   "dom_total": 53,
+   "cluster_dist": {
+    "RC-3": 51,
+    "RC-9": 2
+   },
+   "main_cluster": "RC-3",
+   "orders_feb": 5400,
+   "reviews_feb": 500,
+   "special_neg_rate": 4.2,
+   "return_rate": 0.3333,
+   "refund_dom_cny": 10747.45,
+   "rv_all": 46,
+   "ret_all": 58,
+   "tk_all": 31,
+   "jan_dom_neg": 13,
+   "jan_dom_ret": 10
+  },
+  {
+   "sku": "MP-60",
+   "name": "隔尿床笠·四件套",
+   "cat": "床品",
+   "sup": "SUP-01",
+   "sup_name": "杭州恒彩纺织有限公司",
+   "de": [
+    "E-SIZE-LAG"
+   ],
+   "channels_n": 14,
+   "review_dom": 18,
+   "return_dom": 21,
+   "ticket_dom": 8,
+   "dom_total": 47,
+   "cluster_dist": {
+    "RC-2": 45,
+    "RC-9": 2
+   },
+   "main_cluster": "RC-2",
+   "orders_feb": 5660,
+   "reviews_feb": 480,
+   "special_neg_rate": 3.75,
+   "return_rate": 0.371,
+   "refund_dom_cny": 13798.41,
+   "rv_all": 39,
+   "ret_all": 68,
+   "tk_all": 27,
+   "jan_dom_neg": 14,
+   "jan_dom_ret": 13
+  },
+  {
+   "sku": "PT-03",
+   "name": "恒温水壶·48小时",
+   "cat": "喂养",
+   "sup": "SUP-07",
+   "sup_name": "东莞智创电子科技有限公司",
+   "de": [
+    "E-FABRIC"
+   ],
+   "channels_n": 14,
+   "review_dom": 22,
+   "return_dom": 17,
+   "ticket_dom": 7,
+   "dom_total": 46,
+   "cluster_dist": {
+    "RC-3": 43,
+    "RC-9": 3
+   },
+   "main_cluster": "RC-3",
+   "orders_feb": 3030,
+   "reviews_feb": 390,
+   "special_neg_rate": 5.641,
+   "return_rate": 0.5611,
+   "refund_dom_cny": 9535.7,
+   "rv_all": 37,
+   "ret_all": 54,
+   "tk_all": 18,
+   "jan_dom_neg": 13,
+   "jan_dom_ret": 11
+  },
+  {
+   "sku": "CP-01",
+   "name": "婴儿毛线帽·护耳款",
+   "cat": "服饰",
+   "sup": "SUP-01",
+   "sup_name": "杭州恒彩纺织有限公司",
+   "de": [
+    "E-SIZE-ERR"
+   ],
+   "channels_n": 14,
+   "review_dom": 16,
+   "return_dom": 11,
+   "ticket_dom": 9,
+   "dom_total": 36,
+   "cluster_dist": {
+    "RC-1": 35,
+    "RC-9": 1
+   },
+   "main_cluster": "RC-1",
+   "orders_feb": 2590,
+   "reviews_feb": 280,
+   "special_neg_rate": 5.7143,
+   "return_rate": 0.4247,
+   "refund_dom_cny": 5545.21,
+   "rv_all": 28,
+   "ret_all": 50,
+   "tk_all": 20,
+   "jan_dom_neg": 10,
+   "jan_dom_ret": 7
+  },
+  {
+   "sku": "SW-60",
+   "name": "感统训练球·早教款",
+   "cat": "玩具",
+   "sup": "SUP-05",
+   "sup_name": "义乌童乐制衣有限公司",
+   "de": [
+    "E-CHANNEL"
+   ],
+   "channels_n": 14,
+   "review_dom": 16,
+   "return_dom": 13,
+   "ticket_dom": 2,
+   "dom_total": 31,
+   "cluster_dist": {
+    "RC-5": 30,
+    "RC-9": 1
+   },
+   "main_cluster": "RC-5",
+   "orders_feb": 3770,
+   "reviews_feb": 370,
+   "special_neg_rate": 4.3243,
+   "return_rate": 0.3448,
+   "refund_dom_cny": 7531.56,
+   "rv_all": 35,
+   "ret_all": 37,
+   "tk_all": 14,
+   "jan_dom_neg": 10,
+   "jan_dom_ret": 8
+  },
+  {
+   "sku": "FM-02",
+   "name": "辅食机·一键蒸煮",
+   "cat": "喂养",
+   "sup": "SUP-03",
+   "sup_name": "宁波海川塑胶制品有限公司",
+   "de": [
+    "E-IMAGE"
+   ],
+   "channels_n": 14,
+   "review_dom": 14,
+   "return_dom": 9,
+   "ticket_dom": 7,
+   "dom_total": 30,
+   "cluster_dist": {
+    "RC-4": 28,
+    "RC-9": 2
+   },
+   "main_cluster": "RC-4",
+   "orders_feb": 2710,
+   "reviews_feb": 350,
+   "special_neg_rate": 4.0,
+   "return_rate": 0.3321,
+   "refund_dom_cny": 6180.06,
+   "rv_all": 27,
+   "ret_all": 46,
+   "tk_all": 19,
+   "jan_dom_neg": 10,
+   "jan_dom_ret": 6
+  },
+  {
+   "sku": "BB-Rain",
+   "name": "婴儿车雨罩·通用款",
+   "cat": "出行配件",
+   "sup": "SUP-04",
+   "sup_name": "苏州精工母婴用品有限公司",
+   "de": [
+    "E-IMAGE"
+   ],
+   "channels_n": 10,
+   "review_dom": 10,
+   "return_dom": 8,
+   "ticket_dom": 6,
+   "dom_total": 24,
+   "cluster_dist": {
+    "RC-4": 24
+   },
+   "main_cluster": "RC-4",
+   "orders_feb": 2250,
+   "reviews_feb": 240,
+   "special_neg_rate": 4.1667,
+   "return_rate": 0.3556,
+   "refund_dom_cny": 4046.06,
+   "rv_all": 19,
+   "ret_all": 34,
+   "tk_all": 12,
+   "jan_dom_neg": 7,
+   "jan_dom_ret": 5
+  },
+  {
+   "sku": "SC-250",
+   "name": "吸管杯·防漏款",
+   "cat": "喂养",
+   "sup": "SUP-03",
+   "sup_name": "宁波海川塑胶制品有限公司",
+   "de": [
+    "E-IMAGE"
+   ],
+   "channels_n": 14,
+   "review_dom": 14,
+   "return_dom": 4,
+   "ticket_dom": 3,
+   "dom_total": 21,
+   "cluster_dist": {
+    "RC-4": 17,
+    "RC-9": 4
+   },
+   "main_cluster": "RC-4",
+   "orders_feb": 2210,
+   "reviews_feb": 320,
+   "special_neg_rate": 4.375,
+   "return_rate": 0.181,
+   "refund_dom_cny": 1861.84,
+   "rv_all": 26,
+   "ret_all": 29,
+   "tk_all": 20,
+   "jan_dom_neg": 10,
+   "jan_dom_ret": 2
+  },
+  {
+   "sku": "CM-90",
+   "name": "护脊婴儿床垫·椰棕款",
+   "cat": "床品",
+   "sup": "SUP-01",
+   "sup_name": "杭州恒彩纺织有限公司",
+   "de": [],
+   "channels_n": 14,
+   "review_dom": 1,
+   "return_dom": 1,
+   "ticket_dom": 1,
+   "dom_total": 3,
+   "cluster_dist": {
+    "RC-9": 3
+   },
+   "main_cluster": "RC-9",
+   "orders_feb": 4930,
+   "reviews_feb": 260,
+   "special_neg_rate": 0.3846,
+   "return_rate": 0.0203,
+   "refund_dom_cny": 480.8,
+   "rv_all": 17,
+   "ret_all": 46,
+   "tk_all": 19,
+   "jan_dom_neg": 1,
+   "jan_dom_ret": 1
+  },
+  {
+   "sku": "NB-DB02",
+   "name": "夜用纸尿裤·长夜款",
+   "cat": "纸尿裤",
+   "sup": "SUP-06",
+   "sup_name": "青岛蓝海包装制品有限公司",
+   "de": [],
+   "channels_n": 12,
+   "review_dom": 1,
+   "return_dom": 0,
+   "ticket_dom": 1,
+   "dom_total": 2,
+   "cluster_dist": {
+    "RC-9": 2
+   },
+   "main_cluster": "RC-9",
+   "orders_feb": 9820,
+   "reviews_feb": 830,
+   "special_neg_rate": 0.1205,
+   "return_rate": 0.0,
+   "refund_dom_cny": 0,
+   "rv_all": 54,
+   "ret_all": 102,
+   "tk_all": 38,
+   "jan_dom_neg": 1,
+   "jan_dom_ret": 0
+  },
+  {
+   "sku": "MB-300",
+   "name": "安全提篮·睡眠版",
+   "cat": "出行安全",
+   "sup": "SUP-04",
+   "sup_name": "苏州精工母婴用品有限公司",
+   "de": [],
+   "channels_n": 10,
+   "review_dom": 0,
+   "return_dom": 0,
+   "ticket_dom": 1,
+   "dom_total": 1,
+   "cluster_dist": {
+    "RC-9": 1
+   },
+   "main_cluster": "RC-9",
+   "orders_feb": 2790,
+   "reviews_feb": 250,
+   "special_neg_rate": 0.0,
+   "return_rate": 0.0,
+   "refund_dom_cny": 0,
+   "rv_all": 15,
+   "ret_all": 30,
+   "tk_all": 10,
+   "jan_dom_neg": 0,
+   "jan_dom_ret": 0
+  },
+  {
+   "sku": "FW-80",
+   "name": "婴儿湿巾·80抽装",
+   "cat": "耗材",
+   "sup": "SUP-06",
+   "sup_name": "青岛蓝海包装制品有限公司",
+   "de": [],
+   "channels_n": 12,
+   "review_dom": 0,
+   "return_dom": 1,
+   "ticket_dom": 0,
+   "dom_total": 1,
+   "cluster_dist": {
+    "RC-9": 1
+   },
+   "main_cluster": "RC-9",
+   "orders_feb": 8620,
+   "reviews_feb": 520,
+   "special_neg_rate": 0.0,
+   "return_rate": 0.0116,
+   "refund_dom_cny": 574.05,
+   "rv_all": 39,
+   "ret_all": 98,
+   "tk_all": 33,
+   "jan_dom_neg": 0,
+   "jan_dom_ret": 1
+  },
+  {
+   "sku": "BB-1100",
+   "name": "双人婴儿推车·龙凤胎",
+   "cat": "出行",
+   "sup": "SUP-04",
+   "sup_name": "苏州精工母婴用品有限公司",
+   "de": [],
+   "channels_n": 10,
+   "review_dom": 0,
+   "return_dom": 0,
+   "ticket_dom": 1,
+   "dom_total": 1,
+   "cluster_dist": {
+    "RC-9": 1
+   },
+   "main_cluster": "RC-9",
+   "orders_feb": 2830,
+   "reviews_feb": 130,
+   "special_neg_rate": 0.0,
+   "return_rate": 0.0,
+   "refund_dom_cny": 0,
+   "rv_all": 6,
+   "ret_all": 25,
+   "tk_all": 9,
+   "jan_dom_neg": 0,
+   "jan_dom_ret": 0
+  },
+  {
+   "sku": "CM-50",
+   "name": "护臀膏·氧化锌修护",
+   "cat": "洗护",
+   "sup": "SUP-08",
+   "sup_name": "上海美沐日化有限公司",
+   "de": [],
+   "channels_n": 12,
+   "review_dom": 0,
+   "return_dom": 0,
+   "ticket_dom": 0,
+   "dom_total": 0,
+   "cluster_dist": {},
+   "main_cluster": null,
+   "orders_feb": 3430,
+   "reviews_feb": 210,
+   "special_neg_rate": 0.0,
+   "return_rate": 0.0,
+   "refund_dom_cny": 0,
+   "rv_all": 12,
+   "ret_all": 42,
+   "tk_all": 18,
+   "jan_dom_neg": 0,
+   "jan_dom_ret": 0
+  },
+  {
+   "sku": "YC-06",
+   "name": "婴儿纯棉帽·新生儿",
+   "cat": "服饰",
+   "sup": "SUP-02",
+   "sup_name": "佛山婴棉家纺有限公司",
+   "de": [],
+   "channels_n": 14,
+   "review_dom": 0,
+   "return_dom": 0,
+   "ticket_dom": 0,
+   "dom_total": 0,
+   "cluster_dist": {},
+   "main_cluster": null,
+   "orders_feb": 2440,
+   "reviews_feb": 150,
+   "special_neg_rate": 0.0,
+   "return_rate": 0.0,
+   "refund_dom_cny": 0,
+   "rv_all": 10,
+   "ret_all": 37,
+   "tk_all": 9,
+   "jan_dom_neg": 0,
+   "jan_dom_ret": 0
+  }
+ ],
+ "suppliers": {
+  "SUP-01": {
+   "name": "杭州恒彩纺织有限公司",
+   "dom_voc": 153,
+   "sku_count": 4,
+   "defect_skus": [
+    "CP-01",
+    "MP-60",
+    "BS-401"
+   ]
+  },
+  "SUP-02": {
+   "name": "佛山婴棉家纺有限公司",
+   "dom_voc": 349,
+   "sku_count": 4,
+   "defect_skus": [
+    "YC-01",
+    "YC-02",
+    "HT-01"
+   ]
+  },
+  "SUP-03": {
+   "name": "宁波海川塑胶制品有限公司",
+   "dom_voc": 173,
+   "sku_count": 3,
+   "defect_skus": [
+    "BF-150",
+    "FM-02",
+    "SC-250"
+   ]
+  },
+  "SUP-04": {
+   "name": "苏州精工母婴用品有限公司",
+   "dom_voc": 173,
+   "sku_count": 5,
+   "defect_skus": [
+    "CS-200",
+    "BB-Rain",
+    "BB-1000"
+   ]
+  },
+  "SUP-05": {
+   "name": "义乌童乐制衣有限公司",
+   "dom_voc": 462,
+   "sku_count": 7,
+   "defect_skus": [
+    "SH-01",
+    "YC-04",
+    "SW-01",
+    "SW-02",
+    "SW-03",
+    "SW-60",
+    "TK-100"
+   ]
+  },
+  "SUP-06": {
+   "name": "青岛蓝海包装制品有限公司",
+   "dom_voc": 269,
+   "sku_count": 4,
+   "defect_skus": [
+    "NB-DB01",
+    "NB-Pull"
+   ]
+  },
+  "SUP-07": {
+   "name": "东莞智创电子科技有限公司",
+   "dom_voc": 46,
+   "sku_count": 1,
+   "defect_skus": [
+    "PT-03"
+   ]
+  },
+  "SUP-08": {
+   "name": "上海美沐日化有限公司",
+   "dom_voc": 53,
+   "sku_count": 2,
+   "defect_skus": [
+    "BS-300"
+   ]
+  }
+ },
+ "findings": {
+  "top_cluster": {
+   "id": "RC-1",
+   "name": "尺码表标注错误（供应商尺码对照失真）",
+   "total": 456,
+   "share_pct": 26.67
+  },
+  "top_sku": {
+   "sku": "YC-01",
+   "name": "婴儿连体衣·A类纯棉",
+   "dom_total": 210,
+   "main_cluster": "RC-3"
+  },
+  "top_supplier": {
+   "sup": "SUP-02",
+   "name": "佛山婴棉家纺有限公司",
+   "dom_voc": 349
+  }
+ },
+ "rule_reference": {
+  "d1_keywords_count": 83,
+  "sub_themes": [
+   "T-SIZE-NUM",
+   "T-SIZE-REF",
+   "T-FABRIC",
+   "T-IMAGE-COLOR",
+   "T-CHANNEL",
+   "T-PARAM"
+  ],
+  "clusters": [
+   "RC-1",
+   "RC-2",
+   "RC-3",
+   "RC-4",
+   "RC-5",
+   "RC-9"
+  ],
+  "domain_return_l1": [
+   "图片与实物色差不符",
+   "尺码偏差",
+   "描述与实物不符"
+  ],
+  "domain_ticket_types": [
+   "尺码咨询",
+   "尺码退换诉求",
+   "描述不符投诉",
+   "描述与实物咨询",
+   "色差与图片投诉"
+  ]
+ }
+}

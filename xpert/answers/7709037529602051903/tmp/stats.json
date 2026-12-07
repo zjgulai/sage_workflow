@@ -1,0 +1,133 @@
+{
+  "tid": "7709037529602051903",
+  "entity": "棉朵BloomBaby",
+  "generated": "2026-10-01",
+  "tickets": 120,
+  "period_days": 60,
+  "categories": 8,
+  "reasons": 6,
+  "channels": 4,
+  "rules": 12,
+  "paths": 4,
+  "customers": 120,
+  "total_req_amount": 28382.4,
+  "total_refund_amount": 10038.09,
+  "total_goods_amount": 28382.4,
+  "refund_rate": 0.353673,
+  "hit_count": 111,
+  "fallback_count": 9,
+  "hit_rate": 0.925,
+  "fallback_rate": 0.075,
+  "rule_counts": {
+    "R01": 16,
+    "R02": 8,
+    "R03": 6,
+    "R04": 10,
+    "R05": 5,
+    "R06": 6,
+    "R07": 8,
+    "R08": 10,
+    "R09": 18,
+    "R10": 14,
+    "R11": 10,
+    "R12": 9
+  },
+  "path_counts": {
+    "RETURN_REFUND": 51,
+    "EXCHANGE": 10,
+    "REPAIR": 14,
+    "REJECT": 45
+  },
+  "cat_counts": {
+    "DIAPER": 12,
+    "CARE": 20,
+    "FEED": 18,
+    "SLEEP": 11,
+    "APPAREL": 19,
+    "TOY": 17,
+    "MATER": 6,
+    "GEAR": 17
+  },
+  "reason_counts": {
+    "QUALITY": 22,
+    "WRONG_ITEM": 33,
+    "SIZE_FIT": 18,
+    "CHANGE_MIND": 22,
+    "EXPIRED": 9,
+    "OTHER": 16
+  },
+  "channel_counts": {
+    "APP": 43,
+    "MINIPROG": 40,
+    "FLAGSHIP": 26,
+    "STORE": 11
+  },
+  "histband_counts": {
+    "0次": 31,
+    "1次": 43,
+    "2次": 30,
+    "3次": 6,
+    "4次及以上": 10
+  },
+  "hitn_dist": {
+    "0": 9,
+    "1": 98,
+    "2": 13
+  },
+  "double_hit_count": 13,
+  "combo_total": 48,
+  "combo_covered": 48,
+  "combo_uncovered": [],
+  "combo_rate": 1.0,
+  "boundary_cases": 15,
+  "rounding_case": {
+    "rid": "RMA-0089",
+    "req": 50.05,
+    "refund": 45.05
+  },
+  "attachments": [
+    "附件01_退换货规则匹配任务总账.xlsx",
+    "附件02_退换货处理政策条款.xlsx",
+    "附件03_退换货申请单明细台账.xlsx",
+    "附件04_商品品类与客户档案.xlsx",
+    "附件05_退换货规则匹配与分流判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_退换货规则匹配与分流核算底稿.xlsx",
+  "assertions": {
+    "tickets_eq_120": true,
+    "rules_eq_12": true,
+    "paths_eq_4": true,
+    "hit_count_eq_111": true,
+    "fallback_eq_9": true,
+    "hit_rate_ge_90": true,
+    "fallback_le_10": true,
+    "all_rules_hit": true,
+    "all_paths_hit": true,
+    "all_cats_hit": true,
+    "all_reasons_hit": true,
+    "req_eq_goods": true,
+    "amount_identity": true,
+    "rule_layer_req_eq_total": true,
+    "path_layer_req_eq_total": true,
+    "cat_layer_req_eq_total": true,
+    "reason_layer_req_eq_total": true,
+    "channel_layer_req_eq_total": true,
+    "histband_layer_req_eq_total": true,
+    "rule_layer_refund_eq_total": true,
+    "path_layer_refund_eq_total": true,
+    "mx_count_eq_total": true,
+    "boundary_all_pass": true,
+    "rounding_refund_45_05": true,
+    "fallback_only_dc_quality": true,
+    "hitn_max_2": true,
+    "period_days_eq_60": true,
+    "first_last_day_present": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 1226,
+    "cached_formula_nodes": 1226,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

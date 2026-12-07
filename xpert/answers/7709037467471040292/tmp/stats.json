@@ -1,0 +1,1392 @@
+{
+  "tid": "7709037467471040292",
+  "scenario": "棉朵BloomBaby 2026Q1数据问题工单季度关闭跟踪台账",
+  "brand": "棉朵BloomBaby",
+  "company": "棉朵（上海）母婴科技有限公司",
+  "base_date": "2026-03-31",
+  "quarter": "2026Q1",
+  "caliber": "季度在册工单关闭跟踪口径；逾期为SLA派生标记，不是状态",
+  "rules": {
+    "resolution_days": {
+      "P0": 7,
+      "P1": 15,
+      "P2": 30
+    },
+    "claim_workdays": {
+      "P0": 1,
+      "P1": 1,
+      "P2": 2
+    },
+    "accept_workdays": {
+      "P0": 2,
+      "P1": 3,
+      "P2": 5
+    },
+    "recurrence_days": {
+      "P0": 3,
+      "P1": 5,
+      "P2": 7
+    },
+    "recurrence_signature_threshold": 0.9
+  },
+  "ticket_count": 24,
+  "status_distribution": {
+    "已关闭": 10,
+    "处理中": 5,
+    "待验收": 4,
+    "待认领": 2,
+    "复发重开": 3
+  },
+  "priority_distribution": {
+    "P0": 6,
+    "P1": 9,
+    "P2": 9
+  },
+  "domain_distribution": {
+    "订单交易": 5,
+    "库存履约": 5,
+    "财务结算": 4,
+    "商品主数据": 4,
+    "会员客户": 3,
+    "营销投放": 3
+  },
+  "rootcause_distribution": {
+    "接口/调度作业失败": 5,
+    "源系统字段变更": 4,
+    "口径规则缺失/冲突": 4,
+    "主数据重复/错码": 4,
+    "权限/配置错误": 3,
+    "手工录入/补数错误": 2,
+    "第三方返回延迟/限流": 2
+  },
+  "rootcause_detail": {
+    "源系统字段变更": {
+      "total": 4,
+      "closed": 1,
+      "active": 3,
+      "recurrence": 3,
+      "active_overdue": 3,
+      "tickets": [
+        "DQ-2026-002",
+        "DQ-2026-007",
+        "DQ-2026-013",
+        "DQ-2026-018"
+      ]
+    },
+    "接口/调度作业失败": {
+      "total": 5,
+      "closed": 1,
+      "active": 4,
+      "recurrence": 1,
+      "active_overdue": 2,
+      "tickets": [
+        "DQ-2026-001",
+        "DQ-2026-006",
+        "DQ-2026-011",
+        "DQ-2026-017",
+        "DQ-2026-020"
+      ]
+    },
+    "口径规则缺失/冲突": {
+      "total": 4,
+      "closed": 1,
+      "active": 3,
+      "recurrence": 0,
+      "active_overdue": 1,
+      "tickets": [
+        "DQ-2026-003",
+        "DQ-2026-009",
+        "DQ-2026-015",
+        "DQ-2026-023"
+      ]
+    },
+    "主数据重复/错码": {
+      "total": 4,
+      "closed": 2,
+      "active": 2,
+      "recurrence": 1,
+      "active_overdue": 2,
+      "tickets": [
+        "DQ-2026-004",
+        "DQ-2026-012",
+        "DQ-2026-016",
+        "DQ-2026-021"
+      ]
+    },
+    "权限/配置错误": {
+      "total": 3,
+      "closed": 3,
+      "active": 0,
+      "recurrence": 0,
+      "active_overdue": 0,
+      "tickets": [
+        "DQ-2026-005",
+        "DQ-2026-014",
+        "DQ-2026-022"
+      ]
+    },
+    "手工录入/补数错误": {
+      "total": 2,
+      "closed": 0,
+      "active": 2,
+      "recurrence": 0,
+      "active_overdue": 1,
+      "tickets": [
+        "DQ-2026-008",
+        "DQ-2026-024"
+      ]
+    },
+    "第三方返回延迟/限流": {
+      "total": 2,
+      "closed": 2,
+      "active": 0,
+      "recurrence": 0,
+      "active_overdue": 0,
+      "tickets": [
+        "DQ-2026-010",
+        "DQ-2026-019"
+      ]
+    }
+  },
+  "sla": {
+    "closed_count": 10,
+    "achieved_count": 8,
+    "achieved_ticket_ids": [
+      "DQ-2026-001",
+      "DQ-2026-005",
+      "DQ-2026-007",
+      "DQ-2026-010",
+      "DQ-2026-014",
+      "DQ-2026-016",
+      "DQ-2026-019",
+      "DQ-2026-022"
+    ],
+    "missed_ticket_ids": [
+      "DQ-2026-003",
+      "DQ-2026-012"
+    ],
+    "attainment_rate": 0.8,
+    "active_count": 14,
+    "active_overdue_count": 9,
+    "active_overdue_ticket_ids": [
+      "DQ-2026-002",
+      "DQ-2026-004",
+      "DQ-2026-006",
+      "DQ-2026-013",
+      "DQ-2026-015",
+      "DQ-2026-017",
+      "DQ-2026-018",
+      "DQ-2026-021",
+      "DQ-2026-024"
+    ],
+    "claim_evaluated_count": 22,
+    "claim_on_time_count": 21,
+    "claim_on_time_rate": 0.9545,
+    "detail": {
+      "DQ-2026-001": {
+        "status": "已关闭",
+        "priority": "P0",
+        "resolution_due": "2026-01-12",
+        "claim_due": "2026-01-06",
+        "acceptance_due": "2026-01-13",
+        "recurrence_due": "—",
+        "control_deadline": "—",
+        "signed_days": null,
+        "is_overdue": false,
+        "sla_result": "按期关闭"
+      },
+      "DQ-2026-002": {
+        "status": "处理中",
+        "priority": "P1",
+        "resolution_due": "2026-03-17",
+        "claim_due": "2026-03-03",
+        "acceptance_due": "—",
+        "recurrence_due": "—",
+        "control_deadline": "2026-03-17",
+        "signed_days": 14,
+        "is_overdue": true,
+        "sla_result": "—"
+      },
+      "DQ-2026-003": {
+        "status": "已关闭",
+        "priority": "P1",
+        "resolution_due": "2026-01-27",
+        "claim_due": "2026-01-13",
+        "acceptance_due": "2026-02-02",
+        "recurrence_due": "—",
+        "control_deadline": "—",
+        "signed_days": null,
+        "is_overdue": false,
+        "sla_result": "逾期关闭3天"
+      },
+      "DQ-2026-004": {
+        "status": "待验收",
+        "priority": "P1",
+        "resolution_due": "2026-03-24",
+        "claim_due": "2026-03-10",
+        "acceptance_due": "2026-03-26",
+        "recurrence_due": "—",
+        "control_deadline": "2026-03-24",
+        "signed_days": 7,
+        "is_overdue": true,
+        "sla_result": "—"
+      },
+      "DQ-2026-005": {
+        "status": "已关闭",
+        "priority": "P2",
+        "resolution_due": "2026-02-14",
+        "claim_due": "2026-01-19",
+        "acceptance_due": "2026-02-13",
+        "recurrence_due": "—",
+        "control_deadline": "—",
+        "signed_days": null,
+        "is_overdue": false,
+        "sla_result": "按期关闭"
+      },
+      "DQ-2026-006": {
+        "status": "处理中",
+        "priority": "P0",
+        "resolution_due": "2026-03-11",
+        "claim_due": "2026-03-05",
+        "acceptance_due": "2026-03-17",
+        "recurrence_due": "—",
+        "control_deadline": "2026-03-11",
+        "signed_days": 20,
+        "is_overdue": true,
+        "sla_result": "—"
+      },
+      "DQ-2026-007": {
+        "status": "已关闭",
+        "priority": "P1",
+        "resolution_due": "2026-02-04",
+        "claim_due": "2026-01-21",
+        "acceptance_due": "2026-02-04",
+        "recurrence_due": "2026-02-15",
+        "control_deadline": "—",
+        "signed_days": null,
+        "is_overdue": false,
+        "sla_result": "首次按期；复发修复按期"
+      },
+      "DQ-2026-008": {
+        "status": "待认领",
+        "priority": "P2",
+        "resolution_due": "2026-04-29",
+        "claim_due": "2026-04-01",
+        "acceptance_due": "—",
+        "recurrence_due": "—",
+        "control_deadline": "2026-04-01",
+        "signed_days": -1,
+        "is_overdue": false,
+        "sla_result": "—"
+      },
+      "DQ-2026-009": {
+        "status": "待验收",
+        "priority": "P1",
+        "resolution_due": "2026-04-02",
+        "claim_due": "2026-03-19",
+        "acceptance_due": "2026-04-02",
+        "recurrence_due": "—",
+        "control_deadline": "2026-04-02",
+        "signed_days": -2,
+        "is_overdue": false,
+        "sla_result": "—"
+      },
+      "DQ-2026-010": {
+        "status": "已关闭",
+        "priority": "P2",
+        "resolution_due": "2026-02-25",
+        "claim_due": "2026-01-28",
+        "acceptance_due": "2026-02-23",
+        "recurrence_due": "—",
+        "control_deadline": "—",
+        "signed_days": null,
+        "is_overdue": false,
+        "sla_result": "按期关闭"
+      },
+      "DQ-2026-011": {
+        "status": "处理中",
+        "priority": "P2",
+        "resolution_due": "2026-04-22",
+        "claim_due": "2026-03-25",
+        "acceptance_due": "—",
+        "recurrence_due": "—",
+        "control_deadline": "2026-04-22",
+        "signed_days": -22,
+        "is_overdue": false,
+        "sla_result": "—"
+      },
+      "DQ-2026-012": {
+        "status": "已关闭",
+        "priority": "P1",
+        "resolution_due": "2026-02-17",
+        "claim_due": "2026-02-03",
+        "acceptance_due": "2026-02-24",
+        "recurrence_due": "—",
+        "control_deadline": "—",
+        "signed_days": null,
+        "is_overdue": false,
+        "sla_result": "逾期关闭3天"
+      },
+      "DQ-2026-013": {
+        "status": "复发重开",
+        "priority": "P0",
+        "resolution_due": "2026-02-17",
+        "claim_due": "2026-02-11",
+        "acceptance_due": "2026-02-17",
+        "recurrence_due": "2026-03-29",
+        "control_deadline": "2026-03-29",
+        "signed_days": 2,
+        "is_overdue": true,
+        "sla_result": "—"
+      },
+      "DQ-2026-014": {
+        "status": "已关闭",
+        "priority": "P2",
+        "resolution_due": "2026-03-08",
+        "claim_due": "2026-02-10",
+        "acceptance_due": "2026-03-06",
+        "recurrence_due": "—",
+        "control_deadline": "—",
+        "signed_days": null,
+        "is_overdue": false,
+        "sla_result": "按期关闭"
+      },
+      "DQ-2026-015": {
+        "status": "待验收",
+        "priority": "P1",
+        "resolution_due": "2026-03-25",
+        "claim_due": "2026-03-11",
+        "acceptance_due": "2026-04-02",
+        "recurrence_due": "—",
+        "control_deadline": "2026-03-25",
+        "signed_days": 6,
+        "is_overdue": true,
+        "sla_result": "—"
+      },
+      "DQ-2026-016": {
+        "status": "已关闭",
+        "priority": "P2",
+        "resolution_due": "2026-02-27",
+        "claim_due": "2026-01-30",
+        "acceptance_due": "2026-02-27",
+        "recurrence_due": "2026-03-12",
+        "control_deadline": "—",
+        "signed_days": null,
+        "is_overdue": false,
+        "sla_result": "首次按期；复发修复按期"
+      },
+      "DQ-2026-017": {
+        "status": "处理中",
+        "priority": "P0",
+        "resolution_due": "2026-03-23",
+        "claim_due": "2026-03-17",
+        "acceptance_due": "—",
+        "recurrence_due": "—",
+        "control_deadline": "2026-03-23",
+        "signed_days": 8,
+        "is_overdue": true,
+        "sla_result": "—"
+      },
+      "DQ-2026-018": {
+        "status": "复发重开",
+        "priority": "P1",
+        "resolution_due": "2026-03-05",
+        "claim_due": "2026-02-19",
+        "acceptance_due": "2026-03-04",
+        "recurrence_due": "2026-03-30",
+        "control_deadline": "2026-03-30",
+        "signed_days": 1,
+        "is_overdue": true,
+        "sla_result": "—"
+      },
+      "DQ-2026-019": {
+        "status": "已关闭",
+        "priority": "P2",
+        "resolution_due": "2026-03-22",
+        "claim_due": "2026-02-24",
+        "acceptance_due": "2026-03-20",
+        "recurrence_due": "—",
+        "control_deadline": "—",
+        "signed_days": null,
+        "is_overdue": false,
+        "sla_result": "按期关闭"
+      },
+      "DQ-2026-020": {
+        "status": "复发重开",
+        "priority": "P0",
+        "resolution_due": "2026-03-12",
+        "claim_due": "2026-03-06",
+        "acceptance_due": "2026-03-12",
+        "recurrence_due": "2026-03-31",
+        "control_deadline": "2026-03-31",
+        "signed_days": 0,
+        "is_overdue": false,
+        "sla_result": "—"
+      },
+      "DQ-2026-021": {
+        "status": "处理中",
+        "priority": "P1",
+        "resolution_due": "2026-03-27",
+        "claim_due": "2026-03-13",
+        "acceptance_due": "—",
+        "recurrence_due": "—",
+        "control_deadline": "2026-03-27",
+        "signed_days": 4,
+        "is_overdue": true,
+        "sla_result": "—"
+      },
+      "DQ-2026-022": {
+        "status": "已关闭",
+        "priority": "P2",
+        "resolution_due": "2026-03-26",
+        "claim_due": "2026-02-26",
+        "acceptance_due": "2026-03-25",
+        "recurrence_due": "—",
+        "control_deadline": "—",
+        "signed_days": null,
+        "is_overdue": false,
+        "sla_result": "按期关闭"
+      },
+      "DQ-2026-023": {
+        "status": "待验收",
+        "priority": "P2",
+        "resolution_due": "2026-04-24",
+        "claim_due": "2026-03-27",
+        "acceptance_due": "2026-04-07",
+        "recurrence_due": "—",
+        "control_deadline": "2026-04-07",
+        "signed_days": -7,
+        "is_overdue": false,
+        "sla_result": "—"
+      },
+      "DQ-2026-024": {
+        "status": "待认领",
+        "priority": "P0",
+        "resolution_due": "2026-04-03",
+        "claim_due": "2026-03-30",
+        "acceptance_due": "—",
+        "recurrence_due": "—",
+        "control_deadline": "2026-03-30",
+        "signed_days": 1,
+        "is_overdue": true,
+        "sla_result": "—"
+      }
+    }
+  },
+  "supervision": {
+    "distribution": {
+      "—": 10,
+      "A-红色": 6,
+      "B-橙色": 3,
+      "C-黄色": 3,
+      "D-蓝色": 2
+    },
+    "detail": {
+      "DQ-2026-002": {
+        "level": "A-红色",
+        "action": "当日升级数据治理负责人+业务负责人联合督办，24小时内提交纠偏方案，次日复核",
+        "stage": "关闭SLA逾期14天"
+      },
+      "DQ-2026-004": {
+        "level": "B-橙色",
+        "action": "48小时内专项督办，数据治理办公室周会点名并冻结关闭申请",
+        "stage": "关闭SLA逾期7天；验收SLA逾期5天"
+      },
+      "DQ-2026-006": {
+        "level": "A-红色",
+        "action": "当日升级数据治理负责人+业务负责人联合督办，24小时内提交纠偏方案，次日复核",
+        "stage": "关闭SLA逾期20天"
+      },
+      "DQ-2026-008": {
+        "level": "C-黄色",
+        "action": "黄色预警，责任组长每日跟进并在台账登记倒计时",
+        "stage": "认领SLA剩余1天"
+      },
+      "DQ-2026-009": {
+        "level": "C-黄色",
+        "action": "黄色预警，责任组长每日跟进并在台账登记倒计时",
+        "stage": "关闭SLA剩余2天；验收SLA剩余2天"
+      },
+      "DQ-2026-011": {
+        "level": "D-蓝色",
+        "action": "常规跟踪，周报复核",
+        "stage": "关闭SLA剩余22天"
+      },
+      "DQ-2026-013": {
+        "level": "A-红色",
+        "action": "当日升级数据治理负责人+业务负责人联合督办，24小时内提交纠偏方案，次日复核",
+        "stage": "复发处置SLA逾期2天"
+      },
+      "DQ-2026-015": {
+        "level": "B-橙色",
+        "action": "48小时内专项督办，数据治理办公室周会点名并冻结关闭申请",
+        "stage": "关闭SLA逾期6天；验收SLA剩余2天"
+      },
+      "DQ-2026-017": {
+        "level": "A-红色",
+        "action": "当日升级数据治理负责人+业务负责人联合督办，24小时内提交纠偏方案，次日复核",
+        "stage": "关闭SLA逾期8天"
+      },
+      "DQ-2026-018": {
+        "level": "A-红色",
+        "action": "当日升级数据治理负责人+业务负责人联合督办，24小时内提交纠偏方案，次日复核",
+        "stage": "复发处置SLA逾期1天"
+      },
+      "DQ-2026-020": {
+        "level": "B-橙色",
+        "action": "48小时内专项督办，数据治理办公室周会点名并冻结关闭申请",
+        "stage": "复发处置SLA今日到期"
+      },
+      "DQ-2026-021": {
+        "level": "C-黄色",
+        "action": "黄色预警，责任组长每日跟进并在台账登记倒计时",
+        "stage": "关闭SLA逾期4天"
+      },
+      "DQ-2026-023": {
+        "level": "D-蓝色",
+        "action": "常规跟踪，周报复核",
+        "stage": "关闭SLA剩余24天；验收SLA剩余7天"
+      },
+      "DQ-2026-024": {
+        "level": "A-红色",
+        "action": "当日升级数据治理负责人+业务负责人联合督办，24小时内提交纠偏方案，次日复核",
+        "stage": "认领SLA逾期1天"
+      }
+    }
+  },
+  "acceptance": {
+    "return_event_count": 7,
+    "tickets_with_returns": 5,
+    "return_events": [
+      {
+        "ticket": "DQ-2026-003",
+        "round": 1,
+        "submit": "2026-01-23",
+        "date": "2026-01-26",
+        "reason": "部分退款场景未覆盖",
+        "missing": "缺少部分退款手续费回冲样例与凭证号映射"
+      },
+      {
+        "ticket": "DQ-2026-004",
+        "round": 1,
+        "submit": "2026-03-18",
+        "date": "2026-03-20",
+        "reason": "合并范围遗漏捆绑装SKU",
+        "missing": "缺少捆绑装条码映射与库存回滚说明"
+      },
+      {
+        "ticket": "DQ-2026-006",
+        "round": 1,
+        "submit": "2026-03-13",
+        "date": "2026-03-17",
+        "reason": "修复只覆盖增量，不覆盖历史重复",
+        "missing": "缺少3月1~10日重复在途核销明细"
+      },
+      {
+        "ticket": "DQ-2026-012",
+        "round": 1,
+        "submit": "2026-02-10",
+        "date": "2026-02-12",
+        "reason": "仅修正德国站，法国/意大利站遗漏",
+        "missing": "缺少FR/IT站点税率码对照表"
+      },
+      {
+        "ticket": "DQ-2026-012",
+        "round": 2,
+        "submit": "2026-02-16",
+        "date": "2026-02-18",
+        "reason": "红冲凭证与原始发票号未完全关联",
+        "missing": "缺少红冲凭证号映射清单"
+      },
+      {
+        "ticket": "DQ-2026-015",
+        "round": 1,
+        "submit": "2026-03-18",
+        "date": "2026-03-20",
+        "reason": "EUR渠道仍按结算日汇率计算",
+        "missing": "缺少EUR订单入账日汇率映射"
+      },
+      {
+        "ticket": "DQ-2026-015",
+        "round": 2,
+        "submit": "2026-03-23",
+        "date": "2026-03-25",
+        "reason": "汇兑损益与毛利调整混列",
+        "missing": "缺少汇兑损益单列凭证号"
+      }
+    ],
+    "pending_acceptance": [
+      "DQ-2026-004",
+      "DQ-2026-009",
+      "DQ-2026-015",
+      "DQ-2026-023"
+    ],
+    "acceptance_overdue": {
+      "DQ-2026-004": 5
+    },
+    "conclusions": {
+      "DQ-2026-001": "验收通过后关闭；按期关闭",
+      "DQ-2026-002": "—",
+      "DQ-2026-003": "验收通过后关闭（曾退回1次）；逾期关闭3天",
+      "DQ-2026-004": "已退回1次，复审中",
+      "DQ-2026-005": "验收通过后关闭；按期关闭",
+      "DQ-2026-006": "验收退回1次后返工中",
+      "DQ-2026-007": "验收通过后关闭；首次按期；复发修复按期",
+      "DQ-2026-008": "—",
+      "DQ-2026-009": "首次验收中",
+      "DQ-2026-010": "验收通过后关闭；按期关闭",
+      "DQ-2026-011": "—",
+      "DQ-2026-012": "验收通过后关闭（曾退回2次）；逾期关闭3天",
+      "DQ-2026-013": "原关闭结论失效，复发根因复核中，需重新验收",
+      "DQ-2026-014": "验收通过后关闭；按期关闭",
+      "DQ-2026-015": "已退回2次，复审中",
+      "DQ-2026-016": "验收通过后关闭；首次按期；复发修复按期",
+      "DQ-2026-017": "—",
+      "DQ-2026-018": "原关闭结论失效，复发根因复核中，需重新验收",
+      "DQ-2026-019": "验收通过后关闭；按期关闭",
+      "DQ-2026-020": "原关闭结论失效，复发根因复核中，需重新验收",
+      "DQ-2026-021": "—",
+      "DQ-2026-022": "验收通过后关闭；按期关闭",
+      "DQ-2026-023": "首次验收中",
+      "DQ-2026-024": "—"
+    }
+  },
+  "recurrence": {
+    "case_count": 5,
+    "case_ticket_ids": [
+      "DQ-2026-007",
+      "DQ-2026-013",
+      "DQ-2026-016",
+      "DQ-2026-018",
+      "DQ-2026-020"
+    ],
+    "current_reopened": 3,
+    "reclosed_after_recurrence": 2,
+    "ever_closed_count": 13,
+    "recurrence_rate": 0.3846,
+    "detail": {
+      "DQ-2026-007": {
+        "first_close": "2026-02-02",
+        "reopen": "2026-02-10",
+        "close": "2026-02-15",
+        "status": "已关闭",
+        "signature": 0.94,
+        "reason": "首次修复只处理CRM实时同步，未覆盖批量导入会员的合并映射",
+        "rootcause": "源系统字段变更"
+      },
+      "DQ-2026-013": {
+        "first_close": "2026-02-16",
+        "reopen": "2026-03-26",
+        "close": null,
+        "status": "复发重开",
+        "signature": 0.96,
+        "reason": "首次修复覆盖US站，DE/UK站枚举别名表未同步，复发签名一致率0.96",
+        "rootcause": "源系统字段变更"
+      },
+      "DQ-2026-016": {
+        "first_close": "2026-02-25",
+        "reopen": "2026-03-05",
+        "close": "2026-03-11",
+        "status": "已关闭",
+        "signature": 0.91,
+        "reason": "合并主档完成但TikTok渠道别名表未同步，渠道同步任务再次写入旧编码",
+        "rootcause": "主数据重复/错码"
+      },
+      "DQ-2026-018": {
+        "first_close": "2026-03-03",
+        "reopen": "2026-03-25",
+        "close": null,
+        "status": "复发重开",
+        "signature": 0.93,
+        "reason": "首次修复未覆盖Shopify test consent字段映射，欧盟站点二次变更后复发",
+        "rootcause": "源系统字段变更"
+      },
+      "DQ-2026-020": {
+        "first_close": "2026-03-11",
+        "reopen": "2026-03-28",
+        "close": null,
+        "status": "复发重开",
+        "signature": 0.92,
+        "reason": "首次修复只锁定单仓任务，跨仓汇总任务仍可并发覆盖，复发签名一致率0.92",
+        "rootcause": "接口/调度作业失败"
+      }
+    }
+  },
+  "state_machine": {
+    "event_count": 101,
+    "invalid_transition_count": 0,
+    "valid_transitions": [
+      [
+        "处理中",
+        "待验收"
+      ],
+      [
+        "复发重开",
+        "处理中"
+      ],
+      [
+        "已关闭",
+        "复发重开"
+      ],
+      [
+        "待认领",
+        "处理中"
+      ],
+      [
+        "待验收",
+        "处理中"
+      ],
+      [
+        "待验收",
+        "已关闭"
+      ],
+      [
+        "登记",
+        "待认领"
+      ]
+    ],
+    "paths": {
+      "DQ-2026-001": "待认领 → 处理中 → 待验收 → 已关闭",
+      "DQ-2026-002": "待认领 → 处理中",
+      "DQ-2026-003": "待认领 → 处理中 → 待验收 → 处理中 → 待验收 → 已关闭",
+      "DQ-2026-004": "待认领 → 处理中 → 待验收 → 处理中 → 待验收",
+      "DQ-2026-005": "待认领 → 处理中 → 待验收 → 已关闭",
+      "DQ-2026-006": "待认领 → 处理中 → 待验收 → 处理中",
+      "DQ-2026-007": "待认领 → 处理中 → 待验收 → 已关闭 → 复发重开 → 处理中 → 待验收 → 已关闭",
+      "DQ-2026-008": "待认领",
+      "DQ-2026-009": "待认领 → 处理中 → 待验收",
+      "DQ-2026-010": "待认领 → 处理中 → 待验收 → 已关闭",
+      "DQ-2026-011": "待认领 → 处理中",
+      "DQ-2026-012": "待认领 → 处理中 → 待验收 → 处理中 → 待验收 → 处理中 → 待验收 → 已关闭",
+      "DQ-2026-013": "待认领 → 处理中 → 待验收 → 已关闭 → 复发重开",
+      "DQ-2026-014": "待认领 → 处理中 → 待验收 → 已关闭",
+      "DQ-2026-015": "待认领 → 处理中 → 待验收 → 处理中 → 待验收 → 处理中 → 待验收",
+      "DQ-2026-016": "待认领 → 处理中 → 待验收 → 已关闭 → 复发重开 → 处理中 → 待验收 → 已关闭",
+      "DQ-2026-017": "待认领 → 处理中",
+      "DQ-2026-018": "待认领 → 处理中 → 待验收 → 已关闭 → 复发重开",
+      "DQ-2026-019": "待认领 → 处理中 → 待验收 → 已关闭",
+      "DQ-2026-020": "待认领 → 处理中 → 待验收 → 已关闭 → 复发重开",
+      "DQ-2026-021": "待认领 → 处理中",
+      "DQ-2026-022": "待认领 → 处理中 → 待验收 → 已关闭",
+      "DQ-2026-023": "待认领 → 处理中 → 待验收",
+      "DQ-2026-024": "待认领"
+    }
+  },
+  "deliverable": {
+    "path": "2026Q1数据问题工单季度关闭跟踪台账.xlsx",
+    "formula_cache_cells": 97,
+    "formula_validation_errors": []
+  },
+  "tickets": {
+    "DQ-2026-001": {
+      "title": "OMS订单事实重复写入EDW导致GMV虚增",
+      "domain": "订单交易",
+      "system": "OMS→EDW订单链路",
+      "priority": "P0",
+      "status": "已关闭",
+      "rootcause": "接口/调度作业失败",
+      "created": "2026-01-05",
+      "claimed": "2026-01-05",
+      "submits": [
+        "2026-01-09"
+      ],
+      "returns": [],
+      "first_close": "2026-01-12",
+      "reopen": null,
+      "close": "2026-01-12",
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "—",
+      "overdue_days": null,
+      "escalation": "—",
+      "acceptance": "验收通过后关闭；按期关闭",
+      "sla_detail": "按期关闭"
+    },
+    "DQ-2026-002": {
+      "title": "WMS批次库存新增字段导致履约快照映射断链",
+      "domain": "库存履约",
+      "system": "WMS→EDW库存链路",
+      "priority": "P1",
+      "status": "处理中",
+      "rootcause": "源系统字段变更",
+      "created": "2026-03-02",
+      "claimed": "2026-03-03",
+      "submits": [],
+      "returns": [],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "2026-03-17",
+      "overdue_days": 14,
+      "escalation": "A-红色",
+      "acceptance": "—",
+      "sla_detail": "—"
+    },
+    "DQ-2026-003": {
+      "title": "退款手续费扣减口径缺失导致结算金额偏差",
+      "domain": "财务结算",
+      "system": "ERP财务结算",
+      "priority": "P1",
+      "status": "已关闭",
+      "rootcause": "口径规则缺失/冲突",
+      "created": "2026-01-12",
+      "claimed": "2026-01-13",
+      "submits": [
+        "2026-01-23",
+        "2026-01-28"
+      ],
+      "returns": [
+        [
+          "2026-01-26",
+          "部分退款场景未覆盖",
+          "缺少部分退款手续费回冲样例与凭证号映射"
+        ]
+      ],
+      "first_close": "2026-01-30",
+      "reopen": null,
+      "close": "2026-01-30",
+      "reopen_count": 0,
+      "return_count": 1,
+      "control_deadline": "—",
+      "overdue_days": null,
+      "escalation": "—",
+      "acceptance": "验收通过后关闭（曾退回1次）；逾期关闭3天",
+      "sla_detail": "逾期关闭3天"
+    },
+    "DQ-2026-004": {
+      "title": "同款SKU条码重复导致库存扣减串码",
+      "domain": "商品主数据",
+      "system": "MDM商品主数据",
+      "priority": "P1",
+      "status": "待验收",
+      "rootcause": "主数据重复/错码",
+      "created": "2026-03-09",
+      "claimed": "2026-03-09",
+      "submits": [
+        "2026-03-18",
+        "2026-03-23"
+      ],
+      "returns": [
+        [
+          "2026-03-20",
+          "合并范围遗漏捆绑装SKU",
+          "缺少捆绑装条码映射与库存回滚说明"
+        ]
+      ],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 1,
+      "control_deadline": "2026-03-24",
+      "overdue_days": 7,
+      "escalation": "B-橙色",
+      "acceptance": "已退回1次，复审中",
+      "sla_detail": "—"
+    },
+    "DQ-2026-005": {
+      "title": "取消单可见性权限配置错误导致订单虚占库存",
+      "domain": "订单交易",
+      "system": "OMS权限中心",
+      "priority": "P2",
+      "status": "已关闭",
+      "rootcause": "权限/配置错误",
+      "created": "2026-01-15",
+      "claimed": "2026-01-15",
+      "submits": [
+        "2026-02-06"
+      ],
+      "returns": [],
+      "first_close": "2026-02-10",
+      "reopen": null,
+      "close": "2026-02-10",
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "—",
+      "overdue_days": null,
+      "escalation": "—",
+      "acceptance": "验收通过后关闭；按期关闭",
+      "sla_detail": "按期关闭"
+    },
+    "DQ-2026-006": {
+      "title": "海外仓EDI库存回传重试非幂等导致在途重复",
+      "domain": "库存履约",
+      "system": "WMS/EDI网关",
+      "priority": "P0",
+      "status": "处理中",
+      "rootcause": "接口/调度作业失败",
+      "created": "2026-03-04",
+      "claimed": "2026-03-04",
+      "submits": [
+        "2026-03-13"
+      ],
+      "returns": [
+        [
+          "2026-03-17",
+          "修复只覆盖增量，不覆盖历史重复",
+          "缺少3月1~10日重复在途核销明细"
+        ]
+      ],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 1,
+      "control_deadline": "2026-03-11",
+      "overdue_days": 20,
+      "escalation": "A-红色",
+      "acceptance": "验收退回1次后返工中",
+      "sla_detail": "—"
+    },
+    "DQ-2026-007": {
+      "title": "CRM会员合并映射字段变更导致会员权益丢失",
+      "domain": "会员客户",
+      "system": "CRM→CDP会员链路",
+      "priority": "P1",
+      "status": "已关闭",
+      "rootcause": "源系统字段变更",
+      "created": "2026-01-20",
+      "claimed": "2026-01-20",
+      "submits": [
+        "2026-01-30"
+      ],
+      "returns": [],
+      "first_close": "2026-02-02",
+      "reopen": "2026-02-10",
+      "close": "2026-02-15",
+      "reopen_count": 1,
+      "return_count": 0,
+      "control_deadline": "—",
+      "overdue_days": null,
+      "escalation": "—",
+      "acceptance": "验收通过后关闭；首次按期；复发修复按期",
+      "sla_detail": "首次按期；复发修复按期"
+    },
+    "DQ-2026-008": {
+      "title": "手工补录退款单漏填渠道导致对账差",
+      "domain": "订单交易",
+      "system": "OMS手工补录台",
+      "priority": "P2",
+      "status": "待认领",
+      "rootcause": "手工录入/补数错误",
+      "created": "2026-03-30",
+      "claimed": "",
+      "submits": [],
+      "returns": [],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "2026-04-01",
+      "overdue_days": -1,
+      "escalation": "C-黄色",
+      "acceptance": "—",
+      "sla_detail": "—"
+    },
+    "DQ-2026-009": {
+      "title": "商品计量单位换算口径冲突导致销量汇总偏差",
+      "domain": "商品主数据",
+      "system": "MDM/BI指标层",
+      "priority": "P1",
+      "status": "待验收",
+      "rootcause": "口径规则缺失/冲突",
+      "created": "2026-03-18",
+      "claimed": "2026-03-18",
+      "submits": [
+        "2026-03-30"
+      ],
+      "returns": [],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "2026-04-02",
+      "overdue_days": -2,
+      "escalation": "C-黄色",
+      "acceptance": "首次验收中",
+      "sla_detail": "—"
+    },
+    "DQ-2026-010": {
+      "title": "TikTok广告花费接口延迟导致投放日报缺口",
+      "domain": "营销投放",
+      "system": "TikTok Open API→ADS",
+      "priority": "P2",
+      "status": "已关闭",
+      "rootcause": "第三方返回延迟/限流",
+      "created": "2026-01-26",
+      "claimed": "2026-01-27",
+      "submits": [
+        "2026-02-16"
+      ],
+      "returns": [],
+      "first_close": "2026-02-20",
+      "reopen": null,
+      "close": "2026-02-20",
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "—",
+      "overdue_days": null,
+      "escalation": "—",
+      "acceptance": "验收通过后关闭；按期关闭",
+      "sla_detail": "按期关闭"
+    },
+    "DQ-2026-011": {
+      "title": "分仓库存快照调度间歇失败导致可售库存滞后",
+      "domain": "库存履约",
+      "system": "WMS调度中心",
+      "priority": "P2",
+      "status": "处理中",
+      "rootcause": "接口/调度作业失败",
+      "created": "2026-03-23",
+      "claimed": "2026-03-24",
+      "submits": [],
+      "returns": [],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "2026-04-22",
+      "overdue_days": -22,
+      "escalation": "D-蓝色",
+      "acceptance": "—",
+      "sla_detail": "—"
+    },
+    "DQ-2026-012": {
+      "title": "发票税率主数据错码导致结算税额偏差",
+      "domain": "财务结算",
+      "system": "ERP发票主数据",
+      "priority": "P1",
+      "status": "已关闭",
+      "rootcause": "主数据重复/错码",
+      "created": "2026-02-02",
+      "claimed": "2026-02-02",
+      "submits": [
+        "2026-02-10",
+        "2026-02-16",
+        "2026-02-19"
+      ],
+      "returns": [
+        [
+          "2026-02-12",
+          "仅修正德国站，法国/意大利站遗漏",
+          "缺少FR/IT站点税率码对照表"
+        ],
+        [
+          "2026-02-18",
+          "红冲凭证与原始发票号未完全关联",
+          "缺少红冲凭证号映射清单"
+        ]
+      ],
+      "first_close": "2026-02-20",
+      "reopen": null,
+      "close": "2026-02-20",
+      "reopen_count": 0,
+      "return_count": 2,
+      "control_deadline": "—",
+      "overdue_days": null,
+      "escalation": "—",
+      "acceptance": "验收通过后关闭（曾退回2次）；逾期关闭3天",
+      "sla_detail": "逾期关闭3天"
+    },
+    "DQ-2026-013": {
+      "title": "Amazon退款状态枚举变更导致退款单漏同步",
+      "domain": "订单交易",
+      "system": "Amazon SP-API→OMS",
+      "priority": "P0",
+      "status": "复发重开",
+      "rootcause": "源系统字段变更",
+      "created": "2026-02-10",
+      "claimed": "2026-02-10",
+      "submits": [
+        "2026-02-13"
+      ],
+      "returns": [],
+      "first_close": "2026-02-16",
+      "reopen": "2026-03-26",
+      "close": null,
+      "reopen_count": 1,
+      "return_count": 0,
+      "control_deadline": "2026-03-29",
+      "overdue_days": 2,
+      "escalation": "A-红色",
+      "acceptance": "原关闭结论失效，复发根因复核中，需重新验收",
+      "sla_detail": "—"
+    },
+    "DQ-2026-014": {
+      "title": "会员标签写权限配置错误导致圈层投放错发",
+      "domain": "会员客户",
+      "system": "CDP权限中心",
+      "priority": "P2",
+      "status": "已关闭",
+      "rootcause": "权限/配置错误",
+      "created": "2026-02-06",
+      "claimed": "2026-02-09",
+      "submits": [
+        "2026-02-27"
+      ],
+      "returns": [],
+      "first_close": "2026-03-04",
+      "reopen": null,
+      "close": "2026-03-04",
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "—",
+      "overdue_days": null,
+      "escalation": "—",
+      "acceptance": "验收通过后关闭；按期关闭",
+      "sla_detail": "按期关闭"
+    },
+    "DQ-2026-015": {
+      "title": "多币种结算汇率时点口径冲突导致毛利波动",
+      "domain": "财务结算",
+      "system": "ERP财务结算",
+      "priority": "P1",
+      "status": "待验收",
+      "rootcause": "口径规则缺失/冲突",
+      "created": "2026-03-10",
+      "claimed": "2026-03-10",
+      "submits": [
+        "2026-03-18",
+        "2026-03-23",
+        "2026-03-30"
+      ],
+      "returns": [
+        [
+          "2026-03-20",
+          "EUR渠道仍按结算日汇率计算",
+          "缺少EUR订单入账日汇率映射"
+        ],
+        [
+          "2026-03-25",
+          "汇兑损益与毛利调整混列",
+          "缺少汇兑损益单列凭证号"
+        ]
+      ],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 2,
+      "control_deadline": "2026-03-25",
+      "overdue_days": 6,
+      "escalation": "B-橙色",
+      "acceptance": "已退回2次，复审中",
+      "sla_detail": "—"
+    },
+    "DQ-2026-016": {
+      "title": "商品别名表未同步导致重复SKU合并后回流",
+      "domain": "商品主数据",
+      "system": "MDM商品主数据",
+      "priority": "P2",
+      "status": "已关闭",
+      "rootcause": "主数据重复/错码",
+      "created": "2026-01-28",
+      "claimed": "2026-01-29",
+      "submits": [
+        "2026-02-20"
+      ],
+      "returns": [],
+      "first_close": "2026-02-25",
+      "reopen": "2026-03-05",
+      "close": "2026-03-11",
+      "reopen_count": 1,
+      "return_count": 0,
+      "control_deadline": "—",
+      "overdue_days": null,
+      "escalation": "—",
+      "acceptance": "验收通过后关闭；首次按期；复发修复按期",
+      "sla_detail": "首次按期；复发修复按期"
+    },
+    "DQ-2026-017": {
+      "title": "WMS与ERP在途库存字段断裂导致补货量失真",
+      "domain": "库存履约",
+      "system": "WMS→ERP在途链路",
+      "priority": "P0",
+      "status": "处理中",
+      "rootcause": "接口/调度作业失败",
+      "created": "2026-03-16",
+      "claimed": "2026-03-18",
+      "submits": [],
+      "returns": [],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "2026-03-23",
+      "overdue_days": 8,
+      "escalation": "A-红色",
+      "acceptance": "—",
+      "sla_detail": "—"
+    },
+    "DQ-2026-018": {
+      "title": "Shopify客户授权字段schema变更导致同意状态丢失",
+      "domain": "会员客户",
+      "system": "Shopify API→CDP",
+      "priority": "P1",
+      "status": "复发重开",
+      "rootcause": "源系统字段变更",
+      "created": "2026-02-18",
+      "claimed": "2026-02-18",
+      "submits": [
+        "2026-02-27"
+      ],
+      "returns": [],
+      "first_close": "2026-03-03",
+      "reopen": "2026-03-25",
+      "close": null,
+      "reopen_count": 1,
+      "return_count": 0,
+      "control_deadline": "2026-03-30",
+      "overdue_days": 1,
+      "escalation": "A-红色",
+      "acceptance": "原关闭结论失效，复发根因复核中，需重新验收",
+      "sla_detail": "—"
+    },
+    "DQ-2026-019": {
+      "title": "Amazon广告API限流导致投放消耗回传延迟",
+      "domain": "营销投放",
+      "system": "Amazon Ads API→BI",
+      "priority": "P2",
+      "status": "已关闭",
+      "rootcause": "第三方返回延迟/限流",
+      "created": "2026-02-20",
+      "claimed": "2026-02-23",
+      "submits": [
+        "2026-03-13"
+      ],
+      "returns": [],
+      "first_close": "2026-03-18",
+      "reopen": null,
+      "close": "2026-03-18",
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "—",
+      "overdue_days": null,
+      "escalation": "—",
+      "acceptance": "验收通过后关闭；按期关闭",
+      "sla_detail": "按期关闭"
+    },
+    "DQ-2026-020": {
+      "title": "库存快照并发写覆盖导致分仓库存跳变",
+      "domain": "库存履约",
+      "system": "WMS调度中心",
+      "priority": "P0",
+      "status": "复发重开",
+      "rootcause": "接口/调度作业失败",
+      "created": "2026-03-05",
+      "claimed": "2026-03-05",
+      "submits": [
+        "2026-03-10"
+      ],
+      "returns": [],
+      "first_close": "2026-03-11",
+      "reopen": "2026-03-28",
+      "close": null,
+      "reopen_count": 1,
+      "return_count": 0,
+      "control_deadline": "2026-03-31",
+      "overdue_days": 0,
+      "escalation": "B-橙色",
+      "acceptance": "原关闭结论失效，复发根因复核中，需重新验收",
+      "sla_detail": "—"
+    },
+    "DQ-2026-021": {
+      "title": "类目映射错码导致商品GMV归集错位",
+      "domain": "商品主数据",
+      "system": "MDM类目中心",
+      "priority": "P1",
+      "status": "处理中",
+      "rootcause": "主数据重复/错码",
+      "created": "2026-03-12",
+      "claimed": "2026-03-13",
+      "submits": [],
+      "returns": [],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "2026-03-27",
+      "overdue_days": 4,
+      "escalation": "C-黄色",
+      "acceptance": "—",
+      "sla_detail": "—"
+    },
+    "DQ-2026-022": {
+      "title": "风控标志权限配置错误导致拦截单误入发货池",
+      "domain": "订单交易",
+      "system": "OMS风控中心",
+      "priority": "P2",
+      "status": "已关闭",
+      "rootcause": "权限/配置错误",
+      "created": "2026-02-24",
+      "claimed": "2026-02-24",
+      "submits": [
+        "2026-03-18"
+      ],
+      "returns": [],
+      "first_close": "2026-03-25",
+      "reopen": null,
+      "close": "2026-03-25",
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "—",
+      "overdue_days": null,
+      "escalation": "—",
+      "acceptance": "验收通过后关闭；按期关闭",
+      "sla_detail": "按期关闭"
+    },
+    "DQ-2026-023": {
+      "title": "达人投放ROI归因口径缺失导致渠道ROI失真",
+      "domain": "营销投放",
+      "system": "达人投放平台→BI",
+      "priority": "P2",
+      "status": "待验收",
+      "rootcause": "口径规则缺失/冲突",
+      "created": "2026-03-25",
+      "claimed": "2026-03-26",
+      "submits": [
+        "2026-03-31"
+      ],
+      "returns": [],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "2026-04-07",
+      "overdue_days": -7,
+      "escalation": "D-蓝色",
+      "acceptance": "首次验收中",
+      "sla_detail": "—"
+    },
+    "DQ-2026-024": {
+      "title": "手工补录汇率小数位错误导致结算金额异常",
+      "domain": "财务结算",
+      "system": "ERP汇率补录台",
+      "priority": "P0",
+      "status": "待认领",
+      "rootcause": "手工录入/补数错误",
+      "created": "2026-03-27",
+      "claimed": "",
+      "submits": [],
+      "returns": [],
+      "first_close": null,
+      "reopen": null,
+      "close": null,
+      "reopen_count": 0,
+      "return_count": 0,
+      "control_deadline": "2026-03-30",
+      "overdue_days": 1,
+      "escalation": "A-红色",
+      "acceptance": "—",
+      "sla_detail": "—"
+    }
+  }
+}

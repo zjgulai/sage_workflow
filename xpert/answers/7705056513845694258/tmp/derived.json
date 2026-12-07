@@ -1,0 +1,54 @@
+{
+ "exp": "EXP-2026-SUB-01",
+ "metric": "60天复购率",
+ "p1": 0.144907,
+ "p2": 0.173889,
+ "mde": 0.2,
+ "n_per_group": 2498,
+ "daily_eligible": 70.43,
+ "per_arm_daily": 35.22,
+ "days_to_n": 71,
+ "enroll_weeks": 11,
+ "enroll_window": "2025-11-24~2026-02-08",
+ "maturity_days": 60,
+ "buffer_days": 14,
+ "decision_window": "2026-04-10~04-24",
+ "total_weeks": 20,
+ "cohorts": [
+  {
+   "month": "2025-07",
+   "buyers": 2080,
+   "r30": 342,
+   "r60": 308,
+   "r90": 268
+  },
+  {
+   "month": "2025-08",
+   "buyers": 2160,
+   "r30": 349,
+   "r60": 313,
+   "r90": 274
+  },
+  {
+   "month": "2025-09",
+   "buyers": 2240,
+   "r30": 355,
+   "r60": 318,
+   "r90": 278
+  }
+ ],
+ "pooled": {
+  "buyers": 6480,
+  "r30": 1046,
+  "r60": 939,
+  "r90": 820,
+  "p30": 0.1614,
+  "p60": 0.1449,
+  "p90": 0.1265
+ },
+ "guardrails": {
+  "refund_base": 0.068,
+  "conv_base": 0.0342,
+  "cs_base": 0.115
+ }
+}

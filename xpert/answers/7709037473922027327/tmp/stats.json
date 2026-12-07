@@ -1,0 +1,417 @@
+{
+  "tid": "7709037473922027327",
+  "scenario": "棉朵BloomBaby 2026-10 常规销售期 5渠道×36SKU 日粒度缺货异常识别",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "period": {
+    "start": "2026-10-01",
+    "end": "2026-10-31",
+    "days": 31,
+    "note": "常规销售期，非大促；与T4双12预热专项（日粒度→小时级、3渠道×24SKU、活动锁库存）区隔"
+  },
+  "grid": {
+    "channels": 5,
+    "skus": 36,
+    "pairs": 180,
+    "days": 31,
+    "records": 5580
+  },
+  "channels": [
+    "天猫",
+    "京东",
+    "抖音",
+    "微信小程序",
+    "美团闪购"
+  ],
+  "totals": {
+    "records": 5580,
+    "pairs": 180,
+    "instock": 5567,
+    "sales": 23313,
+    "search": 601460,
+    "cancel": 924,
+    "oos": 75,
+    "neg": 7,
+    "zero": 77,
+    "soldwo": 20,
+    "spike": 7,
+    "loss": 52949.71,
+    "anomalies": 24
+  },
+  "anomaly_attr_counts": {
+    "真实缺货": 8,
+    "系统超卖": 4,
+    "库存同步延迟": 4,
+    "渠道库存被锁": 4,
+    "需求异常放大": 4
+  },
+  "anomaly_prio_counts": {
+    "P0": 7,
+    "P1": 12,
+    "P2": 5
+  },
+  "anomaly_pairs": [
+    {
+      "ch": "CH-MP",
+      "sku": "SKU-MF02",
+      "attr": "渠道库存被锁",
+      "prio": "P0",
+      "oos_days": 4,
+      "max_streak": 4,
+      "neg_days": 0,
+      "loss": 8592.0,
+      "oos_first": "2026-10-10",
+      "oos_last": "2026-10-13"
+    },
+    {
+      "ch": "CH-JD",
+      "sku": "SKU-MF03",
+      "attr": "真实缺货",
+      "prio": "P0",
+      "oos_days": 5,
+      "max_streak": 5,
+      "neg_days": 0,
+      "loss": 8000.0,
+      "oos_first": "2026-10-12",
+      "oos_last": "2026-10-16"
+    },
+    {
+      "ch": "CH-TM",
+      "sku": "SKU-FW01",
+      "attr": "真实缺货",
+      "prio": "P0",
+      "oos_days": 7,
+      "max_streak": 7,
+      "neg_days": 0,
+      "loss": 6693.89,
+      "oos_first": "2026-10-10",
+      "oos_last": "2026-10-16"
+    },
+    {
+      "ch": "CH-TM",
+      "sku": "SKU-DP04",
+      "attr": "系统超卖",
+      "prio": "P0",
+      "oos_days": 2,
+      "max_streak": 2,
+      "neg_days": 2,
+      "loss": 947.17,
+      "oos_first": "2026-10-11",
+      "oos_last": "2026-10-12"
+    },
+    {
+      "ch": "CH-JD",
+      "sku": "SKU-MF04",
+      "attr": "系统超卖",
+      "prio": "P0",
+      "oos_days": 1,
+      "max_streak": 1,
+      "neg_days": 1,
+      "loss": 607.21,
+      "oos_first": "2026-10-16",
+      "oos_last": "2026-10-16"
+    },
+    {
+      "ch": "CH-DY",
+      "sku": "SKU-CR04",
+      "attr": "系统超卖",
+      "prio": "P0",
+      "oos_days": 3,
+      "max_streak": 3,
+      "neg_days": 3,
+      "loss": 593.04,
+      "oos_first": "2026-10-09",
+      "oos_last": "2026-10-11"
+    },
+    {
+      "ch": "CH-MP",
+      "sku": "SKU-WH05",
+      "attr": "系统超卖",
+      "prio": "P0",
+      "oos_days": 1,
+      "max_streak": 1,
+      "neg_days": 1,
+      "loss": 19.63,
+      "oos_first": "2026-10-21",
+      "oos_last": "2026-10-21"
+    },
+    {
+      "ch": "CH-TM",
+      "sku": "SKU-MF01",
+      "attr": "真实缺货",
+      "prio": "P1",
+      "oos_days": 2,
+      "max_streak": 2,
+      "neg_days": 0,
+      "loss": 6136.29,
+      "oos_first": "2026-10-13",
+      "oos_last": "2026-10-14"
+    },
+    {
+      "ch": "CH-TM",
+      "sku": "SKU-DP01",
+      "attr": "需求异常放大",
+      "prio": "P1",
+      "oos_days": 4,
+      "max_streak": 4,
+      "neg_days": 0,
+      "loss": 4704.89,
+      "oos_first": "2026-10-13",
+      "oos_last": "2026-10-16"
+    },
+    {
+      "ch": "CH-MP",
+      "sku": "SKU-WH04",
+      "attr": "真实缺货",
+      "prio": "P1",
+      "oos_days": 5,
+      "max_streak": 2,
+      "neg_days": 0,
+      "loss": 3000.0,
+      "oos_first": "2026-10-09",
+      "oos_last": "2026-10-15"
+    },
+    {
+      "ch": "CH-JD",
+      "sku": "SKU-DP02",
+      "attr": "真实缺货",
+      "prio": "P1",
+      "oos_days": 3,
+      "max_streak": 3,
+      "neg_days": 0,
+      "loss": 2708.15,
+      "oos_first": "2026-10-01",
+      "oos_last": "2026-10-03"
+    },
+    {
+      "ch": "CH-DY",
+      "sku": "SKU-CR01",
+      "attr": "需求异常放大",
+      "prio": "P1",
+      "oos_days": 5,
+      "max_streak": 5,
+      "neg_days": 0,
+      "loss": 2348.66,
+      "oos_first": "2026-10-10",
+      "oos_last": "2026-10-14"
+    },
+    {
+      "ch": "CH-TM",
+      "sku": "SKU-WH02",
+      "attr": "渠道库存被锁",
+      "prio": "P1",
+      "oos_days": 3,
+      "max_streak": 3,
+      "neg_days": 0,
+      "loss": 1610.36,
+      "oos_first": "2026-10-16",
+      "oos_last": "2026-10-18"
+    },
+    {
+      "ch": "CH-JD",
+      "sku": "SKU-WH01",
+      "attr": "需求异常放大",
+      "prio": "P1",
+      "oos_days": 3,
+      "max_streak": 3,
+      "neg_days": 0,
+      "loss": 1220.15,
+      "oos_first": "2026-10-20",
+      "oos_last": "2026-10-22"
+    },
+    {
+      "ch": "CH-DY",
+      "sku": "SKU-WH02",
+      "attr": "库存同步延迟",
+      "prio": "P1",
+      "oos_days": 3,
+      "max_streak": 3,
+      "neg_days": 0,
+      "loss": 1161.96,
+      "oos_first": "2026-10-13",
+      "oos_last": "2026-10-15"
+    },
+    {
+      "ch": "CH-JD",
+      "sku": "SKU-FD03",
+      "attr": "渠道库存被锁",
+      "prio": "P1",
+      "oos_days": 5,
+      "max_streak": 5,
+      "neg_days": 0,
+      "loss": 560.0,
+      "oos_first": "2026-10-08",
+      "oos_last": "2026-10-12"
+    },
+    {
+      "ch": "CH-DY",
+      "sku": "SKU-WH03",
+      "attr": "真实缺货",
+      "prio": "P1",
+      "oos_days": 4,
+      "max_streak": 4,
+      "neg_days": 0,
+      "loss": 511.26,
+      "oos_first": "2026-10-28",
+      "oos_last": "2026-10-31"
+    },
+    {
+      "ch": "CH-MT",
+      "sku": "SKU-FD01",
+      "attr": "需求异常放大",
+      "prio": "P1",
+      "oos_days": 3,
+      "max_streak": 3,
+      "neg_days": 0,
+      "loss": 456.0,
+      "oos_first": "2026-10-27",
+      "oos_last": "2026-10-29"
+    },
+    {
+      "ch": "CH-MP",
+      "sku": "SKU-FD02",
+      "attr": "真实缺货",
+      "prio": "P1",
+      "oos_days": 3,
+      "max_streak": 3,
+      "neg_days": 0,
+      "loss": 216.0,
+      "oos_first": "2026-10-15",
+      "oos_last": "2026-10-17"
+    },
+    {
+      "ch": "CH-TM",
+      "sku": "SKU-FD05",
+      "attr": "库存同步延迟",
+      "prio": "P2",
+      "oos_days": 2,
+      "max_streak": 2,
+      "neg_days": 0,
+      "loss": 941.39,
+      "oos_first": "2026-10-11",
+      "oos_last": "2026-10-12"
+    },
+    {
+      "ch": "CH-MT",
+      "sku": "SKU-CR02",
+      "attr": "真实缺货",
+      "prio": "P2",
+      "oos_days": 2,
+      "max_streak": 2,
+      "neg_days": 0,
+      "loss": 834.77,
+      "oos_first": "2026-10-19",
+      "oos_last": "2026-10-20"
+    },
+    {
+      "ch": "CH-MT",
+      "sku": "SKU-DP05",
+      "attr": "库存同步延迟",
+      "prio": "P2",
+      "oos_days": 2,
+      "max_streak": 2,
+      "neg_days": 0,
+      "loss": 549.85,
+      "oos_first": "2026-10-21",
+      "oos_last": "2026-10-22"
+    },
+    {
+      "ch": "CH-DY",
+      "sku": "SKU-FW03",
+      "attr": "渠道库存被锁",
+      "prio": "P2",
+      "oos_days": 2,
+      "max_streak": 2,
+      "neg_days": 0,
+      "loss": 359.17,
+      "oos_first": "2026-10-23",
+      "oos_last": "2026-10-24"
+    },
+    {
+      "ch": "CH-JD",
+      "sku": "SKU-FW02",
+      "attr": "库存同步延迟",
+      "prio": "P2",
+      "oos_days": 1,
+      "max_streak": 1,
+      "neg_days": 0,
+      "loss": 177.87,
+      "oos_first": "2026-10-15",
+      "oos_last": "2026-10-15"
+    }
+  ],
+  "boundary_cases": [
+    {
+      "tag": "R7",
+      "desc": "SKU-WH04×微信小程序 两段式短缺货",
+      "loss": "3000.00",
+      "streak_max": 2,
+      "prio": "P1"
+    },
+    {
+      "tag": "R8",
+      "desc": "SKU-MF03×京东 缺货损失恰压P0线",
+      "loss": "8000.00",
+      "streak": 5,
+      "prio": "P0"
+    },
+    {
+      "tag": "S3",
+      "desc": "SKU-WH02×抖音 同步延迟连续恰=3天",
+      "streak": 3,
+      "loss": 1161.96,
+      "prio": "P1"
+    },
+    {
+      "tag": "R6",
+      "desc": "SKU-FW01×天猫 缺货后下架再上架",
+      "streak": 7,
+      "prio": "P0"
+    },
+    {
+      "tag": "R2",
+      "desc": "SKU-DP02×京东 期间首日即缺货",
+      "first_oos": "2026-10-01"
+    },
+    {
+      "tag": "R3",
+      "desc": "SKU-WH03×抖音 期间末日仍缺货",
+      "last_oos": "2026-10-31"
+    }
+  ],
+  "events_count": 36,
+  "deliverable": {
+    "file": "deliverables/常规销售期缺货异常监测底稿.xlsx",
+    "sheets": 9,
+    "formula_cells": 31099
+  },
+  "formula_verification": {
+    "formula_cells": 31099,
+    "errors": 0
+  },
+  "assertions": {
+    "pairs_180": true,
+    "records_5580": true,
+    "anomaly_24": true,
+    "normal_clean": true,
+    "attr_match": true,
+    "r7_exact_3000": true,
+    "r8_exact_8000": true,
+    "r6_streak_7": true,
+    "s3_streak_3": true,
+    "r2_first_day": true,
+    "r3_last_day": true,
+    "over_has_neg": true,
+    "formula_verify_zero": true
+  },
+  "banned_scan": {
+    "files": 6,
+    "hits": 0,
+    "tokens": [
+      "朵芽",
+      "Dooya",
+      "dooya",
+      "乐购优品"
+    ]
+  }
+}

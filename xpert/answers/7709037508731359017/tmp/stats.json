@@ -1,0 +1,609 @@
+{
+ "tid": "7709037508731359017",
+ "base_date": "2025-11-20",
+ "base_date_weekday": "周四",
+ "window": "2025-11-18~2025-11-20",
+ "scenario": "棉朵BloomBaby处置规则库匹配引擎（国内全渠道24笔/13条规则/国内通用口径）",
+ "rule_version": "DL-v1.2",
+ "tx_total": 24,
+ "buyer_total": 22,
+ "hit_total": 41,
+ "rule_hit_dist": {
+  "DL-01": 1,
+  "DL-02": 2,
+  "DL-03": 2,
+  "DL-04": 4,
+  "DL-05": 4,
+  "DL-06": 8,
+  "DL-07": 5,
+  "DL-08": 2,
+  "DL-09": 2,
+  "DL-10": 1,
+  "DL-11": 3,
+  "DL-12": 4,
+  "DL-13": 3
+ },
+ "exempt_hit": {
+  "EX-01": 4,
+  "EX-02": 4,
+  "not_applicable": 1
+ },
+ "action_dist": {
+  "拦截": 4,
+  "延迟结算": 8,
+  "人工复核": 3,
+  "限额": 2,
+  "观察": 2,
+  "无处置": 5
+ },
+ "conflict_cases": [
+  "TX-20251118-004",
+  "TX-20251119-005",
+  "TX-20251119-006",
+  "TX-20251119-007",
+  "TX-20251120-017",
+  "TX-20251120-019",
+  "TX-20251118-020",
+  "TX-20251119-023"
+ ],
+ "conflict_count": 8,
+ "boundary_cases": {
+  "o24h_eq5_trigger": [
+   "TX-20251118-004",
+   "TX-20251120-009",
+   "TX-20251120-017",
+   "TX-20251120-024"
+  ],
+  "o24h_eq4_no_trigger": [
+   "TX-20251120-010"
+  ],
+  "refund_eq20_no_trigger": [
+   "TX-20251120-010"
+  ],
+  "register_eq7_no_trigger": [
+   "TX-20251119-021"
+  ],
+  "appeal_over90": [
+   "TX-20251120-017"
+  ],
+  "vip_block_not_exempt": [
+   "TX-20251120-019"
+  ]
+ },
+ "per_tx": {
+  "TX-20251118-001": {
+   "buyer": "B-1001",
+   "channel": "自营APP",
+   "cat": "纸尿裤",
+   "amount": 268.0,
+   "time": "2025-11-18 14:20",
+   "hits": [],
+   "active": [],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [],
+   "final_action": "无处置",
+   "compose_note": "无命中规则"
+  },
+  "TX-20251118-002": {
+   "buyer": "B-1002",
+   "channel": "天猫旗舰店",
+   "cat": "奶粉",
+   "amount": 458.0,
+   "time": "2025-11-18 10:05",
+   "hits": [
+    "DL-06"
+   ],
+   "active": [
+    "DL-06"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-06"
+   ],
+   "final_action": "延迟结算",
+   "compose_note": "命中1条规则；取严厉度4的延迟结算"
+  },
+  "TX-20251118-003": {
+   "buyer": "B-2001",
+   "channel": "抖音小店",
+   "cat": "纸尿裤",
+   "amount": 199.0,
+   "time": "2025-11-18 20:15",
+   "hits": [
+    "DL-01"
+   ],
+   "active": [
+    "DL-01"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-01"
+   ],
+   "final_action": "拦截",
+   "compose_note": "命中1条规则；取严厉度5的拦截"
+  },
+  "TX-20251118-004": {
+   "buyer": "B-2002",
+   "channel": "快手小店",
+   "cat": "玩具",
+   "amount": 320.0,
+   "time": "2025-11-18 09:40",
+   "hits": [
+    "DL-02",
+    "DL-06"
+   ],
+   "active": [
+    "DL-02",
+    "DL-06"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-06"
+   ],
+   "final_action": "延迟结算",
+   "compose_note": "命中2条规则；取严厉度4的延迟结算；被覆盖=DL-02人工复核"
+  },
+  "TX-20251119-005": {
+   "buyer": "B-1003",
+   "channel": "自营小程序",
+   "cat": "奶粉",
+   "amount": 950.0,
+   "time": "2025-11-19 15:30",
+   "hits": [
+    "DL-09",
+    "DL-11"
+   ],
+   "active": [
+    "DL-09",
+    "DL-11"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-09"
+   ],
+   "final_action": "人工复核",
+   "compose_note": "命中2条规则；取严厉度3的人工复核；被覆盖=DL-11限额"
+  },
+  "TX-20251119-006": {
+   "buyer": "B-1004",
+   "channel": "自营APP",
+   "cat": "出行装备",
+   "amount": 2600.0,
+   "time": "2025-11-19 11:00",
+   "hits": [
+    "DL-04",
+    "DL-05",
+    "DL-09",
+    "DL-10",
+    "DL-11"
+   ],
+   "active": [
+    "DL-04",
+    "DL-05",
+    "DL-09",
+    "DL-10",
+    "DL-11"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-10"
+   ],
+   "final_action": "拦截",
+   "compose_note": "命中5条规则；取严厉度5的拦截；被覆盖=DL-04人工复核、DL-05限额、DL-09人工复核、DL-11限额"
+  },
+  "TX-20251119-007": {
+   "buyer": "B-1005",
+   "channel": "天猫旗舰店",
+   "cat": "奶粉",
+   "amount": 5200.0,
+   "time": "2025-11-19 16:45",
+   "hits": [
+    "DL-03",
+    "DL-04",
+    "DL-05"
+   ],
+   "active": [
+    "DL-03",
+    "DL-04",
+    "DL-05"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-03"
+   ],
+   "final_action": "拦截",
+   "compose_note": "命中3条规则；取严厉度5的拦截；被覆盖=DL-04人工复核、DL-05限额"
+  },
+  "TX-20251119-008": {
+   "buyer": "B-1006",
+   "channel": "抖音小店",
+   "cat": "玩具",
+   "amount": 2100.0,
+   "time": "2025-11-19 19:20",
+   "hits": [
+    "DL-04"
+   ],
+   "active": [
+    "DL-04"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-04"
+   ],
+   "final_action": "人工复核",
+   "compose_note": "命中1条规则；取严厉度3的人工复核"
+  },
+  "TX-20251120-009": {
+   "buyer": "B-1007",
+   "channel": "自营APP",
+   "cat": "纸尿裤",
+   "amount": 299.0,
+   "time": "2025-11-20 08:15",
+   "hits": [
+    "DL-06"
+   ],
+   "active": [
+    "DL-06"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-06"
+   ],
+   "final_action": "延迟结算",
+   "compose_note": "命中1条规则；取严厉度4的延迟结算"
+  },
+  "TX-20251120-010": {
+   "buyer": "B-1008",
+   "channel": "天猫旗舰店",
+   "cat": "纸尿裤",
+   "amount": 188.0,
+   "time": "2025-11-20 10:30",
+   "hits": [],
+   "active": [],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [],
+   "final_action": "无处置",
+   "compose_note": "无命中规则"
+  },
+  "TX-20251120-011": {
+   "buyer": "B-1009",
+   "channel": "自营APP",
+   "cat": "奶粉",
+   "amount": 366.0,
+   "time": "2025-11-20 13:00",
+   "hits": [
+    "DL-12"
+   ],
+   "active": [
+    "DL-12"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-12"
+   ],
+   "final_action": "限额",
+   "compose_note": "命中1条规则；取严厉度2的限额"
+  },
+  "TX-20251120-012": {
+   "buyer": "B-1010",
+   "channel": "快手小店",
+   "cat": "洗护",
+   "amount": 89.0,
+   "time": "2025-11-20 15:40",
+   "hits": [
+    "DL-13"
+   ],
+   "active": [
+    "DL-13"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-13"
+   ],
+   "final_action": "人工复核",
+   "compose_note": "命中1条规则；取严厉度3的人工复核"
+  },
+  "TX-20251119-013": {
+   "buyer": "B-3001",
+   "channel": "自营APP",
+   "cat": "纸尿裤",
+   "amount": 299.0,
+   "time": "2025-11-19 01:30",
+   "hits": [
+    "DL-07"
+   ],
+   "active": [],
+   "exempted": [
+    [
+     "DL-07",
+     "EX-01"
+    ]
+   ],
+   "exempt_eval": [],
+   "compose_actions": [],
+   "final_action": "无处置（豁免）",
+   "compose_note": "命中1条规则全部被豁免（1条）"
+  },
+  "TX-20251119-014": {
+   "buyer": "B-3001",
+   "channel": "自营APP",
+   "cat": "奶粉",
+   "amount": 520.0,
+   "time": "2025-11-19 02:10",
+   "hits": [
+    "DL-06",
+    "DL-07"
+   ],
+   "active": [
+    "DL-06"
+   ],
+   "exempted": [
+    [
+     "DL-07",
+     "EX-01"
+    ]
+   ],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-06"
+   ],
+   "final_action": "延迟结算",
+   "compose_note": "命中2条规则；豁免1条；取严厉度4的延迟结算"
+  },
+  "TX-20251120-015": {
+   "buyer": "B-3002",
+   "channel": "天猫旗舰店",
+   "cat": "出行装备",
+   "amount": 1580.0,
+   "time": "2025-11-20 03:00",
+   "hits": [
+    "DL-05",
+    "DL-08"
+   ],
+   "active": [
+    "DL-05"
+   ],
+   "exempted": [
+    [
+     "DL-08",
+     "EX-01"
+    ]
+   ],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-05"
+   ],
+   "final_action": "限额",
+   "compose_note": "命中2条规则；豁免1条；取严厉度2的限额"
+  },
+  "TX-20251120-016": {
+   "buyer": "B-4001",
+   "channel": "自营小程序",
+   "cat": "纸尿裤",
+   "amount": 276.0,
+   "time": "2025-11-20 09:00",
+   "hits": [
+    "DL-12",
+    "DL-13"
+   ],
+   "active": [],
+   "exempted": [
+    [
+     "DL-12",
+     "EX-02"
+    ],
+    [
+     "DL-13",
+     "EX-02"
+    ]
+   ],
+   "exempt_eval": [],
+   "compose_actions": [],
+   "final_action": "无处置（豁免）",
+   "compose_note": "命中2条规则全部被豁免（2条）"
+  },
+  "TX-20251120-017": {
+   "buyer": "B-4002",
+   "channel": "天猫旗舰店",
+   "cat": "奶粉",
+   "amount": 342.0,
+   "time": "2025-11-20 11:20",
+   "hits": [
+    "DL-06",
+    "DL-12"
+   ],
+   "active": [
+    "DL-06",
+    "DL-12"
+   ],
+   "exempted": [],
+   "exempt_eval": [
+    [
+     "DL-12",
+     "申诉通过距基准日97天>90天窗口"
+    ]
+   ],
+   "compose_actions": [
+    "DL-06"
+   ],
+   "final_action": "延迟结算",
+   "compose_note": "命中2条规则；取严厉度4的延迟结算；被覆盖=DL-12限额"
+  },
+  "TX-20251120-018": {
+   "buyer": "B-4003",
+   "channel": "抖音小店",
+   "cat": "辅食",
+   "amount": 68.0,
+   "time": "2025-11-20 14:00",
+   "hits": [
+    "DL-06",
+    "DL-12",
+    "DL-13"
+   ],
+   "active": [
+    "DL-06"
+   ],
+   "exempted": [
+    [
+     "DL-12",
+     "EX-02"
+    ],
+    [
+     "DL-13",
+     "EX-02"
+    ]
+   ],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-06"
+   ],
+   "final_action": "延迟结算",
+   "compose_note": "命中3条规则；豁免2条；取严厉度4的延迟结算"
+  },
+  "TX-20251120-019": {
+   "buyer": "B-3003",
+   "channel": "自营APP",
+   "cat": "出行装备",
+   "amount": 5600.0,
+   "time": "2025-11-20 02:30",
+   "hits": [
+    "DL-03",
+    "DL-04",
+    "DL-05",
+    "DL-07"
+   ],
+   "active": [
+    "DL-03",
+    "DL-04",
+    "DL-05"
+   ],
+   "exempted": [
+    [
+     "DL-07",
+     "EX-01"
+    ]
+   ],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-03"
+   ],
+   "final_action": "拦截",
+   "compose_note": "命中4条规则；豁免1条；取严厉度5的拦截；被覆盖=DL-04人工复核、DL-05限额"
+  },
+  "TX-20251118-020": {
+   "buyer": "B-1011",
+   "channel": "自营小程序",
+   "cat": "纸尿裤",
+   "amount": 520.0,
+   "time": "2025-11-18 23:50",
+   "hits": [
+    "DL-02",
+    "DL-06",
+    "DL-11"
+   ],
+   "active": [
+    "DL-02",
+    "DL-06",
+    "DL-11"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-06"
+   ],
+   "final_action": "延迟结算",
+   "compose_note": "命中3条规则；取严厉度4的延迟结算；被覆盖=DL-02人工复核、DL-11限额"
+  },
+  "TX-20251119-021": {
+   "buyer": "B-1012",
+   "channel": "自营APP",
+   "cat": "奶粉",
+   "amount": 780.0,
+   "time": "2025-11-19 14:00",
+   "hits": [],
+   "active": [],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [],
+   "final_action": "无处置",
+   "compose_note": "无命中规则"
+  },
+  "TX-20251119-022": {
+   "buyer": "B-1013",
+   "channel": "天猫旗舰店",
+   "cat": "纸尿裤",
+   "amount": 158.0,
+   "time": "2025-11-19 02:20",
+   "hits": [
+    "DL-07"
+   ],
+   "active": [
+    "DL-07"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-07"
+   ],
+   "final_action": "观察",
+   "compose_note": "命中1条规则；取严厉度1的观察"
+  },
+  "TX-20251119-023": {
+   "buyer": "B-1014",
+   "channel": "快手小店",
+   "cat": "玩具",
+   "amount": 320.0,
+   "time": "2025-11-19 03:40",
+   "hits": [
+    "DL-07",
+    "DL-08"
+   ],
+   "active": [
+    "DL-07",
+    "DL-08"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-07",
+    "DL-08"
+   ],
+   "final_action": "观察",
+   "compose_note": "命中2条规则；取严厉度1的观察"
+  },
+  "TX-20251120-024": {
+   "buyer": "B-1001",
+   "channel": "天猫旗舰店",
+   "cat": "奶粉",
+   "amount": 1320.0,
+   "time": "2025-11-20 12:30",
+   "hits": [
+    "DL-06"
+   ],
+   "active": [
+    "DL-06"
+   ],
+   "exempted": [],
+   "exempt_eval": [],
+   "compose_actions": [
+    "DL-06"
+   ],
+   "final_action": "延迟结算",
+   "compose_note": "命中1条规则；取严厉度4的延迟结算"
+  }
+ },
+ "hit_detail_rows": 41,
+ "overview_rows": 24
+}

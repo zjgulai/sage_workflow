@@ -1,0 +1,89 @@
+{
+  "tid": "7709037473921797951",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "generated": "2026-10-15",
+  "snapshot_date": "2026-10-14",
+  "batch_time": "2026-10-15 06:00",
+  "sku_count": 36,
+  "channel_count": 5,
+  "cell_count": 180,
+  "status_taxonomy": [
+    "现货可售",
+    "低库存警戒",
+    "预售可售",
+    "区域限售",
+    "缺货下架",
+    "人工冻结"
+  ],
+  "today_distribution": {
+    "现货可售": 84,
+    "低库存警戒": 21,
+    "预售可售": 25,
+    "区域限售": 10,
+    "缺货下架": 30,
+    "人工冻结": 10
+  },
+  "yesterday_distribution": {
+    "现货可售": 94,
+    "低库存警戒": 33,
+    "预售可售": 12,
+    "区域限售": 8,
+    "缺货下架": 23,
+    "人工冻结": 10
+  },
+  "change_count": 33,
+  "change_rate": 0.183333,
+  "direction_counts": {
+    "卖力下降": 27,
+    "卖力上升": 6
+  },
+  "boundary_cases": {
+    "boundary_low": 10,
+    "presale_blocked": 10,
+    "presale_live": 25,
+    "pool_sep_skus": [
+      "MD-NF-02",
+      "MD-DB-02"
+    ],
+    "frozen_with_stock": 10,
+    "region_with_stock": 4,
+    "frozen_skus": [
+      "MD-CW-04",
+      "MD-TY-01"
+    ]
+  },
+  "attachments": [
+    "附件01_可售状态日更任务总账.xlsx",
+    "附件02_可售状态判定与库存口径规范.xlsx",
+    "附件03_SKU库存参数台账.xlsx",
+    "附件04_渠道库存与限售台账.xlsx",
+    "附件05_上一日可售状态快照.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_多渠道SKU可售状态日更底稿.xlsx",
+  "assertions": {
+    "cells_eq_180": true,
+    "sku_eq_36": true,
+    "chan_eq_5": true,
+    "today_all_states_present": true,
+    "changes_in_range": true,
+    "boundary_low_ge_3": true,
+    "presale_blocked_ge_4": true,
+    "presale_live_ge_15": true,
+    "pool_sep_ge_1": true,
+    "frozen_with_stock_ge_3": true,
+    "region_with_stock_ge_3": true,
+    "matrix_grand_total_180": true,
+    "chg_rows_eq_changes": true,
+    "rollback_no_fail": true,
+    "snapshot_keys_unique": true,
+    "detail_status_match": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 2432,
+    "cached_formula_nodes": 2432,
+    "cache_mismatch_errors": [],
+    "semantic_errors": []
+  }
+}

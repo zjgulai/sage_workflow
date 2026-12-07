@@ -1,0 +1,240 @@
+{
+ "brand": "棉朵BloomBaby",
+ "project": "SPC-20260420",
+ "decision_date": "2026-04-20",
+ "scope": {
+  "supplier_count": 6,
+  "candidate_sku_rows": 128,
+  "supplier_row_distribution": {
+   "E01": 28,
+   "E02": 22,
+   "E03": 26,
+   "E04": 18,
+   "E05": 20,
+   "E06": 14
+  },
+  "category_distribution": {
+   "出行装备": 6,
+   "婴幼儿奶粉": 24,
+   "婴幼儿辅食": 22,
+   "婴童洗护": 18,
+   "婴童零食": 4,
+   "玩具": 14,
+   "纸尿裤/拉拉裤": 26,
+   "跨境喂养用品": 4,
+   "跨境奶粉": 6,
+   "跨境洗护": 4
+  }
+ },
+ "gtin": {
+  "algorithm": "EAN-13前12位从左起奇数位权重1、偶数位权重3，校验位使总和成为10的倍数",
+  "valid_rows": 126,
+  "invalid_rows": 2
+ },
+ "precheck": {
+  "pass_rows": 115,
+  "isolated_rows": 13,
+  "isolated_by_reason": {
+   "GTIN校验位错误": 2,
+   "证照范围不覆盖": 5,
+   "续期证据缺失": 3,
+   "生命周期状态不允许": 2,
+   "促销冻结窗口冲突": 1
+  },
+  "pass_rate_pct": 89.8
+ },
+ "license_risk": {
+  "before": {
+   "红": 36,
+   "橙": 46,
+   "黄": 26,
+   "绿": 20
+  },
+  "after": {
+   "红": 3,
+   "橙": 6,
+   "黄": 26,
+   "绿": 93
+  },
+  "pass_rows_after": {
+   "红": 0,
+   "橙": 0,
+   "黄": 24,
+   "绿": 91
+  },
+  "red_orange_before": 82,
+  "red_orange_after": 9,
+  "watch_rows_after": 32
+ },
+ "approval": {
+  "high_risk_events": 3,
+  "medium_risk_events": 3,
+  "high_nodes_per_event": 5,
+  "medium_nodes_per_event": 4,
+  "total_tasks": 27,
+  "unconditional_pass": 25,
+  "conditional_pass": 2
+ },
+ "windows": {
+  "W1": {
+   "time": "2026-04-24 02:00~03:30",
+   "events": [
+    "E03",
+    "E05"
+   ],
+   "purpose": "中风险非食品供应商先行窗口",
+   "candidate": 46,
+   "pass": 42,
+   "isolated": 4,
+   "runtime_failures": 3,
+   "initial_success": 39
+  },
+  "W2": {
+   "time": "2026-04-25 01:30~03:30",
+   "events": [
+    "E01",
+    "E02"
+   ],
+   "purpose": "高风险食品供应商夜间窗口",
+   "candidate": 50,
+   "pass": 46,
+   "isolated": 4,
+   "runtime_failures": 0,
+   "initial_success": 46
+  },
+  "W3": {
+   "time": "2026-04-27 02:00~03:00",
+   "events": [
+    "E04",
+    "E06"
+   ],
+   "purpose": "洗护与跨境供应商夜间窗口",
+   "candidate": 32,
+   "pass": 27,
+   "isolated": 5,
+   "runtime_failures": 0,
+   "initial_success": 27
+  },
+  "W4": {
+   "time": "2026-04-27 03:30~04:00",
+   "events": [],
+   "purpose": "追赶窗口：仅接收已回滚行重放",
+   "candidate": 3,
+   "pass": 3,
+   "isolated": 0,
+   "runtime_failures": 0,
+   "initial_success": 3
+  }
+ },
+ "execution": {
+  "planned_rows": 115,
+  "initial_success_rows": 112,
+  "runtime_failure_rows": 3,
+  "replayed_success_rows": 3,
+  "final_success_rows": 115,
+  "final_success_rate_pct": 100.0
+ },
+ "fields": {
+  "candidate_field_values": 574,
+  "planned_field_values": 518,
+  "isolated_field_values": 56,
+  "by_event": {
+   "E01": {
+    "supplier_code": "SUP-FOOD-001",
+    "supplier": "杭州安乳生物科技有限公司",
+    "candidate_rows": 28,
+    "pass_rows": 26,
+    "isolated_rows": 2,
+    "field_count_per_row": 6,
+    "planned_field_values": 156,
+    "window": "W2",
+    "effective_date": "2026-04-25",
+    "old_expiry": "2026-05-10",
+    "new_expiry": "2031-04-30"
+   },
+   "E02": {
+    "supplier_code": "SUP-FOOD-002",
+    "supplier": "宁波童膳食品有限公司",
+    "candidate_rows": 22,
+    "pass_rows": 20,
+    "isolated_rows": 2,
+    "field_count_per_row": 4,
+    "planned_field_values": 80,
+    "window": "W2",
+    "effective_date": "2026-04-25",
+    "old_expiry": "2026-04-24",
+    "new_expiry": "2031-03-31"
+   },
+   "E03": {
+    "supplier_code": "SUP-DIAPER-003",
+    "supplier": "湖州柔护纸业有限公司",
+    "candidate_rows": 26,
+    "pass_rows": 24,
+    "isolated_rows": 2,
+    "field_count_per_row": 5,
+    "planned_field_values": 120,
+    "window": "W1",
+    "effective_date": "2026-04-24",
+    "old_expiry": "2026-07-10",
+    "new_expiry": "2026-07-10"
+   },
+   "E04": {
+    "supplier_code": "SUP-CARE-004",
+    "supplier": "苏州蓓安日化有限公司",
+    "candidate_rows": 18,
+    "pass_rows": 14,
+    "isolated_rows": 4,
+    "field_count_per_row": 4,
+    "planned_field_values": 56,
+    "window": "W3",
+    "effective_date": "2026-04-27",
+    "old_expiry": "2026-05-16",
+    "new_expiry": "2028-12-31"
+   },
+   "E05": {
+    "supplier_code": "SUP-TOY-005",
+    "supplier": "东莞启智玩具有限公司",
+    "candidate_rows": 20,
+    "pass_rows": 18,
+    "isolated_rows": 2,
+    "field_count_per_row": 3,
+    "planned_field_values": 54,
+    "window": "W1",
+    "effective_date": "2026-04-24",
+    "old_expiry": "2027-11-30",
+    "new_expiry": "2030-11-30"
+   },
+   "E06": {
+    "supplier_code": "SUP-CBEC-006",
+    "supplier": "香港淳源跨境供应链有限公司",
+    "candidate_rows": 14,
+    "pass_rows": 13,
+    "isolated_rows": 1,
+    "field_count_per_row": 4,
+    "planned_field_values": 52,
+    "window": "W3",
+    "effective_date": "2026-04-27",
+    "old_expiry": "2026-04-26",
+    "new_expiry": "2027-04-30"
+   }
+  }
+ },
+ "version_projection": {
+  "base_version": "V12.3",
+  "target_version": "V12.4",
+  "target_rows": 115,
+  "isolated_rows_stay_base": 13,
+  "version_records": 121,
+  "rollback_snapshots": 115,
+  "rollback_success": 3,
+  "projection_targets": [
+   "PIM",
+   "OMS",
+   "WMS",
+   "POS"
+  ],
+  "projection_checks": 460,
+  "projection_consistent": 460
+ },
+ "identity": "128=28+22+26+18+20+14; 128=115+13; 13=2+5+3+2+1; 128=36+46+26+20=3+6+26+93; 27=3×5+3×4=25+2; 115=42+46+27; 115=112+3; 121=112×1+3×3; 460=115×4; 518=156+80+120+56+54+52"
+}

@@ -1,0 +1,114 @@
+{
+  "tid": "7709037451486793526",
+  "entity": "棉朵BloomBaby",
+  "legal_entity": "棉朵（上海）母婴科技有限公司",
+  "period": {
+    "start": "2026-04-01",
+    "end": "2026-06-30",
+    "days": 91
+  },
+  "audit_date": "2026-07-02",
+  "review_date": "2026-07-10",
+  "dealers": 8,
+  "skus": 10,
+  "channels": 3,
+  "records": 240,
+  "total_qty": 16867,
+  "total_net_amount": 2732965.57,
+  "total_ship_amount": 1880268.05,
+  "total_gross_amount": 852697.52,
+  "avg_net_price": 162.03,
+  "avg_price_deviation": -0.026395,
+  "low_price_violations": 32,
+  "cross_region_undercut_risks": 24,
+  "violation_records_distinct": 33,
+  "violation_record_rate": 0.1375,
+  "violation_type_counts": {
+    "低价违规": 9,
+    "低价违规+跨区串价风险": 23,
+    "跨区串价风险": 1
+  },
+  "dealer_tiers": {
+    "合规标杆": 1,
+    "一般关注": 3,
+    "重点整改": 3,
+    "高风险经销商": 1
+  },
+  "dealer_violations": {
+    "SHD01": 3,
+    "HZD02": 0,
+    "GZD01": 3,
+    "SZD02": 10,
+    "BJD01": 4,
+    "TJD02": 2,
+    "CDD01": 6,
+    "CQD02": 5
+  },
+  "dealer_tier_detail": {
+    "SHD01": "一般关注",
+    "HZD02": "合规标杆",
+    "GZD01": "一般关注",
+    "SZD02": "高风险经销商",
+    "BJD01": "重点整改",
+    "TJD02": "一般关注",
+    "CDD01": "重点整改",
+    "CQD02": "重点整改"
+  },
+  "sku_violations": {
+    "BB-P01": 3,
+    "BB-M01": 3,
+    "BB-C01": 4,
+    "BB-F01": 1,
+    "BB-F02": 3,
+    "BB-S01": 3,
+    "BB-A01": 5,
+    "BB-T01": 2,
+    "BB-T02": 4,
+    "BB-MT01": 5
+  },
+  "channel_violations": {
+    "CHP": 11,
+    "CHL": 11,
+    "CHI": 11
+  },
+  "region_violations": {
+    "华东大区": 3,
+    "华南大区": 13,
+    "华北大区": 6,
+    "西南大区": 11
+  },
+  "boundary_cases": {
+    "msrp_equal_pass": "HZD02×BB-C01×CHP 到手价84.00=最低零售价84.00 判合规",
+    "msrp_minus_001_fail": "TJD02×BB-F02×CHL 到手价63.99=最低零售价-0.01 判违规",
+    "strax_line_pass": "CDD01×BB-T01×CHI 到手价190.00=串价线190.00 判合规",
+    "strax_minus_001_flag": "SZD02×BB-T01×CHI 到手价189.99<串价线190.00 判串价风险"
+  },
+  "attachments": [
+    "附件01_价格执行核验任务总账.xlsx",
+    "附件02_价格口径与判定规范.xlsx",
+    "附件03_授权价盘与经销商出货价.xlsx",
+    "附件04_渠道价格执行采集台账.xlsx",
+    "附件05_跨区分区与证据链规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_经销商价格执行核验底稿.xlsx",
+  "assertions": {
+    "records_eq_240": true,
+    "dealers_eq_8": true,
+    "skus_eq_10": true,
+    "channels_eq_3": true,
+    "low_eq_target_plus_dual": true,
+    "hz_dealer_clean": true,
+    "dealer_layer_net_eq_total": true,
+    "sku_layer_net_eq_total": true,
+    "channel_layer_net_eq_total": true,
+    "ds_layer_net_eq_total": true,
+    "closure_rows_all_zero": true,
+    "period_days_eq_91": true,
+    "boundary_cases_hold": true,
+    "banned_token_scan_clean": true
+  },
+  "formula_verification": {
+    "formula_nodes": 3723,
+    "cached_formula_nodes": 3723
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "tid": "7709037434088394538",
+  "entity": "棉朵BloomBaby",
+  "scenario": "跨境物流全链路节点监控（揽收/出口清关/干线/目的国清关/派送五段）",
+  "monitor_snapshot": "2026-12-03 12:00:00",
+  "order_window": [
+    "2026-10-01",
+    "2026-12-02"
+  ],
+  "routes": 6,
+  "countries": 13,
+  "categories": 7,
+  "nodes": 5,
+  "shipments": 72,
+  "node_events": 270,
+  "total_dwell_hours": 18495.85,
+  "total_excess_hours": 1211.5,
+  "total_value_usd": 243147.92,
+  "timeout_events": 36,
+  "event_timeout_rate": 0.133333,
+  "stuck_events": 36,
+  "stuck_value_usd": 121233.98,
+  "shipment_status": {
+    "已送达": 30,
+    "在途正常": 22,
+    "超时滞留": 14,
+    "待揽收": 6
+  },
+  "stuck_shipment_rate": 0.194444,
+  "node_verdicts": {
+    "PICK": {
+      "n": 66,
+      "tmo_rate": 0.030303,
+      "stuck_n": 1,
+      "verdict": "正常"
+    },
+    "EXP_CUS": {
+      "n": 65,
+      "tmo_rate": 0.107692,
+      "stuck_n": 10,
+      "verdict": "关注节点"
+    },
+    "MAIN": {
+      "n": 55,
+      "tmo_rate": 0.090909,
+      "stuck_n": 8,
+      "verdict": "正常"
+    },
+    "IMP_CUS": {
+      "n": 47,
+      "tmo_rate": 0.297872,
+      "stuck_n": 10,
+      "verdict": "高风险节点"
+    },
+    "DLV": {
+      "n": 37,
+      "tmo_rate": 0.216216,
+      "stuck_n": 7,
+      "verdict": "高风险节点"
+    }
+  },
+  "route_verdicts": {
+    "RT-US": {
+      "n": 53,
+      "tmo_rate": 0.150943,
+      "verdict": "高风险专线",
+      "ships": 14
+    },
+    "RT-EU": {
+      "n": 45,
+      "tmo_rate": 0.088889,
+      "verdict": "正常",
+      "ships": 12
+    },
+    "RT-SEA": {
+      "n": 49,
+      "tmo_rate": 0.122449,
+      "verdict": "关注专线",
+      "ships": 14
+    },
+    "RT-ME": {
+      "n": 42,
+      "tmo_rate": 0.166667,
+      "verdict": "高风险专线",
+      "ships": 10
+    },
+    "RT-JP": {
+      "n": 48,
+      "tmo_rate": 0.145833,
+      "verdict": "关注专线",
+      "ships": 12
+    },
+    "RT-AU": {
+      "n": 33,
+      "tmo_rate": 0.121212,
+      "verdict": "关注专线",
+      "ships": 10
+    }
+  },
+  "country_verdicts": {
+    "加拿大": {
+      "n": 34,
+      "tmo_rate": 0.088235,
+      "verdict": "关注目的国"
+    },
+    "德国": {
+      "n": 15,
+      "tmo_rate": 0.0,
+      "verdict": "正常"
+    },
+    "新加坡": {
+      "n": 13,
+      "tmo_rate": 0.0,
+      "verdict": "正常"
+    },
+    "日本": {
+      "n": 26,
+      "tmo_rate": 0.153846,
+      "verdict": "高风险目的国"
+    },
+    "沙特阿拉伯": {
+      "n": 28,
+      "tmo_rate": 0.142857,
+      "verdict": "关注目的国"
+    },
+    "法国": {
+      "n": 16,
+      "tmo_rate": 0.125,
+      "verdict": "关注目的国"
+    },
+    "泰国": {
+      "n": 15,
+      "tmo_rate": 0.266667,
+      "verdict": "高风险目的国"
+    },
+    "澳大利亚": {
+      "n": 33,
+      "tmo_rate": 0.121212,
+      "verdict": "关注目的国"
+    },
+    "美国": {
+      "n": 19,
+      "tmo_rate": 0.263158,
+      "verdict": "高风险目的国"
+    },
+    "英国": {
+      "n": 14,
+      "tmo_rate": 0.142857,
+      "verdict": "关注目的国"
+    },
+    "阿联酋": {
+      "n": 14,
+      "tmo_rate": 0.214286,
+      "verdict": "高风险目的国"
+    },
+    "韩国": {
+      "n": 22,
+      "tmo_rate": 0.136364,
+      "verdict": "关注目的国"
+    },
+    "马来西亚": {
+      "n": 21,
+      "tmo_rate": 0.095238,
+      "verdict": "关注目的国"
+    }
+  },
+  "cat_verdicts": {
+    "DIAPER": {
+      "n": 39,
+      "tmo_rate": 0.128205,
+      "verdict": "关注类目"
+    },
+    "CARE": {
+      "n": 53,
+      "tmo_rate": 0.150943,
+      "verdict": "关注类目"
+    },
+    "FEED": {
+      "n": 42,
+      "tmo_rate": 0.119048,
+      "verdict": "正常"
+    },
+    "SLEEP": {
+      "n": 43,
+      "tmo_rate": 0.116279,
+      "verdict": "正常"
+    },
+    "APPAREL": {
+      "n": 39,
+      "tmo_rate": 0.205128,
+      "verdict": "关注类目"
+    },
+    "TOY": {
+      "n": 42,
+      "tmo_rate": 0.095238,
+      "verdict": "正常"
+    },
+    "MATER": {
+      "n": 12,
+      "tmo_rate": 0.083333,
+      "verdict": "正常"
+    }
+  },
+  "attr_stats": {
+    "PICK_DELAY": {
+      "n": 2,
+      "tmo_n": 2,
+      "stuck_n": 1,
+      "stuck_usd": 3265.98
+    },
+    "DOC": {
+      "n": 7,
+      "tmo_n": 7,
+      "stuck_n": 2,
+      "stuck_usd": 7539.72
+    },
+    "CUS_HOLD": {
+      "n": 6,
+      "tmo_n": 6,
+      "stuck_n": 4,
+      "stuck_usd": 15350.53
+    },
+    "LINE": {
+      "n": 1,
+      "tmo_n": 1,
+      "stuck_n": 0,
+      "stuck_usd": 0.0
+    },
+    "HUB": {
+      "n": 2,
+      "tmo_n": 2,
+      "stuck_n": 2,
+      "stuck_usd": 2574.03
+    },
+    "WX": {
+      "n": 11,
+      "tmo_n": 11,
+      "stuck_n": 5,
+      "stuck_usd": 11136.96
+    },
+    "HOL": {
+      "n": 2,
+      "tmo_n": 2,
+      "stuck_n": 0,
+      "stuck_usd": 0.0
+    },
+    "LM": {
+      "n": 2,
+      "tmo_n": 2,
+      "stuck_n": 0,
+      "stuck_usd": 0.0
+    },
+    "ADDR": {
+      "n": 3,
+      "tmo_n": 3,
+      "stuck_n": 0,
+      "stuck_usd": 0.0
+    }
+  },
+  "boundary_cases": {
+    "B1_order_first_day": {
+      "sid": "SHP-0001",
+      "order_date": "2026-10-01"
+    },
+    "B2_deliver_at_snap": {
+      "sid": "SHP-0002",
+      "depart5": "2026-12-03 12:00:00"
+    },
+    "B3_dwell_eq_sla": {
+      "sid": "SHP-0003",
+      "node": "MAIN",
+      "dwell_h": "480.00",
+      "sla_h": 480
+    },
+    "B4_current_over_by_half": {
+      "sid": "SHP-0015",
+      "dwell_h": "96.50",
+      "sla_h": 96
+    },
+    "B5_current_eq_sla": {
+      "sid": "SHP-0051",
+      "dwell_h": "36.00",
+      "sla_h": 36
+    },
+    "delivered_with_timeout": {
+      "sid": "SHP-0002",
+      "timeout_events": 1
+    }
+  },
+  "deliverable_sheets": [
+    "监控结论总览",
+    "运单监控台账",
+    "节点事件明细",
+    "节点超时判定",
+    "专线时效监控",
+    "目的国时效监控",
+    "类目时效监控",
+    "异常归因与滞留统计",
+    "归集闭合校验",
+    "监控报告与建议"
+  ],
+  "formula_nodes": 1882,
+  "cached_formula_nodes": 1882,
+  "cache_errors": [],
+  "semantic_errors": [],
+  "attachments": [
+    "附件01_跨境物流节点监控任务总账.xlsx",
+    "附件02_节点SLA与时效阈值判定规范.xlsx",
+    "附件03_跨境运单节点事件台账.xlsx",
+    "附件04_跨境运单清单与在途快照.xlsx",
+    "附件05_异常归因与滞留判定规范.xlsx"
+  ],
+  "deliverable": "棉朵BloomBaby_跨境物流全链路节点监控底稿.xlsx",
+  "assertions": {
+    "shipments_eq_72": true,
+    "events_eq_270": true,
+    "routes_eq_6": true,
+    "countries_eq_13": true,
+    "cats_eq_7": true,
+    "nodes_eq_5": true,
+    "attr_codes_eq_9": true,
+    "timeout_events_positive": true,
+    "stuck_events_eq_stuck_ships": true,
+    "closure_all_zero": true,
+    "node_high_exists": true,
+    "route_high_exists": true,
+    "country_high_exists": true,
+    "cat_watch_exists": true,
+    "attr_all_covered": true,
+    "stuck_rate_over_15": true,
+    "boundary_b1": true,
+    "boundary_b2": true,
+    "boundary_b3": true,
+    "boundary_b4": true,
+    "boundary_b5": true,
+    "delivered_with_timeout_exists": true,
+    "formula_cache_complete": true,
+    "banned_token_scan_clean": true
+  },
+  "banned_hits": []
+}
