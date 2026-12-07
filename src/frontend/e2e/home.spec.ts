@@ -71,6 +71,29 @@ test.describe("Sage Store Workflow - E2E Smoke Tests", () => {
     await expect(page.locator(".market-skill-card").first()).toBeVisible();
   });
 
+  test("Sanbao 市场展示 V2+ 协议徽章与装配预检", async ({ page }) => {
+    await page.goto(`${BASE}/market?search=accio-mcp-cli`);
+    const card = page.locator(".market-skill-card").first();
+    await expect(card).toBeVisible();
+    await expect(card.locator(".sb-protocol-chip.connector").first()).toContainText("ali1688-mcp");
+    await expect(card.locator(".sb-protocol-chip.eval").first()).toContainText("L1");
+    await expect(card.locator(".sb-protocol-chip.muted").first()).toContainText("Hit@1");
+    await expect(card.getByText(/强契约|契约待补/).first()).toBeVisible();
+    await expect(card.getByText(/策略/).first()).toBeVisible();
+
+    await card.getByRole("button", { name: "预检与源码" }).click();
+    const drawer = page.locator(".xs-drawer");
+    await expect(drawer).toBeVisible();
+    await expect(drawer.locator(".sb-protocol-detail")).toContainText("连接器依赖");
+    await expect(drawer.locator(".sb-protocol-detail")).toContainText("ali1688-mcp");
+    await expect(drawer.locator(".sb-protocol-detail")).toContainText("推荐专家");
+    await expect(drawer.locator(".sb-protocol-detail")).toContainText("实证徽章");
+    await expect(drawer.locator(".sb-protocol-detail")).toContainText("routing_hit1");
+    await expect(drawer.locator(".sb-protocol-detail")).toContainText("契约状态");
+    await expect(drawer.locator(".sb-protocol-detail")).toContainText("typed_contract");
+    await expect(drawer.locator(".sb-protocol-detail")).toContainText("policy_classified");
+  });
+
   test("诊断中心展示实时就绪指标", async ({ page }) => {
     await page.goto(`${BASE}/diagnostic`);
     await expect(page.locator("h1")).toContainText("诊断中心");
