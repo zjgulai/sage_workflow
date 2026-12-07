@@ -1,7 +1,7 @@
 """APIENDPOINT 实体灌制：49 端点（实现为权威）+ SERVES 关系边。"""
 import json, re, subprocess
 from pathlib import Path
-R = Path('/Users/pray/project/lute_skills_starlink')
+R = Path(__file__).resolve().parents[2]
 LOG = (R/'tmp/nmem-lmg/seed-apiendpoints.log').open('w')
 
 endpoints = json.load(open('/tmp/lute_endpoints.json'))

@@ -4,9 +4,9 @@
 数据源（全部只读）：
   GitHub zjgulai/Sanbao assets/experts/ : expert-registry / role-assignments / role-records / skill-map
   GitHub zjgulai/AI-Native-Organization : docs/04-organization/organization-graph.json（4 平面 + domain_views）
-  本地 xpert 仓                          : batches/wave_plan.json + answers/<tid>/answer.json（766 tid）
+  仓内 xpert/                           : batches/wave_plan.json + answers/<tid>/answer.json（766 tid）
   本地 lute 仓                           : layout/skills_structure.csv（81 skill）
-  本地 Sanbao repository-snapshot        : dsh-overseas-skills/docs/skill-taxonomy-v2.md（场景标题）
+  仓内 sources/sanbao 快照               : dsh-overseas-skills/docs/skill-taxonomy-v2.md（场景标题）
                                           + scripts/81-mapping.json（lute↔Sanbao 名桥接，第二步用）
 
 用法：
@@ -32,7 +32,7 @@ if str(REPO_ROOT) not in sys.path:
 from skills._shared.market_compiler import LUTE_TO_SANBAO_BRIDGE, ALL_LUTE_PREFIXES  # noqa: E402
 
 OUT_PATH = REPO_ROOT / "src/backend/app/data/org_taxonomy.json"
-CACHE_DIR = REPO_ROOT / ".tmp/taxonomy_sources"
+CACHE_DIR = REPO_ROOT / "sources" / "org-taxonomy" / "cache"
 
 SANBAO_REPO = "zjgulai/Sanbao"
 ORG_REPO = "zjgulai/AI-Native-Organization"
@@ -154,9 +154,9 @@ def _build_lute_skills_list(sanbao_assignments: dict, alias_map: dict, skill_exp
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--xpert-dir", default=str(Path.home() / "project/xpert"))
+    ap.add_argument("--xpert-dir", default=str(REPO_ROOT / "xpert"))
     ap.add_argument("--sanbao-snapshot",
-                    default=str(Path.home() / "project/Sage_hub/Sanbao/repository-snapshot/packages/capabilities/dsh-overseas-skills"))
+                    default=str(REPO_ROOT / "sources" / "sanbao" / "dsh-overseas-skills"))
     ap.add_argument("--no-gh", action="store_true", help="use cached GitHub files only")
     ap.add_argument("--in-repo-refresh", action="store_true",
                     help="refresh lute_skills bridge in existing org_taxonomy.json using only in-repo files")

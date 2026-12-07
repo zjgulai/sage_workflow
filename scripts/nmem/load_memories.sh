@@ -1,8 +1,9 @@
 #!/bin/bash
 # LMG-03: load 26 memory units into lute-starlink space
 set -u
-UNITS=/Users/pray/project/lute_skills_starlink/tmp/nmem-lmg/lute-memory-units.json
-LOG=/Users/pray/project/lute_skills_starlink/tmp/nmem-lmg/load-results.log
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+UNITS="$ROOT/tmp/nmem-lmg/lute-memory-units.json"
+LOG="$ROOT/tmp/nmem-lmg/load-results.log"
 : > "$LOG"
 
 python3 - "$UNITS" << 'PYEOF' | while IFS=$'\t' read -r id title importance unit_type labels content; do

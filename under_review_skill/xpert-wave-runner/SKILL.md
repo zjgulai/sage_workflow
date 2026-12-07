@@ -21,7 +21,7 @@ triggers:
 
 # Xpert Wave Runner — 答案资产包波次编排 SOP
 
-工作仓库为 xpert 项目根（默认 `~/project/xpert`，以下相对路径均以此为准；clone/迁移后以实际仓根替换）。品牌宇宙与私有上下文见 `references/business-context.md`。权威坑位全集：xpert 仓 `docs/retro/2026-12-04-wave-runner-retro.md`（先读坑点清单再开工）；生命周期规范见 `docs/workflows/skill-lifecycle-workflow.md`。
+工作仓库为 xpert 项目根（默认仓内 `xpert/`，以下相对路径均以此为准；clone/迁移后以实际仓根替换）。品牌宇宙与私有上下文见 `references/business-context.md`。权威坑位全集：xpert 仓 `docs/retro/2026-12-04-wave-runner-retro.md`（先读坑点清单再开工）；生命周期规范见 `docs/workflows/skill-lifecycle-workflow.md`。
 
 ## 0. 断点恢复（每次会话第一步）
 

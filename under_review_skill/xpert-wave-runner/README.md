@@ -4,13 +4,13 @@ Xpert 标注项目答案资产包批量生产的波次编排器（流水线型 s
 
 ## 来源
 
-蒸馏自 xpert 项目 wave_55~96 共 42 波、766 题真实生产。权威坑位源：`/Users/pray/project/xpert/docs/retro/2026-12-04-wave-runner-retro.md`（跨仓引用）。生命周期规范：本仓 `docs/workflows/skill-lifecycle-workflow.md`（ADR-0001）。
+蒸馏自 xpert 项目 wave_55~96 共 42 波、766 题真实生产。权威坑位源：`xpert/docs/retro/2026-12-04-wave-runner-retro.md`。生命周期规范：本仓 `docs/workflows/skill-lifecycle-workflow.md`（ADR-0001）。
 
 ## 参数
 
 | 参数 | 说明 |
 |---|---|
-| xpert 仓根 | 默认 `~/project/xpert`；迁移/clone 后替换为实际路径 |
+| xpert 仓根 | 默认仓内 `xpert/`；已随仓内 xpert/ 快照解析 |
 | wave_plan | `batches/wave_plan.json`，状态机 ready/generating/pending |
 | 状态文件 | `tmp/wave_runner_state.md`（agent 映射/计数/事故史，唯一可靠断点） |
 | 品牌/红线 | `references/business-context.md`（私有上下文） |

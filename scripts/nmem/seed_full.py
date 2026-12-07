@@ -1,7 +1,7 @@
 """LMG-10 全量灌制：311 实体 + 关系边。幂等（--id upsert）。"""
 import csv, json, subprocess, sys, glob, yaml
 from pathlib import Path
-R = Path('/Users/pray/project/lute_skills_starlink')
+R = Path(__file__).resolve().parents[2]
 LOG = R/'tmp/nmem-lmg/seed-full.log'
 log = LOG.open('w')
 

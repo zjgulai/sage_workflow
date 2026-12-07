@@ -241,7 +241,7 @@ def copy_dir(src: Path, dst: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--xpert-dir", default=str(Path.home() / "project/xpert"))
+    ap.add_argument("--xpert-dir", default=str(REPO_ROOT / "xpert"))
     args = ap.parse_args()
     xpert = Path(args.xpert_dir)
 

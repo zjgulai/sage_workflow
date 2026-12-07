@@ -934,8 +934,9 @@ TIER_A_SKILLS: tuple[dict[str, Any], ...] = (
 def _tier_a_source_paths() -> dict[str, Path]:
     home = Path.home()
     out: dict[str, Path] = {}
+    repo_root = _ensure_repo_root()
     for spec in TIER_A_SKILLS:
-        for root in (home / ".agents" / "skills", home / ".claude" / "skills", home / ".codex" / "skills", home / ".config" / "devin" / "skills"):
+        for root in (repo_root / "sources" / "tier-a", home / ".agents" / "skills", home / ".claude" / "skills", home / ".codex" / "skills", home / ".config" / "devin" / "skills"):
             cand = root / spec["name"]
             if (cand / "SKILL.md").is_file():
                 out[spec["name"]] = cand

@@ -1,7 +1,7 @@
 """LMG-10 小样验证：5 个实体（1 SKILL + 1 SKILLGRAPH + 1 GRAPHCODE + 1 ROUTINGRULE + 1 关系边）。"""
 import csv, json, subprocess, sys
 from pathlib import Path
-R = Path('/Users/pray/project/lute_skills_starlink')
+R = Path(__file__).resolve().parents[2]
 
 def sh(*args):
     p = subprocess.run(list(args), capture_output=True, text=True)

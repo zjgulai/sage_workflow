@@ -27,15 +27,14 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = REPO_ROOT / "assets/registry.yaml"
 ALIGNMENT_PATH = REPO_ROOT / "assets/sanbao-alignment.json"
 
-HOME = Path.home()
 DEFAULTS = {
-    "sanbao_manifest": HOME / "project/Sage_hub/Sanbao/repository-snapshot/packages/capabilities/dsh-overseas-skills/manifest",
-    "paper2skills": HOME / "project/paper_to_skills",
-    "career": HOME / "project/Sage_hub/Career/skill-library",
-    "skill_lib": HOME / "技能库",
-    "voa": HOME / "project/Sage_hub/VOA/skills/Accio_Skills",
-    "sage_pilot": HOME / "project/Sage_hub/Sage/assets/experts/pilot-skills",
-    "xpert": HOME / "project/xpert",
+    "sanbao_manifest": REPO_ROOT / "sources" / "sanbao" / "dsh-overseas-skills" / "manifest",
+    "paper2skills": REPO_ROOT / "sources" / "paper2skills",
+    "career": REPO_ROOT / "sources" / "asset-alignment" / "career-skill-library",
+    "skill_lib": REPO_ROOT / "sources" / "asset-alignment" / "shill-library",
+    "voa": REPO_ROOT / "sources" / "asset-alignment" / "voa-accio",
+    "sage_pilot": REPO_ROOT / "sources" / "asset-alignment" / "sage-pilot",
+    "xpert": REPO_ROOT / "xpert",
 }
 
 SANBAO_MANIFESTS = [
@@ -204,7 +203,7 @@ def load_method_cards(paper2skills_dir: Path):
             "state": "registered",
             "source": "paper2skills-vault",
             "domain": item.get("domain") or "",
-            "path": f"paper2skills-vault/{item.get('domain', '')}/{item['id']}.md",
+            "path": f"sources/paper2skills/paper2skills-vault/{item.get('domain', '')}/{item['id']}.md",
         })
     return entries
 
@@ -238,13 +237,20 @@ def count_files(path: Path, suffix: str) -> int:
         return 0
 
 
+def display_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
+    except (OSError, ValueError):
+        return str(path)
+
+
 def build_collections(args, sanbao_name_count: int = 0) -> list:
     cols = []
 
     def add(cid, kind, path, count, fmt, note=""):
         cols.append({
             "id": cid, "kind": "source-collection", "asset_kind": kind,
-            "path": str(path), "count": count, "format": fmt, "note": note,
+            "path": display_path(Path(path)), "count": count, "format": fmt, "note": note,
         })
 
     career = Path(args.career)
@@ -257,23 +263,23 @@ def build_collections(args, sanbao_name_count: int = 0) -> list:
             pass
     add("career-skill-library", "skill-library", career / "skills",
         count_dirs(career / "skills") or inv_count or 0, "skill-package",
-        "NNNNN-<name> 前缀目录；同名多版本并存；skill_inventory.json 为其自有索引")
+        "NNNNN-<name> 前缀目录；本仓仅纳入 sanbao-alignment 实际引用的候选快照")
 
     skill_lib = Path(args.skill_lib)
     add("shill-library-genspark", "skill-library", skill_lib / "skills-genspark",
         count_dirs(skill_lib / "skills-genspark"), "skill-package",
-        "skill管理 writeback 目标库（受治理 canonical 版本所在）")
+        "skill管理 writeback 候选快照；本仓仅纳入 sanbao-alignment 实际引用对象")
     add("shill-library-qoder", "skill-library", skill_lib / "skills-Qoder",
         count_files(skill_lib / "skills-Qoder", ".md"), "lightweight-card",
-        "Qoder 平台技能目录快照，单文件卡非完整包")
+        "Qoder 平台技能目录引用快照，单文件卡非完整包")
 
     voa = Path(args.voa)
     add("voa-accio-skills", "skill-library", voa, count_skill_packages(voa), "skill-package",
-        "Accio 批次导入")
+        "Accio 批次导入候选快照")
 
     pilot = Path(args.sage_pilot)
     add("sage-pilot-skills", "skill-library", pilot, count_skill_packages(pilot), "skill-package",
-        "Sage assets/experts pilot 子集")
+        "Sage assets/experts pilot 引用快照")
 
     sanbao = Path(args.sanbao_manifest)
     add("sanbao-manifest", "catalog-metadata", sanbao, sanbao_name_count, "manifest-json",
@@ -283,7 +289,7 @@ def build_collections(args, sanbao_name_count: int = 0) -> list:
     vault = p2s / "paper2skills-vault"
     add("paper2skills-vault", "method-card-library", vault,
         sum(1 for _ in vault.rglob("*.md")) if vault.is_dir() else 0,
-        "method-card", "论文蒸馏知识卡；playbook/ 为其渲染站")
+        "method-card", "论文蒸馏知识卡引用子集；不纳入完整 paper_to_skills 项目")
 
     xpert = Path(args.xpert)
     n_answers = 0

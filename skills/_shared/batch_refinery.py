@@ -122,6 +122,8 @@ def resolve_alignment_entry(entry: dict[str, Any]) -> dict[str, Any]:
         if not path_str:
             return None
         p = Path(path_str)
+        if not p.is_absolute():
+            p = Path(__file__).resolve().parents[2] / p
         if not p.exists():
             attempts.append({"origin": origin, "path": path_str, "exists": False})
             return None

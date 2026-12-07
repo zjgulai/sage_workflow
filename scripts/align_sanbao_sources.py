@@ -39,14 +39,14 @@ from skills._shared.market_compiler import LUTE_TO_SANBAO_BRIDGE, ALL_LUTE_PREFI
 
 OUT_PATH = REPO_ROOT / "assets/sanbao-alignment.json"
 
-HOME = Path.home()
 DEFAULTS = {
-    "sanbao_manifest": HOME / "project/Sage_hub/Sanbao/repository-snapshot/packages/capabilities/dsh-overseas-skills",
-    "skill_mgmt": HOME / "project/Sage_hub/sage_skill_mangage/skill管理/skill-lifecycle/trial-home",
-    "career": HOME / "project/Sage_hub/Career/skill-library/skills",
-    "skill_lib": HOME / "技能库",
-    "voa": HOME / "project/Sage_hub/VOA/skills/Accio_Skills",
-    "sage_pilot": HOME / "project/Sage_hub/Sage/assets/experts/pilot-skills",
+    "sanbao_manifest": REPO_ROOT / "sources" / "sanbao" / "dsh-overseas-skills",
+    "skill_mgmt": REPO_ROOT / "sources" / "asset-alignment" / "sage-skill-manager-trial-home",
+    "career": REPO_ROOT / "sources" / "asset-alignment" / "career-skill-library" / "skills",
+    "skill_lib": REPO_ROOT / "sources" / "asset-alignment" / "shill-library",
+    "voa": REPO_ROOT / "sources" / "asset-alignment" / "voa-accio",
+    "sage_pilot": REPO_ROOT / "sources" / "asset-alignment" / "sage-pilot",
+    "sanbao_backup": REPO_ROOT / "sources" / "asset-alignment" / "sanbao-backup",
 }
 
 SANBAO_MANIFESTS = [
@@ -65,6 +65,13 @@ GENERIC_SEGMENTS = {
 
 def norm(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def display_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
+    except (OSError, ValueError):
+        return str(path)
 
 
 def strip_num(s: str) -> str:
@@ -212,7 +219,7 @@ def load_governed(trial_home: Path):
             cur = governed.get(slug)
             if cur is None or at > cur["at"]:
                 governed[slug] = {
-                    "backup": str(d),
+                    "backup": display_path(d),
                     "relPath": rel,
                     "at": at,
                     "applied": bool(data.get("applied")),
@@ -309,6 +316,7 @@ def main():
     ap.add_argument("--skill-lib-dir", dest="skill_lib", default=str(DEFAULTS["skill_lib"]))
     ap.add_argument("--voa-dir", dest="voa", default=str(DEFAULTS["voa"]))
     ap.add_argument("--sage-pilot-dir", dest="sage_pilot", default=str(DEFAULTS["sage_pilot"]))
+    ap.add_argument("--sanbao-backup-dir", dest="sanbao_backup", default=str(DEFAULTS["sanbao_backup"]))
     ap.add_argument("--out", default=str(OUT_PATH))
     ap.add_argument("--enrich-existing", action="store_true",
                     help="Disambiguate existing alignment JSON in-place with Lute-81 bridge and tier precedence")
@@ -333,7 +341,7 @@ def main():
     voa_idx = index_simple(Path(args.voa))
     pilot_idx = index_simple(Path(args.sage_pilot))
 
-    snap = Path(args.sanbao_manifest) / "backup"
+    snap = Path(args.sanbao_backup)
     pre81_idx = index_simple(snap / "pre-81")
     intake_idx = index_simple(snap / "intake-2026-09" / "overwritten")
 
@@ -363,7 +371,7 @@ def main():
                 for h in hits:
                     candidates.append({
                         "root": tag,
-                        "path": str(base / h),
+                        "path": display_path(base / h),
                         "match": "exact",
                     })
         # norm 兜底：索引键也做 norm 比对（处理大小写/连字符差异）
@@ -374,7 +382,7 @@ def main():
                         for h in hits:
                             candidates.append({
                                 "root": tag,
-                                "path": str(base / h),
+                                "path": display_path(base / h),
                                 "match": "normalized",
                             })
 
