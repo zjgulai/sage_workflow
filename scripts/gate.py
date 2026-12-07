@@ -162,6 +162,11 @@ def main() -> int:
         ),
     ]
 
+    steps.insert(
+        11,
+        ("xpert-exam-packs-check", [py, "scripts/build_xpert_exam_packs.py", "--check"], REPO_ROOT, None),
+    )
+
     market_compiler = REPO_ROOT / "scripts" / "compile_sanbao_market.py"
     if market_compiler.is_file():
         steps.insert(

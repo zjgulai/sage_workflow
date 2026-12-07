@@ -357,7 +357,7 @@ export const api = {
 
   evaluateRefinerySubmission: (
     id: string,
-    payload: { grade: "L1" | "L2" | "L3"; reviewer_note: string; max_budget_usd?: number; checklist_passed?: boolean },
+    payload: { grade: "L1" | "L2" | "L3"; reviewer_note: string; max_budget_usd?: number; checklist_passed?: boolean; xpert_execute?: boolean; xpert_tid?: string | null; max_token_units?: number },
   ) =>
     fetchAPI<{ success: boolean; status: string; score: number; metrics: Record<string, any>; findings: Array<{ severity: string; message: string }> }>(
       `/api/refinery/submissions/${id}/evaluate`,

@@ -600,6 +600,9 @@ def run_graded_evaluation(
     reviewer_note: str = "",
     max_budget_usd: float = 0.50,
     checklist_passed: bool = True,
+    xpert_execute: bool = False,
+    xpert_tid: str | None = None,
+    max_token_units: int = 200_000,
 ) -> SkillGateRun:
     """Execute L1/L2/L3 graded behavioral gate with hard budget guard (T5)."""
     t0 = time.monotonic()
@@ -607,6 +610,7 @@ def run_graded_evaluation(
     bundle_dir = _refinery_root() / sub.id / f"rev-{rev.rev_number}" / "bundle"
     findings: list[dict[str, Any]] = []
     metrics: dict[str, Any] = {"grade": grade, "max_budget_usd": max_budget_usd, "reviewer_note": reviewer_note}
+    actual_cost_usd = 0.0
 
     if grade == "L1":
         # Deterministic contract + validate-skill --strict check
@@ -624,16 +628,65 @@ def run_graded_evaluation(
         metrics["validator_score"] = v_res.get("score", 0)
         score = float(v_res.get("score", 0))
     elif grade == "L2":
-        # Budget-capped L2 execution check (respects 0-cost default unless live provider explicitly authorized)
+        # Budget-capped xpert L2 exam. Default remains a zero-cost plan/manual
+        # record; live Claude execution requires the explicit xpert_execute flag.
         if max_budget_usd <= 0 or max_budget_usd > 5.0:
             raise ValueError("L2 评测单次预算上限必须在 (0, 5.0] USD 范围内")
-        examples_ok = (bundle_dir / "examples").is_dir() and any((bundle_dir / "examples").iterdir())
-        passed = checklist_passed and (examples_ok or bool(reviewer_note.strip()))
-        if not passed:
-            findings.append({"severity": "error", "message": "L2 任务验证需提供 examples/ 样例或实测任务记录"})
+        if max_token_units <= 0 or max_token_units > 1_000_000:
+            raise ValueError("L2 评测单次 token 上限必须在 (0, 1000000] 范围内")
+        if not sub.assigned_scenario and xpert_execute:
+            raise ValueError("L2 xpert 考场要求先保存 Sanbao 业务场景家族归位")
+        from app.services.xpert_eval_service import build_exam_plan, execute_exam_plan
+
+        plan = None
+        if sub.assigned_scenario:
+            preferred = [name for name in [sub.merge_target_skill] if name]
+            plan = build_exam_plan(
+                scenario_key=str(sub.assigned_scenario),
+                candidate_bundle_dir=bundle_dir,
+                preferred_existing_skill_names=preferred,
+                exam_tid=xpert_tid,
+                max_budget_usd=max_budget_usd,
+                max_token_units=max_token_units,
+            )
+            metrics["xpert_exam_plan"] = plan
         metrics["budget_guard_enforced"] = True
-        metrics["actual_cost_usd"] = 0.0
-        score = 92.0 if passed else 40.0
+        if xpert_execute:
+            assert plan is not None
+            try:
+                execution = execute_exam_plan(plan, submission_id=sub.id, revision_number=rev.rev_number)
+            except Exception as exc:
+                passed = False
+                metrics["xpert_execution_error"] = f"{type(exc).__name__}: {exc}"[:1000]
+                findings.append({"severity": "error", "message": "xpert L2 三臂考场执行失败，预算锁已阻止继续扣费"})
+                score = 35.0
+            else:
+                metrics["xpert_l2"] = execution
+                summary = execution.get("three_arm_summary") or {}
+                arms_summary = summary.get("arms") or {}
+                candidate_row = arms_summary.get("candidate_skill") or {}
+                gain = summary.get("business_gain") or {}
+                actual_cost_usd = float((summary.get("cost") or {}).get("total_cost_usd") or 0.0)
+                boundary_ok = candidate_row.get("boundary_passed") is not False
+                positive_gain = gain.get("conclusion") == "positive_gain"
+                completed = execution.get("run_status") == "completed_light"
+                passed = bool(checklist_passed and completed and boundary_ok and positive_gain)
+                if not completed:
+                    findings.append({"severity": "error", "message": f"xpert L2 判者未完成：{execution.get('run_status')}"})
+                if not boundary_ok:
+                    findings.append({"severity": "error", "message": "candidate_skill 未通过边界与证据主权判定"})
+                if not positive_gain:
+                    findings.append({"severity": "error", "message": str(gain.get("explanation") or "未显示业务增益")})
+                candidate_rate = candidate_row.get("pass_rate")
+                score = round(float(candidate_rate) * 100, 2) if candidate_rate is not None else 40.0
+        else:
+            examples_ok = (bundle_dir / "examples").is_dir() and any((bundle_dir / "examples").iterdir())
+            passed = checklist_passed and (examples_ok or bool(reviewer_note.strip()))
+            if not passed:
+                findings.append({"severity": "error", "message": "L2 任务验证需提供 examples/ 样例或实测任务记录；或显式执行 xpert 三臂考场"})
+            metrics["xpert_execution_mode"] = "dry_run_plan_only"
+            score = 92.0 if passed else 40.0
+        metrics["actual_cost_usd"] = actual_cost_usd
     else:
         # L3 structured human sign-off
         passed = checklist_passed and bool(reviewer_note.strip())
@@ -650,7 +703,7 @@ def run_graded_evaluation(
         findings,
         metrics,
         duration_ms=(time.monotonic() - t0) * 1000,
-        cost_usd=0.0,
+        cost_usd=actual_cost_usd,
     )
     if passed:
         sub.state = "verifying"

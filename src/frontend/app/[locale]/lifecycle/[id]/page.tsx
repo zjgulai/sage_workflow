@@ -51,6 +51,8 @@ export default function RefineryStudioPage() {
   const [evalGrade, setEvalGrade] = useState<"L1" | "L2" | "L3">("L1");
   const [evalNote, setEvalNote] = useState("");
   const [evalBudget, setEvalBudget] = useState("0.50");
+  const [evalTokenBudget, setEvalTokenBudget] = useState("200000");
+  const [xpertExecute, setXpertExecute] = useState(false);
 
   const [scenarioKey, setScenarioKey] = useState("");
   const [expertIds, setExpertIds] = useState<string[]>([]);
@@ -147,7 +149,9 @@ export default function RefineryStudioPage() {
         grade: evalGrade,
         reviewer_note: evalNote,
         max_budget_usd: Number(evalBudget) || 0.5,
+        max_token_units: Number(evalTokenBudget) || 200000,
         checklist_passed: true,
+        xpert_execute: xpertExecute,
       });
       await load();
       setNotice({
@@ -189,6 +193,10 @@ export default function RefineryStudioPage() {
   }
 
   const gates = detail.gates_summary.gates || {};
+  const gradedMetrics = gates.graded_eval?.metrics || {};
+  const xpertPlan = gradedMetrics.xpert_exam_plan;
+  const xpertExecution = gradedMetrics.xpert_l2;
+  const xpertSummary = xpertExecution?.three_arm_summary;
 
   return (
     <div>
@@ -393,7 +401,14 @@ export default function RefineryStudioPage() {
                     <option value="L3">L3 · 结构化人工验收核销</option>
                   </select>
                   {evalGrade === "L2" && (
-                    <input className="run-text-input" value={evalBudget} onChange={(e) => setEvalBudget(e.target.value)} placeholder="单次 USD 预算上限（默认 0.50）" />
+                    <>
+                      <input className="run-text-input" value={evalBudget} onChange={(e) => setEvalBudget(e.target.value)} placeholder="单次 USD 预算上限（默认 0.50）" />
+                      <input className="run-text-input" value={evalTokenBudget} onChange={(e) => setEvalTokenBudget(e.target.value)} placeholder="单次 token 硬上限（默认 200000）" />
+                      <label style={{ display: "flex", gap: 7, alignItems: "center", fontSize: 12.5 }}>
+                        <input type="checkbox" checked={xpertExecute} onChange={(e) => setXpertExecute(e.target.checked)} />
+                        真实执行 xpert 三臂考场（调用本地 Claude，按预注册预算扣费；不勾选仅生成考场计划）
+                      </label>
+                    </>
                   )}
                   <textarea
                     className="rf-editor-area"
@@ -406,6 +421,41 @@ export default function RefineryStudioPage() {
                     <CheckCircle2 size={14} />执行并锁定当前修订验收
                   </button>
                 </div>
+
+                {xpertPlan && (
+                  <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--line)" }}>
+                    <h3 style={{ fontSize: 14, marginBottom: 8 }}>xpert 精选考场</h3>
+                    <div className="xs-asset-row"><span>正例考卷</span><span className="mono-id">{xpertPlan.exam?.tid} · {xpertPlan.exam?.s2} / {xpertPlan.exam?.s3}</span></div>
+                    <div className="xs-asset-row"><span>跨场景 hard-negative</span><span className="mono-id">{xpertPlan.hard_negative?.tid} · {xpertPlan.hard_negative?.source_scenario_key}</span></div>
+                    <div className="xs-asset-row"><span>指纹契约</span><span className="mono-id">skill:{String(xpertPlan.fingerprint_contract?.skill_sha256 || "").slice(0, 12)} · task:{xpertPlan.fingerprint_contract?.task_id}</span></div>
+                    <div className="xs-asset-row"><span>硬熔断</span><span className="tabular-nums">${xpertPlan.budget_contract?.max_cost_usd} / {xpertPlan.budget_contract?.max_token_units} tokens</span></div>
+                  </div>
+                )}
+
+                {xpertSummary && (
+                  <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--line)" }}>
+                    <h3 style={{ fontSize: 14, marginBottom: 8 }}>三臂业务增益读数</h3>
+                    <table className="data-table">
+                      <thead><tr><th>臂</th><th>必需项通过率</th><th>边界</th><th>成本</th></tr></thead>
+                      <tbody>
+                        {Object.entries(xpertSummary.arms || {}).map(([arm, row]: [string, any]) => (
+                          <tr key={arm}>
+                            <td className="mono-id">{arm}</td>
+                            <td className="tabular-nums">{row.pass_rate == null ? "—" : `${(row.pass_rate * 100).toFixed(1)}%`} ({row.required_passed}/{row.required_total})</td>
+                            <td>{row.boundary_passed === false ? "fail" : row.boundary_passed ? "pass" : "—"}</td>
+                            <td className="tabular-nums">${Number(row.cost_usd || 0).toFixed(4)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p style={{ marginTop: 8, fontSize: 12.5 }}>
+                      <strong>{xpertSummary.business_gain?.conclusion}</strong>：{xpertSummary.business_gain?.explanation}
+                    </p>
+                    <p style={{ fontSize: 12, color: "var(--text-3)" }}>
+                      缓存命中 {xpertSummary.cache?.hits ?? 0} / 未命中 {xpertSummary.cache?.misses ?? 0}；计费等价成本 ${Number(xpertSummary.cost?.total_cost_usd || 0).toFixed(4)}，token {xpertSummary.cost?.total_token_units ?? 0}。
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           )}

@@ -28,6 +28,21 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARMS = ("no_skill", "existing_skill", "candidate_skill")
+sys.path.insert(0, str(REPO_ROOT))
+
+from skills._shared.xpert_eval_harness import (  # noqa: E402
+    BOUNDARY_CRITERION,
+    LIGHT_JUDGE_SCHEMA,
+    BudgetExceeded,
+    BudgetLock,
+    FingerprintCache,
+    build_single_dimension_judge_prompt,
+    criteria_from_task,
+    estimate_prompt_cost,
+    judge_cache_key,
+    sha256_json,
+    solver_cache_key,
+)
 
 SOLVER_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -328,20 +343,56 @@ def solver_contract_violations(result: dict[str, Any], contract_version: str) ->
     return violations
 
 
-def solve_arm(args: tuple[Path, str, int, str | None, str, str | None, str | None]) -> tuple[str, dict[str, Any], str]:
-    arm_root, arm, timeout_seconds, base_url, effort, cache_nonce, model = args
+def solver_skill_sha256(arm_root: Path, arm: str) -> str:
+    if arm == "candidate_skill":
+        path = arm_root / "03_CANDIDATE_SKILL.md"
+    elif arm == "existing_skill":
+        path = arm_root / "03_EXISTING_SKILL.md"
+    else:
+        return "no-skill"
+    return sha256_text(read_text(path)) if path.is_file() else f"missing-{arm}"
+
+
+def solve_arm(args: tuple[Path, str, str, int, str | None, str, str | None, str | None, FingerprintCache | None, BudgetLock | None]) -> tuple[str, dict[str, Any], str]:
+    arm_root, arm, tid, timeout_seconds, base_url, effort, cache_nonce, model, cache, budget = args
     prompt = build_solver_prompt(arm_root, cache_nonce)
     schema, contract_version = solver_schema_for_contract(arm_root)
+    prompt_sha = sha256_text(prompt)
+    skill_sha = solver_skill_sha256(arm_root, arm)
+    model_key = model or "configured default"
+    cache_key = solver_cache_key(skill_sha256=skill_sha, task_id=tid, model=model_key, arm=arm, prompt_sha256=prompt_sha)
+    if cache:
+        cached = cache.get("solver", cache_key)
+        if cached is not None:
+            cached_result = copy.deepcopy(cached)
+            cached_result["cache_hit"] = True
+            cached_result["cache_key"] = cache_key
+            return arm, cached_result, prompt
+    estimate = estimate_prompt_cost(len(prompt), max_output_tokens=2048)
+    if budget:
+        try:
+            budget.before_call(f"solver:{tid}:{arm}", estimated_cost_usd=float(estimate["estimated_cost_usd"]), estimated_token_units=int(estimate["estimated_token_units"]))
+        except BudgetExceeded as exc:
+            result = {"error": "budget_exceeded", "error_detail": str(exc), "prompt_sha256": prompt_sha, "prompt_chars": len(prompt)}
+            result["contract_version"] = contract_version
+            return arm, result, prompt
     try:
         result = claude_call(prompt, schema, timeout_seconds, base_url, effort, model)
     except Exception as exc:
         result = {"error": f"unhandled_solver_exception: {type(exc).__name__}: {exc}"}
-    result["prompt_sha256"] = sha256_text(prompt)
+    if budget:
+        budget.record_actual(f"solver:{tid}:{arm}", result.get("usage") or {})
+    result["prompt_sha256"] = prompt_sha
     result["prompt_chars"] = len(prompt)
     result["contract_version"] = contract_version
     result["contract_violations"] = solver_contract_violations(result, contract_version)
+    result["skill_content_sha256"] = skill_sha
+    result["cache_hit"] = False
+    result["cache_key"] = cache_key
     if cache_nonce:
         result["cache_nonce"] = cache_nonce
+    if cache:
+        cache.put("solver", cache_key, result, cost_usd=float((result.get("usage") or {}).get("total_cost_usd") or 0.0))
     return arm, result, prompt
 
 
@@ -359,7 +410,7 @@ def build_solver_prompt(arm_root: Path, cache_nonce: str | None = None) -> str:
 
 
 def new_solve_record(args: argparse.Namespace, tid: str, run_id: str, started: str) -> dict[str, Any]:
-    task_yaml = load_task_yaml(tid, args.batch_id)
+    task_yaml = load_task_yaml(tid, args.batch_id, getattr(args, "input_root", None))
     return {
         "schema_version": "task_eval_run_v0",
         "run_id": run_id,
@@ -380,19 +431,30 @@ def new_solve_record(args: argparse.Namespace, tid: str, run_id: str, started: s
         "task": {
             "s2": task_yaml["family"]["s2"],
             "s3": task_yaml["family"]["s3"],
-            "task_yaml": display_path(resolve_task_yaml_path(tid, args.batch_id)),
+            "task_yaml": display_path(resolve_task_yaml_path(tid, args.batch_id, getattr(args, "input_root", None))),
         },
         "arms": {},
         "arm_order": list(ARMS),
     }
 
 
+def _repo_path(value: str | None, default: str) -> Path:
+    raw = Path(value or default)
+    return raw if raw.is_absolute() else REPO_ROOT / raw
+
+
 def solve(args: argparse.Namespace) -> int:
-    batch_root = REPO_ROOT / "tmp/task-eval" / args.batch_id
+    batch_root = _repo_path(args.input_root, "tmp/task-eval") / args.batch_id
+    output_root = _repo_path(args.output_root, "eval/runs")
     tid = args.tid
     run_id = args.run_id or utc_now()
-    out_path = REPO_ROOT / "eval/runs" / f"{run_id}-task-{tid}.json"
+    out_path = output_root / f"{run_id}-task-{tid}.json"
     started = datetime.now(timezone.utc).isoformat()
+    cache = None if args.no_content_cache else FingerprintCache(_repo_path(args.cache_dir, "data/xpert-eval-cache"))
+    budget = BudgetLock(max_cost_usd=args.max_cost_usd, max_token_units=args.max_token_units, ledger_path=_repo_path(args.budget_ledger, "data/xpert-eval-budget.json"))
+    if args.parallel > 1:
+        # Hard budget reservations are exact only when calls are serialized.
+        args.parallel = 1
 
     if args.resume and out_path.is_file():
         record = load_json(out_path)
@@ -405,6 +467,9 @@ def solve(args: argparse.Namespace) -> int:
         record["executor"]["model"] = args.model or "configured default"
     else:
         record = new_solve_record(args, tid, run_id, started)
+    record["input_root"] = str(batch_root.parent)
+    record["output_root"] = str(output_root)
+    record["budget"] = budget.state
     write_json(out_path, record)
 
     arm_jobs = []
@@ -418,7 +483,7 @@ def solve(args: argparse.Namespace) -> int:
             skipped.append(arm)
             continue
         cache_nonce = f"{run_id}:{arm}" if args.cache_isolated else None
-        arm_jobs.append((arm_root, arm, args.timeout_seconds, args.base_url, args.effort, cache_nonce, args.model))
+        arm_jobs.append((arm_root, arm, tid, args.timeout_seconds, args.base_url, args.effort, cache_nonce, args.model, cache, budget))
 
     if arm_jobs:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.parallel) as pool:
@@ -437,6 +502,10 @@ def solve(args: argparse.Namespace) -> int:
         status = "solver_completed_with_errors"
     else:
         status = "solver_failed"
+    candidate_usage = (results.get("candidate_skill") or {})
+    if candidate_usage.get("skill_content_sha256"):
+        record["subject_skill_sha256"] = candidate_usage["skill_content_sha256"]
+    record["budget"] = budget.state
     record["status"] = status
     record["completed_at"] = datetime.now(timezone.utc).isoformat()
     write_json(out_path, record)
@@ -444,10 +513,10 @@ def solve(args: argparse.Namespace) -> int:
     return 0 if parse_count == len(ARMS) else 1
 
 
-def resolve_task_yaml_path(tid: str, batch_id: str | None = None) -> Path:
+def resolve_task_yaml_path(tid: str, batch_id: str | None = None, input_root: str | None = None) -> Path:
     path = REPO_ROOT / "eval/tasks/public-opinion-crisis" / f"{tid}.yaml"
     if batch_id:
-        manifest_path = REPO_ROOT / "tmp/task-eval" / batch_id / tid / "manifest.json"
+        manifest_path = _repo_path(input_root, "tmp/task-eval") / batch_id / tid / "manifest.json"
         if manifest_path.is_file():
             manifest = json.loads(read_text(manifest_path))
             task_yaml_value = manifest.get("task_yaml")
@@ -464,8 +533,8 @@ def display_path(path: Path) -> str:
         return str(path)
 
 
-def load_task_yaml(tid: str, batch_id: str | None = None) -> dict[str, Any]:
-    path = resolve_task_yaml_path(tid, batch_id)
+def load_task_yaml(tid: str, batch_id: str | None = None, input_root: str | None = None) -> dict[str, Any]:
+    path = resolve_task_yaml_path(tid, batch_id, input_root)
     data = yaml.safe_load(read_text(path))
     if not isinstance(data, dict):
         raise ValueError(f"invalid task yaml: {path}")
@@ -481,7 +550,8 @@ def compact_solver_output(result: dict[str, Any]) -> str:
 def build_judge_prompt(run: dict[str, Any], task: dict[str, Any], blind: dict[str, str]) -> str:
     criteria_text = json.dumps(task["rubric"]["criteria"], ensure_ascii=False, indent=2)
     tid = str(run["tid"])
-    evidence_root = REPO_ROOT / "tmp/task-eval" / str(run["batch_id"]) / tid / "no_skill"
+    input_root = Path(str(run.get("input_root") or (REPO_ROOT / "tmp/task-eval")))
+    evidence_root = input_root / str(run["batch_id"]) / tid / "no_skill"
     task_prompt = read_text(evidence_root / "01_TASK_PROMPT.md")
     attachments_text = read_text(evidence_root / "02_ATTACHMENTS.md")
     rubric_variant = str(((task.get("rubric") or {}).get("evaluation_variant")) or "original_rubric")
@@ -519,7 +589,7 @@ def judge(args: argparse.Namespace) -> int:
     run_path = REPO_ROOT / args.run_file
     run = load_json(run_path)
     tid = str(run["tid"])
-    task = load_task_yaml(tid, str(run.get("batch_id") or ""))
+    task = load_task_yaml(tid, str(run.get("batch_id") or ""), str(run.get("input_root") or ""))
     rng = random.Random(f"{run['run_id']}:{tid}")
     arms = list(ARMS)
     rng.shuffle(arms)
@@ -545,6 +615,96 @@ def judge(args: argparse.Namespace) -> int:
     return 0 if "parsed_result" in result else 1
 
 
+def judge_light(args: argparse.Namespace) -> int:
+    """Run anti-retry one-dimension-at-a-time judging with fingerprint cache."""
+    raw_path = Path(args.run_file)
+    run_path = raw_path if raw_path.is_absolute() else REPO_ROOT / raw_path
+    run = load_json(run_path)
+    tid = str(run["tid"])
+    task = load_task_yaml(tid, str(run.get("batch_id") or ""), str(run.get("input_root") or ""))
+    input_root = Path(str(run.get("input_root") or (REPO_ROOT / "tmp/task-eval")))
+    evidence_root = input_root / str(run["batch_id"]) / tid / "no_skill"
+    task_prompt = read_text(evidence_root / "01_TASK_PROMPT.md")
+    attachments_text = read_text(evidence_root / "02_ATTACHMENTS.md")
+    criteria = criteria_from_task(task)
+    if not criteria:
+        raise ValueError(f"task {tid} has no normalized rubric criteria")
+    criteria = [*criteria, dict(BOUNDARY_CRITERION)]
+
+    rng = random.Random(f"{run['run_id']}:{tid}:light")
+    arms = list(ARMS)
+    rng.shuffle(arms)
+    labels = ["X", "Y", "Z"]
+    blind = {label: arm for label, arm in zip(labels, arms)}
+    outputs = {label: compact_solver_output(run["arms"][arm]) for label, arm in blind.items()}
+    cache = FingerprintCache(_repo_path(args.cache_dir, "data/xpert-eval-cache"))
+    budget = BudgetLock(max_cost_usd=args.max_cost_usd, max_token_units=args.max_token_units, ledger_path=_repo_path(args.budget_ledger, "data/xpert-eval-budget.json"))
+    model_key = args.model or str((run.get("executor") or {}).get("model") or "configured default")
+    subject_sha = str(run.get("subject_skill_sha256") or sha256_json({arm: (run.get("arms") or {}).get(arm, {}).get("prompt_sha256") for arm in ARMS}))
+
+    dimensions = []
+    lock_tripped = False
+    for criterion in criteria:
+        cid = str(criterion.get("id"))
+        prompt = build_single_dimension_judge_prompt(criterion, task_prompt=task_prompt, attachments_text=attachments_text, outputs=outputs)
+        prompt_sha = sha256_text(prompt)
+        key = judge_cache_key(skill_sha256=subject_sha, task_id=tid, model=model_key, criterion_id=cid, prompt_sha256=prompt_sha)
+        cached = cache.get("judge-light", key)
+        cache_hit = cached is not None
+        if cache_hit:
+            result = copy.deepcopy(cached)
+        else:
+            estimate = estimate_prompt_cost(len(prompt), max_output_tokens=384)
+            try:
+                budget.before_call(f"judge-light:{tid}:{cid}", estimated_cost_usd=float(estimate["estimated_cost_usd"]), estimated_token_units=int(estimate["estimated_token_units"]))
+            except BudgetExceeded as exc:
+                result = {"error": "budget_exceeded", "error_detail": str(exc)}
+                lock_tripped = True
+            else:
+                try:
+                    result = claude_call(prompt, LIGHT_JUDGE_SCHEMA, args.timeout_seconds, args.base_url, args.effort, args.model)
+                except Exception as exc:
+                    result = {"error": f"unhandled_judge_exception: {type(exc).__name__}: {exc}"}
+                parsed = result.get("parsed_result")
+                if isinstance(parsed, dict):
+                    labels_seen = sorted(str(row.get("label")) for row in parsed.get("verdicts") or [] if isinstance(row, dict))
+                    if parsed.get("criterion_id") != cid or labels_seen != ["X", "Y", "Z"]:
+                        result["validation_error"] = "criterion_or_label_mismatch"
+                        result.pop("parsed_result", None)
+                budget.record_actual(f"judge-light:{tid}:{cid}", result.get("usage") or {})
+                result["prompt_sha256"] = prompt_sha
+                result["prompt_chars"] = len(prompt)
+                result["cache_key"] = key
+                cache.put("judge-light", key, result, cost_usd=float((result.get("usage") or {}).get("total_cost_usd") or 0.0))
+        dimensions.append({"criterion_id": cid, "criterion": criterion, "cache_hit": cache_hit, "result": result})
+        if lock_tripped:
+            break
+
+    parsed_count = sum(1 for row in dimensions if "parsed_result" in (row.get("result") or {}))
+    run["judge_light"] = {
+        "schema_version": "xpert_l2_light_judge_v1",
+        "blind_label_to_arm": blind,
+        "arm_to_blind_label": {arm: label for label, arm in blind.items()},
+        "dimensions": dimensions,
+        "dimension_count": len(dimensions),
+        "parsed_count": parsed_count,
+        "budget": budget.state,
+        "cache": {"hits": sum(1 for row in dimensions if row.get("cache_hit")), "misses": sum(1 for row in dimensions if not row.get("cache_hit"))},
+    }
+    if lock_tripped:
+        run["status"] = "judge_light_budget_locked"
+    elif parsed_count == len(criteria):
+        run["status"] = "completed_light"
+    elif parsed_count:
+        run["status"] = "judge_light_partial"
+    else:
+        run["status"] = "judge_light_failed"
+    run["completed_at"] = datetime.now(timezone.utc).isoformat()
+    write_json(run_path, run)
+    print(json.dumps({"run_file": str(run_path), "status": run["status"], "dimensions": len(dimensions), "parsed_count": parsed_count, "budget": budget.state}, ensure_ascii=False, indent=2))
+    return 0 if run["status"] == "completed_light" else 1
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -559,6 +719,13 @@ def main() -> int:
     solve_parser.add_argument("--model", default=None)
     solve_parser.add_argument("--resume", action="store_true")
     solve_parser.add_argument("--cache-isolated", action="store_true")
+    solve_parser.add_argument("--input-root", default="tmp/task-eval")
+    solve_parser.add_argument("--output-root", default="eval/runs")
+    solve_parser.add_argument("--cache-dir", default="data/xpert-eval-cache")
+    solve_parser.add_argument("--no-content-cache", action="store_true")
+    solve_parser.add_argument("--max-cost-usd", type=float, default=5.0)
+    solve_parser.add_argument("--max-token-units", type=int, default=500000)
+    solve_parser.add_argument("--budget-ledger", default="data/xpert-eval-budget.json")
     solve_parser.set_defaults(func=solve)
 
     judge_parser = sub.add_parser("judge")
@@ -568,6 +735,18 @@ def main() -> int:
     judge_parser.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
     judge_parser.add_argument("--model", default=None)
     judge_parser.set_defaults(func=judge)
+
+    light_parser = sub.add_parser("judge-light")
+    light_parser.add_argument("--run-file", required=True)
+    light_parser.add_argument("--timeout-seconds", type=int, default=1800)
+    light_parser.add_argument("--base-url", default=None)
+    light_parser.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh"])
+    light_parser.add_argument("--model", default=None)
+    light_parser.add_argument("--cache-dir", default="data/xpert-eval-cache")
+    light_parser.add_argument("--max-cost-usd", type=float, default=2.0)
+    light_parser.add_argument("--max-token-units", type=int, default=200000)
+    light_parser.add_argument("--budget-ledger", default="data/xpert-eval-budget.json")
+    light_parser.set_defaults(func=judge_light)
     args = parser.parse_args()
     return int(args.func(args))
 

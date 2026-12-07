@@ -90,6 +90,9 @@ class GradedEvalRequest(BaseModel):
     reviewer_note: str = ""
     max_budget_usd: float = 0.50
     checklist_passed: bool = True
+    xpert_execute: bool = False
+    xpert_tid: Optional[str] = None
+    max_token_units: int = 200_000
 
 
 class AssignmentUpdateRequest(BaseModel):
@@ -452,6 +455,9 @@ def evaluate_submission_endpoint(submission_id: str, body: GradedEvalRequest, db
             reviewer_note=body.reviewer_note,
             max_budget_usd=body.max_budget_usd,
             checklist_passed=body.checklist_passed,
+            xpert_execute=body.xpert_execute,
+            xpert_tid=body.xpert_tid,
+            max_token_units=body.max_token_units,
         )
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
