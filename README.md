@@ -1,8 +1,8 @@
-# lute_skills_starlink
+# sage_workflow
 
 ## English Summary
 
-`lute_skills_starlink` is an engineering-oriented repository for AI Agent Skills.
+`sage_workflow` is an independent engineering repository for AI Agent Skills, Xpert evidence assets, and the Skill lifecycle workbench.
 
 It includes:
 
@@ -23,7 +23,7 @@ Current incubation state:
 - Official Sanbao Market V2 (`generic-skill-catalog-v1`) feed is compiled via `scripts/compile_sanbao_market.py` and served at `GET /api/market/v1/skills.json` (81/81 installable, `<=60K` self-contained `SKILL.md`, `<=16` UTF-8 bundle files, zero legacy host leaks).
 - See `docs/workflows/skill-lifecycle-workflow.md` for the authoritative lifecycle process and `docs/reviews/skill-inventory-20261205.md` for the two-layer skill inventory.
 
-`lute_skills_starlink` 是一个面向 AI Agent Skill 工程化的仓库，包含：
+`sage_workflow` 是一个独立的 AI Agent Skill 工程化仓库，包含：
 
 - 正式可发布的 Skills（`skills/`）
 - 预发布孵化区（`under_review_skill/`）
@@ -32,10 +32,14 @@ Current incubation state:
 
 项目目标是把“Skill 创建 -> 评估 -> 优化 -> 发布”做成可持续迭代的闭环，同时允许在孵化区快速试跑新 skill。
 
+## 独立化迁移
+
+本仓库已按 `docs/migration/2026-12-07-sage-workflow-independence-migration.md` 完成独立化迁移。仓内 `xpert/` 保存 Xpert 正式答案资产，仓内 `sources/` 保存最小外部依赖快照。核心治理构建默认不依赖 `Sage_hub` 兄弟目录或 `~/project/xpert`。
+
 ## 仓库结构
 
 ```text
-lute_skills_starlink/
+sage_workflow/
 ├── README.md
 ├── CLAUDE.md
 ├── docs/

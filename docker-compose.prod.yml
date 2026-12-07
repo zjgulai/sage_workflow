@@ -25,6 +25,8 @@ services:
       - ./under_review_skill:/app/under_review_skill:ro
       - ./archive:/app/archive:ro
       - ./xpert-skills:/app/xpert-skills:ro
+      - ./xpert:/app/xpert:ro
+      - ./sources:/app/sources:ro
       - ./src/backend/app/data:/app/src/backend/app/data:ro
       - ./data:/app/data
     env_file:

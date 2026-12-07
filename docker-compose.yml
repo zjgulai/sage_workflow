@@ -13,6 +13,8 @@ services:
       - ./eval:/app/eval:ro
       - ./under_review_skill:/app/under_review_skill:ro
       - ./archive:/app/archive:ro
+      - ./xpert:/app/xpert:ro
+      - ./sources:/app/sources:ro
       - ./data:/app/data
     environment:
       - LUTE_SKILLS_ROOT=/app

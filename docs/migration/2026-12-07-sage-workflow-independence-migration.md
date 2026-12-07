@@ -1,0 +1,192 @@
+# Sage Workflow 独立化迁移设计与执行记录
+
+日期：2026-12-07  
+目标仓库：`https://github.com/zjgulai/sage_workflow`  
+目标目录：`/Users/pray/project/Sage_hub/sage_workflow`
+
+## 1. 决策
+
+采用“保留现有仓库历史 + 快照纳入 xpert + 最小外部依赖快照”的迁移方案。
+
+不采用 subtree 合并 xpert 历史。  
+不采用全新快照仓库。  
+不执行 force push。  
+不迁移完整 `paper_to_skills` 项目。  
+不迁移完整 Sage_hub、Career、VOA、技能库或 Sanbao 工作区。
+
+## 2. 独立性口径
+
+本仓的独立性定义为：
+
+- 应用运行不依赖 `Sage_hub` 兄弟目录。
+- 核心治理构建不依赖 `Sage_hub` 兄弟目录。
+- 核心治理构建不依赖 `~/project/xpert`。
+- 核心治理构建默认读取仓内快照。
+- 原始外部路径只保留在 provenance manifest 中。
+- 物理目录位于 `Sage_hub` 内不构成运行时依赖。
+
+本决策不要求删除 Sage、Sanbao、lute 等业务或产品术语。  
+本决策不要求批量重命名 API、数据库字段或技能名。
+
+## 3. 迁移范围
+
+### 3.1 保留的原项目内容
+
+保留原 `lute_skills_starlink` 仓库内容，包括：
+
+- `skills/`
+- `under_review_skill/`
+- `xpert-skills/`
+- `layout/`
+- `presets/`
+- `assets/`
+- `eval/`
+- `scripts/`
+- `docs/`
+- `src/`
+
+本地未提交的 S3 专家先验路由改动已作为独立提交迁入。
+
+### 3.2 xpert 正式资产
+
+迁移到仓内 `xpert/`：
+
+- `answers/`
+- `batches/`
+- `docs/`
+- `source/`
+- `scripts/`
+- `build/`
+- `README.md`
+- `CLAUDE.md`
+- `LICENSE`
+
+排除：
+
+- `.git/`
+- `.devin/`
+- 顶层 `tmp/`
+- `.DS_Store`
+
+保留 `answers/<tid>/tmp/`。  
+该目录是正式答案包契约的一部分。  
+eval 任务直接引用其中的 rubric 文件。
+
+源仓库 provenance 记录在 `xpert/SOURCE_PROVENANCE.json`。
+
+### 3.3 最小外部依赖快照
+
+迁移到仓内 `sources/`：
+
+- `sources/sanbao/dsh-overseas-skills/manifest/`
+- `sources/sanbao/dsh-overseas-skills/docs/skill-taxonomy-v2.md`
+- `sources/sanbao/dsh-overseas-skills/scripts/81-mapping.json`
+- `sources/org-taxonomy/cache/`
+- `sources/asset-alignment/`
+- `sources/paper2skills/`
+- `sources/tier-a/`
+
+`sources/asset-alignment/` 只包含 `assets/sanbao-alignment.json` 实际引用的 1285 个候选对象。  
+`paper2skills` 只包含索引实际引用的 1660 张 method card。  
+完整 `paper_to_skills` 项目不迁移。  
+完整 Career、VOA、Sage pilot、技能库不迁移。
+
+快照映射和规模记录在 `sources/asset-alignment/SOURCE_MANIFEST.json`。
+
+## 4. 路径解耦
+
+以下构建脚本已切换为仓内默认路径：
+
+- `scripts/build_org_taxonomy.py`
+- `scripts/build_asset_registry.py`
+- `scripts/build_xpert_skill_packages.py`
+- `scripts/align_sanbao_sources.py`
+
+以下运行逻辑已支持仓内相对路径：
+
+- `skills/_shared/batch_refinery.py`
+- `src/backend/app/services/refinery_service.py`
+
+以下 eval YAML 已改为仓内相对路径：
+
+- `eval/tasks/public-opinion-crisis/*.yaml`
+- `eval/tasks/public-opinion-crisis/errata-adjusted/*.yaml`
+
+`assets/sanbao-alignment.json` 中的外部绝对路径已改写为仓内相对路径。  
+原始绝对路径只保存在 `sources/asset-alignment/SOURCE_MANIFEST.json` 的 provenance key 中。
+
+## 5. 重建命令
+
+组织 taxonomy 离线重建：
+
+```bash
+python3 scripts/build_org_taxonomy.py --no-gh
+```
+
+资产注册表离线重建：
+
+```bash
+python3 scripts/build_asset_registry.py
+```
+
+xpert 证据包重建：
+
+```bash
+python3 scripts/build_xpert_skill_packages.py
+```
+
+完整门禁：
+
+```bash
+python3 scripts/gate.py --full
+```
+
+## 6. 明确排除项
+
+以下内容不进入新仓库：
+
+- `lute_skills_starlink/data/`
+- `src/backend/.venv/`
+- `src/frontend/node_modules/`
+- `src/frontend/.next/`
+- `output/`
+- 顶层 `tmp/`
+- xpert 顶层 `tmp/`
+- xpert `.git/` 历史
+- 完整 `paper_to_skills`
+- 完整 Sage_hub 外部资产池
+- Sage 桌面产品 worktree
+
+## 7. 当前提交序列
+
+1. `4f5201de` — S3 专家先验路由迁移基线。
+2. `fd2dc0e1` — xpert 正式答案资产库。
+3. `e163b752` — 保留答案包内嵌 tmp 契约文件。
+4. `fce73a71` — 最小外部依赖快照。
+5. `02b84364` — 仓内依赖快照与离线重建重构。
+
+## 8. 验收标准
+
+迁移完成的最低验收标准：
+
+- `python3 scripts/gate.py --full` 通过。
+- `python3 scripts/build_org_taxonomy.py --no-gh` 通过。
+- `python3 scripts/build_asset_registry.py` 通过。
+- `python3 scripts/route_bench.py --tier lexical --gate --threshold 0.94` 通过。
+- 活跃代码和配置不出现 `/Users/pray/project/Sage_hub` 依赖。
+- 活跃代码和配置不出现 `/Users/pray/project/xpert` 依赖。
+- `assets/registry.yaml` 不包含机器绝对路径。
+- 敏感文件名扫描不出现 session、secret、credential、token、password。
+- xpert 顶层 `tmp/` 不存在。
+- `answers/<tid>/tmp/` 存在。
+
+## 9. 后续非目标
+
+以下事项不属于本次迁移：
+
+- 批量重命名内部 `lute_*` 标识。
+- 重构 xpert 原始答案与 `xpert-skills` 的双层资产结构。
+- 重建 Sage 桌面产品边界。
+- 迁移运行态 SQLite 数据。
+- 迁移用户机器上的 refinery 工作产物。
+- force push 或重写远端历史。
