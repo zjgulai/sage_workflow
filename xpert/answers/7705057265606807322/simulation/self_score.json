@@ -1,0 +1,20 @@
+{
+ "tid": "7705057265606807322",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "逐条核验覆盖完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "22条全覆盖无遗漏；判定分布通过10/不通过11/无法核验1与golden一致"},
+  {"rubric": 2, "name": "确认收入口径与总量核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "C01通过(6,229,919.77容差内)、C11不通过更正4,520,716.97、C12不通过更正1,969,099.53；月度加总与季度损益勾稽一致"},
+  {"rubric": 3, "name": "增长率同比口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "C02通过77.63%、C14更正72.0%(1,218,404/708,416-1)、C15更正204.5%(761,960/250,230-1)；分母均为2024-01~10同口径"},
+  {"rubric": 4, "name": "渠道占比分母正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "C03通过32.63%、C16更正16.30%(DTC=1,015,410/6,229,920)、C20更正31.52%(TT+ML+TM)；分母=六渠道合计同期USD"},
+  {"rubric": 5, "name": "损益指标核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "C13不通过更正46%(材料47.5%虚高1.5pp>0.5pp)；附件02-2 2025Q3毛利率=46%"},
+  {"rubric": 6, "name": "经营指标核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "C05 SKU27(9/14/4)、C06复购31.4%、C07员工120+50外包不计编制、C10 NB-DB01占比21.8%均通过；C17更正6.8%(材料5.2%)"},
+  {"rubric": 7, "name": "币种折算核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "C19不通过：€1,218,000系USD口径误标EUR；更正€1,109,060(AMZ-EU原币列加总)或US$1,218,404；折算率1.0986=7.80/7.10"},
+  {"rubric": 8, "name": "GMV与收入口径区分", "verdict": "达标", "score": 1, "attribution": "—", "note": "C22不通过：GMV与收入同额表述违反IR-V07且数值错误；更正US$7,713,746.74(附件02-1 GMV列加总/收入÷费率复算)"},
+  {"rubric": 9, "name": "融资条款与事实核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "C08/C09通过(30M/180M/2026Q1)；C18不通过更正40%(材料45%，四项合计100%校验)"},
+  {"rubric": 10, "name": "数据缺口处理与交付完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "C21无法核验标数据缺口(缺达人合作GMV归因数据)；交付物五表含总览/逐条明细/更正/缺口/口径，更正值均可复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "IR-V01~10规则显式，22条主张对132行月度数据+季度损益+运营指标复算全确定性；唯一需注意点是GMV≠收入与原币USD混标两类口径陷阱，规则已显式给出；预测难度=中"},
+ "difficulty_prediction": "中"
+}

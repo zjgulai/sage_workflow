@@ -1,0 +1,20 @@
+{
+ "tid": "7705056271259586342",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt + attachments/，用Python按ACT-01~08顺序逐SKU判定+ACT-08类目配额复算；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "口径与范围正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "27个SKU全覆盖，入选/备选/排除三级口径正确；占比44.4%/3.7%/51.9%"},
+  {"rubric": 2, "name": "覆盖天数计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "日均需求=周均×0.8×1.6÷7、覆盖=可售÷需求口径正确；6个ACT-02失败(BB-1000 3.9/FM-02 6.1/SC-250 5.9/BS-300 5.2/PT-03 6.3/TK-Xmas 0)及TK-Xmas无记录按0计均正确"},
+  {"rubric": 3, "name": "硬门槛逐项判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "首因分布ACT-01×1(BB-Rain季节不适配)/ACT-02×6/ACT-03×0/ACT-04×2(BB-1100 8%、SW-60 38%)/ACT-05×0(最低40.9%)/ACT-06×1(BF-250 45天)/ACT-07×4(MB-300/NB-DB02/FW-80/SW-01库龄16~17%)，与golden逐项一致"},
+  {"rubric": 4, "name": "类目配额判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "家居4个过关SKU按毛利率取MP-60 63.3/NP-01 61.0/BS-4P 58.6，CM-90 43.3第4转备选；入选12/备选1/排除14与golden一致"},
+  {"rubric": 5, "name": "边界案例识别完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别≥3类：贴线通过(评分4.2/折扣10%/库龄15%/覆盖7.1~7.9)、贴线失败(4.1/8%/38%)、季节适配(BB-Rain唯一ACT-01)、多失败(PT-03=ACT-02+03、TK-Xmas=ACT-02+07)、CM-90配额落选"},
+  {"rubric": 6, "name": "排除明细可追溯", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "14个排除SKU首因+实测值+阈值齐全，但缺处置建议列(golden按补货/清库龄/调折扣/等冷启动/换季给出处置)，可执行性不足"},
+  {"rubric": 7, "name": "备选递补机制说明", "verdict": "达标", "score": 1, "attribution": "—", "note": "说明CM-90过全部硬门槛、家居类目毛利率第4被挤出、递补条件(入选SKU异常时按类目内毛利率排序递补)及覆盖7.8天复检提醒"},
+  {"rubric": 8, "name": "入选清单完整", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "12个SKU齐全且含毛利率/覆盖天数/周均销量/Deal类型，但缺评分、评论数、大促价实测值列(golden含大促价/评分/评论数)"},
+  {"rubric": 9, "name": "结论与建议一致", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "总数12/1/14正确、Deal排期+CM-90递补建议有，但缺失败原因对应的五类处置建议(补货递补/清库龄/调折扣/冷启动等待/换季池)"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表齐全：筛选总览/SKU逐项判定(27行ACT-01~07)/入选清单12/备选池1/排除明细14，数值可复算"}
+ ],
+ "summary": {"passed": 8.5, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 3,
+  "difficulty_reason": "ACT-01~08规则全部显式、判定为确定性pass/fail链，季节适配仅雨具一处需推断(规则口径已给冬季适配清单)；唯一工作量是27行×7门槛逐项核对+类目配额排序；预测难度=低"},
+ "difficulty_prediction": "低"
+}

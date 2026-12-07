@@ -1,0 +1,20 @@
+{
+ "tid": "7705057466896076598",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl独立复算48行流水、48行GMV、6市场预算）；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "消耗进度与偏差计算", "verdict": "达标", "score": 1, "attribution": "—", "note": "6市场累计实付66,000/52,200/29,800/62,100/18,000/11,000合计239,100USD；进度55.00/74.57/54.18/73.06/40.00/24.44%，偏差-2.14/+17.43/-2.96/+15.92/-17.14/-32.70pp，与golden一致（精度更高）；分子用品牌实付口径正确"},
+  {"rubric": 2, "name": "MB-01超前预警判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "AMZ-DE +17.43pp、TT-US +15.92pp命中黄色；无>30pp红色档；明确标注ML-MX -32.70pp属MB-03方向不适用MB-01，方向处理正确"},
+  {"rubric": 3, "name": "MB-02提前耗尽判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "AMZ-DE剩余17,800/近3日均耗7,200=2.47天、TT-US 22,900/9,566.67=2.39天均<6天，耗尽日均算得2025-11-17，命中红色；AMZ-US 6.69天/AMZ-UK 6.57天>6天正确判未命中"},
+  {"rubric": 4, "name": "MB-03滞后预警判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "TT-UK -17.14pp、ML-MX -32.70pp命中；ML-MX标注为严重滞后"},
+  {"rubric": 5, "name": "MB-04单日异常波动", "verdict": "达标", "score": 1, "attribution": "—", "note": "仅TT-US 11-14实付13,200命中：前3日(11-11~13)均值6,866.67×1.5=10,300被超；11-11尖峰与11-15~18返场按节点豁免；逐日核对11-12/13/14无其他命中"},
+  {"rubric": 6, "name": "MB-05产出效率判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "增量GMV=(日均GMV-基线)×8天：AMZ-DE 48,200/52,200=0.92、ML-MX 11,400/11,000=1.04<1.5命中红色；TT-UK 2.56最高未命中；AMZ-US 1.74/AMZ-UK 1.70/TT-US 1.89均正确"},
+  {"rubric": 7, "name": "分市场状态合成", "verdict": "达标", "score": 1, "attribution": "—", "note": "绿2(AMZ-US/AMZ-UK)、黄1(TT-UK仅MB-03)、红3(AMZ-DE/TT-US/ML-MX)；状态与命中规则完全一致"},
+  {"rubric": 8, "name": "MB-06口径核算与勾稽", "verdict": "达标", "score": 1, "attribution": "—", "note": "声明品牌实付=补贴总额×(1-分担)且分母为品牌实付预算；交付物载明48行逐行勾稽一致（复核：48行全部满足，分担比例0.30/0.25/0.25/0.35/0.35/0.10引用正确）"},
+  {"rubric": 9, "name": "处置建议针对性", "verdict": "达标", "score": 1, "attribution": "—", "note": "AMZ-DE追加审批/停投预案+暂停低效SKU；TT-US核查11-14异常+保返场投放；ML-MX暂停/仅留ROI达标SKU+回收预算改投（未提额，方向正确）；TT-UK小幅提额+10~15%（产出比2.56最高）"},
+  {"rubric": 10, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "attempt_deliverable.xlsx含6表：监控结论总览(6市场×15指标+合计)、MB规则逐条判定(36行)、预警清单9条、每日消耗×业绩明细48行、处置建议、口径说明；与golden结构对应、数据一致"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "MB-01~06阈值、节点日历、状态合成规则在附件04全部显式给出；计算链条确定（汇总→进度→近3日均耗→产出比），唯一易错点是MB-04节点豁免边界与MB-01/03方向区分，规则文本已写明；预测难度=低"},
+ "difficulty_prediction": "低"
+}

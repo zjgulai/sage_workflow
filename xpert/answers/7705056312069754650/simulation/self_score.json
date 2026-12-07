@@ -1,0 +1,21 @@
+{
+ "tid": "7705056312069754650",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl独立复算）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "完整执行RMX-001~008定价规则链", "verdict": "达标", "score": 1, "attribution": "—", "note": "13个SKU成本/目标价/竞品带/硬下限/尾数/毛利/黑五价/汇率测试全链路完成，价格表完整；成本区间54.98~538.59正确"},
+  {"rubric": 2, "name": "成本与净收入口径计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "成本合计采用附件01口径与golden逐分不差（FW-80=54.98/NB-DB01=115.79/FM-02=538.59）；净收=售价/1.16×(1-佣金-1.2%)正确"},
+  {"rubric": 3, "name": "竞品带约束正确应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "TK-100/SW-60/BB-Rain取带下限387/316.8/205.2；FW-80受带上限96.8约束后触发硬下限价98.99，均与golden一致"},
+  {"rubric": 4, "name": "硬下限与清库例外正确区分", "verdict": "达标", "score": 1, "attribution": "—", "note": "SW-01(48%)/BB-Rain(55%)判清库按12%硬下限与品类带下限目标；FW-80新价毛利22.19%贴近22%下限"},
+  {"rubric": 5, "name": "价格尾数与取整保护正确", "verdict": "达标", "score": 1, "attribution": "—", "note": ".99/.90尾数全部正确；NB-DB02/BB-Rain/FW-80/TK-100/SW-60五个SKU上调一档记录与golden完全一致"},
+  {"rubric": 6, "name": "黑五促销价测算与受限识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "5个SKU（FW-80/BS-300/BF-150/TK-100/SW-60）促销价受限识别正确；保底价取.90档与golden逐分不差（98.9/135.9/138.9/341.9/275.9）；清库SKU执行更深折扣"},
+  {"rubric": 7, "name": "汇率敏感性测试执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "13/13达标；最低FW-80贬值后20.42%（golden 20.43%，±0.01为到岸成本取整差异）；测试基数=到岸成本×1.05正确"},
+  {"rubric": 8, "name": "审批层级与会签正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "总监5（NB-DB01/02、FW-80、SW-01、BB-Rain）/经理5/专员3；清库2个商品总监会签；涨幅>10%附竞品依据仅落在NB-DB01/02、FW-80三个正向涨幅SKU，与golden一致"},
+  {"rubric": 9, "name": "现价口径问题识别与涨价依据", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别现价=USD零售价×17.00未计佣金/IVA/履约；复算现价毛利NB-DB01=3.44%/NB-DB02=11.03%/FW-80=7.20%低于硬下限，给出涨价依据"},
+  {"rubric": 10, "name": "方案完整可审计", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "价格表/测算底稿/规则核验齐全且逐SKU可复算；但遗漏题目明确要求的\"低于品类目标带\"专项标注——FW-80(22.2%<快消耗带下限32%)与BS-300(27.1%<洗护带下限30%)未标注；异常说明嵌入专项标注列而非独立说明"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "RMX-001~010规则显式给出、计算确定性强；易错点在尾数向下取整方向、促销保底价.90档、清库例外与敏感性测试基数（到岸成本而非售价加压），均正确处理；13SKU×10规则链条长但无歧义阻断；预测难度=中",
+  "missing_annotation": "FW-80、BS-300低于品类目标带未标注（应为C类表达遗漏，非规则理解错误）"},
+ "difficulty_prediction": "中"
+}

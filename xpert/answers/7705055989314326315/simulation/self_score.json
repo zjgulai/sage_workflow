@@ -1,0 +1,20 @@
+{
+ "tid": "7705055989314326315",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "批次结构盘点准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "合格4,700件/$13,030、拒收1,000件/$3,800、未交付3,600件/$5,580、总额$22,410全部正确"},
+  {"rubric": 2, "name": "质检缺陷率判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "8.50%缺陷率、严重6.00%>1.0%、一般2.50%临界，分级对照正确"},
+  {"rubric": 3, "name": "整批拒收规则适用", "verdict": "达标", "score": 1, "attribution": "—", "note": "VB-03整批1,000件拒收退回，不得部分入库"},
+  {"rubric": 4, "name": "分行关闭判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "NB-DB02余600→PO-CL-05(书面确认无法交付)、FW-80余3,000→PO-CL-03(覆盖20.7≥12)、NB-Pull已完成不动；CL-02/03不适用均排除"},
+  {"rubric": 5, "name": "关闭金额计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "600×3.80+3,000×1.10=2,280+3,300=$5,580"},
+  {"rubric": 6, "name": "质量索赔测算完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "拒付3,800+违约金190(5%)+运费620=$4,610三要素齐全"},
+  {"rubric": 7, "name": "审批分级正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "关闭$5,580→C2(采购经理复核→采购总监,2工作日)；索赔$4,610→F2(采购经理审核→财务总监,3工作日)"},
+  {"rubric": 8, "name": "预付款处理完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "预付6,723=核销3,909(13,030×30%)+拒收退1,140(VB-07)+关闭退1,674"},
+  {"rubric": 9, "name": "覆盖周数口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "FW-80=20.7≥12适用CL-03；NB-DB02=5.6<12改用CL-05"},
+  {"rubric": 10, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含申请概要/批次核定/关闭判定/索赔测算/预付款/审批签核六部分，数字与golden一致"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "PO-CL/VB规则编号显式、金额计算简单（单价×数量、30%预付、5%违约金），关键数字6,723/3,909/1,140/1,674/5,580/4,610全部正确；唯一需注意的是NB-DB02行内混合适用CL-05+VB-03的归类。预测难度=低"},
+ "difficulty_prediction": "低"
+}

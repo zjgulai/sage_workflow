@@ -1,0 +1,32 @@
+{
+ "tid": "7705056920055172879",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "缺陷总数与设施分布正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "71条不符合行→71缺陷；HZ38/MX17/SH8/CD8；符合66/不适用4正确排除"},
+  {"rubric": 2, "name": "严重度按矩阵判定而非检查员建议（RI-02）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "S1=6/S2=36/S3=21/S4=8；8条检查员低估全部纠正，含5条S1"},
+  {"rubric": 3, "name": "重复缺陷识别正确（RI-05）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "10条重复+命中历史编号正确；4条已关闭历史不误标"},
+  {"rubric": 4, "name": "缺陷编号规则正确（RI-04）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "DEF-001~071连续；HZ001-038/MX039-055/SH056-063/CD064-071边界正确"},
+  {"rubric": 5, "name": "情形码合法性核验执行（RI-03）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "明确执行核验并给出'全部合法'结论"},
+  {"rubric": 6, "name": "分组统计一致性（RI-06）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "设施×严重度矩阵与类别计数全对，合计=71"},
+  {"rubric": 7, "name": "S1致命缺陷完整识别", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "6条S1编号/设施/情形码全对"},
+  {"rubric": 8, "name": "重复判定90天窗口正确应用", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "H-001(2025-07-12)正确识别超出HZ窗口下限2025-07-17不计入"},
+  {"rubric": 9, "name": "登记字段完整（RI-07）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "13必备字段齐全，重复行含命中历史编号"},
+  {"rubric": 10, "name": "交付物结构完整可复核（加分项）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "明细71行+分组统计+重复清单10条+口径说明齐全"}
+ ],
+ "summary": {
+  "passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "RI-01~08规则显式给出，矩阵查表+去重规则机械可复算；易错点为8处检查员低估纠正与H-001超窗排除，均已正确处理；预测难度=低"
+ },
+ "difficulty_prediction": "低"
+}

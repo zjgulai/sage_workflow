@@ -1,0 +1,24 @@
+{
+ "tid": "7705057155489713947",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt+附件01~05（PLAN-01~10全规则+阶段权重表+内容分配表实读）；阶段2对照tmp/spec.json 10条rubrics与deliverables/Q4整合传播方案.xlsx逐表比对",
+ "rubric_scores": [
+  {"rubric":1,"name":"目标分解正确","verdict":"达标","score":1,"attribution":"—","note":"阶段GMV 12/78/18/12万与渠道GMV SITE339K/AMZ288K/TK291K/ML135K/SOC147K与golden矩阵逐格一致；订单合计≈20,965、增量≈11,850与附件01二级KPI闭合"},
+  {"rubric":2,"name":"受众分层合理","verdict":"达标","score":1,"attribution":"—","note":"T1~T4占比35/25/25/15=100%，渠道映射与PLAN-02一致；golden T4含AMZ、我在SOC-EDM声明中含T4召回——表述差异在允许范围"},
+  {"rubric":3,"name":"渠道组合与角色","verdict":"达标","score":1,"attribution":"—","note":"5渠道齐全，角色SITE主战场/AMZ高客单/TK种草/ML本地化/SOC-EDM留存召回与PLAN-03一致"},
+  {"rubric":4,"name":"预算分配计算正确","verdict":"达标","score":1,"attribution":"A","note":"公式闭合：效果广告123,585.80+测试金2,414.20=126,000；达人18,000与golden逐渠道一致(4105/4359/5286/2248/2003)；制作23,850、机动12,150与golden一致。与golden效果广告123,640差54.20(0.044%)在±1%容差内——根因：附件03 Q4目标ROAS显示值2.91/4.22为2位小数，精确级联值2.90625/4.21875，golden用精确值我用显示值，属题面精度口径缺口(A)"},
+  {"rubric":5,"name":"KPI级联闭合","verdict":"达标","score":1,"attribution":"—","note":"双链条完整：点击合计182,361 vs golden 182,431(0.04%)、广告订单9,282 vs 9,285、广告GMV 483,487 vs 483,750(0.05%)均在±0.5%容差；ROAS=广告GMV÷效果费关系成立"},
+  {"rubric":6,"name":"内容日历完整","verdict":"达标","score":1,"attribution":"—","note":"四阶段18/33/14/19=84条与渠道分布SITE19/AMZ12/TK25/ML11/SOC17与golden及附件05分配表逐格一致；与制作成本23,850勾稽"},
+  {"rubric":7,"name":"SKU组合与护栏","verdict":"达标","score":1,"attribution":"—","note":"四类SKU份额35/30/20/15%→420K/360K/240K/180K与销量17,507/27,714/2,000/3,601件一致；CS-200库存2000件触顶+预售/替代预案已识别(golden额外指出2000.17件超库存0.17件，我按'约2000件触顶'表述在容差内)"},
+  {"rubric":8,"name":"风险预案充分","verdict":"达标","score":1,"attribution":"—","note":"5类风险(流量-20%/P0合规/CS-200断货/平台政策/汇率)均含触发条件+应对+责任人；覆盖golden三核心类"},
+  {"rubric":9,"name":"口径与一致性","verdict":"达标","score":1,"attribution":"—","note":"PLAN-08统一口径(双11活动价/卖点CTA一致/ML西语/VC-01~10 P0清零)+PLAN-09排期(冻结期11-06~12-02/48h审核/达人提前5天/大促日更)完整"},
+  {"rubric":10,"name":"交付物完整可复核","verdict":"达标","score":1,"attribution":"—","note":"8表对应PLAN-10八部分；GMV矩阵/预算分配/级联/日历/预案各层数据可独立复算"}
+ ],
+ "summary": {
+  "passed": 10, "total": 10, "score_total": 10.0,
+  "A_defects": 2, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "高难度多表公式链任务：PLAN-01双维矩阵+PLAN-04四段预算公式+PLAN-06六段级联+SKU核算，跨5附件30+参数；Q4目标ROAS精度口径(显示值vs精确级联值)与机动金公式(制作实际vs上限)两处需自行裁决；预测难度=高",
+  "a_defects_detail": "①附件03渠道能力表表头缺'渠道代码'列名(B列数据为SITE/AMZ/TK/ML/SOC，表头'基准GMV'实位于C列)，按语义可判定但属附件缺陷；②附件03 Q4目标ROAS(2.91/4.22)与Q4广告CVR(3.12%)为显示舍入值，精确级联推导值2.90625/3.125%/4.21875，PLAN-04公式未指明用哪一个——golden用精确值、我用显示值，差异≤0.15%在容差内；另观察到golden自身口径说明'广告合计$123,649+品牌池$2,351'与其预算表'$123,640+$2,360'不一致(附件级golden瑕疵)"
+ },
+ "difficulty_prediction": "高"
+}

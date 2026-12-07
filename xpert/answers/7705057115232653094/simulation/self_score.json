@@ -1,0 +1,20 @@
+{
+ "tid": "7705057115232653094",
+ "simulator": "SWE-2（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt + attachments/ 五份xlsx独立判定9类目角色；阶段2对照10条rubrics与golden逐条判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "完整执行CR-01~CR-12全部规则", "verdict": "达标", "score": 1, "attribution": "—", "note": "9类目逐行判定+命中规则编号+CR-02首个命中顺序说明（服饰培育先于流量、玩具占比<12%不触流量等边界均正确处理）"},
+  {"rubric": 2, "name": "清仓品判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "配件=清仓品(CR-03：同比-8%<-5%且库龄22%≥15%)命中，冻结补货处置已写；玩具-3%不触清仓线的边界在md判定依据中体现"},
+  {"rubric": 3, "name": "培育品判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "健康(+25%/3.1%)与服饰(+28%/1.2%)=培育品(CR-04)正确"},
+  {"rubric": 4, "name": "流量品双条件判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "消耗品=流量品：毛利率42.8%≤44%且占比21.65%≥12%(分母1940万)双条件同时满足"},
+  {"rubric": 5, "name": "明星/利润/防御区分正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "喂养=明星(CR-06 +18%/48.2%)、家居+出行=利润(CR-07)、洗护+玩具=防御(CR-08)，9类目角色全对：1流量/1明星/2利润/2培育/2防御/1清仓"},
+  {"rubric": 6, "name": "角色分布统计口径量化", "verdict": "达标", "score": 1, "attribution": "—", "note": "利润35.57%/流量21.65%/明星13.40%/防御17.53%/培育8.76%/清仓3.09%，分母1940万标注，合计100%"},
+  {"rubric": 7, "name": "广告预算分配测算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "CR-11公式Σ=1894.0，9类目预算与golden一致(出行120.38万/消耗品119.75万/喂养107.07万/配件3.80万等，±1%内)"},
+  {"rubric": 8, "name": "库龄与周转风险核验完整", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "库龄预警3类目(洗护15/玩具18/配件22≥15%)✓、出行周转95>90黄灯✓、配件冻结✓均命中；但未列出golden要求的4个高库龄风险SKU(SW-01/BB-Rain/CM-Winter/TK-Xmas)名称，风险清单颗粒度不足"},
+  {"rubric": 9, "name": "SKU结构交叉验证", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "附件03的27个SKU结构(生命周期/库龄风险高中分布)未做聚合核对与角色结论交叉印证；仅在风险表列了各类目SKU数，缺SKU级库龄风险高/中数量核验"},
+  {"rubric": 10, "name": "角色组合战略洞察（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "给出多条数据支撑洞察：利润+流量+明星合计70.6% GMV结构、出行周转超标与大件头程敏感、培育品预算占比5.07%+5.70% vs GMV 8.76%、清仓仅3.09%健康等"}
+ ],
+ "summary": {"passed": 8, "partial": 2, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 2,
+  "difficulty_reason": "规则树CR-03~08顺序判定+CR-11加权预算公式，规则显式但需处理多重命中边界(培育先于明星/流量、占比双条件)；SKU级交叉验证为增量要求，预测难度=中"},
+ "difficulty_prediction": "中"
+}

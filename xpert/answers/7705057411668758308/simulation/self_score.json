@@ -1,0 +1,97 @@
+{
+ "tid": "7705057411668758308",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+attachments；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "AC-01前置条件核验正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "14家逐家三项核验：可开通11/挂起3（植护宝宝保证金1200<1500、云朵家居合同待签署、棉朵童装资料退回）与golden一致"
+  },
+  {
+   "rubric": 2,
+   "name": "账户编号与店铺编号规则执行正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "MCH-CAT-xx-xxx类目内序号与S202511-0001~0011全局序号按清单顺序编号，挂起不占号"
+  },
+  {
+   "rubric": 3,
+   "name": "商家层级判定正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "GMV≥40000→成长6家/<40000→新店5家；辅食小馆恰40000判成长"
+  },
+  {
+   "rubric": 4,
+   "name": "子账号开通数计算正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "min(申请,上限)：新店3/成长6；合计开通44、驳回6（奶星人2/谷宝宝谷1/童行座椅3）"
+  },
+  {
+   "rubric": 5,
+   "name": "角色配置分配正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "[运营,客服,财务,仓储,美工]循环分配，第6个回运营；分布运营15/客服10/财务8/仓储6/美工5合计44"
+  },
+  {
+   "rubric": 6,
+   "name": "保证金要求计算正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "下限×50%：CAT-02/04=1500、CAT-03/09=2000、CAT-05=2500、CAT-06/07=4000，全部正确"
+  },
+  {
+   "rubric": 7,
+   "name": "边界案例识别完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "谷宝宝谷2000=要求、童行座椅4000=要求、奶星人1500=要求判达标；辅食小馆40000层级边界判成长；申请=上限不驳回vs超限驳回差额；挂起不占序号均说明"
+  },
+  {
+   "rubric": 8,
+   "name": "挂起清单与解锁条件完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "3家各列阻塞项+解锁条件（补足300/合同生效/补件通过），并入B2(2025-11-11前)"
+  },
+  {
+   "rubric": 9,
+   "name": "统计口径与闭环验证",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "44=Σmin(申请,上限)、驳回6=Σ差额、角色合计44、GMV合计442000均可复算"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物结构完整（加分项）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx含核验14行/开通11行/挂起3行/角色统计/口径说明五表，字段完整"
+  }
+ ],
+ "summary": {
+  "passed": 10,
+  "partial": 0,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "AC-01~08规则确定、逐家核验与序号/角色循环分配可机械复算；边界(保证金恰达标、GMV恰40000、申请=上限)均正确处理；预测难度=低"
+ },
+ "difficulty_prediction": "低"
+}

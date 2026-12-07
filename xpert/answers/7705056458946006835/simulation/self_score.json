@@ -1,0 +1,21 @@
+{
+ "tid": "7705056458946006835",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt+5份附件用openpyxl独立复算；阶段2对照10条rubrics与golden核对。7店Q4/月度目标、63个类目结构系数、全部126个店铺×月×类目单元格与golden逐一比对完全一致（最大差异0.00）",
+ "rubric_scores": [
+  {"rubric": 1, "name": "店铺Q4目标分配正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7店目标1,440,000/855,000/540,000/540,000/765,000/180,000/180,000与golden一致，合计4,500,000"},
+  {"rubric": 2, "name": "月度拆分正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按渠道类型取系数：11月合计2,353,500/12月2,146,500，两月系数合计=1.00，全部正确"},
+  {"rubric": 3, "name": "类目结构系数计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "coef=占比×调整系数归一化；占比用附件03类目GMV精确值；63个系数与golden展示值完全一致，行合计=100%"},
+  {"rubric": 4, "name": "三级目标明细完整且勾稽", "verdict": "达标", "score": 1, "attribution": "—", "note": "126格全部输出且与golden逐格一致(最大差异0.00)；类目→月度差异≤0.01≤0.15；全层级合计4,500,000"},
+  {"rubric": 5, "name": "新店爬坡校验执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "TT-UK上限95,200(12月93,600余量1,600达98.3%贴近上限已提示)、ML-MX上限117,600，全部达标结论正确"},
+  {"rubric": 6, "name": "币种折算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "EUR 778,263/GBP 425,197/GBP 141,732/MXN 3,119,584及月度当地货币全部正确，方向USD÷K"},
+  {"rubric": 7, "name": "类目结构变化识别", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "系数矩阵与调整系数方向已列示，但未撰写结构差异解读文字：未明确指出TikTok系玩具占比上行(19.25%/16.95%为全店最高)、ML-MX消耗品主导(41.44%)等特征"},
+  {"rubric": 8, "name": "勾稽闭环与口径声明", "verdict": "达标", "score": 1, "attribution": "—", "note": "声明USD考核口径不含退款、分母标注、各层合计验证通过，闭环等式成立"},
+  {"rubric": 9, "name": "交付物结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含店铺月度目标/类目结构系数/店铺×月×类目目标126格/新店爬坡校验/币种折算/勾稽校验/口径说明，信息要素齐全"},
+  {"rubric": 10, "name": "执行建议与风险提示", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "覆盖TT-UK 12月贴近上限的动态监控建议，但未给出达人排期/库存锁定等具体措施，亦缺类目结构建议(玩具/配件上调对应备货优先级、ML-MX消耗品复购SKU加大备货)"}
+ ],
+ "summary": {"passed": 8, "partial": 2, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 2,
+  "difficulty_reason": "R-01~R-07规则显式、公式确定；难点在126格三级拆分的批量计算、占比须用精确值而非展示百分比、R-05边界(TT-UK 12月余量仅1,600)与多币种折算；全部可程序化复算无歧义。预测难度=中",
+  "golden_defect_note": "未发现题目缺陷"},
+ "difficulty_prediction": "中"
+}

@@ -1,0 +1,20 @@
+{
+ "tid": "7705056716090838826",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "事件全覆盖与判定完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "12起事件全判，分布2/3/5/2"},
+  {"rubric": 2, "name": "业务影响档B判定正确（SE-02）", "verdict": "达标", "score": 1, "attribution": "—", "note": "INC-102订单1050→B1取最高正确；INC-107订单199→B3边界正确"},
+  {"rubric": 3, "name": "影响范围档S判定正确（SE-03）", "verdict": "达标", "score": 1, "attribution": "—", "note": "S1:1/S2:8/S3:3；INC-109核心但单系统→S2、INC-105支撑→S3正确"},
+  {"rubric": 4, "name": "等级矩阵映射正确（SE-04）", "verdict": "达标", "score": 1, "attribution": "—", "note": "初始等级全对"},
+  {"rubric": 5, "name": "时长升级规则正确（SE-05①）", "verdict": "达标", "score": 1, "attribution": "—", "note": "INC-103/104/105升级；2.0h边界与内部豁免均正确"},
+  {"rubric": 6, "name": "数据一致性保底正确（SE-05②）", "verdict": "达标", "score": 1, "attribution": "—", "note": "INC-103/109保底P2；INC-109归因为保底非时长"},
+  {"rubric": 7, "name": "自报差异识别正确（SE-06）", "verdict": "达标", "score": 1, "attribution": "—", "note": "5起差异全识别，无误报"},
+  {"rubric": 8, "name": "系统关键度适用正确（SE-07）", "verdict": "达标", "score": 1, "attribution": "—", "note": "核心vs支撑保底适用性正确"},
+  {"rubric": 9, "name": "汇总统计一致性", "verdict": "达标", "score": 1, "attribution": "—", "note": "2/3/5/2+差异5+升级3+保底2一致"},
+  {"rubric": 10, "name": "交付物结构完整可复核（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "四sheet齐全含判定依据"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "SE规则矩阵化且阈值显式，判定确定性强；易错点=2.0h边界、内部豁免、INC-102取最高档、INC-109保底vs时长归因，均已正确处理；预测难度=低"},
+ "difficulty_prediction": "低"
+}

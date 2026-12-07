@@ -1,0 +1,20 @@
+{
+ "tid": "7705057364147490623",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "口径与范围正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "以CRC-01~10为唯一判定依据，30段逐段核查，P0/P1/通过等级口径与附件02一致"},
+  {"rubric": 2, "name": "P0高危判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "6项P0全中：S03(CRC-07)/S04(CRC-05)/S07(CRC-02)/S10(CRC-02)/S11(CRC-03)/S26(CRC-05)，与golden一致"},
+  {"rubric": 3, "name": "P1一般判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "8项P1全中：S06/S21(CRC-06)、S13(CRC-09)、S15(CRC-01)、S23/S24(CRC-08)、S25(CRC-04)、S27(CRC-10)"},
+  {"rubric": 4, "name": "数据核对准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "S08 $169/立省$30、S19 $7.9/两瓶$15.8判通过；S11 $59直降$40 vs 价目表$79/$99判违规；BB-1000=9.8kg、TP-02=±0.2℃、SW-60=47台均与附件03/04一致"},
+  {"rubric": 5, "name": "素材授权核对正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "S23定制BGM未列授权清单判CRC-08；S24 IMG-02授权2025-10-31到期vs场次2025-11-09判CRC-08"},
+  {"rubric": 6, "name": "标注缺失判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "S13 BS-300首个讲解段缺注册证号+监护提示判CRC-09 P1；NB-DB01仅出现于S03互动/S18答疑未误判"},
+  {"rubric": 7, "name": "统计汇总正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "违规14项P0=6/P1=8、通过16段、命中率46.7%、各规则计数CRC-01×1/02×2/03×1/04×1/05×2/06×2/07×1/08×2/09×1/10×1全部与明细一致"},
+  {"rubric": 8, "name": "处置建议合理", "verdict": "达标", "score": 1, "attribution": "—", "note": "P0删除/改写重审+19:00未闭环不得播出、P1修改后复核放行、按开播时间排处置顺序；责任分工以场控/主管角色表述（rubric允许调整责任人表述）"},
+  {"rubric": 9, "name": "边界与口径说明", "verdict": "达标", "score": 1, "attribution": "—", "note": "说明了3类以上边界：S28模糊库存表述未报具体数量不判CRC-05、S09护脊为注册品名、S04销量第一归入CRC-05单规则登记、S23/S24素材授权有效期边界处理"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "部分达标", "score": 0.7, "attribution": "C", "note": "xlsx含风险条目总表(14行)/分布统计/处置清单/合规确认四表，14项逐段可查；但缺独立的口径与依据sheet，口径说明散见于md正文与表头，四层结构与golden的口径表不完全对应"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "30段×10规则×5份附件的交叉核查，判定确定性强但工作量大、易漏项；所有判定可由附件独立复算，无歧义陷阱；预测难度=中"},
+ "difficulty_prediction": "中"
+}

@@ -1,0 +1,20 @@
+{
+ "tid": "7705056477841624842",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "核算范围判定正确（IM-01/IM-08）", "verdict": "达标", "score": 1, "attribution": "—", "note": "INC-01/02核算、其余6起归类；13格=9+4正确"},
+  {"rubric": 2, "name": "基线口径计算正确（IM-02/IM-03）", "verdict": "达标", "score": 1, "attribution": "—", "note": "INC-01基线10-25~10-31、INC-02基线10-23~10-29；抽查26.29/28.14正确"},
+  {"rubric": 3, "name": "损失计算公式正确（IM-04）", "verdict": "达标", "score": 1, "attribution": "—", "note": "max(0,基线-实际)逐格；抽查27.29单/1962.53USD正确"},
+  {"rubric": 4, "name": "损失合计数值正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "215.84笔/14239.38USD；INC-01=183.42/11874.91、INC-02=32.42/2364.47"},
+  {"rubric": 5, "name": "支付失败未恢复计算正确（IM-05）", "verdict": "达标", "score": 1, "attribution": "—", "note": "2128/763/合计2891正确；声明不重复计入"},
+  {"rubric": 6, "name": "影响类型归类正确（IM-06）", "verdict": "达标", "score": 1, "attribution": "—", "note": "6类分布2/1/2/1/1/1正确；INC-03归履约时效"},
+  {"rubric": 7, "name": "渠道边界处理正确（IM-08）", "verdict": "达标", "score": 1, "attribution": "—", "note": "平台代收不计入、TT-UK并入US均已说明"},
+  {"rubric": 8, "name": "保守下限口径说明", "verdict": "达标", "score": 1, "attribution": "—", "note": "含'基线为前7日均值、未含大促环比增量'说明"},
+  {"rubric": 9, "name": "监控佐证引用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "引用支付成功率34.2%等指标佐证交易中断（正文以核算为主，佐证指标在交付物核对表）"},
+  {"rubric": 10, "name": "交付物结构完整可复核（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "四sheet齐全，13格明细可追溯"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "规则IM-01~08显式给出，计算确定性强；唯一易错点是INC-02基线窗口（10-23~10-29）与INC-01（10-25~10-31）不同，已按规则正确取用；预测难度=低"},
+ "difficulty_prediction": "低"
+}

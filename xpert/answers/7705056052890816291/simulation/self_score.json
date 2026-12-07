@@ -1,0 +1,21 @@
+{
+ "tid": "7705056052890816291",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt + attachments/；阶段2对照10条rubrics判定。7家批准额度/预付金额/观察名单/审批层级与golden逐户明细全部一致；N07账期与汇总表两处差异。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "NR-01资质否决执行完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "N08成立1.5年<2年、N09经营范围不含母婴判拒绝；N02涉诉已了结/N03失信已执行完毕/N06经营异常已移出均按『未了结』口径不否决"},
+  {"rubric": 2, "name": "NR-02授信额度测算准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7家批准额度=min(申请,采购额×50%)全对：N01=150000全额、N02=100000EUR、N03=450000MXN、N04=600000CNY、N05=75000EUR、N06=125000AUD、N07=300000CNY"},
+  {"rubric": 3, "name": "NR-03账期与NR-06优质条款适用正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "N02 Net60→30、N04月结60→30、N06 Net45→30收敛全对；N07优质条款预付20%/总经理审批对，但执行账期我判30天（按min(申请30,放宽上限45)），golden判月结45天（NR-06『账期放宽至月结45天』直接执行45）——规则解读分歧"},
+  {"rubric": 4, "name": "NR-04预付比例与金额计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "预付=首批意向订单额×比例全对：N01=13500USD、N02=9000EUR、N03=45000MXN、N04=60000CNY、N05=5400EUR、N06=18000AUD、N07=30000CNY(20%)"},
+  {"rubric": 5, "name": "NR-05观察名单判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "N02涉诉已了结/N03失信已了结+C评级/N06经营异常已移出+C评级，3家观察名单正确"},
+  {"rubric": 6, "name": "NR-07审批权限匹配", "verdict": "达标", "score": 1, "attribution": "—", "note": "N01/N02→财务总监、N03/N04/N05/N06→销售总监、N07→总经理、N08/N09→风控委员会备案全对；我的USD等值用对USD折算系数列（N03=25965/N04=84480/N05=82395/N06=82750），golden用对CNY/7.10交叉（25986/84507/82394/82746），差≤26USD档位一致"},
+  {"rubric": 7, "name": "拒绝理由与复议路径说明", "verdict": "达标", "score": 1, "attribution": "—", "note": "N08=成立1.5年<2年(NR-01②)、N09=经营范围不含母婴(NR-01①)具体条款理由齐全；复议建议golden交付物亦未写，不扣"},
+  {"rubric": 8, "name": "汇总统计与分币种折算正确", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "批准7/拒绝2/观察3/优质1计数正确，但答卷与交付物均未输出分币种汇总表与折USD合计（golden分币种汇总：USD15万/EUR17.5万/MXN45万/CNY90万/AUD12.5万，折USD约57.77万）——汇总指标缺失"},
+  {"rubric": 9, "name": "输出结构完整可执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四表：审批建议总表9行（含批准额度/账期/预付比例/金额/观察/优质/审批/结论理由全字段）、测算底稿、观察名单与优质条款、拒绝与边界说明"},
+  {"rubric": 10, "name": "规则引用与边界说明完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "NR-01~08逐条引用、基准日2025-12-15声明、币种独立核算/预付基数/审批折算口径说明、5条边界案例（N04成立=2年等）"}
+ ],
+ "summary": {"passed": 8, "total": 10, "partial": 2, "A_defects": 0, "B_boundary": 1, "C_expression": 1,
+  "difficulty_reason": "NR-01~08规则完备但链条长（否决→额度→账期→预付→观察→审批六步×9户），含已了结/未了结语义、国资优质条款、币种折算多重口径；N07账期存在规则歧义。预测难度=中",
+  "a_defect_note": "无硬缺陷；观察项：NR-06『账期放宽至月结45天』对申请30天客户的执行口径存在歧义（min语义vs直接执行），golden取45。"},
+ "difficulty_prediction": "中"
+}

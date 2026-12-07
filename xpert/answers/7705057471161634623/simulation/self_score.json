@@ -1,0 +1,20 @@
+{
+ "tid": "7705057471161634623",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "抽样记录全覆盖判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "40条逐条判定，差异9条/正常31条计数正确"},
+  {"rubric": 2, "name": "差异判定规则执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "幽灵3条(NB-1000/CS-200/FW-80)+漏记2条(FM-02×2)全识别；NA-LA FM-02账面0实盘1按例外判漏记差异未被|diff|≤1豁免"},
+  {"rubric": 3, "name": "门店差异占比与分级", "verdict": "达标", "score": 1, "attribution": "—", "note": "37.5%预警/25.0%关注/0%正常/12.5%关注/37.5%预警全对；NA-LA恰25.0%判关注未误判预警"},
+  {"rubric": 4, "name": "幽灵库存与漏记清单", "verdict": "达标", "score": 1, "attribution": "—", "note": "5条清单完整，处置建议正确(幽灵→下架复核+POS修正；漏记→核实补录)"},
+  {"rubric": 5, "name": "账面可售率计算", "verdict": "达标", "score": 1, "attribution": "—", "note": "93.75/87.5/93.75/100/90与golden一致(15/16、14/16、15/16、10/10、9/10)"},
+  {"rubric": 6, "name": "抽样实测可售率计算", "verdict": "达标", "score": 1, "attribution": "—", "note": "87.5/87.5/100/100/87.5(7/8、7/8、8/8、8/8、7/8)正确"},
+  {"rubric": 7, "name": "推算疑似幽灵与可售率下限", "verdict": "达标", "score": 1, "attribution": "—", "note": "推算幽灵2/2/0/0/1、下限81.25/75/93.75/100/80与公式一致并标注估计口径"},
+  {"rubric": 8, "name": "可售率失真解读", "verdict": "部分达标", "score": 0.6, "attribution": "C", "note": "给出账面/实测/推算下限全部数值，但未显式计算并点明账面可售率高估幅度(NA-SF约12.5pp/NA-LA 12.5pp/CN-CD 10pp)，失真结论需读者自行比对"},
+  {"rubric": 9, "name": "处置建议分级对应", "verdict": "达标", "score": 1, "attribution": "—", "note": "预警店全店复盘+POS自查、关注店扩样至12个、正常店例行监控、幽灵/漏记/虚高SKU逐项处置，与CY-006对应"},
+  {"rubric": 10, "name": "交付物完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含差异明细40条判定/门店核验汇总(分级+可售率)/幽灵漏记清单/处置建议与口径，四要素齐全可回溯"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "CY-002~006规则显式、计算确定性强；边界点为NA-LA恰25%分级与FM-02漏记例外，均已正确处理；唯一缺口是未显式输出可售率高估pp失真结论；预测难度=低"},
+ "difficulty_prediction": "低"
+}

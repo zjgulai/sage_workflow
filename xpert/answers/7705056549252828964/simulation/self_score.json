@@ -1,0 +1,110 @@
+{
+  "tid": "7705056549252828964",
+  "simulator": "SWE-2（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl解析MYE规则/ASIN周度与汇总/冲突核验/指标口径）；样本量用Fraction精确复算；阶段2对照spec.rubrics与golden逐项判定",
+  "rubric_scores": [
+    {
+      "rubric": 1,
+      "name": "ASIN合格性核验完整",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "MYE-01五项+同ASIN唯一性全部核验：sessions 34,450≥20,000、8周数据完整、无价格实验/deal冲突/冻结/并行实验→合格，与golden一致"
+    },
+    {
+      "rubric": 2,
+      "name": "实验类型与分流机制正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "类型=主图+A+内容联合优化（内容类，价格不变更）；MYE平台托管50/50 ASIN级listing traffic、分流单元=listing会话（含广告引流）、不可自定义、同ASIN唯一——与golden逐项一致"
+    },
+    {
+      "rubric": 3,
+      "name": "样本量计算正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "p1=3515/34450=0.1020319、p2=×1.10=0.1122351；n/组=⌈7.84×[p1(1-p1)+p2(1-p2)]/(p2-p1)²⌉=⌈14403.49⌉=14,404，与golden一致；样本量单位=listing sessions正确"
+    },
+    {
+      "rubric": 4,
+      "name": "达标天数与窗口可行性",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "日均1,230.36、单组615.18/天、达标⌈14404/615.18⌉=24天（已修正为向上取整口径）、28天窗口余量4天——与golden一致"
+    },
+    {
+      "rubric": 5,
+      "name": "实验窗口选定与冻结期核验",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "A",
+      "note": "冻结期四项全部识别并规避；推荐窗口我选2025-12-08~2026-01-04（周一起、含4个完整Mon-Sun周、避开全部冻结期、含圣诞季标注），golden选2025-12-03~12-30（最早可行）。两窗口均28天/避冻结/含圣诞季标注；差异源于MYE-04'≥4个完整自然周'语义——golden窗口仅含3个完整Mon-Sun周，我按严格口径选周一对齐窗口。规则措辞歧义属A类候选，实质合规性两者均成立"
+    },
+    {
+      "rubric": 6,
+      "name": "冲突核验与广告冻结",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "PPC稳定通过但冻结bid/budget≥±20%；无coupon/deal新增；Vine正常；无其他MYE/价格实验；广告引流计入分母→广告策略冻结；启动前复核一次——与golden一致"
+    },
+    {
+      "rubric": 7,
+      "name": "判定规则映射完整",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "第7/14/21/28天检查点、双侧两比例z检验α=0.05、≥MDE且p<0.05→有效/不显著→延长56天/负向或护栏恶化→终止回滚；护栏三项阈值（return+1.0pct/review-30%/ACOS+20%相对）全映射——与golden一致"
+    },
+    {
+      "rubric": 8,
+      "name": "SRM与平台托管差异识别",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "明确SRM不适用（MYE-03平台托管50/50），监控改为数据检查点而非分流校验——与golden一致"
+    },
+    {
+      "rubric": 9,
+      "name": "数值精度与复算性",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "sessions 34,450/orders 3,515/p1=10.203%/p2=11.224%/n=14,404/日均1,230.4（我写1,230.36精确值）/单组615.18（golden 615.2）/达标24天——全部可由附件独立复算"
+    },
+    {
+      "rubric": 10,
+      "name": "交付物完整可复核",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "attempt_deliverable.xlsx含合格性核验/实验配置/样本量测算/冲突核验与监控/判定规则映射/结论与建议6表，覆盖golden五层要求且更细"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "total": 10,
+    "A_defects": 1,
+    "B_boundary": 0,
+    "C_expression": 0,
+    "difficulty_reason": "MYE/M双规则体系+样本量公式+冻结期窗口枚举+冲突核验+判定矩阵映射；数值确定性强但窗口选择涉及规则语义判断",
+    "difficulty_prediction": "中高"
+  },
+  "difficulty": 4,
+  "rating": 9.3,
+  "a_defects_found": [
+    {
+      "id": "A1",
+      "desc": "MYE-04'须覆盖≥4个完整自然周'语义歧义：按'窗口内含4个完整Mon-Sun周'严格口径，golden推荐的2025-12-03~12-30仅含3个完整周；按'28天即覆盖4周'宽口径则成立。建议规则明确口径",
+      "severity": "中"
+    },
+    {
+      "id": "A2",
+      "desc": "MYE-06仅禁止'冻结期内启动'，未明示实验期是否允许跨越冻结期运行——窗口枚举时存在解释空间（模拟作答按'不跨越'保守处理）",
+      "severity": "低"
+    }
+  ]
+}

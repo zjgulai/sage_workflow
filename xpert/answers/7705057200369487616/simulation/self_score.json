@@ -1,0 +1,20 @@
+{
+ "tid": "7705057200369487616",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "价格带边界与归属正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "四档SKU数=引流11/走量10/品质3/旗舰3=27全部正确；MB-300($119)入品质带、BB-Rain($14.9)入引流带、CS-200($139)入旗舰带；边界归上带规则正确"},
+  {"rubric": 2, "name": "带级汇总指标计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "四带GMV=303,073.20/987,778.60/696,285.70/1,585,803.80，占比8.48%/27.65%/19.49%/44.38%，全目录82,916件/$3,572,941.30；与golden一致(容差内)"},
+  {"rubric": 3, "name": "带内角色定位正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PB-005映射：引流入门→引流款、走量主力→走量款、品质升级→利润款、形象旗舰→形象款，四带全部正确"},
+  {"rubric": 4, "name": "类目覆盖断层判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9个一级类目中出行/喂养/家居正常，健康/服饰/洗护/消耗品/玩具/配件6个断层全部识别；判定依据(PB-006三重条件)在表中说明"},
+  {"rubric": 5, "name": "集中度预警检查正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "明确执行PB-007检查：最高SKU占比40.7%<50%、最高GMV占比44.38%<60%，得出无触发并给出判定依据"},
+  {"rubric": 6, "name": "竞品基准对照正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按PB-008 GMV占比差>10pct判定：引流-11.52pct与旗舰+24.38pct两项显著偏离(方向正确)，走量-5.35/品质-7.51未达阈值，与golden一致"},
+  {"rubric": 7, "name": "占比分母口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "带级占比分母=27 SKU/82,916件/$3,572,941.30已在表头与口径说明标注；类目断层按一级类目维度；竞品对照双方口径均为GMV占比"},
+  {"rubric": 8, "name": "组合建议质量", "verdict": "达标", "score": 1, "attribution": "—", "note": "5条建议均与数据发现对应：引流带GMV仅8.48%变现效率、品质带仅3个SKU利润带缺口、旗舰带44.38%头部依赖、6个断层类目逐类补位建议、哑铃结构修复"},
+  {"rubric": 9, "name": "交付物结构完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含SKU价格带归属(27行)/价格带汇总/类目覆盖与断层/竞品基准对照与建议四部分+口径说明，满足PB-009"},
+  {"rubric": 10, "name": "边界与异常SKU识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "MB-300($119<120)归属品质带并在口径说明显式标注边界；BB-Rain(季节性$14.9)在配件断层建议中提及；TK-Xmas(季节性$34.9)在玩具断层中提及；≥2个边界SKU被正确处理"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "PB-001~009规则全部显式，27个SKU边界归属与带级汇总为确定性计算；断层/集中度/竞品对照均为规则直推；预测难度=低"},
+ "difficulty_prediction": "低"
+}

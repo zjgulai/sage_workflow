@@ -1,0 +1,21 @@
+{
+ "tid": "7705056773015883520",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（tmp/verify_po.py按R1~R10/S1~S2对12张PO程序化核验，tmp/gen_sim_deliverable.py生成交付物）；阶段2对照tmp/spec.json rubrics与golden逐条判定。注：attempt_answer.md中可提交合计原誊写为306,050/总计447,300，系手工加总笔误，已更正为脚本复算值305,900/447,150（xlsx交付物由Python sum生成本就正确）",
+ "rubric_scores": [
+  {"rubric": 1, "name": "口径与范围正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "附件01全部12张PO全覆盖、分母=12；下单日2025-11-03、截止2025-11-07、金额=数量×单价USD、分级阈值30,000/150,000均按附件04/05执行"},
+  {"rubric": 2, "name": "硬性合规判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "6张退回PO及命中规则准确：D02/D06/D09单价超协议价R4（3.35>3.20/2.95>2.80/9.20>8.90）、D07数量4000<MOQ5000 R3、D10付款条款误用OA60天vs合同T/T R6、D04命中R1付款条款缺失+R4超价1.15>1.10+R6三项违规齐全"},
+  {"rubric": 3, "name": "需求量上限判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PO-D11 CM-90数量600>建议补货450×1.2=540（超60件）判R5暂缓须需求中心书面确认；上限540计算正确；未给出超需求百分比双口径但绝对值口径明确"},
+  {"rubric": 4, "name": "交期可行性判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PO-D03 ETA=11-03+30+32=2026-01-04>要求2025-12-20判R9暂缓并量化差约15天（附件05特别说明印证）；D01/D05/D08边界ETA=要求到货日按≤判可行；其余PO ETA均≤要求日"},
+  {"rubric": 5, "name": "可提交判定完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "可提交4张PO-D01(190,000)/D05(24,000)/D08(32,500)/D12(59,400)与golden一致；合计305,900（attempt_answer.md誊写笔误已更正，xlsx由脚本生成正确）；退回与暂缓均未混入"},
+  {"rubric": 6, "name": "审批分级正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "T3≥150k：D01→采购总监→财务总监→总经理；T2 30k~150k：D08+D12→采购经理复核+采购总监；T1<30k：D05→采购经理1级签批；分级金额T3=190,000/T2=91,900/T1=24,000正确；S1 SLA 5/3/2工作日对应"},
+  {"rubric": 7, "name": "退回补正清单完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "6张退回PO逐项列示规则编号+违规描述+补正要求（含更正后协议价/条款文本/MOQ提量建议）；D04三项违规分行列示不合并遗漏"},
+  {"rubric": 8, "name": "暂缓事项处理正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "D03解除条件（调要求到货日≥2026-01-04/加急审批/改FBA美西发墨西哥）与D11解除条件（需求中心书面确认）正确；明确'暂缓条件满足可直接转可提交无需重新核验R1~R8'；S2合并提示覆盖（4家供应商各1张不触发合并+重提后合并规则）"},
+  {"rubric": 9, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "交付物5表：逐PO判定12行全字段（含规则依据/未通过规则/ETA比对/分级/审批链）+退回与暂缓明细+审批路由汇总+最早ETA比对+口径说明；判定/规则/ETA/层级四要素齐全"},
+  {"rubric": 10, "name": "边界与异常识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "①D01/D05/D08 ETA=要求到货日零缓冲识别并按≤判可行（口径说明注明'恰等于要求日'）；②D11超需求按540上限/超60件绝对值口径标注；③D04一PO三违规R1+R4+R6全部列示——三类边界均覆盖"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "R1~R10/S1~S2规则全部显式给出，12张PO为确定性规则核验+日期算术；唯一陷阱是PO-D03墨西哥线物流32天导致ETA不可行与PO-D04一PO多违规，均已正确处理；预测难度=低",
+  "a_defect_note": "无"},
+ "difficulty_prediction": "低"
+}

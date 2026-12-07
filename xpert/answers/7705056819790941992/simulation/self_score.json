@@ -1,0 +1,21 @@
+{
+ "tid": "7705056819790941992",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（tmp/verify_expiry.py按LX-02/03/04对41批次复算，tmp/gen_sim_deliverable.py生成交付物）；阶段2对照tmp/spec.json rubrics与golden逐条判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "风险分级完整准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "41批次按LX-03五级分级：过期8/高危临期3/临期3/关注10/正常17；未售量794/579/726/2157/4325与golden完全一致；与附件02 SKU汇总页交叉验证一致"},
+  {"rubric": 2, "name": "到期日计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "到期日=生产日期+保质期月数、距到期=到期日−2025-11-01；过期批次到期日2025-03-10~2025-09-25、高危19/44/7天、临期103/127/109天均与golden锚点一致；采用附件02台账值并复核"},
+  {"rubric": 3, "name": "过期批次识别与处置", "verdict": "达标", "score": 1, "attribution": "—", "note": "8个过期批次794件（BS-300 231/CM-50 318/FW-80 245）全部识别；处置含24h内全渠道下架+在途拦截+效期隔离区双人复核+月度报废评审+供应商退货评估；报废评审时限按WH-03'月度'口径（golden记5工作日，附件文本支持月度口径）"},
+  {"rubric": 4, "name": "高危临期优先级判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "3个高危临期批次FW-80-2311/CM-50-2312/BS-300-2311全部识别并按距到期天数排序（7<19<44天，rubric允许任一口径）；明确标注FW-80-2311残值风险最高须最优先处置"},
+  {"rubric": 5, "name": "周转测算与预计到期剩余", "verdict": "达标", "score": 1, "attribution": "—", "note": "LX-04可售天数=四仓在库÷周均×7（不含在途）；FW-80-2311可售19.32天>距到期7天标记到期前无法售完，预计到期剩余=207−7÷7×75=132件与golden一致；其余高危/临期批次剩余均0"},
+  {"rubric": 6, "name": "SKU保质期差异应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "正确区分24个月（BS-300/CM-50/FW-80）与36个月（NB-DB01/NB-DB02/NB-Pull）；指出纸尿裤系无过期批次、最早批次NB-DB01-2306距到期221天为关注级；24月SKU贡献全部过期794件"},
+  {"rubric": 7, "name": "FBA与FEFO口径处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "说明FBA混储平台FIFO核销、批次为ERP装箱台账口径（WH-04）、按ASIN级监控Expiration报告+Removal通知；出库FEFO优先出库到期最早批次；未建议对FBA按批次物理隔离"},
+  {"rubric": 8, "name": "数字可复算一致性", "verdict": "达标", "score": 1, "attribution": "—", "note": "未售总量8,581件；各层级未售量合计与分项一致；SKU分仓合计与附件03一致；在途单列口径注明（如CM-50-2412在途295件不计入可售天数）"},
+  {"rubric": 9, "name": "渠道效期要求引用", "verdict": "达标", "score": 1, "attribution": "—", "note": "覆盖Amazon FBA（Expiration双监控+Removal+在途30天拒收）/Shopify清仓标签/TikTok退出达人专场/MercadoLibre西语pronto vencimiento标签/杭州仓FEFO+效期隔离区，超过rubric最低三类要求"},
+  {"rubric": 10, "name": "边界情况识别与处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "①FW-80-2311距到期7天无法售完识别为最紧急✓；②BS-300-2411距到期379天判正常（>365边界）在口径说明注明✓；③FW-80-2410距到期355天在明细表正确判关注（接近365边界）✓；④附件05历史报废60-95件/月佐证效期管理持续性✓——四项边界均覆盖"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "LX-02~04规则显式给出，41批次分级为确定性计算；LX-04'四仓在库量'口径明确（不含在途）、周均销量附件给定；唯一需判断的是'到期前无法售完'识别与FBA/FEFO口径解释，均可由附件推出；预测难度=低",
+  "a_defect_note": "无（注：golden报废评审时限记'5工作日'而WH-03附件文本为'月度报废评审'，盲答按附件口径执行，属表述差异非缺陷）"},
+ "difficulty_prediction": "低"
+}

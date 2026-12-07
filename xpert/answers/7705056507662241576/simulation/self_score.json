@@ -1,0 +1,21 @@
+{
+ "tid": "7705056507662241576",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/，按ADJ-001~007顺序(重复→依据→幅度→审批→计算)逐份复算9份申请；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "核验范围与基线口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9份申请全覆盖；基线取附件01基线Q4预测列；Q4整体周期；基准日2025-11-01"},
+  {"rubric": 2, "name": "重复申请判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "R-109与R-101同BB-1000/Q4整体事件驱动，R-109提交更晚→驳回'以首次提交为准'；R-101正常采纳"},
+  {"rubric": 3, "name": "事件驱动类证据核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "R-101引E-02(断货)+E-05证据齐全采纳；R-107引E-09证据有效但+22%>+20%上限驳回(非证据问题)"},
+  {"rubric": 4, "name": "异常修正类证据核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "R-102引AR-2025-041+E-03、R-105引AR-2025-042+E-06，证据编号均可对应附件05"},
+  {"rubric": 5, "name": "趋势修正幅度上限执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "R-103+25%>±10%驳回(注明可按上限重提)；R-104+8%≤10%采纳；周均证据引用正确"},
+  {"rubric": 6, "name": "新品爬坡边界判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "R-106+30%恰在上限边界采纳；|30%|>20%→供应链总监审批"},
+  {"rubric": 7, "name": "市场情报证据要求执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "R-108仅口头反馈无书面证据→退回补充材料(非驳回)，注明可补正后重提"},
+  {"rubric": 8, "name": "异常修正幅度边界执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "R-105-15%恰在±15%边界采纳；|15%|>10%→需求计划主管审批"},
+  {"rubric": 9, "name": "调整后预测计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "5个调整后预测=4227/6999/8940/5050/1362全部正确；净变化-224件"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx三表：申请核验记录9行(结论/原因/批准幅度/调整后预测/审批层级/核验日期)/已批准调整明细5行/核验汇总"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "9份申请×5类规则的确定性判定+边界值(±15%/+30%边界采纳)与退回/驳回区分，规则完备无歧义，属中等确定性核验题；预测难度=中"},
+ "difficulty_prediction": "中",
+ "A_defect_detail": "无"
+}

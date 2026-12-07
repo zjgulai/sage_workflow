@@ -1,0 +1,74 @@
+{
+ "tid": "7705056098366197544",
+ "s2": "本地补贴与活动工作流",
+ "s3": "评估补贴增量订单",
+ "score": 10.0,
+ "max": 10,
+ "rubrics": [
+  {
+   "name": "INC口径执行完整性",
+   "score": 1.0,
+   "note": "INC-01~08执行：基线预期=日均×有效天数(TT-UK18/ML-MX14/其余21)、增量=实际-预期、三级汇总",
+   "attribution": null
+  },
+  {
+   "name": "分市场增量数据准确",
+   "score": 1.0,
+   "note": "六市场增量订单/GMV/ROI与golden一致(US1210.2/1.344、DE413.9/1.033、UK240.2/0.832、TT-US900.5/1.430、TT-UK7.8/-0.024、MX208.3/1.386)",
+   "attribution": null
+  },
+  {
+   "name": "整体增量汇总准确",
+   "score": 1.0,
+   "note": "增量订单2981.0(±5)/增量GMV$51823/增量毛利$22756/ROI1.186≈1.19；新客增量1720.9",
+   "attribution": null
+  },
+  {
+   "name": "无效补贴市场与预算执行识别",
+   "score": 1.0,
+   "note": "识别TT-UK(ROI-0.024+超支109.9%)与Amazon UK(0.832)无效/边际；ML-MX消耗率74.4%闲置$383",
+   "attribution": null
+  },
+  {
+   "name": "无效单元清单",
+   "score": 1.0,
+   "note": "5个增量<=0单元全在TT-UK:NB-Pull/BF-250/PT-03/TK-100/SW-60，判定依据INC-07正确",
+   "attribution": null
+  },
+  {
+   "name": "TT-UK增量GMV为负的解读",
+   "score": 1.0,
+   "note": "指出增量订单+7.8微正但增量GMV-78为负，增量集中低客单SKU高客单下滑的结构性解读",
+   "attribution": null
+  },
+  {
+   "name": "分SKU增量排序与ROI分层",
+   "score": 1.0,
+   "note": "TOP3:BS-300+459.4/TK-100+298.0/SC-250+285.6；ROI最高NB-DB01=1.43、最低SW-60=0.81",
+   "attribution": null
+  },
+  {
+   "name": "新客订单增量与退货口径",
+   "score": 1.0,
+   "note": "新客增量1720.9(占增量订单约58%)；声明毛口径未扣退货",
+   "attribution": null
+  },
+  {
+   "name": "评估结论与分层建议",
+   "score": 1.0,
+   "note": "分层建议与数据一致：US/MX/TT-US加码、DE降档观察、UK降档、TT-UK暂停+单元止损+ML-MX闲置再分配",
+   "attribution": null
+  },
+  {
+   "name": "交付物完整可复算",
+   "score": 1.0,
+   "note": "xlsx六表：市场汇总/78单元明细/分SKU汇总/无效清单/预算核对/结论建议；数字可由附件01/02/04/05复算",
+   "attribution": null
+  }
+ ],
+ "a_defects": 0,
+ "b_defects": 0,
+ "c_defects": 0,
+ "summary": "盲答与golden一致：78单元INC口径增量、六市场ROI、整体ROI1.186、5个TT-UK无效单元、预算超支/闲置、新客增量1720.9全命中",
+ "notes": "增量订单2981.0 vs golden 2980.8(四舍五入差0.2在容差内)；无A类缺陷"
+}

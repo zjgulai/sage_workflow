@@ -1,0 +1,20 @@
+{
+ "tid": "7705057609493286699",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl逐票复算）；阶段2对照tmp/spec.json rubrics与deliverables golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "ES-01~ES-06升级触发完整执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "升级28笔；命中ES-01×6/ES-02×5/ES-03×10/ES-04×9/ES-05×3/ES-06×3，与golden逐票一致；U4已正确限定'处理中'状态（待分配票不触发）"},
+  {"rubric": 2, "name": "升级级别判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "L3×6/L2×22数值正确；CS-005非大件安全投诉经ES-05仍判L3；差异：未升级44笔我标'—'，golden标'L1'，语义等价（均表不升级）"},
+  {"rubric": 3, "name": "队列路由正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "六类队列计数一致：质检法务3/质检专家3/支付争议3/VIP专员组23（含未升级VIP承接）/售后专家组13/一线客服池27；差异：U4升级5票我标'售后专家组(值班主管)'，golden归并为'售后专家组'，系SOP原文细分标签，计数不受影响"},
+  {"rubric": 4, "name": "优先级与响应时限", "verdict": "达标", "score": 1, "attribution": "—", "note": "P0×10/P1×12/P2×6与golden完全一致；CS-008双提升至P0、CS-033 U9使P1→P0、CS-034 SLA=1.0h临界判P1等边界均正确；时限P0→15min/P1→30min/P2→60min"},
+  {"rubric": 5, "name": "ES-07财务复核独立性", "verdict": "达标", "score": 1, "attribution": "—", "note": "财务复核7笔（占比>80%严格大于）全部标记且声明不触发升级；区分了仅标记4笔与兼升级3笔（CS-009/011/051）"},
+  {"rubric": 6, "name": "大件与安全敏感判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "以附件01'是否大件'列+附件05≥3.0kg口径判定，ES-02×5笔正确；CS-032大件物流破损未误触ES-02；TK-100等<3kg未误判大件；TP-02二类医疗器械口径未单独引用但不影响任何判定结果"},
+  {"rubric": 7, "name": "渠道纠纷时限关联", "verdict": "达标", "score": 1, "attribution": "—", "note": "3笔渠道纠纷路由支付争议专员组；报告中引用AMZ系48h/TT系72h/ML-MX 5个工作日窗口并点名CS-008 MercadoLibre纠纷"},
+  {"rubric": 8, "name": "多规则命中合成", "verdict": "达标", "score": 1, "attribution": "—", "note": "CS-011六规则命中判L2·VIP专员组·P0正确；级别取max、队列按U5>U2>U6>U9>U1/U3/U4序取首个命中，全部多命中票合成正确"},
+  {"rubric": 9, "name": "统计汇总与占比口径", "verdict": "达标", "score": 1, "attribution": "—", "note": "升级率28/72=38.9%与golden一致；分级/分队列/分优先级计数均与逐票判定自洽，分母=72已声明"},
+  {"rubric": 10, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "attempt_deliverable.xlsx含逐票判定72行（命中规则/级别/队列/优先级/时限/说明）+统计汇总+标记规则统计+边界案例+处置优先级清单5表，逐票可对照附件复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "U1~U9规则显式给出且字段一一对应，判定确定性强；72票需穷举但可脚本化复算；易错点：U4须'处理中'前提、U7严格>80%、优先级双提升取下限、队列路由序——盲答全部处理正确；仅级别标记'-'vs'L1'、U4队列加'(值班主管)'后缀两处记号差异，不影响实质判定；预测难度=中（规则量大+72票穷举的工作量，但无语义歧义）"},
+ "difficulty_prediction": "中"
+}

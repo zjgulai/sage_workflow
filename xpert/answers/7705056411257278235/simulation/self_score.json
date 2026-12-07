@@ -1,0 +1,21 @@
+{
+ "tid": "7705056411257278235",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定。作答后修正两处合计笔误（正缺口679/净缺口641、在岗基准1774），数值与交付物xlsx一致，未引入golden信息。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "规划范围与岗位池识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "5店(2直营+3合作)/46人/12岗位池/店长不占班均正确；未显式列全职37+兼职9但达标标准未要求"},
+  {"rubric": 2, "name": "一线需求计算公式正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "ceil(时段客流÷40)+30/35/35+三班合计+40顾客/班四要素齐全；抽查SH峰值日518→14人次正确"},
+  {"rubric": 3, "name": "收银与支持岗口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "直营收银122人天/店、合作店收银=0、支持岗44人天/期均正确"},
+  {"rubric": 4, "name": "供给计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "全职44/兼职26口径、净可供=基准-已批休假、按池汇总；SH导购池净可供400与golden一致"},
+  {"rubric": 5, "name": "分岗位池供需结果正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "12池需求/可供/缺口与golden逐池一致（534/400/134、413/234/179、361/220/141、44/82/-38等）；总需求2338/可供1697/净缺口641"},
+  {"rubric": 6, "name": "缺口处置规则应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "R10≤15弹性/R11 15-90兼职/R12>90组合60-40分段全部正确；12池处置与golden一致"},
+  {"rubric": 7, "name": "增补人力建议正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "合计兼职22+全职6与golden一致；分店分布SH4+2/CD5+2+收银3/LA3/NY4+2/SEA3逐项吻合；组合池兼职占缺口约60%人天口径已声明"},
+  {"rubric": 8, "name": "高峰日与分时段结构分析", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "5店高峰日均判2025-11-11且一线需求正确，并列黑五峰值日也指出；但未输出期内总人次(SH16/CD13)口径，且正文与交付物均未按9类时段类型汇总日均需求结构——数据可算但未呈现，属表达/覆盖不完整"},
+  {"rubric": 9, "name": "交付物结构与可复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表：岗位池需求可供对照/逐日一线需求明细(305行)/高峰日识别/增补建议汇总/口径边界说明；供需总览、缺口明细、增补建议、口径校验要素齐全，逐日明细承载分时段需求结构；抽查数字可复算"},
+  {"rubric": 10, "name": "口径与局限说明", "verdict": "达标", "score": 1, "attribution": "—", "note": "店长不占班、合作店收银=0、外包客服50人不计入、休假扣减、大促加班+8需审批、R13调剂边界(NY独立/LA-SEA互调)均覆盖"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "R1~R15规则显式给出、计算确定性强；唯一易错点是逐班ceil与岗位池映射（店长不计、合作店无收银），均按规则正确处理；高峰日并列日需自行甄别已处理。预测难度=低",
+  "golden_defect_note": "golden交付物'口径与校验'表写'全职35+兼职11'，与附件05花名册汇总(全职37+兼职9)及rubric1口径矛盾——golden内部笔误，不影响本作答判定，仅记录"},
+ "difficulty_prediction": "低"
+}

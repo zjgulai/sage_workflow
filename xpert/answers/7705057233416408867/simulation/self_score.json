@@ -1,0 +1,25 @@
+{
+  "tid": "7705057233416408867",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "现金流口径与NPV计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "CF=收入×毛利率−年运营成本、t0初始投资、t1~t5年末现金流口径正确；4方案基准NPV 3.4149/2.9111/0.8274/2.6227与derived一致"},
+    {"rubric": 2, "name": "情景分析与期望NPV正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "情景仅缩放收入×1.25/×1.00/×0.70、概率20/60/20；期望NPV A3.3247/B2.8381/C0.7686/D2.5704正确"},
+    {"rubric": 3, "name": "回收期与IRR计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "回收期A3.02/B2.44/C3.90/D2.04年、IRR A42.5/B51.95/C20.95/D72.04%与derived一致"},
+    {"rubric": 4, "name": "组合枚举完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "枚举15个非空组合，可行解5个（B+D+4个单方案）判定正确"},
+    {"rubric": 5, "name": "DC-06现金约束执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "首年现金消耗=初始投资+max(0,-首年经营现金流)；A+D=3.125M、A+B=3.825M超2.8M上限识别正确，是决定性约束"},
+    {"rubric": 6, "name": "DC-05组合扣减正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "A+B同选才触发0.3M/年人力扣减（现值≈1.0814M），本次未触发，处理正确"},
+    {"rubric": 7, "name": "入选组合判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "入选B+D：NPV合计5.5338M为全部可行组合最大，投资2.3M/现金2.3M满足约束"},
+    {"rubric": 8, "name": "单方案指标完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "4方案NPV三情景+期望+回收期+IRR+ROI+首年现金流全部列示"},
+    {"rubric": 9, "name": "结论与建议有据", "verdict": "达标", "score": 1, "attribution": "—", "note": "4条建议均锚定数据（B+D入选、A列2027追加、C暂缓、里程碑复核）"},
+    {"rubric": 10, "name": "交付物结构完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含估值口径/方案现金流与NPV/组合筛选/结论建议，15组合枚举可复核"}
+  ],
+  "summary": {
+    "total": 10, "passed": 10, "partial": 0, "failed": 0,
+    "predicted_score": "10/10 rubrics 达标",
+    "predicted_difficulty": "中",
+    "difficulty_reason": "5年DCF+三情景+15组合枚举+DC-01/05/06多约束求解，计算链长且DC-05共享成本/DC-06现金约束易错；但规则确定、可程序化复算",
+    "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+    "revision_needed": false
+  }
+}

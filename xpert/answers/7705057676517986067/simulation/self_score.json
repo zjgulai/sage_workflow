@@ -1,0 +1,21 @@
+{
+ "tid": "7705057676517986067",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+附件01-05按VP-001~008独立复算8店铺；阶段2对照10条rubrics。全部差异率/分解/占比/退款/分级与golden逐值一致，唯一缺口为未列示全店合计-3.9%的总量-结构对比表述。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "完整执行VP-001~008口径链", "verdict": "达标", "score": 1, "attribution": "—", "note": "8店铺GMV/订单/访客/CVR/AOV差异率与退款率齐全且分母=目标值；数值与golden完全一致（+12.8/-12.0/-8.5/-20.0/-11.6/-13.3/+12.0/-30.8）；注：未单列全店合计-3.9%，该洞察由rubric9覆盖"},
+  {"rubric": 2, "name": "非USD店铺折算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "EUR×1.10（DE 228800/SHEU 79560）、GBP×1.27（UK 173940/TTUK 50400）、MXN×0.0577（MLMX 41544）全部先折USD再计算"},
+  {"rubric": 3, "name": "VP-002分级判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "超额2（AMZUS+12.8/TTUK+12.0）、轻微未达4（DE-12.0/UK-8.5/SHEU-11.6/TTUS-13.3）、显著未达2（SHUS-20.0/MLMX-30.8）、达标0，与golden一致"},
+  {"rubric": 4, "name": "GMV差异分解公式正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "三因素分解8店数值与golden逐分不差（如AMZUS 9600/38400/13200=61200、SHUS 7500/-37500/0=-30000）；校验合计-差异总额偏差<$0.01全过"},
+  {"rubric": 5, "name": "主因归因与贡献占比正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "占比=|单项|/Σ|三项|：AMZUS转化62.7%主导、AMZDE流量100%、AMZUK转化47.3%次要最大、SHUS转化83.3%主导、SHEU流量80.5%、TTUS流量75.3%、TTUK流量52.1%主导、MLMX流量65%主导；SHUS/TTUK对冲标注正确"},
+  {"rubric": 6, "name": "退款率口径与超限识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "退款率=退款订单/实际订单：超限3家SHUS 9.0%(+4.0pct)/TTUK 6.67%(+0.67pct)/MLMX 10.71%(+3.71pct)，达标5家；不冲减GMV口径正确"},
+  {"rubric": 7, "name": "显著未达店铺归因+行动完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "SHUS：投放暂停→CVR崩塌(83%主导)+退款超限→恢复投放A/B+退款排查；MLMX：物流延误→流量65%+转化33%双杀→切换承运商+暂停远程投放；均≥1条可执行行动且关联附件05日历"},
+  {"rubric": 8, "name": "超额店铺可持续性判断", "verdict": "达标", "score": 1, "attribution": "—", "note": "AMZUS：Prime Day+返校季驱动、转化63%主导、套装AOV可持续；TTUK：达人爆款流量52%主导但AOV-4%+退款超限提示质量打折、需SOP沉淀"},
+  {"rubric": 9, "name": "结构洞察与总量-结构分离", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "报告给出分级分布（超额2/轻微4/显著2/达标0）与逐店结构，但未列示全店GMV合计$1,385,000→$1,330,844、整体-3.9%及'总盘差异被超额对冲掩盖结构分化'的总结论表述——属表达完整性缺口（C类），非计算错误"},
+  {"rubric": 10, "name": "交付物完整可审计", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含复盘总览/GMV差异分解明细/归因与行动/口径核验四部分；27个差异指标+24个分解值+8条归因均可由附件01-05按VP规则独立复算"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "VP-001~008规则显式给出、8店铺×6指标+三因素分解+FX折算为确定性计算链；唯一易错点是分解公式中目标CVR/AOV需用目标订单/目标访客反推而非直接取目标CVR%列，工作量中等，预测难度=中",
+  "note_on_merits": "全部计算值与golden逐分不差（含GBP/MXN非整数折算173940.00/50400.00/41544.00）；仅总量-3.9%综合结论未单列"},
+ "difficulty_prediction": "中"
+}

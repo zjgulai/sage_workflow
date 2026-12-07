@@ -1,0 +1,21 @@
+{
+ "tid": "7705056823787556648",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl独立复算TAM/SAM/SOM全链路）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "TAM测算公式与分层明细正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "TAM=5387.7；纸尿裤4014.5(US2323/EU1411/MX280.5)+湿巾1373.2(US787.2/EU475.8/MX110.2)；区域小计US3110.2/EU1886.8/MX390.7，全部正确"},
+  {"rubric": 2, "name": "SAM渠道可及率加权计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "US3110.2×80%=2488.16、EU1886.8×75%=1415.10、MX390.7×70%=273.49，合计4176.75；SAM=3508.47≈3508.5，按区域加权非单一平均率"},
+  {"rubric": 3, "name": "价格带覆盖率应用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "4176.75×0.84=3508.47显式使用84%系数，SAM=3508.47"},
+  {"rubric": 4, "name": "SOM可达份额分档与计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "SOM=3508.47×1.2%=42.10；B档1.2%引用正确；附A档敏感性SOM=70.17"},
+  {"rubric": 5, "name": "竞争力评级判定过程完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "三项维度引用准确：BSR中位182(中游100~300)、评论4860(中游3000~8000)、价格带位置带内→B档"},
+  {"rubric": 6, "name": "我方份额分层口径与SOM差距正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "÷TAM=0.178%、÷SAM=0.274%、÷SOM=22.80%三层并列；SOM差距=42.10-9.6=32.50M；另给A/C档敏感性"},
+  {"rubric": 7, "name": "2026E预测口径与数值正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "2026E=×1.075同口径三层：TAM5791.78/SAM3771.61/SOM45.26；加权CAGR复算7.488%≈7.5%（子类加权非简单平均）"},
+  {"rubric": 8, "name": "分渠道格局与约束分析有依据", "verdict": "达标", "score": 1, "attribution": "—", "note": "7渠道GMV逐一引用(2.88/1.728/0.864/0.96/1.44/1.152/0.576)合计9.6；指出Amazon系57%集中、MX可及率70%最低、湿巾CAGR9.5%>纸尿裤6.8%、TikTok/独立站爬坡空间"},
+  {"rubric": 9, "name": "交付物完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四sheet覆盖口径/TAM分区域分子类明细/SAM计算过程/SOM/份额差距/2026E/渠道格局，五要素齐全可复核"},
+  {"rubric": 10, "name": "SOM达成路径量化（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "量化路径：B→A档SOM=70.17完成度降至13.7%需两项领先；B→C档SOM=21.05完成度45.6%；湿巾子类扩充与TikTok/独立站为结构性抓手"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "MS-01~08规则全部显式给出，TAM/SAM/SOM为确定性算术链；唯一需注意的是SAM按区域加权可及率与价格带84%两重折减、CAGR子类加权；数据干净无歧义；预测难度=低",
+  "A_defect_detail": "无"},
+ "difficulty_prediction": "低"
+}

@@ -1,0 +1,99 @@
+{
+ "tid": "7705057083582779146",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "RESIM阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照spec.json 10条rubrics与golden判分",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "评估口径正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "三规格年度量40万/30万/20万=900,000包、旺季占比20%、首单MOQ上限150,000、FOB口径全部按附件01取值；5家全覆盖"
+  },
+  {
+   "rubric": 2,
+   "name": "门槛判定正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "顺序判定命中首个未过即停：SUP-C账期45<60→HT-01落选；SUP-B旺季105%<110%→HT-03落选；通过A/D/E三家；与golden完全一致"
+  },
+  {
+   "rubric": 3,
+   "name": "TCO计算正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "五要素齐全：FOB加权+旺季加价(FOB×20%×率)+资金占用(FOB×(账期+65)/365×6%)+质量赔付(AQL映射)+返利(FOB×率)；D=3,189,525.68/E=3,313,055.34/A=3,440,742.47，与golden(…526.03/…055.34/…743.15)误差≤$0.68在±$1容差内；排序D<E<A正确；未算落选者参考TCO(rubric仅要求通过者)"
+  },
+  {
+   "rubric": 4,
+   "name": "评分计算与排序正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "P1以通过者最低TCO(D)为基准：D=100/E=70(比值1.0387)/A=55(1.0788)；加权总分D=89.35>A=82.75>E=72.05，与golden分毫不差；主推D/备选A,E一致"
+  },
+  {
+   "rubric": 5,
+   "name": "资金占用与返利口径正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "资金占用=FOB×(账期+65)/365×6%(65=生产30+海运35)独立推导出与golden相同公式；返利=FOB×返利率、900,000≥各家门槛(850k/800k/750k)取最高档；金额误差≤$0.68"
+  },
+  {
+   "rubric": 6,
+   "name": "落选归因统计守恒",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "分母5：HT-01归因SUP-C×1、HT-03归因SUP-B×1、通过3家；落选2+通过3=5守恒"
+  },
+  {
+   "rubric": 7,
+   "name": "结论与建议合理",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "主推D(89.35)/备选A(82.75)/E(72.05)与排名一致；含D新客无量产验证、B/C处置路径、Q3复评机制；份额建议与golden不同(我建议D≥850k保返利门槛+A≤50k应急 vs golden D60%/A40%)——我的建议额外识别出返利门槛约束(60%份额=540k<850k门槛将丢返利)，论证更严谨，rubric允许建议详略弹性"
+  },
+  {
+   "rubric": 8,
+   "name": "现有主供基线对比完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "量化D vs A TCO节约251,216.82/年(-7.30%)，golden=251,217.12(-7.3%)，误差$0.30≤$100；分解收益来源(FOB/旺季/资金/赔付/返利五项)与代价(账期短60vs90天、新客无量产)两面俱全"
+  },
+  {
+   "rubric": 9,
+   "name": "质量与履约维度正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "P3=0.6×评级+0.4×OTIF(取近12月实际值)：A=100/D=88/E=79与golden一致；OTIF分档98.5→100/97.2→85/95.5→70正确"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物完整可复核",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx五表齐全：门槛判定HT-01~06逐项+落选归因/TCO五要素测算/评分明细P1~P5/主供对比与切换收益/谈判要点与风险；门槛-归因-TCO-评分-建议四层数据完整可复核"
+  }
+ ],
+ "summary": {
+  "passed": 10,
+  "partial": 0,
+  "failed": 0,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "5家×HT门槛顺序判定+TCO五要素+P1~P5加权评分的多步确定性计算；唯一非显式要素是资金占用公式(附件03公式列为空，需从'65天+6%'说明推导账期叠加)；预测难度=中高",
+  "A_defect_detail": "本轮未发现A类缺陷：附件数据勾稽一致(需求900k/旺季20%/MOQ15万与报价字段匹配)，rubrics与golden内部一致",
+  "minor_note": "golden建议'D Q1按60%保底'未识别返利门槛(850k)——60%份额=540k跌破门槛将丢2%返利约6.3万；我的份额建议(D≥850k+A应急)更严谨，不构成A缺陷(题目未规定份额方案)"
+ },
+ "difficulty_prediction": "中高"
+}

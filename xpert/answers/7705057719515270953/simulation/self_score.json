@@ -1,0 +1,25 @@
+{
+  "tid": "7705057719515270953",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "PRD必备章节完整性（RD-01）", "verdict": "达标", "score": 1, "attribution": "—", "note": "10章节齐全（概述/用户/需求/规格/成本/渠道/合规/验收/风险/版本）"},
+    {"rubric": 2, "name": "需求溯源标注正确（RD-02）", "verdict": "达标", "score": 1, "attribution": "—", "note": "10条需求全部带MKT/COMP/REV/COST/INT来源编号，与附件痛点数据对应"},
+    {"rubric": 3, "name": "定价约束满足（RD-03）", "verdict": "达标", "score": 1, "attribution": "—", "note": "$249在$189~$259带内，毛利率46.0%≥45%"},
+    {"rubric": 4, "name": "规格参数硬约束（RD-04）", "verdict": "达标", "score": 1, "attribution": "—", "note": "≤10.5kg/≤85×55×25cm/EN71+CE+CPC全部满足"},
+    {"rubric": 5, "name": "TOP痛点覆盖正确（RD-05）", "verdict": "达标", "score": 1, "attribution": "—", "note": "重量→FR-02、一键折叠→FR-01、遮阳→FR-03，调研TOP3+差评TOP3均覆盖"},
+    {"rubric": 6, "name": "渠道计划合规（RD-06）", "verdict": "达标", "score": 1, "attribution": "—", "note": "首发Amazon US+独立站；TikTok种草≥30天第二波；ML暂缓"},
+    {"rubric": 7, "name": "验收标准量化（RD-07）", "verdict": "达标", "score": 1, "attribution": "—", "note": "8条关键需求全部量化（≤3秒/≤10.5kg/UPF≥50/≥15kg/≤75mm/min等）"},
+    {"rubric": 8, "name": "成本目标约束（RD-08）", "verdict": "达标", "score": 1, "attribution": "—", "note": "BOM$65=上限/头程$15/FBA$17/毛利率46.0%全达标；BOM贴上限列入风险"},
+    {"rubric": 9, "name": "成本测算可复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "114.65÷249=46.0%，分母=售价，佣金37.35=249×15%正确"},
+    {"rubric": 10, "name": "交付物结构完整可复核（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx 8 sheet齐全，需求-证据可追溯"}
+  ],
+  "summary": {
+    "total": 10, "passed": 10, "partial": 0, "failed": 0,
+    "predicted_score": "10/10 rubrics 达标",
+    "predicted_difficulty": "中",
+    "difficulty_reason": "PRD需同时满足RD-01~08八项规范（章节/溯源/定价带/规格/痛点/渠道/量化验收/成本），其中定价带+毛利率双约束与痛点-需求映射需跨附件核对；规范明确但约束点多",
+    "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+    "revision_needed": false
+  }
+}

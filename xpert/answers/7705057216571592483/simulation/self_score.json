@@ -1,0 +1,21 @@
+{
+ "tid": "7705057216571592483",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt+附件01~05（27SKU×12周明细+规则AN-001~007+事件E-01~08+日历全量实读，Python逐SKU规则管线执行）；阶段2对照spec 10条rubrics比对",
+ "rubric_scores": [
+  {"rubric":1,"name":"扫描范围与统计口径正确","verdict":"达标","score":1,"attribution":"—","note":"27个SKU全覆盖；W01~W12=2025-08-04~10-26、近4周=W09~W12、基准日2025-11-01口径正确"},
+  {"rubric":2,"name":"数据缺失识别正确","verdict":"达标","score":1,"attribution":"—","note":"FW-80 W08判数据缺失(假零)而非断货，依据E-01 ERP迁移未归集+库存充足；剔除分母待核实，方向正确"},
+  {"rubric":3,"name":"断货截断识别正确","verdict":"达标","score":1,"attribution":"—","note":"BB-1000 W10~W12断货截断命中，方向=需求低估；周销60/30/45(实际均45)vs回填约268，低估约83%可复算"},
+  {"rubric":4,"name":"一次性尖峰识别正确","verdict":"达标","score":1,"attribution":"—","note":"TK-100 W12=940>原始周均394.7×2.0=789.3且E-03达人直播证据→剔除后周均345.09与golden 345.1一致"},
+  {"rubric":5,"name":"促销扰动识别正确","verdict":"达标","score":1,"attribution":"—","note":"FM-02/BF-250 W09~W10会员日促销双SKU命中；非促销周均201.0/257.3与golden一致；方向=高估"},
+  {"rubric":6,"name":"趋势漂移识别正确","verdict":"达标","score":1,"attribution":"—","note":"清洗后序列判定SW-01+26.5%/CM-Winter+29.6%/BB-Rain-31.9%三SKU|偏差|>25%全部命中，方向正确；未在未清洗序列误报"},
+  {"rubric":7,"name":"退货异常识别正确","verdict":"达标","score":1,"attribution":"—","note":"BS-300近4周退货率9.71%>max(4%×2,6%)=8%且单周15.9%>12%命中；净需求修正系数0.943与golden一致(xlsx采用周均359.0正确)"},
+  {"rubric":8,"name":"新品爬坡识别正确","verdict":"达标","score":1,"attribution":"—","note":"TK-Xmas上架2025-10-20距基准日12天<56天→AN-007，跳过AN-001~006单独标记，首周52件"},
+  {"rubric":9,"name":"影响量化与方向正确","verdict":"部分达标","score":0.5,"attribution":"C","note":"方向全部正确、量化基本可复算；但answer.md正文BS-300修正周均误写'≈344件/周'(正确≈359.0=380.83×0.943)，xlsx交付物数值正确——属正文表述笔误非计算错误"},
+  {"rubric":10,"name":"交付物完整可复核","verdict":"达标","score":1,"attribution":"—","note":"xlsx 5表含异常识别总表(10SKU命中)/逐SKU核查(27全覆盖)/类型汇总(7类)/证据索引(E-01~08)/口径说明；每行含规则编号+证据编号+处置"}
+ ],
+ "summary": {"passed":9,"total":10,"score_total":9.5,"A_defects":0,"B_boundary":0,"C_expression":1,
+  "difficulty_reason":"中高难度规则管线：AN-007优先判定→AN-001~004标记→清洗→AN-005/006二次判定的顺序依赖+七类阈值参数+类目基准退货率映射；27SKU全量扫描；预测难度=中高",
+  "a_defects_detail":"无题面缺陷；规则顺序、阈值、类目基准、事件证据编号均完整自洽"},
+ "difficulty_prediction": "中高"
+}

@@ -1,0 +1,20 @@
+{
+ "tid": "7705057187991719714",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "预算总额与口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "600,000=预留30,000(5%)+可分配570,000=付费474,000+达人96,000五层勾稽全部正确"},
+  {"rubric": 2, "name": "保底执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "6合格渠道(10月花费>=10,000)各保底20,000合计120,000；邮件+联盟8,000<10,000不获保底但参与主分配/再分配"},
+  {"rubric": 3, "name": "主分配基数与占比正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "主分配池354,000=474,000-120,000；按GMV/1,003,600占比分配取整；US172,838/EU68,782/Google33,333/TikTok47,619/Meta17,037/ML7,619/邮件6,772与golden逐分一致"},
+  {"rubric": 4, "name": "25%上限与再分配正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "US小计192,838超150,000上限，超出42,838按正空间216,838占比分配：EU12,094/Google13,171/TikTok7,978/Meta585/ML470/邮件8,540，再分配合计=42,838"},
+  {"rubric": 5, "name": "ROAS门槛上限正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "七渠道有效上限全对：EU150,000/Google120,000/TikTok120,000×0.9=108,000/Meta40,000/ML30,000/邮件50,000；库存修正系数正确应用"},
+  {"rubric": 6, "name": "达人合作预算核定", "verdict": "达标", "score": 1, "attribution": "—", "note": "入选KOL-01~08共8人场次费96,000<=180,000；排除KOL-09(报价24,000超限+类目不匹配)/KOL-10(类目不匹配)；佣金15%GMV不占预算"},
+  {"rubric": 7, "name": "最终预算表完整勾稽", "verdict": "达标", "score": 1, "attribution": "—", "note": "付费474,000+达人96,000+预留30,000=600,000；每渠道保底+主分配+再分配=最终，三层勾稽成立"},
+  {"rubric": 8, "name": "预期GMV测算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按最终预算命中档位取ROAS：US525,000/EU272,365/Google166,260/TikTok204,112/Meta79,006/ML50,560/邮件36,749；付费1,334,052+达人255,000×1.6=408,000→综合1,742,052"},
+  {"rubric": 9, "name": "KPI可达性判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "投影1,742,052>=目标1,700,000判可达，余量42,052(+2.5%)，综合ROAS3.056>2.98；新客/CAC/搜索量如实标注为过程指标需投放期验证"},
+  {"rubric": 10, "name": "交付物结构与可复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表：预算分配明细(含上限校验)/达人合作核定/GMV测算与KPI/约束校验/口径说明；关键数字与golden一致可复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "BM-001~008规则显式完整，分配算法确定性强；唯一需自行消解的歧义是BM-003'可分配预算'在付费语境下取474,000（由附件01拆分与BM-005单列可唯一确定）；预测难度=低"},
+ "difficulty_prediction": "低"
+}

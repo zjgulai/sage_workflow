@@ -1,0 +1,20 @@
+{
+ "tid": "7705057092672425743",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定。逐事件状态机推演+AR1~AR4快照规则独立复算：24条生效迁移、4条驳回(EV-020/024/026/027)、AR触发8条、最终分布与golden逐项一致。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "状态机规则理解正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "6状态枚举、CLOSED终态、迁移须匹配事件类型与源状态均正确应用；EX-08四类驳回规则完整引用"},
+  {"rubric": 2, "name": "事件处理顺序与生效判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "28条按时间排序处理，生效24条迁移方向全部正确：受理2/转外部3/外部回复2/解决确认3/客户确认1/客户重开1/误报1/合并1/升级申请1/升级完成1/进展8"},
+  {"rubric": 3, "name": "无效事件驳回识别完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "驳回4条全部命中且原因正确：EV-020(CLOSED终态)、EV-024(OPEN不允许resolve_confirm)、EV-026(编号EX-9999不存在)、EV-027(PROCESSING非WAITING_EXTERNAL源)；均注明驳回不改状态"},
+  {"rubric": 4, "name": "自动规则AR1~AR4执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "8条触发对象与规则编号全部正确：AR1×2(EX-003 9h45m/EX-024恰满8h)、AR2×3(EX-019 25h10m/EX-022回处理后27h/EX-023 50h30m)、AR3×2(EX-020 103h40m/EX-025 80h30m)、AR4×1(EX-014 96h)；临界不触发单(EX-006差30min/EX-013/EX-026)正确排除"},
+  {"rubric": 5, "name": "最终状态分布正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "已升级6/处理中10/已解决待确认2/已关闭5/等待外部2/新建1，分母26；与golden六类名单逐一相同"},
+  {"rubric": 6, "name": "关键迁移案例正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "EX-012解决后被EV-015客户重开回PROCESSING；EX-007重复合并CLOSED并注明主单EX-2511-006；EX-021误报撤销CLOSED；EX-001人工升级(高翔审批)→ESCALATED"},
+  {"rubric": 7, "name": "责任人与升级路径正确", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "EX-003→王磊、EV-002审批人履约经理-高翔均正确；但EX-024 AR1责任人写为'内部条线值班(对应值班)'并暗示由HR-内勤变更，golden判为HR-内勤（内部职能值班）——未落到具体责任人且多余暗示变更，附件04'对应职能值班'应解析为HR-内勤"},
+  {"rubric": 8, "name": "时间窗口计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "阈值使用正确：AR1满8h(≥)、AR2>24h、AR3>48h、AR4满72h、快照18:00；progress不重置状态变更时间已应用；EX-024恰8h00m按满8h触发与golden一致"},
+  {"rubric": 9, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含事件处理明细28条/自动规则AR1-AR4/逐单更新对照26单/状态分布/责任与升级5表，覆盖更新总览+前后对照+事件记录+自动规则四部分，计数与附件一致"},
+  {"rubric": 10, "name": "数据一致性与边界处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "26单台账与28事件闭环；EX-009保持新建(4h15m<8h)；EX-022升级→EV-028回处理→AR2再升级链完整呈现并注明ESCALATED不自动降级"}
+ ],
+ "summary": {"passed": 9, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "28事件×6状态×迁移表+4条自动规则+多组临界时长(23.5h/22h20m/恰8h)需逐条校验，步骤密集但规则全显式、结果确定；唯一失分点为EX-024自动受理责任人未解析到HR-内勤具体人。预测难度=中"},
+ "difficulty_prediction": "中"
+}

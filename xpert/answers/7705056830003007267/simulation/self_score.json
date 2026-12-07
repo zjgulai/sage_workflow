@@ -1,0 +1,20 @@
+{
+ "tid": "7705056830003007267",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl独立复算1,510条站点×SKU×月记录、510个月度广告池）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "净收入口径与汇率折算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按PL-02以(销售额-退款)×当月平均汇率逐月折算加总，YTD净收入7,247,139.47≈golden 7,247,140；EUR/GBP/MXN按月匹配10组平均汇率、USD=1.0、退款逐行扣除"},
+  {"rubric": 2, "name": "损益勾稽完整无残差", "verdict": "达标", "score": 1, "attribution": "—", "note": "正文§1给出11项费用全链P&L，YTD经营利润654,145.77≈golden 654,146；分品类/分站点/分SKU/月度趋势各层加总与YTD一致；汇兑-13,718.80(分站点DE-5,962/UK-4,021/MX-3,736)与公共费用701,000均计入"},
+  {"rubric": 3, "name": "广告费分摊口径执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "按PL-06以站点×月×类目发生额池×当月SKU毛销售额USD占比分摊，YTD广告总额498,425与池合计一致；TikTok服饰10月池3,800全额归属CM-Winter；逐月逐池分摊"},
+  {"rubric": 4, "name": "直接成本归集准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "净销量=销量-退款件数计采购/头程/尾程、退款件数计退货逆向、净收入×平台费率计平台费；尾程合计1,511,545.67≈golden 1,511,546、平台费934,643.00≈934,643、采购成本2,136,182.40≈2,136,182"},
+  {"rubric": 5, "name": "分品类YTD损益拆解与排序", "verdict": "达标", "score": 1, "attribution": "—", "note": "9类全拆解，利润排序喂养264,445>家居162,193>出行144,826>玩具45,258>消耗品38,082>健康31,470>配件-8>服饰-11,438>洗护-20,684，与golden逐项一致"},
+  {"rubric": 6, "name": "分站点YTD损益与亏损站点识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "6站全拆解，排序Amazon US 265,797>Shopify US 175,777>Amazon DE 121,585>Amazon UK 89,279>TikTok 23,777>MercadoLibre MX -22,069；正确识别MX为唯一亏损站(-5.92%)并给出尾程/平台费/汇率归因"},
+  {"rubric": 7, "name": "亏损SKU识别与归因", "verdict": "达标", "score": 1, "attribution": "—", "note": "6个亏损SKU全识别且金额一致：FW-80 -45,423/BS-300 -12,030/CM-Winter -11,438/CM-90 -9,956/CM-50 -8,654/BB-Rain -8；归因与费用结构一致（FW-80低价+履约、CM-Winter广告失效ROAS2.38、洗护广告费率、CM-90大件尾程、BB-Rain季节退坡）；NB-DB01列入微利关注"},
+  {"rubric": 8, "name": "结构分析与月度趋势", "verdict": "达标", "score": 1, "attribution": "—", "note": "公司毛利率69.58%≈69.6%、净利率9.03%≈9.0%；输出10个月度+Q1/Q2/Q3小计+YTD勾稽；8月峰值80,032、10月谷值55,959与golden一致；TikTok ROAS 4.37≈4.4；另给出分品类/分站费用率"},
+  {"rubric": 9, "name": "趋势解读与结论可执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "收入1月639,362→10月783,622(+22.6%)但利润8月见顶回落、10月-19.6%与广告+45.6%；季度小计Q1 9.83%/Q2 8.34%/Q3 9.66%/10月7.14%；9条建议覆盖ROI门槛/提价/季节去化(BB-Rain Q4清仓)/MX收缩/锁汇，落到具体SKU站点"},
+  {"rubric": 10, "name": "交付物完整性与一致性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx共7 sheet：口径说明/YTD分品类/YTD分站点/YTD分SKU/SKU×站点YTD明细151行/月度趋势(10月+季度小计)/改善建议；三级拆解+月度趋势+费用结构(各损益sheet全费用项+费用率ROAS列+月度趋势费用列)+建议齐全；sheet间合计勾稽一致，数字与正文一致"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "PL-01~10口径显式、规则与Q1同族，但数据量10倍(1,510行)、广告池按月×站点×类目(510池)、汇率按月双轨；唯一口径灰区是PL-08周期仓储费如何拆到月(附件未明示)，按销量占比分摊与golden一致；预测难度=中"},
+ "difficulty_prediction": "中"
+}

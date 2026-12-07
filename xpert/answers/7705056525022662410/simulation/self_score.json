@@ -1,0 +1,25 @@
+{
+  "tid": "7705056525022662410",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "指标覆盖完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "13项指标口径齐全含公式/分母/规则/版本/样例值"},
+    {"rubric": 2, "name": "剔除与保留规则正确（GOV-05）", "verdict": "达标", "score": 1, "attribution": "—", "note": "有效订单44单；已退款2单计入GMV未剔除"},
+    {"rubric": 3, "name": "币种折算正确（GOV-03）", "verdict": "达标", "score": 1, "attribution": "—", "note": "EUR÷0.91/MXN÷17.32方向正确，GMV=1700.08"},
+    {"rubric": 4, "name": "净销售收入与退款归属正确（GOV-02）", "verdict": "达标", "score": 1, "attribution": "—", "note": "1361.23=1700.08-338.85；部分退款按件数金额计"},
+    {"rubric": 5, "name": "销售成本与净件数口径", "verdict": "达标", "score": 1, "attribution": "—", "note": "净件数72=82-10，销售成本355.80"},
+    {"rubric": 6, "name": "比率指标分母显式（GOV-01）", "verdict": "达标", "score": 1, "attribution": "—", "note": "毛利率÷净销售收入/ACOS÷归因/退货率÷件数/复购率÷客户/动销率÷在库SKU"},
+    {"rubric": 7, "name": "历史冲突裁定正确（C-01~05）", "verdict": "达标", "score": 1, "attribution": "—", "note": "5项裁定与GOV规则一致"},
+    {"rubric": 8, "name": "样例值复算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "13项样例值全部可复算：ACOS25.0%/ROAS4.0/退货率12.2%/周转126.8天等"},
+    {"rubric": 9, "name": "责任人与血缘映射", "verdict": "达标", "score": 1, "attribution": "—", "note": "5域责任部门+AS-xx资产链完整"},
+    {"rubric": 10, "name": "交付物结构完整可复核（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx 4表齐全，样例值可独立复算"}
+  ],
+  "summary": {
+    "total": 10, "passed": 10, "partial": 0, "failed": 0,
+    "predicted_score": "10/10 rubrics 达标",
+    "predicted_difficulty": "高",
+    "difficulty_reason": "13项指标×3候选口径需按GOV-01~07逐项裁定，样例复算跨订单/退款/广告/库存四表，币种折算方向、净件数扣减、分母显式是高频失分点；数据量大但规则完备",
+    "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+    "revision_needed": false
+  }
+}

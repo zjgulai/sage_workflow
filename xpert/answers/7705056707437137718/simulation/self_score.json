@@ -1,0 +1,27 @@
+{
+  "tid": "7705056707437137718",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/四份xlsx；阶段2对照10条rubrics与golden逐条判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "采集明细全量覆盖", "verdict": "达标", "score": 1, "attribution": "—", "note": "160条记录全量列入采集明细sheet并逐条标记有效性；有效153/无效7与golden一致"},
+    {"rubric": 2, "name": "币种折算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "USD×7.10/EUR×7.80/MXN×0.41按附件04基准汇率折算CNY保留2位小数；160条CNY列已抽查与原币×汇率一致"},
+    {"rubric": 3, "name": "价格带统计准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "75个可计算组合价格带齐全；中位价偶数取两值平均规则正确（如FM-02×Amazon US剔除CP-032后(445.10+491.96)/2=468.53）"},
+    {"rubric": 4, "name": "两阶段异常剔除", "verdict": "达标", "score": 1, "attribution": "—", "note": "无效7条=阶段1三条(CP-055/CP-076缺货+CP-137采集失败)+阶段2四条(CP-032偏52.1%/CP-091偏47.4%/CP-108偏40.5%/CP-117偏70.9%)；4个异常组合各剔1条离群记录后恢复2条有效，与golden点名完全一致"},
+    {"rubric": 5, "name": "市场定位判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "75个有效组合定位分布低于市场19/持平38/高于市场18与golden一致；3个数据不足组合(CM-50独立站/CM-90 EU/HT-01 EU)正确不判定位"},
+    {"rubric": 6, "name": "价差率公式正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "分母=竞品中位价CNY、分子=中位价-我方售价，正值=我方低于市场；抽查BB-1000×Amazon US价差率+18.0%与golden一致"},
+    {"rubric": 7, "name": "覆盖率统计准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "75/78=96.15%（golden表述96.2%）；分子分母均标注，分母78=附件01我方在售组合数（TP-02仅3渠道）"},
+    {"rubric": 8, "name": "交付物结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五sheet：采集明细(160条)/价格带与市场定位(78行)/异常价格清单(7条)/汇总统计/口径说明，PC-008五部分齐全"},
+    {"rubric": 9, "name": "口径规范与可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "口径说明含采集价定义(当前标价非促销)/汇率值/中位数规则/±15%阈值/分母说明/两阶段剔除顺序，五项要素齐全"},
+    {"rubric": 10, "name": "数据质量与边界处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "缺货/下架/采集失败正确剔除且保留明细注明原因；3个数据不足组合不判定位未编造价格；TP-02仅3渠道已在分母口径说明"}
+  ],
+  "summary": {
+    "passed": 10,
+    "partial": 0,
+    "failed": 0,
+    "A_defects": 0,
+    "B_boundary": 0,
+    "C_expression": 0,
+    "difficulty_reason": "规则PC-001~008显式完整、计算链条确定（折算→两阶段剔除→价格带→价差率→定位→覆盖率）；唯一易错点是PC-006两阶段顺序与组内中位±30%判定，但4个异常组合设计清晰可复算；预测难度=低"
+  },
+  "difficulty_prediction": "低"
+}

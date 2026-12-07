@@ -1,0 +1,21 @@
+{
+ "tid": "7705057388093165353",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（python3脚本对30条选题执行SC-001~010）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "完整执行SC-001~005门禁规则", "verdict": "达标", "score": 1, "attribution": "—", "note": "30条全覆盖五道门禁，否决11条；并发命中正确标注（T-06/T-12/T-23/T-24同时命中GT-05排期不足）"},
+  {"rubric": 2, "name": "否决选题识别准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "11条否决清单与golden完全一致：T-05/T-19/T-30季节窗口、T-06/T-12/T-15/T-24/T-29合规、T-17人群、T-23/T-28渠道形式"},
+  {"rubric": 3, "name": "合规红线识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "5条合规否决全中：T-06治湿疹、T-12 cure nappy rash、T-15杀菌消炎湿疹肌、T-24 #1 best/全球第一、T-29 cura dermatitis"},
+  {"rubric": 4, "name": "渠道形式与语言适配", "verdict": "达标", "score": 1, "attribution": "—", "note": "T-23(AMZ直播话术)、T-28(ML中文直播话术)双重不适配均识别；ML合规选题均为es西语"},
+  {"rubric": 5, "name": "人群与季节窗口核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "T-17大学生/独居成人否决；T-05夏季(11-20>9-30)、T-19圣诞(01-10>12-25)、T-30圣诞(01-05>12-25)窗口否决均正确"},
+  {"rubric": 6, "name": "排期可行性核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "SC-005执行正确：T-06/T-12/T-23/T-24因制作周期+5天审核>可用天数并发命中；T-13恰好13=13天判通过"},
+  {"rubric": 7, "name": "评分计算准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "19条四维得分与综合得分全部与golden一致；分档计数=主选7/备选10/暂缓2"},
+  {"rubric": 8, "name": "主选清单完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "7条主选T-01/T-04/T-07/T-14/T-16/T-20/T-26及得分4.05/4.30/4.05/4.25/4.20/4.05/4.00与golden一致"},
+  {"rubric": 9, "name": "分渠道分布统计", "verdict": "达标", "score": 1, "attribution": "—", "note": "五渠道否决/主选/备选/暂缓分布与golden一致（TT-US 2/3/3/0、TT-UK 1/0/3/0、IND 3/2/1/1、AMZ 2/1/2/0、ML 3/1/1/1）"},
+  {"rubric": 10, "name": "口径规范与可复算", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "得分公式与权重、门禁编号引用规范、T-13天数边界均有说明；但未标注占比分母(/30)，且未单独说明T-26得分4.00恰为主选阈值边界案例（golden明确要求两条边界说明）"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "规则SC-001~011全部显式给出关键词清单/允许形式/人群白名单/窗口日期/计分阈值，判定完全确定性；30条×5道门禁+加权评分工作量大但无歧义，边界案例(T-13恰好13天、T-26恰好4.00)规则本身已覆盖。预测难度=中（工作量驱动而非推理难度）",
+  "A_defects_note": "无A类缺陷：规则完备自洽，30条判定可完全由附件复算推出"},
+ "difficulty_prediction": "中"
+}

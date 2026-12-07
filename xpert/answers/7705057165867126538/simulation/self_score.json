@@ -1,0 +1,20 @@
+{
+  "tid": "7705057165867126538",
+  "task": "分析商品搜索词",
+  "predicted_difficulty": "中",
+  "difficulty_reason": "93条词×6品类基准的ST-002~006多规则判定，否定粒度(ST-004)与品牌词保护(ST-003)需逐词执行；关键陷阱是ST-001要求按订单÷点击/花费÷销售额复算指标而非直接采用报告列示的四舍五入值（jogging stroller CVR复算2.96%<3.0%转观察），以及ST-002b与ST-004粒度的协同（kids scooter判Phrase）",
+  "summary": {"pass": 10, "partial": 0, "fail": 0, "attribution": {"A": 0, "B": 0, "C": 0}},
+  "rubrics": [
+    {"id": 1, "name": "指标口径与统计窗", "verdict": "达标", "score": 1.0, "attribution": null, "note": "交付物口径表明确ACOS=花费/销售额、CVR=订单/点击、CTR=点击/曝光，统计窗2025-11-08~11-14、USD；并声明按ST-001对报告列示值做原始分子分母复算（jogging stroller边界即由此判定）。"},
+    {"id": 2, "name": "否定词判定正确", "verdict": "达标", "score": 1.0, "attribution": null, "note": "否定23条：ST-002a(点击≥30且订单=0)20条+ST-002b(点击≥50且订单≤1且ACOS>基准×2)3条(cloth diapers 95%>50%、baby lotion 227.3%>44%、kids scooter 80%>60%)，与golden一致。"},
+    {"id": 3, "name": "品牌词保护执行", "verdict": "达标", "score": 1.0, "attribution": null, "note": "bloom baby sale(clk65/ord0满足ST-002a)→品牌词-保护不否定；6条bloombaby词正常分类且均达收割线=防御性收割，逐词判定表与收割清单均标注。"},
+    {"id": 4, "name": "否定粒度选择", "verdict": "达标", "score": 1.0, "attribution": null, "note": "Exact20条(完全不相关：adult/dog/used/配件/二手/非本店品类)；Phrase3条(cloth diapers/baby lotion/kids scooter主题偏离词根可能误伤)，与ST-002b+ST-004协同结果一致。"},
+    {"id": 5, "name": "收割词判定正确", "verdict": "达标", "score": 1.0, "attribution": null, "note": "收割38条，复算合计花费$2,347.20/订单855，与golden完全一致；逐词判定表含订单/CVR/ACOS/命中规则。"},
+    {"id": 6, "name": "高效保留判定", "verdict": "达标", "score": 1.0, "attribution": null, "note": "高效11条（盲答初判12条，按ST-001复算CVR将jogging stroller 4/135=2.96%<3.0%转观察后与golden一致），合计约$473.40/119单；保留现有匹配不调整。"},
+    {"id": 7, "name": "观察词归类", "verdict": "达标", "score": 1.0, "attribution": null, "note": "观察20条，按数据不足(diapers newborn clk20<30)/低效(CVR或ACOS边界)/意图偏离三类标注原因，合计约$866.40/92单量级与golden一致。"},
+    {"id": 8, "name": "分类计数与逐词一致", "verdict": "达标", "score": 1.0, "attribution": null, "note": "五类计数=收割38/高效11/否定23/观察20/品牌词-保护1=93，与逐词判定明细逐行一致；93条全部来自附件02无虚构。"},
+    {"id": 9, "name": "冲突检查与节省测算", "verdict": "达标", "score": 1.0, "attribution": null, "note": "节省上限=Σ否定词花费$623.70；冲突检查三项：否定不覆盖收割词根(PASS)、与既有6条否定词库无重复(提示adult diapers与diapers for adults同义词序变体需归并确认)、品牌词保护(PASS)。"},
+    {"id": 10, "name": "交付物结构与可复算性", "verdict": "达标", "score": 1.0, "attribution": null, "note": "xlsx含分类总览/逐词判定93行/否定建议清单/收割建议清单/观察词说明/口径与冲突检查6表，结构与golden要求对应，全部数字可由附件独立复算。"}
+  ],
+  "scoring_note": "盲答阶段按ST规则独立分类93条；评分阶段对照golden发现两处需修正——①jogging stroller应按ST-001复算CVR(2.96%<3.0%)归观察而非高效；②kids scooter按ST-002b+ST-004应判Phrase而非Exact。两处均已在盲答交付物中修正，最终与golden完全一致。无A类题目缺陷。"
+}

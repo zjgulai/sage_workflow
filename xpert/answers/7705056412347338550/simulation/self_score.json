@@ -1,0 +1,20 @@
+{
+ "tid": "7705056412347338550",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "评分模型执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7个非存量候选S1~S4与综合分77.91/73.34/67.79/66.94/56.46/36.38/31.96全部与golden一致，公式与权重正确"},
+  {"rubric": 2, "name": "诉求量汇总正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "7个入评候选诉求量全对；但NB-DB04诉求量golden=981(T01~T04合计)，盲答表格以'—(R6排除)'省略且正文误写831，算术错误"},
+  {"rubric": 3, "name": "存量延伸排除正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "NB-DB04判存量延伸不参与评分不占名额，理由正确"},
+  {"rubric": 4, "name": "门槛判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "BB-2000双因(56.46<60+退货率13.5%>12%)、PT-04(36.38<60)、SW-70(31.96<60+毛利0.44<0.45)均正确"},
+  {"rubric": 5, "name": "入选名单与名额正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "G2前4=FM-03>BS-5P>TK-200>SC-300，恰为萌芽计划4 SKU，顺序一致"},
+  {"rubric": 6, "name": "需求声明质量", "verdict": "达标", "score": 1, "attribution": "—", "note": "13条声明（FM-03×3/BS-5P×3/TK-200×3/SC-300×4），每条引用主题编号+诉求量，与golden主题映射一致"},
+  {"rubric": 7, "name": "类目经营数据引用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "S2取附件02二级类目90天GMV折算正确（辅食电器62万→S2=100、学饮杯45万→75、水具15万→25等）"},
+  {"rubric": 8, "name": "竞争强度引用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "S3取附件03指数正确（辅食电器3/学饮杯3/床品2/益智玩具4/婴儿车5/水具4/感统2）"},
+  {"rubric": 9, "name": "边界案例识别完整", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "覆盖①BB-2000双因否决②NB-DB04存量延伸（但诉求量数值错误）；未显式讨论③TK-200竞争指数4→S3仅40仍进前4④SC-300 S2仅75仍入选"},
+  {"rubric": 10, "name": "交付物结构完整", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "评分/声明/落选三表信息齐全，但缺golden的'需求证据汇总'（诉求TOP/类目景气/竞争格局/诉求-候选映射）与独立'口径说明'表，五类信息未全"}
+ ],
+ "summary": {"passed": 7, "partial": 3, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 1, "C_expression": 2,
+  "difficulty_reason": "R/G公式全显式、数据可复算，核心评分与golden逐分一致；难点在跨4个附件的诉求量/GMV/竞争指数聚合与边界案例识别。NB-DB04诉求量831≠981属求和失误（能力边界B）；边界案例与交付物表结构不完整属表达/完整性（C）。预测难度=中"},
+ "difficulty_prediction": "中"
+}

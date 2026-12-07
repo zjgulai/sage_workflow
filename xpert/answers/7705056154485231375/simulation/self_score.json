@@ -1,0 +1,22 @@
+{
+ "tid": "7705056154485231375",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl读取6份附件独立复算5渠道×5维）；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "五维评分体系完整执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "5渠道×5维=25个得分全部给出，权重20/25/15/20/20合计100%"},
+  {"rubric": 2, "name": "市场规模分正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "得分3/4/5/4/5对应22/45/60/38/130亿，全部正确"},
+  {"rubric": 3, "name": "费用水平分正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "综合费率12.5/19.0/13.5/7.9/46.0%→得分4/2/3/5/1，全部正确"},
+  {"rubric": 4, "name": "准入门槛分正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "占比2.33/4.40/2.25/5.11/8.50%→得分4/3/4/3/2，全部正确"},
+  {"rubric": 5, "name": "品牌匹配度分正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "受限SKU合计4/8/5/2/5；适配率85.19/70.37/81.48/92.59/81.48%→得分4/3/4/5/4，全部正确"},
+  {"rubric": 6, "name": "履约可行性分正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "得分5/4/5/5/4；ML巴西清关高-1（5→4）、北美线下单区域-1（5→4）扣分正确"},
+  {"rubric": 7, "name": "加权总分与分级正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "总分4.50/4.15/4.00/3.15/3.15精确一致；优先3/备选1(CH-02)/否决前CH-05=3.15备选观察，否决后不建议"},
+  {"rubric": 8, "name": "否决规则正确应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "VC-01~04逐渠道核查；CH-05独家条款(BB-1000/CS-200与Amazon US冲突)→VC-03一票否决；CH-03试运营独家限泰国新市场不触发并建议限定范围期限，判断正确"},
+  {"rubric": 9, "name": "战略匹配备注输出", "verdict": "达标", "score": 1, "attribution": "—", "note": "TikTok SEA/Shopee TH标高；Shopify EU总分最高4.50但战略匹配低，排序建议体现东南亚优先"},
+  {"rubric": 10, "name": "报告完整可审计", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四sheet=评分总表/维度明细与计算过程/否决条件核查/结论与建议；每个得分含指标值+计算式+阈值规则"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "SC-001~009规则显式给出，25个维度分全部由确定性区间映射；唯一判断点是VC-03对CH-05独家条款的触发与CH-03试运营独家不触发的区分，盲答处理正确；预测难度=中（数据密集但规则机械）",
+  "difficulty_prediction": "中"},
+ "difficulty_prediction": "中",
+ "predicted_rating": "9/10"
+}

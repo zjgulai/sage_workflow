@@ -1,0 +1,21 @@
+{
+ "tid": "7705057170165665570",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt+附件01~04（857票运单全量Python聚合、SLA表857票0 mismatch核对、剔除29票）；阶段2对照spec 10条rubrics+deliverables比对",
+ "rubric_scores": [
+  {"rubric":1,"name":"正确应用附件03准时率口径","verdict":"达标","score":1,"attribution":"—","note":"考核828/准时738/89.13%与golden一致；剔除8不可抗力+9买家责任+12在途=29票正确；SLA表权威核对0 mismatch"},
+  {"rubric":2,"name":"五家承运商综合准时率数值与排名","verdict":"达标","score":1,"attribution":"—","note":"顺丰93.90>FedEx93.37>DHL93.01>云途88.59>燕文74.32与golden逐值一致，分子分母正确"},
+  {"rubric":3,"name":"分段表现拆分","verdict":"达标","score":1,"attribution":"—","note":"线路/目的国/重量段三维拆分；顺丰欧洲96.97/FedEx欧洲经济95.24/燕文中东非66.67/云途欧洲小包79.59等关键线与golden一致"},
+  {"rubric":4,"name":"异常归因统计","verdict":"达标","score":1,"attribution":"—","note":"末端派送延误20件(22.2%)居首+清关10/拒收9/运力8/系统中转7等12类分布，Top3与golden一致"},
+  {"rubric":5,"name":"SLA等级判定罚则与KPI-04/07适用","verdict":"部分达标","score":0.5,"attribution":"A","note":"等级判定全对(合格×3/观察整改/降级)+KPI-07燕文冻结90%正确；但KPI-04从严解读(<80%即触发货量调整)与golden从宽口径相反——条款'>85%且>150票'件数门槛仅明示于前段，语义歧义属题面缺陷；已识别4条<80%线路并给出等效货量调整建议"},
+  {"rubric":6,"name":"改进与处罚建议可执行","verdict":"达标","score":1,"attribution":"—","note":"5家承运商逐一建议+KPI-05/06/07/PAY-03条款引用+燕文货量分流具体路径"},
+  {"rubric":7,"name":"索赔金额核对与赔付联动","verdict":"达标","score":1,"attribution":"—","note":"赔付合计$2,330.07与golden一致；21票赔付记录(丢失15+破损6口径)分承运商金额正确；按归因分类赔付明细"},
+  {"rubric":8,"name":"剔除项披露与在途件处理","verdict":"达标","score":1,"attribution":"—","note":"不可抗力8/买家责任9/在途观察12三类单独列示数量与口径"},
+  {"rubric":9,"name":"交付物结构完整","verdict":"达标","score":1,"attribution":"—","note":"xlsx 10表：考核总览/承运商/线路/目的国/重量段/异常归因/索赔赔付/整改建议/口径说明/月内走势，数字与正文一致"},
+  {"rubric":10,"name":"月内分段与双11前瞻洞察","verdict":"达标","score":1,"attribution":"—","note":"月内三段87.76/87.64/91.46%+货量251→327递增分析+燕文KPI-05解约风险前瞻，数据支撑充分"}
+ ],
+ "summary": {"passed":9,"total":10,"score_total":9.5,"A_defects":1,"B_boundary":0,"C_expression":0,
+  "difficulty_reason":"高难度数据任务：857票×18字段口径过滤(SLA匹配/三类剔除/准时判定)+三维分段+归因聚合+KPI条款链；唯一歧义点KPI-04件数门槛归属；预测难度=高",
+  "a_defects_detail":"KPI-04条款'>85%且当月件数>150票触发专项整改；<80%有权调整货量分配'中>150票门槛语法上仅修饰前段，<80%段是否同样需要件数门槛未明示——golden按<80%无条件触发、我按门槛适用于两段从严判定，属条款歧义"},
+ "difficulty_prediction": "高"
+}

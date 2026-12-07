@@ -1,0 +1,21 @@
+{
+ "tid": "7705056716091002666",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "口径与范围正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "目标成本8.11=16.90×(1-52%)、首批12000/年40000、US70/EU20/MX10均按附件01；5家全覆盖"},
+  {"rubric": 2, "name": "门槛判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q5归因为G1有效期2026-01-10<2026-01-31并停止后续判定；Q1~Q4全部通过，判定结果与golden一致"},
+  {"rubric": 3, "name": "到岸成本公式正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "完整复现CBM换算+分线路运费+计税价(FOB+运费)关税+销量加权+一次性费用分摊；lane分解三sheet列示"},
+  {"rubric": 4, "name": "landed数值准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9个landed值与golden偏差≤$0.001（Q4用附件给定0.00158、Q5用0.00246，golden按箱规复算0.001575/0.002462，均在±0.01容差内）"},
+  {"rubric": 5, "name": "检测费分摊正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q2缺LFGB/Q3缺EN71+LFGB/Q5缺全部各计2400；Q1/Q4全覆盖计0；并入一次性费用列示"},
+  {"rubric": 6, "name": "评分计算正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "排名Q1>Q4>Q2>Q3正确，但S5误判：把附件04'近12月记录'列的'现有合作SKU'当作合作状态得分，Q1/Q4给90分；实际合作状态字段='已合作'→20分，S5应为80。致Q1总分86.5(vs85.5)、Q4总分80.8(vs79.8)，误差1.0超±0.1容差；Q2/Q3总分76.0/67.0正确"},
+  {"rubric": 7, "name": "价格维度判断正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "S1按landed-ANN分档：Q3=100(6.49)/Q1=85(6.66)/Q2=70(7.38)/Q4=70(7.53)，4家全对"},
+  {"rubric": 8, "name": "付款与质量维度正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "S3：Q2/Q4=100(账期60天)、Q1=85(T/T30天)、Q3=30(LC即期)；S4：Q1=90/Q4=80/Q2=60/Q3=40，分档全对"},
+  {"rubric": 9, "name": "选定建议合理", "verdict": "达标", "score": 1, "attribution": "—", "note": "主推Q1/备选Q4+Q2/观察Q3与排名一致；标注Q2/Q4首批PO1超8.11并说明系一次性费用摊薄、建议确认40,000件档阶梯价"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含门槛判定/到岸成本/lane分解/评分排序/选定建议5表，5家门槛+4家评分+landed分解可查"}
+ ],
+ "summary": {"passed": 9, "total": 10, "A_defects": 0, "B_boundary": 1, "C_expression": 0,
+  "difficulty_reason": "G1~G6/S1~S5规则显式给出、计算确定性强；唯一失分点是S5合作状态三档(现有合作30/已合作20/未合作0)与附件04字段值('已合作')及'近12月记录'中'现有合作SKU'备注的语义区分——'现有合作'档在数据中无对应字段值，存在轻微解释空间但字面判定支持golden(80)；预测难度=中",
+  "a_defect_note": "观察项：S5规则设'现有合作=30'档但5家供应商合作状态字段均无该值，仅Q1/Q4备注'现有合作SKU'，若将备注语义映射到'现有合作'则得90分；golden按字段字面取80。属轻微歧义，不影响本次判分归因B。"},
+ "difficulty_prediction": "中"
+}

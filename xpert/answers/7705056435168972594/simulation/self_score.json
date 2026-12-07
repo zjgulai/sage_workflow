@@ -1,0 +1,21 @@
+{
+ "tid": "7705056435168972594",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl全量复算448笔订单×100客户）。阶段2复核时将月均净贡献按2位小数货币口径取整后乘T（如CU-029: 68.59×17=1166.03），替代未取整口径（1165.99），单客户差异≤$0.05、分层归属不变、全量合计由16,328.78修正为16,328.38；属计算精度口径对齐，非引入golden数值。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "CLV模型规则完整执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "CLV-001~006全链条执行；全量合计16,328.38/平均163.28/Top3=CU-029/CU-009/CU-027与golden一致"},
+  {"rubric": 2, "name": "退款单口径处理正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "6笔退款单识别（CU-007/076/092/034/042/059对应BO-0108/0133/0138/0177/0343/0379）；有效订单442、退款不计GMV/净贡献但计订单数与活跃月数；CU-034有效2单→休眠T=4口径正确（注：rubric文字称CU-059仅剩1笔有效订单有误，golden明细实为2笔/T=4，与本作答一致）"},
+  {"rubric": 3, "name": "活跃度边界判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "44/32/24三档正确；CU-079恰30天→活跃、CU-065/084恰31天→休眠、CU-001恰90天→休眠（含当日）全部正确"},
+  {"rubric": 4, "name": "T值查表与分层正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "T按活跃度×有效订单数查表；分层5/12/22/61与占比5/12/22/61%正确"},
+  {"rubric": 5, "name": "价值分层统计正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "分层合计4975.52/5090.19/4340.12/1922.55与golden逐分位一致；S+A=17人/10065.71，占比写61.6%（精确值61.645%，golden表述61.7%，属 rounding 差异）"},
+  {"rubric": 6, "name": "渠道CLV对比完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "10渠道齐全；独立站均CLV399.44最高、TikTok US 23.88最低梯队判断正确；各渠道数值与golden一致(±0.01)"},
+  {"rubric": 7, "name": "占比分母口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "分层占比标注分母=100；渠道表未列百分比故无分母歧义；活跃度分布给出人数与占比口径"},
+  {"rubric": 8, "name": "活跃度联动分析", "verdict": "达标", "score": 1, "attribution": "—", "note": "44/32/24分布+平均CLV 308.00/75.83/14.59+T值衰减机制+流失客户CLV非零均说明"},
+  {"rubric": 9, "name": "交付物结构与可复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四表：客户CLV明细(100行降序,含有效订单数/净贡献/活跃月数/月均净贡献/T/CLV/分层/新客标记)/分层汇总/渠道CLV对比/活跃度分析；抽查CU-029/034/065复算一致"},
+  {"rubric": 10, "name": "边界案例识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "退款单6笔+30/31天分界(CU-079 vs CU-065/084)+90天边界(CU-001)+新客置信度低(CU-027)全部识别并给出口径与量化影响"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "CLV-001~008规则显式、T值查表确定；难点在448笔订单×100客户的逐单聚合与多处边界(退款/30-31天/90天/有效订单数口径)，需代码级复算，手工易错但规则无歧义。预测难度=中",
+  "golden_defect_note": "rubric2文字'CU-059仅剩1笔有效订单'有误：附件02实为3笔订单(2完成+1退款)、golden明细亦为有效2单/T=4；不影响判分"},
+ "difficulty_prediction": "中"
+}

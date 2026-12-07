@@ -1,0 +1,21 @@
+{
+ "tid": "7705057359291764514",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（python3独立复算23条主张）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "逐条核验覆盖完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "23条主张全覆盖，判定分布=通过11/不通过11/无法核验1，与golden完全一致"},
+  {"rubric": 2, "name": "报告期口径区分正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q01/Q03通过；Q13判不通过并更正为单季US$1,969,100（指出5,538,287系前三季累计冒充）；Q20更正H1=US$3,569,188"},
+  {"rubric": 3, "name": "增长率口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q02通过79.4%、Q09通过207.0%、Q12判不通过更正环比+6.9%（分母2025Q2=1,842,525.36）"},
+  {"rubric": 4, "name": "时点值与时段值核对正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q04/Q06两时点现金通过；Q14判不通过更正US$5,430,000（指出10-31冒充季末）；Q05订单31,916时段值通过"},
+  {"rubric": 5, "name": "渠道占比与结构核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q15判不通过更正32.0%（629,870÷1,969,099.53）；Q03/Q10通过"},
+  {"rubric": 6, "name": "损益与经营指标核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q08毛利率46.0%通过；Q17更正净利率10.4%；Q18更正AOV US$61.70；Q19更正退货率6.8%；Q21更正员工120人"},
+  {"rubric": 7, "name": "币种折算核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q10原币€357,250通过；Q22判不通过更正US$107,614（MXN1,863,560÷17.32，指出材料将MXN误标USD）"},
+  {"rubric": 8, "name": "GMV与收入口径区分", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q16判不通过：GMV=US$2,436,785.05（六渠道GMV列合计）≠确认收入1,969,100，引用IU-U07"},
+  {"rubric": 9, "name": "上期一致性与数据缺口处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q11判通过（一致，H1差0.023%≤±1%并注明重述）；Q23判无法核验并标记流量数据缺口"},
+  {"rubric": 10, "name": "更正完整性与交付结构", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "11条不通过项均给出更正值+依据+说明，内容完整；但交付物为3表（逐条核验/Q2一致性核对/数据缺口与结论），golden要求4表（核验结论总览/逐条核验明细/更正清单/口径说明），缺独立的更正清单与口径说明表，更正信息散落在逐条核验表内"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "规则IU-U01~10明确给出口径定义与容差，23条主张的口径陷阱（累计冒充单季/时点互换/GMV同额/MXN误标USD）均可由附件直接复算识别；唯一难点是Q18客单价容差适用（按比率处理偏差5.7%判不通过）。数据量大但路径清晰，预测难度=中",
+  "A_defects_note": "无A类缺陷：规则与数据自洽，23条判定可完全由附件复算推出"},
+ "difficulty_prediction": "中"
+}

@@ -1,0 +1,100 @@
+{
+ "tid": "7705056680556826368",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "配置覆盖完整性",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "30对全覆盖"
+  },
+  {
+   "rubric": 2,
+   "name": "类目映射判定正确（PA-01）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "FW-80→ML-MX、BS-4P→TT-US阻断识别"
+  },
+  {
+   "rubric": 3,
+   "name": "标题与Bullet规范（PA-02/03）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "全部合规"
+  },
+  {
+   "rubric": 4,
+   "name": "图片规范校验（PA-04）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "4处图片违规识别"
+  },
+  {
+   "rubric": 5,
+   "name": "价格与MAP底价校验（PA-05）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "FW-80三渠道越界识别"
+  },
+  {
+   "rubric": 6,
+   "name": "重量体积单位换算（PA-06）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "lb/in³与kg/L换算正确"
+  },
+  {
+   "rubric": 7,
+   "name": "认证覆盖校验（PA-07）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "5处认证缺失识别"
+  },
+  {
+   "rubric": 8,
+   "name": "视频要求校验（PA-08）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "3处TT视频缺失识别"
+  },
+  {
+   "rubric": 9,
+   "name": "宣称合规与ML语言（PA-09/10）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "SW-01治疗宣称+ML西语标题"
+  },
+  {
+   "rubric": 10,
+   "name": "配置表结构完整可复核（加分项）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "4表齐全统计一致"
+  }
+ ],
+ "summary": {
+  "total": 10,
+  "passed": 10,
+  "partial": 0,
+  "failed": 0,
+  "predicted_score": "10/10 rubrics 达标",
+  "predicted_difficulty": "中",
+  "difficulty_reason": "30个SKU-渠道对×10条PA规则需逐对执行，19项违规分散在6类规则且含阻断/待补两级判定；价格需按渠道系数×汇率×MAP三公式复算，单位换算与ML西语标题增加跨规则复杂度",
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "revision_needed": false
+ }
+}

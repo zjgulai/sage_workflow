@@ -1,0 +1,20 @@
+{
+ "tid": "7705057063903629083",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "口径与范围正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "全程采用EV-01~05口径：验证集300条(30用户×10item)、AUC=pooled(rel≥1=97正/203负)、NDCG@K=30用户均值(分级0-3)、HR@K命中阈值grade≥2、选择顺序NDCG@5→NDCG@10→AUC→HR@5，公式与分母在报告口径节逐项标注"},
+  {"rubric": 2, "name": "AUC计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "M1=0.5904/M2=0.7592/M3=0.7983，与golden完全一致(±0.0000)；pooled Mann-Whitney同分平均秩，经pairwise逐对比较复核一致；M1<0.70判不达标"},
+  {"rubric": 3, "name": "NDCG@K计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "NDCG@5：M1=0.5567/M2=0.7221/M3=0.7919；NDCG@10：M1=0.7038/M2=0.8083/M3=0.8572，与golden完全一致；分级相关度0-3使用正确，DCG=Σgrade/log2(rank+1) rank从1起"},
+  {"rubric": 4, "name": "HR@K计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "HR@5：M1=0.8000(24/30)/M2=0.9333(28/30)/M3=0.9333(28/30)；HR@10三模型均0.9333(28/30)；命中阈值grade≥2、分母30用户均正确；U06/U30无grade≥2样本恒不命中已说明"},
+  {"rubric": 5, "name": "模型选择正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "入选M3_GBDT；EV-05首轮NDCG@5即决出(M3 0.7919>M2 0.7221>M1 0.5567)，NDCG@10/AUC/HR@5备查排序与指标一致；理由引用NDCG@5首要及GBDT交互项优势"},
+  {"rubric": 6, "name": "门槛判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "M3离线三项全达标(AUC0.7983/NDCG@5 0.7919/HR@5 0.9333)+工程项预估达标(延迟预估20~35ms≤50ms/覆盖率≥97.2%≥95%)→GATE-01批准上线；M2三项亦达标为次优；M1 AUC0.5904<0.70不达标出局；工程项标注为预估值符合rubric允许"},
+  {"rubric": 7, "name": "AB与回退方案合理", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "AB比例10%/周期7天/回退线CTR降>5%或GMV降>3%/14天日报监控均正确；但回退目标误判——附件04口径说明明示'回退目标=当前线上M2(若M2不达标则回退M1)'，本答却写'现网为规则模型故回退目标为规则基线，M2为备选回退'，与golden回退目标M2_LR不符且自相矛盾（先引用正确规则又推翻），属对附件的误读/表达执行错误"},
+  {"rubric": 8, "name": "数据体检完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "体检覆盖：验证集300条规模、分级分布203/48/33/16、rel≥1=32.3%(97/300)与rel≥2=16.3%(49/300，xlsx中列示)、特征缺失≤2.8%(时效分)、泄漏0残留、时间切分无重叠、点击率4.20%/加购率0.63%/成交率0.31%/正样本率4.83%——全部判定通过"},
+  {"rubric": 9, "name": "边界与口径说明", "verdict": "达标", "score": 1, "attribution": "—", "note": "说明≥3类边界：①验证集为候选集富集样本(正样本率32.3% vs 训练集4.83%)绝对值偏高仅作相对比较；②p99延迟为复杂度预估非实测；③HR@10三模型并列0.9333不构成区分；④NDCG对grade线性增益假设与业务非线性可能有偏差、离线指标以AB在线CTR/GMV为最终裁决"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表：数据体检结论(14项)/模型指标对比(3模型×5指标+门槛判定)/模型选择(EV-05逐轮)/上线决策(5门槛+GATE-01~05+AB回退)/口径说明；四层必需齐全且额外含模型选择表，3模型×5指标、门槛判定、AB方案各层数据可查"}
+ ],
+ "summary": {"passed": 9, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "三指标公式确定性强但需正确实现Mann-Whitney/逐用户NDCG/HR并处理并列与边界用户，工程门槛预估值需合理推断，回退目标要求精确读取附件口径说明——指标计算零误差但规格细节易漏；预测难度=中"},
+ "difficulty_prediction": "中"
+}

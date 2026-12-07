@@ -1,0 +1,21 @@
+{
+ "tid": "7705057676518215443",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+附件01-04：将装箱单23行与申报要素库按SKU连接生成申报要素表，独立复算件数/箱数/净重/毛重/体积/FOB货值并逐行验证单价×数量=总价；阶段2对照10条rubrics。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "申报要素表完整覆盖全部SKU", "verdict": "达标", "score": 1, "attribution": "—", "note": "23行要素表与附件01装箱单23个SKU一一对应，无遗漏无编造；合计行7524件/207箱"},
+  {"rubric": 2, "name": "HS编码与申报品名正确匹配", "verdict": "达标", "score": 1, "attribution": "—", "note": "23行HS8编码与申报品名全部取自附件02要素库（如9619.00.11纸尿裤/9025.19.90红外测温仪/9401.80.90汽车用儿童安全座椅）；TARIC提示按品类给出（9404.21.90填充材料细分、8715.00.00车型细分等16类映射）"},
+  {"rubric": 3, "name": "规格型号规范", "verdict": "达标", "score": 1, "attribution": "—", "note": "23行规格型号均=BLOOMBABAY+SKU编码+关键规格（如'BLOOMBABAY TP-02 红外额温枪'），格式统一"},
+  {"rubric": 4, "name": "单价与总价计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "单价=发票FOB价(EUR)直接采用（EU-DOC-03）；逐行总价=单价×数量成立（CM-90 12×47.88=574.56、CS-200 20×73.08=1461.60等）；FOB货值合计44,181.48与装箱单一致"},
+  {"rubric": 5, "name": "欧盟监管证书匹配正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "23行证件代码逐SKU取自附件02：EC01×7/EC02×2/EC03×3/EC04×2/EC05×2/EC06×4/EC07×1(CS-200)/EC08×1(TP-02)/EC09×1(FW-80)；湿巾归EC09清洁剂、TP-02归EC08 MDR均正确"},
+  {"rubric": 6, "name": "单证套装核对完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "六类单证齐全：报关单(待生成)/发票BB-EU-INV-2025-1112/装箱单/合同DOO-EU-FBA-2511-03/非优惠原产地声明(中欧无FTA)/欧盟监管证书DoC；标注状态与一致性；EUR.1/FORM A标注不适用"},
+  {"rubric": 7, "name": "数据一致性核对正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "六项核对全一致：件数7524/箱数207/净重4720.6kg/毛重4886.2kg(=净重+207×0.8)/体积53.09m³/FOB货值44181.48EUR；要素表+单证核对+证书匹配+一致性核对+特殊备注五表齐全可回溯"},
+  {"rubric": 8, "name": "特殊商品申报备注", "verdict": "达标", "score": 1, "attribution": "—", "note": "TP-02=MDR Class IIa医疗器械、CS-200=ECE R44/R129车用约束、MB-300=清库品正常申报、TK-Xmas/CM-Winter/SW-01=季节品、本票无食品类SKU——五类全部标注"},
+  {"rubric": 9, "name": "币制与目的国口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "币制EUR、FOB Shanghai术语、原产国中国、最终目的国德国、境内货源地浙江杭州、进口商EORI DE298765432109/VAT DE298765432全部正确"},
+  {"rubric": 10, "name": "欧盟与中国证件体系区分", "verdict": "达标", "score": 1, "attribution": "—", "note": "明确'欧盟口径非CCC'（单证核对表+证书匹配表标题）；列出≥3类欧盟法规：REACH SVHC、GPSR、CE LVD/EMC、WEEE、ErP、EN71、EN16890/EN1888、MDR、ECE、EU Detergents 648/2004、EU Reg 10/2011、EU Reg 1223/2009"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "本质是附件01装箱单×附件02要素库的23行连接+6项合计复算+EU-DOC-01~10规则映射，全部数据在附件内显式给出、无需外部知识；工作量在于23行逐字段核对，预测难度=低",
+  "note_on_merits": "五表交付物与golden结构一致；全部合计数（7524/207/4720.6/4886.2/53.09/44181.48）独立复算与装箱单分毫不差"},
+ "difficulty_prediction": "低"
+}

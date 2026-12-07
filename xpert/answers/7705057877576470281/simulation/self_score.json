@@ -1,0 +1,106 @@
+{
+ "tid": "7705057877576470281",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（Decimal ROUND_HALF_UP复算18笔）；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "RF-01~RF-09规则执行完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "18笔命中规则集合与golden口径一致：full行标RF-01/02/03/06/07、按件行加RF-08、买家责任退货加RF-04/05、pct行加RF-08、仅退款加RF-09；分摊/扣除/上限/舍入全覆盖"
+  },
+  {
+   "rubric": 2,
+   "name": "折扣分摊正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "SAVE10券单AMZ-US-251028-001：FW-80行折扣=1.96、行净额=17.64（NB-DB01折5.94/净53.46），与golden一致；另BB15单SC-250折8.81(=r2(8.805)HALF_UP)/BF-150尾差3.64亦正确"
+  },
+  {
+   "rubric": 3,
+   "name": "税费分摊正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "全部订单line_tax按line_net/goods_paid分摊、尾差入末行，Σline_tax=tax逐单对账通过（如AMZ-DE-251030-001：NB-Pull 14.35+FW-80 3.64=17.99）"
+  },
+  {
+   "rubric": 4,
+   "name": "责任归属与扣除项",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "6笔买家责任退货退款（不喜欢4+尺寸不合适2）全部扣订单原运费ship+15%重上架费；商家责任12笔与仅退款3笔不扣；与golden逐项一致"
+  },
+  {
+   "rubric": 5,
+   "name": "按件/按比例基数",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "10笔按件+2笔按比例基数全部=Σ(行净额+行税)×退量占比/比率，不含运费；12笔非全额基数与golden一致（668.20MXN/149.99/35.36/9.50/31.10/22.04/13.88/22.04/15.35/42.40*/149.99/8.39/33.41）"
+  },
+  {
+   "rubric": 6,
+   "name": "边界案例判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "AMZ-US-251028-001应退1.19 USD正确识别为SAVE10券折扣分摊+全额运费扣除+重上架费叠加的政策预期小额结果，并在报告中说明口径"
+  },
+  {
+   "rubric": 7,
+   "name": "全额退款正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "6笔full单应退=订单实付paid全额（70.82/128.97/86.74/60.55/234.32/1505.61），未扣任何项目，与golden一致"
+  },
+  {
+   "rubric": 8,
+   "name": "币种与舍入",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "全部按订单原币、ROUND_HALF_UP两位、无汇率转换、分币种列示。唯一差异：RF-51030-001基数84.79×0.5=42.395，严格十进制HALF_UP应进位为42.40→应退30.73、EUR合计259.74；golden为42.39/30.72/259.73，疑为IEEE754浮点伪差（42.395无法精确表示，最近double≈42.394999999999996）。本作答按RF-07书面口径取严格HALF_UP，判定为spec-faithful"
+  },
+  {
+   "rubric": 9,
+   "name": "退款上限校验",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "18笔应退均≤订单实付paid且≥0，RF-06上下限未触发，报告中显式声明校验通过"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物完整可复算",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx含计算总表18行（基数/扣除/应退/命中规则/基数明细）+行级计算明细32行（折扣税分摊可复核）+汇总统计（类型/原因/范围/命中规则分布，分母=18）+命中规则分布+分币种合计；全部数字可由附件01~04独立复算"
+  }
+ ],
+ "summary": {
+  "passed": 10,
+  "partial": 0,
+  "failed": 0,
+  "total_score": 10.0,
+  "A_defects": 1,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "18笔×行级拆解（折扣/税分摊+尾差）×4币种×多种退款范围×责任扣除×HALF_UP舍入，步骤多且存在.xxxx5边界值；规则完全确定但工作量与精度要求高",
+  "difficulty_prediction": "中高"
+ },
+ "difficulty_prediction": "中高",
+ "a_defects_found": [
+  {
+   "id": "A1",
+   "desc": "golden对RF-51030-001的退款基数取42.39（应退30.72、EUR合计259.73），但精确十进制计算(70.44+14.35)×0.5=42.395，按附件02 RF-07'ROUND_HALF_UP'应进位为42.40（应退30.73、EUR合计259.74）；42.39疑为浮点运算伪差（42.395的IEEE754最近值≈42.394999999999996）。按书面规则本作答取42.40/30.73/259.74。差异仅0.01 EUR且不影响其余17笔与全部规则判定，但golden数值与其自身RF-07书面口径矛盾，判为轻微缺陷",
+   "severity": "轻微"
+  }
+ ]
+}

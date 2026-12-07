@@ -1,0 +1,20 @@
+{
+ "tid": "7705057120030887706",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "评估口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "峰值月2026-03=1600台、H1合计6800、首批5000、产能门槛1920台/月、分母=3家，全部写入报告与xlsx"},
+  {"rubric": 2, "name": "质量门槛判定正确（G1）", "verdict": "达标", "score": 1, "attribution": "—", "note": "B良品率98.2%<98.5%且PPM3400>3000双不达标→G1落选；A(99.1%/1200)、C(98.9%/2100)通过"},
+  {"rubric": 3, "name": "交付门槛判定正确（G2）", "verdict": "达标", "score": 1, "attribution": "—", "note": "B准时率94.5%<95%标注亦不达标；A 96.8%、C 95.4%通过"},
+  {"rubric": 4, "name": "产能门槛判定正确（G3）", "verdict": "达标", "score": 1, "attribution": "—", "note": "可承接产能=设计-在手占用：2100/1850/2400，B 1850<1920未过；未用设计产能"},
+  {"rubric": 5, "name": "财务信用门槛正确（G4）", "verdict": "达标", "score": 1, "attribution": "—", "note": "三家负债率58/61/63%均≤65%且均无失信记录，事实陈述与golden一致；B按过闸顺序在G1停止，未误判为失信落选"},
+  {"rubric": 6, "name": "评分计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "A=83.0与golden一致；C=79.3(79.25四舍五入)vs golden 79.2，差0.1在±0.1容差内；排名A>C正确"},
+  {"rubric": 7, "name": "质量维度评分正确（S2）", "verdict": "达标", "score": 1, "attribution": "—", "note": "A=95(40+30+20+5)、C=65(30+20+10+5)，四项子指标逐项计分，与golden一致"},
+  {"rubric": 8, "name": "产能/交付/财务/配合维度正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "S1=85/100、S3=85/55(含C的MOQ1400=28%扣分)、S4=70/80、S5=70/100，与golden逐项一致"},
+  {"rubric": 9, "name": "选定建议合理", "verdict": "达标", "score": 1, "attribution": "—", "note": "主供A(83.0质量最优)、备份C(79.3产能+配合度最优)、淘汰B(G1)，与评分排序一致并给出B改善建议"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "attempt_deliverable.xlsx含门槛判定/评分明细/结论与建议三sheet，3家门槛、2家评分、归因与建议齐全"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "G1~G4门槛与S1~S5分档在附件05全部显式给出，计算确定性强；唯一注意点是C总分79.25的四舍五入口径（golden取79.2），差异0.1在容差内；预测难度=低"},
+ "difficulty_prediction": "低"
+}

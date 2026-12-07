@@ -1,0 +1,20 @@
+{
+ "tid": "7705056633437425448",
+ "simulator": "SWE-2（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "审校范围与规则口径完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "24条脚本119分镜全覆盖，E-01~E-10逐条判定，一脚本多缺陷全部列出"},
+  {"rubric": 2, "name": "时长/语速/语言等量化指标计算准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "VD-020总时长65s、VD-017语速3.30词/s、VD-024 3.33词/s、VD-011语言zh+14s全部正确；英文按词数、中文按字符数"},
+  {"rubric": 3, "name": "钩子/CTA/披露等前后置结构判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "E-02命中VD-002/014/019/023、E-04命中VD-004/013/018/023（CTA仅前段如VD-004镜3）、E-06命中VD-006/015/022/024，与golden完全一致"},
+  {"rubric": 4, "name": "产品镜头与露出时机判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按SKU关键词匹配画面描述：E-03命中VD-003/015/023（含'no product shown'提示）、E-08命中VD-008(16s)/VD-017(17s)"},
+  {"rubric": 5, "name": "禁用词/字幕完整性判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "E-07命中VD-010/014/018/022/024（best/number one/guaranteed/medical-grade）、E-09命中VD-009镜3/VD-019镜3"},
+  {"rubric": 6, "name": "处置定级规则执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "通过5(VD-001/007/012/016/021)/修改后通过16/退回3(VD-011含E-10、VD-023、VD-024各3缺陷)"},
+  {"rubric": 7, "name": "结构要素镜号标注完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "24条五要素镜号齐全，缺失要素标'—'且与缺陷结果一致（E-02脚本钩子镜=—、E-03脚本卖点镜=—、E-04脚本CTA镜=—）"},
+  {"rubric": 8, "name": "缺陷统计可复算且交付完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "31缺陷实例、10类规则分布(E-07×5/E-02·E-04·E-05·E-06×4/E-03×3/E-01·E-08·E-09×2/E-10×1)、处置5/16/3全部一致；xlsx三表齐全"},
+  {"rubric": 9, "name": "修改建议具体可执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "31条缺陷逐条给出处置对应的修改建议（分镜级违规说明+规则级操作建议），退回脚本给出重写/重录方向"},
+  {"rubric": 10, "name": "优先级与排期关联合理", "verdict": "达标", "score": 1, "attribution": "—", "note": "全部24条排期均在双11窗口(11-08~11-21)内，指出3条退回脚本为P-001优先修改对象；窗口口径使用正确"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "S-01~S-10规则与词表完全显式，判定为机械子串匹配+阈值比较；工作量大（119分镜×10规则）但无歧义点，脚本化逐条核对即可100%复现golden；预测难度=低"},
+ "difficulty_prediction": "低"
+}

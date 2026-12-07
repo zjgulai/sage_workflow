@@ -1,0 +1,20 @@
+{
+ "tid": "7705056388795371302",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（5份，openpyxl读取并按TR-01~09独立复算101个SKU×渠道、56个有需求SKU×仓组）；阶段2对照tmp/spec.json 10条rubrics与deliverables/渠道库存需求与分配建议表.xlsx比对",
+ "rubric_scores": [
+  {"rubric": 1, "name": "渠道目标库存计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "101个SKU×渠道组合按ceil(Q4日均×覆盖天数)计算，目标合计140,410件与golden一致；天猫国际4个大件（CM-90/BB-1000/CS-200/MB-300）按TR-07正确排除"},
+  {"rubric": 2, "name": "池可用库存口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "池可用=现有可售+在途ETA≤30天（按目的仓）；4个墨西哥PO延迟（CM-90 30件@42天、BB-1000 42件@45天、CS-200 58件@35天、MB-300 50件@38天）全部识别并排除在外"},
+  {"rubric": 3, "name": "池内优先级分配执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "美西池US>TT>IS_US、欧洲池EU>IS_EU顺序分配，分配量=min(目标,剩余可用)；TikTok US/独立站US/独立站EU三渠道全部SKU分配量为0，与golden一致"},
+  {"rubric": 4, "name": "满足率与缺口汇总正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "分配合计13,386件、目标合计140,410件、整体满足率9.5%全部一致；分渠道US 8.8%/EU 9.2%/ML 10.7%/TM 77.6%/TT·IS_US·IS_EU 0%逐渠道复算一致（缺口合计127,024件可由逐行缺口加总得出）"},
+  {"rubric": 5, "name": "断货风险判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "33个SKU×仓组池可用<池日均×7天标注双11开幕周断货风险（美西13/欧洲11/墨西哥9），最严重组合与golden列举一致（BS-300美西0.9天等量级）"},
+  {"rubric": 6, "name": "异常清单完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "四类异常齐全：断货风险33条、在途延迟4条（SKU/PO/ETA正确）、高库龄4个SKU（NB-Pull/FW-80/CM-90/MB-300占比15%~16%）、非渠道库存4项（杭州池大件合计1,283件）；高库龄按SKU粒度列示而非golden的SKU×池16行，信息等价"},
+  {"rubric": 7, "name": "优先级挤出问题识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "明确指出TT/独立站US/独立站EU因池内优先级被Amazon主站吸收而全SKU零分配，并给出锁量/调整优先级的决策建议"},
+  {"rubric": 8, "name": "杭州池富余分析正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "识别了4个大件SKU杭州池非渠道库存1,283件，但未量化杭州池整体富余（可用8,175−目标3,930=4,245件）及天猫渠道聚合满足率77.6%（仅给出各SKU区间描述），调拨建议缺少量化依据"},
+  {"rubric": 9, "name": "交付物结构完整可复核", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "输出4表结构完整（渠道明细101行/仓组汇总/异常清单/统计），但仓组供需汇总仅56行——只含有渠道需求的池组合，遗漏4个大件SKU的杭州池零需求行（golden为15×4=60行含无渠道需求标记）；渠道明细缺商品名称与分配优先级列"},
+  {"rubric": 10, "name": "全链路数字一致性", "verdict": "达标", "score": 1, "attribution": "—", "note": "140,410/13,386/9.5%/33风险池/4延迟SKU/分渠道满足率等全部数字与附件数据复算一致，与golden引用值吻合"}
+ ],
+ "summary": {"passed": 8, "total": 10, "A_defects": 0, "B_boundary": 2, "C_expression": 0,
+  "difficulty_reason": "TR-01~09规则完备、计算确定性强，核心引擎（目标/可用/优先级分配/满足率/断货判定）一次复算即与golden全对；主要工作量在101×56组合的程序化聚合；短板在汇总口径完整性——未把零需求仓组纳入供需汇总、未量化杭州池富余，属交付物颗粒度问题而非计算错误；预测难度=中"},
+ "difficulty_prediction": "中"
+}

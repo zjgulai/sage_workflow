@@ -1,0 +1,31 @@
+{
+ "tid": "7705057327464484608",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl独立复算）；阶段2对照10条rubrics与golden判定。盲答交付物 simulation/attempt_deliverable.xlsx 共6 sheet、ERP缺陷明细80行、渠道核对120行。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "完整执行GT-001~008全部规则核验", "verdict": "部分达标", "score": 0.5, "attribution": "B",
+   "note": "8条规则均执行且7组重复/5条格式校验位/GS1三类问题/渠道空值40条均命中；但口径偏差：GT-001我计49个内部码SKU（golden仅计重复对CL-10088+BB-10082共2条）、GT-007我计17条（含格式无效的AP-10031，golden口径限格式有效GTIN计16条）、完全遗漏渠道侧GT-002校验位22条（Shopify9+TikTok13）、GT-004我按原始不等计27条键控不一致+17条查无（golden先按校验位过滤后为12+12）。合计ERP缺陷我76 vs golden29、渠道缺陷我120 vs golden87"},
+  {"rubric": 2, "name": "重复条码分组准确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "7组全部识别且SKU对/状态正确：6950051401980(NB-10021+TK-10058在售×2)、086361590466(NB-10040/73变体)、6921317596061(BF-10014停售+SH-10053)、6989309133658(NB-10006清库+HT-10022)、BB-INT-8317(CL-10088+BB-10082)、6978797080540与6988891443574合规复用各1组；违规5+合规2分类正确"},
+  {"rubric": 3, "name": "在售双SKU同码与变体共享判定为最高优先级", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "G1/G2均判P0并给出换码/GS1申请建议；另将CL-10088内部码在售与TikTok渠道3组销售中重复刊登也列P0——属额外发现（golden未计渠道站内重复），不改变G1/G2判定"},
+  {"rubric": 4, "name": "GT-005冻结期与复用标记正确应用", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "违规2组（SH-10053超18月未标记、HT-10022清库12月内）与合规2组（超期+复用标记=是）区分正确，冻结截止日2025-01-28/2025-07-07/2025-04-21/2026-05-14均复算正确；额外将CL-10088对BB-10082内部码判GT-005（golden归GT-001），属口径差异非错误"},
+  {"rubric": 5, "name": "GT-007 GS1台账核验完整", "verdict": "部分达标", "score": 0.7, "attribution": "B",
+   "note": "三类问题区分正确：台账查无15（golden14）、店内码TK-10080/6918031248758、他司BF-10087/6978858338889；多计AP-10031（694989961508，12位格式无效且台账查无）——golden将其仅计GT-008不计GT-007，口径边界不同"},
+  {"rubric": 6, "name": "GT-002校验位算法正确执行", "verdict": "部分达标", "score": 0.5, "attribution": "B",
+   "note": "ERP侧2条（CL-10052 EAN-13/BS-10070 UPC-A）算法与结果正确；但完全遗漏渠道侧校验位核验——golden要求Shopify 9条+TikTok 13条（含TT-70097/70104两条ERP缺陷条码传导），盲答未对渠道条码重算校验位"},
+  {"rubric": 7, "name": "GT-004跨系统一致性核对完整", "verdict": "部分达标", "score": 0.6, "attribution": "B",
+   "note": "键控比对、无键集合交集、LEGACY孤儿刊登均执行；但口径偏差：Shopify我计16条不一致（golden 7条——9条渠道条码校验位失败被golden归GT-002）、TikTok我计11条（golden 5条，同理6条归GT-002）；无键查无我17条（golden 12条，5条为校验位失败者）；另额外发现TikTok销售中条码重复3组golden未列"},
+  {"rubric": 8, "name": "缺陷分级与处理SOP完整", "verdict": "部分达标", "score": 0.6, "attribution": "B",
+   "note": "P0/P1/P2逐条标注且GT-010处理路径（换码/GS1注册/补标记/回写/冻结）齐全；但计数与golden不一致（我P0=7条规则级 vs golden P0=4 SKU），因底层缺陷集口径不同；分级依据已在报告说明"},
+  {"rubric": 9, "name": "核验通过口径量化", "verdict": "部分达标", "score": 0.5, "attribution": "B",
+   "note": "给出824/900通过与可售697中648通过；但rubric要求分母=在售577（golden 549/577=95.1%、在售缺陷28条），我将清库120计入分母且未单列在售口径——触及'把停售/清库计入通过分母'失败边界"},
+  {"rubric": 10, "name": "报告结构完整可审计", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "交付物6 sheet覆盖缺陷明细（规则/条码/SKU/优先级/建议）、重复分组判定、GS1核验、渠道核验、异常清单116+行结构等价物；规则编号与处理建议逐条可溯"}
+ ],
+ "summary": {"passed": 4, "total": 10, "partial": 6, "A_defects": 0, "B_boundary": 6, "C_expression": 0,
+  "A_candidates": "GT-001未明确停售/清库SKU内部码是否计缺陷（golden仅计重复对2条）；GT-007未明确是否含格式无效条码（AP-10031归属）；渠道条码同时'不一致+校验位失败'时GT-002/GT-004归类优先级未规定；golden未识别TikTok销售中条码重复3组（TT-70029/80018、TT-70100/80024、TT-80007/80041）与无键条码属停售SKU风险，题目本身可接受多种口径",
+  "difficulty_reason": "规则GT-001~010显式但需900+261+180行程序化核验；难点在缺陷归类优先级（渠道条码校验位失败vsGT-004不一致、GT-001内部码适用范围、GT-007格式有效前提）与冻结期/复用标记组合判定；预测难度=中"},
+ "difficulty_prediction": "中"
+}

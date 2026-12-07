@@ -1,0 +1,20 @@
+{
+ "tid": "7705057306791448354",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/，按BI-00~09顺序用Python全量复算（23849事件/6076订单/130客诉/885映射行）；阶段2对照 spec.json rubrics 与 golden 交付物1409行逐字段比对",
+ "rubric_scores": [
+  {"rubric": 1, "name": "时间清洗正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "时间戳异常71条（全部为非ISO斜杠格式如2025/7/10 8:00，判为格式损坏）、窗口外143条（6月84+11月59）、清洗后23,635条，与golden完全一致"},
+  {"rubric": 2, "name": "事件去重规则执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按visitor_id+event_type+sku_code分组、60秒滚动窗口（相邻事件间隔≤60s判重、保留链首）剔除579条、保留23,056条，与golden一致"},
+  {"rubric": 3, "name": "客户归属优先级正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "user_id命中10,954/visitor_id回退8,936/未注册访客3,166，三态合计=23,056；user_id无法解析63、visitor_id未注册码3,201（重叠口径正确）"},
+  {"rubric": 4, "name": "客户范围界定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "底表1,409=映射780∪窗口已完成订单未映射629；未接入埋点客户行为指标记0保留在底表；客户ID集合与golden完全一致"},
+  {"rubric": 5, "name": "会话划分与漏斗指标正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "会话总数6,310、加购会话2,489、下单会话600、加购未购会话2,478、有加购未购客户721名，全部与golden一致（30分钟间隔口径）"},
+  {"rubric": 6, "name": "事件类型计数完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "7类计数product_view6,114/page_view5,243/add_to_cart3,391/search2,278/begin_checkout1,441/remove_from_cart823/purchase_success600合计19,890，与golden一致"},
+  {"rubric": 7, "name": "关联指标口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "窗口订单2,167笔/实付$61,902.00（仅已完成+窗口内）、客诉48条（底表客户口径）；逐客户订单数/金额/客诉数1409行与golden零差异；独立统计不勾稽已声明"},
+  {"rubric": 8, "name": "异常与未匹配汇总完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "未注册访客359访客/3,166事件/882会话（按visitor_id聚合30分钟会话）、user_id无法解析63、visitor_id未注册码3,166、重复579、窗口外143、时间戳异常71，全部一致"},
+  {"rubric": 9, "name": "整合状态判定与覆盖缺口分析", "verdict": "达标", "score": 1, "attribution": "—", "note": "三类状态计数483/297/629与golden一致（标签用语不同：有埋点行为+窗口订单=完整行为画像等，语义等价）；629名未接入埋点客户识别为覆盖缺口"},
+  {"rubric": 10, "name": "交付物结构完整可复核（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含客户行为数据整合底表1409行（会话/7类事件/漏斗/活跃天数/首末次/订单/客诉/状态全字段）、清洗与去重计数、归属判定与异常汇总、整合状态分布、聚合指标五表；逐客户21项指标与golden逐字段零差异；缺golden的注册渠道/国家两列（BI规则未要求，属增强字段）"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "BI-00~09规则显式给出处理顺序与全部口径，数据大（23,849事件）但判定确定性强；易错点在时间戳格式识别（斜杠格式判BI-02）、60秒滚动去重链式语义、归属优先级回退、客诉按底表范围聚合（52原始vs48底表口径），均已正确处理；预测难度=中"},
+ "difficulty_prediction": "中"
+}

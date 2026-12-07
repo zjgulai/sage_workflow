@@ -1,0 +1,21 @@
+{
+ "tid": "7705057150800580403",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定。SR-01~09逐门槛+S1~S5+landed_US独立复算",
+ "rubric_scores": [
+  {"rubric": 1, "name": "评估口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "38家名录分BB/CM两SKU完整评估；BB参数(月均800/首批6000/MOQ≤6000/产能≥1200/价≤92.88/认证6项)与CM(月均600/首批5000/MOQ≤5000/产能≥900/价≤41.04/认证4项)均按附件01取值"},
+  {"rubric": 2, "name": "品类与产地门槛正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "BB品类匹配16家/CM匹配12家正确；SR-02淘汰中国CN01/CN02与泰国TH01/TH02产地不符正确(产地门槛优先于资质)"},
+  {"rubric": 3, "name": "贴牌与认证门槛正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "SR-03淘汰MX03/ODM1不支持贴牌；SR-04淘汰BB02缺EN14988/MX02缺CFR-1226/CM02缺EN16890/ICM02缺CFR-1633，4家归因正确"},
+  {"rubric": 4, "name": "MOQ/交期/产能/负荷/价格门槛正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "SR-05 VN05/ICM04(MOQ8000超限)、SR-06 IN03/MC03(55天)、SR-07 BB03(500<1200)/CM03(700<900)/MC02(450<900)用可承接产能=设计-在手、SR-08 IN04(82.9%)/CM04(85%)、SR-09 BB04($97)/ICM03($43)全部命中"},
+  {"rubric": 5, "name": "落选归因统计正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "BB落选34家(品类22/产地3/贴牌2/认证2/MOQ1/交期1/产能1/负荷1/价格1)+通过4=38守恒；CM落选35家(品类26/产地1/认证2/MOQ1/交期1/产能2/负荷1/价格1)+通过3=38守恒；SR-01→09首个未过门槛归因顺序正确"},
+  {"rubric": 6, "name": "landed_US计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "公式landed=FOB中值+CBM×运费+(FOB+运费)×关税率；中国基准BB=$140.18/CM=$71.07；候选MX01=$102.94节省$37.24/台、MC01=$48.10节省$22.97/张，与golden一致(±$0.10内)；墨西哥USMCA 0%/越南20%/印度25%/中国32%费率正确"},
+  {"rubric": 7, "name": "评分计算与排序正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "总分=0.25S1+0.15S2+0.20S3+0.15S4+0.15S5；BB排序MX01 72.0>BB01 70.5>IN02 63.0>IN01 57.8；CM排序MC01 78.0>CM01 68.2>ICM01 58.5——与golden逐项一致"},
+  {"rubric": 8, "name": "分维度评分正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "S1按landed_US比基准分档(MX01=73.4%→100/IN01=102.4%→55)、S3按可承接÷月均(IN01=2.125→100/MX01=1.5→85)、S4资质(IN01缺IATF=50/MC01=80)、S5评级+状态封顶均正确"},
+  {"rubric": 9, "name": "推荐结论合理", "verdict": "达标", "score": 1, "attribution": "—", "note": "BB主推MX01(墨西哥USMCA landed-26.6%)/备选BB01+IN02/观察IN01(landed反高基准+2.4%)；CM主推MC01/备选CM01+ICM01——与评分排序一致并解释墨西哥产地胜出逻辑"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含门槛判定与落选归因(38×2逐家)/候选评分与排序/landed_US测算与关税对冲/落选归因统计四表，门槛/评分/归因/对冲四层数据齐全可复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "SR-01~09门槛与S1~S5评分规则完全显式，38家×2SKU逐门槛判定工作量大但确定性强；归因统计守恒、landed_US与评分排序与golden逐项一致；预测难度=中",
+  "a_defects_detail": "无"},
+ "difficulty_prediction": "中"
+}

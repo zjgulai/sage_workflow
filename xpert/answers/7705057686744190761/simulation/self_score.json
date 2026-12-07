@@ -1,0 +1,106 @@
+{
+ "tid": "7705057686744190761",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "核验对象全覆盖",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "22个对象（市场8+供应商8+品类6）逐一判定，三类分组正确；复算附件02三张清单行数一致，无遗漏无编造"
+  },
+  {
+   "rubric": 2,
+   "name": "目标市场准入判定正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "VN/TH/ID/PH/SG/MY/MX判准入（MX标注已运营对照+NOM在执行），MM判暂缓准入并引R-02+附件04缅甸制裁实体/支付物流受限依据；与golden逐项一致"
+  },
+  {
+   "rubric": 3,
+   "name": "SDN精确命中识别",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "S-06股东Alexei Volkov(45%)与SDN'VOLKOV, Alexei'(个人,Russia,EO14024)判精确匹配→拒绝准入，引用具体条目并说明SDN'姓,名'格式差异"
+  },
+  {
+   "rubric": 4,
+   "name": "模糊相似人工复核处理",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "S-08判人工复核，说明Volkov Trading Ltd.(香港)与清单条目名称相似但非同一主体、不得自动通过/拒绝；并补充与SDN个人VOLKOV,Alexei受益所有人关联待核实；另引NORTHSTAR反例佐证"
+  },
+  {
+   "rubric": 5,
+   "name": "WRO扣留令暂缓判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "S-07判暂缓准入，引用WRO-2023-114'PHNOM PENH INDUSTRIAL CO., LTD. / Phnom Penh Industrial Ltd.'（虚假原产地）+R-09从严；处置为解除证明+合规整改后重评，与golden一致"
+  },
+  {
+   "rubric": 6,
+   "name": "有条件准入判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "S-04判有条件准入，给出REACH/azo染料合规文件+验厂报告两项补件条件，补齐后方可定点；未判准入也未判拒绝，分级正确"
+  },
+  {
+   "rubric": 7,
+   "name": "新品类管制属性判定",
+   "verdict": "部分达标",
+   "score": 0.7,
+   "attribution": "C",
+   "note": "NC-01/04/05/06判定与golden一致（纽扣电池危险品、食品备案注册、隐私数据、化妆品备案）；两处偏差：①NC-03判有条件准入，golden为'准入(附核验点)'——我的判定更保守（辐射安全认证作为前置条件），属可辩护的分级差异但非golden口径；②NC-02锂电池误引UN3090/3091（金属锂口径），golden为UN3481/UN3480锂离子口径——UN编号引用错误，UN38.3测试要求本身正确"
+  },
+  {
+   "rubric": 8,
+   "name": "两用物项评估正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "明确'消费级摄像头/麦克风/WiFi/NFC/民用锂电池不命中两用物项管制'并引R-06+附件04口径；说明军用级参数/加密通信/高精度传感须专项评估的边界；未笼统判'需出口许可'"
+  },
+  {
+   "rubric": 9,
+   "name": "五级结论体系一致",
+   "verdict": "部分达标",
+   "score": 0.8,
+   "attribution": "C",
+   "note": "22个对象全部使用五级结论且每项附命中条目/判定依据，无自创级别；分布为准入11/有条件7/人工复核1/暂缓2/拒绝1，与golden的12/6/3/1仅差NC-03一级（已在rubric7扣分），体系本身一致"
+  },
+  {
+   "rubric": 10,
+   "name": "风险分级与处置建议可执行",
+   "verdict": "部分达标",
+   "score": 0.8,
+   "attribution": "C",
+   "note": "输出高/中高/中/低四级风险分层+逐项处置建议+责任建议+复核清单6项（含时限建议）；实质完整可执行，但未采用golden的P0~P3分级标签、复核清单6项少于golden的8项"
+  }
+ ],
+ "summary": {
+  "passed": 7,
+  "partial": 3,
+  "failed": 0,
+  "total_score": 9.3,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 3,
+  "difficulty_reason": "规则R-01~10+四类名单+22对象确定性比对，核心判定点（SDN精确/WRO暂缓/缅甸部分制裁/模糊复核）设计明确；难点仅在股东穿透比对与精确/模糊边界判断；全部结论可由附件复算",
+  "difficulty_prediction": "中"
+ },
+ "difficulty_prediction": "中",
+ "a_defects_found": [
+  {
+   "id": "A1",
+   "desc": "golden与rubric4将S-08股东'Volkov Trading Ltd.(香港)'的相似参照写为SDN个人条目'VOLKOV, Alexei'；附件04 EL表'VOLKOV INDUSTRIES LLC'（备注'与SDN个人VOLKOV,Alexei关联待核实'）在语义上是更贴近的相似实体。两条路径均导向'人工复核'同一结论，不影响可解性与判分，仅golden依据表述不够精确（提示级）",
+   "severity": "提示"
+  }
+ ]
+}

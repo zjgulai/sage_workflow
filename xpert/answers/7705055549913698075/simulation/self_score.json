@@ -1,0 +1,21 @@
+{
+ "tid": "7705055549913698075",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+5份附件（22条商品池×VP-01~008全规则脚本化核验）；阶段2对照10条rubrics判定。挂车18/不挂车4/异常13项(VP-01~07分布)与golden spec步骤及交付物完全一致，全部修正值可复算。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "逐项核验覆盖完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "22条全部执行，上架/价格/库存/限购/券/合规/序号7维度逐项列示，草稿值备查"},
+  {"rubric": 2, "name": "价格违规判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "FM-02草稿75.0>站内69.0→价格违规不挂车(核定62.1)；MP-60草稿10.8≠核定9.8但≤站内10.9→按9.8修正挂车——与golden一致"},
+  {"rubric": 3, "name": "库存核验与缺货判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "TK-Xmas可售=20+floor(15×0.8)=32，32-50<0→缺货不挂车；BB-Rain可挂=min(800,746-50)=696→按696上架标注调整——一致"},
+  {"rubric": 4, "name": "上架资格与赠品处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "仅正装可挂车：讲解21福袋上架意向=是→VP-01赠品误挂车不挂车；券礼包意向=否维持不挂车——一致"},
+  {"rubric": 5, "name": "限购核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "NB-DB01消耗品3→5、CS-200大件(5.2kg)3→1；其余按大件1/耗材5/其他3一致——一致"},
+  {"rubric": 6, "name": "券适用核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "BF-150'可与店铺券叠加'→改不叠加；BB-1000排除款标直播券→改不参与；BB-1100/CM-90草稿正确——一致"},
+  {"rubric": 7, "name": "合规标签核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "TP-02补'二类医疗器械备案·浙械注准2025-00412·仅限品牌自营店挂车'；BS-300补'婴幼儿专用洗护'提示；其余为空——一致"},
+  {"rubric": 8, "name": "购物车序号核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "挂车18个按讲解序重排1..18；TK-100草稿12应11、SW-60草稿11应12对调——识别一致"},
+  {"rubric": 9, "name": "汇总统计与严重度分级", "verdict": "达标", "score": 1, "attribution": "—", "note": "挂车18/不挂车4/异常13条；分布VP-01×1、VP-02~07各×2；严重度高(FM-02/TK-Xmas/福袋)/中/低分级——一致"},
+  {"rubric": 10, "name": "交付物结构与可复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含逐项核验明细22行/异常清单13行/修正后配置表18行/汇总统计与口径说明；五个必备内容块齐全(统计与口径合并于一sheet)，全部数字可由附件01-05按VP规则复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "partial": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "22条商品×8条规则×7维度交叉核验，规则完备确定性强、数据量小；唯一易错点是库存换算floor(杭州×0.8)与序号重排。预测难度=中",
+  "a_defect_note": "未触发题目缺陷；规则附件VP-01~008与活动规则口径完整自洽。"},
+ "difficulty_prediction": "中"
+}

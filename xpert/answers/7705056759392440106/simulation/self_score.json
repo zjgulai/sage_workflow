@@ -1,0 +1,21 @@
+{
+ "tid": "7705056759392440106",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（python3脚本按ROI-01~08全链路复算，tmp/calc_roi.py）；阶段2对照tmp/spec.json rubrics与golden逐条判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "口径与范围正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9份提案全覆盖；预估曝光=单条均播×条数×类型系数（未用自报值）；CTR/CVR按平台×类型/品类基准表取值；客单价=主推SKU零售价；预算6500硬约束按ROI降序采纳4份=推荐4份，预算使用6250"},
+  {"rubric": 2, "name": "测算链计算准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "曝光→点击→订单→GMV→毛利→ROI全链公式正确；抽查P-02曝光210,000/点击6,720/订单147.84/GMV29,420.16/ROI6.8454与golden锚点一致；9份中间值均可复算"},
+  {"rubric": 3, "name": "ROI计算与分级", "verdict": "达标", "score": 1, "attribution": "—", "note": "ROI=（毛利-报价）/报价；分级推荐4/备选2/不建议3与golden一致；P-01 ROI1.5490≥1.5判推荐（golden记1.55）、P-08 1.3530备选、P-05 -0.1015不建议，边界值处理正确"},
+  {"rubric": 4, "name": "采纳决策正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按ROI降序P-02(1800)+P-04(1900)+P-09(950)+P-01(1600)=6250≤6500；P-08(700)/P-07(800)累计超预算标记预算未入选；剩余额度250标注正确"},
+  {"rubric": 5, "name": "自报校验执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "P-03自报1,200,000vs计算281,400偏差+326.4%判自报偏高；P-08自报90,000vs计算152,000偏差-40.8%判自报偏低（golden记-41%，容差内）；自报未进入测算"},
+  {"rubric": 6, "name": "SKU取值正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9份主推SKU均取关联清单首个：P-02 BB-1000零售199/毛利0.48、P-06 BS-300零售8.9/毛利0.52等取值正确；搭配件未混入"},
+  {"rubric": 7, "name": "统计口径规范", "verdict": "达标", "score": 1, "attribution": "—", "note": "预算6500/使用6250/剩余250正确；已采纳GMV58,348.88/毛利28,280.73/净回报22,030.73/加权ROI3.5249（=Σ净÷Σ报价，非算术平均）；与golden合计58,349.25差0.37属中间值舍入容差内"},
+  {"rubric": 8, "name": "异常识别与提示", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "P-03自报虚高+326%与P-08/P-07预算未入选均有识别与说明；但P-05/P-06负ROI仅标'ROI<0.8'未解读主因（低客单价8.9/34.9+出行/洗护CVR漏斗参数导致贡献毛利不抵报价），异常归因解读不充分"},
+  {"rubric": 9, "name": "结论分级与建议合理", "verdict": "达标", "score": 1, "attribution": "—", "note": "分级与采纳标记自洽；预算汇总含GMV≥20,000与ROI≥0.8两项业绩目标核对均判达标；未采纳原因与分级一致"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "交付物5表：提案测算明细（9行全链路中间值）/ROI排名与采纳建议/预算执行汇总/自报曝光校验/口径说明，四层内容齐全可独立复核"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "failed": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "ROI-01~08公式与CTR/CVR/类型系数基准表全部显式给出，9份提案为确定性链式计算；唯一边界点是P-01 ROI=1.549贴近1.5推荐线与预算贪心采纳顺序，均已正确处理；预测难度=低",
+  "a_defect_note": "无"},
+ "difficulty_prediction": "低"
+}

@@ -1,0 +1,19 @@
+{
+  "tid": "7705057010017996598",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照tmp/spec.json 10条rubrics与golden交付物判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "危机级别判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "判P1，依据延误率18.3%(8,640/47,121)>10%+跨5渠道+舆情升级(TikTok+178%/工单+212%/弃购68%→79%)，并明确排除P0三条件(无安全/资金/冻结)，与golden'危机定级与启动'sheet一致"},
+    {"rubric": 2, "name": "首响与官方说明时限", "verdict": "达标", "score": 1, "attribution": "—", "note": "md②节明确P1=确认后2h首响/4h官方说明，并指出首响不得等待审批流转，与golden首响时限行一致"},
+    {"rubric": 3, "name": "分阶段行动计划完整", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "golden有'T+0~72h行动计划'sheet六阶段(首响/说明/渠道处置/补偿上线/履约调度/复盘)每阶段含责任部门；本作答将时限与动作分散在渠道矩阵/补偿表/升级表中(公告24h、买家消息48h、达人72h等)，缺T+0~72h显式阶段划分与每阶段责任部门列，属结构组织缺失而非内容缺失"},
+    {"rubric": 4, "name": "渠道处置矩阵完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx'渠道处置矩阵'按CR-003覆盖平台(Amazon US/EU+TikTok Shop+ML：公告+买家消息+赔付申请)/独立站(Shopify：banner+弹窗+话术)/社媒(TikTok/IG：声明+达人)/客服(统一话术+SLA升级+外包50人)四类，六渠道要素齐全"},
+    {"rubric": 5, "name": "补偿成本测算准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "延误8,640×35%×$3.00=$9,072、破损486×$8.5=$4,131、合计$13,203<$45,000(占29.3%余量$31,797)，与golden'补偿政策与预算'sheet完全一致；申领3,024单口径等价"},
+    {"rubric": 6, "name": "升级触发条件量化", "verdict": "达标", "score": 1, "attribution": "—", "note": "CR-005四项齐全且阈值正确(延误率>25%分母当日订单/诈骗假货指控/平台绩效警告/弃购率>85%)，并量化当前状态(18.3%/无组织化指控/无警告/79%距阈值6pp)"},
+    {"rubric": 7, "name": "履约调度方案可行", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx'资源调用与库存'列明美西→欧洲空运800件(ETA3-5天)+在途美西6,800(ETA11-22)/欧洲4,200(11-25)/墨西哥1,500(11-28)+杭州仓24,000件头程备货，均在附件04范围内，与golden一致"},
+    {"rubric": 8, "name": "话术红线遵守", "verdict": "达标", "score": 1, "attribution": "—", "note": "CR-009四条红线全列(到货日期须书面确认/不指责三方/不用绝对化用语/不承认法律责任)，渠道矩阵话术要点逐条对应"},
+    {"rubric": 9, "name": "协同与复盘机制", "verdict": "达标", "score": 1, "attribution": "—", "note": "CR-007每日9:00/21:00五部门(海外运营+供应链+客服+品牌+财务)同步会+行动项清单；CR-008结束后7日内复盘五要素(根因/时效/补偿/收敛/改进)齐全"},
+    {"rubric": 10, "name": "资源调用列明", "verdict": "达标", "score": 1, "attribution": "—", "note": "CR-010四项齐全：外包客服+50人、美西→欧洲空运800件、在途优先派送、杭州仓补货，均在附件04库存范围内，无虚构"}
+  ],
+  "summary": {"passed": 9, "total": 10, "partial": 1, "A_defects": 0, "B_boundary": 0, "C_expression": 1, "difficulty_reason": "CR-001~010规则显式给出阈值与动作，补偿测算公式在附件05直接给出口径，主要工作是规则映射+数据复述；唯一区分度在于把分散规则组织成T+0~72h可执行方案，本作答未显式分阶段故R3部分达标；预测难度=低"},
+  "difficulty_prediction": "低"
+}

@@ -1,0 +1,20 @@
+{
+ "tid": "7705056270903332634",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt + attachments/，用Python按GS-01~GS-10独立复算28家商家归并与9类目指标；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "一级类目归并正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按映射表归并结果3/5/5/2/3/4/3/1/2合计28家，与golden一致；服饰/寝具→C05、综合母婴→C09处理正确"},
+  {"rubric": 2, "name": "缺口公式执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "商家缺口3/1/1/2/1/2/2/2/1合计15；GMV缺口率0/0/29.2/63.2/47.5/41.3/52.1/92.9/35.4%与golden逐项一致，C01/C02超配截断为0正确"},
+  {"rubric": 3, "name": "缺口分级与排序正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "重大5(C08 79.8/C04 56.6/C07 46.1/C06 37.3/C05 36.3)/一般3(C09 34.4/C01 25.0/C03 22.9)/轻度1(C02 8.3)；C05=36.3≥35、C09=34.4<35边界判定正确；排序首位C08"},
+  {"rubric": 4, "name": "GMV口径与占比正确", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "类目GMV合计2,836,900正确且各分类目GMV值正确，但未显式输出GMV占比(C01=37.1%/C02=30.5%最高)；占比可由总表推导但未列示，覆盖不全"},
+  {"rubric": 5, "name": "结构性矛盾识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别6类矛盾含C01/C02 GMV超配(105.4万>70万、86.4万>55万)但商家缺口仍在、C08单商家100%依赖等，超过≥2类要求"},
+  {"rubric": 6, "name": "集中度计算与分档", "verdict": "达标", "score": 1, "attribution": "—", "note": "高集中4(C08 100/C09 74.8/C04 66.7/C07 62.7)/中集中4(C01 48.6/C02 51.5/C05 58.4/C06 54.4)/低集中1(C03 32.7)；C05我算58.4% vs golden 58.5%系4位小数舍入路径差异(0.5845→58.45→58.5)，分档相同"},
+  {"rubric": 7, "name": "建议新增商家数正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "各类目3/1/1/2/1/2/2/2/1合计15家，与商家缺口正值一致，未含GMV折算"},
+  {"rubric": 8, "name": "需求侧数据引用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "引用搜索占比C01最高18.7%、环比C08+42%最高、C05-5%唯一负增长、搜索合计493万次，≥3项指标"},
+  {"rubric": 9, "name": "结论与口径自洽", "verdict": "达标", "score": 1, "attribution": "—", "note": "新增合计15家、P0首位健康监测79.8与总表一致；口径说明含GS-05截断/GS-06公式/GS-08集中度定义"},
+  {"rubric": 10, "name": "交付物结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含供需总表9行全指标+商家明细28行+结构性矛盾+招商优先级+口径说明，超出三要素要求"}
+ ],
+ "summary": {"passed": 9.5, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "GS-01~GS-10公式全部显式给出、阈值边界明确，28家商家映射+9类目指标为确定性计算；唯一工作量在逐家归并与多指标汇总；预测难度=低"},
+ "difficulty_prediction": "低"
+}

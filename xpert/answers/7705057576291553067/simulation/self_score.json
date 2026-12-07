@@ -1,0 +1,21 @@
+{
+ "tid": "7705057576291553067",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt+attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "核验全集与匹配完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "120户全覆盖逐户双渠道判定；Klaviyo孤儿6个(KP901~906)正确识别不计入分母；邮箱关联正确"},
+  {"rubric": 2, "name": "邮件可触达判定规则", "verdict": "达标", "score": 1, "attribution": "—", "note": "可触达55/不可触达65与golden一致；无profile/never/unsubscribed/suppressed/取消时间/硬退信/全渠道抑制各类原因均覆盖"},
+  {"rubric": 3, "name": "短信可触达判定规则", "verdict": "达标", "score": 1, "attribution": "—", "note": "可触达33/不可触达87与golden一致；72户无Twilio记录判不可触达；STOP与全渠道抑制正确执行"},
+  {"rubric": 4, "name": "冲突最严口径执行", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "方向正确(冲突→不可触达+标记)但范围过宽：我把'平台与Shopify标签任一方向不一致'都标冲突得70户，golden仅计'平台侧积极+Shopify标签消极'方向7户(B02场景,Klaviyo订阅但标签不接受)；shop接受但平台消极属正常不可触达非冲突"},
+  {"rubric": 5, "name": "抑制优先与分级执行", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "抑制优先级正确(投诉/法律请求全渠道8户、硬退信4户仅邮件、STOP 6户仅短信)；但风险分级口径自设且与golden不同：golden高=抑制/撤回命中18户，我把状态冲突也归入高得70户；且未把Twilio撤回计入高风险"},
+  {"rubric": 6, "name": "缺失数据与孤儿处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "无Klaviyo profile 11户邮件判不可触达✓；孤儿6个单列清理不计分母✓；无Twilio记录判短信不可触达✓"},
+  {"rubric": 7, "name": "同意时效复核标记", "verdict": "不达标", "score": 0, "attribution": "B", "note": "golden识别4户Twilio同意2023-06-15距基准日>24个月且无互动→需复核+风险中；我判0户——'无近期互动记录'我用最近订单/最近打开730天内有无判定，与golden口径不一致导致漏检"},
+  {"rubric": 8, "name": "最终渠道合成与统计", "verdict": "达标", "score": 1, "attribution": "—", "note": "邮件+短信25/仅邮件30/仅短信8/无57与golden完全一致；占比均标分母120"},
+  {"rubric": 9, "name": "异常与清理清单", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "四类异常框架齐全(冲突/抑制/孤儿/时效)但计数偏差：冲突70 vs golden 7、时效0 vs 4；孤儿6个与无记录户数正确"},
+  {"rubric": 10, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四表：逐户判定明细120行含双渠道判定+依据、分组统计、异常与清理清单、口径说明；数字可由附件复算"}
+ ],
+ "summary": {"passed": 6, "partial": 3, "total": 10, "A_defects": 0, "B_boundary": 4, "C_expression": 0,
+  "difficulty_reason": "120户×双渠道三源(Klaviyo/Twilio/Shopify标签)交叉核验+抑制优先级+冲突最严口径；核心判定(55/33/25/30/8/57)全对，但RULE-004冲突范围、RULE-007'无近期互动'口径、风险分级方案三处规则解释空间导致与golden分歧；预测难度=中",
+  "key_numbers": "邮件可触达55/不可触达65；短信33/87；最终25/30/8/57；孤儿profile6；无Klaviyo profile 11户；无Twilio记录72户"},
+ "difficulty_prediction": "中"
+}

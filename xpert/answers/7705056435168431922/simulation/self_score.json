@@ -1,0 +1,20 @@
+{
+ "tid": "7705056435168431922",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "试产合规判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "T-101=2.50%>1.5%不合格退回整改、T-102=0.50%≤1.5%合格、致命缺陷0、AQL II n=200全部正确"},
+  {"rubric": 2, "name": "合规文件四件套核查", "verdict": "达标", "score": 1, "attribution": "—", "note": "ASTM F963/CPC/EN71/GPSR四件逐项列出且核有效期"},
+  {"rubric": 3, "name": "首单量与预测缺口核对", "verdict": "达标", "score": 1, "attribution": "—", "note": "缺口=1800-620-80-0=1100；识别草稿1300超缺口并更正为1100；MOQ 1100≥500通过"},
+  {"rubric": 4, "name": "首单金额上限判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "更正后9790USD<30000；草稿名义11570USD也列出"},
+  {"rubric": 5, "name": "单价与锁定报价一致性", "verdict": "达标", "score": 1, "attribution": "—", "note": "8.90USD=锁定报价QT-2025-1028-TKX，注明90天有效至2026-01-31"},
+  {"rubric": 6, "name": "交期与物流方案判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "空运到仓约12-03≤12-10正确；海运18天判定不可行正确但未单列到仓日12-16，物流溢价4840USD未单列（以空运费6380/占比表述）"},
+  {"rubric": 7, "name": "到岸毛利率测算", "verdict": "达标", "score": 1, "attribution": "—", "note": "到岸14.70=8.90+5.80；毛利率57.9%≥49%三值正确"},
+  {"rubric": 8, "name": "会签链判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "4级会签顺序与SLA正确，注明不受金额分级影响"},
+  {"rubric": 9, "name": "更正项完整识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "两处更正（1300→1100、海运→空运）全部识别并给出依据"},
+  {"rubric": 10, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表：审批结论总览/规则核查明细/更正后PO测算/会签链安排/风险备注；合规核查/量价/物流成本/会签四部分齐全，数字与golden一致"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "NP-FO-01~08规则显式给出、阈值明确，核查项与更正项可枚举；交期推演需组合报价25天+空运5天+截止12-10，属多步但确定性推理。预测难度=低"},
+ "difficulty_prediction": "低"
+}

@@ -1,0 +1,22 @@
+{
+ "tid": "7705056920054976271",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt+5份附件（AT-01~007逐SKU复算25条）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "完整执行AT-01~AT-07全部规则", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "25行全覆盖、五要素交付物齐全；P0全部命中、渠道矩阵精确；但P1缺陷仅检出12项 vs golden 23项，漏检约11项（CM-S01规格参数50-65cm→500-650mm、FM-03重量1.8kg→1800g、BS-5P重量1.2kg→1200g、枚举归一类P1未计入：NB-W240月龄别名/fwtw02认证小写/HB-01 India/SW-80 ABS塑料/SP-01材质食品级硅胶），属大批量细节规则下的漏检"},
+  {"rubric": 2, "name": "必填属性缺失识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "9个必填缺失P0全部识别且SKU-属性-类目要求对应正确：NB-N360箱规/SC-400 BPA-free/BF-300S重量/MP-80包装尺寸/BS-CR材质/LO-01产地/TK-200小零件/HB-01认证/OG-02月龄"},
+  {"rubric": 3, "name": "主键格式与类目归属P0识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "5个P0全部命中：fwtw02→FW-TW02/sc400→SC-400/BF300L→BF-300L格式修正；SP-01硅胶围兜误挂服饰>帽子→喂养>围兜；NB-W240夜用纸尿裤→纸尿裤枚举纠正"},
+  {"rubric": 4, "name": "枚举归一正确执行", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "标准化结果表正确呈现cpc+ce→CPC+CE、新生儿-6个月→0-6月、India→印度、ABS塑料→ABS映射，FM-03/SP-01月龄6-36/6-24月正确标注无枚举映射P1；但漏SP-01材质食品级硅胶→硅胶映射，且按AT-06『枚举非规范=P1』未将可映射枚举项计入缺陷清单（golden计7项P1）"},
+  {"rubric": 5, "name": "单位标准化正确执行", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "完成L→ml(0.24L/1.5L)、cm→mm(4处规格参数+包装尺寸)等约10项换算；但漏3项：CM-S01规格参数50-65cm→500-650mm、FM-03单件重量1.8kg→1800g、BS-5P单件重量1.2kg→1200g；对kg→g换算口径不一致(SW-80的1.1kg计P1而FM-03/BS-5P同类未计)"},
+  {"rubric": 6, "name": "数值异常识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "3项全部识别：FW-TW02湿巾7kg→7000g超2500g上限、PU-02布书2.8kg→2800g超上限(均建议回供应商确认)、BF-300S重量列填12x6x6cm尺寸值列错位"},
+  {"rubric": 7, "name": "渠道就绪度矩阵正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "25×5矩阵精确：13个P0 SKU全渠道阻断(65阻断位)；US就绪7/EU就绪9/TT12/ML12/Shopify12，与golden计数完全一致；US不满足原因(FM-03 BPA-free=N/LG-01缺CPC/CM-60缺CPC/TP-04缺FDA/UM-01认证无)逐项正确"},
+  {"rubric": 8, "name": "统计口径量化", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "统计有分母但计数与golden不符：我方P0=14/P1=12/合计26 vs golden 14/23/37；缺陷SKU我方19/25=76% vs golden 20/25=80%(漏CM-S01)；零缺陷我方6个(含CM-S01) vs golden 5个；根因为P1漏检8~11项，非表述问题"},
+  {"rubric": 9, "name": "交付物完整可用", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五sheet：标准化结果25行(原始值→标准值+处理说明)、缺陷清单(属性/原始值/标准值/规则/级别/说明14+12行)、渠道就绪度矩阵25×5、统计汇总(计数标分母)、整改优先级(按排期倒排)；要素齐全"},
+  {"rubric": 10, "name": "治理洞察与改进建议（加分项）", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "整改建议具体且绑定排期/渠道(改码/补认证/供应商确认克重/月龄扩枚举)，但缺golden要求的根因归因(供应商资料模板未统一/单位口径混乱/类目字典未同步)与流程改进(采集模板枚举下拉/单位默认g·ml·mm/P0门禁拦截)层面的归纳"}
+ ],
+ "summary": {"passed": 5, "total": 10, "A_defects": 0, "B_boundary": 4, "C_expression": 1,
+  "difficulty_reason": "25 SKU×16属性×AT-01~007多规则确定性校验，P0集中但P1散布在规格参数/重量/枚举三类共23项，需逐行全量扫描；规则显式但工作量大易漏检；预测难度=中",
+  "B_detail": "P1缺陷漏检约11项(单位换算3+枚举归一未计5+口径不一致)，导致统计/零缺陷清单/完整性三项连带失分",
+  "C_detail": "治理洞察停留在整改动作层，缺根因归因与流程改进建议"},
+ "difficulty_prediction": "中"
+}

@@ -1,0 +1,96 @@
+{
+ "tid": "7705057756105477929",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+5份附件独立复算；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "客户范围与统计窗口口径正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "范围1,331名(映射683+窗口订单客户648不在映射表)，窗口2025-07-15~10-31、仅计已完成订单，口径与golden等价"
+  },
+  {
+   "rubric": 2,
+   "name": "时间清洗与去重执行正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "广告20,617→异常41+窗口外82→去重380→有效20,114；内容3,439→窗口外10→去重40→有效3,389，四个计数全对"
+  },
+  {
+   "rubric": 3,
+   "name": "身份归属判定正确",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "归属客户数475/564正确且以映射表uid_hash为准、未用customer_id_hint；但缺触达归属17,471条(86.9%)/内容归属2,898条(85.5%)的条数与归属率，仅给客户数"
+  },
+  {
+   "rubric": 4,
+   "name": "触达指标口径正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "曝光14,959/点击2,512/CTR16.79%(分母=曝光数)正确"
+  },
+  {
+   "rubric": 5,
+   "name": "内容互动指标口径正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "TikTok直播1,254+Email1,644=2,898条口径正确，未计入广告CTR"
+  },
+  {
+   "rubric": 6,
+   "name": "末次点击归因规则执行正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "7天回看窗[od-7,od]末次click归因、内容互动不参与、一单至多1 campaign，归因77/未归因1815合计1,892"
+  },
+  {
+   "rubric": 7,
+   "name": "归因结果数值正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "77笔/$2,274.20、Meta33笔/$976+TikTok25笔/$953.60+Google19笔/$344.60与golden一致；占比4.2%vs4.1%为舍入微差"
+  },
+  {
+   "rubric": 8,
+   "name": "整合状态判定正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "五态675/292/281/61/22互斥合计1,331，比例50.7/21.9/21.1/4.6/1.7%全对"
+  },
+  {
+   "rubric": 9,
+   "name": "异常与未匹配口径完整",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "未识别触达与内容合并为560个uid/3,134事件；golden分列触达360uid/2,643条+内容200uid/491条，类别粒度不足"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物结构完整可复核",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx五表齐全(客户明细1,331行/归因漏斗/状态分布/异常未匹配/口径说明)"
+  }
+ ],
+ "summary": {
+  "passed": 8,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 2,
+  "C_expression": 0,
+  "difficulty_reason": "MK-00~11规则链条长但确定性强，清洗/去重/归属/归因/状态各环节数字几乎全部复算一致；失分仅在归属条数率与未识别分类粒度，属汇总粒度边界；预测难度=中"
+ },
+ "difficulty_prediction": "中"
+}

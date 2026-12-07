@@ -1,0 +1,20 @@
+{
+ "tid": "7705056379748585243",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（5份，openpyxl读取，含GB32100校验位程序化实现）；阶段2对照tmp/spec.json 10条rubrics与deliverables/供应商主数据创建工作簿.xlsx比对",
+ "rubric_scores": [
+  {"rubric": 1, "name": "处理范围与规则体系正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "20家申请全部执行CL清洗+RK查重+MD校验，输出创建/驳回/待补三档；规则编号逐条对应"},
+  {"rubric": 2, "name": "创建成功判定与编码分配正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "15家创建成功，SUP-021~SUP-035按申请日期升序分配，与golden逐一对应（AP-001→021…AP-020→035）；驳回/待补不占编码"},
+  {"rubric": 3, "name": "驳回判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "AP-003命中台账SUP-007同一信用代码→RK-01；AP-017与AP-002批内信用代码相同且申请日期更晚→RK-02；两家驳回原因与golden一致"},
+  {"rubric": 4, "name": "待补判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "AP-008信用代码17位→MD-02、AP-013税号未填→MD-06、AP-019账号为空→MD-04，三家识别正确（另并列标注MD-01必填缺失，属同一根因的口径细化）"},
+  {"rubric": 5, "name": "字段清洗记录完整准确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "记录3条（AP-006电话、AP-011省份、AP-020账号）均正确，但漏检AP-014注册地址'浙江市金华市…'的行政区划笔误（应为'浙江省'，CL-04口径），golden共4条；逐字段扫描未覆盖地址文本内的行政区划错误"},
+  {"rubric": 6, "name": "疑似关联识别正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "正确识别AP-005↔AP-014同法人陈立群+同电话13957991105、信用代码不同的疑似关联对且不阻断创建；但过度标记AP-002/AP-017——二者信用代码相同属同一主体，CL-08明确要求'信用代码不同'，应由RK-02驳回吸收而非另标疑似；AP-002被错误附加'疑似重复待人工确认'备注"},
+  {"rubric": 7, "name": "信用代码校验规则正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "字符集0123456789ABCDEFGHJKLMNPQRTUWXY+前17位加权mod31校验位程序化实现；40个代码（申请20+台账20）中仅AP-008因长度不足判无效，与golden一致"},
+  {"rubric": 8, "name": "统计口径与占比正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "分母20家：创建15=75.0%、驳回2=10.0%、待补3=15.0%；编码15个无缺号；占比口径与golden一致"},
+  {"rubric": 9, "name": "主数据表字段完整可入库", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "交付物缺少独立'新建主数据表'：创建结果总表仅含编码/名称/信用代码/省市/电话/账号等11列，缺法代/联系人/地址/品类/SKU/资本/参保/成立/税号/开户行/户名/发票/结算/建档日期等入库必需字段，15家创建结果不能直接作为主数据记录入库；golden含15家×23字段新建主数据表"},
+  {"rubric": 10, "name": "异常清单可执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "驳回2+待补3共5条异常逐条给出规则编号、原因说明与建议处理路径，责任环节清晰"}
+ ],
+ "summary": {"passed": 7, "total": 10, "A_defects": 0, "B_boundary": 3, "C_expression": 0,
+  "difficulty_reason": "22字段×20家的规则驱动主数据创建，CL-01~08/RK-01~04/MD-01~10规则完备但需程序化逐字段校验；GB校验位实现、查重优先级（驳回>标记）、清洗留痕是主要工作量；埋点含地址文本内行政区划笔误（AP-014）与同法人同电话异码/同码两类疑似情形，需细致区分；缺独立新建主数据表sheet属交付物完整性短板；预测难度=中"},
+ "difficulty_prediction": "中"
+}

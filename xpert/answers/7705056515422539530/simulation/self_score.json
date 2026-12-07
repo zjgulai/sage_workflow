@@ -1,0 +1,20 @@
+{
+ "tid": "7705056515422539530",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "SKU准入状态分类正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "可售16/认证中11/受损0，含预计完成月；与golden一致"},
+  {"rubric": 2, "name": "试销期SKU构成满足配额", "verdict": "达标", "score": 1, "attribution": "—", "note": "16个可售SKU；快消8/16=50.0%≥40%；大件出行1/16=6.3%≤25%；16≤20，全部命中"},
+  {"rubric": 3, "name": "分阶段SKU数与扩展正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "放量+8(CM-50/FM-02/PT-03/CM-90/CS-200/MB-300/CM-Winter/TK-Xmas)→24≤45；稳定+3(BB-1100/HT-01/TP-03)→27≤60；完成月边界2026-10/2027-01处理正确"},
+  {"rubric": 4, "name": "泰铢定价公式正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "27个SKU全部按成本×34.5×(1+分区加成)计算、取整后尾数.90；抽查NB-DB01=160.90/BB-1000=4005.90/CS-200=2701.90与golden一致"},
+  {"rubric": 5, "name": "预算分配计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "两级比例连续乘法：54,000/45,000/54,000/27,000；分项13,500/8,100/16,200/10,800/5,400等与golden逐项一致"},
+  {"rubric": 6, "name": "月度GMV节奏正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "12个月15k/35k/70k+70/90/110/120/110/100k+150/160/170k合计1,200k，与附件01/EN-007一致"},
+  {"rubric": 7, "name": "Gate条件量化完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "试销→放量M3≥$70k+动销率≥60%+退款率≤12%；放量→稳定累计≥$550k+毛利率≥15%+差评率≤8%，阈值齐全"},
+  {"rubric": 8, "name": "履约合规要点完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "海外仓启动$8,000+月租$2,000+件均$3.2、直邮$6.5/12~18日、关税+VAT7%、TISI2~4月/FDA3~4月、退货12%、汇率34.5、PDPA均覆盖（未列医疗器械6~12月，但本批无械类SKU）"},
+  {"rubric": 9, "name": "风险清单分级合理", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "识别认证延期/COD签收/汇率/退货/价格带/旺季/辅渠道6项风险，但未按高/中/低分级、未给每项显式应对措施，且漏'大件物流破损'与'PDPA'独立风险项（PDPA仅在合规段提及）"},
+  {"rubric": 10, "name": "方案完整可审计", "verdict": "达标", "score": 1, "attribution": "—", "note": "分阶段/SKU筛选/定价/预算/节奏/Gate/履约/风险八要素齐全，27个SKU去向完整，xlsx六sheet可复算"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "EN-001~010规则显式给出且全部确定性计算（分期边界2026-10/2027-01、定价公式、两级预算比例、月度GMV表），27个SKU虽量大但机械可复算；唯一主观项是风险清单的分级与应对颗粒度。预测难度=中（规则全显式但计算量与边界密度高）"},
+ "difficulty_prediction": "中"
+}

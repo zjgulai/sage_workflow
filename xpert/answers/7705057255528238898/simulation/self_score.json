@@ -1,0 +1,20 @@
+{
+ "tid": "7705057255528238898",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "KS-01/02相关性分级与硬门槛执行完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "262条全判定；按属性标签A63/B69/C42/D42/E46；E级46淘汰、D级42转否定，D+E=88"},
+  {"rubric": 2, "name": "KS-03/04搜索量与竞争度过滤正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "搜索量淘汰4条名单一致(NB-DB01 quilted700/FW-80 eczema720/SC-250 6month260/BB-1000 preemies280)；竞争度淘汰3条(82/81/83)一致，=80保留规则已执行"},
+  {"rubric": 3, "name": "KS-05 CPC上限公式与判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "CPC上限=售价×ACOS×类目基准CVR保留4位小数；22条淘汰；抽查NB-DB01=0.6534/FW-80=0.3763/BB-1000=3.3432一致；FW-80低价词批量淘汰、organic0.35保留"},
+  {"rubric": 4, "name": "KS-06转化率门槛与新词豁免正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "实测CVR<基准×60%淘汰8条+缺失且搜索量<2000淘汰1条(NB-Pull ultra absorbent 1800)；缺失且≥2000豁免1条(NB-DB02 bamboo fiber 2400)标记新词；临界词BS-4P-13 CVR=6.00%=阈值按≥保留"},
+  {"rubric": 5, "name": "KS-07季节系数延后判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "季节系数<0.6延后3条：SW-60 swim play ball(0.30)/water table(0.35)、BB-1000 stroller fan(0.30)；转入季节词池不进否定清单"},
+  {"rubric": 6, "name": "KS-08匹配类型分配正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "入选120条：A级精准+词组41/B级词组59/C级广泛20；BB-1000广泛=0(C级全被截断)与golden一致"},
+  {"rubric": 7, "name": "KS-09上限截断与得分排序正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "得分=月搜索量×有效转化率÷(1+竞争指数/100)降序截断；13条候补分布BB-1000×5/BS-4P×3/TK-100×3/CM-90×1/SW-60×1；抽查TK-100 toddler birthday=268.32≈268.3一致"},
+  {"rubric": 8, "name": "否定词清单完整且口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "42条D级竞品词全部列入否定词清单标注campaign级精准否定；无E级混入；按SKU分组"},
+  {"rubric": 9, "name": "交付物结构完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx六表：筛选执行汇总/SKU结果汇总/目标关键词明细(262行含判定+首个失败规则+得分)/否定词清单/季节词池与候补池/汇总指标；逐词要素齐全"},
+  {"rubric": 10, "name": "全链路数字一致性", "verdict": "达标", "score": 1, "attribution": "—", "note": "关键计数262/120/42/3/13/84、分级63/69/42/42/46、匹配41/59/20、截断13、新词1全部可复算且前后一致"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "KS-01~09规则显式完整，262词×9规则虽量大但全确定性；边界点(生命周期双门槛/CVR缺失豁免/季节延后/得分截断)均有明确规则；预测难度=中"},
+ "difficulty_prediction": "中"
+}

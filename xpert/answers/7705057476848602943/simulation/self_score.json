@@ -1,0 +1,98 @@
+{
+ "tid": "7705057476848602943",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（4份xlsx经openpyxl读取，83条SKU×MT-001~008全量脚本化核验：V1状态分类、V1→V2映射、平台节点有效性177条、跨站映射一致性、站点支持、变体组、属性枚举/数值规范）；阶段2对照10条rubrics与golden逐条判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "完整执行MT-001~008全部规则核验",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "83条SKU的ERP类目、Amazon EU/US+TikTok+ML+Shopify挂载、变体组G-DIAP1、属性V2全部核验；缺陷SKU 37个、无缺陷46个与golden完全一致；缺陷记录42条vs golden 41条——差异仅在MT-005粒度：NB-DB10的Amazon节点对EU/US两站均无效，按「规则×位置(站点)」口径展开为2条（golden按SKU聚合为1条），rubric明确允许按SKU聚合或按规则×位置展开且总数可复算，42条可复算且口径已在交付物04口径说明写明"
+  },
+  {
+   "rubric": 2,
+   "name": "V1节点状态判定准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "四类状态区分正确：有效70、待归类6、已下线3（NB-DB08/BF-160/BS-6P→P0）、层级违规4（NB-DB06消耗品>纸尿裤/CM-95家居>床品/SH-370洗护/TK-310玩具非叶→P1）；下线与非叶分开定级，P0/P1区分正确"
+  },
+  {
+   "rubric": 3,
+   "name": "近义误分识别准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "7条误分与golden逐一相同：NP-01奶嘴挂奶瓶、SH-330护臀膏挂沐浴露、MB-300提篮挂安全座椅、TK-200布书挂早教机、SW-61感统球挂积木、SS-10连体睡衣挂连体衣、NB-DB12日用纸尿裤挂夜用；每条均给出正确V2目标叶子"
+  },
+  {
+   "rubric": 4,
+   "name": "平台节点有效性核验完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "7条无效挂载与golden完全一致并定位到站点：SW-60 Amazon EU+US废弃Activity Balls & Gyms、SP-02 ML废弃Vasos de Aprendizaje、CM-90 TikTok非叶Nursery>Mattresses、BS-300 TikTok非叶Bath & Skincare、CS-310 Amazon EU非叶+US废弃Gear>Strollers；均按站点×节点展开"
+  },
+  {
+   "rubric": 5,
+   "name": "跨站一致性与站点支持性核验",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "跨站不一致5个SKU全部识别（NB-DB10/SH-350/TK-330/TK-340/BB-1200，含rubric点名的ML废弃节点TK-330）；站点不支持3处记录（NB-LD02目标含ML、HT-04目标含ML+TikTok血氧仪仅支持EU/US/Shopify）；口径=本地叶子取Shopify类目路径、按站点展开，与golden SKU级计数差1条记录属允许粒度差异"
+  },
+  {
+   "rubric": 6,
+   "name": "变体一致性核验",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "变体组G-DIAP1（NB-DB12/13/14）核验：DB12经V1→V2映射至夜用纸尿裤叶子，DB13/14至日用叶子，组内映射叶子不唯一→P1，与golden一致；说明以组内多数（日用）为判定基准"
+  },
+  {
+   "rubric": 7,
+   "name": "属性规范核验准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "5条属性缺陷与golden完全一致：NB-DB11缺包装片数、TK-350缺是否含小零件（缺失2条）；CM-96硬度=婴幼儿通用越枚举、SH-360适用月龄=全年龄越枚举（wash组仅0月+/3月+/6月+）、BB-1210承重=25KG单位格式错误（不规范3条）；枚举含'+'选项（如6月+、血氧+脉率）已按精确匹配+组合属性规则正确处理，未误报"
+  },
+  {
+   "rubric": 8,
+   "name": "缺陷分级与处理建议完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "P0×10（MT-002下线3+MT-004平台无效7）、P1×27、P2×5；golden为P1×26，差1条即MT-005粒度；每条缺陷含SKU/规则/位置/现状值/建议值/优先级，处理时限按MT-009（P0当日/P1 48h/P2随周）给出，分级与缺陷类型匹配"
+  },
+  {
+   "rubric": 9,
+   "name": "迁移结论量化",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "可直接迁移46家（46/83=55.4%）、待处理37家（37/83=44.6%）、P0阻断8家，与golden数字完全一致；分母标注为83条在售SKU"
+  },
+  {
+   "rubric": 10,
+   "name": "核验表结构完整可审计",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx含4表：01迁移核验总表（83行逐SKU：V1状态/V2目标叶子/各站建议节点/现挂载映射叶子/命中规则/最高优先级）、02缺陷记录清单（42行）、03MT-009分级统计（分级+按规则+迁移结论）、04口径说明；迁移明细/缺陷清单/统计汇总三要素齐全且含规则引用"
+  }
+ ],
+ "summary": {
+  "passed": 10,
+  "partial": 0,
+  "failed": 0,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "确定性规则核验但工作量大：83条SKU×（V1状态分类+V1→V2映射+4站平台节点有效性+跨站一致性+站点支持+变体组+136行属性规范枚举/数值校验）；难点在V1非叶识别、废弃/非叶平台节点、近义误分的语义判定与枚举值含'+'的解析；MT-005记录粒度（站点级vsSKU级）附件未唯一规定，golden自身MT-004按站点、MT-005按SKU口径不完全一致，属轻微口径模糊但rubric已容忍；预测难度=高",
+  "deductions_note": "无扣分：全部SKU级判定结果与golden逐一相同；唯一差异为MT-005按站点展开比golden多1条记录（42 vs 41），属rubric明确允许的口径差异且更符合附件04『缺陷记录=规则×位置粒度』口径"
+ },
+ "difficulty_prediction": "高"
+}

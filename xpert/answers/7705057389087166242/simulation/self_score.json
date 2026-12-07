@@ -1,0 +1,20 @@
+{
+ "tid": "7705057389087166242",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "口径与范围正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "以MATCH-01~08为准，基准日2025-11-01，四任务全覆盖，受控词精确匹配交集"},
+  {"rubric": 2, "name": "候选池与排除判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "候选池19/16/13/11、排除11/6/6/4与golden一致；M28未回复恰7天按≤7天排除"},
+  {"rubric": 3, "name": "匹配评分计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "MATCH-04公式执行：B-M18=30+20+15+10+5=80、A-M11=20+20+10+10-10=50等分项与golden一致"},
+  {"rubric": 4, "name": "排序与入选名单正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "入选名单A8家/B6家/C7家/D5家与golden一致；同分按层级→刊例价→ID排序正确(M02先于M11、M30先于M03、M26先于M01/M07)"},
+  {"rubric": 5, "name": "预算约束执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "B实花11300/12000：M01累计12100超预算跳过、M03刊例价400压线入选第6家；D实花9800/10000：M19/M20跳过入选5家"},
+  {"rubric": 6, "name": "联系人推荐正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "具名推荐与golden一致：A-M07→David Park/M11→Anna Lee/M02→王芳/M01→林晓/M03→赵敏/M06失效不推荐；B-M18→郑凯；交集并列取回复率高者正确"},
+  {"rubric": 7, "name": "优先级分级正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "P0仅B-M18(80)；P1为B-M25(70)/D-M18(70)/C-M01(65)/C-M07(65)/D-M16(65)/C-M02(60)；其余P2"},
+  {"rubric": 8, "name": "跨任务一致性处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "同一机构多任务入选(M18入B+D、M25入B+D、M02入A+B+C、M01/M07入A+C、M03入A+B+C、M16/M15/M26跨任务)并说明按素材截止日错峰"},
+  {"rubric": 9, "name": "任务约束衔接正确", "verdict": "部分达标", "score": 0.6, "attribution": "C", "note": "家数上限A8/B6用满、C10/D6未用满、入选8/6/7/5与golden一致；但未列示各任务素材截止日(TASK-C 11-10/D 11-12/B 11-15/A 11-20)及TASK-D L3'计划'表述约束，仅泛称错峰触达"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含匹配结果明细/任务覆盖核对/排除与预算跳过/联系人推荐/预算汇总五表，匹配分可由MATCH-04复算"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "MATCH-01~08多规则链(候选→排除→评分→排序→预算贪心→联系人)且四任务并行、边界密集(M28恰7天、M03压线入选、同分多级排序)；唯一缺口是素材截止日未逐项列示；预测难度=高"},
+ "difficulty_prediction": "高"
+}

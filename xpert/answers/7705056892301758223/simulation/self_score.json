@@ -1,0 +1,22 @@
+{
+ "tid": "7705056892301758223",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（KR-001~007规则逐词复算40词）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "监测范围与口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "40词全覆盖（US14/EU10/Google8/TikTok8）；自然排名口径、>100未上榜按105计(baby shower gifts)、周六监测点均正确"},
+  {"rubric": 2, "name": "目标带判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "KR-001四档边界全部正确：达标带/预警带/异常带/未上榜分布与golden一致；边界词(kinderwagen reisewagen 33/T25预警带、baby playmat sensory 18/T8预警带、changing mat 31/T20异常带)均判对"},
+  {"rubric": 3, "name": "跌幅与趋势判定", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "KR-002周跌幅逐词正确(重度：stroller travel33/stroller review22/shower gifts75等)；KR-003逐词趋势标记全部正确；但汇总计数写『34词』与spec/golden的36词不符——2个豁免词(baby bottle set@Google 10<14<30、BloomBaby coupon 3<9<16)实际有下滑趋势被我误归入『未构成下滑』表述，正确口径应为36词下滑(含2豁免词)/4词未下滑；属汇总表述错误非逐词判定错误"},
+  {"rubric": 4, "name": "豁免规则执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "3词豁免各1类且依据正确：christmas toys baby=新品(上架26天<56,KR-004a)；baby bottle set@Google=算法波动(Google站+监测期+跌幅16>15三条件,KR-004c)；BloomBaby coupon=品牌词异常带(16>13,KR-004b)；均注明下周复测"},
+  {"rubric": 5, "name": "竞争性恶化识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "5词全部命中且竞品/位数正确：Thule12→4(8位)/SnugNest20→11(9位)/Ergobaby8→3(5位)/Uppababy15→6(9位)/Avocado9→4(5位)，我方周跌12~33位≥10；Pampers稳定与Joovy升1位正确排除"},
+  {"rubric": 6, "name": "红色分级正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "红6词与golden完全一致：baby shower gifts未上榜105；baby stroller travel异常带+重度33；crib mattress baby/newborn baby carrier/stroller review/crib mattress organic异常带+中度+竞争性恶化；命中路径均可复算"},
+  {"rubric": 7, "name": "橙色/黄色/绿色分布", "verdict": "达标", "score": 1, "attribution": "—", "note": "橙9(异常带未达红)/黄19(预警带17+达标带内下滑2)/绿3(品牌词达标)计数与golden一致；合计6+9+19+3+3=40勾稽"},
+  {"rubric": 8, "name": "处置建议可执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "红24h/橙48h/黄周报提示时限正确；15个红橙词逐词给出具体处置(广告守位+listing优化+竞品对标+商品页检查)，非空泛建议"},
+  {"rubric": 9, "name": "竞争性与趋势汇总", "verdict": "达标", "score": 1, "attribution": "—", "note": "竞争性恶化5词正确；趋势计数34 vs 36在rubric允许±2容差内；站点×级别分布(US红3橙2黄7绿2/EU橙5黄5/Google橙1黄3绿1豁免3/TikTok红3橙1黄4)精确"},
+  {"rubric": 10, "name": "交付物结构与可复算性", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "xlsx五sheet含分级汇总/逐词判定明细(40词×14列全要素)/红橙预警处置/豁免词说明/竞争性恶化与下滑汇总；40词判定数据齐全可复算；但缺golden六表中的『黄色提示清单』独立sheet(黄词仅散见于明细表级别列)与『口径说明』独立sheet(规则仅散见于列头)，属信息项不完整的C类表达问题"}
+ ],
+ "summary": {"passed": 8, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 2,
+  "difficulty_reason": "40词×KR-001~007多规则判定，含目标带边界、豁免三条件(Google站+窗口+跌幅>15)、竞争性双条件(竞品升≥5+我方跌≥10)、趋势计数对豁免词的归属歧义；规则显式但判定点密集；预测难度=中",
+  "C_detail": "①趋势汇总计数34 vs 36(2个豁免词有下滑趋势被误述为未下滑)；②交付物缺黄色提示清单与口径说明两个独立sheet",
+  "A_defect_detail": "轻微歧义：KR-004『豁免词不触发KR-001~003告警』未明确豁免词是否计入『持续下滑词』汇总数，spec按36(含豁免)口径，盲答按34(排除豁免)亦自洽；不构成硬性缺陷但值得记录"},
+ "difficulty_prediction": "中"
+}

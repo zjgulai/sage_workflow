@@ -1,0 +1,21 @@
+{
+ "tid": "7705056759392145194",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/，用python3+openpyxl读取附件01全部62单并按WH-01~06/SHP-01~03/CH规则/附件03矩阵独立复算；阶段2对照10条rubrics并与golden核算总表逐字段diff",
+ "rubric_scores": [
+  {"rubric": 1, "name": "T0截单日判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "62单T0分布10-30×17/10-31×23/11-03×22与golden逐单一致；11-01周六16单全部顺延11-03、截单后下单顺延规则均正确执行"},
+  {"rubric": 2, "name": "发运日计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "发运日=T0+N工作日(E/S=1bd、D=2bd)全部正确；明确注明本批T0均不在[11-08,11-21]高峰窗、WH-05加成不适用"},
+  {"rubric": 3, "name": "承诺送达日计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "承诺送达日=发运日+干线自然日，按发运仓×目的区域×E/S/D档取附件03值，62单全部与golden一致"},
+  {"rubric": 4, "name": "配送方式判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "SHP-01两步判定(单件≥5kg或总重≥8kg→D，否则≥2kg→S，否则E)正确：D=11/S=30/E=21与golden一致；边界单如ML-MX-251031-016总重8.1kg判D、AMZ-US-251030-005含CM-90单件7.5kg判D均正确"},
+  {"rubric": 5, "name": "发货时限合规判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "ship-by按渠道K值(AMZ2/TT3/ML1/SF5工作日)逐单判定；发货超时5单(AMZ-US-251030-005/ML-MX-251031-016/ML-MX-251101-013/ML-MX-251101-014/AMZ-DE-251101-004)全部识别，含ML周末顺延单与AMZ-DE大件单，无误报"},
+  {"rubric": 6, "name": "送达承诺合规判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "承诺超期9单(AMZ-US-251030-005/006、AMZ-US-251031-002/004/005、SF-US-251031-020、AMZ-US-251101-002/003、AMZ-DE-251101-005)全部识别；边界单ML-MX-251031-016承诺11-08=下单+8天判合规正确；送达上限按标准/大件分档取值正确"},
+  {"rubric": 7, "name": "汇总统计完整准确", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "逐单判定与golden 62/62完全一致、双合规49单正确；但异常计数口径不同——我按互斥分桶报'发货超时4+承诺超期8+双异常1=13'，golden按flag计数报'发货超时5+承诺超期9+双异常1'(双异常单AMZ-US-251030-005同时计入发货超时与承诺超期两桶)。两者描述同一13个异常单且我49+4+8+1=62自洽(golden 49+5+9+1=64不自洽)，但rubric期望golden的5/9计数——聚合口径表达差异C"},
+  {"rubric": 8, "name": "异常归因与处置建议合理", "verdict": "达标", "score": 1, "attribution": "—", "note": "归因正确：US-E/US-C长干线+周末顺延T0为承诺超期主因、ML渠道K=1时限+D件2bd处理致天然超时、大件货运预约派送；建议含催仓库/改派快递/升级履约专员改派或改约/大件预约/截单前置/US-E锁定XPO·FedEx标准线，与golden方向一致且可执行"},
+  {"rubric": 9, "name": "逐单核算完整无遗漏", "verdict": "达标", "score": 1, "attribution": "—", "note": "62/62单全部给出T0/发运/干线/承诺送达/两项合规判定，无缺单；与golden核算总表逐字段diff=0差异"},
+  {"rubric": 10, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含时效核算总表62行/异常订单清单13行/汇总统计(分渠道·分配送方式·分T0·异常类型)三表，与golden三表结构对应；全部数字可由附件01~05按WH/SHP/CH/干线矩阵复算"}
+ ],
+ "summary": {"passed": 9.5, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "62单×多规则链(T0截单→配送方式→处理时效→干线→送达→双合规)计算量大但规则完全显式，逐单结果与golden 100%一致；唯一失分在汇总统计的异常计数口径——我按互斥分桶(4/8/1)而golden按flag计数(5/9/1，双异常单重复计入两类)，两者描述同一13个异常单且我的合计自洽(49+4+8+1=62)，属聚合表达差异C而非计算错误；预测难度=中",
+  "a_defect_note": "未触发A类缺陷。注：golden汇总文本'异常明细14单/发货超时5/承诺超期9'与其自身核算总表实际13个非合规单存在口径含糊(5+9含双异常重复计数、14单为笔误)，但不影响逐单判定正确性。"},
+ "difficulty_prediction": "中"
+}

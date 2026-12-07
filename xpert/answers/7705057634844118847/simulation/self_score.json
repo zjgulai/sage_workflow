@@ -1,0 +1,21 @@
+{
+ "tid": "7705057634844118847",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答依据 attempt_input/prompt.txt + attachments/（openpyxl读取6份附件，批次领料映射+分仓库存+资质台账独立复算）；阶段2对照tmp/spec.json rubrics、deliverables golden与tmp/derived.json判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "受影响批次识别正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按ERP领料记录（非生产日期推断）识别3个受影响批次：RK-20251005-01/RK-20251012-01（领用W-1022）、RK-20251019-01（领用W-1025）；其余7批次领用合格织带不受影响，未漏批未错批"},
+  {"rubric": 2, "name": "召回范围量化完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "在库208件(杭州165+墨西哥43，FBA美西/欧洲为0)、在途188件、已售634件分五渠道(US120/EU75/Shopify65/TikTok46/ML328)、暴露合计1,030件=生产量1,030勾稽一致；批次×分仓×分渠道三级明细齐全"},
+  {"rubric": 3, "name": "BOM排除范围正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "明确W-10xx系列仅CS-200使用；MB-300(EVA提手)/BB-1000/BB-1100(W-20xx)/HT-01(W-30xx)四个BOM核查SKU均排除，并注明其余SKU不使用织带类物料天然排除"},
+  {"rubric": 4, "name": "下架线资质缺失判定完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "7个下架组合全部正确：SW-60×US(CPC缺失)/SW-60×EU(RP缺失)/TK-Xmas×US(CPC缺失)/TK-Xmas×EU(RP缺失)/CM-Winter×US(CPC16CFR1615缺失)/CM-Winter×EU(RP缺失)/BB-Rain×EU(RP缺失)；缺失SKU=SW-60/TK-Xmas/CM-Winter/BB-Rain，未误列资质有效SKU"},
+  {"rubric": 5, "name": "下架冻结量与渠道-仓口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按RC-05渠道-仓对应：Amazon US→FBA美西、Amazon EU→FBA欧洲；冻结量SW-60×US=142/×EU=117、CM-Winter×US=292/×EU=265、BB-Rain×EU=94，冻结合计910件(美西434+欧洲476)与附件05分仓数一致；TK-Xmas现货0但在途150件拦截退运/隔离已明确"},
+  {"rubric": 6, "name": "黄牌预警识别正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "3个临期组合不下架仅预警：TK-100×US(CPC临期2025-11-30，29天)、BS-4P×EU(RP临期2025-12-20，49天)、MP-60×EU(RP临期2025-12-18，47天)，均标注≤60天阈值与30天内续期回传证书要求(RC-09)"},
+  {"rubric": 7, "name": "两线分流与合并列示", "verdict": "达标", "score": 1, "attribution": "—", "note": "明确召回线追溯已售(634件分渠道)vs下架线不追溯已售的口径差异；逐SKU核查后给出'无SKU同时命中两线'结论：CS-200资质有效仅召回、4个下架SKU不涉及织带仅下架线、3个黄牌SKU两线均不命中"},
+  {"rubric": 8, "name": "渠道覆盖与时限要求", "verdict": "达标", "score": 1, "attribution": "—", "note": "下架组合全部集中于Amazon US/EU（仅此两渠道有CPC/GPSR平台强制），Shopify/TikTok/MercadoLibre注明无资质要求不受影响；时限准确：下架11-07前(双11预售截止)、召回24h冻结/72h通知"},
+  {"rubric": 9, "name": "数字可复算一致性", "verdict": "达标", "score": 1, "attribution": "—", "note": "暴露1,030=生产量勾稽；冻结910=分仓分项之和；SKU级在途拦截合计499件(已修正初稿算术误差502→499)；分仓合计与附件05快照一致；无附件外虚构批次/资质"},
+  {"rubric": 10, "name": "边界情况识别与处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "已识别两项边界：①TK-Xmas现货0但在途150件(11-12到仓恰逢大促)拦截退运/隔离；②SW-60/CM-Winter/TK-Xmas同时命中US+EU双渠道已按渠道分别列示冻结量；③CM-Winter冬季高峰业务影响提示未显式给出(rubric要求至少2项，满足)"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "规则RC-01~10与渠道-仓映射显式，判定为多源表格对齐+聚合（领料映射→批次→分仓/分渠道→资质矩阵→冻结量）；易错点在FBA混储ASIN级口径、SKU级在途不重复计、双渠道命中合并列示，均已正确处理；预测难度=低",
+  "A_defects_detail": []},
+ "difficulty_prediction": "低"
+}

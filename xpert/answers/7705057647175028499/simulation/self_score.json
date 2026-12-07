@@ -1,0 +1,20 @@
+{
+ "tid": "7705057647175028499",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl逐日复算28天×5店）；阶段2对照tmp/spec.json rubrics与deliverables golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "班次承载与分配参数正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "SH-02：4.0h×3组/h=12组/人/班；SH-03：早班55%/晚班45%，参数引用正确"},
+  {"rubric": 2, "name": "班次需求公式正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "班次需求=⌈班客流÷12⌉且每班min2；日需求=早+晚；店长1名/店/日不计入产能，全部执行"},
+  {"rubric": 3, "name": "圣诞周班次明细正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "峰值日12-24~26人次LA11/NY13/CHI9/SH19/CD18与golden一致；交付物含5店×7天×早晚班70行明细"},
+  {"rubric": 4, "name": "周在岗公式正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "20格全中：LA8/8/9/13、NY10/10/11/15、CHI8/8/8/11、SH13/14/15/21、CD12/13/15/20；⌈周人次÷5⌉且≥当周最大单日双约束均执行"},
+  {"rubric": 5, "name": "固定编制测算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "LA11/NY13/CHI9/SH19/CD18合计70；月内最大单日约束正确抬升（如SH⌈310÷20⌉=16抬至19=最大单日19）"},
+  {"rubric": 6, "name": "编制缺口与现有编制对照", "verdict": "达标", "score": 1, "attribution": "—", "note": "现有35人(LA6/NY7/CHI5/SH9/CD8)vs编制70，缺口+35分店列示+5/+6/+4/+10/+10正确"},
+  {"rubric": 7, "name": "弹性用工安排正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "W4在岗80超编制70→每店+2共10弹性位；兼职上限LA3/NY3/CHI2/SH5/CD5合计18(≤30%)；跨店同圈同时段≤2人；加班1.5倍兜底；SH-07优先级正确"},
+  {"rubric": 8, "name": "用工时效与招聘建议合理", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "给出招聘周期(国内2-3周/北美当地雇佣)与'计划期仅4周'判断，但未显式给出rubric要求的'11月启动招聘、12月上旬前到岗'时点表述；建议可推断但未落字——表达不完整"},
+  {"rubric": 9, "name": "历史人效校验执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "附件05实测每班次人均承载3.5~4.6组 vs SH-02标准12组对照，得出'常规期偏松、圣诞季负载推向上限、参数沿用无需修正'结论"},
+  {"rubric": 10, "name": "交付物结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含分店分周总览/圣诞周每日班次明细/固定编制与弹性用工/口径说明四表，总览与明细勾稽一致"}
+ ],
+ "summary": {"passed": 9, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "SH-02~06公式显式但需三层聚合（日→周→月）与双重max约束（人次/最大单日）叠加，周界对齐(12-01周一起)是易错点；全部数值与golden一致，仅招聘时点未显式落字；预测难度=中"},
+ "difficulty_prediction": "中"
+}

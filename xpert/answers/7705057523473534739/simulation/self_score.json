@@ -1,0 +1,20 @@
+{
+ "tid": "7705057523473534739",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "SKU讲品位序列正确性", "verdict": "达标", "score": 1, "attribution": "—", "note": "17位序列=NB-DB01,BF-150,FW-80,SC-250,NB-DB02,BF-250,CS-200,BS-4P,TK-100,BB-1000,SW-60,CM-90,MB-300,FM-02,HT-01,NP-01,BB-Rain，与golden逐位一致；B5pos1=福袋"},
+  {"rubric": 2, "name": "引流款判定与落位", "verdict": "达标", "score": 1, "attribution": "—", "note": "6引流款(NB-DB01/FW-80/BF-150/SC-250/NB-DB02/BF-250)全落B1~B3；BB-Rain价13.4<=15但cat1=配件判非引流并排B9s2，双条件判定正确"},
+  {"rubric": 3, "name": "爆品三强与爆品段落位", "verdict": "达标", "score": 1, "attribution": "—", "note": "BB-1000(1850)/CM-90(1620)/FM-02(1480)可售190/664/867均>=150→B6s1/B7s1/B8s1；CS-200(1350)第4名不占爆品位，表述一致"},
+  {"rubric": 4, "name": "库存可售与缺货处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "TK-Xmas=20+floor(15×0.8)=32<50判缺货备选；18条US可售经FBA+floor(杭州×0.8)独立复算与附件05一致；B6~B8六品位可售190~867均>=150"},
+  {"rubric": 5, "name": "秒杀款落位", "verdict": "达标", "score": 1, "attribution": "—", "note": "B5s2=TK-100(720)>SW-60(640)；识别BS-4P(GMV980)已在B4s2按普通候选入位，动态判定正确；秒杀专属价19.0已标注"},
+  {"rubric": 6, "name": "大件与收尾约束", "verdict": "达标", "score": 1, "attribution": "—", "note": "4大件(CS-200/BB-1000/CM-90/MB-300)全在B3~B8；B9=NP-01(40.4)+BB-Rain(13.4)均非引流且NP-01>=30，满足PP-005③"},
+  {"rubric": 7, "name": "类目交替校验", "verdict": "达标", "score": 1, "attribution": "—", "note": "17个SKU位相邻一级类目逐对验证全部不同，含福袋间隔对(B4s2家居/B5s2玩具)；同段两品亦不同；0类目例外"},
+  {"rubric": 8, "name": "时段结构与GMV分布", "verdict": "达标", "score": 1, "attribution": "—", "note": "9段角色正确；GMV合计B1=1100/B2=990/B3=750/B4=2330/B5=720/B6=2490/B7=2800/B8=2340/B9=1200，合计14720；爆品段7630/14720≈51.8%"},
+  {"rubric": 9, "name": "商品池处理完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "19条逐条有状态(已排17/缺货备选1/福袋固定1)+规则依据，无遗漏"},
+  {"rubric": 10, "name": "交付物结构与可复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含时段排品总表/排品顺序明细/商品池处理表/结构分析/口径说明5表；位序-SKU映射、库存、GMV均可由附件复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "PP-001~008规则显式给出，排程为确定性贪心(时段序+分数降序+类目约束)，唯一易错点是B1~B3引流款需消耗品/喂养交替配对及BS-4P先占B4s2导致B5s2落TK-100，均已按规则正确处理；预测难度=低"},
+ "difficulty_prediction": "低"
+}

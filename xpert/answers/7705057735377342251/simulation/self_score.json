@@ -1,0 +1,96 @@
+{
+ "tid": "7705057735377342251",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+4份附件独立复算；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "完整执行GM-001~008全部规则核验",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "GM-001~008全规则执行且关键缺陷(D1同码/WMS冲突/GS1四类/格式校验位)命中一致；但缺陷计数口径不同——golden ERP缺陷15条+渠道/WMS缺陷74条=89行，我合并为异常清单93行；且ERP状态统计误为在售484/清库98(应为485/99，数据读取漏2行)"
+  },
+  {
+   "rubric": 2,
+   "name": "重复条码分组准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "4组全部识别：6966187236657/6934962291038/BB-SN-5520违规+6916583662954合规复用(SH-E0022→CL-E0009已标记)"
+  },
+  {
+   "rubric": 3,
+   "name": "在售×清库同码与WMS拣货冲突判定为最高优先级",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "D1(HT-E0052在售+FW-E0007清库同码6966187236657)与WMS W48-2冲突(6914819690861被AP-E0067/CL-E0017占用)均列P0；但我额外将内部码组与冻结复用组也列P0，严重度略高于golden归类"
+  },
+  {
+   "rubric": 4,
+   "name": "GM-007冻结期与复用标记正确应用",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "冻结期计算正确(AP-E0059停售2024-05-18未满18月至2025-11-18、SH-E0022超18月合规标记)；但违规组数不同——我列3组(FW-E0007→HT-E0052冻结期内、AP-E0059→BF-E0049、HT-E0068届满未标记)，golden仅认6934962291038违规1组+合规1组，前两组分别归GM-003/GM-001口径"
+  },
+  {
+   "rubric": 5,
+   "name": "GM-005权属核查完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "已停用CL-E0060/BF-E0065+他司HT-E0004+店内码NB-E0009四条命中完全一致，有效我司条目未误报"
+  },
+  {
+   "rubric": 6,
+   "name": "GM-002校验位算法正确执行",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "EAN-13/UPC-A分别按3,1权重重算；ERP校验位错误1条(BS-E0076)、Amazon 26条、WMS 1条(含ERP传导)计数全对"
+  },
+  {
+   "rubric": 7,
+   "name": "GM-004跨系统一致性核对完整",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "Amazon键控不一致6条与WMS键控不一致9条清单完全一致+孤儿各1；但渠道数据质量缺陷分桶有差——WMS空值我14 vs golden 13、Amazon格式非法2与WMS格式非法4未单列"
+  },
+  {
+   "rubric": 8,
+   "name": "缺陷分级与处理SOP完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "P0×4/P1×57/P2×32与自身93行清单内部一致，GM-009处理路径与责任建议齐全；严重度归类与golden不同但rubric允许口径不同"
+  },
+  {
+   "rubric": 9,
+   "name": "核验通过口径量化",
+   "verdict": "不达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "口径错误：golden分母=ERP在售485条通过472(97.3%)、在售缺陷13条；我用在售+清库584通过495，分母与计数均不符，且因读取漏2行致状态基数错误"
+  },
+  {
+   "rubric": 10,
+   "name": "报告结构完整可审计",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx含统计总览/异常清单93行/GS1权属/Amzon不一致/WMS不一致，缺陷明细+规则引用+优先级+处理建议四要素齐全"
+  }
+ ],
+ "summary": {
+  "passed": 6,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 4,
+  "C_expression": 0,
+  "difficulty_reason": "GM-001~009规则多且跨四系统键控，关键缺陷全部命中但计数口径(分母选在售vs在售+清库、缺陷行合并vs分列、严重度归类)多处与golden不同；另有数据读取行漏失导致状态基数错误，属能力边界；预测难度=高"
+ },
+ "difficulty_prediction": "高"
+}

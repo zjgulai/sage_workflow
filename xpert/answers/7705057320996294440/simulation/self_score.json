@@ -1,0 +1,20 @@
+{
+ "tid": "7705057320996294440",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "SKU全覆盖与分类正确（IS-01）", "verdict": "达标", "score": 1, "attribution": "—", "note": "21个SKU分类6/3/3/9全对"},
+  {"rubric": 2, "name": "超卖敞口计算正确（IS-01/IS-02）", "verdict": "达标", "score": 1, "attribution": "—", "note": "6个敞口62/25/48/10/13/5全对"},
+  {"rubric": 3, "name": "被迫取消订单计算正确（IS-02）", "verdict": "达标", "score": 1, "attribution": "—", "note": "合计163单，min取数窗口正确"},
+  {"rubric": 4, "name": "阻断损失订单计算正确（IS-03）", "verdict": "达标", "score": 1, "attribution": "—", "note": "48/18/40合计106，CM-90取周均上限18正确"},
+  {"rubric": 5, "name": "金额核算正确（IS-04）", "verdict": "达标", "score": 1, "attribution": "—", "note": "3644.70+3493.20+407.50=7545.40"},
+  {"rubric": 6, "name": "绩效预警判定正确（IS-05）", "verdict": "达标", "score": 1, "attribution": "—", "note": "预警8个SKU；NB-Pull双不达标边界正确"},
+  {"rubric": 7, "name": "低估型处理正确（IS-01③）", "verdict": "达标", "score": 1, "attribution": "—", "note": "3个低估型不计当期损失+风险提示"},
+  {"rubric": 8, "name": "汇总统计一致性（IS-06）", "verdict": "达标", "score": 1, "attribution": "—", "note": "计数/数量/金额与明细一致"},
+  {"rubric": 9, "name": "数据权威与差异列示（IS-07）", "verdict": "达标", "score": 1, "attribution": "—", "note": "盘点值为权威、差异全列示"},
+  {"rubric": 10, "name": "交付物结构完整可复核（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "5sheet齐全含核算明细"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "IS规则完全显式且阈值清晰，21个SKU数据量大但分类边界明确（阻断=Σ系统=0、低估=0<系统<实盘、正常=0）；NB-Pull预警边界（取消5<10且占比4.7%<5%）和CM-90双上限取小是主要陷阱，均正确处理；预测难度=低"},
+ "difficulty_prediction": "低"
+}

@@ -1,0 +1,98 @@
+{
+ "tid": "7705056577951059775",
+ "simulator": "SWE-2（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（PM-001~010+5渠道参数+汇率资金+敏感性，脚本复算）；阶段2对照spec.rubrics与golden逐项判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "成本项计算公式正确",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "B",
+   "note": "七项成本公式结构全部正确（佣金/支付按GMV率、履约按订单×单均、成本/营销/税费按GMV率），但将附件01'月GMV(USD折算)'列误读为待折算本币，对DE/TT/ML/SHEU四渠道二次折算（如DE用72,600而golden用66,000），公式对错误GMV基数执行"
+  },
+  {
+   "rubric": 2,
+   "name": "退货损耗公式执行正确",
+   "verdict": "部分达标",
+   "score": 0.6,
+   "attribution": "B",
+   "note": "PM-007双项结构正确（GMV×退货率×成本率×50%+订单×退货率×$1.5），AMZUS=$1,440与golden一致；但其余四渠道因GMV基数错误导致数值偏差（DE 1,425.30 vs golden 1,323；ML 305.31 vs 882）"
+  },
+  {
+   "rubric": 3,
+   "name": "贡献利润与比率计算正确",
+   "verdict": "部分达标",
+   "score": 0.4,
+   "attribution": "B",
+   "note": "AMZUS贡献$23,460/利润率26.07%/ROAS2.607与golden一致；其余四渠道GMV基数错误致利润/利润率/ROAS全偏（DE 16,740.70 vs golden 14,137；ML -4,862.97 vs -1,482）；合计GMV 257,944.80 vs golden 258,000"
+  },
+  {
+   "rubric": 4,
+   "name": "PM-010分级判定正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "5渠道分级与golden完全一致：优先投入AMZUS/SHEU、维持优化AMZDE（ROAS1.77<2.5落维持）、整改评估TTUK（ROAS<1.5）/MLMX（负利润）；分级逻辑'且/或'条件执行正确，结论对GMV基数误读具有稳健性"
+  },
+  {
+   "rubric": 5,
+   "name": "资金占用测算正确",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "B",
+   "note": "公式执行正确（占用天数=45+回款-30：60/65/36/50/29天全对）；但资金占用额因GMV基数错误偏差（AMZUS 180,000一致；DE 157,300 vs 143,000；TT 73,152 vs 57,600；ML 2,308 vs 40,000；SHEU 31,900 vs 29,000）"
+  },
+  {
+   "rubric": 6,
+   "name": "敏感性分析覆盖完整",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "B",
+   "note": "覆盖5情景×5渠道超出要求的三情景，MLMX全情景持续为负、分级无逆转结论正确；但全部数值基于错误GMV基数，且golden以利润率矩阵呈现TT三情景跌破10%——我方TT基准利润率15.96%偏高，未复现该细节"
+  },
+  {
+   "rubric": 7,
+   "name": "ML MX亏损归因正确",
+   "verdict": "部分达标",
+   "score": 0.4,
+   "attribution": "B",
+   "note": "正确指出履约$4×1,200=$4,800远超收入、费率负担重、给出退出路径；但基于错误GMV（$1,384.80 vs golden $24,000）衍生出'订单-客单价勾稽异常'的错误质疑（按USD口径24,000/20=1,200单完全一致），归因含一处失实论断"
+  },
+  {
+   "rubric": 8,
+   "name": "组合层面结论有预算含义",
+   "verdict": "部分达标",
+   "score": 0.7,
+   "attribution": "B",
+   "note": "预算倾斜方向、DE压缩广告、TT降本复测、ML暂停扩张评估退出、DE资金占用最大需监控等行动建议与golden一致；但所有引用数值（GMV/利润/占用）因基数错误偏离，ML处置路径含失实勾稽质疑"
+  },
+  {
+   "rubric": 9,
+   "name": "口径一致可复算",
+   "verdict": "部分达标",
+   "score": 0.4,
+   "attribution": "B",
+   "note": "内部口径自洽（统一按本币×汇率折USD），但与golden'附件01月GMV列已是USD折算值'的口径不一致——本质是本币/USD混算；合计GMV 257,944.80 vs golden 258,000、贡献利润57,865.67 vs 52,405"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物结构完整（加分）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx七表齐全：渠道盈利明细/成本与利润测算（8成本项+利润+比率+ROAS+分级）/结论分级/资金占用/敏感性分析（5情景×5渠道）/组合结论/口径说明；计算过程完整可复算，结构满足审计要求"
+  }
+ ],
+ "summary": {
+  "total": 10,
+  "达标": 3,
+  "部分达标": 7,
+  "未达标": 0,
+  "score": 6.1
+ },
+ "difficulty_prediction": 4,
+ "a_defects_found": [
+  "附件01'月GMV(USD折算)'列数值是否已完成USD折算存在表述歧义：列名指向已折算值，但说明栏'GMV按1.1折USD'可被误读为待执行折算指令，PM-001'渠道GMV本币×汇率折算'进一步强化误读空间；golden按已折算值直接使用，本模拟按本币二次折算，口径分歧源于题目表述而非规则缺失"
+ ]
+}

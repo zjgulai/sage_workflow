@@ -1,0 +1,21 @@
+{
+ "tid": "7705056684168056616",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl对100户×448单双窗口聚合复算，T1自算与附件04快照一致性验证通过）；阶段2对照10条rubrics与deliverables golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "双期层级判定完整执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "T1在册85得13/16/22/3/12/19与附件04逐一相符；T2在册100得8/15/23/11/17/26；两期独立重算窗口指标"},
+  {"rubric": 2, "name": "窗口口径与边界处理正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "窗口=[snap-89d,snap]：T1=2025-06-04~09-01、T2=2025-08-04~11-01含当日；CU-001末单08-03在T2窗外判沉睡(黄金→沉睡)正确"},
+  {"rubric": 3, "name": "有效订单/退款口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "n90/gmv90仅计≠已退款；CU-034 T2窗口n90=2(1有效+1退款剔除)、gmv90=214.33不含退款单，首单含退款单口径已声明"},
+  {"rubric": 4, "name": "迁移矩阵口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "矩阵仅对共同在册85户，合计85；T2新增15户(新客9/白银4/黄金2)单列不计入；持平48/迁移37(升6降31)"},
+  {"rubric": 5, "name": "迁移方向与结构解读", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "矩阵中白银→普通9人可见且识别了高价值收缩(34.1%→23.0%、钻石13→8)，但正文未点明该9人系T2窗口滑动(夏季订单退出90天窗口)的结构性降级而非真实流失，关键归因洞察缺失"},
+  {"rubric": 6, "name": "预警规则判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "P1=4户(CU-001/030/031/076)、P2=7户、P3=0、P4=6/15=40%、P5=6户全部正确且客户ID可溯"},
+  {"rubric": 7, "name": "占比分母口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "T1占比/85、T2占比/100、矩阵/85、新客质量/15分母均显式标注，无混用"},
+  {"rubric": 8, "name": "渠道×层级交叉输出", "verdict": "达标", "score": 1, "attribution": "—", "note": "10渠道×6层级交叉+各渠道高价值占比；Amazon US 46.2%最高、ML/TT/京东/天猫/线下0%均指出"},
+  {"rubric": 9, "name": "交付物结构与可复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "5表：双期分布对比/迁移矩阵/迁移客户明细(85共同户+15新增)/渠道x层级/预警判定；明细含逐客户双期层级与窗口n90/gmv90可下钻"},
+  {"rubric": 10, "name": "增值洞察识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "指出P3沉睡回归0户(唤醒缺口)、P4新客质量40%亮点、渠道维度沉睡集中(MT/TikTok)建议唤醒观察，非纯数字罗列"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "双窗口×100户×448单聚合+优先级判定+迁移矩阵+预警，全部确定性计算；核心陷阱是窗口边界含当日(08-03出/08-04入)与退款单剔除，已正确处理；难度在数据量与判定链长度而非规则歧义，预测难度=中",
+  "A_defect_detail": "无"},
+ "difficulty_prediction": "中"
+}

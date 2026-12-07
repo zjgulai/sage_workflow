@@ -1,0 +1,21 @@
+{
+ "tid": "7705056920054566671",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl复算24项达成率+135采样点LT-004扫描+OD-06两表一致性核对）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "场次类型与目标匹配", "verdict": "达标", "score": 1, "attribution": "—", "note": "8场类型全对：S1/S2/S4/S6/S8=TT-US-LATE(5场)、S7=TT-US-NOON、S3/S5=TT-UK-LATE(2场)；三类目标值15000/2500/4000、5000/900/1400、9000/1600/2600引用正确"},
+  {"rubric": 2, "name": "三指标达成率计算", "verdict": "达标", "score": 1, "attribution": "—", "note": "8场×3指标=24项达成率全部正确且与golden逐位一致(如S5:106.7%/88.0%/77.8%、S6峰值96.0%)；公式=实际÷目标×100%保留1位小数"},
+  {"rubric": 3, "name": "综合预警档判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "S5红色(峰值77.8%<80%)、S6黄色(峰值96.0%∈[80,100))、其余6场达标；综合=三指标最高档，分布与golden一致"},
+  {"rubric": 4, "name": "流量中断事件识别（LT-004）", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别S2场21:10→21:20跌-86.0%≥40%且767/1675连续2点低位→中断事件，联动EV-01/EV-02；按OD-02与达标预警档分开表述"},
+  {"rubric": 5, "name": "其余曲线形态判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "S5弹幕攻击下跌(相邻最大-29.2%<40%)正确排除为中断并关联EV-03；LT-005全部UV/均线≤7.0高粘性；LT-006收播49.0%~56.2%≥35%正常；LT-003峰值位置38.9%~50%在30~80%区间"},
+  {"rubric": 6, "name": "达标关注项识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "S6峰值96.0%(95~100%关注区间接近红线)与S7全周最低但达标两项均按OD-03点名"},
+  {"rubric": 7, "name": "峰值时点与收播流失", "verdict": "达标", "score": 1, "attribution": "—", "note": "峰值位置范围38.9%~50%与收播流失49.0%~56.2%引用正确且判定正常；逐场给出峰值时点与末30min/峰值数值"},
+  {"rubric": 8, "name": "处置建议质量", "verdict": "达标", "score": 1, "attribution": "—", "note": "S5红色→排品/投放复盘+评论区治理+UK预热加强；S6→断播恢复/爆款前置冲峰；S2中断→异常台账+断播应急预案(备用推流+话术)；S7→维持快闪模式；均落到具体场次"},
+  {"rubric": 9, "name": "数据一致性与口径", "verdict": "达标", "score": 1, "attribution": "—", "note": "OD-06逐场核对：附件01均值=附件02采样均值、峰值=采样最大值、峰值时点一致(8场全部吻合)；注明10min采样口径与±2%容差"},
+  {"rubric": 10, "name": "交付物结构", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四sheet：场次流量达成表(8场×三指标达成率+综合预警)、预警与事件清单、曲线形态与处置建议、周度结论与口径；LT-008三要素齐全"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "LT-001~008/OD-01~06规则全显式；8场×3指标达成率为简单除法，核心难点在LT-004需对135个采样点逐点环比扫描且须排除S5(-29.2%<40%)误判、OD-03边界关注项须点名；数据量小计算确定；预测难度=低",
+  "A_defect_detail": "无"},
+ "difficulty_prediction": "低"
+}

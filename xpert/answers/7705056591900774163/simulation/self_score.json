@@ -1,0 +1,27 @@
+{
+ "tid": "7705056591900774163",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl独立复算15SKU×3月滚动供需+32笔PO按ETA归集+H1覆盖率分级+MOQ取整补货+新品铺货上限）；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "月度滚动供需核算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "15SKU月度池/缺口/滚存全表输出；1月缺口4个(CM-90缺256/GF-01缺200/SC-250缺98/NB-Pull缺33)、2月缺口8个、3月缺口12个峰值月，与golden口径完全一致；滚存取max(0,池-需求)无负值"},
+  {"rubric": 2, "name": "H1在手供给与覆盖率计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "H1在手供给=期初现货+ETA≤2026-03-31在途；合计供给26,953件/需求41,900件/整体覆盖率64.3%，分级计数满足2/预警3/缺口9/超配1全部命中"},
+  {"rubric": 3, "name": "覆盖率分级判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "边界全对：NB-DB02=0.910预警、BS-300=0.551缺口、BS-4P=1.265满足、FW-80=1.568超配；9个缺口SKU区间0.325~0.695与golden一致"},
+  {"rubric": 4, "name": "补货建议公式与MOQ执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "12个cov<1.0 SKU建议量逐一命中golden：NB-DB02→500(MOQ取整)、FM-02→300、SP-01→700、BF-150→400、NB-DB02等；分项合计16,200件（正文未单列合计但分项全对可复算）；≥1.0的3个SKU均未追加"},
+  {"rubric": 5, "name": "产能受限SKU识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "6个产能受限SKU全中且数值逐一命中：NB-Pull建议1,500仍缺333、SC-250→1,800缺148、CM-90→2,500缺56、TK-100→1,800缺71、GF-01→1,800缺100、SG-01→1,300缺50；均按产能向下取整MOQ倍数"},
+  {"rubric": 6, "name": "新品铺货上限核查（AP-05）", "verdict": "达标", "score": 1, "attribution": "—", "note": "GF-01计划供给1,100>上限960超限140给压减顺延建议；SG-01 650≤720、SP-01 900≤1,320判达标；3个新品均标记测评期"},
+  {"rubric": 7, "name": "春节停工与产能日历应用", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "识别2026-02-10~02-23停工周、TK-100汕头2月产能=0、在途不受停工影响均正确；但SKU编号笔误(写成SC-02应为SC-250)、未列NB-DB02/NB-Pull/SC-250折减后具体值(均400)、未显式验证H1产能=分月合计"},
+  {"rubric": 8, "name": "超配SKU处置正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "FW-80覆盖率1.568>1.5判库存风险：不追加+清库/延后在途建议；库龄占比16%>15%加注库龄风险；未误判其他SKU为超配"},
+  {"rubric": 9, "name": "月度缺口与H1缺口勾稽（加分项）", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "完整月度滚动表(15SKU×3月缺口/滚存)使勾稽可验证、3月12个SKU峰值判断正确；但未在正文显式点名'仅3月爆发'SKU(NB-DB02缺216/BF-150缺233/FM-02缺295/SP-01缺700)，洞察停留在峰值月层面"},
+  {"rubric": 10, "name": "交付物结构完整可复算", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "xlsx含5表覆盖6项功能：月度滚动供需(宽表15行)/H1覆盖率分级(兼平衡总表)/补货建议(12行)/新品铺货核查(3行)/风险与建议；数值全部可复算且与golden一致；但缺独立'口径说明'sheet(仅sheet1副标题内嵌)、月度明细为宽表非45行长表"}
+ ],
+ "summary": {
+  "passed": 7,
+  "partial": 3,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 3,
+  "difficulty_reason": "6附件含15SKU×3月需求+32笔PO ETA归集+分仓库存+产能日历+规则AP-01~09；核心难点是AP-02三月滚动池(滚存结转+按月ETA切分)、AP-04/06 MOQ取整与产能受限边界(SG-01产能表1300vs备注'1月产能=0'的口径差异)、AP-05新品半月需求×1.2铺货上限、AP-07超配与库龄双阈值。全部数值经独立脚本复算且与golden逐项命中(覆盖率/分级/建议量/仍缺口)，差异仅为叙述精度。预测难度=高"
+ },
+ "difficulty_prediction": "高"
+}

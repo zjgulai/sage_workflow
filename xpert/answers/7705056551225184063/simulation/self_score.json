@@ -1,0 +1,115 @@
+{
+  "tid": "7705056551225184063",
+  "simulator": "SWE-2（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl解析31条样本/AD-001~010/渠道标签/抽样口径）；阶段2对照spec.rubrics与golden逐项判定",
+  "rubric_scores": [
+    {
+      "rubric": 1,
+      "name": "完整执行AD-001~010核验规则",
+      "verdict": "部分达标",
+      "score": 0.5,
+      "attribution": "B",
+      "note": "31条全部逐条判定且四档齐全，但D-08分类与golden不同：我判缺失9/不规范8，golden判缺失8(D-01~07,D-17)/不规范9(D-08~D-16)；合规9/无需5一致"
+    },
+    {
+      "rubric": 2,
+      "name": "缺失样本全识别",
+      "verdict": "部分达标",
+      "score": 0.8,
+      "attribution": "B",
+      "note": "golden 8条缺失中我命中7条(D-01~07中的6条+D-17)并额外将D-08判入缺失；D-01~07、D-17全部识别无遗漏，但D-08归类分歧导致缺失计数9≠8"
+    },
+    {
+      "rubric": 3,
+      "name": "不规范样本分类准确",
+      "verdict": "部分达标",
+      "score": 0.8,
+      "attribution": "B",
+      "note": "golden 9条不规范中我命中8条(D-09~D-16全对：标签不认可5+位置3)，漏D-08伪装素人归入不规范；违规类型细分（标签/位置/语言）全部正确"
+    },
+    {
+      "rubric": 4,
+      "name": "平台认可标签适用",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "#collab/#partner/#gifted/#PR/PR判不规范、#ad/#sponsored/Paid Partnership/#publicidad判合规，与golden一致"
+    },
+    {
+      "rubric": 5,
+      "name": "披露位置与语言核验",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "D-11标签堆砌末尾、D-12直播15分钟、D-15折叠后、D-13西语内容英文#ad全部正确识别"
+    },
+    {
+      "rubric": 6,
+      "name": "适用范围与无需标识判定",
+      "verdict": "部分达标",
+      "score": 0.7,
+      "attribution": "B",
+      "note": "适用26条/无需标识5条(D-24~28)判定正确；D-08我判缺失而非golden的不规范——未误判无需标识但子档分歧；已在口径说明披露两种解读"
+    },
+    {
+      "rubric": 7,
+      "name": "跨平台一致性核查",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "D-17/D-18同一达人同一内容跨平台，INS端漏标按AD-006判缺失，与golden一致"
+    },
+    {
+      "rubric": 8,
+      "name": "统计指标计算",
+      "verdict": "部分达标",
+      "score": 0.5,
+      "attribution": "B",
+      "note": "分母26条正确、不合规率17/26=65.4%一致；但缺失率我算9/26=34.6% vs golden 8/26=30.8%，不规范率8/26=30.8% vs golden 9/26=34.6%——因D-08归类差异两率互换"
+    },
+    {
+      "rubric": 9,
+      "name": "核验覆盖完整性",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "31条全覆盖无遗漏无虚构，编号/渠道/合作性质与附件01一致"
+    },
+    {
+      "rubric": 10,
+      "name": "交付物完整可复核",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "xlsx含结论总览/逐样本明细/缺失不规范清单/口径说明4表，逐条命中规则与依据可复算"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "total": 10,
+    "A_defects": 1,
+    "B_boundary": 4,
+    "C_expression": 0,
+    "difficulty_reason": "31条样本×10条规则逐条判定+四档分类+比率统计；规则确定性强但存在边界样本（D-08官号付费推广、D-30简介位置、D-02/05披露位置字段与实际文本不一致）需规则解释",
+    "difficulty_prediction": "中"
+  },
+  "difficulty": 3,
+  "rating": 8.2,
+  "a_defects_found": [
+    {
+      "id": "A1",
+      "desc": "D-08边界歧义：商业合作性质='付费推广'（AD-001须披露→缺失）vs 发布主体='品牌官号'+自家产品（AD-005自营无需披露、伪装素人→不规范）。附件字段与规则适用范围存在解释空间，golden取后者；建议明确官号代运营/付费推广内容的归类口径",
+      "severity": "中"
+    },
+    {
+      "id": "A2",
+      "desc": "D-30（TT-UK短视频）披露仅在简介+话题标签区：AD-004要求短视频前3秒/角标/口播，但TikTok caption话题标签属同步可见——golden判合规，严格按位置条款可议不规范，口径边界未明示",
+      "severity": "低"
+    },
+    {
+      "id": "A3",
+      "desc": "D-02/D-05披露位置字段填'话题标签区'/'简介'但实际披露文本不含有效标识——字段值与文本语义需人工解读，题目未明示'位置字段非空但文本无效'的判定优先级",
+      "severity": "低"
+    }
+  ]
+}

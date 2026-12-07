@@ -1,0 +1,25 @@
+{
+  "tid": "7705057240407822090",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "项目全覆盖与状态总览完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "10个项目全部判定，状态分布2/2/4/2正确"},
+    {"rubric": 2, "name": "当前阶段判定正确（MG-01）", "verdict": "达标", "score": 1, "attribution": "—", "note": "按已完成里程碑最大编号判定；PRJ-09按M5判量产爬坡并标违规"},
+    {"rubric": 3, "name": "逾期天数计算口径正确（MG-02）", "verdict": "达标", "score": 1, "attribution": "—", "note": "抽查PRJ-02=2d/PRJ-06=42d/PRJ-08=7d/PRJ-10=0d正确；PRJ-01已完成晚于计划未计逾期"},
+    {"rubric": 4, "name": "项目状态分档正确（MG-03）", "verdict": "达标", "score": 1, "attribution": "—", "note": "阻塞优先；PRJ-08恰7天判轻微滞后边界正确"},
+    {"rubric": 5, "name": "阻塞条件识别正确（MG-04）", "verdict": "达标", "score": 1, "attribution": "—", "note": "PRJ-04里程碑阻塞+PRJ-10变更日志阻塞两路径均命中"},
+    {"rubric": 6, "name": "上市风险分级正确（MG-05）", "verdict": "达标", "score": 1, "attribution": "—", "note": "高3/中5/低2；PRJ-06(80d)→高、PRJ-09(124d)→中边界正确"},
+    {"rubric": 7, "name": "数据源权威与差异标注（MG-06）", "verdict": "达标", "score": 1, "attribution": "—", "note": "PRJ-07按里程碑表判严重滞后，CHG-03冲突已标注并引用Intertek佐证"},
+    {"rubric": 8, "name": "阶段门禁违规识别（MG-01）", "verdict": "达标", "score": 1, "attribution": "—", "note": "PRJ-09 M5完成>M4未完成违规标注，其余无误报"},
+    {"rubric": 9, "name": "汇总统计一致性（MG-07）", "verdict": "达标", "score": 1, "attribution": "—", "note": "状态2/2/4/2、风险3/5/2、逾期7条、违规1个全部一致"},
+    {"rubric": 10, "name": "交付物结构完整可复核（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表齐全，判定可追溯至附件行"}
+  ],
+  "summary": {
+    "total": 10, "passed": 10, "partial": 0, "failed": 0,
+    "predicted_score": "10/10 rubrics 达标",
+    "predicted_difficulty": "中",
+    "difficulty_reason": "60条里程碑×10项目的逐项判定+MG-06数据源陷阱（PRJ-07变更日志假阳性）+MG-01违规识别需交叉核对三表；规则明确但工作量大、易在边界（7天/120天）与权威源上失分",
+    "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+    "revision_needed": false
+  }
+}

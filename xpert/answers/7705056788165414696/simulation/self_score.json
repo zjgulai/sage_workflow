@@ -1,0 +1,29 @@
+{
+ "tid": "7705056788165414696",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/ 五件附件，独立推导16项分项标准、24实例矩阵并python3复算质检/备货/毛利率；阶段2对照 tmp/spec.json rubrics 与 deliverables/ golden 评分",
+ "rubric_scores": [
+  {"rubric":1,"name":"验收维度框架正确","verdict":"达标","score":1,"attribution":"—","note":"6维度A25/B20/C15/D15/E15/F10权重合计100%；阈值A90/B100/C85/D80/E85/F80与golden一致；加权总分≥85+无V1~V5放行规则正确"},
+  {"rubric":2,"name":"分项验收标准可判定","verdict":"达标","score":1,"attribution":"—","note":"16项分项齐全（A4+B2+C3+D4+E2+F1），每项含判定标准+证据要求+责任方+规范依据；覆盖属性/标题描述卖点/变体/类目标识/证书/宣称/主图副图/视频/A+/质检/毛利率/价格容差/备货覆盖/渠道配置/本地化/客服售后全部维度；C维度'无侵权'在维度层声明，分项未单列侵权检查（容差允许）"},
+  {"rubric":3,"name":"一票否决项正确","verdict":"达标","score":1,"attribution":"—","note":"V1~V5齐全：证书缺失过期/安全缺陷未关闭/价格倒挂/库存<7天/宣称违规；任一触发不放行+质量法务双签；并关联FM-03/SC-300 CPC在办与ML-MX NOM文件缺口"},
+  {"rubric":4,"name":"SKU×渠道适用矩阵正确","verdict":"达标","score":1,"attribution":"—","note":"24个上架实例全列；渠道适用规范项数AMZ-US/DE=12、SF-US/EU/TT-US/ML-MX=11（N5不适用）与golden一致；SKU差异=类目标识+证书清单已体现"},
+  {"rubric":5,"name":"R1预检判定正确","verdict":"达标","score":1,"attribution":"—","note":"BS-5P/TK-200预检通过、FM-03（抽检93%<95%）与SC-300（覆盖27.3天<30天）预检不通过待整改——与golden'2通过/2暂缓'实质一致；我用'不通过（整改）'表述，容差允许整改后复验类表述差异"},
+  {"rubric":6,"name":"机读指标计算正确","verdict":"达标","score":1,"attribution":"—","note":"合格率93.0/97.0/98.0/97.5%、覆盖天数36.0/27.27/30.0/30.0天、毛利率62.28/75.74/66.73/71.43%全部与golden一致（±0.1）"},
+  {"rubric":7,"name":"证书状态核对正确","verdict":"达标","score":1,"attribution":"—","note":"FM-03应取5已取得4（CPC在办）、SC-300应取4已取得3（CPC在办）、BS-5P/TK-200各3项全取得；2项CPC在办均列上架前跟踪/V1风险"},
+  {"rubric":8,"name":"类目专属标识要求正确","verdict":"达标","score":1,"attribution":"—","note":"RD-13四类标识正确对应：FM-03电压/插头、SC-300食品接触材质、BS-5P纤维成分+洗标、TK-200适龄分级"},
+  {"rubric":9,"name":"放行规则与签署链正确","verdict":"达标","score":1,"attribution":"—","note":"放行三要素（维度阈值+加权≥85+无否决）、R1预检/R2终验两轮节奏、六方会签（商品/质量/渠道/法务/供应链/客服）齐全"},
+  {"rubric":10,"name":"交付物结构完整","verdict":"达标","score":1,"attribution":"—","note":"xlsx六表：验收维度与权重/分项验收标准明细16项/一票否决项/SKU渠道适用矩阵24实例/R1预检结论/放行规则与签署链——六类信息齐全"}
+ ],
+ "summary": {
+  "passed": 10,
+  "partial": 0,
+  "failed": 0,
+  "total_score": 10,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "标准定义+矩阵映射+机读指标复算+预检判定，规则明确、数值可复算，'16项分项'需自行合理拆分（容差±2）",
+  "a_defect_note": "未发现题目缺陷：附件给出完整评分模型与数据，唯一开放点是16项分项的具体拆分方式，rubric已用±2容差覆盖"
+ },
+ "difficulty_prediction": "中"
+}

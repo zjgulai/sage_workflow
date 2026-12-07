@@ -1,0 +1,29 @@
+{
+ "tid": "7705056770829471529",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/ 五件附件，用python3独立复算全部CAC/LTV/预算/预期新客；阶段2对照 tmp/spec.json rubrics 与 deliverables/ golden 评分",
+ "rubric_scores": [
+  {"rubric":1,"name":"新客口径与归因规则执行正确","verdict":"达标","score":1,"attribution":"—","note":"NC-01~10全部执行：新客=去重首单、7天last-click归因、自然新客2,100单（1,890+防御重分类210，EX-05）单列不计成本、历史60天/Q4 61天窗口正确"},
+  {"rubric":2,"name":"品牌防御剔除处理正确","verdict":"达标","score":1,"attribution":"—","note":"Amazon US花费剔除防御$12,000、订单剔除防御归因210单：拉新成本$181,800、新客2,240、CAC$81.16，与golden一致"},
+  {"rubric":3,"name":"无效消耗与达人佣金口径正确","verdict":"达标","score":1,"attribution":"—","note":"Google含故障无效消耗$6,500成本$74,200、CAC$142.69；达人成本仅新客佣金$43,050、CAC$21.00、老客$4,200剔除"},
+  {"rubric":4,"name":"分渠道CAC计算准确","verdict":"达标","score":1,"attribution":"—","note":"US$81.16/DE$29.67（EUR×1.0989）/Google$142.69/TikTok$75.51/达人$21.00/混合$54.98（分母付费新客7,590不含自然2,100）全部命中"},
+  {"rubric":5,"name":"LTV与目标CAC上限测算正确","verdict":"达标","score":1,"attribution":"—","note":"LTV=(150+3.2×135)×0.45=$261.90；上限=$261.90÷3.0=$87.30；复购次数=4.2-1=3.2正确"},
+  {"rubric":6,"name":"渠道达标判定正确","verdict":"达标","score":1,"attribution":"—","note":"仅Google超标（$142.69>$87.30，达标率163.5%）；US/DE/TikTok/达人达标；混合CAC$54.98达标；US达标率93.0%接近上限（容差允许标注，未标注不扣分）"},
+  {"rubric":7,"name":"Q4预算分配规则执行正确","verdict":"达标","score":1,"attribution":"—","note":"Google保底$22,260（月均$37,100×60%）；US/DE/TikTok按新客占比分配但均触60天花费×1.5上限$272,700/$89,011/$88,350；机动池$247,679；总额=$720,000"},
+  {"rubric":8,"name":"Q4预期新客与混合CAC测算","verdict":"达标","score":1,"attribution":"—","note":"预期新客=预算÷CAC：US3,360/DE3,000/TikTok1,170/Google156；达人2,084+自然2,135按日均×61天外推；Q4合计≈11,905；分配后混合CAC≈$61.45≤$87.30"},
+  {"rubric":9,"name":"异常事项披露完整","verdict":"达标","score":1,"attribution":"—","note":"EX-01品牌防御剔除、EX-02 Google故障消耗、EX-03达人老客佣金、EX-04 EUR汇率1.0989、EX-05自然新客口径、EX-06统计窗口六项全部按EX口径处理并在报告披露"},
+  {"rubric":10,"name":"交付物结构完整可复核（加分项）","verdict":"达标","score":1,"attribution":"—","note":"xlsx六表：渠道CAC测算/LTV与目标CAC/Q4预算分配（含机动池行）/Q4预期新客与KPI/币种折算与口径调整/异常事项披露；CAC明细与预算分配两表齐全可逐行复算"}
+ ],
+ "summary": {
+  "passed": 10,
+  "partial": 0,
+  "failed": 0,
+  "total_score": 10,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "多规则口径叠加（防御剔除/汇率锚点/无效消耗/佣金分层）+B-02~B-05分配约束链，计算量大但规则唯一、数值可复算",
+  "a_defect_note": "未发现题目缺陷：NC/B规则边界清晰，golden数值与独立复算完全一致（预算/CAC商得整数3,360/3,000/1,170/156验证口径选择正确）"
+ },
+ "difficulty_prediction": "中"
+}

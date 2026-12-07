@@ -1,0 +1,20 @@
+{
+ "tid": "7705057315820605184",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/，按ET-01~08逐条判定6控制点全部记录；阶段2对照 spec.json rubrics 与 golden 文本比对",
+ "rubric_scores": [
+  {"rubric": 1, "name": "测试范围界定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "仅纳入验收通过6项（PM-01/PM-03/OR-03/OR-06/OP-01/IT-01），测试窗2026-01-01~01-31；口径说明与答案均声明限期补正/退回/在途项不纳入"},
+  {"rubric": 2, "name": "测试样本与总体确定", "verdict": "达标", "score": 1, "attribution": "—", "note": "六项测试数46/44/36/38/48/46与golden一致且经程序核对行数；全查不抽样已声明；未单独写合计258条（不影响判据）"},
+  {"rubric": 3, "name": "PM-01双人复核偏差判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "偏差2条：PAY26-0006复核人=申请人、PAY26-0024复核记录=无；2/46=4.3%→基本有效，与golden一致"},
+  {"rubric": 4, "name": "PM-03三单匹配偏差判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "44条中4条不匹配（PAYM-0009/0019/0032/0037）均已拦截退回，偏差0→0%→控制有效，与golden一致"},
+  {"rubric": 5, "name": "OR-03结算对账偏差判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "36条中|差异率|>0.5%的19条预警均=是，无漏预警；偏差0→0%→控制有效；阈值0.5%未改"},
+  {"rubric": 6, "name": "OR-06退款审批偏差判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "偏差1条：REF26-0012专员审批（须≥主管）；1/38=2.6%→基本有效，与golden一致"},
+  {"rubric": 7, "name": "OP-01折扣审批分级判定（核心）", "verdict": "达标", "score": 1, "attribution": "—", "note": "偏差5条全部命中：PRM26-0002/0015/0019折扣≥30%由主管审批（须总监）、PRM26-0001/0003折扣10-30%由专员审批（须≥主管）；5/48=10.4%>5%→控制仍失效，与golden逐条一致；分级边界10%/30%执行正确"},
+  {"rubric": 8, "name": "IT-01账号权限偏差判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "快照2026-01-31：偏差2条——ACC26-009在职复核2025-08-15<2025-10-01、ACC26-020已离职待回收；2/46=4.3%→基本有效，与golden一致"},
+  {"rubric": 9, "name": "偏差率计算与分级阈值", "verdict": "达标", "score": 1, "attribution": "—", "note": "六项偏差率4.3/0/0/2.6/10.4/4.3%全部正确（分母=测试数，保留1位小数）；分级阈值0%/5%未改"},
+  {"rubric": 10, "name": "交付物结构完整可复算（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四表齐全：测试结果总表6行一一对应、偏差明细10条（PM-01×2/OR-06×1/OP-01×5/IT-01×2）、结论分级汇总（有效2/基本有效3/失效1）、口径说明；每项结论可由附件03按ET-01~08复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "ET-01~08规则显式枚举每个控制点的偏差定义与分级阈值，测试总体即sheet本身全查，判定为确定性逐条比对；唯一需注意级别序与10%/30%边界（本窗无边界单），无陷阱；预测难度=低"},
+ "difficulty_prediction": "低"
+}

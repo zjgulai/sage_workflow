@@ -1,0 +1,20 @@
+{
+ "tid": "7705056414846783270",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "口径与范围正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "8单全覆盖：检索+核验+状态判定+处置+8h时限，口径按VO/ST/附件05执行"},
+  {"rubric": 2, "name": "订单检索与匹配正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "8单匹配与golden一致：112-6034587-2210345/WEB-208417/303-7741209-5582310/TT-US-55208741/2000004561237890/CM-90单/WEB-209955/GD0408不披露"},
+  {"rubric": 3, "name": "身份核验判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "通过7张：VO-01(0401)、VO-02(0402/0404/0405/0407)、VO-05(0403订单号差异)、VO-06(0406按SKU定位)；0408不通过→VO-07 fail-closed"},
+  {"rubric": 4, "name": "订单状态判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7笔订单状态全部正确：运输中/已签收/已付款待发货/运输中/退款中/已签收(售后无)/已拣货待发货"},
+  {"rubric": 5, "name": "时效与日期计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "0401送达区间11-02~11-04(=上限日)、0404超上限+停滞>72h、0405退款预计11-06~11-20(第5~15工作日)、0402签收4天≤7天窗口判定全部正确"},
+  {"rubric": 6, "name": "处置建议正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "0401告知区间、0402签收争议流程含承运商单号、0403注明系统订单号+48h发货、0404未收到货流程、0406请补平台凭证、0407按实际状态24h发货、0408请补充信息不披露"},
+  {"rubric": 7, "name": "升级判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "仅0404升级物流专员(超时效上限+停滞>72h双重触发)；其余7张不升级判定一致"},
+  {"rubric": 8, "name": "回复语言判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "德语1(0403)/西语1(0405)/英语6，与golden一致"},
+  {"rubric": 9, "name": "异常与边界说明质量", "verdict": "达标", "score": 1, "attribution": "—", "note": "覆盖VO-05订单号差异/0404双重超时/0406声称与系统不符ST-11/0408 fail-closed/0401窗口末日临界等6项"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四表：核实明细8行/时效计算9项/核验汇总/异常说明，数字可独立复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "66单底表含3组同邮箱干扰单，需按订单号/邮箱/SKU多路径检索+VO-01~08 fail-closed核验+自然日/工作日双轨时效计算；规则显式、答案确定，预测难度=中"},
+ "difficulty_prediction": "中"
+}

@@ -1,0 +1,20 @@
+{
+ "tid": "7705057569983057706",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "17个控制点三档判定完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "大促关键控制11项/观察项5项/一般控制1项，名单与golden逐项一致：KC=OP-01/OP-04/OR-01/OR-02/OR-03/OR-04/OR-07/INV-06/FS-01/IT-04/RV-03；OBS=OP-05/OR-06/FS-02/TT-01/IT-01；GEN=PM-02"},
+  {"rubric": 2, "name": "PK-R02①大促频率条件正确应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "以大促期间频率判定：OR-03月→日判关键、OR-06停用判观察、FS-02月→周判观察、IT-01季→月判观察；停用视为不满足"},
+  {"rubric": 3, "name": "PK-R02②敞口门槛正确应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "OP-05(PR-05=$450k)/TT-01(PR-06=$380k)频率达标但敞口<US$500,000判观察项；专项=是未豁免敞口(PK-R04)；9项≥500k风险识别正确"},
+  {"rubric": 4, "name": "大促关键控制清单准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "11项编号与golden完全一致，无混入观察项无遗漏"},
+  {"rubric": 5, "name": "观察项未达标原因逐项正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "5项归因全对：OP-05/TT-01=PK-R02②敞口不足；OR-06=PK-R02①停用；FS-02=PK-R02①频率'周'；IT-01=PK-R02①频率'月'"},
+  {"rubric": 6, "name": "覆盖缺口识别准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "缺口=PR-09($900k仅FS-02周频观察项)+PR-11($550k无任何控制覆盖)；已覆盖7项PR-01/02/03/04/07/08/10均正确，未误判PR-10"},
+  {"rubric": 7, "name": "缺口整改建议可执行", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "两项建议均给出改造方向(FS-02提日复核/新增汇率监控；PR-11新增达人费用审批或扩展TT-01覆盖)，但未写明责任部门(财务法务部/品牌营销中心)与时限(双11前完成)要素"},
+  {"rubric": 8, "name": "一般控制边界判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "PM-02判一般控制：不覆盖大促风险且非专项，依据PK-R03③，未列入大促清单"},
+  {"rubric": 9, "name": "交付物结构完整可复算", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "信息项齐全(三档17行/映射11行/缺口2行/口径说明)且可复算，但合并为4个sheet：三档清单合一sheet(档位列区分)、映射矩阵与缺口合一sheet，golden为六表分立；行数与判定结果一致"},
+  {"rubric": 10, "name": "量级参照与专业判断（加分项）", "verdict": "不达标", "score": 0, "attribution": "C", "note": "报告完全未引用附件04：未给出大促窗口预计GMV合计US$18,000,000、敞口门槛$500k约占2.8%的量级论证；亦未对PR-05/PR-06低于门槛风险说明关联观察项(虽有备注提及<门槛)"}
+ ],
+ "summary": {"passed": 7, "partial": 2, "failed": 1, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 3,
+  "difficulty_reason": "PK-R02三条件AND+PK-R03分档+PK-R05缺口均为显式机械规则，17控制点判定确定性强；唯一失分点为交付物完整性——整改建议缺责任方/时限要素、sheet未按六表分立、遗漏附件04量级参照加分项，均属输出完整性问题而非判定错误；预测难度=低"},
+ "difficulty_prediction": "低"
+}

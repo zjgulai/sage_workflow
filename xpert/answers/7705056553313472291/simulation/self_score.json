@@ -1,0 +1,96 @@
+{
+ "tid": "7705056553313472291",
+ "simulator": "SWE-2（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（附件01上架矩阵/附件02规则QR-001~010/附件03明细与基准/附件04原因分类，openpyxl复算125单元格）；阶段2对照spec.rubrics与golden逐项判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "评估范围界定正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "27 SKU×125已上线单元格全部覆盖；附件01矩阵中10个未上线组合（TK-Xmas EU/ML、SW-60 EU/TT/ML、BB-Rain独立站/TT/ML、MB-300 TT/ML）全部排除，与golden口径一致"
+  },
+  {
+   "rubric": 2,
+   "name": "三维比率计算正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "质量客诉率=质量客诉数/销量、退货率=质量退货数/销量、差评率=差评数/评价数，分母正确；抽查NB-Pull×TikTok客诉率1.832%/退货率4.44%/差评率6.9%与golden一致；附件04质量/非质量映射正确"
+  },
+  {
+   "rubric": 3,
+   "name": "渠道基准计算正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "5渠道基准按该渠道全部SKU汇总比率独立复算，与附件03基准页一致（US 0.815/2.091/4.53%、EU 0.817/2.067/4.30%、独立站0.820/2.092/4.30%、TT 0.863/2.232/4.42%、ML 0.820/2.174/4.51%），明细表同时列出给定值与复算值"
+  },
+  {
+   "rubric": 4,
+   "name": "维度分级阈值正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": ">1.5高/1.2~1.5中/<1.2低按QR-005执行；临界值检查：BS-4P US差评倍数1.508→高、CM-90 EU客诉倍数1.202→中、TK-Xmas独立站差评倍数1.500→中（该格数据不足不生效）均与golden一致；边界单元格全部按未舍入值判定"
+  },
+  {
+   "rubric": 5,
+   "name": "单元格综合判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "QR-006复合判定正确：7个高风险单元格（NB-Pull TT、BF-150 ML、BS-4P×4渠道、TK-Xmas US）全部≥2高维度；9个中风险单元格符合'高=1或中≥2'；单维度高未直接判单元格高"
+  },
+  {
+   "rubric": 6,
+   "name": "数据不足判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "8个数据不足单元格名单与golden完全一致：CS-200 TT/ML、NB-DB01 ML、FW-80独立站/TT/ML、BS-4P ML、TK-Xmas独立站；销量<400或评价数<30触发条件逐一标注；QR-007优先于QR-006覆盖（如BS-4P ML维度虽有高但判数据不足）"
+  },
+  {
+   "rubric": 7,
+   "name": "SKU聚合评级",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "高4（BS-4P/NB-Pull/BF-150/TK-Xmas）、中2（NB-DB02/TK-100）、低21与golden完全一致；CM-90/SW-60各仅1个中风险单元格正确聚合为低风险SKU；TK-Xmas=1高+1中+1不足→高风险正确"
+  },
+  {
+   "rubric": 8,
+   "name": "系统性问题标记",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "QR-009中/高单元格≥3：BS-4P=4、NB-Pull=3标记系统性；TK-Xmas仅2（US高+TT中，独立站不足不计）不标；BF-150仅1个高单元格→渠道特异性，与golden完全一致"
+  },
+  {
+   "rubric": 9,
+   "name": "重点SKU结论与建议",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "识别BS-4P最优先（4渠道全高、面料共性嫌疑）、NB-Pull TT三维全高+系统性、BF-150墨西哥站渠道特异、TK-Xmas季节性爬坡问题；建议含具体渠道动作（暂停上新/详情页一致性核查/单独立项/差异化监控），与单元格证据对应"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物完整可复核",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "attempt_deliverable.xlsx含SKU质量风险总览27行/单元格质量明细125行（三维比率+倍数+维度评级+单元格评级）/渠道基准与统计（含给定与复算双基准）/口径说明4表；全部数值可由附件03复算；md含完整计算过程"
+  }
+ ],
+ "summary": {
+  "total": 10,
+  "达标": 10,
+  "部分达标": 0,
+  "未达标": 0,
+  "score": 10.0
+ },
+ "difficulty_prediction": 4,
+ "a_defects_found": []
+}

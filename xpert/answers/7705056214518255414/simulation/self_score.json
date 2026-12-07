@@ -1,0 +1,20 @@
+{
+ "tid": "7705056214518255414",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "处置级别判定完整准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "L1=9/L2=9/L3=6、扣分合计190，与golden一致；逐案扣分6/8/10/12/20正确"},
+  {"rubric": 2, "name": "同类/累计次数规则正确应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "WP-023同类第1次判L1、WP-015累计第3次判L2、WP-020重复投诉判L2，均正确"},
+  {"rubric": 3, "name": "资质类目L3认定", "verdict": "达标", "score": 1, "attribution": "—", "note": "WP-006/007按GV-02b判L3+清退扣20；WP-008按GV-02a判L2扣12，情形区分正确"},
+  {"rubric": 4, "name": "知识产权累计规则应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "WP-010累计2次、WP-012同一权利人星萌IP重复侵权均判L3扣20；WP-011首次判L2扣10"},
+  {"rubric": 5, "name": "站外导流多渠道认定", "verdict": "达标", "score": 1, "attribution": "—", "note": "WP-018多渠道导流判L3扣20；WP-017/019单一导流判L2扣8"},
+  {"rubric": 6, "name": "审批层级矩阵正确应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "P1=7/P2=7/P3=7/P4=3；P4=WP-003/010/012，与golden一致"},
+  {"rubric": 7, "name": "升级触发条件逐项核查", "verdict": "达标", "score": 1, "attribution": "—", "note": "触发9案：头部3(005/012/020)+GMV1(004)+违规≥3次6(002/003/004/010/015/023)，含本案计数正确"},
+  {"rubric": 8, "name": "风控预警识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "6家商家及处置后积分60/51/55/48/44/41全部正确；WP-015处置后39分正确未标注"},
+  {"rubric": 9, "name": "系统初判更正完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "12案更正清单与golden完全一致，无漏更正、无误改"},
+  {"rubric": 10, "name": "审批申请结构完整可执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "交付物含逐案审批单14列+汇总统计+路由清单+风控预警4 sheet，逐案规则引用齐全"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "GV-01~06与AP矩阵显式给出全部判定规则，数据干净可复算；唯一易错点为同类口径与含本案计数，规则已写明，盲答全部命中；预测难度=低"},
+ "difficulty_prediction": "低"
+}

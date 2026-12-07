@@ -1,0 +1,20 @@
+{
+ "tid": "7705056387861270281",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "批次判定规则完整执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "96批逐批按QC-02档位判定，10个不合格批次全部识别：致命致不合格5批（0012/0055/0069 SUP-06、0017 SUP-05、0061 SUP-03）+严重超档5批（0001/0008/0028/0039 SUP-05、0021 SUP-03），判定依据逐批标注"},
+  {"rubric": 2, "name": "批次一次交验合格率计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7家全部正确：100/100/89.5/100/58.3/66.7/100%，分母=批次数"},
+  {"rubric": 3, "name": "客诉PPM计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7家PPM全部正确：1111.2/620.3/1147.2/1132.8/1919.7/2223.5/941.2，分子=涉及数量、分母=Q3发货量"},
+  {"rubric": 4, "name": "检验缺陷率计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7家缺陷率全部正确：1.67/1.46/4.34/1.57/8.0/6.67/1.64%，三类缺陷合计/抽样合计"},
+  {"rubric": 5, "name": "CAPA按期关闭率口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "分母=已关闭21条，未关闭/逾期未关闭6条单列；7家CAPA率100/100/75/100/0/25/100%全部正确，SUP-05的0/1与逾期排除正确"},
+  {"rubric": 6, "name": "质量等级评级正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "QC-07逐级判定：A=SUP-02/07、B=SUP-01/04（PPM超1100未达A线）、C=SUP-03、D=SUP-05/06，与golden一致"},
+  {"rubric": 7, "name": "不合格批次清单完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "10批全部列出，致命/严重超档原因逐批标注，与golden清单一致"},
+  {"rubric": 8, "name": "致命缺陷识别与升级", "verdict": "达标", "score": 1, "attribution": "—", "note": "5批致命缺陷批次识别并按供应商点名（SUP-06×3、SUP-05×1、SUP-03×1），改善建议中作为最高优先级处理（BS-300冻结追溯、MP-60致命缺陷供应商审核）"},
+  {"rubric": 9, "name": "分级改善建议可执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "SUP-05/SUP-06给出整改+退出评估路径与时限（双11前8D/季度末清零），SUP-03给60-90天预警措施，A/B级维持并跟踪PPM收敛"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx六表：指标汇总/批次判定明细96行/不合格清单/客诉PPM明细/CAPA明细27行/等级判定，要素覆盖golden四表且更细，可独立复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "QC-01~08规则显式但需跨5附件关联：批次档位判定+三类指标分母口径各异（批次数/抽样数/发货量/已关闭CAPA）+QC-07逐级评级，分母陷阱多但全部可程序化复算；预测难度=中"},
+ "difficulty_prediction": "中"
+}

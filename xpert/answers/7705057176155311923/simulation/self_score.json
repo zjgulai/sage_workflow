@@ -1,0 +1,20 @@
+{
+  "tid": "7705057176155311923",
+  "task": "追踪数据血缘关系",
+  "predicted_difficulty": "中",
+  "difficulty_reason": "需沿11条字段级血缘边做正向遍历并区分直接/派生影响(LT-04)、按消费字段命中判定15份报表与13项指标、识别未登记直连链路(LT-05)；边界点在动销率(权威资产AS-36含成本字段但公式不含)与RPT-07停用状态的排除口径",
+  "summary": {"pass": 10, "partial": 0, "fail": 0, "attribution": {"A": 0, "B": 0, "C": 0}},
+  "rubrics": [
+    {"id": 1, "name": "变更对象与血缘方向正确", "verdict": "达标", "score": 1.0, "attribution": null, "note": "正确识别变更对象=AS-09.cost_price拆分为cost_fob/freight_inbound/duty_tax+landed_cost，按LT-02沿正向血缘从变更源遍历至报表/指标消费终端。"},
+    {"id": 2, "name": "受影响资产识别", "verdict": "达标", "score": 1.0, "attribution": null, "note": "中间层受影响资产3个全部识别：AS-27(ODS)/AS-36(DWS)/AS-41(BI)，另含变更源AS-09；受影响字段7个(AS-27.cost_price、AS-36.unit_cost/cogs/gross_margin_rate、AS-41.unit_cost/gross_margin_rate)与golden一致。"},
+    {"id": 3, "name": "成本链正向遍历完整", "verdict": "达标", "score": 1.0, "attribution": null, "note": "成本链各跳全部识别：AS-09.cost_price→AS-27.cost_price(FE-01/JOB-E07)→AS-36.unit_cost(FE-02/JOB-E23)→AS-41.unit_cost(FE-03/JOB-E33)，并AS-36.gross_margin_rate→AS-41.gross_margin_rate(FE-04)。"},
+    {"id": 4, "name": "派生字段传导识别", "verdict": "达标", "score": 1.0, "attribution": null, "note": "AS-36内cogs=unit_cost×units_sold、gross_margin_rate=(revenue_usd−cogs)/revenue_usd按LT-04识别为派生影响并标注计算依赖，向AS-41/RPT-15继续传导。"},
+    {"id": 5, "name": "影响报表识别", "verdict": "达标", "score": 1.0, "attribution": null, "note": "影响报表3份全部识别且命中字段引用正确：RPT-03(AS-41.unit_cost+gross_margin_rate)、RPT-14(AS-09.cost_price)、RPT-15(AS-36.unit_cost+cogs+gross_margin_rate)。"},
+    {"id": 6, "name": "不受影响范围正确排除", "verdict": "达标", "score": 1.0, "attribution": null, "note": "其余12份报表逐一判定不受影响并注明理由；RPT-07标注已停用资产另计，与golden'11份在用不受影响+RPT-07停用'口径等价。"},
+    {"id": 7, "name": "影响指标识别", "verdict": "达标", "score": 1.0, "attribution": null, "note": "影响指标5项全部识别：毛利率/COGS/库存成本(公式含unit_cost/cogs)+促销毛利校验/定价底价(依赖landed_cost)；不受影响8项，动销率边界判定正确(权威资产AS-36含成本字段但公式不含)。"},
+    {"id": 8, "name": "未登记链路风险识别", "verdict": "达标", "score": 1.0, "attribution": null, "note": "识别RPT-14价格监控直连AS-09源资产无ETL作业支撑(LT-05未登记链路)，cost_price拆分后不会随JOB-E07自动更新，给出改造/补登建议；另识别landed_cost血缘未登记(LT-01不完整)。"},
+    {"id": 9, "name": "迁移与重述建议", "verdict": "达标", "score": 1.0, "attribution": null, "note": "7项建议覆盖字段映射切换(JOB-E07/E23/E33改landed_cost)、历史成本重述(AS-36/41)、双跑校验(11-24~12-01)、RPT-14改造、指标口径更新、血缘台账补登、报表回归；时限均不晚于2025-12-01生效要求。"},
+    {"id": 10, "name": "交付物结构完整（加分）", "verdict": "达标", "score": 1.0, "attribution": null, "note": "xlsx含变更与影响总览/血缘追踪图谱/影响资产清单/影响报表清单/影响指标清单/未登记链路风险/迁移与重述建议/汇总统计/口径说明九表，判定与golden一致。"}
+  ],
+  "scoring_note": "盲答阶段仅依据prompt+5份附件按LT-01~06独立遍历判定，结论与golden完全一致；无A类题目缺陷、无B/C类归因。"
+}

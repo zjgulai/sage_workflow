@@ -1,0 +1,21 @@
+{
+ "tid": "7705056773015424768",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（tmp/verify_fulfill.py按ER-02六分支对613单逐单判定，tmp/gen_sim_deliverable.py生成交付物）；阶段2对照tmp/spec.json rubrics与golden逐条判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "ER-02异常判定完整执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "613单逐单过六分支：剔除12、未指派5、取件超时33、送达超时51、送达超时在途3，合计92条异常明细，与golden分类型计数完全一致；取件超时在途0条（数据中无该分支触发）"},
+  {"rubric": 2, "name": "客户原因剔除正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "已取消-客户9单+已取消-地址错误3单共12单按ER-05剔除，不计入异常分母601与异常清单，单列剔除清单注明原因；骑手取消改派未误剔（ER-06仅备注）"},
+  {"rubric": 3, "name": "超时分级阈值正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "ER-03阈值≤15=P2/15<x≤30=P1/>30=P0；最终分级P0=36/P1=18/P2=27与golden一致；豁免前原始分级P0=42/P1=22/P2=28在交付物口径说明中并列披露"},
+  {"rubric": 4, "name": "橙色预警豁免正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "OBS=11条全部为CHI 2025-10-31橙色预警区取件/送达超时（含原始P0 5条降级）；CHI 10-30与SFO 10-30蓝色预警不豁免保持P级；未指派超时5条未豁免（ER-04不适用）"},
+  {"rubric": 5, "name": "未指派与在途超时判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "未指派超时5条全P0：EXP-00047超时2841min、EXP-00134超时2560min（与golden锚点精确一致）+3条10-31晚高峰614~632min；在途送达超时3条全P0：EXP-00595/00599/00602超时491/456/444min（golden区间444~491min一致）"},
+  {"rubric": 6, "name": "多违约并列统计正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "13个订单同时产生取件+送达超时两条记录共26条，按ER-02分别计条不合并；异常订单去重79单与记录92条口径分开披露"},
+  {"rubric": 7, "name": "升级路径与赔付匹配", "verdict": "达标", "score": 1, "attribution": "—", "note": "P0→值班履约经理+客服经理15min/30min+全额退款20USD券；P1→区域调度主管30min/2h+50%运费或15USD券取高；P2→工单48h+5USD券；OBS仅登记无赔付——四级逐条对应且按豁免后最终等级匹配"},
+  {"rubric": 8, "name": "异常率与汇总口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "异常率记录口径92÷601=15.31%（与golden一致±0.1%）；订单口径79÷601=13.14%并列示且标注口径（golden明确允许并列）；分级汇总按等级×区域×类型输出"},
+  {"rubric": 9, "name": "交付物结构完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "交付物5表：异常明细92行全字段（订单号/区域/渠道/类型/规则依据/超时分钟/原始等级/豁免判定/最终等级/升级路径/赔付/备注）+分级汇总+剔除与豁免清单（12+11=23行）+汇总指标+口径说明，ER-09四要素齐全"},
+  {"rubric": 10, "name": "全链路数字一致性", "verdict": "达标", "score": 1, "attribution": "—", "note": "613/12/601/92/79、P0 36/P1 18/P2 27/OBS 11、15.31%、2841/2560/491分钟等golden引用数字与附件数据复算全部一致；未发现不存在的数字或口径矛盾"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "ER-02六分支为确定性规则引擎，613单时间戳可脚本化逐单判定；唯一易错点是评估时点口径的未指派/在途分支与橙色豁免三维条件（区域×日期×类型），均已正确处理；预测难度=低",
+  "a_defect_note": "无"},
+ "difficulty_prediction": "低"
+}

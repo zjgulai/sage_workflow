@@ -1,0 +1,21 @@
+{
+ "tid": "7705056288975998761",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/，用Python建三套索引(归一化订单号/渠道+标识/跨渠道标识)实现MR-01~08全量复算；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "口径与范围正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "64条咨询×640订单全覆盖；待确认渠道4条走MR-05未落空；物流单号未当订单号"},
+  {"rubric": 2, "name": "L1订单号匹配正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "26条L1；空格代连字符/BB-US-前缀归一化均正确命中，无漏配"},
+  {"rubric": 3, "name": "渠道差异标记正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "INQ-021(AMZ-DE↔AMZ-US单)/022(TT-UK↔AMZ-DE单)/023(AMZ-US↔AMZ-DE单)3条全部识别并标渠道差异复核"},
+  {"rubric": 4, "name": "L2标识匹配正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "12条L2；按渠道类型取买家昵称(AMZ/TT/ML)或邮箱(SF)均唯一命中"},
+  {"rubric": 5, "name": "L2-SKU消歧正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7条L2-SKU；SKU关键词整词匹配(NB (day)/Christmas blocks/lightweight stroller/wipes 80ct/straw cup/baby carrier/crib bedding)均唯一命中正确订单"},
+  {"rubric": 6, "name": "L2-X跨渠道匹配正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "2条L2-X：INQ-063→502-1823343-5781146(AMZ-UK)、INQ-064→112-2339018-2431351(AMZ-US)，与golden一致"},
+  {"rubric": 7, "name": "L3歧义判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9条L3=同渠道7条+跨渠道2条(Maria.G84在AMZ-DE/ML-MX各1单)；均未强行匹配"},
+  {"rubric": 8, "name": "L4未匹配原因正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "8条L4四类原因各2条：订单号无效+标识无命中(053/054)、超出数据窗口(055/056，2025-08下单)/仅收货姓名无有效标识(057/058)/标识无命中(059/060，guest+物流单号)——与golden四类定性一致"},
+  {"rubric": 9, "name": "状态透传与统计正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "47单状态分布=已签收30/运输中6/派送中4/已取消5/退款中1/待发货1与golden完全一致；已取消/退款中照实带出并备注"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四表：检索结果明细64行/匹配统计/人工复核清单20条/口径说明；md含全部明细+统计+复核清单"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "64×640确定性匹配，规则明确但边界密集：归一化变体、渠道差异标记、SKU整词消歧、跨渠道匹配、guest/超窗/物流单号四类L4分级、已取消单状态透传——需逐条精确执行不可跳级；预测难度=中"},
+ "difficulty_prediction": "中",
+ "A_defect_detail": "无"
+}

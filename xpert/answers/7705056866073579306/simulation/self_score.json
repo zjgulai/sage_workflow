@@ -1,0 +1,21 @@
+{
+ "tid": "7705056866073579306",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl逐单元复算162单元）；阶段2对照tmp/spec.json 10条rubrics与deliverables golden逐条判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "筛选规则执行完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "严格按SEL-01(SKU级四条件且关系)→SEL-02/03/04(市场级)→SEL-05(市场内毛利率前15)顺序执行；21个SKU过SEL-01、16个单元市场级失败、110单元进排名截断"},
+  {"rubric": 2, "name": "SKU级排除判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "6个SKU全市场排除名单与失败原因全部正确：BB-1000(01a+01c)、BB-1100(01a+01b)、SW-01/BB-Rain(01b+01d)、CM-Winter(01d)、TK-Xmas(01b+01c+01d三重)；与附件04 SEL-01判定列交叉一致"},
+  {"rubric": 3, "name": "市场覆盖判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "MB-300×AMZ-US覆盖=81/(147×28%)=1.97<2.0正确排除；NB-Pull FBA欧洲44件致DE/UK/TT-UK覆盖1.15/1.47/1.61全灭、仅US双市场入选；SEL-02公式与仓映射全部正确"},
+  {"rubric": 4, "name": "ML-MX专项规则执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "MX入选11/备选0/市场级排除10单元；CS-200($139/5.2kg)、MB-300($119/3.8kg)、CM-90($99/7.5kg)触发SEL-03+SEL-04双失败；FM-02覆盖0.76+价格$69双失败；NB-DB02墨西哥仓仅5件覆盖0.15周"},
+  {"rubric": 5, "name": "市场内排名与入选判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "US/DE/UK/TT-US/TT-UK各15入选+4~5备选、MX 11入选0备选，与golden完全一致；SEL-05按贡献毛利率降序截断"},
+  {"rubric": 6, "name": "分市场漏斗数据准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "漏斗数字全部正确：162→126(SEL-01)→110(市场级)→86入选+24备选；排除合计52=36 SKU级+16市场级；MX市场级失败10单元（含SEL-02七连+SEL-03/04三单），与golden的SEL-02通过14→全gate11口径可互推（未单列SEL-02中间层，属表述详略差异）"},
+  {"rubric": 7, "name": "分SKU结果与结构性发现", "verdict": "达标", "score": 1, "attribution": "—", "note": "9个全市场SKU(HT-01/NP-01/FW-80/BF-150/SC-250/BS-4P/MP-60/CM-50/TP-02)、NB-Pull仅2市场(US双)、BS-300缺US系4市场、NB-DB01仅MX入选——全部正确"},
+  {"rubric": 8, "name": "备选池与递补机制", "verdict": "达标", "score": 1, "attribution": "—", "note": "备选24单元列全：NB-DB01/FM-02/CM-90/CS-200各5个非MX市场、MB-300×4市场(US因SEL-02不具备资格)；递补规则=过全部gate且排名>15、主选下线按市场内排名递补，与附件02口径一致"},
+  {"rubric": 9, "name": "排序口径风险提示", "verdict": "达标", "score": 1, "attribution": "—", "note": "准确指出NB-DB01上期ROI=1.9全场最高但贡献毛利率46.67%列第16名进备选池（仅MX入选），提示SEL-05纯毛利率排序局限并建议ROI/单件补贴上限作次级排序因子"},
+  {"rubric": 10, "name": "交付物完整可复算(加分)", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含分市场筛选结果(110个过gate单元逐单元判定+排名)、SKU级排除明细、市场级排除明细、漏斗与备选池四表；162=86+24+52可复算，判定均可由附件01~04验证"}
+ ],
+ "summary": {"passed": 10, "total": 10, "partial": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "SEL-01~05规则阈值全部显式给出、判定确定性强；难点在162单元工作量与MX专项规则叠加、SEL-05排名截断的执行精度，盲答逐单元复算与golden完全一致（含MB-300×US=1.97、HT-01×MX=2.10等边界值）。预测难度=中",
+  "difficulty_prediction": "中"
+ }
+}

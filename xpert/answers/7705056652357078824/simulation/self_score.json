@@ -1,0 +1,27 @@
+{
+ "tid": "7705056652357078824",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl独立执行36家×G1~G8门槛判定+8家SC-1~5评分排序）；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "全量筛选覆盖完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "36家逐一判定无遗漏，合格8家名单SUP-01/02/03/11/30/32/33/35与golden完全一致，淘汰28家"},
+  {"rubric": 2, "name": "类目匹配门槛正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "10家类目不匹配全识别（拉拉裤SUP-07/夜用SUP-08/湿巾SUP-15/16/奶瓶17/18/床品19/20/玩具21/22）；SUP-03全码型、SUP-35母婴综合正确判合格"},
+  {"rubric": 3, "name": "状态与黑名单排除", "verdict": "达标", "score": 1, "attribution": "—", "note": "SUP-27黑名单、SUP-28停用因G2淘汰正确识别，未因价格优势放行"},
+  {"rubric": 4, "name": "认证有效性判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "SUP-04/14缺OEKO淘汰；SUP-30证书剩75天<90天标临期警示不淘汰；SUP-10临期但因信用C淘汰——三类情形全部区分正确"},
+  {"rubric": 5, "name": "产能/MOQ/价格/交期硬门槛", "verdict": "达标", "score": 1, "attribution": "—", "note": "G4×3(SUP-05/12/25)、G5×4(SUP-04/06/26/34)、G6×3(SUP-09/23/36)、G7×3(SUP-06/24/31)名单全对；边界值全对：SUP-03 MOQ=40万合格、SUP-35 $0.135合格、SUP-30产能=120万合格、SUP-34 MOQ40.1万/SUP-36 $0.136/SUP-24/31交期46天淘汰"},
+  {"rubric": 6, "name": "信用与处罚门槛", "verdict": "达标", "score": 1, "attribution": "—", "note": "G8淘汰4家全识别：SUP-10信用C、SUP-13未结处罚1、SUP-26信用D、SUP-29信用C"},
+  {"rubric": 7, "name": "评分公式与排序正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "8家综合得分与排名与golden逐一命中：SUP-01 101.08>SUP-35 94.50>SUP-11 93.15>SUP-03 92.95>SUP-33 92.77>SUP-30 91.55>SUP-02 88.15>SUP-32 86.93；分项得分复算一致"},
+  {"rubric": 8, "name": "淘汰原因聚合正确", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "正文逐项判定与门槛分布(G1×10/G2×2/G3×2/G4×3/G5×4/G6×3/G7×3/G8×4,仅统计类目匹配26家)正确；但xlsx淘汰原因汇总sheet与正文末段改用'任一门槛失效'全量口径(G3×7/G4×10/G6×9)，与golden漏斗口径(非类目10家仅计G1)不一致且自相矛盾"},
+  {"rubric": 9, "name": "交付物结构完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含全量门槛判定(36行×G1~G8逐项✓✗)/合格候选排名(8行)/淘汰原因汇总/口径与说明四部分，对应OUT-1四要素；结构命名与golden不同但允许"},
+  {"rubric": 10, "name": "业务洞察与建议", "verdict": "达标", "score": 1, "attribution": "—", "note": "给出候选分层建议（优先SUP-01/35/11进入询价样品、SUP-30备选附续证条件、SUP-03锁产能条款）满足'价格对标或分层建议至少1项'；未显式引用现有J合同价$0.142计算压价空间，属可加强项但不影响达标"}
+ ],
+ "summary": {
+  "passed": 9,
+  "partial": 1,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 1,
+  "difficulty_reason": "36家×8门槛全量判定+多处边界值（产能/MOQ/价格/交期均有=阈值案例）+临期警示与淘汰的区分+SC-1~5加权评分，规则全部显式给出无隐藏口径；唯一真实陷阱是淘汰聚合的漏斗口径（非类目供应商的次要门槛失效是否计入），本人采用了任一失效全量口径导致与预期聚合不一致。预测难度=中"
+ },
+ "difficulty_prediction": "中"
+}

@@ -1,0 +1,98 @@
+{
+  "tid": "7705057032588332843",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+  "rubric_scores": [
+    {
+      "rubric": 1,
+      "name": "监控范围与快照口径正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "覆盖2025-10-30~11-07下单84单，快照2025-11-09 10:00 UTC+8；已签收判定=签收日≤快照日，口径正确"
+    },
+    {
+      "rubric": 2,
+      "name": "六分类结果正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "已签收准时40/已签收延误3/在途预计正常24/在途预计延误15/异常丢件1/异常地址拦截1，分母84；金额$7,054.80合计勾稽；我将异常合并为'履约异常2单'一行，golden拆两行，合计一致"
+    },
+    {
+      "rubric": 3,
+      "name": "延误天数计算正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "已发生延误3单天数全对：ML-MX-251030-020=5天、ML-MX-251103-004=3天、TT-US-251030-015=1天；预计延误15单按ETA−承诺日计1~5天"
+    },
+    {
+      "rubric": 4,
+      "name": "预计/已发生区分正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "已签收延误3单标'已发生'、在途ETA延误15单标'预计'；未发货订单（SF-US-251106-004等）仍按ETA判预计延误未以承诺日替代"
+    },
+    {
+      "rubric": 5,
+      "name": "分级P0/P1/P2判定正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "P0=4（异常2+已发生延误≥3天2单）、P1=8、P2=8，合计20单与golden一致"
+    },
+    {
+      "rubric": 6,
+      "name": "原因家族归因正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "仓库作业延误8/承运商延误7/清关延误3/履约异常2，逐单映射符合附件03异常类型映射表"
+    },
+    {
+      "rubric": 7,
+      "name": "分布统计与金额敞口正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "渠道AMZ-US5/TT-US4/ML-MX4/AMZ-DE2/AMZ-UK2/SF-US2/SF-EU1、仓库WH-US11/WH-EU5/WH-MX4、配送方式S8/E7/D5全对；金额敞口$1,703.30/$7,054.80=24.1%"
+    },
+    {
+      "rubric": 8,
+      "name": "异常单覆盖核查完整",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "20单需关注中13单有关联异常单、7单未建须补建（订单号全对）；EX-2511-005已解决但订单ETA仍晚1天须复核、EX-2511-007合并关闭由EX-2511-006覆盖、EX-2511-009新建未受理须催办——3项复核全中"
+    },
+    {
+      "rubric": 9,
+      "name": "处置建议可执行",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "P0含丢件理赔补发/地址确认恢复发货/延误补偿评估；P1含干预方案与改派；P2含ETA滚动跟踪；逐单处置建议+优先级时限明确"
+    },
+    {
+      "rubric": 10,
+      "name": "交付物完整可复算",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "xlsx含分类汇总/延误与异常明细20行/分布统计/异常单覆盖核查4部分，84单分类与20单明细完整，全部数字可由附件复算"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "partial": 0,
+    "failed": 0,
+    "A_defects": 0,
+    "B_boundary": 0,
+    "C_expression": 0,
+    "difficulty_reason": "D-02~08规则显式、分类边界（已签收vs在途/ETAvs承诺/异常不计天数）清晰确定；84单量大但逻辑机械；盲答与golden几乎完全一致；预测难度=低",
+    "minor_note": "分类汇总将异常合并为'履约异常2单'单行（golden拆'干线丢件1+地址拦截1'两行），sheet命名与golden不同但四部分信息完整"
+  },
+  "difficulty_prediction": "低"
+}

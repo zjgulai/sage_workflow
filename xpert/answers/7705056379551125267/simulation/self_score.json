@@ -1,0 +1,20 @@
+{
+ "tid": "7705056379551125267",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定。曾修正交付物列索引错误(现货/库龄列)后全部数字与golden一致",
+ "rubric_scores": [
+  {"rubric": 1, "name": "月度滚动供需核算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "M1缺口7个SKU与golden完全一致：CM-90缺606/SC-250缺498/BB-1000缺473/NB-Pull缺313/TK-Xmas缺300/TK-100缺281/BS-300缺107；12月缺口15个"},
+  {"rubric": 2, "name": "Q4在手供给与覆盖率计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q4需求合计39,820、供给28,669、覆盖72.0%；分级满足4/预警4/缺口11/超配1"},
+  {"rubric": 3, "name": "覆盖率分级判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "边界全对：BF-150=0.899预警、MB-300=0.802缺口、BS-4P=1.454满足、FW-80=1.744超配"},
+  {"rubric": 4, "name": "补货建议公式与MOQ执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "15个<1.0 SKU建议追加合计12,500件与golden一致；MB-300缺口234→250、HT-01缺口176→200、TK-Xmas缺口800→800示例正确"},
+  {"rubric": 5, "name": "产能受限SKU识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "5个受限SKU全对：BB-1000建议1,200仍缺173/NB-DB02建议500仍缺416/SC-250建议1,400仍缺328/CM-90建议1,800仍缺226/TK-100建议1,400仍缺261"},
+  {"rubric": 6, "name": "超配SKU处置正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "FW-80供1,552/需890=1.744>1.5标记库存风险+库龄16%>15%加注；不追加+延后在途+清库建议"},
+  {"rubric": 7, "name": "季节性SKU单列处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "TK-Xmas(0.6缺口/追加800)+CM-Winter(0.923预警/追加200)单列并提示2026Q1去化风险"},
+  {"rubric": 8, "name": "大促窗口分类执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "76条在途分类合计：双11+黑五890件/仅圣诞3,415件/赶不上275件/杭州仓2,630件与golden一致；NB-DB01墨西哥批次ETA11-20>截止11-05错过黑五已识别"},
+  {"rubric": 9, "name": "交付物结构完整可复算", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "xlsx四表(供需汇总含月度滚动列/补货建议/季节性SKU/在途批次分类)20个SKU齐全数字可复算；但缺独立'口径说明'表与单列'超配与风险'表，月度滚动嵌于主表而非独立明细"},
+  {"rubric": 10, "name": "月度缺口与Q4缺口勾稽", "verdict": "达标", "score": 1, "attribution": "—", "note": "已补勾稽验证：BB-1000 473+900=1,373=Q4缺口；识别MB-300/HT-01/BF-150/FM-02/CM-Winter等11月可周转12月新缺口SKU"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "20SKU×月度滚动+覆盖率分级+MOQ/产能约束+在途窗口分类多步确定性计算；规则SC-01~09全显式；关键数字(39,820需求/28,669供给/12,500追加/5受限SKU/890-3415-275-2630窗口分类)与golden完全一致。唯一扣分为xlsx表结构未拆分为golden的六表。预测难度=高"},
+ "difficulty_prediction": "高"
+}

@@ -1,0 +1,21 @@
+{
+ "tid": "7705056741494443817",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl对686笔退款+436户档案逐规则复算）；阶段2对照10条rubrics与deliverables golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "RF-01仅退款高频判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "恰好3户CUS-D01(4笔)/D02(3笔)/D03(3笔)，仅退款口径未混入退货退款，涉及金额188.00与golden一致"},
+  {"rubric": 2, "name": "RF-02退款占比超阈判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "3户E01(66.69%)/E02(71.94%)/I01(65.32%)，占比>50%且10月≥2笔双条件；37户占比>50%但10月<2笔正确排除"},
+  {"rubric": 3, "name": "RF-03退货物流异常判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "34笔=未签收23+异常签收11，金额1,672.87；已签收381/运输中33/仅退款不适用均正确排除"},
+  {"rubric": 4, "name": "RF-04高比例仅退款判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "11笔=F20~F29系列10笔+I01仅退款210USD(96%)1笔，金额1,899.89；4笔≥150但比例<90%边界正确排除"},
+  {"rubric": 5, "name": "RF-05同址多号识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "仅AD-GRP-9001(G01~G04共6笔/64.71)触发；AD-GRP-9002(3笔)/9003(3笔)因合计<4笔正确排除，双条件均验证"},
+  {"rubric": 6, "name": "RF-06/RF-07单笔判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "RF-06=13笔<24h/606.95(最短4h，23h边界不触发)；RF-07=3笔I01×2(295+210)+I02×1(420)/925.00；14户高风险<200正确排除"},
+  {"rubric": 7, "name": "RF-08历史处置再犯", "verdict": "达标", "score": 1, "attribution": "—", "note": "8户J01~J08名单内10月均有退款/158.63；J09~J12无退款正确排除；J03原处置冻结者单独标P0"},
+  {"rubric": 8, "name": "去重与处置分级", "verdict": "达标", "score": 1, "attribution": "—", "note": "去重后单笔56笔(合计4,626.75USD)/客户18户，61命中实例5笔双命中；P0~P3按附件05处置序(冻结>合并>限制/审核>观察>核实)映射，与golden分级命名不同但逻辑一致(rubric允许)"},
+  {"rubric": 9, "name": "边界案例核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "覆盖8类边界：RF-01不足3笔、RF-02占比高但10月<2笔(含B001占比96.38%但0笔)、RF-03已签收/运输中、RF-04比例<90%四笔、RF-05两组<4笔、RF-06≥24h、RF-07高风险<200共14户、RF-08名单内无退款J09~J12"},
+  {"rubric": 10, "name": "交付物完整可复算（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "5表：规则命中汇总/客户级异常清单18户/单笔级异常清单56笔/边界案例核验；客户清单含命中规则+证据字段+处置建议+分级时限，单笔清单含命中规则+证据+动作"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "RF-01~08阈值全部显式，无需业务推断；难点仅在686笔×436户的聚合计算量与多命中去重，数据为合成植入案例(D/E/G/I/J系列)边界清晰；唯一自由度是P0~P3分级映射(规则未给P级定义)，按附件05处置序自洽映射即可；预测难度=中",
+  "A_defect_detail": "无。注：golden分级将RF-03暂缓列P2、RF-02/06/08列P3，与附件05处置序(列入观察>核实物流)存在轻微张力，但rubric明示允许分级命名不同故不构成缺陷"},
+ "difficulty_prediction": "中"
+}

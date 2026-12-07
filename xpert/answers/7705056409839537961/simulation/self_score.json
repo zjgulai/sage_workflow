@@ -1,0 +1,20 @@
+{
+ "tid": "7705056409839537961",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "方案目标GMV口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "近90天$176,710.80×1.25=$220,888.50，与golden一致"},
+  {"rubric": 2, "name": "SKU范围过滤正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "22个SKU=近90天有采购且供货中；BB-Rain停售与4个未采购出行大件均排除"},
+  {"rubric": 3, "name": "目标金额分配权重正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "w=近90天占比×类目系数归一化；NB-DB01=$37,461.03/NB-DB02=$29,624.15/BS-300=$15,508.92/CM-90=$5,025.83与golden一致"},
+  {"rubric": 4, "name": "建议数量取整正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "箱规整数倍+MOQ档(5/24/48)取整；NB-DB01未截断6,384包、CM-90 MOQ=5张、PT-03 MOQ=24台正确"},
+  {"rubric": 5, "name": "可售ATP校验与截断正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "5个截断SKU(NB-DB01→3,120/NB-DB02→2,256/NB-Pull→1,728/FW-80→5,040/CM-90→24)与上限值全对"},
+  {"rubric": 6, "name": "价格与商务条款正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PL-2025Q4牌价不折扣、Q4返利2%挂账、≥$20,000补$500、Net45美元结算"},
+  {"rubric": 7, "name": "交付排期与时效正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "CM-90唯一大件须11-20前下单海运12月上旬到仓；其余中小件11-25前；逾期转2026-01档期"},
+  {"rubric": 8, "name": "关键SKU明细可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "行金额抽查全对：NB-DB01 $18,408.00/NB-DB02 $16,017.60/BS-300 $15,518.40/FW-80 $14,616.00/NB-Pull $13,305.60"},
+  {"rubric": 9, "name": "方案总额与目标差异说明", "verdict": "达标", "score": 1, "attribution": "—", "note": "$175,320.00 vs 目标$220,888.50，差额$45,568.50明确归因5个SKU ATP×60%截断顺延"},
+  {"rubric": 10, "name": "交付物结构完整可复算", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "golden为五表(总览/SKU明细/价格条款/交付排期/口径说明)，盲答为三表——价格条款并入总览、排期并入截断说明、无独立口径说明表；22行明细与数值全对但表结构不完整"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "SP-01~08规则显式、计算链确定（目标GMV→权重→目标金额→箱规/MOQ取整→ATP截断），全部关键金额与golden逐分一致；唯一扣分为交付物表结构未拆分为五表。预测难度=中（多步计算但全确定）"},
+ "difficulty_prediction": "中"
+}

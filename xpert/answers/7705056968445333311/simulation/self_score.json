@@ -1,0 +1,101 @@
+{
+ "tid": "7705056968445333311",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt.txt+attachments/（openpyxl逐表核查27ERP记录×40条Active刊登，QM-01~07+A01~A16字典全规则链）；阶段2对照tmp/spec.json 10条rubrics与deliverables golden判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "完整执行QM-01~QM-07全部规则",
+   "verdict": "部分达标",
+   "score": 0.6,
+   "attribution": "B",
+   "note": "27 SKU全覆盖、五个核查维度均执行且内部计数自洽；但规则适用过宽：将A10'；分隔'严格化判'CPC+CE'+'为QM-05违规21项（golden视为可接受别名0项）、把ERP表无颜色款式列判CM-Winter缺失、把A02主键大小写与包装尺寸cm量级列为缺口——实际检出59项 vs golden 25项，误报34项"
+  },
+  {
+   "rubric": 2,
+   "name": "类目归属错误识别",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "MB-300二级类目安全座椅→提篮识别正确，给出商品实质依据并引用历史异常2025-10-20"
+  },
+  {
+   "rubric": 3,
+   "name": "平台要求缺失识别",
+   "verdict": "部分达标",
+   "score": 0.7,
+   "attribution": "B",
+   "note": "golden 5项平台P0全部命中（BB-1000 US缺CPC+EU缺CE、BB-1100缺CPC、BB-Rain缺CPC、TP-02缺FDA）；但误报5项：TP-02另判缺CPC（golden健康类仅FDA）、FM-02/PT-03 BPA-free=N判US喂养类违例（golden视N为已填值）、BF-150/TK-Xmas按ERP侧判缺CE（golden按刊登持证判定QM-01）"
+  },
+  {
+   "rubric": 4,
+   "name": "跨系统不一致识别",
+   "verdict": "达标",
+   "score": 0.8,
+   "attribution": "B",
+   "note": "golden 6项QM-02全部识别且重量差值计算正确（NB-DB01 16.7%、CM-90 90%）；多报SW-60月龄（ERP'1-3岁'vs刊登'12-36月'归一后等价，golden明确不构成跨系统缺陷）"
+  },
+  {
+   "rubric": 5,
+   "name": "类目必填缺失分级",
+   "verdict": "达标",
+   "score": 0.8,
+   "attribution": "B",
+   "note": "golden 5项在售P0必填缺失全部识别且P0分级正确（BS-300产地+包装/CM-50规格/TK-100小零件/PT-03月龄）；多报CM-Winter颜色款式——ERP导出无A16列，golden未计为缺口"
+  },
+  {
+   "rubric": 6,
+   "name": "枚举规范化识别",
+   "verdict": "部分达标",
+   "score": 0.6,
+   "attribution": "C",
+   "note": "golden 7项枚举缺陷全部识别（CS-200月龄+材质/FM-02'6-36月'/SW-60/SW-01月龄/HT-01材质/CM-Winter产地）；但归一值多为笼统表述（'枚举归一''岁/个月→月'），仅CM-Winter给出'中国'，未给出12-36月/0-6月/混纺等具体目标值；另21项'+'分隔符误报"
+  },
+  {
+   "rubric": 7,
+   "name": "数值异常识别",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "CM-90单件重量75000g超5-2500g区间判QM-06 P1正确；与Amazon US刊登7500g不一致的QM-02层亦识别，双层缺陷齐全"
+  },
+  {
+   "rubric": 8,
+   "name": "统计口径量化",
+   "verdict": "达标",
+   "score": 0.9,
+   "attribution": "—",
+   "note": "分级统计与缺口明细内部完全一致，百分比均带分母（18/27、21/27、5/27、40条刊登）；按规则分布可复算；唯总量口径与golden差异源于规则误判已在各条扣分"
+  },
+  {
+   "rubric": 9,
+   "name": "整改优先级与交付完整",
+   "verdict": "部分达标",
+   "score": 0.7,
+   "attribution": "B",
+   "note": "缺口明细/分级统计/优先级清单/零缺口清单/回写建议五要素齐全，QM-07排序（P0>P1>P2→渠道曝光，库龄数据缺失已声明）执行正确；但回写方向对BF-150/TK-Xmas判反——golden为'以渠道实际持证为准回写ERP（EU已持CE）'，盲答为'先ERP补CE再统一'，QM-02默认'以ERP为准'存在持证例外未识别"
+  },
+  {
+   "rubric": 10,
+   "name": "治理洞察与改进建议（加分项）",
+   "verdict": "未达标",
+   "score": 0.2,
+   "attribution": "C",
+   "note": "仅有优先级梯队描述，无≥2条有数据支撑的归因分析与流程改进建议（如'+'分隔符批量治理、认证补办流程、ERP导出字段缺失A16等）"
+  }
+ ],
+ "summary": {
+  "passed": 7.3,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 4,
+  "C_expression": 2,
+  "difficulty_reason": "27SKU×40刊登全量核查+QM-01~07多层规则+枚举归一+跨系统比对，规则文本明确但存在多处解释歧义（分隔符口径/QM-01评估基准/回写方向例外）；预测难度=3/5",
+  "a_defects_found": [
+   "观察项：A10认证格式';分隔'与ERP实际'CPC+CE'分隔符不一致——字典格式列与清洗规则列未明确'+'是否为合法别名，golden按可接受别名处理，盲答按严格格式判违规，属规格歧义",
+   "观察项：A16颜色款式为服饰类必填但附件01 ERP导出无该列——字段级缺失与值级缺失的判定边界未在QM-04中明确",
+   "观察项：QM-07第三排序键'库龄风险'在附件01~05中无任何库龄数据源，规则引用了不存在的数据"
+  ],
+  "b_boundary_notes": "QM-01评估基准（ERP值 vs 刊登值）、QM-02回写方向的持证例外、TP-02健康类CPC/FDA适用关系、BPA-free=N是否违例、SW-60月龄归一后一致性——5处规则解释边界导致过杀/漏杀"
+ }
+}

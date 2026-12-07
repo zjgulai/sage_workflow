@@ -1,0 +1,20 @@
+{
+  "task_id": "7705057876779306761",
+  "simulator": "SWE-2 Max（模拟盲答，非真实豆包2.1Pro输出）",
+  "method": "仅使用 attempt_input/prompt.txt 与 attachments/ 盲答，对照 tmp/spec.json rubrics 评分",
+  "rubric_scores": [
+    {"idx": 1, "name": "达成率计算正确", "verdict": "达标", "note": "5店日/累计达成率全部正确，分母明确"},
+    {"idx": 2, "name": "折扣执行核查正确", "verdict": "达标", "note": "8折SKU触底价口径与清仓合规判定正确"},
+    {"idx": 3, "name": "SKU状态排除核查", "verdict": "达标", "note": "6处冻结/下架SKU成交全部识别"},
+    {"idx": 4, "name": "异常事件定级", "verdict": "达标", "note": "严重7/一般2定级正确"},
+    {"idx": 5, "name": "底价违规识别", "verdict": "达标", "note": "3处低于底价成交全部识别"},
+    {"idx": 6, "name": "活动时段核查", "verdict": "达标", "note": "LA提前9折识别为严重"},
+    {"idx": 7, "name": "门槛口径核查", "verdict": "达标", "note": "清仓计门槛定一般、清仓折扣不误判"},
+    {"idx": 8, "name": "门店评级", "verdict": "达标", "note": "CD优/其余差，时限正确"},
+    {"idx": 9, "name": "报送时效核查", "verdict": "达标", "note": "SEA逾期识别定一般"},
+    {"idx": 10, "name": "交付物结构完整", "verdict": "部分达标", "note": "交付物为3表（总览/异常清单/整改），缺独立折扣执行核查sheet，逐SKU折扣率比对在正文表格呈现"}
+  ],
+  "summary": {"达标": 9, "部分达标": 1, "不达标": 0},
+  "attribution": {"A_题目缺陷": 0, "B_能力边界": 0, "C_表达问题": 1},
+  "note": "C类：交付物sheet拆分粒度不如golden，折扣核查未单列sheet，属表达/组织问题"
+}

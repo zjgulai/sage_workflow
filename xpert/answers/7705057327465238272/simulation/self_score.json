@@ -1,0 +1,30 @@
+{
+ "tid": "7705057327465238272",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+附件01~03逐条判定96条咨询意图；阶段2对照rubrics/golden/derived逐条比对。交付物4 sheet：标注明细96行/分布统计/一致性自检27组/口径说明。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "口径与范围正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "96条全覆盖、8类C1~C8编码正确、IT-09优先级C3>C2>C1>C6>C4>C5>C7>C8引用一致；未自创类别、C8单列"},
+  {"rubric": 2, "name": "C1物流意图判定正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "C1=18条与golden一致；'Do you ship to Canada'(10075)售前配送范围正确归C8未误入C1；已下单延误/轨迹停滞/签收类全归C1"},
+  {"rubric": 3, "name": "C2退换货意图判定正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "C2=15条与golden一致；退货/换货/退款申请/退货标签/退款流程全归C2；重复扣款(10022)归C6未误判C2，与golden一致"},
+  {"rubric": 4, "name": "C3质量安全意图判定正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "C3=13条与golden一致；化学气味(10010/10025/10071)/错发(10024/10034/10100)/破损(10020/10072/10078)/安全担忧(10047/10051/10073)含订单号仍判C3，优先级正确"},
+  {"rubric": 5, "name": "C4/C5商品与价格意图判定正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "C4=14条(尺码/材质/保修/版本差异)、C5=11条(折扣/套装/比价/调价)与golden一致；price adjustment归C5价格异议未误判C6"},
+  {"rubric": 6, "name": "C6/C7订单账号意图判定正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "C6=10条(取消/地址变更/支付失败/重复扣款)、C7=8条(登录/密码/GDPR/删除/锁定)与golden一致；can't login归C7、charged twice归C6边界正确"},
+  {"rubric": 7, "name": "C8其他与复核判定正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "C8=7条(好评3/催办3/售前配送范围1)与golden一致；复核标记=是共7条全部C8，未漏标"},
+  {"rubric": 8, "name": "复合意图与次意图正确", "verdict": "部分达标", "score": 0.7, "attribution": "B",
+   "note": "主意图96/96全对；次意图命中11/13条复合——漏判INQ-10097与INQ-10115的C8次意图：两条均含'Thanks anyway, really appreciate the help!'客套语，golden将其计为C8次意图，我按'非实质诉求'未标次意图；其余11条复合(C3+C5/C6/C4/C1、C2+C5、C1+C7/C6/C8、C6+C5、C5+C8)次意图编码与优先级全部正确。客套语是否构成次意图属规则边界判断"},
+  {"rubric": 9, "name": "分布统计与交叉正确", "verdict": "部分达标", "score": 0.8, "attribution": "B",
+   "note": "八类数量与占比(18/15/14/13/11/10/8/7)、复核7条、语言EN79/ES12/DE5、渠道×意图交叉均正确；唯复合意图数报11条(11.5%)与golden 13条(13.5%)不符——同一根因(漏2条C8次意图)"},
+  {"rubric": 10, "name": "一致性与边界自检", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "27组同模板记录判定一致；ES/DE与EN同标准未降级C8；订单号/物流单号未作意图证据；无同文本异判(10066/10121无客套语单C5、10097/10115含客套语我亦单C5——文本有差异故不构成同文本异判，但与golden对客套语的次意图口径不同)"}
+ ],
+ "summary": {"passed": 8, "total": 10, "partial": 2, "A_defects": 0, "B_boundary": 2, "C_expression": 0,
+  "difficulty_reason": "96条多语言跨渠道NLP标注，8类体系+复合优先级+次意图标注+复核规则需逐条语义判定；主意图96/96全对，唯'客套语致谢是否构成C8次意图'这一细粒度边界漏判2条(INQ-10097/10115)。预测难度=中"},
+ "difficulty_prediction": "中"
+}

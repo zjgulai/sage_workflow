@@ -1,0 +1,21 @@
+{
+ "tid": "7705056565635829544",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "损耗率计算口径", "verdict": "达标", "score": 1, "attribution": "—", "note": "10月全仓实物88,134/3,960,000=2.23%、综合(88,134+12,500)/3,960,000=2.54%、9月1.50%，分母=出库成本且已标注"},
+  {"rubric": 2, "name": "分仓损耗率与环比", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "8个分仓损耗率与环比(+0.73pp全仓)全部正确；但未显式结合业务模式解释分仓差异(杭州自营0.57% vs FBA海外仓高损耗)，根因段只聚焦FBA三仓"},
+  {"rubric": 3, "name": "LR规则命中判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "LR-01~08逐条判定：美西综合3.21%/墨西哥3.46%红、LR-03三仓、LR-04三仓、LR-05盘亏46.1%、LR-06环比、LR-07六项超期、LR-08扣款+72~88%均命中"},
+  {"rubric": 4, "name": "损耗类型结构分析", "verdict": "达标", "score": 1, "attribution": "—", "note": "盘亏46.1%第一大、退货23.7%次之；TOP SKU NB-DB01 13,920/BB-1000 7,740/NB-Pull 6,970金额与golden一致"},
+  {"rubric": 5, "name": "损耗根因归因", "verdict": "达标", "score": 1, "attribution": "—", "note": "覆盖盘亏(备货期盘点+覆盖率下降)/退货洪峰/扣款未分类/内部异常积压/高值运输破损/墨西哥受潮6类机制性归因"},
+  {"rubric": 6, "name": "防损措施制定", "verdict": "达标", "score": 1, "attribution": "—", "note": "7项措施(N-01~07)≥6项，责任人/期限/预期效果/验证方式字段完整，覆盖盘亏/退货/扣款/内部/运输/仓储主要根因；错发漏发与过期清仓占比小未单列"},
+  {"rubric": 7, "name": "历史措施衔接评估", "verdict": "达标", "score": 1, "attribution": "—", "note": "明确M-01~08执行中且有效0.1~0.7pp但对备货期盘点+退货洪峰场景覆盖不足，LP为增量不替代"},
+  {"rubric": 8, "name": "KPI与复盘机制", "verdict": "达标", "score": 1, "attribution": "—", "note": "次月目标实物≤2.0%/综合≤2.5%较10月改善(允许目标区间不同)；月度5日前核算+10日复盘会+红色预警48h专项，机制完整"},
+  {"rubric": 9, "name": "口径边界与例外", "verdict": "达标", "score": 1, "attribution": "—", "note": "平台扣款仅计综合率已声明；杭州仓仅纳入常规KPI未叠加措施；待查案件按状态计入金额但单列案件管理未重复计收益"},
+  {"rubric": 10, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四表(损耗率核算/LR判定/10月结构TOP/措施与KPI)齐全，数值可由183行台账复算"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "183行台账聚合+8条LR规则+多分母口径+LR-05/07/08边界判断，数据量大且规则间有口径细节(LR-05分母粒度、LR-07仅月粒度推30天、LR-08零基数)；预测难度=中",
+  "a_defect_note": "无实质A类缺陷；轻微观察：LR-05'当月实物损耗合计'未指明仓级或全仓粒度(两口径结论一致均触发盘亏>40%)，LR-07'超30天'需从月粒度数据推断(9月案件至10-31均>30天无歧义)"},
+ "difficulty_prediction": "中"
+}

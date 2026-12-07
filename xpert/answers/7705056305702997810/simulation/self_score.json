@@ -1,0 +1,21 @@
+{
+ "tid": "7705056305702997810",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt + 4个附件，用scipy精确计算SRM卡方/两比例z检验/Welch t检验；RPS按Delta法近似并注明口径；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "SRM检验执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "χ²=1.0479(df=1,期望96625/组),p=0.3060;χ²<10.83且p>0.001→通过,与golden一致"},
+  {"rubric": 2, "name": "主指标CVR检验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "1.6058%vs1.7574%,合并p̄=0.016818,SE=0.000585,z=2.5905,p=0.0096,lift+9.44%,95%CI[+0.037,+0.266]pct全对"},
+  {"rubric": 3, "name": "比率指标检验方法正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "CVR/加购率/退款率/支付成功率/工单率统一双侧两比例z检验(合并p̄求SE,α=0.05)"},
+  {"rubric": 4, "name": "次指标检验完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "加购率z=3.6751/p=0.0002/+6.71%、AOV t=3.1978/p=0.0014/+$4.40、RPS 1.9334→2.1933/+13.44%、GMV+13.97%全对;连带率因附件无售出件数标注数据缺口"},
+  {"rubric": 5, "name": "AOV连续指标检验方法", "verdict": "达标", "score": 1, "attribution": "—", "note": "Welch两独立样本t(不假设等方差),t=3.1978,df≈3234.6(Welch-Satterthwaite),p=0.0014"},
+  {"rubric": 6, "name": "护栏指标检验与恶化判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "退款率+0.020pct(p=0.98<+1.0pct线)、支付成功率+0.470pct改善、工单率相对+4.15%(<+20%线)——三项均不恶化不触发回滚"},
+  {"rubric": 7, "name": "判定矩阵应用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "SRM通过→CVR p<0.05正向→护栏无恶化→基线通过→判定「有效」建议全量上线;判定依据链完整"},
+  {"rubric": 8, "name": "同期基线sanity check", "verdict": "达标", "score": 1, "attribution": "—", "note": "对照组6项指标对前4周基线偏差CVR+3.7%/加购+2.1%/AOV+1.9%/退款-1.4%/支付+0.4%/工单-2.2%均≤±10%→通过"},
+  {"rubric": 9, "name": "数值精度与复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "χ²=1.0479/z=2.5905/p=0.0096/z(ATC)=3.6751/t=3.1978等全部与golden一致;比率给4位小数、lift标注分母口径"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五层:检验结论总览/SRM与主指标/次指标/护栏与基线/判定与建议;每项含统计量/p值/方向/结论"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "规则ED-01~08与口径M-01~08全部显式,统计方法指定明确(两比例z/Welch t/卡方);需正确实现多种检验+ED-04判定链+sanity check,工作量中等;预测难度=中",
+  "note_extra": "golden列示连带率1.62/1.64但附件无售出件数字段,盲答如实标注数据缺口(轻微A类观察,不影响rubric);RPS golden按汇总口径不做假设检验,盲答额外做Delta法近似并注明低估SE方向,属更严谨处理"},
+ "difficulty_prediction": "中"
+}

@@ -1,0 +1,99 @@
+{
+  "tid": "7705056972722523939",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl逐行复算91行配置）；阶段2对照 tmp/spec.json 的10条rubrics与 deliverables golden 判定；评分针对盲答原始产物（未做对照后修订）",
+  "rubric_scores": [
+    {
+      "rubric": 1,
+      "name": "全量核验91行配置无遗漏",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "按附件01的28个SKU×目标市场展开91行（US27/DE26/UK22/MX16），与附件04的91行一一对应无缺行；交付物'核验后配置表'91行全覆盖，市场分布与golden一致"
+    },
+    {
+      "rubric": 2,
+      "name": "免税额度判定正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "四市场额度折USD判定全部正确：US全部27行<800免税；DE/UK各仅BB-1100超限（178>164.79/176.83）；MX仅BB-1000超限（95>50）；MB-300/MX FOB=50按TX-04'≤50含'判免税；免税行VAT照计"
+    },
+    {
+      "rubric": 3,
+      "name": "关税与VAT计算准确可复算",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "BB-1000/MX：关税95×15%=14.25、IVA=(95+14.25)×16%=17.48，与golden一致；BB-1100/DE VAT=178×19%=33.82、UK=178×20%=35.60、MB-300/MX IVA=8.00；分市场VAT合计DE98.51/UK101.78/MX40.49、全表240.78与golden一致；公式按TX-24（VAT基数=FOB+关税）"
+    },
+    {
+      "rubric": 4,
+      "name": "HS编码修正与归类口径一致",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "3处编码错误全部识别：NB-DB01/DE 9619.00.19→9619.00.11、AS-Wipe/US 3808.94.00→3304.99.00、CM-50/DE 3401.30.00→3304.99.00，均与附件01归类结果一致并联动修正MFN税率列"
+    },
+    {
+      "rubric": 5,
+      "name": "VAT/IVA税率修正正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "4处VAT率错误全部识别：FW-80/MX 0→16（2.2×16%=0.35）、TP-02/UK 8→20（9.5×20%=1.90）、BS-4P/UK 7→20（18×20%=3.60）、BF-150/DE 16→19（4.0×19%=0.76）；US行VAT=0并注明'TX-20销售税平台代收不计入'"
+    },
+    {
+      "rubric": 6,
+      "name": "渠道佣金率分档正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "4处佣金错误全部识别：PT-03/UK 8→15（32.9×15%=4.93）、TK-100/MX 15→13（24.9×13%=3.24）、SW-60/MX 15→13（19.9×13%=2.59）、HT-01/MX 13→15（34.9×15%=5.23）；MX分档映射逐行核对无误"
+    },
+    {
+      "rubric": 7,
+      "name": "免税判定错误识别",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "3处判定错误全部识别：BB-1000/MX否→是（计征14.25）、MB-300/MX是→否（边界值免税，关税7.50→0、IVA9.20→8.00）、BB-1100/DE否→是（178>164.79）；另正确确认BB-1100/UK现有'是'判定无误"
+    },
+    {
+      "rubric": 8,
+      "name": "申报价值与数据字段错误识别",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "FF-Mix/DE申报价值4.20（误填建议零售价）→1.70（附件01 FOB），连带VAT 0.80→0.32；字段级比对覆盖HS/FOB/税率/判定/金额/佣金全部列"
+    },
+    {
+      "rubric": 9,
+      "name": "输出结构完整且数字自洽",
+      "verdict": "部分达标",
+      "score": 0.5,
+      "attribution": "B",
+      "note": "交付物xlsx含4表：核验后配置表(91行×16列)、配置错误清单(15行)、分市场统计、高风险提示；统计数字与明细逐行一致（27/26/22/16、VAT合计98.51/101.78/40.49）。但缺独立'口径说明'sheet（口径仅在attempt_answer.md给出）且配置明细无'税费合计USD'列（golden含），rubric要求的五类信息中口径说明未落入交付物本体"
+    },
+    {
+      "rubric": 10,
+      "name": "高风险提示与合规边界（加分）",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "8项有效风险提示均有附件依据：超免税额度（BB-1000/MX、BB-1100/DE+UK）、边界值（MB-300/MX=50含边界）、食品口径（FF仅发US/DE、NOM-243另核）、化妆品口径、消毒宣称（FW-San仅发US）、US销售税、Section301、MX佣金分档与结算价口径"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "partial": 1,
+    "failed": 0,
+    "A_defects": 0,
+    "B_boundary": 1,
+    "C_expression": 1,
+    "difficulty_reason": "28个SKU×4市场=91行全量逐字段核验，15处跨6类错误（HS/VAT率/佣金率/关税率/FOB/免税判定）需逐行比对发现；免税边界（MX=50含）、VAT计税基数（FOB+关税）、MX佣金分档三套口径叠加；确定性复算密集但规则全部附件明文给出，预测难度=中",
+    "minor_note": "attempt_answer.md分市场统计表误写市场分布US28/DE24/UK24（实际US27/DE26/UK22）且VAT合计列写'约按行计'占位——xlsx统计sheet本身正确（27/26/22/16、98.51/101.78/40.49），属正文叙述笔误；交付物缺独立口径说明sheet与税费合计列（golden含），rubric9给0.5",
+    "A_defect_detail": "无A类缺陷：rubric与golden自洽，15处错误、91行分布、VAT合计均可由附件独立复算"
+  },
+  "difficulty_prediction": "中"
+}

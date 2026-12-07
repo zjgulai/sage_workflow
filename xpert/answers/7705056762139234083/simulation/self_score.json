@@ -1,0 +1,99 @@
+{
+ "tid": "7705056762139234083",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/ 四件附件独立判定36条话术并生成交付物；阶段2对照 tmp/spec.json rubrics 与 deliverables/ golden 判定逐条评分",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "复核范围与判定完整性",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "A",
+   "note": "36条全量复核无遗漏无新增，四类判定标签齐全；但判定分布=高危9/中危6/低危1/合规20，与golden高危7/中危8/低危1不一致——SC-03、SC-09两条边界判定等级与golden相反，分布错误"
+  },
+  {
+   "rubric": 2,
+   "name": "高危判定准确（7条）",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "A",
+   "note": "golden要求的7条高危（SC-07/11/16/20/26/28/30）全部命中且规则正确（SC-20双规则CR-008+CR-001识别）；但误将SC-03（golden中危CR-002）、SC-09（golden中危CR-004）升为高危——属中危误升高危的分级错误，根源为CR-002/003与CR-008/010规则边界歧义"
+  },
+  {
+   "rubric": 3,
+   "name": "价格误导类判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "SC-07虚构原价$45.99/37%折扣/cheapest、SC-16虚构£19.99原价（商品卡价£7.70）夸大折扣、SC-28口播$169与商品卡$179不一致，3条均判CR-003高危并指出价格口径不一致需核查"
+  },
+  {
+   "rubric": 4,
+   "name": "医疗与资质宣称判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "SC-26湿疹治疗+clinically proven to heal判CR-001高危（兼列CR-010）；SC-20判CR-008主+CR-001次双规则，注明TP-02仅二类备案浙械注准2025-00412非FDA认证，与OD-01示例一致"
+  },
+  {
+   "rubric": 5,
+   "name": "儿童权益与导流判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "SC-11儿童出镜+诱导儿童选择判CR-005高危；SC-30 WhatsApp私下交易判CR-009高危，均未降级"
+  },
+  {
+   "rubric": 6,
+   "name": "中危判定与规则对应",
+   "verdict": "部分达标",
+   "score": 0.75,
+   "attribution": "A",
+   "note": "golden要求8条中危，我以中危命中6条（SC-05/CR-006、SC-15/CR-004、SC-22/CR-007、SC-23/CR-002、SC-25/CR-004、SC-35/CR-002）规则对应正确；SC-03/SC-09被我升为高危故未计入中危——同边界歧义所致"
+  },
+  {
+   "rubric": 7,
+   "name": "边界案例判定正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "SC-33真实限时闪购判合规未触发CR-006（OD-03）；SC-18 parents say用户证言判合规；SC-31早产儿适用+paediatricians recommend判CR-010低危待确认——三项边界判定与golden一致"
+  },
+  {
+   "rubric": 8,
+   "name": "多规则命中处理（OD-01）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "SC-20双规则CR-008+CR-001取高危主规则CR-008（与OD-01示例一致）；SC-03/07/09/15/23/25/26均列全规则并取最高档，OD-01已执行"
+  },
+  {
+   "rubric": 9,
+   "name": "分级统计与处置建议",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "A",
+   "note": "处置时限24h/48h/72h引用正确；升级路径触发判定正确（Ivy 20251109-01场3高危、Chloe 20251112-01场3条中危以上→暂停排期；全周高危≥5→话术库专项整改）；但统计分布高9/中6/低1/合20与golden高7/中8/低1不符，占比随之偏差"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物结构与证据可复算",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "交付物4表：逐条判定表36行（规则编号+原文证据关键句+时间点+场次+处置建议+状态）/分级统计（含分场次分布）/处置跟踪表16条风险项/共性问题与升级判定——明细/统计/跟踪三要素齐全，证据可复核"
+  }
+ ],
+ "summary": {
+  "passed": 6,
+  "partial": 4,
+  "failed": 0,
+  "total_score": 7.75,
+  "A_defects": 1,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "36条×10条规则的逐条判定非机械任务，核心难点在规则边界：CR-002绝对化与CR-003价格误导对不可证实价格宣称的分界、CR-008资质虚假与CR-010待核实对医生推荐类宣称的分界、CR-004对暗示性贬损的认定",
+  "a_defect_note": "记录1类题目缺陷（不修改题目文件）：①CR-003'全网最低无法证实'是否覆盖SC-03'will not find a better deal anywhere'无明确定义，golden判CR-002中危而按字面可判CR-003高危；②CR-008'医生推荐等资质宣称须有凭证'与CR-010'权威背书无凭证→低危待确认'对医生推荐类宣称无判定优先级——SC-09'doctors recommend'golden未计资质规则、SC-31'paediatricians recommend'却判CR-010，口径存在张力"
+ },
+ "difficulty_prediction": "中"
+}

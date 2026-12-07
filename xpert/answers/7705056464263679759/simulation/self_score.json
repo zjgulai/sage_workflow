@@ -1,0 +1,20 @@
+{
+ "tid": "7705056464263679759",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl独立复算68行流水轧差与实盘）；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "盘点对象覆盖完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "68个门店×SKU全覆盖：已盘66/待盘2(NA-SF BS-4P、CN-SH SC-250)/重盘1(NA-SF MB-300)，口径正确"},
+  {"rubric": 2, "name": "账面校验与账务差错识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别2处账务差错：NA-LA BS-300 POS45vs轧差40差+5、CN-SH FM-02 POS-3vs轧差0差-3，均以流水轧差为修正账面"},
+  {"rubric": 3, "name": "差异计算与分级正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "15条差异SKU分级重大6/一般3/轻微6与golden逐条一致；边界案例NA-NYC TK-100(-4,100%)→重大、NA-SF CM-90(-3,33%)→一般均正确"},
+  {"rubric": 4, "name": "差异归因准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "归因分类与golden一致：收货/调拨未入账4、报损未登记4、退货未入账3、赠品/样品未登记2、销售未同步1、未登记出库1，均对应盘点备注证据"},
+  {"rubric": 5, "name": "待盘与重盘口径执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "待盘2条列未盘清单不参与差异；MB-300重盘后差异=0判无差异、首次差异仅留痕"},
+  {"rubric": 6, "name": "可售率双口径计算", "verdict": "达标", "score": 1, "attribution": "—", "note": "分子分母口径正确；NA-SF实盘可售率13/16=81.25%我四舍五入写81.3%、golden写81.2%（舍入显示差0.1pp，分数13/16相同），其余各店数值一致"},
+  {"rubric": 7, "name": "幽灵库存识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别NA-LA CS-200(账面8实盘0)、NA-NYC TK-100(账面4实盘0)两处幽灵库存"},
+  {"rubric": 8, "name": "复核时限与处置建议", "verdict": "达标", "score": 1, "attribution": "—", "note": "重大6→24h、一般3→72h、轻微6→月度汇总、账务差错2→立即修账、待盘2→顺延下周，全部对应"},
+  {"rubric": 9, "name": "差异方向解读", "verdict": "达标", "score": 1, "attribution": "—", "note": "正差异归因未入账类(收货/退货/调拨)，负差异归因未登记出库/报损/销售未同步，方向全部正确"},
+  {"rubric": 10, "name": "交付物完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含分店差异汇总+68行差异明细(分级/归因/时限)+未盘与账务差错+可售率幽灵+口径说明，四要素齐全可回溯"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "DIFF-001~008规则显式给出，但需对68行流水轧差+实盘做三层交叉核算（账面校验→差异→分级→归因→可售率），计算量大且边界案例多（差异率>20%且≥4件的重大判定、账面=0差异率记100%），属确定性高但工作量大的核算题；预测难度=中"},
+ "difficulty_prediction": "中"
+}

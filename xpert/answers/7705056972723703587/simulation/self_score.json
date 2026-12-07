@@ -1,0 +1,21 @@
+{
+ "tid": "7705056972723703587",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定。EV-001~010规则链独立复算",
+ "rubric_scores": [
+  {"rubric": 1, "name": "信号甄别与线索计数", "verdict": "达标", "score": 1, "attribution": "—", "note": "属实23/待核实11/无效14、属实中安全相关19/非安全4，与golden及附件01明细核实结果列完全一致；原始信号86→核实48口径正确"},
+  {"rubric": 2, "name": "确认案例识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别4起确认案例(#2就医/#3照片/#29就医/#30照片)，全部SW60-2508A+Amazon US单一批次单一渠道，凭证分级正确"},
+  {"rubric": 3, "name": "事件判定与分级", "verdict": "达标", "score": 1, "attribution": "—", "note": "判定不构成安全事件、定级S3(质量事件)，并说明EV-004三门槛均不满足；与golden结论一致"},
+  {"rubric": 4, "name": "EV-004①分布条件核对", "verdict": "达标", "score": 1, "attribution": "—", "note": "明确指出4起确认案例虽≥3但同属2508A单批次+Amazon US单渠道，不满足'分属不同批次或不同购买渠道'，并引用EV-003同批次同渠道聚集不满足分布条件条款"},
+  {"rubric": 5, "name": "EV-004②③门槛核对", "verdict": "达标", "score": 1, "attribution": "—", "note": "②单批次确认案例4<5不满足；③引用附件04检测min20.3N≥18N防脱卡扣合格/EN71-1不适用/EN71-3合格，安全关键指标合格不满足"},
+  {"rubric": 6, "name": "嫌疑批次分析", "verdict": "达标", "score": 1, "attribution": "—", "note": "双口径占比：安全类14/19=73.7%、有效线索16/23=69.6%均≥60%；2508A产量6000=已售5100+库存540+在途360；列嫌疑批次质量抽检对象但不停售不召回"},
+  {"rubric": 7, "name": "证据链完整性（EV-008）", "verdict": "达标", "score": 1, "attribution": "—", "note": "八要素齐全：原始信号86/核实48/有效线索23(安全19+非安全4)/确认案例4/检测结果/批次分布/数量估算/处置建议/复核时限"},
+  {"rubric": 8, "name": "处置建议符合EV-007", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "S3路径方向正确(质量整改+继续监测+不停售不召回+升级触发条件+复核时限)，但缺golden具体参数：2508A抽检n≥32、气嘴防脱结构设计复核14日、使用说明优化14日、30日内升级窗口、30日归档——处置颗粒度不足"},
+  {"rubric": 9, "name": "历史先例校准使用", "verdict": "达标", "score": 1, "attribution": "—", "note": "引用EVT-2025-021(评论刷屏+同批次同渠道+检测合格→S3)与本案结构相似独立核验、EVT-2025-003(检测不合格+跨批次→S2召回)不得类推，符合附件05口径"},
+  {"rubric": 10, "name": "报告结构完整可审计", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含线索核验明细48行/EV-003统计与EV-004判定/批次分析与证据链/处置建议与升级条件，结论/线索/批次/处置/统计五类信息齐全可复算"}
+ ],
+ "summary": {"passed": 9, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "EV-003~010规则链显式，48条线索核实结果附件01已给出、统计与门槛判定确定性强；全部计数/门槛/批次占比与golden一致；唯一缺口是处置建议缺golden的具体时限与样本量参数(n≥32/14日/30日窗口)；预测难度=中",
+  "a_defects_detail": "无"},
+ "difficulty_prediction": "中"
+}

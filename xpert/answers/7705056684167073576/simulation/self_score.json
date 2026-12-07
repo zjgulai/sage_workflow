@@ -1,0 +1,27 @@
+{
+  "tid": "7705056684167073576",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/五份xlsx；阶段2对照10条rubrics与golden/derived逐条判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "27个SKU全覆盖判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "逐SKU判定表27行齐全；触发7个/继续经营20个计数正确；处置分布差异（E1×6/E3×0 vs golden E1×5/E3×1）在rubric3/4单独扣分"},
+    {"rubric": 2, "name": "EX-001触发规则执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "①停采/清库3个(MB-300/SW-60/BB-Rain)、②衰退双降2个(BS-300/NP-01)、④TK-Xmas、⑤SW-01与golden一一对应；CM-Winter按95>88.5判E4正确；③本批无触发已说明"},
+    {"rubric": 3, "name": "衰退期环比验证", "verdict": "达标", "score": 1, "attribution": "—", "note": "BS-300 Q2-11.0%/Q3-16.0%、NP-01 Q2-12.0%/Q3-14.0%均用附件02环比列验证，未仅凭阶段标签"},
+    {"rubric": 4, "name": "去化周期测算", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "E1五SKU去化2/4/6/6/14周全部正确；但SW-01虽算出原始77周，错误套用EX-003季节上限取13周——golden口径去化周期=ceil(915÷12)=77周>26→E3，季节剩余销售周数仅约束清库窗口与季后剩余库存转EX-004，非去化周期取值上限"},
+    {"rubric": 5, "name": "处置方式判定", "verdict": "不达标", "score": 0, "attribution": "B", "note": "分布E1×6/E2×1/E3×0 vs golden E1×5/E2×1/E3×1；SW-01误判E1（rubric明确列为不达标情形'把SW-01判E1'）；BB-Rain因库龄>180占比55%>50%判E2正确"},
+    {"rubric": 6, "name": "超龄库存处置测算", "verdict": "达标", "score": 1, "attribution": "—", "note": "BB-Rain超龄552.75≈553件/非超龄452.25≈452件/底价3.5×1.15=4.025USD均正确；返厂/捐赠（财务备案）路径已写明"},
+    {"rubric": 7, "name": "渠道折扣约束", "verdict": "达标", "score": 1, "attribution": "—", "note": "Amazon Outlet≤30%/独立站≤40%/ML≤35%/线下≤25%四上限与折扣>30%须营销总监+财务联签均引用正确"},
+    {"rubric": 8, "name": "审批层级判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "批量7个≥3→商品委员会审批；并核查单SKU均价均≤50USD不单独触发，与golden一致"},
+    {"rubric": 9, "name": "时间表与复核节点", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "E1生效2025-11-03每2周复核、E2生效2025-11-07处置90天、E3生效2025-11-10/2026-02-01复评的日期与节点数值均正确引用附件05；但因SW-01误归E4侧，方案写'本批无E3（备用）'，E3时间表未实际排入执行方案"},
+    {"rubric": 10, "name": "交付物完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含逐SKU处置判定/库存处置测算/审批与时间表/口径说明四sheet，覆盖EX-006全部交付要素，每条判定可回溯附件"}
+  ],
+  "summary": {
+    "passed": 7,
+    "partial": 2,
+    "failed": 1,
+    "A_defects": 0,
+    "B_boundary": 3,
+    "C_expression": 0,
+    "difficulty_reason": "规则EX-001~006显式且数据仅27行，但存在多处边界陷阱：CM-Winter⑤临界(95 vs 88.5)、TK-Xmas④窗口7.7<8周、EX-002判定顺序（库龄条件优先于去化）、EX-003季节性条款适用范围（去化周期取值vs清库窗口）易误读；预测难度=中"
+  },
+  "difficulty_prediction": "中"
+}

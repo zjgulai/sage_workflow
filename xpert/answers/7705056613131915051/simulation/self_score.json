@@ -1,0 +1,27 @@
+ {
+ "tid": "7705056613131915051",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（独立复算15格gap/分级/优先级分/TOP5+竞品A/B逐格对比+证据链映射）；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "差距矩阵15格计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "15格gap全部命中：A1 14/10/12、A2 27/23/25、A3 6/2/10、A4 -2/0/2、A5 6/8/4（S1/S2/S3）"},
+  {"rubric": 2, "name": "分级判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "P0×3(A2三人群)/P1×4(A1三人群+A3-S3)/P2×6/达标×1(A4-S2)/认知领先×1(A4-S1)；边界项gap=10归P1、gap=0达标、gap=-2领先全部正确"},
+  {"rubric": 3, "name": "优先级分公式与TOP5", "verdict": "达标", "score": 1, "attribution": "—", "note": "TOP5逐一命中：A2S1 32.4/A2S2 23.0/A1S1 21.8/A2S3 20.0/A1S2 13.0；人群权重1.2/1.0/0.8与属性权重1.3(A1/A5)应用正确"},
+  {"rubric": 4, "name": "竞品A对比结论", "verdict": "达标", "score": 1, "attribution": "—", "note": "vs竞品A领先9/落后6/持平0；落后集中A1(-9~-12)+A2(-23~-26)，领先A3/A4/A5——与golden一致"},
+  {"rubric": 5, "name": "竞品B对比结论", "verdict": "达标", "score": 1, "attribution": "—", "note": "vs竞品B领先12/落后3/持平0；仅A3高性价比3格落后(-10~-12)，A4温暖3格全胜(+2~+6)未误判"},
+  {"rubric": 6, "name": "证据链映射正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "A2→T1(小红书1240/抖音980/TikTok450/IG210/Amazon320)、A1→T2(Amazon890/TikTok610/抖音520)、A3-S3→T3(抖音720/小红书560)；7个P0/P1格均挂渠道+主题+计数证据，T5未误用"},
+  {"rubric": 7, "name": "建议动作与目标值", "verdict": "达标", "score": 1, "attribution": "—", "note": "7个P0/P1格均给根因假设+建议动作+量化目标值(A2→78~80+/A1→86~88+/A3-S3→78)；建议与T1/T2/T3证据主题对应"},
+  {"rubric": 8, "name": "统计口径与分母标注", "verdict": "达标", "score": 1, "attribution": "—", "note": "分级以15格为分母以计数形式给出(3/4/6/1/1格可换算20.0%/26.7%/40.0%/6.7%/6.7%)；样本量1,200与调研窗口2025-10-15~10-31均标注；未出现错误分母占比"},
+  {"rubric": 9, "name": "市场背景运用", "verdict": "达标", "score": 1, "attribution": "—", "note": "引用份额(棉朵6%/竞品A22%/竞品B9%)与价格指数(100/135/78)佐证定位判断；上期基线知晓率+3.3pct、综合认知+2.5被引用"},
+  {"rubric": 10, "name": "交付物结构与可复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含差距矩阵(15格)/分级统计与TOP5/竞品对比(15格×2)/P0P1证据链(7行)/口径说明5表；全部数字可由附件01~05按GAP-001~006复算"}
+ ],
+ "summary": {
+  "passed": 10,
+  "partial": 0,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "GAP-001~006规则全部显式：15格gap为简单减法、分级阈值明确、优先级分为两权重乘法、竞品对比为逐格减法统计、证据映射T1~T4固定。唯一需细心处是边界项(gap=10→P1、gap=0→达标、gap<0→领先)与TOP5并列排序规则，均已正确处理。预测难度=低"
+ },
+ "difficulty_prediction": "低"
+}

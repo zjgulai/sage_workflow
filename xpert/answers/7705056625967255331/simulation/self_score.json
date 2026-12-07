@@ -1,0 +1,97 @@
+{
+ "tid": "7705056625967255331",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "创建前置判定正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "14创建/3暂缓与golden一一对应：M-1113部分到账、M-1115授权书缺项+资质待复核双原因、M-1116双缺项"
+  },
+  {
+   "rubric": 2,
+   "name": "账户与店铺编号分配正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "DY-ACCT/DY-SHOP-000001~000014按审批日期升序连续编号，暂缓不占号；M-1101→000001、M-1117→000014，与golden完全一致"
+  },
+  {
+   "rubric": 3,
+   "name": "管理员账号与临时密码生成正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "admin_m1101~admin_m1117（去连字符）+Dooya@11xx!格式14个全对；另提示48h失效早于激活截止"
+  },
+  {
+   "rubric": 4,
+   "name": "默认子账号配置正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "旗舰2×4=8、专营11×3=33、自营1×2=2，合计43，与golden一致"
+  },
+  {
+   "rubric": 5,
+   "name": "店铺重名校验与重命名正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "M-1105→云朵家居旗舰店-床品；M-1111双重名→童栖童装旗舰店-童装-2（golden确认序号追加在类目后缀候选名上）；其余12家唯一"
+  },
+  {
+   "rubric": 6,
+   "name": "激活时限与批次约束正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "截止2025-11-04 23:59；17≤20一次性创建；逾期冻结转人工均写明"
+  },
+  {
+   "rubric": 7,
+   "name": "暂缓商家处理正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "3家暂缓不占编号不进创建清单，原因分类正确，注明补齐后并入下一批次"
+  },
+  {
+   "rubric": 8,
+   "name": "边界案例识别完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "覆盖M-1115双原因、M-1111序号兜底、自营店豁免创建、品牌授权书仅旗舰店必填（判定表'不适用/已提供'列与口径说明体现）——第4点为隐式呈现但事实完整"
+  },
+  {
+   "rubric": 9,
+   "name": "统计口径与闭环验证",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "14+3=17闭环；43=8+33+2；编号连续；重命名2家在册，全部验证"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物结构完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx四sheet：前置判定17行/账户明细14行/重命名2家全记录/汇总口径；字段含编号/账号/密码/子账号/最终店铺名/激活截止"
+  }
+ ],
+ "summary": {
+  "passed": 10,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "AC-01~08规则显式确定性强；陷阱点=暂缓不占号的编号跳空、M-1111双重名序号兜底、自营店豁免、旗舰店专属必填项；预测难度=中",
+  "note_extra": "自评遗留两处口径声明（编号起点假设、AC-07序号追加基座歧义），golden证实-童装-2解读正确"
+ },
+ "difficulty_prediction": "中"
+}

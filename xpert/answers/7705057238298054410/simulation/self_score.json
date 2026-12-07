@@ -1,0 +1,100 @@
+{
+ "tid": "7705057238298054410",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "渠道年度收入公式正确（BD-02/03）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "底层值9,737,935.57、α=1.2323正确"
+  },
+  {
+   "rubric": 2,
+   "name": "分渠道预算金额正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "六渠道金额正确、合计=12M"
+  },
+  {
+   "rubric": 3,
+   "name": "季度拆分正确（BD-04）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "Q1-Q4合计正确、渠道年度勾稽一致"
+  },
+  {
+   "rubric": 4,
+   "name": "COGS与毛利计算正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "分渠道COGS率应用、毛利率47.34%"
+  },
+  {
+   "rubric": 5,
+   "name": "期间费用推导正确（BD-05）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "人力2,706,000含外包270,000计Q4"
+  },
+  {
+   "rubric": 6,
+   "name": "净利润与净利率正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "净利1,322,010.78、NM11.02%"
+  },
+  {
+   "rubric": 7,
+   "name": "季度损益拆分正确（BD-06）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "Q4净利363,251.73含外包、季度加总=年度"
+  },
+  {
+   "rubric": 8,
+   "name": "编制计划与资本开支",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "140人六部门、资本开支2.4M未入费用"
+  },
+  {
+   "rubric": 9,
+   "name": "目标达成与α缺口分析",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "四项目标判定+α缺口23.2%量化"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物结构完整可复核（加分项）",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "C",
+   "note": "xlsx 7表齐全，但渠道年度表未单列底层值与α两列供直接勾稽（仅标题注α值）"
+  }
+ ],
+ "summary": {
+  "total": 10,
+  "passed": 9,
+  "partial": 1,
+  "failed": 0,
+  "predicted_score": "9/10 rubrics 达标（1项部分达标）",
+  "predicted_difficulty": "中",
+  "difficulty_reason": "BD规则明确但需三层计算（底层值→α→渠道预算→季度权重→分渠道COGS→费用驱动），任一环节参数张冠李戴即错；α缺口分析需跨附件01/02/05关联",
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 1,
+  "revision_needed": false
+ }
+}

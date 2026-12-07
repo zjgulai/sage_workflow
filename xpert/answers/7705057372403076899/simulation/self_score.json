@@ -1,0 +1,21 @@
+{
+ "tid": "7705057372403076899",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（python3按KC-R02矩阵+KC-R03门槛机械判定43个控制点）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "43个控制点三档分类完整执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "43项全覆盖：关键21/辅助19/一般3，分布P1四项(PM-01/03/04/05)、P2四项(OR-01/02/04/07)、P3两项(OP-01/04)等与golden一致"},
+  {"rubric": 2, "name": "KC-R02判定矩阵正确应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "高风险频率∈{实时,按单,日}候选、中风险须频率+阈值双条件、P8低风险全一般；中风险关键判定OP-01/OP-04/FS-01/FS-03/INV-01/INV-04全部命中"},
+  {"rubric": 3, "name": "KC-R03重要断言门槛识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "正确识别PM-06为唯一KC-R03降级案例：P1高风险+日频候选但仅覆盖截止性一般断言→降辅助"},
+  {"rubric": 4, "name": "关键控制清单名单准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "21项关键控制名单与golden完全一致（PM-01/03/04/05、OR-01/02/04/07、OP-01/04、FS-01/03、INV-01/04、IT-02/03/04、RV-03/04/06/07）"},
+  {"rubric": 5, "name": "辅助控制降级原因逐项正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "19项辅助控制降级归因正确：高风险低频11项+PM-06断言门槛1项、中风险频率/阈值不满足7项（含INV-05日频但阈值'—'）"},
+  {"rubric": 6, "name": "断言覆盖矩阵完整准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "P1~P7重要断言覆盖矩阵输出，20项已覆盖/3项缺口；P1准确性由PM-03/04/05、P7列报由RV-03覆盖等关系正确"},
+  {"rubric": 7, "name": "覆盖缺口识别与整改建议可执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "3项缺口准确：P2截止性(OR-03/OR-08辅助)、P4完整性(FS-05辅助)、P7截止性(RV-01/RV-05辅助)；整改建议具体可执行(控制提升/频率加密/阈值化)"},
+  {"rubric": 8, "name": "测试频次建议符合KC-R06", "verdict": "达标", "score": 1, "attribution": "—", "note": "18项覆盖存在性/准确性→每半年2次；OR-04(完整性)/IT-02(权利义务)/RV-06(完整性)→每年1次，与golden一致"},
+  {"rubric": 9, "name": "交付物结构完整可复算", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "内容完整（43项分类+23断言矩阵+3缺口+频次+口径），但golden要求关键/辅助/一般三档各为独立清单表，交付物将43项合并为单表'控制分类明细'（分类列区分），未拆分三张清单表；另多出测试频次表属加分结构"},
+  {"rubric": 10, "name": "缺陷控制与关键控制交叉提示（加分项）", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "9项'存在缺陷'控制中PM-01/PM-03/OR-02/OP-01为关键控制应优先测试——盲答仅在口径说明提及审计状态来源，未做缺陷×关键控制交叉分析与优先级提示"}
+ ],
+ "summary": {"passed": 8, "partial": 2, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 2,
+  "difficulty_reason": "KC-R02矩阵为多条件查表（风险×频率×阈值×断言重要性），43项逐一判定工作量大但完全确定性；KC-R03降级与KC-R07缺口推导清晰。盲答全部分类/缺口/频次与golden一致。预测难度=中",
+  "A_defects_note": "无A类缺陷：规则完备自洽，43项判定可完全由附件01~03按KC-R02~07机械复算"},
+ "difficulty_prediction": "中"
+}

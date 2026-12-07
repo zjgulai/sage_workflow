@@ -1,0 +1,20 @@
+{
+ "tid": "7705055989314588459",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl独立复算12月×3职能FTE）；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "预测范围与职能识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "ECOM/STORE/CS三职能齐全；在编26/40/18与CS Q4外包约50人均正确交代"},
+  {"rubric": 2, "name": "订单→FTE测算公式正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "ECOM=ceil(订单÷700)、CS=ceil(订单×20%÷220)系数700/220/20%全部正确，抽查多月复算一致"},
+  {"rubric": 3, "name": "STORE固定口径", "verdict": "达标", "score": 1, "attribution": "—", "note": "STORE各月恒为40，明确说明固定编制不随订单波动、2026无新店、排班另行消化"},
+  {"rubric": 4, "name": "月度需求预测正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "12个月ECOM26→57、CS17→36、STORE40与golden逐月一致；趋势随订单递增且11/12月抬升；未单列年订单合计280,030但非硬性检查项"},
+  {"rubric": 5, "name": "永久编制与峰值弹性区分", "verdict": "达标", "score": 1, "attribution": "—", "note": "永久编制=常态月(1-10月)最大值ECOM36/CS23/STORE40；峰值月2026-12；弹性缺口ECOM21/CS13全部正确"},
+  {"rubric": 6, "name": "编制缺口与招聘计划", "verdict": "达标", "score": 1, "attribution": "—", "note": "ECOM缺口10人、CS缺口5人、STORE无缺口，建议2026年内招聘15人合计，正确"},
+  {"rubric": 7, "name": "弹性用工方案", "verdict": "达标", "score": 1, "attribution": "—", "note": "CS缺口→外包客服(2025Q4约50人验证,按工单计费)、ECOM缺口→兼职/临时运营路径区分正确，缺口数值一致；未写SEA泰/越语坐席前置建议，属可选增强"},
+  {"rubric": 8, "name": "东南亚SEA传导分析", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别SEA-TH/VN 2026Q2(4月)上线、全年16,200单并给出逐月爬坡与ECOM/CS传导量化(+3/+2@10月、+5/+3@12月)，优于golden粒度"},
+  {"rubric": 9, "name": "订单预测底座", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "已引用附件03分渠道预测并说明SEA爬坡，但未交代g26渠道增长率与大促季节系数假设，假设交代不完整"},
+  {"rubric": 10, "name": "交付物结构与可复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表（月度需求/编制缺口/峰值弹性/SEA传导/口径说明）齐全，抽查12月ECOM57、CS36正确"}
+ ],
+ "summary": {"passed": 9.5, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "M1~M12规则与ceil公式显式给出，计算确定性强；难点在12月×3职能全表+永久/弹性两层口径+SEA传导分析的多部件组合，公式虽简单但漏项风险分散；预测难度=中"},
+ "difficulty_prediction": "中"
+}

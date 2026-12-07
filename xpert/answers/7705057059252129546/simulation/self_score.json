@@ -1,0 +1,20 @@
+{
+ "tid": "7705057059252129546",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "组件实例覆盖完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "12个实例与golden完全一致：预热4个(AN-01-01/CR-01-01/CP-01-01/RP-01-01)+正式8个；8类类型齐全"},
+  {"rubric": 2, "name": "投放页面与人群映射正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PO-01→高价值会员、TM-01/BP-01→老客回访、CP-01→高价值会员+弃购、RP-01→新客+弃购、AN/CR/BN站点级；页面投放位与MC-01一致"},
+  {"rubric": 3, "name": "生效窗口与折扣深度合规", "verdict": "达标", "score": 1, "attribution": "—", "note": "全部时段⊆活动窗口；预热8%/正式min(15%,上限)；成本×1.25全通过"},
+  {"rubric": 4, "name": "频控与互斥规则执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "PO-01限11-08~11-14与CP-01-02限11-15~11-21不重叠；频控参数（会话≤1/24h≤2/每页≤1条/全局≤1条）与BP-01订单级互斥均写明"},
+  {"rubric": 5, "name": "预算校验与封顶分配", "verdict": "达标", "score": 1, "attribution": "—", "note": "CR-01 17000→16000(正式期实例9000→8000)、BP-01 22000→20000；最终77000+备用金3000=80000，与golden一致"},
+  {"rubric": 6, "name": "SKU折扣资格三重判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "15个进入折扣；剔除MP-60(12.9天)/CM-50(14.0天)/SW-60(13.3天)+BB-1000/CM-Winter非白名单；覆盖天数复算一致"},
+  {"rubric": 7, "name": "正式期折扣率取min规则", "verdict": "达标", "score": 1, "attribution": "—", "note": "13个SKU=15%、NB-DB01=12%、CM-90=10%；预热期统一8%；与golden一致"},
+  {"rubric": 8, "name": "成本下限校验", "verdict": "达标", "score": 1, "attribution": "—", "note": "逐SKU校验折后价≥成本×1.25，举例FW-80折后4.17vs下限1.38、CM-90折后89.10vs47.50，全部通过"},
+  {"rubric": 9, "name": "互斥与频控参数落地", "verdict": "达标", "score": 1, "attribution": "—", "note": "组件明细中弹窗/券浮层时段分段、频控参数、BP-01满减互斥备注均落地"},
+  {"rubric": 10, "name": "交付物结构完整可复算", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "xlsx含组件明细12行/SKU折扣表20行/校验说明9项，数字可复算；缺独立口径说明表（golden为四表）；另RP-01优惠参数表述为'8%/15%OFF商品推荐'，与golden'推荐位无折扣'口径不一致——MC-06允许库存不足SKU入RP-01隐含推荐位非折扣组件，未作此推断"}
+ ],
+ "summary": {"passed": 9, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "MC-01~10规则链长且多表交叉（人群映射+频控互斥+预算封顶+SKU四条件），但全部阈值显式给出、计算确定性强；唯一推理点是RP-01非折扣组件属性（MC-06隐含），未推出；预测难度=中"},
+ "difficulty_prediction": "中"
+}

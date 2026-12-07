@@ -1,0 +1,25 @@
+{
+  "tid": "7705057233416064803",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "市场份额口径与计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9品类份额=GMV÷TAM全部列出，出行0.6531%最高/消耗品0.1782%最低，与附件02/04一致"},
+    {"rubric": 2, "name": "维度A增长势能计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "A维度得分与增速差引用正确（消耗品100/+11.5pp、配件0/-11.5pp）"},
+    {"rubric": 3, "name": "维度B价格竞争力计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "价格比与B得分对应正确（出行B=0、家居B=25、喂养B=50）"},
+    {"rubric": 4, "name": "维度C毛利护城河计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "毛利率与C得分对应（洗护C=100毛利52%、玩具C=40毛利47%）"},
+    {"rubric": 5, "name": "维度D渠道覆盖计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "渠道数与D得分对应（喂养D=100七渠道、服饰D=25四渠道）"},
+    {"rubric": 6, "name": "综合评分加权与位置分档正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9品类综合分84.75~40.75与分档（2领先/4有竞争力/1中游/2弱势）全部正确"},
+    {"rubric": 7, "name": "公司整体位置计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "GMV加权得分69.78、判定有竞争力、贡献结构62.8%/37.2%正确"},
+    {"rubric": 8, "name": "竞品格局参照完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "引用CR5/第一名份额14.0%/竞品动态（洗护新规、玩具白牌投放）"},
+    {"rubric": 9, "name": "战略含义结论有据", "verdict": "达标", "score": 1, "attribution": "—", "note": "4条战略含义均锚定数据（消耗品6.6M GMV杠杆、出行1.93倍ASP、渠道集中度、竞品动态）"},
+    {"rubric": 10, "name": "交付物结构完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含评估口径/品类评分总表/维度得分明细/市场份额与竞品参照/公司整体结论5表"}
+  ],
+  "summary": {
+    "total": 10, "passed": 10, "partial": 0, "failed": 0,
+    "predicted_score": "10/10 rubrics 达标",
+    "predicted_difficulty": "中",
+    "difficulty_reason": "9品类×4维加权+GMV加权综合分计算量大，但规则明确、阈值清晰；主要难度在多表数据汇总与份额/价格比复算，非判断模糊",
+    "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+    "revision_needed": false
+  }
+}

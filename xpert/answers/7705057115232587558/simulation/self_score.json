@@ -1,0 +1,20 @@
+{
+ "tid": "7705057115232587558",
+ "simulator": "SWE-2（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt + attachments/ 五份xlsx独立判定30条任务；阶段2对照10条rubrics与golden逐条判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "核查范围与处置顺序完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "30条任务全覆盖，按C-001取消→转人工→补件→顺延→发布顺序判定，命中即定不叠加"},
+  {"rubric": 2, "name": "取消类判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PB-13(授权过期+解约)/PB-14(链接下架)/PB-20(审核驳回)3条全部命中，无误取消"},
+  {"rubric": 3, "name": "转人工类判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PB-16($89.9 vs $99.0比对)/PB-25(归属待确认)/PB-26(危机SKU未附结案证明)/PB-29(Amazon不支持直播预告)4条全部命中并给出具体数值"},
+  {"rubric": 4, "name": "补件类判定准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PB-09/10/28素材、PB-11审核中、PB-15链接审核中、PB-21库存=0(TK-Xmas@FBA美西=0已指出)、PB-12披露未标注、PB-24报备22h<24h、PB-19非西语9条全部命中"},
+  {"rubric": 5, "name": "顺延类判定与日期计算准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PB-17→11-21(P-09窗口外)、PB-18→11-10(P-08占用3)、PB-27→11-09(P-08占用3)、PB-22→11-22(P-10 W46已1次)、PB-23→11-22(P-11 W46已2封)5条顺延日期与golden完全一致"},
+  {"rubric": 6, "name": "排期/频次核对方法正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "窗口11-08~11-21含端点、占用+本任务≤3、ISO周归属(11-15∈W46)、顺延扫描次日向后均正确执行"},
+  {"rubric": 7, "name": "价格/库存等数据核对准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PB-16价格$89.9≠TT-US活动价$99.0(容差±$0.05)命中；PB-21按TT-US→fba_us映射库存=0命中；无其他任务误判"},
+  {"rubric": 8, "name": "可发布判定无遗漏", "verdict": "达标", "score": 1, "attribution": "—", "note": "PB-01/02/03/04/05/06/07/08/30共9条全部正确判可直接发布，无违规任务误标"},
+  {"rubric": 9, "name": "处置统计可复算且交付完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "分布9可发布/9补件/5顺延/4转人工/3取消与golden一致；xlsx含发布执行总览/处置规则命中明细/处置统计三表，逐任务有判定+规则+说明"},
+  {"rubric": 10, "name": "执行建议具体可操作", "verdict": "达标", "score": 1, "attribution": "—", "note": "30条均给出处置分类+命中规则+说明+建议执行时间/动作；顺延日期与占用依据对应(如PB-18注明11-09占用3→11-10占用2+本条=3)"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "30条任务×16条规则的全量判定，规则P-01~P-16与C-001~C-008口径显式完整，边界情形(临界占用3条、ISO周归属、价格容差、西语词表)均有明确判定词表支撑；工作量大但确定性高，预测难度=中"},
+ "difficulty_prediction": "中"
+}

@@ -1,0 +1,21 @@
+{
+ "tid": "7705057609494597419",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt + attachments/（python3+openpyxl 独立复算27 SKU×6市场=114单元格）；阶段2对照10条rubrics判定。入围19/剔除8、补贴率三档+B类4%、9个库存受限SKU、覆盖率7.27%均与golden一致；两处差异：补贴后毛利率分母口径（我用消费者补贴全额29.1% vs golden用品牌实付29.5%）与审批层级口径差异提示未写。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "SKU入围判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "A类15+B类4=19入围、剔除8名单与原因全对；边界核验：CM-90售价$99距B类门槛$1、TK-Xmas季节性+周销0+ROI0.7须特批，均与golden一致且更细"},
+  {"rubric": 2, "name": "补贴率档位判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "ROI≥2.0→10%×3、1.7~2.0→8%×6、1.4~1.7→6%×6、B类4%；边界值核验：BS-300 ROI=2.0归10%档、NB-Pull/BF-250 ROI=1.7归8%档、BS-4P/TP-02 ROI=1.4归6%档，全部正确"},
+  {"rubric": 3, "name": "品牌实付成本与毛利红线", "verdict": "部分达标", "score": 0.5, "attribution": "A", "note": "CX-03公式执行正确（114格验证min()上限未触发、品牌实付=消费者补贴×(1-分担)分市场正确）；但『补贴后贡献毛利率』我按(贡献毛利-消费者补贴全额)/零售价=最低29.1%，golden/rubric口径为(贡献毛利-品牌实付单件)/零售价=最低29.5%——附件未显式定义该指标公式，仅能由单件补贴上限式反推，属口径未定义；≥18%红线两种口径均满足"},
+  {"rubric": 4, "name": "计划件数测算", "verdict": "达标", "score": 1, "attribution": "—", "note": "计划件数=周均销量×11/7×份额×lift逐格复算；总计划9,311件 vs golden 9,314（差2.6件系golden逐格取整vs我保留小数，rubric允许取整方式不同）；市场分布排序一致"},
+  {"rubric": 5, "name": "库存约束缩减", "verdict": "达标", "score": 1, "attribution": "—", "note": "9个受限SKU名单全对（BB-1000/BB-1100/MB-300/NB-Pull/BF-250/SC-250/PT-03/BS-300/TK-100）；缩放系数正确（BB-1000×0.321、PT-03×0.463等），缩减后均≤可售×60%"},
+  {"rubric": 6, "name": "预算覆盖校验", "verdict": "达标", "score": 1, "attribution": "—", "note": "Σest_cost=14,532.24USD（golden 14,509.67，差0.16%系取整口径），覆盖率7.27%≈7.3%；结论方向正确：预算严重超配、不为花预算下调补贴率或扩围，与golden建议核减/转场一致"},
+  {"rubric": 7, "name": "市场分布与需求系数", "verdict": "达标", "score": 1, "attribution": "—", "note": "6市场est_cost分布与golden一致（US最高5,183.67/TT-US 3,214.53/MX 1,451.38）；xlsx含114行SKU×市场明细可复算市场件数分布；md指出TT-US lift最高、MX分担10%致单件成本最高；未在md单列市场件数合计（xlsx矩阵可加总）"},
+  {"rubric": 8, "name": "口径币种与审批", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "USD口径与CFO+财务联签（>150k）均正确；但漏掉golden/rubric要求的『实际预计消耗约1.5万与预算额度20万的口径差异，建议按实际消耗重新核定审批层级并书面说明』这一层提示"},
+  {"rubric": 9, "name": "季节性与例外边界", "verdict": "达标", "score": 1, "attribution": "—", "note": "SW-01/BB-Rain/CM-Winter季节性排除正确；TK-Xmas识别为季节性+周销0+无基线、走书面特批通道，处理与golden一致"},
+  {"rubric": 10, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx 8表：说明口径/入围清单19行/剔除原因8行/补贴率与成本19行/SKU×市场矩阵114行/库存约束9行/预算覆盖7行/审批建议；行数与字段完整，数据可由附件独立复算"}
+ ],
+ "summary": {"passed": 8, "total": 10, "partial": 2, "A_defects": 1, "B_boundary": 1, "C_expression": 0,
+  "difficulty_reason": "CX-01~08多规则链式执行：双轨入围→ROI三档+B类固定→min()成本→份额×lift计划件数→库存等比缩减→预算覆盖→审批判定，涉及27SKU×6市场=162单元格筛选与114行计算；规则全部显式给出但步骤多、边界值密集（ROI=1.4/1.7/2.0、价=$100、库存×60%）。预测难度=高",
+  "a_defect_note": "『补贴后贡献毛利率』公式未在附件中显式定义（仅附件01给出单件补贴上限=贡献毛利-售价×18%的推导式，可反推分母应为品牌实付而非消费者补贴全额），golden采用(毛利-品牌实付)/零售价=最低29.5%，盲答采用(毛利-消费者补贴全额)/零售价=最低29.1%，两种口径均满足≥18%红线但数值差0.4pp，属口径未定义导致的评分分歧。"},
+ "difficulty_prediction": "高"
+}

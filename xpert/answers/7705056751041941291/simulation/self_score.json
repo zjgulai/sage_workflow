@@ -1,0 +1,99 @@
+{
+ "tid": "7705056751041941291",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1仅依据prompt.txt+attachments/（openpyxl读取59单订单+92条网关流水，Python逐单执行PAY-01~08推导网关状态与分级）；阶段2对照spec.json十条rubrics与deliverables golden判分",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "PAY-01~08全部规则执行",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "59单逐单核验，异常计数与golden一致：核验通过48/豁免-COD 1/异常-P0 3/异常-P1 6/异常-P2 1；异常清单10单完整"
+  },
+  {
+   "rubric": 2,
+   "name": "重复扣款识别",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "AMZ-US-251028-001识别两笔成功capture（10-30 09:12备注'重复扣款-第二笔'+10-30 12:03），命中PAY-06判P0"
+  },
+  {
+   "rubric": 3,
+   "name": "退款后扣款冲突识别",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "AMZ-US-251029-004 refund@2025-10-30 15:40早于capture@2025-10-31 08:20，命中PAY-07+PAY-02判P0，网关推导状态=状态冲突"
+  },
+  {
+   "rubric": 4,
+   "name": "状态矛盾识别（capture void）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "AMZ-DE-251030-002渠道标已支付但capture@11-01被void（备注'渠道侧重复授权冲突'），auth仍在30天窗口内，推导=支付处理中，命中PAY-02判P0"
+  },
+  {
+   "rubric": 5,
+   "name": "支付时效规则适用",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "TT-US-251028-013待付款约5.7天>24h命中PAY-05；AMZ-US-251029-003发货2025-10-31至快照>48h无成功capture命中PAY-05；TT-US-251102-002待付款约13h在窗口内未误判"
+  },
+  {
+   "rubric": 6,
+   "name": "金额与币种一致性",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "TT-UK-251030-007托管68.74 vs 实付70.74差-2.00→PAY-03 P1；SF-EU-251029-015扣款103.36 vs 实付100.16差+3.20→PAY-03 P1；ML-MX-251029-013流水币种USD≠订单MXN→PAY-04 P1，三单全识别"
+  },
+  {
+   "rubric": 7,
+   "name": "缺流水与状态滞后",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "SF-US-251028-021零流水却标已支付→PAY-01+PAY-02判P1（网关零记录按P1分级，与AMZ-DE-251030-002有void证据判P0区分）；TT-UK-251029-011部分退款25.53未回写→PAY-08+PAY-02判P2"
+  },
+  {
+   "rubric": 8,
+   "name": "豁免与一致案例判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "ML-MX-251030-009 COD单判豁免-COD；AMZ-US-251029-002支付失败、AMZ-DE-251029-006已退款、AMZ-UK-251102-001等支付处理中、TT-US-251102-002合规待付款均判一致，48单通过计数正确"
+  },
+  {
+   "rubric": 9,
+   "name": "分布统计完整准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "结论分布48/1/3/6/1与占比（81.4%/1.7%/5.1%/10.2%/1.7%，分母59）正确；命中规则PAY-01~08计数1/4/2/1/2/1/1/1正确；渠道状态分布已支付34/已付款14/支付处理中5/待付款3/已退款2/支付失败1正确"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物完整可复算",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx含核验总表（59行逐单：订单号/渠道状态/推导状态/金额币种/结论/命中规则/异常明细/流水笔数/处置）+异常清单10行+汇总统计（结论/规则/渠道状态三维分布+口径说明），全部数字可由附件01/02独立复算"
+  }
+ ],
+ "summary": {
+  "passed": 10,
+  "partial": 0,
+  "failed": 0,
+  "total": 10,
+  "A_defects": 1,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "59单×8规则逐单核验，需join订单主数据与92条异构流水（auth/capture/escrow_hold/charge/refund/void/pending/failed），推导状态机+四级分级+四类时效窗口+金额币种容差，边界判定密集（void-capture、退款后扣款、零流水P1vsP0、pending时效），预测难度=高",
+  "A_defect_detail": "附件04 PAY-02备注列'分级见备注列'为自指表述，P0/P1/P2具体分级边界未完整定义：判定口径仅明示'声称已支付/已付款/已退款但网关无有效扣款→P0'，未说明零流水单与有网关活动证据（auth成功/capture void）单的分级差异；golden按'有证据→P0/零流水→P1'处理，模拟按同口径推断执行，规则文本本身不完整"
+ },
+ "difficulty_prediction": "高"
+}

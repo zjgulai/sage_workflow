@@ -1,0 +1,21 @@
+{
+ "tid": "7705056692594380544",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1仅依据prompt.txt+attachments/（openpyxl复算6市场×8天台账+分SKU）；阶段2对照spec.json十条rubrics与deliverables golden判分",
+ "rubric_scores": [
+  {"rubric": 1, "name": "监控口径执行完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "预计结算=累计÷8×9、消耗率分母=市场预算、余额=预算-实付、计划进度=90%（12+12+11×6）全部按MON口径；天数8→9正确"},
+  {"rubric": 2, "name": "分市场监控指标准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "六市场累计实付/消耗率/预计结算/余额与golden逐项一致：US 40500/90.0%/45562.50/4500；DE 22950/95.6%/25818.75/1050；UK 17900/99.4%/20137.50/100；TT-US 23300/89.6%/26212.50/2700；TT-UK 16700/111.3%/18787.50/-1700；ML-MX 11280/70.5%/12690/4720"},
+  {"rubric": 3, "name": "预警状态判定正确性", "verdict": "达标", "score": 1, "attribution": "—", "note": "TT-UK超支/AMZ-UK红(1.1188)/AMZ-DE黄(1.0758)/AMZ-US+TT-US正常(1.0125/1.0082)/ML-MX消化不足(0.7931)；比值与golden一致，ML-MX双标签表述"},
+  {"rubric": 4, "name": "超支预警识别与处置", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别TT-UK累计16700>预算15000触发MON-07最高优先级；处置含立即暂停补贴+上报财务+时限，与golden动作一致"},
+  {"rubric": 5, "name": "红色/黄色预警识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "AMZ-UK 1.1188>1.08红色、AMZ-DE 1.0758∈(1.03,1.08]黄色；处置分级：UK暂停非核心SKU保留主推24h上报，DE当日复核券叠加规则"},
+  {"rubric": 6, "name": "消化不足识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "ML-MX预计/预算0.7931<0.90触发MON-10；指出闲置4720并建议追加SKU或降档，方向正确"},
+  {"rubric": 7, "name": "单日超耗标记", "verdict": "达标", "score": 1, "attribution": "—", "note": "TT-UK 11-30实际2600>2475、12-01实际2700>2475两日均列出；明确注明MON-09为备注标记不改变超支状态，且与MON-07联动"},
+  {"rubric": 8, "name": "分SKU消耗结构", "verdict": "达标", "score": 1, "attribution": "A", "note": "A类缺陷：rubric达标标准与golden正文称'TT-UK超支集中在NB-DB02/最大消耗SKU'，与数据不符——分摊权重固定NB-DB01 30%>NB-DB02 25%，TT-UK绝对值5010>4175，超支按比例放大并非集中于NB-DB02；模拟答案按真实数据给出占比30/25/15/18/12与纸尿裤合计55%，未重复错误口径"},
+  {"rubric": 9, "name": "处置建议完整性与优先级", "verdict": "达标", "score": 1, "attribution": "—", "note": "五级处置齐全且与状态对应：TT-UK暂停+财务上报24h、AMZ-UK降档保留主推、AMZ-DE当日复核、ML-MX结束后追加SKU、正常市场巡检；责任人与附件04一致"},
+  {"rubric": 10, "name": "交付物完整可复算(加分)", "verdict": "达标", "score": 1, "attribution": "—", "note": "4表覆盖总览/48条日明细/30行分SKU/预警处置，口径说明并入总览阈值依据节；sheet结构不同属rubric允许范围，数字可由附件复算"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "total": 10, "A_defects": 1, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "六市场×8天台账汇总+线性外推+五级阈值判定+分SKU复算，公式确定但步骤多、易错点在天数口径(8→9)与阈值边界(103%/108%/90%)；数据量48行人工可复算，预测难度=中",
+  "A_defect_detail": "rubric第8条与spec golden正文称'TT-UK超支集中在NB-DB02夜用纸尿裤(最大消耗SKU)'与附件02数据矛盾：权重固定30/25/15/18/12，NB-DB01才是TT-UK最大SKU(5010>4175)，且超支按同比例放大不存在SKU集中归因；未修改题目文件"},
+ "difficulty_prediction": "中"
+}

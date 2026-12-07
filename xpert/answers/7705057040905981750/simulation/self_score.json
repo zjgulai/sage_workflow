@@ -1,0 +1,98 @@
+{
+ "tid": "7705057040905981750",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/附件01~04（openpyxl逐SKU合并装箱单与申报要素库，件数/箱数/净重/毛重/体积/FOB货值全部重算核对）；阶段2对照 tmp/spec.json 的10条rubrics与 deliverables golden 判定；评分针对盲答原始产物",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "申报要素表完整覆盖全部SKU",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "23个SKU申报要素行全覆盖，无遗漏无编造；合计行11,926件/72,702USD"
+  },
+  {
+   "rubric": 2,
+   "name": "HS编码与申报品名正确匹配",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "每行HS(8位)+海关规范申报品名逐一取自附件02要素库：NB-Pull→9619.00.11/纸尿裤、TP-02→9025.19.90/红外测温仪、CS-200→9401.80.90/汽车用儿童安全座椅等，非营销名"
+  },
+  {
+   "rubric": 3,
+   "name": "规格型号规范",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "规格型号=BLOOMBABAY+SKU编码+关键规格格式统一（如BLOOMBABAY NB-DB01 日用型44片装、BLOOMBABAY TP-02 红外额温枪），与要素库一致"
+  },
+  {
+   "rubric": 4,
+   "name": "单价与总价计算正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "FOB术语单价直接采用发票FOB价（=采购成本×1.4口径已注明）；23行总价=单价×数量全部复算一致，FOB货值合计72,702.00 USD"
+  },
+  {
+   "rubric": 5,
+   "name": "监管证件匹配正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "DOC-06逐SKU匹配正确：C01×4(纸尿裤/湿巾)、C02×2(洗护)、C05×3(喂养/杯瓶)、C06×2(电器)、C07×2(玩具)、C08×1(婴儿车)、C09×1(安全座椅)、C10×7(家居服饰)、C11×1(医疗器械)，合计23行与要素库一致"
+  },
+  {
+   "rubric": 6,
+   "name": "单证套装核对完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "六类单证核对表齐全（报关单/发票/装箱单/合同/原产地声明/监管证件）含状态与一致性；证件按C01~C11归集、TP-02注册证YB2025-0381已提供、本票无C04食品类SKU均已说明（rubric提及'无C03'，但证件代码表本无C03行，属表述冗余）；另如实标注附件03单证清单'25个SKU'与装箱单23个SKU的差异"
+  },
+  {
+   "rubric": 7,
+   "name": "数据一致性核对正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "六项核对全部一致：件数11,926/箱数295/净重8,731.1kg/毛重8,967.1kg(=8731.1+295×0.8)/体积69.8m³/FOB货值72,702.00，与装箱单一致；柜型适配亦核验(69.8<76CBM)"
+  },
+  {
+   "rubric": 8,
+   "name": "特殊商品申报备注",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "B",
+   "note": "已标注：TP-02医疗器械(注册证YB2025-0381)、CS-200车用约束座椅(ECE R44)、TK-Xmas/CM-Winter季节品正常申报、本票无食品类。差异：rubric另列SW-01为季节品，盲答仅按商品名显性季节属性(TK-Xmas圣诞/CM-Winter加厚冬款)判定，未将防惊跳睡袋SW-01纳入季节品备注——季节属性边界判断遗漏"
+  },
+  {
+   "rubric": 9,
+   "name": "币制与目的国口径正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "币制USD、FOB Los Angeles单价直接采用发票价、原产国中国、最终目的国美国、境内货源地浙江杭州、贸易国别美国、单一目的国不分票，全部符合DOC-03/04/05"
+  },
+  {
+   "rubric": 10,
+   "name": "申报资料包结构完整（加分）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx含5表：报关单商品行申报要素(23行)/随附单证核对清单/监管证件匹配表/数据一致性核对/特殊商品申报备注，四表联动且每行可回溯至SKU主数据与装箱单(DOC-10)"
+  }
+ ],
+ "summary": {
+  "passed": 9,
+  "partial": 1,
+  "failed": 0,
+  "A_defects": 1,
+  "B_boundary": 1,
+  "C_expression": 0,
+  "difficulty_reason": "23个SKU要素合并+DOC-01~10规则链+证件代码逐SKU匹配+六项一致性重算+特殊商品识别，属资料生成型中等复杂度",
+  "total_score": 9.5,
+  "a_defect_detail": "附件03单证套装清单记'报关单商品行=本票25个SKU'，与附件01装箱单实际23个SKU矛盾（prompt亦称23个SKU），输入附件内部数据不一致；盲答已按装箱单23行出具并标注差异"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "tid": "7705057217028624128",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+6份附件；阶段2对照10条rubrics与golden判定。19单结论分布4通过/8条件性通过/7驳回与golden完全一致；授信累计连锁(SO-007仅TK-100存活→SO-017通过、SO-012驳回→SO-019通过)、行级7驳回+11条件、ATP三处缺口全部正确。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "头级核验顺序与结论正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "19单按创建日期+单号核V01→V02→V03；7张头级驳回单号与规则编号一致(002/010/012/018=V02、004/011=V01、016=V03)"},
+  {"rubric": 2, "name": "授信累计口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "占用=应收未清+在途+已通过草稿未驳回行USD+本草稿全行USD；4张V02驳回余额与golden一致(002占用311,815.70/010可用2,895.86/012可用2,217.35/018可用10,648.77)；SO-017因SO-007仅TK-100存活(USD1,430.12)而通过、SO-019因SO-012驳回而通过，两处累计连锁正确"},
+  {"rubric": 3, "name": "价格授权SO-V05分级正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "手工调整5行：HT-01+3.0%/MP-60+4.0%→经理复核、BS-300+7.9%/FM-02-8.0%→总监审批、NB-Pull 0.85<0.90→驳回；表价换算EUR×0.91/GBP÷1.27/MXN×17.32正确"},
+  {"rubric": 4, "name": "SKU有效性与MOQ/箱规正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "SO-V06驳回×2(ZZ-404目录外/BB-Rain停售)；SO-V04条件×2(TK-Xmas 120非箱规18倍/PT-03 18<中件B级MOQ24)；档位判定正确"},
+  {"rubric": 5, "name": "ATP累计占用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "3处ATP条件与golden一致：SO-009 NB-DB01余量64<576缺口512清零、SO-015 CM-90余量0<16缺口16(SO-014恰好占满40)、SO-017 NB-DB01余量0<960缺口960；累计顺序正确(xlsx明细已含，md摘要漏述第三处但不影响交付物完整性)"},
+  {"rubric": 6, "name": "合规单证SO-V08正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "US-CPC备案中→出行类条件×2(SO-003 CS-200/HT-01)；UK UKCA待补→驳回×4(SO-007 BS-4P/MP-60/SW-01+SO-017 NP-01)；Incoterm CIF LA→SO-008订单条件性通过"},
+  {"rubric": 7, "name": "订单级结论判定矩阵正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "通过4(001/006/013/019)/条件性通过8/驳回7分布与golden一致；可成交金额=Σ非驳回行USD合计93,116.49"},
+  {"rubric": 8, "name": "账期权限SO-V03覆盖", "verdict": "达标", "score": 1, "attribution": "—", "note": "SO-016 PequeMundo Net45≠档案Net30驳回；通过/条件单账期均与档案一致"},
+  {"rubric": 9, "name": "例外与退回清单完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx清单覆盖头级驳回7单(含规则编号与余额/状态原因)+行级驳回7条+条件标注11条+Incoterm异常1单，与逐单明细一致"},
+  {"rubric": 10, "name": "交付物结构完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含订单级结论19行/行级核验明细/例外与退回清单/口径说明；USD折算与表价换算可复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "19单×多客户授信累计连锁(行级驳回反哺授信余量)+行级五重规则(MOQ档位/价格授权分级/ATP累计/合规单证)+多币种换算，规则完备但状态空间大。预测难度=高",
+  "A_defect_note": "无A类缺陷；附件数据完备(MOQ档位表本次在附件04提供)"},
+ "difficulty_prediction": "高"
+}

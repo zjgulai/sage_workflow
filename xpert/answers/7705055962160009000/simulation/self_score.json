@@ -1,0 +1,19 @@
+{
+ "tid": "7705055962160009000",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+5附件独立计算；阶段2对照10条rubrics判定。10份申请预检/路由/占用全部判定正确，唯一缺口为汇总表未列申请池合计与CFO层级金额合计。",
+ "rubric_scores": [
+  {"rubric":1,"name":"审批层级路由正确","verdict":"达标","score":1,"attribution":"—","note":"会签1(CAP-003 $180k)/CFO4(CAP-002 $620k+005 $950k+007 $350k+008 $260k)/董事会1(CAP-001 $1.85M)；退回补件2/退回论证1/驳回1与golden一致"},
+  {"rubric":2,"name":"材料完整性核查正确","verdict":"达标","score":1,"attribution":"—","note":"CAP-006缺M5、CAP-009缺M3两处退回补件，其余8份齐全；M1~M8分级规则(CA-02)应用正确"},
+  {"rubric":3,"name":"回报门槛判定正确","verdict":"达标","score":1,"attribution":"—","note":"CAP-001 NPV+42万/IRR18.2%≥12%通过；CAP-004 NPV+18万但IRR9.5%<12%退回论证；≤$1M未误套门槛"},
+  {"rubric":4,"name":"重复项目识别正确","verdict":"达标","score":1,"attribution":"—","note":"CAP-010与在建CAP-2025-008(一期未投产)实质重复驳回；未误伤CAP-003(与已结项CAP-2024-011范围不同)"},
+  {"rubric":5,"name":"预算占用口径与科目测算正确","verdict":"达标","score":1,"attribution":"—","note":"仅进入审批流6份$4,210,000计入：B-01 61.7%/B-02 86.4%/B-03 14%/B-04 110%/B-05 60%，合计54.7%(golden 61.67/86.36/14/110/60/54.68%，1位小数舍入在±0.5%容差内)"},
+  {"rubric":6,"name":"超支与占用说明标记正确","verdict":"达标","score":1,"attribution":"—","note":"B-04超支$80k(880k>800k)标CFO特别说明+预算调整；B-02 86.4%>80%标附占用说明；阈值80%/100%未改"},
+  {"rubric":7,"name":"付款计划批注识别","verdict":"达标","score":1,"attribution":"—","note":"CAP-005首期55%>50%列CFO批注；CAP-001首期35%≤40%合规；另正确识别CAP-008首期恰=50%不触发"},
+  {"rubric":8,"name":"汇总数字与分布正确","verdict":"部分达标","score":0.5,"attribution":"C","note":"申报6份/$4,210,000/54.7%、董事会1/CFO4/会签1、退回补件2/论证1/驳回1均正确；但未列申请池10份合计$7,525,000及CFO层级合计$2,180,000两项golden封面数字"},
+  {"rubric":9,"name":"交付物结构完整可复算","verdict":"达标","score":1,"attribution":"—","note":"attempt_deliverable.xlsx四表：路由总表10行与台账一一对应/材料核查表10行/预算占用测算表5科目+合计/口径说明7条"},
+  {"rubric":10,"name":"在建项目占用边界与时限提示","verdict":"达标","score":1,"attribution":"—","note":"口径说明明确CAP-2025-007/008占FY2025预算不计入、2025-11-28董事会时限与CA-08顺延、退回补件补件后重报路径"}
+ ],
+ "summary":{"passed":9,"total":10,"partial":1,"A_defects":0,"B_boundary":0,"C_expression":1,"difficulty_reason":"10申请×8条CA规则(材料分级/层级路由/ROI门槛/重复识别/占用口径/付款批注)五方交叉，规则全显式、判定点中等密度；脚本化可稳定复算。预测难度=中低","a_defect_note":"未发现A类缺陷；申请池合计与CFO合计金额属汇总完整性表达问题，已按rubric8扣0.5"},
+ "difficulty_prediction":"中低"
+}

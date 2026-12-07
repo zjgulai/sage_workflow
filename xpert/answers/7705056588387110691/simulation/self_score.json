@@ -1,0 +1,31 @@
+{
+ "tid": "7705056588387110691",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "投资回收测算公式执行正确（AP-03）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "三点位完整公式链：总投资/固定成本/销售额/净利/回收期，WH1.73/NJ5.38/HZ2 3.60年"},
+  {"rubric": 2, "name": "WH点位门槛全通过判定正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "WH 10/10通过，回收期1.73≤4.0、坪效1722.8≥1530.47、安全边际261,363.64内"},
+  {"rubric": 3, "name": "NJ点位不通过原因识别正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "NJ AP-03(5.38>4.0)+AP-04(392,150<407,386.36)双未达，8/10"},
+  {"rubric": 4, "name": "HZ2点位证照不可行判定正确（AP-07）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "引用消防验收主体责任不清+市监窗口不予办理食品经营许可两项事实"},
+  {"rubric": 5, "name": "审批层级判定正确（AP-02）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "WH=124万→区域运营总监档；NJ=188万→总经理档，层级与投资额匹配"},
+  {"rubric": 6, "name": "材料齐套性核对正确（AP-01/MAT-01~08）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "MAT-01~07√、MAT-08△待签字，结论=提交前补签"},
+  {"rubric": 7, "name": "坪效/参数合理性校验正确（AP-05/AP-09）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "坪效下限1530.47、转化率上限16.04%、客单价上限359.4均正确引用"},
+  {"rubric": 8, "name": "审批建议完整且附加条件合理", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "推荐WH+审批人+4条附加条件（补贴入合同/MAT-08补签/M4督办/淡季复核）"},
+  {"rubric": 9, "name": "交付物结构完整可复核", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "attempt_deliverable.xlsx含5表：总表/测算/门槛/材料/风险建议"},
+  {"rubric": 10, "name": "风险识别与退出机制引用（加分项）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "引用R1淡季回落/R3补贴口头确认/M4证照延期等≥3项附件06风险"}
+ ],
+ "summary": {"达标": 10, "部分达标": 0, "不达标": 0},
+ "attribution": {"A_题目缺陷": 0, "B_真实能力边界": 0, "C_表达问题": 0},
+ "difficulty_prediction": "中",
+ "notes": "全部10条rubrics达标。区分度主要来自三点位×14项测算指标的算术密度（共40+个须精确复算的数值）与AP门槛逐项判定；真实作答模型若在任一中间值出错将级联影响回收期/安全边际判定。无A类题目缺陷发现。"
+}

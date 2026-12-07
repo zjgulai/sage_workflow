@@ -1,0 +1,20 @@
+{
+ "tid": "7705057647174831891",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl逐格复算）；阶段2对照tmp/spec.json rubrics与deliverables golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "月人均产能公式正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "8,025.75=21.75天×7.5h×60×0.82分钟/人/月；产能=8025.75÷AHT×0.90，出勤系数与质量系数均正确代入"},
+  {"rubric": 2, "name": "分渠道产能数值正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "US 1111.26/EU 1003.22/TikTok 1504.83/Shopify&京东 1313.30/ML 849.79/天猫 1444.63，全部与golden一致（总览表显示1位小数属允许舍入，明细表保留2位）"},
+  {"rubric": 3, "name": "分月FTE需求计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "35格全部命中：US15/22/9/8/10、EU10/14/6/6/7、TikTok5/8/3/2/3、Shopify4/6/3/2/3、ML2/3/2/1/2、天猫2/3/2/2/2、京东2/3/1/1/2；⌈工单量÷产能⌉向上取整"},
+  {"rubric": 4, "name": "月度需求合计正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "40/59/26/22/29与分渠道加总勾稽一致，12月为峰值月"},
+  {"rubric": 5, "name": "缺口计算与编制口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "编制42=正式坐席12+外包30，组长3人不计入；11月US+4/EU+1、12月US+11/EU+5/TikTok+3/Shopify+2、1-3月全渠道≤0，逐月逐渠道缺口与golden一致"},
+  {"rubric": 6, "name": "缺口处置规则正确应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "缺口>2→外包（12月US11+EU5+TikTok3=19人、11月US+4）；≤2→加班（EU11月+1、Shopify12月+2）；富余→不裁正式/外包休假储备/1月年假/转岗Q1新品，分级全部正确"},
+  {"rubric": 7, "name": "用工约束识别正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "命中'正式招聘45天+试用3月不可用于12月大促'与'外包7个工作日到岗/最短1个月/提前30天通知'；建议签约覆盖12月高峰并提示续约窗口；未给出golden的01-15具体签约日但语义等价"},
+  {"rubric": 8, "name": "历史实测校验执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "7渠道实测产能对照（US1130/EU1067/TikTok1483/Shopify1300/ML867/天猫1440/京东1280），偏差-2.5%~+6.3%全部<15%阈值，结论'模型有效'正确"},
+  {"rubric": 9, "name": "交付物结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含FTE需求总览/逐月计算明细(35行含原始FTE)/缺口与用工建议/口径说明四表，总览与明细勾稽"},
+  {"rubric": 10, "name": "预测结论与业务节奏匹配", "verdict": "达标", "score": 1, "attribution": "—", "note": "指出12月峰值59（黑五11-28~12-02+圣诞12-15~25双高峰）、1月回落26（年货节前平稳）、2月最低22（开学季前空档）、3月29回升；归因覆盖双11/黑五/圣诞/年货节/开学季5节点"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "HR-01~08公式完全显式，35格FTE为确定性取整计算；唯一工作量在逐格复算与缺口分级映射；产能/需求/合计/缺口/处置与golden逐一相同；预测难度=低"},
+ "difficulty_prediction": "低"
+}

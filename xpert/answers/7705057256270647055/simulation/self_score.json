@@ -1,0 +1,25 @@
+{
+  "tid": "7705057256270647055",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "用例执行统计正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "45=40/3/1/1；P0 15/15、P1 17/20、P2 8/10；类别分布全对，分母标注"},
+    {"rubric": 2, "name": "缺陷清单完整性与分级统计", "verdict": "达标", "score": 1, "attribution": "—", "note": "10条分级致命0/严重2/一般6/轻微2；D-01/D-02已修复回归"},
+    {"rubric": 3, "name": "AT-01必过级门槛判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "P0 15/15通过判满足"},
+    {"rubric": 4, "name": "AT-02严重缺陷门槛判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "致命0+严重2均已修复回归判满足"},
+    {"rubric": 5, "name": "AT-03合规类门槛判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "合规8/8通过判满足"},
+    {"rubric": 6, "name": "AT-04一般缺陷处置率计算与判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "3/6=50%<60%判不满足，分母口径正确"},
+    {"rubric": 7, "name": "AT-05/AT-06豁免与未执行判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "TC-039豁免满足、TC-045未执行无豁免不满足，两路径区分正确"},
+    {"rubric": 8, "name": "放行结论判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "硬门槛全满足+条件项不满足→有条件通过，逻辑一致"},
+    {"rubric": 9, "name": "整改条件与上市检查清单", "verdict": "达标", "score": 1, "attribution": "—", "note": "整改覆盖AT-04/AT-06两项；检查清单8项状态2/3/3正确"},
+    {"rubric": 10, "name": "交付物结构完整可复核（加分项）", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表齐全，判定可追溯"}
+  ],
+  "summary": {
+    "total": 10, "passed": 10, "partial": 0, "failed": 0,
+    "predicted_score": "10/10 rubrics 达标",
+    "predicted_difficulty": "中",
+    "difficulty_reason": "45用例×10缺陷的双表交叉统计+AT-04处置率分母口径（一般缺陷总数）+阻塞/未执行/豁免三态区分是主要失分点；规则链清晰但需逐项核验",
+    "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+    "revision_needed": false
+  }
+}

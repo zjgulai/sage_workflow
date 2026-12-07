@@ -1,0 +1,25 @@
+{
+  "tid": "7705057642872114987",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "材料完整性核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "8项必需材料A-01~A-08全部报送齐备判定正确"},
+    {"rubric": 2, "name": "G-01~G-06门禁逐项评估", "verdict": "达标", "score": 1, "attribution": "—", "note": "6门禁逐项判定：G-01/02/03/05通过、G-04/G-06不通过，每项含证据"},
+    {"rubric": 3, "name": "G-04预算合规判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "报送10.6M>盘子10.5M超0.1M违反BR-01识别正确，G-04判不通过"},
+    {"rubric": 4, "name": "一致性核对3处差异全发现", "verdict": "达标", "score": 1, "attribution": "—", "note": "3处差异全列：投资2.5vs2.3(+0.2)、预算10.6vs10.5(+0.1)、得分85.50vs84.75(+0.75)；其余8项确认一致"},
+    {"rubric": 5, "name": "一致性核对方法正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "投资溯源至附件03方案B(1.5)+D(0.8)、预算合计至预算分配明细、得分至竞争评估消耗品行"},
+    {"rubric": 6, "name": "会签路由判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "5事项会签部门对应正确；终审=董事会战略委员会（投资2.3M>1.5M阈值）"},
+    {"rubric": 7, "name": "G-02弱势品类处置核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别出行44.25/配件40.75两个弱势品类及处置方案（渠道费用管控/清库退出PC-02）"},
+    {"rubric": 8, "name": "G-05风险登记完整性核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "8条风险四要素（等级/责任部门/缓释/触发条件）齐全判定正确"},
+    {"rubric": 9, "name": "审批建议正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "退回补充修正后重新提交；3项修正对应3处差异；已通过门禁不受影响说明正确"},
+    {"rubric": 10, "name": "交付物结构完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含材料完整性/门禁评估/一致性核对差异/会签路由/审批建议5表"}
+  ],
+  "summary": {
+    "total": 10, "passed": 10, "partial": 0, "failed": 0,
+    "predicted_score": "10/10 rubrics 达标",
+    "predicted_difficulty": "中",
+    "difficulty_reason": "跨5附件一致性核对需逐项比对11项报送数字与3处明细源，漏检差异即G-06误判；门禁逻辑链清晰但核对工作量大",
+    "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+    "revision_needed": false
+  }
+}

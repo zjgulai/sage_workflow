@@ -1,0 +1,21 @@
+{
+ "tid": "7705057190655184674",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt+附件01~05（14家×11项规则QV-01~11+申报汇总+工商佐证全量实读，Python逐项判定）；阶段2对照spec 10条rubrics比对",
+ "rubric_scores": [
+  {"rubric":1,"name":"核验范围与分级规则正确","verdict":"达标","score":1,"attribution":"—","note":"14家全量×QV-01~11；硬性项8项/补正项3项分类正确；A/B/C分级口径与附件01一致；基准日2025-11-01"},
+  {"rubric":2,"name":"A准入判定正确","verdict":"达标","score":1,"attribution":"—","note":"A类恰为SUP-01/02/03共3家全部11项通过，与golden一致"},
+  {"rubric":3,"name":"B有条件准入判定正确","verdict":"部分达标","score":0.5,"attribution":"A","note":"golden B类恰4家(SUP-04/05/06/07)；我多判SUP-13为B(QV-10未申报变更)——QV-03经营范围备选项('无纺布制品制造'是否满足'无纺布制造')适用范围歧义：我按字面备选项判通过、golden按品类覆盖判不通过→C。SUP-04/05/06/07四家及其补正项(QV-11×3/QV-10/QV-09+QV-11)全部正确"},
+  {"rubric":4,"name":"C淘汰判定与归因正确","verdict":"部分达标","score":0.5,"attribution":"A","note":"golden C类7家SUP-08~14；我判6家漏SUP-13(同上QV-03歧义)；其余6家归因全部正确(SUP-08 QV-05/QV-09、SUP-09 QV-02、SUP-10 QV-07、SUP-11 QV-08、SUP-12 QV-04、SUP-14 QV-05伪造)"},
+  {"rubric":5,"name":"证书时效与证据有效性判定","verdict":"达标","score":1,"attribution":"—","note":"三档时效全对：SUP-04 OEKO2026-02-28/SUP-06 ISO2026-05-31/SUP-07 BSCI补审→QV-11补正；SUP-08 EN1400过期/SUP-12 ISO过期→不通过；SUP-14官网查无此证→证据无效不通过"},
+  {"rubric":6,"name":"信息一致性核验正确","verdict":"部分达标","score":0.5,"attribution":"A","note":"SUP-05参保差异判不通过正确；但差异率我算20.8%(|120-95|/120)golden算26.3%(|120-95|/95)——规则'差异≤20%'未指明分母(申报值vs公示值)，判定结论一致但数值不同；SUP-13未申报变更、SUP-11备案注销未申报均识别"},
+  {"rubric":7,"name":"财务健康判定正确","verdict":"达标","score":1,"attribution":"—","note":"QV-09三要素(注册资本≥1000万/参保≥100/负债率≤70%申报口径)正确；SUP-07注册资本900万不通过、SUP-09参保90人不通过，两家未达标要素列明"},
+  {"rubric":8,"name":"统计与覆盖率计算正确","verdict":"部分达标","score":0.5,"attribution":"C","note":"分级计数A3/B5/C6与golden A3/B4/C7不一致(SUP-13归属差异所致)；我在answer.md写'产品认证覆盖率8/14=57.14%'为口径错误——golden按证据有效口径分项统计：OEKO-TEX13/14=92.9%、EN1400 13/14=92.9%、三件套12/14=85.7%；我的xlsx逐项不通过家数统计正确但覆盖率表述错误"},
+  {"rubric":9,"name":"B类补正清单完整","verdict":"部分达标","score":0.5,"attribution":"A","note":"4家golden B类(SUP-04/05/06/07)补正项/要求/30天期限(至2025-12-01)/逾期处理全部正确；但多列SUP-13一行(实为C类)——清单条目与golden不一致"},
+  {"rubric":10,"name":"核验报告结构完整可审计","verdict":"达标","score":1,"attribution":"—","note":"xlsx 8表：核验总览/逐项核验明细/判定依据/统计汇总/B类补正清单/C类淘汰归因/下一轮建议/口径说明；每条非通过判定有依据列示"}
+ ],
+ "summary": {"passed":6,"total":10,"score_total":7.0,"A_defects":3,"B_boundary":0,"C_expression":1,
+  "difficulty_reason":"中高难度规则核验：14家×11项硬性/补正分类+时效三档(基准日/2026-06-30下限)+申报vs佐证交叉核验；QV-03备选项适用范围与参保差异率分母两处题面歧义；预测难度=中高",
+  "a_defects_detail":"①QV-03'经营范围含纸尿裤或卫生用品或无纺布/非织造布制造'的'或'备选项是否要求覆盖目标品类纸尿裤未明示——SUP-13申报摘要含'无纺布制品制造'字面满足备选但品类不符，golden判C我判B；②QV-10参保差异率分母未指明(申报值vs公示值)，20.8%vs26.3%两种算法均>20%判定一致；③golden覆盖率口径(分项证据有效)与QV-05通过口径不同，题面未定义'产品认证覆盖率'统计方式"},
+ "difficulty_prediction": "中高"
+}

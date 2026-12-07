@@ -1,0 +1,20 @@
+{
+ "tid": "7705056992268652324",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/，按DG-01~07/DA-01~09判定19人基线+19条申请变更；阶段2对照 spec.json rubrics 与 golden 交付物比对",
+ "rubric_scores": [
+  {"rubric": 1, "name": "基线权限矩阵应用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "19人×10域基线与golden一致；P06按转岗后采购执行岗（D4查看/D9导出）、P14离职全回收、P15实习仅D6查看均正确；人均权限含批准申请调整后与golden逐格一致（P01 D10=导出、P08 D3=管理等）"},
+  {"rubric": 2, "name": "L2域升级审批正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "AP-08 D3查看→管理、AP-16 D7查看→导出均批准（DA-03域负责人审批）；AP-16标记临时+到期2025-11-21，与golden一致"},
+  {"rubric": 3, "name": "L3域双审批与脱敏条件正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "AP-01/02/03/07/12/13/15六条L3批准，均注明域责任部门+申请人部门双审批与PII脱敏（DG-06）；AP-02临时至11-21，与golden一致"},
+  {"rubric": 4, "name": "L4域白名单与挂起判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "AP-04 D9导出→管理挂起（矩阵D9=导出≥导出属可申请范围，白名单内变更待委员会）；AP-05/09/10三条L4驳回（矩阵该域<导出不具资格），与golden逐条一致"},
+  {"rubric": 5, "name": "字段级L4（D1成本字段）判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "AP-14驳回，引用字段级L4白名单P01/P04/P16，采购执行岗不在白名单，与golden一致"},
+  {"rubric": 6, "name": "受限资产A-09白名单判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "白名单=P12导出/P16查看/P19查看；AP-06 P10白名单外驳回、AP-07 P12白名单内批准（限ML-MX站+PII脱敏），人均分配表A-09列与golden一致"},
+  {"rubric": 7, "name": "实习外包与申请要件规则正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "AP-11驳回（DA-09实习仅L1/L2查看+申请L3导出级，且DA-02缺有效期双依据）；AP-17批准注明=矩阵默认级DA-01免审批"},
+  {"rubric": 8, "name": "离职回收与转岗重签正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "CH-01 P14原权限D2查看/D6管理/D7查看全部回收；CH-02 P06变更域方向正确：D4管理→查看降级、D9无→导出新增，其余不变"},
+  {"rubric": 9, "name": "临时权限标记与统计汇总正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "临时权限2条（AP-02 D2导出/AP-16 D7导出）均标2025-11-21到期自动回收；汇总批准10（正式8+临时2）/挂起1/驳回6/回收1/重签1，与golden一致"},
+  {"rubric": 10, "name": "交付物结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表齐全：人员权限分配19行（10域+A-09+D1成本字段列）、申请审批结果19行（编号/对象/级别/结论/DA规则/说明）、受限资产与L4管控、离职回收与转岗、判定汇总+口径；行数与golden一致"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "DG/DA规则显式枚举判定顺序与各级审批链，唯一需推断处为DA-05『白名单』对L4域的适用（按矩阵≥导出为可申请范围解释，与golden一致）；19人矩阵查表+17条申请逐条规则匹配，确定性强；预测难度=中"},
+ "difficulty_prediction": "中"
+}

@@ -1,0 +1,20 @@
+{
+ "tid": "7705056979547459328",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "时间进度口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Q4=92天/已过31天/时间进度33.70%/剩余61天=66.30%，应达值=目标×31/92，与golden一致"},
+  {"rubric": 2, "name": "时间进度类指标进度率与状态正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "GMV 92.94%正常/订单101.59%正常/新客80.65%预警/毛利94.97%正常；KM-003分级正确（新客80.65%落75~90预警档）"},
+  {"rubric": 3, "name": "比率类指标判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "复购率19.4%<22%-2pct=20%→红色预警；广告费率13.6%∈(12%,14%]→黄色关注；差异-2.6pct/+1.6pct正确"},
+  {"rubric": 4, "name": "渠道GMV进度计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "6渠道进度率103.87/88.34/92.59/90.59/90.52/62.85与状态全部正确；天猫京东62.85%<75%唯一严重滞后"},
+  {"rubric": 5, "name": "剩余达成压力指标应用", "verdict": "达标", "score": 1, "attribution": "—", "note": "4项KPI+6渠道全部输出压力值（GMV103.59/订单99.19/新客109.83/毛利102.56/天猫118.88），天猫>115%点名触发KM-007专项复盘"},
+  {"rubric": 6, "name": "预警清单完整且注明规则", "verdict": "达标", "score": 1, "attribution": "—", "note": "5项非正常判定全覆盖：KPI-03预警(KM-002/003)、KPI-05红色(KM-004)、KPI-06黄色(KM-004)、Amazon EU预警、天猫京东严重滞后，每条注明规则编号"},
+  {"rubric": 7, "name": "Q3对照与趋势判断正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别≥3项持续性偏差：新客数91.7%→80.65%走弱、复购率/广告费率连续两季偏离、天猫京东88.4%→62.85%恶化"},
+  {"rubric": 8, "name": "数据一致性验证", "verdict": "达标", "score": 1, "attribution": "—", "note": "勾稽校验：6渠道实际合计$582,500=KPI-01实际、渠道目标合计$1,860,000=KPI-01目标"},
+  {"rubric": 9, "name": "交付物结构完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx四表：公司级指标进度表(6项含应达/进度率/状态/压力)/渠道GMV进度表(6渠道+合计)/预警清单(5条含规则编号)/Q3达成对照"},
+  {"rubric": 10, "name": "结构性洞察识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "识别天猫京东为'唯一Q3偏弱+Q4恶化+目标上调13.3%背离'的最大风险点（多信号综合判断）；渠道表注明TikTok环比+11.8%为全渠道最高增量；未点出golden的订单-GMV客单价背离，但已满足'至少1项合理结构性观察'"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "KM-001~008规则显式给出全部公式与分级阈值，计算量大（4 KPI+6渠道的进度率/压力）但确定性强；时间进度类与比率类口径切换、±2pct边界、>115%专项复盘触发是主要易错点，均正确处理；预测难度=中"},
+ "difficulty_prediction": "中"
+}

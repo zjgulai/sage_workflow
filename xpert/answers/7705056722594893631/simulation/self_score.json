@@ -1,0 +1,21 @@
+{
+ "tid": "7705056722594893631",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl逐条核对45条线索明细×核实结果/凭证/批次列并与汇总表交叉验证）；阶段2对照10条rubrics与deliverables golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "线索甄别与有效线索计数", "verdict": "达标", "score": 1, "attribution": "—", "note": "45条=属实26/待核实8/无效11，与明细逐条计数一致；分来源工单安全16+质量2/评论5/退货3属实；质量类2条单列为非安全信号"},
+  {"rubric": 2, "name": "确认案例识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "确认案例17起=属实中含就医/照片/检测凭证者；2505B15起+2506A1+2507A1；无凭证属实线索(如序号5/6/8等)正确排除"},
+  {"rubric": 3, "name": "事件判定与分级", "verdict": "达标", "score": 1, "attribution": "—", "note": "构成S2安全事件：EV-001缺陷致婴幼儿伤害风险、EV-002无严重伤害证据、材质分析明确S2级伤害可能性；未误判S1/S3"},
+  {"rubric": 4, "name": "EV-004三项门槛逐项核对", "verdict": "达标", "score": 1, "attribution": "—", "note": "①17起跨3批次4渠道②2505B单批次15起≥5③TUV检测18.0N/19.4N<30N不合格——三项均逐项给出证据"},
+  {"rubric": 5, "name": "批次界定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "受影响=BF150-2505B(LOT-NP-B)；指向占比按安全类口径22/24=91.7%≥60%(rubric允许该口径；全属实口径24/26=92.3%亦可)"},
+  {"rubric": 6, "name": "受影响数量三态估算", "verdict": "达标", "score": 1, "attribution": "—", "note": "5,000=已售4,150+库存560+在途290与附件03命运闭合一致；已售4,150明确为召回评估对象、可召回范围4,710(已售+库存)"},
+  {"rubric": 7, "name": "观察清单与排除项", "verdict": "达标", "score": 1, "attribution": "—", "note": "2506A/2507A各1起确认案例但检测合格列观察不扩大停售；2504A/2508A/2509A/2510A零星线索判非缺陷(2408X历史批次超窗未售)"},
+  {"rubric": 8, "name": "证据链完整性（EV-008）", "verdict": "达标", "score": 1, "attribution": "—", "note": "八要素齐全：原始信号45/有效线索26/确认案例17及分布/检测结果/批次与数量/处置建议/复核时限，另引EV-009权重说明"},
+  {"rubric": 9, "name": "处置建议符合EV-007", "verdict": "达标", "score": 1, "attribution": "—", "note": "S2路径：立即停售2505B+已售4,150只召回评估72h+供应商LOT-NP-B工艺整改30天验证+观察批次30天监测；时限具体且与级别匹配，未直接全量召回也未放任"},
+  {"rubric": 10, "name": "报告结构完整可审计", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表：线索甄别/确认案例与门槛/批次界定/证据链/处置建议与级别；17起确认案例逐条列示可溯源"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "规则EV-001~010显式且附件01已给核实结果列(甄别=计数核对而非自由判断)；难点在45条明细×凭证/批次交叉统计与三份附件口径对齐(批次表22条安全类属实 vs 明细24条属实的2条质量类差异)；处置时限golden有参考值但rubric允许合理变体；预测难度=中",
+  "A_defect_detail": "无"},
+ "difficulty_prediction": "中"
+}

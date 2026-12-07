@@ -1,0 +1,21 @@
+{
+ "tid": "7705057596340031295",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt+attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "16个控制点三档判定完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "16个控制点全判定：关键9(OR-01/OR-03/OR-02/OR-07/CH-01/FS-01/RV-03/RV-04/TT-01)/辅助5(CH-02/CH-03/FS-03/FS-02/FS-05)/一般2(IT-04/PM-05)，与golden完全一致"},
+  {"rubric": 2, "name": "ST-R02①广度与金额双路径", "verdict": "达标", "score": 1, "attribution": "—", "note": "CH-03判辅助(2环节<3且max敞口$900k<$1M)；FS-03($800k)/FS-05($600k)单环节敞口<门槛判辅助；OR关系未改AND"},
+  {"rubric": 3, "name": "ST-R02②频率条件", "verdict": "达标", "score": 1, "attribution": "—", "note": "达标频率集合{实时,按单,日,半月,月结}正确；FS-02频率=季判辅助；月结/半月未误判"},
+  {"rubric": 4, "name": "ST-R02③独立复核条件", "verdict": "达标", "score": 1, "attribution": "—", "note": "CH-02频率日+敞口$2.2M达标但独立复核=否→辅助，归因正确"},
+  {"rubric": 5, "name": "关键控制清单名单准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9项编号与golden逐一对应，无混入辅助控制"},
+  {"rubric": 6, "name": "辅助控制归因逐项正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "5项归因与golden一致：CH-02=复核否；CH-03=①未命中(2环节+敞口900k)；FS-03=①敞口800k；FS-02=①②敞口800k+频率季；FS-05=①敞口600k"},
+  {"rubric": 7, "name": "7环节覆盖矩阵完整准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7环节全评估，已覆盖5/缺口2(ST-05/ST-07)；注：golden rubric列ST-03覆盖含CH-01，但附件02 CH-01覆盖环节仅为ST-02+ST-04，我的矩阵按附件02正确归属(OR-03覆盖ST-02/ST-03，CH-01覆盖ST-02/ST-04)——golden矩阵列示存在轻微出入，属golden侧瑕疵不影响缺口结论"},
+  {"rubric": 8, "name": "覆盖缺口识别与整改建议可执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "缺口=ST-05($800k)/ST-07($600k)；整改建议含控制编号(FS-03/FS-02/CH-03/FS-05)+方向+责任部门+时限2026-01-31"},
+  {"rubric": 9, "name": "交付物结构完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx六表齐全：关键控制清单9行/辅助5行/一般2行/环节覆盖矩阵7行/覆盖缺口2行/口径说明；每项判定含三条件依据可机械复算"},
+  {"rubric": 10, "name": "量级参照与边界案例论证", "verdict": "达标", "score": 1, "attribution": "—", "note": "引用附件04：月均GMV合计$6,850,000、门槛$1M约占14.6%、两缺口$1.4M约占20.4%；CH-03双条件边界论证完整"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "规则为确定性三条件AND判定，16个控制点机械复算即可；唯一需注意的边界是CH-03(2环节+敞口900k)与CH-02(复核否)，均按规则字面判定；预测难度=低",
+  "golden_note": "golden rubric环节矩阵将CH-01列入ST-03覆盖，但附件02 CH-01覆盖环节仅ST-02+ST-04——golden侧轻微列示瑕疵，不改变5覆盖/2缺口结论，不构成A类题目缺陷（rubric通过标准仍可满足）"},
+ "difficulty_prediction": "低"
+}

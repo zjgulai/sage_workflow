@@ -1,0 +1,20 @@
+{
+ "tid": "7705056904452640512",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "市场吸引力M公式与四个子分计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "S1=min(CAGR×6,100)/S2=100−CR5/S4=min(规模÷8,100)；抽查玩具M=76.7、喂养M=71.8、出行M=36.5、配件M=44.0全部一致（服饰64.85/家居46.25存在round-half边界，golden记64.8/46.2，本答64.9/46.3属合法舍入差）"},
+  {"rubric": 2, "name": "S3价格带分SEA口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "家居r=1.6→S3=0、出行r=2.07→S3=0、喂养r=0.68<0.8→S3=75低价走量型，三个关键值正确"},
+  {"rubric": 3, "name": "进入可行性F公式与四个子分计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "F1/F2与SKU明细聚合一致；抽查服饰F=85.8、配件F=23.0、消耗品F=65.8、健康F=35.0全部一致；F4交期分公式正确"},
+  {"rubric": 4, "name": "综合得分T加权与合规否决执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "T=0.55M+0.45F全部9品类一致；健康T=46.4但合规门槛高+F2=0触发SEA-04判不进入并注明否决原因；出行T=42.4<45不进入"},
+  {"rubric": 5, "name": "分级阈值与排序完全正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "首批2(服饰74.3>喂养73.7)/二批1(消耗品67.5)/暂缓3(玩具55.7/家居55.0/洗护46.2)/不进入3；计数2/1/3/3与golden一致"},
+  {"rubric": 6, "name": "关键驱动与约束标注到位", "verdict": "达标", "score": 1, "attribution": "—", "note": "9品类均标注与得分短板/长板一致的驱动约束：服饰SKU池薄+交期48天+C+、喂养增速13%+市场480M+走量型、玩具F1=F2=0认证垫底、家居/出行S3=0、健康否决点名FDA二类+MDAL"},
+  {"rubric": 7, "name": "首批品类进入模式与约束匹配", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "跨境直邮+本地仓预售模式、泰国首发越南跟进、预算服饰50万+喂养70万≤120万均正确；但时间建议为'2026Q1完成直邮上架验证动销'，未对齐SEA-07的2026Q2东南亚站上线窗口（golden为Q2上线），存在提前一个季度的口径偏差"},
+  {"rubric": 8, "name": "TH/VN市场拆分分析正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "给出泰国约56%份额（附件01口径）+首批品类TH/VN拆分（服饰118/92、喂养268/212均泰国>越南）+泰国首发建议；未单列泰国合计1573M/越南1272M绝对值与精确55.3%/44.7%，但实质分析正确"},
+  {"rubric": 9, "name": "交付物完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含评分明细9品类全指标/四级分级清单/首批建议（模式+SKU+渠道+预算+时间+风险）+TH/VN拆分+约束核对，五要素实质齐全"},
+  {"rubric": 10, "name": "认证路径量化与二批触发条件（加分项）", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "给出各品类认证路径定性说明（TISI/QCVN、FDA二类+MDAL、化妆品备案、纸尿裤注册备案）与FM-02'Q1提交Q3评审'时间点；但未量化重评触发条件（如F2≥80且T≥72）或认证周期估算（玩具双认证>6个月顺延未写明），弱于golden"}
+ ],
+ "summary": {"passed": 8, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 2,
+  "difficulty_reason": "SEA-01~08公式与阈值全部显式给出，9品类×多附件数据量大但计算确定性强；S3价格带分段与SEA-04一票否决是主要易错点，均正确处理；预测难度=中"},
+ "difficulty_prediction": "中"
+}

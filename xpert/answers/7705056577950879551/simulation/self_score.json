@@ -1,0 +1,99 @@
+{
+ "tid": "7705056577950879551",
+ "simulator": "SWE-2（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（LG-01~07+42资产+14报表+23作业+18口径，程序化核对资产-作业-报表引用关系）；阶段2对照spec.rubrics与golden逐项判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "报表核查状态分布正确",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "B",
+   "note": "我的分布=完整4/断链3/层级断层4/未登记3，golden=完整5/断链3/层级断层2/未登记4；RPT-13我判层级断层golden判完整（DWD层消费是否违规存在口径歧义）、RPT-14我判层级断层golden判未登记（拼接按LG-05计），两处归类分歧导致分布不一致"
+  },
+  {
+   "rubric": 2,
+   "name": "断链-作业失败识别",
+   "verdict": "部分达标",
+   "score": 0.8,
+   "attribution": "C",
+   "note": "RPT-02正确判断链并指出JOB-E22失败（AS-31→AS-35源表分区缺失停更），但未引用golden要求的失败日期2025-11-09，仅写'最近3次执行失败'"
+  },
+  {
+   "rubric": 3,
+   "name": "断链-引用下线识别",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "RPT-07正确判断链，指出引用已下线资产AS-20（LG-04①）并补充僵尸访问风险"
+  },
+  {
+   "rubric": 4,
+   "name": "断链-源数据未接入识别",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "RPT-11正确判断链，指出AS-18用户行为日志无下游ETL作业=LG-04②数据未接入，并引用附件05'未接入'标注印证"
+  },
+  {
+   "rubric": 5,
+   "name": "未登记链路识别",
+   "verdict": "部分达标",
+   "score": 0.7,
+   "attribution": "B",
+   "note": "RPT-05手工环比/手工动销率、RPT-09手工台账、RPT-12 Redis缓存三类成因均正确识别；但RPT-14跨域拼接golden按LG-05判未登记，我误判为层级断层，4份未登记只命中3份"
+  },
+  {
+   "rubric": 6,
+   "name": "层级断层识别",
+   "verdict": "部分达标",
+   "score": 0.7,
+   "attribution": "B",
+   "note": "RPT-06(ODS-AS-23)、RPT-08(ODS-AS-26)两份golden层级断层均正确识别并指出直连层级；但将RPT-13(DWD-AS-30)与RPT-14(源×2)也判层级断层，超出golden口径（golden视DWD消费为完整、拼接为未登记），三类问题边界把握偏宽"
+  },
+  {
+   "rubric": 7,
+   "name": "口径冲突识别",
+   "verdict": "部分达标",
+   "score": 0.4,
+   "attribution": "B",
+   "note": "golden 5项冲突中：K4动销率窗口与我CF-02一致；K1净收入/K3退货率我列为'提示非冲突'未按正式冲突处置且权威归属表述不同（golden K1权威=结算净收入AS-35）；K2 GMV订单vs结算口径、K5广告费联盟佣金口径两项漏识别；另我新增CF-01 CSAT污染（JOB-E08 rating→csat_avg）golden未列——属合理额外发现但不计入golden口径"
+  },
+  {
+   "rubric": 8,
+   "name": "断链与缺口登记完整",
+   "verdict": "部分达标",
+   "score": 0.8,
+   "attribution": "C",
+   "note": "golden缺口10项类型全覆盖；我登记14项（GAP-01~14）为golden超集，JOB-E32字段映射缺口（GAP-02）、作业失败、下线引用、未接入、手工、缓存、层级断层各类均覆盖并附观察项；粒度更细但项数与golden不一致"
+  },
+  {
+   "rubric": 9,
+   "name": "治理建议与整改时限",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "P0/P1/P2三级合理，JOB-E22修复列最高优先（我按LG-04断链48h时限，严于golden的24h）；覆盖作业修复、映射补登、僵尸报表、源接入、手工/缓存登记、层级断层、口径统一、48h登记机制"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物结构完整（加分）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx七表齐全：报表血缘核查总表14行/血缘链路总表14条/断链与缺口登记14项/口径冲突清单4项/治理建议12条/汇总统计/口径说明；md含完整判定过程与分布统计"
+  }
+ ],
+ "summary": {
+  "total": 10,
+  "达标": 4,
+  "部分达标": 6,
+  "未达标": 0,
+  "score": 7.4
+ },
+ "difficulty_prediction": 4,
+ "a_defects_found": [
+  "LG-06层级规范'BI报表原则上只消费DWS/BI层'未明确DWD层是否违规：golden将RPT-13直连DWD-AS-30判为完整，字面口径则应判层级断层，规则歧义导致归类分歧",
+  "LG-04②'源资产无下游作业'与LG-05'手工/直连/缓存无ETL支撑'对RPT-09（手工台账）/RPT-11（系统源未接入）的适用边界不清：两者同为源资产无作业，golden按未登记/断链分别处理，规则未给出判定优先级"
+ ]
+}

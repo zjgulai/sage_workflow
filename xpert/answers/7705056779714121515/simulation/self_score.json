@@ -1,0 +1,29 @@
+{
+ "tid": "7705056779714121515",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/ 五件附件逐项核验12家供应商；阶段2对照 tmp/spec.json rubrics 与 deliverables/ golden 评分",
+ "rubric_scores": [
+  {"rubric":1,"name":"核验范围与分级规则正确","verdict":"部分达标","score":0.75,"attribution":"A","note":"12家全量核验、品类适用矩阵与三档分级口径（硬性不通过→不合规/补正触发→有条件/全过→合规）执行正确；但EU-09分级与golden不同（我判不合规、golden判有条件合规），分布4/3/5 vs golden 4/4/4"},
+  {"rubric":2,"name":"合规判定正确","verdict":"达标","score":1,"attribution":"—","note":"合规4家EU-01/04/07/10与golden完全一致，全部适用项通过判定正确"},
+  {"rubric":3,"name":"有条件合规判定正确","verdict":"部分达标","score":0.75,"attribution":"A","note":"golden要求EU-02/06/09/12共4家；我命中EU-02(CE证书2026-03-31到期)、EU-06(缺德/法标签)、EU-12(CPNP在途)3家补正原因正确，唯EU-09被我归入不合规未列入有条件"},
+  {"rubric":4,"name":"不合规判定与归因正确","verdict":"部分达标","score":0.5,"attribution":"A","note":"golden要求EU-03(缺EMC/CV-04)、EU-05(仅GB无EU10/2011/CV-03)、EU-08(缺EN71-9+CE声明/CV-05)、EU-11(RAPEX警报/CV-10)4家——归因全部正确；但我额外将EU-09判不合规（CV-02自查件无第三方支撑），超出golden名单"},
+  {"rubric":5,"name":"证据时效CV-08判定正确","verdict":"达标","score":1,"attribution":"—","note":"CV-08三触发口径执行正确：EU-02证书2026-03-31<2026-06-30、EU-09声明2023-06-01距基准日30个月>24个月、EU-12 CPNP在途，3家触发原因全部识别（EU-09最终分级归属差异在R3/R4扣分）"},
+  {"rubric":6,"name":"品类法规适用性判定正确","verdict":"达标","score":1,"attribution":"—","note":"FM-02含CV-04电气安全、SC-250/TK-100不含CV-04、TK-100用CV-05、BS-4P用CV-06、BS-300用CV-07、CV-03仅FM-02/SC-250适用——适用项矩阵判定全部正确"},
+  {"rubric":7,"name":"召回记录核验正确","verdict":"达标","score":1,"attribution":"—","note":"EU-11 RAPEX警报2025/1188同类MIT超标召回判CV-10不通过；其余11家近3年无警报判通过，与golden一致"},
+  {"rubric":8,"name":"统计与覆盖率计算正确","verdict":"部分达标","score":0.75,"attribution":"A","note":"五项覆盖率全部正确：EU10/2011=4/5=80%、EN71-9=2/3=66.7%、CE-EMC=2/3=66.7%、GPSR AR=12/12=100%、召回干净率=11/12=91.7%；但分项统计中CV-02我计不通过1家（EU-09）、golden口径下应为0家（声明齐备走CV-08），家数统计有偏差"},
+  {"rubric":9,"name":"补正清单与归因完整","verdict":"部分达标","score":0.5,"attribution":"A","note":"补正清单我列3家（EU-02/06/12）缺EU-09（golden要求4家，EU-09补正项应为REACH声明时效/第三方支撑更新）；不合规归因我列5家含EU-09多余项；期限30天至2026-01-09与逾期处理正确"},
+  {"rubric":10,"name":"核验报告结构完整可审计","verdict":"达标","score":1,"attribution":"—","note":"xlsx五表：逐项核验明细（12家×适用项判定+依据）/分级判定汇总/统计与法规覆盖率/补正清单/不合规归因与候选建议；每条判定含证据来源可由附件02+05复算"}
+ ],
+ "summary": {
+  "passed": 6,
+  "partial": 4,
+  "failed": 0,
+  "total_score": 8.25,
+  "A_defects": 1,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "12家×品类适用矩阵×10条CV规则的逐项核验+CV-08三条件扫描+证据有效性判断，属规则密集型核验任务",
+  "a_defect_note": "记录1类题目缺陷（不修改题目文件）：CV-02判定标准'SVHC声明或检测报告齐备（时效由CV-08另行核验）'与附件05实验室资质口径③'供应商自查件不作为独立证据，须有第三方复核或检测支撑'对EU-09裸供应商自查REACH声明的适用关系未定义优先级——golden按'声明齐备→CV-02通过、时效→CV-08补正'判有条件合规；按字面严格执行口径③可判CV-02不通过→不合规，两种读法均有依据"
+ },
+ "difficulty_prediction": "中"
+}

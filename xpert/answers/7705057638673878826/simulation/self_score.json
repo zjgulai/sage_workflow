@@ -1,0 +1,98 @@
+{
+ "tid": "7705057638673878826",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt.txt+attachments/（python3+openpyxl复算89事件/27SKU）；阶段2对照rubrics。27个SKU弧弹性、I/II/III分级10/10/7、品类均值9类、建议分布提价7/维持14/降价2/清库4与golden逐值一致。",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "正确应用弧弹性中点公式与点弹性公式",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "PE-01两公式逐事件实现；27个SKU弧弹性与golden全等（FW-80=0.333最小、TK-Xmas=2.012最大、区间0.333~2.012一致）"
+  },
+  {
+   "rubric": 2,
+   "name": "正确筛选常态事件并剔除促销脉冲与清库事件",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "89条=常态60+促销脉冲27+清库2计数正确；仅60条常态入测算，清库2条（TK-Xmas/SW-01）与促销27条全剔"
+  },
+  {
+   "rubric": 3,
+   "name": "SKU弹性取值方法正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "每SKU=其常态事件|E_arc|算术平均；27个均值与golden一致；未单列全品牌均值0.997（求和可得，不影响判定）"
+  },
+  {
+   "rubric": 4,
+   "name": "I/II/III级分级边界正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "I级10（0.333~0.730）/II级10（0.850~1.110）/III级7（1.392~2.012）分级与区间全对；边界SKU如HT-01=1.081归II、FM-02=1.392归III正确"
+  },
+  {
+   "rubric": 5,
+   "name": "品类弹性均值计算正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "9品类均值与golden逐值一致（洗护0.532/消耗品0.506/出行0.805/健康0.977/家居1.015/喂养1.062/服饰1.550/配件1.662/玩具1.744）"
+  },
+  {
+   "rubric": 6,
+   "name": "方向规则与约束校验完整执行",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "提价7/维持14/降价2/清库4分布正确；每个提价/降价候选均验竞品带与毛利底线（如FM-02降价候选毛利41.7%<42%底线→维持转促销）"
+  },
+  {
+   "rubric": 7,
+   "name": "识别约束冲突导致的维持案例",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "NB-DB01/02/Pull三个I级纸尿裤因+3%候选超竞品带上限（10.20>10.10等）维持，原因写明；FM-02降价受阻转促销/组合，均与golden一致"
+  },
+  {
+   "rubric": 8,
+   "name": "清库规则正确应用",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "III级+库龄高4个SKU（TK-Xmas/SW-01/BB-Rain/CM-Winter）按×75%清库：34.90→26.17、27.90→20.93(golden20.92系舍入差)、14.90→11.18、22.90→17.17；不受带下限约束已注明"
+  },
+  {
+   "rubric": 9,
+   "name": "审批分级与执行窗口正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "提价≤3%自动7项、降价8%经理2项、清库25%≥15%VP4项与DC-01一致；执行窗口避开双11预热/大促/黑五冻结期，并提示清库冻结适用性须书面确认（golden未提此歧义，属增量严谨）"
+  },
+  {
+   "rubric": 10,
+   "name": "交付完整性与可复算性",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx含口径说明/SKU弹性明细27行/品类汇总9类/审批与执行窗口；md四部分齐全，弹性可由附件01独立复算"
+  }
+ ],
+ "summary": {
+  "passed": 10,
+  "total": 10,
+  "partial": 0,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 0,
+  "difficulty_reason": "89事件筛选+27SKU×2~3事件弧弹性计算+分级+方向规则+竞品带/毛利底线双重校验+审批分级，规则PE-01~10/DC-01~06全部显式，计算链确定但工作量大。预测难度=中",
+  "a_defect_note": "无硬缺陷；观察项：清库调价是否适用DC-04常规调价冻结窗口规则未明示（PE-07只说不受竞品带下限约束），golden默认清库也避开冻结期，属轻微口径空白。"
+ },
+ "difficulty_prediction": "中"
+}

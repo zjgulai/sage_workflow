@@ -1,0 +1,19 @@
+{
+ "tid": "7705056070724751119",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+5附件独立设计LB-01~12规则并判定27 SKU。C级排除6个与golden完全一致、A级主推13个集合一致；差异：LB-07库存门槛我设<4周(golden≥2×周均)致MB-300分层不同、执行额比例90/70 vs golden 80/50、预算分配基数方法略异。",
+ "rubric_scores": [
+  {"rubric":1,"name":"补贴规则体系完整性","verdict":"达标","score":1,"attribution":"—","note":"LB-01~12编号化条目覆盖全部12维度(适用范围/形式/毛利/上限/亏本/库龄/库存/上期效果/分层/预算/审批/核销)"},
+  {"rubric":2,"name":"毛利率准入与单件上限口径","verdict":"达标","score":1,"attribution":"—","note":"贡献毛利率≥35%(F-09)拦截BB-1000/BB-1100；单件上限=min(毛利-售价18%,大件≥3kg售价8%)与附件02上限列一致"},
+  {"rubric":3,"name":"SKU分层结果准确","verdict":"部分达标","score":0.7,"attribution":"B","note":"A级主推13个集合与golden完全一致；B级golden 8个(含MB-300)我列7个+MB-300待决——因LB-07库存门槛阈值设计差异(我<4周/golden≥2×周均=3.4周通过)；C级6个一致"},
+  {"rubric":4,"name":"C级排除SKU判定","verdict":"达标","score":0.9,"attribution":"C","note":"6个C级排除集合与依据全对；BB-1000我仅引F-09毛利34.8%，golden另引库存覆盖1.6周<2周(LB-07)——次要依据未列不影响排除结论"},
+  {"rubric":5,"name":"市场预算分配合规与方法","verdict":"部分达标","score":0.7,"attribution":"C","note":"合计$180,000各市场≤上限、上期占比初分+AMZ-US封顶60,000+余量再分配方法正确；但golden将余量120,000按上期实付再分配(DE28,474/UK19,322/TT-US36,611/TT-UK17,288/MX18,305)，我按超额1,920占比分配(28,537/19,390/36,585/17,195/18,293)数值略异"},
+  {"rubric":6,"name":"平台分担与预算口径","verdict":"达标","score":1,"attribution":"—","note":"明确预算=品牌实付USD、平台分担10%~35%不占总盘、汇率锚点列示"},
+  {"rubric":7,"name":"审批流程与会签触发","verdict":"达标","score":1,"attribution":"—","note":"L1~L6链路完整，识别AMZ-US $60,000=33.3%>30%触发L4总裁办会签"},
+  {"rubric":8,"name":"核销与效果评估口径","verdict":"达标","score":1,"attribution":"—","note":"T+7(TT)/T+14(AMZ)/T+15(ML)对账、活动后7日增量评估(附件03口径)、F-07>45%复核线全覆盖"},
+  {"rubric":9,"name":"交付物完整可复算","verdict":"达标","score":1,"attribution":"—","note":"attempt_deliverable.xlsx四表：SKU准入分层27行/市场预算分配/规则体系LB-01~12/审批与口径；逐项可由附件复算"},
+  {"rubric":10,"name":"大件双重上限识别","verdict":"部分达标","score":0.5,"attribution":"B","note":"识别大件≥3kg售价8%约束正确(上限列已含min)；但执行额折算golden=A级上限80%/B级50%(CS-200→5.56/MB-300→4.76/CM-90→3.96)，我设90%/70%致全部建议额偏高"}
+ ],
+ "summary":{"passed":7,"total":10,"partial":3,"A_defects":0,"B_boundary":2,"C_expression":1,"difficulty_reason":"规则设计型任务：27SKU×6市场×F-01~09红线+上期ROI+毛利分档+预算分配迭代，附件未给库存门槛/执行折算的唯一答案，需自行设计并与golden口径对齐；判定点多但规则推导路径清晰。预测难度=中高","a_defect_note":"未发现A类缺陷；库存门槛阈值与执行折算比例属设计自由度(B类)，非附件缺陷"},
+ "difficulty_prediction":"中高"
+}

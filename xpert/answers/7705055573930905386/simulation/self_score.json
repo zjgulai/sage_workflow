@@ -1,0 +1,98 @@
+{
+ "tid": "7705055573930905386",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt + attachments/，用openpyxl独立复算188笔×10特征+评分+分级；阶段2对照10条rubrics判定。与golden逐笔比对：188行全部特征是/否、risk_score、处置三列0处不一致。",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "特征判定覆盖完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "十项特征逐笔判定全部188笔；命中数F1=8/F2=8/F3=3/F4=20/F5=8/F6=8/F7=8/F8=9/F9=9/F10=18与golden完全一致；F10采用附件01预计算字段ip_distinct_buyers_24h≥5（与golden口径5相同）"
+  },
+  {
+   "rubric": 2,
+   "name": "边界判定严格按公式",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "抽查边界全部判对：TXN-2025-00175快消540.00=3×180恰阈值F1不触发；TXN-2025-00181 KE收货国150.00恰阈值F8不触发；TXN-2025-00176注册7天F3不触发；TXN-2025-00180退款率20%恰值F7不触发；TXN-2025-00154原始110封顶100；score=40判LV-02、score=70判LV-01下界均正确"
+  },
+  {
+   "rubric": 3,
+   "name": "风险评分计算正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "权重20/25/15/10/30/10/20/15/10/20、封顶100执行正确；与golden明细表逐笔比对188行risk_score零差异（含TXN-2025-00154原始110封顶100）"
+  },
+  {
+   "rubric": 4,
+   "name": "分级处置正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "LV-01自动拦截6笔/$3,820.00（70/75/80/85/85/100分六笔）、LV-02人工15笔/$3,618.00、LV-03放行167笔/$53,883.24，与golden逐分位一致；占比分母188笔/$61,321.24已注明"
+  },
+  {
+   "rubric": 5,
+   "name": "RF-11强制规则优先",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "F5命中8笔+F7命中8笔去重14笔触发RF-11；score<40仍强制LV-02共5笔（TXN-2025-00151/00162/00182/00183/00184，分值30/20/20/30/30）判定正确；F5命中8笔无一放行"
+  },
+  {
+   "rubric": 6,
+   "name": "特征命中统计口径正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "十项特征命中笔数/金额/涉及买家数/命中率/金额占比全部与golden一致（如F4=20笔/$6,146.27/19买家/10.64%/10.02%）；分母声明=188笔与$61,321.24；注明一笔可命中多项特征"
+  },
+  {
+   "rubric": 7,
+   "name": "名单匹配规则正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "F5按IP/设备/card_bin前6位前缀三路OR判定（如404942456→404942命中BIN可疑段）；F8按收货国ISO-2∈高风险名单且金额>150判定；名单外不判命中；F5=8笔/F8=9笔与golden一致"
+  },
+  {
+   "rubric": 8,
+   "name": "边界案例识别完整",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "C",
+   "note": "覆盖约6/8类：金额恰=3×中位数、注册恰7天、退款率恰20%、高风险国恰$150、评分恰40、RF-11低分强制均有逐笔说明；缺订单恰4/5笔（F2边界）与深夜单恰3笔/同IP买家恰5个（F9/F10数量边界）的独立案例，评分恰70分仅在LV-01清单出现未标注为边界"
+  },
+  {
+   "rubric": 9,
+   "name": "买家画像join正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "F2/F3/F7/F9所需orders_24h/night_orders_24h/register_days/prior_chargebacks/refund_rate_pct均按buyer_id从附件02关联；窗口口径近24h/近90天与规则一致；118买家全覆盖无缺失"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物结构完整",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "C",
+   "note": "attempt_deliverable.xlsx含特征命中统计/分级处置汇总/边界案例说明三表数据正确，但风险交易明细仅21行（LV-01+LV-02）而非要求的188行全量明细，且无独立口径说明sheet（口径散见于统计表备注与边界表）；结构完整性弱于golden四表"
+  }
+ ],
+ "summary": {
+  "passed": 8,
+  "total": 10,
+  "partial": 2,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 2,
+  "difficulty_reason": "规则全部显式给出（公式+权重+阈值+RF-11），难点在188笔×10特征的join计算与开闭区间边界执行；脚本化可稳定复算，属低-中难度。预测难度=低",
+  "a_defect_note": "未发现A类缺陷。修复后题目自洽：附件04高风险收货国sheet实际列序为list_type+iso2（表头行标注有偏移但数据可读）；附件01 ip_distinct_buyers_24h为平台预计算字段，流水内IP两两不同无法自行重算，golden口径5亦采用该字段——题目与golden一致，非缺陷。"
+ },
+ "difficulty_prediction": "低"
+}

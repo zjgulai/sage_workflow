@@ -1,0 +1,21 @@
+{
+ "tid": "7705057190922473226",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl对6076笔订单全量聚合复算）；阶段2对照10条rubrics与golden逐条判定，并与golden明细1800行逐字段diff",
+ "rubric_scores": [
+  {"rubric": 1, "name": "特征字段计算完整准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "1800客户×17个PI特征字段全输出；与golden逐字段diff：persona/金额/日期/比率全部一致；仅C-0028、C-1497两格aov差0.01（191.7/12=15.975、318.9/20=15.945恰在2位小数边界，PI-05未规定舍入模式，float路径差异），n_eff=0客户aov/first/last按PI-09记'—'（golden记0，规则允许二选一）"},
+  {"rubric": 2, "name": "有效订单与统计窗口口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "n_eff仅计已完成(5649笔)；已退款230+退货中197仅入n_orders/n_bad/return_rate；近365天窗口2024-11-01~2025-10-31内有效订单5199笔、窗口外450笔仅入m_lifetime——与golden一致"},
+  {"rubric": 3, "name": "主购类目/消耗品占比/复购周期应用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "main_cat按有效订单实付金额占比（平票取最近有效订单类目）；consumable_share=(消耗品+洗护)实付/全部有效实付4位小数；cycle按附件05八类目基准30/120/240/90/180/365/365/180——1800行main_cat与golden零差异"},
+  {"rubric": 4, "name": "画像判定优先级与阈值正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "PI-06八步优先级命中即止；分布31/39/287/50/144/156/110/983与golden逐一相同，合计1800；PI-07边界（≥含等号、aov<40从严、lapse>2.0从严）执行正确"},
+  {"rubric": 5, "name": "边界值处理正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "命中lapse=2.0→C-1055归高频囤货客（非沉睡）、lapse=1.0→7名客户按≤1.0处理、n_eff=0→31名未转化客户两个关键边界；另核查cons_share=0.5/aov=40,80/m_life=300/reg=120无恰好命中并在报告中说明"},
+  {"rubric": 6, "name": "画像分布统计与占比分母正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "八类计数与占比(分母1800)合计100%；人均消费/客单价/cons_share按画像内均值，aov与cons_share仅对n_eff>0客户——数值与golden画像卡一致(414.6/425.7/133.7/91.7/57.1/54.3/32.4/0)"},
+  {"rubric": 7, "name": "渠道×画像交叉分析", "verdict": "达标", "score": 1, "attribution": "—", "note": "8渠道×8画像矩阵+渠道内占比(分母=渠道客户数)；识别天猫国际沉睡22.9%最高、TikTok Shop UK价格敏感10.8%/常规活跃62.3%——与golden交叉结论一致"},
+  {"rubric": 8, "name": "画像解读与运营建议", "verdict": "达标", "score": 1, "attribution": "—", "note": "八类画像各有差异化双11建议且与画像特征对应（大件决策→大件满减/分期、价格敏感→小额券控折扣、沉睡→大额唤醒券、未转化→首单券激活），非套话"},
+  {"rubric": 9, "name": "数据质量与口径说明完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "覆盖订单状态口径、365天窗口边界(2024-11-01~2025-10-31)、consumable_share/aov计算口径、n_eff=0空值处理(PI-09'—'/0)、客诉计入口径，另补充召回券字段说明与数据质量总体核查"},
+  {"rubric": 10, "name": "交付物结构完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含客户特征明细(1800行×20列)/画像分布/渠道x画像交叉/画像卡/边界案例与数据质量5表；PI-01~05全部特征字段与persona齐全可由附件复算；golden为4表21列，列结构差异属规则允许范围"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "6076笔订单×1800客户的确定性特征工程，PI-01~09规则完备但字段多、边界密集（窗口/平局/优先级/舍入），需程序化全量聚合而非抽查；预测难度=高",
+  "minor_observations": "PI-05仅称'aov保留2位小数'未规定舍入模式，C-0028/C-1497两格在.xx5边界因float路径差异与golden差0.01，属规格未指明的舍入约定问题，未影响任何画像判定"},
+ "difficulty_prediction": "高"
+}

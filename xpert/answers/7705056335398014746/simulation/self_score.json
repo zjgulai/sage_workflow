@@ -1,0 +1,20 @@
+{
+ "tid": "7705056335398014746",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（7个xlsx独立复算）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "目标水位与安全库存计算口径", "verdict": "达标", "score": 1, "attribution": "—", "note": "16个SKU全部按窗口日均×14+安全库存；z按ABC取1.645/1.282/1.040并向上取整；H001 ss=48、F005 ss=24与golden一致"},
+  {"rubric": 2, "name": "窗口需求口径", "verdict": "达标", "score": 1, "attribution": "—", "note": "统一用附件02双11窗口日均需求×14，未叠加基准需求、未年化历史大促周销量"},
+  {"rubric": 3, "name": "在途扣减口径", "verdict": "达标", "score": 1, "attribution": "—", "note": "H002 300/M002 150/F002 80/F004 120/H004 150计入；D003 150件ETA18天不计入并在备注提示"},
+  {"rubric": 4, "name": "订货取整与MOQ执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "全部向上取整至订货倍数、不足MOQ按MOQ；H001 262→2000、M003 159→160与golden一致；最小起订金额均校验通过"},
+  {"rubric": 5, "name": "效期约束执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "F005按0.5×30×60%=9天上限截断至270件并标记分批；其余效期SKU未误截断"},
+  {"rubric": 6, "name": "状态异常SKU排除", "verdict": "达标", "score": 1, "attribution": "—", "note": "H003清库不补、M004停采均不生成补货建议仅输出状态结论"},
+  {"rubric": 7, "name": "仓容总额分配", "verdict": "达标", "score": 1, "attribution": "—", "note": "正常SKU目标金额141,167元超限；按ABC+毛利率累计至M003=119,757元，D003/F005/F003/D002延后，与golden完全一致"},
+  {"rubric": 8, "name": "审批层级判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "H001 90,000元→供应链经理；其余9个下单SKU均≤16,000元→计划专员；无>20万"},
+  {"rubric": 9, "name": "异常识别与报告完整性", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "四类异常均有涉及（M004预售开启、D003在途窗口外+延后、F005效期分批、表内备注MOQ驱动），但未像golden那样量化MOQ超量倍数（7.6/9.5/15.5倍）、未明示M004预售缺货风险与D003断货窗口，风险表述偏弱"},
+  {"rubric": 10, "name": "结果可复算与一致性", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "逐SKU目标水位/净需/下单量/金额全部正确且与附件勾稽一致（复算合计7,240件/178,800元、延后980件/20,750元），规则编号齐全；但交付物与正文均未列示合计行，rubric要求的合计数未直接呈现"}
+ ],
+ "summary": {"passed": 8, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 2,
+  "difficulty_reason": "RB-001~010规则全部显式给出，公式确定性强，唯一易错点是仓容优先级排序（ABC+毛利率）与F005效期截断；附件04效期条款表述（剩余效期×60%）与RB-005（效期月×30×60%）措辞略异但不影响判定；预测难度=低"},
+ "difficulty_prediction": "低"
+}

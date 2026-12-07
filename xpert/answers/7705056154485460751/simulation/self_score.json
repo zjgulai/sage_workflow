@@ -1,0 +1,23 @@
+{
+ "tid": "7705056154485460751",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl读取5份附件，按DG-01~08独立设计规则目录）；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "规则目录规模与域覆盖正确", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "盲答32条（ORD6/INV8/MD9/PRC9）vs golden26条（7/6/7/6）；四域全覆盖且每域≥5条满足，但总量超出±2容差——枚举/数值范围规则拆分粒度更细（如INV-V拆3条、MD-V拆2条），属目录设计风格差异非规则错误"},
+  {"rubric": 2, "name": "质量维度使用规范", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "编号均标注C/A/K/U/T/V且与内容一致；但维度分布A4/U5/C4/V8/K7/T4 vs golden A7/U4/C4/V4/K4/T3——A少3、K多3、V多4超±2容差；数值范围/枚举校验归V、跨字段比价归K的口径与golden归A的口径不同，均属DG-02可辩护映射"},
+  {"rubric": 3, "name": "规则编号规范正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "32个编号全部符合DQ-<域>-<维度>-<两位序号>格式，域代码ORD/INV/MD/PRC与维度代码C/A/K/U/T/V与内容一致"},
+  {"rubric": 4, "name": "阈值可执行性", "verdict": "达标", "score": 1, "attribution": "—", "note": "全部阈值为计数类=0（出现即违规）或明确区间（占比∈[0,1]、折扣率∈[0,0.7]、零售价>成本×1.15），均可SQL/对账验证；无'合理''正常'等主观词；未设比率类阈值规则故无分母缺失问题（比golden的≤0.5%对账差异率更严）"},
+  {"rubric": 5, "name": "严重度与频率分级合理", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "频率与域更新频率匹配（PRC实时/ORD·MD日/INV周）正确；严重度分布P0×7/P1×18/P2×7 vs golden P0×8/P1×14/P2×4——P1多4、P2多3超±2容差，源于目录更大+枚举/范围类从严定P2的口径差异"},
+  {"rubric": 6, "name": "草案修订完整性", "verdict": "达标", "score": 1, "attribution": "—", "note": "8条草案全部诊断为主观表述并映射至正式规则编号（D-01→ORD四规则/D-02→INV两规则/D-03→MD-U-01/D-04→PRC三规则/D-05→INV-V-01+A-01并注明库龄业务预警不属数据质量/D-06→四域T规则/D-07→MD规则组/D-08→ORD-A-01+K-01），无草案原样保留"},
+  {"rubric": 7, "name": "审计发现命中验证", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "17项发现全部命中正式规则（含序号4退款标记漏标与序号3同命中ORD-K-01）；但按规则严重度分布P0×6/P1×7/P2×4 vs golden P0×8/P1×9——必填缺失/多版本冲突/停售挂价等边界项严重度定级口径不同，超±1容差"},
+  {"rubric": 8, "name": "责任方与验证方式完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "32条规则责任方（源头系统生产/数据工程校验/治理组维护三级口径落到具体系统）与验证方式（SQL校验/枚举白名单/渠道对账/时间戳监控/跨域JOIN）无空值"},
+  {"rubric": 9, "name": "事故场景覆盖", "verdict": "达标", "score": 1, "attribution": "—", "note": "附件05全部8起事故均映射至对应DQ规则（金额符号→ORD-K-01/订单号→ORD-U-01/负库存+账实→INV-V-03+K-01/SKU编码→MD-U-01/促销价+折扣率→PRC-K-02+V-01/快照时效→INV-T-01/必填→ORD-C-01/状态联动→PRC-K-03）"},
+  {"rubric": 10, "name": "交付物结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表齐全：规则目录32行/维度覆盖矩阵/草案修订对照/审计验证对照/口径说明；统计口径内部一致（32条=P0×7+P1×18+P2×7）"}
+ ],
+ "summary": {"passed": 6, "partial": 4, "failed": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 4,
+  "C_detail": "规则目录32条超golden26条±2容差、维度分布与严重度分布均因枚举/范围规则拆分粒度与维度归属口径（V vs A、K vs A）不同而超容差——均为DG-02可辩护的作者判断差异，非规则逻辑错误",
+  "difficulty_reason": "需将17项审计发现+8起事故+8条草案映射至DG框架并独立设计规则，工作量大且维度归属/严重度定级/目录粒度均为判断题；规则本身显式可复算，预测难度=中",
+  "difficulty_prediction": "中"},
+ "difficulty_prediction": "中",
+ "predicted_rating": "7/10"
+}

@@ -1,0 +1,21 @@
+{
+ "tid": "7705056266263416586",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（5份xlsx经openpyxl读取，R-01~06全链路脚本化复算）；阶段2对照10条rubrics与golden逐条判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "R-01预算分配执行正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "Σ历史GMV=201,860；13个campaign预算与golden逐一相同（C08=10,914最高、C13=4,022最低）；尾差6美元按小数部分补给C04/C06/C07/C09/C10/C13；合计恰90,000；全部在C-01/C-02区间；渠道预算Amazon 42,935/TikTok 32,521/Google 14,544一致"},
+  {"rubric": 2, "name": "R-02 ROAS目标设定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "max(保本ROAS×1.30,历史ROAS×0.90)逐campaign执行；13个目标ROAS与golden完全一致（区间2.61~4.68，C01=4.68/C10=2.61/C08=3.06）；全部≥保本×1.30，保本ROAS取附件03表列值=1/毛利率"},
+  {"rubric": 3, "name": "R-03~06 KPI漏斗推导完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "公式链与渠道基准（Amazon CTR0.35%/CVR12%、TikTok 1.8%/2.8%、Google 0.9%/4.5%）全部正确；合计GMV 328,163.31≈golden 328,163、订单16,471.97≈16,472；点击合计336,842 vs golden 336,844（差2，golden自身C10订单624与点击22,268内部不一致属其舍入噪声）、曝光36,829,491 vs 约36,829,775（差0.0008%）；逐campaign点击/曝光均在±2/±120内，公式严格按R-06"},
+  {"rubric": 4, "name": "目标类型映射正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "按SKU角色映射：拉新获客4个(预算31,508/GMV120,591.63/订单711.84)、复购召回2个(21,213/72,327.06/7,305.76)、销量转化7个(37,279/135,244.62/8,454.37)，与golden分类型汇总一致（712/7,306/8,454四舍五入吻合）"},
+  {"rubric": 5, "name": "渠道维度汇总正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "md与xlsx口径页给出分渠道预算：Amazon SP 42,935(6个)/TikTok Shop 32,521(4个)/Google Shop 14,544(3个)，合计90,000；与golden口径一致（golden交付物本身亦无独立渠道汇总表）"},
+  {"rubric": 6, "name": "历史数据使用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "正确使用60天历史窗口：花费合计51,500、归因GMV 201,860、历史ROAS 3.92均在md口径中引用；占比分母=201,860；未混入目标期数据"},
+  {"rubric": 7, "name": "保本约束验证", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx明细设'保本校验'列全部通过；md复核要点指出最低C10目标ROAS 2.61 vs 保本2.00×1.30=2.60；ROAS×毛利率均>1（最低约1.305）"},
+  {"rubric": 8, "name": "逐campaign明细完整", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "13行明细+合计行齐全，含ID/渠道/SKU/商品/目标类型/预算/历史ROAS/目标ROAS/GMV/订单/CPA/点击/曝光/保本校验；但缺golden口径的'历史GMV(60d)'列与逐campaign'策略要点'列（类型级策略未展开到行）"},
+  {"rubric": 9, "name": "交付物结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含目标定义明细(13行+合计)/分类型汇总(三类型+合计)/口径与规则(R-01~06公式与渠道基准完整列示)；定义/推导/汇总/口径四维度信息齐全，golden的'预算分配与KPI推导'表内容已并入口径页，无信息缺失"},
+  {"rubric": 10, "name": "关键数字可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "C01预算9,737=90000×21840/201860、目标GMV 45,569.16≈45,569、全店GMV 328,163.31、订单16,472均可由附件复算；点击/曝光合计与golden差异<0.001%属其显示舍入"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "failed": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "R-01~06公式与渠道基准在附件中显式给出，属确定性计算链；难点在13个campaign多步推导、预算尾差分配规则（取整+小数部分补足）与两级汇总；唯一需注意处是R-02中保本×1.30与历史×0.90的max取值（本批全部由历史项主导，C10差值仅0.01）；预测难度=中",
+  "deductions_note": "唯一扣分为交付物明细缺'策略要点'列与'历史GMV(60d)'列（C类表达/完整性）；全部关键数值与golden一致，点击/曝光合计差异源于golden自身舍入链噪声（其C10订单624与点击22,268按公式本应为22,286，内部不一致）"},
+ "difficulty_prediction": "中"
+}

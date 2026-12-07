@@ -1,0 +1,80 @@
+{
+ "tid": "7705057424441184043",
+ "simulated_by": "SWE-2代答（非真实豆包2.1Pro输出）",
+ "scores": [
+  {
+   "rubric": 0,
+   "title": "口径与范围正确",
+   "score": 1.0,
+   "note": "对附件01全部75条完成意图识别+优先级分诊+队列路由；8类意图C1~C8、P0~P3、TR-02~07规则体系完整引用，交付物含分诊明细75行+分诊统计+口径说明三表。",
+   "attribution": "-"
+  },
+  {
+   "rubric": 1,
+   "title": "意图识别正确",
+   "score": 1.0,
+   "note": "意图分布与golden逐条一致：C2=12/C3=12/C1=11/C4=10/C5=9/C6=9/C7=7/C8=5；边界案例全部正确——售前配送范围归C8(10243)、已下单物流归C1、质量投诉提订单号归C3(10034)、10047安全担忧归C3、10137价格调整归C5、10207重复扣款归C6。",
+   "attribution": "-"
+  },
+  {
+   "rubric": 2,
+   "title": "P0紧急判定正确",
+   "score": 1.0,
+   "note": "P0=8条(10.7%)与golden完全一致：C3+安全词6条(10020/10123/10158/10294 pinched、10047 Sicherheit、10412 peligro/atraganta)+法律威胁2条(10411 chargeback/legal review、10413 false advertising/Trading Standards)；TR-02a命中即止判定正确。",
+   "attribution": "-"
+  },
+  {
+   "rubric": 3,
+   "title": "P1/P2/P3判定正确",
+   "score": 1.0,
+   "note": "P1=29(27条TR-02b资金账户类+2条TR-02e情绪升级10171/10258 disappointed)、P2=33、P3=5(C8)与golden逐条一致；TR-02e仅作用于P2类、P0/P1/P3不受影响的边界处理正确。",
+   "attribution": "-"
+  },
+  {
+   "rubric": 4,
+   "title": "SLA时限计算正确",
+   "score": 1.0,
+   "note": "SLA六档分布1h×8/2h×2/4h×27/12h×4/24h×29/48h×5与golden完全一致；ML-MX 7条全部减半(10016/10069→2h、10006/10008/10056/10260→12h、10412 P0触下限1h)，减半记录数=7正确。",
+   "attribution": "-"
+  },
+  {
+   "rubric": 5,
+   "title": "职能组与语言组路由正确",
+   "score": 1.0,
+   "note": "职能组售前商品19/退换货12/质量安全12/物流履约11/交易支付9/账户隐私7/人工复核5；语言组EN62/ES7/DE6，与golden完全一致；C4/C5合并售前商品组处理正确。",
+   "attribution": "-"
+  },
+  {
+   "rubric": 6,
+   "title": "复核标记正确",
+   "score": 1.0,
+   "note": "复核=是共5条(6.7%)全部为C8类(10049/10053/10081/10145/10243)，其余70条=否；P0不经复核走值班知会的口径已注明。",
+   "attribution": "-"
+  },
+  {
+   "rubric": 7,
+   "title": "次意图与复合诉求处理",
+   "score": 0.85,
+   "note": "识别复合诉求15条并正确按C3>C2>C1>C6>C4>C5>C7>C8取主意图(全部15条主意图与golden一致，次意图15条编码全部与golden一致)；但golden判定复合诉求19条——遗漏4条含'Thanks anyway, really appreciate the help!'客套语的记录(10115/10180/10225/10290)的次意图C8标注，复合记录数15 vs 19(25.3%vs20.0%)。客套语是否构成'独立诉求'存在口径空间，但golden口径为将客套/附和语归入C8次意图。",
+   "attribution": "B"
+  },
+  {
+   "rubric": 8,
+   "title": "判定依据与一致性",
+   "score": 1.0,
+   "note": "每条判定依据含TR编号+关键词证据(如'TR-02a'、'TR-02c+TR-02e(disappointed升P1)'、'TR-03b(MX减半12h)')；同文本模式11组判定一致已自查；语言仅影响值守语言组不降级意图的处理正确。",
+   "attribution": "-"
+  },
+  {
+   "rubric": 9,
+   "title": "统计口径与可复算",
+   "score": 0.95,
+   "note": "优先级/职能组/语言组/复核/SLA/主意图六类分布占比分母均=75且与明细可重算一致；唯一偏差为次意图统计15条vs golden 19条(客套语C8次意图漏计4条)，不影响其余分布正确性。",
+   "attribution": "B"
+  }
+ ],
+ "total": 9.8,
+ "a_defects": [],
+ "b_notes": "①复合诉求判定边界：附件02口径仅要求'≥2个独立诉求'记次意图，未明文客套/附和语(Thanks anyway, really appreciate the help!)是否计为C8次意图——golden将4条含该句式的记录计入C8次意图，本作答按'非诉求性客套不计次意图'处理，两种口径均有依据但golden为基准；②10047'Ich mache mir Sorgen um die Sicherheit'的安全词认定：Sicherheit为德语safety直译，golden同样判P0，本作答判断一致无偏差。",
+ "c_notes": "无明显表达问题；判定依据列、统计表与明细表之间自洽。"
+}

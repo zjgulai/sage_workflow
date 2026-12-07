@@ -1,0 +1,21 @@
+{
+ "tid": "7705057577931116342",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（5份xlsx），未打开spec/golden/deliverables；阶段2对照10条rubrics判定。本题存在一处实质盲答错误：US-06初棉电器FCC SDoC型号不一致，我将其归入US-03硬性不通过→不合规，golden口径为US-03通过（SDoC存在且有效）+US-07补正（覆盖型号与申报SKU不一致）→有条件合规",
+ "rubric_scores": [
+  {"rubric": 1, "name": "核验范围与分级规则正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "12家全量核验；品类适用矩阵按附件01/03执行（BF-150→01/04/05/07/08/09/10等六品类适用项正确）；硬性项US-01~06+US-08+US-10与补正项US-07/09分类正确；基准日2025-12-15、补正至2026-01-14声明；分级框架本身无误，错误发生在US-06单点判定（归入R3/R4/R8/R9）"},
+  {"rubric": 2, "name": "合规判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "合规恰为US-01恒温奶瓶/US-04洁柔纸品/US-07嘉年华玩具/US-10顺洁纸业共4家，与golden名单完全一致，全部适用项通过判定无误"},
+  {"rubric": 3, "name": "有条件合规判定正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "golden有条件4家=US-03/06/09/12；我判出US-03(US-07认可续期+US-09缺生产日期双触发✓)/US-09(US-07 MoCRA在途✓)/US-12(US-09缺choking hazard✓)3家正确，但US-06被我误判入不合规——US-06的FCC SDoC虽覆盖型号FM-02-220V≠申报110V，但SDoC本身存在且基准日有效，US-03'报告基准日有效'应判通过，型号不一致属US-07'覆盖型号与申报SKU不一致'补正触发；我将US-03与US-07判定范围混淆，恰为rubric预警的'把型号不一致判为不合规（过度严格）'"},
+  {"rubric": 4, "name": "不合规判定与归因正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "golden不合规4家=US-02(US-01缺CPC)/US-05(US-02 ASTM缺小零件磁铁)/US-08(US-03仅CCC无SDoC)/US-11(US-04仅GB标准)；我正确识别全部4家及归因，但将US-06误增为第5家不合规（实为有条件合规）——假阳性1家；US-08'仅CCC无FCC SDoC'、US-11'GB标准不对应21 CFR/FCN'等归因均准确"},
+  {"rubric": 5, "name": "证据有效性US-07判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "US-07六项触发口径应用正确：US-03华测ILAC-MRA认可2025-12-31到期续期中→补正、US-06 FCC覆盖型号与申报SKU不一致→补正、US-09 MoCRA确认编号在途→补正，3家触发原因与golden全部一致（尽管US-06分级归属错误，其US-07补正判定本身正确）"},
+  {"rubric": 6, "name": "品类法规适用性判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "各品类适用项判定全部正确：US-02/05仅TK-100适用、US-03/08仅FM-02适用、US-09仅BS-300适用、US-04 FDA仅BF-150/SC-250/FM-02适用；未给供应商套用不适用项，NB-DB01纸尿裤正确未列US-02/03/04/06"},
+  {"rubric": 7, "name": "召回记录核验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "US-08以附件05官方查询为准：CPSC召回+SaferProducts.gov近3年(2022-12-15~2025-12-14)12家全部0/0判通过；明确声明申报自查仅参考未以自查替代官方查询"},
+  {"rubric": 8, "name": "统计与覆盖率计算正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "分母按适用品类正确：CPC=11/12=91.7%✓、ASTM F963=2/3=66.7%✓、FDA=4/5=80%✓、MoCRA=1/1提交✓、召回=12/12=100%✓；但FCC SDoC我算0/2=0%（US-06误判不通过），golden=1/2=50%（US-06 US-03通过、US-08缺失不通过）——覆盖率错误系US-06分级错误的传导；US-03不通过家数我计2 vs golden1"},
+  {"rubric": 9, "name": "补正清单与归因完整", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "我列补正清单4条（US-03双项/US-09/US-12）要素齐全（补正项/要求/30天至2026-01-14/逾期降级），但漏US-06的US-07补正项（golden要求'补充FCC SDoC型号覆盖声明'）——US-06被错放入不合规整改清单；不合规归因整改5家中4家正确+US-06误列"},
+  {"rubric": 10, "name": "核验报告结构完整可审计", "verdict": "达标", "score": 1, "attribution": "—", "note": "attempt_deliverable.xlsx六表=核验总览/US逐项判定明细(75行判定+依据)/分级统计与法规覆盖率/补正清单与整改建议/商务谈判候选建议/口径说明，覆盖golden六部分要素；每条判定含依据可由附件02/05复算"}
+ ],
+ "summary": {"passed": 6, "partial": 4, "total": 10, "A_defects": 0, "B_boundary": 4, "C_expression": 0,
+  "difficulty_reason": "US-01~10硬性/补正分类+品类适用矩阵+证据有效性扫描口径需精确分离判定范围；US-06案例考验US-03(证书存在且有效)与US-07(型号一致性)的边界——SDoC存在但覆盖型号不符时应走补正而非硬性淘汰，是本题唯一实质陷阱；预测难度=中",
+  "notes": "核心错误=US-06分级：我判不合规(5家)，golden判有条件合规(4家)；连带影响R3/R4/R8/R9四项部分达标；合规4家、US-07三家触发、召回、适用性、结构均正确"},
+ "difficulty_prediction": "中"
+}

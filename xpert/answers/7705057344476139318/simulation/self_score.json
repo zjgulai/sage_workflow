@@ -1,0 +1,25 @@
+{
+  "tid": "7705057344476139318",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+  "rubric_scores": [
+    {"rubric": 1, "name": "必保项与可选池计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "必保3项1.5M(M-01 0.6/M-02 0.4/M-03 0.5)先扣，可选池=10.5-1.5=9.0M正确"},
+    {"rubric": 2, "name": "综合得分计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "得分=0.4×对齐+0.4×回报+0.2×紧迫度，14项得分4.80~2.80全部正确"},
+    {"rubric": 3, "name": "排序与同分裁决正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "14名次排序正确；关键同分裁决MC-02<OC-01(同4.40按金额升序)、FA-01<MC-04<PC-04(同2.80按金额+编号)均正确"},
+    {"rubric": 4, "name": "顺序分配与部分满足正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "前12名次全额8.7M+MC-04部分0.3/0.4+PC-04未满足0，分配总额10.5M正确"},
+    {"rubric": 5, "name": "部门占比约束校验正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "5部门3.5/2.5/1.8/1.5/1.2M，占比33.3%/23.8%/17.1%/14.3%/11.4%均≤40%，未触发顺延"},
+    {"rubric": 6, "name": "机动金处理正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "剩余=0<1.0M判定正确，无独立机动金"},
+    {"rubric": 7, "name": "战略一致性结论正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "战略重点6项全额5.8M占可选池64.4%；PC-04未满足关联方案C暂缓"},
+    {"rubric": 8, "name": "审批链判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "最高单项OC-01=1.4M属战略委员会档(0.5-1.5M)，判定正确"},
+    {"rubric": 9, "name": "交付物结构完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含预算口径/需求清单与评分/分配结果明细/部门汇总与校验/结论5表"},
+    {"rubric": 10, "name": "全链路数字一致性", "verdict": "达标", "score": 1, "attribution": "—", "note": "10.5/1.5/9.0/10.10/8.7/0.3/5.8/64.4%/33.3%等关键数字与附件复算一致"}
+  ],
+  "summary": {
+    "total": 10, "passed": 10, "partial": 0, "failed": 0,
+    "predicted_score": "10/10 rubrics 达标",
+    "predicted_difficulty": "中",
+    "difficulty_reason": "17项×5级排序键（得分→回报→紧迫度→金额→编号）同分裁决密集，边际项部分满足判定易错；但规则确定、可程序化复算",
+    "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+    "revision_needed": false
+  }
+}

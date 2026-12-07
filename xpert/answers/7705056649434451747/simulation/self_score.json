@@ -1,0 +1,20 @@
+{
+ "tid": "7705056649434451747",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "评估范围与口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "39家×3品类=117次判定，分母39、基准日2025-11-01、SR-01→08顺序归因均声明；品类匹配12/10/7与golden一致"},
+  {"rubric": 2, "name": "SEA-P1候选检索正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "通过3家恒芯87.5/绿源70.5/津桥49.5，主推+备选排名与golden逐项一致"},
+  {"rubric": 3, "name": "SEA-P2候选检索正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "通过3家视界75.0/明眸66.0/瞳眸61.5；SUP-17缺FCC、SUP-18缺UN38.3均正确落选"},
+  {"rubric": 4, "name": "SEA-P3候选检索正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "通过3家软语87.5/棉语83.0/妮妮64.5；SUP-22/24缺OEKO正确落选"},
+  {"rubric": 5, "name": "品类匹配门槛正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "12/10/7匹配数准确；显式指出SUP-38辅食电器、SUP-39水具标签不在可承接集合判不匹配"},
+  {"rubric": 6, "name": "认证覆盖与有效期判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "边界案例双向正确：SUP-09证书2026-03-31<2026-06-30落选、SUP-16证书2026-08-31≥下限通过；缺失认证点名（TISI/SNI/FCC/UN38.3/OEKO/REACH）与golden一致"},
+  {"rubric": 7, "name": "产能/MOQ/交期/负荷门槛判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "SUP-03(3200)/SUP-08(2800)/SUP-14(2000)/SUP-26(2800)产能落选、SUP-44 MOQ9000>8000、SUP-45交期55>50、SUP-10负荷87.3%/SUP-13 85%负荷落选，全部与golden一致"},
+  {"rubric": 8, "name": "黑名单与产地门槛正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "SUP-07黑名单、SUP-42越南/SUP-43印度产地不符均正确归因且未进入候选"},
+  {"rubric": 9, "name": "加权评分计算正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9家总分87.5/70.5/49.5/75.0/66.0/61.5/87.5/83.0/64.5与golden完全一致，五维分档与权重0.30/0.20/0.20/0.15/0.15正确，排名无误"},
+  {"rubric": 10, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含检索汇总/评分明细(9行)/门槛判定明细(117行逐家归因)/询价建议/口径说明，四类信息齐全且逐家原因可复核"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "SR-01~08顺序过闸+S1~S5加权评分规则完备确定性强；难点在39×3=117次判定的批量执行、标签/认证集合精确匹配与多处边界（证书有效期、负荷比、产能阈值），但均有显式规则可循；预测难度=中"},
+ "difficulty_prediction": "中"
+}

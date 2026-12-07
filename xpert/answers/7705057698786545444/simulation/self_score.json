@@ -1,0 +1,96 @@
+{
+ "tid": "7705057698786545444",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+5份附件独立复算；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "核验全集与关联完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "150条全覆盖，按受众ID关联附件02/03，特殊标记AUD-062~087共16条正确识别"
+  },
+  {
+   "rubric": 2,
+   "name": "特殊标记优先执行",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "删除请求8+未成年6+法务冻结2=16条全部全平台禁止，优先级高于同意状态"
+  },
+  {
+   "rubric": 3,
+   "name": "基础授权与时效判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "v2024.01未豁免10条、同意时间早于2022-11-01共6条判禁止并标记复核，复核合计16条；撤回12条含2条冻结重叠，禁止结论一致"
+  },
+  {
+   "rubric": 4,
+   "name": "哈希规范与PII核验",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "email_hash剔除17条、phone_hash剔除0条正确，异常类型列举含明文/短哈希/HASH_PENDING/NULL，但未单列'2条明文邮箱PII违规'的具体条数与ID"
+  },
+  {
+   "rubric": 5,
+   "name": "平台字段差异判定",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "Meta85/Google76/TikTok86三平台计数正确；Google必需合法email_sha256、phone-only不可传判定正确"
+  },
+  {
+   "rubric": 6,
+   "name": "国家/地区与合法利益边界",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "TikTok不支持国家7条(MX/BR/AR/CL/CO)仅TikTok不可传；EEA/UK合法利益8条Meta不可传、Google/TikTok可传"
+  },
+  {
+   "rubric": 7,
+   "name": "可上传平台集合成",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "给出61/32/57三档合计正确，但32条部分平台未拆分为Meta+TikTok17/Google+TikTok8/Meta+Google7/Google单平台0六档分布"
+  },
+  {
+   "rubric": 8,
+   "name": "风险分级标记",
+   "verdict": "不达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "风险分级口径错误：用可传平台数(3/2/0)映射低/中/高得61/32/57；golden口径为禁止类高26/边界类中56/正常低68，三档计数全错"
+  },
+  {
+   "rubric": 9,
+   "name": "上传计划差异核对",
+   "verdict": "不达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "差异核对基准错误：以分层池60条/核验可传35条对比得差60/52/58；golden口径为计划95vs授权85差10、82vs76差6、92vs86差6、合计269vs247差22"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物完整可复算",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx含核验总表/分组统计/上传计划差异/异常清理清单/口径说明，逐条三平台判定含依据"
+  }
+ ],
+ "summary": {
+  "passed": 6,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 4,
+  "C_expression": 0,
+  "difficulty_reason": "规则AD-RULE-001~008显式且150条判定确定性强；主要失分在风险分级口径(未按禁止/边界/正常三档)与计划差异核对基准(误用分层池口径)，属口径理解边界；预测难度=中"
+ },
+ "difficulty_prediction": "中"
+}

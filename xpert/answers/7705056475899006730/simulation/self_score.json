@@ -1,0 +1,21 @@
+{
+ "tid": "7705056475899006730",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定。逐行比对golden：72行中66行目标状态一致。分歧6行：EX-0016/0018/0019/0021/0025台账CLOSED但流水无验证通过支持，golden按FU-05'目标低于当前且无复发依据→状态纠错'回退VERIFY/PROC，我误按'CLOSED终态'保持；EX-0070台账CLOSED但流水有升级申请+处理超时，golden判ESC，我保持CLOSED。另EX-0066超期标记golden按'目标ESC即超期'判是，我按SLA违约判否。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "FU-07目标状态判定完整执行", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "判定链完整执行，66/72行正确；但目标分布CLOSED27/ESC18/VERIFY5 vs golden 21/19/9，需更新37 vs 43，差异源于CLOSED终态误读"},
+  {"rubric": 2, "name": "SLA时限参数正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "P0 2h/24h、P1 4h/72h、P2 8h/120h、VERIFY自动关闭24h全部正确引用"},
+  {"rubric": 3, "name": "复发判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "EX-0035~0039共5条复发全部识别，投诉晚于解决里程碑判定正确，EX-0037 VERIFY→PROC，处理期自投诉重起算"},
+  {"rubric": 4, "name": "超时升级判定正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "SLA违约→ESC逻辑正确，18条ESC中17条与golden一致；漏EX-0070（CLOSED+升级申请+处理超时→ESC）；未给出7+6+3+2+1成因分解"},
+  {"rubric": 5, "name": "VERIFY/CLOSED判定区分", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "自动关闭路径正确（EX-0061/64/65→CLOSED与golden一致）；但VERIFY仅5条vs golden 9条，EX-0016/18/19/21被误保持CLOSED"},
+  {"rubric": 6, "name": "状态纠错处理正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "纠错6条（EX-0027/32/40/43/44/48）方向全对；漏EX-0016/18/19/21/25共5条CLOSED→VERIFY/PROC纠错，合计11条"},
+  {"rubric": 7, "name": "ESC维持规则正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "当前ESC 3条（EX-0052/0067/0068）全部维持ESC判定正确"},
+  {"rubric": 8, "name": "更新对照与分布汇总", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "对照矩阵结构完整但需更新37 vs 43、各流量计数与golden不符，系逐行判定差异传导"},
+  {"rubric": 9, "name": "交付物结构完整可复核", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "6表含72行全字段明细/分布/对照/复发清单/超期清单/口径说明，判定要素齐全可审计；但复发+超期清单24条vs golden 25条（EX-0066超期漏标）"},
+  {"rubric": 10, "name": "全链路数字一致性", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "盲答数字内部一致可复算，但43/19/9/20等关键计数与golden基准不一致"}
+ ],
+ "summary": {"passed": 3, "partial": 7, "failed": 0, "A_defects": 0, "B_boundary": 7, "C_expression": 0,
+  "difficulty_reason": "72条异常×244条流水需按FU-01~08状态机逐条重建时间线并判定优先级链；规则本身完备无缺陷，难点在CLOSED终态/状态纠错/ESC侧状态等边界语义的精确适用；FU-07③'非CLOSED'存在轻微歧义（台账态vs里程碑态），golden按里程碑口径判EX-0070→ESC。预测难度=高",
+  "A_defect_note": "无实质题目缺陷；FU-07③'非CLOSED'与FU-05'CLOSED终态'的交互对台账CLOSED但流水无验证通过的边界单（EX-0016等）需靠FU-05第三款'状态纠错'消歧，规则可解但表述密度高"},
+ "difficulty_prediction": "高"
+}

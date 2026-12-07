@@ -1,0 +1,21 @@
+{
+ "tid": "7705056070726029071",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "RESIM阶段1盲答仅依据 attempt_input/prompt.txt + attachments/01~05；阶段2对照10条rubrics判定并核对golden xlsx。逐条复算18条商品池：挂车13/不挂车5与golden完全一致（SC-250高价违规/TK-100折扣过深/TP-02医疗器械禁挂/BB-Rain断货/赠品），MP-60按699上架、限购3/3/7、未寄样3个、佣金18%、BBUK5排除2款全部命中",
+ "rubric_scores": [
+  {"rubric": 1, "name": "D-LK-01~D-LK-09规则完整执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "18条逐条执行D-LK-01~09：挂车13/不挂车5；不挂车原因正确（SC-250高价/TK-100折扣过深/TP-02医疗器械/BB-Rain断货/赠品），每行标注规则依据"},
+  {"rubric": 2, "name": "D-LK-02价格区间双向校验", "verdict": "达标", "score": 1, "attribution": "—", "note": "双向校验均执行：SC-250申请£11.50>站内£10.16判高价违规不挂；TK-100申请£15.00<下限£16.67(19.61×0.85)判折扣过深不挂；其余15个SKU区间内复核无误"},
+  {"rubric": 3, "name": "D-LK-03库存口径计算", "verdict": "达标", "score": 1, "attribution": "—", "note": "UK场可售=FBA欧洲+floor(杭州×0.6)、安全库存40、在途不计、状态≠正常=0全部正确；17个SKU逐一复算可挂=min(计划,可售-40)；MP-60上限699正确"},
+  {"rubric": 4, "name": "BB-Rain断货SKU判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "BB-Rain快照状态=断货补货中→可售按0→扣安全库存后为0→不挂车标记缺货；处理注明补货恢复正常后复核（rubric允许），未建议改推备选为次要差异"},
+  {"rubric": 5, "name": "部分库存上架", "verdict": "达标", "score": 1, "attribution": "—", "note": "MP-60计划800→UK可售739(382+floor(595×0.6))-40=699上架并标记限量，未按计划800也未整单不挂"},
+  {"rubric": 6, "name": "D-LK-04医疗器械达人场限制", "verdict": "达标", "score": 1, "attribution": "—", "note": "TP-02判定为达人场禁挂（非仅标注），理由正确；注明仅限品牌自营店/可由自营店承接，与golden一致"},
+  {"rubric": 7, "name": "D-LK-05限购规则", "verdict": "达标", "score": 1, "attribution": "—", "note": "依据SKU主数据：大件3个(BB-1000 4.6kg/CM-90 3.4kg/CS-200 5.4kg)限购1；耗材3个(NB-DB01/NB-DB02/FW-80)限购5；其他7个限购3，分布3/3/7与golden一致"},
+  {"rubric": 8, "name": "D-LK-06样品标注与购物车排序", "verdict": "达标", "score": 1, "attribution": "—", "note": "SW-01/BS-300/CM-50三个未寄样SKU均标'未寄样·达人凭详情页讲解'；13个挂车按讲解序编位序1~13连续，正确跳过讲解6/13/16/17/18"},
+  {"rubric": 9, "name": "D-LK-07佣金与D-LK-08赠品券", "verdict": "达标", "score": 1, "attribution": "—", "note": "佣金率18%（粉丝42.3万→10-50万档）13个挂车统一标注；BB-1000/CM-90标不参与BBUK5券、其余11个标券适用；赠品福袋不挂车不计佣金，与golden一致"},
+  {"rubric": 10, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含配置总表18行+统计与异常表（挂车统计/限购分布/未寄样清单/券排除/佣金率/异常/口径）；md含全量复算过程；18条全覆盖、判定字段齐全、可由附件01~05复算；sheet结构与golden不同但rubric允许"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "18条商品池×9条规则的确定性配置任务，需跨5附件复合计算（USD÷1.27折GBP站内价、双向价格区间[0.85,1.0]、FBA欧洲+floor(杭州×0.6)-40可挂口径、状态≠正常=0、三档限购、未寄样标注、佣金档位、券排除、赠品）；边界密集：SC-250高价+TK-100低价双向价格违规、TP-02达人场禁挂、BB-Rain断货、MP-60部分库存；修复后附件完备，全部判定可复算。预测难度=中高"},
+ "difficulty_prediction": "中高",
+ "a_defects_found": []
+}

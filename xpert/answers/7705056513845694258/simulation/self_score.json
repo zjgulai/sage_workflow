@@ -1,0 +1,98 @@
+{
+  "tid": "7705056513845694258",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（HB-05公式独立复算n=2498、HB-06周期145天）；阶段2对照10条rubrics判定",
+  "rubric_scores": [
+    {
+      "rubric": 1,
+      "name": "研究问题与因果估计量定义正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "研究问题、ITT估计量（拒绝per-protocol的自选择偏差理由）、TRT/CTRL/人群/随机化/互斥组定义齐全准确"
+    },
+    {
+      "rubric": 2,
+      "name": "H1/H0表述规范且锚定MDE",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "H1含人群+处理+60天复购率+≥20%相对+17.39%/2.90pct锚定，方向正向可证伪；H0=无差异"
+    },
+    {
+      "rubric": 3,
+      "name": "指标体系分层正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "主指标唯一=60天复购率（基线14.49%）；次指标=90天复购率/LTV@180天/订阅渗透率；护栏=退款率/一次性转化率/客服触达率，与golden同组"
+    },
+    {
+      "rubric": 4,
+      "name": "MDE与样本量计算正确",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "p1=0.1449(939/6480)、p2=0.17388、n=⌈2497.61⌉=2498人/组，完整计算过程展示，与golden一致"
+    },
+    {
+      "rubric": 5,
+      "name": "达标天数与流量可行性",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "日均70.43=6480/92、各组35.22、达标71天=2498/35.22，全部正确；35.22≥30不触发流量风险已判定"
+    },
+    {
+      "rubric": 6,
+      "name": "实验周期与成熟期设计合理",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "周期=招募71+成熟60+buffer14=145天≈20.7周≤26周；末批满60天约束（M-09）纳入；golden取整11周(77天)判定窗04-10~24，本答71天精确口径判定约04-17~24，差异<1周在容差内；避开双11"
+    },
+    {
+      "rubric": 7,
+      "name": "判定规则与护栏触发线完整",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "有效/负向/不确定/无效四分支+SRM与基线sanity前置齐全；护栏退款率+1.0pct或+15%取严/转化率-10%相对/客服+20%相对，量级合理且引用基线与历史教训"
+    },
+    {
+      "rubric": 8,
+      "name": "合规约束逐条核对",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "CP-01~06六项全覆盖：披露/取消/价格/数据/履约/实验合规，要点正确；明确指出CP-06③对照组隔离是ITT识别关键"
+    },
+    {
+      "rubric": 9,
+      "name": "因果假设与风险识别完整",
+      "verdict": "部分达标",
+      "score": 0.5,
+      "attribution": "C",
+      "note": "SUTVA+可忽略性声明、六类风险（退款/转化/互斥/季节/履约/合规/测量）含应对齐全；但缺外推边界声明（结论仅适用独立站美国站新客纸尿裤人群、不外推Amazon/TikTok/其他品类），rubric明确要求"
+    },
+    {
+      "rubric": 10,
+      "name": "交付物完整可复核",
+      "verdict": "达标",
+      "score": 1,
+      "attribution": "—",
+      "note": "xlsx含假设书主表(八要素)/H1H0与MDE/样本量估算/周期里程碑/判定护栏/合规核对/风险因果假设7表，五层要求全覆盖，每参数可溯源"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "partial": 1,
+    "failed": 0,
+    "A_defects": 0,
+    "B_boundary": 0,
+    "C_expression": 1,
+    "A_defect_detail": "无；HB-06周期表述『孰长者』存在字面歧义（max(71,60)+14=85 vs 招募+成熟+buffer=145），但M-09『判定须待末批满60天』指向后者，盲答按145天自洽口径处理",
+    "difficulty_reason": "需串联8条HB规则+6条CP约束+5份附件做实验设计：HB-05公式精确复算、HB-06周期三段拆解（招募/成熟/buffer）、护栏阈值需结合历史实验教训标定、因果假设需因果推断素养。预测难度=中"
+  },
+  "difficulty_prediction": "中"
+}

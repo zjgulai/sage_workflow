@@ -1,0 +1,21 @@
+{
+ "tid": "7705056701515124495",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1仅依据prompt.txt+attachments/（openpyxl复算14家材料完整度+AP-01~10路由）；阶段2对照spec.json十条rubrics与deliverables golden判分",
+ "rubric_scores": [
+  {"rubric": 1, "name": "材料完整度计算正确", "verdict": "达标", "score": 1, "attribution": "A", "note": "应交/已交/完整度逐家复算正确：白牌F免交分母6、旗舰授权分母7；100%家数实测=11家（7/7×10+6/6×1），不完整3家（M-2003 5/6、M-2005 5/6、M-2008 4/6）。A类缺陷：rubric称'完全齐全10家'与数据不符（实为11家），golden若同口径需核对"},
+  {"rubric": 2, "name": "退回补件判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "M-2008 G类目资质证明缺失→退回补件且不进入审批流；M-2003/M-2005待补未误判缺失，缺失/待补口径区分正确"},
+  {"rubric": 3, "name": "L0自动审批条件执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "M-2017/M-2026八项条件全满足判L0；M-2009资质89<90、M-2001/M-2004/M-2025 GMV≥5万正确排除；未显式写'M-2017备选级不影响L0资格'独立性说明（次要）"},
+  {"rubric": 4, "name": "L2总监审批触发识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "7家L2名单全对：高风险5家（M-2003健康监测/M-2014/M-2018出行孕产/M-2016喂养营养/M-2021健康监测）+材料不完整M-2005+保证金缺口M-2019；M-2016双触发（高风险+GMV15万）已标注；M-2003四重触发已列"},
+  {"rubric": 5, "name": "L1经理审批识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "M-2001/M-2004/M-2009/M-2025四家L1正确，无L2触发残留"},
+  {"rubric": 6, "name": "审批层级分布统计", "verdict": "达标", "score": 1, "attribution": "—", "note": "L0×2/L1×4/L2×7/退回×1合计14家闭环"},
+  {"rubric": 7, "name": "审批角色与时效匹配", "verdict": "达标", "score": 1, "attribution": "—", "note": "L0=系统规则引擎即时/L1=招商经理1工作日/L2=招商总监2工作日/退回=招商材料专员即时通知，角色-层级-时效对应正确"},
+  {"rubric": 8, "name": "保证金缺口移交", "verdict": "达标", "score": 1, "attribution": "—", "note": "M-2019缺口250USD（35,000×3%−800=1,050−800）触发L2并要求缴存计划；其余13家缺口=0"},
+  {"rubric": 9, "name": "结构性观察质量", "verdict": "达标", "score": 1, "attribution": "—", "note": "5类观察有数据支撑：高风险L2集中5/7、材料质量3家不完整、保证金缺口仅1家、L0占比14.3%偏低、L2分组提交建议"},
+  {"rubric": 10, "name": "交付物结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "4表：材料完整度核验14行+审批层级判定14行+审批路由总表14行+汇总观察；总表含角色/时效/意见可直接进审批流"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "total": 10, "A_defects": 1, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "双完整度口径（资质完整度vs材料完整度）+F免交分母+关键材料缺失vs待补+AP-03八项与AP-05或关系触发链；14家逐一判定需join两表，规则显式但易错点密集（GMV阈值、缺口、完整度<100%触发L2），预测难度=中",
+  "A_defect_detail": "spec rubric第1条称'完全齐全10家'，实测材料完整度=100%为11家（10家7/7+M-2019白牌6/6）；疑似golden/rubric计数错误，不影响完整度数值判定，未修改题目文件"},
+ "difficulty_prediction": "中"
+}

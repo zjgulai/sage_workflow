@@ -1,0 +1,21 @@
+{
+ "tid": "7705056692593987328",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1仅依据attempt_input/prompt.txt+attachments/（openpyxl复算84单×节点事件×20异常）；阶段2对照spec.json十条rubrics与deliverables golden判分",
+ "rubric_scores": [
+  {"rubric": 1, "name": "正确应用TRK-00快照原则与TRK-01状态分类", "verdict": "达标", "score": 1, "attribution": "—", "note": "七类状态29/39/8/2/4/1/1与golden完全一致；EX异常节点与附件05登记口径互证（丢件/地址拦截），快照后事件0条需剔除"},
+  {"rubric": 2, "name": "TRK-09风险分级正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "红7/黄10/绿67，占比8.3%/11.9%/79.8%（分母84）；承诺已过未签收5单全入红，签收超期0单"},
+  {"rubric": 3, "name": "红色订单清单完整准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7单订单号全对：承诺已过5单（AMZ-DE-251030-009/TT-US-251030-015/ML-MX-251030-020/ML-MX-251031-017/ML-MX-251103-004）+干线丢失+地址拦截；附加黄标与golden一致"},
+  {"rubric": 4, "name": "黄标规则逐项执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "全单口径标记数9/7/7/3/1与golden一致；正文同时给出黄标单口径7/5/5/3/1并注明分母=黄标10单，聚合范围双口径透明"},
+  {"rubric": 5, "name": "承运商EDD口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "预计延误=EDD>承诺且未签收非异常终态，全单命中7单与golden一致；已核验无已签收单EDD>承诺的歧义样本"},
+  {"rubric": 6, "name": "已签收时效统计正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "29/29=100.00%，分母=已签收29单已注明；签收超期0单"},
+  {"rubric": 7, "name": "分渠道风险矩阵准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "8渠道红黄绿分布与golden逐项一致（AMZ-US 1/4/13、AMZ-DE 1/1/9、AMZ-UK 0/0/7、TT-US 1/2/11、TT-UK 0/0/8、ML-MX 3/3/6、SF-US 1/0/10、SF-EU 0/0/3）"},
+  {"rubric": 8, "name": "交付工作簿结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "4表：跟踪总览（状态/风险/准时率/标记归因/结论）+订单节点明细84行+异常预警清单（红7+黄10=17数据行）+渠道风险矩阵与双11准备，覆盖四要素"},
+  {"rubric": 9, "name": "处置建议可执行且覆盖双11", "verdict": "部分达标", "score": 0.8, "attribution": "C", "note": "红黄处置+双11高峰+1工作日顺延+排班均覆盖且有时限依据；但未点名ML-MX ship-by K=1偏紧复核、缺货SKU排查与分承运商整改函等golden细节，建议颗粒度略粗"},
+  {"rubric": 10, "name": "百分比与分母声明完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "状态/风险/标记占比均注分母84或黄标10单，准时率分母=已签收29，渠道矩阵注分母=渠道单量，全部可复算"}
+ ],
+ "summary": {"passed": 9, "partial": 1, "failed": 0, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "TRK-00~10规则显式但判定链长：快照过滤+7类状态+5类黄标+2类红标需逐单join附件01/2/5共84单×300+事件；易错点为快照边界、计划日18:00阈值、EDD空值口径、日期vs日期时间比较；人工复算成本高，预测难度=中",
+  "A_defect_detail": "未发现A类缺陷：修复后golden已将发货超时口径改为黄7+红2=9单，AMZ-US-251105-002不再误列，golden叙述与其xlsx数据一致"},
+ "difficulty_prediction": "中"
+}

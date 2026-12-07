@@ -1,0 +1,31 @@
+{
+  "tid": "7705056322932870938",
+  "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+  "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl读取4个附件，对附件02全部144个译文字段逐格执行TQ-001~008程序化+人工核验，产出34条字段级缺陷记录与36单元结论）；阶段2对照spec.rubrics与golden deliverable判定。",
+  "rubric_scores": [
+    {"rubric": 1, "name": "完整执行TQ-001~008全部规则质检", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "144字段全量扫描无遗漏、spec字段单位/数值核验完整；缺陷记录34条vs golden33条、缺陷单元22个vs golden25个——漏AP-03 MX/SS-01 MX两个术语缺陷单元，CM-90 UK「pañales」误归TQ-002(P1)而非TQ-001(P0)致严重级别错误、BB-1000 MX「cochecito」误归TQ-002而非TQ-008，另有4条超报（BB-1000 US/UK卖点单位×2超出TQ-003核验位置、CS-200 MX规格行TQ-004重复计数、SW-60 UK Multi-color）"},
+    {"rubric": 2, "name": "TQ-001源语言残留识别", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "4处残留字段均已定位（NB-DB02 MX【进口原装】、SW-60 US「竹纤维」、TK-210 MX整句中文、CM-90 UK「pañales」），但CM-90 UK西语残留误归TQ-002术语(P1)而非TQ-001残留(P0)，该单元结论由阻断·须修正降为需修正后发布，严重级别判定错误"},
+    {"rubric": 3, "name": "TQ-005违规宣称识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "4/4完全一致：NB-DB02 US FDA approved、SH-320 US certified organic、CS-200 US doctor recommended、CM-90 MX 100% hipoalergénico garantizado；并正确区分US/UK「100% Cotton」材质事实陈述不计违规"},
+    {"rubric": 4, "name": "TQ-002术语表一致性", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "golden4条命中2条（NB-DB02 UK diapers→nappies、BF-150 MX biberon→biberón）；漏AP-03 MX「sombrero de sol」应gorrito para bebé、SS-01 MX「saco de dormir」缺「sin sobresaltos」；误纳CM-90 UK（实为TQ-001）与BB-1000 MX（实为TQ-008）"},
+    {"rubric": 5, "name": "TQ-003单位换算规则正确应用", "verdict": "部分达标", "score": 0.8, "attribution": "B", "note": "golden6条全部命中（BF-150 US/UK 250ml、BB-1000 US spec、BS-4P UK cm、CS-200 MX inch化、NB-DB02 MX onzas）；超报BB-1000 US/UK卖点字段单位——TQ-003核验位置限定spec字段，卖点口径超出规则范围，属可辩护的口径边界超报"},
+    {"rubric": 6, "name": "TQ-004数值准确性", "verdict": "部分达标", "score": 0.8, "attribution": "B", "note": "golden8条全部命中（BB-1000 MX 50kg、SW-60 UK 8in、SS-01 US TOG2.5、SH-320 MX 30ml、NB-DB02 US/UK 6-11lb共4字段）；超报CS-200 MX规格行TQ-004重复计数（golden该字段仅计TQ-003），且正确处理了1.3oz/3.1in等边界值未误报"},
+    {"rubric": 7, "name": "TQ-006/TQ-007/TQ-008覆盖", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "长度2/2命中（CM-90 MX 105>60、CS-200 UK 168>150）、SW-60 MX vosotros语域命中；BB-1000 MX误归TQ-002、漏BF-150 MX TQ-007音调符维度（仅计TQ-002）、超报SW-60 UK「Multi-color」英式拼写（golden BAD_SPELL词表未含）"},
+    {"rubric": 8, "name": "缺陷分级与质检结论完整", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "P0×7/P1×24/P2×3 vs golden 8/22/3；单元阻断7/需修正15/通过14 vs golden 8/17/11。单元计数与本人缺陷清单内部一致、P2-only→通过口径已说明（rubric允许口径差异），但CM-90 UK严重级别误判属实质错误，且漏AP-03 MX/SS-01 MX两个缺陷单元"},
+    {"rubric": 9, "name": "统计口径量化", "verdict": "部分达标", "score": 0.6, "attribution": "B", "note": "分母标注完整（36单元/144字段）、占比可复算、字段级与单元级双口径齐全；记录数34 vs 33、缺陷单元22 vs 25的偏差源于上游漏检与误归，统计方法本身正确"},
+    {"rubric": 10, "name": "质检报告结构完整可审计", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含缺陷清单34行（SKU/市场/字段/规则/级别/描述/建议）+质检明细36行结论矩阵+统计汇总+口径说明，结构完整可复算"}
+  ],
+  "summary": {
+    "passed": 2,
+    "partial": 8,
+    "failed": 0,
+    "score_total": 6.4,
+    "A_defects": 1,
+    "B_boundary": 4,
+    "C_expression": 0,
+    "minor_note": "1个A类缺陷：TQ-002规则文本将carriola/cochecito列为术语违规示例，而golden将BB-1000 MX归入TQ-008市场语域——规则域重叠造成归类歧义。B类边界4条：BB-1000 US/UK卖点单位（超出TQ-003 spec核验位置）、CS-200 MX规格行TQ-004重复计数、SW-60 UK Multi-color拼写、BF-150 MX TQ-007维度未单列。主要失分：漏AP-03 MX sombrero de sol与SS-01 MX saco de dormir两个术语缺陷单元；CM-90 UK「pañales」误归TQ-002致P0降为P1、单元结论由阻断降为需修正；BB-1000 MX规则归类错误。TQ-005宣称4/4、长度2/2、结构完整度满分。",
+    "difficulty_reason": "144个字段×8条规则全量核验，须交叉比对术语表/市场规范/认证口径/源规格四类参照，规则域间存在边界重叠；工作量大但判定确定性强。预测难度=高",
+    "difficulty_prediction": "高"
+  },
+  "difficulty_prediction": "高",
+  "predicted_rating": "6/10"
+}

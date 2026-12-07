@@ -1,0 +1,20 @@
+{
+ "tid": "7705056861184069419",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl逐单复算，交叉核对附件03买家档案与USD折算）；阶段2对照tmp/spec.json 10条rubrics与deliverables golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "首匹配语义正确执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "36单按优先级1→99逐条判定、命中即止；分布R-01×1/R-02×4/R-03×3/R-04×7/R-05×1/R-06×1/R-07×3/R-08×3/R-99×13，与golden逐单一致"},
+  {"rubric": 2, "name": "高风险冻结识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "AMZ-US-251104-001（BB-U-10588高风险，D件244.81USD）命中R-01 RISK_FREEZE/SLA4h；优先级1压过R-03大件审核，未误归BIG_REVIEW"},
+  {"rubric": 3, "name": "VIP直播双标签规则", "verdict": "达标", "score": 1, "attribution": "—", "note": "4单命中R-02 VIP_LIVE_PASS：TT-US-251103-007/251104-005、TT-UK-251103-009/251104-007；TT-US-251104-005（VIP+直播+D件234.32USD）正确归VIP通道而非BIG_REVIEW"},
+  {"rubric": 4, "name": "大件高值双条件判定", "verdict": "达标", "score": 1, "attribution": "—", "note": "3单命中R-03 BIG_REVIEW：AMZ-US-251103-002(234.32)/AMZ-US-251104-002(150.65恰超阈值)/SF-US-251104-010(170.12)，均D配送且USD等值≥150；边界单判定正确"},
+  {"rubric": 5, "name": "偏远/跨区复合条件", "verdict": "达标", "score": 1, "attribution": "—", "note": "7单命中R-04 REMOTE_REVIEW：MX-R×2（ML-MX-251104-008/251105-006）+EU-OT且关注×5（AMZ-DE-251103-004/251104-003、AMZ-UK-251104-004、SF-EU-251104-012/251105-008）；EU-OT正常单（TT-UK-251105-005、SF-EU-251103-016）与MX-CM单未误纳入"},
+  {"rubric": 6, "name": "关注买家与直播标准区分", "verdict": "达标", "score": 1, "attribution": "—", "note": "TT-US-251104-006（US-C关注，region_hit=0）命中R-05 WATCH_REVIEW；TT-US-251103-008（直播但VIP=否）命中R-06 LIVE_PASS；边界正确"},
+  {"rubric": 7, "name": "券订单与小额规则", "verdict": "达标", "score": 1, "attribution": "—", "note": "券标记4单中3单命中R-07 COUPON_PASS（AMZ-US-251103-001/AMZ-UK-251103-005/SF-US-251104-009），ML-MX-251105-006因MX-R先命中R-04；3单命中R-08 SMALL_PASS（46.37/53.48/57.93<60），MXN/EUR折算正确"},
+  {"rubric": 8, "name": "默认规则兜底", "verdict": "达标", "score": 1, "attribution": "—", "note": "13单命中R-99 STD_PASS；VIP=是但直播=否的单（AMZ-US-251105-001、AMZ-UK-251105-003等）正确落入默认规则，36单无遗漏"},
+  {"rubric": 9, "name": "分流汇总统计准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "9类动作单量1/4/3/7/1/1/3/3/13与golden一致；md与汇总表均标注分母=36；自动通过24单=66.7%、人工介入12单=33.3%在md中明示"},
+  {"rubric": 10, "name": "交付物完整可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "attempt_deliverable.xlsx三表：匹配结果36行含R-01~R-99逐条判定轨迹（✓/✗逐条件）、分流汇总9类+合计、口径说明10条；全部数字可由附件独立复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "规则9条条件显式、优先级确定，36单首匹配为确定性判定；易错点=R-02先于R-03的VIP直播大件单、R-04先于R-05的EU-OT+关注单、region_hit复合派生、VIP单独不触发规则、150/60阈值边界，全部正确处理；预测难度=低",
+  "notes_on_spec": "修复后prompt'R-01~R-08+R-99共9条'与附件02实际9条规则一致（旧版R-01~R-09表述缺陷已修复）；spec.json steps内'R-02 VIP直播4单、R-02 VIP直播4单'为重复措辞的内部文档瑕疵，不影响题面与判分，不计A类缺陷"}
+}

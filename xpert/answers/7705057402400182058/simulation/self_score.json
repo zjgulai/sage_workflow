@@ -1,0 +1,20 @@
+{
+ "tid": "7705057402400182058",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "全量核验42行刊登无遗漏", "verdict": "达标", "score": 1, "attribution": "—", "note": "审查总表覆盖14SKU×DE/UK/MX=42行，缺陷清单88条逐行可溯；行数与市场分布正确"},
+  {"rubric": 2, "name": "语言本地化核对正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "检出SK-Lotion/MX英文描述、NB-DB01/MX中文标题2处必需项，但漏检FM-02/DE标题为英文（BloomBaby Food Processor 400W非德语，golden D02）；同时将五点描述中文模板误判为RU-01/02/03缺陷42条、PT-03 DE/MX标题误译2条、NB-DB01 MX商品描述含中文1条，golden均不计——语言缺陷口径严重偏宽（golden仅3处）"},
+  {"rubric": 3, "name": "认证门控判定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "13行阻断全部命中且规则正确：FM-02/TP-02 DE+UK=RU-12×4、CS-200 DE+UK=RU-13×2、CM-50 DE+UK=RU-14×2、PT-03/CM-50/SK-Lotion/CS-200/TK-100 MX=RU-15×5；CS-200正确识别FMVSS 213不适用"},
+  {"rubric": 4, "name": "必填属性核对正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "7处缺失全中：CS-200 DE缺9-36(RU-04)、TP-02 MX缺0.2、BB-1000 MX缺15、HT-01 MX缺3.5-20、CM-90 MX缺12、SW-01 MX缺16-24、FF-Apple MX缺6(RU-05×6)"},
+  {"rubric": 5, "name": "图片与币种核对正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "SK-Lotion DE场景图(RU-06)、TK-100 MX图片2张(RU-07)、HT-01 UK USD(RU-09)、SW-01 MX EUR(RU-10)四项全中"},
+  {"rubric": 6, "name": "变体与规格单位核对", "verdict": "达标", "score": 1, "attribution": "—", "note": "FM-02 DE变体child缺价格(RU-11)；NB-DB01 DE含lb、CM-90 UK含in(RU-16×2)、PT-03 MX含in(RU-17×1)三处英制残留全中"},
+  {"rubric": 7, "name": "发布建议分级正确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "阻断·须补证13行与golden完全一致；但因将五点描述中文计为缺陷，42行全部有缺陷，给出0可直接发布/29需修正，golden为18可直接发布/11需修正——分级严重偏宽"},
+  {"rubric": 8, "name": "缺陷统计可复算", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "统计与本人缺陷明细内部一致（DE27/UK24/MX37、RU分布），但绝对值偏离golden(DE9/UK6/MX16、合计31)，系R2/R7过度判定的连带结果"},
+  {"rubric": 9, "name": "认证宣称合规", "verdict": "不达标", "score": 0, "attribution": "B", "note": "golden判定RU-18零违规；本人将商品描述'安全认证齐全'/'certified'及五点描述'安全认证'在认证待补行判为虚假宣称，虚构13条RU-18缺陷——'安全认证'为泛称未指明具体证书，不等同宣称FDA/CE/COFEPRIS等具体认证"},
+  {"rubric": 10, "name": "交付物结构与可复算性", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "含审查总表/缺陷清单/认证门控清单/缺陷统计四表覆盖就绪度明细/缺陷明细/门控/统计，但缺独立'口径说明'sheet（rubric要求五表齐全），口径仅在attempt_answer.md"}
+ ],
+ "summary": {"passed": 5, "total": 10, "A_defects": 0, "B_boundary": 5, "C_expression": 1,
+  "difficulty_reason": "42行×18规则的全量核验需逐字段比对；陷阱包括FM-02/DE英文标题伪装在德语品牌标题中、五点描述中文模板与'安全认证'宣称为干扰项、RU-18具体证书宣称边界；规则字段范围（标题vs描述vs五点描述）未完全显式，预测难度=中"},
+ "difficulty_prediction": "中"
+}

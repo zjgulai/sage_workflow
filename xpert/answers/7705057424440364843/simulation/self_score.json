@@ -1,0 +1,97 @@
+{
+ "tid": "7705057424440364843",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+attachments；阶段2对照10条rubrics与golden判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "有效订单与统计窗口口径正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "仅已完成计有效(5649/230/197)；窗口<2025-11-01全量；m_lifetime只加总已完成实付"
+  },
+  {
+   "rubric": 2,
+   "name": "月龄段推断规则执行正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "最近6笔有效订单按笔数投票；分布A589/B618/C436/D126/未购31与golden完全一致"
+  },
+  {
+   "rubric": 3,
+   "name": "平局处理正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "265家票数并列取窗口内最近一笔订单月龄段(C-0002例:A/B各3票→最近单属A→判A)；n_eff=0→未购31家"
+  },
+  {
+   "rubric": 4,
+   "name": "置信度计算与等级正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "众数票数÷min(n_eff,6)两位小数；分布高531/中149/低16/样本不足1073/—31与golden一致；0.67恰达标判高"
+  },
+  {
+   "rubric": 5,
+   "name": "价值层级划分正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "m_lifetime阈值含等号：高139/中416/普通1214/未转化31一致；C-0534恰100.0判中价值"
+  },
+  {
+   "rubric": 6,
+   "name": "二维矩阵与分群标签",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "5×4矩阵单元格与golden一致(高价值集中B/C段121/139)；分群标签采用月龄段-价值层级-月龄变化三段式，含golden要求的二维组合"
+  },
+  {
+   "rubric": 7,
+   "name": "首购月龄段与月龄变化",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "首购段=首笔有效订单SKU段；升级200/稳定1398/回流171/—31一致"
+  },
+  {
+   "rubric": 8,
+   "name": "月龄结构与置信度解读",
+   "verdict": "部分达标",
+   "score": 0.6,
+   "attribution": "C",
+   "note": "给出矩阵洞察(C段高价值占比最高)与渠道结构差异；但未点明A+B段67.1%婴儿期主导结构、未关联C段样本不足率与大件低频的关系"
+  },
+  {
+   "rubric": 9,
+   "name": "边界案例与数据质量说明",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "覆盖并列投票265家/n_eff<3强制样本不足/0.67与0.34边界/恰100.0价值边界/未购字段口径/客诉不参与推断/分母标注"
+  },
+  {
+   "rubric": 10,
+   "name": "交付物结构完整可复核",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx含客户画像明细1800行(18字段含票数留痕)/月龄×价值矩阵(含行占比)/渠道×月龄段交叉/分布统计(含月龄变化与分群标签TOP15)/边界与口径五表"
+  }
+ ],
+ "summary": {
+  "passed": 9,
+  "partial": 1,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 1,
+  "difficulty_reason": "1800客户×6076订单全量管道：有效订单过滤/6笔窗口投票/并列取最近单/置信度分级/价值阈值/首购段比较多规则链；全部分布与golden一致；唯一缺口是月龄结构两点解读未展开；预测难度=高"
+ },
+ "difficulty_prediction": "高"
+}

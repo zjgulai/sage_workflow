@@ -1,0 +1,99 @@
+{
+ "tid": "7705056965387292435",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 prompt.txt+attachments/（openpyxl逐表复算：27SKU四仓合计/近4周周均/可售天数=库存÷周均×7/DS-03库龄/DS-04过季/DS-05在途/DS-06停采全规则链）；阶段2对照tmp/spec.json 10条rubrics与deliverables golden判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "分级完整准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "呆滞2/滞销2/慢动销4/正常18/不适用1与golden完全一致；库存2035/2048/5744/19799/0件逐层一致；无阈值应用错误"
+  },
+  {
+   "rubric": 2,
+   "name": "可售天数计算口径正确",
+   "verdict": "达标",
+   "score": 0.9,
+   "attribution": "B",
+   "note": "分子=四仓合计不含在途、周均=W5~W8、×7换算全部正确；但周均取值存在口径差：盲答采用附件03'近4周周均'列(14.2/53.2等)，golden按W5~W8原始值重算均值(14.25/53.25)——致SW-60天数507.7 vs golden 506.0、CM-50天数194.6 vs 194.4，偏差<0.4%不影响分级"
+  },
+  {
+   "rubric": 3,
+   "name": "呆滞SKU识别与处置",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "SW-60(停采+Amazon US/EU资质下架处理中D-2025-1101-02)+BB-Rain(停采+雨季过季升档)2个共2,035件识别正确；处置含清库/报废评估+渠道调拨+在途不补常规口径"
+  },
+  {
+   "rubric": 4,
+   "name": "滞销SKU识别与处置",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "FW-80(301.8天/周均36)+MB-300(277.8天/周均12.5)2个共2,048件正确；未把慢动销误列滞销；清理动作(折扣清仓/年货节窗口/清库收尾)具体"
+  },
+  {
+   "rubric": 5,
+   "name": "季节性修正规则应用",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "BB-Rain基准滞销经DS-04过季升档至呆滞正确；CM-Winter/SW-01旺季中判正常待2026-03复核正确；TK-Xmas新品+无库存判不适用正确；四项季节边界全部处理"
+  },
+  {
+   "rubric": 6,
+   "name": "慢动销SKU识别",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "BS-4P/CM-50/NP-01/TP-02共4个5,744件，天数184.2~218.5天区间正确；均给监控+大促复核动作"
+  },
+  {
+   "rubric": 7,
+   "name": "修正标记完整标注",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "停采2个(SW-60/BB-Rain)+在途加重1个(MB-300)+高库龄6个(FW-80/MB-300/NB-DB02/CM-90/NB-Pull/SW-01)+DS-05临界未触发BB-1000+新品豁免TK-Xmas全部标注；未达30%库龄未误升档"
+  },
+  {
+   "rubric": 8,
+   "name": "数字可复算一致性",
+   "verdict": "达标",
+   "score": 0.9,
+   "attribution": "C",
+   "note": "总库存29,626件与分级合计完全一致、无虚构SKU；但未输出golden的占比指标(呆滞6.9%/滞销6.9%/慢动销19.4%/正常66.8%)，分级汇总表仅列SKU数与件数，结构量化略欠"
+  },
+  {
+   "rubric": 9,
+   "name": "渠道清理政策引用",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "覆盖Amazon(Outlet≤50%+Removal Order)+Shopify独立站(清仓专场30-70%)+TikTok(达人清仓直播)+MercadoLibre(西语清仓)+杭州仓/线下(门店特卖/B2B批发)，渠道差异引用完整"
+  },
+  {
+   "rubric": 10,
+   "name": "边界情况识别与处理",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "BB-Rain过季升档、TK-Xmas新品豁免、CM-Winter/SW-01旺季未过季、SW-60/BB-Rain停采上调、MB-300清库同口径+在途加重、BB-1000在途临界未触发——六项边界全部识别且处理正确"
+  }
+ ],
+ "summary": {
+  "passed": 9.8,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 1,
+  "C_expression": 1,
+  "difficulty_reason": "27SKU×可售天数测算+DS-03/04/05/06四层修正规则链+季节窗口判定+在途临界值，规则机械但边界多；预测难度=3/5",
+  "a_defects_found": [
+   "观察项(非阻塞)：附件03'近4周周均(W5~W8)'列与W5~W8原始销量均值存在舍入差异(SW-60列14.2 vs 均值14.25、CM-50列53.2 vs 53.25、NB-DB01列100.2 vs 100.25)，DS-01未指明以口径列还是原始均值为准——golden按原始均值复算，盲答按口径列取值，天数差<0.5%不影响分级"
+  ],
+  "b_boundary_notes": "周均销量取值口径(附件03口径列 vs W5~W8原始均值重算)属轻微歧义，两种取法分级结果完全一致"
+ }
+}

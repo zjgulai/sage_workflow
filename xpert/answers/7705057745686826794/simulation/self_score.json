@@ -1,0 +1,96 @@
+{
+ "tid": "7705057745686826794",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt+4份附件独立复算；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "PSI计算与DR-01分级正确",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "5项分级全对(类目L1其余稳定)，但类目PSI=0.0992与golden 0.0979差0.0013略超±0.001容差，疑似分桶/公式微差；其余4项(0.0021/0.0248/0.0424/0.0083)正确"
+  },
+  {
+   "rubric": 2,
+   "name": "类目分布漂移分桶定位准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "纸尿裤+5.7pp/奶粉+3.7pp上升，孕产-3.4/健康监测-2.6/出行装备-2.7/服饰-2.9下降，均在±0.3pp内；长尾压缩方向正确"
+  },
+  {
+   "rubric": 3,
+   "name": "DR-02商家层级判定正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "头部+8.0pp/新店-6.7pp触发L1，明确说明不受PSI<0.05限制"
+  },
+  {
+   "rubric": 4,
+   "name": "流量位指标对比与DR-03/04判定",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "C",
+   "note": "FEED RPM以'连续4日降9.8%~10.7%'区间表述而非golden单值-10.3%，L1结论与未达L2判定正确；SRP/PDP/CART/DONE仅给'均上升'方向，缺SRP+6.9%/DONE+1.8%幅度"
+  },
+  {
+   "rubric": 5,
+   "name": "类目DR-05判定与临界项处理",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "孕产/服饰连续4日降幅区间覆盖golden -21.5%/-18.3%判L1；出行装备-12.5~-14.9%正确识别未达15%阈值列观察；健康监测~-8%未触发"
+  },
+  {
+   "rubric": 6,
+   "name": "DR-07事件剔除执行正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "识别11-12 14:00-16:00 FEED降级事件，单元格不计入模型判定、影响约13%单独量化不归因"
+  },
+  {
+   "rubric": 7,
+   "name": "DR-06全站GMV判定正确",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "B",
+   "note": "11-12环比-18.9%、11-13/14为-6.8%/-6.4%、未连续3日≥15%未触发L3判定正确；但缺新模型期日均GMV 4.25M vs 基线2.95M(+44.3%)的整体对比量化"
+  },
+  {
+   "rubric": 8,
+   "name": "DR-08监控窗口口径正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "基线11-08~10/新模型期11-11~14口径正确且前后一致"
+  },
+  {
+   "rubric": 9,
+   "name": "告警汇总完整且级别正确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "4项L1(类目PSI/商家层级/FEED RPM/服饰孕产CTR)+DR-06未触发+DR-07单列，结论=不回滚"
+  },
+  {
+   "rubric": 10,
+   "name": "处置建议可执行且与发现对应",
+   "verdict": "部分达标",
+   "score": 0,
+   "attribution": "C",
+   "note": "建议含48h归因/FEED链路/类目素材核查，但缺新店冷启动曝光保底份额建议与72h复评时限，与golden五方向相比不完整"
+  }
+ ],
+ "summary": {
+  "passed": 6,
+  "total": 10,
+  "A_defects": 0,
+  "B_boundary": 2,
+  "C_expression": 2,
+  "difficulty_reason": "PSI/DR-01~08规则显式，核心判定(4项L1不回滚)全部正确；失分在PSI末位精度、FEED/GMV表述粒度与建议完整性，属计算精度与表达边界；预测难度=中"
+ },
+ "difficulty_prediction": "中"
+}

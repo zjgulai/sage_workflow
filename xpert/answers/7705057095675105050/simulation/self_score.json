@@ -1,0 +1,20 @@
+{
+ "tid": "7705057095675105050",
+ "simulator": "SWE-2（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/ 四份xlsx独立判定54条宣称；阶段2对照10条rubrics与golden逐条判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "完整执行CV-001~009核验规则", "verdict": "达标", "score": 1, "attribution": "—", "note": "54条宣称全覆盖，六类宣称与三档结论齐全，每条含判定+规则编号+证据ID/缺失说明；分布30/11/13与golden 33/9/12有4条边界差异（见rubric2/8）"},
+  {"rubric": 2, "name": "判定结论分布准确", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "我的分布30通过/11补证/13违规 vs golden 33/9/12，超出±1条容差；差异集中在4条边界宣称：CL-008(呛奶/吐奶同义性)、CL-022/026(食品级PPSU证据充分性)、CL-046('100% algodón'是否触发CV-005)——均为规则边界判断分歧，非遗漏"},
+  {"rubric": 3, "name": "绝对化用语全识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "CL-039~043五条全部判违规下架并点名CV-005；另对CL-046'100% algodón'从严判违规（golden判补证），不影响五条必需项全中"},
+  {"rubric": 4, "name": "虚假背书与品类误植识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "CL-014 FDA 510(k)虚假背书、CL-015化妆品误植医疗器械备案、CL-025配方备案不含宣称成分三条全部命中并给出违规类型与处置"},
+  {"rubric": 5, "name": "夸大宣称识别", "verdict": "达标", "score": 1, "attribution": "—", "note": "CL-012(湿疹婴儿超成人试验范围)、CL-029(30%>20%)、CL-031(800ml>750ml含数值比对)、CL-048(所有碰撞测试超报告范围)四条全部命中"},
+  {"rubric": 6, "name": "证据有效期核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "EV-030过期识别并判CL-028需补证；EV-011同为过期证据但无对应宣称引用（rubric允许不点名）"},
+  {"rubric": 7, "name": "适用范围匹配核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "CL-051判需补证(EV-004仅EU/UK)、CL-052同宣称EU站判通过，结果相反且理由指向市场范围；CN备案EV-008/EV-022不覆盖渠道市场已在CL-014/015中应用"},
+  {"rubric": 8, "name": "多要素与缺口判定", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "CL-005缺CE DoC判补证✓；CL-024/030/049/054判补证并指明缺失项✓；但CL-046我判违规下架(golden判需补证：缺GOTS/OCS有机棉认证)，该宣称未进入我的补证清单——同rubric2的边界分歧"},
+  {"rubric": 9, "name": "交付物完整可复核", "verdict": "达标", "score": 1, "attribution": "—", "note": "交付物xlsx含核验结论总览/逐条宣称核验明细(54行)/违规宣称清单(13条)/补证清单(11条)四表+md含口径说明，五部分齐备；逐条有判定+规则+证据ID"},
+  {"rubric": 10, "name": "口径规范与可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "占比均标注/54分母与计数；市场代码US/EU/UK/MX统一；规则编号CV-001~010规范引用；边界宣称(CL-051市场范围、CL-046用语)均有判定理由说明"}
+ ],
+ "summary": {"passed": 8, "partial": 2, "total": 10, "A_defects": 0, "B_boundary": 2, "C_expression": 0,
+  "difficulty_reason": "54条宣称×六类证据规则的全量匹配工作量大，规则CV-001~010显式给出但边界情形密集（呛奶/吐奶同义、食品级PPSU证据充分性、'100%天然成分'是否触发绝对化禁令、临床人群范围），需逐条证据-宣称一致性判断；预测难度=中"},
+ "difficulty_prediction": "中"
+}

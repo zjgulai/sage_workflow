@@ -1,0 +1,21 @@
+{
+ "tid": "7705056016502066984",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "草稿数量与建议采购量逐行核对", "verdict": "达标", "score": 1, "attribution": "—", "note": "全部更正点识别且更正值正确：NB-DB01/FW-80删行、BF-250 2000→1400、CM-90 2140→2020、SW-01 2500→1200、MP-60 60→900；另对驳回PO内BS-300/CM-50行项目亦给出核对（超出golden口径但不矛盾）"},
+  {"rubric": 2, "name": "申报单价与合同价一致性核验", "verdict": "达标", "score": 1, "attribution": "—", "note": "SC-250申报3.30 vs 合同3.20偏差+3.13%>3%且无涨价依据，更正回3.20（1,800×3.20=5,760）；其余行单价一致"},
+  {"rubric": 3, "name": "净需求=0 SKU下单拦截", "verdict": "达标", "score": 1, "attribution": "—", "note": "NB-DB01/FW-80判删行并说明可售+在途覆盖预测需求；另指出CM-50同问题（在驳回PO内）"},
+  {"rubric": 4, "name": "未到货PO量在需求测算中的扣减", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "更正值正确（CM-90→2,020、BB-1000维持1,980）但未识别未到货PO扣减机制：未引用附件05 PO-2025-149余120张/PO-2025-148余60台，未说明CM-90草稿2,140系未扣未到货量、BB-1000草稿正确扣减的对照逻辑"},
+  {"rubric": 5, "name": "季节性SKU大促系数0.8适用", "verdict": "部分达标", "score": 0.5, "attribution": "B", "note": "SW-01更正为1,200、CM-Winter 700/BB-Rain 100判一致均正确；但未识别三者为季节性SKU（系数0.8而非1.25），未指出SW-01草稿2,500系误用1.25系数测算的根因"},
+  {"rubric": 6, "name": "MOQ分档校验", "verdict": "达标", "score": 1, "attribution": "—", "note": "MP-60草稿60<MOQ100（2.80<10档）且≠建议900，更正至900并注明MOQ消除；其余行复核通过"},
+  {"rubric": 7, "name": "更正后金额分级定级", "verdict": "达标", "score": 1, "attribution": "—", "note": "PO-161=11,590(T1)/PO-166=29,640(T1)/PO-162=54,320(T2)/PO-163=88,640(T2)/PO-164=204,480(T3)全部正确；29,640<30,000临界判定正确"},
+  {"rubric": 8, "name": "供应商状态门拦截", "verdict": "达标", "score": 1, "attribution": "—", "note": "PO-2025-165因SUP-06冻结（2025-09-15质量整改）整单驳回，理由正确并给出解冻后重报建议"},
+  {"rubric": 9, "name": "更正后合计与审批链完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "388,670=11,590+54,320+88,640+204,480+29,640；T1×2/T2×2/T3×1审批链完整"},
+  {"rubric": 10, "name": "审批申请单结构完整", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "xlsx五表含行项目核查/分级审批链/驳回处理/净需求说明/口径说明，数据一致；但缺golden结构中的'申请概要'与'需求测算核对（21SKU复算）'独立表，需求测算核对维度覆盖不全"}
+ ],
+ "summary": {"passed": 8.5, "total": 10, "A_defects": 0, "B_boundary": 2, "C_expression": 1,
+  "difficulty_reason": "19行行项目×21SKU测算基线的逐行比对，规则PO-APR-01~08显式；陷阱点=SC-250价格偏差+3.13%刚过3%线、MP-60草稿低于MOQ且≠建议量、PO-166更正后29,640贴近T2阈值、净需求=0删行、SUP-06冻结整单驳回，均已正确处理；失分在未溯源未到货PO扣减机制与季节性系数根因（仅给结果未给诊断），及交付物缺需求测算核对表。预测难度=中"},
+ "difficulty_prediction": "中",
+ "a_defects_found": ["spec.json rubric1表述'附件04全部22行行项目'与实际行项目明细19个数据行不符（疑为含表头/口径行的计数口径差异，不影响判分）"]
+}

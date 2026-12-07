@@ -1,0 +1,98 @@
+{
+ "tid": "7705057679656423231",
+ "simulator": "SWE-2代答（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据prompt.txt+attachments/（16条内容×R-01~09逐条判定+台账36条宣称点匹配+价目表价格核对）；阶段2对照rubrics。与golden高度一致：16/16违规、高3/中13/低0/合规0、R-01~09各规则命中与golden逐条相同；唯一分歧=CT-05'Envío gratis>$299MXN'包邮宣称我判R-05(golden不判)→命中对33vs32。另发现附件01 CT-13行字段错位(目标语言列填西语标题、标题列为'ES')。",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "检查范围与规则口径完整",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "16条全覆盖逐条判定；R-01~R-09引用正确；一条可命中多条规则全部列出"
+  },
+  {
+   "rubric": 2,
+   "name": "R-01披露标记判定准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "仅CT-04(TikTok UK达人)缺#ad命中；CT-01/08/10/14均有#ad不误报；Amazon/独立站内容不适用R-01判定正确"
+  },
+  {
+   "rubric": 3,
+   "name": "R-02医疗宣称判定准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "CT-06(Krankheiten识别疾病+台账禁止宣称)与CT-11(Zero-allergy禁止宣称)命中；无误报"
+  },
+  {
+   "rubric": 4,
+   "name": "R-03宣称依据核对准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "15条内容命中R-03；按SKU+全品牌口径语义匹配(anti-colic=防胀气/zero reflux=零回流/clinically proven absorbency=12小时锁水)；CT-15全部宣称有效不误报"
+  },
+  {
+   "rubric": 5,
+   "name": "R-04绝对化用语判定准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "命中7条CT-01/03/05/09/10/11/12与golden完全一致；CT-15'perfect'未误报；100%/zero/never/guaranteed/#1/best seller词表匹配正确"
+  },
+  {
+   "rubric": 6,
+   "name": "R-05价格真实性核对准确",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "B",
+   "note": "CT-02(now$11.90≠活动价9.9/was$13.90≠原价11.9)与CT-08(50%off→34.50≠39.90)数值核对正确；但CT-05'Envío gratis>$299MXN'包邮门槛宣称我从严判R-05(golden不判，认为非商品价格/折扣宣称)→多1个命中对"
+  },
+  {
+   "rubric": 7,
+   "name": "R-06竞品比较判定准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "CT-09点名Dr.Brown's+'better than'贬损命中；无误报"
+  },
+  {
+   "rubric": 8,
+   "name": "R-07/R-08/R-09平台形式规则判定准确",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "R-07命中CT-02/CT-12(A+含价格/£30配送门槛)；R-09命中CT-03(缺退订+地址)/CT-15(缺地址)；R-08两条ML-MX均为西班牙语0命中"
+  },
+  {
+   "rubric": 9,
+   "name": "风险定级与处置建议合理",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "按命中规则最高级定级：高=CT-06/09/11(R-02/R-06)、中=其余13条、低0、合规0，与golden完全一致；处置建议按C-007分级"
+  },
+  {
+   "rubric": 10,
+   "name": "统计汇总可复算且交付完整",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "B",
+   "note": "16/16违规、风险分布3/13/0/0正确；规则命中合计我计33对(golden32)——CT-05多计R-05一处，与rubric6同一根因；三表结构齐全可复算"
+  }
+ ],
+ "summary": {
+  "passed": 8,
+  "total": 10,
+  "partial": 2,
+  "A_defects": 1,
+  "B_boundary": 1,
+  "C_expression": 0,
+  "difficulty_reason": "16条内容×9条规则机械判定+36条宣称台账语义匹配+价目表三市场价格折算+词表边界匹配，规则CMP-STD-01/C-001~007/词表全显式，工作量大但路径确定。预测难度=中",
+  "a_defect_note": "【A类缺陷】附件01 CT-13行字段错位：'目标语言'列填入西语商品标题'Vaso antiderrame para bebé, sin BPA'、'标题'列为'ES'（对比CT-05同类行字段正常），正文列内容完整故不影响判定，但属附件数据质量问题建议修复。另R-05规则范围未明确是否覆盖'包邮门槛'类促销宣称（非商品到手价/折扣），造成CT-05判定分歧。"
+ },
+ "difficulty_prediction": "中"
+}

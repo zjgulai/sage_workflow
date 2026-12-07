@@ -1,0 +1,31 @@
+{
+ "tid": "7705057543869697855",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "必备证照逐项核验完整（C1~C7+N1~N4）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "11个清单项全覆盖，N1~N4显式标注不适用及理由"},
+  {"rubric": 2, "name": "C3消防合规阻断判定正确（LIC-07）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "双件结构判定：商场证明√+装修备案未提交→阻断"},
+  {"rubric": 3, "name": "C4健康证阻断判定正确（LIC-02/LIC-06）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "5名食品接触岗位逐人判定：3有效/苏念过期/赵一帆未取得；周舟正确排除"},
+  {"rubric": 4, "name": "C5食品安全员证书阻断判定正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "食安员证书0人→阻断"},
+  {"rubric": 5, "name": "C1经营场所一致性判定正确（LIC-05）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "楼层级登记判整改而非阻断，级别正确"},
+  {"rubric": 6, "name": "C2/C6跟进项判定正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "C2已受理预计12-15发证→跟进；C6有临时使用同意书→跟进"},
+  {"rubric": 7, "name": "C7 3C档案判定正确", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "BB-1100缺失→整改项"},
+  {"rubric": 8, "name": "不适用项显式标注（LIC-09）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "4项不适用全部标注及理由"},
+  {"rubric": 9, "name": "放行判定与整改清单完整正确（LIC-10）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "暂缓放行；3阻断+责任人/时限/复核齐全"},
+  {"rubric": 10, "name": "风险预警识别（加分项）", "verdict": "达标", "score": 1, "attribution": "—",
+   "note": "健康证24天窗口/食证7周缓冲/年报节点3项预警"}
+ ],
+ "summary": {"达标": 10, "部分达标": 0, "不达标": 0},
+ "attribution": {"A_题目缺陷": 0, "B_真实能力边界": 0, "C_表达问题": 0},
+ "difficulty_prediction": "中",
+ "notes": "全部10条rubrics达标。区分度在判定级别边界（阻断/整改/跟进/不适用四级须精确区分）与人员证件逐人日期核验；真实作答模型若把已受理证照误判为阻断、或漏掉楼层级登记/BB-1100缺失等细节将失分。无A类题目缺陷发现。"
+}

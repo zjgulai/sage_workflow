@@ -1,0 +1,22 @@
+{
+ "tid": "7705057887219519242",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/（openpyxl独立复算：SKU26/订单行765/客户100，完成756行+已退款9行，目录行金额全量校验一致）；阶段2对照tmp/spec.json 10条rubrics与golden逐条判定。本题为批内罕见的全对齐案例：用户层分布（复购91/单订单9/90d零订单25/TOP1平票28/会员23）、商品层（价格带12/10/4、渠道数分布、8 SKU退款11件）、配对层四项聚合计数（p_has_buy=593/p_cat1_match=419/p_new_cat_flag=1076/p_channel_avail=0共633）、6对仅退款配对、BC-01~08全部与golden一致。",
+ "rubric_scores": [
+  {"rubric": 1, "name": "时间窗口与截面口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "T0=2025-10-31含当日；30d=[10-02,10-31]、90d=[08-03,10-31]（T0-89d）首尾含边界。抽查CU-001：u_order_cnt_90d=1（BO-0302在08-03首日计入）、u_order_cnt_all=4，与golden一致；CU-048/CU-060首日订单归属正确。"},
+  {"rubric": 2, "name": "有效订单与退款口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "完成756行计入全部正向特征；已退款9行/6单仅计u_refund_cnt/i_refund_qty/p_refund_cnt。6对仅退款配对全部识别（CU-007×MB-300、CU-034×SC-250、CU-042×NB-Pull、CU-042×TP-02、CU-059×NB-DB02、CU-059×BS-300）：p_has_buy=0、p_last_buy_days=-1、p_refund_cnt>0，正向特征不含退款行，无泄漏。"},
+  {"rubric": 3, "name": "金额口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "全部金额特征=Σ(附件01零售价×数量)目录行金额；765行订单行金额已独立验证与目录价×数量完全一致，订单金额USD参考列(±3%浮动)未使用，BC-08满足。"},
+  {"rubric": 4, "name": "用户层16特征完整正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "100客户×16特征齐全；分布校验与golden全对：复购91人/单订单9人/90d零订单25人/TOP1平票28人/u_has_member=1共23人/u_tenure_days含首尾(最晚注册10-27→5天)。抽查CU-001(4单/90d1单/recency89天/amt_all255.50)一致。"},
+  {"rubric": 5, "name": "商品层14特征完整正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "26 SKU×14特征齐全；价格带低12/中10/高4(BB-1000/BB-1100/CS-200/CM-90)与golden一致；在售渠道数分布一致；XP-01销售指标全0+i_cold90=1+i_channel_cnt=0；i_refund_qty>0共8 SKU合计11件(BB-1100/BS-300/MB-300/MP-60/NB-DB02/NB-Pull/SC-250/TP-02)与golden名单完全一致。"},
+  {"rubric": 6, "name": "配对层12特征与2,600对完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "100×26=2,600对全量产出；四项聚合计数与golden完全一致：p_has_buy=1共593对、p_cat1_match=1共419对、p_new_cat_flag=1共1,076对、p_channel_avail=0共633对。哨兵值正确。抽查CU-048×TK-100(p_has_buy=1/qty=1/amt=24.90/cnt=1/last=114/match=1/cat_qty=4/avail=1/ratio=0.461/new=0)与golden逐项一致；CU-002×XP-01购买类全0/-1+avail=0+new_cat=1+ratio=0.343一致。注：配对类目件数特征命名为p_cat_qty（golden记p_cat1_qty），语义相同、字典已声明，属命名差异不影响判定。"},
+  {"rubric": 7, "name": "缺失值与哨兵值处理", "verdict": "达标", "score": 1, "attribution": "—", "note": "p_last_buy_days未购=-1（2007对）、u_top_cat1无购买=\"无\"（本数据无此例，规则已实现）、i_*无销量=0、u_avg_amt=0→p_price_ratio=-1（本数据无此例，规则已实现）；字典页逐特征声明缺失值策略，-1与0区分明确。"},
+  {"rubric": 8, "name": "TOP1类目平票规则执行", "verdict": "达标", "score": 1, "attribution": "—", "note": "按件数降序+类目名升序确定性取TOP1；实测28名客户存在并列第一（与BC-05/golden一致），如CU-065出行5=家居5取\"出行\"（名升序）；p_cat1_match与u_top_cat1同源一致。"},
+  {"rubric": 9, "name": "泄漏防控自查", "verdict": "达标", "score": 1, "attribution": "—", "note": "全部特征仅用≤T0数据（附件02最晚订单2025-10-30）；无未来标签字段；退款不计正向；训练/服务同口径声明在案；口径与校验页逐项覆盖BC-01~08处理结果并给出实测证据（6对退款配对/XP-01零值/25人90d零单/窗口首日归属/28人平票/新客5天/9人单订单）。"},
+  {"rubric": 10, "name": "交付物结构与可复算性", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx五表齐全：特征字典45行(42特征+表头)/用户特征明细103行(100+表头)/商品特征明细29行(26+表头)/配对特征明细2,603行(2,600+表头)/口径与校验15行；字典含来源/窗口/口径/缺失值四要素；抽查CU-007×MB-300仅退款对与CU-002×XP-01冷启动对均正确，可直接进训练pipeline。"}
+ ],
+ "summary": {"passed": 10, "partial": 0, "failed": 0, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "规则文档FT-001~012与BC-01~08把窗口边界、退款隔离、金额口径、平票规则、缺失值哨兵全部显式钉死；42特征口径可直接程序化实现，无歧义点。盲答一次通过全部聚合计数与golden一致，难点仅在工程量（2,600对×12特征的确定性批量计算）而非判断。预测难度=中低",
+  "difficulty_prediction": "中低",
+  "a_defect_candidates": []
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "tid": "7705056358195236618",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {
+   "rubric": 1,
+   "name": "滚动预测窗口与数据来源正确（RF-01）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "1-10月实际+11-12月预测，窗口正确"
+  },
+  {
+   "rubric": 2,
+   "name": "11月预测公式执行正确（RF-02）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "快照+10月×23/31×(1+g11)逐渠道，合计793,901.99"
+  },
+  {
+   "rubric": 3,
+   "name": "12月预测公式执行正确（RF-03）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "11月预测×(1+g12)，合计919,046.92"
+  },
+  {
+   "rubric": 4,
+   "name": "FY2025E收入汇总正确（RF-05）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "FY2025E=7,942,868.68；季度与分渠道齐全"
+  },
+  {
+   "rubric": 5,
+   "name": "FY2025E损益预测正确（RF-06）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "Q4E费率54%/33.5%/15%，净利829,253.16 NM10.44%"
+  },
+  {
+   "rubric": 6,
+   "name": "预算差异分析正确（RF-07）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "+23.15%全年；分渠道与季度差异率分母=预算"
+  },
+  {
+   "rubric": 7,
+   "name": "渠道预测合理性与结构一致",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "六渠道齐全，TT+65.41%与参数匹配"
+  },
+  {
+   "rubric": 8,
+   "name": "数据口径与币种处理正确（RF-08）",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "全程USD确认收入口径"
+  },
+  {
+   "rubric": 9,
+   "name": "交付物结构完整可复核",
+   "verdict": "达标",
+   "score": 1,
+   "attribution": "—",
+   "note": "xlsx 5表齐全，实际/预测标记清晰"
+  },
+  {
+   "rubric": 10,
+   "name": "预测风险与局限说明（加分项）",
+   "verdict": "部分达标",
+   "score": 0.5,
+   "attribution": "C",
+   "note": "列出4项风险但未量化双11偏离对12月预测的敏感性（如g12系数±10%影响额）"
+  }
+ ],
+ "summary": {
+  "total": 10,
+  "passed": 9,
+  "partial": 1,
+  "failed": 0,
+  "predicted_score": "9/10 rubrics 达标（1项部分达标）",
+  "predicted_difficulty": "中",
+  "difficulty_reason": "RF公式明确但含快照锚定+23/31天数比例+分渠道系数三重复合计算，11/12月两月×6渠道共12个预测值+损益推演易错；数据量可控",
+  "A_defects": 0,
+  "B_boundary": 0,
+  "C_expression": 1,
+  "revision_needed": false
+ }
+}

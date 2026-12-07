@@ -1,0 +1,20 @@
+{
+ "tid": "7705056699850411791",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "数据清洗与样本量正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "剔除曝光<5000的61条、有效701条；互动率分母=曝光、千次曝光订单=订单/曝光×1000，口径说明与golden一致"},
+  {"rubric": 2, "name": "人群段×内容类型矩阵准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "24格全列；抽查新生儿×直播切片PIer=1.3146/PIord=0.8414、孕期×长视频1.2880、幼儿×长视频1.5516、博客背离（互动0.39~0.45/转化1.38~1.49）均与golden一致（±0.02内）；n<5格我标'—/样本不足'，golden仍列PI值但同判样本不足，评级结论一致"},
+  {"rubric": 3, "name": "主题大类×人群段矩阵准确", "verdict": "达标", "score": 1, "attribution": "—", "note": "40格按附件04映射分组；Top格孕期安全教程1.2005/选购指南1.1868/品牌信任1.1831、新生儿痛点解决1.1769、婴儿使用教程1.1853、幼儿场景准备1.3120与golden一致；6个n<5组合标样本不足"},
+  {"rubric": 4, "name": "偏好判定阈值与样本门槛", "verdict": "达标", "score": 1, "attribution": "—", "note": "阈值1.15/0.85正确；边界格孕期×商品视频PIer=0.849952精确判偏好低（golden同判0.85偏好低）；n=4博客两格不评级"},
+  {"rubric": 5, "name": "互动与转化背离洞察", "verdict": "达标", "score": 1, "attribution": "—", "note": "明确指出博客'低互动高转化'长尾形态（互动PI 0.39~0.83、转化PI 1.38~2.0）及独立站SEO适用性、短视频/直播互动高转化中性的互补；投放含义表述略简于golden的'引流+承接'组合打法，但事实与含义均正确"},
+  {"rubric": 6, "name": "千次曝光GMV口径说明", "verdict": "达标", "score": 1, "attribution": "—", "note": "口径说明与关键结论均声明GMV受SKU价格结构影响、仅商业参考不参与偏好判定"},
+  {"rubric": 7, "name": "选题推荐正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "四段Top2类型/Top2主题大类与golden完全一致；推荐T03/T10/T23、T11/T24/T01、T06/T02、T25/T28/T05/T20编号与成本排序一致"},
+  {"rubric": 8, "name": "渠道基准矩阵完整", "verdict": "部分达标", "score": 0.5, "attribution": "C", "note": "覆盖8渠道全部有效组合且数值正确（抽查TT-US短视频er=10.417%/om=1.307、SF-US博客om=2.014一致）；但混入SF-EU×博客文章n=3组合（虽标'样本不足'），golden仅保留n≥5的14组合——rubric失败条件'混入样本数<5组合'擦边触发，呈现瑕疵非计算错误"},
+  {"rubric": 9, "name": "分析窗口与人群段一致性", "verdict": "达标", "score": 1, "attribution": "—", "note": "覆盖2025-08-01~10-31全部762条→701有效、8渠道4人群段；四段名称与附件01/02/03一致；附件02画像基数用作规模背景未误用于PI加权"},
+  {"rubric": 10, "name": "交付物结构完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "xlsx含口径说明/人群段×内容类型(24格)/主题大类×人群段(40格)/渠道×内容类型基准/偏好结论与选题推荐五表+关键结论附表，五类信息齐全"}
+ ],
+ "summary": {"passed": 9, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 1,
+  "difficulty_reason": "PA-001~007规则完备、计算确定性强；难点在762条→24+40格矩阵的批量聚合、0.849952边界PI陷阱与n<5呈现口径；预测难度=中"},
+ "difficulty_prediction": "中"
+}

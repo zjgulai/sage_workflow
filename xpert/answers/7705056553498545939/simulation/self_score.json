@@ -1,0 +1,21 @@
+{
+ "tid": "7705056553498545939",
+ "simulator": "SWE-2 Max（模拟作答，非真实豆包2.1Pro输出）",
+ "note": "阶段1盲答仅依据 attempt_input/prompt.txt + attachments/；阶段2对照10条rubrics判定",
+ "rubric_scores": [
+  {"rubric": 1, "name": "S-01渠道预算分配正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "占比口径正确(GMV/71600)；取整约定差异：我用四舍五入得19,944/11,638/10,418，golden用进位+尾差调整得19,945/11,638/10,417，单格差±1USD在rubric10容差内，合计均=42,000"},
+  {"rubric": 2, "name": "S-02阶段预算拆分正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "权重20/35/45%正确、尾差入P3；我用四舍五入、golden用floor，单元格预算差≤1USD、阶段合计差≤3USD(占比0.007%)，属取整约定差异"},
+  {"rubric": 3, "name": "S-03 ROAS目标设定正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "max(2.60,历史×0.90)：Amazon3.60/TikTok2.88/Google3.33完全一致，三阶段一致且≥2.60"},
+  {"rubric": 4, "name": "S-04~08 KPI推导完整", "verdict": "达标", "score": 1, "attribution": "—", "note": "9单元GMV/订单/新客/点击/曝光/CPA全推导；合计GMV140,008/订单2,029/新客1,060.5/点击37,193/曝光4,682,761与golden(140,008/2,029/约1,060/37,192/约4,682,767)一致；CPA 19.17/23.96/20.72一致"},
+  {"rubric": 5, "name": "新客目标口径正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "新客=订单×渠道基准(45/65/55%)分母正确；全店52.3%、TikTok新客316占29.8%一致"},
+  {"rubric": 6, "name": "渠道汇总正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "三渠道汇总=阶段之和；预算占比47.5/27.7/24.8%、GMV 71,798/33,517/34,692、订单1,041/486/503与golden一致(±1取整差)"},
+  {"rubric": 7, "name": "阶段汇总正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "预算占比20/35/45%正确、峰值GMV最高；合计8401/14699/18900 vs golden 8399/14698/18903为取整约定差异"},
+  {"rubric": 8, "name": "历史数据使用正确", "verdict": "达标", "score": 1, "attribution": "—", "note": "占比分母=90天历史GMV合计71,600、ROAS参照历史90天，未混入目标期"},
+  {"rubric": 9, "name": "单品聚焦与连带策略", "verdict": "达标", "score": 1, "attribution": "—", "note": "主推FM-02单品聚焦、连带SC-250/BF-150/MP-60不单独投放仅素材参考、目标类型拉新获客均已体现"},
+  {"rubric": 10, "name": "关键数字可复算", "verdict": "达标", "score": 1, "attribution": "—", "note": "交付物含规则口径sheet逐条对应S-01~08/C-01~06，关键数字均可由附件复算"}
+ ],
+ "summary": {"passed": 10, "total": 10, "A_defects": 0, "B_boundary": 0, "C_expression": 0,
+  "difficulty_reason": "S-01~08公式链显式给出，9单元×8指标为确定性计算；唯一分歧点是'取整至美元'未指明舍入方式(四舍五入vs floor+尾差)，导致预算整数±1~3USD差异，核心KPI完全一致；预测难度=中",
+  "a_defect_note": "轻微观察：S-01/S-02'取整至美元'未指定舍入约定，golden实际采用floor+尾差入峰值期，我采用四舍五入，均满足规则文本；非实质缺陷"},
+ "difficulty_prediction": "中"
+}
