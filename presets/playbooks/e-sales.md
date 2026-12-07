@@ -27,10 +27,10 @@
 | `invoice-generator` | 1.0.0 | AGT-040, AGT-042 |
 | `loyalty-points-designer` | 1.0.0 | AGT-039 |
 | `mkt-cro-optimization` | 1.0.0 | AGT-010, AGT-023 |
-| `mkt-launch-strategy` | 1.0.0 | AGT-029, AGT-035 |
+| `mkt-launch-strategy` | 1.0.0 | AGT-029, AGT-035, MGT-002 |
 | `mkt-main-hub` | 2.0.0 | AGT-030, AGT-032 |
 | `multi-currency-checkout` | 1.0.0 | - |
-| `payment-fraud-detector` | 1.0.0 | - |
+| `payment-fraud-detector` | 1.0.0 | AGT-050 |
 | `product-launch-planner` | 1.0.0 | AGT-008, AGT-024 |
 | `product-marketing-brief` | 1.0.0 | AGT-030 |
 | `product-marketing-context` | 1.0.0 | AGT-028, AGT-029, AGT-036 |

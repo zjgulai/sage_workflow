@@ -6,7 +6,7 @@ sources:
   routing: layout/routing_rules.yaml
   graph: layout/graph-testing/*.csv
   digests:
-    layout/skills_structure.csv: 241fb9268a963e83f0551380c7c216323302da9bf63a42804c134dcfb0228f5d
+    layout/skills_structure.csv: 946015448e9d272b67aae5c45133fa98d7365a64bc79d3af51c8734a031ff820
     layout/routing_rules.yaml: 080f520dd8f859b9432f746c4a8cc8a79b4c9b144e98f19cdb49dad93c3dcd54
     layout/graph-testing/graph-node-map.csv: 08559a2e050be4ae84d6909561f0cbe28f535882a88e6368949a61e533df56f5
     layout/graph-testing/graph-edge-map-normalized.csv: ba5f44d947e7984280e90e4de1d040dd63a42614889198457893447403714e61
@@ -22,7 +22,7 @@ policy_defaults:
 stats:
   total_skills: 249
   with_structured_triggers: 166
-  with_negative_triggers: 172
+  with_negative_triggers: 174
   with_typed_contracts: 4
   with_runtime_entrypoints: 72
   with_classified_risk: 4
@@ -31,7 +31,7 @@ stats:
   with_consistent_manifests: 229
   with_automated_tests: 12
   with_eval_reports: 21
-  with_unresolved_relationships: 7
+  with_unresolved_relationships: 0
   by_domain:
     Skill管理: 5
     开发工具: 3
@@ -786,13 +786,9 @@ skills:
         network_access: default_fail_closed
     relationships:
       parent_skill: null
-      related_skills:
-      - gtm-implementation
-      - seo-audit
+      related_skills: []
       aliases_applied: {}
-      unresolved:
-      - gtm-implementation
-      - seo-audit
+      unresolved: []
     quality:
       manifest_exists: true
       manifest_consistent: true
@@ -3576,11 +3572,9 @@ skills:
         network_access: default_fail_closed
     relationships:
       parent_skill: null
-      related_skills:
-      - seo-audit
+      related_skills: []
       aliases_applied: {}
-      unresolved:
-      - seo-audit
+      unresolved: []
     quality:
       manifest_exists: true
       manifest_consistent: true
@@ -4854,13 +4848,9 @@ skills:
     relationships:
       parent_skill: null
       related_skills:
-      - stock-analysis
-      - financial-modeling
       - company-research
       aliases_applied: {}
-      unresolved:
-      - financial-modeling
-      - stock-analysis
+      unresolved: []
     quality:
       manifest_exists: true
       manifest_consistent: true
@@ -4871,7 +4861,7 @@ skills:
     provenance:
       skill_dir: skills/dcf-valuation
       skill_file: skills/dcf-valuation/SKILL.md
-      skill_sha256: decb59e026f551f9aa13108ca7aa18439dec544f5d5b9bc701a4c3b44f2fbb2e
+      skill_sha256: c96b430386d26668ac23295e3678a5a3f7cca59dc80ca90c919d0e16ed4e1579
       manifest_file: skills/dcf-valuation/.skill-meta/manifest.yaml
       manifest_name: dcf-valuation
       manifest_version: 1.0.0
@@ -6126,8 +6116,7 @@ skills:
     relationships:
       parent_skill: null
       related_skills: []
-      aliases_applied:
-        file-history: file-history-manager
+      aliases_applied: {}
       unresolved: []
     quality:
       manifest_exists: true
@@ -7922,7 +7911,8 @@ skills:
         keywords: []
         phrases: []
         contexts: []
-      negative_triggers: []
+      negative_triggers:
+      - 不用于比较知识单元相似性、判重去重、冲突一致性检查或建立知识关联。
       use_cases: 从专业书籍/论文提取结构化知识 | 构建可复用的知识单元库 | 为 AI Agent 准备知识基础
       business_scenarios: 商品知识库构建:从手册提取SKU知识; 竞品分析:提取竞品文档结构化信息; 客服知识整理:FAQ/SOP知识提取
     contract:
@@ -7961,7 +7951,7 @@ skills:
     provenance:
       skill_dir: skills/kee-mece-knowledge-extractor
       skill_file: skills/kee-mece-knowledge-extractor/SKILL.md
-      skill_sha256: 448bbf3220b56864a4a03ee057fb70884e6367767cd9ae8cfe5bd2876d8d9966
+      skill_sha256: f74117506f7b9d5d6efffa6b9a45a0aff0a1463bbf5dae462597c01b965cfa2e
       manifest_file: skills/kee-mece-knowledge-extractor/.skill-meta/manifest.yaml
       manifest_name: mece-knowledge-extractor
       manifest_version: 1.0.0
@@ -8658,7 +8648,8 @@ skills:
         keywords: []
         phrases: []
         contexts: []
-      negative_triggers: []
+      negative_triggers:
+      - 不用于 AI 生态情报跟踪、技术动态研究、消息去重查证或输出实践建议。
       use_cases: 安装了10个以上Skills，需要统一管理 | 需要按项目切换不同的Skill组合 | 遇到上下文污染问题（无关Skill频繁触发）
       business_scenarios: Skill管理:项目级技能启停与切换
     contract:
@@ -8697,7 +8688,7 @@ skills:
     provenance:
       skill_dir: skills/lute-skills-manage
       skill_file: skills/lute-skills-manage/SKILL.md
-      skill_sha256: adf49bca456ee34624068d3cbf82d0c70d0217c593731b8dcac2117d58b347d8
+      skill_sha256: 65440d89d40b511267c16e551f870b519f0c647ddb7508b24bd3ea01693da48e
       manifest_file: skills/lute-skills-manage/.skill-meta/manifest.yaml
       manifest_name: lute-skills-manage
       manifest_version: 1.0.0
@@ -11072,11 +11063,9 @@ skills:
         network_access: default_fail_closed
     relationships:
       parent_skill: null
-      related_skills:
-      - gtm-strategy-planning
+      related_skills: []
       aliases_applied: {}
-      unresolved:
-      - gtm-strategy-planning
+      unresolved: []
     quality:
       manifest_exists: true
       manifest_consistent: true
@@ -11460,11 +11449,9 @@ skills:
         network_access: default_fail_closed
     relationships:
       parent_skill: null
-      related_skills:
-      - file-sd
+      related_skills: []
       aliases_applied: {}
-      unresolved:
-      - file-sd
+      unresolved: []
     quality:
       manifest_exists: true
       manifest_consistent: true
@@ -14385,13 +14372,9 @@ skills:
         network_access: default_fail_closed
     relationships:
       parent_skill: null
-      related_skills:
-      - voc-overview
-      - voc-dept-
+      related_skills: []
       aliases_applied: {}
-      unresolved:
-      - voc-dept-
-      - voc-overview
+      unresolved: []
     quality:
       manifest_exists: true
       manifest_consistent: true
@@ -15339,17 +15322,9 @@ skills:
         network_access: default_fail_closed
     relationships:
       parent_skill: null
-      related_skills:
-      - voc-labeling-rest-api
-      - lute-tlz-dddd
-      - voc-labeling-service
-      - voc-labeling-continuous-monitor
+      related_skills: []
       aliases_applied: {}
-      unresolved:
-      - lute-tlz-dddd
-      - voc-labeling-continuous-monitor
-      - voc-labeling-rest-api
-      - voc-labeling-service
+      unresolved: []
     quality:
       manifest_exists: true
       manifest_consistent: true

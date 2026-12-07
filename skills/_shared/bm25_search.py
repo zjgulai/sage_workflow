@@ -9,6 +9,7 @@ Single source of truth for skill query ranking across:
 
 from __future__ import annotations
 
+import json
 import math
 import re
 from collections import defaultdict
@@ -130,11 +131,134 @@ def _split_repel_sentences(text: str) -> tuple[str, str]:
     return "".join(attract_parts), "".join(repel_parts)
 
 
+class ExpertRoutingContext:
+    """Expert/scenario scope index used for optional Expert-Scoped BM25 reranking.
+
+    The context is metadata-only. It never removes generic lexical candidates by
+    itself; `LexicalScorer.rank(..., expert_id=...)` applies it as a bounded
+    reranking prior over the highest-recall lexical window.
+    """
+
+    DIRECT_BONUS = 12.0
+    SUBSCENARIO_BONUS = 6.0
+    SCENARIO_BONUS = 3.0
+    RERANK_WINDOW = 10
+    MIN_LEXICAL_RATIO = 0.8
+    EXPLICIT_NAME_BONUS = 8.0
+
+    def __init__(self, taxonomy: dict[str, Any]):
+        self.skill_experts: dict[str, set[str]] = defaultdict(set)
+        self.skill_scenarios: dict[str, str] = {}
+        self.skill_subscenarios: dict[str, str] = {}
+        self.expert_skills: dict[str, set[str]] = defaultdict(set)
+        self.expert_scenarios: dict[str, set[str]] = defaultdict(set)
+        self.expert_subscenarios: dict[str, set[str]] = defaultdict(set)
+        self.scenario_experts: dict[str, set[str]] = defaultdict(set)
+        self.subscenario_experts: dict[str, set[str]] = defaultdict(set)
+
+        for row in taxonomy.get("lute_skills", []) or []:
+            name = str(row.get("name") or "")
+            if not name:
+                continue
+            scenario = str(row.get("scenario") or "")
+            sub = str(row.get("sub") or "")
+            experts = {str(e).upper() for e in (row.get("experts") or []) if e}
+            if scenario:
+                self.skill_scenarios[name] = scenario
+            if sub:
+                self.skill_subscenarios[name] = sub
+            self.skill_experts[name].update(experts)
+            for expert in experts:
+                self.expert_skills[expert].add(name)
+                if scenario:
+                    self.expert_scenarios[expert].add(scenario)
+                    self.scenario_experts[scenario].add(expert)
+                if sub:
+                    self.expert_subscenarios[expert].add(sub)
+                    self.subscenario_experts[sub].add(expert)
+
+        for _sanbao_name, row in (taxonomy.get("sanbao_assignments") or {}).items():
+            scenario = str(row.get("scenario") or "")
+            sub = str(row.get("sub") or "")
+            for expert in {str(e).upper() for e in (row.get("roles") or []) if e}:
+                if scenario:
+                    self.expert_scenarios[expert].add(scenario)
+                    self.scenario_experts[scenario].add(expert)
+                if sub:
+                    self.expert_subscenarios[expert].add(sub)
+                    self.subscenario_experts[sub].add(expert)
+
+    @classmethod
+    def from_file(cls, path: Path) -> "ExpertRoutingContext":
+        return cls(json.loads(path.read_text(encoding="utf-8")))
+
+    def prior(self, skill_name: str, expert_id: str | None) -> float:
+        if not expert_id:
+            return 0.0
+        expert = expert_id.upper()
+        if expert in self.skill_experts.get(skill_name, set()):
+            return self.DIRECT_BONUS
+        sub = self.skill_subscenarios.get(skill_name)
+        if sub and sub in self.expert_subscenarios.get(expert, set()):
+            return self.SUBSCENARIO_BONUS
+        scenario = self.skill_scenarios.get(skill_name)
+        if scenario and scenario in self.expert_scenarios.get(expert, set()):
+            return self.SCENARIO_BONUS
+        return 0.0
+
+    def in_expert_scope(self, skill_name: str, expert_id: str | None) -> bool:
+        """Return whether a skill is visible in an expert-scoped retrieval context.
+
+        Direct ownership, subscenario scope, and scenario scope are visible.
+        Completely unscoped generic methods remain visible to every expert.
+        """
+        if not expert_id:
+            return True
+        expert = expert_id.upper()
+        if expert in self.skill_experts.get(skill_name, set()):
+            return True
+        sub = self.skill_subscenarios.get(skill_name)
+        scenario = self.skill_scenarios.get(skill_name)
+        if sub and sub in self.expert_subscenarios.get(expert, set()):
+            return True
+        if scenario and scenario in self.expert_scenarios.get(expert, set()):
+            return True
+        return not self.skill_experts.get(skill_name) and not sub and not scenario
+
+    def context_for_skill(self, skill_name: str) -> tuple[str | None, str]:
+        """Return the deterministic benchmark routing context for a skill.
+
+        Direct ownership wins. Generic methods without direct owners inherit the
+        first deterministic expert in their subscenario, then scenario. This
+        measures routing inside the correct business context; it does not claim
+        that the expert-selection problem is already solved.
+        """
+        direct = sorted(self.skill_experts.get(skill_name, set()))
+        if direct:
+            return direct[0], "direct"
+        sub = self.skill_subscenarios.get(skill_name)
+        if sub:
+            inherited = sorted(self.subscenario_experts.get(sub, set()))
+            if inherited:
+                return inherited[0], "subscenario_inherited"
+        scenario = self.skill_scenarios.get(skill_name)
+        if scenario:
+            inherited = sorted(self.scenario_experts.get(scenario, set()))
+            if inherited:
+                return inherited[0], "scenario_inherited"
+        return None, "none"
+
+
 class LexicalScorer:
     """IDF-weighted BM25 scorer where boundary sentences repel instead of attracting."""
 
-    def __init__(self, catalog: dict[str, dict[str, Any]]):
+    def __init__(
+        self,
+        catalog: dict[str, dict[str, Any]],
+        expert_context: ExpertRoutingContext | None = None,
+    ):
         self.catalog = catalog
+        self.expert_context = expert_context
         self.skill_terms: dict[str, dict[str, float]] = {}
         self.neg_terms: dict[str, dict[str, float]] = {}
         self.doc_len: dict[str, float] = {}
@@ -178,7 +302,13 @@ class LexicalScorer:
             s += self.idf.get(qt, 0.0) * (tf * (k1 + 1)) / (tf + denom)
         return s
 
-    def rank(self, query: str, top_k: int = 10) -> list[tuple[str, float]]:
+    def rank(
+        self,
+        query: str,
+        top_k: int = 10,
+        expert_id: str | None = None,
+        expert_mode: str = "prior",
+    ) -> list[tuple[str, float]]:
         q_terms = tokenize(query)
         if not q_terms:
             return []
@@ -189,5 +319,33 @@ class LexicalScorer:
             s = pos - NEG_PENALTY * neg
             if s > 0:
                 scores[name] = s
+        context = self.expert_context
+        if expert_id and context and expert_mode == "filter":
+            scores = {
+                name: score
+                for name, score in scores.items()
+                if context.in_expert_scope(name, expert_id)
+            }
         ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
-        return ranked[:top_k]
+        if not expert_id or not context or not ranked:
+            return ranked[:top_k]
+
+        window_size = min(len(ranked), max(top_k, context.RERANK_WINDOW))
+        window = ranked[:window_size]
+        rest = ranked[window_size:]
+        top_name, top_score = window[0]
+        top_adjusted_ceiling = top_score + context.prior(top_name, expert_id)
+        lexical_floor = top_score * context.MIN_LEXICAL_RATIO
+        normalized_query = re.sub(r"[^a-z0-9]+", " ", query.lower()).strip()
+
+        adjusted: list[tuple[str, float]] = []
+        for name, score in window:
+            adjusted_score = score + context.prior(name, expert_id)
+            explicit_name = re.sub(r"[^a-z0-9]+", " ", name.lower()).strip()
+            if len(explicit_name) >= 5 and explicit_name in normalized_query:
+                adjusted_score += context.EXPLICIT_NAME_BONUS
+            if score < lexical_floor:
+                adjusted_score = min(adjusted_score, top_adjusted_ceiling - 0.001)
+            adjusted.append((name, adjusted_score))
+        adjusted.sort(key=lambda kv: (-kv[1], kv[0]))
+        return (adjusted + rest)[:top_k]

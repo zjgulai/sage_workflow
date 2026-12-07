@@ -14,7 +14,7 @@
 | `bm-brand-voice-extractor` | 1.0.0 | AGT-028, AGT-029, AGT-030 |
 | `bm-marketing-content-suite` | 1.0.0 | AGT-030, AGT-031 |
 | `bm-viral-video-analyzer` | 1.0.0 | AGT-031, AGT-035 |
-| `brand-governance-os` | 1.0.0 | AGT-029, AGT-044 |
+| `brand-governance-os` | 1.0.0 | AGT-029, AGT-044, MGT-003 |
 | `brand-measurement-dashboard` | 1.0.0 | - |
 | `brand-narrative-playbook` | 1.0.0 | - |
 | `case-studies` | 1.0.0 | - |

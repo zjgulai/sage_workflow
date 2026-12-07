@@ -57,9 +57,11 @@ def _load_compiled_catalog() -> dict[str, Any]:
 @lru_cache(maxsize=1)
 def _market_bm25_scorer():
     root = _ensure_repo_on_path()
-    from skills._shared.bm25_search import LexicalScorer, load_catalog
+    from skills._shared.bm25_search import ExpertRoutingContext, LexicalScorer, load_catalog
 
-    return LexicalScorer(load_catalog(root / "skills"))
+    taxonomy_path = root / "src" / "backend" / "app" / "data" / "org_taxonomy.json"
+    expert_context = ExpertRoutingContext.from_file(taxonomy_path) if taxonomy_path.is_file() else None
+    return LexicalScorer(load_catalog(root / "skills"), expert_context=expert_context)
 
 
 def _resolve_public_origin(request: Request) -> str:
@@ -120,18 +122,26 @@ def _query_items(
     if trust:
         tl = trust.casefold()
         filtered = [s for s in filtered if str(s.get("trust", "")).casefold() == tl]
-    if expert_id:
+    has_search = bool(search and search.strip())
+    if expert_id and not has_search:
         eu = expert_id.upper()
         filtered = [
             s for s in filtered if any(e.get("id") == eu for e in (s.get("experts") or []))
         ]
 
     bm25_scores: dict[str, float] = {}
-    if search and search.strip():
+    if has_search:
         q = search.strip()
         ql = q.casefold()
         scorer = _market_bm25_scorer()
-        bm25_scores = dict(scorer.rank(q, top_k=len(items) + 10))
+        bm25_scores = dict(
+            scorer.rank(
+                q,
+                top_k=len(items) + 10,
+                expert_id=expert_id,
+                expert_mode="filter" if expert_id else "prior",
+            )
+        )
         matched: list[dict[str, Any]] = []
         for s in filtered:
             hay = " ".join(
@@ -144,7 +154,10 @@ def _query_items(
                     str(s.get("sanbao_alias", "")),
                 ]
             ).casefold()
-            if s["id"] in bm25_scores or ql in hay:
+            scope_ok = True
+            if expert_id and scorer.expert_context:
+                scope_ok = scorer.expert_context.in_expert_scope(s["id"], expert_id)
+            if scope_ok and (s["id"] in bm25_scores or ql in hay):
                 matched.append(s)
         filtered = matched
 

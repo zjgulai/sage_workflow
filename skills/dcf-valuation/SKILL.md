@@ -38,8 +38,6 @@ languages:
 - en
 - zh
 related_skills:
-- stock-analysis
-- financial-modeling
 - company-research
 complexity: complex
 compatibility:

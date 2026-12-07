@@ -79,6 +79,7 @@ class SkillIndexService:
         page_size: int = 100,  # default: return all 81 skills
         sort: str = "name",
         order: str = "asc",
+        expert_id: str | None = None,
     ) -> list[SkillSummary]:
         skills = self._filtered_skills(
             search=search,
@@ -87,6 +88,7 @@ class SkillIndexService:
             complexity=complexity,
             sort=sort,
             order=order,
+            expert_id=expert_id,
         )
 
         start = (page - 1) * page_size
@@ -98,6 +100,7 @@ class SkillIndexService:
         domain: str | None = None,
         tech_type: str | None = None,
         complexity: str | None = None,
+        expert_id: str | None = None,
     ) -> int:
         return len(
             self._filtered_skills(
@@ -105,6 +108,7 @@ class SkillIndexService:
                 domain=domain,
                 tech_type=tech_type,
                 complexity=complexity,
+                expert_id=expert_id,
             )
         )
 
@@ -113,9 +117,11 @@ class SkillIndexService:
         repo_root = self._settings.repository_root
         if str(repo_root) not in sys.path:
             sys.path.insert(0, str(repo_root))
-        from skills._shared.bm25_search import LexicalScorer, load_catalog
+        from skills._shared.bm25_search import ExpertRoutingContext, LexicalScorer, load_catalog
 
-        return LexicalScorer(load_catalog(repo_root / "skills"))
+        taxonomy_path = repo_root / "src" / "backend" / "app" / "data" / "org_taxonomy.json"
+        expert_context = ExpertRoutingContext.from_file(taxonomy_path) if taxonomy_path.is_file() else None
+        return LexicalScorer(load_catalog(repo_root / "skills"), expert_context=expert_context)
 
     def _filtered_skills(
         self,
@@ -125,6 +131,7 @@ class SkillIndexService:
         complexity: str | None = None,
         sort: str = "name",
         order: str = "asc",
+        expert_id: str | None = None,
     ) -> list[SkillSummary]:
         skills = list(self.skills)
         bm25_scores: dict[str, float] = {}
@@ -132,7 +139,14 @@ class SkillIndexService:
         if search and search.strip():
             raw_q = search.strip()
             q = raw_q.casefold()
-            bm25_scores = dict(self._bm25_scorer.rank(raw_q, top_k=len(skills) + 10))
+            bm25_scores = dict(
+                self._bm25_scorer.rank(
+                    raw_q,
+                    top_k=len(skills) + 10,
+                    expert_id=expert_id,
+                    expert_mode="filter" if expert_id else "prior",
+                )
+            )
             skills = [
                 s
                 for s in skills
@@ -154,6 +168,10 @@ class SkillIndexService:
         if complexity:
             nc = complexity.casefold()
             skills = [s for s in skills if s.complexity.casefold() == nc]
+
+        expert_context = getattr(self._bm25_scorer, "expert_context", None)
+        if expert_id and expert_context:
+            skills = [s for s in skills if expert_context.in_expert_scope(s.name, expert_id)]
 
         reverse = order.casefold() == "desc"
         if search and search.strip() and sort == "name" and not reverse and bm25_scores:

@@ -12,7 +12,7 @@
 | skill | version | 归位专家 |
 |---|---|---|
 | `ab-test-setup` | 1.0.0 | AGT-008, AGT-030, AGT-035, AGT-038 |
-| `amazon-prelaunch-ad-budget` | 1.0.0 | - |
+| `amazon-prelaunch-ad-budget` | 1.0.0 | AGT-041 |
 | `attribution` | 1.0.0 | AGT-003, AGT-033, AGT-035 |
 | `cbec-etsy-seo-optimizer` | 1.0.0 | AGT-022, AGT-032 |
 | `google-shopping-feed-optimizer` | 1.0.0 | - |

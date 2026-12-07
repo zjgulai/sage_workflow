@@ -35,6 +35,7 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from skills._shared.bm25_search import (  # noqa: E402
+    ExpertRoutingContext,
     LexicalScorer,
     _flatten,
     load_catalog as _load_shared_catalog,
@@ -45,6 +46,7 @@ from skills._shared.bm25_search import (  # noqa: E402
 SKILLS_DIR = REPO / "skills"
 BENCH_PATH = REPO / "eval" / "routing-bench.json"
 RUNS_DIR = REPO / "eval" / "runs"
+ORG_TAXONOMY_PATH = REPO / "src" / "backend" / "app" / "data" / "org_taxonomy.json"
 
 
 def load_catalog() -> dict[str, dict]:
@@ -93,23 +95,52 @@ def changed_skills() -> set[str]:
 
 
 def run_lexical(cases: list[dict], catalog: dict) -> dict:
-    scorer = LexicalScorer(catalog)
+    """Run the deterministic lexical benchmark in Expert-Scoped BM25 mode.
+
+    `hit@*` in the top-level lexical payload is the production-oriented
+    expert-scoped measurement. `raw_global` preserves the same queries without
+    expert context so reviewers can detect hidden global-retrieval regressions.
+    """
+    expert_context = (
+        ExpertRoutingContext.from_file(ORG_TAXONOMY_PATH)
+        if ORG_TAXONOMY_PATH.is_file()
+        else None
+    )
+    scorer = LexicalScorer(catalog, expert_context=expert_context)
+    raw_scorer = LexicalScorer(catalog)
     results = []
     hits1 = hits3 = hits5 = 0
-    mrr = 0.0
+    raw_hits1 = raw_hits3 = raw_hits5 = 0
+    mrr = raw_mrr = 0.0
     avoid_violations = 0
+    context_counts: dict[str, int] = defaultdict(int)
     for c in cases:
-        ranked = scorer.rank(c["query"], top_k=10)
-        names = [n for n, _ in ranked]
         expected = c["expected"]
+        expert_id = None
+        expert_context_source = "none"
+        if expert_context:
+            expert_id, expert_context_source = expert_context.context_for_skill(expected)
+        context_counts[expert_context_source] += 1
+        ranked = scorer.rank(c["query"], top_k=10, expert_id=expert_id, expert_mode="filter")
+        raw_ranked = raw_scorer.rank(c["query"], top_k=10)
+        names = [n for n, _ in ranked]
+        raw_names = [n for n, _ in raw_ranked]
         rank = names.index(expected) + 1 if expected in names else None
+        raw_rank = raw_names.index(expected) + 1 if expected in raw_names else None
         hit1 = rank == 1
         hit3 = rank is not None and rank <= 3
         hit5 = rank is not None and rank <= 5
+        raw_hit1 = raw_rank == 1
+        raw_hit3 = raw_rank is not None and raw_rank <= 3
+        raw_hit5 = raw_rank is not None and raw_rank <= 5
         hits1 += hit1
         hits3 += hit3
         hits5 += hit5
+        raw_hits1 += raw_hit1
+        raw_hits3 += raw_hit3
+        raw_hits5 += raw_hit5
         mrr += 1.0 / rank if rank else 0.0
+        raw_mrr += 1.0 / raw_rank if raw_rank else 0.0
         avoid = c.get("avoid")
         avoid_hit = avoid in names[:3] if avoid else False
         avoid_violations += bool(avoid_hit)
@@ -118,22 +149,37 @@ def run_lexical(cases: list[dict], catalog: dict) -> dict:
                 "query": c["query"],
                 "expected": expected,
                 "avoid": avoid,
+                "expert_id": expert_id,
+                "expert_context_source": expert_context_source,
                 "rank": rank,
+                "raw_global_rank": raw_rank,
                 "top3": names[:3],
+                "raw_global_top3": raw_names[:3],
                 "scores_top1": ranked[0] if ranked else None,
                 "hit1": hit1,
+                "raw_global_hit1": raw_hit1,
                 "avoid_leak": bool(avoid_hit),
             }
         )
     n = max(len(cases), 1)
     return {
         "tier": "lexical",
+        "evaluation_mode": "expert_scoped_filter",
         "n_cases": len(cases),
         "hit@1": round(hits1 / n, 4),
         "hit@3": round(hits3 / n, 4),
         "hit@5": round(hits5 / n, 4),
         "mrr": round(mrr / n, 4),
         "avoid_leak_rate": round(avoid_violations / n, 4),
+        "expert_context_coverage": {
+            key: round(value / n, 4) for key, value in sorted(context_counts.items())
+        },
+        "raw_global": {
+            "hit@1": round(raw_hits1 / n, 4),
+            "hit@3": round(raw_hits3 / n, 4),
+            "hit@5": round(raw_hits5 / n, 4),
+            "mrr": round(raw_mrr / n, 4),
+        },
         "cases": results,
     }
 

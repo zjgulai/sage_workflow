@@ -646,6 +646,25 @@ def main() -> int:
         skills.append(info)
         print(f"  ✅ {info.name}  [{info.complexity or '?'}]  compat={info.compatibility or '∅'}")
 
+    from sync_runtime_registry import canonical_relationship_name
+    active_skill_names = {info.name for info in skills}
+    for info in skills:
+        parts = [
+            item.strip()
+            for item in re.split(r"[,，;；]", info.related_skills or "")
+            if item.strip()
+        ]
+        canonical_parts: List[str] = []
+        for part in parts:
+            canonical = canonical_relationship_name(part)
+            if (
+                canonical in active_skill_names
+                and canonical != info.name
+                and canonical not in canonical_parts
+            ):
+                canonical_parts.append(canonical)
+        info.related_skills = "；".join(canonical_parts)
+
     if skipped:
         print("\n⚠️  Skipped (no SKILL.md):")
         for name in skipped:

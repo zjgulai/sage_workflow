@@ -34,7 +34,7 @@ def test_sanbao_market_v1_catalog_wire_contract() -> None:
     assert resp.status_code == 200
     payload = resp.json()
     assert payload["adapter"] == "generic-skill-catalog-v1"
-    assert payload["total"] == 81
+    assert payload["total"] == 249
     assert payload["source_url"] == "https://workflow.sagegogo.com/api/market/v1/skills.json"
 
     for item in payload["skills"]:
@@ -90,9 +90,9 @@ def test_home_diagnostics_returns_live_non_mock_metrics() -> None:
     resp = client.get("/api/home/diagnostics")
     assert resp.status_code == 200
     body = resp.json()
-    assert body["total_skills"] == 81
-    assert body["governance"]["sanbao_market_ready"] == 81
-    assert body["governance"]["io_contract_complete"] == 81
+    assert body["total_skills"] == 249
+    assert body["governance"]["sanbao_market_ready"] == 249
+    assert body["governance"]["io_contract_complete"] == 249
     assert len(body["radar"]) == 6
     assert len(body["heatmap"]["domains"]) >= 6
 
@@ -163,3 +163,31 @@ def test_sanbao_market_v2_check_updates_semver() -> None:
         json={"installed": [{"id": sample["id"], "version": sample["version"]}]},
     ).json()
     assert same["updates_available"] == 0
+
+
+def test_expert_scoped_skills_search_restores_seo_hub_boundary() -> None:
+    query = "我们独立站要做全面SEO升级，技术、内容、竞品和多语言一起规划"
+    resp = client.get("/api/skills", params={"search": query, "expert_id": "AGT-022"})
+    assert resp.status_code == 200
+    names = [s["name"] for s in resp.json()["skills"][:3]]
+    assert names[0] == "seo-main-hub"
+
+
+def test_expert_scoped_chat_route_intent_returns_expert_context() -> None:
+    query = "最近 Claude Code Skills 生态有什么新技巧？帮我去重查证后整理成可实践的建议"
+    resp = client.get(
+        "/api/chat/route-intent",
+        params={"query": query, "use_llm": "false", "expert_id": "AGT-048"},
+    )
+    assert resp.status_code == 200
+    data = resp.json()["data"]
+    assert data["expert_id"] == "AGT-048"
+    assert data["suggested_skills"][0]["name"] == "lute-llm-tech-research"
+
+
+def test_expert_scoped_market_search_prioritizes_scoped_catalog() -> None:
+    query = "想给现有知识单元建关联，判断哪些条目应用场景相同但输出结论不一致"
+    resp = client.get("/api/market/skills", params={"search": query, "expert_id": "AGT-048"})
+    assert resp.status_code == 200
+    names = [s["id"] for s in resp.json()["data"][:3]]
+    assert names[0] == "kee-knowledge-similarity-analyzer"

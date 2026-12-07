@@ -18,13 +18,13 @@
 | `customer-rfm-analyzer` | 1.0.0 | AGT-006, AGT-034 |
 | `customer-winback-automator` | 1.0.0 | AGT-034 |
 | `da-ecommerce-ml-modeling-advisor` | 0.1.0 | AGT-012 |
-| `dcf-valuation` | 1.0.0 | - |
+| `dcf-valuation` | 1.0.0 | AGT-041 |
 | `ecom-csv-processor` | 1.1.0 | AGT-003, AGT-046 |
 | `ecom-daily-report` | 1.1.0 | AGT-003 |
 | `ecom-main-hub` | 2.0.0 | AGT-001, AGT-002, AGT-003, AGT-021 |
 | `ecom-monthly-review` | 1.1.0 | AGT-001, AGT-003, AGT-021 |
 | `ecom-platform-price-monitor` | 2.0.0 | AGT-007, AGT-026, AGT-027 |
-| `ecom-quarterly-strategy` | 1.1.0 | AGT-001, AGT-003 |
+| `ecom-quarterly-strategy` | 1.1.0 | AGT-001, AGT-003, MGT-001 |
 | `insights-repository-kit` | 1.0.0 | - |
 | `participant-operations-hub` | 1.0.0 | - |
 | `so-ecommerce-price-monitor` | 1.0.0 | AGT-007, AGT-026 |

@@ -6,6 +6,8 @@ description: |
   确保知识单元不重叠、不遗漏。当用户需要从文档提取结构化知识、
   构建知识库、准备 RAG 训练数据时使用。
   触发词：MECE提取、知识提取、SKU提取、结构化知识、知识单元。
+when_not_to_use: |
+  不用于比较知识单元相似性、判重去重、冲突一致性检查或建立知识关联。
 version: "1.0.0"
 complexity: "complex"
 compatibility:

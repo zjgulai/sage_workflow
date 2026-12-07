@@ -5,6 +5,8 @@ description: |
   使用当用户安装了大量Skills、需要按项目切换Skill组合、防止上下文污染或降低Skill误触发时。
   不适用场景：Skills数量少于10个、无需项目切换、单个Skill质量问题。
   触发关键词：Skill管理、项目级Skill编排、上下文治理、批量启停、Skill切换、降噪管理、Skills整理、项目配置、Skill分组、上下文隔离
+when_not_to_use: |
+  不用于 AI 生态情报跟踪、技术动态研究、消息去重查证或输出实践建议。
 version: "1.0.0"
 complexity: "standard"
 compatibility:

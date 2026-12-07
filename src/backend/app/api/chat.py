@@ -117,6 +117,10 @@ def route_intent(
         "general",
         description="Explicit interaction context; general fails closed for content-only input",
     ),
+    expert_id: str | None = Query(
+        default=None,
+        description="Optional Sanbao expert context for Expert-Scoped BM25 routing",
+    ),
     context_service: ContextualRoutingService = Depends(
         get_contextual_routing_service
     ),
@@ -138,6 +142,7 @@ def route_intent(
                 "needs_clarification": True,
                 "clarification_question": question,
                 "interaction_context": workflow_context,
+                "expert_id": expert_id,
                 "runtime_stage": context_decision.runtime_stage,
                 "detected_category": "待确认意图",
                 "confidence": 0.0,
@@ -162,6 +167,7 @@ def route_intent(
                 "needs_clarification": False,
                 "clarification_question": None,
                 "interaction_context": workflow_context,
+                "expert_id": expert_id,
                 "runtime_stage": context_decision.runtime_stage,
                 "detected_category": CONTEXT_SKILL_CATEGORIES.get(
                     selected_skill, "VOC 评论分析"
@@ -190,6 +196,7 @@ def route_intent(
                     "needs_clarification": False,
                     "clarification_question": None,
                     "interaction_context": workflow_context,
+                "expert_id": expert_id,
                     "runtime_stage": "catalog",
                     "detected_category": llm_result.get("category", "通用"),
                     "confidence": llm_result.get("confidence", 0.8),
@@ -216,7 +223,12 @@ def route_intent(
     top = scored[0]
 
     idx_service = SkillIndexService(get_settings())
-    bm25_ranked = idx_service._bm25_scorer.rank(query, top_k=6)
+    bm25_ranked = idx_service._bm25_scorer.rank(
+        query,
+        top_k=6,
+        expert_id=expert_id,
+        expert_mode="filter" if expert_id else "prior",
+    )
 
     if top[0] == 0 and not bm25_ranked:
         return {
@@ -227,6 +239,7 @@ def route_intent(
                 "needs_clarification": True,
                 "clarification_question": "请补充你希望系统执行的动作和期望输出。",
                 "interaction_context": workflow_context,
+                "expert_id": expert_id,
                 "runtime_stage": "catalog",
                 "confidence": 0.0,
                 "recommended_workflow": None,
@@ -276,7 +289,7 @@ def route_intent(
                 rec_wf = wf["id"]
                 break
         matched_kw = [suggested_skills[0]]
-        reasoning = f"基于 81 技能 BM25+CJK 路由基准匹配 Top 候选：{', '.join(suggested_skills[:3])}。"
+        reasoning = f"基于 {len(idx_service.skills)} 技能 BM25+CJK 路由基准匹配 Top 候选：{', '.join(suggested_skills[:3])}。"
 
     return {
         "success": True,
@@ -285,6 +298,7 @@ def route_intent(
             "needs_clarification": False,
             "clarification_question": None,
             "interaction_context": workflow_context,
+            "expert_id": expert_id,
             "runtime_stage": "catalog",
             "detected_category": detected_category,
             "confidence": round(confidence, 2),

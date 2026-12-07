@@ -6,7 +6,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `routing-bench.json` | 合并后的基准集（生成物，勿手改）：81 skill × (3 正例 + 2 hard-negative) = 408 例 |
+| `routing-bench.json` | 合并后的基准集（生成物，勿手改）：当前 249 skill / 1,313 例；每个 skill 至少 3 正例 + 2 hard-negative |
 | `routing-bench-parts/part-*.json` | 分片源文件：新增用例改这里，再跑 merge |
 | `runs/<ts>-<tier>.json` | 每次跑分的完整读数（落盘进仓，可 diff） |
 
@@ -28,6 +28,12 @@ python3 scripts/route_bench.py --tier lexical --changed --diff --gate
 - `--diff`：与最近一次同 tier run 对比，输出 FIXED / REGRESS / still_missing。
 - `--gate`：出现 REGRESS 或 hit@1 低于基线 → exit 1。
 - `--changed`：按 `git status skills/` 圈定受影响 skill 的用例子集。
+
+## Expert-Scoped BM25 口径（2026-12-07）
+
+`lexical` 主读数使用生产一致的 `expert_scoped_filter` 口径：每个用例先按目标 Skill 的直接专家归位确定 `expert_id`；无直接专家的通用方法按子场景、再按场景继承确定性专家上下文。该口径测量“已进入正确业务专家上下文后，候选 Skill 能否被正确重排”，不声称专家选择问题已经自动解决。
+
+每次 run 同时输出 `raw_global` 读数。`raw_global` 不带 `expert_id`，用于防止专家作用域掩盖全局检索退化。门禁仍以 top-level lexical `hit@1`、`hit@3` 与逐用例 REGRESS 为准。
 
 ## 任务级评测试点（2026-12-06）
 

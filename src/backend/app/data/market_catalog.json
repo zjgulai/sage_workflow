@@ -2,7 +2,7 @@
   "$schema": "sanbao-market-catalog.v2",
   "adapter": "generic-skill-catalog-v1",
   "generator": "scripts/compile_sanbao_market.py",
-  "catalog_sha256": "4d34b209992bb3207b78d30738317c4784c9da7e217f65042430954a64fc8a76",
+  "catalog_sha256": "a2bfa9a1ce14b12f7262815f7a75062f8936fc9e44e5892adda38782dda09d0b",
   "total": 249,
   "categories": [
     "A 市场与选品",
@@ -66,7 +66,7 @@
           "title": "体验洞察与质量反馈"
         }
       ],
-      "routing_hit1": 0.4,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -82,9 +82,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.4
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -298,7 +300,13 @@
       "installable": true,
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
-      "experts": [],
+      "experts": [
+        {
+          "id": "AGT-041",
+          "alias": "守金",
+          "title": "经营财务与资金"
+        }
+      ],
       "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
@@ -568,7 +576,13 @@
       "installable": true,
       "input_summary": "用户业务目标描述与相关结构化上下文数据",
       "output_summary": "结构化分析报告与可执行决策建议",
-      "experts": [],
+      "experts": [
+        {
+          "id": "AGT-041",
+          "alias": "守金",
+          "title": "经营财务与资金"
+        }
+      ],
       "routing_hit1": 0.75,
       "has_executable_script": false,
       "entrypoint": null,
@@ -675,7 +689,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析报告与可执行决策建议",
       "experts": [],
-      "routing_hit1": 0.833,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -695,9 +709,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.833
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -730,7 +746,7 @@
       "input_summary": "业务目标与上下文（起始步骤：需求解析：理解用户输入，提取关键约束和目标）",
       "output_summary": "结构化分析报告与可执行决策建议",
       "experts": [],
-      "routing_hit1": 0.667,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -747,9 +763,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.667
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -853,7 +871,7 @@
           "title": "增长实验与增量评估"
         }
       ],
-      "routing_hit1": 0.5,
+      "routing_hit1": 0.667,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -876,7 +894,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.5
+        "routing_hit1": 0.667
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -1235,6 +1253,11 @@
           "id": "AGT-044",
           "alias": "安界",
           "title": "产品合规与隐私"
+        },
+        {
+          "id": "MGT-003",
+          "alias": "人和",
+          "title": "首席治理官 CGOv"
         }
       ],
       "routing_hit1": 1.0,
@@ -1505,7 +1528,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.5,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -1521,9 +1544,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.5
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -2377,7 +2402,7 @@
           "title": "市场竞争与机会研究"
         }
       ],
-      "routing_hit1": 0.8,
+      "routing_hit1": 1.0,
       "has_executable_script": true,
       "entrypoint": "scripts/core.py",
       "policy_classified": false,
@@ -2397,9 +2422,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.8
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -2822,8 +2849,14 @@
       "installable": true,
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
-      "experts": [],
-      "routing_hit1": 0.5,
+      "experts": [
+        {
+          "id": "AGT-049",
+          "alias": "稳行",
+          "title": "Agent平台与可靠运行"
+        }
+      ],
+      "routing_hit1": 0.833,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -2843,7 +2876,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.5
+        "routing_hit1": 0.833
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -2942,7 +2975,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.833,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -2960,9 +2993,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.833
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -3047,7 +3082,18 @@
       "installable": true,
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
-      "experts": [],
+      "experts": [
+        {
+          "id": "AGT-005",
+          "alias": "守衡",
+          "title": "内控审计与独立复核"
+        },
+        {
+          "id": "AGT-050",
+          "alias": "门卫",
+          "title": "信息安全与权限"
+        }
+      ],
       "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
@@ -3364,7 +3410,7 @@
           "title": "内容与创意策划"
         }
       ],
-      "routing_hit1": 0.5,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -3383,9 +3429,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.5
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -3588,7 +3636,7 @@
           "title": "产品组合与新品孵化"
         }
       ],
-      "routing_hit1": 0.75,
+      "routing_hit1": 1.0,
       "has_executable_script": true,
       "entrypoint": "scripts/core.py",
       "policy_classified": false,
@@ -3613,9 +3661,11 @@
         "amazon-sp-api-mcp"
       ],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.75
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -4389,14 +4439,20 @@
       "installable": true,
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析报告与可执行决策建议",
-      "experts": [],
+      "experts": [
+        {
+          "id": "AGT-041",
+          "alias": "守金",
+          "title": "经营财务与资金"
+        }
+      ],
       "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
       "typed_contract": false,
       "risk_level": "unclassified",
-      "source_skill_sha256": "decb59e026f551f9aa13108ca7aa18439dec544f5d5b9bc701a4c3b44f2fbb2e",
+      "source_skill_sha256": "c96b430386d26668ac23295e3678a5a3f7cca59dc80ca90c919d0e16ed4e1579",
       "compiled_md_chars": 7486,
       "compiled_md_sha256": "f643d23deecb19648609cd3210a9a3701a10d1b40f9cc8df04b8f98f341c69c8",
       "bundle_file_count": 1,
@@ -4443,7 +4499,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.5,
+      "routing_hit1": 0.833,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -4465,7 +4521,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.5
+        "routing_hit1": 0.833
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -4620,7 +4676,7 @@
           "title": "用户教育与会员社区"
         }
       ],
-      "routing_hit1": 0.5,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -4636,9 +4692,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.5
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -5278,6 +5336,11 @@
           "id": "AGT-003",
           "alias": "明镜",
           "title": "经营分析与决策支持"
+        },
+        {
+          "id": "MGT-001",
+          "alias": "天时",
+          "title": "首席执行官 CEO"
         }
       ],
       "routing_hit1": 1.0,
@@ -5339,6 +5402,11 @@
           "id": "AGT-044",
           "alias": "安界",
           "title": "产品合规与隐私"
+        },
+        {
+          "id": "AGT-050",
+          "alias": "门卫",
+          "title": "信息安全与权限"
         }
       ],
       "routing_hit1": 1.0,
@@ -5501,7 +5569,18 @@
       "installable": true,
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
-      "experts": [],
+      "experts": [
+        {
+          "id": "MGT-001",
+          "alias": "天时",
+          "title": "首席执行官 CEO"
+        },
+        {
+          "id": "MGT-002",
+          "alias": "地利",
+          "title": "首席增长官 CGO"
+        }
+      ],
       "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
@@ -6110,7 +6189,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.5,
+      "routing_hit1": 0.833,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -6135,7 +6214,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.5
+        "routing_hit1": 0.833
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -6336,6 +6415,11 @@
           "id": "AGT-035",
           "alias": "试真",
           "title": "增长实验与增量评估"
+        },
+        {
+          "id": "MGT-002",
+          "alias": "地利",
+          "title": "首席增长官 CGO"
         }
       ],
       "routing_hit1": 1.0,
@@ -6690,7 +6774,7 @@
           "title": "产品验证与研发项目"
         }
       ],
-      "routing_hit1": 0.667,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -6707,9 +6791,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.667
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -6856,7 +6942,7 @@
           "title": "达人与联盟合作"
         }
       ],
-      "routing_hit1": 0.333,
+      "routing_hit1": 0.833,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -6876,7 +6962,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.333
+        "routing_hit1": 0.833
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -7216,7 +7302,7 @@
           "title": "知识技能与Playbook治理"
         }
       ],
-      "routing_hit1": 0.833,
+      "routing_hit1": 1.0,
       "has_executable_script": true,
       "entrypoint": "scripts/core.py",
       "policy_classified": false,
@@ -7238,9 +7324,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.833
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -7285,7 +7373,7 @@
       "policy_classified": false,
       "typed_contract": false,
       "risk_level": "unclassified",
-      "source_skill_sha256": "448bbf3220b56864a4a03ee057fb70884e6367767cd9ae8cfe5bd2876d8d9966",
+      "source_skill_sha256": "f74117506f7b9d5d6efffa6b9a45a0aff0a1463bbf5dae462597c01b965cfa2e",
       "compiled_md_chars": 14709,
       "compiled_md_sha256": "a4d70eadddb5a8199d0847358ea9fdadb8202594b714ddda0d59fc2dd6dbfa13",
       "bundle_file_count": 7,
@@ -7603,7 +7691,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.5,
+      "routing_hit1": 0.833,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -7623,7 +7711,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.5
+        "routing_hit1": 0.833
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -7780,7 +7868,7 @@
           "title": "知识技能与Playbook治理"
         }
       ],
-      "routing_hit1": 0.75,
+      "routing_hit1": 1.0,
       "has_executable_script": true,
       "entrypoint": "scripts/run.py",
       "policy_classified": false,
@@ -7805,9 +7893,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.75
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -8059,7 +8149,7 @@
       "policy_classified": false,
       "typed_contract": false,
       "risk_level": "unclassified",
-      "source_skill_sha256": "adf49bca456ee34624068d3cbf82d0c70d0217c593731b8dcac2117d58b347d8",
+      "source_skill_sha256": "65440d89d40b511267c16e551f870b519f0c647ddb7508b24bd3ea01693da48e",
       "compiled_md_chars": 2671,
       "compiled_md_sha256": "591de2203b7b253dc4f3d4ba8f8441cbd3d99c3f0273860173d11e1dbbee93e8",
       "bundle_file_count": 2,
@@ -8249,6 +8339,16 @@
           "id": "AGT-003",
           "alias": "明镜",
           "title": "经营分析与决策支持"
+        },
+        {
+          "id": "MGT-001",
+          "alias": "天时",
+          "title": "首席执行官 CEO"
+        },
+        {
+          "id": "MGT-002",
+          "alias": "地利",
+          "title": "首席增长官 CGO"
         }
       ],
       "routing_hit1": 1.0,
@@ -8361,6 +8461,11 @@
           "id": "AGT-035",
           "alias": "试真",
           "title": "增长实验与增量评估"
+        },
+        {
+          "id": "AGT-005",
+          "alias": "守衡",
+          "title": "内控审计与独立复核"
         }
       ],
       "routing_hit1": 1.0,
@@ -8682,7 +8787,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.667,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -8699,9 +8804,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.667
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -8998,7 +9105,7 @@
           "title": "独立站经营与转化"
         }
       ],
-      "routing_hit1": 0.75,
+      "routing_hit1": 1.0,
       "has_executable_script": true,
       "entrypoint": "scripts/run.py",
       "policy_classified": false,
@@ -9016,9 +9123,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.75
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -9126,6 +9235,11 @@
           "id": "AGT-035",
           "alias": "试真",
           "title": "增长实验与增量评估"
+        },
+        {
+          "id": "MGT-002",
+          "alias": "地利",
+          "title": "首席增长官 CGO"
         }
       ],
       "routing_hit1": 1.0,
@@ -9501,7 +9615,7 @@
           "title": "业务口径与主数据"
         }
       ],
-      "routing_hit1": 0.6,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -9517,9 +9631,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.6
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -9551,8 +9667,14 @@
       "installable": true,
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
-      "experts": [],
-      "routing_hit1": 0.5,
+      "experts": [
+        {
+          "id": "AGT-049",
+          "alias": "稳行",
+          "title": "Agent平台与可靠运行"
+        }
+      ],
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -9570,9 +9692,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.5
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -9609,6 +9733,11 @@
           "id": "AGT-004",
           "alias": "知人",
           "title": "组织能力与人事行政"
+        },
+        {
+          "id": "MGT-003",
+          "alias": "人和",
+          "title": "首席治理官 CGOv"
         }
       ],
       "routing_hit1": 1.0,
@@ -9839,7 +9968,13 @@
       "installable": true,
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
-      "experts": [],
+      "experts": [
+        {
+          "id": "AGT-049",
+          "alias": "稳行",
+          "title": "Agent平台与可靠运行"
+        }
+      ],
       "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
@@ -9892,7 +10027,13 @@
       "installable": true,
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
-      "experts": [],
+      "experts": [
+        {
+          "id": "AGT-050",
+          "alias": "门卫",
+          "title": "信息安全与权限"
+        }
+      ],
       "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
@@ -9952,7 +10093,7 @@
           "title": "组织能力与人事行政"
         }
       ],
-      "routing_hit1": 0.5,
+      "routing_hit1": 0.833,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -9970,7 +10111,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.5
+        "routing_hit1": 0.833
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -10003,7 +10144,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.5,
+      "routing_hit1": 0.667,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -10036,7 +10177,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.5
+        "routing_hit1": 0.667
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -10075,7 +10216,7 @@
           "title": "市场竞争与机会研究"
         }
       ],
-      "routing_hit1": 0.833,
+      "routing_hit1": 1.0,
       "has_executable_script": true,
       "entrypoint": "scripts/run.py",
       "policy_classified": false,
@@ -10094,9 +10235,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.833
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -10739,7 +10882,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.4,
+      "routing_hit1": 0.8,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -10758,7 +10901,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.4
+        "routing_hit1": 0.8
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -10903,7 +11046,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.667,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -10920,9 +11063,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.667
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -11078,7 +11223,7 @@
           "title": "生产协同与质量控制"
         }
       ],
-      "routing_hit1": 0.6,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -11098,9 +11243,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.6
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -12033,7 +12180,7 @@
           "title": "Amazon商品与搜索运营"
         }
       ],
-      "routing_hit1": 0.833,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -12049,9 +12196,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.833
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -12095,7 +12244,7 @@
           "title": "效果广告投放"
         }
       ],
-      "routing_hit1": 0.5,
+      "routing_hit1": 0.75,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -12114,7 +12263,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.5
+        "routing_hit1": 0.75
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -12158,7 +12307,7 @@
           "title": "内容与创意策划"
         }
       ],
-      "routing_hit1": 0.75,
+      "routing_hit1": 1.0,
       "has_executable_script": true,
       "entrypoint": "scripts/core.py",
       "policy_classified": false,
@@ -12176,9 +12325,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.75
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -12930,7 +13081,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.667,
+      "routing_hit1": 0.833,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -12948,7 +13099,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.667
+        "routing_hit1": 0.833
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -12981,7 +13132,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析报告与可执行决策建议",
       "experts": [],
-      "routing_hit1": 0.667,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -12997,9 +13148,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.667
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -13604,7 +13757,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.5,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -13625,9 +13778,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.5
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -13713,7 +13868,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.833,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -13729,9 +13884,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.833
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -13828,7 +13985,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.5,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -13845,9 +14002,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.5
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -13886,7 +14045,7 @@
           "title": "软件算法与应用生态"
         }
       ],
-      "routing_hit1": 0.5,
+      "routing_hit1": 0.667,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -13905,7 +14064,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.5
+        "routing_hit1": 0.667
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -13949,7 +14108,7 @@
           "title": "产品验证与研发项目"
         }
       ],
-      "routing_hit1": 0.5,
+      "routing_hit1": 0.833,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -13968,7 +14127,7 @@
       "eval_badge": {
         "level": 0,
         "layers": [],
-        "routing_hit1": 0.5
+        "routing_hit1": 0.833
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -14001,7 +14160,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.5,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -14020,9 +14179,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.5
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [
@@ -14054,7 +14215,28 @@
       "installable": true,
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
-      "experts": [],
+      "experts": [
+        {
+          "id": "MGT-003",
+          "alias": "人和",
+          "title": "首席治理官 CGOv"
+        },
+        {
+          "id": "AGT-005",
+          "alias": "守衡",
+          "title": "内控审计与独立复核"
+        },
+        {
+          "id": "AGT-049",
+          "alias": "稳行",
+          "title": "Agent平台与可靠运行"
+        },
+        {
+          "id": "AGT-050",
+          "alias": "门卫",
+          "title": "信息安全与权限"
+        }
+      ],
       "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
@@ -14398,7 +14580,7 @@
       "input_summary": "业务目标描述与相关结构化数据上下文。",
       "output_summary": "结构化分析结果、边界说明与可执行行动建议。",
       "experts": [],
-      "routing_hit1": 0.667,
+      "routing_hit1": 1.0,
       "has_executable_script": false,
       "entrypoint": null,
       "policy_classified": false,
@@ -14415,9 +14597,11 @@
       ],
       "required_connectors": [],
       "eval_badge": {
-        "level": 0,
-        "layers": [],
-        "routing_hit1": 0.667
+        "level": 1,
+        "layers": [
+          "routing-verified"
+        ],
+        "routing_hit1": 1.0
       },
       "min_sanbao_version": "1.0.0",
       "changelog": [

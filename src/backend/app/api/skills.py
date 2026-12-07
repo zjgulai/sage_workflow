@@ -32,6 +32,7 @@ async def list_skills(
     page_size: int = Query(default=48, ge=1, le=250, description="Items per page"),
     sort: str = Query(default="name", description="Sort field: name, complexity, tech_type, business_domain"),
     order: str = Query(default="asc", description="Sort order: asc or desc"),
+    expert_id: str | None = Query(default=None, description="Optional Sanbao expert context for scoped BM25 retrieval"),
     service: SkillIndexService = Depends(get_skill_service),
 ) -> SkillCatalogResponse:
     skills = service.list_skills(
@@ -43,12 +44,14 @@ async def list_skills(
         page_size=page_size,
         sort=sort,
         order=order,
+        expert_id=expert_id,
     )
     total = service.count_skills(
         search=search,
         domain=domain,
         tech_type=tech_type,
         complexity=complexity,
+        expert_id=expert_id,
     )
     return SkillCatalogResponse(total=total, skills=skills)
 

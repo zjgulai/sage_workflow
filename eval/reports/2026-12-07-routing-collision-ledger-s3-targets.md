@@ -33,3 +33,11 @@ S2 批量物化将技能库从 81 扩容至 249（路由基准 408 → 1,313 用
 ## 基线重建记录
 
 - 2026-12-07：经用户裁决，以 `eval/runs/20261207T082850Z-lexical.json`（n=1313, hit@1=0.9033）为扩容后新基线；门禁实测 `GATE PASS: hit@1 0.9033 >= 0.9033, 0 regressions`。
+
+## S3 闭环记录
+
+- 2026-12-07：Expert-Scoped BM25 已实施并通过验收；证据 run：`eval/runs/20261207T104713Z-lexical.json`。
+- 验收读数：n=1,313；hit@1=95.89%；hit@3=99.16%；hit@5=99.70%；MRR=0.9753；avoid_leak=2.1%。
+- 对照旧基线 `20261207T082850Z-lexical.json`：FIXED=73；REGRESS=0；未删除用例；阈值保持 0.94。
+- 4 例登记碰撞全部恢复 hit@1：`seo-multilingual`、`seo-main-hub`、`kee-knowledge-similarity-analyzer`、`lute-llm-tech-research`。
+- raw global 对照读数保留在同一 run 内：hit@1=90.48%；hit@3=97.49%；hit@5=98.78%；MRR=0.9393。该读数用于监控无专家上下文的全局检索退化。
