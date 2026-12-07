@@ -1,0 +1,20 @@
+{
+  "wizard": {
+    "positive": [
+      "帮我处理一下人类操作向导",
+      "我们需要做人类操作向导，怎么入手",
+      "人类操作向导 这件事帮我看看",
+      "最近要做人类操作向导，给个方案"
+    ],
+    "hard_negative": [
+      {
+        "query": "帮我把这个 Amazon 类目的前 50 个 ASIN 详情页抓下来，按 SKU 展开成 CSV，每个变体一行，价格和图片链接都要",
+        "belongs_to": "cross-border-product-selection"
+      },
+      {
+        "query": "我们要把同一个产品在 Etsy、Amazon、Shopify 三个平台的 listing 一次性生成出来",
+        "belongs_to": "so-multi-platform-listing-generator"
+      }
+    ]
+  }
+}

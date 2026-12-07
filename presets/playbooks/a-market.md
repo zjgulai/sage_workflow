@@ -11,6 +11,13 @@
 
 | skill | version | 归位专家 |
 |---|---|---|
+| `alibaba-amazon-market-intel` | 1.0.0 | - |
+| `aliexpress-supplier-evaluator` | 1.0.0 | - |
+| `amazon-prelaunch-competitor-teardown` | 1.0.0 | - |
+| `amazon-prelaunch-demand-check` | 1.0.0 | - |
+| `amazon-prelaunch-demand-mirror` | 1.0.0 | - |
+| `amazon-prelaunch-margin-check` | 1.0.0 | - |
+| `battlecard-library` | 1.0.0 | - |
 | `cbec-bestseller-pattern-analyzer` | 1.0.0 | AGT-007, AGT-022 |
 | `cbec-category-sourcing-report` | 1.0.0 | AGT-007, AGT-008, AGT-014, AGT-024, AGT-044 |
 | `cbec-customer-voice-analyzer` | 1.0.2 | AGT-006, AGT-036, AGT-038, AGT-039 |
@@ -20,15 +27,31 @@
 | `cbec-scenario-product-scout` | 1.0.0 | AGT-006, AGT-008 |
 | `cbec-trend-timing-analyzer` | 1.0.0 | AGT-007, AGT-035 |
 | `company-research` | 0.1.0 | AGT-007 |
+| `competitor-deep-analysis` | 1.0.0 | AGT-007 |
 | `cross-border-product-selection` | 0.1.0 | AGT-006, AGT-008 |
 | `da-amazon-sorftime-research` | 1.0.0 | AGT-007, AGT-021 |
 | `da-voc-sentiment-analyzer` | 1.1.2 | AGT-038 |
+| `dropshipping-supplier-integrator` | 1.0.0 | AGT-014, AGT-015, AGT-047 |
+| `executive-briefing-kit` | 1.0.0 | - |
 | `gtm-icp-profiler` | 1.0.0 | AGT-006, AGT-025 |
+| `market-scenario-modeler` | 1.0.0 | AGT-001, AGT-003 |
+| `market-signal-tracker` | 1.0.0 | - |
+| `market-viability-logic-auditor` | 1.0.0 | AGT-035 |
+| `org-structure-research` | 1.0.0 | AGT-004 |
+| `people-research` | 1.0.0 | AGT-004 |
 | `pp-competitor-intelligence` | 1.1.0 | AGT-007 |
 | `pp-jtbd-analyzer` | 1.0.1 | AGT-006, AGT-036 |
 | `pp-product-research-matrix` | 1.0.0 | AGT-006, AGT-008 |
+| `product-review-intelligence-collector` | 1.0.0 | - |
+| `product-supplier-sourcing` | 1.0.0 | AGT-014, AGT-015 |
+| `research-brief-blueprint` | 1.0.0 | - |
+| `review-analyst-agent` | 1.0.0 | AGT-018 |
+| `sales-negotiator` | 1.0.0 | AGT-025 |
 | `so-amazon-competitor-monitor` | 1.0.0 | AGT-007, AGT-021 |
+| `social-network-mapper` | 1.0.0 | - |
+| `supplier-performance-manager` | 1.0.0 | AGT-014, AGT-018 |
 | `voc-single-post-intelligence-mining` | 2.1.2 | AGT-006, AGT-038 |
+| `win-loss-dataset` | 1.0.0 | - |
 
 ## 待物化供给（49 项，P4 物化后并入）
 

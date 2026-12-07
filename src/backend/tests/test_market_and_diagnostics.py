@@ -109,3 +109,57 @@ def test_skill_runner_enforces_timeout(tmp_path: Path) -> None:
     res = runner.execute("slow-skill", {"x": 1}, timeout_seconds=0.15, enforce_registry=False)
     assert res.status == "failed"
     assert "TimeoutError" in res.error
+
+
+def test_sanbao_market_v2_catalog_fields_present() -> None:
+    resp = client.get("/api/market/v1/skills.json")
+    assert resp.status_code == 200
+    payload = resp.json()
+    assert payload.get("$schema") == "sanbao-market-catalog.v2"
+    for item in payload["skills"]:
+        assert isinstance(item.get("required_connectors"), list)
+        badge = item.get("eval_badge") or {}
+        assert isinstance(badge.get("layers"), list)
+        assert isinstance(item.get("changelog"), list) and item["changelog"]
+        assert item.get("min_sanbao_version")
+
+
+def test_sanbao_market_v2_expert_bundle_contract() -> None:
+    cat = client.get("/api/market/v1/skills.json").json()
+    expert_id = None
+    for item in cat["skills"]:
+        if item.get("experts"):
+            expert_id = item["experts"][0]["id"]
+            break
+    assert expert_id, "至少一位专家应拥有技能"
+    resp = client.get(f"/api/market/v1/experts/{expert_id}/bundle.json")
+    assert resp.status_code == 200
+    payload = resp.json()
+    assert payload["$schema"] == "sanbao-market-expert-bundle.v1"
+    assert payload["total_skills"] >= 1
+    assert isinstance(payload["required_connectors"], list)
+    for s in payload["skills"]:
+        assert s["skillMdUrl"].endswith("/SKILL.md")
+        assert s["bundleUrl"].endswith("/bundle.zip")
+
+
+def test_sanbao_market_v2_check_updates_semver() -> None:
+    cat = client.get("/api/market/v1/skills.json").json()
+    sample = cat["skills"][0]
+    resp = client.post(
+        "/api/market/v1/check-updates",
+        json={"installed": [{"id": sample["id"], "version": "0.0.1"}, {"id": "no-such-skill", "version": "1.0.0"}]},
+    )
+    assert resp.status_code == 200
+    payload = resp.json()
+    assert payload["$schema"] == "sanbao-market-update-check.v1"
+    assert "no-such-skill" in payload["unknown_skills"]
+    hit = [u for u in payload["updates"] if u["id"] == sample["id"]]
+    if tuple(int(x) for x in sample["version"].split(".")[:1]) >= (1,):
+        assert hit and hit[0]["from_version"] == "0.0.1"
+        assert hit[0]["to_version"] == sample["version"]
+    same = client.post(
+        "/api/market/v1/check-updates",
+        json={"installed": [{"id": sample["id"], "version": sample["version"]}]},
+    ).json()
+    assert same["updates_available"] == 0

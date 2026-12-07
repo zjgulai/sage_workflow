@@ -1,0 +1,22 @@
+{
+  "wait-what": {
+    "positive": [
+      "help me with wait what",
+      "我们需要做打断纠偏，怎么入手",
+      "I need to work on wait what",
+      "打断纠偏 这件事帮我看看",
+      "how should I approach wait what",
+      "最近要做打断纠偏，给个方案"
+    ],
+    "hard_negative": [
+      {
+        "query": "我导出了上千条 Amazon 评论 CSV，帮我跑个情感倾向统计和高频词词频分析",
+        "belongs_to": "da-voc-sentiment-analyzer"
+      },
+      {
+        "query": "把这本运筹学教材的内容提取成结构化知识条目，要求互斥且不遗漏，供后续建库",
+        "belongs_to": "kee-mece-knowledge-extractor"
+      }
+    ]
+  }
+}

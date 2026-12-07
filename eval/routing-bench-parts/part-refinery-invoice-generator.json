@@ -1,0 +1,22 @@
+{
+  "invoice-generator": {
+    "positive": [
+      "help me with invoice generator",
+      "I need to work on invoice generator",
+      "我们需要做发票生成器，怎么入手",
+      "how should I approach invoice generator",
+      "发票生成器 这件事帮我看看",
+      "help me with invoice generation"
+    ],
+    "hard_negative": [
+      {
+        "query": "我们要把同一个产品在 Etsy、Amazon、Shopify 三个平台的 listing 一次性生成出来",
+        "belongs_to": "so-multi-platform-listing-generator"
+      },
+      {
+        "query": "帮我把这款蓝牙音箱在亚马逊、eBay和Walmart上的价格拉出来对比，顺便看下最近一个月的趋势",
+        "belongs_to": "so-ecommerce-price-monitor"
+      }
+    ]
+  }
+}

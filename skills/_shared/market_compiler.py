@@ -338,6 +338,54 @@ def _latest_routing_skill_scores(repo_root: Path) -> dict[str, float]:
     return {k: round(v[0] / v[1], 3) for k, v in totals.items() if v[1] > 0}
 
 
+# Sanbao Market V2+ connector hint patterns: surface declarative MCP/tool
+# dependencies so the client can pre-flight install requirements.
+_CONNECTOR_HINTS: tuple[tuple[str, str], ...] = (
+    ("ali1688", "ali1688-mcp"),
+    ("1688", "ali1688-mcp"),
+    ("amazon-sp-api", "amazon-sp-api-mcp"),
+    ("sp-api", "amazon-sp-api-mcp"),
+    ("keepa", "keepa-mcp"),
+    ("feishu", "feishu-mcp"),
+    ("lark", "feishu-mcp"),
+    ("superset", "superset-mcp"),
+    ("playwright", "playwright-mcp"),
+    ("firecrawl", "firecrawl-mcp"),
+)
+
+
+def detect_required_connectors(fm: dict, body: str) -> list[str]:
+    """Deterministically extract external connector dependencies.
+
+    Explicit frontmatter `required_connectors` wins; otherwise scan the body
+    for well-known integration markers. Returns sorted unique connector ids.
+    """
+    explicit = fm.get("required_connectors")
+    if isinstance(explicit, list) and explicit:
+        return sorted({str(c).strip() for c in explicit if str(c).strip()})
+    lowered = body.lower()
+    found = {
+        conn
+        for needle, conn in _CONNECTOR_HINTS
+        if needle in lowered
+    }
+    return sorted(found)
+
+
+def derive_eval_badge(typed_contract: bool, policy_classified: bool, routing_hit1: float | None) -> dict:
+    """Compose the Sanbao V2+ eval badge from deterministic evidence layers."""
+    layers: list[str] = []
+    if typed_contract and policy_classified:
+        layers.append("L1-contract")
+    if isinstance(routing_hit1, (int, float)) and routing_hit1 >= 0.9:
+        layers.append("routing-verified")
+    return {
+        "level": len(layers),
+        "layers": layers,
+        "routing_hit1": routing_hit1,
+    }
+
+
 def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
     errors: list[str] = []
     skills_root = repo_root / "skills"
@@ -417,6 +465,7 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
         contract = reg.get("contract", {}) if isinstance(reg.get("contract"), dict) else {}
         t_info = tax_lute.get(skill_id, {})
 
+
         display_name = _extract_display_name(skill_id, fm, body)
         business_domain = row.get("business_domain") or "跨境电商"
         scenario_key = t_info.get("scenario")
@@ -482,6 +531,15 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
                 "bundle_file_count": len(bundle_files),
                 "bundle_total_chars": bundle_total_chars,
                 "bundle_files": [rel for rel, _ in bundle_files],
+                "required_connectors": detect_required_connectors(fm, body),
+                "eval_badge": derive_eval_badge(typed_contract, policy_classified, routing_scores.get(skill_id)),
+                "min_sanbao_version": "1.0.0",
+                "changelog": [
+                    {
+                        "version": str(fm.get("version") or "1.0.0"),
+                        "notes": "经 Sage 精炼工作台六门禁管道编译上架",
+                    }
+                ],
             }
         )
 
@@ -489,7 +547,7 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
     categories = sorted({item["category"] for item in items if item.get("category")})
 
     catalog = {
-        "$schema": "sanbao-market-catalog.v1",
+        "$schema": "sanbao-market-catalog.v2",
         "adapter": "generic-skill-catalog-v1",
         "generator": "scripts/compile_sanbao_market.py",
         "catalog_sha256": catalog_digest,

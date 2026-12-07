@@ -22,6 +22,7 @@ Skills 结构化表格自动同步脚本（v2 - PyYAML 解析版）
 
 import argparse
 import csv
+import json
 import re
 import sys
 from dataclasses import dataclass, asdict
@@ -492,6 +493,70 @@ def apply_manual_overrides(info: SkillInfo) -> None:
         setattr(info, field, value)
 
 
+def load_taxonomy_derivations(repo_root: Path) -> dict:
+    """Load org_taxonomy sanbao assignments for deterministic governance-field derivation."""
+    tax_path = repo_root / "src" / "backend" / "app" / "data" / "org_taxonomy.json"
+    if not tax_path.is_file():
+        return {}
+    try:
+        data = json.loads(tax_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {}
+    scenario_titles = {s.get("key"): s.get("title", "") for s in data.get("scenarios", [])}
+    sub_titles = {}
+    for s in data.get("scenarios", []):
+        for sub in s.get("subs", []):
+            sub_titles[sub.get("key")] = sub.get("title", "")
+    return {
+        "assignments": data.get("sanbao_assignments") or {},
+        "scenario_titles": scenario_titles,
+        "sub_titles": sub_titles,
+    }
+
+
+_TECH_TYPE_HINTS = (
+    ("生成", "Generator"), ("创作", "Generator"), ("撰写", "Generator"),
+    ("分析", "Analyzer"), ("审计", "Analyzer"), ("评估", "Analyzer"),
+    ("监控", "Monitor"), ("追踪", "Monitor"),
+    ("采集", "Collector"), ("抓取", "Collector"), ("爬", "Collector"),
+    ("编排", "Orchestrator"), ("自动化", "Orchestrator"),
+)
+
+
+def apply_taxonomy_derived_fields(info: SkillInfo, derivations: dict) -> None:
+    """Fill remaining [TODO] governance fields from taxonomy assignments (batch-promoted skills)."""
+    if not derivations:
+        return
+    assignments = derivations.get("assignments", {})
+    assignment = assignments.get(info.name) or {}
+    if info.ecommerce_scenarios == "[TODO]":
+        sc_title = derivations.get("scenario_titles", {}).get(assignment.get("scenario"), "")
+        sub_title = derivations.get("sub_titles", {}).get(assignment.get("sub"), "")
+        if sc_title:
+            info.ecommerce_scenarios = f"{sc_title}:{sub_title}" if sub_title else sc_title
+        else:
+            info.ecommerce_scenarios = "通用方法:跨场景适用的通用能力"
+    if info.business_domain == "[TODO]":
+        info.business_domain = "跨境电商"
+    if info.tech_type == "[TODO]":
+        haystack = f"{info.description} {info.core_function}"
+        info.tech_type = next(
+            (tt for needle, tt in _TECH_TYPE_HINTS if needle in haystack),
+            "Analyzer",
+        )
+    if info.quick_tip == "[TODO]":
+        first = re.split(r"[。\.!\?\n]", info.description or "", maxsplit=1)[0].strip()
+        info.quick_tip = (first[:60] or f"使用 {info.name} 完成对应任务")
+    if not info.core_function.strip():
+        first = re.split(r"[。\.!\?\n]", info.description or "", maxsplit=1)[0].strip()
+        info.core_function = first[:120]
+    if not info.input.strip():
+        info.input = "用户的任务描述与相关业务资料"
+    if not info.output.strip():
+        info.output = "结构化分析结果与可执行建议"
+
+
+
 def count_todo_fields(skills: List[SkillInfo]) -> Dict[str, int]:
     return {
         field: sum(1 for skill in skills if getattr(skill, field) == "[TODO]")
@@ -561,6 +626,7 @@ def main() -> int:
     updated_count = 0
     skipped: List[str] = []
 
+    taxonomy_derivations = load_taxonomy_derivations(repo_root)
     for skill_dir in skill_dirs:
         info = parse_skill_md(skill_dir)
         if not info:
@@ -575,6 +641,7 @@ def main() -> int:
             new_count += 1
 
         apply_manual_overrides(info)
+        apply_taxonomy_derived_fields(info, taxonomy_derivations)
 
         skills.append(info)
         print(f"  ✅ {info.name}  [{info.complexity or '?'}]  compat={info.compatibility or '∅'}")

@@ -11,10 +11,34 @@
 
 | skill | version | 归位专家 |
 |---|---|---|
+| `b2b-payment-terms-optimizer` | 1.0.0 | AGT-025, AGT-043 |
+| `buy-now-pay-later-setup` | 1.0.0 | - |
+| `campaign-planning` | 1.0.0 | - |
+| `cart-abandonment-recovery` | 1.0.0 | - |
+| `channel-integration` | 1.0.0 | AGT-025, AGT-029 |
+| `chargeback-dispute-manager` | 1.0.0 | AGT-037, AGT-043 |
+| `checkout-flow-optimizer` | 1.0.0 | AGT-023 |
+| `coupon-discount-manager` | 1.0.0 | - |
+| `discount-promotion-engine` | 1.0.0 | AGT-026 |
+| `dynamic-pricing-engine` | 1.0.0 | AGT-026 |
 | `ecom-promo-analysis` | 1.1.0 | AGT-026, AGT-035 |
+| `freemium-upgrade-optimizer` | 1.0.0 | - |
+| `helpdesk-order-integration` | 1.0.0 | AGT-037 |
+| `invoice-generator` | 1.0.0 | AGT-040, AGT-042 |
+| `loyalty-points-designer` | 1.0.0 | AGT-039 |
 | `mkt-cro-optimization` | 1.0.0 | AGT-010, AGT-023 |
 | `mkt-launch-strategy` | 1.0.0 | AGT-029, AGT-035 |
 | `mkt-main-hub` | 2.0.0 | AGT-030, AGT-032 |
+| `multi-currency-checkout` | 1.0.0 | - |
+| `payment-fraud-detector` | 1.0.0 | - |
+| `product-launch-planner` | 1.0.0 | AGT-008, AGT-024 |
+| `product-marketing-brief` | 1.0.0 | AGT-030 |
+| `product-marketing-context` | 1.0.0 | AGT-028, AGT-029, AGT-036 |
+| `referral-program-builder` | 1.0.0 | AGT-033 |
+| `review-request-automator` | 1.0.0 | - |
+| `seasonal-campaign-automator` | 1.0.0 | - |
+| `social-commerce-sync` | 1.0.0 | - |
+| `tiktok-shop-setup` | 1.0.0 | AGT-024, AGT-033 |
 
 ## 待物化供给（30 项，P4 物化后并入）
 

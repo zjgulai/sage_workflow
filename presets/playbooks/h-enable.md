@@ -11,9 +11,14 @@
 
 | skill | version | 归位专家 |
 |---|---|---|
+| `accio-mcp-cli` | 1.0.0 | AGT-047 |
 | `com-knowledge-extractor` | 1.0.0 | AGT-006, AGT-046, AGT-048 |
+| `create-website` | 1.0.0 | - |
 | `data-web-scrapy-designer` | 1.0.0 | AGT-046, AGT-047 |
+| `doc-coauthoring` | 1.0.0 | AGT-027, AGT-039 |
 | `file-history-manager` | 1.0.0 | AGT-031 |
+| `gmail-assistant` | 1.0.0 | - |
+| `internal-comms` | 1.0.0 | AGT-004 |
 | `kee-anchor-based-text-splitter` | 1.0.0 | AGT-048 |
 | `kee-knowledge-similarity-analyzer` | 1.0.0 | AGT-048 |
 | `kee-mece-knowledge-extractor` | 1.0.0 | AGT-048 |
@@ -27,6 +32,7 @@
 | `lute-skills-eval` | 2.1.0 | AGT-048 |
 | `lute-skills-manage` | 1.0.0 | AGT-002, AGT-048 |
 | `lute-skills-opt` | 2.0.0 | AGT-048 |
+| `self-improvement` | 1.0.0 | - |
 
 ## 待物化供给（30 项，P4 物化后并入）
 

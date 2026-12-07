@@ -1,0 +1,22 @@
+{
+  "product-review-intelligence-collector": {
+    "positive": [
+      "help me with product review intelligence collector",
+      "I need to work on product review intelligence collector",
+      "how should I approach product review intelligence collector",
+      "help me with collect product reviews",
+      "I need to work on collect product reviews",
+      "how should I approach collect product reviews"
+    ],
+    "hard_negative": [
+      {
+        "query": "我导出了上千条 Amazon 评论 CSV，帮我跑个情感倾向统计和高频词词频分析",
+        "belongs_to": "da-voc-sentiment-analyzer"
+      },
+      {
+        "query": "帮我把这个 Amazon 类目的前 50 个 ASIN 详情页抓下来，按 SKU 展开成 CSV，每个变体一行，价格和图片链接都要",
+        "belongs_to": "cross-border-product-selection"
+      }
+    ]
+  }
+}

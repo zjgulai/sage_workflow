@@ -11,19 +11,30 @@
 
 | skill | version | 归位专家 |
 |---|---|---|
+| `ab-test-setup` | 1.0.0 | AGT-008, AGT-030, AGT-035, AGT-038 |
+| `amazon-prelaunch-ad-budget` | 1.0.0 | - |
+| `attribution` | 1.0.0 | AGT-003, AGT-033, AGT-035 |
 | `cbec-etsy-seo-optimizer` | 1.0.0 | AGT-022, AGT-032 |
+| `google-shopping-feed-optimizer` | 1.0.0 | - |
 | `gtm-outreach-automation` | 1.0.1 | AGT-025, AGT-033 |
+| `lifecycle-marketing-automator` | 1.0.0 | AGT-034 |
+| `marketing-roas-analyzer` | 1.0.0 | - |
 | `mkt-ad-creative` | 1.0.0 | AGT-032 |
 | `mkt-cold-email` | 1.0.0 | AGT-025, AGT-030 |
 | `mkt-email-sequence` | 1.0.0 | AGT-030, AGT-034 |
 | `mkt-paid-ads` | 1.0.1 | AGT-032 |
+| `programmatic-seo-strategist` | 1.0.0 | - |
 | `seo-competitor-analyzer` | 1.0.0 | AGT-007, AGT-022 |
 | `seo-content-optimizer` | 1.0.0 | AGT-022, AGT-030 |
 | `seo-geo-optimizer` | 2.0.0 | AGT-022, AGT-032 |
+| `seo-keyword-research` | 1.0.0 | AGT-022 |
 | `seo-main-hub` | 2.0.0 | AGT-022, AGT-032 |
 | `seo-multilingual` | 1.0.0 | AGT-028, AGT-030 |
 | `seo-technical-audit` | 2.0.0 | AGT-022, AGT-027 |
+| `seo-writing` | 1.0.0 | - |
+| `serp-ranking-analyzer` | 1.0.0 | - |
 | `so-amazon-ppc-analyzer` | 1.0.1 | AGT-021, AGT-032 |
+| `tiktok-ads-strategy` | 1.0.0 | - |
 
 ## 待物化供给（24 项，P4 物化后并入）
 

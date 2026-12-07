@@ -365,6 +365,100 @@ def get_sanbao_presets_feed() -> dict[str, Any]:
     }
 
 
+def _semver_tuple(version: str) -> tuple[int, ...]:
+    parts: list[int] = []
+    for chunk in str(version or "0").split("."):
+        digits = "".join(ch for ch in chunk if ch.isdigit())
+        parts.append(int(digits) if digits else 0)
+    return tuple(parts)
+
+
+@router.get("/v1/experts/{expert_id}/bundle.json")
+def get_expert_skill_bundle(expert_id: str, request: Request) -> dict[str, Any]:
+    """Sanbao Market V2+: one-shot expert equipment manifest.
+
+    Aggregates every installable skill assigned to the given digital employee
+    so the Sanbao client can arm a full expert in a single operation.
+    """
+    catalog, skills = _merged_catalog_skills()
+    origin = _resolve_public_origin(request)
+    matched = [
+        s for s in skills
+        if any(e.get("id") == expert_id for e in (s.get("experts") or []))
+    ]
+    expert_meta: dict[str, Any] = {"id": expert_id}
+    for s in matched:
+        for e in (s.get("experts") or []):
+            if e.get("id") == expert_id:
+                expert_meta = dict(e)
+                break
+        if expert_meta.get("alias"):
+            break
+
+    items = []
+    connectors: set[str] = set()
+    for s in sorted(matched, key=lambda x: x["id"]):
+        for c in (s.get("required_connectors") or []):
+            connectors.add(c)
+        items.append({
+            "id": s["id"],
+            "version": s.get("version", "1.0.0"),
+            "skillMdUrl": f"{origin}/api/market/v1/skills/{s['id']}/SKILL.md",
+            "bundleUrl": f"{origin}/api/market/v1/skills/{s['id']}/bundle.zip",
+            "required_connectors": s.get("required_connectors") or [],
+            "eval_badge": s.get("eval_badge"),
+        })
+    return {
+        "success": True,
+        "$schema": "sanbao-market-expert-bundle.v1",
+        "expert": expert_meta,
+        "total_skills": len(items),
+        "required_connectors": sorted(connectors),
+        "skills": items,
+    }
+
+
+@router.post("/v1/check-updates")
+def check_market_updates(payload: dict[str, Any]) -> dict[str, Any]:
+    """Sanbao Market V2+: hot-update check.
+
+    Body: {"installed": [{"id": ..., "version": ...}, ...]}
+    Returns the subset whose market version is strictly newer, with changelog.
+    """
+    catalog, skills = _merged_catalog_skills()
+    by_id = {s["id"]: s for s in skills}
+    installed = payload.get("installed") or []
+    updates: list[dict[str, Any]] = []
+    unknown: list[str] = []
+    for row in installed:
+        if not isinstance(row, dict):
+            continue
+        sid = str(row.get("id") or "")
+        cur = str(row.get("version") or "0.0.0")
+        entry = by_id.get(sid)
+        if entry is None:
+            unknown.append(sid)
+            continue
+        remote = str(entry.get("version") or "1.0.0")
+        if _semver_tuple(remote) > _semver_tuple(cur):
+            updates.append({
+                "id": sid,
+                "from_version": cur,
+                "to_version": remote,
+                "changelog": entry.get("changelog") or [],
+                "compiled_md_sha256": entry.get("compiled_md_sha256"),
+            })
+    return {
+        "success": True,
+        "$schema": "sanbao-market-update-check.v1",
+        "updates_available": len(updates),
+        "updates": updates,
+        "unknown_skills": sorted(x for x in unknown if x),
+        "catalog_sha256": catalog.get("catalog_sha256"),
+    }
+
+
+
 @router.post("/install/{skill_id}")
 def stage_market_skill_install(skill_id: str, request: Request) -> dict[str, Any]:
     """Record a safe install staging receipt in writable `data/market_installs/` without mutating `:ro` `skills/`."""

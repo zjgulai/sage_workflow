@@ -11,9 +11,16 @@
 
 | skill | version | 归位专家 |
 |---|---|---|
+| `multi-location-order-router` | 1.0.0 | AGT-015, AGT-017, AGT-020 |
+| `multichannel-inventory-sync` | 1.0.0 | AGT-045 |
+| `return-policy-designer` | 1.0.0 | - |
+| `returns-exchange-automator` | 1.0.0 | AGT-020, AGT-037 |
+| `sales-tax-vat-automator` | 1.0.0 | AGT-042 |
 | `scm-inventory-forecaster` | 1.0.0 | AGT-016, AGT-017 |
 | `scm-logistics-optimizer` | 1.0.0 | AGT-019, AGT-020 |
 | `scm-main-hub` | 2.0.0 | AGT-016, AGT-019 |
+| `tariff-search` | 1.0.0 | AGT-019, AGT-042 |
+| `warehouse-fulfillment-workflow` | 1.0.0 | AGT-020 |
 
 ## 待物化供给（12 项，P4 物化后并入）
 

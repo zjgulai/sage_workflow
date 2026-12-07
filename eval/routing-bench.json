@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-05T15:20:50+00:00",
+  "generated_at": "2026-12-07T07:52:21+00:00",
   "generator": "scripts/build_routing_bench.py",
-  "n_skills": 81,
+  "n_skills": 249,
   "cases": [
     {
       "query": "我们想做一款新型便携温奶方案，帮我出三套不同思路的产品概念，看看哪种形态最贴合妈妈的真实使用",
@@ -115,7 +115,8 @@
     {
       "query": "想把我们产品在 Amazon、Reddit 和 TikTok 上的用户反馈捞出来，看看大家到底为什么犹豫下单",
       "expected": "cbec-customer-voice-analyzer",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "observability-and-instrumentation"
     },
     {
       "query": "帮我把 Momcozy、Elvie、Willow 三家的用户声音放一起对比，找出大家共同抱怨但没人解决的问题",
@@ -428,7 +429,8 @@
     {
       "query": "帮我做一份关于做可穿戴泵奶器的美国品牌的公司调研，重点看融资历史、估值和团队背景，给投资初筛用",
       "expected": "company-research",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "ste"
     },
     {
       "query": "我们在考虑和一家德国母婴用品公司建立 BD 合作，帮我做尽职调查，财务、团队和近期动态都要，来源要可追溯",
@@ -455,7 +457,8 @@
     {
       "query": "帮我把这个 Amazon 类目的前 50 个 ASIN 详情页抓下来，按 SKU 展开成 CSV，每个变体一行，价格和图片链接都要",
       "expected": "cross-border-product-selection",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "alibaba-amazon-market-intel"
     },
     {
       "query": "我要验证一份选品清单，帮我逐个抓这 20 个 ASIN 的详情页，检查每个 SKU 的价格、评分和变体信息是否完整",
@@ -671,7 +674,8 @@
     {
       "query": "帮我根据昨天的订单数据生成一份经营日报，重点看销售额和订单量环比",
       "expected": "ecom-daily-report",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "ecommerce-return-analysis"
     },
     {
       "query": "明早运营晨会要用，帮我把这周1到7天的订单数据整理成周报和异常预警",
@@ -833,7 +837,8 @@
     {
       "query": "我们准备把现有产品推向东南亚市场，需要一份完整的市场进入和上市策略",
       "expected": "gtm-gtm-strategy-planner",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "amazon-prelaunch-ad-budget"
     },
     {
       "query": "新品蓝牙音箱Q3上市，预算20万，帮我规划渠道、定价和上市时间表",
@@ -860,7 +865,8 @@
     {
       "query": "我们的SaaS工具想找准目标客户，帮我定义理想客户画像，包括人群特征和痛点",
       "expected": "gtm-icp-profiler",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "api-designer"
     },
     {
       "query": "做一份B2B客户画像卡片，描述他们的行为习惯、购买动机和触达渠道",
@@ -914,7 +920,8 @@
     {
       "query": "Facebook上要投一款保温杯，帮我写三版不同角度的广告文案做A/B测试",
       "expected": "mkt-ad-creative",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "analytics"
     },
     {
       "query": "TikTok短视频广告需要创意概念方向，产品是给年轻人的便携榨汁机",
@@ -1022,7 +1029,8 @@
     {
       "query": "落地页转化率只有1.2%，帮我诊断问题并给出优化优先级清单",
       "expected": "mkt-cro-optimization",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "ab-test-setup"
     },
     {
       "query": "注册到付费的漏斗在第二步流失最严重，分析原因并设计A/B测试方案",
@@ -1103,7 +1111,8 @@
     {
       "query": "我们要给新品做全渠道营销推广，广告、邮件、社媒都涉及，不知道从哪开始，帮我整体规划",
       "expected": "mkt-main-hub",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "ask-matt"
     },
     {
       "query": "双十一大促想把广告投放、邮件序列和社媒内容串成一套营销工作流，帮我编排",
@@ -1238,7 +1247,8 @@
     {
       "query": "这条30秒带货视频播放量一直起不来，帮我分析脚本结构和节奏问题在哪",
       "expected": "bm-viral-video-analyzer",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "battlecard-library"
     },
     {
       "query": "想在TikTok做一条耳机测评，帮我设计前3秒钩子和整体分镜节奏",
@@ -1724,7 +1734,8 @@
     {
       "query": "帮我把这款蓝牙音箱在亚马逊、eBay和Walmart上的价格拉出来对比，顺便看下最近一个月的趋势",
       "expected": "so-ecommerce-price-monitor",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "accio-mcp-cli"
     },
     {
       "query": "竞品在eBay降了8%，我想知道我们同款产品在各平台的定价是不是偏高了",
@@ -1805,7 +1816,8 @@
     {
       "query": "刚才脚本改坏了，帮我把main.py恢复到半小时前的版本",
       "expected": "file-history-manager",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "git-guardrails-claude-code"
     },
     {
       "query": "这个配置文件被覆盖了，我想看看它最近的修改历史，哪次改的什么内容",
@@ -1832,7 +1844,8 @@
     {
       "query": "扫描件合同里有些字被 OCR 识别错了，我想按“甲方签字”这类标记片段把正文切开",
       "expected": "kee-anchor-based-text-splitter",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "markdown-to-html"
     },
     {
       "query": "这份带【章节】标记的长文档需要严格按标记位置分段，原文一个字符都不能改动",
@@ -1886,7 +1899,8 @@
     {
       "query": "把这本运筹学教材的内容提取成结构化知识条目，要求互斥且不遗漏，供后续建库",
       "expected": "kee-mece-knowledge-extractor",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "langchain-architecture"
     },
     {
       "query": "需要把一批行业白皮书转成带来源定位的知识单元 JSON，每条都能追溯出自哪一段",
@@ -2048,7 +2062,8 @@
     {
       "query": "我想把一套重复用了很多次的工作流沉淀成 skill，要求先跑 Iron Law 测试再发布",
       "expected": "lute-skills-creator",
-      "kind": "positive"
+      "kind": "hard_negative",
+      "avoid": "generate-daily-project-report"
     },
     {
       "query": "帮我设计一个处理 CSV 导入的 skill，description 要写成路由触发器而不是功能摘要",
@@ -2206,6 +2221,4531 @@
       "expected": "da-voc-sentiment-analyzer",
       "kind": "hard_negative",
       "avoid": "com-knowledge-extractor"
+    },
+    {
+      "query": "help me with A/B test",
+      "expected": "ab-test-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做A/B测试，怎么入手",
+      "expected": "ab-test-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on A/B test",
+      "expected": "ab-test-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "A/B测试 这件事帮我看看",
+      "expected": "ab-test-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach A/B test",
+      "expected": "ab-test-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下MCP命令行网关",
+      "expected": "accio-mcp-cli",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做MCP命令行网关，怎么入手",
+      "expected": "accio-mcp-cli",
+      "kind": "positive"
+    },
+    {
+      "query": "MCP命令行网关 这件事帮我看看",
+      "expected": "accio-mcp-cli",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做MCP命令行网关，给个方案",
+      "expected": "accio-mcp-cli",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下亚马逊数据查询",
+      "expected": "alibaba-amazon-market-intel",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做亚马逊数据查询，怎么入手",
+      "expected": "alibaba-amazon-market-intel",
+      "kind": "positive"
+    },
+    {
+      "query": "亚马逊数据查询 这件事帮我看看",
+      "expected": "alibaba-amazon-market-intel",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做亚马逊数据查询，给个方案",
+      "expected": "alibaba-amazon-market-intel",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with aliexpress supplier evaluator",
+      "expected": "aliexpress-supplier-evaluator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下速卖通供应商评估器",
+      "expected": "aliexpress-supplier-evaluator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on aliexpress supplier evaluator",
+      "expected": "aliexpress-supplier-evaluator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做速卖通供应商评估器，怎么入手",
+      "expected": "aliexpress-supplier-evaluator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach aliexpress supplier evaluator",
+      "expected": "aliexpress-supplier-evaluator",
+      "kind": "positive"
+    },
+    {
+      "query": "速卖通供应商评估器 这件事帮我看看",
+      "expected": "aliexpress-supplier-evaluator",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with amazon-prelaunch-ad-budget",
+      "expected": "amazon-prelaunch-ad-budget",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on amazon-prelaunch-ad-budget",
+      "expected": "amazon-prelaunch-ad-budget",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach amazon-prelaunch-ad-budget",
+      "expected": "amazon-prelaunch-ad-budget",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with amazon-prelaunch-competitor-teardown",
+      "expected": "amazon-prelaunch-competitor-teardown",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on amazon-prelaunch-competitor-teardown",
+      "expected": "amazon-prelaunch-competitor-teardown",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach amazon-prelaunch-competitor-teardown",
+      "expected": "amazon-prelaunch-competitor-teardown",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with amazon prelaunch demand check",
+      "expected": "amazon-prelaunch-demand-check",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on amazon prelaunch demand check",
+      "expected": "amazon-prelaunch-demand-check",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach amazon prelaunch demand check",
+      "expected": "amazon-prelaunch-demand-check",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with amazon-prelaunch-demand-check",
+      "expected": "amazon-prelaunch-demand-check",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on amazon-prelaunch-demand-check",
+      "expected": "amazon-prelaunch-demand-check",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach amazon-prelaunch-demand-check",
+      "expected": "amazon-prelaunch-demand-check",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with amazon prelaunch demand mirror",
+      "expected": "amazon-prelaunch-demand-mirror",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on amazon prelaunch demand mirror",
+      "expected": "amazon-prelaunch-demand-mirror",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach amazon prelaunch demand mirror",
+      "expected": "amazon-prelaunch-demand-mirror",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with amazon-prelaunch-demand-mirror",
+      "expected": "amazon-prelaunch-demand-mirror",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on amazon-prelaunch-demand-mirror",
+      "expected": "amazon-prelaunch-demand-mirror",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach amazon-prelaunch-demand-mirror",
+      "expected": "amazon-prelaunch-demand-mirror",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with amazon prelaunch listing builder",
+      "expected": "amazon-prelaunch-listing-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on amazon prelaunch listing builder",
+      "expected": "amazon-prelaunch-listing-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach amazon prelaunch listing builder",
+      "expected": "amazon-prelaunch-listing-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with amazon-prelaunch-listing-builder",
+      "expected": "amazon-prelaunch-listing-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on amazon-prelaunch-listing-builder",
+      "expected": "amazon-prelaunch-listing-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach amazon-prelaunch-listing-builder",
+      "expected": "amazon-prelaunch-listing-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on looks cheap",
+      "expected": "amazon-prelaunch-margin-check",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with amazon-prelaunch-margin-check",
+      "expected": "amazon-prelaunch-margin-check",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on amazon-prelaunch-margin-check",
+      "expected": "amazon-prelaunch-margin-check",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach amazon-prelaunch-margin-check",
+      "expected": "amazon-prelaunch-margin-check",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with amazon prelaunch trend scout",
+      "expected": "amazon-prelaunch-trend-scout",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on amazon prelaunch trend scout",
+      "expected": "amazon-prelaunch-trend-scout",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach amazon prelaunch trend scout",
+      "expected": "amazon-prelaunch-trend-scout",
+      "kind": "positive"
+    },
+    {
+      "query": "Help me set up analytics tracking for our B2B SaaS product. We use GA4 and GTM. We need to track signups, feature usage, and upgrade events.",
+      "expected": "analytics",
+      "kind": "positive"
+    },
+    {
+      "query": "What UTM parameters should we use? We run ads on Google, Meta, and LinkedIn, plus send a weekly newsletter and post on LinkedIn organically.",
+      "expected": "analytics",
+      "kind": "positive"
+    },
+    {
+      "query": "our tracking seems broken — we're seeing duplicate events and our conversion numbers in GA4 don't match what our database shows. help?",
+      "expected": "analytics",
+      "kind": "positive"
+    },
+    {
+      "query": "We're launching an e-commerce store and need to set up tracking from scratch. What events do we absolutely need?",
+      "expected": "analytics",
+      "kind": "positive"
+    },
+    {
+      "query": "We need to make sure our tracking is GDPR compliant. We have European users and we're using GA4, Hotjar, and Facebook Pixel.",
+      "expected": "analytics",
+      "kind": "positive"
+    },
+    {
+      "query": "Help me set up tracking for our A/B test. We want to measure which version of our pricing page converts better.",
+      "expected": "analytics",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下接口契约设计",
+      "expected": "api-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with api designer",
+      "expected": "api-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做接口契约设计，怎么入手",
+      "expected": "api-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on api designer",
+      "expected": "api-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "接口契约设计 这件事帮我看看",
+      "expected": "api-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach api designer",
+      "expected": "api-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with ask matt",
+      "expected": "ask-matt",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下技能路由顾问",
+      "expected": "ask-matt",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on ask matt",
+      "expected": "ask-matt",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做技能路由顾问，怎么入手",
+      "expected": "ask-matt",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach ask matt",
+      "expected": "ask-matt",
+      "kind": "positive"
+    },
+    {
+      "query": "技能路由顾问 这件事帮我看看",
+      "expected": "ask-matt",
+      "kind": "positive"
+    },
+    {
+      "query": "Google Ads says we got 50 conversions last month, Meta says 40, GA4 says 60, and our CRM shows 35 closed deals. Which one is right? I need to know our real numbers before I set next quarter's budget.",
+      "expected": "attribution",
+      "kind": "positive"
+    },
+    {
+      "query": "Should we use first-touch or last-touch attribution? We're a B2B SaaS with a sales cycle that runs about two months and multiple people involved in each deal.",
+      "expected": "attribution",
+      "kind": "positive"
+    },
+    {
+      "query": "Our biggest conversion is a sales call people book through SavvyCal, but that happens on savvycal.com so PostHog loses the whole journey. How do we connect a booking back to where the visitor originally came from? We control the marketing site.",
+      "expected": "attribution",
+      "kind": "positive"
+    },
+    {
+      "query": "Meta says our retargeting campaign has a 6x ROAS so we keep scaling it, but revenue isn't really going up. What's going on?",
+      "expected": "attribution",
+      "kind": "positive"
+    },
+    {
+      "query": "Half of our conversions show up as 'direct' in analytics and a big chunk of the rest is branded search. Does that mean direct traffic is our best channel?",
+      "expected": "attribution",
+      "kind": "positive"
+    },
+    {
+      "query": "Can you set up GA4 and our event tracking plan so we can start measuring conversions? We don't have any analytics installed yet.",
+      "expected": "attribution",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with b2b payment terms optimizer",
+      "expected": "b2b-payment-terms-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on b2b payment terms optimizer",
+      "expected": "b2b-payment-terms-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach b2b payment terms optimizer",
+      "expected": "b2b-payment-terms-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with Trade Credit",
+      "expected": "b2b-payment-terms-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on Trade Credit",
+      "expected": "b2b-payment-terms-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach Trade Credit",
+      "expected": "b2b-payment-terms-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with battlecard library",
+      "expected": "battlecard-library",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on battlecard library",
+      "expected": "battlecard-library",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做竞品战卡库，怎么入手",
+      "expected": "battlecard-library",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach battlecard library",
+      "expected": "battlecard-library",
+      "kind": "positive"
+    },
+    {
+      "query": "竞品战卡库 这件事帮我看看",
+      "expected": "battlecard-library",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with brand governance os",
+      "expected": "brand-governance-os",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下品牌治理系统",
+      "expected": "brand-governance-os",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on brand governance os",
+      "expected": "brand-governance-os",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做品牌治理系统，怎么入手",
+      "expected": "brand-governance-os",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach brand governance os",
+      "expected": "brand-governance-os",
+      "kind": "positive"
+    },
+    {
+      "query": "品牌治理系统 这件事帮我看看",
+      "expected": "brand-governance-os",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with brand measurement dashboard",
+      "expected": "brand-measurement-dashboard",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下品牌健康度量仪表盘",
+      "expected": "brand-measurement-dashboard",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on brand measurement dashboard",
+      "expected": "brand-measurement-dashboard",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做品牌健康度量仪表盘，怎么入手",
+      "expected": "brand-measurement-dashboard",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach brand measurement dashboard",
+      "expected": "brand-measurement-dashboard",
+      "kind": "positive"
+    },
+    {
+      "query": "品牌健康度量仪表盘 这件事帮我看看",
+      "expected": "brand-measurement-dashboard",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with brand narrative playbook",
+      "expected": "brand-narrative-playbook",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下品牌叙事手册",
+      "expected": "brand-narrative-playbook",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on brand narrative playbook",
+      "expected": "brand-narrative-playbook",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做品牌叙事手册，怎么入手",
+      "expected": "brand-narrative-playbook",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach brand narrative playbook",
+      "expected": "brand-narrative-playbook",
+      "kind": "positive"
+    },
+    {
+      "query": "品牌叙事手册 这件事帮我看看",
+      "expected": "brand-narrative-playbook",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with buy now pay later setup",
+      "expected": "buy-now-pay-later-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下先买后付设置",
+      "expected": "buy-now-pay-later-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on buy now pay later setup",
+      "expected": "buy-now-pay-later-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做先买后付设置，怎么入手",
+      "expected": "buy-now-pay-later-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach buy now pay later setup",
+      "expected": "buy-now-pay-later-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "先买后付设置 这件事帮我看看",
+      "expected": "buy-now-pay-later-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下营销活动策划",
+      "expected": "campaign-planning",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做营销活动策划，怎么入手",
+      "expected": "campaign-planning",
+      "kind": "positive"
+    },
+    {
+      "query": "营销活动策划 这件事帮我看看",
+      "expected": "campaign-planning",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with cart abandonment recovery",
+      "expected": "cart-abandonment-recovery",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下客户生命周期与留存",
+      "expected": "cart-abandonment-recovery",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on cart abandonment recovery",
+      "expected": "cart-abandonment-recovery",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做客户生命周期与留存，怎么入手",
+      "expected": "cart-abandonment-recovery",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach cart abandonment recovery",
+      "expected": "cart-abandonment-recovery",
+      "kind": "positive"
+    },
+    {
+      "query": "客户生命周期与留存 这件事帮我看看",
+      "expected": "cart-abandonment-recovery",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下客户案例创作",
+      "expected": "case-studies",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做客户案例创作，怎么入手",
+      "expected": "case-studies",
+      "kind": "positive"
+    },
+    {
+      "query": "客户案例创作 这件事帮我看看",
+      "expected": "case-studies",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做跨渠道整合，怎么入手",
+      "expected": "channel-integration",
+      "kind": "positive"
+    },
+    {
+      "query": "跨渠道整合 这件事帮我看看",
+      "expected": "channel-integration",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做跨渠道整合，给个方案",
+      "expected": "channel-integration",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with chargeback dispute manager",
+      "expected": "chargeback-dispute-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下拒付与争议管理",
+      "expected": "chargeback-dispute-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on chargeback dispute manager",
+      "expected": "chargeback-dispute-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做拒付与争议管理，怎么入手",
+      "expected": "chargeback-dispute-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach chargeback dispute manager",
+      "expected": "chargeback-dispute-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "拒付与争议管理 这件事帮我看看",
+      "expected": "chargeback-dispute-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with checkout flow optimizer",
+      "expected": "checkout-flow-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下结账流程优化器",
+      "expected": "checkout-flow-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on checkout flow optimizer",
+      "expected": "checkout-flow-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做结账流程优化器，怎么入手",
+      "expected": "checkout-flow-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach checkout flow optimizer",
+      "expected": "checkout-flow-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "结账流程优化器 这件事帮我看看",
+      "expected": "checkout-flow-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下CI/CD 流水线",
+      "expected": "ci-cd-and-automation",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with automation",
+      "expected": "ci-cd-and-automation",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做CI/CD 流水线，怎么入手",
+      "expected": "ci-cd-and-automation",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on automation",
+      "expected": "ci-cd-and-automation",
+      "kind": "positive"
+    },
+    {
+      "query": "CI/CD 流水线 这件事帮我看看",
+      "expected": "ci-cd-and-automation",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach automation",
+      "expected": "ci-cd-and-automation",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下ClickHouse 架构",
+      "expected": "clickhouse-architecture-advisor",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with clickhouse-architecture-advisor",
+      "expected": "clickhouse-architecture-advisor",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做ClickHouse 架构，怎么入手",
+      "expected": "clickhouse-architecture-advisor",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on clickhouse-architecture-advisor",
+      "expected": "clickhouse-architecture-advisor",
+      "kind": "positive"
+    },
+    {
+      "query": "ClickHouse 架构 这件事帮我看看",
+      "expected": "clickhouse-architecture-advisor",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach clickhouse-architecture-advisor",
+      "expected": "clickhouse-architecture-advisor",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with co marketing governance",
+      "expected": "co-marketing-governance",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下联合营销治理",
+      "expected": "co-marketing-governance",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on co marketing governance",
+      "expected": "co-marketing-governance",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做联合营销治理，怎么入手",
+      "expected": "co-marketing-governance",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach co marketing governance",
+      "expected": "co-marketing-governance",
+      "kind": "positive"
+    },
+    {
+      "query": "联合营销治理 这件事帮我看看",
+      "expected": "co-marketing-governance",
+      "kind": "positive"
+    },
+    {
+      "query": "We make a project management tool for design agencies. Who should we look for as co-marketing partners?",
+      "expected": "co-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "We're partnering with a competitor — wait, not a competitor, a complementary CRM company. Help us brainstorm 5 campaign ideas we could run together.",
+      "expected": "co-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "Draft a cold outreach email to a potential co-marketing partner. They're a content management platform and we make a marketing analytics tool. Both serve B2B marketing teams.",
+      "expected": "co-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "We've identified 5 potential partners but only have time for one campaign this quarter. How should we pick?",
+      "expected": "co-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "Our partnership webinar with another SaaS company got 200 signups. How do we split the leads?",
+      "expected": "co-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "Our customer success team wants us to launch a referral program. Can you help us design one?",
+      "expected": "co-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with review since X",
+      "expected": "code-review",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on review since X",
+      "expected": "code-review",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做代码评审，怎么入手",
+      "expected": "code-review",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach review since X",
+      "expected": "code-review",
+      "kind": "positive"
+    },
+    {
+      "query": "代码评审 这件事帮我看看",
+      "expected": "code-review",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做代码评审，给个方案",
+      "expected": "code-review",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下代码库深模块设计",
+      "expected": "codebase-design",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做代码库深模块设计，怎么入手",
+      "expected": "codebase-design",
+      "kind": "positive"
+    },
+    {
+      "query": "代码库深模块设计 这件事帮我看看",
+      "expected": "codebase-design",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with competitor deep analysis",
+      "expected": "competitor-deep-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下竞品深度分析",
+      "expected": "competitor-deep-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on competitor deep analysis",
+      "expected": "competitor-deep-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做竞品深度分析，怎么入手",
+      "expected": "competitor-deep-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach competitor deep analysis",
+      "expected": "competitor-deep-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "竞品深度分析 这件事帮我看看",
+      "expected": "competitor-deep-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "Help me build a content strategy for our B2B SaaS product. We sell expense management software to finance teams at companies with 50-500 employees. We currently have no blog and want to start from scratch.",
+      "expected": "content-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "We have 200+ blog posts but traffic has been flat for a year. Our content feels random — no clear strategy. How do we fix this?",
+      "expected": "content-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "what kind of content should we be creating? we're a developer tool (API testing platform) and our audience is backend developers and QA engineers",
+      "expected": "content-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "How should we prioritize which content to create first? We have a list of 50 blog post ideas but limited resources — one content marketer writing 2 posts per week.",
+      "expected": "content-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "We want to build topical authority in 'employee engagement.' What does a content cluster look like for this topic?",
+      "expected": "content-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "Can you write a blog post about remote work best practices for our HR software blog?",
+      "expected": "content-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with coupon discount manager",
+      "expected": "coupon-discount-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下优惠券折扣管理器",
+      "expected": "coupon-discount-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on coupon discount manager",
+      "expected": "coupon-discount-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做优惠券折扣管理器，怎么入手",
+      "expected": "coupon-discount-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach coupon discount manager",
+      "expected": "coupon-discount-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "优惠券折扣管理器 这件事帮我看看",
+      "expected": "coupon-discount-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with create a website for my business",
+      "expected": "create-website",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on create a website for my business",
+      "expected": "create-website",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做创建网站，怎么入手",
+      "expected": "create-website",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach create a website for my business",
+      "expected": "create-website",
+      "kind": "positive"
+    },
+    {
+      "query": "创建网站 这件事帮我看看",
+      "expected": "create-website",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with build a landing page",
+      "expected": "create-website",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下危机公关手册",
+      "expected": "crisis-playbooks",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做危机公关手册，怎么入手",
+      "expected": "crisis-playbooks",
+      "kind": "positive"
+    },
+    {
+      "query": "危机公关手册 这件事帮我看看",
+      "expected": "crisis-playbooks",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做危机公关手册，给个方案",
+      "expected": "crisis-playbooks",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with customer ltv calculator",
+      "expected": "customer-ltv-calculator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下客户生命周期价值计算器",
+      "expected": "customer-ltv-calculator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on customer ltv calculator",
+      "expected": "customer-ltv-calculator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做客户生命周期价值计算器，怎么入手",
+      "expected": "customer-ltv-calculator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach customer ltv calculator",
+      "expected": "customer-ltv-calculator",
+      "kind": "positive"
+    },
+    {
+      "query": "客户生命周期价值计算器 这件事帮我看看",
+      "expected": "customer-ltv-calculator",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with customer retention automator",
+      "expected": "customer-retention-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下客户留存自动化器",
+      "expected": "customer-retention-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on customer retention automator",
+      "expected": "customer-retention-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做客户留存自动化器，怎么入手",
+      "expected": "customer-retention-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach customer retention automator",
+      "expected": "customer-retention-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "客户留存自动化器 这件事帮我看看",
+      "expected": "customer-retention-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with customer rfm analyzer",
+      "expected": "customer-rfm-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下客户RFM分析器",
+      "expected": "customer-rfm-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on customer rfm analyzer",
+      "expected": "customer-rfm-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做客户RFM分析器，怎么入手",
+      "expected": "customer-rfm-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach customer rfm analyzer",
+      "expected": "customer-rfm-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "客户RFM分析器 这件事帮我看看",
+      "expected": "customer-rfm-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with customer winback automator",
+      "expected": "customer-winback-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下客户赢回自动化",
+      "expected": "customer-winback-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on customer winback automator",
+      "expected": "customer-winback-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做客户赢回自动化，怎么入手",
+      "expected": "customer-winback-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach customer winback automator",
+      "expected": "customer-winback-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "客户赢回自动化 这件事帮我看看",
+      "expected": "customer-winback-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下数据上下文提取",
+      "expected": "data-context-extractor",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on Set up data analysis for our warehouse",
+      "expected": "data-context-extractor",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做数据上下文提取，怎么入手",
+      "expected": "data-context-extractor",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach Set up data analysis for our warehouse",
+      "expected": "data-context-extractor",
+      "kind": "positive"
+    },
+    {
+      "query": "数据上下文提取 这件事帮我看看",
+      "expected": "data-context-extractor",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下dbt 数据转换",
+      "expected": "dbt-transformation-patterns",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做dbt 数据转换，怎么入手",
+      "expected": "dbt-transformation-patterns",
+      "kind": "positive"
+    },
+    {
+      "query": "dbt 数据转换 这件事帮我看看",
+      "expected": "dbt-transformation-patterns",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做dbt 数据转换，给个方案",
+      "expected": "dbt-transformation-patterns",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with dcf valuation",
+      "expected": "dcf-valuation",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on dcf valuation",
+      "expected": "dcf-valuation",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做DCF估值，怎么入手",
+      "expected": "dcf-valuation",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach dcf valuation",
+      "expected": "dcf-valuation",
+      "kind": "positive"
+    },
+    {
+      "query": "DCF估值 这件事帮我看看",
+      "expected": "dcf-valuation",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做DCF估值，给个方案",
+      "expected": "dcf-valuation",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with diagnose",
+      "expected": "diagnosing-bugs",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Bug 诊断",
+      "expected": "diagnosing-bugs",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on diagnose",
+      "expected": "diagnosing-bugs",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Bug 诊断，怎么入手",
+      "expected": "diagnosing-bugs",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach diagnose",
+      "expected": "diagnosing-bugs",
+      "kind": "positive"
+    },
+    {
+      "query": "Bug 诊断 这件事帮我看看",
+      "expected": "diagnosing-bugs",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with discount promotion engine",
+      "expected": "discount-promotion-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下折扣促销引擎",
+      "expected": "discount-promotion-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on discount promotion engine",
+      "expected": "discount-promotion-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做折扣促销引擎，怎么入手",
+      "expected": "discount-promotion-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach discount promotion engine",
+      "expected": "discount-promotion-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "折扣促销引擎 这件事帮我看看",
+      "expected": "discount-promotion-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with No shared state between investigations",
+      "expected": "dispatching-parallel-agents",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on No shared state between investigations",
+      "expected": "dispatching-parallel-agents",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach No shared state between investigations",
+      "expected": "dispatching-parallel-agents",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with write a doc",
+      "expected": "doc-coauthoring",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下文档协同编辑",
+      "expected": "doc-coauthoring",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on write a doc",
+      "expected": "doc-coauthoring",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做文档协同编辑，怎么入手",
+      "expected": "doc-coauthoring",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach write a doc",
+      "expected": "doc-coauthoring",
+      "kind": "positive"
+    },
+    {
+      "query": "文档协同编辑 这件事帮我看看",
+      "expected": "doc-coauthoring",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做领域建模，怎么入手",
+      "expected": "domain-modeling",
+      "kind": "positive"
+    },
+    {
+      "query": "领域建模 这件事帮我看看",
+      "expected": "domain-modeling",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做领域建模，给个方案",
+      "expected": "domain-modeling",
+      "kind": "positive"
+    },
+    {
+      "query": "M05 领域模型与产品规格 这件事帮我看看",
+      "expected": "domain-modeling",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with dropshipping supplier integrator",
+      "expected": "dropshipping-supplier-integrator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下代发货供应商集成",
+      "expected": "dropshipping-supplier-integrator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on dropshipping supplier integrator",
+      "expected": "dropshipping-supplier-integrator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做代发货供应商集成，怎么入手",
+      "expected": "dropshipping-supplier-integrator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach dropshipping supplier integrator",
+      "expected": "dropshipping-supplier-integrator",
+      "kind": "positive"
+    },
+    {
+      "query": "代发货供应商集成 这件事帮我看看",
+      "expected": "dropshipping-supplier-integrator",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with dynamic pricing engine",
+      "expected": "dynamic-pricing-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下动态定价引擎",
+      "expected": "dynamic-pricing-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on dynamic pricing engine",
+      "expected": "dynamic-pricing-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做动态定价引擎，怎么入手",
+      "expected": "dynamic-pricing-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach dynamic pricing engine",
+      "expected": "dynamic-pricing-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "动态定价引擎 这件事帮我看看",
+      "expected": "dynamic-pricing-engine",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with ecommerce gdpr compliance",
+      "expected": "ecommerce-gdpr-compliance",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下电商 GDPR 合规管理",
+      "expected": "ecommerce-gdpr-compliance",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on ecommerce gdpr compliance",
+      "expected": "ecommerce-gdpr-compliance",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做电商 GDPR 合规管理，怎么入手",
+      "expected": "ecommerce-gdpr-compliance",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach ecommerce gdpr compliance",
+      "expected": "ecommerce-gdpr-compliance",
+      "kind": "positive"
+    },
+    {
+      "query": "电商 GDPR 合规管理 这件事帮我看看",
+      "expected": "ecommerce-gdpr-compliance",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下月度退货数据复盘",
+      "expected": "ecommerce-return-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做月度退货数据复盘，怎么入手",
+      "expected": "ecommerce-return-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "月度退货数据复盘 这件事帮我看看",
+      "expected": "ecommerce-return-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做月度退货数据复盘，给个方案",
+      "expected": "ecommerce-return-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下退货率异常排查",
+      "expected": "ecommerce-return-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做退货率异常排查，怎么入手",
+      "expected": "ecommerce-return-analysis",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做编辑运营，怎么入手",
+      "expected": "editorial-ops",
+      "kind": "positive"
+    },
+    {
+      "query": "编辑运营 这件事帮我看看",
+      "expected": "editorial-ops",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做编辑运营，给个方案",
+      "expected": "editorial-ops",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with executive briefing kit",
+      "expected": "executive-briefing-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下竞品高管简报套件",
+      "expected": "executive-briefing-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on executive briefing kit",
+      "expected": "executive-briefing-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做竞品高管简报套件，怎么入手",
+      "expected": "executive-briefing-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach executive briefing kit",
+      "expected": "executive-briefing-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "竞品高管简报套件 这件事帮我看看",
+      "expected": "executive-briefing-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with experience system blueprint",
+      "expected": "experience-system-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下品牌体验系统蓝图",
+      "expected": "experience-system-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on experience system blueprint",
+      "expected": "experience-system-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做品牌体验系统蓝图，怎么入手",
+      "expected": "experience-system-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach experience system blueprint",
+      "expected": "experience-system-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "品牌体验系统蓝图 这件事帮我看看",
+      "expected": "experience-system-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做分支收尾，怎么入手",
+      "expected": "finishing-a-development-branch",
+      "kind": "positive"
+    },
+    {
+      "query": "分支收尾 这件事帮我看看",
+      "expected": "finishing-a-development-branch",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做分支收尾，给个方案",
+      "expected": "finishing-a-development-branch",
+      "kind": "positive"
+    },
+    {
+      "query": "M10 发布、CI 与部署 这件事帮我看看",
+      "expected": "finishing-a-development-branch",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with freemium upgrade optimizer",
+      "expected": "freemium-upgrade-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下免费转付费转化优化",
+      "expected": "freemium-upgrade-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on freemium upgrade optimizer",
+      "expected": "freemium-upgrade-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做免费转付费转化优化，怎么入手",
+      "expected": "freemium-upgrade-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach freemium upgrade optimizer",
+      "expected": "freemium-upgrade-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "免费转付费转化优化 这件事帮我看看",
+      "expected": "freemium-upgrade-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下跑某个项目的每日日报 / 当日 AI 日报",
+      "expected": "generate-daily-project-report",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with generate daily project report",
+      "expected": "generate-daily-project-report",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做跑某个项目的每日日报 / 当日 AI 日报，怎么入手",
+      "expected": "generate-daily-project-report",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on generate daily project report",
+      "expected": "generate-daily-project-report",
+      "kind": "positive"
+    },
+    {
+      "query": "跑某个项目的每日日报 / 当日 AI 日报 这件事帮我看看",
+      "expected": "generate-daily-project-report",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach generate daily project report",
+      "expected": "generate-daily-project-report",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Git 操作护栏",
+      "expected": "git-guardrails-claude-code",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Git 操作护栏，怎么入手",
+      "expected": "git-guardrails-claude-code",
+      "kind": "positive"
+    },
+    {
+      "query": "Git 操作护栏 这件事帮我看看",
+      "expected": "git-guardrails-claude-code",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做Git 操作护栏，给个方案",
+      "expected": "git-guardrails-claude-code",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Git 分支与版本",
+      "expected": "git-workflow-and-versioning",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with git workflow",
+      "expected": "git-workflow-and-versioning",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Git 分支与版本，怎么入手",
+      "expected": "git-workflow-and-versioning",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on git workflow",
+      "expected": "git-workflow-and-versioning",
+      "kind": "positive"
+    },
+    {
+      "query": "Git 分支与版本 这件事帮我看看",
+      "expected": "git-workflow-and-versioning",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach git workflow",
+      "expected": "git-workflow-and-versioning",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with gem seeker",
+      "expected": "github-gem-seeker",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做找开源方案，怎么入手",
+      "expected": "github-gem-seeker",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on gem seeker",
+      "expected": "github-gem-seeker",
+      "kind": "positive"
+    },
+    {
+      "query": "找开源方案 这件事帮我看看",
+      "expected": "github-gem-seeker",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach gem seeker",
+      "expected": "github-gem-seeker",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做找开源方案，给个方案",
+      "expected": "github-gem-seeker",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with gmail assistant",
+      "expected": "gmail-assistant",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Gmail助手",
+      "expected": "gmail-assistant",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on gmail assistant",
+      "expected": "gmail-assistant",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Gmail助手，怎么入手",
+      "expected": "gmail-assistant",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach gmail assistant",
+      "expected": "gmail-assistant",
+      "kind": "positive"
+    },
+    {
+      "query": "Gmail助手 这件事帮我看看",
+      "expected": "gmail-assistant",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with google shopping feed optimizer",
+      "expected": "google-shopping-feed-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Google 购物信息源优化器",
+      "expected": "google-shopping-feed-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on google shopping feed optimizer",
+      "expected": "google-shopping-feed-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Google 购物信息源优化器，怎么入手",
+      "expected": "google-shopping-feed-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach google shopping feed optimizer",
+      "expected": "google-shopping-feed-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "Google 购物信息源优化器 这件事帮我看看",
+      "expected": "google-shopping-feed-optimizer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下设计 schema",
+      "expected": "graphql-architect",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with GraphQL",
+      "expected": "graphql-architect",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做设计 schema，怎么入手",
+      "expected": "graphql-architect",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on GraphQL",
+      "expected": "graphql-architect",
+      "kind": "positive"
+    },
+    {
+      "query": "设计 schema 这件事帮我看看",
+      "expected": "graphql-architect",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach GraphQL",
+      "expected": "graphql-architect",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with grill me",
+      "expected": "grill-me",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下方案访谈（转发）",
+      "expected": "grill-me",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on grill me",
+      "expected": "grill-me",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做方案访谈（转发），怎么入手",
+      "expected": "grill-me",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach grill me",
+      "expected": "grill-me",
+      "kind": "positive"
+    },
+    {
+      "query": "方案访谈（转发） 这件事帮我看看",
+      "expected": "grill-me",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with grill with docs",
+      "expected": "grill-with-docs",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做文档式访谈，怎么入手",
+      "expected": "grill-with-docs",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on grill with docs",
+      "expected": "grill-with-docs",
+      "kind": "positive"
+    },
+    {
+      "query": "文档式访谈 这件事帮我看看",
+      "expected": "grill-with-docs",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach grill with docs",
+      "expected": "grill-with-docs",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做文档式访谈，给个方案",
+      "expected": "grill-with-docs",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做无情访谈，怎么入手",
+      "expected": "grilling",
+      "kind": "positive"
+    },
+    {
+      "query": "无情访谈 这件事帮我看看",
+      "expected": "grilling",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做无情访谈，给个方案",
+      "expected": "grilling",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下M03 用户研究与问题定义",
+      "expected": "grilling",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做M03 用户研究与问题定义，怎么入手",
+      "expected": "grilling",
+      "kind": "positive"
+    },
+    {
+      "query": "M03 用户研究与问题定义 这件事帮我看看",
+      "expected": "grilling",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with handoff",
+      "expected": "handoff",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on handoff",
+      "expected": "handoff",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做会话交接，怎么入手",
+      "expected": "handoff",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach handoff",
+      "expected": "handoff",
+      "kind": "positive"
+    },
+    {
+      "query": "会话交接 这件事帮我看看",
+      "expected": "handoff",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做会话交接，给个方案",
+      "expected": "handoff",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with helpdesk order integration",
+      "expected": "helpdesk-order-integration",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下客服与订单系统集成",
+      "expected": "helpdesk-order-integration",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on helpdesk order integration",
+      "expected": "helpdesk-order-integration",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做客服与订单系统集成，怎么入手",
+      "expected": "helpdesk-order-integration",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach helpdesk order integration",
+      "expected": "helpdesk-order-integration",
+      "kind": "positive"
+    },
+    {
+      "query": "客服与订单系统集成 这件事帮我看看",
+      "expected": "helpdesk-order-integration",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with generate image",
+      "expected": "higgsfield-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on generate image",
+      "expected": "higgsfield-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做生成图片，怎么入手",
+      "expected": "higgsfield-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach generate image",
+      "expected": "higgsfield-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "生成图片 这件事帮我看看",
+      "expected": "higgsfield-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with generate video",
+      "expected": "higgsfield-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with implement",
+      "expected": "implement",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做规格实施，怎么入手",
+      "expected": "implement",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on implement",
+      "expected": "implement",
+      "kind": "positive"
+    },
+    {
+      "query": "规格实施 这件事帮我看看",
+      "expected": "implement",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach implement",
+      "expected": "implement",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做规格实施，给个方案",
+      "expected": "implement",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with improve codebase architecture",
+      "expected": "improve-codebase-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下架构深化扫描",
+      "expected": "improve-codebase-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on improve codebase architecture",
+      "expected": "improve-codebase-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做架构深化扫描，怎么入手",
+      "expected": "improve-codebase-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach improve codebase architecture",
+      "expected": "improve-codebase-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "架构深化扫描 这件事帮我看看",
+      "expected": "improve-codebase-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with influencer campaign manager",
+      "expected": "influencer-campaign-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下网红营销管理",
+      "expected": "influencer-campaign-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on influencer campaign manager",
+      "expected": "influencer-campaign-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做网红营销管理，怎么入手",
+      "expected": "influencer-campaign-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach influencer campaign manager",
+      "expected": "influencer-campaign-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "网红营销管理 这件事帮我看看",
+      "expected": "influencer-campaign-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "We want to sponsor a big YouTuber with 1M subs. Should we just pay their flat rate?",
+      "expected": "influencer-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "How do we make sure we can track ROI from podcast sponsorships?",
+      "expected": "influencer-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "We're just gifting free product to creators — no payment — so we don't need them to say #ad, right?",
+      "expected": "influencer-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "I want to build a long-term brand ambassador program for our DTC skincare brand, not just one-off posts.",
+      "expected": "influencer-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "This creator has 500k followers but I'm worried some are fake. How do I vet them before we pay?",
+      "expected": "influencer-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "Write me a word-for-word script for the influencer to read.",
+      "expected": "influencer-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with insights repository kit",
+      "expected": "insights-repository-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on insights repository kit",
+      "expected": "insights-repository-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做洞察库治理，怎么入手",
+      "expected": "insights-repository-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach insights repository kit",
+      "expected": "insights-repository-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "洞察库治理 这件事帮我看看",
+      "expected": "insights-repository-kit",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with internal comms",
+      "expected": "internal-comms",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on internal comms",
+      "expected": "internal-comms",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做内部沟通，怎么入手",
+      "expected": "internal-comms",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach internal comms",
+      "expected": "internal-comms",
+      "kind": "positive"
+    },
+    {
+      "query": "内部沟通 这件事帮我看看",
+      "expected": "internal-comms",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做内部沟通，给个方案",
+      "expected": "internal-comms",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with invoice generator",
+      "expected": "invoice-generator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on invoice generator",
+      "expected": "invoice-generator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做发票生成器，怎么入手",
+      "expected": "invoice-generator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach invoice generator",
+      "expected": "invoice-generator",
+      "kind": "positive"
+    },
+    {
+      "query": "发票生成器 这件事帮我看看",
+      "expected": "invoice-generator",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with invoice generation",
+      "expected": "invoice-generator",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with joint solution blueprint",
+      "expected": "joint-solution-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下联合方案蓝图",
+      "expected": "joint-solution-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on joint solution blueprint",
+      "expected": "joint-solution-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做联合方案蓝图，怎么入手",
+      "expected": "joint-solution-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach joint solution blueprint",
+      "expected": "joint-solution-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "联合方案蓝图 这件事帮我看看",
+      "expected": "joint-solution-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下LLM 工作流",
+      "expected": "langchain-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with LangChain",
+      "expected": "langchain-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做LLM 工作流，怎么入手",
+      "expected": "langchain-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on LangChain",
+      "expected": "langchain-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "LLM 工作流 这件事帮我看看",
+      "expected": "langchain-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach LangChain",
+      "expected": "langchain-architecture",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with lifecycle marketing automator",
+      "expected": "lifecycle-marketing-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下全生命周期营销自动化",
+      "expected": "lifecycle-marketing-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on lifecycle marketing automator",
+      "expected": "lifecycle-marketing-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做全生命周期营销自动化，怎么入手",
+      "expected": "lifecycle-marketing-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach lifecycle marketing automator",
+      "expected": "lifecycle-marketing-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "全生命周期营销自动化 这件事帮我看看",
+      "expected": "lifecycle-marketing-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with loyalty points designer",
+      "expected": "loyalty-points-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下忠诚度积分设计",
+      "expected": "loyalty-points-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on loyalty points designer",
+      "expected": "loyalty-points-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做忠诚度积分设计，怎么入手",
+      "expected": "loyalty-points-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach loyalty points designer",
+      "expected": "loyalty-points-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "忠诚度积分设计 这件事帮我看看",
+      "expected": "loyalty-points-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下markdown 转 html",
+      "expected": "markdown-to-html",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with pandoc",
+      "expected": "markdown-to-html",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做markdown 转 html，怎么入手",
+      "expected": "markdown-to-html",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on pandoc",
+      "expected": "markdown-to-html",
+      "kind": "positive"
+    },
+    {
+      "query": "markdown 转 html 这件事帮我看看",
+      "expected": "markdown-to-html",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach pandoc",
+      "expected": "markdown-to-html",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with market scenario modeler",
+      "expected": "market-scenario-modeler",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下市场情景建模（TAM/SAM/SOM）",
+      "expected": "market-scenario-modeler",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on market scenario modeler",
+      "expected": "market-scenario-modeler",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做市场情景建模（TAM/SAM/SOM），怎么入手",
+      "expected": "market-scenario-modeler",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach market scenario modeler",
+      "expected": "market-scenario-modeler",
+      "kind": "positive"
+    },
+    {
+      "query": "市场情景建模（TAM/SAM/SOM） 这件事帮我看看",
+      "expected": "market-scenario-modeler",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with market signal tracker",
+      "expected": "market-signal-tracker",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下市场信号追踪",
+      "expected": "market-signal-tracker",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on market signal tracker",
+      "expected": "market-signal-tracker",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做市场信号追踪，怎么入手",
+      "expected": "market-signal-tracker",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach market signal tracker",
+      "expected": "market-signal-tracker",
+      "kind": "positive"
+    },
+    {
+      "query": "市场信号追踪 这件事帮我看看",
+      "expected": "market-signal-tracker",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下市场可行性审查",
+      "expected": "market-viability-logic-auditor",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做市场可行性审查，怎么入手",
+      "expected": "market-viability-logic-auditor",
+      "kind": "positive"
+    },
+    {
+      "query": "市场可行性审查 这件事帮我看看",
+      "expected": "market-viability-logic-auditor",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做市场可行性审查，给个方案",
+      "expected": "market-viability-logic-auditor",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做营销创意，怎么入手",
+      "expected": "marketing-ideas",
+      "kind": "positive"
+    },
+    {
+      "query": "营销创意 这件事帮我看看",
+      "expected": "marketing-ideas",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做营销创意，给个方案",
+      "expected": "marketing-ideas",
+      "kind": "positive"
+    },
+    {
+      "query": "内容创作与营销 这件事帮我看看",
+      "expected": "marketing-ideas",
+      "kind": "positive"
+    },
+    {
+      "query": "How can I use psychology to increase conversions on our pricing page? We sell a B2B SaaS tool with three tiers ($29, $79, $199/month).",
+      "expected": "marketing-psychology",
+      "kind": "positive"
+    },
+    {
+      "query": "Explain the scarcity principle and how to use it ethically in SaaS marketing without being manipulative.",
+      "expected": "marketing-psychology",
+      "kind": "positive"
+    },
+    {
+      "query": "what psychological principles should I use to write better marketing copy?",
+      "expected": "marketing-psychology",
+      "kind": "positive"
+    },
+    {
+      "query": "I'm designing an onboarding flow and want to use behavioral psychology to increase activation. What models should I apply?",
+      "expected": "marketing-psychology",
+      "kind": "positive"
+    },
+    {
+      "query": "What's the psychology behind why free trials work better than freemium for some products?",
+      "expected": "marketing-psychology",
+      "kind": "positive"
+    },
+    {
+      "query": "Help me run an A/B test on which psychological principle works better for our CTA — scarcity vs social proof.",
+      "expected": "marketing-psychology",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with marketing roas analyzer",
+      "expected": "marketing-roas-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下营销ROAS分析",
+      "expected": "marketing-roas-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on marketing roas analyzer",
+      "expected": "marketing-roas-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做营销ROAS分析，怎么入手",
+      "expected": "marketing-roas-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach marketing roas analyzer",
+      "expected": "marketing-roas-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "营销ROAS分析 这件事帮我看看",
+      "expected": "marketing-roas-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做媒体资料库，怎么入手",
+      "expected": "media-database",
+      "kind": "positive"
+    },
+    {
+      "query": "媒体资料库 这件事帮我看看",
+      "expected": "media-database",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做媒体资料库，给个方案",
+      "expected": "media-database",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下公关信息框架",
+      "expected": "messaging-frameworks",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做公关信息框架，怎么入手",
+      "expected": "messaging-frameworks",
+      "kind": "positive"
+    },
+    {
+      "query": "公关信息框架 这件事帮我看看",
+      "expected": "messaging-frameworks",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做公关信息框架，给个方案",
+      "expected": "messaging-frameworks",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Shoehorn 结构迁移",
+      "expected": "migrate-to-shoehorn",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Shoehorn 结构迁移，怎么入手",
+      "expected": "migrate-to-shoehorn",
+      "kind": "positive"
+    },
+    {
+      "query": "Shoehorn 结构迁移 这件事帮我看看",
+      "expected": "migrate-to-shoehorn",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做Shoehorn 结构迁移，给个方案",
+      "expected": "migrate-to-shoehorn",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下M07 架构与垂直切片",
+      "expected": "migrate-to-shoehorn",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做M07 架构与垂直切片，怎么入手",
+      "expected": "migrate-to-shoehorn",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with multi currency checkout",
+      "expected": "multi-currency-checkout",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on multi currency checkout",
+      "expected": "multi-currency-checkout",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做多币种结账，怎么入手",
+      "expected": "multi-currency-checkout",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach multi currency checkout",
+      "expected": "multi-currency-checkout",
+      "kind": "positive"
+    },
+    {
+      "query": "多币种结账 这件事帮我看看",
+      "expected": "multi-currency-checkout",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with multi currency",
+      "expected": "multi-currency-checkout",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with multi location order router",
+      "expected": "multi-location-order-router",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下多仓库订单路由",
+      "expected": "multi-location-order-router",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on multi location order router",
+      "expected": "multi-location-order-router",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做多仓库订单路由，怎么入手",
+      "expected": "multi-location-order-router",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach multi location order router",
+      "expected": "multi-location-order-router",
+      "kind": "positive"
+    },
+    {
+      "query": "多仓库订单路由 这件事帮我看看",
+      "expected": "multi-location-order-router",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下多渠道库存同步",
+      "expected": "multichannel-inventory-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做多渠道库存同步，怎么入手",
+      "expected": "multichannel-inventory-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on multi-channel selling",
+      "expected": "multichannel-inventory-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "多渠道库存同步 这件事帮我看看",
+      "expected": "multichannel-inventory-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach multi-channel selling",
+      "expected": "multichannel-inventory-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下可观测性埋点",
+      "expected": "observability-and-instrumentation",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with observability",
+      "expected": "observability-and-instrumentation",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做可观测性埋点，怎么入手",
+      "expected": "observability-and-instrumentation",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on observability",
+      "expected": "observability-and-instrumentation",
+      "kind": "positive"
+    },
+    {
+      "query": "可观测性埋点 这件事帮我看看",
+      "expected": "observability-and-instrumentation",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach observability",
+      "expected": "observability-and-instrumentation",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with org chart",
+      "expected": "org-structure-research",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下调研组织架构",
+      "expected": "org-structure-research",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on org chart",
+      "expected": "org-structure-research",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做调研组织架构，怎么入手",
+      "expected": "org-structure-research",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach org chart",
+      "expected": "org-structure-research",
+      "kind": "positive"
+    },
+    {
+      "query": "调研组织架构 这件事帮我看看",
+      "expected": "org-structure-research",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with participant operations hub",
+      "expected": "participant-operations-hub",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下调研参与者运营",
+      "expected": "participant-operations-hub",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on participant operations hub",
+      "expected": "participant-operations-hub",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做调研参与者运营，怎么入手",
+      "expected": "participant-operations-hub",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach participant operations hub",
+      "expected": "participant-operations-hub",
+      "kind": "positive"
+    },
+    {
+      "query": "调研参与者运营 这件事帮我看看",
+      "expected": "participant-operations-hub",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with partner ecosystem map",
+      "expected": "partner-ecosystem-map",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下伙伴生态地图",
+      "expected": "partner-ecosystem-map",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on partner ecosystem map",
+      "expected": "partner-ecosystem-map",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做伙伴生态地图，怎么入手",
+      "expected": "partner-ecosystem-map",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach partner ecosystem map",
+      "expected": "partner-ecosystem-map",
+      "kind": "positive"
+    },
+    {
+      "query": "伙伴生态地图 这件事帮我看看",
+      "expected": "partner-ecosystem-map",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with partner revenue desk",
+      "expected": "partner-revenue-desk",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on partner revenue desk",
+      "expected": "partner-revenue-desk",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做伙伴营收台，怎么入手",
+      "expected": "partner-revenue-desk",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach partner revenue desk",
+      "expected": "partner-revenue-desk",
+      "kind": "positive"
+    },
+    {
+      "query": "伙伴营收台 这件事帮我看看",
+      "expected": "partner-revenue-desk",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下仓库定时增量巡检",
+      "expected": "patrol-incremental-repo-drift",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with patrol incremental repo drift",
+      "expected": "patrol-incremental-repo-drift",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做仓库定时增量巡检，怎么入手",
+      "expected": "patrol-incremental-repo-drift",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on patrol incremental repo drift",
+      "expected": "patrol-incremental-repo-drift",
+      "kind": "positive"
+    },
+    {
+      "query": "仓库定时增量巡检 这件事帮我看看",
+      "expected": "patrol-incremental-repo-drift",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach patrol incremental repo drift",
+      "expected": "patrol-incremental-repo-drift",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with payment fraud detector",
+      "expected": "payment-fraud-detector",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下支付欺诈检测器",
+      "expected": "payment-fraud-detector",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on payment fraud detector",
+      "expected": "payment-fraud-detector",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做支付欺诈检测器，怎么入手",
+      "expected": "payment-fraud-detector",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach payment fraud detector",
+      "expected": "payment-fraud-detector",
+      "kind": "positive"
+    },
+    {
+      "query": "支付欺诈检测器 这件事帮我看看",
+      "expected": "payment-fraud-detector",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with people",
+      "expected": "people-research",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下人物背景调研",
+      "expected": "people-research",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on people",
+      "expected": "people-research",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做人物背景调研，怎么入手",
+      "expected": "people-research",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach people",
+      "expected": "people-research",
+      "kind": "positive"
+    },
+    {
+      "query": "人物背景调研 这件事帮我看看",
+      "expected": "people-research",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with PostgreSQL",
+      "expected": "postgres",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做索引优化，怎么入手",
+      "expected": "postgres",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on PostgreSQL",
+      "expected": "postgres",
+      "kind": "positive"
+    },
+    {
+      "query": "索引优化 这件事帮我看看",
+      "expected": "postgres",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach PostgreSQL",
+      "expected": "postgres",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做索引优化，给个方案",
+      "expected": "postgres",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with launch new product",
+      "expected": "product-launch-planner",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做新品发布，怎么入手",
+      "expected": "product-launch-planner",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on launch new product",
+      "expected": "product-launch-planner",
+      "kind": "positive"
+    },
+    {
+      "query": "新品发布 这件事帮我看看",
+      "expected": "product-launch-planner",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach launch new product",
+      "expected": "product-launch-planner",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做新品发布，给个方案",
+      "expected": "product-launch-planner",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with product marketing brief",
+      "expected": "product-marketing-brief",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下产品营销简报",
+      "expected": "product-marketing-brief",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on product marketing brief",
+      "expected": "product-marketing-brief",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做产品营销简报，怎么入手",
+      "expected": "product-marketing-brief",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach product marketing brief",
+      "expected": "product-marketing-brief",
+      "kind": "positive"
+    },
+    {
+      "query": "产品营销简报 这件事帮我看看",
+      "expected": "product-marketing-brief",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下产品营销背景",
+      "expected": "product-marketing-context",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做产品营销背景，怎么入手",
+      "expected": "product-marketing-context",
+      "kind": "positive"
+    },
+    {
+      "query": "产品营销背景 这件事帮我看看",
+      "expected": "product-marketing-context",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做产品营销背景，给个方案",
+      "expected": "product-marketing-context",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with product review intelligence collector",
+      "expected": "product-review-intelligence-collector",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on product review intelligence collector",
+      "expected": "product-review-intelligence-collector",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach product review intelligence collector",
+      "expected": "product-review-intelligence-collector",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with collect product reviews",
+      "expected": "product-review-intelligence-collector",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on collect product reviews",
+      "expected": "product-review-intelligence-collector",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach collect product reviews",
+      "expected": "product-review-intelligence-collector",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下产品供应商寻源",
+      "expected": "product-supplier-sourcing",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做产品供应商寻源，怎么入手",
+      "expected": "product-supplier-sourcing",
+      "kind": "positive"
+    },
+    {
+      "query": "产品供应商寻源 这件事帮我看看",
+      "expected": "product-supplier-sourcing",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做产品供应商寻源，给个方案",
+      "expected": "product-supplier-sourcing",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with programmatic seo strategist",
+      "expected": "programmatic-seo-strategist",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下程序化SEO策略",
+      "expected": "programmatic-seo-strategist",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on programmatic seo strategist",
+      "expected": "programmatic-seo-strategist",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做程序化SEO策略，怎么入手",
+      "expected": "programmatic-seo-strategist",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach programmatic seo strategist",
+      "expected": "programmatic-seo-strategist",
+      "kind": "positive"
+    },
+    {
+      "query": "程序化SEO策略 这件事帮我看看",
+      "expected": "programmatic-seo-strategist",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with Set up Prometheus monitoring",
+      "expected": "prometheus-configuration",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Prometheus 配置",
+      "expected": "prometheus-configuration",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on Set up Prometheus monitoring",
+      "expected": "prometheus-configuration",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Prometheus 配置，怎么入手",
+      "expected": "prometheus-configuration",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach Set up Prometheus monitoring",
+      "expected": "prometheus-configuration",
+      "kind": "positive"
+    },
+    {
+      "query": "Prometheus 配置 这件事帮我看看",
+      "expected": "prometheus-configuration",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with What should this look like?",
+      "expected": "prototype",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on What should this look like?",
+      "expected": "prototype",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做一次性原型，怎么入手",
+      "expected": "prototype",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach What should this look like?",
+      "expected": "prototype",
+      "kind": "positive"
+    },
+    {
+      "query": "一次性原型 这件事帮我看看",
+      "expected": "prototype",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做一次性原型，给个方案",
+      "expected": "prototype",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with refactor",
+      "expected": "refactor",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on refactor",
+      "expected": "refactor",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做代码重构，怎么入手",
+      "expected": "refactor",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach refactor",
+      "expected": "refactor",
+      "kind": "positive"
+    },
+    {
+      "query": "代码重构 这件事帮我看看",
+      "expected": "refactor",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with referral program builder",
+      "expected": "referral-program-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下推荐计划搭建",
+      "expected": "referral-program-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on referral program builder",
+      "expected": "referral-program-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做推荐计划搭建，怎么入手",
+      "expected": "referral-program-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach referral program builder",
+      "expected": "referral-program-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "推荐计划搭建 这件事帮我看看",
+      "expected": "referral-program-builder",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with research brief blueprint",
+      "expected": "research-brief-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下调研简报蓝图",
+      "expected": "research-brief-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on research brief blueprint",
+      "expected": "research-brief-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做调研简报蓝图，怎么入手",
+      "expected": "research-brief-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach research brief blueprint",
+      "expected": "research-brief-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "调研简报蓝图 这件事帮我看看",
+      "expected": "research-brief-blueprint",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下合并冲突消解",
+      "expected": "resolving-merge-conflicts",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做合并冲突消解，怎么入手",
+      "expected": "resolving-merge-conflicts",
+      "kind": "positive"
+    },
+    {
+      "query": "合并冲突消解 这件事帮我看看",
+      "expected": "resolving-merge-conflicts",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做合并冲突消解，给个方案",
+      "expected": "resolving-merge-conflicts",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下M08 实现、TDD 与调试",
+      "expected": "resolving-merge-conflicts",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做M08 实现、TDD 与调试，怎么入手",
+      "expected": "resolving-merge-conflicts",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with return policy designer",
+      "expected": "return-policy-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下退货政策设计师",
+      "expected": "return-policy-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on return policy designer",
+      "expected": "return-policy-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做退货政策设计师，怎么入手",
+      "expected": "return-policy-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach return policy designer",
+      "expected": "return-policy-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "退货政策设计师 这件事帮我看看",
+      "expected": "return-policy-designer",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with returns exchange automator",
+      "expected": "returns-exchange-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下自动兑换处理",
+      "expected": "returns-exchange-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on returns exchange automator",
+      "expected": "returns-exchange-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做自动兑换处理，怎么入手",
+      "expected": "returns-exchange-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach returns exchange automator",
+      "expected": "returns-exchange-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "自动兑换处理 这件事帮我看看",
+      "expected": "returns-exchange-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with review analyst agent",
+      "expected": "review-analyst-agent",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on review analyst agent",
+      "expected": "review-analyst-agent",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach review analyst agent",
+      "expected": "review-analyst-agent",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on analyze reviews",
+      "expected": "review-analyst-agent",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach analyze reviews",
+      "expected": "review-analyst-agent",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with review request automator",
+      "expected": "review-request-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下评审请求自动处理",
+      "expected": "review-request-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on review request automator",
+      "expected": "review-request-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做评审请求自动处理，怎么入手",
+      "expected": "review-request-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach review request automator",
+      "expected": "review-request-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "评审请求自动处理 这件事帮我看看",
+      "expected": "review-request-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下销售谈判专家",
+      "expected": "sales-negotiator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做销售谈判专家，怎么入手",
+      "expected": "sales-negotiator",
+      "kind": "positive"
+    },
+    {
+      "query": "销售谈判专家 这件事帮我看看",
+      "expected": "sales-negotiator",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做销售谈判专家，给个方案",
+      "expected": "sales-negotiator",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with sales tax vat automator",
+      "expected": "sales-tax-vat-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下销售税与增值税自动化工具",
+      "expected": "sales-tax-vat-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on sales tax vat automator",
+      "expected": "sales-tax-vat-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做销售税与增值税自动化工具，怎么入手",
+      "expected": "sales-tax-vat-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach sales tax vat automator",
+      "expected": "sales-tax-vat-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "销售税与增值税自动化工具 这件事帮我看看",
+      "expected": "sales-tax-vat-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做练习脚手架，怎么入手",
+      "expected": "scaffold-exercises",
+      "kind": "positive"
+    },
+    {
+      "query": "练习脚手架 这件事帮我看看",
+      "expected": "scaffold-exercises",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做练习脚手架，给个方案",
+      "expected": "scaffold-exercises",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with seasonal campaign automator",
+      "expected": "seasonal-campaign-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下季节性活动自动化",
+      "expected": "seasonal-campaign-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on seasonal campaign automator",
+      "expected": "seasonal-campaign-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做季节性活动自动化，怎么入手",
+      "expected": "seasonal-campaign-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach seasonal campaign automator",
+      "expected": "seasonal-campaign-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "季节性活动自动化 这件事帮我看看",
+      "expected": "seasonal-campaign-automator",
+      "kind": "positive"
+    },
+    {
+      "query": "Agent 管理与基建 这件事帮我看看",
+      "expected": "self-improvement",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做Agent 管理与基建，给个方案",
+      "expected": "self-improvement",
+      "kind": "positive"
+    },
+    {
+      "query": "capture this error learning into the daily self-improvement diary",
+      "expected": "self-improvement",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with seo keyword research",
+      "expected": "seo-keyword-research",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下SEO关键词研究",
+      "expected": "seo-keyword-research",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on seo keyword research",
+      "expected": "seo-keyword-research",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做SEO关键词研究，怎么入手",
+      "expected": "seo-keyword-research",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach seo keyword research",
+      "expected": "seo-keyword-research",
+      "kind": "positive"
+    },
+    {
+      "query": "SEO关键词研究 这件事帮我看看",
+      "expected": "seo-keyword-research",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下SEO 内容写作",
+      "expected": "seo-writing",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做SEO 内容写作，怎么入手",
+      "expected": "seo-writing",
+      "kind": "positive"
+    },
+    {
+      "query": "SEO 内容写作 这件事帮我看看",
+      "expected": "seo-writing",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with serp ranking analyzer",
+      "expected": "serp-ranking-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下搜索结果排名分析",
+      "expected": "serp-ranking-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on serp ranking analyzer",
+      "expected": "serp-ranking-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做搜索结果排名分析，怎么入手",
+      "expected": "serp-ranking-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach serp ranking analyzer",
+      "expected": "serp-ranking-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "搜索结果排名分析 这件事帮我看看",
+      "expected": "serp-ranking-analyzer",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with setup matt pocock skills",
+      "expected": "setup-matt-pocock-skills",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下技能集仓库接线",
+      "expected": "setup-matt-pocock-skills",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on setup matt pocock skills",
+      "expected": "setup-matt-pocock-skills",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做技能集仓库接线，怎么入手",
+      "expected": "setup-matt-pocock-skills",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach setup matt pocock skills",
+      "expected": "setup-matt-pocock-skills",
+      "kind": "positive"
+    },
+    {
+      "query": "技能集仓库接线 这件事帮我看看",
+      "expected": "setup-matt-pocock-skills",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Pre-commit 配置",
+      "expected": "setup-pre-commit",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Pre-commit 配置，怎么入手",
+      "expected": "setup-pre-commit",
+      "kind": "positive"
+    },
+    {
+      "query": "Pre-commit 配置 这件事帮我看看",
+      "expected": "setup-pre-commit",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做Pre-commit 配置，给个方案",
+      "expected": "setup-pre-commit",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with Define service reliability targets",
+      "expected": "slo-implementation",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下SLO 与错误预算",
+      "expected": "slo-implementation",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on Define service reliability targets",
+      "expected": "slo-implementation",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做SLO 与错误预算，怎么入手",
+      "expected": "slo-implementation",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach Define service reliability targets",
+      "expected": "slo-implementation",
+      "kind": "positive"
+    },
+    {
+      "query": "SLO 与错误预算 这件事帮我看看",
+      "expected": "slo-implementation",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with social commerce sync",
+      "expected": "social-commerce-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下社交电商渠道同步",
+      "expected": "social-commerce-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on social commerce sync",
+      "expected": "social-commerce-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做社交电商渠道同步，怎么入手",
+      "expected": "social-commerce-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach social commerce sync",
+      "expected": "social-commerce-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "社交电商渠道同步 这件事帮我看看",
+      "expected": "social-commerce-sync",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with social media content creator",
+      "expected": "social-media-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下社交媒体内容创作者",
+      "expected": "social-media-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on social media content creator",
+      "expected": "social-media-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做社交媒体内容创作者，怎么入手",
+      "expected": "social-media-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach social media content creator",
+      "expected": "social-media-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "社交媒体内容创作者 这件事帮我看看",
+      "expected": "social-media-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with social graph",
+      "expected": "social-network-mapper",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on social graph",
+      "expected": "social-network-mapper",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做谁和谁互动，怎么入手",
+      "expected": "social-network-mapper",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach social graph",
+      "expected": "social-network-mapper",
+      "kind": "positive"
+    },
+    {
+      "query": "谁和谁互动 这件事帮我看看",
+      "expected": "social-network-mapper",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with relationship map",
+      "expected": "social-network-mapper",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Spark 优化",
+      "expected": "spark-optimization",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Spark 优化，怎么入手",
+      "expected": "spark-optimization",
+      "kind": "positive"
+    },
+    {
+      "query": "Spark 优化 这件事帮我看看",
+      "expected": "spark-optimization",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做Spark 优化，给个方案",
+      "expected": "spark-optimization",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with spec driven development",
+      "expected": "spec-driven-development",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下规格驱动开发",
+      "expected": "spec-driven-development",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on spec driven development",
+      "expected": "spec-driven-development",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做规格驱动开发，怎么入手",
+      "expected": "spec-driven-development",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach spec driven development",
+      "expected": "spec-driven-development",
+      "kind": "positive"
+    },
+    {
+      "query": "规格驱动开发 这件事帮我看看",
+      "expected": "spec-driven-development",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下跨方言 SQL 查询",
+      "expected": "sql-queries",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做跨方言 SQL 查询，怎么入手",
+      "expected": "sql-queries",
+      "kind": "positive"
+    },
+    {
+      "query": "跨方言 SQL 查询 这件事帮我看看",
+      "expected": "sql-queries",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做跨方言 SQL 查询，给个方案",
+      "expected": "sql-queries",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下停止 ste",
+      "expected": "ste",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with stop ste",
+      "expected": "ste",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做停止 ste，怎么入手",
+      "expected": "ste",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on stop ste",
+      "expected": "ste",
+      "kind": "positive"
+    },
+    {
+      "query": "停止 ste 这件事帮我看看",
+      "expected": "ste",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach stop ste",
+      "expected": "ste",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做故事化叙事，怎么入手",
+      "expected": "storytelling",
+      "kind": "positive"
+    },
+    {
+      "query": "故事化叙事 这件事帮我看看",
+      "expected": "storytelling",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做故事化叙事，给个方案",
+      "expected": "storytelling",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with supabase postgres best practices",
+      "expected": "supabase-postgres-best-practices",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Postgres 规范",
+      "expected": "supabase-postgres-best-practices",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on supabase postgres best practices",
+      "expected": "supabase-postgres-best-practices",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Postgres 规范，怎么入手",
+      "expected": "supabase-postgres-best-practices",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach supabase postgres best practices",
+      "expected": "supabase-postgres-best-practices",
+      "kind": "positive"
+    },
+    {
+      "query": "Postgres 规范 这件事帮我看看",
+      "expected": "supabase-postgres-best-practices",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下重建看板/重建 chart/推倒重建/全量清理 dashboard/重新组织看板",
+      "expected": "superset-chart-rebuild",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做重建看板/重建 chart/推倒重建/全量清理 dashboard/重新组织看板，怎么入手",
+      "expected": "superset-chart-rebuild",
+      "kind": "positive"
+    },
+    {
+      "query": "重建看板/重建 chart/推倒重建/全量清理 dashboard/重新组织看板 这件事帮我看看",
+      "expected": "superset-chart-rebuild",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with supplier performance manager",
+      "expected": "supplier-performance-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下供应商绩效管理",
+      "expected": "supplier-performance-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on supplier performance manager",
+      "expected": "supplier-performance-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做供应商绩效管理，怎么入手",
+      "expected": "supplier-performance-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach supplier performance manager",
+      "expected": "supplier-performance-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "供应商绩效管理 这件事帮我看看",
+      "expected": "supplier-performance-manager",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with tariff search",
+      "expected": "tariff-search",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下关税与HS编码查询",
+      "expected": "tariff-search",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on tariff search",
+      "expected": "tariff-search",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做关税与HS编码查询，怎么入手",
+      "expected": "tariff-search",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach tariff search",
+      "expected": "tariff-search",
+      "kind": "positive"
+    },
+    {
+      "query": "关税与HS编码查询 这件事帮我看看",
+      "expected": "tariff-search",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with red-green-refactor",
+      "expected": "tdd",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下TDD 测试先行",
+      "expected": "tdd",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on red-green-refactor",
+      "expected": "tdd",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做TDD 测试先行，怎么入手",
+      "expected": "tdd",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach red-green-refactor",
+      "expected": "tdd",
+      "kind": "positive"
+    },
+    {
+      "query": "TDD 测试先行 这件事帮我看看",
+      "expected": "tdd",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with teach",
+      "expected": "teach",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on teach",
+      "expected": "teach",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做概念教学，怎么入手",
+      "expected": "teach",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach teach",
+      "expected": "teach",
+      "kind": "positive"
+    },
+    {
+      "query": "概念教学 这件事帮我看看",
+      "expected": "teach",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做概念教学，给个方案",
+      "expected": "teach",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下思想领导力内容",
+      "expected": "thought-leadership",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做思想领导力内容，怎么入手",
+      "expected": "thought-leadership",
+      "kind": "positive"
+    },
+    {
+      "query": "思想领导力内容 这件事帮我看看",
+      "expected": "thought-leadership",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with tiktok ads strategy",
+      "expected": "tiktok-ads-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下TikTok广告策略",
+      "expected": "tiktok-ads-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on tiktok ads strategy",
+      "expected": "tiktok-ads-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做TikTok广告策略，怎么入手",
+      "expected": "tiktok-ads-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach tiktok ads strategy",
+      "expected": "tiktok-ads-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "TikTok广告策略 这件事帮我看看",
+      "expected": "tiktok-ads-strategy",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with tiktok shop setup",
+      "expected": "tiktok-shop-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下TikTok店铺设置",
+      "expected": "tiktok-shop-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on tiktok shop setup",
+      "expected": "tiktok-shop-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做TikTok店铺设置，怎么入手",
+      "expected": "tiktok-shop-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach tiktok shop setup",
+      "expected": "tiktok-shop-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "TikTok店铺设置 这件事帮我看看",
+      "expected": "tiktok-shop-setup",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with to questionnaire",
+      "expected": "to-questionnaire",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on to questionnaire",
+      "expected": "to-questionnaire",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做访谈转问卷，怎么入手",
+      "expected": "to-questionnaire",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach to questionnaire",
+      "expected": "to-questionnaire",
+      "kind": "positive"
+    },
+    {
+      "query": "访谈转问卷 这件事帮我看看",
+      "expected": "to-questionnaire",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做访谈转问卷，给个方案",
+      "expected": "to-questionnaire",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with to spec",
+      "expected": "to-spec",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on to spec",
+      "expected": "to-spec",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做对话转规格，怎么入手",
+      "expected": "to-spec",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach to spec",
+      "expected": "to-spec",
+      "kind": "positive"
+    },
+    {
+      "query": "对话转规格 这件事帮我看看",
+      "expected": "to-spec",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做对话转规格，给个方案",
+      "expected": "to-spec",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with to tickets",
+      "expected": "to-tickets",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下规格转任务卡",
+      "expected": "to-tickets",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on to tickets",
+      "expected": "to-tickets",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做规格转任务卡，怎么入手",
+      "expected": "to-tickets",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach to tickets",
+      "expected": "to-tickets",
+      "kind": "positive"
+    },
+    {
+      "query": "规格转任务卡 这件事帮我看看",
+      "expected": "to-tickets",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with triage",
+      "expected": "triage",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Issue 分诊",
+      "expected": "triage",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on triage",
+      "expected": "triage",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Issue 分诊，怎么入手",
+      "expected": "triage",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach triage",
+      "expected": "triage",
+      "kind": "positive"
+    },
+    {
+      "query": "Issue 分诊 这件事帮我看看",
+      "expected": "triage",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做完工前取证，怎么入手",
+      "expected": "verification-before-completion",
+      "kind": "positive"
+    },
+    {
+      "query": "完工前取证 这件事帮我看看",
+      "expected": "verification-before-completion",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做完工前取证，给个方案",
+      "expected": "verification-before-completion",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with vibe marketing",
+      "expected": "vibe-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on vibe marketing",
+      "expected": "vibe-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做氛围营销，怎么入手",
+      "expected": "vibe-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach vibe marketing",
+      "expected": "vibe-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "氛围营销 这件事帮我看看",
+      "expected": "vibe-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with Vibe Coding",
+      "expected": "vibe-marketing",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with video prompt guide",
+      "expected": "video-prompt-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下视频生成指南",
+      "expected": "video-prompt-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on video prompt guide",
+      "expected": "video-prompt-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做视频生成指南，怎么入手",
+      "expected": "video-prompt-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach video prompt guide",
+      "expected": "video-prompt-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "视频生成指南 这件事帮我看看",
+      "expected": "video-prompt-guide",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下打标 API",
+      "expected": "voc-labeling-api-sop",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with voc labeling api sop",
+      "expected": "voc-labeling-api-sop",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做打标 API，怎么入手",
+      "expected": "voc-labeling-api-sop",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on voc labeling api sop",
+      "expected": "voc-labeling-api-sop",
+      "kind": "positive"
+    },
+    {
+      "query": "打标 API 这件事帮我看看",
+      "expected": "voc-labeling-api-sop",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach voc labeling api sop",
+      "expected": "voc-labeling-api-sop",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下VOC数据处理",
+      "expected": "voc-nlp-enrichment",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做VOC数据处理，怎么入手",
+      "expected": "voc-nlp-enrichment",
+      "kind": "positive"
+    },
+    {
+      "query": "VOC数据处理 这件事帮我看看",
+      "expected": "voc-nlp-enrichment",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做VOC数据处理，给个方案",
+      "expected": "voc-nlp-enrichment",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下客户声音分析",
+      "expected": "voc-nlp-enrichment",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做客户声音分析，怎么入手",
+      "expected": "voc-nlp-enrichment",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with wait what",
+      "expected": "wait-what",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做打断纠偏，怎么入手",
+      "expected": "wait-what",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on wait what",
+      "expected": "wait-what",
+      "kind": "positive"
+    },
+    {
+      "query": "打断纠偏 这件事帮我看看",
+      "expected": "wait-what",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach wait what",
+      "expected": "wait-what",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做打断纠偏，给个方案",
+      "expected": "wait-what",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with warehouse fulfillment workflow",
+      "expected": "warehouse-fulfillment-workflow",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下仓库发货工作流",
+      "expected": "warehouse-fulfillment-workflow",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on warehouse fulfillment workflow",
+      "expected": "warehouse-fulfillment-workflow",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做仓库发货工作流，怎么入手",
+      "expected": "warehouse-fulfillment-workflow",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach warehouse fulfillment workflow",
+      "expected": "warehouse-fulfillment-workflow",
+      "kind": "positive"
+    },
+    {
+      "query": "仓库发货工作流 这件事帮我看看",
+      "expected": "warehouse-fulfillment-workflow",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下网页性能审计",
+      "expected": "web-perf",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做网页性能审计，怎么入手",
+      "expected": "web-perf",
+      "kind": "positive"
+    },
+    {
+      "query": "网页性能审计 这件事帮我看看",
+      "expected": "web-perf",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做网页性能审计，给个方案",
+      "expected": "web-perf",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做网络研讨会，怎么入手",
+      "expected": "webinars",
+      "kind": "positive"
+    },
+    {
+      "query": "网络研讨会 这件事帮我看看",
+      "expected": "webinars",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做网络研讨会，给个方案",
+      "expected": "webinars",
+      "kind": "positive"
+    },
+    {
+      "query": "producing research-heavy whitepapers or technical guides that require structured argumentation and data",
+      "expected": "whitepapers",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我写一份行业白皮书",
+      "expected": "whitepapers",
+      "kind": "positive"
+    },
+    {
+      "query": "需要撰写一份带数据论证的技术白皮书",
+      "expected": "whitepapers",
+      "kind": "positive"
+    },
+    {
+      "query": "write a research-heavy whitepaper with structured argumentation",
+      "expected": "whitepapers",
+      "kind": "positive"
+    },
+    {
+      "query": "制作一份深度研究白皮书",
+      "expected": "whitepapers",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with win loss dataset",
+      "expected": "win-loss-dataset",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下赢单输单数据集",
+      "expected": "win-loss-dataset",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on win loss dataset",
+      "expected": "win-loss-dataset",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做赢单输单数据集，怎么入手",
+      "expected": "win-loss-dataset",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach win loss dataset",
+      "expected": "win-loss-dataset",
+      "kind": "positive"
+    },
+    {
+      "query": "赢单输单数据集 这件事帮我看看",
+      "expected": "win-loss-dataset",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下人类操作向导",
+      "expected": "wizard",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做人类操作向导，怎么入手",
+      "expected": "wizard",
+      "kind": "positive"
+    },
+    {
+      "query": "人类操作向导 这件事帮我看看",
+      "expected": "wizard",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做人类操作向导，给个方案",
+      "expected": "wizard",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下Agent 文档写作",
+      "expected": "writing-for-agents",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做Agent 文档写作，怎么入手",
+      "expected": "writing-for-agents",
+      "kind": "positive"
+    },
+    {
+      "query": "Agent 文档写作 这件事帮我看看",
+      "expected": "writing-for-agents",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做Agent 文档写作，给个方案",
+      "expected": "writing-for-agents",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下M13 复盘、Memory 与 Skill 演进",
+      "expected": "writing-for-agents",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做M13 复盘、Memory 与 Skill 演进，怎么入手",
+      "expected": "writing-for-agents",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下实施计划撰写",
+      "expected": "writing-plans",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做实施计划撰写，怎么入手",
+      "expected": "writing-plans",
+      "kind": "positive"
+    },
+    {
+      "query": "实施计划撰写 这件事帮我看看",
+      "expected": "writing-plans",
+      "kind": "positive"
+    },
+    {
+      "query": "最近要做实施计划撰写，给个方案",
+      "expected": "writing-plans",
+      "kind": "positive"
+    },
+    {
+      "query": "help me with xiaohongshu content creator",
+      "expected": "xiaohongshu-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "帮我处理一下小红书内容创作助手",
+      "expected": "xiaohongshu-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "I need to work on xiaohongshu content creator",
+      "expected": "xiaohongshu-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "我们需要做小红书内容创作助手，怎么入手",
+      "expected": "xiaohongshu-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "how should I approach xiaohongshu content creator",
+      "expected": "xiaohongshu-content-creator",
+      "kind": "positive"
+    },
+    {
+      "query": "小红书内容创作助手 这件事帮我看看",
+      "expected": "xiaohongshu-content-creator",
+      "kind": "positive"
     }
   ]
 }
