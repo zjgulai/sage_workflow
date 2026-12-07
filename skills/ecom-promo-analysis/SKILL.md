@@ -38,6 +38,36 @@ output_deliverables:
   - ROI计算与分析
   - 流量与转化分析
   - 活动优化建议
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    df:
+      type: string
+      minLength: 1
+  required:
+  - df
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 ## 何时使用 / When to Use

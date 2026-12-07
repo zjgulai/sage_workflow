@@ -94,6 +94,18 @@ export default function Diagnostic() {
               </div>
               <div className="label">{isEn ? "Mapped to Sanbao Experts" : "已归位 Sanbao 专家技能"}</div>
             </div>
+            <div className="stat-card">
+              <div className="val tabular-nums">
+                {diag.governance.executable_typed_contracts} / {diag.governance.executable_entrypoints}
+              </div>
+              <div className="label">{isEn ? "Executable S5 Strong Contracts" : "可执行技能 S5 强契约"}</div>
+            </div>
+            <div className="stat-card">
+              <div className="val tabular-nums">
+                {diag.governance.executable_eval_badges} / {diag.governance.executable_entrypoints}
+              </div>
+              <div className="label">{isEn ? "Executable Evidence Badges" : "可执行技能实证徽章"}</div>
+            </div>
           </div>
 
           <div className="detail-grid">

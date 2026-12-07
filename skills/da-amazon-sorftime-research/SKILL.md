@@ -16,6 +16,45 @@ compatibility:
   cursor: { status: "native" }
   gpt: { status: "bridge" }
   minimax: { status: "bridge" }
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    input_file:
+      type: string
+      minLength: 1
+    output_file:
+      type: string
+      minLength: 1
+    verbose:
+      type: boolean
+  required:
+  - input_file
+  - output_file
+  - verbose
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  - llm.openai-compatible
+  risk_level: medium
+  side_effects:
+  - external_provider_request
+  - local_file_write
+  approval_required: true
+  network_access: restricted
 ---
 
 # Amazon Sorftime Research

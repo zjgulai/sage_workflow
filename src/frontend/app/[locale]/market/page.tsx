@@ -22,7 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { api } from "@/lib/api";
-import { MarketSkillDetail, MarketSkillItem } from "@/lib/types";
+import { MarketCatalogResponse, MarketSkillDetail, MarketSkillItem } from "@/lib/types";
 import { DOMAIN_COLORS, COMPLEXITY_LABELS } from "@/lib/constants";
 import { useDebounce } from "@/lib/hooks";
 import { withLocale } from "@/lib/locale-path";
@@ -40,6 +40,7 @@ function MarketStorefrontContent() {
   const [sourceUrl, setSourceUrl] = useState("");
   const [catalogSha, setCatalogSha] = useState("");
   const [total, setTotal] = useState(0);
+  const [governance, setGovernance] = useState<MarketCatalogResponse["meta"]["governance"] | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -81,6 +82,7 @@ function MarketStorefrontContent() {
       setSourceUrl(resp.source_url || api.sanbaoMarketSourceUrl());
       setCatalogSha(resp.catalog_sha256 || "");
       setTotal(resp.meta?.total ?? (resp.data?.length || 0));
+      setGovernance(resp.meta?.governance || null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load market catalog");
     } finally {
@@ -163,6 +165,16 @@ function MarketStorefrontContent() {
           <div className="sb-source-meta tabular-nums">
             <span>协议: generic-skill-catalog-v1</span>
             <span>可安装: {total} Skills (100%)</span>
+            {governance && (
+              <span>
+                S5 强契约: {governance.typed_contracts}/{governance.executable_total} ({governance.typed_contract_pct}%)
+              </span>
+            )}
+            {governance && (
+              <span>
+                实证徽章: {governance.eval_badges}/{governance.executable_total} ({governance.eval_badge_pct}%)
+              </span>
+            )}
             {catalogSha && <span>指纹: {catalogSha.slice(0, 12)}</span>}
           </div>
         </div>

@@ -99,6 +99,10 @@ def test_home_diagnostics_returns_live_non_mock_metrics() -> None:
     assert body["total_skills"] == 249
     assert body["governance"]["sanbao_market_ready"] == 249
     assert body["governance"]["io_contract_complete"] == 249
+    assert body["governance"]["executable_entrypoints"] == 72
+    assert body["governance"]["executable_typed_contracts"] == 72
+    assert body["governance"]["executable_policy_classified"] == 72
+    assert body["governance"]["executable_eval_badges"] == 72
     assert len(body["radar"]) == 6
     assert len(body["heatmap"]["domains"]) >= 6
 
@@ -134,6 +138,21 @@ def test_sanbao_market_v2_catalog_fields_present() -> None:
         assert "routing_hit1" in badge
         assert isinstance(item.get("changelog"), list) and item["changelog"]
         assert item.get("min_sanbao_version")
+
+
+
+
+def test_sanbao_market_executable_governance_coverage_meta() -> None:
+    resp = client.get("/api/market/skills", params={"page_size": 10})
+    assert resp.status_code == 200
+    governance = resp.json()["meta"]["governance"]
+    assert governance["executable_total"] == 72
+    assert governance["typed_contracts"] == 72
+    assert governance["policy_classified"] == 72
+    assert governance["eval_badges"] == 72
+    assert governance["typed_contract_pct"] == 100.0
+    assert governance["policy_classified_pct"] == 100.0
+    assert governance["eval_badge_pct"] == 100.0
 
 
 def test_sanbao_market_v2_expert_bundle_contract() -> None:

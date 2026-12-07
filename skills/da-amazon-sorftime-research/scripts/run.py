@@ -8,10 +8,16 @@ Orchestrates the full data pipeline:
 
 import argparse
 import sys
+from pathlib import Path
 from typing import Optional
 
-from fetch_amazon_data import main as fetch_main, validate_data, DataFetchError
-from validate_data import validate_csv
+try:
+    from .fetch_amazon_data import main as fetch_main, validate_data, DataFetchError
+    from .validate_data import validate_csv
+except ImportError:  # direct `python scripts/run.py` CLI execution
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from fetch_amazon_data import main as fetch_main, validate_data, DataFetchError
+    from validate_data import validate_csv
 
 
 STD_FIELDS = ['asin', 'title', 'category', 'price', 'rating', 'review_count', 'bsr']

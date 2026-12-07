@@ -16,7 +16,7 @@ def test_execute_existing_deterministic_skill(runner):
     result = runner.execute("kee-anchor-based-text-splitter", {
         "content": "C1: Intro. C2: Methods.",
         "anchors": [{"text": "C1:"}, {"text": "C2:"}],
-    })
+    }, enforce_registry=False)
     assert result.status == "completed"
     assert "chunks" in result.output or "result" in result.output
 
@@ -34,14 +34,14 @@ def test_execute_semantic_bucketer(runner):
             {"id": "3", "tags": ["供应链", "库存"]},
         ],
         "threshold": 0.3,
-    })
+    }, enforce_registry=False)
     assert result.status == "completed"
 
 
 def test_execute_cross_border_selection(runner):
     result = runner.execute("cross-border-product-selection", {
         "asin_list": ["B0EXAMPLE1", "B0EXAMPLE2"],
-    })
+    }, enforce_registry=False)
     assert result.status == "completed"
 
 
@@ -53,6 +53,7 @@ def test_execute_chain(runner):
             "anchors": [{"text": "C1:"}, {"text": "C2:"}],
             "skus": [{"id": "1", "tags": ["A", "B"]}],
         },
+        enforce_registry=False,
     )
     assert len(results) == 2
     assert results[0].status == "completed"
@@ -90,7 +91,7 @@ def test_execute_supplier_evaluator(runner):
             "financial_stability": 6,
             "communication": 5,
         },
-    })
+    }, enforce_registry=False)
     assert result.status == "completed"
 
 
@@ -103,11 +104,40 @@ def test_registry_enforces_unknown_skill_blocked(runner):
     assert result.policy_verdict["reason"] == "unknown_skill"
 
 
-def test_registry_enforces_unclassified_default_fail_closed_skill_blocked(runner):
-    # bm-brand-voice-extractor has default_fail_closed runtime declarations
-    result = runner.execute("bm-brand-voice-extractor", {}, enforce_registry=True)
+def test_registry_enforces_unclassified_default_fail_closed_skill_blocked(tmp_path):
+    import yaml
+
+    reg_path = Path(SKILLS_ROOT).parent / "layout" / "skill_runtime_registry.yaml"
+    data = yaml.safe_load(reg_path.read_text(encoding="utf-8"))
+    entry = data["skills"]["bm-brand-voice-extractor"]
+    entry["runtime"]["declaration_sources"] = {
+        field: "default_fail_closed" for field in SkillRunner.REQUIRED_POLICY_FIELDS
+    }
+    custom_reg = tmp_path / "skill_runtime_registry.yaml"
+    custom_reg.write_text(yaml.safe_dump(data), encoding="utf-8")
+
+    drifted_runner = SkillRunner(skills_root=SKILLS_ROOT, registry_path=custom_reg)
+    result = drifted_runner.execute("bm-brand-voice-extractor", {}, enforce_registry=True)
     assert result.status == "blocked"
     assert result.policy_verdict["reason"] == "default_fail_closed"
+
+
+def test_registry_enforced_execution_accepts_legal_input_and_grants(runner):
+    result = runner.execute(
+        "kee-anchor-based-text-splitter",
+        {
+            "params": {
+                "content": "C1: Intro. C2: Methods.",
+                "anchors": [{"text": "C1:"}, {"text": "C2:"}],
+            }
+        },
+        enforce_registry=True,
+        approval_granted=True,
+        granted_tools={"filesystem.read", "filesystem.write"},
+        allow_side_effects={"local_file_write"},
+    )
+    assert result.status == "completed"
+    assert "chunks" in result.output
 
 
 def test_registry_enforces_approval_missing_blocked(runner):

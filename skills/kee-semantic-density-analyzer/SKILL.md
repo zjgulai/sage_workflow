@@ -19,6 +19,36 @@ compatibility:
     limitations: ["LLM 校准需外部 API 调用"]
   minimax:
     status: "bridge"
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    text:
+      type: string
+      minLength: 1
+  required:
+  - text
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 # Semantic Density Analyzer - 语义密度分析器

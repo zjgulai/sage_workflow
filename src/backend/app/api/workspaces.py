@@ -334,6 +334,7 @@ def execute_workflow(
             execution_skill_names,
             combined_input,
             timeout_seconds=60.0,
+            **runner.runtime_policy_grants(execution_skill_names),
         )
 
         for idx, (skill_name, exec_result) in enumerate(zip(execution_skill_names, chain_results)):

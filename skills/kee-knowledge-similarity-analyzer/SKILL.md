@@ -21,6 +21,36 @@ compatibility:
     limitations: ["需要嵌入模型 API"]
   minimax:
     status: "bridge"
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    sku:
+      type: object
+      additionalProperties: true
+  required:
+  - sku
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 # Knowledge Similarity Analyzer - 知识相似度分析器

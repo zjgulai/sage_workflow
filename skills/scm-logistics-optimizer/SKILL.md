@@ -43,6 +43,37 @@ output_deliverables:
   - 成本测算明细
   - 承运商推荐
   - 风险提示与预案
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    historical_data:
+      type: array
+      items:
+        type: object
+  required:
+  - historical_data
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 > 使用边界：它负责规划态物流决策，不负责运单状态持续追踪；如果输入是单号、承运商和节点轨迹，交给 `scm-logistics-tracker`。

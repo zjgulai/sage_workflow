@@ -46,8 +46,9 @@ export default function Roadmap() {
   const alignResolved = (align["already-in-lute"] || 0) + (align.governed || 0) + (align.resolved || 0);
   const alignPct = alignTotal > 0 ? Math.round((alignResolved / alignTotal) * 100) : 76;
 
+  const executableTotal = Math.max(diag?.governance.executable_entrypoints ?? 0, 1);
   const policyPct = diag
-    ? Math.round((diag.governance.policy_classified / Math.max(diag.total_skills, 1)) * 100)
+    ? Math.round((diag.governance.executable_policy_classified / executableTotal) * 100)
     : 5;
 
   const domains = diag?.heatmap.domains || [];
@@ -124,7 +125,7 @@ export default function Roadmap() {
                 <div className="roadmap-progress-label">
                   <strong>S5 显式 Runtime Policy 覆盖</strong>
                   <span className="tabular-nums">
-                    {diag?.governance.policy_classified ?? 4}/{diag?.total_skills ?? 81} ({policyPct}%)
+                    {diag?.governance.executable_policy_classified ?? 4}/{diag?.governance.executable_entrypoints ?? 72} ({policyPct}%)
                   </span>
                 </div>
                 <div className="roadmap-bar-track">

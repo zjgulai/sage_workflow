@@ -15,6 +15,55 @@ compatibility:
   minimax: { status: "bridge" }
 source_signals:
   - core_skills_library/跨境电商AI skills 日报20260602.md: claude-ecom value extraction
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    input_path:
+      type: string
+      minLength: 1
+    file_path:
+      type: string
+      minLength: 1
+    period_start:
+      type: string
+      minLength: 1
+    period_end:
+      type: string
+      minLength: 1
+    window_days:
+      type: integer
+    top_n:
+      type: integer
+    encoding:
+      type: string
+      minLength: 1
+  anyOf:
+  - required:
+    - input_path
+  - required:
+    - file_path
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 # E-Commerce Insights

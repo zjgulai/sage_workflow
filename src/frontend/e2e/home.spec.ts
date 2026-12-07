@@ -69,6 +69,8 @@ test.describe("Sage Store Workflow - E2E Smoke Tests", () => {
     await expect(page.locator("h1")).toContainText("Sanbao 官方技能市场");
     await expect(page.locator(".sb-source-url-code")).toContainText("/api/market/v1/skills.json");
     await expect(page.locator(".market-skill-card").first()).toBeVisible();
+    await expect(page.getByText(/S5 强契约: 72\/72 \(100(?:\.0)?%\)/)).toBeVisible();
+    await expect(page.getByText(/实证徽章: 72\/72 \(100(?:\.0)?%\)/)).toBeVisible();
   });
 
   test("Sanbao 市场展示 V2+ 协议徽章与装配预检", async ({ page }) => {
@@ -97,7 +99,10 @@ test.describe("Sage Store Workflow - E2E Smoke Tests", () => {
   test("诊断中心展示实时就绪指标", async ({ page }) => {
     await page.goto(`${BASE}/diagnostic`);
     await expect(page.locator("h1")).toContainText("诊断中心");
-    await expect(page.locator(".stat-card").first()).toBeVisible();
+    await expect(page.locator(".stat-card").first()).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText("可执行技能 S5 强契约")).toBeVisible();
+    await expect(page.getByText("72 / 72").first()).toBeVisible();
+    await expect(page.getByText("可执行技能实证徽章")).toBeVisible();
   });
 
   test("生命周期精炼工作台与 Sanbao 待物化队列可用", async ({ page }) => {

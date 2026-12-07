@@ -289,6 +289,19 @@ def list_market_skills(
         expert_id=expert_id,
         sort=sort,
     )
+    executable_items = [item for item in all_skills if item.get("has_executable_script")]
+    executable_total = len(executable_items)
+    typed_total = sum(1 for item in executable_items if item.get("typed_contract"))
+    policy_total = sum(1 for item in executable_items if item.get("policy_classified"))
+    badge_total = sum(
+        1
+        for item in executable_items
+        if isinstance(item.get("eval_badge"), dict) and int(item["eval_badge"].get("level") or 0) >= 1
+    )
+
+    def pct(part: int) -> float:
+        return round((part / executable_total) * 100, 1) if executable_total else 0.0
+
     start = (page - 1) * page_size
     sliced = [_decorate_item(item, origin) for item in filtered[start : start + page_size]]
     return {
@@ -300,7 +313,20 @@ def list_market_skills(
         "skills": sliced,
         "items": sliced,
         "data": sliced,
-        "meta": {"total": len(filtered), "page": page, "page_size": page_size},
+        "meta": {
+            "total": len(filtered),
+            "page": page,
+            "page_size": page_size,
+            "governance": {
+                "executable_total": executable_total,
+                "typed_contracts": typed_total,
+                "policy_classified": policy_total,
+                "eval_badges": badge_total,
+                "typed_contract_pct": pct(typed_total),
+                "policy_classified_pct": pct(policy_total),
+                "eval_badge_pct": pct(badge_total),
+            },
+        },
     }
 
 

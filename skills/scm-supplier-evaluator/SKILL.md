@@ -41,6 +41,41 @@ output_deliverables:
   - 准入建议（通过/谨慎/拒绝）
   - 验厂Checklist
   - 备选供应商推荐
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  required:
+  - supplier
+  properties:
+    supplier:
+      type: object
+      additionalProperties: true
+    weights:
+      type: object
+      additionalProperties: true
+    config:
+      type: object
+      additionalProperties: true
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 ## 核心功能

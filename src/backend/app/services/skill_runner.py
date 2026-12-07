@@ -13,6 +13,7 @@ import importlib.util
 import sys
 import time
 import traceback
+import types
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -132,6 +133,35 @@ class SkillRunner:
             field in sources and sources.get(field) != "default_fail_closed"
             for field in SkillRunner.REQUIRED_POLICY_FIELDS
         )
+
+    def runtime_policy_grants(self, skill_names: list[str]) -> dict[str, Any]:
+        """Project the exact declared least-privilege grants needed for a trusted orchestrated run.
+
+        The workspace executor is the user-initiated orchestrator.  It grants only
+        capabilities explicitly declared by each skill's Runtime Registry policy;
+        SkillRunner still validates every skill against its own contract and policy.
+        """
+        tools: set[str] = set()
+        effects: set[str] = set()
+        approval_required = False
+        network_required = False
+        for skill_name in skill_names:
+            entry = self._get_registry_entry(skill_name)
+            runtime = (entry or {}).get("runtime") if isinstance((entry or {}).get("runtime"), dict) else {}
+            tools.update(str(tool) for tool in runtime.get("allowed_tools") or [])
+            effects.update(
+                str(effect)
+                for effect in runtime.get("side_effects") or []
+                if effect != "none"
+            )
+            approval_required = approval_required or bool(runtime.get("approval_required"))
+            network_required = network_required or runtime.get("network_access") in {"restricted", "required"}
+        return {
+            "approval_granted": approval_required,
+            "granted_tools": tools,
+            "allow_network": network_required,
+            "allow_side_effects": effects,
+        }
 
     def validate_runtime_policy(
         self,
@@ -326,14 +356,21 @@ class SkillRunner:
             sys.path.insert(0, project_root)
 
     def _load_module(self, module_path: Path, module_name: str) -> Optional[object]:
-        """动态加载 Python 模块。"""
+        """动态加载 Python 模块，并为 scripts 包内相对导入提供确定性包上下文。"""
         self._ensure_path()
         try:
-            spec = importlib.util.spec_from_file_location(module_name, module_path)
+            package_name = f"{module_name}_scripts"
+            package = sys.modules.get(package_name)
+            if package is None:
+                package = types.ModuleType(package_name)
+                package.__path__ = [str(module_path.parent)]  # type: ignore[attr-defined]
+                sys.modules[package_name] = package
+            qualified_name = f"{package_name}.{module_path.stem}"
+            spec = importlib.util.spec_from_file_location(qualified_name, module_path)
             if spec is None or spec.loader is None:
                 return None
             module = importlib.util.module_from_spec(spec)
-            sys.modules[module_name] = module
+            sys.modules[qualified_name] = module
             spec.loader.exec_module(module)
             return module
         except Exception:

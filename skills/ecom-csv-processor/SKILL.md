@@ -38,6 +38,59 @@ output_deliverables:
   - 数据质量报告
   - 异常数据清单
   - 字段映射文档
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  anyOf:
+  - required:
+    - input_path
+  - required:
+    - file_path
+  properties:
+    input_path:
+      type: string
+      minLength: 1
+    file_path:
+      type: string
+      minLength: 1
+    output_path:
+      type: string
+      minLength: 1
+    platform:
+      type: string
+      minLength: 1
+    field_map:
+      type: object
+      additionalProperties: true
+    encoding:
+      type: string
+      minLength: 1
+    dedup_key:
+      type: string
+      minLength: 1
+    remove_duplicates:
+      type: boolean
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 ## 何时使用 / When to Use

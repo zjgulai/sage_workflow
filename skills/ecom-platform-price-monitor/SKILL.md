@@ -39,6 +39,58 @@ output_deliverables:
   - 竞争情报报告
   - 重定价建议
   - CSV导出数据
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    platform:
+      type: string
+      minLength: 1
+    product_ids:
+      type: array
+      items:
+        type: object
+    output_file:
+      type: string
+      minLength: 1
+    output_format:
+      type: string
+      minLength: 1
+    use_mock:
+      type: boolean
+    threshold:
+      type: number
+    verbose:
+      type: boolean
+  required:
+  - platform
+  - product_ids
+  - output_file
+  - output_format
+  - use_mock
+  - threshold
+  - verbose
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 ## 何时使用 / When to Use

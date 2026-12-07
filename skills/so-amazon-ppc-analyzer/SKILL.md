@@ -19,6 +19,36 @@ compatibility:
   minimax: { status: "bridge" }
 source_signals:
   - core_skills_library/跨境电商AI skills 日报20260602.md: claude-ads Amazon Ads extraction
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    campaign_data:
+      type: object
+      additionalProperties: true
+  required:
+  - campaign_data
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 # Amazon PPC Analyzer

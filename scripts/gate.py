@@ -167,6 +167,13 @@ def main() -> int:
         ("xpert-exam-packs-check", [py, "scripts/build_xpert_exam_packs.py", "--check"], REPO_ROOT, None),
     )
 
+    s5_contracts = REPO_ROOT / "scripts" / "upgrade_s5_contracts.py"
+    if s5_contracts.is_file():
+        steps.insert(
+            11,
+            ("s5-contract-coverage-check", [py, "scripts/upgrade_s5_contracts.py", "--check"], REPO_ROOT, None),
+        )
+
     market_compiler = REPO_ROOT / "scripts" / "compile_sanbao_market.py"
     if market_compiler.is_file():
         steps.insert(

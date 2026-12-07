@@ -92,6 +92,9 @@ async def home_diagnostics(
     tested_cnt = 0
     typed_cnt = 0
     policy_cnt = 0
+    executable_typed_cnt = 0
+    executable_policy_cnt = 0
+    executable_eval_badge_cnt = 0
 
     skill_audits: list[dict[str, Any]] = []
     for s in all_skills:
@@ -106,7 +109,14 @@ async def home_diagnostics(
         has_readme = (root / "skills" / s.name / "README.md").is_file()
         has_tests = int(ql.get("automated_test_files") or 0) > 0
         is_typed = ct.get("status") == "typed"
-        is_policy = rt.get("risk_level") not in (None, "unclassified", "unknown")
+        declaration_sources = rt.get("declaration_sources", {}) if isinstance(rt.get("declaration_sources"), dict) else {}
+        required_policy_fields = ("allowed_tools", "risk_level", "side_effects", "approval_required", "network_access")
+        is_policy = all(
+            declaration_sources.get(field) not in (None, "default_fail_closed")
+            for field in required_policy_fields
+        )
+        badge = mk.get("eval_badge", {}) if isinstance(mk.get("eval_badge"), dict) else {}
+        has_positive_eval_badge = int(badge.get("level") or 0) >= 1
         has_io = bool(s.input.strip() and s.output.strip())
         has_experts = len(mk.get("experts") or []) > 0
         hit_info = skill_hit_map.get(s.name)
@@ -117,6 +127,9 @@ async def home_diagnostics(
         tested_cnt += int(has_tests)
         typed_cnt += int(is_typed)
         policy_cnt += int(is_policy)
+        executable_typed_cnt += int(has_exec and is_typed)
+        executable_policy_cnt += int(has_exec and is_policy)
+        executable_eval_badge_cnt += int(has_exec and has_positive_eval_badge)
 
         # Deterministic 100-point engineering readiness score from observed facts
         score = 60
@@ -225,6 +238,9 @@ async def home_diagnostics(
             "automated_test_skills": tested_cnt,
             "typed_contracts": typed_cnt,
             "policy_classified": policy_cnt,
+            "executable_typed_contracts": executable_typed_cnt,
+            "executable_policy_classified": executable_policy_cnt,
+            "executable_eval_badges": executable_eval_badge_cnt,
         },
         "routing": {
             "available": bool(routing_run.get("available")),

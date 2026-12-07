@@ -39,6 +39,40 @@ output_deliverables:
   - 趋势分析图表（文本描述）
   - 环比对比分析
   - 问题诊断与建议
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    kpis:
+      type: object
+      additionalProperties: true
+    targets:
+      type: object
+      additionalProperties: true
+  required:
+  - kpis
+  - targets
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 ## 何时使用 / When to Use

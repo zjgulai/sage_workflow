@@ -44,6 +44,43 @@ output_deliverables:
   - 出价策略方案
   - 受众优化建议
   - 投放数据分析报告
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  required:
+  - platform_data
+  properties:
+    platform_data:
+      type: object
+      additionalProperties: true
+    total_budget:
+      type: number
+    target_roas:
+      type: number
+    config:
+      type: object
+      additionalProperties: true
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 审计并优化多平台付费广告账户，把预算、出价、受众、素材和转化追踪问题转化为可执行的优先行动计划。

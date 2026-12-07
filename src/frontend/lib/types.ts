@@ -539,7 +539,20 @@ export interface MarketCatalogResponse {
     max_bundle_total_chars: number;
   };
   data: MarketSkillItem[];
-  meta: { total: number; page: number; page_size: number };
+  meta: {
+    total: number;
+    page: number;
+    page_size: number;
+    governance?: {
+      executable_total: number;
+      typed_contracts: number;
+      policy_classified: number;
+      eval_badges: number;
+      typed_contract_pct: number;
+      policy_classified_pct: number;
+      eval_badge_pct: number;
+    };
+  };
 }
 
 export interface DiagnosticSkillAudit {
@@ -570,6 +583,9 @@ export interface HomeDiagnosticsData {
     automated_test_skills: number;
     typed_contracts: number;
     policy_classified: number;
+    executable_typed_contracts: number;
+    executable_policy_classified: number;
+    executable_eval_badges: number;
   };
   routing: {
     available: boolean;

@@ -13,6 +13,50 @@ compatibility:
   cursor: { status: "native" }
   gpt: { status: "bridge", limitations: ["渐进式披露需模拟"] }
   minimax: { status: "bridge", limitations: ["中文优化需人工校验"] }
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    input:
+      type: string
+      minLength: 1
+    output:
+      type: string
+      minLength: 1
+    model:
+      type: string
+      minLength: 1
+    api_key:
+      type: string
+      minLength: 1
+    format:
+      type: string
+      minLength: 1
+  required:
+  - input
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  - llm.openai-compatible
+  risk_level: medium
+  side_effects:
+  - external_provider_request
+  - local_file_write
+  approval_required: true
+  network_access: restricted
 ---
 
 # Web Data Audit Designer

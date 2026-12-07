@@ -13,6 +13,37 @@ compatibility:
   cursor: { status: "native" }
   gpt: { status: "bridge", limitations: ["Web search dependency may need manual execution"] }
   minimax: { status: "bridge", limitations: ["Chinese optimization needed for search keywords"] }
+input_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  properties:
+    skills:
+      type: array
+      items:
+        type: object
+  required:
+  - skills
+output_schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  additionalProperties: true
+  description: Typed object envelope returned by the canonical core.py/run.py entrypoint; field-level refinements may narrow this baseline.
+  properties:
+    result: {}
+    report_text:
+      type: string
+    output_file:
+      type: string
+runtime:
+  allowed_tools:
+  - filesystem.read
+  - filesystem.write
+  risk_level: low
+  side_effects:
+  - local_file_write
+  approval_required: true
+  network_access: denied
 ---
 
 # 跨境电商情报雷达

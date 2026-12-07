@@ -490,7 +490,12 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
             for eid in expert_ids
         ]
 
-        policy_classified = runtime.get("risk_level") not in (None, "unclassified", "unknown")
+        declaration_sources = runtime.get("declaration_sources") if isinstance(runtime.get("declaration_sources"), dict) else {}
+        required_policy_fields = ("allowed_tools", "risk_level", "side_effects", "approval_required", "network_access")
+        policy_classified = all(
+            declaration_sources.get(field) not in (None, "default_fail_closed")
+            for field in required_policy_fields
+        )
         typed_contract = contract.get("status") == "typed"
         trust = "official" if (policy_classified and typed_contract) else "verified"
         compiled_sha = hashlib.sha256(compiled_md.encode("utf-8")).hexdigest()
