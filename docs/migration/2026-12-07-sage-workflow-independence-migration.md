@@ -164,6 +164,8 @@ python3 scripts/gate.py --full
 3. `e163b752` — 保留答案包内嵌 tmp 契约文件。
 4. `fce73a71` — 最小外部依赖快照。
 5. `02b84364` — 仓内依赖快照与离线重建重构。
+6. `2d80cff0` — 迁移契约与项目身份文档。
+7. `ab2b9a87` — 嵌套 governed 备份快照路径修正。
 
 ## 8. 验收标准
 
@@ -190,3 +192,34 @@ python3 scripts/gate.py --full
 - 迁移运行态 SQLite 数据。
 - 迁移用户机器上的 refinery 工作产物。
 - force push 或重写远端历史。
+
+## 10. 本轮验收结果
+
+以下验收已在目标仓完成：
+
+- `python3 scripts/gate.py --full`：PASS，23/23。
+- backend pytest：PASS，包含在完整门禁中。
+- frontend TypeScript：PASS，包含在完整门禁中。
+- frontend production build：PASS，包含在完整门禁中。
+- `python3 scripts/route_bench.py --tier lexical --gate --threshold 0.94`：PASS。
+- 路由读数：`n=1313`、`hit@1=95.89%`、`hit@3=99.16%`、`hit@5=99.70%`、`MRR=0.9753`。
+- clean clone + 空 `HOME` 的 taxonomy 离线重建：PASS。
+- clean clone + 空 `HOME` 的 asset registry 离线重建：PASS。
+- clean clone + 空 `HOME` 的专家路由单元测试：PASS。
+- clean clone + 空 `HOME` 的路由门禁：PASS。
+- clean clone 重建后的 registry 与目标仓 registry 语义一致。
+- `assets/registry.yaml` 中 `/Users/pray` 绝对路径数为 0。
+- `assets/sanbao-alignment.json` 中 `/Users/pray/project` 绝对路径数为 0。
+- 精确高危密钥模式扫描未发现实际 secret。
+- `xpert/.gitignore` 只保留历史 cookie 文件名排除规则。
+- 答案包内嵌 `tmp/*.js` 与 `tmp/*.json` 未发现手机号、cookie、session、token、password 或 secret 字面量。
+
+剩余 `/Users/pray` 命中已分类为以下非依赖内容：
+
+- xpert 答案资产中的历史业务证据。
+- 旧 skill eval report 的历史评测路径。
+- 外部 Tier A 快照自身保存的原始操作手册路径。
+- 后端测试用于验证脱敏逻辑的故意 fixture。
+- provenance manifest 中的原始来源路径。
+
+这些命中不参与运行时解析。
