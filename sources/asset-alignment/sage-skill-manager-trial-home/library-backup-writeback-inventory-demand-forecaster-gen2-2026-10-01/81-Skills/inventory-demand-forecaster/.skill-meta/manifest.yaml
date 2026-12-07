@@ -1,0 +1,30 @@
+skill:
+  name: inventory-demand-forecaster
+  display_name: 库存预测
+  version: "2.2.0"
+  type: technique
+  parent_skill: supply-chain-controller
+  related_skills:
+    - supplier-evaluation
+    - international-shipping-customs
+    - shipment-tracking
+  triggers:
+    - 库存预测
+    - 安全库存
+    - 补货计划
+    - 备货规划
+    - 需求预测
+    - 库存预警
+  capabilities:
+    - 需求预测
+    - 安全库存计算
+    - 补货决策支持
+    - 大促备货规划
+  output_formats:
+    - text
+    - markdown
+  complexity: standard
+  metadata:
+    last_updated: "2026-09-29"
+    author: jnMetaCode
+    source: https://github.com/jnMetaCode/agency-agents-zh

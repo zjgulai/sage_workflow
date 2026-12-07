@@ -1,0 +1,40 @@
+skill:
+  name: complex-skill
+  version: "1.0.0"
+  structure_version: "1.0"
+  complexity: complex
+  license: MIT
+directories:
+  references:
+    exists: true
+    count: 3
+    files:
+      - patterns.md
+      - advanced.md
+      - api-reference.md
+  examples:
+    exists: true
+    count: 2
+    files:
+      - sample-usage.md
+      - baseline-unguided/SKILL.md
+  scripts:
+    exists: true
+    count: 1
+    files:
+      - validate_skill_package.py
+  tests:
+    exists: true
+    count: 2
+    files:
+      - red-case.md
+      - green-case.md
+compatibility:
+  claude: { status: "native" }
+  cursor: { status: "native" }
+  kimi: { status: "native" }
+  gpt: { status: "bridge", limitations: ["脚本执行需适配"] }
+  minimax: { status: "bridge", limitations: ["多步骤需简化"] }
+provenance:
+  license: "MIT — full text at the ancestor 81-Skills/skill-creator/LICENSE of the library copy this package was taken from"
+  tests: "red-case.md and green-case.md record a mechanical baseline run (exit 1) and the guided-build regression (exit 0) of the bundled checker; model-generation legs are marked as not run."

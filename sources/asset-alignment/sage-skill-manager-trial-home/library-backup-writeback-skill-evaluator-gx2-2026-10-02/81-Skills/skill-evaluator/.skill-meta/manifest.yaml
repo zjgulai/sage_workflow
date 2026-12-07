@@ -1,0 +1,64 @@
+name: skill-evaluator
+display_name: Skill评估师
+version: "2.2.0"
+type: technique
+description: 基于 Universal Skill Schema 的六维度深度评估：评分、schema 合规、routing quality 检查与结构化评估报告
+updated_at: "2026-09-30"
+author: user
+license: MIT
+complexity: complex
+compatibility:
+  claude: native
+  kimi: native
+  cursor: native
+  gpt: bridge
+  minimax: bridge
+triggers:
+  - Skill评估师
+  - 评估 skill
+  - 检查 skill 质量
+  - skill 评分
+  - schema 合规检查
+  - skill 诊断
+capabilities:
+  - 六维度评分
+  - routing quality 检查（positive/negative loading、boundary cases）
+  - 批量评估模式
+output_formats:
+  - markdown
+  - yaml
+commands:
+  validate: python3 scripts/validate-skill.py <skill_dir>
+  check: python3 scripts/run.py <skill_dir>
+schema:
+  name: universal-skill-schema
+  version: "1.1.0"
+  source: references/universal-skill-schema.md
+  output:
+    format: yaml
+    interface_version: "2.0.0"
+    required_keys:
+      - skill_info
+      - eval_info
+      - scores
+      - issues
+      - optimization_plan
+      - status
+    breakdown_dimensions:
+      - schema_compliance
+      - frontmatter_quality
+      - body_quality
+      - methodology_audit
+      - quality_gate
+      - directory_structure
+    routing_checks:
+      - positive_loading
+      - negative_loading
+      - boundary_cases
+      - accessory_file_read
+workflow:
+  input: skill-folder-path
+  output:
+    - "{skill-name}-evaluation-report.md"
+    - "{skill-name}-evaluation-report.yaml"
+  next_step: skill-optimizer

@@ -1,0 +1,81 @@
+# 评估报告样例（YAML 主产物）
+#
+# 说明：本文件是对一个**虚构示例技能** `demo-listing-helper` 的评估结果样例，
+# 用来展示评估报告的完整字段形状。示例结论故意取「需优化」，覆盖 error/warning/info 三档问题。
+skill_info:
+  name: demo-listing-helper
+  title: 演示用 Listing 助手
+  version: "1.0.0"
+  complexity: standard
+  source_path: /path/to/demo-listing-helper
+
+eval_info:
+  schema_version: "1.1.0"
+  evaluator: skill-evaluator
+  evaluated_at: "2026-09-30T10:00:00+08:00"
+  materials:
+    - SKILL.md
+    - package-files.txt
+    - package-contents.md
+
+scores:
+  schema_compliance: 85
+  frontmatter_quality: 88
+  body_quality: 78
+  methodology_audit: 82
+  quality_gate: 80
+  directory_structure: 90
+  weighted_total: 83.2
+  weights:
+    schema_compliance: 0.20
+    frontmatter_quality: 0.25
+    body_quality: 0.30
+    methodology_audit: 0.15
+    quality_gate: 0.05
+    directory_structure: 0.05
+
+routing_checks:
+  positive_loading:
+    passed: true
+    evidence: description 含功能、触发词与使用时机，正例场景可命中。
+  negative_loading:
+    passed: false
+    evidence: 「何时不用」只写了「不适用场景」，未给出应路由到的相邻技能。
+  boundary_cases:
+    passed: true
+    evidence: 缺材料时先追问澄清的边界已声明。
+  accessory_file_read:
+    passed: true
+    evidence: references/ 内文件在正文中被渐进式引用。
+
+issues:
+  - severity: error
+    field: "scripts/run.py"
+    message: 直接执行 `python3 scripts/run.py` 抛 ImportError（缺少包上下文时的导入路径未处理）。
+    fix_type: auto
+  - severity: warning
+    field: "SKILL.md: frontmatter.complexity"
+    message: 正文约 5,200 字符，standard 档上限 4,000；应下沉 references 或升级为 complex。
+    fix_type: manual
+  - severity: warning
+    field: ".skill-meta/manifest.yaml"
+    message: manifest 声明的 examples 文件与实际不符（虚标元数据）。
+    fix_type: auto
+  - severity: info
+    field: "README.md: 目录结构树"
+    message: 结构树未列出 tests/ 与 LICENSE。
+    fix_type: auto
+
+optimization_plan:
+  - step: 1
+    action: 修复 run.py 的导入路径（包内/直跑双兼容）。
+    addresses: [issue-1]
+  - step: 2
+    action: 将正文「输出格式」段下沉 references/output-format.md，压缩正文至 4,000 字符内。
+    addresses: [issue-2]
+  - step: 3
+    action: 修正 manifest 对 examples 的声明。
+    addresses: [issue-3]
+
+status: needs_optimization
+recommendation: 先处理 error 级问题并复核 warning，再复评；修复后期望 ≥ 90 分。
