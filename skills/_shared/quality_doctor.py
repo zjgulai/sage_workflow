@@ -211,9 +211,14 @@ def normalize_skill_bundle(bundle_dir: Path, target_skill_name: str) -> list[str
     if not fm.get("version"):
         fm["version"] = "1.0.0"
         actions.append("added_version")
-    if not fm.get("complexity"):
-        fm["complexity"] = "complex" if len(body) > 4000 else ("minimal" if len(body) < 1500 else "standard")
-        actions.append(f"inferred_complexity:{fm['complexity']}")
+    valid_complexity = ("minimal", "standard", "complex")
+    if not fm.get("complexity") or str(fm.get("complexity")).strip().lower() not in valid_complexity:
+        inferred = "complex" if len(body) > 3800 else ("minimal" if len(body) < 1500 else "standard")
+        if fm.get("complexity"):
+            actions.append(f"fixed_invalid_complexity:{fm['complexity']}->{inferred}")
+        else:
+            actions.append(f"inferred_complexity:{inferred}")
+        fm["complexity"] = inferred
     if not isinstance(fm.get("compatibility"), dict):
         fm["compatibility"] = {
             "claude": {"status": "native"},
@@ -227,16 +232,45 @@ def normalize_skill_bundle(bundle_dir: Path, target_skill_name: str) -> list[str
         first_line = next((ln.lstrip("# ").strip() for ln in body.splitlines() if ln.strip()), target_skill_name)
         fm["description"] = f"{first_line}。当用户请求相关任务时使用。"
         actions.append("scaffolded_description")
+    desc_probe = fm.get("description")
+    desc_text = " ".join(str(x) for x in desc_probe) if isinstance(desc_probe, list) else str(desc_probe or "")
+    humanized = target_skill_name.replace("-", " ")
+    if desc_text and not TRIGGER_WORD_RE.search(desc_text):
+        suffix = f"触发词：{humanized}。"
+        if len(desc_text) + len(suffix) <= 1000:
+            fm["description"] = desc_text.rstrip("。.;； ") + "。" + suffix
+            actions.append("appended_trigger_clause")
     if not fm.get("when_not_to_use"):
         fm["when_not_to_use"] = ["超出本技能声明职责边界的无关通用闲聊或缺少必要输入上下文的请求"]
         actions.append("added_when_not_to_use")
 
     # Replace second person phrases conservatively
     new_body = body
-    for pat, rep in (("你应该", "必须"), ("你可以", "可"), ("你需要", "需"), ("you should ", ""), ("You should ", "")):
+    for pat, rep in (
+        ("你应该", "必须"),
+        ("你可以", "可"),
+        ("你需要", "需"),
+        ("you should ", ""),
+        ("You should ", ""),
+        ("you can ", ""),
+        ("You can ", ""),
+        ("you need to ", ""),
+        ("You need to ", ""),
+        ("you need ", ""),
+        ("You need ", ""),
+    ):
         if pat in new_body:
             new_body = new_body.replace(pat, rep)
             actions.append(f"imperative_rewrite:{pat.strip()}")
+    # Deterministic de-second-personing of possessives in instructional text
+    import re as _re
+
+    new_body, n_your = _re.subn(r"\byour\s+", "the ", new_body)
+    if n_your:
+        actions.append(f"imperative_rewrite:yourx{n_your}")
+    new_body, n_yourcap = _re.subn(r"\bYour\s+", "The ", new_body)
+    if n_yourcap:
+        actions.append(f"imperative_rewrite:Yourx{n_yourcap}")
 
     if not re.search(r"^#{1,4}\s*(?:Input|输入)", new_body, re.M | re.I):
         new_body += "\n\n## 输入\n\n- 业务目标描述与相关结构化数据上下文。\n"

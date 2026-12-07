@@ -10,6 +10,11 @@ import {
   MarketSkillDetail,
   RefinerySubmission,
   RefinerySubmissionDetail,
+  BatchPreviewData,
+  BatchRunResponse,
+  BatchStatusData,
+  BatchPromoteResponse,
+  AmbiguousListResponse,
   RoutingBenchData,
   SanbaoQueueItem,
   ReportData,
@@ -373,6 +378,40 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     }),
+
+  // Batch Refinery Engine (S1 / ADR-0005)
+  getBatchPreview: (source: string = "all") =>
+    fetchAPI<BatchPreviewData>(`/api/refinery/batch/preview?source=${encodeURIComponent(source)}`),
+
+  runBatchImport: (payload: { source: string; limit: number; download_accio: boolean; auto_advance: boolean }) =>
+    fetchAPI<BatchRunResponse>("/api/refinery/batch/run", undefined, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  getBatchStatus: () => fetchAPI<BatchStatusData>("/api/refinery/batch/status"),
+
+  runBatchPromote: (limit: number = 200) =>
+    fetchAPI<BatchPromoteResponse>("/api/refinery/batch/promote", undefined, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ limit }),
+    }),
+
+  getAmbiguousRankings: (limit: number = 100) =>
+    fetchAPI<AmbiguousListResponse>(`/api/refinery/ambiguous?limit=${limit}`),
+
+  verdictAmbiguous: (name: string, payload: { winner_index?: number | null; auto_advance: boolean }) =>
+    fetchAPI<{ success: boolean; submission_id: string; gates_all_passed?: boolean; missing?: string[] }>(
+      `/api/refinery/ambiguous/${encodeURIComponent(name)}/verdict`,
+      undefined,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+    ),
 
   promoteRefinerySubmission: (id: string, mode: "auto" | "local_git" | "canary_overlay" = "auto") =>
     fetchAPI<{ success: boolean; data: Record<string, any> }>(`/api/refinery/submissions/${id}/promote`, undefined, {

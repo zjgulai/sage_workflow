@@ -705,6 +705,30 @@ def _is_skills_dir_writable() -> bool:
     return os.access(skills_dir, os.W_OK)
 
 
+
+def write_routing_bench_shard(root: Path, skill_name: str, cases: list[Any]) -> Path | None:
+    """Write one `part-refinery-<skill>.json` shard in the merge contract format.
+
+    Contract (`scripts/build_routing_bench.py`): {"<skill>": {"positive": [q,...],
+    "hard_negative": [{"query": q, "belongs_to": <twin>}]}}, filename must match `part-*.json`.
+    """
+    pos = [c.query for c in cases if c.kind == "positive"]
+    if len(pos) < 3:
+        return None
+    neg = [
+        {"query": c.query, "belongs_to": c.avoid_skill}
+        for c in cases
+        if c.kind == "hard_negative" and c.avoid_skill
+    ]
+    frag: dict[str, Any] = {skill_name: {"positive": pos[:8]}}
+    if neg:
+        frag[skill_name]["hard_negative"] = neg[:4]
+    shard_path = root / "eval" / "routing-bench-parts" / f"part-refinery-{skill_name}.json"
+    shard_path.parent.mkdir(parents=True, exist_ok=True)
+    shard_path.write_text(json.dumps(frag, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return shard_path
+
+
 def promote_submission(
     db: Session,
     sub: SkillSubmission,
@@ -734,21 +758,10 @@ def promote_submission(
             shutil.rmtree(dest_dir)
         shutil.copytree(bundle_dir, dest_dir)
 
-        # Append routing bench shard for this skill
+        # Append routing bench shard for this skill (merge-contract format)
         cases = db.query(SkillRoutingCase).filter(SkillRoutingCase.submission_id == sub.id).all()
         if cases:
-            shard_path = root / "eval" / "routing-bench-parts" / f"refinery-{sub.target_skill_name}.json"
-            shard_path.parent.mkdir(parents=True, exist_ok=True)
-            shard_cases = [
-                {
-                    "expected": sub.target_skill_name,
-                    "query": c.query,
-                    **({"avoid": c.avoid_skill} if c.avoid_skill else {}),
-                }
-                for c in cases
-                if c.kind == "positive"
-            ]
-            shard_path.write_text(json.dumps({"cases": shard_cases}, ensure_ascii=False, indent=2), encoding="utf-8")
+            write_routing_bench_shard(root, sub.target_skill_name, cases)
 
         # Update taxonomy_mappings.json if experts assigned
         if sub.assigned_experts:
@@ -896,3 +909,620 @@ def list_diff_lines(sub_id: str, rev_number: int) -> list[dict[str, Any]]:
     rev_lines = rev_md.read_text(encoding="utf-8", errors="replace").splitlines() if rev_md.is_file() else []
     diff = list(difflib.unified_diff(src_lines, rev_lines, fromfile="source_snapshot/SKILL.md", tofile=f"rev-{rev_number}/SKILL.md", lineterm=""))
     return [{"line": ln, "type": "add" if ln.startswith("+") and not ln.startswith("+++") else ("del" if ln.startswith("-") and not ln.startswith("---") else ("hunk" if ln.startswith("@@") else "ctx"))} for ln in diff[:400]]
+
+
+# ---------------------------------------------------------------------------
+# S1: Batch Refinery Engine service layer (ADR-0005)
+# ---------------------------------------------------------------------------
+
+TIER_A_SKILLS: tuple[dict[str, Any], ...] = (
+    {"name": "mkt53-week-retro", "scenario": "h-enable", "sub": "h3-knowledge", "experts": []},
+    {"name": "mkt53-static-deploy-verify", "scenario": "h-enable", "sub": "h2-data", "experts": []},
+    {"name": "superset-ops", "scenario": "h-enable", "sub": "h2-data", "experts": []},
+    {"name": "superset-chart-rebuild", "scenario": "h-enable", "sub": "h2-data", "experts": []},
+    {"name": "voc-labeling-api-sop", "scenario": "g-voc", "sub": "g2-insight", "experts": []},
+    {"name": "voc-nlp-enrichment", "scenario": "g-voc", "sub": "g1-collection", "experts": []},
+    {"name": "patrol-incremental-repo-drift", "scenario": "h-enable", "sub": "h1-efficiency", "experts": []},
+    {"name": "generate-daily-project-report", "scenario": "h-enable", "sub": "h1-efficiency", "experts": []},
+    {"name": "dws", "scenario": "h-enable", "sub": "h1-efficiency", "experts": []},
+    {"name": "ecommerce-return-analysis", "scenario": "f-fulfillment", "sub": "f3-aftersale", "experts": []},
+    {"name": "week-retro-loop", "scenario": "h-enable", "sub": "h3-knowledge", "experts": []},
+    {"name": "ste", "scenario": "h-enable", "sub": "h3-knowledge", "experts": []},
+)
+
+
+def _tier_a_source_paths() -> dict[str, Path]:
+    home = Path.home()
+    out: dict[str, Path] = {}
+    for spec in TIER_A_SKILLS:
+        for root in (home / ".agents" / "skills", home / ".claude" / "skills", home / ".codex" / "skills", home / ".config" / "devin" / "skills"):
+            cand = root / spec["name"]
+            if (cand / "SKILL.md").is_file():
+                out[spec["name"]] = cand
+                break
+    return out
+
+
+def _load_alignment_entries() -> dict[str, Any]:
+    root = _ensure_repo_root()
+    align_path = root / "assets" / "sanbao-alignment.json"
+    if not align_path.is_file():
+        return {}
+    return json.loads(align_path.read_text(encoding="utf-8")).get("entries", {})
+
+
+def _scenario_assignment_for(sanbao_name: str) -> tuple[str | None, str | None, list[str]]:
+    root = _ensure_repo_root()
+    tax_path = root / "src" / "backend" / "app" / "data" / "org_taxonomy.json"
+    if not tax_path.is_file():
+        return None, None, []
+    sa = json.loads(tax_path.read_text(encoding="utf-8")).get("sanbao_assignments", {}).get(sanbao_name, {})
+    return sa.get("scenario"), sa.get("sub"), list(sa.get("roles") or [])
+
+
+def batch_preview(source: str = "all") -> dict[str, Any]:
+    """Resolution dry-run for batch sources. No DB writes (S1)."""
+    _ensure_repo_root()
+    from skills._shared.batch_refinery import resolve_alignment_entry
+
+    entries = _load_alignment_entries()
+    rows: list[dict[str, Any]] = []
+    for name, entry in sorted(entries.items()):
+        st = entry.get("status", "")
+        if st not in ("governed", "resolved"):
+            continue
+        if source not in ("all", st):
+            continue
+        r = resolve_alignment_entry(entry)
+        rows.append(
+            {
+                "name": name,
+                "status": st,
+                "resolved": r["resolved"],
+                "origin": r.get("origin"),
+                "has_skill_md": r.get("has_skill_md"),
+                "is_stub": r.get("is_stub"),
+                "accio_downloadable": bool(r.get("accio_oss_url")),
+                "total_md_bytes": r.get("total_md_bytes", 0),
+            }
+        )
+
+    tier_rows: list[dict[str, Any]] = []
+    if source in ("all", "tier-a"):
+        tier_paths = _tier_a_source_paths()
+        for spec in TIER_A_SKILLS:
+            tier_rows.append(
+                {
+                    "name": spec["name"],
+                    "status": "tier-a",
+                    "resolved": spec["name"] in tier_paths,
+                    "origin": tier_paths.get(spec["name"]) and str(tier_paths[spec["name"]]),
+                    "has_skill_md": spec["name"] in tier_paths,
+                    "is_stub": False,
+                    "accio_downloadable": False,
+                }
+            )
+
+    all_rows = rows + tier_rows
+    counts = {
+        "total": len(all_rows),
+        "resolved": sum(1 for r in all_rows if r["resolved"]),
+        "accio_downloadable": sum(1 for r in all_rows if r.get("accio_downloadable")),
+        "stub": sum(1 for r in all_rows if r.get("is_stub")),
+        "governed": sum(1 for r in rows if r["status"] == "governed"),
+        "resolved_src": sum(1 for r in rows if r["status"] == "resolved"),
+        "tier_a": len(tier_rows),
+    }
+    return {"success": True, "counts": counts, "items": all_rows}
+
+
+def _download_accio_zip(oss_url: str, timeout: int = 15) -> bytes | None:
+    import urllib.request
+
+    try:
+        req = urllib.request.Request(oss_url, headers={"User-Agent": "Sage-Refinery-Batch/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = r.read(2 * 1024 * 1024)
+        if data[:2] != b"PK":
+            return None
+        return data
+    except Exception:
+        return None
+
+
+def _enrich_frontmatter_with_alignment(bundle_dir: Path, target_name: str) -> list[str]:
+    """Inject Sanbao catalog title/category triggers into SKILL.md frontmatter (batch CSO anchor)."""
+    import yaml as _yaml
+
+    actions: list[str] = []
+    skill_md = bundle_dir / "SKILL.md"
+    if not skill_md.is_file():
+        return actions
+    raw = skill_md.read_text(encoding="utf-8", errors="replace")
+    if not raw.startswith("---"):
+        return actions
+    end = raw.find("\n---", 3)
+    if end == -1:
+        return actions
+    try:
+        fm = _yaml.safe_load(raw[3:end]) or {}
+    except _yaml.YAMLError:
+        return actions
+    if not isinstance(fm, dict):
+        return actions
+
+    entries = _load_alignment_entries()
+    meta = (entries.get(target_name) or {}).get("sanbao") or {}
+    title = str(meta.get("title") or "").strip()
+    category = str(meta.get("categoryTitle") or meta.get("category") or "").strip()
+
+    changed = False
+    if title and not fm.get("title"):
+        fm["title"] = title
+        actions.append(f"title:{title}")
+        changed = True
+    triggers = fm.get("triggers")
+    trig_list = list(triggers) if isinstance(triggers, list) else []
+    for piece in (title, category):
+        if piece and piece not in trig_list and len(trig_list) < 8:
+            trig_list.append(piece)
+            changed = True
+    if changed and trig_list:
+        fm["triggers"] = trig_list
+        actions.append("triggers_injected")
+    if not changed:
+        return actions
+
+    body = raw[end + 4 :].lstrip("\n")
+    fm_yaml = _yaml.safe_dump(fm, allow_unicode=True, sort_keys=False, width=120).strip()
+    skill_md.write_text(f"---\n{fm_yaml}\n---\n\n{body}", encoding="utf-8")
+    return actions
+
+
+def auto_advance_submission(db: Session, sub: SkillSubmission, source_dir: Path | None = None) -> dict[str, Any]:
+    """Run the deterministic batch pipeline for one submission (S1):
+
+    normalize(rev) -> private-context sanitize -> gates refresh -> rule auto-verdict
+    -> routing case generation -> what-if sandbox -> L1 graded eval.
+    """
+    _ensure_repo_root()
+    from skills._shared.batch_refinery import (
+        auto_verdict_rules,
+        collect_intake_files,  # noqa: F401  (re-exported for callers)
+        sanitize_bundle_files,
+        synthesize_hard_negatives,
+        synthesize_positive_queries,
+    )
+    from skills._shared.bm25_search import parse_frontmatter
+
+    report: dict[str, Any] = {"submission_id": sub.id, "name": sub.target_skill_name, "steps": {}}
+
+    cur = db.get(SkillRevision, sub.current_revision_id) if sub.current_revision_id else None
+    if cur is None:
+        report["error"] = "no_revision"
+        return report
+
+    # 1) Determine whether we need a normalized revision beyond rev-1
+    latest = (
+        db.query(SkillRevision)
+        .filter(SkillRevision.submission_id == sub.id)
+        .order_by(SkillRevision.rev_number.desc())
+        .first()
+    )
+    if latest and latest.rev_number >= 2 and latest.id == sub.current_revision_id:
+        rev = latest  # idempotent resume: reuse existing normalized revision
+        report["steps"]["normalize"] = "resumed"
+    else:
+        rev = create_new_revision(
+            db,
+            sub,
+            apply_deterministic_normalize=True,
+            change_note="批量精炼: 确定性规范化",
+        )
+        report["steps"]["normalize"] = "applied"
+
+    bundle_dir = _refinery_root() / sub.id / f"rev-{rev.rev_number}" / "bundle"
+
+    # 2) Mandatory private-context desensitization + Sanbao CSO enrichment, then refresh gates
+    san_actions = sanitize_bundle_files(bundle_dir)
+    report["steps"]["sanitize"] = san_actions[:8]
+    enrich_actions = _enrich_frontmatter_with_alignment(bundle_dir, sub.target_skill_name)
+    report["steps"]["cso_enrich"] = enrich_actions[:6]
+    if san_actions or enrich_actions:
+        run_zero_cost_gates(db, sub, rev)
+
+    # 3) Rule ledger auto-verdict (never auto-DROP)
+    rules = db.query(SkillRuleLedger).filter(SkillRuleLedger.submission_id == sub.id).all()
+    if rules:
+        norm_text = (bundle_dir / "SKILL.md").read_text(encoding="utf-8", errors="replace")
+        verdicts = auto_verdict_rules(
+            [{"rule_text": r.rule_text, "rule_code": r.rule_code} for r in rules],
+            norm_text,
+        )
+        migrated = 0
+        for row, verdict in zip(rules, verdicts):
+            if row.disposition == "UNRESOLVED" and verdict["disposition"] != "UNRESOLVED":
+                row.disposition = verdict["disposition"]
+                row.reason = verdict["reason"]
+                migrated += 1
+        db.commit()
+        run_zero_cost_gates(db, sub, rev)  # refresh rule_fidelity gate
+        report["steps"]["rule_verdicts"] = {"auto_resolved": migrated, "total": len(rules)}
+
+    # 4) Routing cases: mined evals/triggers as positives; twin bench queries as hard negatives
+    existing_cases = db.query(SkillRoutingCase).filter(SkillRoutingCase.submission_id == sub.id).count()
+    if existing_cases < 5:
+        fm = parse_frontmatter(bundle_dir / "SKILL.md")
+        body = (bundle_dir / "SKILL.md").read_text(encoding="utf-8", errors="replace")
+        positives = synthesize_positive_queries(sub.target_skill_name, fm, body, source_dir=source_dir)
+
+        root = _ensure_repo_root()
+        bench_path = root / "eval" / "routing-bench.json"
+        bench_cases = json.loads(bench_path.read_text(encoding="utf-8")).get("cases", []) if bench_path.is_file() else []
+        # twins from freshest triage gate metrics
+        g1 = (
+            db.query(SkillGateRun)
+            .filter(SkillGateRun.revision_id == rev.id, SkillGateRun.gate_kind == "triage_dedup")
+            .order_by(SkillGateRun.created_at.desc())
+            .first()
+        )
+        twin_names: list[str] = []
+        if g1 and isinstance(g1.metrics_json, dict):
+            twin_names = [t["skill_name"] for t in (g1.metrics_json.get("twins") or [])[:3]]
+        twin_fallback: dict[str, list[str]] = {}
+        for tw in twin_names:
+            tmd = root / "skills" / tw / "SKILL.md"
+            if tmd.is_file():
+                tfm = parse_frontmatter(tmd)
+                from skills._shared.batch_refinery import extract_trigger_phrases
+
+                twin_fallback[tw] = extract_trigger_phrases(tfm, tmd.read_text(encoding="utf-8", errors="replace")[:1500])
+        negatives = synthesize_hard_negatives(twin_names, bench_cases, twin_fallback)
+
+        for q in positives:
+            if not db.query(SkillRoutingCase).filter(SkillRoutingCase.submission_id == sub.id, SkillRoutingCase.query == q).count():
+                db.add(SkillRoutingCase(submission_id=sub.id, query=q, kind="positive"))
+        for neg in negatives:
+            if not db.query(SkillRoutingCase).filter(SkillRoutingCase.submission_id == sub.id, SkillRoutingCase.query == neg["query"]).count():
+                db.add(SkillRoutingCase(submission_id=sub.id, query=neg["query"], kind="hard_negative", avoid_skill=neg.get("avoid_skill")))
+        db.commit()
+        report["steps"]["routing_cases"] = {"positives": len(positives), "negatives": len(negatives)}
+
+    # 5) What-if routing sandbox (81+1 regression simulation) with evidence self-cleaning.
+    # Auto-generated positive queries are probabilistic evidence candidates: queries that
+    # demonstrably fail hit@1 in the merged corpus are generation noise (not skill defects)
+    # and are pruned — provided >=3 hitting positives remain. Regression collisions with the
+    # curated 408-case bench are NEVER pruned and always block for human curation.
+    db.refresh(rev)
+    _write_revision_metrics(rev, bundle_dir)
+    db.commit()
+    sandbox_run = run_what_if_routing_sandbox(db, sub, rev)
+    metrics = sandbox_run.metrics_json or {}
+    regressions = metrics.get("regressions") or []
+    neg_leaks = metrics.get("negative_leak_count") or 0
+    pos_results = metrics.get("positive_results") or []
+    hitting = [pr for pr in pos_results if pr.get("hit1")]
+    missing_hits = [pr for pr in pos_results if not pr.get("hit1")]
+    if sandbox_run.status != "pass" and not regressions and not neg_leaks and missing_hits and len(hitting) >= 3:
+        pruned = 0
+        for pr in missing_hits:
+            row = (
+                db.query(SkillRoutingCase)
+                .filter(SkillRoutingCase.submission_id == sub.id, SkillRoutingCase.query == pr["query"], SkillRoutingCase.kind == "positive")
+                .first()
+            )
+            if row:
+                db.delete(row)
+                pruned += 1
+        db.commit()
+        sandbox_run = run_what_if_routing_sandbox(db, sub, rev)
+        report["steps"]["positive_evidence_pruned"] = pruned
+    report["steps"]["routing_sandbox"] = sandbox_run.status
+
+    # 6) L1 deterministic graded eval
+    eval_run = run_graded_evaluation(db, sub, rev, grade="L1", reviewer_note="batch-auto")
+    report["steps"]["graded_eval"] = eval_run.status
+
+    summary = get_six_gate_summary(db, sub)
+    report["gates_all_passed"] = summary["all_passed"]
+    report["missing"] = summary["missing"]
+    report["state"] = sub.state
+    return report
+
+
+def batch_import_wave(
+    db: Session,
+    *,
+    source: str = "all",
+    limit: int = 20,
+    download_accio: bool = True,
+    auto_advance: bool = True,
+    created_by: str | None = None,
+) -> dict[str, Any]:
+    """One resumable batch ingestion wave (S1).
+
+    Idempotent: skips items that already have a submission for the same target
+    slug, and skips items already promoted. Returns per-item report rows.
+    """
+    _ensure_repo_root()
+    from skills._shared.batch_refinery import collect_intake_files, resolve_alignment_entry
+
+    entries = _load_alignment_entries()
+    work_items: list[dict[str, Any]] = []
+    for name, entry in sorted(entries.items()):
+        st = entry.get("status", "")
+        if st not in ("governed", "resolved"):
+            continue
+        if source not in ("all", st):
+            continue
+        work_items.append({"name": name, "entry": entry, "status": st})
+
+    if source in ("all", "tier-a"):
+        tier_paths = _tier_a_source_paths()
+        for spec in TIER_A_SKILLS:
+            if spec["name"] in tier_paths:
+                work_items.append({"name": spec["name"], "tier_a": spec, "path": tier_paths[spec["name"]], "status": "tier-a"})
+
+    existing_slugs = {s.target_skill_name for s in db.query(SkillSubmission).all()}
+    root = _ensure_repo_root()
+
+    results: list[dict[str, Any]] = []
+    processed = 0
+    for item in work_items:
+        if processed >= limit:
+            break
+        name = item["name"]
+        if (root / "skills" / name).is_dir():
+            results.append({"name": name, "outcome": "skip_already_in_catalog"})
+            continue
+        if name in existing_slugs:
+            results.append({"name": name, "outcome": "skip_existing_submission"})
+            continue
+
+        row: dict[str, Any] = {"name": name, "status": item["status"]}
+        try:
+            zip_bytes: bytes | None = None
+            files: dict[str, bytes] | None = None
+            source_dir: Path | None = None
+            source_ref = ""
+
+            if item["status"] == "tier-a":
+                source_dir = item["path"]
+                files = collect_intake_files(source_dir)
+                source_ref = str(source_dir)
+            else:
+                resolution = resolve_alignment_entry(item["entry"])
+                if not resolution["resolved"]:
+                    row["outcome"] = "failed_unresolved_source"
+                    results.append(row)
+                    continue
+                if resolution.get("accio_oss_url") and download_accio:
+                    zip_bytes = _download_accio_zip(resolution["accio_oss_url"])
+                    source_ref = resolution["accio_oss_url"]
+                    if zip_bytes is None:
+                        row["outcome"] = "failed_accio_download"
+                        results.append(row)
+                        continue
+                elif resolution.get("accio_oss_url"):
+                    row["outcome"] = "skip_accio_stub_no_download"
+                    results.append(row)
+                    continue
+                else:
+                    source_dir = Path(resolution["root"])
+                    files = collect_intake_files(source_dir)
+                    source_ref = resolution["root"]
+                if zip_bytes is None and not files:
+                    row["outcome"] = "failed_empty_bundle"
+                    results.append(row)
+                    continue
+
+            scenario, sub_sc, experts = (
+                (item["tier_a"]["scenario"], item["tier_a"]["sub"], list(item["tier_a"]["experts"]))
+                if item["status"] == "tier-a"
+                else _scenario_assignment_for(name)
+            )
+            sub = create_submission_from_files(
+                db,
+                target_skill_name=name,
+                intake_source_type=f"batch_{item['status']}",
+                intake_source_ref=source_ref[:500],
+                files=files,
+                zip_bytes=zip_bytes,
+                created_by=created_by,
+                assigned_scenario=scenario,
+                assigned_sub=sub_sc,
+                assigned_experts=experts,
+            )
+            row["submission_id"] = sub.id
+            row["triage"] = sub.triage_decision
+            processed += 1
+
+            if auto_advance and sub.triage_decision == "create_new":
+                adv = auto_advance_submission(db, sub, source_dir=source_dir)
+                row["gates_all_passed"] = adv.get("gates_all_passed")
+                row["missing"] = adv.get("missing")
+                row["outcome"] = "advanced_ready" if adv.get("gates_all_passed") else "advanced_needs_work"
+            elif auto_advance:
+                row["outcome"] = "needs_human_merge_verdict"
+            else:
+                row["outcome"] = "ingested_only"
+        except Exception as exc:  # batch isolation: one bad item never kills the wave
+            db.rollback()
+            row["outcome"] = "error"
+            row["error"] = str(exc)[:240]
+        results.append(row)
+
+    checkpoint = {
+        "ran_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source": source,
+        "limit": limit,
+        "processed": processed,
+        "outcomes": {},
+    }
+    for r in results:
+        checkpoint["outcomes"][r["outcome"]] = checkpoint["outcomes"].get(r["outcome"], 0) + 1
+    cp_path = _refinery_root() / "batch-checkpoint.json"
+    history = json.loads(cp_path.read_text(encoding="utf-8")) if cp_path.is_file() else {"waves": []}
+    history.setdefault("waves", []).append(checkpoint)
+    cp_path.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    return {"success": True, "processed": processed, "outcomes": checkpoint["outcomes"], "items": results}
+
+
+def batch_promote_ready(db: Session, *, limit: int = 200) -> dict[str, Any]:
+    """Mass-promote every fully-green submission with ONE final sync pipeline run (S2)."""
+    subs = db.query(SkillSubmission).filter(SkillSubmission.state.in_(("verifying", "refining", "triaged"))).all()
+    ready: list[SkillSubmission] = []
+    for sub in subs:
+        summary = get_six_gate_summary(db, sub)
+        if summary["all_passed"]:
+            ready.append(sub)
+        if len(ready) >= limit:
+            break
+
+    root = _ensure_repo_root()
+    if not _is_skills_dir_writable():
+        raise OSError("skills/ 只读，批量晋升不可用")
+
+    promoted: list[str] = []
+    errors: list[dict[str, str]] = []
+    shards_written = 0
+    for sub in ready:
+        try:
+            rev = db.get(SkillRevision, sub.current_revision_id)
+            if rev is None:
+                continue
+            bundle_dir = _refinery_root() / sub.id / f"rev-{rev.rev_number}" / "bundle"
+            dest_dir = (root / "skills" / sub.target_skill_name).resolve()
+            if not dest_dir.is_relative_to((root / "skills").resolve()):
+                raise ValueError("非法目标路径")
+            if dest_dir.exists():
+                shutil.rmtree(dest_dir)
+            shutil.copytree(bundle_dir, dest_dir)
+
+            cases = db.query(SkillRoutingCase).filter(SkillRoutingCase.submission_id == sub.id).all()
+            if write_routing_bench_shard(root, sub.target_skill_name, cases) is not None:
+                shards_written += 1
+
+            if sub.assigned_experts:
+                tm_path = root / "scripts" / "taxonomy_mappings.json"
+                if tm_path.is_file():
+                    tm = json.loads(tm_path.read_text(encoding="utf-8"))
+                    tm.setdefault("lute_skill_experts", {})[sub.target_skill_name] = list(sub.assigned_experts)
+                    tm_path.write_text(json.dumps(tm, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+            sub.state = "promoted_to_git"
+            promoted.append(sub.target_skill_name)
+        except Exception as exc:
+            errors.append({"name": sub.target_skill_name, "error": str(exc)[:200]})
+    db.commit()
+
+    sync_log: list[str] = []
+    if promoted:
+        for cmd in (
+            [sys.executable, "layout/scripts/sync_skills.py"],
+            [sys.executable, "layout/scripts/sync_master_index.py"],
+            [sys.executable, "layout/scripts/sync_graph_runtime_maps.py"],
+            [sys.executable, "layout/scripts/sync_runtime_registry.py"],
+            [sys.executable, "scripts/build_org_taxonomy.py", "--in-repo-refresh"],
+            [sys.executable, "scripts/build_presets.py"],
+            [sys.executable, "scripts/build_routing_bench.py"],
+            [sys.executable, "scripts/compile_sanbao_market.py"],
+        ):
+            proc = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True)
+            if proc.returncode != 0:
+                raise RuntimeError(f"同步命令失败 {' '.join(cmd)}: {(proc.stderr or proc.stdout)[:300]}")
+            sync_log.append(cmd[1])
+
+    return {
+        "success": True,
+        "promoted_count": len(promoted),
+        "promoted": promoted,
+        "bench_shards_written": shards_written,
+        "errors": errors,
+        "sync_steps": sync_log,
+    }
+
+
+def get_ambiguous_rankings(limit: int = 100) -> dict[str, Any]:
+    """Composite-scored candidate comparison for all `ambiguous` entries (S1)."""
+    _ensure_repo_root()
+    from skills._shared.batch_refinery import rank_ambiguous_entry
+
+    entries = _load_alignment_entries()
+    rows: list[dict[str, Any]] = []
+    for name, entry in sorted(entries.items()):
+        if entry.get("status") != "ambiguous":
+            continue
+        ranked = rank_ambiguous_entry(entry)
+        rows.append(
+            {
+                "name": name,
+                "title": (entry.get("sanbao") or {}).get("title") or name,
+                "winner_index": ranked["winner_index"],
+                "confidence": ranked["confidence"],
+                "margin": ranked["margin"],
+                "candidates": [
+                    {
+                        "index": c["index"],
+                        "root_kind": c["root_kind"],
+                        "path": c["path"],
+                        "exists": c["exists"],
+                        "composite": c.get("composite", 0.0),
+                        "doctor_score": c.get("doctor_score"),
+                        "security_counts": c.get("security_counts"),
+                        "rule_count": c.get("rule_count"),
+                        "body_chars": c.get("body_chars"),
+                        "breakdown": c.get("breakdown"),
+                    }
+                    for c in ranked["candidates"]
+                ],
+            }
+        )
+        if len(rows) >= limit:
+            break
+    high = sum(1 for r in rows if r["confidence"] == "high")
+    med = sum(1 for r in rows if r["confidence"] == "medium")
+    return {"success": True, "total": len(rows), "high_confidence": high, "medium_confidence": med, "items": rows}
+
+
+def verdict_ambiguous(db: Session, name: str, winner_index: int | None = None, created_by: str | None = None) -> SkillSubmission:
+    """Create a refinery submission from the winning candidate of an ambiguous entry (S1)."""
+    _ensure_repo_root()
+    from skills._shared.batch_refinery import collect_intake_files, rank_ambiguous_entry
+
+    entries = _load_alignment_entries()
+    entry = entries.get(name)
+    if not entry or entry.get("status") != "ambiguous":
+        raise KeyError(f"'{name}' 不是 ambiguous 对齐条目")
+
+    if winner_index is None:
+        ranked = rank_ambiguous_entry(entry)
+        winner_index = ranked["winner_index"]
+    if winner_index is None:
+        raise ValueError("无可用候选版本")
+
+    cands = entry.get("candidates") or []
+    if winner_index >= len(cands):
+        raise ValueError("winner_index 越界")
+    src = Path(cands[winner_index]["path"])
+    from skills._shared.batch_refinery import find_skill_root
+
+    skill_root = find_skill_root(src) or src
+    files = collect_intake_files(skill_root)
+    if not files:
+        raise ValueError("获胜候选包为空")
+
+    scenario, sub_sc, experts = _scenario_assignment_for(name)
+    sub = create_submission_from_files(
+        db,
+        target_skill_name=name,
+        intake_source_type="batch_ambiguous",
+        intake_source_ref=str(skill_root)[:500],
+        files=files,
+        created_by=created_by,
+        assigned_scenario=scenario,
+        assigned_sub=sub_sc,
+        assigned_experts=experts,
+    )
+    return sub

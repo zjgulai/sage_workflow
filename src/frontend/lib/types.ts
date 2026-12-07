@@ -664,3 +664,93 @@ export interface SanbaoQueueItem {
   has_canonical: boolean;
   candidate_count: number;
 }
+
+export interface BatchPreviewItem {
+  name: string;
+  status: string;
+  resolved: boolean;
+  origin: string | null;
+  has_skill_md: boolean;
+  is_stub: boolean;
+  accio_downloadable: boolean;
+  total_md_bytes?: number;
+}
+
+export interface BatchPreviewData {
+  success: boolean;
+  counts: {
+    total: number;
+    resolved: number;
+    accio_downloadable: number;
+    stub: number;
+    governed: number;
+    resolved_src: number;
+    tier_a: number;
+  };
+  items: BatchPreviewItem[];
+}
+
+export interface BatchRunResultItem {
+  name: string;
+  status?: string;
+  outcome: string;
+  triage?: string;
+  gates_all_passed?: boolean;
+  missing?: string[];
+  error?: string;
+  submission_id?: string;
+}
+
+export interface BatchRunResponse {
+  success: boolean;
+  processed: number;
+  outcomes: Record<string, number>;
+  items: BatchRunResultItem[];
+}
+
+export interface BatchStatusData {
+  success: boolean;
+  waves: Array<{ ran_at: string; source: string; processed: number; outcomes: Record<string, number> }>;
+  funnel: Record<string, number>;
+  promotion_ready: number;
+}
+
+export interface BatchPromoteResponse {
+  success: boolean;
+  promoted_count: number;
+  promoted: string[];
+  bench_shards_written: number;
+  errors: Array<{ name: string; error: string }>;
+  sync_steps: string[];
+}
+
+export interface AmbiguousCandidate {
+  index: number;
+  root_kind: string;
+  path: string;
+  exists: boolean;
+  composite: number;
+  doctor_score?: number;
+  security_counts?: Record<string, number>;
+  rule_count?: number;
+  body_chars?: number;
+  breakdown?: { doctor: number; rules: number; structure: number; leak_free: number };
+}
+
+export interface AmbiguousItem {
+  name: string;
+  title: string;
+  winner_index: number | null;
+  confidence: "high" | "medium" | "low";
+  margin: number | null;
+  candidates: AmbiguousCandidate[];
+}
+
+export interface AmbiguousListResponse {
+  success: boolean;
+  total: number;
+  high_confidence: number;
+  medium_confidence: number;
+  items: AmbiguousItem[];
+}
+

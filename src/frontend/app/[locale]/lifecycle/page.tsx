@@ -17,6 +17,10 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import {
+  AmbiguousItem,
+  BatchPreviewData,
+  BatchRunResultItem,
+  BatchStatusData,
   LifecycleData,
   LifecycleItem,
   LifecycleStage,
@@ -27,7 +31,7 @@ import {
 import { COMPLEXITY_LABELS } from "@/lib/constants";
 import { withLocale } from "@/lib/locale-path";
 
-type WorkbenchTab = "refinery" | "sanbao_queue" | "catalog" | "telemetry_retro";
+type WorkbenchTab = "refinery" | "sanbao_queue" | "batch" | "catalog" | "telemetry_retro";
 
 const STAGE_META: Record<LifecycleStage, { title: string; hint: string; color: string }> = {
   incubation: { title: "孵化中", hint: "under_review_skill/ · 试跑与迭代，未达晋升门槛", color: "var(--brass-gold)" },
@@ -67,6 +71,20 @@ export default function LifecyclePage() {
   const [depSkill, setDepSkill] = useState("");
   const [depResult, setDepResult] = useState<{ skill_name: string; safe_to_archive: boolean; active_reference_count: number; references: Array<{ source: string; consumer: string }> } | null>(null);
 
+  const [batchPreview, setBatchPreview] = useState<BatchPreviewData | null>(null);
+  const [batchStatus, setBatchStatus] = useState<BatchStatusData | null>(null);
+  const [batchSource, setBatchSource] = useState("all");
+  const [batchLimit, setBatchLimit] = useState(20);
+  const [batchAccio, setBatchAccio] = useState(true);
+  const [batchRunning, setBatchRunning] = useState(false);
+  const [batchResults, setBatchResults] = useState<BatchRunResultItem[]>([]);
+  const [batchOutcomes, setBatchOutcomes] = useState<Record<string, number>>({});
+  const [promoting, setPromoting] = useState(false);
+  const [promoteMsg, setPromoteMsg] = useState<string | null>(null);
+  const [ambiguousItems, setAmbiguousItems] = useState<AmbiguousItem[]>([]);
+  const [ambExpanded, setAmbExpanded] = useState<string | null>(null);
+  const [ambBusy, setAmbBusy] = useState<string | null>(null);
+
   const reloadAll = async () => {
     const [lc, rt, rf, sq, tm] = await Promise.all([
       api.getLifecycle(),
@@ -75,6 +93,14 @@ export default function LifecyclePage() {
       api.getSanbaoPendingQueue({ status: queueStatus || undefined, q: queueFilter || undefined, limit: 80 }).catch(() => ({ items: [], counts: {}, total: 0 })),
       api.getRefineryTelemetry().catch(() => ({ telemetry: [], retros: [] })),
     ]);
+    const [bp, bs, am] = await Promise.all([
+      api.getBatchPreview("all").catch(() => null),
+      api.getBatchStatus().catch(() => null),
+      api.getAmbiguousRankings(100).catch(() => null),
+    ]);
+    setBatchPreview(bp);
+    setBatchStatus(bs);
+    setAmbiguousItems(am?.items || []);
     setData(lc);
     setRouting(rt);
     setSubmissions(rf.items || []);
@@ -149,6 +175,52 @@ export default function LifecyclePage() {
     setDepResult(res.data);
   };
 
+  const handleRunBatch = async () => {
+    setBatchRunning(true);
+    setPromoteMsg(null);
+    try {
+      const resp = await api.runBatchImport({ source: batchSource, limit: batchLimit, download_accio: batchAccio, auto_advance: true });
+      setBatchResults(resp.items || []);
+      setBatchOutcomes(resp.outcomes || {});
+      const bs = await api.getBatchStatus().catch(() => null);
+      setBatchStatus(bs);
+      const rf = await api.getRefinerySubmissions().catch(() => ({ items: [], counts: {} }));
+      setSubmissions(rf.items || []);
+    } catch (e) {
+      setNotice(e instanceof Error ? e.message : "批量导入失败");
+    } finally {
+      setBatchRunning(false);
+    }
+  };
+
+  const handleBatchPromote = async () => {
+    setPromoting(true);
+    setPromoteMsg(null);
+    try {
+      const resp = await api.runBatchPromote(200);
+      setPromoteMsg(`已晋升 ${resp.promoted_count} 个技能进入正式目录并完成全量同步编译`);
+      reloadAll();
+    } catch (e) {
+      setPromoteMsg(e instanceof Error ? e.message : "批量晋升失败（六道门禁未全绿或同步失败）");
+    } finally {
+      setPromoting(false);
+    }
+  };
+
+  const handleAmbVerdict = async (name: string, winnerIndex: number | null) => {
+    setAmbBusy(name);
+    try {
+      await api.verdictAmbiguous(name, { winner_index: winnerIndex, auto_advance: true });
+      setAmbiguousItems((prev) => prev.filter((it) => it.name !== name));
+      const rf = await api.getRefinerySubmissions().catch(() => ({ items: [], counts: {} }));
+      setSubmissions(rf.items || []);
+    } catch (e) {
+      setNotice(e instanceof Error ? e.message : "择优裁决失败");
+    } finally {
+      setAmbBusy(null);
+    }
+  };
+
   return (
     <>
       <div className="page-header rf-header-row">
@@ -198,6 +270,9 @@ export default function LifecyclePage() {
         </button>
         <button type="button" className={tab === "sanbao_queue" ? "active" : ""} onClick={() => setTab("sanbao_queue")}>
           Sanbao 待物化队列 ({(queueCounts.governed || 0) + (queueCounts.resolved || 0) + (queueCounts.ambiguous || 0)})
+        </button>
+        <button type="button" className={tab === "batch" ? "active" : ""} onClick={() => setTab("batch")}>
+          批量精炼 · 歧义择优 ({batchPreview ? batchPreview.counts.total : "…"})
         </button>
         <button type="button" className={tab === "telemetry_retro" ? "active" : ""} onClick={() => setTab("telemetry_retro")}>
           拉取遥测 · 坑点回流 · 退役 ({retros.length})
@@ -303,6 +378,132 @@ export default function LifecyclePage() {
             </table>
           </div>
         </section>
+      )}
+
+      {tab === "batch" && (
+        <div className="detail-grid">
+          <section className="detail-section">
+            <div className="section-title-row">
+              <h2>批量精炼引擎（governed / resolved / Tier A）</h2>
+              <span className="tag">ADR-0005 · 断点续跑 · 幂等跳过</span>
+            </div>
+            {batchPreview && (
+              <div className="lc-pipeline" style={{ marginBottom: 14 }}>
+                <div className="lc-pipe-card" style={{ borderTopColor: "var(--accent)" }}>
+                  <strong className="tabular-nums">{batchPreview.counts.governed}</strong>
+                  <span>governed 待物化</span>
+                </div>
+                <div className="lc-pipe-card" style={{ borderTopColor: "var(--accent)" }}>
+                  <strong className="tabular-nums">{batchPreview.counts.resolved_src}</strong>
+                  <span>resolved 待物化</span>
+                </div>
+                <div className="lc-pipe-card" style={{ borderTopColor: "#0D9488" }}>
+                  <strong className="tabular-nums">{batchPreview.counts.accio_downloadable}</strong>
+                  <span>Accio 可下载真包</span>
+                </div>
+                <div className="lc-pipe-card" style={{ borderTopColor: "var(--brass-gold)" }}>
+                  <strong className="tabular-nums">{batchPreview.counts.tier_a}</strong>
+                  <span>Tier A 自创脱敏源</span>
+                </div>
+                <div className="lc-pipe-card" style={{ borderTopColor: "#0D9488" }}>
+                  <strong className="tabular-nums">{batchStatus?.promotion_ready ?? 0}</strong>
+                  <span>六门禁全绿待晋升</span>
+                </div>
+              </div>
+            )}
+            <div className="oe-toolbar" style={{ flexWrap: "wrap", gap: 10 }}>
+              <select className="sb-select" value={batchSource} onChange={(e) => setBatchSource(e.target.value)}>
+                <option value="all">全部供给源</option>
+                <option value="governed">仅 governed</option>
+                <option value="resolved">仅 resolved</option>
+                <option value="tier-a">仅 Tier A 自创</option>
+              </select>
+              <select className="sb-select" value={batchLimit} onChange={(e) => setBatchLimit(Number(e.target.value))}>
+                {[10, 20, 40, 80, 160].map((n) => (
+                  <option key={n} value={n}>单波 {n} 项</option>
+                ))}
+              </select>
+              <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12.5 }}>
+                <input type="checkbox" checked={batchAccio} onChange={(e) => setBatchAccio(e.target.checked)} />
+                自动下载 Accio 官方 zip（仅存精炼沙盒）
+              </label>
+              <button type="button" className="btn-primary" disabled={batchRunning} onClick={handleRunBatch}>
+                <RefreshCw size={14} />{batchRunning ? "批量精炼运行中…" : "运行一波批量精炼"}
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                style={{ background: "#0D9488" }}
+                disabled={promoting || !(batchStatus?.promotion_ready || 0)}
+                onClick={handleBatchPromote}
+              >
+                <Upload size={14} />{promoting ? "晋升同步中…" : `批量晋升全绿项 (${batchStatus?.promotion_ready ?? 0})`}
+              </button>
+            </div>
+            {promoteMsg && <div className="market-notice" style={{ marginTop: 10 }}>{promoteMsg}</div>}
+            {Object.keys(batchOutcomes).length > 0 && (
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "10px 0" }}>
+                {Object.entries(batchOutcomes).map(([k, v]) => (
+                  <span key={k} className="tag">{k}: {v}</span>
+                ))}
+              </div>
+            )}
+            {batchResults.length > 0 && (
+              <div className="data-table-wrap" style={{ marginTop: 8 }}>
+                <table className="data-table">
+                  <thead>
+                    <tr><th>Skill</th><th>来源</th><th>结果</th><th>门禁</th></tr>
+                  </thead>
+                  <tbody>
+                    {batchResults.map((r) => (
+                      <tr key={r.name}>
+                        <td className="mono-id">{r.name}</td>
+                        <td>{r.status || "—"}</td>
+                        <td><span className="tag">{r.outcome}</span></td>
+                        <td className="tabular-nums">{r.gates_all_passed === true ? "6/6" : r.gates_all_passed === false ? `缺 ${r.missing?.length ?? 0}` : "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {batchStatus && batchStatus.waves.length > 0 && (
+              <p className="text-muted" style={{ marginTop: 10, fontSize: 12 }}>
+                最近波次：{batchStatus.waves[batchStatus.waves.length - 1].ran_at} · 漏斗：
+                {Object.entries(batchStatus.funnel).map(([k, v]) => ` ${k}=${v}`).join(" ·")}
+              </p>
+            )}
+          </section>
+
+          <section className="detail-section">
+            <div className="section-title-row">
+              <h2>82 项多版本歧义智能择优</h2>
+              <span className="tag">六维 50% · 规则密度 20% · 结构 15% · 无泄漏 15%</span>
+            </div>
+            <p className="text-muted" style={{ fontSize: 12.5 }}>
+              同名多版本候选按综合得分自动排位；点击行展开四维得分拆解，一键裁决优胜版本进入批量精炼管道。
+            </p>
+            <div className="data-table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr><th>Sanbao Name</th><th>候选数</th><th>推荐优胜</th><th>置信度</th><th className="act-col">裁决</th></tr>
+                </thead>
+                <tbody>
+                  {ambiguousItems.map((item) => (
+                    <FragmentRow
+                      key={item.name}
+                      item={item}
+                      expanded={ambExpanded === item.name}
+                      busy={ambBusy === item.name}
+                      onToggle={() => setAmbExpanded(ambExpanded === item.name ? null : item.name)}
+                      onVerdict={handleAmbVerdict}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
       )}
 
       {tab === "telemetry_retro" && (
@@ -508,3 +709,77 @@ export default function LifecyclePage() {
     </>
   );
 }
+
+
+function FragmentRow({
+  item,
+  expanded,
+  busy,
+  onToggle,
+  onVerdict,
+}: {
+  item: AmbiguousItem;
+  expanded: boolean;
+  busy: boolean;
+  onToggle: () => void;
+  onVerdict: (name: string, winnerIndex: number | null) => void;
+}) {
+  const winner = item.candidates.find((c) => c.index === item.winner_index);
+  return (
+    <>
+      <tr onClick={onToggle} style={{ cursor: "pointer" }}>
+        <td className="mono-id">{item.name}</td>
+        <td className="tabular-nums">{item.candidates.length}</td>
+        <td className="tabular-nums">{winner ? `${winner.composite.toFixed(1)} 分` : "—"}</td>
+        <td>
+          <span className="tag" style={{ borderColor: item.confidence === "high" ? "#0D9488" : item.confidence === "medium" ? "var(--brass-gold)" : "var(--storm-gray)" }}>
+            {item.confidence}{item.margin != null ? ` +${item.margin}` : ""}
+          </span>
+        </td>
+        <td className="act-col">
+          <button
+            type="button"
+            className="btn-primary btn-sm"
+            disabled={busy || item.winner_index == null}
+            onClick={(e) => {
+              e.stopPropagation();
+              onVerdict(item.name, item.winner_index);
+            }}
+          >
+            {busy ? "裁决入库中…" : "采纳推荐优胜"}
+          </button>
+        </td>
+      </tr>
+      {expanded && (
+        <tr>
+          <td colSpan={5}>
+            <div className="data-table-wrap" style={{ margin: "4px 0 10px" }}>
+              <table className="data-table">
+                <thead>
+                  <tr><th>#</th><th>来源库</th><th>综合</th><th>六维</th><th>规则密度</th><th>结构</th><th>无泄漏</th><th>安全 P0/P1/P2</th></tr>
+                  </thead>
+                <tbody>
+                  {item.candidates.map((c) => (
+                    <tr key={c.index} style={{ background: c.index === item.winner_index ? "rgba(13,148,136,0.08)" : undefined }}>
+                      <td className="tabular-nums">{c.index}</td>
+                      <td>{c.root_kind}</td>
+                      <td className="tabular-nums"><strong>{c.composite.toFixed(1)}</strong></td>
+                      <td className="tabular-nums">{c.breakdown?.doctor?.toFixed(1) ?? "—"}</td>
+                      <td className="tabular-nums">{c.breakdown?.rules?.toFixed(1) ?? "—"}</td>
+                      <td className="tabular-nums">{c.breakdown?.structure?.toFixed(1) ?? "—"}</td>
+                      <td className="tabular-nums">{c.breakdown?.leak_free?.toFixed(1) ?? "—"}</td>
+                      <td className="tabular-nums">
+                        {c.security_counts ? `${c.security_counts.P0}/${c.security_counts.P1}/${c.security_counts.P2}` : "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </td>
+        </tr>
+      )}
+    </>
+  );
+}
+

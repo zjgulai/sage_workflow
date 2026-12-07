@@ -97,9 +97,20 @@ def _flatten(value: Any) -> list[str]:
 
 
 def tokenize(text: str) -> list[str]:
+    """Tokenize latin words + CJK 2/3-grams.
+
+    Hyphenated/underscored latin tokens emit BOTH the full form and their split
+    parts so that kebab-case skill names (`battlecard-library`) also match the
+    natural-language pieces (`battlecard`, `library`) appearing in user queries.
+    """
     tokens: list[str] = []
     for m in _WORD_RE.finditer(text.lower()):
-        tokens.append(m.group(0))
+        tok = m.group(0)
+        tokens.append(tok)
+        if len(tok) > 4 and ("-" in tok or "_" in tok):
+            for part in re.split(r"[-_]+", tok):
+                if len(part) >= 3 and not part.isdigit():
+                    tokens.append(part)
     cjk = "".join(_CJK_RE.findall(text))
     for i in range(len(cjk) - 1):
         tokens.append(cjk[i : i + 2])

@@ -25,10 +25,15 @@ from app.services.refinery_service import (
     _ensure_repo_root,
     _refinery_root,
     analyze_deprecation_impact,
+    auto_advance_submission,
+    batch_import_wave,
+    batch_preview,
+    batch_promote_ready,
     compute_twin_candidates,
     create_new_revision,
     create_submission_from_files,
     export_promotion_bundle_zip,
+    get_ambiguous_rankings,
     get_six_gate_summary,
     import_from_sanbao_alignment,
     list_diff_lines,
@@ -36,6 +41,7 @@ from app.services.refinery_service import (
     run_graded_evaluation,
     run_what_if_routing_sandbox,
     run_zero_cost_gates,
+    verdict_ambiguous,
 )
 
 router = APIRouter(prefix="/api/refinery", tags=["Refinery"])
@@ -586,3 +592,88 @@ def spawn_refinery_from_retro(retro_id: str, request: Request, db: Session = Dep
 @router.get("/deprecate/{skill_name}/impact")
 def check_deprecation_impact(skill_name: str) -> dict[str, Any]:
     return {"success": True, "data": analyze_deprecation_impact(skill_name)}
+
+
+# ---------------------------------------------------------------------------
+# S1: Batch refinery & ambiguity resolution endpoints (ADR-0005)
+# ---------------------------------------------------------------------------
+
+
+class BatchRunRequest(BaseModel):
+    source: Literal["all", "governed", "resolved", "tier-a"] = "all"
+    limit: int = Field(default=20, ge=1, le=300)
+    download_accio: bool = True
+    auto_advance: bool = True
+
+
+class BatchPromoteRequest(BaseModel):
+    limit: int = Field(default=200, ge=1, le=400)
+
+
+class AmbiguousVerdictRequest(BaseModel):
+    winner_index: Optional[int] = None
+    auto_advance: bool = True
+
+
+@router.get("/batch/preview")
+def get_batch_preview(source: str = Query(default="all")) -> dict[str, Any]:
+    """Dry-run resolution of batch sources (governed/resolved/tier-a) without DB writes."""
+    return batch_preview(source=source)
+
+
+@router.post("/batch/run")
+def run_batch_import(body: BatchRunRequest, request: Request, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Execute one resumable batch ingestion wave (idempotent per target slug)."""
+    return batch_import_wave(
+        db,
+        source=body.source,
+        limit=body.limit,
+        download_accio=body.download_accio,
+        auto_advance=body.auto_advance,
+        created_by=getattr(request.state, "user_id", None),
+    )
+
+
+@router.get("/batch/status")
+def get_batch_status(db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Batch wave checkpoint history plus current pipeline funnel counts."""
+    cp = _refinery_root() / "batch-checkpoint.json"
+    history = json.loads(cp.read_text(encoding="utf-8")) if cp.is_file() else {"waves": []}
+    funnel: dict[str, int] = {}
+    ready = 0
+    for s in db.query(SkillSubmission).all():
+        funnel[s.state] = funnel.get(s.state, 0) + 1
+        if s.state in ("verifying", "refining", "triaged") and get_six_gate_summary(db, s)["all_passed"]:
+            ready += 1
+    return {"success": True, "waves": history.get("waves", [])[-12:], "funnel": funnel, "promotion_ready": ready}
+
+
+@router.post("/batch/promote")
+def run_batch_promote(body: BatchPromoteRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Mass-promote all six-gate-green submissions with a single final sync pipeline."""
+    try:
+        return batch_promote_ready(db, limit=body.limit)
+    except (OSError, RuntimeError) as exc:
+        raise HTTPException(409, str(exc)) from exc
+
+
+@router.get("/ambiguous")
+def list_ambiguous_rankings(limit: int = Query(default=100, ge=1, le=120)) -> dict[str, Any]:
+    """Composite-scored multi-version comparison for the 82 ambiguous entries."""
+    return get_ambiguous_rankings(limit=limit)
+
+
+@router.post("/ambiguous/{name}/verdict")
+def verdict_ambiguous_endpoint(name: str, body: AmbiguousVerdictRequest, request: Request, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Pick the winning candidate (or accept the auto-ranked winner) and ingest it."""
+    try:
+        sub = verdict_ambiguous(db, name, winner_index=body.winner_index, created_by=getattr(request.state, "user_id", None))
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(400, str(exc)) from exc
+    result: dict[str, Any] = {"success": True, "submission_id": sub.id, "triage": sub.triage_decision}
+    if body.auto_advance and sub.triage_decision == "create_new":
+        adv = auto_advance_submission(db, sub)
+        result["gates_all_passed"] = adv.get("gates_all_passed")
+        result["missing"] = adv.get("missing")
+    return result
+
