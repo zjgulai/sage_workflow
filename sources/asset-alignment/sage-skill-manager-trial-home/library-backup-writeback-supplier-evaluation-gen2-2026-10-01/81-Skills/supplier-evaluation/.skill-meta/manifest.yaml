@@ -1,0 +1,41 @@
+name: supplier-evaluation
+display_name: 供应商评估
+version: "2.2.0"
+type: technique
+parent_skill: supply-chain-controller
+related_skills:
+  - inventory-demand-forecaster
+  - international-shipping-customs
+description: 1688 供应商背景调查、验厂评估与准入决策（供应商画像 + 风险矩阵 + 准入建议）
+updated_at: "2026-09-29"
+author: user
+license: MIT
+complexity: standard
+compatibility:
+  claude: native
+  kimi: native
+  cursor: native
+  gpt: bridge
+  minimax: bridge
+triggers:
+  - 供应商评估
+  - 1688调查
+  - 供应商准入
+  - 验厂评估
+  - 供应商背景调查
+  - 供应商风险
+capabilities:
+  - 1688店铺分析
+  - 企业工商信息核查
+  - 供应能力评估
+  - 质量与合规评估
+  - 风险评估
+output_formats:
+  - text
+  - markdown
+commands:
+  score: python skills/supplier-evaluation/scripts/run.py --supplier '{"name":"ACME Ltd","quality_capability":85}'
+  rank: python skills/supplier-evaluation/scripts/run.py --suppliers '[{"name":"S1"},{"name":"S2"}]'
+  checklist: python skills/supplier-evaluation/scripts/run.py --audit-checklist --supplier-type factory --risk-level high
+metadata:
+  source: https://github.com/jnMetaCode/agency-agents-zh

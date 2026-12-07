@@ -1,0 +1,10 @@
+{
+  "id": "27_jungle-scout-deep-dive-analyzer",
+  "name": "jungle-scout-deep-dive-analyzer",
+  "version": "0.0.68",
+  "official": true,
+  "ownerType": "official",
+  "oss": "https://skill.accio.com/skills/phoenix/official/0.0.68/jungle-scout-deep-dive-analyzer.zip",
+  "description": ">- Jungle Scout API-powered deep market analysis for Amazon product selection. Uses real keyword, competitor, trend and brand-share data to compute an Indicator Data Framework, produce an 8-dimension deep-dive, 3-tier product recommendations (~50 products CSV) and B2B supply sourcing. Bilingual (zh/en). Mandatory deliverable: `final_report.md`. Use when the user wants a data-driven Amazon market analysis backed by Jungle Scout — category opportunity evaluation, competitive deep-dive, or end-to-end product selection. Do NOT use for cross-platform trending/hotselling products or general market trends (use `market-insight-product-selection`); do NOT use for a single Jungle Scout data point (use `jungle_scout_search` in `info_search`). Deep-dive analysis pipeline: Step 1: Detect query language (zh/en) Step 2: Collect Jungle Scout data via ONE jungle_scout_collect call → CSVs Step 3: Compute Indicator Data Framework → JSON Step 4: Detect anomalies → generate 8 decision-oriented sub-questions Step 5: Read CSVs + indicators → write 8 SubQuestionAnswer objects with calculations Step 6: 3-tier product recommendations → ~50 products CSV + charts Step 7: B2B supplier search → Phase A read inputs → Phase B assemble report → Phase C verify → write final_report.md + alibaba_supply.csv",
+  "source_cache": "/Users/ll/.accio/accounts/1769554371/skills/remote_skills_cache.json"
+}

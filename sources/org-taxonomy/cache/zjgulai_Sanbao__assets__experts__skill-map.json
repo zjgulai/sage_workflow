@@ -1,0 +1,1206 @@
+{
+  "_meta": {
+    "purpose": "把材料《AI组织变革》50 个执行岗位的 151 个中文业务技能名 + 3 个管理岗位（MGT，ADR-0129）的 16 个管理技能名，映射到 ~/.dsh/skills 现有技能的英文 id，供 53 个岗位 preset 的 skill-subset 使用。",
+    "source": "AGT：docs/05-agents/role-catalog.json 的 roles[].skills（151 个去重名，每岗 3 个，AGT-002 为 4 个属登记例外）；MGT：docs/04-organization/management/management-catalog.json 的 roles[].skills（16 个去重名）",
+    "target": "~/.dsh/skills 下技能的 name 字段（英文 kebab）",
+    "authoring": "人工语义映射，非程序生成。MGT 条目以 gap 为主是**诚实结果**：管理技能（口径冻结、队列分派、L2b 识别等）在材料设计里本就要求模型外机制承载，不应有 Prompt 层工具供给（详见各条 note 与 ADR-0129 D5）。",
+    "kinds": {
+      "direct": "平台有语义直接对应的技能，可直接进 skill-subset",
+      "partial": "平台只覆盖该业务技能的一部分，映射的是最接近的供给，已在 note 说明缺口",
+      "gap": "平台无供给。**不编造技能名**，supply 为空数组；缺口如实登记，待自建 SKILL.md 或外部接入"
+    },
+    "constraint": "材料原文明确写过「这些名称不代表现有工具接口」——所以这些中文名是**业务能力名**而非 skill id，必须映射后才可用。",
+    "verified_by": "历史校验器 scripts/role-presets/verify-lossless.mjs 的 L8 层（该目录已随 Tier E 退役）：每个引用的英文 id 必须在目标技能库里真实存在"
+  },
+  "skills": {
+    "经营目标拆解": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-quarterly-strategy",
+        "p2s-business-scale-kpi-growth-achievement"
+      ]
+    },
+    "资源情景比较": {
+      "kind": "direct",
+      "supply": [
+        "market-scenario-modeler",
+        "p2s-sc-whatif-scenario-analysis-engine"
+      ]
+    },
+    "月度经营复盘": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-monthly-review",
+        "p2s-agentic-pnl-analyst"
+      ]
+    },
+    "需求分诊": {
+      "kind": "partial",
+      "supply": [
+        "ecommerce-analytics-controller",
+        "p2s-agentrouter-kg-guided"
+      ],
+      "note": "平台只有电商数据域的 Skill 路由主控，没有针对「场景工单」的通用分诊器"
+    },
+    "能力匹配": {
+      "kind": "direct",
+      "supply": [
+        "skill-family-manager",
+        "p2s-business-problem-to-skill-retrieval"
+      ]
+    },
+    "依赖协调": {
+      "kind": "direct",
+      "supply": [
+        "p2s-dynamic-dag-orchestration",
+        "p2s-autogen-multi-agent-conversation"
+      ],
+      "note": "由论文技能库补充供给（5 项）：p2s-agent-qmix-topology-learning、p2s-autogen-multi-agent-conversation、p2s-concat-consensus-decentralized-mas、p2s-cross-org-agent-protocol、p2s-dynamic-dag-orchestration"
+    },
+    "异常冻结与恢复": {
+      "kind": "direct",
+      "supply": [
+        "p2s-ltv-cac-acquisition-gate",
+        "p2s-agent-error-budget"
+      ],
+      "note": "由论文技能库补充供给（5 项）：p2s-agent-error-budget、p2s-black-swan-scenario-simulation-tag、p2s-ltv-acquisition-budget-gate、p2s-ltv-cac-acquisition-gate、p2s-model-performance-monitor"
+    },
+    "GMV归因分析": {
+      "kind": "direct",
+      "supply": [
+        "attribution",
+        "p2s-automated-causal-discovery"
+      ]
+    },
+    "经营预测": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-budget-forecaster",
+        "p2s-budget-reforecast-rolling"
+      ]
+    },
+    "情景模拟": {
+      "kind": "direct",
+      "supply": [
+        "market-scenario-modeler",
+        "p2s-counterfactual-sc-scenario-sim"
+      ]
+    },
+    "岗位能力分析": {
+      "kind": "direct",
+      "supply": [
+        "org-structure-research",
+        "p2s-agent-workforce-replacement-calculator"
+      ]
+    },
+    "培训与招聘支持": {
+      "kind": "partial",
+      "supply": [
+        "people-research",
+        "p2s-skill-dependency-path-planner"
+      ],
+      "note": "有人员研究，无培训/招聘执行类技能"
+    },
+    "人事行政流程": {
+      "kind": "partial",
+      "supply": [
+        "lark-tools",
+        "internal-comms"
+      ],
+      "note": "飞书工具可承接行政流程；无专门的人力流程技能"
+    },
+    "抽样审计": {
+      "kind": "direct",
+      "supply": [
+        "p2s-compliance-ml-risk-scoring",
+        "p2s-tag-fairness-bias-audit"
+      ],
+      "note": "由论文技能库补充供给（5 项）：p2s-compliance-ml-risk-scoring、p2s-tag-fairness-bias-audit、p2s-class-conditional-generation-augment、p2s-class-imbalance-handling、p2s-imbalanced-data-handling"
+    },
+    "证据复核": {
+      "kind": "direct",
+      "supply": [
+        "p2s-explainable-review-adjudication",
+        "p2s-decision-audit-trail-ontology"
+      ],
+      "note": "由论文技能库补充供给（5 项）：p2s-decision-audit-trail-ontology、p2s-llm-uncertainty-quantification-bi、p2s-explainable-review-adjudication、p2s-glass-box-mas-observability、p2s-human-in-loop-approval-gate-tag"
+    },
+    "利益冲突检查": {
+      "kind": "gap",
+      "supply": [],
+      "note": "同上"
+    },
+    "用户访谈分析": {
+      "kind": "direct",
+      "supply": [
+        "jtbd-analyzer",
+        "p2s-personabot-rag-profiling"
+      ]
+    },
+    "需求分群": {
+      "kind": "direct",
+      "supply": [
+        "customer-rfm-analyzer",
+        "p2s-latent-class-demand-segmentation"
+      ]
+    },
+    "VOC编码": {
+      "kind": "direct",
+      "supply": [
+        "customer-voice-analyzer",
+        "p2s-causal-sentiment-attribution"
+      ]
+    },
+    "竞品研究": {
+      "kind": "direct",
+      "supply": [
+        "competitor-deep-analysis",
+        "p2s-competitor-new-product-detection"
+      ]
+    },
+    "趋势监测": {
+      "kind": "direct",
+      "supply": [
+        "trend-stage-timing-analyzer",
+        "p2s-category-trend-forecasting"
+      ]
+    },
+    "市场机会评估": {
+      "kind": "direct",
+      "supply": [
+        "market-insight-product-selection",
+        "p2s-product-category-opportunity-scoring"
+      ]
+    },
+    "组合取舍": {
+      "kind": "direct",
+      "supply": [
+        "product-attribute-analyzer",
+        "p2s-contextual-bandits-rec"
+      ]
+    },
+    "实验组合": {
+      "kind": "direct",
+      "supply": [
+        "ab-test-setup",
+        "p2s-llm-experiment-hypothesis"
+      ]
+    },
+    "阶段投资建议": {
+      "kind": "direct",
+      "supply": [
+        "product-launch-planner",
+        "p2s-real-options-product-launch-timing"
+      ]
+    },
+    "产品需求定义": {
+      "kind": "direct",
+      "supply": [
+        "ai-product-designer",
+        "p2s-conjoint-analysis-product-design"
+      ]
+    },
+    "商业案例": {
+      "kind": "partial",
+      "supply": [
+        "creating-financial-models",
+        "joint-solution-blueprint"
+      ],
+      "note": "有财务建模，无专门的商业立项模板"
+    },
+    "产品范围管理": {
+      "kind": "direct",
+      "supply": [
+        "write-spec",
+        "to-tickets"
+      ]
+    },
+    "使用旅程": {
+      "kind": "direct",
+      "supply": [
+        "experience-system-blueprint",
+        "p2s-peak-end-rule-customer-experience"
+      ]
+    },
+    "工业设计简报": {
+      "kind": "direct",
+      "supply": [
+        "ai-product-designer",
+        "tech-pack-generator"
+      ]
+    },
+    "可用性验证": {
+      "kind": "partial",
+      "supply": [
+        "optimize-ecommerce-page-conversion",
+        "p2s-cognitive-load-ux-optimizer"
+      ],
+      "note": "只有电商页面转化与 A/B，无硬件可用性测试方法"
+    },
+    "工程需求审查": {
+      "kind": "partial",
+      "supply": [
+        "tech-pack-generator"
+      ],
+      "note": "Tech Pack 覆盖工艺/BOM/DFM，但不含结构强度与材料工程计算"
+    },
+    "BOM与材料分析": {
+      "kind": "partial",
+      "supply": [
+        "tech-pack-generator"
+      ],
+      "note": "同上"
+    },
+    "可制造性分析": {
+      "kind": "partial",
+      "supply": [
+        "tech-pack-generator"
+      ],
+      "note": "同上（DFM 风险审查在 tech-pack-generator 内）"
+    },
+    "软件需求分析": {
+      "kind": "direct",
+      "supply": [
+        "write-spec",
+        "to-spec"
+      ]
+    },
+    "算法评估设计": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-ml-modeling-advisor",
+        "p2s-interleaving-experiment-design"
+      ]
+    },
+    "应用生态规划": {
+      "kind": "direct",
+      "supply": [
+        "partner-ecosystem-map"
+      ]
+    },
+    "研发计划": {
+      "kind": "direct",
+      "supply": [
+        "write-spec",
+        "to-tickets"
+      ]
+    },
+    "测试方案": {
+      "kind": "direct",
+      "supply": [
+        "tdd",
+        "p2s-responsible-ai-red-teaming"
+      ]
+    },
+    "阶段验证": {
+      "kind": "direct",
+      "supply": [
+        "implement",
+        "prototype"
+      ]
+    },
+    "供应商评估": {
+      "kind": "direct",
+      "supply": [
+        "supplier-evaluation",
+        "p2s-otif-on-time-in-full-analytics"
+      ]
+    },
+    "产能调查": {
+      "kind": "partial",
+      "supply": [
+        "supplier-performance-manager",
+        "p2s-multi-factory-capacity-allocation"
+      ],
+      "note": "有供应商绩效与寻源，无产能建模"
+    },
+    "OEM协作": {
+      "kind": "direct",
+      "supply": [
+        "dropshipping-supplier-integrator",
+        "p2s-supplier-development-roadmap-tracking"
+      ]
+    },
+    "采购比价": {
+      "kind": "direct",
+      "supply": [
+        "product-supplier-sourcing",
+        "p2s-procurement-cost-kpi-price-achievement"
+      ]
+    },
+    "订单协调": {
+      "kind": "direct",
+      "supply": [
+        "multi-location-order-router",
+        "p2s-omnichannel-order-orchestration-mas"
+      ]
+    },
+    "履约跟踪": {
+      "kind": "direct",
+      "supply": [
+        "shipment-tracking",
+        "p2s-order-cycle-time-otd-analytics"
+      ]
+    },
+    "需求预测": {
+      "kind": "direct",
+      "supply": [
+        "inventory-demand-forecaster",
+        "p2s-agent-time-series-forecasting"
+      ]
+    },
+    "补货模拟": {
+      "kind": "direct",
+      "supply": [
+        "amazon-fba-inventory-optimizer",
+        "p2s-automated-replenishment-decision-engine"
+      ]
+    },
+    "供需协调": {
+      "kind": "direct",
+      "supply": [
+        "p2s-demand-supply-matching-gap-analysis",
+        "p2s-bullwhip-effect-mitigation"
+      ]
+    },
+    "库存分层": {
+      "kind": "direct",
+      "supply": [
+        "inventory-demand-forecaster",
+        "p2s-dynamic-abc-stratification-adaptive-policy"
+      ]
+    },
+    "生命周期分析": {
+      "kind": "partial",
+      "supply": [
+        "product-selection",
+        "p2s-fba-fee-intelligence"
+      ],
+      "note": "有趋势阶段与选品，无商品生命周期阶段模型"
+    },
+    "调拨清货建议": {
+      "kind": "direct",
+      "supply": [
+        "multi-location-order-router",
+        "p2s-long-tail-sku-clearance-optimization"
+      ]
+    },
+    "质量分析": {
+      "kind": "partial",
+      "supply": [
+        "review-analyst-agent",
+        "p2s-customer-complaint-supply-root-cause-kpi"
+      ],
+      "note": "供给是「评价侧质量信号」，不含生产线质量分析与 SPC"
+    },
+    "生产异常协调": {
+      "kind": "partial",
+      "supply": [
+        "supplier-performance-manager"
+      ],
+      "note": "有供应商绩效，无生产异常处置流程"
+    },
+    "纠正预防措施": {
+      "kind": "direct",
+      "supply": [
+        "p2s-return-root-cause-attribution-graph",
+        "p2s-cs-supply-chain-feedback-loop-tag"
+      ],
+      "note": "由论文技能库补充供给（5 项）：p2s-cs-supply-chain-feedback-loop-tag、p2s-return-root-cause-attribution-graph、p2s-voc-triggered-inventory-signal、p2s-causal-voc-sentiment-attribution、p2s-customer-complaint-supply-root-cause-kpi"
+    },
+    "物流方案": {
+      "kind": "direct",
+      "supply": [
+        "international-shipping-customs",
+        "p2s-3d-bin-packing-optimization"
+      ]
+    },
+    "关务资料检查": {
+      "kind": "direct",
+      "supply": [
+        "tariff-search",
+        "p2s-atlas-hts-tariff-classification"
+      ]
+    },
+    "到货异常追踪": {
+      "kind": "direct",
+      "supply": [
+        "shipment-tracking",
+        "p2s-in-transit-inventory-tracking-visibility"
+      ]
+    },
+    "履约异常": {
+      "kind": "direct",
+      "supply": [
+        "warehouse-fulfillment-workflow",
+        "p2s-multicarrier-parcel-tracking-fusion"
+      ]
+    },
+    "退货分流": {
+      "kind": "direct",
+      "supply": [
+        "returns-exchange-automator",
+        "p2s-predictive-batch-returns-routing"
+      ]
+    },
+    "仓储协作": {
+      "kind": "direct",
+      "supply": [
+        "multi-location-order-router",
+        "p2s-order-routing-intelligence-engine"
+      ]
+    },
+    "渠道经营分析": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-analytics-controller",
+        "p2s-contribution-margin-by-channel"
+      ]
+    },
+    "行动组合": {
+      "kind": "direct",
+      "supply": [
+        "amazon-ppc-campaign-manager",
+        "p2s-multi-objective-constrained-action-planning"
+      ]
+    },
+    "经营复盘": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-monthly-review",
+        "p2s-postpromo-retrospective-kpi"
+      ]
+    },
+    "商品诊断": {
+      "kind": "direct",
+      "supply": [
+        "amazon-listing-expert",
+        "p2s-amazon-search-ranking-factor-model"
+      ]
+    },
+    "搜索意图分析": {
+      "kind": "direct",
+      "supply": [
+        "seo-keyword-research",
+        "p2s-hierarchical-search-intent-classification"
+      ]
+    },
+    "Listing优化": {
+      "kind": "direct",
+      "supply": [
+        "multi-platform-listing-generator",
+        "p2s-amazon-a10-algorithm-ranking"
+      ]
+    },
+    "漏斗诊断": {
+      "kind": "direct",
+      "supply": [
+        "optimize-ecommerce-page-conversion",
+        "p2s-customer-journey-analytics"
+      ]
+    },
+    "站点运营": {
+      "kind": "direct",
+      "supply": [
+        "shopify-store-ops",
+        "p2s-live-commerce-stream-algorithm"
+      ]
+    },
+    "转化优化": {
+      "kind": "direct",
+      "supply": [
+        "checkout-flow-optimizer",
+        "p2s-abandoned-cart-recovery-ml"
+      ]
+    },
+    "渠道研究": {
+      "kind": "direct",
+      "supply": [
+        "market-insight-product-selection",
+        "p2s-new-market-entry-readiness-gate"
+      ]
+    },
+    "市场进入": {
+      "kind": "direct",
+      "supply": [
+        "gtm-strategy-planning",
+        "p2s-multimarket-expansion-readiness-scorer"
+      ]
+    },
+    "平台运营": {
+      "kind": "direct",
+      "supply": [
+        "etsy-pod-automation",
+        "tiktok-shop-setup",
+        "shopify-store-ops",
+        "p2s-cross-platform-transfer-rec"
+      ]
+    },
+    "线索评估": {
+      "kind": "direct",
+      "supply": [
+        "icp-profiler",
+        "partner-ecosystem-map"
+      ]
+    },
+    "渠道方案": {
+      "kind": "direct",
+      "supply": [
+        "channel-integration",
+        "partner-revenue-desk"
+      ]
+    },
+    "商务交付协调": {
+      "kind": "direct",
+      "supply": [
+        "sales-negotiator",
+        "b2b-payment-terms-optimizer"
+      ]
+    },
+    "价格敏感性": {
+      "kind": "direct",
+      "supply": [
+        "dynamic-pricing-engine",
+        "p2s-causal-rl-dynamic-pricing"
+      ]
+    },
+    "促销规划": {
+      "kind": "direct",
+      "supply": [
+        "discount-promotion-engine",
+        "p2s-causal-uplift-modeling"
+      ]
+    },
+    "组合设计": {
+      "kind": "direct",
+      "supply": [
+        "product-attribute-analyzer",
+        "p2s-bundle-pricing-strategy",
+        "p2s-dynamic-bundle-pricing"
+      ]
+    },
+    "账号诊断": {
+      "kind": "partial",
+      "supply": [
+        "amazon-brand-protection",
+        "p2s-account-health-early-warning-system"
+      ],
+      "note": "有品牌保护与合规监测，无店铺账号健康度诊断"
+    },
+    "规则监测": {
+      "kind": "partial",
+      "supply": [
+        "platform-price-monitor",
+        "p2s-regulatory-change-monitoring"
+      ],
+      "note": "覆盖品牌与价格规则，不覆盖平台政策变更监测"
+    },
+    "申诉材料准备": {
+      "kind": "partial",
+      "supply": [
+        "doc-coauthoring",
+        "p2s-amazon-account-appeal-strategy"
+      ],
+      "note": "只有通用文档协作，无平台申诉模板与举证清单"
+    },
+    "本地化": {
+      "kind": "direct",
+      "supply": [
+        "multilingual-seo",
+        "p2s-cross-market-content-localization"
+      ]
+    },
+    "市场语境审查": {
+      "kind": "direct",
+      "supply": [
+        "product-marketing-context",
+        "p2s-ai-cultural-sensitivity-localization"
+      ]
+    },
+    "术语治理": {
+      "kind": "direct",
+      "supply": [
+        "terminology-standardizer",
+        "brand-voice-glossary"
+      ]
+    },
+    "品牌定位": {
+      "kind": "direct",
+      "supply": [
+        "brand-governance-os",
+        "p2s-voc-competitive-positioning-map"
+      ]
+    },
+    "传播规划": {
+      "kind": "direct",
+      "supply": [
+        "public-relations",
+        "p2s-share-of-voice-tracking"
+      ]
+    },
+    "品牌反馈": {
+      "kind": "direct",
+      "supply": [
+        "brand-mention-tracking",
+        "p2s-video-sentiment-analysis-voc"
+      ]
+    },
+    "内容策划": {
+      "kind": "direct",
+      "supply": [
+        "content-strategy",
+        "p2s-ai-content-marketing-growth"
+      ]
+    },
+    "创意简报": {
+      "kind": "direct",
+      "supply": [
+        "product-marketing-brief",
+        "p2s-ai-video-script-generation"
+      ]
+    },
+    "内容实验": {
+      "kind": "direct",
+      "supply": [
+        "ab-test-setup",
+        "p2s-ab-experimental-design"
+      ]
+    },
+    "视觉简报": {
+      "kind": "direct",
+      "supply": [
+        "image-prompt-guide",
+        "p2s-diffusion-model-product-image"
+      ]
+    },
+    "视频制作协作": {
+      "kind": "direct",
+      "supply": [
+        "video-prompt-guide",
+        "p2s-brand-video-generation"
+      ]
+    },
+    "素材版本管理": {
+      "kind": "direct",
+      "supply": [
+        "file-history-manager",
+        "p2s-creative-fatigue-detection"
+      ]
+    },
+    "投放诊断": {
+      "kind": "direct",
+      "supply": [
+        "amazon-ppc-campaign-manager",
+        "p2s-ad-attribution-modeling"
+      ]
+    },
+    "预算分配": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-budget-forecaster",
+        "p2s-autobidding-budget-allocation-optimization"
+      ]
+    },
+    "广告实验": {
+      "kind": "direct",
+      "supply": [
+        "ad-creative",
+        "p2s-multi-armed-bandit"
+      ]
+    },
+    "达人筛选": {
+      "kind": "direct",
+      "supply": [
+        "influencer-marketing",
+        "p2s-kol-creator-matching"
+      ]
+    },
+    "联盟运营": {
+      "kind": "direct",
+      "supply": [
+        "referral-program-builder",
+        "p2s-referral-network-value-attribution"
+      ]
+    },
+    "合作复盘": {
+      "kind": "direct",
+      "supply": [
+        "attribution",
+        "p2s-bayesian-structural-time-series"
+      ]
+    },
+    "分群": {
+      "kind": "direct",
+      "supply": [
+        "customer-rfm-analyzer",
+        "p2s-dml-cohort-causal-effect"
+      ]
+    },
+    "生命周期触达": {
+      "kind": "direct",
+      "supply": [
+        "lifecycle-marketing-automator",
+        "p2s-causal-churn-retention-attribution"
+      ]
+    },
+    "复购实验": {
+      "kind": "direct",
+      "supply": [
+        "customer-winback-automator",
+        "p2s-case-cadence-aware-repurchase-prediction"
+      ]
+    },
+    "实验设计": {
+      "kind": "partial",
+      "supply": [
+        "ab-test-setup",
+        "p2s-ab-experimental-design"
+      ],
+      "note": "有 A/B 与活动规划，无增量实验（holdout/geo-lift）设计器"
+    },
+    "增量分析": {
+      "kind": "partial",
+      "supply": [
+        "attribution",
+        "p2s-augmented-synthetic-control-ml"
+      ],
+      "note": "归因不等于增量；平台无因果增量（lift）方法技能"
+    },
+    "因果局限审查": {
+      "kind": "partial",
+      "supply": [
+        "market-viability-logic-auditor",
+        "p2s-causal-decision-graph-sc-inference"
+      ],
+      "note": "只有可行性逻辑审计，非因果推断审查"
+    },
+    "产品问答": {
+      "kind": "direct",
+      "supply": [
+        "product-marketing-context",
+        "p2s-agentic-rag-active-retrieval"
+      ]
+    },
+    "选购指导": {
+      "kind": "direct",
+      "supply": [
+        "jtbd-analyzer",
+        "p2s-shopping-companion-agent"
+      ]
+    },
+    "需求识别": {
+      "kind": "direct",
+      "supply": [
+        "customer-voice-analyzer",
+        "p2s-user-profile-long-memory"
+      ]
+    },
+    "客诉分诊": {
+      "kind": "direct",
+      "supply": [
+        "helpdesk-order-integration",
+        "p2s-mas-customer-service-intelligent-escalation"
+      ]
+    },
+    "售后处理": {
+      "kind": "direct",
+      "supply": [
+        "returns-exchange-automator",
+        "p2s-multilingual-customer-service-translation"
+      ]
+    },
+    "服务补救": {
+      "kind": "direct",
+      "supply": [
+        "chargeback-dispute-manager",
+        "p2s-emotional-ai-customer-care"
+      ]
+    },
+    "客诉聚类": {
+      "kind": "direct",
+      "supply": [
+        "voc-sentiment-analyzer",
+        "p2s-bertopic-neural-topic-modeling"
+      ]
+    },
+    "体验分析": {
+      "kind": "direct",
+      "supply": [
+        "customer-voice-analyzer",
+        "p2s-causal-voc-sentiment-attribution"
+      ]
+    },
+    "改进验证": {
+      "kind": "partial",
+      "supply": [
+        "ab-test-setup",
+        "p2s-review-sentiment-growth-trigger"
+      ],
+      "note": "有评价情报与 A/B，无「改进后复测同一指标」的闭环验证技能"
+    },
+    "使用教育": {
+      "kind": "direct",
+      "supply": [
+        "doc-coauthoring",
+        "p2s-digital-wellbeing-screen-time-model"
+      ]
+    },
+    "会员活动": {
+      "kind": "direct",
+      "supply": [
+        "loyalty-points-designer",
+        "p2s-vip-tier-upgrade-action"
+      ]
+    },
+    "用户反馈": {
+      "kind": "direct",
+      "supply": [
+        "customer-voice-analyzer",
+        "p2s-agrs-aspect-guided-review-summarization"
+      ]
+    },
+    "渠道对账": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-financial-dashboard",
+        "p2s-agentic-etl-data-pipeline"
+      ]
+    },
+    "收入与费用核对": {
+      "kind": "direct",
+      "supply": [
+        "invoice-generator",
+        "p2s-agent-finance-autopilot"
+      ]
+    },
+    "差异追踪": {
+      "kind": "partial",
+      "supply": [
+        "profit-margin-analyzer",
+        "p2s-accounts-receivable-intelligence"
+      ],
+      "note": "有利润差异分析，无对账差异追踪与挂账台账"
+    },
+    "资金预测": {
+      "kind": "direct",
+      "supply": [
+        "creating-financial-models",
+        "p2s-amazon-payment-cycle-forecast"
+      ]
+    },
+    "经营预算": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-budget-forecaster",
+        "p2s-budget-reforecast-rolling"
+      ]
+    },
+    "经济性分析": {
+      "kind": "direct",
+      "supply": [
+        "profit-margin-analyzer",
+        "p2s-agentic-pnl-analyst"
+      ]
+    },
+    "税务资料": {
+      "kind": "direct",
+      "supply": [
+        "tariff-search",
+        "p2s-cross-border-tax-tariff-modeling"
+      ]
+    },
+    "实体口径核对": {
+      "kind": "partial",
+      "supply": [
+        "sales-tax-vat-automator",
+        "p2s-multi-currency-pnl-reconciliation"
+      ],
+      "note": "有税种合规自动化，无跨境实体口径与转让定价核对"
+    },
+    "申报协作": {
+      "kind": "direct",
+      "supply": [
+        "invoice-generator",
+        "p2s-vat-gst-compliance-automation"
+      ]
+    },
+    "合同审查支持": {
+      "kind": "partial",
+      "supply": [
+        "b2b-payment-terms-optimizer",
+        "p2s-llm-contract-compliance-review"
+      ],
+      "note": "只覆盖 B2B 付款条款，无合同审查方法。法务属「专业判断由合格外部主体承担」范畴"
+    },
+    "知识产权检索": {
+      "kind": "partial",
+      "supply": [
+        "amazon-brand-protection",
+        "p2s-brand-registry-infringement-tracker"
+      ],
+      "note": "有品牌保护，无专利/商标检索"
+    },
+    "争议证据组织": {
+      "kind": "direct",
+      "supply": [
+        "chargeback-dispute-manager",
+        "p2s-ip-trademark-brand-monitoring"
+      ]
+    },
+    "产品准入核对": {
+      "kind": "partial",
+      "supply": [
+        "cross-border-category-feasibility",
+        "p2s-ai-product-safety-certification"
+      ],
+      "note": "有类目可行性与数据合规，无产品准入认证矩阵（CE/FCC/CPSC 等）"
+    },
+    "宣称审查": {
+      "kind": "partial",
+      "supply": [
+        "brand-governance-os",
+        "p2s-amazon-tos-compliance-guardrail"
+      ],
+      "note": "有品牌治理，无宣称合规审查规则库"
+    },
+    "隐私需求分析": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-gdpr-compliance",
+        "p2s-privacy-coppa-compliance",
+        "p2s-privacy-compliant-data-collection-gdpr-ccpa"
+      ]
+    },
+    "指标契约": {
+      "kind": "partial",
+      "supply": [
+        "ecommerce-business-insights",
+        "p2s-pvm-attribution-window-harmonization"
+      ],
+      "note": "有 KPI 树与口径实现，无「指标契约」的版本化定义治理"
+    },
+    "账号商品映射": {
+      "kind": "direct",
+      "supply": [
+        "multichannel-inventory-sync",
+        "p2s-entity-resolution-kg-dedup"
+      ]
+    },
+    "主数据治理": {
+      "kind": "direct",
+      "supply": [
+        "terminology-standardizer",
+        "p2s-cross-platform-user-identity"
+      ]
+    },
+    "数据质量": {
+      "kind": "direct",
+      "supply": [
+        "ecommerce-csv-processing",
+        "p2s-blockecho-missing-data"
+      ]
+    },
+    "数据管道": {
+      "kind": "direct",
+      "supply": [
+        "p2s-agentic-etl-data-pipeline",
+        "p2s-amazon-sp-api-data-pipeline"
+      ],
+      "note": "由论文技能库补充供给（5 项）：p2s-adaptive-crawl-scheduling、p2s-agentic-etl-data-pipeline、p2s-amazon-sp-api-data-pipeline、p2s-auto-tagging-pipeline-rule-ml-llm、p2s-clickstream-persona-pipeline"
+    },
+    "溯源监测": {
+      "kind": "partial",
+      "supply": [
+        "knowledge-extraction-expert",
+        "p2s-data-provenance-lineage"
+      ],
+      "note": "有知识溯源，无数据血缘与新鲜度监测"
+    },
+    "接口契约": {
+      "kind": "partial",
+      "supply": [
+        "p2s-mcp-a2a-protocol-stack",
+        "p2s-schema-evolution-data-contract"
+      ],
+      "note": "覆盖 DSH 插件契约，不覆盖业务系统接口契约"
+    },
+    "业务工具实现": {
+      "kind": "direct",
+      "supply": [
+        "build-deepseek-harness-plugin",
+        "apify-mcp",
+        "accio-mcp-cli",
+        "p2s-agent-production-engineering"
+      ]
+    },
+    "集成验证": {
+      "kind": "direct",
+      "supply": [
+        "dsh-dev-platform-diagnostics",
+        "p2s-sc-agent-mcp-erp-integration"
+      ]
+    },
+    "知识溯源": {
+      "kind": "direct",
+      "supply": [
+        "research",
+        "p2s-factscore-claim-verification-pipeline"
+      ]
+    },
+    "技能版本": {
+      "kind": "direct",
+      "supply": [
+        "skill-family-manager",
+        "p2s-autoskill-lifelong-learning"
+      ]
+    },
+    "Playbook评估": {
+      "kind": "direct",
+      "supply": [
+        "skill-evaluator",
+        "p2s-agent-capability-evaluation"
+      ]
+    },
+    "运行监测": {
+      "kind": "direct",
+      "supply": [
+        "dsh-dev-platform-diagnostics",
+        "p2s-agent-observability-tracing"
+      ]
+    },
+    "容量管理": {
+      "kind": "direct",
+      "supply": [
+        "p2s-agent-cost-optimization-budget-control",
+        "p2s-context-token-compression"
+      ],
+      "note": "由论文技能库补充供给（5 项）：p2s-adactx-dynamic-context-budget-allocation、p2s-agent-cost-optimization-budget-control、p2s-caster-context-aware-model-routing、p2s-context-token-compression、p2s-cost-aware-agent-scheduling"
+    },
+    "失败恢复": {
+      "kind": "direct",
+      "supply": [
+        "dsh-desktop-diagnostics",
+        "p2s-agent-fault-tolerance"
+      ]
+    },
+    "访问控制": {
+      "kind": "partial",
+      "supply": [
+        "skill-vetter",
+        "p2s-agenttrust-runtime-safety-interception"
+      ],
+      "note": "只有 Skill 安装前的安全审查，无运行时访问控制与授权矩阵"
+    },
+    "授权审查": {
+      "kind": "partial",
+      "supply": [
+        "p2s-human-in-loop-approval-gate-tag",
+        "p2s-decision-confidence-calibration-sc"
+      ],
+      "note": "同上"
+    },
+    "安全事件处理": {
+      "kind": "direct",
+      "supply": [
+        "p2s-cross-border-payment-fraud-detection",
+        "p2s-ato-spatio-temporal-graph"
+      ],
+      "note": "由论文技能库补充供给（5 项）：p2s-ato-spatio-temporal-graph、p2s-agent-payment-security-red-team、p2s-competitor-negative-campaign-detection、p2s-cross-border-payment-fraud-detection、p2s-crypto-anomaly-review-fraud"
+    },
+    "全局组合排序": {
+      "kind": "partial",
+      "supply": [
+        "weighted-scoring"
+      ],
+      "note": "MGT-001：加权评分支持组合排序的计算与呈现；取舍判断、放弃项与代价承担者的确定无工具供给，由决策权阶梯（L2）流程承担"
+    },
+    "跨域资源再分配": {
+      "kind": "partial",
+      "supply": [
+        "market-scenario-modeler"
+      ],
+      "note": "MGT-001：what-if 情景建模支持再分配方案比较；配额记录与 GOC 版本化生效机制属模型外未实现构件（材料 ENFORCEMENT §3），非技能供给"
+    },
+    "战略停止评估": {
+      "kind": "gap",
+      "supply": [],
+      "note": "MGT-001：停止经战略停止权与既有异常冻结通道生效（材料 D-061 不允许抢占），平台无对应供给"
+    },
+    "自涉争议识别与回避": {
+      "kind": "gap",
+      "supply": [],
+      "note": "MGT-001：L2b 识别是决策权阶梯判断；材料要求独立性由模型外机制保障（ENFORCEMENT §5A），不应也不会由工具供给"
+    },
+    "增长组合设计": {
+      "kind": "partial",
+      "supply": [
+        "ecommerce-quarterly-strategy"
+      ],
+      "note": "MGT-002：季度策略结构化支持组合设计；增量杠杆识别与组合级归因判断本身无工具供给"
+    },
+    "增量归因与反事实构造": {
+      "kind": "partial",
+      "supply": [
+        "attribution",
+        "p2s-automated-causal-discovery"
+      ],
+      "note": "MGT-002：GMV 归因与自动因果发现支持反事实分析；域级增量口径的定义与冻结走指标口径独立冻结机制（AGT-005+外部复核）"
+    },
+    "促销与内容组合优化": {
+      "kind": "partial",
+      "supply": [
+        "discount-promotion-engine"
+      ],
+      "note": "MGT-002：促销侧有供给；内容组合优化无对应平台技能（该判断在需求侧由 AGT-029~035 承担，管理岗只做组合取舍）"
+    },
+    "异常队列类型分派": {
+      "kind": "gap",
+      "supply": [],
+      "note": "MGT-002：材料明确该分派是**机械可判**的（异常单自带类型字段入队，MANAGEMENT-LAYER §6），属模型外规则，不应有模型侧工具供给"
+    },
+    "规则下沉判定": {
+      "kind": "gap",
+      "supply": [],
+      "note": "MGT-002：判断某决定能否降为 L0 确定性规则属治理域标准事务（DECISION-RIGHTS §2），平台无供给"
+    },
+    "结算与对账差异分析": {
+      "kind": "partial",
+      "supply": [
+        "ecommerce-financial-dashboard"
+      ],
+      "note": "MGT-003：财务看板支持结算/对账数据分析；差异定性与边界判定链条（约束记录→Policy Gate）属未实现构件"
+    },
+    "现金与资源约束建模": {
+      "kind": "partial",
+      "supply": [
+        "market-scenario-modeler"
+      ],
+      "note": "MGT-003：情景建模支持约束推演；现金裁决、预留与配额记录机制属模型外构件（ENFORCEMENT §3.3）"
+    },
+    "约束记录与边界判定": {
+      "kind": "gap",
+      "supply": [],
+      "note": "MGT-003：constraint_refs 记录与 Policy Gate 读取为未实现构件；材料红线要求该机制必须在模型外，Prompt 层工具不构成供给"
+    },
+    "质量与账号事件状态管理": {
+      "kind": "gap",
+      "supply": [],
+      "note": "MGT-003：v2 已取消横切事件状态权——结果责任在 AGT-018/027，治理官仅做边界判定与队列归属（MANAGEMENT-LAYER §4.1），无也不应有状态权工具"
+    },
+    "能力供给与运行审计": {
+      "kind": "gap",
+      "supply": [],
+      "note": "MGT-003：平台无能力供给审计技能；既有审计类卡（合规 ML/偏差审计）对象是业务模型而非 Agent 平台能力供给，不算 partial"
+    },
+    "管理节拍运行": {
+      "kind": "gap",
+      "supply": [],
+      "note": "MGT-003：节拍日历与决策队列是交付物，依赖模型外队列构件（未实现，MGT-EVAL-C 前置）；无工具供给"
+    },
+    "利益相关性筛查与回避": {
+      "kind": "gap",
+      "supply": [],
+      "note": "MGT-003：材料要求以模型外机制保障（冻结记录签署方机械校验/复核线只读通道，ENFORCEMENT §5A 三个可核对形态），Prompt 层工具不构成供给"
+    }
+  }
+}
