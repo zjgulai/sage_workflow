@@ -386,6 +386,68 @@ def _semver_tuple(version: str) -> tuple[int, ...]:
     return tuple(parts)
 
 
+def _load_preset_expert_soul(expert_id: str) -> dict[str, str] | None:
+    presets_path = get_settings().repository_root / "presets" / "preset-skills.json"
+    presets = json.loads(presets_path.read_text(encoding="utf-8")).get("presets", [])
+    wanted = expert_id.upper()
+    for row in presets:
+        if str(row.get("expert_id") or "").upper() == wanted:
+            return {
+                "title": str(row.get("title") or ""),
+                "expert_title": str(row.get("expert_title") or ""),
+                "mission": str(row.get("mission") or ""),
+                "principle": str(row.get("principle") or ""),
+            }
+    return None
+
+
+def _installed_version_rows(payload: dict[str, Any]) -> list[dict[str, str]]:
+    installed = payload.get("installed")
+    if installed is None:
+        installed = {
+            key: value
+            for key, value in payload.items()
+            if key not in {"$schema", "client", "client_version"}
+        }
+    rows: list[dict[str, str]] = []
+    if isinstance(installed, dict):
+        for sid, ref in installed.items():
+            if isinstance(ref, dict):
+                version = str(
+                    ref.get("version") or ref.get("compiled_md_sha256") or ref.get("sha256") or "0.0.0"
+                )
+            else:
+                version = str(ref or "0.0.0")
+            rows.append({"id": str(sid), "version": version})
+    elif isinstance(installed, list):
+        for row in installed:
+            if not isinstance(row, dict):
+                continue
+            rows.append({
+                "id": str(row.get("id") or ""),
+                "version": str(
+                    row.get("version") or row.get("compiled_md_sha256") or row.get("sha256") or "0.0.0"
+                ),
+            })
+    return rows
+
+
+def _is_sha256_ref(value: str) -> bool:
+    return len(value) == 64 and all(ch in "0123456789abcdefABCDEF" for ch in value)
+
+
+def _market_entry_is_newer(current_ref: str, remote_version: str, remote_sha: str | None) -> bool:
+    if current_ref == remote_version:
+        return False
+    current_sha = current_ref.lower()
+    remote_sha_normalized = remote_sha.lower() if remote_sha else None
+    if remote_sha_normalized and current_sha == remote_sha_normalized:
+        return False
+    if _is_sha256_ref(current_ref):
+        return current_sha != remote_sha_normalized
+    return _semver_tuple(remote_version) > _semver_tuple(current_ref)
+
+
 @router.get("/v1/experts/{expert_id}/bundle.json")
 def get_expert_skill_bundle(expert_id: str, request: Request) -> dict[str, Any]:
     """Sanbao Market V2+: one-shot expert equipment manifest.
@@ -393,6 +455,10 @@ def get_expert_skill_bundle(expert_id: str, request: Request) -> dict[str, Any]:
     Aggregates every installable skill assigned to the given digital employee
     so the Sanbao client can arm a full expert in a single operation.
     """
+    expert_id = expert_id.upper()
+    soul = _load_preset_expert_soul(expert_id)
+    if soul is None:
+        raise HTTPException(status_code=404, detail=f"Expert not found: {expert_id}")
     catalog, skills = _merged_catalog_skills()
     origin = _resolve_public_origin(request)
     matched = [
@@ -407,6 +473,7 @@ def get_expert_skill_bundle(expert_id: str, request: Request) -> dict[str, Any]:
                 break
         if expert_meta.get("alias"):
             break
+    expert_meta["soul"] = soul
 
     items = []
     connectors: set[str] = set()
@@ -435,31 +502,30 @@ def get_expert_skill_bundle(expert_id: str, request: Request) -> dict[str, Any]:
 def check_market_updates(payload: dict[str, Any]) -> dict[str, Any]:
     """Sanbao Market V2+: hot-update check.
 
-    Body: {"installed": [{"id": ..., "version": ...}, ...]}
-    Returns the subset whose market version is strictly newer, with changelog.
+    Body: {"installed": [{"id": ..., "version": ...}, ...]}, an
+    {"installed": {skill_id: version_or_sha}} map, or a direct version map.
+    Returns the subset whose market version or compiled SHA is newer, with changelog.
     """
     catalog, skills = _merged_catalog_skills()
     by_id = {s["id"]: s for s in skills}
-    installed = payload.get("installed") or []
     updates: list[dict[str, Any]] = []
     unknown: list[str] = []
-    for row in installed:
-        if not isinstance(row, dict):
-            continue
-        sid = str(row.get("id") or "")
-        cur = str(row.get("version") or "0.0.0")
+    for row in _installed_version_rows(payload):
+        sid = row["id"]
+        cur = row["version"]
         entry = by_id.get(sid)
         if entry is None:
             unknown.append(sid)
             continue
         remote = str(entry.get("version") or "1.0.0")
-        if _semver_tuple(remote) > _semver_tuple(cur):
+        remote_sha = entry.get("compiled_md_sha256")
+        if _market_entry_is_newer(cur, remote, remote_sha):
             updates.append({
                 "id": sid,
                 "from_version": cur,
                 "to_version": remote,
                 "changelog": entry.get("changelog") or [],
-                "compiled_md_sha256": entry.get("compiled_md_sha256"),
+                "compiled_md_sha256": remote_sha,
             })
     return {
         "success": True,

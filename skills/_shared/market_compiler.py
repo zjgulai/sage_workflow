@@ -519,6 +519,7 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
                 "input_summary": row.get("input") or "",
                 "output_summary": row.get("output") or "",
                 "experts": expert_badges,
+                "recommended_experts": list(expert_ids),
                 "routing_hit1": routing_scores.get(skill_id),
                 "has_executable_script": bool(runtime.get("executable")),
                 "entrypoint": runtime.get("entrypoint"),

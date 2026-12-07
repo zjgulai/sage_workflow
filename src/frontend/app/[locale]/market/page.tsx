@@ -6,14 +6,19 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 import {
   ArrowUpRight,
+  BadgeCheck,
   Check,
   Copy,
   Download,
   Eye,
+  FileCheck2,
   FileCode2,
   PackageCheck,
+  Plug,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Users,
   X,
 } from "lucide-react";
 import { api } from "@/lib/api";
@@ -281,31 +286,70 @@ function MarketStorefrontContent() {
                 <div className="sb-card-slug">{item.id} · v{item.version}</div>
                 <p className="desc">{item.summary}</p>
 
-                {item.experts.length > 0 && (
-                  <div className="sb-expert-row">
-                    {item.experts.slice(0, 3).map((exp) => (
-                      <Link
-                        key={exp.id}
-                        href={localized("/catalog/org")}
-                        className="sb-expert-chip"
-                        title={`${exp.id} · ${exp.title}`}
-                      >
-                        {exp.alias} ({exp.id})
-                      </Link>
-                    ))}
-                    {item.experts.length > 3 && (
-                      <span className="sb-expert-chip">+{item.experts.length - 3}</span>
+                {item.recommended_experts.length > 0 && (
+                  <div className="sb-expert-row" aria-label={isEn ? "Recommended experts" : "推荐专家"}>
+                    <span className="sb-row-label">
+                      <Users size={11} />
+                      {isEn ? "Recommended" : "推荐"}
+                    </span>
+                    {item.recommended_experts.slice(0, 3).map((expertId) => {
+                      const exp = item.experts.find((candidate) => candidate.id === expertId);
+                      return (
+                        <Link
+                          key={expertId}
+                          href={localized("/catalog/org")}
+                          className="sb-expert-chip"
+                          title={`${expertId} · ${exp?.title || (isEn ? "Recommended expert" : "推荐专家")}`}
+                        >
+                          {exp?.alias || expertId} ({expertId})
+                        </Link>
+                      );
+                    })}
+                    {item.recommended_experts.length > 3 && (
+                      <span className="sb-expert-chip">+{item.recommended_experts.length - 3}</span>
                     )}
                   </div>
                 )}
+
+                {item.required_connectors.length > 0 && (
+                  <div className="sb-protocol-row" aria-label={isEn ? "Required connectors" : "连接器依赖"}>
+                    <span className="sb-row-label">
+                      <Plug size={11} />
+                      {isEn ? "Connectors" : "连接器"}
+                    </span>
+                    {item.required_connectors.slice(0, 3).map((connector) => (
+                      <span key={connector} className="sb-protocol-chip connector">
+                        {connector}
+                      </span>
+                    ))}
+                    {item.required_connectors.length > 3 && (
+                      <span className="sb-protocol-chip connector">+{item.required_connectors.length - 3}</span>
+                    )}
+                  </div>
+                )}
+
+                <div className="sb-protocol-row sb-eval-row">
+                  <span className="sb-protocol-chip eval">
+                    <BadgeCheck size={11} />
+                    L{item.eval_badge.level} · {item.eval_badge.layers.length > 0 ? item.eval_badge.layers.join(" + ") : isEn ? "unverified" : "未验证"}
+                  </span>
+                  {item.eval_badge.routing_hit1 != null && (
+                    <span className="sb-protocol-chip muted">Hit@1 {(item.eval_badge.routing_hit1 * 100).toFixed(0)}%</span>
+                  )}
+                  <span className={`sb-protocol-chip ${item.typed_contract ? "ok" : "warn"}`}>
+                    <FileCheck2 size={11} />
+                    {item.typed_contract ? (isEn ? "typed" : "强契约") : (isEn ? "contract pending" : "契约待补")}
+                  </span>
+                  <span className={`sb-protocol-chip ${item.policy_classified ? "ok" : "warn"}`}>
+                    <ShieldAlert size={11} />
+                    {item.policy_classified ? (isEn ? `policy ${item.risk_level}` : `策略 ${item.risk_level}`) : (isEn ? "policy pending" : "策略待分类")}
+                  </span>
+                </div>
 
                 <div className="market-meta-row tabular-nums">
                   <span>{COMPLEXITY_LABELS[item.complexity] || item.complexity}</span>
                   <span>{item.bundle_file_count}/16 文件</span>
                   <span>{(item.compiled_md_chars / 1000).toFixed(1)}K chars</span>
-                  {item.routing_hit1 != null && (
-                    <span>Hit@1 {(item.routing_hit1 * 100).toFixed(0)}%</span>
-                  )}
                 </div>
 
                 <div className="footer">
@@ -424,6 +468,74 @@ function MarketStorefrontContent() {
                   <div className="sb-io-box">
                     <strong>输出产物 (Output)</strong>
                     <span>{detail.output_summary || "结构化分析与决策建议"}</span>
+                  </div>
+
+                  <div className="sb-io-box">
+                    <strong>{isEn ? "Market V2+ Protocol" : "Market V2+ 协议"}</strong>
+                    <div className="sb-protocol-detail">
+                      <div className="sb-protocol-line">
+                        <span>{isEn ? "Connector dependencies" : "连接器依赖"}</span>
+                        <div className="sb-protocol-values">
+                          {detail.required_connectors.length > 0 ? (
+                            detail.required_connectors.map((connector) => (
+                              <span key={connector} className="sb-protocol-chip connector">
+                                <Plug size={11} />
+                                {connector}
+                              </span>
+                            ))
+                          ) : (
+                            <span className="sb-protocol-chip muted">{isEn ? "none" : "无外部依赖"}</span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="sb-protocol-line">
+                        <span>{isEn ? "Recommended experts" : "推荐专家"}</span>
+                        <div className="sb-protocol-values">
+                          {detail.recommended_experts.length > 0 ? (
+                            detail.recommended_experts.map((expertId) => {
+                              const exp = detail.experts.find((candidate) => candidate.id === expertId);
+                              return (
+                                <span key={expertId} className="sb-expert-chip" title={`${expertId} · ${exp?.title || ""}`}>
+                                  {exp?.alias || expertId} ({expertId})
+                                </span>
+                              );
+                            })
+                          ) : (
+                            <span className="sb-protocol-chip muted">{isEn ? "none" : "未声明"}</span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="sb-protocol-line">
+                        <span>{isEn ? "Evaluation badge" : "实证徽章"}</span>
+                        <div className="sb-protocol-values">
+                          <span className="sb-protocol-chip eval">
+                            <BadgeCheck size={11} />
+                            L{detail.eval_badge.level}
+                          </span>
+                          {detail.eval_badge.layers.map((layer) => (
+                            <span key={layer} className="sb-protocol-chip muted">{layer}</span>
+                          ))}
+                          {detail.eval_badge.routing_hit1 != null && (
+                            <span className="sb-protocol-chip muted">
+                              routing_hit1 {(detail.eval_badge.routing_hit1 * 100).toFixed(1)}%
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="sb-protocol-line">
+                        <span>{isEn ? "Contract status" : "契约状态"}</span>
+                        <div className="sb-protocol-values">
+                          <span className={`sb-protocol-chip ${detail.typed_contract ? "ok" : "warn"}`}>
+                            <FileCheck2 size={11} />
+                            {detail.typed_contract ? "typed_contract" : isEn ? "typed_contract pending" : "typed_contract 待补"}
+                          </span>
+                          <span className={`sb-protocol-chip ${detail.policy_classified ? "ok" : "warn"}`}>
+                            <ShieldAlert size={11} />
+                            {detail.policy_classified ? `policy_classified · ${detail.risk_level}` : isEn ? "policy_classified pending" : "policy_classified 待分类"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
                   <dl className="xs-meta" style={{ marginTop: 14 }}>

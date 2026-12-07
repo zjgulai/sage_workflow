@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 import zipfile
 from pathlib import Path
 
@@ -37,7 +38,12 @@ def test_sanbao_market_v1_catalog_wire_contract() -> None:
     assert payload["total"] == 249
     assert payload["source_url"] == "https://workflow.sagegogo.com/api/market/v1/skills.json"
 
+    v1_required_keys = {
+        "id", "slug", "name", "displayName", "summary", "description", "category",
+        "author", "version", "trust", "installable", "skillMdUrl", "bundleUrl",
+    }
     for item in payload["skills"]:
+        assert v1_required_keys <= set(item)
         assert SKILL_ID_RE.match(item["id"])
         assert not item["id"].endswith("-")
         assert item["displayName"]
@@ -118,8 +124,14 @@ def test_sanbao_market_v2_catalog_fields_present() -> None:
     assert payload.get("$schema") == "sanbao-market-catalog.v2"
     for item in payload["skills"]:
         assert isinstance(item.get("required_connectors"), list)
+        assert isinstance(item.get("recommended_experts"), list)
+        assert all(isinstance(eid, str) for eid in item["recommended_experts"])
+        assert item["recommended_experts"] == [e["id"] for e in item.get("experts", [])]
+        assert isinstance(item.get("experts"), list)
         badge = item.get("eval_badge") or {}
+        assert isinstance(badge.get("level"), int)
         assert isinstance(badge.get("layers"), list)
+        assert "routing_hit1" in badge
         assert isinstance(item.get("changelog"), list) and item["changelog"]
         assert item.get("min_sanbao_version")
 
@@ -138,9 +150,20 @@ def test_sanbao_market_v2_expert_bundle_contract() -> None:
     assert payload["$schema"] == "sanbao-market-expert-bundle.v1"
     assert payload["total_skills"] >= 1
     assert isinstance(payload["required_connectors"], list)
+    repo_root = Path(__file__).resolve().parents[3]
+    preset_rows = json.loads((repo_root / "presets" / "preset-skills.json").read_text(encoding="utf-8"))["presets"]
+    preset = next(row for row in preset_rows if row["expert_id"] == expert_id)
+    soul = payload["expert"].get("soul") or {}
+    assert soul["title"] == preset["title"]
+    assert soul["expert_title"] == preset["expert_title"]
+    assert soul["mission"] == preset["mission"]
+    assert soul["principle"] == preset["principle"]
     for s in payload["skills"]:
         assert s["skillMdUrl"].endswith("/SKILL.md")
         assert s["bundleUrl"].endswith("/bundle.zip")
+
+    missing = client.get("/api/market/v1/experts/AGT-999/bundle.json")
+    assert missing.status_code == 404
 
 
 def test_sanbao_market_v2_check_updates_semver() -> None:
@@ -163,6 +186,26 @@ def test_sanbao_market_v2_check_updates_semver() -> None:
         json={"installed": [{"id": sample["id"], "version": sample["version"]}]},
     ).json()
     assert same["updates_available"] == 0
+
+    mapping = client.post(
+        "/api/market/v1/check-updates",
+        json={"installed": {sample["id"]: "0.0.1", "missing-via-map": "1.0.0"}},
+    ).json()
+    assert "missing-via-map" in mapping["unknown_skills"]
+    assert any(u["id"] == sample["id"] for u in mapping["updates"])
+
+    sha_current = client.post(
+        "/api/market/v1/check-updates",
+        json={"installed": {sample["id"]: sample["compiled_md_sha256"]}},
+    ).json()
+    assert sha_current["updates_available"] == 0
+
+    direct_map = client.post(
+        "/api/market/v1/check-updates",
+        json={sample["id"]: sample["compiled_md_sha256"], "missing-direct-map": "1.0.0"},
+    ).json()
+    assert direct_map["updates_available"] == 0
+    assert "missing-direct-map" in direct_map["unknown_skills"]
 
 
 def test_expert_scoped_skills_search_restores_seo_hub_boundary() -> None:

@@ -468,6 +468,17 @@ export interface MarketExpertBadge {
   title: string;
 }
 
+export interface MarketEvalBadge {
+  level: number;
+  layers: string[];
+  routing_hit1: number | null;
+}
+
+export interface MarketChangelogEntry {
+  version: string;
+  notes: string;
+}
+
 export interface MarketSkillItem {
   id: string;
   slug: string;
@@ -491,6 +502,7 @@ export interface MarketSkillItem {
   input_summary: string;
   output_summary: string;
   experts: MarketExpertBadge[];
+  recommended_experts: string[];
   routing_hit1: number | null;
   has_executable_script: boolean;
   entrypoint: string | null;
@@ -502,6 +514,10 @@ export interface MarketSkillItem {
   bundle_file_count: number;
   bundle_total_chars: number;
   bundle_files: string[];
+  required_connectors: string[];
+  eval_badge: MarketEvalBadge;
+  min_sanbao_version: string;
+  changelog: MarketChangelogEntry[];
   skillMdUrl: string;
   bundleUrl: string;
   homepage: string;
