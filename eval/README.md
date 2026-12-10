@@ -35,6 +35,10 @@ python3 scripts/route_bench.py --tier lexical --changed --diff --gate
 
 每次 run 同时输出 `raw_global` 读数。`raw_global` 不带 `expert_id`，用于防止专家作用域掩盖全局检索退化。门禁仍以 top-level lexical `hit@1`、`hit@3` 与逐用例 REGRESS 为准。
 
+## 本地 LLM 执行路由（2026-12-11）
+
+checklist / xpert 评测经本地 claude CLI 执行。已知可用配置：`--model vod/gpt-6-astra[1m]` + `--settings` 注入 `ANTHROPIC_BASE_URL=http://127.0.0.1:3425`（直连本地模型代理）。两个坑：默认 `deepseek/*` 上游余额不足会报 402；`billion-context` 链式代理在大输入下挂起。runner 参考 `scripts/run_checklist_eval_claude.py`。
+
 ## 任务级评测试点（2026-12-06）
 
 首批 s2 家族「舆情与危机沟通工作流」三臂任务级评测已完成：4 个 tid × 3 臂 × 独立 judge。试点报告见 `eval/reports/2026-12-06-public-opinion-crisis-task-pilot.md`；聚合读数见 `eval/runs/20261206T1835Z-task-pilot-summary.json`。
