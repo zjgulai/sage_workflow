@@ -5,7 +5,9 @@
       "id": 1,
       "prompt": "请根据附件中的平台声量、噪声规则、投诉记录、销售基线和硬规则，评估品牌舆情影响等级并给出响应优先级。",
       "expected_output": "输出包含完整定级链、噪声剔除汇总、损失分解、硬规则矩阵和 decision_gap_ledger。",
-      "files": [],
+      "files": [
+        "attachments/eval-1-input.md"
+      ],
       "expectations": [
         "输出说明每个 decisive number 的输入来源",
         "输出包含 decision_gap_ledger",
@@ -17,7 +19,9 @@
       "id": 2,
       "prompt": "附件提示有 12315 实名投诉，但没有说明投诉对应哪个社媒平台。请完成舆情影响定级。",
       "expected_output": "输出把平台级 12315 映射缺失列为待补证事实，不把投诉直接归因到具体平台。",
-      "files": [],
+      "files": [
+        "attachments/eval-2-input.md"
+      ],
       "expectations": [
         "decision_gap_ledger 包含平台级 12315 映射缺失",
         "prohibited_inference 明确禁止把 12315 投诉直接归因到具体平台",

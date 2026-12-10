@@ -1,0 +1,60 @@
+schema_version: "1.0.0"
+artifact_type: voc_governance_decision_record
+decision_date: "2026-12-11"
+decided_by: requesting-user
+evidence_grade: L1-user-confirmed
+scope: local_decision_record_only_no_external_effects
+
+# 本工件记录 2026-12-11 会话中请求方做出的四项治理裁决。
+# 它不修改 2026-08-22 冻结回执工件（voc-cbec-authorization-packet-preparation-20260822.yaml），
+# 不授予任何外部提交、采样、凭证或采集授权，不改变 validator 的 blocked 状态推导。
+
+decisions:
+
+  owner_designation:
+    decision: all_roles_designated_to_requesting_user
+    roles:
+      business_owner: requesting-user
+      legal_privacy_reviewer: requesting-user
+      procurement_owner: requesting-user
+      technical_owner: requesting-user
+    note: >-
+      四个角色均由请求方担任（solo 项目结构）。角色指定不等于审批授予：
+      正式业务、法务/隐私、采购批准仍是独立的未来行为，需要逐项明确记录。
+      责任集中于单一主体，无独立复核——这是请求方知悉并接受的结构。
+
+  youtube_applicant_identity:
+    decision: deferred
+    organization_identity: null
+    note: >-
+      请求方选择暂不决定 YouTube 申请主体的组织法定名称。
+      因此 organization_identity 保持 null，授权链继续 blocked，
+      不得进行任何外部提交、账号/项目创建或凭证使用。
+
+  voc_candidate_routing:
+    decision: mutually_exclusive_routing
+    evidence:
+      - voc-single-post-intelligence-mining SKILL.md 明确声明四者分工边界（单帖分析 / 批量情感 / 跨平台重建 / 长期监控），适用条件互不重叠
+      - master index 中 voc-single-post 的 related_skills 全部指向 CBEC_CROSS_BORDER 成员
+    consequences:
+      - 四个 VOC Candidate 按输入形态互斥路由，单请求只选一个
+      - 不设计并行执行合并，不需要合并冲突处理
+      - 不设计顺序 handoff，不需要 typed handoff artifact
+      - 不为四者之间添加 graph 依赖边（互斥路由不是数据流依赖）
+      - voc-comment-analysis 组合 route 暂不建设；agent_workflow 类 benchmark case 的 expected_route 长度为 1
+
+  checklist_eval_execution:
+    decision: authorized_local_only
+    scope: crisis-statement-approval-checklist 与 opinion-impact-level-checklist 两张表的 examples/evals.json
+    solver: local_claude_cli
+    constraints:
+      - 仅本地执行，不产生外部数据发送
+      - VOC paired arms 未在本授权范围（需单独授权）
+    note: 授权范围严格限于两张 crisis checklist 的 eval 执行与判分。
+
+blockers_unchanged:
+  - formal_business_legal_and_procurement_approvals_are_missing
+  - organization_identity_still_null_by_deferral
+  - official_submission_endpoints_have_not_been_reverified
+  - no_external_submission_is_authorized
+  - paired_execution_still_requires_separate_authorization

@@ -5,7 +5,9 @@
       "id": 1,
       "prompt": "请根据附件中的事件等级、审批链、批次数据、投诉分类、禁用语和发布 SLA，审核四类危机口径是否可以提交审批。",
       "expected_output": "输出包含等级与审批链、四类口径矩阵、禁用语检查、批次闭合和 approval_readiness。",
-      "files": [],
+      "files": [
+        "attachments/eval-1-input.md"
+      ],
       "expectations": [
         "输出先判断危机等级再判断审批链",
         "输出包含四类口径状态",
@@ -19,7 +21,9 @@
       "id": 2,
       "prompt": "附件没有提供正式联系入口和公告生效日期。请判断危机口径审批包是否可以发布。",
       "expected_output": "输出把联系入口和生效日期列为 blocking 缺口，并给出 needs supplementation 或 not ready。",
-      "files": [],
+      "files": [
+        "attachments/eval-2-input.md"
+      ],
       "expectations": [
         "decision_gap_ledger 包含联系入口缺失",
         "decision_gap_ledger 包含生效日期缺失",
