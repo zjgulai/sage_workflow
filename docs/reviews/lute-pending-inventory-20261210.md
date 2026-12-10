@@ -171,6 +171,23 @@ source: ai
 6. **做 graph 语义归图**：先处理 `voc-single-post-intelligence-mining`，再分批处理 175 个 unassigned。
 7. **恢复 checklist 验证**：设计能区分 candidate 收益的非 ceiling 题目，执行 `examples/evals.json`。
 
+## 批次执行闭环（2026-12-11）
+
+用户批准「建议下一批」后，本批次已完成：
+
+1. ✅ **生产发布**：rsync + 重建发布至 workflow.sagegogo.com。验收：market total=249、taxonomy lute_skills=249、xpert 766、关键页面 200、27 个容器无异常。同期发现并修复 health `skills_count` 分页截断 bug（`list_skills` 默认 page_size=100，改用 `count_skills()`）。
+2. ✅ **tracker 收口**：#18–#22 逐票核验生产证据后关闭；#31 父 Spec 在 V2+ 协议字段（eval_badge 249/249、专家套装与 check-updates 端点存活）验证后关闭。**open issues 清零**。
+3. ✅ **文档同步**：CLAUDE.md/README/runbook 更新为 249 口径；org-taxonomy spec 加规模注记；ADR/PRD 历史快照未改写。
+4. ✅ **工作树卫生**：.gitignore 补齐 db-shm/db-wal/refinery/market_overlay/market_installs；scope_fix* 移入 tmp/outputs/；工作树不再有未跟踪噪声。data/refinery 56 个目录为孤立运行产物（DB 无对应记录），已正确忽略，删除与否留待用户决定。
+5. ✅ **voc-single-post 归图**：证据链（SKILL.md 互斥分工声明 + master index related_skills 全指向 CBEC_CROSS_BORDER 成员 + 同域数据洞察）支持归位 CBEC_CROSS_BORDER，登记代号 DSP，unassigned 175→174。未添加任何依赖边（边/组合不得语义推断，待人工裁决）。gate 25/25 PASS。
+6. ⏸ **174 个 unassigned 分批归图**：仍需逐批人工语义裁决，本批次未展开。
+
+仍未完成（人工门禁）：
+
+- YouTube 组织法定名称、owner/reviewer 链、正式审批与对外提交授权——已在会话中向用户提出裁决包。
+- VOC 真实样本、prompt/rubric/provider 审批、paired arms 与盲评。
+- checklist 非 ceiling 题目设计与 evals.json 执行——本地 Claude CLI runner 模式已存在（xpert 三臂），需适配 evals.json 格式。
+
 ## 未检查 / 未执行
 
 - 未 SSH 到生产主机检查容器、镜像 digest 或部署目录。
