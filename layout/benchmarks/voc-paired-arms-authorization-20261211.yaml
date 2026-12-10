@@ -1,0 +1,47 @@
+schema_version: "1.0.0"
+artifact_type: voc_paired_arms_execution_authorization
+decision_date: "2026-12-11"
+decided_by: requesting-user
+evidence_grade: L1-user-confirmed
+scope: local_execution_only_no_external_effects
+
+# 本工件记录请求方对 VOC paired arms 执行的授权与参数审批。
+# 请求方身兼 business_owner / legal_privacy_reviewer / procurement_owner / technical_owner
+# （见 voc-owner-designation-decision-20261211.yaml），本授权即业务+采购+技术批准。
+# 本授权不覆盖：外部提交、平台采集、凭证使用、真实发送——这些仍为 blocked。
+
+authorization:
+  scope: voc_pilot_paired_arms_no_skill_vs_single_skill_with_blind_review
+  skills_in_scope:
+    - cbec-customer-voice-analyzer
+    - da-voc-sentiment-analyzer
+    - da-social-sentiment-tracker
+    - voc-single-post-intelligence-mining
+
+  input_source:
+    decision: existing_real_input_plus_synthetic_for_remaining
+    real_inputs: 1 个已入库真实输入（覆盖 1/4 Skill），按 digest 锁定引用
+    synthetic_inputs: 其余 3 个 Skill 使用合成输入，证据等级如实标注为 synthetic，
+      不得表述为真实样本验证
+    constraint: 平台公开采集 route=0（completed/verified_no_go 未变），
+      本授权不包含也不改变任何采集、采样或平台访问行为
+
+  provider_approval:
+    solver_model: "vod/gpt-6-astra[1m]"
+    judge_model: "vod/gpt-6-astra[1m]"
+    endpoint: "http://127.0.0.1:3425 (local proxy, no external data egress beyond model API)"
+    budget_cap_usd: 20.0
+    budget_enforcement: hard_stop_at_cap
+    known_limitation: solver 与 judge 同模型，存在自评偏差，盲评结论需如实标注此局限
+
+  execution_constraints:
+    - 仅本地执行，不触发任何外部平台写入、提交或采集
+    - paired review manifest 的 digest 锁定机制保持有效
+    - 合成输入与真实输入在报告中严格分区呈现
+    - 预算触顶即停，已完成的臂与判定按增量落盘保留
+
+blockers_unchanged:
+  - youtube_organization_identity_still_null
+  - formal_external_submission_remains_unauthorized
+  - platform_sampling_routes_remain_zero
+  - ten_sample_protocol_not_approved_not_needed_for_synthetic_path
