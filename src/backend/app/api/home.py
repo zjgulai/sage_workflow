@@ -54,7 +54,7 @@ def health_check():
         "version": "1.0.0",
         "phase": "4",
         "files": files,
-        "skills_count": len(skill_service.list_skills()) if all_ok else 0,
+        "skills_count": skill_service.count_skills() if all_ok else 0,
     }
 
 

@@ -76,7 +76,7 @@ class SkillIndexService:
         tech_type: str | None = None,
         complexity: str | None = None,
         page: int = 1,
-        page_size: int = 100,  # default: return all 81 skills
+        page_size: int = 100,
         sort: str = "name",
         order: str = "asc",
         expert_id: str | None = None,
