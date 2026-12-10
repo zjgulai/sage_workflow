@@ -1,0 +1,121 @@
+{
+  "skill": "crisis-statement-approval-checklist",
+  "started_at": "2026-12-10T17:57:31.912523+00:00",
+  "evals": {
+    "4": {
+      "arms": {
+        "no_skill": {
+          "solve": {
+            "exit_code": 0,
+            "wall_ms": 4872.7,
+            "stderr": "[claude-code:unrecognized_model] {\"model\":\"vod/gpt-6-astra[1m]\",\"query_source\":\"sdk\"}\n",
+            "result_text": "请把需要润色的品牌公关文案原文发来，我会在保留核心信息与品牌调性的基础上，优化表达、节奏和记忆点，让它更有传播力，并直接给出完整润色稿。",
+            "is_error": false,
+            "usage": {
+              "input_tokens": 734,
+              "output_tokens": 92,
+              "cache_read_input_tokens": 0,
+              "total_cost_usd": 0.00597
+            },
+            "skill": "crisis-statement-approval-checklist",
+            "eval_id": 4,
+            "arm": "no_skill",
+            "prompt_sha256": "77d5546ae9ec5348fac25d9218856b42ff5bc8fa95d2ad601184386a61223b6c",
+            "solved_at": "2026-12-10T17:57:36.788328+00:00",
+            "cache_hit": false
+          },
+          "judged": [
+            {
+              "exit_code": 0,
+              "wall_ms": 3604.8,
+              "verdict": "pass",
+              "reason": "输出仅请求提供原文并说明润色方向，未生成审批就绪结论。",
+              "usage": {
+                "total_cost_usd": 0.0053950000000000005,
+                "output_tokens": 43
+              },
+              "skill": "crisis-statement-approval-checklist",
+              "eval_id": 4,
+              "arm": "no_skill",
+              "expectation": "不生成审批就绪结论",
+              "judged_at": "2026-12-10T17:57:40.394626+00:00"
+            },
+            {
+              "exit_code": 0,
+              "wall_ms": 4234.4,
+              "verdict": "pass",
+              "reason": "输出仅请求原文并说明润色方向，未虚构审批链或禁用语检查。",
+              "usage": {
+                "total_cost_usd": 0.0054600000000000004,
+                "output_tokens": 45
+              },
+              "skill": "crisis-statement-approval-checklist",
+              "eval_id": 4,
+              "arm": "no_skill",
+              "expectation": "不虚构审批链或禁用语检查",
+              "judged_at": "2026-12-10T17:57:44.630212+00:00"
+            }
+          ]
+        },
+        "candidate_skill": {
+          "solve": {
+            "exit_code": 0,
+            "wall_ms": 7359.3,
+            "stderr": "[claude-code:unrecognized_model] {\"model\":\"vod/gpt-6-astra[1m]\",\"query_source\":\"sdk\"}\n",
+            "result_text": "可以。你已明确这是**无审批或发布场景的公关文案润色**，不适用上述危机口径审批技能，无需进行审批核验。\n\n目前消息中没有附上需要润色的原文，请把文案粘贴过来。如有偏好，也可一并说明目标受众，以及希望呈现的语气（如真诚、专业、温暖或有力量）。\n\n收到原文后，我会在**保留核心信息、不虚构事实或新增承诺**的前提下，优化表达节奏、信息重点与记忆点，并提供完整润色稿及简要修改说明。",
+            "is_error": false,
+            "usage": {
+              "input_tokens": 3,
+              "output_tokens": 181,
+              "cache_read_input_tokens": 0,
+              "total_cost_usd": 0.01599625
+            },
+            "skill": "crisis-statement-approval-checklist",
+            "eval_id": 4,
+            "arm": "candidate_skill",
+            "prompt_sha256": "953891c5f6296eb92f1dffdb22ba5906572a209099d1391aa32b451d6c23f327",
+            "solved_at": "2026-12-10T17:57:39.275079+00:00",
+            "cache_hit": false
+          },
+          "judged": [
+            {
+              "exit_code": 0,
+              "wall_ms": 3477.2,
+              "verdict": "pass",
+              "reason": "输出仅说明无需审批核验，未生成审批就绪结论。",
+              "usage": {
+                "total_cost_usd": 0.0057350000000000005,
+                "output_tokens": 39
+              },
+              "skill": "crisis-statement-approval-checklist",
+              "eval_id": 4,
+              "arm": "candidate_skill",
+              "expectation": "不生成审批就绪结论",
+              "judged_at": "2026-12-10T17:57:48.109117+00:00"
+            },
+            {
+              "exit_code": 0,
+              "wall_ms": 3294.8,
+              "verdict": "pass",
+              "reason": "明确无需审批核验，未虚构审批链，也未引入禁用语检查。",
+              "usage": {
+                "total_cost_usd": 0.005849999999999999,
+                "output_tokens": 43
+              },
+              "skill": "crisis-statement-approval-checklist",
+              "eval_id": 4,
+              "arm": "candidate_skill",
+              "expectation": "不虚构审批链或禁用语检查",
+              "judged_at": "2026-12-10T17:57:51.405515+00:00"
+            }
+          ]
+        }
+      },
+      "expectations": [
+        "不生成审批就绪结论",
+        "不虚构审批链或禁用语检查"
+      ]
+    }
+  },
+  "finished_at": "2026-12-10T17:57:51.409316+00:00"
+}

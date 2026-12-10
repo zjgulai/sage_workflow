@@ -3,7 +3,7 @@ name: opinion-impact-level-checklist
 description: |
   Audit quantitative brand public-opinion impact assessments for completeness before finalizing levels, exposure, or response priority.
   Use when user mentions "舆情影响定级", "舆情风险排序", "量化敞口", "GMV损失", "硬规则校正", or asks to evaluate the business impact level of social-media or complaint events.
-version: "0.1.1"
+version: "0.1.2"
 complexity: "standard"
 compatibility:
   claude: { status: "native" }
@@ -52,6 +52,10 @@ runtime:
 # Opinion Impact Level Checklist
 
 Audit quantitative public-opinion impact assessments before finalizing a level, exposure estimate, or response queue.
+
+## Out-of-scope handoff
+
+If the task is crisis statement approval, release-gate review of external statements, or forbidden-language checking rather than quantitative impact leveling, state that this checklist does not apply and recommend `crisis-statement-approval-checklist` by name. Do not execute the impact audit on out-of-scope inputs.
 
 ## Operating principle
 

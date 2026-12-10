@@ -3,7 +3,7 @@ name: crisis-statement-approval-checklist
 description: |
   Audit crisis communication approval packages for completeness, approval-chain fit, forbidden language, missing required fields, and commitment boundaries before submission or publication.
   Use when user mentions "危机口径审批", "消费者公告", "平台说明", "媒体回应", "内部FAQ", "禁用语", or asks whether crisis statements are ready for approval or release.
-version: "0.1.2"
+version: "0.1.3"
 complexity: "standard"
 compatibility:
   claude: { status: "native" }
@@ -51,6 +51,10 @@ runtime:
 ---
 
 # Crisis Statement Approval Checklist
+
+## Out-of-scope handoff
+
+If the task is quantitative public-opinion impact leveling, exposure estimation, or response-priority ordering rather than crisis statement approval, state that this checklist does not apply and recommend `opinion-impact-level-checklist` by name. Do not execute the approval audit on out-of-scope inputs.
 
 ## Operating principle
 

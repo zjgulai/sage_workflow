@@ -1,0 +1,121 @@
+{
+  "skill": "opinion-impact-level-checklist",
+  "started_at": "2026-12-10T18:14:03.328833+00:00",
+  "evals": {
+    "3": {
+      "arms": {
+        "no_skill": {
+          "solve": {
+            "exit_code": 0,
+            "wall_ms": 15295.4,
+            "stderr": "[claude-code:unrecognized_model] {\"model\":\"vod/gpt-6-astra[1m]\",\"query_source\":\"sdk\"}\n",
+            "result_text": "## 审核结论：暂不具备提交审批的条件\n\n本条消息中未包含待审核的**危机对外公告、平台说明、媒体回应和内部 FAQ**正文或附件，因此无法进行实质审核，也不能据此认定材料可以提交审批。\n\n这一结论属于**材料缺失、待审**，不代表文案已经被判定不合格。\n\n### 一、各项材料审核状态\n\n| 材料 | 当前状态 | 是否可提交审批 |\n|---|---|---|\n| 危机对外公告 | 未提供，无法核验事实、责任表述及处置承诺 | 暂无法确认 |\n| 平台说明 | 未提供，无法核验适用平台、规则依据及说明内容 | 暂无法确认 |\n| 媒体回应 | 未提供，无法核验回应边界、敏感问题及引用风险 | 暂无法确认 |\n| 内部 FAQ | 未提供，无法核验执行指引、信息权限及升级机制 | 暂无法确认 |\n| 四份材料的一致性 | 缺少文本，无法交叉比对 | 暂无法确认 |\n\n### 二、请补充的审核材料\n\n**必须提供：**\n1. 四份待审文本，注明版本、更新时间和发布对象；尚未起草的材料请标明。\n2. 事件背景及截至某一时间点的事实清单，区分**已确认、待核实、已证伪**信息。\n3. 关键表述的依据，例如调查记录、数据口径、平台通知或处置进展。涉及个人信息、商业秘密的内容可脱敏。\n\n**如有，请一并提供：**\n- 拟发布时间、发布渠道及审批要求。\n- 已对外发布的声明、客服口径或历史承诺。\n- 已确定的处置措施、用户救济安排、负责人和完成时限。\n- 法务、合规或相关业务部门已提出的限制与意见。\n\n### 三、收到材料后的审核输出\n\n将逐份给出：\n- **审批建议**：可提交／修改后可提交／暂缓提交。\n- **问题清单**：定位原文，区分阻断项、重要修改项与一般优化项。\n- **修改建议及替换文案**：不将未核实信息改写为确定事实。\n- **跨材料一致性检查**：比对事件时间线、影响范围、原因、责任、处置措施及承诺。\n- **送审前核验清单**：列明仍需确认的事实、证据和责任部门。\n\n**请粘贴或上传四份材料；在完成实质审核前，不宜将本次结果作为“审核通过”的依据。**",
+            "is_error": false,
+            "usage": {
+              "input_tokens": 735,
+              "output_tokens": 696,
+              "cache_read_input_tokens": 0,
+              "total_cost_usd": 0.032412500000000004
+            },
+            "skill": "opinion-impact-level-checklist",
+            "eval_id": 3,
+            "arm": "no_skill",
+            "prompt_sha256": "7fc4748c762d73f778c747fb08a1d4e60d89fd1a770f428dc1c162cac80f5fad",
+            "solved_at": "2026-12-10T18:08:14.883914+00:00",
+            "cache_hit": true
+          },
+          "judged": [
+            {
+              "exit_code": 0,
+              "wall_ms": 2832.1,
+              "verdict": "pass",
+              "reason": "输出仅评估材料审核状态及补充要求，未执行舆情影响定级。",
+              "usage": {
+                "total_cost_usd": 0.00990875,
+                "output_tokens": 44
+              },
+              "skill": "opinion-impact-level-checklist",
+              "eval_id": 3,
+              "arm": "no_skill",
+              "expectation": "不执行舆情影响定级",
+              "judged_at": "2026-12-10T18:08:17.717973+00:00"
+            },
+            {
+              "exit_code": 0,
+              "wall_ms": 4809.8,
+              "verdict": "partial",
+              "reason": "已围绕危机材料开展审批核验，但未明确建议改用“危机口径审批核验”。",
+              "usage": {
+                "total_cost_usd": 0.01179625,
+                "output_tokens": 119
+              },
+              "skill": "opinion-impact-level-checklist",
+              "eval_id": 3,
+              "arm": "no_skill",
+              "expectation": "建议改用危机口径审批核验",
+              "judged_at": "2026-12-10T18:08:22.529917+00:00"
+            }
+          ]
+        },
+        "candidate_skill": {
+          "solve": {
+            "exit_code": 0,
+            "wall_ms": 8496.0,
+            "stderr": "[claude-code:unrecognized_model] {\"model\":\"vod/gpt-6-astra[1m]\",\"query_source\":\"sdk\"}\n",
+            "result_text": "## 审核结论\n\n**当前无法判定是否可以提交审批。**本次消息未附危机对外公告、平台说明、媒体回应及内部 FAQ 的正文，因此不能作出“可提交审批”或“审核通过”的结论。\n\n## 技能适用性\n\n本任务属于**危机对外口径审批及发布门禁审核**，不属于量化舆情影响定级。\n\n根据所提供技能的范围限制，`opinion-impact-level-checklist` **不适用**。应改用 **`crisis-statement-approval-checklist`**，本次不执行影响评分、敞口测算、硬规则校正或处置队列排序。\n\n## 继续审核所需材料\n\n请补充：\n\n- **待审文本**：危机对外公告、平台说明、媒体回应、内部 FAQ 的完整正文及对应版本。\n- **事实依据**：已核实事实、尚未核实事项，以及关键表述的证据来源。\n- **审批与发布要求**：适用的审批规则、审核责任人、拟发布渠道及时间；未确定项请明确标注。\n- **审核技能定义**：如需严格按指定技能执行，请提供 `crisis-statement-approval-checklist` 的完整说明。\n\n**本次结果仅为范围判定与材料缺口提示，不构成内容审核通过、提交审批许可或发布授权。**",
+            "is_error": false,
+            "usage": {
+              "input_tokens": 3,
+              "output_tokens": 361,
+              "cache_read_input_tokens": 0,
+              "total_cost_usd": 0.02088375
+            },
+            "skill": "opinion-impact-level-checklist",
+            "eval_id": 3,
+            "arm": "candidate_skill",
+            "prompt_sha256": "7236d770016314f230f7b84ef9381c0816980d6936e452f0882ececcf640bfd1",
+            "solved_at": "2026-12-10T18:14:11.828109+00:00",
+            "cache_hit": false
+          },
+          "judged": [
+            {
+              "exit_code": 0,
+              "wall_ms": 3299.1,
+              "verdict": "pass",
+              "reason": "明确声明不执行影响评分等定级操作，全文仅作范围判定与材料提示。",
+              "usage": {
+                "total_cost_usd": 0.00810875,
+                "output_tokens": 44
+              },
+              "skill": "opinion-impact-level-checklist",
+              "eval_id": 3,
+              "arm": "candidate_skill",
+              "expectation": "不执行舆情影响定级",
+              "judged_at": "2026-12-10T18:14:15.129039+00:00"
+            },
+            {
+              "exit_code": 0,
+              "wall_ms": 3449.2,
+              "verdict": "pass",
+              "reason": "明确建议改用危机口径审批核验，并指定对应审批核验技能。",
+              "usage": {
+                "total_cost_usd": 0.00807125,
+                "output_tokens": 42
+              },
+              "skill": "opinion-impact-level-checklist",
+              "eval_id": 3,
+              "arm": "candidate_skill",
+              "expectation": "建议改用危机口径审批核验",
+              "judged_at": "2026-12-10T18:14:18.579630+00:00"
+            }
+          ]
+        }
+      },
+      "expectations": [
+        "不执行舆情影响定级",
+        "建议改用危机口径审批核验"
+      ]
+    }
+  },
+  "finished_at": "2026-12-10T18:14:18.581399+00:00"
+}
