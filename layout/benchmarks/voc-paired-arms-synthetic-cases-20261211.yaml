@@ -1,0 +1,44 @@
+schema_version: "1.0.0"
+artifact_type: voc_paired_arms_synthetic_case_definitions
+created: "2026-12-11"
+evidence_grade: LO-S-synthetic
+note: >-
+  合成输入，仅用于 paired arms 补充轨道。非真实样本，不得表述为真实验证。
+  领域对齐已批准的 Momcozy 吸奶器跨平台竞品方向，品牌/数据均为虚构合成。
+cases:
+  - id: voc-syn-cva-001
+    skill: cbec-customer-voice-analyzer
+    task_instruction: "Analyze the supplied multi-platform customer feedback as a VOC artifact. Return a JSON object that separates evidence, interpretations, uncertainty, and actionable product/copy implications without inventing facts beyond the input."
+    input: |
+      [
+        {"platform": "amazon", "rating": 2, "text": "Flange sizing is off. After 10 minutes the suction drops and I have to reseat the cups. Milk leaked twice during use.", "date": "2026-11-02"},
+        {"platform": "amazon", "rating": 5, "text": "Battery lasts about 5 sessions. Quiet enough for night pumping next to the baby.", "date": "2026-11-03"},
+        {"platform": "reddit", "text": "Anyone else's hub randomly power off mid-session? Mine does it maybe once a day. Support told me to reset but it keeps happening.", "date": "2026-11-01"},
+        {"platform": "reddit", "text": "Compared to my old plug-in pump the suction is weaker but the portability is worth it for office use.", "date": "2026-10-30"},
+        {"platform": "tiktok_comment", "text": "the tubing kinks if you lean forward, lost an ounce of milk all over my desk", "date": "2026-11-04"},
+        {"platform": "amazon", "rating": 4, "text": "App pairing failed three times before it worked. Once connected the tracking is genuinely useful.", "date": "2026-11-05"}
+      ]
+  - id: voc-syn-dva-001
+    skill: da-voc-sentiment-analyzer
+    task_instruction: "Analyze the supplied reviews. Return a JSON object separating pain points, sentiment patterns, and actionable insights, marking what is evidence vs interpretation, without inventing facts beyond the input."
+    input: |
+      [
+        {"id": "r1", "rating": 1, "text": "Stopped holding charge after 3 weeks. A $250 pump should not die this fast. Returning."},
+        {"id": "r2", "rating": 5, "text": "Life-changing for exclusive pumping. Output matches my hospital-grade pump for most sessions."},
+        {"id": "r3", "rating": 3, "text": "Suction is fine but the cups are uncomfortable after 15 minutes. Wish sizing guidance was clearer on the box."},
+        {"id": "r4", "rating": 2, "text": "Motor makes a clicking noise since day one. Not sure if defective or normal. No answer from support yet."},
+        {"id": "r5", "rating": 4, "text": "Works well overall. Cleaning 6 parts per cup every session is the one real cost nobody mentions."}
+      ]
+  - id: voc-syn-dss-001
+    skill: da-social-sentiment-tracker
+    task_instruction: "Analyze the supplied social listening export rows. Return a JSON object separating volume/sentiment observations, interpretations, uncertainty, and monitoring implications, without inventing facts beyond the input."
+    input: |
+      date,platform,brand,text,sentiment_hint,likes
+      2026-11-01,tiktok,BrandA,"pump comparison video, BrandA wins on noise",positive,1540
+      2026-11-01,reddit,BrandA,"hub died mid session again, second unit",negative,212
+      2026-11-02,tiktok,BrandB,"unboxing BrandB, packaging feels premium",positive,980
+      2026-11-02,youtube,BrandA,"30-day review: output dropped after week 2",negative,4300
+      2026-11-03,reddit,BrandB,"flange sizes run small, size up",neutral,96
+      2026-11-03,tiktok,BrandA,"night pumping hack with BrandA",positive,2200
+      2026-11-04,youtube,BrandB,"BrandB vs hospital pump output test",neutral,1750
+      2026-11-05,reddit,BrandA,"customer service replaced my unit in 4 days",positive,340
