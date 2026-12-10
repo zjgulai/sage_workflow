@@ -35,7 +35,7 @@ def test_sanbao_market_v1_catalog_wire_contract() -> None:
     assert resp.status_code == 200
     payload = resp.json()
     assert payload["adapter"] == "generic-skill-catalog-v1"
-    assert payload["total"] == 249
+    assert payload["total"] == 251
     assert payload["source_url"] == "https://workflow.sagegogo.com/api/market/v1/skills.json"
 
     v1_required_keys = {
@@ -96,9 +96,9 @@ def test_home_diagnostics_returns_live_non_mock_metrics() -> None:
     resp = client.get("/api/home/diagnostics")
     assert resp.status_code == 200
     body = resp.json()
-    assert body["total_skills"] == 249
-    assert body["governance"]["sanbao_market_ready"] == 249
-    assert body["governance"]["io_contract_complete"] == 249
+    assert body["total_skills"] == 251
+    assert body["governance"]["sanbao_market_ready"] == 251
+    assert body["governance"]["io_contract_complete"] == 251
     assert body["governance"]["executable_entrypoints"] == 72
     assert body["governance"]["executable_typed_contracts"] == 72
     assert body["governance"]["executable_policy_classified"] == 72

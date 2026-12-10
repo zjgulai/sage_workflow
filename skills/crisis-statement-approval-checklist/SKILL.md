@@ -47,7 +47,7 @@ runtime:
   risk_level: low
   side_effects: []
   approval_required: false
-  network_access: none
+  network_access: denied
 ---
 
 # Crisis Statement Approval Checklist

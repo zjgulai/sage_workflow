@@ -1,5 +1,5 @@
 version: 2.0.0
-updated: '2026-12-07'
+updated: '2026-12-11'
 source: layout/skills_structure.csv
 notes:
 - skills is the canonical full active inventory.
@@ -818,6 +818,19 @@ skills:
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
     related_skills: []
+  crisis-statement-approval-checklist:
+    name: crisis-statement-approval-checklist
+    dir: skills/crisis-statement-approval-checklist
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Analyzer
+    capability: Audit crisis communication approval packages for completeness, approval-chain fit, forbidden language, missing required fields, and commitment boundaries before submission or publication.
+    complexity: standard
+    ecommerce_scenarios: 内容与品牌:品牌与公关
+    quick_tip: Use when auditing whether crisis statements are ready for approval or release
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: [opinion-impact-level-checklist]
   cross-border-product-selection:
     name: cross-border-product-selection
     dir: skills/cross-border-product-selection
@@ -2233,6 +2246,19 @@ skills:
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
     related_skills: []
+  opinion-impact-level-checklist:
+    name: opinion-impact-level-checklist
+    dir: skills/opinion-impact-level-checklist
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Analyzer
+    capability: Audit quantitative brand public-opinion impact assessments for completeness before finalizing levels, exposure, or response priority.
+    complexity: standard
+    ecommerce_scenarios: 内容与品牌:品牌与公关
+    quick_tip: Use when evaluating the business impact level of social-media or complaint events
+    compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
+    dependencies: Python 3.8+
+    related_skills: [crisis-statement-approval-checklist]
   org-structure-research:
     name: org-structure-research
     dir: skills/org-structure-research
@@ -4041,7 +4067,7 @@ knowledge_engineering_skills:
     complexity: standard
     pipeline_phase: 1
 stats:
-  total_skills: 249
+  total_skills: 251
   graph_code_entries: 60
   by_business_domain:
     Skill管理: 5
@@ -4050,14 +4076,14 @@ stats:
     数据洞察: 1
     文档处理: 2
     知识工程: 5
-    跨境电商: 232
+    跨境电商: 234
   by_complexity:
     complex: 137
     minimal: 40
-    standard: 72
+    standard: 74
   by_tech_type:
     AIGEO: 1
-    Analyzer: 171
+    Analyzer: 173
     AttributeAnalysis: 1
     BrandDesign: 1
     BrandMarketing: 3

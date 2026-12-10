@@ -6,9 +6,9 @@ sources:
   routing: layout/routing_rules.yaml
   graph: layout/graph-testing/*.csv
   digests:
-    layout/skills_structure.csv: 946015448e9d272b67aae5c45133fa98d7365a64bc79d3af51c8734a031ff820
+    layout/skills_structure.csv: 1edbbc7b0222d0e147639db7728924ad397baf4210b0074c248486ca2d894d99
     layout/routing_rules.yaml: 080f520dd8f859b9432f746c4a8cc8a79b4c9b144e98f19cdb49dad93c3dcd54
-    layout/graph-testing/graph-node-map.csv: 856a5cf787d65bf982270da4f14d776f948133c56f5d6d0290dc2654dc3038d5
+    layout/graph-testing/graph-node-map.csv: 2ccbbbf999f768a8ec9f3bbc5f08ea80b8f8989ce388322f8671aeced9d93c48
     layout/graph-testing/graph-edge-map-normalized.csv: ba5f44d947e7984280e90e4de1d040dd63a42614889198457893447403714e61
     layout/graph-testing/graph-route-map.csv: f665f22f880372bf5e95605b886156f89b6828918ca548c62b472bfd4eaa7f6a
 policy_defaults:
@@ -20,17 +20,17 @@ policy_defaults:
   typed_contract_required_for_activation: true
   note: Unknown declarations are never interpreted as permission.
 stats:
-  total_skills: 249
-  with_structured_triggers: 166
-  with_negative_triggers: 174
-  with_typed_contracts: 72
+  total_skills: 251
+  with_structured_triggers: 168
+  with_negative_triggers: 176
+  with_typed_contracts: 74
   with_runtime_entrypoints: 72
-  with_classified_risk: 72
+  with_classified_risk: 74
   with_explicit_side_effects: 72
-  with_complete_policy_declarations: 72
+  with_complete_policy_declarations: 74
   with_consistent_manifests: 229
   with_automated_tests: 75
-  with_eval_reports: 21
+  with_eval_reports: 23
   with_unresolved_relationships: 0
   by_domain:
     Skill管理: 5
@@ -39,7 +39,7 @@ stats:
     数据洞察: 1
     文档处理: 2
     知识工程: 5
-    跨境电商: 232
+    跨境电商: 234
 skills:
   ab-test-setup:
     name: ab-test-setup
@@ -1181,8 +1181,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 品牌内容样本（网站/社媒/广告） | 品牌定位描述 | 目标受众 | 竞品参考（可选）
-      output_summary: 品牌人格画像 | 语调特征（4维度） | 用词规范 | 句式偏好
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -1280,8 +1280,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 产品/品牌信息 | 目标受众画像 | 渠道列表 | 内容调性要求
-      output_summary: 广告文案（多版本A/B测试） | 社媒帖子（各平台适配） | 邮件序列 | 落地页文案
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -1380,8 +1380,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 视频脚本/主题 | 目标平台（TikTok/YouTube/Instagram等） | 参考视频链接（可选） | 目标受众
-      output_summary: 脚本优化建议 | 结构优化（黄金3秒/高潮/CTA） | 标题/封面建议 | 音乐/节奏建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -1913,8 +1913,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：产品类型）
-      output_summary: 核心服务时刻： | 设计逻辑： | 关键交互： | 匹配度：
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -2011,8 +2011,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 标题 1 版 | Bullet 5 条 | 图 1-7 brief | A+ 叙事结构
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -2111,8 +2111,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：品牌型：如 Elvie、Willow、Medela、Momcozy）
-      output_summary: 样本概览 | 头部共性模式 | 已同质化动作 | 遗憾空间
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -2197,8 +2197,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: A. 全球销售趋势 | B. 价格段分布 | C. 用户痛点 | D. 供应链成熟度
+      input_summary: 'JSON Schema: products* (array)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -2455,8 +2455,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：类目词）
-      output_summary: Listing 角色 | 关键词结构 | 标题与标签策略 | 流量协同判断
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -2541,8 +2541,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：每个渠道 1-2 轮广度搜索，覆盖关键词组合）
-      output_summary: 文件命名 | 落盘位置 | 元信息要求
+      input_summary: 'JSON Schema: skills* (array)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -2635,8 +2635,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：温暖但智能）
-      output_summary: 竞品视觉审计 | 方案 1 | 方案 2 | 方案 3
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -2720,9 +2720,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：Amazon 版机会判断）
-      output_summary: 当方向已明确但还需进入/放弃裁决时，转交 cbec-market-viability-auditor | 当机会来自用户原话或犹豫点时，回流 cbec-customer-voice-analyzer
-        | 当方向已经成立并需定义 Amazon 转化表达时，转交 cbec-amazon-listing-expert
+      input_summary: 'JSON Schema: evidence* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -2818,9 +2817,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：搜索或内容需求是否真实存在）
-      output_summary: 当方向仍在开放探索阶段时，优先回到 cbec-market-insight-selector | 当裁决依赖用户痛点和犹豫证据时，补充 cbec-customer-voice-analyzer | 当判断为可进入且需要定义产品形态时，转交
-        cbec-ai-product-designer
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -2908,8 +2906,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：结构/形态）
-      output_summary: 分维度表 | 三维组合表 | 结构机会成立但仍需判断市场方向时，转交 cbec-market-insight-selector | 结构机会成立且需判断是否值得进入时，转交 cbec-market-viability-auditor
+      input_summary: 'JSON Schema: products* (array) | config (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -2994,9 +2992,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：关键词）
-      output_summary: 若结论仍处于方向探索早期，可回到 cbec-market-insight-selector | 若结论已支持进入与否的裁决，转交 cbec-market-viability-auditor | 若结论指出明确的细分场景或产品形态，转交
-        cbec-scenario-product-scout 或 cbec-ai-product-designer
+      input_summary: 'JSON Schema: data* (array)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -3091,8 +3088,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：瑜伽课上的漏奶焦虑）
-      output_summary: 身份迁移节点 | 反直觉场景 | 三个场景机会 | 主推方向
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -3174,8 +3171,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：三视图）
-      output_summary: 三视图 | 制造工艺图（如需） | 装配图 / BOM（如需）
+      input_summary: 'JSON Schema: spec* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -3258,8 +3255,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：wearable breast pump）
-      output_summary: 分析对象 | 信号拆解 | 阶段判断 | 时机建议
+      input_summary: 'JSON Schema: signals (string) | input* (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -3916,8 +3913,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -4012,8 +4009,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -4374,6 +4371,95 @@ skills:
       manifest_name: crisis-playbooks
       manifest_version: 1.0.0
       declared_source: null
+  crisis-statement-approval-checklist:
+    name: crisis-statement-approval-checklist
+    version: 0.1.3
+    status: active
+    description: Audit crisis communication approval packages for completeness, approval-chain fit, forbidden language, missing
+      required fields, and commitment boundaries before submission or publication. Use when user mentions "危机口径审批", "消费者公告",
+      "平台说明", "媒体回应", "内部FAQ", "禁用语", or asks whether crisis statements are ready for approval or release.
+    classification:
+      domain: 跨境电商
+      tech_type: Analyzer
+      complexity: standard
+    discovery:
+      triggers:
+        keywords:
+        - 危机口径审批
+        - 消费者公告
+        - 平台说明
+        - 媒体回应
+        - 内部FAQ
+        - 禁用语
+        phrases:
+        - 提交危机口径审批
+        - 审核危机对外口径
+        - 判断口径是否可以发布
+        contexts:
+        - 输入包含危机事件事实、批次、投诉、审批链或发布要求
+        - 输出需要审批就绪状态、四类口径或发布前核验
+      negative_triggers:
+      - 舆情影响定级
+      - 长期舆情监控
+      - 法务意见替代
+      - 无审批或发布场景的公关文案润色
+      use_cases: ''
+      business_scenarios: 通用方法:跨场景适用的通用能力
+    contract:
+      status: typed
+      input_schema:
+        type: object
+        properties:
+          task:
+            type: string
+          attachments:
+            type: string
+      output_schema:
+        type: object
+        properties:
+          approval_package:
+            type: object
+          completeness_audit:
+            type: array
+          decision_gap_ledger:
+            type: array
+      input_summary: 'JSON Schema: task (string) | attachments (string)'
+      output_summary: 'JSON Schema: approval_package (object) | completeness_audit (array) | decision_gap_ledger (array)'
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: low
+      side_effects:
+      - unknown
+      approval_required: false
+      network_access: denied
+      declaration_sources:
+        allowed_tools: runtime.allowed_tools
+        risk_level: runtime.risk_level
+        side_effects: runtime.side_effects
+        approval_required: runtime.approval_required
+        network_access: runtime.network_access
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 2
+      reference_files: 0
+      script_files: 0
+    provenance:
+      skill_dir: skills/crisis-statement-approval-checklist
+      skill_file: skills/crisis-statement-approval-checklist/SKILL.md
+      skill_sha256: f4e599b45fda41f8d90c5aa1c300e34cfad5b091be70c87633ea21966f1fe61f
+      manifest_file: skills/crisis-statement-approval-checklist/.skill-meta/manifest.yaml
+      manifest_name: crisis-statement-approval-checklist
+      manifest_version: 0.1.2
+      declared_source: null
   cross-border-product-selection:
     name: cross-border-product-selection
     version: 0.1.0
@@ -4425,8 +4511,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: asin_list* (array) | config (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -4769,8 +4855,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 'Sorftime数据: 类目导出文件 | CSV数据: 标准格式竞品数据（支持独立使用） | SP-API配置: API凭证（可选） | 目标类目: BSR数据或类目名称'
-      output_summary: 类目分析报告 | 供需关系评估 | 竞品逐个分析 | 关键词挖掘
+      input_summary: 'JSON Schema: input_file* (string) | output_file* (string) | verbose* (boolean)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -4873,8 +4959,9 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 订单CSV文件 | 分析周期 | 目标KPI基准 | 历史对比数据（可选）
-      output_summary: REVIEW.md完整报告 | KPI分解树 | 红绿信号标注 | 归因分析
+      input_summary: 'JSON Schema: input_path (string) | file_path (string) | period_start (string) | period_end (string)
+        | window_days (integer)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -4970,8 +5057,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -5467,8 +5554,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 业务目标与上下文（起始步骤：哪些字段实际出现）
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -6147,8 +6234,9 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input_path (string) | file_path (string) | output_path (string) | platform (string) | field_map
+        (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -6235,8 +6323,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: df* (string) | top_n (integer)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -6391,8 +6479,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: kpis* (object) | targets* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -6499,8 +6587,9 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: platform* (string) | product_ids* (array) | output_file* (string) | output_format* (string)
+        | use_mock* (boolean)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -6583,8 +6672,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: df* (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -6670,8 +6759,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: monthly_kpis* (array)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -7890,8 +7979,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 产品信息 | 目标市场 | 竞品分析 | ICP画像
-      output_summary: GTM策略文档 | 渠道计划 | 定价建议 | 上市时间表
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -7989,8 +8078,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 产品/服务信息 | 现有客户数据 | 市场调研数据 | 竞品客户分析
-      output_summary: ICP画像卡片 | 人口统计特征 | 行为特征 | 痛点与需求
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -8088,8 +8177,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 目标列表（KOL/企业/媒体） | 合作提案 | 邮件/消息模板 | 个性化变量
-      output_summary: 个性化 outreach 消息 | 跟进序列 | 回复模板 | 效果追踪表
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -8894,8 +8983,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: params* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -8975,8 +9064,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: sku* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -9057,8 +9146,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: response_text* (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -9141,8 +9230,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: skus* (array) | config (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -9221,8 +9310,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: text* (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -9302,8 +9391,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: headers* (array)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -9382,8 +9471,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: params* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -9673,8 +9762,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -9957,8 +10046,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -10754,8 +10843,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -10857,8 +10946,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -10958,8 +11047,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -11059,8 +11148,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -11161,8 +11250,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -11262,8 +11351,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -11364,8 +11453,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -11533,8 +11622,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: platform_data* (object) | total_budget (number) | target_roas (number) | config (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -11632,8 +11721,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -11941,6 +12030,94 @@ skills:
       manifest_file: skills/observability-and-instrumentation/.skill-meta/manifest.yaml
       manifest_name: observability-and-instrumentation
       manifest_version: 1.0.0
+      declared_source: null
+  opinion-impact-level-checklist:
+    name: opinion-impact-level-checklist
+    version: 0.1.2
+    status: active
+    description: Audit quantitative brand public-opinion impact assessments for completeness before finalizing levels, exposure,
+      or response priority. Use when user mentions "舆情影响定级", "舆情风险排序", "量化敞口", "GMV损失", "硬规则校正", or asks to evaluate the business
+      impact level of social-media or complaint events.
+    classification:
+      domain: 跨境电商
+      tech_type: Analyzer
+      complexity: standard
+    discovery:
+      triggers:
+        keywords:
+        - 舆情影响定级
+        - 舆情风险排序
+        - 量化敞口
+        - GMV损失
+        - 硬规则校正
+        phrases:
+        - 评估舆情影响等级
+        - 计算舆情导致的损失
+        - 对舆情子事件排序
+        contexts:
+        - 输入包含平台声量、投诉、销售或规则附件
+        - 输出需要等级、敞口、处置优先级或行动KPI
+      negative_triggers:
+      - 长期舆情监控和派单
+      - 单帖情感分析
+      - 危机对外口径审批
+      - 没有量化输入的泛泛公关建议
+      use_cases: ''
+      business_scenarios: 通用方法:跨场景适用的通用能力
+    contract:
+      status: typed
+      input_schema:
+        type: object
+        properties:
+          task:
+            type: string
+          attachments:
+            type: string
+      output_schema:
+        type: object
+        properties:
+          impact_assessment:
+            type: object
+          completeness_audit:
+            type: array
+          boundary_notes:
+            type: array
+      input_summary: 'JSON Schema: task (string) | attachments (string)'
+      output_summary: 'JSON Schema: impact_assessment (object) | completeness_audit (array) | boundary_notes (array)'
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: low
+      side_effects:
+      - unknown
+      approval_required: false
+      network_access: denied
+      declaration_sources:
+        allowed_tools: runtime.allowed_tools
+        risk_level: runtime.risk_level
+        side_effects: runtime.side_effects
+        approval_required: runtime.approval_required
+        network_access: runtime.network_access
+    relationships:
+      parent_skill: null
+      related_skills: []
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: false
+      automated_test_files: 0
+      eval_report_files: 2
+      reference_files: 0
+      script_files: 0
+    provenance:
+      skill_dir: skills/opinion-impact-level-checklist
+      skill_file: skills/opinion-impact-level-checklist/SKILL.md
+      skill_sha256: 701173ea75e2a80fb8ff33f691ffd3970419d3387d04f6aba1384f4a43aa9fa0
+      manifest_file: skills/opinion-impact-level-checklist/.skill-meta/manifest.yaml
+      manifest_name: opinion-impact-level-checklist
+      manifest_version: 0.1.1
       declared_source: null
   org-structure-research:
     name: org-structure-research
@@ -12506,8 +12683,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 竞品列表 | 情报来源（网站/报告/评价） | 分析维度要求 | 自身产品对比基准
-      output_summary: 竞品档案卡片 | 能力对比矩阵 | 策略洞察 | 威胁评估
+      input_summary: 'JSON Schema: input* (string) | output (string) | model (string) | api_key (string) | format (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/run.py
       executable: true
@@ -12592,8 +12769,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 产品类别 | 用户评价数据 | 用户访谈记录（可选） | 竞品对比数据
-      output_summary: 用户任务清单（Jobs） | 痛点与收益分析 | 情境触发因素 | 竞争替代方案
+      input_summary: 'JSON Schema: reviews* (array)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -12680,8 +12857,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 候选品类列表 | 市场数据（需求/供给/竞争） | 评估权重偏好 | 目标市场参数
-      output_summary: 选品方向报告 | 多维度评分矩阵 | 风险收益分析 | 优先级排序
+      input_summary: 'JSON Schema: config (object) | input* (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -13990,8 +14167,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: history* (array) | lead_time* (number) | service_level (number)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -14076,8 +14253,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: historical_data* (array)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -14165,8 +14342,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 物流单号 | 承运商名称 | 发货/目的地
-      output_summary: 物流状态更新 | 预计到达时间 | 异常提醒 | 承运商表现
+      input_summary: 'JSON Schema: tracking_history* (array)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -14320,8 +14497,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: supplier* (object) | weights (object) | config (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -14534,8 +14711,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: competitor_backlinks* (array)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -14619,8 +14796,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: content* (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -14704,8 +14881,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: params* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -14917,8 +15094,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: target_markets* (array)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -15002,8 +15179,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 用户业务目标描述与相关结构化上下文数据
-      output_summary: 结构化分析报告与可执行决策建议
+      input_summary: 'JSON Schema: rules* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -15400,8 +15577,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 竞品ASIN列表 | 监控频率要求 | 关注的维度（价格/评价/排名/促销） | 历史数据（如有）
-      output_summary: 竞品价格变动报告 | 促销活动汇总 | 评价变化趋势 | 排名波动分析
+      input_summary: 'JSON Schema: params* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -15487,8 +15664,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 产品名称和基本信息 | 目标关键词列表 | 竞品ASIN（可选） | 现有Listing文案（如为优化场景）
-      output_summary: 优化后的产品标题（200字符以内，符合Amazon规范） | 五行卖点（Bullet Points），每点突出一个核心价值 | 产品描述（A+ Content建议） | 后端搜索词（Backend Keywords）
+      input_summary: 'JSON Schema: title* (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -15574,8 +15751,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 搜索词报告CSV（Search Term Report） | 广告活动报告 | Targeting 报告 | Placement 报告（可选）
-      output_summary: 浪费花费识别报告 | 高绩效关键词清单 | 否定关键词建议 | 竞价调整建议
+      input_summary: 'JSON Schema: campaign_data* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -15660,8 +15837,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 产品标识（ASIN/SKU/链接） | 目标平台列表 | 监控周期
-      output_summary: 各平台价格对比表 | 价格趋势图 | 定价建议
+      input_summary: 'JSON Schema: params* (object)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true
@@ -15744,8 +15921,8 @@ skills:
             type: string
           output_file:
             type: string
-      input_summary: 产品名称和描述 | 产品图片和规格 | 目标平台列表 | 品牌调性要求
-      output_summary: Amazon优化版（标题、卖点、描述） | Shopify优化版（产品页文案） | eBay优化版 | 其他平台适配版
+      input_summary: 'JSON Schema: platform* (string)'
+      output_summary: 'JSON Schema: result (any) | report_text (string) | output_file (string)'
     runtime:
       entrypoint: scripts/core.py
       executable: true

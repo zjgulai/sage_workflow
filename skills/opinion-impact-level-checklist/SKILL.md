@@ -46,7 +46,7 @@ runtime:
   risk_level: low
   side_effects: []
   approval_required: false
-  network_access: none
+  network_access: denied
 ---
 
 # Opinion Impact Level Checklist
