@@ -22,7 +22,7 @@ Internet
 | 挂载 | 容器内路径 | 说明 |
 |---|---|---|
 | `./layout` | `/app/layout:ro` | 技能结构 CSV/YAML（只读） |
-| `./skills` | `/app/skills:ro` | 81 个正式 skill（只读） |
+| `./skills` | `/app/skills:ro` | 249 个正式 skill（只读） |
 | `./presets` | `/app/presets:ro` | 53 专家预设 + 8 场景工作流与 Playbooks（只读） |
 | `./assets` | `/app/assets:ro` | 资产注册表与 Sanbao 对齐清单（只读） |
 | `./eval` | `/app/eval:ro` | 路由基准与评测读数（只读，lifecycle/diagnostic 页） |

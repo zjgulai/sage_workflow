@@ -7,9 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is **Sage Store Workflow (lute-skills-create)**, a Skill productivity toolkit for Claude Code that provides a complete closed-loop workflow for Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax.
 
 **Current Scale**:
-- **Skill Catalog**: 81 active Skills (81/81 with complete I/O summaries, 75/81 bridged to Sanbao 53 digital employees); Runtime Registry recognizes 72 canonical `core.py`/`run.py` entrypoints
+- **Skill Catalog**: 249 active Skills (249/249 with complete I/O summaries, 53/53 Sanbao digital employees bridged with installable skills); Runtime Registry recognizes 72 canonical `core.py`/`run.py` entrypoints
 - **Sanbao Official Market Feed**: `GET /api/market/v1/skills.json` (`generic-skill-catalog-v1`), `GET /api/market/v1/skills/{id}/SKILL.md` (`<=60K` self-contained UTF-8), `GET /api/market/v1/skills/{id}/bundle.zip` (`<=16` UTF-8 files), and `GET /api/market/v1/presets.json` compiled via `scripts/compile_sanbao_market.py`
-- **Runtime Governance**: 84 graph-scoped nodes, 84 normalized edges, 17 route rows across 4 named routes; all 72 canonical `core.py`/`run.py` executable entrypoints carry typed input/output contracts, explicit runtime policies, and offline subprocess contract tests with `SkillRunner` enforcement coverage; field-level empirical execution reports remain concentrated in the VOC pilot family
+- **Runtime Governance**: 252 node rows (78 graph-scoped memberships, 174 quarantined in CATALOG_UNASSIGNED pending semantic assignment), 84 normalized edges, 17 route rows across 4 named routes; all 72 canonical `core.py`/`run.py` executable entrypoints carry typed input/output contracts, explicit runtime policies, and offline subprocess contract tests with `SkillRunner` enforcement coverage; field-level empirical execution reports remain concentrated in the VOC pilot family
 - **Backend**: FastAPI + SQLAlchemy (lifespan + Pydantic V2 ConfigDict), shared BM25+CJK ranker (`skills/_shared/bm25_search.py`), tenant-isolated Workspaces, SQLite persistence, timeout-enforced SkillRunner
 - **Frontend**: Next.js 15 App Router, Sanbao Official Storefront (`/market`), 5-level Org/Scenario Explorer, live Diagnostics/Roadmap/Ecosystem telemetry (zero hardcoded mocks), Cmd+K Omnibar
 - **Single-Command Gate**: `python3 scripts/gate.py --full`
@@ -18,7 +18,7 @@ This is **Sage Store Workflow (lute-skills-create)**, a Skill productivity toolk
 
 All top-level directories have authoritative positioning in `docs/repo-layout.md`. Key rules:
 
-- `skills/` — 81 active catalog entries; Agent execution activation additionally requires Runtime Registry contract/policy gates
+- `skills/` — 249 active catalog entries; Agent execution activation additionally requires Runtime Registry contract/policy gates
 - `_shared/` — shared pipeline modules imported across skill scripts
 - `under_review_skill/` — incubation; promote to `skills/` after meeting README's promotion bar
 - `core_skills_library/` — strategy notes, methodology references, external skills awaiting review (not routable)

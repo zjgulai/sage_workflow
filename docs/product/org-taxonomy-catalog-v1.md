@@ -5,12 +5,14 @@ module: catalog
 topic: org-taxonomy
 status: draft
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-11
 owner: self
 source: human+ai
 ---
 
 # 组织×场景×专家×任务×技能 五级分类目录
+
+> **规模注记（2026-12-11）**：本文书写于 81 skills 时代，文中「81」为设计期计数；当前正式池已扩至 249 skills（53/53 专家零空窗），五级模型与映射机制不变。
 
 ## 1. 问题
 
