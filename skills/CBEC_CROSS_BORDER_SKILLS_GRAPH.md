@@ -1,6 +1,6 @@
 # CBEC Cross-Border E-Commerce Skills Graph
 
-> 本文档描述了 25 个跨境电商核心 Skills 之间的业务关联关系和数据流向。
+> 本文档描述了 26 个跨境电商核心 Skills 之间的业务关联关系和数据流向。
 > 覆盖六大领域：销售运营、数据洞察、产品企划、品牌营销、供应链管理、GTM推广
 > 用于构建 Skills Graph，支持智能路由和链路推荐。
 > 
@@ -24,6 +24,7 @@
 | DML | da-ecommerce-ml-modeling-advisor | 电商ML建模方案顾问 | 数据洞察 | complex | 93 |
 | DSS | da-social-sentiment-tracker | 社媒舆情追踪 | 数据洞察 | standard | 89 |
 | DVA | da-voc-sentiment-analyzer | VOC评价情感分析 | 数据洞察 | standard | 88 |
+| DSP | voc-single-post-intelligence-mining | 单帖情报挖掘 | 数据洞察 | complex | — |
 | CMR | company-research | 公司级研究与尽调 | 产品企划 | complex | 91 |
 | CPS | cross-border-product-selection | SKU级详情页选品数据采集 | 产品企划 | complex | 92 |
 | PCI | pp-competitor-intelligence | 竞品情报收集 | 产品企划 | standard | 80 |
@@ -55,7 +56,7 @@
                               │  ┌────────────┐  │
                               │  │ DAS · DCE  │  │
                               │  │ DML · DSS  │  │
-                              │  │    DVA     │  │
+                              │  │ DVA · DSP  │  │
                               │  └────────────┘  │
                               └────────┬─────────┘
                                        │
