@@ -19,8 +19,9 @@ The operating model is:
 
 Current incubation state:
 
-- `under_review_skill/` holds 5 valid incubation packages: `lute-skills-security-validator`, `skill-forge`, `xpert-wave-runner`, `opinion-impact-level-checklist`, and `crisis-statement-approval-checklist`.
-- Official Sanbao Market V2 (`generic-skill-catalog-v1`) feed is compiled via `scripts/compile_sanbao_market.py` and served at `GET /api/market/v1/skills.json` (249/249 installable, `<=60K` self-contained `SKILL.md`, `<=16` UTF-8 bundle files, zero legacy host leaks).
+- `under_review_skill/` holds 3 valid incubation packages: `lute-skills-security-validator`, `skill-forge`, `xpert-wave-runner` (`opinion-impact-level-checklist` and `crisis-statement-approval-checklist` were promoted to `skills/` on 2026-12-11).
+- Official Sanbao Market V2 (`generic-skill-catalog-v1`) feed is compiled via `scripts/compile_sanbao_market.py` and served at `GET /api/market/v1/skills.json` (251/251 installable, `<=60K` self-contained `SKILL.md`, `<=16` UTF-8 bundle files, zero legacy host leaks; production verified 2026-12-14).
+- Capability map & open backlog ledger: `docs/reviews/capability-map-and-backlog-20261214.md`.
 - See `docs/workflows/skill-lifecycle-workflow.md` for the authoritative lifecycle process and `docs/reviews/skill-inventory-20261205.md` for the two-layer skill inventory.
 
 `sage_workflow` 是一个独立的 AI Agent Skill 工程化仓库，包含：
@@ -45,7 +46,7 @@ sage_workflow/
 ├── docs/
 │   └── universal-skill-schema.md
 ├── layout/
-│   ├── skills_structure.csv       # 249 skills 完整索引（249/249 I/O 契约已提取）
+│   ├── skills_structure.csv       # 251 skills 完整索引（251/251 I/O 契约已提取）
 │   ├── README.md
 │   └── scripts/sync_skills.py
 ├── skills/
@@ -96,8 +97,8 @@ sage_workflow/
 |------|------|------|
 | Skill 创建器 | `skills/lute-skills-creator/` | 创建和重构 Skill，包含模板、验证脚本、参考方法论 |
 | Skill 结构医生 | `skills/lute-skills-doctor/` | 批量诊断目录、引用、占位目录和可自动修复项 |
-| Skill 评估器 | `skills/lute-skills-eval/` | 基于六维度对 Skill 质量打分并生成评估输出 |
-| Skill 优化器 | `skills/lute-skills-opt/` | 根据评估结果给出优化策略与修复路径 |
+| Skill 评估器 | `skills/lute-skills-eval/` | 基于六维度对 Skill 质量打分并生成评估输出（提示词级方法，无评分引擎） |
+| Skill 优化器 | `skills/lute-skills-opt/` | 根据评估结果给出优化策略与修复路径（提示词级，人工回环，无自动修复引擎） |
 | LLM 技术研究 | `skills/lute-llm-tech-research/` | 跟踪 Cursor、Claude Code、Skills、MCP 等实践变化并输出研究简报 |
 | 预发布孵化区 | `under_review_skill/` | 试跑新 skill、连续迭代、沉淀真实样本 |
 | 结构化索引 | `layout/` | 维护 `skills_structure.csv`，支持技能资产检索与映射 |
@@ -135,27 +136,27 @@ sage_workflow/
 | `docs/reviews/` | 周复盘与盘点报告 |
 | `docs/adr/` | 架构决策记录（ADR-0001 = 本工作台立项） |
 | `under_review_skill/` | 孵化区：试跑 + 迭代，过门槛才晋升 |
-| `skills/` | 正式区：249 个 catalog skill |
+| `skills/` | 正式区：251 个 catalog skill |
 | `layout/` | 治理产物：索引 CSV、runtime registry（**禁手改，走 sync 脚本**） |
 
 **贡献入口**：新 skill 一律从 `under_review_skill/` 进；改治理规范先读 `docs/repo-layout.md` 决策树；generated files（`layout/skill_runtime_registry.yaml` 等）只经 `layout/scripts/` 同步，不手改。
 
 ## 当前孵化状态
 
-`under_review_skill/` 当前 5 个有效孵化包：
+`under_review_skill/` 当前 3 个有效孵化包：
 
 - `skill-forge`：生命周期流程守门员（meta-skill），L3 轻量人工评估
 - `xpert-wave-runner`：xpert 答案包波次编排器，L2 真实任务验证级
 - `lute-skills-security-validator`：存量安全审计孵化条目
-- `opinion-impact-level-checklist`：舆情影响定级 checklist（incubating，付费验证暂停）
-- `crisis-statement-approval-checklist`：危机口径审批 checklist 0.1.2（incubating，付费验证暂停）
+
+（`opinion-impact-level-checklist`、`crisis-statement-approval-checklist` 已于 2026-12-11 晋升 `skills/` 正式区，见 `eval/reports/2026-12-11-checklist-promotion-evals.md`。）
 
 `skills/lute-llm-tech-research/` 已在正式区运行每日 LLM 技术研究简报。
 
 ## 一键全仓门禁与市场编译
 
 ```bash
-# 编译并校验 Sanbao 官方技能市场目录（249/249 合规）
+# 编译并校验 Sanbao 官方技能市场目录（251/251 合规）
 python3 scripts/compile_sanbao_market.py
 python3 scripts/compile_sanbao_market.py --check
 

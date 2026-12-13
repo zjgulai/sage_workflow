@@ -3,12 +3,14 @@ title: Sage Workflow 待完成任务盘点
 doc_type: review
 module: repository-governance
 topic: pending-inventory
-status: draft
+status: superseded
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-14
 owner: self
 source: ai
 ---
+
+> **取代注记（2026-12-14）**：本文件 §P0–§P3 的开放任务部分已由 `docs/reviews/capability-map-and-backlog-20261214.md`（能力图谱与待办总账）取代；其 12-11 批次执行闭环记录仍有效，作为历史证据保留。新目标与票单见 `docs/plans/sanbao-delivery-v2-tickets.md`（T8–T11）。
 
 # Sage Workflow 待完成任务盘点 — 2026-12-10
 

@@ -3,14 +3,16 @@ title: Sanbao 生态百倍价值跃迁 — 垂直切片 Tickets
 doc_type: plan
 module: lifecycle
 topic: sanbao-ecosystem-scale-tickets
-status: active
+status: superseded
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-14
 owner: self
 source: ADR-0005
 ---
 
 # Sanbao 生态百倍价值跃迁 — Tracer-Bullet 垂直切片计划
+
+> **收口注记（2026-12-14）**：S1–S6（#32–#37）对应能力已落地并经 12-11 批次发布验证（生产 feed 251 条在线，`eval_badge`/专家套装/`check-updates` 端点存活，GitHub 父 Spec #31 已随验收关闭）。本文保留为历史 tracker，不作为待办；后续输送平台工作见 `docs/plans/sanbao-delivery-v2-tickets.md`（T8–T11，ADR-0026）。
 
 > 上游架构：`docs/adr/ADR-0005-sanbao-ecosystem-scale-and-eval-flywheel.md`
 > 上游规格：`docs/product/sanbao-ecosystem-scale-and-eval-flywheel-v1.md`（GitHub Spec #31）

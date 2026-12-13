@@ -7,9 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is **Sage Store Workflow (lute-skills-create)**, a Skill productivity toolkit for Claude Code that provides a complete closed-loop workflow for Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax.
 
 **Current Scale**:
-- **Skill Catalog**: 249 active Skills (249/249 with complete I/O summaries, 53/53 Sanbao digital employees bridged with installable skills); Runtime Registry recognizes 72 canonical `core.py`/`run.py` entrypoints
+- **Skill Catalog**: 251 active Skills (251/251 with complete I/O summaries, 53/53 Sanbao digital employees bridged with installable skills); Runtime Registry recognizes 72 canonical `core.py`/`run.py` entrypoints
 - **Sanbao Official Market Feed**: `GET /api/market/v1/skills.json` (`generic-skill-catalog-v1`), `GET /api/market/v1/skills/{id}/SKILL.md` (`<=60K` self-contained UTF-8), `GET /api/market/v1/skills/{id}/bundle.zip` (`<=16` UTF-8 files), and `GET /api/market/v1/presets.json` compiled via `scripts/compile_sanbao_market.py`
-- **Runtime Governance**: 252 node rows (78 graph-scoped memberships, 174 quarantined in CATALOG_UNASSIGNED pending semantic assignment), 84 normalized edges, 17 route rows across 4 named routes; all 72 canonical `core.py`/`run.py` executable entrypoints carry typed input/output contracts, explicit runtime policies, and offline subprocess contract tests with `SkillRunner` enforcement coverage; field-level empirical execution reports remain concentrated in the VOC pilot family
+- **Runtime Governance**: 254 node rows (78 graph-scoped memberships, 176 quarantined in CATALOG_UNASSIGNED pending semantic assignment), 84 normalized edges, 17 route rows across 4 named routes; all 72 canonical `core.py`/`run.py` executable entrypoints carry typed input/output contracts, explicit runtime policies, and offline subprocess contract tests with `SkillRunner` enforcement coverage; field-level empirical execution reports remain concentrated in the VOC pilot family
 - **Backend**: FastAPI + SQLAlchemy (lifespan + Pydantic V2 ConfigDict), shared BM25+CJK ranker (`skills/_shared/bm25_search.py`), tenant-isolated Workspaces, SQLite persistence, timeout-enforced SkillRunner
 - **Frontend**: Next.js 15 App Router, Sanbao Official Storefront (`/market`), 5-level Org/Scenario Explorer, live Diagnostics/Roadmap/Ecosystem telemetry (zero hardcoded mocks), Cmd+K Omnibar
 - **Single-Command Gate**: `python3 scripts/gate.py --full`
@@ -18,7 +18,7 @@ This is **Sage Store Workflow (lute-skills-create)**, a Skill productivity toolk
 
 All top-level directories have authoritative positioning in `docs/repo-layout.md`. Key rules:
 
-- `skills/` — 249 active catalog entries; Agent execution activation additionally requires Runtime Registry contract/policy gates
+- `skills/` — 251 active catalog entries; Agent execution activation additionally requires Runtime Registry contract/policy gates
 - `_shared/` — shared pipeline modules imported across skill scripts
 - `under_review_skill/` — incubation; promote to `skills/` after meeting README's promotion bar
 - `core_skills_library/` — strategy notes, methodology references, external skills awaiting review (not routable)
@@ -40,15 +40,15 @@ Before adding a new file, consult the decision tree in `docs/repo-layout.md`.
 | Component | Path | Purpose |
 |-----------|------|---------|
 | lute-skills-creator | `skills/lute-skills-creator/` | Create standardized Skills with Iron Law Testing and CSO optimization |
-| lute-skills-eval | `skills/lute-skills-eval/` | Six-dimension quality evaluation |
-| lute-skills-opt | `skills/lute-skills-opt/` | Automatic optimization based on evaluation reports |
+| lute-skills-eval | `skills/lute-skills-eval/` | Six-dimension quality evaluation (prompt-level method; scoring loop, no code engine) |
+| lute-skills-opt | `skills/lute-skills-opt/` | Optimization strategies from evaluation reports (prompt-level; human-in-the-loop, no auto-fix engine) |
 
 ### Infrastructure Components
 
 | Component | Path | Tech | Purpose |
 |-----------|------|------|---------|
-| Backend API | `src/backend/` | FastAPI + SQLAlchemy | 33 REST endpoints, SQLite persistence, adapter layer |
-| Frontend | `src/frontend/` | Next.js 15 App Router | 12 pages, D3 graph, custom CSS design system |
+| Backend API | `src/backend/` | FastAPI + SQLAlchemy | 90 REST endpoints across 18 route modules, SQLite persistence, adapter layer |
+| Frontend | `src/frontend/` | Next.js 15 App Router | 20 pages, D3 graph, custom CSS design system |
 | Docker | `docker-compose.yml` | Docker Compose | Production deployment (backend + frontend) |
 
 ## Script Engine
@@ -215,9 +215,12 @@ Before publishing, ensure:
 10. **Phase 9**: Evaluation → Optimization loop
 
 ### Eval-Opt Loop
+
 ```
-lute-skills-eval → YAML report → lute-skills-opt → Auto-fix + Human review → Re-eval
+lute-skills-eval (六维评分，提示词级) → 报告 → lute-skills-opt (修复策略 + 人工执行回环) → Re-eval
 ```
+
+Prompt-level loop: no scoring engine or auto-fix code exists yet (both skills share one 50-line `validate-skill.py` copy); treat reports as LLM guidance, apply fixes manually.
 
 Target: Score >= 85, no error issues.
 
@@ -225,9 +228,9 @@ Target: Score >= 85, no error issues.
 ```
 FastAPI app (port 8000)
 ├── app/main.py              # Router registration + CORS + startup
-├── app/api/                 # 9 route modules (30 endpoints)
+├── app/api/                 # 18 route modules (90 endpoints)
 ├── app/services/            # SkillIndex, Routing, GraphData, SkillRunner
-├── app/models/              # SQLAlchemy ORM (5 models)
+├── app/models/              # SQLAlchemy ORM (15 models)
 ├── app/schemas/             # Pydantic request/response schemas
 ├── app/adapters/            # External API adapters (Amazon, Reddit, YouTube)
 └── app/core/                # Config, database init
@@ -236,7 +239,7 @@ FastAPI app (port 8000)
 ### Frontend Architecture
 ```
 Next.js 15 App Router (port 3000)
-├── app/                     # 12 pages (page.tsx)
+├── app/                     # 20 pages (page.tsx)
 ├── components/layout/       # AppShell, Topbar, Sidebar
 ├── lib/                     # api.ts, types.ts, constants.ts, hooks.ts
 └── app/globals.css          # CSS variables + design system
@@ -263,6 +266,7 @@ See `docs/architecture/` for detailed architecture documents.
 - `skills/lute-skills-creator/references/cso-optimization.md` — CSO optimization guide
 - `layout/skills_structure.csv` — Skills cheatsheet with all skills metadata
 - `layout/skill_runtime_registry.yaml` — Generated fail-closed runtime projection; do not edit directly
+- `docs/reviews/capability-map-and-backlog-20261214.md` — 能力图谱与待办总账（2026-12-14 实测快照）
 - `docker-compose.yml` — Full-stack deployment config
 
 ## Writing Style Rules

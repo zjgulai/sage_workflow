@@ -3,14 +3,16 @@ title: 外部 Skill 精炼工作台与 Sanbao 上线管道 — 垂直切片 Tick
 doc_type: plan
 module: lifecycle
 topic: external-skill-refinery-tickets
-status: active
+status: superseded
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-14
 owner: self
 source: ADR-0004
 ---
 
 # 外部 Skill 精炼工作台 — Tracer-Bullet 垂直切片计划
+
+> **收口注记（2026-12-14）**：T1–T7（#24–#30）已实现（精炼工作台六门禁管道上线，81→251 批量供给入库完成，`market_catalog.json` 与 `/api/market/v1/*` 全链路在线），本文保留为历史 tracker。新目标见 `docs/plans/sanbao-delivery-v2-tickets.md`（ADR-0026 双轨策略）。
 
 > 上游架构：`docs/adr/ADR-0004-external-skill-refinery-workbench.md`
 > 上游规格：`docs/product/external-skill-refinery-workbench-v1.md`（GitHub Spec #23）
