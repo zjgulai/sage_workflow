@@ -57,7 +57,7 @@ Each executable skill in `skills/<name>/scripts/` follows one of two patterns:
 - **`run.py`**: LLM pipeline wrapper (most skills) — reads `_shared/llm_pipeline.py`
 - **`core.py`**: Data processing logic — standalone Python module
 
-Shared modules in `skills/_shared/`: `csv_utils.py`, `file_utils.py`, `json_utils.py`, `llm_pipeline.py`, `logging.py`, `excel_utils.py`, `dataframe_utils.py`
+Shared modules in `skills/_shared/` (current, 2026-12-14): `llm_pipeline.py`, `s5_contract_harness.py`, `data_validator.py`, `ecom_kpi.py`, `graph_algo.py`, `json_schema_validator.py`, `bm25_search.py`, `market_compiler.py`, `quality_doctor.py`, `security_spector.py`, `batch_refinery.py`, `xpert_eval_harness.py` (plus test modules)
 
 ## Skill Structure
 
