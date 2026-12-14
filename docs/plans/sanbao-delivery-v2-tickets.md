@@ -1,5 +1,5 @@
 ---
-title: Sanbao 输送平台 V2 — 垂直切片 Tickets（T8–T11）
+title: Sanbao 输送平台 V2 — 垂直切片 Tickets（T8–T12）
 doc_type: plan
 module: lifecycle
 topic: sanbao-delivery-v2-tickets
@@ -14,7 +14,7 @@ source: ADR-0026
 
 > 上游架构：`docs/adr/ADR-0026-sanbao-two-track-delivery-platform.md`
 > 上游规格：`docs/product/sanbao-delivery-platform-v2.md`（GitHub Spec #38）
-> 编号接续：前代 #31–#37 已收口；本计划占用 **#39–#42**。
+> 编号接续：前代 #31–#37 已收口；本计划占用 **#39–#43**（#43 为 route-bench 零回归收口票，本会话新增）。这些是文档内部票号，非 GitHub issue。
 > 门禁惯例：每票收口跑 `python3 scripts/gate.py --full`；P0 只合 main；P0+P1（本计划 T8–T10）全闭环才执行发布与真机验收后的口径回写。
 
 ## 依赖拓扑（Blocking DAG）
@@ -25,6 +25,8 @@ T8 (#39) P0 机械修实（口径/卫生/对账/QoderWork 回收）
        └──▶ T10 (#41) Sage 真机送达验收 + 发布证据回写
                     │
 T11 (#42) 协议 RFC ─┘（T11 仅依赖 T8，可与 T9/T10 并行；不阻塞发布）
+
+T12 (#43) route-bench 零回归收口 ◀── 依赖 #40 的 259 catalog；#40 的「route-bench 8 新分片零回归」验收项待此票关闭后才成立
 ```
 
 ## Ticket 清单
@@ -35,6 +37,7 @@ T11 (#42) 协议 RFC ─┘（T11 仅依赖 T8，可与 T9/T10 并行；不阻�
 | **T9** | `#40` | 工作流编排 skill 导出器 + feed 向后兼容 + 对端契约快照 | `#39` (T8) | `skills/workflow-*` ×8 由 `build_workflow_skills.py --check` 生成并进 gate；生产 feed `total=259`、编排条目带 `kind/presetUrl/expertBundleUrl`；`sources/sanbao/contract/` 快照校验 78 条桥接别名；route-bench 8 新分片零回归。 |
 | **T10** | `#41` | Sanbao 真机送达验收与发布证据回写 | `#40` (T9) | 真实 Sage 0.2.6 添加本站源，搜索/预览/安装 `workflow-market-selection` 等 ≥2 条并 `watch` 热发现成功；`docs/reviews/sanbao-real-device-delivery-202612xx.md` + `assets/evidence/` 落盘；`docs/deploy/workflow-sagegogo.md` 验收 8 项勾选并补 evidence 段。 |
 | **T11** | `#42` | `sanbao-preset-catalog-v1` 协议 RFC 落盘 | `#39` (T8) | `docs/product/sanbao-preset-catalog-rfc-v1.md` 完成（payload 契约 JSON Schema、与对端 ADR-0517/0532 对齐、迁移分阶段、失败语义），可直接作为对端 ADR 提案材料；不建对端分支。 |
+| **T12** | `#43` | route-bench 零回归收口（catalog 249→259 后重锚基准） | `#40` (T9) | `python3 scripts/route_bench.py --tier lexical --gate --threshold 0.94` 记 0 回归；把 `git-workflow-and-versioning`(16.54) 被 `content-strategy`(16.19) 反超的近似平局，按「重锚 baseline run 或收紧触发词」之一消解；关闭后 #40 与 #43 Tracker 行同翻 done。 |
 
 ## 票内范围与验收
 
@@ -64,11 +67,21 @@ T11 (#42) 协议 RFC ─┘（T11 仅依赖 T8，可与 T9/T10 并行；不阻�
 - 仅文档票。产出 RFC 一篇 + 在 `docs/plans/` 本文件尾部追加「对端提案状态」跟踪行（提案未提交/已提交/被接纳）。
 - **验收**：RFC 内每条契约字段可指到对端真实文件/ADR 锚点；不含任何对端仓库写操作承诺。
 
+### T12 (#43)
+
+- **背景（2026-12-14 主线实测）**：#40 把 catalog 从 249 推到 259（+8 `workflow-*` +2 crisis checklist）。`route_bench.py --tier lexical --gate --threshold 0.94` 现记 1 回归：查询 `how should I approach git workflow` 的 top1 从 `git-workflow-and-versioning`(16.538) 翻成 `content-strategy`(16.191)，预期技能仍在 rank2/top3。对照实验：摘掉全部 8 个 `workflow-*` → `GATE PASS hit@1 0.9589`；单独摘 `workflow-content-brand` → 仍 REGRESS。**结论**：这是目录 +10 文档带来的全局 IDF 统计位移，不是某条新编排技能直接抢路由；`hit@1 0.9581` 聚合值远高于 0.94 门槛，被卡的是 `--gate` 的「零回归」严格判据（baseline run `eval/runs/20261207T104713Z-lexical.json` 是 249 时代产物）。
+- **裁决点（执行会话二选一或组合，按第一性原理取舍）**：
+  1. **重锚 baseline（推荐，最小改动）**：以 259 catalog 跑 `python3 scripts/route_bench.py --tier lexical --out eval/runs/<UTC>Z-lexical.json`，提交为新的 diff 锚点；把 `git-workflow` 翻 rank2 记为「已接受的目录增长副作用」，聚合 hit@1 仍 ≥0.94。须在本票与 #40 Tracker 行注明是「重锚」而非「零回归达成」。
+  2. **收紧触发词/去泛化**：给 `workflow-*` 的 `description` 降低 `workflow`/`content` 等高频词的泛化权重，或对 `content-strategy`/`git-workflow-and-versioning` 之一消歧 "workflow" 词重叠 → 改 SoT `presets/workflows.json` + 重跑 `python3 scripts/build_workflow_skills.py` + `layout/scripts/sync_*.py`，**严禁手改生成物**。
+- **边界**：不改对端仓库；不为凑绿删除或改写既有 1313 条用例；聚合 `hit@1` 不得低于 0.94；方案 1 不得谎称「零回归」，须记为「baseline 重锚」。
+- **验收**：`python3 scripts/gate.py --full` 的 `route-bench-lexical-gate` 绿；随后 #40 与 #43 Tracker 行翻 `done`。
+
 ## Tracker
 
 | 票 | 状态 | 备注 |
 |---|---|---|
 | #39 T8 | open | 批 1 前需用户裁决 Open Question 1；批 3 需用户执行回收操作 |
-| #40 T9 | open | blocked by #39 |
+| #40 T9 | open | 代码已推 main（`84c29c5e`/`afe1b8e9`/`715c9b31`/`481debf9`）；「route-bench 零回归」验收项转 #43 收口，#43 关闭前不得标 done |
 | #41 T10 | open | blocked by #40；需用户在场操作 |
 | #42 T11 | open | blocked by #39（弱依赖，可提前起草） |
+| #43 T12 | open | route-bench 回归收口；关闭 #43 才能连带把 #40 标 done。裁决点在 票内范围 T12（重锚 baseline vs 收紧触发词） |
