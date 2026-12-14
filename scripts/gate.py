@@ -2,8 +2,9 @@
 """Single-command fail-closed verification gate for lute_skills_starlink.
 
 Runs syntax compilation, Registry/Graph/VOC governance checks, lexical routing
-regression gate, Sanbao market compiler invariants (when present), contract
-tests, backend pytest, and optional full-stack Pyright + Next.js build checks.
+regression gate, generated workflow skills plus Sanbao contract-snapshot and
+market compiler invariants (when present), contract tests, backend pytest, and
+optional full-stack Pyright + Next.js build checks.
 """
 
 from __future__ import annotations
@@ -179,6 +180,21 @@ def main() -> int:
         steps.insert(
             11,
             ("sanbao-market-compiler-check", [py, "scripts/compile_sanbao_market.py", "--check"], REPO_ROOT, None),
+        )
+
+    # 生成型 workflow 技能与对端契约快照紧贴市场编译器校验；11/12 = 插在 market-compiler 之前
+    workflow_skills = REPO_ROOT / "scripts" / "build_workflow_skills.py"
+    if workflow_skills.is_file():
+        steps.insert(
+            11,
+            ("workflow-orchestration-check", [py, "scripts/build_workflow_skills.py", "--check"], REPO_ROOT, None),
+        )
+
+    contract_snapshot = REPO_ROOT / "scripts" / "check_sanbao_contract_snapshot.py"
+    if contract_snapshot.is_file():
+        steps.insert(
+            12,
+            ("sanbao-contract-snapshot-check", [py, "scripts/check_sanbao_contract_snapshot.py"], REPO_ROOT, None),
         )
 
     if args.full:
