@@ -52,14 +52,14 @@ cases:
     source: skills/workflow-sales-conversion/SKILL.md#人设
     source_type: repository_fixture
     interaction_context: general
-    source_sha256: 699e0f9835c8585d21e62de452a6bdffc2f93d9595d8106e2430b75ffc754c6d
+    source_sha256: d288ca0573f59ba03315b975a75330975962bc583c5d9235c39c0748109f244d
     redaction_status: not_needed
     label_status: draft
     transformation: rewrite
     notes: "对应 SKILL.md 人设「转化漏斗优化、促销策略、触达话术」。"
 
   - id: workflow-sales-negative-cart-001
-    query: "配置一套弃单挽回的邮件和短信序列，找回结账中途离开的购物者。"
+    query: "帮我配置弃单挽回的邮件和短信序列，找回结账中途离开的购物者。"
     scale: single_skill
     expected_skills:
       - cart-abandonment-recovery
@@ -72,11 +72,11 @@ cases:
     source_sha256: 6e4ca583e6bb58a6a5655c70b10dd804935c6d2d98fb118a329c327962d37cbd
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "单点自动化序列搭建，成员技能已声明该触发。"
 
   - id: workflow-sales-negative-coupon-001
-    query: "建一套优惠券体系：百分比和固定减免、使用次数上限、过期规则。"
+    query: "制定一套优惠券体系：百分比与固定减免、使用次数上限、过期规则。"
     scale: single_skill
     expected_skills:
       - coupon-discount-manager
@@ -89,5 +89,5 @@ cases:
     source_sha256: b53e0d1b6ee5a6b56abc062a4aaa3fe814bc8ed23f5c475f06b8ccec5f052519
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "单点促销规则配置；与编排技能的最小重叠用例。"

@@ -52,7 +52,7 @@ cases:
     source: skills/workflow-org-enablement/SKILL.md#人设
     source_type: repository_fixture
     interaction_context: general
-    source_sha256: 8d784e51e36a08e0e2ce4ce2a3575449e30a12d1cfd927919b261773b0a642aa
+    source_sha256: 6a6c2495d196143baf11475bf6df6c61a59c50a10436576bee08f7d0410ccd65
     redaction_status: not_needed
     label_status: draft
     transformation: rewrite
@@ -72,11 +72,11 @@ cases:
     source_sha256: 85bef172cbc3ccb7bc275908c636d0b16baacc0f9a29386278b40e36c5b9c59e
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "lute-skills-creator 自身声明评估与修复不在边界内，编排技能同样不得接管。"
 
   - id: workflow-org-negative-chunker-001
-    query: "把这份长 Markdown 文档做语义分块，保持章节边界给 RAG 用。"
+    query: "对这份长 Markdown 文档做语义分块，保持章节边界，生成给 RAG 用的层次化文本块。"
     scale: single_skill
     expected_skills:
       - kee-semantic-document-chunker
@@ -89,5 +89,5 @@ cases:
     source_sha256: de1f4a3a50ea26020124eedaf6f97df55ab1c219a5d02a06ab5c8c54fa0889ae
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "单点文档处理任务，命中成员技能触发词「文档分块/语义分块」。"

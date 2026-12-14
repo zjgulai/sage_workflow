@@ -34,7 +34,7 @@ evidence:
   rule: "所有查询改写自本仓 SKILL.md 的人设链路与触发词；没有真实用户来源凭证，不得复制到 active benchmark。"
 cases:
   - id: workflow-content-brand-chain-001
-    query: "搭建品牌内容体系：先定义品牌语调，再做内容策略选题，最后落到社媒分发成稿，按阶段给交接物。"
+    query: "帮我制定品牌内容体系：先定义品牌语调，再定内容策略选题，最后落到社媒分发成稿，按阶段给出交接物。"
     scale: agent_workflow
     expected_skills:
       - workflow-content-brand
@@ -52,14 +52,14 @@ cases:
     source: skills/workflow-content-brand/SKILL.md#人设
     source_type: repository_fixture
     interaction_context: general
-    source_sha256: 16dcaadcbc1113add70a535679799cd46c774a1b3d01becff7366181f6a0c8db
+    source_sha256: a442e0e7406ab6ef99e1feba8302c0ee3dce31d16b1597ec1446fec4094812af
     redaction_status: not_needed
     label_status: draft
     transformation: rewrite
     notes: "对应 SKILL.md 人设「品牌定位、内容策略、全渠道内容生产与品牌资产沉淀」。"
 
   - id: workflow-content-brand-negative-voice-001
-    query: "从官网文案和客服记录里提炼品牌语调规范，统一全渠道用词习惯。"
+    query: "从客服记录、官网文案里提取品牌语调规范，统一全渠道用词习惯。"
     scale: single_skill
     expected_skills:
       - bm-brand-voice-extractor
@@ -72,7 +72,7 @@ cases:
     source_sha256: 17727cf094f2ab4ce5c6a540d0d3274e5941e58eaacb3f30c2d20d441bc710c5
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "单点品牌语调提取，成员技能已声明该触发词。"
 
   - id: workflow-content-brand-negative-xhs-001
@@ -89,5 +89,5 @@ cases:
     source_sha256: bc1fa2a2827cbbe672afa675700997c1ad36c0de36aa63f70b83ae35a5232044
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "单平台单篇成稿，不应被整域编排抢走。"

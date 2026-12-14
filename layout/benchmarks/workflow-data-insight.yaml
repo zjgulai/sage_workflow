@@ -53,14 +53,14 @@ cases:
     source: skills/workflow-data-insight/SKILL.md#人设
     source_type: repository_fixture
     interaction_context: general
-    source_sha256: 856f607291b1f4156c962fa3aedb65289fb6eb2bd934e5f2f22abc1e5fdd0fed
+    source_sha256: 5cc9837ae67da56b4c98f5d4a43b6e4662d979ab73be81537cbb708eeb2b7e47
     redaction_status: not_needed
     label_status: draft
     transformation: rewrite
     notes: "对应 SKILL.md 人设「经营数据分析、VOC 洞察、复盘决策」，刻意不使用评论正文类措辞。"
 
   - id: workflow-data-insight-negative-ltv-001
-    query: "计算客户终身价值 LTV，用来支撑留存与 VIP 方案。"
+    query: "评估客户终身价值 LTV，用来支撑留存策略与 VIP 方案。"
     scale: single_skill
     expected_skills:
       - customer-ltv-calculator
@@ -73,7 +73,7 @@ cases:
     source_sha256: 02c2bb320bf0978217a00da5760d12915eebfee56fb9d434bc617dc21d8788df
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "单点指标测算，成员技能已声明该触发。"
 
   - id: workflow-data-insight-negative-csv-001
@@ -90,5 +90,5 @@ cases:
     source_sha256: 7ddf57fe7f9f103475bf4f4adb50f22ea41a1a43c6b453729c035d9c81108805
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "单点数据预处理，不应升级为整域编排。"

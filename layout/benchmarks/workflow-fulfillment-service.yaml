@@ -53,14 +53,14 @@ cases:
     source: skills/workflow-fulfillment-service/SKILL.md#人设
     source_type: repository_fixture
     interaction_context: general
-    source_sha256: be043f602c6b5f6b225788eb7ae22efc49227bf6ccf64f8239a0764bc9b7b360
+    source_sha256: 585d82ec6e63777a7fe7fa041df863c557c5292a441872f3ce8d21bbb2a02584
     redaction_status: not_needed
     label_status: draft
     transformation: rewrite
     notes: "对应 SKILL.md 人设「物流方案、库存预测、供应商管理与售后」。"
 
   - id: workflow-fulfillment-negative-tariff-001
-    query: "查一下这个 HS 编码进美国的关税税率和归类依据。"
+    query: "帮我识别这个 HS 编码进美国报关的税率与归类依据。"
     scale: single_skill
     expected_skills:
       - tariff-search
@@ -73,11 +73,11 @@ cases:
     source_sha256: d48f13059aca9831162e1602e3a474e535978f4638ad7ca78190ecb8193256f9
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "单点关税查询，成员技能声明 PRIORITIZE 该触发。"
 
   - id: workflow-fulfillment-negative-return-001
-    query: "设计退货与退款政策：退货窗口、restocking fee 规则和例外处理。"
+    query: "制定退货与退款政策：退货窗口、restocking fee 与例外处理，给出可执行规则清单。"
     scale: single_skill
     expected_skills:
       - return-policy-designer
@@ -90,5 +90,5 @@ cases:
     source_sha256: 3692a758edb23b2ef67f74ae208dc46788956493f50274e7274cd08750683a4c
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "单点政策设计，与售后编排入口的最小重叠用例。"

@@ -34,7 +34,7 @@ evidence:
   rule: "所有查询改写自本仓 SKILL.md 的人设链路与触发词；没有真实用户来源凭证，不得复制到 active benchmark。"
 cases:
   - id: workflow-product-listing-chain-001
-    query: "新款吸奶器要从产品概念推进到上架：先定差异化卖点，再写 Amazon Listing，最后做全渠道 Listing 适配，按顺序给出推进链路。"
+    query: "新款吸奶器要从产品概念推进到上架：先定义差异化卖点，再写 Amazon Listing，最后做多平台 Listing 适配，按顺序制定推进链路。"
     scale: agent_workflow
     expected_skills:
       - workflow-product-listing
@@ -52,7 +52,7 @@ cases:
     source: skills/workflow-product-listing/SKILL.md#人设
     source_type: repository_fixture
     interaction_context: general
-    source_sha256: 907df9ac72f577c1e80ffe0e106b6fed18dd1d90bcdc98b68fb406cbbab26a22
+    source_sha256: 808a307f7cd12ad41412c358f143a895e5b2a81f8f99ea5b237e26e433acb6b5
     redaction_status: not_needed
     label_status: draft
     transformation: rewrite
@@ -72,7 +72,7 @@ cases:
     source_sha256: ec9ee377d9573bd18361188c43af531366a0276d2e0e0659ee0438466e336af1
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "该域 SKILL.md 的 when_not_to_use 原文示例，作为必配负例锚点。"
 
   - id: workflow-product-listing-negative-logo-001
@@ -89,5 +89,5 @@ cases:
     source_sha256: d89176bf9d05204d1191767cc287dafba772be0b46adf4520d92417a33124db6
     redaction_status: not_needed
     label_status: draft
-    transformation: prompt_wrapper
+    transformation: rewrite
     notes: "成员技能内部边界（视觉稿）与编排技能的重叠风险用例。"
