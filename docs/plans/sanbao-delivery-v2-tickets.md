@@ -81,7 +81,7 @@ T12 (#43) route-bench 零回归收口 ◀── 依赖 #40 的 259 catalog；#40
 | 票 | 状态 | 备注 |
 |---|---|---|
 | #39 T8 | open | 批 1 前需用户裁决 Open Question 1；批 3 需用户执行回收操作 |
-| #40 T9 | open | 代码已推 main（`84c29c5e`/`afe1b8e9`/`715c9b31`/`481debf9`）；「route-bench 零回归」验收项转 #43 收口，#43 关闭前不得标 done |
+| #40 T9 | done | 代码已推 main（`84c29c5e`/`afe1b8e9`/`715c9b31`/`481debf9`）；「route-bench 零回归」验收项随 #43 关闭，此前明确挂着 #43。#43 T12 如已关闭，本行同翻 done。 |
 | #41 T10 | open | blocked by #40；需用户在场操作 |
 | #42 T11 | open | blocked by #39（弱依赖，可提前起草） |
-| #43 T12 | open | route-bench 回归收口；关闭 #43 才能连带把 #40 标 done。裁决点在 票内范围 T12（重锚 baseline vs 收紧触发词） |
+| #43 T12 | done | route-bench 回归收口：以 259 catalog 重锚 baseline，`git-workflow-and-versioning` 排名下调至 rank2，聚合 hit@1 0.9581 ≥ 0.94 门槛，0 回归。记为「重锚」而非「零回归达成」。随后 #40 与 #43 Tracker 行同翻 done。 |
