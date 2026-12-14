@@ -5,7 +5,7 @@ module: repository-governance
 topic: repo-layout
 status: stable
 created: 2026-05-31
-updated: 2026-08-21
+updated: 2026-12-14
 owner: self
 source: human+ai
 ---
@@ -18,12 +18,22 @@ source: human+ai
 
 | 目录 | 定位 | 准入门槛 | 退出/晋升 |
 |------|------|----------|----------|
-| `skills/` | **正式 Skill catalog** — 内容层已发布；不自动等于 Agent runtime 已激活 | 内容发布遵循 Universal Skill Schema；Agent 自动执行另需 contract/policy/eval 门禁 | 不再维护时移到 `archive/`；通过 runtime gate 后进入 Activated 投影 |
+| `skills/` | **正式 Skill catalog** — 内容层已发布；不自动等于 Agent runtime 已激活；含一类生成型编排 Skill（见下） | 内容发布遵循 Universal Skill Schema；Agent 自动执行另需 contract/policy/eval 门禁；生成型条目由 `--check` 取代人工内容评审 | 不再维护时移到 `archive/`；通过 runtime gate 后进入 Activated 投影；生成型条目从 SoT 与 `NAMING` 移除后重跑生成器，不手工删目录 |
 | `under_review_skill/` | **预发布孵化区** — 真实任务连续试跑、迭代描述/示例 | 至少有 SKILL.md；试跑过 ≥ 1 个真实任务 | 满足 README 中的"晋升门槛"后迁入 `skills/` |
 | `core_skills_library/` | **战略与方法论资料库** — 见下文细则 | 不作为可路由 Skill | 仅人工查阅；定期归档 |
 | `docs/` | **规范与设计文档** — Schema、命名、布局、deprecation 等 | 不放运营产物 | 与代码同 PR 更新 |
 | `layout/` | **Skills 治理产物** — CSV 总表、master index、Runtime Registry、routing、sync/validate 脚本 | 权威源可人工小幅修订；生成物禁止手改 | 依次由 `sync_skills.py`、`sync_master_index.py`、`sync_graph_runtime_maps.py`、`sync_runtime_registry.py` 维护 |
 | `archive/` | **归档区**（按需创建） — 弃用 Skill 的安全留底 | 见 `docs/skill-deprecation.md` | 不再恢复 |
+
+### skills/ 生成物边界（生成型编排 Skill）
+
+`skills/workflow-*` ×8 是 `skills/` 下当前唯一的生成物子形态（来源：`docs/adr/ADR-0026-sanbao-two-track-delivery-platform.md` Track A、`docs/plans/sanbao-delivery-v2-tickets.md` T9 `#40`）：由 `scripts/build_workflow_skills.py` 从唯一事实源 `presets/workflows.json` 确定性渲染，`skill_type: workflow-orchestration`，用途是让工作流编排语义以单文件 `SKILL.md` 随 Sanbao feed 送达。
+
+- **生成物**：每个目录只有 `SKILL.md` 与 `.skill-meta/manifest.yaml` 两个文件，均禁止手改。改内容改 SoT；改名/增删需同步生成器内 `NAMING` 映射，再重跑 `python3 scripts/build_workflow_skills.py`。
+- **防漂移**：`python3 scripts/build_workflow_skills.py --check` 逐文件比对渲染结果，不一致输出 `drifted:<rel>` 并退出 1。纪律等同下文 `layout/ 生成物边界`。
+- **孵化豁免**：该类条目不经 `under_review_skill/` 直接进 `skills/` —— 被评审的是 SoT 与生成器，不是逐字手写的正文。因此下文「文件落盘决策树」里的「通过质量门槛」分支对它们替换为「`--check` 绿 + `validate-skill.py` 无 error」。
+- **无执行入口**：不建 `scripts/`，只做编排说明（人设 + 成员技能名引用 + 推进顺序与交接条件），不内联成员正文。形态细节见 `docs/universal-skill-schema.md`「制品类 → workflow / playbook（组合层）」。
+- **计数影响**：catalog 251 → 259（feed `kind: workflow` 8 条），Runtime Registry 的 canonical 可执行入口仍 72。派生口径（`layout/skills_structure.csv`、`layout/skills_master_index.yaml`、`layout/skill_runtime_registry.yaml`、`src/backend/app/data/market_catalog.json`）一律由 sync/compile 脚本重生成，不手改。
 
 ## core_skills_library/ 细则
 

@@ -349,6 +349,21 @@ python3 layout/scripts/sync_runtime_registry.py
 python3 layout/scripts/sync_runtime_registry.py --check
 ```
 
+#### skill_type / workflow_ref / generated / generated_by（生成型 Skill）
+
+`skills/workflow-*` 一类条目的 frontmatter 固定带四个键，作为「本文件是生成物」的机器可读声明：
+
+```yaml
+skill_type: workflow-orchestration               # 只做编排说明，无 scripts/ 可执行入口
+workflow_ref: wf-c-content-brand                 # 指回 presets/workflows.json 的条目 id
+generated: true                                  # 生成物，禁止手改
+generated_by: scripts/build_workflow_skills.py   # 唯一生成器路径
+```
+
+- 改动只有一条路径：改 SoT `presets/workflows.json`（改名/增删需同步生成器内 `NAMING` 映射）→ 重跑 `python3 scripts/build_workflow_skills.py` → 再由 `layout/scripts/sync_*.py` 与 `scripts/compile_sanbao_market.py` 再生成派生产物。
+- 漂移判定：`python3 scripts/build_workflow_skills.py --check` 逐文件比对渲染结果，不一致输出 `drifted:<rel>` 并退出 1（ADR-0026 Track A.2 要求该检查进 gate）。
+- `validate-skill.py` 目前**不识别**这四个键，生成型条目按普通 Skill 校验：缺 `README.md`、正文引用的仓库根脚本路径被判 `resources` 缺失、中文触发词不被 `description` 规则识别——三类 warning 是该类条目的固定噪声，不代表内容缺陷。
+
 ### Markdown Body（必需）
 
 #### 写作风格
@@ -772,11 +787,26 @@ python skills/lute-skills-creator/scripts/validate-skill.py ./skill-name/
 
 ### workflow / playbook（组合层）
 
-多 skill 组合的工作流定义（Sanbao `workflows.json`/`preset-skills.json` 形态 + s2 playbook）。不进 skill 目录树；由 `presets/` 与 registry 的 `kind: workflow|playbook` 条目管理。规范见 `docs/plans/skill-lifecycle-program.md` P2。
+多 skill 组合的工作流定义（Sanbao `workflows.json`/`preset-skills.json` 形态 + s2 playbook）。preset 本体不进 skill 目录树；由 `presets/` 与 registry 的 `kind: workflow|playbook` 条目管理。规范见 `docs/plans/skill-lifecycle-program.md` P2。
+
+#### 生成型编排 Skill（`skills/workflow-*`）
+
+例外形态：为满足 Sanbao 远程安装「单文件 SKILL.md、客户端无代码执行权限」的载荷边界，8 个场景家族各有一份**编排说明书**以生成物身份进入正式 catalog。来源依据：`docs/adr/ADR-0026-sanbao-two-track-delivery-platform.md` Track A、`docs/plans/sanbao-delivery-v2-tickets.md` T9（`#40`）。
+
+- **结构与来源**：`presets/workflows.json` 是唯一事实源，`scripts/build_workflow_skills.py` 确定性渲染 8 组 `skills/workflow-<slug>/SKILL.md` + `.skill-meta/manifest.yaml`（slug 由脚本内 `NAMING` 固定映射，`wf-a-market` … `wf-h-enable`）。两个文件都是**生成物，禁止手改**。
+- **内容边界**：`skill_type: workflow-orchestration`、`complexity: standard`、无 `scripts/` 入口；正文只有人设（persona）、成员技能清单（按技能名引用，标注「已可安装 / 待物化供给」）、推进顺序与每阶段进入条件、交接物。**不承诺远程执行脚本，不内联成员技能正文**。
+- **长度约束**：不内联成员正文是为了守 Sanbao 编译产物的 60,000 字符单文件上限；生成器另对单篇正文设 8,000 **字节**硬校验。字节口径可能放过 validator 的 4,000 **字符**上限（实测 `workflow-market-selection` 正文 4,199 字符 = 6,123 字节，生成器通过、validator 记 `error`），两者冲突时以 validator 为准：超限由 SoT / 生成器侧修正（收敛正文或同步调整声明的 `complexity`），不在生成物上就地改动。
+- **计数口径**：加入该类条目后 catalog 由 251 增至 259（`src/backend/app/data/market_catalog.json` 实测 `total: 259`，`kind: skill` 251 + `kind: workflow` 8）；Runtime Registry 的 canonical 可执行入口数不变，仍为 72（Registry `stats.with_runtime_entrypoints`，生成型条目无入口故不计入）。
+- **不豁免的门禁**：`kind: workflow` 只改市场类目（编译进「工作流编排」）与预留 `presetUrl`（`/api/market/v1/presets.json`）、`expertBundleUrl`（Track B 前恒为 `null`），不授予任何执行权限；typed contract、runtime policy 与 activation gate 与普通 `skill` 同规。当前编译结果 8 条全部 `trust: verified`、`has_executable_script: false`、`risk_level: unclassified`，即送达的是说明书不是可执行体。
 
 ---
 
 ## 版本历史
+
+### v1.3.0 (2026-12-14)
+
+**新增**:
+- 注册「生成型编排 Skill」子形态（`skills/workflow-*` ×8，ADR-0026 Track A · Ticket T9 `#40`）：SoT 唯一、`generated`/`generated_by` frontmatter 声明、`--check` 防漂移、无 `scripts/` 入口、不内联成员正文；见「Frontmatter 字段详解」与「制品类 → workflow / playbook（组合层）」
 
 ### v1.2.0 (2026-12-08)
 
