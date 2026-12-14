@@ -35,7 +35,7 @@ def test_sanbao_market_v1_catalog_wire_contract() -> None:
     assert resp.status_code == 200
     payload = resp.json()
     assert payload["adapter"] == "generic-skill-catalog-v1"
-    assert payload["total"] == 251
+    assert payload["total"] == 259
     assert payload["source_url"] == "https://workflow.sagegogo.com/api/market/v1/skills.json"
 
     v1_required_keys = {
@@ -53,6 +53,14 @@ def test_sanbao_market_v1_catalog_wire_contract() -> None:
         assert item["compiled_md_chars"] <= MAX_COMPILED_MD_CHARS
         assert 1 <= item["bundle_file_count"] <= MAX_BUNDLE_FILES
         assert item["bundle_total_chars"] <= MAX_BUNDLE_TOTAL_CHARS
+
+    # T9: 8 个 workflow-* 编排条目走 preset 安装，不带专家包
+    workflows = [item for item in payload["skills"] if item.get("kind") == "workflow"]
+    assert len(workflows) == 8, "编排条目应恰为 8 条 kind=workflow"
+    for item in workflows:
+        assert item["presetUrl"] == "/api/market/v1/presets.json"
+        assert item["expertBundleUrl"] is None
+        assert item["category"] == "工作流编排"
 
 
 def test_sanbao_compiled_skill_md_and_bundle_zip_bounds() -> None:
@@ -96,9 +104,9 @@ def test_home_diagnostics_returns_live_non_mock_metrics() -> None:
     resp = client.get("/api/home/diagnostics")
     assert resp.status_code == 200
     body = resp.json()
-    assert body["total_skills"] == 251
-    assert body["governance"]["sanbao_market_ready"] == 251
-    assert body["governance"]["io_contract_complete"] == 251
+    assert body["total_skills"] == 259
+    assert body["governance"]["sanbao_market_ready"] == 259
+    assert body["governance"]["io_contract_complete"] == 259
     assert body["governance"]["executable_entrypoints"] == 72
     assert body["governance"]["executable_typed_contracts"] == 72
     assert body["governance"]["executable_policy_classified"] == 72

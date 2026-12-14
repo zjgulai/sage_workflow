@@ -1,5 +1,5 @@
 version: 2.0.0
-updated: '2026-12-11'
+updated: '2026-12-14'
 source: layout/skills_structure.csv
 notes:
 - skills is the canonical full active inventory.
@@ -163,9 +163,7 @@ skills:
     quick_tip: When the user wants to set up； improve； or audit analytics t
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
-    related_skills:
-    - gtm-implementation
-    - seo-audit
+    related_skills: []
   api-designer:
     name: api-designer
     dir: skills/api-designer
@@ -776,8 +774,7 @@ skills:
     quick_tip: When the user wants to plan a content strategy； decide what
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: LLM API
-    related_skills:
-    - seo-audit
+    related_skills: []
   coupon-discount-manager:
     name: coupon-discount-manager
     dir: skills/coupon-discount-manager
@@ -824,13 +821,14 @@ skills:
     domain: CBEC
     business_domain: 跨境电商
     tech_type: Analyzer
-    capability: Audit crisis communication approval packages for completeness, approval-chain fit, forbidden language, missing required fields, and commitment boundaries before submission or publication.
+    capability: If the task is quantitative public-opinion impact leveling； exposure estimation； or response-priority ordering
+      rather than crisis statement approval； state that this checklist does not apply and recom
     complexity: standard
-    ecommerce_scenarios: 内容与品牌:品牌与公关
-    quick_tip: Use when auditing whether crisis statements are ready for approval or release
+    ecommerce_scenarios: 通用方法:跨场景适用的通用能力
+    quick_tip: Audit crisis communication approval packages for completenes
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
-    related_skills: [opinion-impact-level-checklist]
+    related_skills: []
   cross-border-product-selection:
     name: cross-border-product-selection
     dir: skills/cross-border-product-selection
@@ -1177,7 +1175,6 @@ skills:
     dependencies: Python 3.8+
     related_skills:
     - ecom-daily-report
-    - ecom-main-hub
     - ecom-csv-processor
     - ecom-monthly-review
     - ecom-quarterly-strategy
@@ -1319,9 +1316,7 @@ skills:
     quick_tip: 先执行 /history 查看版本，再用 /restore 回退到目标时间点
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
-    related_skills:
-    - file-history-manager
-    - file-history
+    related_skills: []
   finishing-a-development-branch:
     name: finishing-a-development-branch
     dir: skills/finishing-a-development-branch
@@ -1857,7 +1852,6 @@ skills:
     - lute-skills-eval
     - lute-skills-opt
     - lute-skills-creator
-    - lute-skills-doctor
   lute-skills-eval:
     name: lute-skills-eval
     dir: skills/lute-skills-eval
@@ -1900,7 +1894,6 @@ skills:
     dependencies: Python 3.8+
     related_skills:
     - lute-skills-eval
-    - lute-skills-opt
   markdown-to-html:
     name: markdown-to-html
     dir: skills/markdown-to-html
@@ -2153,7 +2146,6 @@ skills:
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
     related_skills:
-    - mkt-main-hub
     - mkt-ad-creative
     - mkt-paid-ads
     - mkt-social-content
@@ -2252,13 +2244,14 @@ skills:
     domain: CBEC
     business_domain: 跨境电商
     tech_type: Analyzer
-    capability: Audit quantitative brand public-opinion impact assessments for completeness before finalizing levels, exposure, or response priority.
+    capability: Audit quantitative public-opinion impact assessments before finalizing a level； exposure estimate； or response
+      queue.
     complexity: standard
-    ecommerce_scenarios: 内容与品牌:品牌与公关
-    quick_tip: Use when evaluating the business impact level of social-media or complaint events
+    ecommerce_scenarios: 通用方法:跨场景适用的通用能力
+    quick_tip: Audit quantitative brand public-opinion impact assessments f
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
-    related_skills: [crisis-statement-approval-checklist]
+    related_skills: []
   org-structure-research:
     name: org-structure-research
     dir: skills/org-structure-research
@@ -2426,8 +2419,7 @@ skills:
     quick_tip: '- Orchestrate multi-phase product launches using pre-launch'
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
-    related_skills:
-    - gtm-strategy-planning
+    related_skills: []
   product-marketing-brief:
     name: product-marketing-brief
     dir: skills/product-marketing-brief
@@ -2510,8 +2502,7 @@ skills:
     quick_tip: Set up Prometheus for comprehensive metric collection； stora
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
-    related_skills:
-    - file-sd
+    related_skills: []
   prototype:
     name: prototype
     dir: skills/prototype
@@ -2732,7 +2723,6 @@ skills:
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
     related_skills:
-    - scm-main-hub
     - scm-inventory-forecaster
     - scm-supplier-evaluator
     - scm-logistics-optimizer
@@ -2843,7 +2833,6 @@ skills:
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: Python 3.8+
     related_skills:
-    - seo-main-hub
     - seo-technical-audit
     - seo-content-optimizer
     - seo-competitor-analyzer
@@ -3157,9 +3146,7 @@ skills:
     quick_tip: Superset Dashboard 和 Chart 全量重建工作流
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: LLM API
-    related_skills:
-    - voc-overview
-    - voc-dept-
+    related_skills: []
   supplier-performance-manager:
     name: supplier-performance-manager
     dir: skills/supplier-performance-manager
@@ -3365,11 +3352,7 @@ skills:
     quick_tip: VOC 自动打标 REST API 完整 SOP skill
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: LLM API
-    related_skills:
-    - voc-labeling-rest-api
-    - lute-tlz-dddd
-    - voc-labeling-service
-    - voc-labeling-continuous-monitor
+    related_skills: []
   voc-nlp-enrichment:
     name: voc-nlp-enrichment
     dir: skills/voc-nlp-enrichment
@@ -3497,6 +3480,160 @@ skills:
     compatibility: Claude/Kimi/Cursor/GPT(桥接)/MiniMax(桥接)
     dependencies: LLM API
     related_skills: []
+  workflow-content-brand:
+    name: workflow-content-brand
+    dir: skills/workflow-content-brand
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: 把「内容与品牌」业务链路拆成可按阶段调用的具名技能。本文件只做编排说明：列出推进顺序、每阶段调用的成员技能与进入条件，不承诺远程执行脚本，脚本型成员按其自身 SKILL.md 的方法论使用。
+    complexity: standard
+    ecommerce_scenarios: 通用方法:跨场景适用的通用能力
+    quick_tip: 内容与品牌域工作流编排说明书
+    compatibility: ''
+    dependencies: Python 3.8+
+    related_skills:
+    - bm-brand-voice-extractor
+    - bm-marketing-content-suite
+    - bm-viral-video-analyzer
+    - da-social-sentiment-tracker
+    - mkt-copywriting
+    - mkt-social-content
+  workflow-data-insight:
+    name: workflow-data-insight
+    dir: skills/workflow-data-insight
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: 把「数据与决策」业务链路拆成可按阶段调用的具名技能。本文件只做编排说明：列出推进顺序、每阶段调用的成员技能与进入条件，不承诺远程执行脚本，脚本型成员按其自身 SKILL.md 的方法论使用。
+    complexity: standard
+    ecommerce_scenarios: 通用方法:跨场景适用的通用能力
+    quick_tip: 数据与决策域工作流编排说明书
+    compatibility: ''
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-product-data-analyzer
+    - da-ecommerce-ml-modeling-advisor
+    - ecom-csv-processor
+    - ecom-daily-report
+    - ecom-main-hub
+    - ecom-monthly-review
+    - ecom-platform-price-monitor
+    - ecom-quarterly-strategy
+  workflow-fulfillment-service:
+    name: workflow-fulfillment-service
+    dir: skills/workflow-fulfillment-service
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: 把「履约与售后」业务链路拆成可按阶段调用的具名技能。本文件只做编排说明：列出推进顺序、每阶段调用的成员技能与进入条件，不承诺远程执行脚本，脚本型成员按其自身 SKILL.md 的方法论使用。
+    complexity: standard
+    ecommerce_scenarios: 通用方法:跨场景适用的通用能力
+    quick_tip: 履约与售后域工作流编排说明书
+    compatibility: ''
+    dependencies: Python 3.8+
+    related_skills:
+    - scm-inventory-forecaster
+    - scm-logistics-optimizer
+    - scm-main-hub
+  workflow-market-selection:
+    name: workflow-market-selection
+    dir: skills/workflow-market-selection
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: 把「市场与选品」业务链路拆成可按阶段调用的具名技能。本文件只做编排说明：列出推进顺序、每阶段调用的成员技能与进入条件，不承诺远程执行脚本，脚本型成员按其自身 SKILL.md 的方法论使用。
+    complexity: standard
+    ecommerce_scenarios: 通用方法:跨场景适用的通用能力
+    quick_tip: 市场与选品域工作流编排说明书
+    compatibility: ''
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-bestseller-pattern-analyzer
+    - cbec-category-sourcing-report
+    - cbec-customer-voice-analyzer
+    - cbec-intelligence-radar
+    - cbec-market-insight-selector
+    - cbec-product-attribute-analyzer
+    - cbec-scenario-product-scout
+    - cbec-trend-timing-analyzer
+  workflow-org-enablement:
+    name: workflow-org-enablement
+    dir: skills/workflow-org-enablement
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: 把「组织与工具」业务链路拆成可按阶段调用的具名技能。本文件只做编排说明：列出推进顺序、每阶段调用的成员技能与进入条件，不承诺远程执行脚本，脚本型成员按其自身 SKILL.md 的方法论使用。
+    complexity: standard
+    ecommerce_scenarios: 通用方法:跨场景适用的通用能力
+    quick_tip: 组织与工具域工作流编排说明书
+    compatibility: ''
+    dependencies: Python 3.8+
+    related_skills:
+    - file-history-manager
+    - kee-anchor-based-text-splitter
+    - kee-knowledge-similarity-analyzer
+    - kee-mece-knowledge-extractor
+    - kee-semantic-bucketer
+    - kee-semantic-density-analyzer
+    - kee-semantic-document-chunker
+    - kee-taxonomy-normalizer
+  workflow-product-listing:
+    name: workflow-product-listing
+    dir: skills/workflow-product-listing
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: 把「产品与Listing」业务链路拆成可按阶段调用的具名技能。本文件只做编排说明：列出推进顺序、每阶段调用的成员技能与进入条件，不承诺远程执行脚本，脚本型成员按其自身 SKILL.md 的方法论使用。
+    complexity: standard
+    ecommerce_scenarios: 通用方法:跨场景适用的通用能力
+    quick_tip: 产品与Listing域工作流编排说明书
+    compatibility: ''
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-ai-product-designer
+    - cbec-amazon-listing-expert
+    - cbec-logo-designer
+    - cbec-tech-pack-generator
+    - so-amazon-listing-optimizer
+    - so-multi-platform-listing-generator
+  workflow-sales-conversion:
+    name: workflow-sales-conversion
+    dir: skills/workflow-sales-conversion
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: 把「销售与转化」业务链路拆成可按阶段调用的具名技能。本文件只做编排说明：列出推进顺序、每阶段调用的成员技能与进入条件，不承诺远程执行脚本，脚本型成员按其自身 SKILL.md 的方法论使用。
+    complexity: standard
+    ecommerce_scenarios: 通用方法:跨场景适用的通用能力
+    quick_tip: 销售与转化域工作流编排说明书
+    compatibility: ''
+    dependencies: Python 3.8+
+    related_skills:
+    - ecom-promo-analysis
+    - mkt-cro-optimization
+    - mkt-launch-strategy
+    - mkt-main-hub
+  workflow-traffic-acquisition:
+    name: workflow-traffic-acquisition
+    dir: skills/workflow-traffic-acquisition
+    domain: CBEC
+    business_domain: 跨境电商
+    tech_type: Orchestrator
+    capability: 把「流量与获客」业务链路拆成可按阶段调用的具名技能。本文件只做编排说明：列出推进顺序、每阶段调用的成员技能与进入条件，不承诺远程执行脚本，脚本型成员按其自身 SKILL.md 的方法论使用。
+    complexity: standard
+    ecommerce_scenarios: 通用方法:跨场景适用的通用能力
+    quick_tip: 流量与获客域工作流编排说明书
+    compatibility: ''
+    dependencies: Python 3.8+
+    related_skills:
+    - cbec-etsy-seo-optimizer
+    - gtm-outreach-automation
+    - mkt-ad-creative
+    - mkt-cold-email
+    - mkt-email-sequence
+    - mkt-paid-ads
+    - seo-competitor-analyzer
   writing-for-agents:
     name: writing-for-agents
     dir: skills/writing-for-agents
@@ -4067,8 +4204,8 @@ knowledge_engineering_skills:
     complexity: standard
     pipeline_phase: 1
 stats:
-  total_skills: 251
-  graph_code_entries: 60
+  total_skills: 259
+  graph_code_entries: 61
   by_business_domain:
     Skill管理: 5
     开发工具: 3
@@ -4076,11 +4213,11 @@ stats:
     数据洞察: 1
     文档处理: 2
     知识工程: 5
-    跨境电商: 234
+    跨境电商: 242
   by_complexity:
     complex: 137
     minimal: 40
-    standard: 74
+    standard: 82
   by_tech_type:
     AIGEO: 1
     Analyzer: 173
@@ -4104,7 +4241,7 @@ stats:
     Marketing: 9
     MultilingualSEO: 1
     Optimizer: 1
-    Orchestrator: 5
+    Orchestrator: 13
     Parser: 2
     PriceIntelligence: 1
     ProductDesign: 1

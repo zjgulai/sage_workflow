@@ -20,7 +20,7 @@ The operating model is:
 Current incubation state:
 
 - `under_review_skill/` holds 3 valid incubation packages: `lute-skills-security-validator`, `skill-forge`, `xpert-wave-runner` (`opinion-impact-level-checklist` and `crisis-statement-approval-checklist` were promoted to `skills/` on 2026-12-11).
-- Official Sanbao Market V2 (`generic-skill-catalog-v1`) feed is compiled via `scripts/compile_sanbao_market.py` and served at `GET /api/market/v1/skills.json` (251/251 installable, `<=60K` self-contained `SKILL.md`, `<=16` UTF-8 bundle files, zero legacy host leaks; production verified 2026-12-14).
+- Official Sanbao Market V2 (`generic-skill-catalog-v1`) feed is compiled via `scripts/compile_sanbao_market.py` and served at `GET /api/market/v1/skills.json` (`<=60K` self-contained `SKILL.md`, `<=16` UTF-8 bundle files, zero legacy host leaks). Repo-side catalog compiles to 259/259 installable (251 skills + 8 generated orchestration manuals); the deployed feed still served 251/251 on 2026-12-14 (verified by read-only GET) and only reaches 259 after the next release — see T10 in `docs/plans/sanbao-delivery-v2-tickets.md`.
 - Capability map & open backlog ledger: `docs/reviews/capability-map-and-backlog-20261214.md`.
 - See `docs/workflows/skill-lifecycle-workflow.md` for the authoritative lifecycle process and `docs/reviews/skill-inventory-20261205.md` for the two-layer skill inventory.
 
@@ -46,7 +46,7 @@ sage_workflow/
 ├── docs/
 │   └── universal-skill-schema.md
 ├── layout/
-│   ├── skills_structure.csv       # 251 skills 完整索引（251/251 I/O 契约已提取）
+│   ├── skills_structure.csv       # 259 skills 完整索引（259/259 I/O 契约已提取）
 │   ├── README.md
 │   └── scripts/sync_skills.py
 ├── skills/
@@ -136,7 +136,7 @@ sage_workflow/
 | `docs/reviews/` | 周复盘与盘点报告 |
 | `docs/adr/` | 架构决策记录（ADR-0001 = 本工作台立项） |
 | `under_review_skill/` | 孵化区：试跑 + 迭代，过门槛才晋升 |
-| `skills/` | 正式区：251 个 catalog skill |
+| `skills/` | 正式区：259 个 catalog skill（含 8 个 `workflow-*` 生成型编排说明书，禁手改） |
 | `layout/` | 治理产物：索引 CSV、runtime registry（**禁手改，走 sync 脚本**） |
 
 **贡献入口**：新 skill 一律从 `under_review_skill/` 进；改治理规范先读 `docs/repo-layout.md` 决策树；generated files（`layout/skill_runtime_registry.yaml` 等）只经 `layout/scripts/` 同步，不手改。
@@ -156,7 +156,7 @@ sage_workflow/
 ## 一键全仓门禁与市场编译
 
 ```bash
-# 编译并校验 Sanbao 官方技能市场目录（251/251 合规）
+# 编译并校验 Sanbao 官方技能市场目录（259/259 合规）
 python3 scripts/compile_sanbao_market.py
 python3 scripts/compile_sanbao_market.py --check
 

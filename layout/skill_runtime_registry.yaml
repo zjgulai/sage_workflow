@@ -6,9 +6,9 @@ sources:
   routing: layout/routing_rules.yaml
   graph: layout/graph-testing/*.csv
   digests:
-    layout/skills_structure.csv: 1edbbc7b0222d0e147639db7728924ad397baf4210b0074c248486ca2d894d99
+    layout/skills_structure.csv: 0cf531205e3837da1c07c5ed18eb5e865fbd38597b1840232a658c7f8a4824e2
     layout/routing_rules.yaml: 080f520dd8f859b9432f746c4a8cc8a79b4c9b144e98f19cdb49dad93c3dcd54
-    layout/graph-testing/graph-node-map.csv: 2ccbbbf999f768a8ec9f3bbc5f08ea80b8f8989ce388322f8671aeced9d93c48
+    layout/graph-testing/graph-node-map.csv: 79ffb13746f92e74a5fbc51944b967d49f215b3a578e912e2451a7456d9ce8bc
     layout/graph-testing/graph-edge-map-normalized.csv: ba5f44d947e7984280e90e4de1d040dd63a42614889198457893447403714e61
     layout/graph-testing/graph-route-map.csv: f665f22f880372bf5e95605b886156f89b6828918ca548c62b472bfd4eaa7f6a
 policy_defaults:
@@ -20,15 +20,15 @@ policy_defaults:
   typed_contract_required_for_activation: true
   note: Unknown declarations are never interpreted as permission.
 stats:
-  total_skills: 251
+  total_skills: 259
   with_structured_triggers: 168
-  with_negative_triggers: 176
+  with_negative_triggers: 184
   with_typed_contracts: 74
   with_runtime_entrypoints: 72
   with_classified_risk: 74
   with_explicit_side_effects: 72
   with_complete_policy_declarations: 74
-  with_consistent_manifests: 229
+  with_consistent_manifests: 237
   with_automated_tests: 75
   with_eval_reports: 23
   with_unresolved_relationships: 0
@@ -39,7 +39,7 @@ stats:
     数据洞察: 1
     文档处理: 2
     知识工程: 5
-    跨境电商: 234
+    跨境电商: 242
 skills:
   ab-test-setup:
     name: ab-test-setup
@@ -18178,6 +18178,536 @@ skills:
       skill_sha256: d995d6cf891e4c6db6ceb3d0e14912065f1191fbb1f72a5487dfd67e22890a1a
       manifest_file: skills/wizard/.skill-meta/manifest.yaml
       manifest_name: wizard
+      manifest_version: 1.0.0
+      declared_source: null
+  workflow-content-brand:
+    name: workflow-content-brand
+    version: 1.0.0
+    status: active
+    description: 内容与品牌域工作流编排说明书。触发词：wf-c-content-brand、内容与品牌、c-content-brand。不适用于单点任务（请用具体成员技能，如 `bm-brand-voice-extractor`）。
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers:
+      - 单点任务（如「优化这一条 listing」应用 so-amazon-listing-optimizer，而非本工作流）
+      - 成员技能尚未上架的阶段（等待对应 SKILL.md 进入 skills/）
+      use_cases: 内容与品牌域工作流预设：3 个子场景。 | 触发词：wf-c-content-brand、内容与品牌、c-content-brand
+      business_scenarios: 通用方法:跨场景适用的通用能力
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 用户业务目标描述与相关结构化上下文数据
+      output_summary: 结构化分析报告与可执行决策建议
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - bm-brand-voice-extractor
+      - bm-marketing-content-suite
+      - bm-viral-video-analyzer
+      - da-social-sentiment-tracker
+      - mkt-copywriting
+      - mkt-social-content
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 0
+    provenance:
+      skill_dir: skills/workflow-content-brand
+      skill_file: skills/workflow-content-brand/SKILL.md
+      skill_sha256: a442e0e7406ab6ef99e1feba8302c0ee3dce31d16b1597ec1446fec4094812af
+      manifest_file: skills/workflow-content-brand/.skill-meta/manifest.yaml
+      manifest_name: workflow-content-brand
+      manifest_version: 1.0.0
+      declared_source: null
+  workflow-data-insight:
+    name: workflow-data-insight
+    version: 1.0.0
+    status: active
+    description: 数据与决策域工作流编排说明书。触发词：wf-g-insight、数据与决策、g-insight。不适用于单点任务（请用具体成员技能，如 `analytics`）。
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers:
+      - 单点任务（如「优化这一条 listing」应用 so-amazon-listing-optimizer，而非本工作流）
+      - 成员技能尚未上架的阶段（等待对应 SKILL.md 进入 skills/）
+      use_cases: 数据与决策域工作流预设：3 个子场景。 | 触发词：wf-g-insight、数据与决策、g-insight
+      business_scenarios: 通用方法:跨场景适用的通用能力
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 用户业务目标描述与相关结构化上下文数据
+      output_summary: 结构化分析报告与可执行决策建议
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-product-data-analyzer
+      - da-ecommerce-ml-modeling-advisor
+      - ecom-csv-processor
+      - ecom-daily-report
+      - ecom-main-hub
+      - ecom-monthly-review
+      - ecom-platform-price-monitor
+      - ecom-quarterly-strategy
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 0
+    provenance:
+      skill_dir: skills/workflow-data-insight
+      skill_file: skills/workflow-data-insight/SKILL.md
+      skill_sha256: 5cc9837ae67da56b4c98f5d4a43b6e4662d979ab73be81537cbb708eeb2b7e47
+      manifest_file: skills/workflow-data-insight/.skill-meta/manifest.yaml
+      manifest_name: workflow-data-insight
+      manifest_version: 1.0.0
+      declared_source: null
+  workflow-fulfillment-service:
+    name: workflow-fulfillment-service
+    version: 1.0.0
+    status: active
+    description: 履约与售后域工作流编排说明书。触发词：wf-f-fulfillment、履约与售后、f-fulfillment。不适用于单点任务（请用具体成员技能，如 `multi-location-order-router`）。
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers:
+      - 单点任务（如「优化这一条 listing」应用 so-amazon-listing-optimizer，而非本工作流）
+      - 成员技能尚未上架的阶段（等待对应 SKILL.md 进入 skills/）
+      use_cases: 履约与售后域工作流预设：3 个子场景。 | 触发词：wf-f-fulfillment、履约与售后、f-fulfillment
+      business_scenarios: 通用方法:跨场景适用的通用能力
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 用户业务目标描述与相关结构化上下文数据
+      output_summary: 结构化分析报告与可执行决策建议
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - scm-inventory-forecaster
+      - scm-logistics-optimizer
+      - scm-main-hub
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 0
+    provenance:
+      skill_dir: skills/workflow-fulfillment-service
+      skill_file: skills/workflow-fulfillment-service/SKILL.md
+      skill_sha256: 585d82ec6e63777a7fe7fa041df863c557c5292a441872f3ce8d21bbb2a02584
+      manifest_file: skills/workflow-fulfillment-service/.skill-meta/manifest.yaml
+      manifest_name: workflow-fulfillment-service
+      manifest_version: 1.0.0
+      declared_source: null
+  workflow-market-selection:
+    name: workflow-market-selection
+    version: 1.0.0
+    status: active
+    description: 市场与选品域工作流编排说明书。触发词：wf-a-market、市场与选品、a-market。不适用于单点任务（请用具体成员技能，如 `alibaba-amazon-market-intel`）。
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers:
+      - 单点任务（如「优化这一条 listing」应用 so-amazon-listing-optimizer，而非本工作流）
+      - 成员技能尚未上架的阶段（等待对应 SKILL.md 进入 skills/）
+      use_cases: 市场与选品域工作流预设：5 个子场景。 | 触发词：wf-a-market、市场与选品、a-market
+      business_scenarios: 通用方法:跨场景适用的通用能力
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 用户业务目标描述与相关结构化上下文数据
+      output_summary: 结构化分析报告与可执行决策建议
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-bestseller-pattern-analyzer
+      - cbec-category-sourcing-report
+      - cbec-customer-voice-analyzer
+      - cbec-intelligence-radar
+      - cbec-market-insight-selector
+      - cbec-product-attribute-analyzer
+      - cbec-scenario-product-scout
+      - cbec-trend-timing-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 0
+    provenance:
+      skill_dir: skills/workflow-market-selection
+      skill_file: skills/workflow-market-selection/SKILL.md
+      skill_sha256: 32c1f428c4b6ea60d8a284229822f542c52115180c0439f5de50d07db5323f40
+      manifest_file: skills/workflow-market-selection/.skill-meta/manifest.yaml
+      manifest_name: workflow-market-selection
+      manifest_version: 1.0.0
+      declared_source: null
+  workflow-org-enablement:
+    name: workflow-org-enablement
+    version: 1.0.0
+    status: active
+    description: 组织与工具域工作流编排说明书。触发词：wf-h-enable、组织与工具、h-enable。不适用于单点任务（请用具体成员技能，如 `accio-mcp-cli`）。
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers:
+      - 单点任务（如「优化这一条 listing」应用 so-amazon-listing-optimizer，而非本工作流）
+      - 成员技能尚未上架的阶段（等待对应 SKILL.md 进入 skills/）
+      use_cases: 组织与工具域工作流预设：3 个子场景。 | 触发词：wf-h-enable、组织与工具、h-enable
+      business_scenarios: 通用方法:跨场景适用的通用能力
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 用户业务目标描述与相关结构化上下文数据
+      output_summary: 结构化分析报告与可执行决策建议
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - file-history-manager
+      - kee-anchor-based-text-splitter
+      - kee-knowledge-similarity-analyzer
+      - kee-mece-knowledge-extractor
+      - kee-semantic-bucketer
+      - kee-semantic-density-analyzer
+      - kee-semantic-document-chunker
+      - kee-taxonomy-normalizer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 0
+    provenance:
+      skill_dir: skills/workflow-org-enablement
+      skill_file: skills/workflow-org-enablement/SKILL.md
+      skill_sha256: 6a6c2495d196143baf11475bf6df6c61a59c50a10436576bee08f7d0410ccd65
+      manifest_file: skills/workflow-org-enablement/.skill-meta/manifest.yaml
+      manifest_name: workflow-org-enablement
+      manifest_version: 1.0.0
+      declared_source: null
+  workflow-product-listing:
+    name: workflow-product-listing
+    version: 1.0.0
+    status: active
+    description: 产品与Listing域工作流编排说明书。触发词：wf-b-product、产品与Listing、b-product。不适用于单点任务（请用具体成员技能，如 `amazon-prelaunch-listing-builder`）。
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers:
+      - 单点任务（如「优化这一条 listing」应用 so-amazon-listing-optimizer，而非本工作流）
+      - 成员技能尚未上架的阶段（等待对应 SKILL.md 进入 skills/）
+      use_cases: 产品与Listing域工作流预设：4 个子场景。 | 触发词：wf-b-product、产品与Listing、b-product
+      business_scenarios: 通用方法:跨场景适用的通用能力
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 用户业务目标描述与相关结构化上下文数据
+      output_summary: 结构化分析报告与可执行决策建议
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-ai-product-designer
+      - cbec-amazon-listing-expert
+      - cbec-logo-designer
+      - cbec-tech-pack-generator
+      - so-amazon-listing-optimizer
+      - so-multi-platform-listing-generator
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 0
+    provenance:
+      skill_dir: skills/workflow-product-listing
+      skill_file: skills/workflow-product-listing/SKILL.md
+      skill_sha256: 808a307f7cd12ad41412c358f143a895e5b2a81f8f99ea5b237e26e433acb6b5
+      manifest_file: skills/workflow-product-listing/.skill-meta/manifest.yaml
+      manifest_name: workflow-product-listing
+      manifest_version: 1.0.0
+      declared_source: null
+  workflow-sales-conversion:
+    name: workflow-sales-conversion
+    version: 1.0.0
+    status: active
+    description: 销售与转化域工作流编排说明书。触发词：wf-e-sales、销售与转化、e-sales。不适用于单点任务（请用具体成员技能，如 `b2b-payment-terms-optimizer`）。
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers:
+      - 单点任务（如「优化这一条 listing」应用 so-amazon-listing-optimizer，而非本工作流）
+      - 成员技能尚未上架的阶段（等待对应 SKILL.md 进入 skills/）
+      use_cases: 销售与转化域工作流预设：4 个子场景。 | 触发词：wf-e-sales、销售与转化、e-sales
+      business_scenarios: 通用方法:跨场景适用的通用能力
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 用户业务目标描述与相关结构化上下文数据
+      output_summary: 结构化分析报告与可执行决策建议
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - ecom-promo-analysis
+      - mkt-cro-optimization
+      - mkt-launch-strategy
+      - mkt-main-hub
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 0
+    provenance:
+      skill_dir: skills/workflow-sales-conversion
+      skill_file: skills/workflow-sales-conversion/SKILL.md
+      skill_sha256: d288ca0573f59ba03315b975a75330975962bc583c5d9235c39c0748109f244d
+      manifest_file: skills/workflow-sales-conversion/.skill-meta/manifest.yaml
+      manifest_name: workflow-sales-conversion
+      manifest_version: 1.0.0
+      declared_source: null
+  workflow-traffic-acquisition:
+    name: workflow-traffic-acquisition
+    version: 1.0.0
+    status: active
+    description: 流量与获客域工作流编排说明书。触发词：wf-d-traffic、流量与获客、d-traffic。不适用于单点任务（请用具体成员技能，如 `ab-test-setup`）。
+    classification:
+      domain: 跨境电商
+      tech_type: Orchestrator
+      complexity: standard
+    discovery:
+      triggers:
+        keywords: []
+        phrases: []
+        contexts: []
+      negative_triggers:
+      - 单点任务（如「优化这一条 listing」应用 so-amazon-listing-optimizer，而非本工作流）
+      - 成员技能尚未上架的阶段（等待对应 SKILL.md 进入 skills/）
+      use_cases: 流量与获客域工作流预设：3 个子场景。 | 触发词：wf-d-traffic、流量与获客、d-traffic
+      business_scenarios: 通用方法:跨场景适用的通用能力
+    contract:
+      status: summary_only
+      input_schema: null
+      output_schema: null
+      input_summary: 用户业务目标描述与相关结构化上下文数据
+      output_summary: 结构化分析报告与可执行决策建议
+    runtime:
+      entrypoint: null
+      executable: false
+      allowed_tools: []
+      risk_level: unclassified
+      side_effects:
+      - unknown
+      approval_required: null
+      network_access: unknown
+      declaration_sources:
+        allowed_tools: default_fail_closed
+        risk_level: default_fail_closed
+        side_effects: default_fail_closed
+        approval_required: default_fail_closed
+        network_access: default_fail_closed
+    relationships:
+      parent_skill: null
+      related_skills:
+      - cbec-etsy-seo-optimizer
+      - gtm-outreach-automation
+      - mkt-ad-creative
+      - mkt-cold-email
+      - mkt-email-sequence
+      - mkt-paid-ads
+      - seo-competitor-analyzer
+      aliases_applied: {}
+      unresolved: []
+    quality:
+      manifest_exists: true
+      manifest_consistent: true
+      automated_test_files: 0
+      eval_report_files: 0
+      reference_files: 0
+      script_files: 0
+    provenance:
+      skill_dir: skills/workflow-traffic-acquisition
+      skill_file: skills/workflow-traffic-acquisition/SKILL.md
+      skill_sha256: 32805bda2c3a46bf3847c2c99e5de8489afd50fca4d07b3d0b63a88dde9355e8
+      manifest_file: skills/workflow-traffic-acquisition/.skill-meta/manifest.yaml
+      manifest_name: workflow-traffic-acquisition
       manifest_version: 1.0.0
       declared_source: null
   writing-for-agents:

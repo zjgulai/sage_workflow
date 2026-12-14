@@ -467,11 +467,14 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
 
 
         display_name = _extract_display_name(skill_id, fm, body)
+        is_workflow = fm.get("skill_type") == "workflow-orchestration"
         business_domain = row.get("business_domain") or "跨境电商"
         scenario_key = t_info.get("scenario")
         category_label = scenarios_by_key.get(scenario_key, "") if scenario_key else business_domain
         if not category_label:
             category_label = business_domain
+        if is_workflow:
+            category_label = "工作流编排"
 
         summary = (
             row.get("quick_tip")
@@ -500,8 +503,7 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
         trust = "official" if (policy_classified and typed_contract) else "verified"
         compiled_sha = hashlib.sha256(compiled_md.encode("utf-8")).hexdigest()
 
-        items.append(
-            {
+        item = {
                 "id": skill_id,
                 "slug": skill_id,
                 "name": skill_id,
@@ -546,11 +548,21 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
                         "notes": "经 Sage 精炼工作台六门禁管道编译上架",
                     }
                 ],
+                # Sanbao Market V2+ forward-compatible fields (ADR-0026 Track A / Spec #38 W2).
+                # 对端归一化只取已知字段，多余键忽略，不破坏 generic-skill-catalog-v1 契约。
+                "kind": "workflow" if is_workflow else "skill",
+                "presetUrl": (
+                    "/api/market/v1/presets.json" if is_workflow else None
+                ),
+                "expertBundleUrl": None,  # Track B（对端窗口后 PR），暂保留为空
             }
-        )
+        items.append(item)
 
     catalog_digest = hashlib.sha256("\n".join(source_hashes).encode("utf-8")).hexdigest()
-    categories = sorted({item["category"] for item in items if item.get("category")})
+    categories = sorted(
+        {item["category"] for item in items if item.get("category")}
+        | ({"工作流编排"} if any(item.get("kind") == "workflow" for item in items) else set())
+    )
 
     catalog = {
         "$schema": "sanbao-market-catalog.v2",
