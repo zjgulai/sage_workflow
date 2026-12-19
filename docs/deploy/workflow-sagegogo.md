@@ -22,7 +22,7 @@ Internet
 | 挂载 | 容器内路径 | 说明 |
 |---|---|---|
 | `./layout` | `/app/layout:ro` | 技能结构 CSV/YAML（只读） |
-| `./skills` | `/app/skills:ro` | 251 个正式 skill（只读） |
+| `./skills` | `/app/skills:ro` | 259 个正式 skill + `_shared`（只读） |
 | `./presets` | `/app/presets:ro` | 53 专家预设 + 8 场景工作流与 Playbooks（只读） |
 | `./assets` | `/app/assets:ro` | 资产注册表与 Sanbao 对齐清单（只读） |
 | `./eval` | `/app/eval:ro` | 路由基准与评测读数（只读，lifecycle/diagnostic 页） |
@@ -53,7 +53,7 @@ rsync -avz --delete \
   --exclude /data --exclude /.env --exclude /tmp --exclude /output \
   --exclude .playwright-cli --exclude test-results --exclude .DS_Store \
   --exclude __pycache__ --exclude '*.pyc' \
-  ~/project/lute_skills_starlink/ \
+  ~/project/Sage_hub/sage_workflow/ \
   root@81.68.192.59:/opt/sage-workflow/
 # 注意：exclude 必须带前导 / 锚定根目录——裸 `data` 会误删
 # src/backend/app/data/（org_taxonomy.json 等 API 数据，已踩过此坑）
@@ -85,14 +85,33 @@ curl -sI https://workflow.sagegogo.com/zh | head -1
 
 ## 更新发布
 
+> **源目录必须是 `~/project/Sage_hub/sage_workflow/`**（12-07 独立化迁移后的法定归宿，
+> remote `zjgulai/sage_workflow.git`）。旧路径 `~/project/lute_skills_starlink/` 仍在磁盘上
+> 且 catalog 停在 249，带 `--delete` 同步它会把生产打回旧快照。
+
 ```bash
-# 本地提交推送后：
-rsync -avz --delete <同上 exclude> ~/project/lute_skills_starlink/ root@81.68.192.59:/opt/sage-workflow/
-ssh root@81.68.192.59 'cd /opt/sage-workflow && docker compose -f docker-compose.prod.yml up -d --build'
+rsync -avz --delete \
+  --exclude .git --exclude node_modules --exclude .next --exclude .venv \
+  --exclude /data --exclude /.env --exclude /tmp --exclude /output \
+  --exclude .playwright-cli --exclude test-results --exclude .DS_Store \
+  --exclude __pycache__ --exclude '*.pyc' \
+  ~/project/Sage_hub/sage_workflow/ root@81.68.192.59:/opt/sage-workflow/
 ```
 
 代码变更才需要 `--build`；仅 `xpert-skills/`、`skills/`、`layout/` 数据更新可直接
 `docker compose -f docker-compose.prod.yml restart backend`（只读挂载即时生效）。
+
+**市场 feed 例外**：`_load_compiled_catalog()` 带 `@lru_cache(maxsize=1)`
+（[src/backend/app/api/market.py:44](../../src/backend/app/api/market.py)），进程内只读一次
+`market_catalog.json`。rsync 完必须 `restart backend` 才会换版本，否则 feed 仍返回旧条数。
+
+发布后自检（条数与字段都要对得上）：
+
+```bash
+curl -s https://workflow.sagegogo.com/api/market/v1/skills.json \
+  | python3 -c "import json,sys,collections;d=json.load(sys.stdin);print(d['total'], collections.Counter(i.get('kind','<none>') for i in d['skills']))"
+# 期望：259 Counter({'skill': 251, 'workflow': 8})
+```
 
 ## 回滚
 

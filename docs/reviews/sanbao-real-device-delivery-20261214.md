@@ -5,7 +5,7 @@ module: lifecycle
 topic: sanbao-real-device-delivery
 status: active
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-20
 owner: self
 source: user-executed
 ---
@@ -14,6 +14,29 @@ source: user-executed
 
 > 执行时间：您在本地 Sage 0.2.6 客户端操作
 > 验收结果：见下文章节
+
+## 前置条件（未满足不要开始，否则失败原因会被误判）
+
+| 条件 | 判据 | 2026-12-20 实测 |
+|---|---|---|
+| 生产 feed 已升到 259 | `GET /api/market/v1/skills.json` → `total=259`、`kind` 计数 `{'skill':251,'workflow':8}` | **未满足**：生产 `total=251`、`kind` 字段全缺、无 `workflow-*` 条目；本地 `src/backend/app/data/market_catalog.json` 已是 259（sha `ce581174…`） |
+| backend 已重启 | feed 条数变化（`_load_compiled_catalog` 带 `lru_cache(maxsize=1)`，只 rsync 不重启不生效） | 待执行 |
+| 单文件可取 | `/api/market/v1/skills/workflow-market-selection/SKILL.md` → 200 | **未满足**：现返回 404（存量技能 `cbec-category-sourcing-report` 返回 200 / 3866 字节，说明路由本身正常） |
+
+发布动作见 `docs/deploy/workflow-sagegogo.md` §更新发布。
+
+## 验收目标条目（8 条编排说明书，均 1 文件、≤4.6K 字符）
+
+`workflow-market-selection`(4526) / `workflow-content-brand`(3376) / `workflow-sales-conversion`(3337) /
+`workflow-org-enablement`(2805) / `workflow-traffic-acquisition`(2909) / `workflow-data-insight`(2593) /
+`workflow-product-listing`(2325) / `workflow-fulfillment-service`(2046)
+
+存量对照 3 条：`cbec-category-sourcing-report`、`voc-single-post-intelligence-mining`、`da-social-sentiment-analyzer`。
+
+## 需现场判读的风险点
+
+- `min_sanbao_version` 全部为 `1.0.0`，本机客户端 0.2.6。若客户端按该字段做兼容性过滤，259 条会被整体判为不兼容——这是**供给侧字段口径问题**，不是送达失败，须单独记录并回改 `market_compiler.py`。
+- 编排条目带 `presetUrl` / `expertBundleUrl`（对端零引用的自造端点）。按 T10 DoD：客户端对未知字段报错 = 立即回滚预留字段、feed 保持纯 V1，并在 ADR-0026 记修订。
 
 ## 验收步骤执行记录
 
