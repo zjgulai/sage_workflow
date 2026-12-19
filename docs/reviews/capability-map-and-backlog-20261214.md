@@ -5,7 +5,7 @@ module: repository-governance
 topic: capability-map-and-backlog
 status: stable
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-20
 owner: self
 source: ai+human
 ---
@@ -21,6 +21,28 @@ source: ai+human
 - 本仓为 `zjgulai/sage_workflow.git` 的 `main` 分支，12-07 独立化迁移后的法定归宿（`docs/migration/2026-12-07-sage-workflow-independence-migration.md`）。
 - 另存在历史工作副本 `/Users/pray/project/QoderWork/sage_workflow`，其 `docs/plan/`、`docs/design/`、`docs/reviews/2026-12-12+`、ADR 编号至 0025 的产物**未进入本仓**（本仓 ADR 止于 0005）。两副本文档体系已分叉，回收对账见 §5。
 - 生产站 `https://workflow.sagegogo.com` 实测（2026-12-14 只读 GET）：`/api/health` `skills_count=251`；`/api/market/v1/skills.json` `total=251`、`adapter=generic-skill-catalog-v1`、`$schema=sanbao-market-catalog.v2`、`catalog_sha256≈1cdb5884…`。
+
+## 0.1 2026-12-20 复核记录（HEAD `a27a2c9c`）
+
+本节是漂移对账，不改写上文 12-14 快照原值。以下实测值覆盖正文对应数字：
+
+| 本文件原记 | 12-20 实测 | 说明 |
+|---|---|---|
+| §1.2 gate「基础 22 + `--full` 3 = 25 项」 | **27 项**，`gate.py --full` 全绿 exit 0（约 140s） | 18 字面步 + 5 个 `is_file()` 条件 insert + 单独打印的 `python-syntax`，`--full` 再按 PATH 追加 3。T9 `afe1b8e9` 加 2 步后本行即过期 |
+| §1.3 node 254 行 / 隔离 176 | **262 行 / 隔离 184** | 差值恰为 T9#40 新增 8 个 `workflow-*`，全部落在 `CATALOG_UNASSIGNED`。`presets/workflows.json` 的 8 个家族**无 graph/domain 字段**，归图需要的是一条「生成型编排说明书是否进图、进哪个图」的规则裁决，而非 8 次语义判断 |
+| §2.1 第 1 项 + §5 QoderWork 回收 | **不可执行，作废** | 源目录全盘不存在（`find /Users/pray` + `mdfind` 无命中），且本仓 git 历史从未包含 ADR-0006..0025（`git rev-list --objects --all` 无命中）→ 编号保留空洞，§5 清单不再执行 |
+| §2.3 工作树卫生 6 项 | 4 项已闭环（`e1a06e55`/`f93eea1c`），剩 `.DS_Store` | **`SIF`/`SSE` 双行不是缺陷**：生成器只禁同图重复，实测为 3 个技能各挂 2 个 curated graph 的合法跨图归属，该条从清理清单移除 |
+| §2.3 第二条「表述改写待用户裁决」 | **已执行**（`CLAUDE.md:43-44` 现为 `prompt-level method; no code engine` / `no auto-fix engine`），全仓 `Automatic optimization` 0 命中 | 仅剩两句顶层定位语未改：`CLAUDE.md:7` "complete closed-loop workflow"、`README.md:17` "Run evaluation and optimization loops"。另本行「两技能 scripts 是同一份 50 行 creator 副本」需按现状理解：二者已是转发 shim，md5 相同只成立于 eval↔opt 之间，shim 早在 2026-05-31 就位；主判断不变——六维评分器、批量报告、auto-fix 引擎 0 行代码 |
+| §1.12 仅 `skill_market_telemetry=4` | **7 行，最新 2026-12-19** | 该库是活的，不能按「14 表皆空」决策删除 |
+| §1.13 paired arms 0/2 | 双臂**产物已落盘 4 例**（`eval/runs/voc-paired/` 四个 case 目录 + `_sealed_ab_mapping.json` + 46.7K 盲评包含 4 案例），但**权威清单未同步**：`layout/benchmarks/voc-execution-quality-review.yaml` 仍只记 1 例且 `arms.*.status=not_run`、顶层 `.status=awaiting_authorization` | 执行事实与治理账本分叉。先对账再重述卡点，**不得写成「paired arms 已闭环」** |
+| §2.3 前端死代码 | `src/frontend/lib/workflow-data.ts` 仍 241 行 / 0 消费者 | 删除本身零风险，但有 3 处文档把它写成在线能力，须同批改，否则文档继续失真 |
+
+对外口径缺口：**生产 feed 停在 251**。12-20 复验 `total=251`、`kind` 全缺、`catalog_sha256=1cdb5884…`（逐字符等于 commit `2853a26b`），本地已 259 / `ce581174…`。即 §2.1 第 2 项「四处数字一致」的剩余缺口在生产侧，属 #41 T10 前置，不是文档改字能收的。
+
+本次新发现的两个治理洞（未在本文件原风险登记中）：
+
+1. **route-bench 门槛自锚定**：`route_bench.py --gate` 取 `eval/runs/*.json` 中 mtime 最新者为基准，而 `eval/runs` 被 git 跟踪且未 gitignore → 任何人跑一次不带 `--out` 的命令即静默改写零回归锚点。复核路由基准须显式 `--out /tmp/...`。
+2. **CI 不等于门禁**：`.github/workflows/ci.yml` 从不执行 `gate.py`，且缺 4 项检查（`build_workflow_skills`、`check_sanbao_contract_snapshot`、`upgrade_s5_contracts`、`build_xpert_exam_packs` 各 0 次命中）。推 main 见 CI 绿不能作为发布凭据。
 
 ## 1. 能力图谱总览
 
@@ -94,6 +116,9 @@ source: ai+human
 
 ## 5. QoderWork 副本回收对账清单
 
+> **本节已作废（2026-12-20）**，见 §0.1。源目录不存在且 git 历史从未含 ADR-0006..0025，
+> 以下命令不要再执行；仅当用户日后提供新位置或备份时才重新启用。
+
 在 `/Users/pray/project/QoderWork/sage_workflow` 执行以下命令导出清单，与本仓逐项比对后，将仍有效的文档 `cp` 入本仓对应目录（保留原文件名与编号，frontmatter 追加 `provenance: qoderwork-copy-20261214`）：
 
 ```bash
@@ -116,6 +141,6 @@ find docs task-queue.json -name '*.md' -o -name '*.json' 2>/dev/null | \
 ## 6. 风险登记（与待办编号对应）
 
 1. **口径漂移是系统性债务**：每次技能晋升都要人肉追改数字；建议 T8 引入 `scripts/sync_docs_scale.py`（从 registry/feed 取数生成数字段）或在 review 惯例中固化「实测快照」口径（本文件即此实践）。
-2. **eval/opt 文档与事实不符**属可信度风险：对外叙事（CLAUDE.md、README「Automatic optimization」）当前强于实际。
+2. **eval/opt 文档与事实不符**属可信度风险：对外叙事（CLAUDE.md、README「Automatic optimization」）当前强于实际。→ **12-20 复核：主体已修**（组件表已标 prompt-level / no auto-fix engine），残留仅 `CLAUDE.md:7` 与 `README.md:17` 两句顶层定位语。
 3. **输送终点未通电**：对端专家体系 `design_only`，feed 送达 ≠ 消费，真机验收（T10）是本期唯一能拿到的送达证据。
 4. **新增 8 个 workflow skill 会进路由基准分母**：`route-bench-lexical-gate 0.94` 有回归风险，T9 必须带 benchmark 分片与负向触发用例。

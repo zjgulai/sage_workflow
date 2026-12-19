@@ -5,7 +5,7 @@ module: lifecycle
 topic: sanbao-delivery-v2-tickets
 status: active
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-20
 owner: self
 source: ADR-0026
 ---
@@ -80,8 +80,19 @@ T12 (#43) route-bench 零回归收口 ◀── 依赖 #40 的 259 catalog；#40
 
 | 票 | 状态 | 备注 |
 |---|---|---|
-| #39 T8 | open | 批 1 前需用户裁决 Open Question 1；批 3 需用户执行回收操作 |
+| #39 T8 | 批1/批2 done，批3 取消 | 批1 `e184dfd0`、批2 `e1a06e55`+`f93eea1c` 已合 main，实测坐实（`git status` 净、无 benchmarks 随机目录、`tests/test_tier3_functional.py` 就位、`docs/deployment` 已并入 `docs/deploy`、index 无 `.DS_Store`）。**Open Question 1 已裁决并落地**——CLAUDE.md:43-44 现为 `prompt-level method; no code engine` / `no auto-fix engine`，无需再追问。**批3 QoderWork 回收不可执行**：源目录全盘不存在（`find /Users/pray`、`mdfind -name sage_workflow` 均无命中），且本仓 git 历史从未包含 ADR-0006..0025（`git rev-list --objects --all` 无命中）→ 记为来源缺失，编号保留空洞，不再列为待办。剩余开放项仅「README/CLAUDE/registry/生产四处数字一致」，其中生产侧待 259 发布后复验。 |
 | #40 T9 | done | 代码已推 main（`84c29c5e`/`afe1b8e9`/`715c9b31`/`481debf9`）；「route-bench 零回归」验收项随 #43 关闭，此前明确挂着 #43。#43 T12 如已关闭，本行同翻 done。 |
-| #41 T10 | open | blocked by #40；需用户在场操作 |
-| #42 T11 | open | blocked by #39（弱依赖，可提前起草） |
-| #43 T12 | done | route-bench 回归收口：以 259 catalog 重锚 baseline，`git-workflow-and-versioning` 排名下调至 rank2，聚合 hit@1 0.9581 ≥ 0.94 门槛，0 回归。记为「重锚」而非「零回归达成」。随后 #40 与 #43 Tracker 行同翻 done。 |
+| #41 T10 | open（前置未清） | 真实阻塞**不是** #40（已 done），而是生产 feed 仍停在 251：`/api/market/v1/skills.json` total=251、`kind` 全缺、`workflow-*` 0 条、`catalog_sha256=1cdb5884…`（逐字符等于 commit `2853a26b`），而本地已 259 / `ce581174…`。发布是纯人工动作（SSH 到 81.68.192.59 执行 rsync + `restart backend`，见 `docs/deploy/workflow-sagegogo.md` §更新发布；`_load_compiled_catalog` 带 `lru_cache(maxsize=1)`，不重启不生效），本仓无 CI 部署链路，agent 无法代办。 |
+| #42 T11 | 进行中 | 依赖 #39 的部分已满足（批1/批2 落 main），不再挂起。RFC 本体已产出：`docs/product/sanbao-preset-catalog-rfc-v1.md`（166 行，`status: draft`）。票面第二产出见文末「对端提案状态」。RFC 待修项（未在本次收口范围，留 #42 收尾）：§6 章节号重复（L147「本期不做」与 L153「与既有 RFC/ADR 的关联」应为 §6/§7）、§3 payload Schema 根对象重复 `"type": "object"` 键（L65 与 L67，JSON 解析器取后者故语义不变，但作为对外契约样例须去重）。 |
+| #43 T12 | done | route-bench 口径统一表述：**249→259 baseline 重锚**，`git-workflow-and-versioning` 降至 rank2，聚合 hit@1 0.9581 ≥ 0.94，对新锚 `20261214T035612Z-lexical.json` FIXED=0 / REGRESS=0。**不得写成「零回归达成」**：对 12-07 旧锚（`20261207T104713Z`，hit@1 0.9589）复算仍记 1 条回归（`git-workflow-and-versioning` / "how should I approach git workflow"），即 #12 的两个裁决选项里只执行了「重锚」、「收紧触发词」未做，如需真闭环须另立一票。 |
+
+## 对端提案状态（#42 T11 第二产出，2026-12-19 建立）
+
+| 项 | 状态 | 依据 |
+|---|---|---|
+| RFC 落盘（本仓） | 已完成 | `docs/product/sanbao-preset-catalog-rfc-v1.md`，166 行，`status: draft` |
+| 提案提交至 `zjgulai/Sanbao` | **未提交** | RFC §6 与尾注明示本期不建对端分支/PR/ADR，等待对端窗口 |
+| 对端接纳 | 不适用 | 无 PR/ADR 即无接纳面 |
+| 对端窗口判据 | 待观察 | 需对端 ADR-0517 正文出现 `presetUrl`、ADR-0532 正文出现 `stale-preview` 语义（RFC §2.1/§2.2 列的一致性验证锚点） |
+
+> 本段随 #42 状态变更就地更新；提案提交、被接纳或被拒时在此追加一行并注明对端 PR/ADR 编号，不在本仓记录对端仓库写操作承诺。
