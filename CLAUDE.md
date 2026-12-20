@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This is **Sage Store Workflow (lute-skills-create)**, a Skill productivity toolkit for Claude Code that provides a complete closed-loop workflow for Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax.
+This is **Sage Store Workflow (lute-skills-create)**, a Skill productivity toolkit for Claude Code covering Skill creation, quality evaluation, and optimization. It follows the **Universal Skill Schema** standard and supports the core alliance (Claude + Kimi + Cursor) with bridging for GPT/MiniMax. Positioning: candidate capability supply backend for Sage standard workflows (production, self-check, mapping, evidence trails); not a workflow runtime, not Store. All outputs are self-tested only (evidence ceiling M2, no independent acceptance); S/L grades are not M grades. Semantic authority is `Sage-Native-soul/docs/contracts/`; do not edit soul from this repo.
 
 **Current Scale**:
 - **Skill Catalog**: 259 active Skills (259/259 with complete I/O summaries, 53/53 Sanbao digital employees bridged with installable skills); Runtime Registry recognizes 72 canonical `core.py`/`run.py` entrypoints

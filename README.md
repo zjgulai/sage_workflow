@@ -2,11 +2,11 @@
 
 ## English Summary
 
-`sage_workflow` is an independent engineering repository for AI Agent Skills, Xpert evidence assets, and the Skill lifecycle workbench.
+`sage_workflow` is an independent engineering repository for AI Agent Skills, Xpert evidence assets, and the Skill lifecycle workbench. It is the candidate capability supply backend for Sage standard workflows (production, self-check, mapping, evidence trails); runtime execution, AccessPlan issuance and publishing remain with Store/host. Semantic authority lives in `Sage-Native-soul/docs/contracts/`. All outputs are self-tested only (evidence ceiling M2, no independent acceptance); S/L grades are not M grades.
 
 It includes:
 
-- Production-ready skills in `skills/`
+- Catalog skills in `skills/` (self-tested; candidate supply layer, not registered)
 - An incubation area in `under_review_skill/` for fast iteration
 - A structured skills index in `layout/`
 - Universal Skill Schema documentation in `docs/`

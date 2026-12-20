@@ -5,7 +5,7 @@ module: repository-governance
 topic: repo-layout
 status: stable
 created: 2026-05-31
-updated: 2026-12-14
+updated: 2026-12-20
 owner: self
 source: human+ai
 ---
@@ -24,6 +24,12 @@ source: human+ai
 | `docs/` | **规范与设计文档** — Schema、命名、布局、deprecation 等 | 不放运营产物 | 与代码同 PR 更新 |
 | `layout/` | **Skills 治理产物** — CSV 总表、master index、Runtime Registry、routing、sync/validate 脚本 | 权威源可人工小幅修订；生成物禁止手改 | 依次由 `sync_skills.py`、`sync_master_index.py`、`sync_graph_runtime_maps.py`、`sync_runtime_registry.py` 维护 |
 | `archive/` | **归档区**（按需创建） — 弃用 Skill 的安全留底 | 见 `docs/skill-deprecation.md` | 不再恢复 |
+
+### 根级契约镜像文件
+
+| 文件 | 定位 | 准入门槛 | 维护 |
+|------|------|----------|------|
+| `contracts-pin.json` | **Sage-Native-soul 契约的 consumer 只读镜像**（D-68；本仓无契约立法权，正文唯一真源在 soul `docs/contracts/`） | 只能由 `scripts/repin_soul_contracts.py` 生成；soul 树漂移未裁决时拒写 | 校验器 `scripts/check_soul_contracts_pin.py` 无条件进 gate；重打快照须人工裁决并记 acceptance ledger |
 
 ### skills/ 生成物边界（生成型编排 Skill）
 

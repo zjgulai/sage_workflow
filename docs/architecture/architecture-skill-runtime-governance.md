@@ -5,7 +5,7 @@ module: skills-governance
 topic: agent-skill-graph
 status: active
 created: 2026-08-21
-updated: 2026-08-22
+updated: 2026-12-20
 owner: self
 source: human+ai
 ---
@@ -16,20 +16,20 @@ source: human+ai
 
 当前仓库已经具备规模化 Skill catalog 和人工维护的业务图谱，但还不能把“有 Skill 文件”直接等同于“可安全自动执行的 Agent 能力”。第一阶段采用生成式 Runtime Registry、fail-closed 权限默认值和全图一致性门禁，先建立可靠控制面；触发效果、typed contract、风险分类和真实业务价值必须通过后续真实样本补齐。完整的 S0-S6 证据矩阵、达标定义和执行依赖见 [`skill-graph-s0-s6-assessment.md`](skill-graph-s0-s6-assessment.md)。
 
-## 已确认事实（2026-08-21 本地快照）
+## 已确认事实（2026-12-20 本地快照；数字由 `scripts/sync_docs_scale.py --check` 强制）
 
 | Scale | 当前证据 | 结论 |
 |---|---:|---|
-| Catalog | 81 个 active Skills | inventory 已统一 |
-| Graph | 81 个唯一 Skills、84 个 graph-scoped nodes、84 条 edges、17 条 route rows（4 个命名 route） | active endpoint/覆盖一致；跨 graph 复用被保留；7 个未获明确归属的节点隔离在 `CATALOG_UNASSIGNED` |
-| Runtime entrypoint | 72/81 识别到 `scripts/core.py` 或 `scripts/run.py` | 9 个尚未识别为标准入口 |
-| Structured discovery | triggers 4/81，negative triggers 4/81；2 个 interaction contexts | 5 个 repository fixtures 通过；首个 reviewed real case raw Recall@5=0.00、context policy Recall@5=1.00；样本与阈值仍未达标 |
-| Typed contract | 4/81 | 四个 VOC Candidate 已声明；其余仍只有摘要或未分类 |
-| Execution policy | risk 4/81，显式 side effects 4/81，完整 policy 4/81 | 仅代表声明完整；Runtime 尚未强制执行 |
-| Quality evidence | manifest 一致 61/81；有自动化测试 12/81；有 eval report 21/81 | VOC Candidate 合同、字段级校验与 current execution report 均覆盖 4/4；另有 1 个来源锁定的 reviewed real input intake，但双臂执行为 0/2 |
-| Relationships | unresolved 0/81 | `marketingskills` 与 `file-history` 历史引用通过显式 alias 规范化并保留记录 |
+| Catalog | 259 个 active Skills | inventory 已统一 |
+| Graph | 259 个唯一 Skills、262 node rows（78 graph-scoped + 184 `CATALOG_UNASSIGNED`）、84 条 edges、17 条 route rows（4 个命名 route） | active endpoint/覆盖一致；跨 graph 复用被保留；184 个未获归属节点隔离 |
+| Runtime entrypoint | 72/259 识别到 `scripts/core.py` 或 `scripts/run.py` | 72 个入口 100% 带 typed contract + 显式策略；其余 187 个为摘要型资产 |
+| Structured discovery | structured triggers 168/259，negative triggers 184/259 | route-bench `hit@1=0.9581` 依赖 `expert_scoped_filter`，`raw_global=0.9033` 低于 0.94 门禁；8 条 workflow-* 用例数 0（按 D-P3 声明不可路由并机读排除） |
+| Typed contract | 74/259（其中 72 个可执行入口全量覆盖） | 四个 VOC Candidate 已声明；其余仍只有摘要或未分类 |
+| Execution policy | risk 74/259，显式 side effects 72/259，完整 policy 74/259 | S5 自证器已覆盖全部 72 个 executable 入口；`skill_runner.py` 在派发前强制 registry policy，但负向授权测试未按职责槽覆盖 |
+| Quality evidence | manifest 一致 237/259；有自动化测试 75/259；有 eval report 23/259 | VOC 四家族字段级执行报告仍是最集中的实证；双臂/盲评真实样本未补齐 |
+| Relationships | unresolved 0/259 | `marketingskills` 与 `file-history` 历史引用通过显式 alias 规范化并保留记录 |
 
-以上是静态与本地验证事实，不是 Agent 线上触发率、任务成功率或生产安全性的证明。
+以上是静态与本地验证事实，不是 Agent 线上触发率、任务成功率或生产安全性的证明。所有读数对外一律附「自测级 · 证据上限 M2 · 未经独立验收」；S/L 级不等于 M 级。
 
 ## 控制面数据流
 

@@ -42,23 +42,23 @@ source: ai+human
 本次新发现的两个治理洞（未在本文件原风险登记中）：
 
 1. **route-bench 门槛自锚定**：`route_bench.py --gate` 取 `eval/runs/*.json` 中 mtime 最新者为基准，而 `eval/runs` 被 git 跟踪且未 gitignore → 任何人跑一次不带 `--out` 的命令即静默改写零回归锚点。复核路由基准须显式 `--out /tmp/...`。
-2. **CI 不等于门禁**：`.github/workflows/ci.yml` 从不执行 `gate.py`，且缺 4 项检查（`build_workflow_skills`、`check_sanbao_contract_snapshot`、`upgrade_s5_contracts`、`build_xpert_exam_packs` 各 0 次命中）。推 main 见 CI 绿不能作为发布凭据。
+2. **CI 已收敛为单一入口（2026-12-20 WP-02）**：`.github/workflows/ci.yml` 后端 job 直接执行 `python3 scripts/gate.py --full`，不再手抄第二份检查清单；本地 `gate --full` 实测 30/30 全绿（含 72 份 S5 契约测试）。推 main 后仍须由 Actions 实跑绿才算 CI 侧证据；本仓所有结论一律按「自测级 · 上限 M2 · 未经独立验收」对外。
 
 ## 1. 能力图谱总览
 
-成熟度分级：**生产可用**（线上跑着）/ **功能完整未验证**（代码与测试齐备、真实链路未验证）/ **部分实现** / **仅文档**。
+成熟度分级（2026-12-20 对齐灵魂仓口径）：**自测级 · 上限 M2**（本仓自测、未经独立验收；M3/M4 属企业职责胜任域，本仓不得自宣）/ **候选供给层**（未绑定、未进 AccessPlan）/ **部分实现** / **仅文档**。S/L 级不等于 M 级；任一档通过不推导上架或经营结果。
 
 | # | 能力域 | 成熟度 | 核心证据 |
 |---|---|---|---|
-| 1 | Skill 资产与元数据 | 生产可用 | `skills/` 251 个含 SKILL.md 目录；manifest 250/251；README 251/251；tests 81 个技能带 |
-| 2 | 治理脚本 + 门禁 | 生产可用（本仓最强层） | `scripts/gate.py` 基础 22 项 + `--full` 3 项 = 25 项实跑全绿；route-bench 阈值 0.94 |
-| 3 | Runtime Registry / Graph | 生产可用（覆盖面窄） | `layout/skill_runtime_registry.yaml` 251 条，74 typed 契约 / 72 入口 / 72 策略；node-map 254 行 = 78 归图 + 176 CATALOG_UNASSIGNED；84 边；17 route 行 / 4 命名 route |
+| 1 | Skill 资产与元数据 | 自测级 · 上限 M2 | `skills/` 259 个含 SKILL.md 目录；registry typed 74/259；72 executable；eval 报告仅 23/259；对外一律「候选供给层」 |
+| 2 | 治理脚本 + 门禁 | 自测级 · 上限 M2 | `scripts/gate.py` fail-closed 无条件挂载（WP-02）+ `--full` 30 项实跑全绿（含 72 份 S5 契约测试）；route-bench 阈值 0.94；CI 单一入口 `gate.py --full` |
+| 3 | Runtime Registry / Graph | 自测级 · 上限 M2（覆盖面窄） | `layout/skill_runtime_registry.yaml` 259 条，74 typed 契约 / 72 入口 / 72 策略；node-map 262 行 = 78 归图 + 184 CATALOG_UNASSIGNED；84 边；17 route 行 / 4 命名 route |
 | 4 | Backend API | 功能完整未验证 | `src/backend/app/api/` 18 模块 / 90 endpoints（market 9 个）；`src/backend/tests/` 14 文件 / 307 用例；`skill_runner.py` 709 行含 60s 预算 + AST 审计 |
-| 5 | Frontend 商店与工作台 | 生产可用 | 20 个 page.tsx；`market/page.tsx` 626 行调真 API；零 mock（grep 无命中）；Cmd+K 真实实现 |
-| 6 | Sanbao 输送链（单 skill 维度） | 功能完整、供给侧在线 | `skills/_shared/market_compiler.py` 570 行编译器；生产 feed 251 条在线；`presets/` 53 专家 + 8 workflow + assembly-index；`assets/sanbao-alignment.json` 377 条归位 |
-| 7 | 工作流表达与导出 | 孵化中 | `presets/workflows.json` 8 家族为静态归组（无 next/condition 语义）；4 条 route 全在 CBEC 单图；**无「graph→可投递 workflow」导出器** |
+| 5 | Frontend 商店与工作台 | 自测级 · 上限 M2 | 20 个 page.tsx；`market/page.tsx` 626 行调真 API；零 mock（grep 无命中）；Cmd+K 真实实现；Sage 验收未签认 |
+| 6 | Sanbao 输送链（单 skill 维度） | 功能完整、供给侧在线（本地） | `skills/_shared/market_compiler.py` 570 行编译器；本地 catalog 259 条，生产 feed 12-20 复验仍 251 条无 kind；`presets/` 53 专家 + 8 workflow + assembly-index；workflow-* 对外须 `not_registered` |
+| 7 | 工作流表达与导出 | 孵化中（整类不可供给） | `presets/workflows.json` 8 家族为静态归组（steps 8/8 缺）；4 条 route 全在 CBEC 单图；按 D-P2 定单一真源 v2、8 条永久 workflow-as-document；**无「graph→可投递 workflow」导出器** |
 | 8 | 专家（persona）供给 | 部分实现 | 53 席 `presets/experts/AGT-*.md`（`build_presets.py` 生成，含已装/待物化两段）；对端 Sanbao 中 53 席为构建期产物且 `design_only / productionAuthorized=false` |
-| 9 | 工具链 creator | 生产可用 | `validate-skill.py` 574 行真实校验器 + 2 个回归测试文件 |
+| 9 | 工具链 creator | 自测级 · 上限 M2 | `validate-skill.py` 574 行真实校验器 + 2 个回归测试文件 |
 | 10 | 工具链 eval / opt | **仅文档** | 两技能 `scripts/` 是同一份 50 行 creator 副本（md5 相同）；六维评分与 Auto-Fix 无代码实现，属提示词级约定 |
 | 11 | xpert 考卷资产 | 功能完整未验证 | `xpert/`（外部仓快照，见 `xpert/SOURCE_PROVENANCE.json`）+ `xpert-skills/` 766 个 tid 证据包；exam-pack `--check` 已进 gate；真实平台提交仅 7 题 |
 | 12 | 数据持久化 / 多租户 | 部分实现 | `data/lute_starlink.db` 15 表 schema 齐备，**14 表为 0 行**（仅 `skill_market_telemetry=4`）；与 `data/refinery/` 56 个文件目录未对账 |
