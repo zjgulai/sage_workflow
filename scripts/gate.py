@@ -3,8 +3,13 @@
 
 Runs syntax compilation, Registry/Graph/VOC governance checks, lexical routing
 regression gate, generated workflow skills plus Sanbao contract-snapshot and
-market compiler invariants (when present), contract tests, backend pytest, and
-optional full-stack Pyright + Next.js build checks.
+market compiler invariants, soul contracts-pin check, the full 72-file S5
+contract test suite, contract tests, backend pytest, and optional full-stack
+Pyright + Next.js build checks.
+
+Fail-closed discipline (WP-02): every governance script step is mounted
+unconditionally — a missing script makes the step FAIL instead of silently
+skipping. CI must call this file as the single entry, not a copied step list.
 """
 
 from __future__ import annotations
@@ -49,8 +54,167 @@ def _compile_all_python() -> tuple[bool, str]:
     return True, f"compiled {checked} Python files"
 
 
+Step = tuple[str, list[str], Path, dict[str, str] | None]
+
+
+def discover_s5_contract_tests(repo_root: Path = REPO_ROOT) -> list[str]:
+    return sorted(
+        str(p.relative_to(repo_root)) for p in repo_root.glob("skills/*/tests/test_s5_contract.py")
+    )
+
+
+def build_steps(
+    py: str,
+    backend_py: str,
+    tmp_dir: Path,
+    repo_root: Path = REPO_ROOT,
+    s5_tests: list[str] | None = None,
+) -> list[Step]:
+    """Core step list; unconditional. Order mirrors the previous gate output."""
+    if s5_tests is None:
+        s5_tests = discover_s5_contract_tests(repo_root)
+    steps: list[Step] = [
+        ("sync-skills-dry-run", [py, "scripts/sync_skills.py", "--dry-run"], repo_root / "layout", None),
+        ("sync-master-index-dry-run", [py, "scripts/sync_master_index.py", "--dry-run"], repo_root / "layout", None),
+        ("sync-graph-maps-check", [py, "scripts/sync_graph_runtime_maps.py", "--check"], repo_root / "layout", None),
+        ("sync-runtime-registry-check", [py, "scripts/sync_runtime_registry.py", "--check"], repo_root / "layout", None),
+        ("validate-graph-consistency", [py, "scripts/validate_graph_consistency.py"], repo_root / "layout", None),
+        ("evaluate-skill-discovery", [py, "scripts/evaluate_skill_discovery.py", "--validate"], repo_root / "layout", None),
+        (
+            "evaluate-voc-discovery-fixtures",
+            [
+                py,
+                "scripts/evaluate_skill_discovery.py",
+                "--benchmark",
+                "layout/benchmarks/voc-comment-analysis-fixtures.yaml",
+                "--validate",
+            ],
+            repo_root / "layout",
+            None,
+        ),
+        ("evaluate-voc-execution-quality", [py, "scripts/evaluate_voc_execution_quality.py", "--check"], repo_root / "layout", None),
+        ("validate-voc-execution-review", [py, "scripts/validate_voc_execution_review.py", "--check"], repo_root / "layout", None),
+        ("evaluate-skill-graph-s0", [py, "scripts/evaluate_skill_graph_scales.py", "--require-s0"], repo_root / "layout", None),
+        (
+            "route-bench-lexical-gate",
+            [
+                py,
+                "scripts/route_bench.py",
+                "--tier",
+                "lexical",
+                "--gate",
+                "--threshold",
+                "0.94",
+                "--out",
+                str(tmp_dir / "gate-route-bench.json"),
+            ],
+            repo_root,
+            None,
+        ),
+        # 以下治理脚本步骤一律无条件挂载：脚本缺失 = 步骤 FAIL（fail-closed）
+        ("workflow-orchestration-check", [py, "scripts/build_workflow_skills.py", "--check"], repo_root, None),
+        ("workflow-single-source-check", [py, "scripts/validate_workflow_single_source.py"], repo_root / "layout", None),
+        ("sanbao-contract-snapshot-check", [py, "scripts/check_sanbao_contract_snapshot.py"], repo_root, None),
+        ("sanbao-market-compiler-check", [py, "scripts/compile_sanbao_market.py", "--check"], repo_root, None),
+        ("s5-contract-coverage-check", [py, "scripts/upgrade_s5_contracts.py", "--check"], repo_root, None),
+        ("xpert-exam-packs-check", [py, "scripts/build_xpert_exam_packs.py", "--check"], repo_root, None),
+        ("soul-contracts-pin-check", [py, "scripts/check_soul_contracts_pin.py"], repo_root, None),
+        ("soul-capability-reference-check", [py, "scripts/sync_soul_capability_reference.py", "--check"], repo_root, None),
+        ("capability-supply-map-check", [py, "scripts/sync_capability_supply_map.py", "--check"], repo_root / "layout", None),
+        ("docs-scale-consistency", [py, "scripts/sync_docs_scale.py", "--check"], repo_root, None),
+    ]
+    if s5_tests:
+        steps.append(
+            (
+                "s5-contract-tests",
+                [backend_py, "-m", "pytest", "-q", "--tb=short", "--import-mode=importlib", *s5_tests],
+                repo_root,
+                {"PYTHONPATH": "."},
+            )
+        )
+    else:
+        # 0 个 S5 契约测试本身就是事故，必须红，不得静默通过
+        steps.append(
+            (
+                "s5-contract-tests",
+                [py, "-c", "import sys; print('no skills/*/tests/test_s5_contract.py discovered'); sys.exit(1)"],
+                repo_root,
+                None,
+            )
+        )
+    steps += [
+        ("shared-json-schema-tests", [py, "-m", "unittest", "skills._shared.test_json_schema_validator", "-v"], repo_root, None),
+        ("seller-sanitization-tests", [py, "-m", "unittest", "skills._shared.test_seller_sanitizer", "-v"], repo_root, None),
+        ("shared-tests", [py, "skills/_shared/test_shared.py"], repo_root, {"PYTHONPATH": "."}),
+        (
+            "voc-contract-tests-cva",
+            [py, "-m", "unittest", "discover", "-s", "skills/cbec-customer-voice-analyzer/tests", "-p", "test_contract.py"],
+            repo_root,
+            None,
+        ),
+        (
+            "voc-contract-tests-dva",
+            [py, "-m", "unittest", "discover", "-s", "skills/da-voc-sentiment-analyzer/tests", "-p", "test_contract.py"],
+            repo_root,
+            None,
+        ),
+        (
+            "voc-contract-tests-vsp",
+            [py, "-m", "unittest", "discover", "-s", "skills/voc-single-post-intelligence-mining/tests", "-p", "test_contract.py"],
+            repo_root,
+            None,
+        ),
+        (
+            "voc-contract-tests-dss",
+            [py, "-m", "unittest", "discover", "-s", "skills/da-social-sentiment-tracker/tests", "-p", "test_contract.py"],
+            repo_root,
+            None,
+        ),
+        ("governance-unit-tests", [py, "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_*.py"], repo_root / "layout", None),
+        (
+            "backend-pytest",
+            [backend_py, "-m", "pytest", "tests/", "-q", "--tb=short"],
+            repo_root / "src" / "backend",
+            {"LUTE_TESTING": "1", "PYTHONPATH": "."},
+        ),
+    ]
+    return steps
+
+
+def full_steps(repo_root: Path = REPO_ROOT) -> list[Step]:
+    """--full extras: Pyright governance set + frontend gates when tooling exists."""
+    steps: list[Step] = []
+    npx = shutil.which("npx")
+    pnpm = shutil.which("pnpm")
+    if npx:
+        steps.append(
+            (
+                "pyright-governance",
+                [
+                    npx,
+                    "--yes",
+                    "pyright@1.1.411",
+                    "scripts/_common.py",
+                    "scripts/sync_graph_runtime_maps.py",
+                    "scripts/sync_runtime_registry.py",
+                    "scripts/evaluate_skill_discovery.py",
+                    "scripts/evaluate_voc_execution_quality.py",
+                    "scripts/validate_voc_execution_review.py",
+                    "scripts/evaluate_skill_graph_scales.py",
+                    "scripts/validate_graph_consistency.py",
+                    "scripts/tests/test_runtime_governance.py",
+                ],
+                repo_root / "layout",
+                {"PYTHONPATH": ".."},
+            )
+        )
+    if pnpm:
+        steps.append(("frontend-tsc", [pnpm, "exec", "tsc", "--noEmit"], repo_root / "src" / "frontend", None))
+        steps.append(("frontend-build", [pnpm, "build"], repo_root / "src" / "frontend", None))
+    return steps
+
+
 def _run_step(
-    name: str,
     argv: list[str],
     *,
     cwd: Path = REPO_ROOT,
@@ -91,144 +255,14 @@ def main() -> int:
     if not ok_syntax:
         return 1
 
-    steps: list[tuple[str, list[str], Path, dict[str, str] | None]] = [
-        ("sync-skills-dry-run", [py, "scripts/sync_skills.py", "--dry-run"], REPO_ROOT / "layout", None),
-        ("sync-master-index-dry-run", [py, "scripts/sync_master_index.py", "--dry-run"], REPO_ROOT / "layout", None),
-        ("sync-graph-maps-check", [py, "scripts/sync_graph_runtime_maps.py", "--check"], REPO_ROOT / "layout", None),
-        ("sync-runtime-registry-check", [py, "scripts/sync_runtime_registry.py", "--check"], REPO_ROOT / "layout", None),
-        ("validate-graph-consistency", [py, "scripts/validate_graph_consistency.py"], REPO_ROOT / "layout", None),
-        ("evaluate-skill-discovery", [py, "scripts/evaluate_skill_discovery.py", "--validate"], REPO_ROOT / "layout", None),
-        (
-            "evaluate-voc-discovery-fixtures",
-            [
-                py,
-                "scripts/evaluate_skill_discovery.py",
-                "--benchmark",
-                "layout/benchmarks/voc-comment-analysis-fixtures.yaml",
-                "--validate",
-            ],
-            REPO_ROOT / "layout",
-            None,
-        ),
-        ("evaluate-voc-execution-quality", [py, "scripts/evaluate_voc_execution_quality.py", "--check"], REPO_ROOT / "layout", None),
-        ("validate-voc-execution-review", [py, "scripts/validate_voc_execution_review.py", "--check"], REPO_ROOT / "layout", None),
-        ("evaluate-skill-graph-s0", [py, "scripts/evaluate_skill_graph_scales.py", "--require-s0"], REPO_ROOT / "layout", None),
-        (
-            "route-bench-lexical-gate",
-            [
-                py,
-                "scripts/route_bench.py",
-                "--tier",
-                "lexical",
-                "--gate",
-                "--threshold",
-                "0.94",
-                "--out",
-                str(tmp_dir / "gate-route-bench.json"),
-            ],
-            REPO_ROOT,
-            None,
-        ),
-        ("shared-json-schema-tests", [py, "-m", "unittest", "skills._shared.test_json_schema_validator", "-v"], REPO_ROOT, None),
-        (
-            "voc-contract-tests-cva",
-            [py, "-m", "unittest", "discover", "-s", "skills/cbec-customer-voice-analyzer/tests", "-p", "test_contract.py"],
-            REPO_ROOT,
-            None,
-        ),
-        (
-            "voc-contract-tests-dva",
-            [py, "-m", "unittest", "discover", "-s", "skills/da-voc-sentiment-analyzer/tests", "-p", "test_contract.py"],
-            REPO_ROOT,
-            None,
-        ),
-        (
-            "voc-contract-tests-vsp",
-            [py, "-m", "unittest", "discover", "-s", "skills/voc-single-post-intelligence-mining/tests", "-p", "test_contract.py"],
-            REPO_ROOT,
-            None,
-        ),
-        (
-            "voc-contract-tests-dss",
-            [py, "-m", "unittest", "discover", "-s", "skills/da-social-sentiment-tracker/tests", "-p", "test_contract.py"],
-            REPO_ROOT,
-            None,
-        ),
-        ("governance-unit-tests", [py, "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_*.py"], REPO_ROOT / "layout", None),
-        (
-            "backend-pytest",
-            [backend_py, "-m", "pytest", "tests/", "-q", "--tb=short"],
-            REPO_ROOT / "src" / "backend",
-            {"LUTE_TESTING": "1", "PYTHONPATH": "."},
-        ),
-    ]
-
-    steps.insert(
-        11,
-        ("xpert-exam-packs-check", [py, "scripts/build_xpert_exam_packs.py", "--check"], REPO_ROOT, None),
-    )
-
-    s5_contracts = REPO_ROOT / "scripts" / "upgrade_s5_contracts.py"
-    if s5_contracts.is_file():
-        steps.insert(
-            11,
-            ("s5-contract-coverage-check", [py, "scripts/upgrade_s5_contracts.py", "--check"], REPO_ROOT, None),
-        )
-
-    market_compiler = REPO_ROOT / "scripts" / "compile_sanbao_market.py"
-    if market_compiler.is_file():
-        steps.insert(
-            11,
-            ("sanbao-market-compiler-check", [py, "scripts/compile_sanbao_market.py", "--check"], REPO_ROOT, None),
-        )
-
-    # 生成型 workflow 技能与对端契约快照紧贴市场编译器校验；11/12 = 插在 market-compiler 之前
-    workflow_skills = REPO_ROOT / "scripts" / "build_workflow_skills.py"
-    if workflow_skills.is_file():
-        steps.insert(
-            11,
-            ("workflow-orchestration-check", [py, "scripts/build_workflow_skills.py", "--check"], REPO_ROOT, None),
-        )
-
-    contract_snapshot = REPO_ROOT / "scripts" / "check_sanbao_contract_snapshot.py"
-    if contract_snapshot.is_file():
-        steps.insert(
-            12,
-            ("sanbao-contract-snapshot-check", [py, "scripts/check_sanbao_contract_snapshot.py"], REPO_ROOT, None),
-        )
-
+    steps = build_steps(py, backend_py, tmp_dir)
+    s5_count = len(discover_s5_contract_tests())
     if args.full:
-        npx = shutil.which("npx")
-        pnpm = shutil.which("pnpm")
-        if npx:
-            steps.append(
-                (
-                    "pyright-governance",
-                    [
-                        npx,
-                        "--yes",
-                        "pyright@1.1.411",
-                        "scripts/_common.py",
-                        "scripts/sync_graph_runtime_maps.py",
-                        "scripts/sync_runtime_registry.py",
-                        "scripts/evaluate_skill_discovery.py",
-                        "scripts/evaluate_voc_execution_quality.py",
-                        "scripts/validate_voc_execution_review.py",
-                        "scripts/evaluate_skill_graph_scales.py",
-                        "scripts/validate_graph_consistency.py",
-                        "scripts/tests/test_runtime_governance.py",
-                    ],
-                    REPO_ROOT / "layout",
-                    {"PYTHONPATH": ".."},
-                )
-            )
-        if pnpm:
-            steps.append(("frontend-tsc", [pnpm, "exec", "tsc", "--noEmit"], REPO_ROOT / "src" / "frontend", None))
-            steps.append(("frontend-build", [pnpm, "build"], REPO_ROOT / "src" / "frontend", None))
+        steps += full_steps()
 
     failed = 0
     for name, argv, cwd, env_extra in steps:
-        ok, elapsed, out = _run_step(name, argv, cwd=cwd, env_extra=env_extra)
+        ok, elapsed, out = _run_step(argv, cwd=cwd, env_extra=env_extra)
         status = "PASS" if ok else "FAIL"
         print(f"[{status}] {name} ({elapsed:.2f}s)")
         if not ok:
@@ -239,7 +273,7 @@ def main() -> int:
     if failed:
         print(f"\nGATE FAILED: {failed} check(s) failed.", file=sys.stderr)
         return 1
-    print(f"\nGATE PASSED: all {len(steps) + 1} checks green.")
+    print(f"\nGATE PASSED: all {len(steps) + 1} checks green (s5 contract tests mounted: {s5_count}).")
     return 0
 
 

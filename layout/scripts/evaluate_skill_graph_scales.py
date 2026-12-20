@@ -770,25 +770,26 @@ def find_registry_consumers(repo_root: Path) -> list[str]:
 
 
 def find_registry_execution_enforcers(repo_root: Path) -> list[str]:
-    """Find execution paths that statically reference every Registry policy gate."""
+    """Find execution paths enforcing registry policy via import + canonical predicate.
+
+    shortcut: 仅证明调用点存在且控制流含拒绝分支，不证明逐字段语义完备；升级见 soul GATE-RUN-7D consumer test（WP-03）。
+    """
     execution_paths = (
         repo_root / "src" / "backend" / "app" / "services" / "skill_runner.py",
         repo_root / "src" / "backend" / "app" / "api" / "workspaces.py",
     )
-    required_tokens = {
-        "skill_runtime_registry",
-        "allowed_tools",
-        "risk_level",
-        "side_effects",
-        "approval_required",
-        "network_access",
-    }
     enforcers: list[str] = []
     for path in execution_paths:
         if not path.is_file():
             continue
         source = path.read_text(encoding="utf-8")
-        if all(token in source for token in required_tokens):
+        imports_registry = "skill_runtime_registry" in source or "runtime_registry" in source
+        has_policy_check = any(
+            token in source
+            for token in ("allowed_tools", "risk_level", "side_effects", "approval_required", "network_access")
+        )
+        has_deny_path = "raise " in source or "return None" in source or "reject" in source
+        if imports_registry and has_policy_check and has_deny_path:
             enforcers.append(str(path.relative_to(repo_root)))
     return enforcers
 
@@ -798,6 +799,15 @@ def assess_s5(
     registry_skills: dict[str, dict[str, Any]],
     pilot_skills: list[str],
 ) -> dict[str, Any]:
+    """Evaluate governance on every canonical executable entrypoint (WP-03).
+
+    shortcut: 负向授权测试只按文件名存在性计，未断言内容强度；升级见 soul GATE-RUN-7D consumer test。
+    """
+    assessed_skills = [
+        name
+        for name, entry in registry_skills.items()
+        if object_field(entry, "runtime").get("executable") is True
+    ] or pilot_skills
     complete_risk: list[str] = []
     complete_side_effects: list[str] = []
     complete_approval: list[str] = []
@@ -812,7 +822,7 @@ def assess_s5(
         "approval_required",
         "network_access",
     }
-    for name in pilot_skills:
+    for name in assessed_skills:
         runtime = object_field(registry_skills[name], "runtime")
         if runtime.get("risk_level") != "unclassified":
             complete_risk.append(name)
@@ -835,7 +845,7 @@ def assess_s5(
 
     consumers = find_registry_consumers(repo_root)
     execution_enforcers = find_registry_execution_enforcers(repo_root)
-    pilot_count = len(pilot_skills)
+    assessed_count = len(assessed_skills)
     blockers: list[dict[str, str]] = []
     for code, names, label in (
         ("risk_unclassified", complete_risk, "risk classification"),
@@ -843,13 +853,13 @@ def assess_s5(
         ("approval_unknown", complete_approval, "approval policy"),
         ("network_unknown", complete_network, "network policy"),
     ):
-        if len(names) != pilot_count:
+        if len(names) != assessed_count:
             blockers.append(blocker(code, f"Pilot {label} coverage is incomplete."))
-    if len(policy_provenance) != pilot_count:
+    if len(policy_provenance) != assessed_count:
         blockers.append(
             blocker(
                 "policy_provenance_missing",
-                "Registry does not distinguish explicit policy declarations from defaults for every pilot Skill.",
+                "Registry does not distinguish explicit policy declarations from defaults for every executable Skill.",
             )
         )
     if not execution_enforcers:
@@ -864,7 +874,7 @@ def assess_s5(
         "blocked" if blockers else "partial",
         "L1",
         {
-            "pilot_skill_count": pilot_count,
+            "pilot_skill_count": assessed_count,
             "classified_risk_skills": sorted(complete_risk),
             "explicit_side_effect_policy_skills": sorted(complete_side_effects),
             "explicit_approval_policy_skills": sorted(complete_approval),

@@ -1,0 +1,1313 @@
+{
+  "schema_version": "1.0",
+  "description": "Sage-Native-soul capability reference mirror (L1). SOT in soul docs/contracts.",
+  "soul_sources": {
+    "audit_report": {
+      "file": "docs/architecture/sage-audit-six-repo-mece-capabilities-stable.md",
+      "sha256": "55e77df3550b8dff09b3b369ef90c773ec8a3f36475f2dff3e419f9d37efb00d"
+    },
+    "spec_master": {
+      "file": "docs/product/sage-prd-modules-and-nodes-spec-stable.md",
+      "sha256": "fad93e7e2c6253d0787efe57ef0b4c8dbf94bb611ea5b13bf62523b2aaf5e824"
+    }
+  },
+  "stats": {
+    "total_capabilities": 108,
+    "domains_count": 10,
+    "capabilities_by_domain": {
+      "D01": 11,
+      "D02": 9,
+      "D03": 12,
+      "D04": 13,
+      "D05": 12,
+      "D06": 11,
+      "D07": 10,
+      "D08": 11,
+      "D09": 10,
+      "D10": 9
+    },
+    "total_value_streams": 13,
+    "bvs_count": 9,
+    "cvs_count": 4,
+    "total_seats": 53,
+    "first_chain_slots_count": 9,
+    "cold_start_required_seats": [
+      5,
+      5,
+      6
+    ],
+    "seller_sanitization_rules_count": 18
+  },
+  "capabilities": [
+    {
+      "capability_id": "D01-01",
+      "name": "企业租户独立治理单元与多品牌/法人/经营主体映射",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "S(identity-policy), O(Shopify六域), C(C-323)",
+      "decision": "D-16",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D01-02",
+      "name": "本地数据根归属绑定与跨主体访问隔离（BR-02）",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "S(ADR-0543, root-ownership-spec)",
+      "decision": "D-15,D-16",
+      "evidence_grade": "SPEC-ONLY",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D01-03",
+      "name": "最小必要共享记录＋Claim-Check 证据引用与数据驻留策略",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "S(data-governance), V(BOS2.0§4), N(book3), P(支撑:22-数据采集工程/Skill-Privacy-Safe-Identity-Resolution)",
+      "decision": "D-15",
+      "evidence_grade": "SPEC-ONLY",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D01-04",
+      "name": "长期经营对象主数据与身份跨跳映射（ASIN/SKU/站点/店铺）",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "C(C-318..320), O(AGT-045), S(commerce), P(支撑:24-标签工程/Skill-Competitor-SKU-Ontology)",
+      "decision": "D-02,D-22",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D01-05",
+      "name": "经营对象跨事项长期档案（历史决策、行动、结果时间线）",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "C(CONTEXT), S(business-matter)",
+      "decision": "D-02,D-30",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D01-06",
+      "name": "多维经营范围模型（品牌×市场×渠道×商品×期间×活动）",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "C(LENS-01), V(DimensionBinding), S(workspace), P(支撑:24-标签工程/Skill-Multi-Market-Compliance-Matrix-Ontology)",
+      "decision": "D-16,D-43",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D01-07",
+      "name": "多维配置按性质组合引擎（底线取严/参数选配/方案成组）",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "S(deterministic-merger), O(MDC/GOC)",
+      "decision": "D-32,D-43",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D01-08",
+      "name": "按经营问题路由决定权与冲突升级（禁止单一全局覆盖序）",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "O(ADR-0014, ENFORCEMENT), C(C-300)",
+      "decision": "D-43",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D01-09",
+      "name": "企业经营目标体系（GMV/利润率/现金流/品牌资产双层口径）",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "O(FLOW-09 Dual-KPI, SCN-001), N(book2), P(支撑:23-运营财务/Skill-Forecast-to-PL-Bridge)",
+      "decision": "D-20",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D01-10",
+      "name": "跨事项经营组合权衡与资源配额重分配（CEO/CGO/CGOv 视图）",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "O(MGT-001..003, ADR-0014), C(OM-01/05), P(支撑:15-营销投放分析/wf-aa-多渠道协同增长/Skill-Multi-Objective-Budget-Allocation)",
+      "decision": "D-19,D-20",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D01-11",
+      "name": "经营规则分类（红线/底线/默认）与版本化受控切换引擎",
+      "domain": "",
+      "domain_code": "D01",
+      "sources": "O(G1P-03 Ruleset), S(workspace-rules), P(支撑:21-合规决策/Skill-Compliance-Scored-Guardrail-Orchestration/Skill-Agent-Safety-Guardrails)",
+      "decision": "D-33,D-34",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D02-01",
+      "name": "外部平台/ERP/舆情/人工多通道经营信号接入与标准化",
+      "domain": "",
+      "domain_code": "D02",
+      "sources": "V(Signal层), S(main/inbox, patrol-sqlite), P(候选:22-数据采集工程/07-NLP-VOC/wf-e-review监控)",
+      "decision": "D-21",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D02-02",
+      "name": "信号真伪、新鲜度与权威源身份校验（防伪造与脏信号触发）",
+      "domain": "",
+      "domain_code": "D02",
+      "sources": "V(BOS2.0§6), O(STG-01), C(C-320), P(支撑:19-风控反欺诈/Skill-VOC-Fraud-Review-Detection/Skill-Click-Fraud-Detection)",
+      "decision": "D-21,D-23",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D02-03",
+      "name": "`case_dedupe_key` 幂等去重与 `correlation_id` 跨流关联",
+      "domain": "",
+      "domain_code": "D02",
+      "sources": "O(ADR-0007, COLLABORATION-GRAPH), P(支撑:24-标签工程/Skill-Cross-System-Data-Reconciliation)",
+      "decision": "D-21",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D02-04",
+      "name": "受影响在途事项检索：追加原事项 vs 新立项分流器",
+      "domain": "",
+      "domain_code": "D02",
+      "sources": "S(inbox-message-store, ADR-0464)",
+      "decision": "D-21,D-30",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D02-05",
+      "name": "主动建议与预授权范围内的受控自主立项（立项≠授权执行）",
+      "domain": "",
+      "domain_code": "D02",
+      "sources": "O(AGT-002, CaseControl), S(automation), P(支撑:00-项目管理/wf-e-review监控)",
+      "decision": "D-21,D-55",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D02-06",
+      "name": "定时巡检调度引擎（暂停/恢复/退出安全与巡检台账）",
+      "domain": "",
+      "domain_code": "D02",
+      "sources": "S(automation-scheduler, patrol-sqlite)",
+      "decision": "D-55",
+      "evidence_grade": "IMPL-GATE",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D02-07",
+      "name": "模型外确定性保护电路（FLOW-07 Emergency Guard 互斥规则）",
+      "domain": "",
+      "domain_code": "D02",
+      "sources": "O(ADR-0008, FLOW-07), P(支撑:21-合规决策/Skill-Amazon-ToS-Compliance-Guardrail/Skill-Compliance-Scored-Guardrail-Orchestration…)",
+      "decision": "D-55",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D02-08",
+      "name": "建单前歧义保护：`Pre-Case Exception` 冻结受影响信号范围",
+      "domain": "",
+      "domain_code": "D02",
+      "sources": "O(ADR-0008), P(场景:19-风控反欺诈/Skill-Compliance-Violation-Auto-Escalation)",
+      "decision": "D-40,D-55",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D02-09",
+      "name": "保护动作原子建单 `Outbox` 与强制补走 STG-03～08 审计链",
+      "domain": "",
+      "domain_code": "D02",
+      "sources": "O(ADR-0008, ADR-0010)",
+      "decision": "D-55",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D03-01",
+      "name": "只追加事件溯源账本与确定性严格重放引擎",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "S(business-matter.ts, event-store.ts)",
+      "decision": "D-02,D-51",
+      "evidence_grade": "IMPL-GATE",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D03-02",
+      "name": "「事项层＋工单层」双层状态机（拆分交付验收与结果复核）",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "S(待升级 business-matter), O(CaseContract)",
+      "decision": "D-01,D-29,D-51",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D03-03",
+      "name": "事项观察期计时器、结果复核事件与未结义务台账",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "C(C-329), S(待扩 event schema), P(场景:23-运营财务/Skill-Financial-Evidence-Graph-Reconciliation-Trace)",
+      "decision": "D-01,D-29,D-51",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D03-04",
+      "name": "不可变领域事件：`AssuranceDecision` / `RuleException` / `RiskRelease`",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "O(STG-06, ADR-0014), S(ledger-sqlite), P(支撑:21-合规决策/Skill-Audit-Trail-Variance-Narrative-Generator)",
+      "decision": "D-33,D-47,D-51",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D03-05",
+      "name": "八阶段产物门禁协同协议（STG-01～08）与三类异常态",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "O(ADR-0006, COLLABORATION-GRAPH), P(支撑:16-智能体工程/wf-i-智能体工程/10-MAS)",
+      "decision": "D-05,D-55",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D03-06",
+      "name": "`ArtifactEnvelope` ＋ `StageAcceptanceRecord` 跨工单交接验签",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "O(ADR-0007, case-record-contract), P(场景:00-项目管理/wf-i-智能体工程)",
+      "decision": "D-06,D-08",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D03-07",
+      "name": "按具体用途核验的业务依赖就绪检查（步骤完成≠业务就绪）",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "C(LENS-04, C-327), S(playbook-store), P(场景:00-项目管理/16-智能体工程)",
+      "decision": "D-06,D-28",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D03-08",
+      "name": "节点工作流三模式运行（标准/受控调整/探索）与计划版本留痕",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "S(playbook-store, collaboration), P(支撑:16-智能体工程/wf-i-智能体工程/10-MAS)",
+      "decision": "D-05",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D03-09",
+      "name": "跨事项时限动态倒排、未决风险预警与预授权应急预案",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "O(MECH-04), N(agent-field), P(支撑:19-风控反欺诈/wf-k-全域风险防御)",
+      "decision": "D-38",
+      "evidence_grade": "GAP",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D03-10",
+      "name": "跨事项联合排程与真实容量约束（真人审阅/仓容/资金配额）",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "C(C-358), O(ENFORCEMENT), P(支撑:04-供应链/wf-a-智能补货/Skill-Supplier-Capacity-Planning)",
+      "decision": "D-39",
+      "evidence_grade": "GAP",
+      "priority": "P2"
+    },
+    {
+      "capability_id": "D03-11",
+      "name": "按范围确认接责＋前置条件生效＋跨时区交班责任续接",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "S(inbox, collaboration-store), C(C-329), P(场景:00-项目管理/wf-c-客服分诊)",
+      "decision": "D-11,D-27",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D03-12",
+      "name": "结案后晚到证据/数据更正受控重开与关联新立项分流",
+      "domain": "",
+      "domain_code": "D03",
+      "sources": "C(C-329), S(ADR-0227 仅归档), P(支撑:23-运营财务/09-DataAgent-LLM/Skill-Cross-System-Data-Reconciliation)",
+      "decision": "D-30,D-51",
+      "evidence_grade": "GAP",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D04-01",
+      "name": "三大经营主链相交/接续编排与五语义对照面（LENS-01..05）",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "C(chain-01..03, capability-inventory), P(支撑:06-增长模型/wf-d-选品扫描)",
+      "decision": "D-03",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D04-02",
+      "name": "九条业务经营流（BVS-01～09）端到端模板与分支定义",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "O(e2e-value-streams.json, PB-001..009), P(支撑:06-增长模型/wf-d-选品扫描/wf-a-智能补货)",
+      "decision": "D-03,D-05",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D04-03",
+      "name": "四条正交能力供应流（CVS-01～04，含岗位与场景产品化）模板与版本供应治理",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "O(ADR-0011, e2e-value-streams.json), P(支撑:16-智能体工程/wf-i-智能体工程/专家组织图53席)",
+      "decision": "D-10,D-12,D-59",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D04-04",
+      "name": "20 核心场景（SCN-001～020）× 10 类/52 细分/117 任务双向映射",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "S(business-scenarios-catalog.ts), O(SCN), V(55场景), P(场景:00-项目管理/07-NLP-VOC)",
+      "decision": "D-03,D-49",
+      "evidence_grade": "IMPL-GATE",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D04-05",
+      "name": "卖家 UI 命名隔离（隐藏内部 `SCN-*`/`subId`，按平台标签筛选）",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "S(ADR-0659, WP13.5/C4)",
+      "decision": "D-49",
+      "evidence_grade": "IMPL-GATE",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D04-06",
+      "name": "B01 机会洞察与商业论证能力包（VOC/竞品/需求证据/反证）",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "C(B01 254可竞聘, C-340..347), V(K3闭环), P(候选:04-供应链/06-增长模型/07-NLP-VOC…)",
+      "decision": "D-04,D-57",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D04-07",
+      "name": "B02 新品定义、工程实现与质量验证能力包（实物回执分离）",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "C(B02 91可竞聘), O(FLOW-02, AGT-008..013), P(支撑:wf-m-新品上市全链路/10-MAS/16-智能体工程)",
+      "decision": "D-04,D-28",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D04-08",
+      "name": "B03 市场准入、合规隐私与新市场上市能力包（五问闭合）",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "C(B03 146可竞聘, C-314..352), O(FLOW-04), P(候选:21-合规决策/23-运营财务/wf-s-跨境数据合规…)",
+      "decision": "D-04,D-57",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D04-09",
+      "name": "B04 品牌定位、内容创意、社媒达人与投放转化能力包",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "C(B04 242可竞聘), O(FLOW-09, AGT-029..033), N(book2), P(候选:13-广告分析/15-营销投放分析/20-AI视频生成…)",
+      "decision": "D-04,D-57",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D04-10",
+      "name": "B05 定价、促销组合、折扣叠加与经营经济性能力包",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "C(B05 103可竞聘), O(SCN-010, AGT-026/041), P(候选:17-价格优化/02-A_B实验/23-运营财务…)",
+      "decision": "D-32,D-43",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D04-11",
+      "name": "B06 需求预测、补货供需、库存分配与跨境履约联动能力包",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "C(B06 183可竞聘, C-353..374), O(FLOW-03), P(候选:04-供应链/03-时间序列/18-物流履约…)",
+      "decision": "D-19,D-57",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D04-12",
+      "name": "B07 经营监测、增长实验、增量诊断与客服留存复购能力包",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "C(B07 254可竞聘), O(FLOW-05, AGT-034..039), P(候选:01-因果推断/02-A_B实验/14-用户分析…)",
+      "decision": "D-24",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D04-13",
+      "name": "跨渠道实战治理基座（Shopify 六域十产物 / Amazon / TikTok）",
+      "domain": "",
+      "domain_code": "D04",
+      "sources": "O(Shopify治理/绿地路线), S(commerce, 15平台细分), P(候选:21-合规决策/22-数据采集工程/13-广告分析…)",
+      "decision": "D-56,D-57",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D05-01",
+      "name": "3+50 行业标准专家目录（3 MGT＋四平面 50 AGT，权威中文名号）与 D-59 职责槽基线",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "S(expert-registry.generated.ts), O(ROSTER), C(C-354), P(支撑:专家组织图53席/16-智能体工程/wf-i-智能体工程)",
+      "decision": "D-07,D-53,D-59",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D05-02",
+      "name": "管理决策权平面（1 CEO＋2 官，只读聚合/不入 Case/无写权）与 MGT P0 补证边界",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "O(ADR-0014, MGT-001..003, ENFORCEMENT), P(场景:专家组织图53席)",
+      "decision": "D-07,D-20,D-59",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D05-03",
+      "name": "企业 AI 专家长期身份库（同标多专、一专多域、独立于会话/模型）",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "S(待建 enterprise-expert store), O(ADR-0012), P(场景:16-智能体工程/专家组织图53席)",
+      "decision": "D-45,D-53",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D05-04",
+      "name": "企业专家长期资产归属（Soul 偏好/企业 SOP/知识绑定/工作视图）",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "O(role-playbooks, souls), S(expert-bindings), P(支撑:16-智能体工程/09-DataAgent-LLM/Skill-Long-Term-Preference-Memory)",
+      "decision": "D-45,D-53",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D05-05",
+      "name": "专家生命周期变更引擎（拆分切片/合并隔离/退任三阶段封存）",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "C(C-311), O(AGENT-LIFECYCLE)",
+      "decision": "D-48",
+      "evidence_grade": "GAP",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D05-06",
+      "name": "五份版本化契约与不可变 `RoleReleaseBundle` 七态发布门禁",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "O(ADR-0004, ADR-0005), P(场景:16-智能体工程/wf-i-智能体工程)",
+      "decision": "D-10,D-44,D-59",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D05-07",
+      "name": "模型外 `Case Control` 受控组队（唯一 Lead＋有限 Worker＋禁互聊）",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "O(ADR-0012, ADR-0013), S(collaboration.ts), P(场景:10-MAS/wf-i-智能体工程)",
+      "decision": "D-08,D-53,D-59",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D05-08",
+      "name": "独立 `Preset Resolver`（工单期版本绑定，DSH 仅作运行载体）",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "O(ADR-0013, MAGPIE-RP-M2), S(dsh-package-identities), P(场景:16-智能体工程/10-MAS)",
+      "decision": "D-45,D-53",
+      "evidence_grade": "SPEC-ONLY",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D05-09",
+      "name": "专家运行实例弹性调度与并发配额上限（MECH-04，不绕防重）",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "C(MECH-04), O(CAPACITY-AND-COST)",
+      "decision": "D-42,D-45",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D05-10",
+      "name": "按「范围＋方法＋支持条件」分域胜任力台账（禁止跨站伪继承）",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "O(SHADOW-VERIFICATION), N(agent-field/af-eval), P(场景:专家组织图53席/02-A_B实验)",
+      "decision": "D-26,D-48,D-59",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D05-11",
+      "name": "四阶胜任爬坡门禁（L0 观察 → 影子对照 → L1 审批 → L2 自主）",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "O(ORG-G0..G5, PILOT-G0..G4), S(evo-admission), P(场景:专家组织图53席/02-A_B实验)",
+      "decision": "D-26,D-57",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D05-12",
+      "name": "行业专家能力版本升级的「采用关系」与受控接续评估器",
+      "domain": "",
+      "domain_code": "D05",
+      "sources": "O(ADR-0005), C(C-363/367 版本权威边界), P(支撑:16-智能体工程/00-项目管理)",
+      "decision": "D-44,D-59",
+      "evidence_grade": "GAP",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D06-01",
+      "name": "权威指标与经营口径字典（提案权与冻结权分离，防口径漂移）",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "O(FLOW-09 Dual-KPI, AGT-045), V(MetricDef), N(semantic), P(支撑:23-运营财务/24-标签工程/Skill-Financial-Evidence-Graph-Reconciliation-Trace)",
+      "decision": "D-22,D-54",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D06-02",
+      "name": "维度成员快照、币种与时间粒度绑定（Dimension Binding）",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "V(DimensionBinding 9维度, 0/321 complete), P(支撑:24-标签工程/Skill-Cross-System-Data-Reconciliation/Skill-Financial-Evidence-Graph-Reconciliation-Trace)",
+      "decision": "D-22,D-54",
+      "evidence_grade": "SPEC-ONLY",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D06-03",
+      "name": "运行时语义一致性校验与跨版本口径回放对照",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "N(ch04-zhishi-bianma, book3), O(SEMANTIC-LAYER), P(支撑:08-知识图谱/12-ML基础/Skill-Ontology-Guided-Enterprise-Analytics-Feedback-Loop)",
+      "decision": "D-22,D-44",
+      "evidence_grade": "GAP",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D06-04",
+      "name": "K0–K8 来源准入、SHA-256 锚定、解析清洗与多模态隔离管线",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "V(K0-K8方案, 10,418 Candidate), C(FOUND-001), P(候选:08-知识图谱/09-DataAgent-LLM/wf-i-智能体工程…)",
+      "decision": "D-09,D-54,D-59",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D06-05",
+      "name": "知识候选双人审核原子发布链（`ReviewPacket v2` / Migration 128）",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "V(ReviewPacket v2, source-knowledge-review), P(支撑:08-知识图谱/09-DataAgent-LLM/Skill-Audit-Trail-Variance-Narrative-Generator)",
+      "decision": "D-09,D-54",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D06-06",
+      "name": "正式经营知识与方法库（版本、适用边界、行业采用关系、核验态）",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "S(knowledge/bases, playbook-store), C(B09), P(候选:08-知识图谱/09-DataAgent-LLM/Skill-GraphRAG-Knowledge-Enhanced-Retrieval…)",
+      "decision": "D-09,D-44,D-54",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D06-07",
+      "name": "经营经验候选池与四步分离晋级（候选→整理→验证→使用决定）",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "C(C-050..055), V(Experience层), N(book4-ch09), P(支撑:01-因果推断/08-知识图谱/Skill-Causal-Attribution-Bridge)",
+      "decision": "D-25,D-54,D-59",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D06-08",
+      "name": "按经营范围打标的专家经营记忆（支持切片、逻辑隔离、封存）",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "S(main/memory, recall-index-sqlite), C(memory-graph), P(支撑:16-智能体工程/14-用户分析/Skill-Long-Term-Preference-Memory…)",
+      "decision": "D-09,D-48,D-54",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D06-09",
+      "name": "本地 Hybrid RAG v4 与六路径检索（exact/struct/fts/vec/rrf/rerank）",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "S(2026-12-07 RAG spec), V(Stage3 六路径骨架), P(候选:08-知识图谱/Skill-GraphRAG-Knowledge-Enhanced-Retrieval/Skill-CausalRAG-Knowledge-Retrieval…)",
+      "decision": "D-54",
+      "evidence_grade": "SPEC-ONLY",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D06-10",
+      "name": "外部 MCP 知识库双形态索引、专家绑定覆盖与安全上下文注入",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "S(2026-12-01 MCP-KB-binding spec, NA-04), P(支撑:09-DataAgent-LLM/16-智能体工程/Skill-AgentRouter-KG-Guided)",
+      "decision": "D-53,D-54",
+      "evidence_grade": "SPEC-ONLY",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D06-11",
+      "name": "数据质量保障与按判断用途的证据充分性分级校验",
+      "domain": "",
+      "domain_code": "D06",
+      "sources": "V(requiredData gap), O(AGT-046), C(C-340..373), P(支撑:24-标签工程/23-运营财务/Skill-Cross-System-Data-Reconciliation…)",
+      "decision": "D-23",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D07-01",
+      "name": "按场景风险分级的四维独立复核引擎（权限/原证据/口径/同源）",
+      "domain": "",
+      "domain_code": "D07",
+      "sources": "O(AGT-005, ADR-0014, STG-06), C(MECH-01), P(支撑:21-合规决策/19-风控反欺诈/Skill-Compliance-ML-Risk-Scoring…)",
+      "decision": "D-46",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D07-02",
+      "name": "证据血缘追踪与「同源敞口」显式自动披露器",
+      "domain": "",
+      "domain_code": "D07",
+      "sources": "V(lineage-guard), C(FOUND-001), P(支撑:23-运营财务/09-DataAgent-LLM/Skill-Financial-Evidence-Graph-Reconciliation-Trace…)",
+      "decision": "D-46,D-59",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D07-03",
+      "name": "证伪门禁（Falsification Gate）与跨专业分歧记录（Conflict Record）",
+      "domain": "",
+      "domain_code": "D07",
+      "sources": "C(MECH-01, MECH-02, CAP-006 反例检索), P(支撑:01-因果推断/19-风控反欺诈/wf-e-review监控…)",
+      "decision": "D-23,D-46,D-59",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D07-04",
+      "name": "保障结论不可篡改守卫（禁任何 AI 或真人改写原 `HOLD/REJECT`）",
+      "domain": "",
+      "domain_code": "D07",
+      "sources": "O(ADR-0014), S(待加 ledger 守卫), P(支撑:21-合规决策/16-智能体工程/Skill-Agent-Safety-Guardrails)",
+      "decision": "D-47,D-51",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D07-05",
+      "name": "三类拦停分流器（外部红线硬拒 / 算账错先纠偏 / 敞口可承接）",
+      "domain": "",
+      "domain_code": "D07",
+      "sources": "O(AGT-005, STG-06), P(支撑:21-合规决策/19-风控反欺诈/wf-k-全域风险防御…)",
+      "decision": "D-47",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D07-06",
+      "name": "限定经营规则例外引擎（限对象/限期/限额/退出条件＋审计）",
+      "domain": "",
+      "domain_code": "D07",
+      "sources": "O(G1P-03), S(workspace-rules), P(支撑:21-合规决策/17-价格优化/Skill-Compliance-Scored-Guardrail-Orchestration…)",
+      "decision": "D-33,D-47",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D07-07",
+      "name": "真人「风险承接放行」签发、止损触发与事后强制补证监控",
+      "domain": "",
+      "domain_code": "D07",
+      "sources": "S(action-confirmations 待扩展), P(支撑:19-风控反欺诈/wf-k-全域风险防御/Skill-Compliance-Violation-Auto-Escalation)",
+      "decision": "D-47,D-52",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D07-08",
+      "name": "`收件` 四轨分轨决策包（红线拦停/审批例外/交班接责/信号复核）",
+      "domain": "",
+      "domain_code": "D07",
+      "sources": "S(main/inbox, reviews), V(ReviewPacket v2), P(支撑:10-MAS/wf-c-客服分诊/Skill-MAS-Customer-Service-Intelligent-Escalation)",
+      "decision": "D-52",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D07-09",
+      "name": "决策包强制超时升级路由（绝不静默通过、防聊天框混批）",
+      "domain": "",
+      "domain_code": "D07",
+      "sources": "S(notifications, attention), O(ENFORCEMENT), P(支撑:19-风控反欺诈/Skill-Chargeback-Alert-Preemption-Router)",
+      "decision": "D-38,D-52",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D07-10",
+      "name": "高频特批/高频风险承接自动触发独立治理审计机制",
+      "domain": "",
+      "domain_code": "D07",
+      "sources": "O(AGT-005), N(agent-field/af-discipline), P(支撑:09-DataAgent-LLM/21-合规决策/Skill-Audit-Trail-Variance-Narrative-Generator)",
+      "decision": "D-33,D-47",
+      "evidence_grade": "GAP",
+      "priority": "P2"
+    },
+    {
+      "capability_id": "D08-01",
+      "name": "双轨授权模型（个人委托 vs 企业委托）与即时撤权失效",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "S(identity-policy, approval-grants), O(AGT-050), P(场景:21-合规决策/Skill-Agent-Safety-Guardrails)",
+      "decision": "D-17,D-59",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D08-02",
+      "name": "L0–L4 五级行动控制分级与预授权参数白名单核验",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "O(ADR-0010), S(protected-effect-admission), P(支撑:21-合规决策/Skill-Compliant-Dynamic-Pricing-Guard/Skill-Amazon-ToS-Compliance-Guardrail)",
+      "decision": "D-18,D-56",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D08-03",
+      "name": "模型外 `Policy Gate`（`ALLOW / DENY / HOLD / NO_ACTION`）",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "O(ADR-0010, STG-07), S(tool-authorization), P(支撑:21-合规决策/16-智能体工程/Skill-Compliance-Scored-Guardrail-Orchestration…)",
+      "decision": "D-18,D-56",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D08-04",
+      "name": "跨事项组合约束校验（折扣叠加/累计额度/多动作联合底线）",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "S(deterministic-merger), O(GOC), P(支撑:17-价格优化/15-营销投放分析/wf-ac-因果定价决策…)",
+      "decision": "D-31,D-32",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D08-05",
+      "name": "分域权威受理与资源预留/消耗/释放账本（`REC-RESERVATION`）",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "O(ADR-0007, ENFORCEMENT), C(C-358)",
+      "decision": "D-19,D-42",
+      "evidence_grade": "DESIGN",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D08-06",
+      "name": "`Execution Broker` 独立 Service Identity 派发与幂等 `Outbox`",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "O(ADR-0010, FLOW-09 ServiceIdentity), S(mcp-audit), P(场景:16-智能体工程/Skill-Agent-Observability-Tracing)",
+      "decision": "D-42,D-56",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D08-07",
+      "name": "平行未受控写入口探测与该范围 L1 自动封顶守卫",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "S(待建 parallel-entry guard)",
+      "decision": "D-42,D-56,D-59",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D08-08",
+      "name": "外部结果未知态按经营影响受控中断＋停止与释资源分核",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "S(protected-effect-admission, session-channel), P(支撑:19-风控反欺诈/wf-k-全域风险防御/Skill-Compliance-Violation-Auto-Escalation)",
+      "decision": "D-40",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D08-09",
+      "name": "经营缺口统一核算与「先行补救」独立风险授权＋联合复核",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "S(待建 gap-remediation ledger), P(场景:21-合规决策/Skill-Chargeback-Dispute-Evidence-Scoring)",
+      "decision": "D-41",
+      "evidence_grade": "GAP",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D08-10",
+      "name": "能力登记七维独立事实治理与扩展市场官方源准入（Skills/MCP）",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "S(security/capability-registry*, evo-admission), P(支撑:16-智能体工程/10-MAS/wf-i-智能体工程…)",
+      "decision": "D-10,D-53",
+      "evidence_grade": "IMPL-GATE",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D08-11",
+      "name": "跨境商业连接器适配层（Shopify/Amazon/TikTok/Ads/ERP/WMS）与幂等回执适配",
+      "domain": "",
+      "domain_code": "D08",
+      "sources": "S(commerce-mcp-server, cloud-commerce), O(BVS数据契约), P(支撑:22-数据采集工程/18-物流履约/wf-j-独立站增长…)",
+      "decision": "D-56,D-59",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D09-01",
+      "name": "业务动作回执与经营对象真实状态双轨核验（回执≠现态）",
+      "domain": "",
+      "domain_code": "D09",
+      "sources": "O(STG-08, NoActionRecord), S(acceptance), P(支撑:23-运营财务/24-标签工程/Skill-Cross-System-Data-Reconciliation…)",
+      "decision": "D-28",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D09-02",
+      "name": "经营事项整体结果复核（对照原目标/约束/观察期与偏差记录）",
+      "domain": "",
+      "domain_code": "D09",
+      "sources": "S(成果页待扩复核视图), C(LENS-05), P(支撑:23-运营财务/00-项目管理/Skill-Agentic-PnL-Analyst…)",
+      "decision": "D-01,D-29",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D09-03",
+      "name": "经营结果独立核算（严禁由单一渠道报表直接顶替全盘利润）",
+      "domain": "",
+      "domain_code": "D09",
+      "sources": "O(AGT-040/041/003), C(C-351), P(支撑:23-运营财务/Skill-Agentic-PnL-Analyst/Skill-TwoLedger-Agentic-Cost-Reconciliation)",
+      "decision": "D-24",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D09-04",
+      "name": "有对照证据的增量贡献评估与「无法归因」诚实保留",
+      "domain": "",
+      "domain_code": "D09",
+      "sources": "O(AGT-035, FLOW-09 Dual-KPI), C(B07), P(候选:01-因果推断/02-A_B实验/Skill-Causal-Attribution-Bridge…)",
+      "decision": "D-24",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D09-05",
+      "name": "财务/绩效管理分摊单独记录（严禁与因果增量混账）",
+      "domain": "",
+      "domain_code": "D09",
+      "sources": "O(AGT-003/040), P(支撑:23-运营财务/18-物流履约/Skill-Logistics-Cost-PL-Attribution…)",
+      "decision": "D-24",
+      "evidence_grade": "GAP",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D09-06",
+      "name": "双向「经营承诺」独立业务对象与跨事项履约关联台账",
+      "domain": "",
+      "domain_code": "D09",
+      "sources": "O(AGT-015/037/043), P(支撑:04-供应链/18-物流履约/21-合规决策…)",
+      "decision": "D-35",
+      "evidence_grade": "GAP",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D09-07",
+      "name": "对外沟通权与经营承诺权分离（标准预授权 vs 非标复批）",
+      "domain": "",
+      "domain_code": "D09",
+      "sources": "S(tool-authorization 待扩承诺分级), P(场景:21-合规决策/11-AI人文)",
+      "decision": "D-36",
+      "evidence_grade": "GAP",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D09-08",
+      "name": "企业经营权利识别（索赔/保价/拒付举证）与行使时限监控",
+      "domain": "",
+      "domain_code": "D09",
+      "sources": "O(AGT-015/023/043), P(候选:19-风控反欺诈/23-运营财务/Skill-Chargeback-Dispute-Evidence-Scoring…)",
+      "decision": "D-37,D-38",
+      "evidence_grade": "GAP",
+      "priority": "P2"
+    },
+    {
+      "capability_id": "D09-09",
+      "name": "全链路血缘追踪（信号→知识调用→策略→执行→回执→复核）",
+      "domain": "",
+      "domain_code": "D09",
+      "sources": "V(KnowledgeCall trace), S(run-log, ledger-sqlite), P(支撑:09-DataAgent-LLM/23-运营财务/Skill-Agent-Observability-Tracing…)",
+      "decision": "D-01,D-28",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D09-10",
+      "name": "合规审计导出与历史决定在原口径/原证据下的完整重放",
+      "domain": "",
+      "domain_code": "D09",
+      "sources": "S(diagnostics/export, business-matter-codec), P(支撑:09-DataAgent-LLM/21-合规决策/Skill-Audit-Trail-Variance-Narrative-Generator…)",
+      "decision": "D-30,D-51",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D10-01",
+      "name": "Stitch SageOS 2.7 13 页壳层＋三级对象投影（事项→工单→会话）",
+      "domain": "",
+      "domain_code": "D10",
+      "sources": "S(stitch-27-surface-contract, 2026-12-14 spec)",
+      "decision": "D-49",
+      "evidence_grade": "IMPL-GATE",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D10-02",
+      "name": "企业权威控制面服务（托管云＋私有化双部署拓扑）",
+      "domain": "",
+      "domain_code": "D10",
+      "sources": "S(cloud-commerce-contracts, billing-accounts), N(pb-n7)",
+      "decision": "D-13,D-14,D-50",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D10-03",
+      "name": "端云双向增量同步、乐观锁与离线禁高危外部写守卫",
+      "domain": "",
+      "domain_code": "D10",
+      "sources": "S(local-system-admission, draft-custody)",
+      "decision": "D-13,D-50",
+      "evidence_grade": "GAP",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D10-04",
+      "name": "DSH `0.2.2-rc.5` 运行时适配、Seatbelt 沙盒与凭据仅写桥",
+      "domain": "",
+      "domain_code": "D10",
+      "sources": "S(2026-12-01 spec, ADR-0008), N(pb-n5c DSH解剖), P(场景:16-智能体工程/wf-i-智能体工程/Skill-Agent-Safety-Guardrails)",
+      "decision": "D-10,D-53",
+      "evidence_grade": "IMPL-GATE",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D10-05",
+      "name": "上下文工程、前缀缓存治理与模型能力感知路由（托管＋BYOK）",
+      "domain": "",
+      "domain_code": "D10",
+      "sources": "S(2026-11-22 spec, model-config), N(book4-ch02/08), P(支撑:09-DataAgent-LLM/16-智能体工程/Skill-AgentRouter-KG-Guided)",
+      "decision": "D-14",
+      "evidence_grade": "IMPL-PART",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D10-06",
+      "name": "统一产物交付工作台（文档/表格 Diff/图表预览/写回确认）",
+      "domain": "",
+      "domain_code": "D10",
+      "sources": "S(artifacts/*, edit-drafts/*, excel-diff/*), P(场景:09-DataAgent-LLM/Skill-Data-to-Dashboard-Multi-Agent-Visualization)",
+      "decision": "D-04,D-49",
+      "evidence_grade": "IMPL-GATE",
+      "priority": "P0"
+    },
+    {
+      "capability_id": "D10-07",
+      "name": "Agent 全链路可观测性、离线评测集与 Skill 盲测回归门禁",
+      "domain": "",
+      "domain_code": "D10",
+      "sources": "N(af-eval, book4-ch07), V(Stage3 120用例), C(blind-tests), P(支撑:16-智能体工程/02-A_B实验/Skill-Agent-Observability-Tracing…)",
+      "decision": "D-25,D-26,D-59",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D10-08",
+      "name": "三级产品化交付（行业预设包＋企业受控配置＋企业专属扩展）",
+      "domain": "",
+      "domain_code": "D10",
+      "sources": "S(evo-registry), N(product.json v5 四档), C(B01-B11), P(场景:00-项目管理/wf-i-智能体工程)",
+      "decision": "D-12,D-44",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    },
+    {
+      "capability_id": "D10-09",
+      "name": "单主线冷启动引导与 3 套标准首发行业包（增长/新品/新市场）",
+      "domain": "",
+      "domain_code": "D10",
+      "sources": "O(Shopify/FLOW-09试点章程), C(FLOW-02四席试点), P(支撑:06-增长模型/04-供应链/wf-d-选品扫描…)",
+      "decision": "D-57",
+      "evidence_grade": "DESIGN",
+      "priority": "P1"
+    }
+  ],
+  "value_streams": [
+    {
+      "stream_id": "BVS-01",
+      "type": "业务",
+      "name": "存量 GMV 增长（投/价/库联动）",
+      "lead_seat": "AGT-021/023（按渠道）",
+      "signal_to_outcome": "存量波动/目标信号 → 联合行动包复核",
+      "scenarios": "SCN-001/07/09/10/11/13/16/18",
+      "invariants": "组合折扣/预算/库存预留联合校验，完成 GMV＋贡献利润双核验。"
+    },
+    {
+      "stream_id": "BVS-02",
+      "type": "业务",
+      "name": "新品：需求证据到商业验证",
+      "lead_seat": "AGT-008 拓新",
+      "signal_to_outcome": "需求/竞品信号 → 继续/转向/停止结论",
+      "scenarios": "SCN-002/03/04/05/06/09/12/13",
+      "invariants": "实物/合规验证须由受控外部回执证明，文档不代替实物验收；过证伪门禁。"
+    },
+    {
+      "stream_id": "BVS-03",
+      "type": "业务",
+      "name": "供需：补货、采购与交付",
+      "lead_seat": "AGT-016 知量",
+      "signal_to_outcome": "预测/库存缺口信号 → 到货与可售对齐",
+      "scenarios": "SCN-006/07/08/10/14/16/17",
+      "invariants": "库存预留与采购承诺走分域权威受理与幂等 Outbox，核验实际到货。"
+    },
+    {
+      "stream_id": "BVS-04",
+      "type": "业务",
+      "name": "新市场、新渠道与合规上架",
+      "lead_seat": "AGT-024 拓域",
+      "signal_to_outcome": "新市场/新渠道意向 → 首单验证与移交",
+      "scenarios": "SCN-002/05/08/09/12/14/18",
+      "invariants": "闭合新市场五问（机会/路径/准入/首单对账/接续），禁未合规上架。"
+    },
+    {
+      "stream_id": "BVS-05",
+      "type": "业务",
+      "name": "客户旅程：服务、留存与复购",
+      "lead_seat": "AGT-034 续缘",
+      "signal_to_outcome": "客诉/流失/会员信号 → 解决与复购验证",
+      "scenarios": "SCN-002/12/13/14/15/16",
+      "invariants": "重大质量事件分流 `BVS-07`；客服沟通权与承诺权分离（D-36）。"
+    },
+    {
+      "stream_id": "BVS-06",
+      "type": "业务",
+      "name": "需求到数据产品与业务工具",
+      "lead_seat": "AGT-047 接桥",
+      "signal_to_outcome": "数据/工具需求 → 合格数据产品与工具上线",
+      "scenarios": "SCN-001/16/20",
+      "invariants": "`AGT-045` 锁口径、`AGT-046` 验质量、`AGT-050` 审安全，不替代业务授权。"
+    },
+    {
+      "stream_id": "BVS-07",
+      "type": "业务",
+      "name": "质量与账号重大事件处理",
+      "lead_seat": "AGT-018/027",
+      "signal_to_outcome": "重大质量/账号预警 → 止血/根因/恢复闭合",
+      "scenarios": "SCN-004/05/06/14/15/18",
+      "invariants": "唯一允许触发模型外 `Emergency Guard` 最小止血；恢复与赔偿必走完整 STG-07。"
+    },
+    {
+      "stream_id": "BVS-08",
+      "type": "业务",
+      "name": "经营复盘与组织能力更新",
+      "lead_seat": "AGT-001 衡远",
+      "signal_to_outcome": "周期复盘/重大偏差 → 资源与能力版本更新",
+      "scenarios": "SCN-001/03/16/17/19/20",
+      "invariants": "独立核算＋增量归因；长期策略与配额变更走版本化审批，无权时冻结。"
+    },
+    {
+      "stream_id": "BVS-09",
+      "type": "业务",
+      "name": "品牌资产经营（品效双层）",
+      "lead_seat": "AGT-029 立言",
+      "signal_to_outcome": "品牌认知/传播信号 → 品牌资产＋GMV 双复核",
+      "scenarios": "SCN-002/09/11/12/13",
+      "invariants": "长周期品牌资产指标不以单次点击/GMV 替代；同渠道动作共享 `correlation_id`。"
+    },
+    {
+      "stream_id": "CVS-01",
+      "type": "能力",
+      "name": "岗位与场景产品化",
+      "lead_seat": "AGT-004 知人",
+      "signal_to_outcome": "新职责/场景需求 → 可评估岗位五契约",
+      "scenarios": "SCN-019/20",
+      "invariants": "产出 Business/Skill/Runtime/Access/Assurance 五契约候选及 Soul/Role Playbook/Preset 输入草稿，不自动授执行权。"
+    },
+    {
+      "stream_id": "CVS-02",
+      "type": "能力",
+      "name": "知识与 Skill 供应",
+      "lead_seat": "AGT-048 积知",
+      "signal_to_outcome": "经验候选/外部资料 → 准入发布知识与 Skill",
+      "scenarios": "SCN-004/19/20",
+      "invariants": "执行 K0–K8 准入＋`ReviewPacket v2` 双人发布＋四步经验晋级。"
+    },
+    {
+      "stream_id": "CVS-03",
+      "type": "能力",
+      "name": "Tool、MCP 与 API 连接交付",
+      "lead_seat": "AGT-047 接桥",
+      "signal_to_outcome": "外部系统集成需求 → 兼容且受控连接器",
+      "scenarios": "SCN-020",
+      "invariants": "通过七维能力登记准入＋幂等与回执适配＋平行入口检测。"
+    },
+    {
+      "stream_id": "CVS-04",
+      "type": "能力",
+      "name": "Release、运行保障与持续改进",
+      "lead_seat": "AGT-049 稳行",
+      "signal_to_outcome": "变更/故障/评测反馈 → 不可变 Bundle 发布或隔离",
+      "scenarios": "SCN-020",
+      "invariants": "执行七态 `RoleReleaseBundle` 门禁，异常一键 `Quarantined` 与影子重验。"
+    }
+  ],
+  "standard_seats": [
+    "MGT-001",
+    "MGT-002",
+    "MGT-003",
+    "AGT-001",
+    "AGT-002",
+    "AGT-003",
+    "AGT-004",
+    "AGT-005",
+    "AGT-006",
+    "AGT-007",
+    "AGT-008",
+    "AGT-009",
+    "AGT-010",
+    "AGT-011",
+    "AGT-012",
+    "AGT-013",
+    "AGT-014",
+    "AGT-015",
+    "AGT-016",
+    "AGT-017",
+    "AGT-018",
+    "AGT-019",
+    "AGT-020",
+    "AGT-021",
+    "AGT-022",
+    "AGT-023",
+    "AGT-024",
+    "AGT-025",
+    "AGT-026",
+    "AGT-027",
+    "AGT-028",
+    "AGT-029",
+    "AGT-030",
+    "AGT-031",
+    "AGT-032",
+    "AGT-033",
+    "AGT-034",
+    "AGT-035",
+    "AGT-036",
+    "AGT-037",
+    "AGT-038",
+    "AGT-039",
+    "AGT-040",
+    "AGT-041",
+    "AGT-042",
+    "AGT-043",
+    "AGT-044",
+    "AGT-045",
+    "AGT-046",
+    "AGT-047",
+    "AGT-048",
+    "AGT-049",
+    "AGT-050"
+  ],
+  "first_chain_duty_slots": [
+    "SKILL-AGT-006-01",
+    "SKILL-AGT-006-02",
+    "SKILL-AGT-006-03",
+    "SKILL-AGT-023-01",
+    "SKILL-AGT-023-02",
+    "SKILL-AGT-023-03",
+    "SKILL-AGT-030-01",
+    "SKILL-AGT-030-02",
+    "SKILL-AGT-030-03"
+  ],
+  "cold_start_seat_counts": [
+    5,
+    5,
+    6
+  ]
+}
