@@ -17,6 +17,10 @@ def _uuid() -> str:
     return str(uuid4())
 
 
+# Enum choices mirrored into docs/api/workflow-runtime-state-mapping-v1.json (WP-10).
+GATE_RUN_STATUSES: tuple[str, ...] = ("pass", "warn", "fail", "running", "pending")
+
+
 class SkillSubmission(Base):
     __tablename__ = "skill_submissions"
 
@@ -95,6 +99,7 @@ class SkillRuleLedger(Base):
     disposition: Mapped[str] = mapped_column(String(20), default="UNRESOLVED")  # UNRESOLVED | MIGRATED | REWRITTEN | DROPPED
     destination_anchor: Mapped[str] = mapped_column(String(120), default="")
     reason: Mapped[str] = mapped_column(Text, default="")
+    evidence: Mapped[str] = mapped_column(Text, default="")  # WP-11: 改写证据文本（REWRITTEN 必填且不得降约束强度）
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=_utc_now, onupdate=_utc_now)
 
     submission = relationship("SkillSubmission", back_populates="rule_ledgers")

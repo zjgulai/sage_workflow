@@ -17,6 +17,26 @@ def _uuid() -> str:
     return str(uuid4())
 
 
+# Enum choices mirrored into docs/api/workflow-runtime-state-mapping-v1.json (WP-10).
+WORKFLOW_RUN_STATUSES: tuple[str, ...] = (
+    "draft",
+    "running",
+    "completed",
+    "failed",
+    "cancelled",
+    "unknown",
+)
+JOB_STATUSES: tuple[str, ...] = (
+    "pending",
+    "running",
+    "completed",
+    "failed",
+    "blocked",
+    "skipped",
+    "unknown",
+)
+
+
 class Workspace(Base):
     __tablename__ = "workspaces"
 
@@ -41,7 +61,7 @@ class WorkflowRun(Base):
     goal: Mapped[str] = mapped_column(Text, default="")
     status: Mapped[str] = mapped_column(
         String(20), default="draft"
-    )  # draft | running | completed | failed
+    )  # WORKFLOW_RUN_STATUSES: draft | running | completed | failed | cancelled | unknown
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_utc_now)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, default=_utc_now, onupdate=_utc_now
@@ -64,7 +84,7 @@ class Job(Base):
     skill_name: Mapped[str] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(
         String(20), default="pending"
-    )  # pending | running | completed | failed
+    )  # JOB_STATUSES: pending | running | completed | failed | blocked | skipped | unknown
     input_payload: Mapped[dict] = mapped_column(JSON, default=dict)
     output_payload: Mapped[dict] = mapped_column(JSON, default=dict)
     error_message: Mapped[str] = mapped_column(Text, default="")
@@ -139,3 +159,16 @@ class TeamMember(Base):
     user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id", ondelete="CASCADE"))
     role: Mapped[str] = mapped_column(String(20), default="member")  # admin | member | viewer
     joined_at: Mapped[datetime] = mapped_column(DateTime, default=_utc_now)
+
+
+class RunExecutionIdempotency(Base):
+    """Idempotency-Key store for POST /workspaces/runs/{run_id}/execute (WP-10)."""
+
+    __tablename__ = "run_execution_idempotency"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    idempotency_key: Mapped[str] = mapped_column(String(128), unique=True, index=True)
+    run_id: Mapped[str] = mapped_column(String(36), index=True)
+    request_fingerprint: Mapped[str] = mapped_column(String(64), default="")
+    response_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_utc_now)

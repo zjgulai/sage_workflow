@@ -1,16 +1,25 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import io
 import csv
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.config import get_settings
-from app.models.workspace import Workspace, WorkflowRun, Job, Report
+from app.models.workspace import (
+    JOB_STATUSES,
+    WORKFLOW_RUN_STATUSES,
+    Workspace,
+    WorkflowRun,
+    Job,
+    Report,
+    RunExecutionIdempotency,
+)
 from app.schemas.workspace import (
     WorkspaceCreate,
     WorkspaceUpdate,
@@ -20,6 +29,12 @@ from app.schemas.workspace import (
 )
 from app.services.routing import RoutingService
 from app.services.skill_sandbox import audit_skill as _audit_skill
+from app.services.state_mapping import (
+    derive_overall_state,
+    map_job_status,
+    map_run_status,
+    to_contract_run_ref,
+)
 
 router = APIRouter(prefix="/api/workspaces", tags=["Workspaces"])
 
@@ -207,18 +222,22 @@ def get_workflow_run(run_id: str, request: Request, db: Session = Depends(get_db
     if run.workspace:
         _assert_workspace_owner(run.workspace, request)
 
-    jobs = [
-        {
+    jobs = []
+    for j in run.jobs:
+        try:
+            job_contract_state = map_job_status(j.status)
+        except ValueError:
+            job_contract_state = "unknown"
+        jobs.append({
             "id": j.id,
             "skill_name": j.skill_name,
             "status": j.status,
+            "contract_state": job_contract_state,
             "input_payload": j.input_payload,
             "output_payload": j.output_payload,
             "error_message": j.error_message,
             "created_at": j.created_at.isoformat(),
-        }
-        for j in run.jobs
-    ]
+        })
 
     return {
         "success": True,
@@ -228,6 +247,8 @@ def get_workflow_run(run_id: str, request: Request, db: Session = Depends(get_db
             "template_id": run.template_id,
             "goal": run.goal,
             "status": run.status,
+            "contract_state": map_run_status(run.status),
+            "contract_run_ref": to_contract_run_ref(run.id),
             "created_at": run.created_at.isoformat(),
             "updated_at": run.updated_at.isoformat(),
             "jobs": jobs,
@@ -243,7 +264,7 @@ def update_run_status(
     db: Session = Depends(get_db),
 ):
     """Update workflow run status."""
-    valid_statuses = {"draft", "running", "completed", "failed"}
+    valid_statuses = set(WORKFLOW_RUN_STATUSES)
     if status not in valid_statuses:
         raise HTTPException(400, f"Invalid status. Must be one of: {valid_statuses}")
 
@@ -266,6 +287,41 @@ def update_run_status(
         updated_at=run.updated_at,
         job_count=len(run.jobs),
     ).model_dump(mode="json")
+    data["contract_run_ref"] = to_contract_run_ref(run.id)
+    data["contract_state"] = map_run_status(run.status)
+    return {"success": True, "data": data}
+
+
+@router.post("/runs/{run_id}/cancel", response_model=dict)
+def cancel_workflow_run(
+    run_id: str,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    """Controlled cancel: only draft/running runs may be cancelled; terminal states are 409."""
+    run = db.get(WorkflowRun, run_id)
+    if not run:
+        raise HTTPException(404, "WorkflowRun not found")
+    if run.workspace:
+        _assert_workspace_owner(run.workspace, request)
+    if run.status not in {"draft", "running"}:
+        raise HTTPException(409, f"WorkflowRun is already finalized: {run.status}")
+
+    run.status = "cancelled"
+    db.commit()
+    db.refresh(run)
+    data = WorkflowRunResponse(
+        id=run.id,
+        workspace_id=run.workspace_id,
+        template_id=run.template_id,
+        goal=run.goal,
+        status=run.status,
+        created_at=run.created_at,
+        updated_at=run.updated_at,
+        job_count=len(run.jobs),
+    ).model_dump(mode="json")
+    data["contract_run_ref"] = to_contract_run_ref(run.id)
+    data["contract_state"] = map_run_status(run.status)
     return {"success": True, "data": data}
 
 
@@ -274,6 +330,7 @@ def execute_workflow(
     run_id: str,
     request: Request,
     real: bool = Query(False, description="Use real script execution (default: simulated)"),
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
     db: Session = Depends(get_db),
 ):
     """Execute all jobs in a workflow run (simulated or real)."""
@@ -282,6 +339,18 @@ def execute_workflow(
         raise HTTPException(404, "WorkflowRun not found")
     if run.workspace:
         _assert_workspace_owner(run.workspace, request)
+
+    request_fingerprint = hashlib.sha256(f"{run_id}|real={bool(real)}".encode("utf-8")).hexdigest()
+    if idempotency_key:
+        record = (
+            db.query(RunExecutionIdempotency)
+            .filter(RunExecutionIdempotency.idempotency_key == idempotency_key)
+            .first()
+        )
+        if record is not None:
+            if record.run_id != run_id or record.request_fingerprint != request_fingerprint:
+                raise HTTPException(409, "Idempotency-Key already used with a different request")
+            return record.response_json
 
     # Set run to running
     run.status = "running"
@@ -395,10 +464,18 @@ def execute_workflow(
                 "error": "",
             })
 
-        # Determine overall status
+        # Determine overall status (unknown 不得被推成 succeeded/failed)
         blocking_count = sum(1 for r in results if r["status"] in {"failed", "blocked"})
+        unknown_count = sum(1 for r in results if r["status"] == "unknown")
         completed_count = sum(1 for r in results if r["status"] == "completed")
-        run.status = "failed" if blocking_count > 0 or completed_count == 0 else "completed"
+        if blocking_count > 0:
+            run.status = "failed"
+        elif unknown_count > 0:
+            run.status = "unknown"
+        elif completed_count == 0:
+            run.status = "failed"
+        else:
+            run.status = "completed"
 
     else:
         # ── SIMULATED EXECUTION (existing logic) ───────────────────
@@ -482,18 +559,41 @@ def execute_workflow(
         )
         db.add(report)
 
+    for r in results:
+        try:
+            r["contract_state"] = map_job_status(r["status"])
+        except ValueError:
+            r["contract_state"] = "unknown"
+    all_jobs = db.query(Job).filter(Job.workflow_run_id == run_id).all()
+    overall_contract_state = derive_overall_state(
+        map_job_status(j.status) for j in all_jobs if j.status in JOB_STATUSES
+    )
+
     db.commit()
     db.refresh(run)
 
-    return {
+    response_payload = {
         "success": True,
         "data": {
             "run_id": run.id,
+            "contract_run_ref": to_contract_run_ref(run.id),
+            "contract_state": overall_contract_state,
             "status": run.status,
             "execution_mode": execution_mode,
             "results": results,
         },
     }
+    if idempotency_key:
+        db.add(
+            RunExecutionIdempotency(
+                idempotency_key=idempotency_key,
+                run_id=run_id,
+                request_fingerprint=request_fingerprint,
+                response_json=copy.deepcopy(response_payload),
+            )
+        )
+        db.commit()
+    return response_payload
 
 
 @router.get("/security/audit/{skill_name}")

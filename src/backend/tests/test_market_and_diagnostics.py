@@ -125,8 +125,9 @@ def test_skill_runner_enforces_timeout(tmp_path: Path) -> None:
     )
     runner = SkillRunner(skills_root=str(skills_dir))
     res = runner.execute("slow-skill", {"x": 1}, timeout_seconds=0.15, enforce_registry=False)
-    assert res.status == "failed"
+    assert res.status == "unknown"
     assert "TimeoutError" in res.error
+    assert res.error_code == "operation-reconcile-required"
 
 
 def test_sanbao_market_v2_catalog_fields_present() -> None:

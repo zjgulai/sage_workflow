@@ -25,13 +25,14 @@ import yaml
 class ExecutionResult:
     """一次 Skill 脚本执行的结果。"""
     skill_name: str
-    status: str          # 'completed' | 'failed' | 'skipped' | 'pending' | 'blocked'
+    status: str          # 'completed' | 'failed' | 'unknown' | 'skipped' | 'pending' | 'blocked'
     exit_code: int = 0
     output: dict = field(default_factory=dict)
     error: str = ""
     duration_ms: float = 0.0
     source_module: str = ""
     policy_verdict: dict = field(default_factory=dict)
+    error_code: str = ""
 
     def to_dict(self) -> dict:
         payload = {
@@ -44,6 +45,8 @@ class ExecutionResult:
         }
         if self.policy_verdict:
             payload["policy_verdict"] = self.policy_verdict
+        if self.error_code:
+            payload["error_code"] = self.error_code
         return payload
 
 
@@ -569,13 +572,15 @@ class SkillRunner:
                 except concurrent.futures.TimeoutError:
                     pool.shutdown(wait=False, cancel_futures=True)
                     duration = (time.time() - t0) * 1000
+                    # 超时属于结果未知（可能已产生副作用），不得改判为 failed/skipped
                     return ExecutionResult(
                         skill_name=skill_name,
-                        status="failed",
+                        status="unknown",
                         error=f"TimeoutError: skill '{skill_name}' exceeded {timeout_seconds}s execution budget",
                         duration_ms=duration,
                         source_module=source,
                         policy_verdict=policy_verdict,
+                        error_code="operation-reconcile-required",
                     )
                 finally:
                     pool.shutdown(wait=False)
@@ -655,6 +660,29 @@ class SkillRunner:
 
     # ── 批量执行 ────────────────────────────────────────────────────
 
+    def _validate_typed_handoff(self, skill_name: str, handoff_output: dict) -> dict[str, Any] | None:
+        """Validate previous step output against next skill's input_schema (fail-closed).
+
+        Returns a policy_verdict-shaped rejection dict, or None when accepted.
+        """
+        entry = self._get_registry_entry(skill_name)
+        if not isinstance(entry, dict):
+            return None
+        contract = entry.get("contract") if isinstance(entry.get("contract"), dict) else {}
+        schema = contract.get("input_schema")
+        if not isinstance(schema, dict):
+            return None
+        self._ensure_path()
+        from skills._shared.json_schema_validator import UnsupportedSchemaError, validate_json_schema
+
+        try:
+            issues = validate_json_schema(handoff_output, schema)
+        except UnsupportedSchemaError as exc:
+            return {"gate": "typed_handoff", "reason": "unsupported_schema", "message": str(exc)[:300]}
+        if issues:
+            return {"gate": "typed_handoff", "reason": "input_contract_violation", "issues": issues[:5]}
+        return None
+
     def execute_chain(
         self,
         skill_names: list[str],
@@ -667,14 +695,34 @@ class SkillRunner:
         allow_network: bool = False,
         allow_side_effects: Optional[set[str]] = None,
     ) -> list[ExecutionResult]:
+        """按顺序执行一组 Skill (链式执行)，步骤之间走 typed handoff。
+
+        上一步 completed 的输出作为 handoff 传给下一步：在派发前用 fail-closed 的
+        JSON Schema 子集校验（未知关键字/远程 $ref 即拒），不符则本步不派发并落 policy_verdict。
         """
-        按顺序执行一组 Skill (链式执行)。
-        每个 Skill 的输出会作为下一个的输入。
-        """
-        results = []
-        current_input = input_data or {}
+        results: list[ExecutionResult] = []
+        current_input: dict = dict(input_data or {})
+        handoff: Optional[dict] = None
+        handoff_from: Optional[str] = None
 
         for name in skill_names:
+            if handoff is not None:
+                rejection = self._validate_typed_handoff(name, handoff)
+                if rejection is not None:
+                    results.append(
+                        ExecutionResult(
+                            skill_name=name,
+                            status="blocked",
+                            error=(
+                                f"Typed handoff blocked: output of '{handoff_from}' violates "
+                                f"input_schema for '{name}' ({rejection.get('reason')})"
+                            ),
+                            policy_verdict={**rejection, "from_skill": handoff_from},
+                        )
+                    )
+                    break
+                current_input = {**current_input, "handoff": {"from_skill": handoff_from, "output": handoff}}
+
             result = self.execute(
                 name,
                 current_input,
@@ -688,11 +736,11 @@ class SkillRunner:
             results.append(result)
 
             if result.status == "completed" and result.output:
-                current_input = {
-                    **current_input,
-                    "_previous_skill": name,
-                    "_previous_output": result.output,
-                }
+                handoff = result.output
+                handoff_from = name
+            else:
+                handoff = None
+                handoff_from = None
 
         return results
 
