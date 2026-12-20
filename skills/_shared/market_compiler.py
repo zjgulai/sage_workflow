@@ -22,6 +22,11 @@ from typing import Any
 
 import yaml
 
+from skills._shared.seller_sanitizer import (  # noqa: E402  # pyright: ignore[reportMissingImports]
+    sanitize_catalog_item,
+    sanitize_seller_text,
+)
+
 SKILL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 SKILL_INSTALL_PATH_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$")
 
@@ -251,7 +256,7 @@ def compile_self_contained_skill_md(skill_dir: Path) -> str:
 
     if len(assembled) > MAX_COMPILED_MD_CHARS:
         assembled = assembled[: MAX_COMPILED_MD_CHARS - 80].rstrip() + "\n\n> [已按 60K 字符上限截断]\n"
-    return assembled
+    return sanitize_seller_text(assembled)
 
 
 def collect_sanbao_bundle_files(skill_dir: Path) -> list[tuple[str, str]]:
@@ -495,7 +500,7 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
 
         declaration_sources = runtime.get("declaration_sources") if isinstance(runtime.get("declaration_sources"), dict) else {}
         required_policy_fields = ("allowed_tools", "risk_level", "side_effects", "approval_required", "network_access")
-        policy_classified = all(
+        policy_classified = isinstance(declaration_sources, dict) and all(
             declaration_sources.get(field) not in (None, "default_fail_closed")
             for field in required_policy_fields
         )
@@ -541,7 +546,10 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
                 "bundle_files": [rel for rel, _ in bundle_files],
                 "required_connectors": detect_required_connectors(fm, body),
                 "eval_badge": derive_eval_badge(typed_contract, policy_classified, routing_scores.get(skill_id)),
-                "min_sanbao_version": "1.0.0",
+                "min_sanbao_version": "0.2.6",
+                "declared_supply_state": "document_only" if is_workflow else ("candidate" if (bool(runtime.get("executable")) and typed_contract) else "preparing"),
+                "runtime_gate_state": "not_runnable" if is_workflow else "not_verified",
+                "store_registry_state": "not_registered",
                 "changelog": [
                     {
                         "version": str(fm.get("version") or "1.0.0"),
@@ -556,7 +564,7 @@ def build_market_catalog(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
                 ),
                 "expertBundleUrl": None,  # Track B（对端窗口后 PR），暂保留为空
             }
-        items.append(item)
+        items.append(sanitize_catalog_item(item))
 
     catalog_digest = hashlib.sha256("\n".join(source_hashes).encode("utf-8")).hexdigest()
     categories = sorted(

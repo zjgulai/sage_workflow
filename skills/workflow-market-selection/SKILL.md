@@ -28,29 +28,30 @@ when_not_to_use:
 ## 推进链路
 按顺序进入阶段；每阶段给出进入条件与交接物，完成后再进入下一阶段。
 
-### 阶段 1：`alibaba-amazon-market-intel` + `aliexpress-supplier-evaluator` + `amazon-prelaunch-competitor-teardown` + `amazon-prelaunch-demand-check` + `amazon-prelaunch-demand-mirror` + `amazon-prelaunch-margin-check` + `battlecard-library` + `cbec-bestseller-pattern-analyzer`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 1（市场情报与大盘判断）：`alibaba-amazon-market-intel` + `aliexpress-supplier-evaluator` + `amazon-prelaunch-competitor-teardown` + `amazon-prelaunch-demand-check` + `amazon-prelaunch-demand-mirror` + `amazon-prelaunch-margin-check` + `battlecard-library` + `cbec-bestseller-pattern-analyzer` + `cbec-category-sourcing-report`
+目标：宏观大盘分析、历史趋势、竞品对标与红海/蓝海机会初筛
+进入条件：经营需求已明确，业务参数已就位
+交接物：市场情报与大盘判断完成，交付物结构化归档
 
-### 阶段 2：`cbec-category-sourcing-report` + `cbec-customer-voice-analyzer` + `cbec-intelligence-radar` + `cbec-market-insight-selector` + `cbec-product-attribute-analyzer` + `cbec-scenario-product-scout` + `cbec-trend-timing-analyzer` + `company-research`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 2（选品机会与属性挖掘）：`cbec-customer-voice-analyzer` + `cbec-intelligence-radar` + `cbec-market-insight-selector` + `cbec-product-attribute-analyzer` + `cbec-scenario-product-scout` + `cbec-trend-timing-analyzer` + `company-research` + `competitor-deep-analysis`
+目标：品类机会挖掘、属性空白识别、热卖模式解码与爆款原型设计
+进入条件：前置阶段交付物已确认
+交接物：选品机会与属性挖掘完成，交付物结构化归档
 
-### 阶段 3：`competitor-deep-analysis` + `cross-border-product-selection` + `da-amazon-sorftime-research` + `da-voc-sentiment-analyzer` + `dropshipping-supplier-integrator` + `executive-briefing-kit` + `gtm-icp-profiler` + `market-scenario-modeler`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 3（消费者原声与需求验证）：`cross-border-product-selection` + `da-amazon-sorftime-research` + `da-voc-sentiment-analyzer` + `dropshipping-supplier-integrator` + `executive-briefing-kit` + `gtm-icp-profiler` + `market-scenario-modeler` + `market-signal-tracker`
+目标：跨平台用户原声分析、痛点提炼、情感分类与反向定制验证
+进入条件：前置阶段交付物已确认
+交接物：消费者原声与需求验证完成，交付物结构化归档
 
-### 阶段 4：`market-signal-tracker` + `market-viability-logic-auditor` + `org-structure-research` + `people-research` + `pp-competitor-intelligence` + `pp-jtbd-analyzer` + `pp-product-research-matrix` + `product-review-intelligence-collector`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 4（寻源比价与供应链评估）：`market-viability-logic-auditor` + `org-structure-research` + `people-research` + `pp-competitor-intelligence` + `pp-jtbd-analyzer` + `pp-product-research-matrix` + `product-review-intelligence-collector` + `product-supplier-sourcing`
+目标：1688/阿里寻源、供应商履约能力评估、阶梯成本测算与可行性报告
+进入条件：前置阶段交付物已确认
+交接物：寻源比价与供应链评估完成，交付物结构化归档
 
-### 阶段 5：`product-supplier-sourcing` + `research-brief-blueprint` + `review-analyst-agent` + `sales-negotiator` + `so-amazon-competitor-monitor` + `social-network-mapper` + `supplier-performance-manager` + `voc-single-post-intelligence-mining`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 6：`win-loss-dataset`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 5（上线前确定性核算与立项复核）：`research-brief-blueprint` + `review-analyst-agent` + `sales-negotiator` + `so-amazon-competitor-monitor` + `social-network-mapper` + `supplier-performance-manager` + `voc-single-post-intelligence-mining` + `win-loss-dataset`
+目标：头程运费核算、毛利保本测算、预算分配与立项决策卡复核
+进入条件：前置阶段交付物已确认
+交接物：上线前确定性核算与立项复核完成，交付物结构化归档
 
 ## 已可安装技能（lute skills/）
 - [✅ 已可安装] `alibaba-amazon-market-intel`

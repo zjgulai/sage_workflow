@@ -1,5 +1,5 @@
 {
-  "$schema": "preset-workflows.v1",
+  "$schema": "preset-workflows.v2",
   "description": "业务工作流预设定义：8 个场景家族 → 分类键映射到已安装技能与专家。",
   "generated_by": "scripts/build_presets.py",
   "workflows": [
@@ -84,7 +84,131 @@
         "MGT-002",
         "MGT-003"
       ],
-      "pending_supply_count": 49
+      "pending_supply_count": 49,
+      "internal_only": true,
+      "stages": [
+        {
+          "stageId": "market-intel",
+          "stageName": "市场情报与大盘判断",
+          "description": "宏观大盘分析、历史趋势、竞品对标与红海/蓝海机会初筛",
+          "targetSkills": [
+            "alibaba-amazon-market-intel",
+            "aliexpress-supplier-evaluator",
+            "amazon-prelaunch-competitor-teardown",
+            "amazon-prelaunch-demand-check",
+            "amazon-prelaunch-demand-mirror",
+            "amazon-prelaunch-margin-check",
+            "battlecard-library",
+            "cbec-bestseller-pattern-analyzer",
+            "cbec-category-sourcing-report"
+          ],
+          "enterConditions": [
+            "经营需求已明确，业务参数已就位"
+          ],
+          "handoffConditions": [
+            "市场情报与大盘判断完成，交付物结构化归档"
+          ],
+          "nextStageId": "product-selection",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "product-selection",
+          "stageName": "选品机会与属性挖掘",
+          "description": "品类机会挖掘、属性空白识别、热卖模式解码与爆款原型设计",
+          "targetSkills": [
+            "cbec-customer-voice-analyzer",
+            "cbec-intelligence-radar",
+            "cbec-market-insight-selector",
+            "cbec-product-attribute-analyzer",
+            "cbec-scenario-product-scout",
+            "cbec-trend-timing-analyzer",
+            "company-research",
+            "competitor-deep-analysis"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "选品机会与属性挖掘完成，交付物结构化归档"
+          ],
+          "nextStageId": "voc-validation",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "voc-validation",
+          "stageName": "消费者原声与需求验证",
+          "description": "跨平台用户原声分析、痛点提炼、情感分类与反向定制验证",
+          "targetSkills": [
+            "cross-border-product-selection",
+            "da-amazon-sorftime-research",
+            "da-voc-sentiment-analyzer",
+            "dropshipping-supplier-integrator",
+            "executive-briefing-kit",
+            "gtm-icp-profiler",
+            "market-scenario-modeler",
+            "market-signal-tracker"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "消费者原声与需求验证完成，交付物结构化归档"
+          ],
+          "nextStageId": "supplier-sourcing",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "supplier-sourcing",
+          "stageName": "寻源比价与供应链评估",
+          "description": "1688/阿里寻源、供应商履约能力评估、阶梯成本测算与可行性报告",
+          "targetSkills": [
+            "market-viability-logic-auditor",
+            "org-structure-research",
+            "people-research",
+            "pp-competitor-intelligence",
+            "pp-jtbd-analyzer",
+            "pp-product-research-matrix",
+            "product-review-intelligence-collector",
+            "product-supplier-sourcing"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "寻源比价与供应链评估完成，交付物结构化归档"
+          ],
+          "nextStageId": "prelaunch-feasibility",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "prelaunch-feasibility",
+          "stageName": "上线前确定性核算与立项复核",
+          "description": "头程运费核算、毛利保本测算、预算分配与立项决策卡复核",
+          "targetSkills": [
+            "research-brief-blueprint",
+            "review-analyst-agent",
+            "sales-negotiator",
+            "so-amazon-competitor-monitor",
+            "social-network-mapper",
+            "supplier-performance-manager",
+            "voc-single-post-intelligence-mining",
+            "win-loss-dataset"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "上线前确定性核算与立项复核完成，交付物结构化归档"
+          ],
+          "nextStageId": null,
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        }
+      ]
     },
     {
       "id": "wf-b-product",
@@ -121,7 +245,69 @@
         "AGT-044",
         "AGT-050"
       ],
-      "pending_supply_count": 17
+      "pending_supply_count": 17,
+      "internal_only": true,
+      "stages": [
+        {
+          "stageId": "product-design",
+          "stageName": "产品概念与卖点提炼",
+          "description": "AI 辅助产品概念定形、技术包 (Tech Pack) 生成与卖点矩阵构建",
+          "targetSkills": [
+            "amazon-prelaunch-listing-builder",
+            "amazon-prelaunch-trend-scout",
+            "cbec-ai-product-designer",
+            "cbec-amazon-listing-expert"
+          ],
+          "enterConditions": [
+            "经营需求已明确，业务参数已就位"
+          ],
+          "handoffConditions": [
+            "产品概念与卖点提炼完成，交付物结构化归档"
+          ],
+          "nextStageId": "listing-creation",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "listing-creation",
+          "stageName": "多渠道 Listing 架构与文案生成",
+          "description": "Amazon/Shopify 等渠道 Listing 标题、五点、A+ 及关键词埋设",
+          "targetSkills": [
+            "cbec-logo-designer",
+            "cbec-tech-pack-generator",
+            "ecommerce-gdpr-compliance",
+            "higgsfield-guide"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "多渠道 Listing 架构与文案生成完成，交付物结构化归档"
+          ],
+          "nextStageId": "visual-and-compliance",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "visual-and-compliance",
+          "stageName": "主图视觉与合规校验",
+          "description": "主图场景图规划、多语言本地化检查与平台合规红线核验",
+          "targetSkills": [
+            "so-amazon-listing-optimizer",
+            "so-multi-platform-listing-generator",
+            "video-prompt-guide"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "主图视觉与合规校验完成，交付物结构化归档"
+          ],
+          "nextStageId": null,
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        }
+      ]
     },
     {
       "id": "wf-c-content-brand",
@@ -180,7 +366,90 @@
         "AGT-044",
         "MGT-003"
       ],
-      "pending_supply_count": 37
+      "pending_supply_count": 37,
+      "internal_only": true,
+      "stages": [
+        {
+          "stageId": "brand-voice",
+          "stageName": "品牌调性与叙事定位",
+          "description": "品牌语调提取、核心故事线梳理、词表建立与定位统一",
+          "targetSkills": [
+            "bm-brand-voice-extractor",
+            "bm-marketing-content-suite",
+            "bm-viral-video-analyzer",
+            "brand-governance-os",
+            "brand-measurement-dashboard",
+            "brand-narrative-playbook",
+            "case-studies",
+            "co-marketing",
+            "co-marketing-governance",
+            "content-strategy",
+            "crisis-playbooks"
+          ],
+          "enterConditions": [
+            "经营需求已明确，业务参数已就位"
+          ],
+          "handoffConditions": [
+            "品牌调性与叙事定位完成，交付物结构化归档"
+          ],
+          "nextStageId": "creative-content",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "creative-content",
+          "stageName": "多渠道内容生产与营销套件",
+          "description": "社媒营销文案、病毒视频分析、网红合作指南与博客内容生成",
+          "targetSkills": [
+            "da-social-sentiment-tracker",
+            "editorial-ops",
+            "experience-system-blueprint",
+            "influencer-campaign-manager",
+            "influencer-marketing",
+            "joint-solution-blueprint",
+            "marketing-ideas",
+            "marketing-psychology",
+            "media-database",
+            "messaging-frameworks",
+            "mkt-copywriting"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "多渠道内容生产与营销套件完成，交付物结构化归档"
+          ],
+          "nextStageId": "content-guardrail",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "content-guardrail",
+          "stageName": "内容合规与侵权护栏",
+          "description": "广告法与知识产权初筛、敏感词检测、声誉风险预防与质量复核",
+          "targetSkills": [
+            "mkt-social-content",
+            "partner-ecosystem-map",
+            "partner-revenue-desk",
+            "social-media-content-creator",
+            "storytelling",
+            "thought-leadership",
+            "vibe-marketing",
+            "webinars",
+            "whitepapers",
+            "xiaohongshu-content-creator"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "内容合规与侵权护栏完成，交付物结构化归档"
+          ],
+          "nextStageId": null,
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        }
+      ]
     },
     {
       "id": "wf-d-traffic",
@@ -233,7 +502,82 @@
         "AGT-038",
         "AGT-041"
       ],
-      "pending_supply_count": 24
+      "pending_supply_count": 24,
+      "internal_only": true,
+      "stages": [
+        {
+          "stageId": "attribution-audit",
+          "stageName": "流量渠道与归因现状审计",
+          "description": "全渠道归因模型对齐、流量泄漏点排查与基线转化率核验",
+          "targetSkills": [
+            "ab-test-setup",
+            "amazon-prelaunch-ad-budget",
+            "attribution",
+            "cbec-etsy-seo-optimizer",
+            "google-shopping-feed-optimizer",
+            "gtm-outreach-automation",
+            "lifecycle-marketing-automator",
+            "marketing-roas-analyzer"
+          ],
+          "enterConditions": [
+            "经营需求已明确，业务参数已就位"
+          ],
+          "handoffConditions": [
+            "流量渠道与归因现状审计完成，交付物结构化归档"
+          ],
+          "nextStageId": "ad-campaign-design",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "ad-campaign-design",
+          "stageName": "广告架构与投放预算规划",
+          "description": "PPC 广告架构搭设、出价阶梯策略、预热预算规划与测款计划",
+          "targetSkills": [
+            "mkt-ad-creative",
+            "mkt-cold-email",
+            "mkt-email-sequence",
+            "mkt-paid-ads",
+            "programmatic-seo-strategist",
+            "seo-competitor-analyzer",
+            "seo-content-optimizer",
+            "seo-geo-optimizer"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "广告架构与投放预算规划完成，交付物结构化归档"
+          ],
+          "nextStageId": "ab-testing-optimization",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "ab-testing-optimization",
+          "stageName": "A/B 实验与流量漏斗调优",
+          "description": "变体实验设计、落地页跳出率优化、漏斗转化提效与增量复核",
+          "targetSkills": [
+            "seo-keyword-research",
+            "seo-main-hub",
+            "seo-multilingual",
+            "seo-technical-audit",
+            "seo-writing",
+            "serp-ranking-analyzer",
+            "so-amazon-ppc-analyzer",
+            "tiktok-ads-strategy"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "A/B 实验与流量漏斗调优完成，交付物结构化归档"
+          ],
+          "nextStageId": null,
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        }
+      ]
     },
     {
       "id": "wf-e-sales",
@@ -295,7 +639,86 @@
         "AGT-050",
         "MGT-002"
       ],
-      "pending_supply_count": 30
+      "pending_supply_count": 30,
+      "internal_only": true,
+      "stages": [
+        {
+          "stageId": "conversion-audit",
+          "stageName": "转化漏斗与结账路径诊断",
+          "description": "Shopify/Amazon 页面转化瓶颈识别、结账流失点诊断与加载提速",
+          "targetSkills": [
+            "b2b-payment-terms-optimizer",
+            "buy-now-pay-later-setup",
+            "campaign-planning",
+            "cart-abandonment-recovery",
+            "channel-integration",
+            "chargeback-dispute-manager",
+            "checkout-flow-optimizer",
+            "coupon-discount-manager",
+            "discount-promotion-engine",
+            "dynamic-pricing-engine"
+          ],
+          "enterConditions": [
+            "经营需求已明确，业务参数已就位"
+          ],
+          "handoffConditions": [
+            "转化漏斗与结账路径诊断完成，交付物结构化归档"
+          ],
+          "nextStageId": "pricing-promotion",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "pricing-promotion",
+          "stageName": "定价弹性与促销组合设计",
+          "description": "动态定价策略、限时折扣、加购搭售与阶梯满减方案",
+          "targetSkills": [
+            "ecom-promo-analysis",
+            "freemium-upgrade-optimizer",
+            "helpdesk-order-integration",
+            "invoice-generator",
+            "loyalty-points-designer",
+            "mkt-cro-optimization",
+            "mkt-launch-strategy",
+            "mkt-main-hub",
+            "multi-currency-checkout"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "定价弹性与促销组合设计完成，交付物结构化归档"
+          ],
+          "nextStageId": "payment-checkout",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "payment-checkout",
+          "stageName": "支付方式与信用条款优化",
+          "description": "B2B 账期设置、先买后付 (BNPL) 接入与本地支付偏好适配",
+          "targetSkills": [
+            "payment-fraud-detector",
+            "product-launch-planner",
+            "product-marketing-brief",
+            "product-marketing-context",
+            "referral-program-builder",
+            "review-request-automator",
+            "seasonal-campaign-automator",
+            "social-commerce-sync",
+            "tiktok-shop-setup"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "支付方式与信用条款优化完成，交付物结构化归档"
+          ],
+          "nextStageId": null,
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        }
+      ]
     },
     {
       "id": "wf-f-fulfillment",
@@ -327,7 +750,52 @@
         "AGT-042",
         "AGT-045"
       ],
-      "pending_supply_count": 12
+      "pending_supply_count": 12,
+      "internal_only": true,
+      "stages": [
+        {
+          "stageId": "inventory-planning",
+          "stageName": "多仓多渠道库存对齐",
+          "description": "多仓订单路由、全渠道库存同步与缺货安全阈值预警",
+          "targetSkills": [
+            "multi-location-order-router",
+            "multichannel-inventory-sync",
+            "return-policy-designer",
+            "returns-exchange-automator",
+            "sales-tax-vat-automator"
+          ],
+          "enterConditions": [
+            "经营需求已明确，业务参数已就位"
+          ],
+          "handoffConditions": [
+            "多仓多渠道库存对齐完成，交付物结构化归档"
+          ],
+          "nextStageId": "post-purchase-care",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "post-purchase-care",
+          "stageName": "退换货政策与售后逆向履约",
+          "description": "退换货政策体验优化、逆向物流成本管控与客诉根因闭环",
+          "targetSkills": [
+            "scm-inventory-forecaster",
+            "scm-logistics-optimizer",
+            "scm-main-hub",
+            "tariff-search",
+            "warehouse-fulfillment-workflow"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "退换货政策与售后逆向履约完成，交付物结构化归档"
+          ],
+          "nextStageId": null,
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        }
+      ]
     },
     {
       "id": "wf-g-insight",
@@ -375,7 +843,75 @@
         "AGT-046",
         "MGT-001"
       ],
-      "pending_supply_count": 25
+      "pending_supply_count": 25,
+      "internal_only": true,
+      "stages": [
+        {
+          "stageId": "metrics-alignment",
+          "stageName": "经营指标对齐与数据沉淀",
+          "description": "核心北极星指标清洗、数据看板构建与统一数据字典映射",
+          "targetSkills": [
+            "analytics",
+            "cbec-product-data-analyzer",
+            "customer-ltv-calculator",
+            "customer-retention-automator",
+            "customer-rfm-analyzer",
+            "customer-winback-automator"
+          ],
+          "enterConditions": [
+            "经营需求已明确，业务参数已就位"
+          ],
+          "handoffConditions": [
+            "经营指标对齐与数据沉淀完成，交付物结构化归档"
+          ],
+          "nextStageId": "customer-ltv-analysis",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "customer-ltv-analysis",
+          "stageName": "客户终身价值与留存分析",
+          "description": "LTV 测算、RFM 用户分层、流失预警与复购模型诊断",
+          "targetSkills": [
+            "da-ecommerce-ml-modeling-advisor",
+            "dcf-valuation",
+            "ecom-csv-processor",
+            "ecom-daily-report",
+            "ecom-main-hub",
+            "ecom-monthly-review"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "客户终身价值与留存分析完成，交付物结构化归档"
+          ],
+          "nextStageId": "decision-reporting",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "decision-reporting",
+          "stageName": "经营复盘与管理决策支持",
+          "description": "多维异常归因、跨期复盘简报制作与增长假设验证",
+          "targetSkills": [
+            "ecom-platform-price-monitor",
+            "ecom-quarterly-strategy",
+            "insights-repository-kit",
+            "participant-operations-hub",
+            "so-ecommerce-price-monitor"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "经营复盘与管理决策支持完成，交付物结构化归档"
+          ],
+          "nextStageId": null,
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        }
+      ]
     },
     {
       "id": "wf-h-enable",
@@ -423,7 +959,64 @@
         "AGT-048",
         "AGT-050"
       ],
-      "pending_supply_count": 30
+      "pending_supply_count": 30,
+      "internal_only": true,
+      "stages": [
+        {
+          "stageId": "toolchain-bootstrap",
+          "stageName": "AI 与自动化工具链接入",
+          "description": "MCP 工具链配置、基础能力登记与知识库结构化抽取",
+          "targetSkills": [
+            "accio-mcp-cli",
+            "com-knowledge-extractor",
+            "create-website",
+            "data-web-scrapy-designer",
+            "doc-coauthoring",
+            "file-history-manager",
+            "gmail-assistant",
+            "internal-comms",
+            "kee-anchor-based-text-splitter",
+            "kee-knowledge-similarity-analyzer",
+            "kee-mece-knowledge-extractor"
+          ],
+          "enterConditions": [
+            "经营需求已明确，业务参数已就位"
+          ],
+          "handoffConditions": [
+            "AI 与自动化工具链接入完成，交付物结构化归档"
+          ],
+          "nextStageId": "team-sop-enablement",
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        },
+        {
+          "stageId": "team-sop-enablement",
+          "stageName": "组织协作 SOP 与数字员工赋能",
+          "description": "团队协作工作流下发、数字员工席位装配与提示词标准库维护",
+          "targetSkills": [
+            "kee-semantic-bucketer",
+            "kee-semantic-density-analyzer",
+            "kee-semantic-document-chunker",
+            "kee-taxonomy-normalizer",
+            "lute-llm-tech-research",
+            "lute-skills-creator",
+            "lute-skills-doctor",
+            "lute-skills-eval",
+            "lute-skills-manage",
+            "lute-skills-opt",
+            "self-improvement"
+          ],
+          "enterConditions": [
+            "前置阶段交付物已确认"
+          ],
+          "handoffConditions": [
+            "组织协作 SOP 与数字员工赋能完成，交付物结构化归档"
+          ],
+          "nextStageId": null,
+          "timeoutPolicy": "stage_default_timeout_300s",
+          "stopCondition": "explicit_user_cancellation_or_verification_failure"
+        }
+      ]
     }
   ]
 }

@@ -28,29 +28,20 @@ when_not_to_use:
 ## 推进链路
 按顺序进入阶段；每阶段给出进入条件与交接物，完成后再进入下一阶段。
 
-### 阶段 1：`amazon-prelaunch-listing-builder` + `amazon-prelaunch-trend-scout`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 1（产品概念与卖点提炼）：`amazon-prelaunch-listing-builder` + `amazon-prelaunch-trend-scout` + `cbec-ai-product-designer` + `cbec-amazon-listing-expert`
+目标：AI 辅助产品概念定形、技术包 (Tech Pack) 生成与卖点矩阵构建
+进入条件：经营需求已明确，业务参数已就位
+交接物：产品概念与卖点提炼完成，交付物结构化归档
 
-### 阶段 2：`cbec-ai-product-designer` + `cbec-amazon-listing-expert`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 2（多渠道 Listing 架构与文案生成）：`cbec-logo-designer` + `cbec-tech-pack-generator` + `ecommerce-gdpr-compliance` + `higgsfield-guide`
+目标：Amazon/Shopify 等渠道 Listing 标题、五点、A+ 及关键词埋设
+进入条件：前置阶段交付物已确认
+交接物：多渠道 Listing 架构与文案生成完成，交付物结构化归档
 
-### 阶段 3：`cbec-logo-designer` + `cbec-tech-pack-generator`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 4：`ecommerce-gdpr-compliance` + `higgsfield-guide`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 5：`so-amazon-listing-optimizer` + `so-multi-platform-listing-generator`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 6：`video-prompt-guide`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 3（主图视觉与合规校验）：`so-amazon-listing-optimizer` + `so-multi-platform-listing-generator` + `video-prompt-guide`
+目标：主图场景图规划、多语言本地化检查与平台合规红线核验
+进入条件：前置阶段交付物已确认
+交接物：主图视觉与合规校验完成，交付物结构化归档
 
 ## 已可安装技能（lute skills/）
 - [✅ 已可安装] `amazon-prelaunch-listing-builder`

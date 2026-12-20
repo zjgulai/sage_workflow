@@ -28,25 +28,15 @@ when_not_to_use:
 ## 推进链路
 按顺序进入阶段；每阶段给出进入条件与交接物，完成后再进入下一阶段。
 
-### 阶段 1：`multi-location-order-router` + `multichannel-inventory-sync`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 1（多仓多渠道库存对齐）：`multi-location-order-router` + `multichannel-inventory-sync` + `return-policy-designer` + `returns-exchange-automator` + `sales-tax-vat-automator`
+目标：多仓订单路由、全渠道库存同步与缺货安全阈值预警
+进入条件：经营需求已明确，业务参数已就位
+交接物：多仓多渠道库存对齐完成，交付物结构化归档
 
-### 阶段 2：`return-policy-designer` + `returns-exchange-automator`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 3：`sales-tax-vat-automator` + `scm-inventory-forecaster`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 4：`scm-logistics-optimizer` + `scm-main-hub`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 5：`tariff-search` + `warehouse-fulfillment-workflow`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 2（退换货政策与售后逆向履约）：`scm-inventory-forecaster` + `scm-logistics-optimizer` + `scm-main-hub` + `tariff-search` + `warehouse-fulfillment-workflow`
+目标：退换货政策体验优化、逆向物流成本管控与客诉根因闭环
+进入条件：前置阶段交付物已确认
+交接物：退换货政策与售后逆向履约完成，交付物结构化归档
 
 ## 已可安装技能（lute skills/）
 - [✅ 已可安装] `multi-location-order-router`

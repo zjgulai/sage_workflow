@@ -28,29 +28,20 @@ when_not_to_use:
 ## 推进链路
 按顺序进入阶段；每阶段给出进入条件与交接物，完成后再进入下一阶段。
 
-### 阶段 1：`b2b-payment-terms-optimizer` + `buy-now-pay-later-setup` + `campaign-planning` + `cart-abandonment-recovery` + `channel-integration`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 1（转化漏斗与结账路径诊断）：`b2b-payment-terms-optimizer` + `buy-now-pay-later-setup` + `campaign-planning` + `cart-abandonment-recovery` + `channel-integration` + `chargeback-dispute-manager` + `checkout-flow-optimizer` + `coupon-discount-manager` + `discount-promotion-engine` + `dynamic-pricing-engine`
+目标：Shopify/Amazon 页面转化瓶颈识别、结账流失点诊断与加载提速
+进入条件：经营需求已明确，业务参数已就位
+交接物：转化漏斗与结账路径诊断完成，交付物结构化归档
 
-### 阶段 2：`chargeback-dispute-manager` + `checkout-flow-optimizer` + `coupon-discount-manager` + `discount-promotion-engine` + `dynamic-pricing-engine`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 2（定价弹性与促销组合设计）：`ecom-promo-analysis` + `freemium-upgrade-optimizer` + `helpdesk-order-integration` + `invoice-generator` + `loyalty-points-designer` + `mkt-cro-optimization` + `mkt-launch-strategy` + `mkt-main-hub` + `multi-currency-checkout`
+目标：动态定价策略、限时折扣、加购搭售与阶梯满减方案
+进入条件：前置阶段交付物已确认
+交接物：定价弹性与促销组合设计完成，交付物结构化归档
 
-### 阶段 3：`ecom-promo-analysis` + `freemium-upgrade-optimizer` + `helpdesk-order-integration` + `invoice-generator` + `loyalty-points-designer`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 4：`mkt-cro-optimization` + `mkt-launch-strategy` + `mkt-main-hub` + `multi-currency-checkout` + `payment-fraud-detector`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 5：`product-launch-planner` + `product-marketing-brief` + `product-marketing-context` + `referral-program-builder` + `review-request-automator`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 6：`seasonal-campaign-automator` + `social-commerce-sync` + `tiktok-shop-setup`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 3（支付方式与信用条款优化）：`payment-fraud-detector` + `product-launch-planner` + `product-marketing-brief` + `product-marketing-context` + `referral-program-builder` + `review-request-automator` + `seasonal-campaign-automator` + `social-commerce-sync` + `tiktok-shop-setup`
+目标：B2B 账期设置、先买后付 (BNPL) 接入与本地支付偏好适配
+进入条件：前置阶段交付物已确认
+交接物：支付方式与信用条款优化完成，交付物结构化归档
 
 ## 已可安装技能（lute skills/）
 - [✅ 已可安装] `b2b-payment-terms-optimizer`

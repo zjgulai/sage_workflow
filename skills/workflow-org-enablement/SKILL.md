@@ -28,29 +28,15 @@ when_not_to_use:
 ## 推进链路
 按顺序进入阶段；每阶段给出进入条件与交接物，完成后再进入下一阶段。
 
-### 阶段 1：`accio-mcp-cli` + `com-knowledge-extractor` + `create-website` + `data-web-scrapy-designer`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 1（AI 与自动化工具链接入）：`accio-mcp-cli` + `com-knowledge-extractor` + `create-website` + `data-web-scrapy-designer` + `doc-coauthoring` + `file-history-manager` + `gmail-assistant` + `internal-comms` + `kee-anchor-based-text-splitter` + `kee-knowledge-similarity-analyzer` + `kee-mece-knowledge-extractor`
+目标：MCP 工具链配置、基础能力登记与知识库结构化抽取
+进入条件：经营需求已明确，业务参数已就位
+交接物：AI 与自动化工具链接入完成，交付物结构化归档
 
-### 阶段 2：`doc-coauthoring` + `file-history-manager` + `gmail-assistant` + `internal-comms`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 3：`kee-anchor-based-text-splitter` + `kee-knowledge-similarity-analyzer` + `kee-mece-knowledge-extractor` + `kee-semantic-bucketer`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 4：`kee-semantic-density-analyzer` + `kee-semantic-document-chunker` + `kee-taxonomy-normalizer` + `lute-llm-tech-research`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 5：`lute-skills-creator` + `lute-skills-doctor` + `lute-skills-eval` + `lute-skills-manage`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 6：`lute-skills-opt` + `self-improvement`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 2（组织协作 SOP 与数字员工赋能）：`kee-semantic-bucketer` + `kee-semantic-density-analyzer` + `kee-semantic-document-chunker` + `kee-taxonomy-normalizer` + `lute-llm-tech-research` + `lute-skills-creator` + `lute-skills-doctor` + `lute-skills-eval` + `lute-skills-manage` + `lute-skills-opt` + `self-improvement`
+目标：团队协作工作流下发、数字员工席位装配与提示词标准库维护
+进入条件：前置阶段交付物已确认
+交接物：组织协作 SOP 与数字员工赋能完成，交付物结构化归档
 
 ## 已可安装技能（lute skills/）
 - [✅ 已可安装] `accio-mcp-cli`

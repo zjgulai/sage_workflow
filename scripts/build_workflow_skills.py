@@ -92,18 +92,33 @@ def _render_skill(wf: dict, installable: set[str]) -> str:
     body_parts.append("## 推进链路")
     body_parts.append("按顺序进入阶段；每阶段给出进入条件与交接物，完成后再进入下一阶段。")
     body_parts.append("")
-    # deterministic stage list: member skills chunked into ~equal groups
-    n_members = len(members)
-    stage_size = max(1, n_members // 5 or 1)
-    for i in range(0, n_members, stage_size):
-        stage_num = i // stage_size + 1
-        chunk = members[i : i + stage_size]
-        body_parts.append(f"### 阶段 {stage_num}：{' + '.join(f'`{m}`' for m in chunk)}")
-        body_parts.append(
-            f"进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。"
-        )
-        body_parts.append(f"交接物：本阶段各技能输出汇总，作为下阶段输入。")
-        body_parts.append("")
+    # stage list from workflows.json stages (WP-09) or fallback chunking
+    stages = wf.get("stages") or []
+    if stages:
+        for i, st in enumerate(stages, 1):
+            s_name = st.get("stageName", f"阶段 {i}")
+            target_skills = st.get("targetSkills") or []
+            enter_conds = "；".join(st.get("enterConditions") or ["上一阶段交付确认"])
+            handoff_conds = "；".join(st.get("handoffConditions") or ["本阶段各技能输出汇总"])
+            skills_fmt = " + ".join(f"`{m}`" for m in target_skills) if target_skills else "（该阶段无直接成员技能）"
+            body_parts.append(f"### 阶段 {i}（{s_name}）：{skills_fmt}")
+            if st.get("description"):
+                body_parts.append(f"目标：{st['description']}")
+            body_parts.append(f"进入条件：{enter_conds}")
+            body_parts.append(f"交接物：{handoff_conds}")
+            body_parts.append("")
+    else:
+        n_members = len(members)
+        stage_size = max(1, n_members // 5 or 1)
+        for i in range(0, n_members, stage_size):
+            stage_num = i // stage_size + 1
+            chunk = members[i : i + stage_size]
+            body_parts.append(f"### 阶段 {stage_num}：{' + '.join(f'`{m}`' for m in chunk)}")
+            body_parts.append(
+                f"进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。"
+            )
+            body_parts.append(f"交接物：本阶段各技能输出汇总，作为下阶段输入。")
+            body_parts.append("")
     body_parts.append("## 已可安装技能（lute skills/）")
     body_parts.append(_member_line(members, installable))
     body_parts.append("")

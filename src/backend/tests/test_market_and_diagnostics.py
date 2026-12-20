@@ -179,7 +179,7 @@ def test_sanbao_market_v2_expert_bundle_contract() -> None:
     assert isinstance(payload["required_connectors"], list)
     repo_root = Path(__file__).resolve().parents[3]
     preset_rows = json.loads((repo_root / "presets" / "preset-skills.json").read_text(encoding="utf-8"))["presets"]
-    preset = next(row for row in preset_rows if row["expert_id"] == expert_id)
+    preset = next(row for row in preset_rows if row["expert_id"] == expert_id or row.get("title") == expert_id)
     soul = payload["expert"].get("soul") or {}
     assert soul["title"] == preset["title"]
     assert soul["expert_title"] == preset["expert_title"]

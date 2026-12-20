@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.0",
+  "source_contract": "sage-d04-05-seller-sanitization-v1",
+  "source_sha256": "a1e4c678b8af9764df7f78f8f913a92a2b6b88e81add3de0b1a32b500bb54c01",
+  "rule_count": 18,
+  "rules": [
+    {
+      "rule_id": "RULE-STORE-ROUTE-CODE",
+      "category": "internal_route_and_domain",
+      "pattern": "\\bST-0[1-6]\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示 5 大公开导航支柱业务名称（发现目录 / 试用与远程 / 我的能力 / 缺口反馈 / 控制台）。"
+    },
+    {
+      "rule_id": "RULE-DOMAIN-CODE",
+      "category": "internal_route_and_domain",
+      "pattern": "\\bD(?:0[1-9]|10)(?:-\\d{2})?\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示卖家 10 类经营问题目录名称，隐藏产研能力域编号。"
+    },
+    {
+      "rule_id": "RULE-SCENARIO-CODE",
+      "category": "internal_route_and_domain",
+      "pattern": "\\bSCN-[A-Z0-9-]+\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示具体跨境经营场景中文/英文业务名称。"
+    },
+    {
+      "rule_id": "RULE-BVS-CODE",
+      "category": "internal_route_and_domain",
+      "pattern": "\\bBVS-\\d{2}\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示业务价值流名称（如新品商业验证、存量利润增长）。"
+    },
+    {
+      "rule_id": "RULE-CVS-CODE",
+      "category": "internal_route_and_domain",
+      "pattern": "\\bCVS-\\d{2}\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示治理与支撑活动名称。"
+    },
+    {
+      "rule_id": "RULE-KNOWLEDGE-TIER",
+      "category": "internal_route_and_domain",
+      "pattern": "\\bK[0-8](?:[–-]K[0-8])?\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示知识依据类别（平台官方规则 / 行业准则 / 企业已验证口径）。"
+    },
+    {
+      "rule_id": "RULE-WORK-PACKAGE",
+      "category": "governance_and_work_package",
+      "pattern": "\\bWP-[A-Z0-9-]+\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "研发施工工作包编号严禁出现在卖家面。"
+    },
+    {
+      "rule_id": "RULE-OPERATING-SCOPE-IDENT",
+      "category": "internal_route_and_domain",
+      "pattern": "\\bOperatingScope\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示适用经营范围（市场、渠道、站点、类目）。"
+    },
+    {
+      "rule_id": "RULE-SPECIALIST-SEAT-ID",
+      "category": "expert_and_duty_code",
+      "pattern": "\\b(?:AGT-\\d+|specialist-seat-\\d+)\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示专家标准岗位业务名称与花名（如消费者需求研究 · 听澜）。"
+    },
+    {
+      "rule_id": "RULE-MANAGEMENT-SEAT-ID",
+      "category": "expert_and_duty_code",
+      "pattern": "\\bMGT-\\d+\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示管理角色业务名称（经营总控 / 增长统筹 / 风险监督）。"
+    },
+    {
+      "rule_id": "RULE-DUTY-SLOT-ID",
+      "category": "expert_and_duty_code",
+      "pattern": "\\b(?:DUTY-|SKILL-AGT-\\d+-)[A-Z0-9-]*\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示专业职责与可交付成果说明。"
+    },
+    {
+      "rule_id": "RULE-PLATFORM-PKG-ID",
+      "category": "governance_and_work_package",
+      "pattern": "\\bP-\\d+\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "内部平台底座包编号（P-01..P-15）不向卖家展示。"
+    },
+    {
+      "rule_id": "RULE-UNIFIED-DECISION-ID",
+      "category": "governance_and_work_package",
+      "pattern": "\\bUD-\\d+\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "内部统一待裁决策编号不向卖家展示。"
+    },
+    {
+      "rule_id": "RULE-ARCHITECTURE-GAP-ID",
+      "category": "governance_and_work_package",
+      "pattern": "\\bGAP-\\d+\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "展示卖家可读的「建设中 / 需求缺口反馈」说明。"
+    },
+    {
+      "rule_id": "RULE-LEGACY-AGENT-BRAND",
+      "category": "legacy_agent_and_source_repo",
+      "pattern": "\\b(?:SV-Agent|AD\\s+Agent|AD-Growth)\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "替换为脱敏的跨境业务能力名称，消除历史子项目代号。"
+    },
+    {
+      "rule_id": "RULE-INTERNAL-SOURCE-REPO",
+      "category": "legacy_agent_and_source_repo",
+      "pattern": "\\b(?:paper_to_skills|paper2skills)\\b",
+      "flags": "i",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "内部候选方法库名称严禁向卖家暴露。"
+    },
+    {
+      "rule_id": "RULE-CLEANROOM-RED-SOURCE",
+      "category": "clean_room_and_customer_asin",
+      "pattern": "(?:\\bBOS\\b|\\bSRC-015\\b|众智之门)",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "红灯禁抽源标识符零容忍拦截。"
+    },
+    {
+      "rule_id": "RULE-REAL-ASIN-LITERAL",
+      "category": "clean_room_and_customer_asin",
+      "pattern": "\\bB0[A-Z0-9]{8}\\b",
+      "flags": "",
+      "forbidden_scope": "seller_public_ui_and_api",
+      "replacement_guidance": "公开目录与样例一律使用脱敏合成 SKU 短码（如 SKU-DEMO-01）。"
+    }
+  ],
+  "clean_samples": [
+    {
+      "id": "clean-catalog-card-1",
+      "surface": "store_discover_card",
+      "sample_text": "消费者评论痛点与新品机会诊断：识别高频差评根因并生成商品页改版建议。"
+    },
+    {
+      "id": "clean-expert-profile-1",
+      "surface": "store_expert_card",
+      "sample_text": "消费者需求与评论研究专家（听澜）｜适用渠道：Shopify 独立站与北美零售站点（只读分析）。"
+    },
+    {
+      "id": "clean-bundle-card-1",
+      "surface": "store_bundle_detail",
+      "sample_text": "新品上市商业验证方案：覆盖需求洞察、竞品对标、卖点定形与独立风险复核。"
+    },
+    {
+      "id": "clean-gap-notice-1",
+      "surface": "store_gap_feedback",
+      "sample_text": "德国站包装回收法规核验模块当前处于供给准备阶段，可提交您的店铺场景优先级。"
+    },
+    {
+      "id": "clean-access-preview-1",
+      "surface": "desktop_access_preview",
+      "sample_text": "本次接入将挂载 1 条工作流与 1 个官方规则知识包至桌面只读空间，自动化默认关闭。"
+    }
+  ],
+  "blocked_samples": [
+    {
+      "id": "block-st-route",
+      "sample_text": "请前往 ST-03 我的能力页查看状态",
+      "expected_rule_ids": [
+        "RULE-STORE-ROUTE-CODE"
+      ]
+    },
+    {
+      "id": "block-domain-code",
+      "sample_text": "隶属产研能力域 D04-05 目录导购",
+      "expected_rule_ids": [
+        "RULE-DOMAIN-CODE"
+      ]
+    },
+    {
+      "id": "block-scn-code",
+      "sample_text": "绑定场景 SCN-NEW-02 上架核验",
+      "expected_rule_ids": [
+        "RULE-SCENARIO-CODE"
+      ]
+    },
+    {
+      "id": "block-bvs-code",
+      "sample_text": "切入主价值流 BVS-02 新品验证",
+      "expected_rule_ids": [
+        "RULE-BVS-CODE"
+      ]
+    },
+    {
+      "id": "block-cvs-code",
+      "sample_text": "触发支撑价值流 CVS-04 复核",
+      "expected_rule_ids": [
+        "RULE-CVS-CODE"
+      ]
+    },
+    {
+      "id": "block-k-tier",
+      "sample_text": "知识切片准入分层 K0-K8 校验通过",
+      "expected_rule_ids": [
+        "RULE-KNOWLEDGE-TIER"
+      ]
+    },
+    {
+      "id": "block-wp-code",
+      "sample_text": "首波施工包 WP-D08-10 门禁",
+      "expected_rule_ids": [
+        "RULE-WORK-PACKAGE"
+      ]
+    },
+    {
+      "id": "block-operating-scope",
+      "sample_text": "请先配置 OperatingScope 六维元组",
+      "expected_rule_ids": [
+        "RULE-OPERATING-SCOPE-IDENT"
+      ]
+    },
+    {
+      "id": "block-agt-seat",
+      "sample_text": "由专家席位 AGT-006 听澜与 specialist-seat-06 承接",
+      "expected_rule_ids": [
+        "RULE-SPECIALIST-SEAT-ID"
+      ]
+    },
+    {
+      "id": "block-mgt-seat",
+      "sample_text": "上报管理席 MGT-001 汇总审批",
+      "expected_rule_ids": [
+        "RULE-MANAGEMENT-SEAT-ID"
+      ]
+    },
+    {
+      "id": "block-duty-slot",
+      "sample_text": "职责槽 DUTY-AGT-004-01 与 SKILL-AGT-006-02 待补证",
+      "expected_rule_ids": [
+        "RULE-DUTY-SLOT-ID"
+      ]
+    },
+    {
+      "id": "block-platform-pkg",
+      "sample_text": "依赖平台底座 P-10 数据迁移包",
+      "expected_rule_ids": [
+        "RULE-PLATFORM-PKG-ID"
+      ]
+    },
+    {
+      "id": "block-ud-id",
+      "sample_text": "商业阈值待 UD-29 签署后解封",
+      "expected_rule_ids": [
+        "RULE-UNIFIED-DECISION-ID"
+      ]
+    },
+    {
+      "id": "block-gap-id",
+      "sample_text": "当前存在架构缺口 GAP-07 未闭合",
+      "expected_rule_ids": [
+        "RULE-ARCHITECTURE-GAP-ID"
+      ]
+    },
+    {
+      "id": "block-legacy-agent",
+      "sample_text": "调用旧版 SV-Agent 与 AD-Growth 投放引擎",
+      "expected_rule_ids": [
+        "RULE-LEGACY-AGENT-BRAND"
+      ]
+    },
+    {
+      "id": "block-p2s-repo",
+      "sample_text": "方法抽取自 paper_to_skills 候选库",
+      "expected_rule_ids": [
+        "RULE-INTERNAL-SOURCE-REPO"
+      ]
+    },
+    {
+      "id": "block-cleanroom-red",
+      "sample_text": "引用 SRC-015 与 BOS 众智之门字段",
+      "expected_rule_ids": [
+        "RULE-CLEANROOM-RED-SOURCE"
+      ]
+    },
+    {
+      "id": "block-real-asin",
+      "sample_segments": [
+        "对标竞品 ",
+        "B0",
+        "SYNTH009",
+        " 评论转化表现"
+      ],
+      "expected_rule_ids": [
+        "RULE-REAL-ASIN-LITERAL"
+      ]
+    }
+  ]
+}

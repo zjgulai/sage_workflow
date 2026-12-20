@@ -28,29 +28,20 @@ when_not_to_use:
 ## 推进链路
 按顺序进入阶段；每阶段给出进入条件与交接物，完成后再进入下一阶段。
 
-### 阶段 1：`analytics` + `cbec-product-data-analyzer` + `customer-ltv-calculator`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 1（经营指标对齐与数据沉淀）：`analytics` + `cbec-product-data-analyzer` + `customer-ltv-calculator` + `customer-retention-automator` + `customer-rfm-analyzer` + `customer-winback-automator`
+目标：核心北极星指标清洗、数据看板构建与统一数据字典映射
+进入条件：经营需求已明确，业务参数已就位
+交接物：经营指标对齐与数据沉淀完成，交付物结构化归档
 
-### 阶段 2：`customer-retention-automator` + `customer-rfm-analyzer` + `customer-winback-automator`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 2（客户终身价值与留存分析）：`da-ecommerce-ml-modeling-advisor` + `dcf-valuation` + `ecom-csv-processor` + `ecom-daily-report` + `ecom-main-hub` + `ecom-monthly-review`
+目标：LTV 测算、RFM 用户分层、流失预警与复购模型诊断
+进入条件：前置阶段交付物已确认
+交接物：客户终身价值与留存分析完成，交付物结构化归档
 
-### 阶段 3：`da-ecommerce-ml-modeling-advisor` + `dcf-valuation` + `ecom-csv-processor`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 4：`ecom-daily-report` + `ecom-main-hub` + `ecom-monthly-review`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 5：`ecom-platform-price-monitor` + `ecom-quarterly-strategy` + `insights-repository-kit`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 6：`participant-operations-hub` + `so-ecommerce-price-monitor`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 3（经营复盘与管理决策支持）：`ecom-platform-price-monitor` + `ecom-quarterly-strategy` + `insights-repository-kit` + `participant-operations-hub` + `so-ecommerce-price-monitor`
+目标：多维异常归因、跨期复盘简报制作与增长假设验证
+进入条件：前置阶段交付物已确认
+交接物：经营复盘与管理决策支持完成，交付物结构化归档
 
 ## 已可安装技能（lute skills/）
 - [✅ 已可安装] `analytics`

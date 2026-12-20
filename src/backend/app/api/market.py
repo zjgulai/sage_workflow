@@ -41,17 +41,24 @@ def _ensure_repo_on_path() -> Path:
     return root
 
 
-@lru_cache(maxsize=1)
 def _load_compiled_catalog() -> dict[str, Any]:
+    """Load market catalog from disk or compile; invalidates automatically on file SHA change."""
     root = _ensure_repo_on_path()
     catalog_path = root / "src" / "backend" / "app" / "data" / "market_catalog.json"
     if catalog_path.is_file():
         try:
-            return json.loads(catalog_path.read_text(encoding="utf-8"))
+            mtime = catalog_path.stat().st_mtime
+            return _load_catalog_cached(str(catalog_path), mtime)
         except (OSError, json.JSONDecodeError):
             pass
-    compiled, _errors = build_market_catalog(root)
+    compiled, _ = build_market_catalog(root)
     return compiled
+
+
+@lru_cache(maxsize=2)
+def _load_catalog_cached(path_str: str, mtime: float) -> dict[str, Any]:
+    _ = mtime
+    return json.loads(Path(path_str).read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)
@@ -415,9 +422,13 @@ def _semver_tuple(version: str) -> tuple[int, ...]:
 def _load_preset_expert_soul(expert_id: str) -> dict[str, str] | None:
     presets_path = get_settings().repository_root / "presets" / "preset-skills.json"
     presets = json.loads(presets_path.read_text(encoding="utf-8")).get("presets", [])
-    wanted = expert_id.upper()
+    wanted = expert_id.strip()
+    wanted_u = wanted.upper()
     for row in presets:
-        if str(row.get("expert_id") or "").upper() == wanted:
+        eid = str(row.get("expert_id") or "").upper()
+        title = str(row.get("title") or "")
+        pid = str(row.get("id") or "").upper()
+        if eid == wanted_u or title == wanted or pid == wanted_u:
             return {
                 "title": str(row.get("title") or ""),
                 "expert_title": str(row.get("expert_title") or ""),

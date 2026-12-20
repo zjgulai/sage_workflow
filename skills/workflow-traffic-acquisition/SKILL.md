@@ -28,29 +28,20 @@ when_not_to_use:
 ## 推进链路
 按顺序进入阶段；每阶段给出进入条件与交接物，完成后再进入下一阶段。
 
-### 阶段 1：`ab-test-setup` + `amazon-prelaunch-ad-budget` + `attribution` + `cbec-etsy-seo-optimizer`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 1（流量渠道与归因现状审计）：`ab-test-setup` + `amazon-prelaunch-ad-budget` + `attribution` + `cbec-etsy-seo-optimizer` + `google-shopping-feed-optimizer` + `gtm-outreach-automation` + `lifecycle-marketing-automator` + `marketing-roas-analyzer`
+目标：全渠道归因模型对齐、流量泄漏点排查与基线转化率核验
+进入条件：经营需求已明确，业务参数已就位
+交接物：流量渠道与归因现状审计完成，交付物结构化归档
 
-### 阶段 2：`google-shopping-feed-optimizer` + `gtm-outreach-automation` + `lifecycle-marketing-automator` + `marketing-roas-analyzer`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 2（广告架构与投放预算规划）：`mkt-ad-creative` + `mkt-cold-email` + `mkt-email-sequence` + `mkt-paid-ads` + `programmatic-seo-strategist` + `seo-competitor-analyzer` + `seo-content-optimizer` + `seo-geo-optimizer`
+目标：PPC 广告架构搭设、出价阶梯策略、预热预算规划与测款计划
+进入条件：前置阶段交付物已确认
+交接物：广告架构与投放预算规划完成，交付物结构化归档
 
-### 阶段 3：`mkt-ad-creative` + `mkt-cold-email` + `mkt-email-sequence` + `mkt-paid-ads`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 4：`programmatic-seo-strategist` + `seo-competitor-analyzer` + `seo-content-optimizer` + `seo-geo-optimizer`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 5：`seo-keyword-research` + `seo-main-hub` + `seo-multilingual` + `seo-technical-audit`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 6：`seo-writing` + `serp-ranking-analyzer` + `so-amazon-ppc-analyzer` + `tiktok-ads-strategy`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 3（A/B 实验与流量漏斗调优）：`seo-keyword-research` + `seo-main-hub` + `seo-multilingual` + `seo-technical-audit` + `seo-writing` + `serp-ranking-analyzer` + `so-amazon-ppc-analyzer` + `tiktok-ads-strategy`
+目标：变体实验设计、落地页跳出率优化、漏斗转化提效与增量复核
+进入条件：前置阶段交付物已确认
+交接物：A/B 实验与流量漏斗调优完成，交付物结构化归档
 
 ## 已可安装技能（lute skills/）
 - [✅ 已可安装] `ab-test-setup`

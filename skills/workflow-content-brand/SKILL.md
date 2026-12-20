@@ -28,29 +28,20 @@ when_not_to_use:
 ## 推进链路
 按顺序进入阶段；每阶段给出进入条件与交接物，完成后再进入下一阶段。
 
-### 阶段 1：`bm-brand-voice-extractor` + `bm-marketing-content-suite` + `bm-viral-video-analyzer` + `brand-governance-os` + `brand-measurement-dashboard` + `brand-narrative-playbook`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 1（品牌调性与叙事定位）：`bm-brand-voice-extractor` + `bm-marketing-content-suite` + `bm-viral-video-analyzer` + `brand-governance-os` + `brand-measurement-dashboard` + `brand-narrative-playbook` + `case-studies` + `co-marketing` + `co-marketing-governance` + `content-strategy` + `crisis-playbooks`
+目标：品牌语调提取、核心故事线梳理、词表建立与定位统一
+进入条件：经营需求已明确，业务参数已就位
+交接物：品牌调性与叙事定位完成，交付物结构化归档
 
-### 阶段 2：`case-studies` + `co-marketing` + `co-marketing-governance` + `content-strategy` + `crisis-playbooks` + `da-social-sentiment-tracker`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 2（多渠道内容生产与营销套件）：`da-social-sentiment-tracker` + `editorial-ops` + `experience-system-blueprint` + `influencer-campaign-manager` + `influencer-marketing` + `joint-solution-blueprint` + `marketing-ideas` + `marketing-psychology` + `media-database` + `messaging-frameworks` + `mkt-copywriting`
+目标：社媒营销文案、病毒视频分析、网红合作指南与博客内容生成
+进入条件：前置阶段交付物已确认
+交接物：多渠道内容生产与营销套件完成，交付物结构化归档
 
-### 阶段 3：`editorial-ops` + `experience-system-blueprint` + `influencer-campaign-manager` + `influencer-marketing` + `joint-solution-blueprint` + `marketing-ideas`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 4：`marketing-psychology` + `media-database` + `messaging-frameworks` + `mkt-copywriting` + `mkt-social-content` + `partner-ecosystem-map`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 5：`partner-revenue-desk` + `social-media-content-creator` + `storytelling` + `thought-leadership` + `vibe-marketing` + `webinars`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
-
-### 阶段 6：`whitepapers` + `xiaohongshu-content-creator`
-进入条件：上一阶段交付确认；成员技能各自按 SKILL.md 触发词独立调用。
-交接物：本阶段各技能输出汇总，作为下阶段输入。
+### 阶段 3（内容合规与侵权护栏）：`mkt-social-content` + `partner-ecosystem-map` + `partner-revenue-desk` + `social-media-content-creator` + `storytelling` + `thought-leadership` + `vibe-marketing` + `webinars` + `whitepapers` + `xiaohongshu-content-creator`
+目标：广告法与知识产权初筛、敏感词检测、声誉风险预防与质量复核
+进入条件：前置阶段交付物已确认
+交接物：内容合规与侵权护栏完成，交付物结构化归档
 
 ## 已可安装技能（lute skills/）
 - [✅ 已可安装] `bm-brand-voice-extractor`

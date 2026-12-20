@@ -28,3 +28,8 @@ from skills._shared.market_compiler import (  # noqa: E402,F401
     compile_self_contained_skill_md,
     sanitize_host_sovereignty,
 )
+from skills._shared.seller_sanitizer import (  # noqa: E402,F401  # pyright: ignore[reportMissingImports]
+    sanitize_catalog_item,
+    sanitize_seller_text,
+    scan_seller_text,
+)
