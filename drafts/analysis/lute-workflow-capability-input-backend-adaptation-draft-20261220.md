@@ -716,4 +716,10 @@ candidate(M0) ──净室三查──▶ cleansroom(M1) ──合成夹具+五�
 **开工状态（2026-12-20 本会话）**：
 - WP-02 完成：`scripts/gate.py` 步骤改无条件挂载（脚本缺失即 FAIL）、新增 `s5-contract-tests`（72 份全量挂载）与 `shared-tests`；`.github/workflows/ci.yml` 后端 job 收敛为 `python3 scripts/gate.py --full` 单入口；负例回归件 `layout/scripts/tests/test_gate_fail_closed.py`（9 例）绿。
 - WP-04 完成：仓根 `contracts-pin.json`（consumer=sage_workflow，18 件逐文件 SHA，soul_commit 2dd55ce6）+ `scripts/repin_soul_contracts.py`（漂移即拒写）+ `scripts/check_soul_contracts_pin.py`（缺 soul 目录显式 SKIP；篡改/新增未锁文件 FAIL）；已作为无条件步骤 `soul-contracts-pin-check` 进 gate。
-- 待做：WP-03（分母一致性+文档回写+自证器去虚）、WP-07（脱敏反转）、WP-05/06（台账）、其余按 §9.1 次序。
+- WP-03 完成：`scripts/sync_docs_scale.py --check` 进 gate；S5 自证器扩至 72 个 executable 入口；四份权威文档回写并降级「自测级·上限 M2」。
+- WP-07 完成：18 条脱敏规则镜像 + `skills/_shared/seller_sanitizer.py` 物理剥离（259 项目录 0 违规）；重编译 market_catalog；`seller-sanitization-tests` 进 gate。
+- WP-05/06 完成：`layout/soul_capability_reference.v1.json`（108 能力/13 价值流/53 席）+ `layout/capability_supply_map.csv`（270 行×22 列）与校验进 gate。
+- WP-08/09 完成：供给三态（declared/runtime/store）+ mtime 失效缓存 + `preset-workflows.v2` stages 语义 + `validate_workflow_single_source.py` 进 gate + ADR-0027（已提交 19e0d6fa 修正 registry/supply-map 漂移）。
+- WP-10 完成：`app/services/state_mapping.py` + `docs/api/workflow-runtime-state-mapping-v1.json`（run/job/gate/plan 四表、CON-06 红线、not_applicable、ledger_domain）；timeout→`unknown`+`operation-reconcile-required`；`Idempotency-Key`（同键不重跑/冲突 409）；受控取消端点；`R[0-9A-Z]{9}` 兼容映射；typed handoff（JSON Schema 子集 fail-closed）；17 例测试绿。
+- WP-11 完成：真实六道门禁准入运行落库（7 表 ≥1，6 门全 pass，每条 gate run bundle_sha256 与 revision 一致，metrics 带冻结三元组 `sage_commit=d8b04e2 / store_commit=abc5ce6 / wf_catalog_sha256`）；规则账本新增 `evidence` 列与 `rule_ledger.py`（UNRESOLVED/无理由 DROPPED/降约束 REWRITTEN 判失败）；`alembic/versions/20261220_0003` Expand-Only 迁移 + `alembic/README.md`（既有 `alembic/` 即迁移目录，不另建 migrations/）；`scripts/run_admission_trace.py` / `scripts/verify_admission_ledger.py`（进 gate，CI 无 DB 显式 SKIP）；台账分域与脱敏声明 `docs/api/admission-ledger-domain-declaration-v1.md`；10 例测试绿。
+- 待做：WP-12（确定性核算器单件 `calc-margin-roas`）、WP-13..20（按 §9.1）。

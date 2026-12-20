@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "description": "sage_workflow 内部运行态枚举 → Sage 契约态映射（WP-10）；completed/accepted 非经营达标（CON-06）",
+  "contract_vocabularies": {
+    "item_states": [
+      "succeeded",
+      "failed",
+      "pending",
+      "unknown"
+    ],
+    "overall_states": [
+      "succeeded",
+      "failed",
+      "pending",
+      "unknown",
+      "partial_blocked"
+    ],
+    "plan_states": [
+      "issued",
+      "claimed_pending",
+      "succeeded",
+      "partial_blocked",
+      "failed",
+      "superseded",
+      "expired"
+    ]
+  },
+  "tables": {
+    "run": {
+      "orm_enum": [
+        "draft",
+        "running",
+        "completed",
+        "failed",
+        "cancelled",
+        "unknown"
+      ],
+      "mapping": {
+        "draft": "pending",
+        "running": "pending",
+        "completed": "succeeded",
+        "failed": "failed",
+        "cancelled": "failed",
+        "unknown": "unknown"
+      }
+    },
+    "job": {
+      "orm_enum": [
+        "pending",
+        "running",
+        "completed",
+        "failed",
+        "blocked",
+        "skipped",
+        "unknown"
+      ],
+      "mapping": {
+        "pending": "pending",
+        "running": "pending",
+        "completed": "succeeded",
+        "failed": "failed",
+        "blocked": "failed",
+        "skipped": "pending",
+        "unknown": "unknown"
+      }
+    },
+    "gate_run": {
+      "orm_enum": [
+        "pass",
+        "warn",
+        "fail",
+        "running",
+        "pending"
+      ],
+      "mapping": {
+        "pass": "succeeded",
+        "warn": "failed",
+        "fail": "failed",
+        "running": "pending",
+        "pending": "pending"
+      }
+    },
+    "plan_aggregate": {
+      "rules": [
+        {
+          "when": "no_items",
+          "contract_state": "pending"
+        },
+        {
+          "when": "all_succeeded",
+          "contract_state": "succeeded"
+        },
+        {
+          "when": "any_failed",
+          "contract_state": "failed"
+        },
+        {
+          "when": "any_unknown",
+          "contract_state": "unknown"
+        },
+        {
+          "when": "some_succeeded_some_pending",
+          "contract_state": "partial_blocked"
+        },
+        {
+          "when": "all_pending",
+          "contract_state": "pending"
+        }
+      ]
+    }
+  },
+  "not_applicable": {
+    "run_stop_state": {
+      "status": "not_applicable",
+      "reason": "本仓无 Credits/配额账本，D08-08 停跑事实不适用"
+    },
+    "quota_settlement_state": {
+      "status": "not_applicable",
+      "reason": "本仓无 Credits/配额账本，D08-08 释额事实不适用"
+    },
+    "receipt_reporting": {
+      "status": "not_applicable",
+      "owner": "desktop_host",
+      "reason": "本仓不承担 Receipt 上报（桌面宿主职责）"
+    },
+    "matter_binding": {
+      "status": "not_applicable",
+      "owner": "sage_store",
+      "reason": "事项绑定三则（不重跑/零加价/独立接收人）属 Sage/Store 职责"
+    }
+  },
+  "ledger_domain": {
+    "scope": "supply_side_technical_ledger_only",
+    "does_not_mirror": [
+      "CompetencyEvidence"
+    ],
+    "does_not_write": [
+      "desktop_governance.0002_ud04_capability_ledger"
+    ]
+  },
+  "run_ref": {
+    "pattern": "^R[0-9A-Z]{9}$",
+    "derivation": "R + base36(sha256(run_id)) last-9 (uppercase), deterministic",
+    "reconcile_required_code": "operation-reconcile-required"
+  },
+  "con_06_note": "completed/accepted 仅表示执行完成，不代表经营结果或事项受理；映射到 outcome 类目标即违约"
+}
