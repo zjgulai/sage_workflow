@@ -344,8 +344,19 @@ def auto_verdict_rules(rules: list[dict[str, str]], normalized_skill_md: str) ->
             hit = sum(1 for t in tokens if t.lower() in norm)
             ratio = hit / len(tokens)
             if ratio >= 0.6:
+                lines = [line.strip() for line in normalized_skill_md.splitlines() if line.strip()]
+                best_line = max(
+                    lines,
+                    key=lambda line: sum(1 for t in tokens if t.lower() in line.lower()),
+                    default="",
+                )
                 verdicts.append(
-                    {**rule, "disposition": "REWRITTEN", "reason": f"定量锚点保留 {hit}/{len(tokens)}，表述经规范化改写"}
+                    {
+                        **rule,
+                        "disposition": "REWRITTEN",
+                        "reason": f"定量锚点保留 {hit}/{len(tokens)}，表述经规范化改写",
+                        "evidence": best_line,
+                    }
                 )
                 continue
         verdicts.append({**rule, "disposition": "UNRESOLVED", "reason": ""})

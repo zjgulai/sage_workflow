@@ -77,6 +77,7 @@ class RuleDispositionRequest(BaseModel):
     disposition: Literal["UNRESOLVED", "MIGRATED", "REWRITTEN", "DROPPED"]
     destination_anchor: str = ""
     reason: str = ""
+    evidence: str = ""
 
 
 class RoutingCaseCreateRequest(BaseModel):
@@ -326,6 +327,7 @@ def get_submission_detail(submission_id: str, db: Session = Depends(get_db)) -> 
                     "disposition": r.disposition,
                     "destination_anchor": r.destination_anchor,
                     "reason": r.reason,
+                    "evidence": r.evidence,
                 }
                 for r in rules
             ],
@@ -391,6 +393,7 @@ def update_rule_disposition(
     rule.disposition = body.disposition
     rule.destination_anchor = body.destination_anchor
     rule.reason = body.reason
+    rule.evidence = body.evidence
     db.commit()
     sub = db.get(SkillSubmission, submission_id)
     rev = db.get(SkillRevision, sub.current_revision_id) if sub and sub.current_revision_id else None

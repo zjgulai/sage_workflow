@@ -30,6 +30,7 @@ UNCONDITIONAL = [
     "soul-capability-reference-check",
     "capability-supply-map-check",
     "docs-scale-consistency",
+    "admission-ledger-check",
     "s5-contract-tests",
     "shared-tests",
 ]

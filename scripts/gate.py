@@ -122,6 +122,7 @@ def build_steps(
         ("soul-capability-reference-check", [py, "scripts/sync_soul_capability_reference.py", "--check"], repo_root, None),
         ("capability-supply-map-check", [py, "scripts/sync_capability_supply_map.py", "--check"], repo_root / "layout", None),
         ("docs-scale-consistency", [py, "scripts/sync_docs_scale.py", "--check"], repo_root, None),
+        ("admission-ledger-check", [backend_py, "scripts/verify_admission_ledger.py"], repo_root, None),
     ]
     if s5_tests:
         steps.append(

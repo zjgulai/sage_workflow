@@ -165,6 +165,9 @@ def _record_gate(
     duration_ms: float = 0.0,
     cost_usd: float = 0.0,
 ) -> SkillGateRun:
+    from app.services.frozen_basis import frozen_basis
+
+    metrics_with_basis = {**(metrics or {}), "frozen_basis": frozen_basis()}
     run = SkillGateRun(
         revision_id=rev.id,
         bundle_sha256=rev.bundle_sha256,
@@ -172,7 +175,7 @@ def _record_gate(
         status=status,
         score=score,
         findings_json=findings,
-        metrics_json=metrics,
+        metrics_json=metrics_with_basis,
         duration_ms=round(duration_ms, 2),
         cost_usd=round(cost_usd, 6),
     )
@@ -237,20 +240,29 @@ def run_zero_cost_gates(db: Session, sub: SkillSubmission, rev: SkillRevision) -
         duration_ms=(time.monotonic() - t0) * 1000,
     )
 
-    # G4: Rule Fidelity Ledger status
+    # G4: Rule Fidelity Ledger status (atomic rule migration ledger: UNRESOLVED / bad DROPPED / weak REWRITTEN fail)
+    from app.services.rule_ledger import validate_rule_ledger_rows
+
     rules = db.query(SkillRuleLedger).filter(SkillRuleLedger.submission_id == sub.id).all()
     unresolved = [r for r in rules if r.disposition == "UNRESOLVED"]
     bad_drop = [r for r in rules if r.disposition == "DROPPED" and not (r.reason or "").strip()]
-    g4_status = "pass" if (not unresolved and not bad_drop) else "fail"
-    g4_score = round(((len(rules) - len(unresolved) - len(bad_drop)) / max(len(rules), 1)) * 100, 1) if rules else 100.0
+    ledger_errors = validate_rule_ledger_rows(rules)
+    g4_status = "pass" if not ledger_errors else "fail"
+    g4_score = round(((len(rules) - len(ledger_errors)) / max(len(rules), 1)) * 100, 1) if rules else 100.0
     g4 = _record_gate(
         db,
         rev,
         "rule_fidelity",
         g4_status,
-        g4_score,
-        [{"severity": "error", "message": f"尚有 {len(unresolved)} 条原稿规则未核销，{len(bad_drop)} 条丢弃缺少理由"}] if (unresolved or bad_drop) else [],
-        {"total_rules": len(rules), "unresolved": len(unresolved), "bad_dropped": len(bad_drop)},
+        max(0.0, g4_score),
+        ([{"severity": "error", "message": f"尚有 {len(unresolved)} 条原稿规则未核销，{len(bad_drop)} 条丢弃缺少理由"}] if (unresolved or bad_drop) else [])
+        + [{"severity": "error", "message": err} for err in ledger_errors],
+        {
+            "total_rules": len(rules),
+            "unresolved": len(unresolved),
+            "bad_dropped": len(bad_drop),
+            "ledger_errors": ledger_errors[:20],
+        },
     )
 
     db.commit()
@@ -1198,6 +1210,7 @@ def auto_advance_submission(db: Session, sub: SkillSubmission, source_dir: Path 
             if row.disposition == "UNRESOLVED" and verdict["disposition"] != "UNRESOLVED":
                 row.disposition = verdict["disposition"]
                 row.reason = verdict["reason"]
+                row.evidence = verdict.get("evidence", "") or ""
                 migrated += 1
         db.commit()
         run_zero_cost_gates(db, sub, rev)  # refresh rule_fidelity gate
