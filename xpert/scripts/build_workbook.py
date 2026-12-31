@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 """构建《客服知识KB-v2025.11.09.1-hotfix.1发布执行单》"""
 import json
+from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-V = json.load(open('/Users/pray/project/xpert/scripts/verdicts.json'))
+REPO_ROOT = Path(__file__).resolve().parent.parent
+V = json.load(open(REPO_ROOT / 'scripts' / 'verdicts.json', encoding='utf-8'))
 
 # ---------- 调色板与样式 ----------
 C_TITLE = '3370FF'   # 主题深蓝
@@ -455,7 +457,7 @@ for k, v in facts:
 ws.freeze_panes = 'A3'
 ws.sheet_view.showGridLines = False
 
-out = '/Users/pray/project/xpert/客服知识KB-v2025.11.09.1-hotfix.1发布执行单.xlsx'
+out = str(REPO_ROOT / '客服知识KB-v2025.11.09.1-hotfix.1发布执行单.xlsx')
 wb.save(out)
 print('saved:', out)
 print('sheets:', wb.sheetnames)

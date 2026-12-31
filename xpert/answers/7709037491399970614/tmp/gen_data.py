@@ -2241,7 +2241,7 @@ def gen_spec_docs(stats):
         "ability_options": "",
         "ability_pick": [],
         "nickname": "Pray",
-        "feishu": "13680382537",
+        "feishu": "",
         "position": "商品可售率管理与缺货异常处置专家",
         "difficulty": "high",
         "online": False,

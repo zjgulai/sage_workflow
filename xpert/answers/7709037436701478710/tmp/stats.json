@@ -1,0 +1,324 @@
+{
+ "tid": "7709037436701478710",
+ "as_of": "2025-11-10",
+ "window": "2024-11-01~2025-10-31",
+ "currency": "USD",
+ "entity": "棉朵BloomBaby",
+ "scenario": "黑五网一(2025-11-28~12-01)+圣诞季(至12-25) TikTok Shop US/Instagram 婴幼儿纸尿裤+辅食达人矩阵扩容，招募窗口2025-11-10~11-21",
+ "economics": {
+  "margin_diaper": 0.44,
+  "margin_food": 0.36,
+  "mix": "55/45",
+  "margin_blended": 0.404,
+  "roi_target": 1.5,
+  "roi_floor": 1.0,
+  "portfolio_roi_target": 1.5,
+  "budget": 120000.0,
+  "envelopes": {
+   "头部": 36000.0,
+   "腰部": 60000.0,
+   "尾部/素人": 24000.0
+  },
+  "matrix_min": {
+   "头部": 2,
+   "腰部": 6,
+   "尾部/素人": 20
+  },
+  "matrix_max": {
+   "头部": 2,
+   "腰部": 8,
+   "尾部/素人": 30
+  },
+  "caps": {
+   "头部": 18000.0,
+   "腰部": 10000.0,
+   "尾部/素人": 1200.0
+  }
+ },
+ "history": {
+  "collabs": 24,
+  "tiers": {
+   "头部": 6,
+   "腰部": 9,
+   "尾部/素人": 9
+  },
+  "econ_success": 15,
+  "econ_fail": 9,
+  "roi_max": {
+   "id": "INF-N01",
+   "value": 2.111857
+  },
+  "roi_min": {
+   "id": "INF-W02",
+   "value": 0.487086
+  },
+  "roi_anchors": {
+   "INF_H01": 1.112616,
+   "INF_W08": 1.524831,
+   "INF_H03": 1.546058,
+   "INF_W05": 0.661983
+  }
+ },
+ "standard": {
+  "tiers": "头部≥500k/腰部50k-500k/尾部-素人1k-50k",
+  "er_floors": {
+   "头部": 0.015,
+   "腰部": 0.02,
+   "尾部/素人": 0.03
+  },
+  "er_p10": {
+   "头部": 0.008,
+   "腰部": 0.012,
+   "尾部/素人": 0.018
+  },
+  "er_waiver": "互动率∈[P10,P25)且转化率≥类目P75(2.1%)",
+  "cvr_floor": 0.015,
+  "zone": [
+   0.015,
+   0.018
+  ],
+  "zone_rr": 0.08,
+  "rr_cap": 0.1,
+  "vert_floor": 0.4,
+  "cost_caps": {
+   "头部": 18000.0,
+   "腰部": 10000.0,
+   "尾部/素人": 1200.0
+  },
+  "compliance": "CR-01~05操作化；W08虚假宣传7.0月排除/H06刷量7.7月排除/H03软广5.1月限制性/N05软广13.8月观察"
+ },
+ "backtest": {
+  "admit": 11,
+  "trial": 2,
+  "conditional": 1,
+  "reject": 10,
+  "admit_all_success": true,
+  "trial_ids": [
+   "INF-N02",
+   "INF-N05"
+  ],
+  "conditional_ids": [
+   "INF-H03"
+  ],
+  "reject_policy_cost": [
+   "INF-W08"
+  ],
+  "reject_econ_fail": 9,
+  "portfolio_cost": 66860,
+  "portfolio_contrib": 109074.849,
+  "portfolio_roi": 1.631392
+ },
+ "sensitivity": {
+  "denominator": 14,
+  "floor15": {
+   "passs": 16,
+   "succ": 14,
+   "false_admit": 2,
+   "recall": 1.0,
+   "precision": 0.875
+  },
+  "floor18": {
+   "passs": 12,
+   "succ": 12,
+   "false_admit": 0,
+   "recall": 0.857142857,
+   "precision": 1.0
+  },
+  "floor20": {
+   "passs": 11,
+   "succ": 11,
+   "false_admit": 0,
+   "recall": 0.785714286,
+   "precision": 1.0
+  }
+ },
+ "benchmark": {
+  "pool_total": 10000,
+  "pool_500k": 960,
+  "pool_1m": 240,
+  "fan_pct": {
+   "P50": 42000,
+   "P90": 480000
+  },
+  "cvr_bench": {
+   "P50": 0.014,
+   "P75": 0.021
+  },
+  "rr_bench": {
+   "P50": 0.072,
+   "P75": 0.104
+  }
+ },
+ "violation_months": {
+  "INF-H03": 5.1,
+  "INF-H06": 7.7,
+  "INF-W08": 7.0,
+  "INF-N05": 13.8
+ },
+ "formula_audit": {
+  "附件01_历史合作达人原始数据.xlsx": {
+   "formulas": 0,
+   "cached_pass": 0,
+   "recursive_pass": 0,
+   "max_abs_error": 0.0
+  },
+  "附件02_平台类目基准分布.xlsx": {
+   "formulas": 7,
+   "cached_pass": 7,
+   "recursive_pass": 7,
+   "max_abs_error": 0.0
+  },
+  "附件03_品牌安全与合规红线约束.xlsx": {
+   "formulas": 0,
+   "cached_pass": 0,
+   "recursive_pass": 0,
+   "max_abs_error": 0.0
+  },
+  "附件04_黑五档期预算与ROI约束.xlsx": {
+   "formulas": 5,
+   "cached_pass": 5,
+   "recursive_pass": 5,
+   "max_abs_error": 0.0
+  },
+  "附件05_合作失败案例原始事实.xlsx": {
+   "formulas": 0,
+   "cached_pass": 0,
+   "recursive_pass": 0,
+   "max_abs_error": 0.0
+  },
+  "达人分层筛选标准手册.xlsx": {
+   "formulas": 612,
+   "cached_pass": 612,
+   "recursive_pass": 612,
+   "max_abs_error": 0.0
+  }
+ },
+ "formula_totals": {
+  "files": 6,
+  "formulas": 624,
+  "cached_pass": 624,
+  "recursive_pass": 624,
+  "max_abs_error": 0.0
+ },
+ "independent_checks": {
+  "margin": {
+   "expected": 0.404,
+   "actual": 0.404,
+   "pass_": true
+  },
+  "succ_count": {
+   "expected": 15,
+   "actual": 15,
+   "pass_": true
+  },
+  "roi_h01": {
+   "expected": 1.112616,
+   "actual": 1.112616,
+   "pass_": true
+  },
+  "roi_w08": {
+   "expected": 1.5248306666666667,
+   "actual": 1.5248306666666667,
+   "pass_": true
+  },
+  "roi_n01": {
+   "expected": 2.1118568421052633,
+   "actual": 2.1118568421052633,
+   "pass_": true
+  },
+  "roi_w02": {
+   "expected": 0.48708578947368425,
+   "actual": 0.48708578947368425,
+   "pass_": true
+  },
+  "cap_head": {
+   "expected": 18000.0,
+   "actual": 18000.0,
+   "pass_": true
+  },
+  "cap_mid": {
+   "expected": 10000.0,
+   "actual": 10000.0,
+   "pass_": true
+  },
+  "cap_nano": {
+   "expected": 1200.0,
+   "actual": 1200.0,
+   "pass_": true
+  },
+  "pool_500k": {
+   "expected": 960,
+   "actual": 960,
+   "pass_": true
+  },
+  "pool_1m": {
+   "expected": 240,
+   "actual": 240,
+   "pass_": true
+  },
+  "counts": {
+   "expected": [
+    11,
+    2,
+    1,
+    10
+   ],
+   "actual": [
+    11,
+    2,
+    1,
+    10
+   ],
+   "pass_": true
+  },
+  "sens15": {
+   "expected": [
+    16,
+    14,
+    2
+   ],
+   "actual": [
+    16,
+    14,
+    2
+   ],
+   "pass_": true
+  },
+  "sens18": {
+   "expected": [
+    12,
+    12,
+    0
+   ],
+   "actual": [
+    12,
+    12,
+    0
+   ],
+   "pass_": true
+  },
+  "sens20": {
+   "expected": [
+    11,
+    11,
+    0
+   ],
+   "actual": [
+    11,
+    11,
+    0
+   ],
+   "pass_": true
+  },
+  "pool_succ": {
+   "expected": 14,
+   "actual": 14,
+   "pass_": true
+  },
+  "portfolio_roi": {
+   "expected": 1.6313916990726893,
+   "actual": 1.6313916990726893,
+   "pass_": true
+  }
+ }
+}

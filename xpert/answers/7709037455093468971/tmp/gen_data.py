@@ -1193,7 +1193,7 @@ def generate_deliverable(analysis, alerts, ops_logs):
         ['告警去噪总览(G4)', '有效已消警数', al['valid_cleared'], '条', '含P1/P2/P3已恢复闭环有效告警'],
         ['告警去噪总览(G4)', '有效告警消警率', f"{al['clearance_rate_pct']:.1f}%", '>=95.0%', f"{al['valid_cleared']}/{al['valid_total']}={al['clearance_rate_pct']:.1f}%，满足G4消警率门槛"],
         ['告警去噪总览(G4)', '有效已消警MTTR均值', f"{al['mttr_min']:.1f}", '分钟', '按24条已消警有效告警的消警耗时min求算术平均'],
-        ['告警去噪总览(G4)', '遗留未消警P1严重告警', al['uncleared_p1'], '=0', 'P1全部清零'],
+        ['告警去噪总览(G4)', '遗留未消警P1严重告警', al['uncleared_p1'], '0', 'P1全部清零'],
         ['告警去噪总览(G4)', '遗留未消警P2警告告警', al['uncleared_p2'], '<=1', f"仅{','.join(al['uncleared_ids'])}（SVC-INV死信6条对账中）"],
         ['', '', '', '', ''],
         ['资源水位与介入(G3/G5)', '核验项', '实测峰值/次数', '门禁门槛', '核验结论'],

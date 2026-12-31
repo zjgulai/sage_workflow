@@ -17,7 +17,7 @@ try{
 
   // ===== 1. 专家信息 =====
   F('platform-nickname-textarea','Pray');
-  F('feishu-contact-textarea','13680382537');
+  F('feishu-contact-textarea','');
   F('expert-position-textarea','数据科学家');
   F('expert-qualification-textarea','具备供应链管理、国际物流与跨境电商运营相关学习与项目经验，熟悉跨境履约路线规划、海外仓/FBA/直发模式对比、物流成本与汇率测算、清关合规（HS归类/关税/认证）及履约异常管理流程。曾参与多个跨境电商数据分析项目，能够基于订单与物流数据进行指标拆解、成本核算和策略建议。本 Task 聚焦零售电商国际履约场景，结合跨境备货需求、候选路线评估、时效与成本测算、清关合规核验及履约节点监控进行综合决策');
   log('identity done');

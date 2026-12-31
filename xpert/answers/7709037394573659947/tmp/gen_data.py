@@ -410,7 +410,7 @@ for a in [
  ['B类拟退款', len(B_ok), sumB_ok, '可拦截13单+跨境3单', '退回入库质检后执行'],
  ['召退物流成本', len(B), recall_cost, '国内13单×¥8+跨境3单×¥45', '公司承担计质量成本'],
  ['C类已交付金额', len(C_ledger), sumC_ledger, '正常交付登记，不产生退款', '11单¥%.2f+B12 ¥49.00' % sumC],
- ['受影响GMV合计', len(pool), gmv, '43单受影响行金额', '=A%.2f+B%.2f+C%.2f' % (sumA_amt, sumB_all, sumC)],
+ ['受影响GMV合计', len(pool), gmv, '43单受影响行金额', 'A%.2f+B%.2f+C%.2f' % (sumA_amt, sumB_all, sumC)],
 ]:
     ws.append(a)
 autowidth(ws, [20, 8, 12, 46, 40]); wrap_all(ws, 4)

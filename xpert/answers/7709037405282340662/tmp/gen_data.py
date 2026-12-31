@@ -285,7 +285,7 @@ ws = wb.create_sheet('预算勾稽')
 fill_sheet(ws, '组件成本与页面预算勾稽', ['项目', '金额（元）', '勾稽说明'], [
     ('CMP-02首单券成本', COUPON_COST, f'¥{COUPON_FACE:.0f}/张×{COUPON_QTY:,}张名额，按全额核销预留'),
     ('CMP-03赠品成本', GIFT_COST, f'¥{GIFT_UNIT_COST:.0f}/份×{GIFT_QTY:,}份（前{GIFT_QTY:,}笔支付订单）'),
-    ('营销组件激励成本合计', COMP_COST, f'=券{COUPON_COST:,.0f}+赠品{GIFT_COST:,.0f}={COMP_COST:,.0f}'),
+    ('营销组件激励成本合计', COMP_COST, f'券{COUPON_COST:,.0f}+赠品{GIFT_COST:,.0f}={COMP_COST:,.0f}'),
     ('营销组件激励预算（附件01）', 50000.0, '组件成本合计=预算，勾稽一致'),
     ('页面预算总额', PAGE_BUDGET, '附件01五项分项合计'),
     ('组件成本占页面预算', f'{pct1(COMP_COST, PAGE_BUDGET)}%', f'{COMP_COST:,.0f}/{PAGE_BUDGET:,.0f}'),

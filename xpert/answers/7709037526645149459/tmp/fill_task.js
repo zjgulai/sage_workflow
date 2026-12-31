@@ -17,7 +17,7 @@ try{
 
   // ===== 1. 专家信息 =====
   F('platform-nickname-textarea','Pray');
-  F('feishu-contact-textarea','13680382537');
+  F('feishu-contact-textarea','');
   F('expert-position-textarea','数据科学家');
   F('expert-qualification-textarea','具备电商商品运营、促销定价与利润测算及平台规则合规相关学习与项目经验，熟悉商品促销机制设计、SKU筛选与库存分析、让利率与毛利测算、价格合规（划线价/到手价）及促销叠加规则核验流程。曾参与多个零售电商数据分析项目，能够基于业务数据进行指标拆解、规则校验和策略建议。本 Task 聚焦零售电商商品促销机制设计场景，结合促销商品范围筛选、促销利润测算、促销机制设计、叠加规则核验、促销价格配置与增量效果评估进行综合决策');
   log('identity done');

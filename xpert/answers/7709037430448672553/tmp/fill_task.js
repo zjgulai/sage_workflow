@@ -17,7 +17,7 @@ try{
 
   // ===== 1. 专家信息 =====
   F('platform-nickname-textarea','Pray');
-  F('feishu-contact-textarea','13680382537');
+  F('feishu-contact-textarea','');
   F('expert-position-textarea','数据科学家');
   F('expert-qualification-textarea','具备商业分析、电商运营分析及数据驱动决策相关学习与项目经验，熟悉舆情监测、危机公关、合规审核、审批流程管理及商业数据分析流程。曾参与多个数据分析项目，能够基于业务数据进行指标拆解、问题定位和策略建议。本 Task 聚焦零售电商舆情与危机沟通场景，结合危机事件核验、级别判定、口径分层编制、禁用语合规核对、披露边界界定与审批链路管理进行综合决策');
   log('identity done');

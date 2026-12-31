@@ -1,11 +1,12 @@
 (async()=>{
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const R={steps:[],errors:[]};
-const log=m=>{R.steps.push(m)};
+const R={steps:[],errors:[]};const log=m=>{R.steps.push(m)};
 try{
-  const [ajRaw,rubRaw]=await Promise.all([
-    fetch('http://localhost:18923/answer.json').then(r=>r.json()),
-    fetch('http://localhost:18923/tmp/rubrics_fill.json').then(r=>r.json())
+  const BASE='http://localhost:18923/answers/7705056762139234083/';
+  const [ajRaw,rubRaw,exRaw]=await Promise.all([
+    fetch(BASE+'answer.json').then(r=>r.json()),
+    fetch(BASE+'tmp/rubrics_fill.json').then(r=>r.json()),
+    fetch(BASE+'tmp/form_extra.json').then(r=>r.json())
   ]);
   const fm={};for(const it of ajRaw){if(it.字段&&!fm[it.字段])fm[it.字段]=it.内容}
   const host=[...document.querySelectorAll('div')].find(d=>d.shadowRoot&&d.shadowRoot.textContent.includes('评分标准'));
@@ -17,16 +18,25 @@ try{
   const F=(fid,v)=>{const r=setVal($(fid),v);if(r!=='OK')R.errors.push('field '+fid);return r};
 
   // ===== 1. 专家信息 =====
-  F('platform-nickname-textarea','Pray');
-  F('feishu-contact-textarea','13680382537');
-  F('expert-position-textarea','数据科学家');
-  F('expert-qualification-textarea','具备商业分析、电商运营分析及数据驱动决策相关学习与项目经验，熟悉直播电商运营、内容合规管理、风险识别与分级处置及商业数据分析流程。曾参与多个数据分析项目，能够基于业务数据进行指标拆解、问题定位和策略建议。本 Task 聚焦零售电商直播内容风险识别场景，结合直播话术合规规则核验、风险等级判定、边界案例处理与处置跟踪输出进行综合决策');
+  F('platform-nickname-textarea',exRaw.nickname||'Pray');
+  F('feishu-contact-textarea',exRaw.feishu||'');
+  F('expert-position-textarea',exRaw.position||'数据科学家');
+  F('expert-qualification-textarea',exRaw.qualification||'');
   log('identity done');
 
-  // ===== 2. 能力选择：识别直播内容风险(option-4) =====
-  const ab=$('task-skill-ability-option-4');
-  if(ab&&!ab.checked){ab.click()}
-  R.abilityChecked=ab?ab.checked:null;
+  // ===== 2. 能力选择（按 form_extra.ability_pick 索引点击，自动探测选项总数） =====
+  const optIds=[...sr.querySelectorAll('[data-field-id^="task-skill-ability-option-"]')]
+    .map(e=>e.getAttribute('data-field-id')).sort((a,b)=>parseInt(a.split('-').pop())-parseInt(b.split('-').pop()));
+  const pick=new Set(exRaw.ability_pick||[]);
+  R.abilityTotal=optIds.length;
+  optIds.forEach((fid,i)=>{
+    const idx=parseInt(fid.split('-').pop());
+    const el=$(fid);
+    if(el&&pick.has(idx)!==!!el.checked)el.click();
+  });
+  R.ability=optIds.map(fid=>{const el=$(fid);return el?el.checked:null});
+  R.abilityPick=[...pick];
+  log('ability done total='+optIds.length);
 
   // ===== 3. 作业内容 =====
   F('prompt-text-textarea',fm['提示词']);
@@ -38,49 +48,60 @@ try{
 
   // ===== 4. 难度/联网/时限 radio =====
   const radio=(fid)=>{const el=$(fid);if(el){el.click();return el.checked!==false}return false};
-  radio('difficulty-radio-group-option-medium');
-  radio('need-internet-radio-group-option-no');
-  radio('internet-time-limited-radio-group-option-no');
+  radio('difficulty-radio-group-option-'+(exRaw.difficulty||'medium'));
+  radio('need-internet-radio-group-option-'+(exRaw.online?'yes':'no'));
+  radio('internet-time-limited-radio-group-option-'+(exRaw.online?'yes':'no'));
   log('radios done');
 
-  // ===== 5. Rubrics：加至10条并填写 =====
-  const addBtn=$('rubrics-add-row');
-  for(let i=0;i<9;i++){ if(addBtn){addBtn.click(); await sleep(350)} }
-  await sleep(600);
+  // ===== 5. Rubrics =====
   const rubKeys=Object.keys(rubRaw).sort((a,b)=>parseInt(a.match(/\d+/)[0])-parseInt(b.match(/\d+/)[0]));
+  const rowCount=()=>sr.querySelectorAll('[data-field-id^="rubrics-row-"][data-field-id$="-select"]').length;
+  const addBtn=$('rubrics-add-row');
+  for(let i=rowCount();i<rubKeys.length;i++){ if(addBtn){addBtn.click(); await sleep(400)} }
+  await sleep(600);
+  if(rowCount()>rubKeys.length)R.errors.push('extra rubric rows: '+rowCount()+' > '+rubKeys.length);
   for(let i=0;i<rubKeys.length;i++){
     const key=rubKeys[i], data=rubRaw[key];
     const isBonus=key.includes('加分项');
-    // 展开行
     const sel=$(`rubrics-row-${i}-select`);
     if(sel)sel.click();
-    await sleep(250);
-    // 类型 radio
+    await sleep(400);
     radio(`rubrics-row-${i}-type-${isBonus?'bonus':'required'}`);
-    // 5个可见字段
     F(`rubrics-row-${i}-core-scoring-point`,data['核心判分点']);
     F(`rubrics-row-${i}-passing-criteria`,data['达标标准']);
     F(`rubrics-row-${i}-professional-judgment`,data['专业判断说明']);
     F(`rubrics-row-${i}-evidence-source`,data['依据来源与位置']);
     F(`rubrics-row-${i}-failure-candidates`,data['核心失败候选及原因']);
-    // 展开两个 toggle 字段
-    const nt=$(`rubrics-row-${i}-numeric-toggle`), bt=$(`rubrics-row-${i}-boundary-toggle`);
-    if(nt)nt.click(); if(bt)bt.click();
-    await sleep(350);
-    // 找 toggle 后出现的字段：在行容器内按 placeholder 关键词匹配
-    const rowEls=$$(`[data-field-id^="rubrics-row-${i}-"]`);
-    const pick=(kw)=>{
-      const el=rowEls.find(e=>e.getAttribute('data-field-id')&&!['core-scoring-point','passing-criteria','professional-judgment','evidence-source','failure-candidates','select','move-up','move-down','duplicate','delete','numeric-toggle','boundary-toggle'].includes(e.getAttribute('data-field-id').replace(`rubrics-row-${i}-`,''))&&(e.placeholder||'').includes(kw));
-      return el;
-    };
-    const numEl=pick('容差')||pick('数值');
-    const bndEl=pick('替代')||pick('边界');
-    if(numEl)setVal(numEl,data['数值与容差']); else R.errors.push(`row${i} numeric field not found`);
-    if(bndEl)setVal(bndEl,data['合理替代或判定边界']); else R.errors.push(`row${i} boundary field not found`);
+    // numeric/boundary via exact ids (toggle then fill)
+    if(!sr.querySelector(`[data-field-id="rubrics-row-${i}-numeric-tolerance"]`)){
+      const b=sr.querySelector(`[data-field-id="rubrics-row-${i}-numeric-toggle"]`);if(b)b.click();
+    }
+    if(!sr.querySelector(`[data-field-id="rubrics-row-${i}-alternative-boundary"]`)){
+      const b=sr.querySelector(`[data-field-id="rubrics-row-${i}-boundary-toggle"]`);if(b)b.click();
+    }
+    await sleep(500);
+    const num=sr.querySelector(`[data-field-id="rubrics-row-${i}-numeric-tolerance"]`);
+    const bnd=sr.querySelector(`[data-field-id="rubrics-row-${i}-alternative-boundary"]`);
+    if(num)setVal(num,data['数值与容差']||''); else R.errors.push(`row${i} numeric missing`);
+    if(bnd)setVal(bnd,data['合理替代或判定边界']||''); else R.errors.push(`row${i} boundary missing`);
     log(`rubric ${i+1} done`);
   }
-  R.rubricRows=sr.querySelectorAll('[data-field-id^="rubrics-row-"][data-field-id$="-select"]').length;
+  R.rubricRows=rowCount();
 
+  // ===== 6. 豆包实测证据 =====
+  const cb=$('expert-mode-model-version-confirm-checkbox');
+  if(cb&&!cb.checked)cb.click();
+  F('expert-mode-output-text-textarea',fm['豆包工作任务模式（2.1 Pro）输出文本']||'');
+  F('expert-mode-output-share-link-textarea',fm['豆包工作任务模式（2.1 Pro）回答分享链接']||'');
+  F('expert-mode-output-feedback-link-textarea',fm['豆包工作任务模式（2.1 Pro）回答反馈链接']||'');
+  const ratingMap={'不达标':'poor','基本达标':'pass','优秀':'excellent'};
+  const ratingKey=ratingMap[fm['豆包工作任务模式（2.1 Pro）回答评级']];
+  if(ratingKey)radio('expert-mode-rating-radio-group-option-'+ratingKey);else R.errors.push('unknown rating');
+  F('expert-mode-comment-textarea',fm['豆包工作任务模式（2.1 Pro）回答评价']||'');
+  const durationText=String(fm['豆包工作任务模式（2.1 Pro）模型运行时长']||'');
+  radio('expert-mode-duration-radio-group-option-'+(durationText.includes('40min及以上')?'gte-40-min':'lt-40-min'));
+  R.doubao={rating:fm['豆包工作任务模式（2.1 Pro）回答评级'],duration:durationText};
+  log('doubao evidence done');
   window.__fillR=R;
   return R;
 }catch(e){R.errors.push('FATAL '+e.message);window.__fillR=R;return R}

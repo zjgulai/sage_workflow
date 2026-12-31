@@ -2,8 +2,9 @@
 title: 待领取 766 题答案包批量生成方案
 doc_type: plan
 module: xpert
-status: in-progress
+status: completed
 created: 2026-11-28
+updated: 2027-01-01
 owner: self
 source: ai
 ---
@@ -114,6 +115,8 @@ answers/<tid>/
 4. **模板先行**：先固化模板和门禁再放量。
 
 ## 6. 执行状态
+
+> **结项说明（2027-01-01）**：本计划对应的预制包批量生成阶段已全部完成。`batches/wave_plan.json` 中的 `wave_00~wave_98`（共 **775 题**，100% 覆盖平台待领取池 **178/178 题**）均已达到 `ready` 状态（以下条目保留为 2026-11-28 首波历史快照）。后续返修复盘后的仓库分层整理、`zjgulai/sage_workflow` 跨仓同步及豆包 2.1 Pro 实测提交波次规划，统一交接至 [docs/plans/2027-01-01-repo-cleanup-and-wave-execution-plan.md](./2027-01-01-repo-cleanup-and-wave-execution-plan.md) 执行。
 
 - [x] `batches/wave_plan.json`：766 题 / 97 波 / P0=4 P1=440 P2=322，状态机 pending→…→submitted
 - [x] `tmp/package_template/`：spec.example.json + gen_task_answer.py + xlsx_common.py + build_form_assets.py + fill_task.js（__TID__ 占位）+ README.md

@@ -32,7 +32,7 @@ try{
   optIds.forEach((fid,i)=>{
     const idx=parseInt(fid.split('-').pop());
     const el=$(fid);
-    if(el&&pick.has(idx)&&!el.checked)el.click();
+    if(el&&pick.has(idx)!==!!el.checked)el.click();
   });
   R.ability=optIds.map(fid=>{const el=$(fid);return el?el.checked:null});
   R.abilityPick=[...pick];
@@ -54,10 +54,12 @@ try{
   log('radios done');
 
   // ===== 5. Rubrics =====
-  const addBtn=$('rubrics-add-row');
-  for(let i=0;i<9;i++){ if(addBtn){addBtn.click(); await sleep(400)} }
-  await sleep(600);
   const rubKeys=Object.keys(rubRaw).sort((a,b)=>parseInt(a.match(/\d+/)[0])-parseInt(b.match(/\d+/)[0]));
+  const rowCount=()=>sr.querySelectorAll('[data-field-id^="rubrics-row-"][data-field-id$="-select"]').length;
+  const addBtn=$('rubrics-add-row');
+  for(let i=rowCount();i<rubKeys.length;i++){ if(addBtn){addBtn.click(); await sleep(400)} }
+  await sleep(600);
+  if(rowCount()>rubKeys.length)R.errors.push('extra rubric rows: '+rowCount()+' > '+rubKeys.length);
   for(let i=0;i<rubKeys.length;i++){
     const key=rubKeys[i], data=rubRaw[key];
     const isBonus=key.includes('加分项');
@@ -84,7 +86,22 @@ try{
     if(bnd)setVal(bnd,data['合理替代或判定边界']||''); else R.errors.push(`row${i} boundary missing`);
     log(`rubric ${i+1} done`);
   }
-  R.rubricRows=sr.querySelectorAll('[data-field-id^="rubrics-row-"][data-field-id$="-select"]').length;
+  R.rubricRows=rowCount();
+
+  // ===== 6. 豆包实测证据 =====
+  const cb=$('expert-mode-model-version-confirm-checkbox');
+  if(cb&&!cb.checked)cb.click();
+  F('expert-mode-output-text-textarea',fm['豆包工作任务模式（2.1 Pro）输出文本']||'');
+  F('expert-mode-output-share-link-textarea',fm['豆包工作任务模式（2.1 Pro）回答分享链接']||'');
+  F('expert-mode-output-feedback-link-textarea',fm['豆包工作任务模式（2.1 Pro）回答反馈链接']||'');
+  const ratingMap={'不达标':'poor','基本达标':'pass','优秀':'excellent'};
+  const ratingKey=ratingMap[fm['豆包工作任务模式（2.1 Pro）回答评级']];
+  if(ratingKey)radio('expert-mode-rating-radio-group-option-'+ratingKey);else R.errors.push('unknown rating');
+  F('expert-mode-comment-textarea',fm['豆包工作任务模式（2.1 Pro）回答评价']||'');
+  const durationText=String(fm['豆包工作任务模式（2.1 Pro）模型运行时长']||'');
+  radio('expert-mode-duration-radio-group-option-'+(durationText.includes('40min及以上')?'gte-40-min':'lt-40-min'));
+  R.doubao={rating:fm['豆包工作任务模式（2.1 Pro）回答评级'],duration:durationText};
+  log('doubao evidence done');
   window.__fillR=R;
   return R;
 }catch(e){R.errors.push('FATAL '+e.message);window.__fillR=R;return R}

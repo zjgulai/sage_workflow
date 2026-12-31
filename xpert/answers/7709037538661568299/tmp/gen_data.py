@@ -632,7 +632,7 @@ wsA.cell(row=29, column=4, value="绿电口径见附件04")
 wsA.cell(row=30, column=1, value="清洁电力占比%")
 wsA.cell(row=30, column=2, value="=B29/B28*100").number_format = "0.00"
 wsA.cell(row=30, column=3, value="=C29/C28*100").number_format = "0.00"
-wsA.cell(row=30, column=4, value="=绿电÷用电量")
+wsA.cell(row=30, column=4, value="绿电÷用电量")
 wsA.cell(row=31, column=1, value="绿电减排折算（tCO2e，因子0.55）")
 wsA.cell(row=31, column=2, value="=B29*0.55").number_format = "#,##0.0"
 wsA.cell(row=31, column=3, value="=C29*0.55").number_format = "#,##0.0"
@@ -640,11 +640,11 @@ wsA.cell(row=31, column=4, value="市场法参考")
 wsA.cell(row=32, column=1, value="Scope2市场法参考（tCO2e）")
 wsA.cell(row=32, column=2, value="=C20-B31").number_format = "#,##0.0"
 wsA.cell(row=32, column=3, value="=D20-C31").number_format = "#,##0.0"
-wsA.cell(row=32, column=4, value="=地点法-绿电减排")
+wsA.cell(row=32, column=4, value="地点法-绿电减排")
 wsA.cell(row=33, column=1, value="范围1+2市场法参考（tCO2e）")
-wsA.cell(row=33, column=2, value="=B19+B32").number_format = "#,##0.0"
-wsA.cell(row=33, column=3, value="=D19+D32").number_format = "#,##0.0"
-wsA.cell(row=33, column=4, value="=Scope1+Scope2市场法")
+wsA.cell(row=33, column=2, value="=C19+B32").number_format = "#,##0.0"
+wsA.cell(row=33, column=3, value="=D19+C32").number_format = "#,##0.0"
+wsA.cell(row=33, column=4, value="Scope1+Scope2市场法")
 
 wsA.cell(row=35, column=1, value="三、包装材料消耗（单位：吨）").font = SECT_FONT
 put_table(wsA, 36, ["包装材料", "类别", "2024年", "2025年", "可回收", "其中PCR再生料2025", "备注"],
@@ -710,7 +710,7 @@ sup_metrics = [
     ("Tier-1审计覆盖率%", "=B74/B73*100", "%"),
     ("2025新增供应商数", '=COUNTIF(J4:J67,"是")', "家"),
     ("新增已审计数", '=COUNTIFS(J4:J67,"是",G4:G67,"已审计")', "家"),
-    ("新增供应商审计覆盖率%", "=B78/B77*100", "%"),
+    ("新增供应商审计覆盖率%", "=B77/B76*100", "%"),
 ]
 for i, (label, formula, unit) in enumerate(sup_metrics):
     rr = 70 + i
@@ -730,7 +730,7 @@ emp_metrics = [
     ("女性员工占比%", "=B204/B203*100", "%"),
     ("管理层人数（总监/高级经理/主管）", '=COUNTIF(E83:E200,"是")', "人"),
     ("女性管理层人数", '=COUNTIFS(F83:F200,"女",E83:E200,"是")', "人"),
-    ("女性管理层占比%", "=B208/B207*100", "%"),
+    ("女性管理层占比%", "=B207/B206*100", "%"),
     ("30岁以下员工占比%（参考）", '=COUNTIF(G83:G200,"30岁以下")/B203*100', "%"),
 ]
 for i, (label, formula, unit) in enumerate(emp_metrics):

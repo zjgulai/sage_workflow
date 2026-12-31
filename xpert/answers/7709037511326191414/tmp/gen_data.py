@@ -1479,7 +1479,7 @@ spec = {
  "attach_list": ATTACH_LIST, "long_attach1": LONG1, "long_attach2": LONG2,
  "steps": STEPS, "golden": GOLDEN, "deliverable": DELIVERABLE,
  "rubrics": RUBRICS, "online": False, "difficulty": "high", "position": "跨境运营专员",
- "nickname": "Pray", "feishu": "13680382537",
+ "nickname": "Pray", "feishu": "",
 }
 with open(os.path.join(HERE,"spec.json"),"w",encoding="utf-8") as fo:
     json.dump(spec,fo,ensure_ascii=False,indent=1)

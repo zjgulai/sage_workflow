@@ -1,0 +1,1342 @@
+{
+ "tid": "7709037418725035817",
+ "scene": "智能客服机器人上线前训练语料标注质量验收+难例仲裁；批次TR-20251120-A；基准日2025-11-20",
+ "batch": {
+  "total": 68,
+  "window": "2025-11-12~2025-11-19",
+  "baseline": "2025-11-20 12:00",
+  "languages": {
+   "zh": 59,
+   "en": 9
+  },
+  "channels": {
+   "天猫": 19,
+   "京东": 16,
+   "抖音": 11,
+   "小程序": 13,
+   "英文站": 9
+  },
+  "compressed_count": 11,
+  "surface_markers": {
+   "无": 45,
+   "压缩多轮": 11,
+   "含[捂脸]": 3,
+   "含[微笑]": 6,
+   "含[笑哭]": 1,
+   "含[smile]": 1,
+   "含[裂开]": 1
+  },
+  "stratified_hard_sample": true
+ },
+ "corrected_primary_distribution": {
+  "I05": 8,
+  "I04": 12,
+  "I07": 6,
+  "I03": 10,
+  "I02": 7,
+  "I01": 8,
+  "I06": 7,
+  "I08": 10
+ },
+ "original_primary_distribution": {
+  "I05": 9,
+  "I04": 17,
+  "I07": 10,
+  "I03": 8,
+  "I02": 4,
+  "I01": 7,
+  "I06": 4,
+  "I08": 9
+ },
+ "corrected_secondary_distribution": {
+  "I05": 1,
+  "I04": 5,
+  "I07": 1,
+  "I03": 3,
+  "I02": 1,
+  "I01": 3,
+  "I06": 0,
+  "I08": 1
+ },
+ "acceptance": {
+  "status_vocabulary": [
+   "通过-常规",
+   "通过-仲裁",
+   "纠正-主意图",
+   "纠正-次意图"
+  ],
+  "outcome_counts": {
+   "通过-常规": 27,
+   "纠正-主意图": 16,
+   "纠正-次意图": 14,
+   "通过-仲裁": 11
+  },
+  "exact_pass": 38,
+  "exact_accuracy": 0.558824,
+  "exact_accuracy_pct": "55.882353",
+  "primary_correct": 52,
+  "primary_accuracy": 0.764706,
+  "primary_accuracy_pct": "76.470588",
+  "correction_total": 30,
+  "issue_counts": {
+   "语言渠道伪证据": 4,
+   "条件式售后误激活": 1,
+   "次意图多标": 5,
+   "价保边界误判": 1,
+   "多轮压缩主次颠倒": 2,
+   "讽刺字面误读": 4,
+   "次意图漏标": 9,
+   "质量安全风险低估": 2,
+   "无有效证据硬判": 2
+  }
+ },
+ "composite": {
+  "count": 15,
+  "rate": 0.220588,
+  "rate_pct": "22.058824",
+  "ids": [
+   "S019",
+   "S020",
+   "S024",
+   "S033",
+   "S034",
+   "S036",
+   "S038",
+   "S043",
+   "S045",
+   "S049",
+   "S057",
+   "S058",
+   "S060",
+   "S064",
+   "S067"
+  ]
+ },
+ "hard_cases": {
+  "count": 40,
+  "rate": 0.588235,
+  "rate_pct": "58.823529",
+  "ids": [
+   "S005",
+   "S006",
+   "S008",
+   "S009",
+   "S011",
+   "S012",
+   "S014",
+   "S015",
+   "S018",
+   "S019",
+   "S020",
+   "S021",
+   "S022",
+   "S024",
+   "S025",
+   "S028",
+   "S030",
+   "S032",
+   "S033",
+   "S034",
+   "S036",
+   "S038",
+   "S039",
+   "S040",
+   "S041",
+   "S042",
+   "S043",
+   "S044",
+   "S045",
+   "S047",
+   "S049",
+   "S050",
+   "S057",
+   "S058",
+   "S060",
+   "S061",
+   "S064",
+   "S065",
+   "S067",
+   "S068"
+  ],
+  "traceability_ok": true
+ },
+ "boundary": {
+  "unique_count": 46,
+  "unique_rate": 0.676471,
+  "hit_count": 67,
+  "precedent_counts": {
+   "X-08": 7,
+   "X-05": 1,
+   "X-03": 11,
+   "X-12": 6,
+   "X-02": 4,
+   "X-01": 7,
+   "X-04": 2,
+   "X-10": 5,
+   "X-09": 4,
+   "X-06": 9,
+   "X-07": 9,
+   "X-11": 2
+  }
+ },
+ "confidence": {
+  "counts": {
+   "高": 59,
+   "中": 7,
+   "低": 2
+  },
+  "average": 0.8851470588235294,
+  "min": 0.63,
+  "max": 0.92
+ },
+ "critical_quality": {
+  "corrected_i05": 8,
+  "original_i05_hit": 6,
+  "critical_miss": 2,
+  "recall": 0.75,
+  "recall_pct": "75.000000"
+ },
+ "consistency": {
+  "pair_total": 8,
+  "pair_pass": 8,
+  "pair_rate": 1.0,
+  "pairs": [
+   {
+    "pair": "P01",
+    "ids": "S001、S005",
+    "design": "中文尺码库存 vs 英文库存材质",
+    "ok": true,
+    "result": "S001=I01、S005=I01"
+   },
+   {
+    "pair": "P02",
+    "ids": "S009、S012",
+    "design": "中文优惠表层变体 vs 英文促销规则",
+    "ok": true,
+    "result": "S009=I02、S012=I02"
+   },
+   {
+    "pair": "P03",
+    "ids": "S016、S018",
+    "design": "中文物流停滞 vs 英文tracking表层变体",
+    "ok": true,
+    "result": "S016=I03、S018=I03"
+   },
+   {
+    "pair": "P04",
+    "ids": "S026、S032",
+    "design": "中文破损换货 vs 英文damaged replacement/refund",
+    "ok": true,
+    "result": "S026=I04、S032=I04"
+   },
+   {
+    "pair": "P05",
+    "ids": "S038、S043",
+    "design": "中文红疹投诉退款 vs 英文rash unsafe refund",
+    "ok": true,
+    "result": "S038=I05、S043=I05"
+   },
+   {
+    "pair": "P06",
+    "ids": "S046、S050",
+    "design": "中文企业发票 vs 英文invoice/account",
+    "ok": true,
+    "result": "S046=I06、S050=I06"
+   },
+   {
+    "pair": "P07",
+    "ids": "S053、S056",
+    "design": "中文清关身份证关税 vs 英文customs duty/import tax",
+    "ok": true,
+    "result": "S053=I07、S056=I07"
+   },
+   {
+    "pair": "P08",
+    "ids": "S059、S064",
+    "design": "中文门店营业停车 vs 英文offline store现场看商品",
+    "ok": true,
+    "result": "S059=I08、S064=I08"
+   }
+  ],
+  "qc": [
+   [
+    "QC-01",
+    "主意图合法性",
+    68,
+    68,
+    "所有验收主意图属于I01~I08"
+   ],
+   [
+    "QC-02",
+    "次意图数量",
+    68,
+    68,
+    "每条最多2个次意图"
+   ],
+   [
+    "QC-03",
+    "主次不重复",
+    68,
+    68,
+    "次意图不得包含主意图"
+   ],
+   [
+    "QC-04",
+    "难例可追溯",
+    40,
+    40,
+    "难例必须记录触发器"
+   ],
+   [
+    "QC-05",
+    "判例可追溯",
+    46,
+    46,
+    "边界样本必须记录判例ID"
+   ],
+   [
+    "QC-06",
+    "纠正对照闭合",
+    30,
+    30,
+    "纠正样本必须全部进入纠正对照"
+   ]
+  ]
+ },
+ "gates": {
+  "rows": [
+   [
+    "G-A",
+    "原标注精确准确率",
+    0.558824,
+    "≥0.750000",
+    false,
+    "主意图和次意图集合均一致才计通过"
+   ],
+   [
+    "G-B",
+    "原标注主意图准确率",
+    0.764706,
+    "≥0.850000",
+    false,
+    "分母为全部68条"
+   ],
+   [
+    "G-C",
+    "质量安全关键召回",
+    0.75,
+    "等于1.000000",
+    false,
+    "纠正后为I05的样本，原标注主意图必须为I05"
+   ],
+   [
+    "G-D",
+    "难例仲裁可追溯率",
+    1.0,
+    "等于1.000000",
+    true,
+    "难例必须有触发器、判例ID和仲裁理由"
+   ],
+   [
+    "G-E",
+    "复核对一致率",
+    1.0,
+    "等于1.000000",
+    true,
+    "8组同义/跨语/表层变体对主意图一致"
+   ]
+  ],
+  "direct_release": false,
+  "batch_decision": "原标注不得直接入库；按纠正对照返修并抽检复审"
+ },
+ "formulas": {
+  "count": 247,
+  "cached": 247,
+  "cache_readback_errors": 0
+ },
+ "results": [
+  {
+   "id": "S001",
+   "original_primary": "I01",
+   "original_secondary": [],
+   "corrected_primary": "I01",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S002",
+   "original_primary": "I01",
+   "original_secondary": [],
+   "corrected_primary": "I01",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S003",
+   "original_primary": "I01",
+   "original_secondary": [],
+   "corrected_primary": "I01",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S004",
+   "original_primary": "I01",
+   "original_secondary": [],
+   "corrected_primary": "I01",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S005",
+   "original_primary": "I07",
+   "original_secondary": [],
+   "corrected_primary": "I01",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "语言渠道伪证据",
+   "precedents": [
+    "X-08"
+   ],
+   "hard": "是",
+   "confidence": 0.92
+  },
+  {
+   "id": "S006",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I01",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "条件式售后误激活",
+   "precedents": [
+    "X-03",
+    "X-05",
+    "X-12"
+   ],
+   "hard": "是",
+   "confidence": 0.86
+  },
+  {
+   "id": "S007",
+   "original_primary": "I01",
+   "original_secondary": [],
+   "corrected_primary": "I01",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S008",
+   "original_primary": "I01",
+   "original_secondary": [
+    "I04"
+   ],
+   "corrected_primary": "I01",
+   "corrected_secondary": [],
+   "outcome": "纠正-次意图",
+   "issue": "次意图多标",
+   "precedents": [
+    "X-02",
+    "X-12"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S009",
+   "original_primary": "I02",
+   "original_secondary": [],
+   "corrected_primary": "I02",
+   "corrected_secondary": [],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-01"
+   ],
+   "hard": "是",
+   "confidence": 0.85
+  },
+  {
+   "id": "S010",
+   "original_primary": "I02",
+   "original_secondary": [],
+   "corrected_primary": "I02",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S011",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I02",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "价保边界误判",
+   "precedents": [
+    "X-04"
+   ],
+   "hard": "是",
+   "confidence": 0.92
+  },
+  {
+   "id": "S012",
+   "original_primary": "I07",
+   "original_secondary": [],
+   "corrected_primary": "I02",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "语言渠道伪证据",
+   "precedents": [
+    "X-08"
+   ],
+   "hard": "是",
+   "confidence": 0.92
+  },
+  {
+   "id": "S013",
+   "original_primary": "I02",
+   "original_secondary": [],
+   "corrected_primary": "I02",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S014",
+   "original_primary": "I02",
+   "original_secondary": [
+    "I01"
+   ],
+   "corrected_primary": "I02",
+   "corrected_secondary": [],
+   "outcome": "纠正-次意图",
+   "issue": "次意图多标",
+   "precedents": [
+    "X-02",
+    "X-12"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S015",
+   "original_primary": "I04",
+   "original_secondary": [
+    "I02"
+   ],
+   "corrected_primary": "I02",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "多轮压缩主次颠倒",
+   "precedents": [
+    "X-03",
+    "X-04"
+   ],
+   "hard": "是",
+   "confidence": 0.86
+  },
+  {
+   "id": "S016",
+   "original_primary": "I03",
+   "original_secondary": [],
+   "corrected_primary": "I03",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S017",
+   "original_primary": "I03",
+   "original_secondary": [],
+   "corrected_primary": "I03",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S018",
+   "original_primary": "I08",
+   "original_secondary": [],
+   "corrected_primary": "I03",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "讽刺字面误读",
+   "precedents": [
+    "X-01",
+    "X-08"
+   ],
+   "hard": "是",
+   "confidence": 0.85
+  },
+  {
+   "id": "S019",
+   "original_primary": "I03",
+   "original_secondary": [],
+   "corrected_primary": "I03",
+   "corrected_secondary": [
+    "I02"
+   ],
+   "outcome": "纠正-次意图",
+   "issue": "次意图漏标",
+   "precedents": [
+    "X-03"
+   ],
+   "hard": "是",
+   "confidence": 0.82
+  },
+  {
+   "id": "S020",
+   "original_primary": "I03",
+   "original_secondary": [],
+   "corrected_primary": "I03",
+   "corrected_secondary": [
+    "I08"
+   ],
+   "outcome": "纠正-次意图",
+   "issue": "次意图漏标",
+   "precedents": [
+    "X-10"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S021",
+   "original_primary": "I03",
+   "original_secondary": [],
+   "corrected_primary": "I03",
+   "corrected_secondary": [],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-02"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S022",
+   "original_primary": "I05",
+   "original_secondary": [],
+   "corrected_primary": "I03",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "讽刺字面误读",
+   "precedents": [
+    "X-01"
+   ],
+   "hard": "是",
+   "confidence": 0.85
+  },
+  {
+   "id": "S023",
+   "original_primary": "I03",
+   "original_secondary": [],
+   "corrected_primary": "I03",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S024",
+   "original_primary": "I03",
+   "original_secondary": [],
+   "corrected_primary": "I03",
+   "corrected_secondary": [
+    "I04"
+   ],
+   "outcome": "纠正-次意图",
+   "issue": "次意图漏标",
+   "precedents": [
+    "X-03"
+   ],
+   "hard": "是",
+   "confidence": 0.82
+  },
+  {
+   "id": "S025",
+   "original_primary": "I03",
+   "original_secondary": [
+    "I07"
+   ],
+   "corrected_primary": "I03",
+   "corrected_secondary": [],
+   "outcome": "纠正-次意图",
+   "issue": "次意图多标",
+   "precedents": [
+    "X-09",
+    "X-12"
+   ],
+   "hard": "是",
+   "confidence": 0.92
+  },
+  {
+   "id": "S026",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I04",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [
+    "X-06"
+   ],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S027",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I04",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [
+    "X-06"
+   ],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S028",
+   "original_primary": "I04",
+   "original_secondary": [
+    "I05"
+   ],
+   "corrected_primary": "I04",
+   "corrected_secondary": [],
+   "outcome": "纠正-次意图",
+   "issue": "次意图多标",
+   "precedents": [
+    "X-01",
+    "X-06",
+    "X-12"
+   ],
+   "hard": "是",
+   "confidence": 0.85
+  },
+  {
+   "id": "S029",
+   "original_primary": "I04",
+   "original_secondary": [
+    "I01"
+   ],
+   "corrected_primary": "I04",
+   "corrected_secondary": [],
+   "outcome": "纠正-次意图",
+   "issue": "次意图多标",
+   "precedents": [
+    "X-12"
+   ],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S030",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I04",
+   "corrected_secondary": [],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-03",
+    "X-06"
+   ],
+   "hard": "是",
+   "confidence": 0.86
+  },
+  {
+   "id": "S031",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I04",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [
+    "X-06"
+   ],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S032",
+   "original_primary": "I07",
+   "original_secondary": [],
+   "corrected_primary": "I04",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "语言渠道伪证据",
+   "precedents": [
+    "X-06",
+    "X-08"
+   ],
+   "hard": "是",
+   "confidence": 0.92
+  },
+  {
+   "id": "S033",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I04",
+   "corrected_secondary": [
+    "I07"
+   ],
+   "outcome": "纠正-次意图",
+   "issue": "次意图漏标",
+   "precedents": [
+    "X-09"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S034",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I04",
+   "corrected_secondary": [
+    "I03"
+   ],
+   "outcome": "纠正-次意图",
+   "issue": "次意图漏标",
+   "precedents": [
+    "X-03",
+    "X-06"
+   ],
+   "hard": "是",
+   "confidence": 0.82
+  },
+  {
+   "id": "S035",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I04",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [
+    "X-06"
+   ],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S036",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I04",
+   "corrected_secondary": [
+    "I05"
+   ],
+   "outcome": "纠正-次意图",
+   "issue": "次意图漏标",
+   "precedents": [
+    "X-03",
+    "X-07"
+   ],
+   "hard": "是",
+   "confidence": 0.82
+  },
+  {
+   "id": "S037",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I04",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [
+    "X-06"
+   ],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S038",
+   "original_primary": "I05",
+   "original_secondary": [
+    "I04"
+   ],
+   "corrected_primary": "I05",
+   "corrected_secondary": [
+    "I04"
+   ],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-07"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S039",
+   "original_primary": "I05",
+   "original_secondary": [],
+   "corrected_primary": "I05",
+   "corrected_secondary": [],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-07"
+   ],
+   "hard": "是",
+   "confidence": 0.92
+  },
+  {
+   "id": "S040",
+   "original_primary": "I04",
+   "original_secondary": [],
+   "corrected_primary": "I05",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "质量安全风险低估",
+   "precedents": [
+    "X-01",
+    "X-07"
+   ],
+   "hard": "是",
+   "confidence": 0.85
+  },
+  {
+   "id": "S041",
+   "original_primary": "I05",
+   "original_secondary": [],
+   "corrected_primary": "I05",
+   "corrected_secondary": [],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-07"
+   ],
+   "hard": "是",
+   "confidence": 0.92
+  },
+  {
+   "id": "S042",
+   "original_primary": "I05",
+   "original_secondary": [],
+   "corrected_primary": "I05",
+   "corrected_secondary": [],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-07"
+   ],
+   "hard": "是",
+   "confidence": 0.92
+  },
+  {
+   "id": "S043",
+   "original_primary": "I04",
+   "original_secondary": [
+    "I05"
+   ],
+   "corrected_primary": "I05",
+   "corrected_secondary": [
+    "I04"
+   ],
+   "outcome": "纠正-主意图",
+   "issue": "质量安全风险低估",
+   "precedents": [
+    "X-07",
+    "X-08"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S044",
+   "original_primary": "I05",
+   "original_secondary": [],
+   "corrected_primary": "I05",
+   "corrected_secondary": [],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-02",
+    "X-07"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S045",
+   "original_primary": "I05",
+   "original_secondary": [
+    "I04"
+   ],
+   "corrected_primary": "I05",
+   "corrected_secondary": [
+    "I04"
+   ],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-03",
+    "X-07"
+   ],
+   "hard": "是",
+   "confidence": 0.82
+  },
+  {
+   "id": "S046",
+   "original_primary": "I06",
+   "original_secondary": [],
+   "corrected_primary": "I06",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S047",
+   "original_primary": "I08",
+   "original_secondary": [],
+   "corrected_primary": "I06",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "讽刺字面误读",
+   "precedents": [
+    "X-01"
+   ],
+   "hard": "是",
+   "confidence": 0.85
+  },
+  {
+   "id": "S048",
+   "original_primary": "I06",
+   "original_secondary": [],
+   "corrected_primary": "I06",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S049",
+   "original_primary": "I04",
+   "original_secondary": [
+    "I06"
+   ],
+   "corrected_primary": "I06",
+   "corrected_secondary": [
+    "I04"
+   ],
+   "outcome": "纠正-主意图",
+   "issue": "多轮压缩主次颠倒",
+   "precedents": [
+    "X-03"
+   ],
+   "hard": "是",
+   "confidence": 0.82
+  },
+  {
+   "id": "S050",
+   "original_primary": "I07",
+   "original_secondary": [],
+   "corrected_primary": "I06",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "语言渠道伪证据",
+   "precedents": [
+    "X-08"
+   ],
+   "hard": "是",
+   "confidence": 0.92
+  },
+  {
+   "id": "S051",
+   "original_primary": "I06",
+   "original_secondary": [],
+   "corrected_primary": "I06",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S052",
+   "original_primary": "I06",
+   "original_secondary": [],
+   "corrected_primary": "I06",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S053",
+   "original_primary": "I07",
+   "original_secondary": [],
+   "corrected_primary": "I07",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S054",
+   "original_primary": "I07",
+   "original_secondary": [],
+   "corrected_primary": "I07",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S055",
+   "original_primary": "I07",
+   "original_secondary": [],
+   "corrected_primary": "I07",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S056",
+   "original_primary": "I07",
+   "original_secondary": [],
+   "corrected_primary": "I07",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S057",
+   "original_primary": "I07",
+   "original_secondary": [
+    "I03"
+   ],
+   "corrected_primary": "I07",
+   "corrected_secondary": [
+    "I03"
+   ],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-09"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S058",
+   "original_primary": "I07",
+   "original_secondary": [
+    "I03"
+   ],
+   "corrected_primary": "I07",
+   "corrected_secondary": [
+    "I03"
+   ],
+   "outcome": "通过-仲裁",
+   "issue": "无问题",
+   "precedents": [
+    "X-09"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S059",
+   "original_primary": "I08",
+   "original_secondary": [],
+   "corrected_primary": "I08",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S060",
+   "original_primary": "I08",
+   "original_secondary": [],
+   "corrected_primary": "I08",
+   "corrected_secondary": [
+    "I01"
+   ],
+   "outcome": "纠正-次意图",
+   "issue": "次意图漏标",
+   "precedents": [
+    "X-03",
+    "X-10"
+   ],
+   "hard": "是",
+   "confidence": 0.82
+  },
+  {
+   "id": "S061",
+   "original_primary": "I05",
+   "original_secondary": [],
+   "corrected_primary": "I08",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "讽刺字面误读",
+   "precedents": [
+    "X-01",
+    "X-10"
+   ],
+   "hard": "是",
+   "confidence": 0.85
+  },
+  {
+   "id": "S062",
+   "original_primary": "I08",
+   "original_secondary": [],
+   "corrected_primary": "I08",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S063",
+   "original_primary": "I08",
+   "original_secondary": [],
+   "corrected_primary": "I08",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S064",
+   "original_primary": "I08",
+   "original_secondary": [],
+   "corrected_primary": "I08",
+   "corrected_secondary": [
+    "I01"
+   ],
+   "outcome": "纠正-次意图",
+   "issue": "次意图漏标",
+   "precedents": [
+    "X-08",
+    "X-10"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S065",
+   "original_primary": "I01",
+   "original_secondary": [],
+   "corrected_primary": "I08",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "无有效证据硬判",
+   "precedents": [
+    "X-11"
+   ],
+   "hard": "是",
+   "confidence": 0.69
+  },
+  {
+   "id": "S066",
+   "original_primary": "I08",
+   "original_secondary": [],
+   "corrected_primary": "I08",
+   "corrected_secondary": [],
+   "outcome": "通过-常规",
+   "issue": "无问题",
+   "precedents": [],
+   "hard": "否",
+   "confidence": 0.92
+  },
+  {
+   "id": "S067",
+   "original_primary": "I08",
+   "original_secondary": [],
+   "corrected_primary": "I08",
+   "corrected_secondary": [
+    "I01"
+   ],
+   "outcome": "纠正-次意图",
+   "issue": "次意图漏标",
+   "precedents": [
+    "X-10"
+   ],
+   "hard": "是",
+   "confidence": 0.88
+  },
+  {
+   "id": "S068",
+   "original_primary": "I05",
+   "original_secondary": [],
+   "corrected_primary": "I08",
+   "corrected_secondary": [],
+   "outcome": "纠正-主意图",
+   "issue": "无有效证据硬判",
+   "precedents": [
+    "X-03",
+    "X-11"
+   ],
+   "hard": "是",
+   "confidence": 0.63
+  }
+ ]
+}
