@@ -1,0 +1,141 @@
+{
+  "case_id": "case_01_eu_uk_vat_facilitator_split",
+  "description_zh": "欧盟四国（DE/FR/IT/ES）与英国（GB）VAT 含税折算：区分平台代扣代缴与 Shopify 独立站自缴申报路径。",
+  "inputs": {
+    "base_currency": "EUR",
+    "filing_period": "2026-Q3",
+    "brand_alias": "Northstar Home & Gear",
+    "jurisdiction_sales_table": {
+      "file_id": "tbl_sales_case_01_eu_uk_vat_facilitator_split",
+      "format": "csv",
+      "filename": "2026-Q3_jurisdiction_sales.csv",
+      "columns": [
+        "txn_group_id",
+        "jurisdiction_code",
+        "channel_type",
+        "price_tax_mode",
+        "gross_sales_base",
+        "output_tax_base",
+        "marketplace_withheld_tax_base",
+        "refund_tax_reversal_base"
+      ],
+      "rows": [
+        {
+          "txn_group_id": "TG-DE-AMZ",
+          "jurisdiction_code": "DE",
+          "channel_type": "marketplace",
+          "price_tax_mode": "VAT_INCLUSIVE",
+          "gross_sales_base": "23800.00",
+          "output_tax_base": "3800.00",
+          "marketplace_withheld_tax_base": "3610.00",
+          "refund_tax_reversal_base": "190.00"
+        },
+        {
+          "txn_group_id": "TG-DE-DTC",
+          "jurisdiction_code": "DE",
+          "channel_type": "dtc_storefront",
+          "price_tax_mode": "VAT_INCLUSIVE",
+          "gross_sales_base": "11900.00",
+          "output_tax_base": "1900.00",
+          "marketplace_withheld_tax_base": "0.00",
+          "refund_tax_reversal_base": "0.00"
+        },
+        {
+          "txn_group_id": "TG-FR-AMZ",
+          "jurisdiction_code": "FR",
+          "channel_type": "marketplace",
+          "price_tax_mode": "VAT_INCLUSIVE",
+          "gross_sales_base": "18000.00",
+          "output_tax_base": "3000.00",
+          "marketplace_withheld_tax_base": "2800.00",
+          "refund_tax_reversal_base": "200.00"
+        },
+        {
+          "txn_group_id": "TG-IT-DTC",
+          "jurisdiction_code": "IT",
+          "channel_type": "dtc_storefront",
+          "price_tax_mode": "VAT_INCLUSIVE",
+          "gross_sales_base": "12200.00",
+          "output_tax_base": "2200.00",
+          "marketplace_withheld_tax_base": "0.00",
+          "refund_tax_reversal_base": "110.00"
+        },
+        {
+          "txn_group_id": "TG-ES-AMZ",
+          "jurisdiction_code": "ES",
+          "channel_type": "marketplace",
+          "price_tax_mode": "VAT_INCLUSIVE",
+          "gross_sales_base": "9680.00",
+          "output_tax_base": "1680.00",
+          "marketplace_withheld_tax_base": "1680.00",
+          "refund_tax_reversal_base": "0.00"
+        },
+        {
+          "txn_group_id": "TG-GB-DTC",
+          "jurisdiction_code": "GB",
+          "channel_type": "dtc_storefront",
+          "price_tax_mode": "VAT_INCLUSIVE",
+          "gross_sales_base": "14400.00",
+          "output_tax_base": "2400.00",
+          "marketplace_withheld_tax_base": "0.00",
+          "refund_tax_reversal_base": "100.00"
+        }
+      ]
+    },
+    "nexus_threshold_table": {
+      "file_id": "tbl_nexus_case_01_eu_uk_vat_facilitator_split",
+      "format": "csv",
+      "filename": "2026-Q3_nexus_thresholds.csv",
+      "columns": [
+        "jurisdiction_code",
+        "sales_threshold_base",
+        "orders_threshold",
+        "observed_orders",
+        "window_days",
+        "has_physical_warehouse"
+      ],
+      "rows": [
+        {
+          "jurisdiction_code": "DE",
+          "sales_threshold_base": "10000.00",
+          "orders_threshold": 200,
+          "observed_orders": 480,
+          "window_days": 365,
+          "has_physical_warehouse": true
+        },
+        {
+          "jurisdiction_code": "FR",
+          "sales_threshold_base": "10000.00",
+          "orders_threshold": 200,
+          "observed_orders": 240,
+          "window_days": 365,
+          "has_physical_warehouse": false
+        },
+        {
+          "jurisdiction_code": "IT",
+          "sales_threshold_base": "10000.00",
+          "orders_threshold": 200,
+          "observed_orders": 160,
+          "window_days": 365,
+          "has_physical_warehouse": false
+        },
+        {
+          "jurisdiction_code": "ES",
+          "sales_threshold_base": "10000.00",
+          "orders_threshold": 200,
+          "observed_orders": 110,
+          "window_days": 365,
+          "has_physical_warehouse": false
+        },
+        {
+          "jurisdiction_code": "GB",
+          "sales_threshold_base": "10000.00",
+          "orders_threshold": 200,
+          "observed_orders": 210,
+          "window_days": 365,
+          "has_physical_warehouse": false
+        }
+      ]
+    }
+  }
+}

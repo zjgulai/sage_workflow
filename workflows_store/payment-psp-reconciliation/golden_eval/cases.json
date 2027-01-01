@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "payment-psp-reconciliation",
+  "cases": [
+    {
+      "case_id": "case_01_multi_psp_three_way_drift",
+      "kind": "positive",
+      "expected_verdict": "VARIANCE_ACTION_REQUIRED",
+      "fixture_file": "fixtures/case_01_multi_psp_three_way_drift.json",
+      "expected_output_file": "expected_outputs/case_01_multi_psp_three_way_drift.json",
+      "description_zh": "五通道多币种折算三方对账：覆盖 Stripe 费率漂移、PayPal 中转行扣费、Shopify Payments 拒付冻结与 Amazon Payout 退款时差。"
+    },
+    {
+      "case_id": "case_02_cutoff_and_escalated_duplicate",
+      "kind": "positive",
+      "expected_verdict": "VARIANCE_ACTION_REQUIRED",
+      "fixture_file": "fixtures/case_02_cutoff_and_escalated_duplicate.json",
+      "expected_output_file": "expected_outputs/case_02_cutoff_and_escalated_duplicate.json",
+      "description_zh": "跨期截断与疑似重复退款扣款升级样例：区分可暂估在途资金与证据不足须升级不可调账金额。"
+    },
+    {
+      "case_id": "case_03_clean_zero_variance_batch",
+      "kind": "positive",
+      "expected_verdict": "RECONCILED_PASS",
+      "fixture_file": "fixtures/case_03_clean_zero_variance_batch.json",
+      "expected_output_file": "expected_outputs/case_03_clean_zero_variance_batch.json",
+      "description_zh": "欧元本位币洁净批次零差异对账：四通道全额精确匹配，无需调账分录草稿。"
+    },
+    {
+      "case_id": "case_04_missing_bank_receipt_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_bank_receipt_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_bank_receipt_cols.json",
+      "description_zh": "负向门禁样例：bank_receipt_table 缺失 bank_received_base 与 value_date 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

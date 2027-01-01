@@ -1,0 +1,179 @@
+{
+  "schema_version": "first_leg_freight_route_compare.output.v1",
+  "verdict": "ROUTE_PLAN_OPTIMIZED",
+  "headline_zh": "三票货件完成海空运材积重与带电门禁优选：总计费重 740.00 kg，优选总费 3136.00 USD，较基准节省 844.00 USD。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_demand_units": 1300,
+      "total_routed_units": 1300,
+      "customs_held_units": 0,
+      "total_actual_weight_kg": "580.00",
+      "total_volumetric_weight_kg": "640.00",
+      "total_chargeable_weight_kg": "740.00",
+      "baseline_unoptimized_cost_base": "3980.00",
+      "selected_landed_freight_total_base": "3136.00",
+      "net_freight_savings_base": "844.00",
+      "hs_mismatch_count": 0,
+      "five_leg_sla_closure_delta": "0.00",
+      "freight_cost_closure_delta": "0.00"
+    },
+    "route_cost_diff_pairs": [
+      {
+        "pair_label_zh": "基准未优化运费 vs 优选干线到门总费",
+        "left_amount": "3980.00",
+        "right_amount": "3136.00",
+        "delta_amount": "-844.00"
+      },
+      {
+        "pair_label_zh": "已分配实际毛重 vs 材积折算重量 (kg)",
+        "left_amount": "580.00",
+        "right_amount": "640.00",
+        "delta_amount": "60.00"
+      },
+      {
+        "pair_label_zh": "已分配实际毛重 vs 最终计费重量 (kg)",
+        "left_amount": "580.00",
+        "right_amount": "740.00",
+        "delta_amount": "160.00"
+      }
+    ],
+    "corridor_cost_series": [
+      {
+        "route_code": "DE-HAM-AIR-DG",
+        "selected_cost_base": "1510.00"
+      },
+      {
+        "route_code": "GB-FEL-OCEAN-FCL",
+        "selected_cost_base": "486.00"
+      },
+      {
+        "route_code": "US-LAX-OCEAN-LCL",
+        "selected_cost_base": "1140.00"
+      }
+    ],
+    "route_allocation_rows": [
+      {
+        "shipment_id": "SHP-101",
+        "route_code": "US-LAX-OCEAN-LCL",
+        "routed_units": 600,
+        "actual_weight_kg": "240.00",
+        "volumetric_weight_kg": "400.00",
+        "chargeable_weight_kg": "400.00",
+        "rate_per_kg_base": "2.40",
+        "linehaul_freight_base": "960.00",
+        "customs_fee_base": "180.00",
+        "total_landed_cost_base": "1140.00"
+      },
+      {
+        "shipment_id": "SHP-102",
+        "route_code": "DE-HAM-AIR-DG",
+        "routed_units": 300,
+        "actual_weight_kg": "180.00",
+        "volumetric_weight_kg": "120.00",
+        "chargeable_weight_kg": "180.00",
+        "rate_per_kg_base": "7.50",
+        "linehaul_freight_base": "1350.00",
+        "customs_fee_base": "160.00",
+        "total_landed_cost_base": "1510.00"
+      },
+      {
+        "shipment_id": "SHP-103",
+        "route_code": "GB-FEL-OCEAN-FCL",
+        "routed_units": 400,
+        "actual_weight_kg": "160.00",
+        "volumetric_weight_kg": "120.00",
+        "chargeable_weight_kg": "160.00",
+        "rate_per_kg_base": "2.10",
+        "linehaul_freight_base": "336.00",
+        "customs_fee_base": "150.00",
+        "total_landed_cost_base": "486.00"
+      }
+    ],
+    "five_leg_customs_rows": [
+      {
+        "shipment_id": "SHP-101",
+        "route_code": "US-LAX-OCEAN-LCL",
+        "destination_market": "US-LAX",
+        "leg1_pickup_days": "2.00",
+        "leg2_export_days": "2.00",
+        "leg3_linehaul_days": "14.00",
+        "leg4_import_days": "3.00",
+        "leg5_inbound_days": "2.50",
+        "total_transit_days": "23.50",
+        "sla_limit_days": "25.00",
+        "sla_status_zh": "达标",
+        "hs_match_status_zh": "一致",
+        "customs_doc_status_zh": "未上传核验",
+        "hold_reason_zh": "轻抛材积重计费，SLA 达标放行"
+      },
+      {
+        "shipment_id": "SHP-102",
+        "route_code": "DE-HAM-AIR-DG",
+        "destination_market": "DE-HAM",
+        "leg1_pickup_days": "1.00",
+        "leg2_export_days": "1.50",
+        "leg3_linehaul_days": "4.50",
+        "leg4_import_days": "2.00",
+        "leg5_inbound_days": "1.50",
+        "total_transit_days": "10.50",
+        "sla_limit_days": "12.00",
+        "sla_status_zh": "达标",
+        "hs_match_status_zh": "一致",
+        "customs_doc_status_zh": "未上传核验",
+        "hold_reason_zh": "带电准入切换至 DG 空运专线"
+      },
+      {
+        "shipment_id": "SHP-103",
+        "route_code": "GB-FEL-OCEAN-FCL",
+        "destination_market": "GB-FEL",
+        "leg1_pickup_days": "2.00",
+        "leg2_export_days": "2.00",
+        "leg3_linehaul_days": "18.00",
+        "leg4_import_days": "2.50",
+        "leg5_inbound_days": "2.00",
+        "total_transit_days": "26.50",
+        "sla_limit_days": "28.00",
+        "sla_status_zh": "达标",
+        "hs_match_status_zh": "一致",
+        "customs_doc_status_zh": "未上传核验",
+        "hold_reason_zh": "实重计费优选海运整柜拼舱"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "针对轻抛件 SHP-101（材积重 400.00 kg 较实重高 160.00 kg）评估紧凑外箱降容方案。",
+        "owner_role_zh": "包装与物流优化岗",
+        "expected_impact_base": "384.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "保留 SHP-102 带电空运 MSDS 备查档案，确保欧洲口岸顺畅放行。",
+        "owner_role_zh": "国际关务专员",
+        "expected_impact_base": "160.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "待发运单 3 票、已分配 1300 件、关务暂扣 0 件、走廊 4 条",
+    "period_window": "2026-10",
+    "methodology_zh": "计费重取实重与材积重较大值（箱数×长×宽×高÷材积系数，ROUND_HALF_UP 两位小数），叠加带电准入、走廊容量、五段物流时效求和与 HS 编码/关务单证齐备性预审。",
+    "data_completeness_zh": "货件箱规表与干线费率表必填列完整；关务单证表未上传（按仅校验 HS 编码执行）。",
+    "abstention_boundaries_zh": "本报告为只读头程路线比选与关务预审底稿，不直接执行订舱或报关申报；缺失箱规尺寸列将拒答并全额释放额度。",
+    "input_snapshot_sha256": "b07bd235a0021f6d38202ea1d632c9dea63b10e5e93e15c7e29f1d173b810b09"
+  },
+  "download_files": {
+    "workbook_filename": "case_01_ocean_vs_air_dim_battery_freight_compare.xlsx",
+    "report_filename": "case_01_ocean_vs_air_dim_battery_freight_report.md",
+    "result_json_filename": "case_01_ocean_vs_air_dim_battery_freight_result.json"
+  }
+}

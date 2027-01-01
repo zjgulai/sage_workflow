@@ -1,0 +1,129 @@
+{
+  "case_id": "case_02_bfcm_promo_override_clamp",
+  "description_zh": "BFCM 大促脉冲剥离与人工覆写 GATE-01..GATE-04 门禁拦截：常规 SKU 超 30% 申请硬截断，缺佐证与趋势冲突申请回退为 0。",
+  "inputs": {
+    "base_currency": "USD",
+    "planning_period": "2026-11",
+    "brand_alias": "HarborNest Living",
+    "demand_history_table": {
+      "file_id": "tbl_hist_case_02_bfcm_promo_override_clamp",
+      "format": "xlsx",
+      "filename": "202611_demand_history.xlsx",
+      "columns": [
+        "sku_code",
+        "marketplace",
+        "period_label",
+        "observed_sales_units",
+        "in_stock_days",
+        "calendar_days",
+        "stockout_lost_units",
+        "promo_spike_units",
+        "is_cold_start"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-HN-201",
+          "marketplace": "Amazon US",
+          "period_label": "2026-11",
+          "observed_sales_units": "2100.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "700.00",
+          "is_cold_start": false
+        },
+        {
+          "sku_code": "SKU-HN-202",
+          "marketplace": "Amazon EU",
+          "period_label": "2026-11",
+          "observed_sales_units": "1580.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "480.00",
+          "is_cold_start": false
+        },
+        {
+          "sku_code": "SKU-HN-203",
+          "marketplace": "Shopify DTC",
+          "period_label": "2026-11",
+          "observed_sales_units": "920.00",
+          "in_stock_days": 23,
+          "calendar_days": 30,
+          "stockout_lost_units": "240.00",
+          "promo_spike_units": "160.00",
+          "is_cold_start": false
+        },
+        {
+          "sku_code": "SKU-HN-204",
+          "marketplace": "Amazon UK",
+          "period_label": "2026-11",
+          "observed_sales_units": "800.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "200.00",
+          "is_cold_start": true
+        },
+        {
+          "sku_code": "SKU-HN-205",
+          "marketplace": "TikTok Shop US",
+          "period_label": "2026-11",
+          "observed_sales_units": "1100.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "300.00",
+          "is_cold_start": false
+        }
+      ]
+    },
+    "forecast_override_table": {
+      "file_id": "tbl_ovr_case_02_bfcm_promo_override_clamp",
+      "format": "csv",
+      "filename": "202611_forecast_overrides.csv",
+      "columns": [
+        "request_id",
+        "sku_code",
+        "marketplace",
+        "requested_adj_units",
+        "clamped_adj_units",
+        "gate_ruling"
+      ],
+      "rows": [
+        {
+          "request_id": "REQ-OVR-201",
+          "sku_code": "SKU-HN-201",
+          "marketplace": "Amazon US",
+          "requested_adj_units": "210.00",
+          "clamped_adj_units": "210.00",
+          "gate_ruling": "APPROVED"
+        },
+        {
+          "request_id": "REQ-OVR-202",
+          "sku_code": "SKU-HN-202",
+          "marketplace": "Amazon EU",
+          "requested_adj_units": "550.00",
+          "clamped_adj_units": "330.00",
+          "gate_ruling": "CLAMPED"
+        },
+        {
+          "request_id": "REQ-OVR-203",
+          "sku_code": "SKU-HN-203",
+          "marketplace": "Shopify DTC",
+          "requested_adj_units": "180.00",
+          "clamped_adj_units": "0.00",
+          "gate_ruling": "REJECTED_EVIDENCE"
+        },
+        {
+          "request_id": "REQ-OVR-204",
+          "sku_code": "SKU-HN-205",
+          "marketplace": "TikTok Shop US",
+          "requested_adj_units": "-250.00",
+          "clamped_adj_units": "0.00",
+          "gate_ruling": "REJECTED_TREND"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": "inventory_aging_clearance_pnl.output.v1",
+  "verdict": "URGENT_CLEARANCE_REQUIRED",
+  "headline_zh": "临期与残损高危批次 400 件触发紧急清仓，主动处置较被动持有减损 2340.00 USD。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_sellable_closing_units": 410,
+      "total_risk_units_cleared": 400,
+      "gross_clearance_proceeds_base": "3330.00",
+      "clearance_execution_cost_base": "1130.00",
+      "net_cash_recovery_base": "2200.00",
+      "cleared_book_cost_base": "6720.00",
+      "net_clearance_pnl_base": "-4520.00",
+      "passive_hold_net_value_base": "-140.00",
+      "net_recovery_advantage_base": "2340.00",
+      "clearance_waterfall_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "八路径毛回收额",
+        "amount_base": "3330.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "执行与履约费用",
+        "amount_base": "-1130.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "清仓净现金回收",
+        "amount_base": "2200.00",
+        "step_kind": "subtotal"
+      },
+      {
+        "step_label_zh": "核销账面库存成本",
+        "amount_base": "-6720.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "八路径清仓净损益",
+        "amount_base": "-4520.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "clearance_vs_hold_pairs": [
+      {
+        "pair_label_zh": "清仓净现金回收 vs 被动持有净回收",
+        "left_amount": "2200.00",
+        "right_amount": "-140.00",
+        "delta_amount": "2340.00"
+      },
+      {
+        "pair_label_zh": "清仓净现金回收 vs 核销账面成本",
+        "left_amount": "2200.00",
+        "right_amount": "6720.00",
+        "delta_amount": "-4520.00"
+      },
+      {
+        "pair_label_zh": "月末总盘存量 vs 剔除残损可售存量（件）",
+        "left_amount": "560.00",
+        "right_amount": "410.00",
+        "delta_amount": "-150.00"
+      }
+    ],
+    "batch_risk_rows": [
+      {
+        "batch_id": "BAT-201",
+        "sku_code": "SKU-AL-201",
+        "warehouse_code": "US-WEST",
+        "sellable_closing_units": 180,
+        "damaged_locked_units": 60,
+        "age_days": 320,
+        "risk_units_for_clearance": 180,
+        "unit_book_cost_base": "16.00",
+        "risk_book_value_base": "2880.00",
+        "risk_tier_zh": "临期优先",
+        "assigned_path_code": "PATH_01",
+        "escalation_level_zh": "紧急升级"
+      },
+      {
+        "batch_id": "BAT-202",
+        "sku_code": "SKU-AL-202",
+        "warehouse_code": "US-EAST",
+        "sellable_closing_units": 160,
+        "damaged_locked_units": 40,
+        "age_days": 290,
+        "risk_units_for_clearance": 120,
+        "unit_book_cost_base": "22.00",
+        "risk_book_value_base": "2640.00",
+        "risk_tier_zh": "临期优先",
+        "assigned_path_code": "PATH_07",
+        "escalation_level_zh": "升级"
+      },
+      {
+        "batch_id": "BAT-203",
+        "sku_code": "SKU-AL-203",
+        "warehouse_code": "DE-BER",
+        "sellable_closing_units": 70,
+        "damaged_locked_units": 50,
+        "age_days": 340,
+        "risk_units_for_clearance": 100,
+        "unit_book_cost_base": "12.00",
+        "risk_book_value_base": "1200.00",
+        "risk_tier_zh": "残损隔离",
+        "assigned_path_code": "PATH_08",
+        "escalation_level_zh": "紧急升级"
+      }
+    ],
+    "eight_path_rows": [
+      {
+        "path_code": "PATH_01",
+        "path_rank": 1,
+        "path_name_zh": "站内阶梯折扣清仓",
+        "capacity_cap_units": 100,
+        "allocated_units": 80,
+        "gross_proceeds_base": "1120.00",
+        "execution_cost_base": "200.00",
+        "net_recovery_base": "920.00",
+        "utilization_pct": "80.00"
+      },
+      {
+        "path_code": "PATH_02",
+        "path_rank": 2,
+        "path_name_zh": "组合捆绑满减清仓",
+        "capacity_cap_units": 80,
+        "allocated_units": 60,
+        "gross_proceeds_base": "780.00",
+        "execution_cost_base": "160.00",
+        "net_recovery_base": "620.00",
+        "utilization_pct": "75.00"
+      },
+      {
+        "path_code": "PATH_03",
+        "path_rank": 3,
+        "path_name_zh": "独立站会员专享闪购",
+        "capacity_cap_units": 60,
+        "allocated_units": 40,
+        "gross_proceeds_base": "520.00",
+        "execution_cost_base": "120.00",
+        "net_recovery_base": "400.00",
+        "utilization_pct": "66.67"
+      },
+      {
+        "path_code": "PATH_04",
+        "path_rank": 4,
+        "path_name_zh": "跨仓调拨平衡周转",
+        "capacity_cap_units": 50,
+        "allocated_units": 20,
+        "gross_proceeds_base": "240.00",
+        "execution_cost_base": "100.00",
+        "net_recovery_base": "140.00",
+        "utilization_pct": "40.00"
+      },
+      {
+        "path_code": "PATH_05",
+        "path_rank": 5,
+        "path_name_zh": "尾货批量分销出清",
+        "capacity_cap_units": 60,
+        "allocated_units": 50,
+        "gross_proceeds_base": "350.00",
+        "execution_cost_base": "90.00",
+        "net_recovery_base": "260.00",
+        "utilization_pct": "83.33"
+      },
+      {
+        "path_code": "PATH_06",
+        "path_rank": 6,
+        "path_name_zh": "渠道折价返利回收",
+        "capacity_cap_units": 40,
+        "allocated_units": 20,
+        "gross_proceeds_base": "120.00",
+        "execution_cost_base": "60.00",
+        "net_recovery_base": "60.00",
+        "utilization_pct": "50.00"
+      },
+      {
+        "path_code": "PATH_07",
+        "path_rank": 7,
+        "path_name_zh": "合规公益捐赠抵扣",
+        "capacity_cap_units": 60,
+        "allocated_units": 50,
+        "gross_proceeds_base": "200.00",
+        "execution_cost_base": "80.00",
+        "net_recovery_base": "120.00",
+        "utilization_pct": "83.33"
+      },
+      {
+        "path_code": "PATH_08",
+        "path_rank": 8,
+        "path_name_zh": "环保销毁与报废核销",
+        "capacity_cap_units": 100,
+        "allocated_units": 80,
+        "gross_proceeds_base": "0.00",
+        "execution_cost_base": "320.00",
+        "net_recovery_base": "-320.00",
+        "utilization_pct": "80.00"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "优先安排 BAT-203 残损超期 80 件进入 PATH_08 环保销毁，杜绝合规抽检风险。",
+        "owner_role_zh": "仓储与合规主管",
+        "expected_impact_base": "-320.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "启动临期 BAT-201/BAT-202 快速闪购及捐赠抵扣，压缩剩余效期损耗。",
+        "owner_role_zh": "库存清理专员",
+        "expected_impact_base": "2660.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "批次台账 3 批、待清理风险 400 件、覆盖 PATH_01..PATH_08 全部 8 条路径",
+    "period_window": "2026-11",
+    "methodology_zh": "先行剔除残损锁定库存形成可售结存口径，再按临期/残损/180天+库龄优先级逐级分流至 PATH_01..PATH_08，汇总净现金回收与账面成本核销对比被动持有长期仓储折损。",
+    "data_completeness_zh": "batch_aging_ledger_table 与 eight_path_rules_table 全部必填列完整，期初+入库-出库=期末台账勾稽一致。",
+    "abstention_boundaries_zh": "本报告为只读清仓损益测算，不自动触发促销改价、销毁工单或财务减值过账；缺失路径容量或执行费用列将拒答并释放额度。",
+    "input_snapshot_sha256": "451f0c4bd638d0fc0e113229526cb5453f07f7c97930314a7376ae93408288b8"
+  },
+  "download_files": {
+    "workbook_filename": "case_02_expiry_damaged_priority_clearance_pnl.xlsx",
+    "report_filename": "case_02_expiry_damaged_priority_clearance_report.md",
+    "result_json_filename": "case_02_expiry_damaged_priority_clearance_result.json"
+  }
+}

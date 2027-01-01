@@ -1,0 +1,31 @@
+{
+  "schema_version": "first_leg_freight_route_compare.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "货件箱规表缺失外箱长、宽、高 3 项必填列，已中止材积重核算并全额释放本次额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "shipment_cargo_table.height_cm",
+    "shipment_cargo_table.length_cm",
+    "shipment_cargo_table.width_cm"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "待发运单 1 票、干线走廊 1 条（缺少 3 项外箱尺寸列，未进入算子计算）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁检测到缺失长宽高任一箱规字段后立即拦截，严禁跳过材积重直接按实重估算头程运费。",
+    "data_completeness_zh": "corridor_tariff_sla_table 完整；shipment_cargo_table 缺失 shipment_cargo_table.height_cm、shipment_cargo_table.length_cm 与 shipment_cargo_table.width_cm。",
+    "abstention_boundaries_zh": "缺失外箱尺寸无法核定材积计费重；本次运行按拒答终止并执行零扣费额度释放。",
+    "input_snapshot_sha256": "30bedc9a859cf2f74c9835749f1bd407566485b503450c983267e73305404738"
+  },
+  "download_files": {
+    "workbook_filename": "case_04_missing_input_template.xlsx",
+    "report_filename": "case_04_missing_input_report.md",
+    "result_json_filename": "case_04_missing_input_result.json"
+  }
+}

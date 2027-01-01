@@ -1,0 +1,175 @@
+{
+  "schema_version": "demand_replenishment_planner.output.v1",
+  "verdict": "REPLENISHMENT_PLAN_READY",
+  "headline_zh": "三仓（US-WEST/US-EAST/DE-BER）常规周度补货计划就绪：建议 528 件、采购总额 8378.40 USD，闭合尾差 0.00 USD。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_safety_stock_units": 252,
+      "total_target_stock_units": 1707,
+      "total_raw_gap_units": 417,
+      "unconstrained_rounded_units": 528,
+      "constrained_planned_order_units": 528,
+      "blocked_line_count": 0,
+      "total_planned_procurement_base": "8378.40",
+      "replenishment_closure_delta": "0.00"
+    },
+    "replenishment_diff_pairs": [
+      {
+        "pair_label_zh": "目标总库存水位 vs 当前可用总库存",
+        "left_amount": "1707.00",
+        "right_amount": "1300.00",
+        "delta_amount": "407.00"
+      },
+      {
+        "pair_label_zh": "原始缺口总量 vs 无约束取整建议量",
+        "left_amount": "417.00",
+        "right_amount": "528.00",
+        "delta_amount": "111.00"
+      },
+      {
+        "pair_label_zh": "无约束取整建议量 vs 资源约束后计划量",
+        "left_amount": "528.00",
+        "right_amount": "528.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "warehouse_order_series": [
+      {
+        "warehouse_code": "DE-BER",
+        "planned_spend_base": "5832.00"
+      },
+      {
+        "warehouse_code": "US-EAST",
+        "planned_spend_base": "806.40"
+      },
+      {
+        "warehouse_code": "US-WEST",
+        "planned_spend_base": "1740.00"
+      }
+    ],
+    "replenishment_plan_rows": [
+      {
+        "sku_code": "SKU-NL-101",
+        "warehouse_code": "US-WEST",
+        "supplier_code": "SUP-A",
+        "safety_stock_units": 60,
+        "target_stock_units": 380,
+        "net_available_units": 280,
+        "raw_gap_units": 100,
+        "moq_units": 96,
+        "case_pack_units": 24,
+        "unconstrained_rounded_units": 120,
+        "recommended_order_units": 120,
+        "tiered_unit_cost_base": "14.50",
+        "planned_spend_base": "1740.00",
+        "disposition_tag": "PASS",
+        "constraint_reason_zh": "原始缺口 100 件按 24 件/箱向上取整至 120 件"
+      },
+      {
+        "sku_code": "SKU-NL-102",
+        "warehouse_code": "US-EAST",
+        "supplier_code": "SUP-A",
+        "safety_stock_units": 35,
+        "target_stock_units": 235,
+        "net_available_units": 220,
+        "raw_gap_units": 15,
+        "moq_units": 72,
+        "case_pack_units": 24,
+        "unconstrained_rounded_units": 72,
+        "recommended_order_units": 72,
+        "tiered_unit_cost_base": "11.20",
+        "planned_spend_base": "806.40",
+        "disposition_tag": "ADJUST",
+        "constraint_reason_zh": "原始缺口 15 件低于 MOQ，按 72 件最小起订量抬升"
+      },
+      {
+        "sku_code": "SKU-NL-103",
+        "warehouse_code": "DE-BER",
+        "supplier_code": "SUP-B",
+        "safety_stock_units": 52,
+        "target_stock_units": 377,
+        "net_available_units": 270,
+        "raw_gap_units": 107,
+        "moq_units": 60,
+        "case_pack_units": 20,
+        "unconstrained_rounded_units": 120,
+        "recommended_order_units": 120,
+        "tiered_unit_cost_base": "19.80",
+        "planned_spend_base": "2376.00",
+        "disposition_tag": "PASS",
+        "constraint_reason_zh": "原始缺口 107 件按 20 件/箱向上取整至 120 件"
+      },
+      {
+        "sku_code": "SKU-NL-104",
+        "warehouse_code": "US-WEST",
+        "supplier_code": "SUP-B",
+        "safety_stock_units": 30,
+        "target_stock_units": 190,
+        "net_available_units": 200,
+        "raw_gap_units": 0,
+        "moq_units": 48,
+        "case_pack_units": 12,
+        "unconstrained_rounded_units": 0,
+        "recommended_order_units": 0,
+        "tiered_unit_cost_base": "9.50",
+        "planned_spend_base": "0.00",
+        "disposition_tag": "PASS",
+        "constraint_reason_zh": "当前可用 200 件高于目标水位 190 件，无需补货"
+      },
+      {
+        "sku_code": "SKU-NL-105",
+        "warehouse_code": "DE-BER",
+        "supplier_code": "SUP-C",
+        "safety_stock_units": 75,
+        "target_stock_units": 525,
+        "net_available_units": 330,
+        "raw_gap_units": 195,
+        "moq_units": 120,
+        "case_pack_units": 24,
+        "unconstrained_rounded_units": 216,
+        "recommended_order_units": 216,
+        "tiered_unit_cost_base": "16.00",
+        "planned_spend_base": "3456.00",
+        "disposition_tag": "PASS",
+        "constraint_reason_zh": "原始缺口 195 件按 24 件/箱向上取整至 216 件"
+      }
+    ],
+    "constraint_gate_rows": [],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "人工复核 SKU-NL-102 抬升至 MOQ 72 件后的在库周转天数，确认是否延后一周合并下单。",
+        "owner_role_zh": "供应链计划岗",
+        "expected_impact_base": "806.40"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "与 SUP-C 离线确认 DE-BER 仓 216 件排产档期与阶梯单价有效期。",
+        "owner_role_zh": "采购寻源专员",
+        "expected_impact_base": "3456.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "仓品行 5 条、阻断 0 行、资源约束闸口 0 项",
+    "period_window": "2026-W42",
+    "methodology_zh": "按仓品维度汇总目标水位与当前可用库存（在库+在途），计算原始缺口并按 MOQ 与箱规整数倍取整；随后按产能、库容、预算与现金闸口逐级核减，全部金额以 ROUND_HALF_UP 精确闭合。",
+    "data_completeness_zh": "库存快照与供应商 MOQ/箱规表必填列完整；资源约束表未上传（按无外部约束规划）。",
+    "abstention_boundaries_zh": "本工作流为纯只读计划测算底稿，已严格排除任何采购订单写入、ERP 过账或审批流发起步骤；若缺失 MOQ 或单价列将立即拒答并零扣费释放额度。",
+    "input_snapshot_sha256": "18e5bd665661a88370c40b6b3b7096e57f7fce6e72e0c2cc68e0f3e372de46a5"
+  },
+  "download_files": {
+    "workbook_filename": "case_01_multi_wh_moq_casepack_replenishment_plan.xlsx",
+    "report_filename": "case_01_multi_wh_moq_casepack_replenishment_report.md",
+    "result_json_filename": "case_01_multi_wh_moq_casepack_replenishment_result.json"
+  }
+}

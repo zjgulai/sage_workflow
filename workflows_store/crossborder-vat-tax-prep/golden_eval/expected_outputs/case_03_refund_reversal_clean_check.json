@@ -1,0 +1,97 @@
+{
+  "schema_version": "crossborder_vat_tax_prep.output.v1",
+  "verdict": "COMPLIANT_PASS",
+  "headline_zh": "2026-12 英德两地平台代扣税额与退款冲回完全匹配，卖家自缴应付 0.00 GBP，未触发新增联结度。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "gross_consideration_total_base": "23900.00",
+      "tax_exclusive_net_proceeds_base": "20000.00",
+      "gross_output_tax_total_base": "3900.00",
+      "refund_tax_reversal_total_base": "350.00",
+      "net_tax_liability_total_base": "3550.00",
+      "marketplace_withheld_total_base": "3550.00",
+      "seller_direct_remit_total_base": "0.00",
+      "triggered_nexus_count": 0,
+      "tax_liability_split_delta": "0.00",
+      "proceeds_normalization_delta": "0.00"
+    },
+    "tax_split_diff_pairs": [
+      {
+        "pair_label_zh": "含税总对价 vs 销项总税额（不含税净实收）",
+        "left_amount": "23900.00",
+        "right_amount": "3900.00",
+        "delta_amount": "20000.00"
+      },
+      {
+        "pair_label_zh": "销项总税额 vs 退款冲回税额（净应纳税额）",
+        "left_amount": "3900.00",
+        "right_amount": "350.00",
+        "delta_amount": "3550.00"
+      },
+      {
+        "pair_label_zh": "净应纳税额 vs 平台代扣税额（卖家自缴应付）",
+        "left_amount": "3550.00",
+        "right_amount": "3550.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "jurisdiction_exposure_series": [
+      {
+        "jurisdiction_label_zh": "GB",
+        "net_tax_liability_base": "1800.00"
+      },
+      {
+        "jurisdiction_label_zh": "DE",
+        "net_tax_liability_base": "1750.00"
+      }
+    ],
+    "nexus_obligation_rows": [
+      {
+        "jurisdiction_code": "GB",
+        "annualized_net_sales_base": "10000.00",
+        "sales_threshold_base": "85000.00",
+        "annualized_orders": 180,
+        "orders_threshold": 0,
+        "has_physical_warehouse": false,
+        "nexus_triggered": false,
+        "trigger_basis_zh": "未触发-持续监测",
+        "seller_remit_payable_base": "0.00"
+      },
+      {
+        "jurisdiction_code": "DE",
+        "annualized_net_sales_base": "10000.00",
+        "sales_threshold_base": "85000.00",
+        "annualized_orders": 140,
+        "orders_threshold": 0,
+        "has_physical_warehouse": false,
+        "nexus_triggered": false,
+        "trigger_basis_zh": "未触发-持续监测",
+        "seller_remit_payable_base": "0.00"
+      }
+    ],
+    "msrp_solution_rows": [],
+    "action_items": []
+  },
+  "evidence_passport": {
+    "sample_size_summary": "管辖区销售分组 2 行、联结度门槛 2 区、定价求解 SKU 0 行",
+    "period_window": "2026-12",
+    "methodology_zh": "核对每笔平台代扣金额与净应纳税额（销项税减去退款冲回税）是否相等，同时复核年化规模未触及当地门槛。",
+    "data_completeness_zh": "jurisdiction_sales_table 与 nexus_threshold_table 必填列齐全；未提供可选定价表。",
+    "abstention_boundaries_zh": "本核验基于本期已上传平台成交样本，若后续新增独立站直营订单需重新评估门槛。",
+    "input_snapshot_sha256": "09c5b2d3eccd0e487fa1ec9c9e96adccfaf7a339d27a0b51b549c634fa465047"
+  },
+  "download_files": {
+    "workbook_filename": "2026-12_case_03_refund_reversal_clean_check_vat_prep.xlsx",
+    "report_filename": "2026-12_case_03_refund_reversal_clean_check_vat_prep_report.md",
+    "result_json_filename": "2026-12_case_03_refund_reversal_clean_check_vat_prep_result.json"
+  }
+}

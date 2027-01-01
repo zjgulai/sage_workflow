@@ -1,0 +1,137 @@
+{
+  "case_id": "case_01_multi_wh_moq_casepack",
+  "description_zh": "覆盖原始缺口箱规向上取整、小缺口抬升至 MOQ 边界及无缺口零建议三种典型仓品判定。",
+  "inputs": {
+    "base_currency": "USD",
+    "planning_week": "2026-W42",
+    "brand_alias": "Northwind Living",
+    "sku_warehouse_inventory_table": {
+      "file_id": "tbl_inv_case_01_multi_wh_moq_casepack",
+      "format": "xlsx",
+      "filename": "2026-W42_sku_wh_inventory.xlsx",
+      "columns": [
+        "sku_code",
+        "warehouse_code",
+        "weekly_demand_mean",
+        "weekly_demand_std",
+        "protection_weeks",
+        "safety_stock_units",
+        "target_stock_units",
+        "on_hand_units",
+        "in_transit_units"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NL-101",
+          "warehouse_code": "US-WEST",
+          "weekly_demand_mean": "80.00",
+          "weekly_demand_std": "18.00",
+          "protection_weeks": "4.00",
+          "safety_stock_units": 60,
+          "target_stock_units": 380,
+          "on_hand_units": 200,
+          "in_transit_units": 80
+        },
+        {
+          "sku_code": "SKU-NL-102",
+          "warehouse_code": "US-EAST",
+          "weekly_demand_mean": "50.00",
+          "weekly_demand_std": "10.00",
+          "protection_weeks": "4.00",
+          "safety_stock_units": 35,
+          "target_stock_units": 235,
+          "on_hand_units": 170,
+          "in_transit_units": 50
+        },
+        {
+          "sku_code": "SKU-NL-103",
+          "warehouse_code": "DE-BER",
+          "weekly_demand_mean": "65.00",
+          "weekly_demand_std": "14.00",
+          "protection_weeks": "5.00",
+          "safety_stock_units": 52,
+          "target_stock_units": 377,
+          "on_hand_units": 210,
+          "in_transit_units": 60
+        },
+        {
+          "sku_code": "SKU-NL-104",
+          "warehouse_code": "US-WEST",
+          "weekly_demand_mean": "40.00",
+          "weekly_demand_std": "9.00",
+          "protection_weeks": "4.00",
+          "safety_stock_units": 30,
+          "target_stock_units": 190,
+          "on_hand_units": 160,
+          "in_transit_units": 40
+        },
+        {
+          "sku_code": "SKU-NL-105",
+          "warehouse_code": "DE-BER",
+          "weekly_demand_mean": "90.00",
+          "weekly_demand_std": "20.00",
+          "protection_weeks": "5.00",
+          "safety_stock_units": 75,
+          "target_stock_units": 525,
+          "on_hand_units": 240,
+          "in_transit_units": 90
+        }
+      ]
+    },
+    "supplier_moq_pack_table": {
+      "file_id": "tbl_sup_case_01_multi_wh_moq_casepack",
+      "format": "csv",
+      "filename": "2026-W42_supplier_moq_pack.csv",
+      "columns": [
+        "sku_code",
+        "supplier_code",
+        "moq_units",
+        "case_pack_units",
+        "unit_cbm",
+        "tiered_unit_cost_base"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NL-101",
+          "supplier_code": "SUP-A",
+          "moq_units": 96,
+          "case_pack_units": 24,
+          "unit_cbm": "0.025",
+          "tiered_unit_cost_base": "14.50"
+        },
+        {
+          "sku_code": "SKU-NL-102",
+          "supplier_code": "SUP-A",
+          "moq_units": 72,
+          "case_pack_units": 24,
+          "unit_cbm": "0.018",
+          "tiered_unit_cost_base": "11.20"
+        },
+        {
+          "sku_code": "SKU-NL-103",
+          "supplier_code": "SUP-B",
+          "moq_units": 60,
+          "case_pack_units": 20,
+          "unit_cbm": "0.030",
+          "tiered_unit_cost_base": "19.80"
+        },
+        {
+          "sku_code": "SKU-NL-104",
+          "supplier_code": "SUP-B",
+          "moq_units": 48,
+          "case_pack_units": 12,
+          "unit_cbm": "0.015",
+          "tiered_unit_cost_base": "9.50"
+        },
+        {
+          "sku_code": "SKU-NL-105",
+          "supplier_code": "SUP-C",
+          "moq_units": 120,
+          "case_pack_units": 24,
+          "unit_cbm": "0.022",
+          "tiered_unit_cost_base": "16.00"
+        }
+      ]
+    }
+  }
+}

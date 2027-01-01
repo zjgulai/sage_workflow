@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "first-leg-freight-route-compare",
+  "cases": [
+    {
+      "case_id": "case_01_ocean_vs_air_dim_battery",
+      "kind": "positive",
+      "expected_verdict": "ROUTE_PLAN_OPTIMIZED",
+      "fixture_file": "fixtures/case_01_ocean_vs_air_dim_battery.json",
+      "expected_output_file": "expected_outputs/case_01_ocean_vs_air_dim_battery.json",
+      "description_zh": "海空运材积重（5000/6000）与带电准入优选。"
+    },
+    {
+      "case_id": "case_02_port_congestion_sla_overflow",
+      "kind": "positive",
+      "expected_verdict": "SLA_RISK_ALERT",
+      "fixture_file": "fixtures/case_02_port_congestion_sla_overflow.json",
+      "expected_output_file": "expected_outputs/case_02_port_congestion_sla_overflow.json",
+      "description_zh": "港口拥堵溢出改派与五段 SLA 超时预警。"
+    },
+    {
+      "case_id": "case_03_hs_mismatch_customs_hold",
+      "kind": "positive",
+      "expected_verdict": "CUSTOMS_HOLD_ACTION_REQUIRED",
+      "fixture_file": "fixtures/case_03_hs_mismatch_customs_hold.json",
+      "expected_output_file": "expected_outputs/case_03_hs_mismatch_customs_hold.json",
+      "description_zh": "HS 编码不符与关务单证缺失暂扣拦截。"
+    },
+    {
+      "case_id": "case_04_missing_required_columns",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_required_columns.json",
+      "expected_output_file": "expected_outputs/case_04_missing_required_columns.json",
+      "description_zh": "负向缺列触发零扣费拒答保护。"
+    }
+  ]
+}

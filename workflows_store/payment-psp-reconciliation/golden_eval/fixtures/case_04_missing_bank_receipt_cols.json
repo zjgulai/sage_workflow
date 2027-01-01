@@ -1,0 +1,97 @@
+{
+  "case_id": "case_04_missing_bank_receipt_cols",
+  "description_zh": "负向门禁样例：bank_receipt_table 缺失 bank_received_base 与 value_date 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "reconciliation_period": "2026-12",
+    "materiality_threshold_base": "50.00",
+    "brand_alias": "Northstar Home & Gear",
+    "psp_statement_table": {
+      "file_id": "tbl_psp_c4",
+      "format": "csv",
+      "filename": "202612_psp.csv",
+      "columns": [
+        "batch_id",
+        "txn_id",
+        "order_id",
+        "psp_channel",
+        "currency",
+        "gross_amount_base",
+        "psp_fee_base",
+        "net_settlement_base"
+      ],
+      "rows": [
+        {
+          "batch_id": "PSP-STR-2610-01",
+          "txn_id": "TXN-S101",
+          "order_id": "ORD-902-101",
+          "psp_channel": "Stripe",
+          "currency": "USD",
+          "gross_amount_base": "12000.00",
+          "psp_fee_base": "378.00",
+          "net_settlement_base": "11622.00"
+        },
+        {
+          "batch_id": "PSP-PPL-2610-02",
+          "txn_id": "TXN-P102",
+          "order_id": "ORD-902-102",
+          "psp_channel": "PayPal",
+          "currency": "EUR",
+          "gross_amount_base": "8500.00",
+          "psp_fee_base": "340.00",
+          "net_settlement_base": "8160.00"
+        }
+      ]
+    },
+    "internal_order_table": {
+      "file_id": "tbl_ord_c4",
+      "format": "csv",
+      "filename": "202612_orders.csv",
+      "columns": [
+        "order_id",
+        "psp_channel",
+        "order_gross_base",
+        "refund_amount_base",
+        "expected_net_base"
+      ],
+      "rows": [
+        {
+          "order_id": "ORD-902-101",
+          "psp_channel": "Stripe",
+          "order_gross_base": "12000.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "11652.00"
+        },
+        {
+          "order_id": "ORD-902-102",
+          "psp_channel": "PayPal",
+          "order_gross_base": "8500.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "8160.00"
+        }
+      ]
+    },
+    "bank_receipt_table": {
+      "file_id": "tbl_bnk_c4_missing",
+      "format": "csv",
+      "filename": "202612_bank_incomplete.csv",
+      "columns": [
+        "receipt_id",
+        "batch_id",
+        "psp_channel"
+      ],
+      "rows": [
+        {
+          "receipt_id": "BNK-401",
+          "batch_id": "PSP-STR-2610-01",
+          "psp_channel": "Stripe"
+        },
+        {
+          "receipt_id": "BNK-402",
+          "batch_id": "PSP-PPL-2610-02",
+          "psp_channel": "PayPal"
+        }
+      ]
+    }
+  }
+}

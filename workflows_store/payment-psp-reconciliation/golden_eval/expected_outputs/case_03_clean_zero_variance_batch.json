@@ -1,0 +1,130 @@
+{
+  "schema_version": "payment_psp_reconciliation.output.v1",
+  "verdict": "RECONCILED_PASS",
+  "headline_zh": "2026-12 四个支付通道三方全额精确匹配，净差异与调账尾差均为 0.00 EUR，无需调账。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "psp_gross_total_base": "45500.00",
+      "psp_fee_total_base": "3028.50",
+      "psp_net_settlement_total_base": "42471.50",
+      "internal_expected_net_total_base": "42471.50",
+      "bank_received_total_base": "42471.50",
+      "three_way_variance_total_base": "0.00",
+      "net_adjustment_total_base": "0.00",
+      "escalated_unadjustable_base": "0.00",
+      "total_debit_base": "0.00",
+      "total_credit_base": "0.00",
+      "journal_balance_delta": "0.00",
+      "reconciliation_closure_delta": "0.00",
+      "effective_fee_rate_pct": "6.66"
+    },
+    "three_way_diff_pairs": [
+      {
+        "pair_label_zh": "渠道结算净额 vs 内部订单应计净额",
+        "left_amount": "42471.50",
+        "right_amount": "42471.50",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "银行实到账 vs 渠道结算净额",
+        "left_amount": "42471.50",
+        "right_amount": "42471.50",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "银行实到账 vs 内部订单应计净额（三方净差）",
+        "left_amount": "42471.50",
+        "right_amount": "42471.50",
+        "delta_amount": "0.00"
+      }
+    ],
+    "discrepancy_series": [
+      {
+        "channel_label_zh": "Stripe",
+        "variance_base": "0.00"
+      },
+      {
+        "channel_label_zh": "Adyen",
+        "variance_base": "0.00"
+      },
+      {
+        "channel_label_zh": "Shopify Payments",
+        "variance_base": "0.00"
+      },
+      {
+        "channel_label_zh": "Amazon Payout",
+        "variance_base": "0.00"
+      }
+    ],
+    "discrepancy_rows": [
+      {
+        "batch_id": "PSP-STR-2612-01",
+        "psp_channel": "Stripe",
+        "internal_expected_base": "9750.00",
+        "psp_net_base": "9750.00",
+        "bank_received_base": "9750.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "discrepancy_type_zh": "三方精确匹配",
+        "resolution_path_zh": "无差异"
+      },
+      {
+        "batch_id": "PSP-ADY-2612-02",
+        "psp_channel": "Adyen",
+        "internal_expected_base": "12187.50",
+        "psp_net_base": "12187.50",
+        "bank_received_base": "12187.50",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "discrepancy_type_zh": "三方精确匹配",
+        "resolution_path_zh": "无差异"
+      },
+      {
+        "batch_id": "PSP-SHP-2612-03",
+        "psp_channel": "Shopify Payments",
+        "internal_expected_base": "7784.00",
+        "psp_net_base": "7784.00",
+        "bank_received_base": "7784.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "discrepancy_type_zh": "三方精确匹配",
+        "resolution_path_zh": "无差异"
+      },
+      {
+        "batch_id": "PSP-AMZ-2612-04",
+        "psp_channel": "Amazon Payout",
+        "internal_expected_base": "12750.00",
+        "psp_net_base": "12750.00",
+        "bank_received_base": "12750.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "discrepancy_type_zh": "三方精确匹配",
+        "resolution_path_zh": "无差异"
+      }
+    ],
+    "journal_draft_rows": [],
+    "action_items": []
+  },
+  "evidence_passport": {
+    "sample_size_summary": "渠道流水 4 笔、内部订单 4 笔、银行回单 4 笔、差异批次 4 组",
+    "period_window": "2026-12",
+    "methodology_zh": "逐笔校验毛额、手续费、渠道净结算、内部应计净额与银行回单，确认全链路零尾差且无未关闭差错。",
+    "data_completeness_zh": "psp_statement_table、internal_order_table 与 bank_receipt_table 必填列齐全。",
+    "abstention_boundaries_zh": "本次对账范围限定于上传批次内的已结算交易，不含未到期保证金滚存及后续周期发生的新拒付。",
+    "input_snapshot_sha256": "63efed8a87465d94aa08871651ec525ca350b83405bf991b78c943250a72fb5f"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_clean_zero_variance_batch_psp_recon.xlsx",
+    "report_filename": "202612_case_03_clean_zero_variance_batch_psp_recon_report.md",
+    "result_json_filename": "202612_case_03_clean_zero_variance_batch_psp_recon_result.json"
+  }
+}

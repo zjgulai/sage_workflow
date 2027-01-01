@@ -1,0 +1,156 @@
+{
+  "case_id": "case_02_q4_cac_budget_reallocation",
+  "description_zh": "Q4 旺季 200000.00 USD 总预算守恒约束重配：在渠道上下界内由低效社媒迁移至高 LTV/CAC 渠道。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-11",
+    "annual_wacc_rate": "0.10",
+    "brand_alias": "Harborline Living",
+    "cost_ledger_table": {
+      "file_id": "tbl_cost_case_02_q4_cac_budget_reallocation",
+      "format": "csv",
+      "filename": "202611_gl_costs.csv",
+      "columns": [
+        "account_code",
+        "sku_code",
+        "channel",
+        "cost_behavior",
+        "gl_amount_base",
+        "variable_share_ratio"
+      ],
+      "rows": [
+        {
+          "account_code": "5001-11",
+          "sku_code": "SKU-HL-201",
+          "channel": "Amazon US",
+          "cost_behavior": "VARIABLE",
+          "gl_amount_base": "55000.00",
+          "variable_share_ratio": "1.00"
+        },
+        {
+          "account_code": "5002-12",
+          "sku_code": "SKU-HL-202",
+          "channel": "Shopify DTC",
+          "cost_behavior": "VARIABLE",
+          "gl_amount_base": "30000.00",
+          "variable_share_ratio": "1.00"
+        },
+        {
+          "account_code": "6601-13",
+          "sku_code": "SKU-HL-201",
+          "channel": "Shared",
+          "cost_behavior": "FIXED",
+          "gl_amount_base": "22000.00",
+          "variable_share_ratio": "0.00"
+        },
+        {
+          "account_code": "5101-14",
+          "sku_code": "SKU-HL-203",
+          "channel": "Google Shopping",
+          "cost_behavior": "SEMI_VARIABLE",
+          "gl_amount_base": "16000.00",
+          "variable_share_ratio": "0.50"
+        }
+      ]
+    },
+    "cohort_metrics_table": {
+      "file_id": "tbl_coh_case_02_q4_cac_budget_reallocation",
+      "format": "csv",
+      "filename": "202611_cohorts.csv",
+      "columns": [
+        "cohort_id",
+        "sku_code",
+        "channel",
+        "acquired_users",
+        "cac_per_user_base",
+        "cm1_per_user_base",
+        "dcf_clv_12m_per_user_base",
+        "payback_months"
+      ],
+      "rows": [
+        {
+          "cohort_id": "COH-Q4-AMZ",
+          "sku_code": "SKU-HL-201",
+          "channel": "Amazon US",
+          "acquired_users": 800,
+          "cac_per_user_base": "38.00",
+          "cm1_per_user_base": "41.00",
+          "dcf_clv_12m_per_user_base": "152.00",
+          "payback_months": "3.60"
+        },
+        {
+          "cohort_id": "COH-Q4-SHP",
+          "sku_code": "SKU-HL-202",
+          "channel": "Shopify DTC",
+          "acquired_users": 500,
+          "cac_per_user_base": "50.00",
+          "cm1_per_user_base": "49.50",
+          "dcf_clv_12m_per_user_base": "210.00",
+          "payback_months": "4.00"
+        },
+        {
+          "cohort_id": "COH-Q4-GGL",
+          "sku_code": "SKU-HL-203",
+          "channel": "Google Shopping",
+          "acquired_users": 400,
+          "cac_per_user_base": "62.00",
+          "cm1_per_user_base": "30.00",
+          "dcf_clv_12m_per_user_base": "124.00",
+          "payback_months": "7.80"
+        },
+        {
+          "cohort_id": "COH-Q4-META",
+          "sku_code": "SKU-HL-204",
+          "channel": "Meta Paid Social",
+          "acquired_users": 300,
+          "cac_per_user_base": "70.00",
+          "cm1_per_user_base": "26.00",
+          "dcf_clv_12m_per_user_base": "98.00",
+          "payback_months": "9.40"
+        }
+      ]
+    },
+    "budget_bounds_table": {
+      "file_id": "tbl_bgt_case_02_q4_cac_budget_reallocation",
+      "format": "csv",
+      "filename": "202611_budget_bounds.csv",
+      "columns": [
+        "channel",
+        "baseline_budget_base",
+        "min_budget_base",
+        "max_budget_base",
+        "optimized_budget_base"
+      ],
+      "rows": [
+        {
+          "channel": "Amazon US",
+          "baseline_budget_base": "60000.00",
+          "min_budget_base": "50000.00",
+          "max_budget_base": "85000.00",
+          "optimized_budget_base": "75000.00"
+        },
+        {
+          "channel": "Shopify DTC",
+          "baseline_budget_base": "50000.00",
+          "min_budget_base": "40000.00",
+          "max_budget_base": "80000.00",
+          "optimized_budget_base": "70000.00"
+        },
+        {
+          "channel": "Google Shopping",
+          "baseline_budget_base": "50000.00",
+          "min_budget_base": "25000.00",
+          "max_budget_base": "60000.00",
+          "optimized_budget_base": "35000.00"
+        },
+        {
+          "channel": "Meta Paid Social",
+          "baseline_budget_base": "40000.00",
+          "min_budget_base": "15000.00",
+          "max_budget_base": "45000.00",
+          "optimized_budget_base": "20000.00"
+        }
+      ]
+    }
+  }
+}

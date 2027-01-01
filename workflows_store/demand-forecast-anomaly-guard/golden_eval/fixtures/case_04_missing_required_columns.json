@@ -1,0 +1,34 @@
+{
+  "case_id": "case_04_missing_required_columns",
+  "description_zh": "负向门禁样例：demand_history_table 缺失 in_stock_days 与 stockout_lost_units 必填列，触发零扣费拒答保护。",
+  "inputs": {
+    "base_currency": "USD",
+    "planning_period": "2026-12",
+    "brand_alias": "HarborNest Living",
+    "demand_history_table": {
+      "file_id": "tbl_hist_case_04_missing",
+      "format": "csv",
+      "filename": "202612_demand_history_incomplete.csv",
+      "columns": [
+        "sku_code",
+        "marketplace",
+        "period_label",
+        "observed_sales_units",
+        "calendar_days",
+        "promo_spike_units",
+        "is_cold_start"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-HN-401",
+          "marketplace": "Amazon US",
+          "period_label": "2026-12",
+          "observed_sales_units": "500.00",
+          "calendar_days": 30,
+          "promo_spike_units": "50.00",
+          "is_cold_start": false
+        }
+      ]
+    }
+  }
+}

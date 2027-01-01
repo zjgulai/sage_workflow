@@ -1,0 +1,159 @@
+{
+  "case_id": "case_01_ocean_vs_air_dim_battery",
+  "description_zh": "覆盖轻抛货材积重反超（6000 系数）、带电货件拦截非带电空运走廊改派 DG 专线（5000 系数）与全段 SLA 达标。",
+  "inputs": {
+    "base_currency": "USD",
+    "dispatch_period": "2026-10",
+    "brand_alias": "HarborNest Freight",
+    "baseline_unoptimized_cost_override": "3980.00",
+    "shipment_cargo_table": {
+      "file_id": "tbl_cargo_case_01_ocean_vs_air_dim_battery",
+      "format": "xlsx",
+      "filename": "202610_shipments.xlsx",
+      "columns": [
+        "shipment_id",
+        "sku_code",
+        "destination_market",
+        "units",
+        "carton_count",
+        "length_cm",
+        "width_cm",
+        "height_cm",
+        "carton_gross_kg",
+        "contains_battery",
+        "declared_hs_code",
+        "master_hs_code",
+        "sla_limit_days"
+      ],
+      "rows": [
+        {
+          "shipment_id": "SHP-101",
+          "sku_code": "SKU-GL-101",
+          "destination_market": "US-LAX",
+          "units": 600,
+          "carton_count": 20,
+          "length_cm": "60.00",
+          "width_cm": "50.00",
+          "height_cm": "40.00",
+          "carton_gross_kg": "12.00",
+          "contains_battery": false,
+          "declared_hs_code": "39241000",
+          "master_hs_code": "39241000",
+          "sla_limit_days": "25.00"
+        },
+        {
+          "shipment_id": "SHP-102",
+          "sku_code": "SKU-GL-102",
+          "destination_market": "DE-HAM",
+          "units": 300,
+          "carton_count": 10,
+          "length_cm": "50.00",
+          "width_cm": "40.00",
+          "height_cm": "30.00",
+          "carton_gross_kg": "18.00",
+          "contains_battery": true,
+          "declared_hs_code": "85094000",
+          "master_hs_code": "85094000",
+          "sla_limit_days": "12.00"
+        },
+        {
+          "shipment_id": "SHP-103",
+          "sku_code": "SKU-GL-103",
+          "destination_market": "GB-FEL",
+          "units": 400,
+          "carton_count": 16,
+          "length_cm": "50.00",
+          "width_cm": "30.00",
+          "height_cm": "30.00",
+          "carton_gross_kg": "10.00",
+          "contains_battery": false,
+          "declared_hs_code": "94036000",
+          "master_hs_code": "94036000",
+          "sla_limit_days": "28.00"
+        }
+      ]
+    },
+    "corridor_tariff_sla_table": {
+      "file_id": "tbl_corr_case_01_ocean_vs_air_dim_battery",
+      "format": "csv",
+      "filename": "202610_corridors.csv",
+      "columns": [
+        "route_code",
+        "destination_market",
+        "transport_mode",
+        "dim_divisor",
+        "rate_per_kg_base",
+        "customs_fee_base",
+        "capacity_kg_cap",
+        "allows_battery",
+        "leg1_pickup_days",
+        "leg2_export_days",
+        "leg3_linehaul_days",
+        "leg4_import_days",
+        "leg5_inbound_days"
+      ],
+      "rows": [
+        {
+          "route_code": "US-LAX-OCEAN-LCL",
+          "destination_market": "US-LAX",
+          "transport_mode": "ocean_lcl",
+          "dim_divisor": "6000.00",
+          "rate_per_kg_base": "2.40",
+          "customs_fee_base": "180.00",
+          "capacity_kg_cap": "2000.00",
+          "allows_battery": true,
+          "leg1_pickup_days": "2.00",
+          "leg2_export_days": "2.00",
+          "leg3_linehaul_days": "14.00",
+          "leg4_import_days": "3.00",
+          "leg5_inbound_days": "2.50"
+        },
+        {
+          "route_code": "DE-HAM-AIR-STD",
+          "destination_market": "DE-HAM",
+          "transport_mode": "air_express",
+          "dim_divisor": "5000.00",
+          "rate_per_kg_base": "6.80",
+          "customs_fee_base": "120.00",
+          "capacity_kg_cap": "1000.00",
+          "allows_battery": false,
+          "leg1_pickup_days": "1.00",
+          "leg2_export_days": "1.00",
+          "leg3_linehaul_days": "4.00",
+          "leg4_import_days": "1.50",
+          "leg5_inbound_days": "1.50"
+        },
+        {
+          "route_code": "DE-HAM-AIR-DG",
+          "destination_market": "DE-HAM",
+          "transport_mode": "air_express_dg",
+          "dim_divisor": "5000.00",
+          "rate_per_kg_base": "7.50",
+          "customs_fee_base": "160.00",
+          "capacity_kg_cap": "800.00",
+          "allows_battery": true,
+          "leg1_pickup_days": "1.00",
+          "leg2_export_days": "1.50",
+          "leg3_linehaul_days": "4.50",
+          "leg4_import_days": "2.00",
+          "leg5_inbound_days": "1.50"
+        },
+        {
+          "route_code": "GB-FEL-OCEAN-FCL",
+          "destination_market": "GB-FEL",
+          "transport_mode": "ocean_fcl",
+          "dim_divisor": "6000.00",
+          "rate_per_kg_base": "2.10",
+          "customs_fee_base": "150.00",
+          "capacity_kg_cap": "3000.00",
+          "allows_battery": true,
+          "leg1_pickup_days": "2.00",
+          "leg2_export_days": "2.00",
+          "leg3_linehaul_days": "18.00",
+          "leg4_import_days": "2.50",
+          "leg5_inbound_days": "2.00"
+        }
+      ]
+    }
+  }
+}

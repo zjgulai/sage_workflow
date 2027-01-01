@@ -1,0 +1,171 @@
+{
+  "schema_version": "sku_unit_economics_clv.output.v1",
+  "verdict": "UNIT_ECON_HEALTHY",
+  "headline_zh": "2026-10 组合 12M 折现 CLV 216710.00 USD，净队列价值 148930.00 USD，LTV/CAC 为 3.20 倍，成本勾稽尾差 0.00 USD。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_gl_cost_base": "98900.00",
+      "variable_cost_total_base": "62400.00",
+      "excluded_fixed_cost_total_base": "36500.00",
+      "gl_cost_tieout_delta": "0.00",
+      "total_cohort_clv_12m_base": "216710.00",
+      "total_cac_spend_base": "67780.00",
+      "net_cohort_value_12m_base": "148930.00",
+      "portfolio_ltv_cac_ratio": "3.20",
+      "breakeven_roas": "1.29",
+      "baseline_budget_total_base": "0.00",
+      "optimized_budget_total_base": "0.00",
+      "budget_conservation_delta": "0.00",
+      "ue_waterfall_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "12M 折现 CLV 总额",
+        "amount_base": "216710.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "核定获客总支出 (CAC)",
+        "amount_base": "-67780.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "12M 净队列价值",
+        "amount_base": "148930.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "budget_diff_pairs": [
+      {
+        "pair_label_zh": "总账成本原额 vs 变动成本纳入额",
+        "left_amount": "98900.00",
+        "right_amount": "62400.00",
+        "delta_amount": "36500.00"
+      },
+      {
+        "pair_label_zh": "12M 折现 CLV 总额 vs 核定 CAC 总支出",
+        "left_amount": "216710.00",
+        "right_amount": "67780.00",
+        "delta_amount": "148930.00"
+      },
+      {
+        "pair_label_zh": "基线拉新预算 vs 约束重配预算（守恒校验）",
+        "left_amount": "0.00",
+        "right_amount": "0.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "cohort_clv_rows": [
+      {
+        "cohort_id": "COH-26Q3-AMZ",
+        "sku_code": "SKU-NH-101",
+        "channel": "Amazon US",
+        "acquired_users": 600,
+        "cohort_clv_12m_base": "88920.00",
+        "cohort_cac_base": "25500.00",
+        "net_value_base": "63420.00",
+        "ltv_cac_ratio": "3.49",
+        "payback_months": "4.20",
+        "health_tag_zh": "高盈利"
+      },
+      {
+        "cohort_id": "COH-26Q3-SHP",
+        "sku_code": "SKU-NH-102",
+        "channel": "Shopify DTC",
+        "acquired_users": 450,
+        "cohort_clv_12m_base": "88380.00",
+        "cohort_cac_base": "25200.00",
+        "net_value_base": "63180.00",
+        "ltv_cac_ratio": "3.51",
+        "payback_months": "4.80",
+        "health_tag_zh": "高盈利"
+      },
+      {
+        "cohort_id": "COH-26Q3-TTK",
+        "sku_code": "SKU-NH-103",
+        "channel": "TikTok Shop US",
+        "acquired_users": 350,
+        "cohort_clv_12m_base": "39410.00",
+        "cohort_cac_base": "17080.00",
+        "net_value_base": "22330.00",
+        "ltv_cac_ratio": "2.31",
+        "payback_months": "6.50",
+        "health_tag_zh": "健康"
+      }
+    ],
+    "cost_separation_rows": [
+      {
+        "account_code": "5001-01",
+        "sku_code": "SKU-NH-101",
+        "channel": "Amazon US",
+        "cost_behavior": "VARIABLE",
+        "gl_amount_base": "42000.00",
+        "variable_portion_base": "42000.00",
+        "fixed_excluded_base": "0.00"
+      },
+      {
+        "account_code": "5002-02",
+        "sku_code": "SKU-NH-102",
+        "channel": "Shopify DTC",
+        "cost_behavior": "SEMI_VARIABLE",
+        "gl_amount_base": "18500.00",
+        "variable_portion_base": "11100.00",
+        "fixed_excluded_base": "7400.00"
+      },
+      {
+        "account_code": "6601-01",
+        "sku_code": "SKU-NH-101",
+        "channel": "Shared",
+        "cost_behavior": "FIXED",
+        "gl_amount_base": "26000.00",
+        "variable_portion_base": "0.00",
+        "fixed_excluded_base": "26000.00"
+      },
+      {
+        "account_code": "5101-03",
+        "sku_code": "SKU-NH-103",
+        "channel": "TikTok Shop US",
+        "cost_behavior": "SEMI_VARIABLE",
+        "gl_amount_base": "12400.00",
+        "variable_portion_base": "9300.00",
+        "fixed_excluded_base": "3100.00"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "优先扩投 Shopify DTC 队列（LTV/CAC 达 3.51 倍，回本周期 4.80 月）。",
+        "owner_role_zh": "增长投放主管",
+        "expected_impact_base": "63180.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "针对 TikTok Shop US 队列推进首单后 60 天复购券激励以缩短回本周期。",
+        "owner_role_zh": "CRM 运营经理",
+        "expected_impact_base": "8500.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "总账成本科目 4 行、获客队列 3 组、预算约束渠道 0 个",
+    "period_window": "2026-10",
+    "methodology_zh": "按性态比例将总账原额拆分为变动成本纳入额与剔除固定额；盈亏平衡投放倍数按 1 / (CLV/(CLV+变动成本)) 确定性计算。",
+    "data_completeness_zh": "cost_ledger_table 与 cohort_metrics_table 必填列齐全；未提供非空预算约束表，预算基线与重配总额置为 0.00。",
+    "abstention_boundaries_zh": "未输入非空预算上下界表时，不自动输出预算重配金额；CLV 折现假设基于年化资金成本率 0.10。",
+    "input_snapshot_sha256": "1a1883c5ee1c3249e4f6ff2baf2bd741b881bef6583ba6c777d827ba7705a2bb"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_multichannel_gl_dcf_clv_ue_clv.xlsx",
+    "report_filename": "202610_case_01_multichannel_gl_dcf_clv_ue_clv_report.md",
+    "result_json_filename": "202610_case_01_multichannel_gl_dcf_clv_ue_clv_result.json"
+  }
+}

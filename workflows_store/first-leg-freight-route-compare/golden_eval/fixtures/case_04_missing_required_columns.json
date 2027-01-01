@@ -1,0 +1,77 @@
+{
+  "case_id": "case_04_missing_required_columns",
+  "description_zh": "负向门禁样例：shipment_cargo_table 缺失 length_cm、width_cm、height_cm 必填箱规列，触发零扣费拒答保护。",
+  "inputs": {
+    "base_currency": "USD",
+    "dispatch_period": "2026-12",
+    "brand_alias": "HarborNest Freight",
+    "shipment_cargo_table": {
+      "file_id": "tbl_cargo_case_04_missing",
+      "format": "csv",
+      "filename": "202612_shipments_missing_dims.csv",
+      "columns": [
+        "shipment_id",
+        "sku_code",
+        "destination_market",
+        "units",
+        "carton_count",
+        "carton_gross_kg",
+        "contains_battery",
+        "declared_hs_code",
+        "master_hs_code",
+        "sla_limit_days"
+      ],
+      "rows": [
+        {
+          "shipment_id": "SHP-401",
+          "sku_code": "SKU-GL-401",
+          "destination_market": "US-LAX",
+          "units": 200,
+          "carton_count": 10,
+          "carton_gross_kg": "12.00",
+          "contains_battery": false,
+          "declared_hs_code": "39241000",
+          "master_hs_code": "39241000",
+          "sla_limit_days": "25.00"
+        }
+      ]
+    },
+    "corridor_tariff_sla_table": {
+      "file_id": "tbl_corr_case_04",
+      "format": "csv",
+      "filename": "202612_corridors.csv",
+      "columns": [
+        "route_code",
+        "destination_market",
+        "transport_mode",
+        "dim_divisor",
+        "rate_per_kg_base",
+        "customs_fee_base",
+        "capacity_kg_cap",
+        "allows_battery",
+        "leg1_pickup_days",
+        "leg2_export_days",
+        "leg3_linehaul_days",
+        "leg4_import_days",
+        "leg5_inbound_days"
+      ],
+      "rows": [
+        {
+          "route_code": "US-LAX-OCEAN-LCL",
+          "destination_market": "US-LAX",
+          "transport_mode": "ocean_lcl",
+          "dim_divisor": "6000.00",
+          "rate_per_kg_base": "2.40",
+          "customs_fee_base": "180.00",
+          "capacity_kg_cap": "2000.00",
+          "allows_battery": true,
+          "leg1_pickup_days": "2.00",
+          "leg2_export_days": "2.00",
+          "leg3_linehaul_days": "14.00",
+          "leg4_import_days": "3.00",
+          "leg5_inbound_days": "2.50"
+        }
+      ]
+    }
+  }
+}

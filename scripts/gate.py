@@ -229,6 +229,7 @@ def full_steps(repo_root: Path = REPO_ROOT) -> list[Step]:
             "../scripts/compile_store_workflow_pack.py",
             "../scripts/verify_store_workflow_pack.py",
             "../tests/test_store_workflow_pack.py",
+            "../workflows_store/_shared/gt_domain_assertions.py",
         ]
         steps.append(
             (

@@ -1,0 +1,147 @@
+{
+  "schema_version": "first_leg_freight_route_compare.output.v1",
+  "verdict": "SLA_RISK_ALERT",
+  "headline_zh": "主走廊爆仓溢出改派备选快船，SHP-201 五段总耗时 24.50 天超出上限 2.50 天，已触发时效预警。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_demand_units": 1300,
+      "total_routed_units": 1300,
+      "customs_held_units": 0,
+      "total_actual_weight_kg": "800.00",
+      "total_volumetric_weight_kg": "529.17",
+      "total_chargeable_weight_kg": "800.00",
+      "baseline_unoptimized_cost_base": "3120.00",
+      "selected_landed_freight_total_base": "2650.00",
+      "net_freight_savings_base": "470.00",
+      "hs_mismatch_count": 0,
+      "five_leg_sla_closure_delta": "0.00",
+      "freight_cost_closure_delta": "0.00"
+    },
+    "route_cost_diff_pairs": [
+      {
+        "pair_label_zh": "基准未优化运费 vs 优选干线到门总费",
+        "left_amount": "3120.00",
+        "right_amount": "2650.00",
+        "delta_amount": "-470.00"
+      },
+      {
+        "pair_label_zh": "已分配实际毛重 vs 材积折算重量 (kg)",
+        "left_amount": "800.00",
+        "right_amount": "529.17",
+        "delta_amount": "-270.83"
+      },
+      {
+        "pair_label_zh": "已分配实际毛重 vs 最终计费重量 (kg)",
+        "left_amount": "800.00",
+        "right_amount": "800.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "corridor_cost_series": [
+      {
+        "route_code": "US-LAX-OCEAN-ALT",
+        "selected_cost_base": "1420.00"
+      },
+      {
+        "route_code": "US-NYC-OCEAN-PRI",
+        "selected_cost_base": "1230.00"
+      }
+    ],
+    "route_allocation_rows": [
+      {
+        "shipment_id": "SHP-201",
+        "route_code": "US-LAX-OCEAN-ALT",
+        "routed_units": 800,
+        "actual_weight_kg": "400.00",
+        "volumetric_weight_kg": "266.67",
+        "chargeable_weight_kg": "400.00",
+        "rate_per_kg_base": "3.10",
+        "linehaul_freight_base": "1240.00",
+        "customs_fee_base": "180.00",
+        "total_landed_cost_base": "1420.00"
+      },
+      {
+        "shipment_id": "SHP-202",
+        "route_code": "US-NYC-OCEAN-PRI",
+        "routed_units": 500,
+        "actual_weight_kg": "400.00",
+        "volumetric_weight_kg": "262.50",
+        "chargeable_weight_kg": "400.00",
+        "rate_per_kg_base": "2.60",
+        "linehaul_freight_base": "1040.00",
+        "customs_fee_base": "190.00",
+        "total_landed_cost_base": "1230.00"
+      }
+    ],
+    "five_leg_customs_rows": [
+      {
+        "shipment_id": "SHP-201",
+        "route_code": "US-LAX-OCEAN-ALT",
+        "destination_market": "US-LAX",
+        "leg1_pickup_days": "2.00",
+        "leg2_export_days": "2.00",
+        "leg3_linehaul_days": "14.50",
+        "leg4_import_days": "3.50",
+        "leg5_inbound_days": "2.50",
+        "total_transit_days": "24.50",
+        "sla_limit_days": "22.00",
+        "sla_status_zh": "超时预警",
+        "hs_match_status_zh": "一致",
+        "customs_doc_status_zh": "未上传核验",
+        "hold_reason_zh": "主走廊容量受限溢出备选，预计超时 2.50 天"
+      },
+      {
+        "shipment_id": "SHP-202",
+        "route_code": "US-NYC-OCEAN-PRI",
+        "destination_market": "US-NYC",
+        "leg1_pickup_days": "2.00",
+        "leg2_export_days": "2.00",
+        "leg3_linehaul_days": "15.00",
+        "leg4_import_days": "2.50",
+        "leg5_inbound_days": "2.00",
+        "total_transit_days": "23.50",
+        "sla_limit_days": "24.00",
+        "sla_status_zh": "达标",
+        "hs_match_status_zh": "一致",
+        "customs_doc_status_zh": "未上传核验",
+        "hold_reason_zh": "正常分配且五段 SLA 达标"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "提前预警 SHP-201 预计晚到 2.50 天，评估拆分急单转走美西快线。",
+        "owner_role_zh": "跨境干线调度岗",
+        "expected_impact_base": "470.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "复核 US-LAX 港目的国清关段 3.50 天拥堵缓冲配置。",
+        "owner_role_zh": "北美物流运营岗",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "待发运单 2 票、已分配 1300 件、关务暂扣 0 件、走廊 3 条",
+    "period_window": "2026-11",
+    "methodology_zh": "计费重取实重与材积重较大值（箱数×长×宽×高÷材积系数，ROUND_HALF_UP 两位小数），叠加带电准入、走廊容量、五段物流时效求和与 HS 编码/关务单证齐备性预审。",
+    "data_completeness_zh": "货件箱规表与干线费率表必填列完整；关务单证表未上传（按仅校验 HS 编码执行）。",
+    "abstention_boundaries_zh": "本报告为只读头程路线比选与关务预审底稿，不直接执行订舱或报关申报；缺失箱规尺寸列将拒答并全额释放额度。",
+    "input_snapshot_sha256": "e0a3639e696a4fbbe2341cd43b104ca51fbd8ca3a1b02bae5232e05514306f8c"
+  },
+  "download_files": {
+    "workbook_filename": "case_02_port_congestion_sla_overflow_freight_compare.xlsx",
+    "report_filename": "case_02_port_congestion_sla_overflow_freight_report.md",
+    "result_json_filename": "case_02_port_congestion_sla_overflow_freight_result.json"
+  }
+}

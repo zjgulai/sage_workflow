@@ -1,0 +1,162 @@
+{
+  "case_id": "case_02_us_nexus_warehouse_and_msrp",
+  "description_zh": "美国五州（CA/TX/NY/FL/WA）334天观察窗口年化联结度评估（含实体仓触发）及税费一致化建议零售价求解。",
+  "inputs": {
+    "base_currency": "USD",
+    "filing_period": "2026-11",
+    "brand_alias": "Harborline Living",
+    "jurisdiction_sales_table": {
+      "file_id": "tbl_sales_case_02_us_nexus_warehouse_and_msrp",
+      "format": "csv",
+      "filename": "2026-11_jurisdiction_sales.csv",
+      "columns": [
+        "txn_group_id",
+        "jurisdiction_code",
+        "channel_type",
+        "price_tax_mode",
+        "gross_sales_base",
+        "output_tax_base",
+        "marketplace_withheld_tax_base",
+        "refund_tax_reversal_base"
+      ],
+      "rows": [
+        {
+          "txn_group_id": "TG-US-CA",
+          "jurisdiction_code": "US-CA",
+          "channel_type": "dtc_storefront",
+          "price_tax_mode": "SALES_TAX_EXCLUSIVE",
+          "gross_sales_base": "480000.00",
+          "output_tax_base": "34800.00",
+          "marketplace_withheld_tax_base": "26000.00",
+          "refund_tax_reversal_base": "800.00"
+        },
+        {
+          "txn_group_id": "TG-US-TX",
+          "jurisdiction_code": "US-TX",
+          "channel_type": "marketplace",
+          "price_tax_mode": "SALES_TAX_EXCLUSIVE",
+          "gross_sales_base": "210000.00",
+          "output_tax_base": "13125.00",
+          "marketplace_withheld_tax_base": "12625.00",
+          "refund_tax_reversal_base": "500.00"
+        },
+        {
+          "txn_group_id": "TG-US-NY",
+          "jurisdiction_code": "US-NY",
+          "channel_type": "dtc_storefront",
+          "price_tax_mode": "SALES_TAX_EXCLUSIVE",
+          "gross_sales_base": "520000.00",
+          "output_tax_base": "20800.00",
+          "marketplace_withheld_tax_base": "0.00",
+          "refund_tax_reversal_base": "400.00"
+        },
+        {
+          "txn_group_id": "TG-US-FL",
+          "jurisdiction_code": "US-FL",
+          "channel_type": "marketplace",
+          "price_tax_mode": "SALES_TAX_EXCLUSIVE",
+          "gross_sales_base": "75000.00",
+          "output_tax_base": "4500.00",
+          "marketplace_withheld_tax_base": "4500.00",
+          "refund_tax_reversal_base": "0.00"
+        },
+        {
+          "txn_group_id": "TG-US-WA",
+          "jurisdiction_code": "US-WA",
+          "channel_type": "dtc_storefront",
+          "price_tax_mode": "SALES_TAX_EXCLUSIVE",
+          "gross_sales_base": "82000.00",
+          "output_tax_base": "5330.00",
+          "marketplace_withheld_tax_base": "0.00",
+          "refund_tax_reversal_base": "130.00"
+        }
+      ]
+    },
+    "nexus_threshold_table": {
+      "file_id": "tbl_nexus_case_02_us_nexus_warehouse_and_msrp",
+      "format": "csv",
+      "filename": "2026-11_nexus_thresholds.csv",
+      "columns": [
+        "jurisdiction_code",
+        "sales_threshold_base",
+        "orders_threshold",
+        "observed_orders",
+        "window_days",
+        "has_physical_warehouse"
+      ],
+      "rows": [
+        {
+          "jurisdiction_code": "US-CA",
+          "sales_threshold_base": "500000.00",
+          "orders_threshold": 0,
+          "observed_orders": 6200,
+          "window_days": 334,
+          "has_physical_warehouse": false
+        },
+        {
+          "jurisdiction_code": "US-TX",
+          "sales_threshold_base": "500000.00",
+          "orders_threshold": 0,
+          "observed_orders": 2800,
+          "window_days": 334,
+          "has_physical_warehouse": true
+        },
+        {
+          "jurisdiction_code": "US-NY",
+          "sales_threshold_base": "500000.00",
+          "orders_threshold": 100,
+          "observed_orders": 5400,
+          "window_days": 334,
+          "has_physical_warehouse": false
+        },
+        {
+          "jurisdiction_code": "US-FL",
+          "sales_threshold_base": "100000.00",
+          "orders_threshold": 0,
+          "observed_orders": 900,
+          "window_days": 334,
+          "has_physical_warehouse": false
+        },
+        {
+          "jurisdiction_code": "US-WA",
+          "sales_threshold_base": "100000.00",
+          "orders_threshold": 0,
+          "observed_orders": 980,
+          "window_days": 334,
+          "has_physical_warehouse": true
+        }
+      ]
+    },
+    "msrp_pricing_table": {
+      "file_id": "tbl_msrp_case_02_us_nexus_warehouse_and_msrp",
+      "format": "csv",
+      "filename": "2026-11_msrp_pricing.csv",
+      "columns": [
+        "sku_code",
+        "jurisdiction_code",
+        "landed_cost_base",
+        "platform_fee_rate",
+        "statutory_tax_rate",
+        "target_net_margin_rate"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-HL-201",
+          "jurisdiction_code": "US-CA",
+          "landed_cost_base": "24.00",
+          "platform_fee_rate": "0.15",
+          "statutory_tax_rate": "0.0725",
+          "target_net_margin_rate": "0.25"
+        },
+        {
+          "sku_code": "SKU-HL-202",
+          "jurisdiction_code": "US-NY",
+          "landed_cost_base": "30.00",
+          "platform_fee_rate": "0.15",
+          "statutory_tax_rate": "0.0400",
+          "target_net_margin_rate": "0.25"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "demand-replenishment-planner",
+  "cases": [
+    {
+      "case_id": "case_01_multi_wh_moq_casepack",
+      "kind": "positive",
+      "expected_verdict": "REPLENISHMENT_PLAN_READY",
+      "fixture_file": "fixtures/case_01_multi_wh_moq_casepack.json",
+      "expected_output_file": "expected_outputs/case_01_multi_wh_moq_casepack.json",
+      "description_zh": "多仓安全库存与 MOQ/箱规取整。"
+    },
+    {
+      "case_id": "case_02_q4_peak_constraints",
+      "kind": "positive",
+      "expected_verdict": "CONSTRAINED_ADJUSTMENT_REQUIRED",
+      "fixture_file": "fixtures/case_02_q4_peak_constraints.json",
+      "expected_output_file": "expected_outputs/case_02_q4_peak_constraints.json",
+      "description_zh": "Q4 旺季四类资源约束核减与阻断分流。"
+    },
+    {
+      "case_id": "case_03_balanced_no_block_plan",
+      "kind": "positive",
+      "expected_verdict": "REPLENISHMENT_PLAN_READY",
+      "fixture_file": "fixtures/case_03_balanced_no_block_plan.json",
+      "expected_output_file": "expected_outputs/case_03_balanced_no_block_plan.json",
+      "description_zh": "均衡库存零阻断充裕余量计划。"
+    },
+    {
+      "case_id": "case_04_missing_required_columns",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_required_columns.json",
+      "expected_output_file": "expected_outputs/case_04_missing_required_columns.json",
+      "description_zh": "负向缺列触发零扣费拒答保护。"
+    }
+  ]
+}

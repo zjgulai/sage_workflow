@@ -1,0 +1,30 @@
+{
+  "schema_version": "demand_forecast_anomaly_guard.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "销量历史表缺失在库天数与断货失销量 2 项必填列，已中止异常纠偏计算并全额释放本次额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "demand_history_table.in_stock_days",
+    "demand_history_table.stockout_lost_units"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "销量历史记录 1 行（缺少 2 项断货判定必填列，未进入算子计算）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁检测到缺失在库天数或断货失销量后立即拦截，禁止在缺失断货信息情况下将销量下降误判为需求萎缩。",
+    "data_completeness_zh": "demand_history_table 缺失 demand_history_table.in_stock_days 与 demand_history_table.stockout_lost_units。",
+    "abstention_boundaries_zh": "因核心断货字段缺失，严禁凭空补值；本次运行按拒答终止并执行零扣费额度释放。",
+    "input_snapshot_sha256": "ad60f53e7cc5826edc9b4a29cbe135c6532c0fa01450fc09938fd37de109d572"
+  },
+  "download_files": {
+    "workbook_filename": "case_04_missing_input_template.xlsx",
+    "report_filename": "case_04_missing_input_report.md",
+    "result_json_filename": "case_04_missing_input_result.json"
+  }
+}

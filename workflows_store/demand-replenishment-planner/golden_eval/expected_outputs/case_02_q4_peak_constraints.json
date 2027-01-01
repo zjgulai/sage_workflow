@@ -1,0 +1,226 @@
+{
+  "schema_version": "demand_replenishment_planner.output.v1",
+  "verdict": "CONSTRAINED_ADJUSTMENT_REQUIRED",
+  "headline_zh": "Q4 旺季多约束核验完成：通过 1 行 / 核减 2 行 / 阻断 2 行，建议 800 件 / 16800.00 USD，四闸口零超限。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_safety_stock_units": 335,
+      "total_target_stock_units": 2355,
+      "total_raw_gap_units": 1100,
+      "unconstrained_rounded_units": 1136,
+      "constrained_planned_order_units": 800,
+      "blocked_line_count": 2,
+      "total_planned_procurement_base": "16800.00",
+      "replenishment_closure_delta": "0.00"
+    },
+    "replenishment_diff_pairs": [
+      {
+        "pair_label_zh": "目标总库存水位 vs 当前可用总库存",
+        "left_amount": "2355.00",
+        "right_amount": "1255.00",
+        "delta_amount": "1100.00"
+      },
+      {
+        "pair_label_zh": "原始缺口总量 vs 无约束取整建议量",
+        "left_amount": "1100.00",
+        "right_amount": "1136.00",
+        "delta_amount": "36.00"
+      },
+      {
+        "pair_label_zh": "无约束取整建议量 vs 资源约束后计划量",
+        "left_amount": "1136.00",
+        "right_amount": "800.00",
+        "delta_amount": "-336.00"
+      }
+    ],
+    "warehouse_order_series": [
+      {
+        "warehouse_code": "DE-BER",
+        "planned_spend_base": "0.00"
+      },
+      {
+        "warehouse_code": "GB-MAN",
+        "planned_spend_base": "0.00"
+      },
+      {
+        "warehouse_code": "US-EAST",
+        "planned_spend_base": "3600.00"
+      },
+      {
+        "warehouse_code": "US-WEST",
+        "planned_spend_base": "13200.00"
+      }
+    ],
+    "replenishment_plan_rows": [
+      {
+        "sku_code": "SKU-NL-201",
+        "warehouse_code": "US-WEST",
+        "supplier_code": "SUP-A",
+        "safety_stock_units": 110,
+        "target_stock_units": 810,
+        "net_available_units": 410,
+        "raw_gap_units": 400,
+        "moq_units": 120,
+        "case_pack_units": 24,
+        "unconstrained_rounded_units": 408,
+        "recommended_order_units": 360,
+        "tiered_unit_cost_base": "20.00",
+        "planned_spend_base": "7200.00",
+        "disposition_tag": "ADJUST",
+        "constraint_reason_zh": "受 US-WEST 库容及 SUP-A 产能上限核减，由 408 向下取整至 360 件"
+      },
+      {
+        "sku_code": "SKU-NL-202",
+        "warehouse_code": "US-WEST",
+        "supplier_code": "SUP-A",
+        "safety_stock_units": 80,
+        "target_stock_units": 580,
+        "net_available_units": 260,
+        "raw_gap_units": 320,
+        "moq_units": 96,
+        "case_pack_units": 24,
+        "unconstrained_rounded_units": 336,
+        "recommended_order_units": 240,
+        "tiered_unit_cost_base": "25.00",
+        "planned_spend_base": "6000.00",
+        "disposition_tag": "ADJUST",
+        "constraint_reason_zh": "受 US-WEST 库容与现金占用上限核减，由 336 向下取整至 240 件"
+      },
+      {
+        "sku_code": "SKU-NL-203",
+        "warehouse_code": "US-EAST",
+        "supplier_code": "SUP-B",
+        "safety_stock_units": 60,
+        "target_stock_units": 420,
+        "net_available_units": 220,
+        "raw_gap_units": 200,
+        "moq_units": 100,
+        "case_pack_units": 20,
+        "unconstrained_rounded_units": 200,
+        "recommended_order_units": 200,
+        "tiered_unit_cost_base": "18.00",
+        "planned_spend_base": "3600.00",
+        "disposition_tag": "PASS",
+        "constraint_reason_zh": "满足 MOQ、箱规与全部资源闸口，按 200 件全额保留"
+      },
+      {
+        "sku_code": "SKU-NL-204",
+        "warehouse_code": "DE-BER",
+        "supplier_code": "SUP-B",
+        "safety_stock_units": 45,
+        "target_stock_units": 285,
+        "net_available_units": 165,
+        "raw_gap_units": 120,
+        "moq_units": 120,
+        "case_pack_units": 20,
+        "unconstrained_rounded_units": 120,
+        "recommended_order_units": 0,
+        "tiered_unit_cost_base": "22.00",
+        "planned_spend_base": "0.00",
+        "disposition_tag": "BLOCK",
+        "constraint_reason_zh": "受 SUP-B 产能余量约束核减后仅余 80 件低于 MOQ 120 件，触发阻断"
+      },
+      {
+        "sku_code": "SKU-NL-205",
+        "warehouse_code": "GB-MAN",
+        "supplier_code": "SUP-C",
+        "safety_stock_units": 40,
+        "target_stock_units": 260,
+        "net_available_units": 200,
+        "raw_gap_units": 60,
+        "moq_units": 72,
+        "case_pack_units": 24,
+        "unconstrained_rounded_units": 72,
+        "recommended_order_units": 0,
+        "tiered_unit_cost_base": "15.00",
+        "planned_spend_base": "0.00",
+        "disposition_tag": "BLOCK",
+        "constraint_reason_zh": "临期效期覆盖不足且未达备选供应条件，触发阻断"
+      }
+    ],
+    "constraint_gate_rows": [
+      {
+        "constraint_id": "CON-CAP-01",
+        "resource_type": "supplier_capacity_units",
+        "scope_label": "SUP-A 周度产能",
+        "cap_limit": "620.00",
+        "allocated_amount": "600.00",
+        "remaining_headroom": "20.00",
+        "utilization_pct": "96.77",
+        "gate_status_zh": "压线受控"
+      },
+      {
+        "constraint_id": "CON-CBM-02",
+        "resource_type": "warehouse_cbm",
+        "scope_label": "US-WEST 可用库容(cbm)",
+        "cap_limit": "16.50",
+        "allocated_amount": "16.20",
+        "remaining_headroom": "0.30",
+        "utilization_pct": "98.18",
+        "gate_status_zh": "压线受控"
+      },
+      {
+        "constraint_id": "CON-BUD-03",
+        "resource_type": "category_budget_base",
+        "scope_label": "Q4 旺季周度采购预算",
+        "cap_limit": "17500.00",
+        "allocated_amount": "16800.00",
+        "remaining_headroom": "700.00",
+        "utilization_pct": "96.00",
+        "gate_status_zh": "达标"
+      },
+      {
+        "constraint_id": "CON-CSH-04",
+        "resource_type": "cash_limit_base",
+        "scope_label": "SUP-A 现金占用上限",
+        "cap_limit": "13500.00",
+        "allocated_amount": "13200.00",
+        "remaining_headroom": "300.00",
+        "utilization_pct": "97.78",
+        "gate_status_zh": "压线受控"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "针对阻断行 SKU-NL-204 离线评估备选供应商分批方案或延后至 W47 排产窗口。",
+        "owner_role_zh": "供应风险复核岗",
+        "expected_impact_base": "2640.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "核查 US-WEST 仓滞销释放空间（当前占用 16.20/16.50 cbm），缓解 Q4 高峰入库压力。",
+        "owner_role_zh": "海外仓运营主管",
+        "expected_impact_base": "0.30"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "离线复核 SKU-NL-205 效期风险，确认无合格新批次前保持零计划量。",
+        "owner_role_zh": "质量与合规专员",
+        "expected_impact_base": "1080.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "仓品行 5 条、阻断 2 行、资源约束闸口 4 项",
+    "period_window": "2026-W46",
+    "methodology_zh": "按仓品维度汇总目标水位与当前可用库存（在库+在途），计算原始缺口并按 MOQ 与箱规整数倍取整；随后按产能、库容、预算与现金闸口逐级核减，全部金额以 ROUND_HALF_UP 精确闭合。",
+    "data_completeness_zh": "库存快照与供应商 MOQ/箱规表必填列完整；资源约束表完整。",
+    "abstention_boundaries_zh": "本工作流为纯只读计划测算底稿，已严格排除任何采购订单写入、ERP 过账或审批流发起步骤；若缺失 MOQ 或单价列将立即拒答并零扣费释放额度。",
+    "input_snapshot_sha256": "ae45a69686f981fe569e30319141498bbe58b673bad9594a23b5d68c38757613"
+  },
+  "download_files": {
+    "workbook_filename": "case_02_q4_peak_constraints_replenishment_plan.xlsx",
+    "report_filename": "case_02_q4_peak_constraints_replenishment_report.md",
+    "result_json_filename": "case_02_q4_peak_constraints_replenishment_result.json"
+  }
+}

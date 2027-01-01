@@ -1,0 +1,237 @@
+{
+  "schema_version": "payment_psp_reconciliation.output.v1",
+  "verdict": "VARIANCE_ACTION_REQUIRED",
+  "headline_zh": "2026-10 五大支付通道三方对账识别 4 笔差异，净差 -275.00 USD，建议调账冲平 275.00 USD，分录借贷平衡尾差 0.00 USD。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "psp_gross_total_base": "56700.00",
+      "psp_fee_total_base": "3113.40",
+      "psp_net_settlement_total_base": "53586.60",
+      "internal_expected_net_total_base": "53416.60",
+      "bank_received_total_base": "53141.60",
+      "three_way_variance_total_base": "-275.00",
+      "net_adjustment_total_base": "275.00",
+      "escalated_unadjustable_base": "0.00",
+      "total_debit_base": "675.00",
+      "total_credit_base": "675.00",
+      "journal_balance_delta": "0.00",
+      "reconciliation_closure_delta": "0.00",
+      "effective_fee_rate_pct": "5.49"
+    },
+    "three_way_diff_pairs": [
+      {
+        "pair_label_zh": "渠道结算净额 vs 内部订单应计净额",
+        "left_amount": "53586.60",
+        "right_amount": "53416.60",
+        "delta_amount": "170.00"
+      },
+      {
+        "pair_label_zh": "银行实到账 vs 渠道结算净额",
+        "left_amount": "53141.60",
+        "right_amount": "53586.60",
+        "delta_amount": "-445.00"
+      },
+      {
+        "pair_label_zh": "银行实到账 vs 内部订单应计净额（三方净差）",
+        "left_amount": "53141.60",
+        "right_amount": "53416.60",
+        "delta_amount": "-275.00"
+      }
+    ],
+    "discrepancy_series": [
+      {
+        "channel_label_zh": "Stripe",
+        "variance_base": "-30.00"
+      },
+      {
+        "channel_label_zh": "PayPal",
+        "variance_base": "-25.00"
+      },
+      {
+        "channel_label_zh": "Adyen",
+        "variance_base": "0.00"
+      },
+      {
+        "channel_label_zh": "Shopify Payments",
+        "variance_base": "-420.00"
+      },
+      {
+        "channel_label_zh": "Amazon Payout",
+        "variance_base": "200.00"
+      }
+    ],
+    "discrepancy_rows": [
+      {
+        "batch_id": "PSP-STR-2610-01",
+        "psp_channel": "Stripe",
+        "internal_expected_base": "11652.00",
+        "psp_net_base": "11622.00",
+        "bank_received_base": "11622.00",
+        "variance_base": "-30.00",
+        "adjustment_base": "30.00",
+        "discrepancy_type_zh": "渠道手续费率偏离合同费率",
+        "resolution_path_zh": "可调账"
+      },
+      {
+        "batch_id": "PSP-PPL-2610-02",
+        "psp_channel": "PayPal",
+        "internal_expected_base": "8160.00",
+        "psp_net_base": "8160.00",
+        "bank_received_base": "8135.00",
+        "variance_base": "-25.00",
+        "adjustment_base": "25.00",
+        "discrepancy_type_zh": "跨境电汇中转行扣费",
+        "resolution_path_zh": "可调账"
+      },
+      {
+        "batch_id": "PSP-ADY-2610-03",
+        "psp_channel": "Adyen",
+        "internal_expected_base": "9331.20",
+        "psp_net_base": "9331.20",
+        "bank_received_base": "9331.20",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "discrepancy_type_zh": "三方精确匹配",
+        "resolution_path_zh": "无差异"
+      },
+      {
+        "batch_id": "PSP-SHP-2610-04",
+        "psp_channel": "Shopify Payments",
+        "internal_expected_base": "14953.40",
+        "psp_net_base": "14953.40",
+        "bank_received_base": "14533.40",
+        "variance_base": "-420.00",
+        "adjustment_base": "420.00",
+        "discrepancy_type_zh": "拒付保证金冻结待抗辩",
+        "resolution_path_zh": "暂估"
+      },
+      {
+        "batch_id": "PSP-AMZ-2610-05",
+        "psp_channel": "Amazon Payout",
+        "internal_expected_base": "9320.00",
+        "psp_net_base": "9520.00",
+        "bank_received_base": "9520.00",
+        "variance_base": "200.00",
+        "adjustment_base": "-200.00",
+        "discrepancy_type_zh": "内部退款尚未在平台扣减",
+        "resolution_path_zh": "冲回"
+      }
+    ],
+    "journal_draft_rows": [
+      {
+        "entry_id": "JRN-2610-01",
+        "account_code": "6603-01",
+        "account_name_zh": "支付通道手续费差异",
+        "psp_channel": "Stripe",
+        "debit_base": "30.00",
+        "credit_base": "0.00",
+        "memo_zh": "补提 Stripe 费率偏离差额"
+      },
+      {
+        "entry_id": "JRN-2610-01",
+        "account_code": "1122-01",
+        "account_name_zh": "应收支付渠道款项-Stripe",
+        "psp_channel": "Stripe",
+        "debit_base": "0.00",
+        "credit_base": "30.00",
+        "memo_zh": "冲减应收渠道结算差额"
+      },
+      {
+        "entry_id": "JRN-2610-02",
+        "account_code": "6603-02",
+        "account_name_zh": "跨境银行汇款费用",
+        "psp_channel": "PayPal",
+        "debit_base": "25.00",
+        "credit_base": "0.00",
+        "memo_zh": "确认 PayPal 中转行扣费"
+      },
+      {
+        "entry_id": "JRN-2610-02",
+        "account_code": "1122-02",
+        "account_name_zh": "应收支付渠道款项-PayPal",
+        "psp_channel": "PayPal",
+        "debit_base": "0.00",
+        "credit_base": "25.00",
+        "memo_zh": "冲减 PayPal 到账尾差"
+      },
+      {
+        "entry_id": "JRN-2610-03",
+        "account_code": "1221-04",
+        "account_name_zh": "其他应收款-拒付冻结保证金",
+        "psp_channel": "Shopify Payments",
+        "debit_base": "420.00",
+        "credit_base": "0.00",
+        "memo_zh": "重分类拒付争议冻结款项"
+      },
+      {
+        "entry_id": "JRN-2610-03",
+        "account_code": "1122-04",
+        "account_name_zh": "应收支付渠道款项-Shopify",
+        "psp_channel": "Shopify Payments",
+        "debit_base": "0.00",
+        "credit_base": "420.00",
+        "memo_zh": "结清应收 Shopify 差额"
+      },
+      {
+        "entry_id": "JRN-2610-04",
+        "account_code": "1122-05",
+        "account_name_zh": "应收支付渠道款项-Amazon",
+        "psp_channel": "Amazon Payout",
+        "debit_base": "200.00",
+        "credit_base": "0.00",
+        "memo_zh": "暂估挂回在途退款差异"
+      },
+      {
+        "entry_id": "JRN-2610-04",
+        "account_code": "2241-05",
+        "account_name_zh": "应付平台待扣退款",
+        "psp_channel": "Amazon Payout",
+        "debit_base": "0.00",
+        "credit_base": "200.00",
+        "memo_zh": "确认下期结算扣回负债"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "针对 Shopify Payments 420.00 USD 拒付冻结款项整理物流签收与订单证据包发起争议抗辩。",
+        "owner_role_zh": "风控与客服主管",
+        "expected_impact_base": "420.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "跟踪 Amazon Payout 下期账单是否扣回 200.00 USD 跨境退款并核销在途挂账。",
+        "owner_role_zh": "应收会计",
+        "expected_impact_base": "200.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "复核 Stripe 费率上浮 30.00 USD 与 PayPal 跨境电汇扣费 25.00 USD 合同条款。",
+        "owner_role_zh": "资金财务专员",
+        "expected_impact_base": "55.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "渠道流水 5 笔、内部订单 5 笔、银行回单 5 笔、差异批次 5 组",
+    "period_window": "2026-10",
+    "methodology_zh": "基于 ROUND_HALF_UP 两位小数执行 PSP 账单、内部订单应计净额与银行回单三方勾稽，按差异性质生成只读借贷平衡调账分录草稿。",
+    "data_completeness_zh": "psp_statement_table、internal_order_table 与 bank_receipt_table 必填列齐全。",
+    "abstention_boundaries_zh": "所有调账分录均为只读草稿，不直接写入财务总账或触发资金划付；拒付案件结果受发卡行裁定影响。",
+    "input_snapshot_sha256": "552f2226204bd14848cc73f7bea8904a45d29d7e3b416c865e68bad8b17a28c7"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_multi_psp_three_way_drift_psp_recon.xlsx",
+    "report_filename": "202610_case_01_multi_psp_three_way_drift_psp_recon_report.md",
+    "result_json_filename": "202610_case_01_multi_psp_three_way_drift_psp_recon_result.json"
+  }
+}

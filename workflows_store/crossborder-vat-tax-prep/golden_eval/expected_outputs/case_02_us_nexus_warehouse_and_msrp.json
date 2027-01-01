@@ -1,0 +1,178 @@
+{
+  "schema_version": "crossborder_vat_tax_prep.output.v1",
+  "verdict": "FILING_ACTION_REQUIRED",
+  "headline_zh": "334 天年化评估触发 3 个美国州联结度义务，卖家直接应付销售税 33600.00 USD，税负拆解尾差 0.00 USD。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "gross_consideration_total_base": "1367000.00",
+      "tax_exclusive_net_proceeds_base": "1288445.00",
+      "gross_output_tax_total_base": "78555.00",
+      "refund_tax_reversal_total_base": "1830.00",
+      "net_tax_liability_total_base": "76725.00",
+      "marketplace_withheld_total_base": "43125.00",
+      "seller_direct_remit_total_base": "33600.00",
+      "triggered_nexus_count": 3,
+      "tax_liability_split_delta": "0.00",
+      "proceeds_normalization_delta": "0.00"
+    },
+    "tax_split_diff_pairs": [
+      {
+        "pair_label_zh": "含税总对价 vs 销项总税额（不含税净实收）",
+        "left_amount": "1367000.00",
+        "right_amount": "78555.00",
+        "delta_amount": "1288445.00"
+      },
+      {
+        "pair_label_zh": "销项总税额 vs 退款冲回税额（净应纳税额）",
+        "left_amount": "78555.00",
+        "right_amount": "1830.00",
+        "delta_amount": "76725.00"
+      },
+      {
+        "pair_label_zh": "净应纳税额 vs 平台代扣税额（卖家自缴应付）",
+        "left_amount": "76725.00",
+        "right_amount": "43125.00",
+        "delta_amount": "33600.00"
+      }
+    ],
+    "jurisdiction_exposure_series": [
+      {
+        "jurisdiction_label_zh": "US-CA",
+        "net_tax_liability_base": "34000.00"
+      },
+      {
+        "jurisdiction_label_zh": "US-TX",
+        "net_tax_liability_base": "12625.00"
+      },
+      {
+        "jurisdiction_label_zh": "US-NY",
+        "net_tax_liability_base": "20400.00"
+      },
+      {
+        "jurisdiction_label_zh": "US-FL",
+        "net_tax_liability_base": "4500.00"
+      },
+      {
+        "jurisdiction_label_zh": "US-WA",
+        "net_tax_liability_base": "5200.00"
+      }
+    ],
+    "nexus_obligation_rows": [
+      {
+        "jurisdiction_code": "US-CA",
+        "annualized_net_sales_base": "486520.96",
+        "sales_threshold_base": "500000.00",
+        "annualized_orders": 6775,
+        "orders_threshold": 0,
+        "has_physical_warehouse": false,
+        "nexus_triggered": false,
+        "trigger_basis_zh": "未触发-持续监测",
+        "seller_remit_payable_base": "8000.00"
+      },
+      {
+        "jurisdiction_code": "US-TX",
+        "annualized_net_sales_base": "215147.83",
+        "sales_threshold_base": "500000.00",
+        "annualized_orders": 3060,
+        "orders_threshold": 0,
+        "has_physical_warehouse": true,
+        "nexus_triggered": true,
+        "trigger_basis_zh": "仅实体仓触发",
+        "seller_remit_payable_base": "0.00"
+      },
+      {
+        "jurisdiction_code": "US-NY",
+        "annualized_net_sales_base": "545532.93",
+        "sales_threshold_base": "500000.00",
+        "annualized_orders": 5901,
+        "orders_threshold": 100,
+        "has_physical_warehouse": false,
+        "nexus_triggered": true,
+        "trigger_basis_zh": "仅经济门槛触发",
+        "seller_remit_payable_base": "20400.00"
+      },
+      {
+        "jurisdiction_code": "US-FL",
+        "annualized_net_sales_base": "77043.41",
+        "sales_threshold_base": "100000.00",
+        "annualized_orders": 984,
+        "orders_threshold": 0,
+        "has_physical_warehouse": false,
+        "nexus_triggered": false,
+        "trigger_basis_zh": "未触发-持续监测",
+        "seller_remit_payable_base": "0.00"
+      },
+      {
+        "jurisdiction_code": "US-WA",
+        "annualized_net_sales_base": "83786.08",
+        "sales_threshold_base": "100000.00",
+        "annualized_orders": 1071,
+        "orders_threshold": 0,
+        "has_physical_warehouse": true,
+        "nexus_triggered": true,
+        "trigger_basis_zh": "仅实体仓触发",
+        "seller_remit_payable_base": "5200.00"
+      }
+    ],
+    "msrp_solution_rows": [
+      {
+        "sku_code": "SKU-HL-201",
+        "jurisdiction_code": "US-CA",
+        "tax_exclusive_price_base": "40.00",
+        "tax_inclusive_msrp_base": "42.90",
+        "statutory_tax_rate": "0.0725",
+        "target_net_margin_rate": "0.2500"
+      },
+      {
+        "sku_code": "SKU-HL-202",
+        "jurisdiction_code": "US-NY",
+        "tax_exclusive_price_base": "50.00",
+        "tax_inclusive_msrp_base": "52.00",
+        "statutory_tax_rate": "0.0400",
+        "target_net_margin_rate": "0.2500"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "优先核验 US-NY（20400.00 USD）、US-CA（8000.00 USD）与 US-WA（5200.00 USD）自缴销售税申报注册与缴款计划。",
+        "owner_role_zh": "美国税务顾问对接人",
+        "expected_impact_base": "33600.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "同步检查 US-TX 实体仓州虽然未达经济门槛但仍触发实体联结度注册义务。",
+        "owner_role_zh": "供应链合规专员",
+        "expected_impact_base": "0.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "按目标净利率 25% 应用税费一致化建议零售价 SKU-HL-201（含税 42.90 USD）与 SKU-HL-202（含税 52.00 USD）。",
+        "owner_role_zh": "定价分析主管",
+        "expected_impact_base": "2400.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "管辖区销售分组 5 行、联结度门槛 5 区、定价求解 SKU 2 行",
+    "period_window": "2026-11",
+    "methodology_zh": "按 365/334 年化观察期不含税净销售额与订单量判定经济联结度，叠加实体仓标志；并按 landed_cost / (1-fee-margin) 求解税前价及含税建议标价。",
+    "data_completeness_zh": "jurisdiction_sales_table 与 nexus_threshold_table 必填列齐全；msrp_pricing_table 已完成一致化定价求解。",
+    "abstention_boundaries_zh": "各州实际地方附加税率可能随邮编浮动，建议零售价按州法定基准税率测算，正式申报需交持牌税务师确认。",
+    "input_snapshot_sha256": "6aab2f585f97da3a48ab8d5068df1354f771bf25dfd652e32b488faea8ac7916"
+  },
+  "download_files": {
+    "workbook_filename": "2026-11_case_02_us_nexus_warehouse_and_msrp_vat_prep.xlsx",
+    "report_filename": "2026-11_case_02_us_nexus_warehouse_and_msrp_vat_prep_report.md",
+    "result_json_filename": "2026-11_case_02_us_nexus_warehouse_and_msrp_vat_prep_result.json"
+  }
+}

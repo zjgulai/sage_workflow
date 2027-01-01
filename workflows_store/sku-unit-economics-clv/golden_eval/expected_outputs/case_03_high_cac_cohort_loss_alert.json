@@ -1,0 +1,141 @@
+{
+  "schema_version": "sku_unit_economics_clv.output.v1",
+  "verdict": "COHORT_LOSS_ALERT",
+  "headline_zh": "2026-12 检出高获客成本亏损队列 COH-EU-META（-14000.00 EUR），整体组合净队列价值仅 8500.00 EUR。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "total_gl_cost_base": "42000.00",
+      "variable_cost_total_base": "28000.00",
+      "excluded_fixed_cost_total_base": "14000.00",
+      "gl_cost_tieout_delta": "0.00",
+      "total_cohort_clv_12m_base": "65000.00",
+      "total_cac_spend_base": "56500.00",
+      "net_cohort_value_12m_base": "8500.00",
+      "portfolio_ltv_cac_ratio": "1.15",
+      "breakeven_roas": "1.43",
+      "baseline_budget_total_base": "0.00",
+      "optimized_budget_total_base": "0.00",
+      "budget_conservation_delta": "0.00",
+      "ue_waterfall_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "12M 折现 CLV 总额",
+        "amount_base": "65000.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "核定获客总支出 (CAC)",
+        "amount_base": "-56500.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "12M 净队列价值",
+        "amount_base": "8500.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "budget_diff_pairs": [
+      {
+        "pair_label_zh": "总账成本原额 vs 变动成本纳入额",
+        "left_amount": "42000.00",
+        "right_amount": "28000.00",
+        "delta_amount": "14000.00"
+      },
+      {
+        "pair_label_zh": "12M 折现 CLV 总额 vs 核定 CAC 总支出",
+        "left_amount": "65000.00",
+        "right_amount": "56500.00",
+        "delta_amount": "8500.00"
+      },
+      {
+        "pair_label_zh": "基线拉新预算 vs 约束重配预算（守恒校验）",
+        "left_amount": "0.00",
+        "right_amount": "0.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "cohort_clv_rows": [
+      {
+        "cohort_id": "COH-EU-AMZ",
+        "sku_code": "SKU-CB-301",
+        "channel": "Amazon EU",
+        "acquired_users": 300,
+        "cohort_clv_12m_base": "33000.00",
+        "cohort_cac_base": "10500.00",
+        "net_value_base": "22500.00",
+        "ltv_cac_ratio": "3.14",
+        "payback_months": "4.50",
+        "health_tag_zh": "高盈利"
+      },
+      {
+        "cohort_id": "COH-EU-META",
+        "sku_code": "SKU-CB-302",
+        "channel": "Meta Paid Social",
+        "acquired_users": 500,
+        "cohort_clv_12m_base": "32000.00",
+        "cohort_cac_base": "46000.00",
+        "net_value_base": "-14000.00",
+        "ltv_cac_ratio": "0.70",
+        "payback_months": "18.50",
+        "health_tag_zh": "亏损预警"
+      }
+    ],
+    "cost_separation_rows": [
+      {
+        "account_code": "5001-21",
+        "sku_code": "SKU-CB-301",
+        "channel": "Amazon EU",
+        "cost_behavior": "VARIABLE",
+        "gl_amount_base": "28000.00",
+        "variable_portion_base": "28000.00",
+        "fixed_excluded_base": "0.00"
+      },
+      {
+        "account_code": "6601-22",
+        "sku_code": "SKU-CB-302",
+        "channel": "Meta Paid Social",
+        "cost_behavior": "FIXED",
+        "gl_amount_base": "14000.00",
+        "variable_portion_base": "0.00",
+        "fixed_excluded_base": "14000.00"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "暂停 Meta Paid Social 高 CAC 低复购投放计划，该队列净现值亏损 -14000.00 EUR。",
+        "owner_role_zh": "增长负责人",
+        "expected_impact_base": "14000.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "保留 Amazon EU 自然与品牌词流量，维持 LTV/CAC 3.14 倍的健康队列结构。",
+        "owner_role_zh": "渠道运营经理",
+        "expected_impact_base": "22500.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "总账成本科目 2 行、获客队列 2 组、预算约束渠道 0 个",
+    "period_window": "2026-12",
+    "methodology_zh": "将固定科目 14000.00 EUR 自边际测算剔除，按队列计算折现 CLV 扣除 CAC 净值，识别低于 1.0 倍回本线的失血渠道。",
+    "data_completeness_zh": "cost_ledger_table 与 cohort_metrics_table 必填列齐全；未提供非空预算约束表，预算基线与重配总额置为 0.00。",
+    "abstention_boundaries_zh": "可选预算表为空，故未生成约束预算重配值，基线与重配总额如实报告为 0.00 EUR。",
+    "input_snapshot_sha256": "31aaf68fba7f264f1886239fa5fa8bb0296488fb07ab9f0dec9941f17c090c2f"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_high_cac_cohort_loss_alert_ue_clv.xlsx",
+    "report_filename": "202612_case_03_high_cac_cohort_loss_alert_ue_clv_report.md",
+    "result_json_filename": "202612_case_03_high_cac_cohort_loss_alert_ue_clv_result.json"
+  }
+}

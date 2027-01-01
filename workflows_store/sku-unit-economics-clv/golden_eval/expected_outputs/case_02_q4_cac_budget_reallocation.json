@@ -1,0 +1,183 @@
+{
+  "schema_version": "sku_unit_economics_clv.output.v1",
+  "verdict": "OPTIMIZATION_RECOMMENDED",
+  "headline_zh": "2026-11 Q4 预算重配方案守恒尾差 0.00 USD，全部 4 渠道严格落在上下界内，组合 LTV/CAC 为 3.02 倍。",
+  "status_tone": "positive",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_gl_cost_base": "123000.00",
+      "variable_cost_total_base": "93000.00",
+      "excluded_fixed_cost_total_base": "30000.00",
+      "gl_cost_tieout_delta": "0.00",
+      "total_cohort_clv_12m_base": "305600.00",
+      "total_cac_spend_base": "101200.00",
+      "net_cohort_value_12m_base": "204400.00",
+      "portfolio_ltv_cac_ratio": "3.02",
+      "breakeven_roas": "1.30",
+      "baseline_budget_total_base": "200000.00",
+      "optimized_budget_total_base": "200000.00",
+      "budget_conservation_delta": "0.00",
+      "ue_waterfall_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "12M 折现 CLV 总额",
+        "amount_base": "305600.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "核定获客总支出 (CAC)",
+        "amount_base": "-101200.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "12M 净队列价值",
+        "amount_base": "204400.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "budget_diff_pairs": [
+      {
+        "pair_label_zh": "总账成本原额 vs 变动成本纳入额",
+        "left_amount": "123000.00",
+        "right_amount": "93000.00",
+        "delta_amount": "30000.00"
+      },
+      {
+        "pair_label_zh": "12M 折现 CLV 总额 vs 核定 CAC 总支出",
+        "left_amount": "305600.00",
+        "right_amount": "101200.00",
+        "delta_amount": "204400.00"
+      },
+      {
+        "pair_label_zh": "基线拉新预算 vs 约束重配预算（守恒校验）",
+        "left_amount": "200000.00",
+        "right_amount": "200000.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "cohort_clv_rows": [
+      {
+        "cohort_id": "COH-Q4-AMZ",
+        "sku_code": "SKU-HL-201",
+        "channel": "Amazon US",
+        "acquired_users": 800,
+        "cohort_clv_12m_base": "121600.00",
+        "cohort_cac_base": "30400.00",
+        "net_value_base": "91200.00",
+        "ltv_cac_ratio": "4.00",
+        "payback_months": "3.60",
+        "health_tag_zh": "高盈利"
+      },
+      {
+        "cohort_id": "COH-Q4-SHP",
+        "sku_code": "SKU-HL-202",
+        "channel": "Shopify DTC",
+        "acquired_users": 500,
+        "cohort_clv_12m_base": "105000.00",
+        "cohort_cac_base": "25000.00",
+        "net_value_base": "80000.00",
+        "ltv_cac_ratio": "4.20",
+        "payback_months": "4.00",
+        "health_tag_zh": "高盈利"
+      },
+      {
+        "cohort_id": "COH-Q4-GGL",
+        "sku_code": "SKU-HL-203",
+        "channel": "Google Shopping",
+        "acquired_users": 400,
+        "cohort_clv_12m_base": "49600.00",
+        "cohort_cac_base": "24800.00",
+        "net_value_base": "24800.00",
+        "ltv_cac_ratio": "2.00",
+        "payback_months": "7.80",
+        "health_tag_zh": "健康"
+      },
+      {
+        "cohort_id": "COH-Q4-META",
+        "sku_code": "SKU-HL-204",
+        "channel": "Meta Paid Social",
+        "acquired_users": 300,
+        "cohort_clv_12m_base": "29400.00",
+        "cohort_cac_base": "21000.00",
+        "net_value_base": "8400.00",
+        "ltv_cac_ratio": "1.40",
+        "payback_months": "9.40",
+        "health_tag_zh": "待观察"
+      }
+    ],
+    "cost_separation_rows": [
+      {
+        "account_code": "5001-11",
+        "sku_code": "SKU-HL-201",
+        "channel": "Amazon US",
+        "cost_behavior": "VARIABLE",
+        "gl_amount_base": "55000.00",
+        "variable_portion_base": "55000.00",
+        "fixed_excluded_base": "0.00"
+      },
+      {
+        "account_code": "5002-12",
+        "sku_code": "SKU-HL-202",
+        "channel": "Shopify DTC",
+        "cost_behavior": "VARIABLE",
+        "gl_amount_base": "30000.00",
+        "variable_portion_base": "30000.00",
+        "fixed_excluded_base": "0.00"
+      },
+      {
+        "account_code": "6601-13",
+        "sku_code": "SKU-HL-201",
+        "channel": "Shared",
+        "cost_behavior": "FIXED",
+        "gl_amount_base": "22000.00",
+        "variable_portion_base": "0.00",
+        "fixed_excluded_base": "22000.00"
+      },
+      {
+        "account_code": "5101-14",
+        "sku_code": "SKU-HL-203",
+        "channel": "Google Shopping",
+        "cost_behavior": "SEMI_VARIABLE",
+        "gl_amount_base": "16000.00",
+        "variable_portion_base": "8000.00",
+        "fixed_excluded_base": "8000.00"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "在总预算 200000.00 USD 守恒约束下，建议向 Amazon US 与 Shopify DTC 增配 35000.00 USD。",
+        "owner_role_zh": "财务 BP 与投放总监",
+        "expected_impact_base": "35000.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "压降 Meta Paid Social 预算至 20000.00 USD 并收紧新客首单折扣门槛。",
+        "owner_role_zh": "付费社媒负责人",
+        "expected_impact_base": "20000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "总账成本科目 4 行、获客队列 4 组、预算约束渠道 4 个",
+    "period_window": "2026-11",
+    "methodology_zh": "基于固定总预算约束及各渠道最小/最大投放边界执行重配，同时校验总账变动成本剥离与 12M DCF-CLV 瀑布闭合。",
+    "data_completeness_zh": "cost_ledger_table 与 cohort_metrics_table 必填列齐全；budget_bounds_table 已纳入守恒校验。",
+    "abstention_boundaries_zh": "预算重配表为只读模拟建议，需由投放团队人工审批后在各平台执行调整。",
+    "input_snapshot_sha256": "ed51d073f4d63d996da6905759b61b58ae52d706d0fb2a613d5ce9c2b9dac8c0"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_q4_cac_budget_reallocation_ue_clv.xlsx",
+    "report_filename": "202611_case_02_q4_cac_budget_reallocation_ue_clv_report.md",
+    "result_json_filename": "202611_case_02_q4_cac_budget_reallocation_ue_clv_result.json"
+  }
+}

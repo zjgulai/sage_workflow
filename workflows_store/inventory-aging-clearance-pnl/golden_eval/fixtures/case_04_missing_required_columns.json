@@ -1,0 +1,63 @@
+{
+  "case_id": "case_04_missing_required_columns",
+  "description_zh": "负向门禁样例：eight_path_rules_table 缺失 capacity_cap_units 与 execution_cost_base 必填列，触发零扣费拒答保护。",
+  "inputs": {
+    "base_currency": "USD",
+    "snapshot_period": "2026-12",
+    "brand_alias": "Atlas Living Gear",
+    "batch_aging_ledger_table": {
+      "file_id": "tbl_batch_case_04",
+      "format": "csv",
+      "filename": "202612_batch_aging.csv",
+      "columns": [
+        "batch_id",
+        "sku_code",
+        "warehouse_code",
+        "opening_units",
+        "inbound_units",
+        "outbound_units",
+        "damaged_locked_units",
+        "closing_total_units",
+        "age_days",
+        "risk_units_for_clearance",
+        "unit_book_cost_base"
+      ],
+      "rows": [
+        {
+          "batch_id": "BAT-401",
+          "sku_code": "SKU-AL-401",
+          "warehouse_code": "US-WEST",
+          "opening_units": 100,
+          "inbound_units": 0,
+          "outbound_units": 20,
+          "damaged_locked_units": 5,
+          "closing_total_units": 80,
+          "age_days": 200,
+          "risk_units_for_clearance": 50,
+          "unit_book_cost_base": "15.00"
+        }
+      ]
+    },
+    "eight_path_rules_table": {
+      "file_id": "tbl_paths_case_04_missing",
+      "format": "csv",
+      "filename": "202612_eight_paths_missing.csv",
+      "columns": [
+        "path_code",
+        "path_rank",
+        "path_name_zh",
+        "allocated_units",
+        "gross_proceeds_base"
+      ],
+      "rows": [
+        {
+          "path_code": "PATH_01",
+          "path_rank": 1,
+          "path_name_zh": "站内阶梯折扣清仓",
+          "allocated_units": 50,
+          "gross_proceeds_base": "600.00"
+        }
+      ]
+    }
+  }
+}

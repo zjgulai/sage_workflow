@@ -1,0 +1,184 @@
+{
+  "case_id": "case_02_q4_peak_constraints",
+  "description_zh": "Q4 Holiday Peak 旺季备货在产能、库容、预算、现金四类闸口下执行向下箱规核减与低 MOQ 阻断。",
+  "inputs": {
+    "base_currency": "USD",
+    "planning_week": "2026-W46",
+    "brand_alias": "Northwind Living",
+    "sku_warehouse_inventory_table": {
+      "file_id": "tbl_inv_case_02_q4_peak_constraints",
+      "format": "xlsx",
+      "filename": "2026-W46_sku_wh_inventory.xlsx",
+      "columns": [
+        "sku_code",
+        "warehouse_code",
+        "weekly_demand_mean",
+        "weekly_demand_std",
+        "protection_weeks",
+        "safety_stock_units",
+        "target_stock_units",
+        "on_hand_units",
+        "in_transit_units"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NL-201",
+          "warehouse_code": "US-WEST",
+          "weekly_demand_mean": "140.00",
+          "weekly_demand_std": "30.00",
+          "protection_weeks": "5.00",
+          "safety_stock_units": 110,
+          "target_stock_units": 810,
+          "on_hand_units": 310,
+          "in_transit_units": 100
+        },
+        {
+          "sku_code": "SKU-NL-202",
+          "warehouse_code": "US-WEST",
+          "weekly_demand_mean": "100.00",
+          "weekly_demand_std": "22.00",
+          "protection_weeks": "5.00",
+          "safety_stock_units": 80,
+          "target_stock_units": 580,
+          "on_hand_units": 200,
+          "in_transit_units": 60
+        },
+        {
+          "sku_code": "SKU-NL-203",
+          "warehouse_code": "US-EAST",
+          "weekly_demand_mean": "90.00",
+          "weekly_demand_std": "18.00",
+          "protection_weeks": "4.00",
+          "safety_stock_units": 60,
+          "target_stock_units": 420,
+          "on_hand_units": 150,
+          "in_transit_units": 70
+        },
+        {
+          "sku_code": "SKU-NL-204",
+          "warehouse_code": "DE-BER",
+          "weekly_demand_mean": "60.00",
+          "weekly_demand_std": "14.00",
+          "protection_weeks": "4.00",
+          "safety_stock_units": 45,
+          "target_stock_units": 285,
+          "on_hand_units": 130,
+          "in_transit_units": 35
+        },
+        {
+          "sku_code": "SKU-NL-205",
+          "warehouse_code": "GB-MAN",
+          "weekly_demand_mean": "55.00",
+          "weekly_demand_std": "12.00",
+          "protection_weeks": "4.00",
+          "safety_stock_units": 40,
+          "target_stock_units": 260,
+          "on_hand_units": 160,
+          "in_transit_units": 40
+        }
+      ]
+    },
+    "supplier_moq_pack_table": {
+      "file_id": "tbl_sup_case_02_q4_peak_constraints",
+      "format": "csv",
+      "filename": "2026-W46_supplier_moq_pack.csv",
+      "columns": [
+        "sku_code",
+        "supplier_code",
+        "moq_units",
+        "case_pack_units",
+        "unit_cbm",
+        "tiered_unit_cost_base"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NL-201",
+          "supplier_code": "SUP-A",
+          "moq_units": 120,
+          "case_pack_units": 24,
+          "unit_cbm": "0.025",
+          "tiered_unit_cost_base": "20.00"
+        },
+        {
+          "sku_code": "SKU-NL-202",
+          "supplier_code": "SUP-A",
+          "moq_units": 96,
+          "case_pack_units": 24,
+          "unit_cbm": "0.030",
+          "tiered_unit_cost_base": "25.00"
+        },
+        {
+          "sku_code": "SKU-NL-203",
+          "supplier_code": "SUP-B",
+          "moq_units": 100,
+          "case_pack_units": 20,
+          "unit_cbm": "0.020",
+          "tiered_unit_cost_base": "18.00"
+        },
+        {
+          "sku_code": "SKU-NL-204",
+          "supplier_code": "SUP-B",
+          "moq_units": 120,
+          "case_pack_units": 20,
+          "unit_cbm": "0.025",
+          "tiered_unit_cost_base": "22.00"
+        },
+        {
+          "sku_code": "SKU-NL-205",
+          "supplier_code": "SUP-C",
+          "moq_units": 72,
+          "case_pack_units": 24,
+          "unit_cbm": "0.020",
+          "tiered_unit_cost_base": "15.00"
+        }
+      ]
+    },
+    "resource_constraints_table": {
+      "file_id": "tbl_con_case_02_q4_peak_constraints",
+      "format": "csv",
+      "filename": "2026-W46_resource_constraints.csv",
+      "columns": [
+        "constraint_id",
+        "resource_type",
+        "scope_label",
+        "cap_limit",
+        "allocated_amount",
+        "remaining_headroom"
+      ],
+      "rows": [
+        {
+          "constraint_id": "CON-CAP-01",
+          "resource_type": "supplier_capacity_units",
+          "scope_label": "SUP-A 周度产能",
+          "cap_limit": "620.00",
+          "allocated_amount": "600.00",
+          "remaining_headroom": "20.00"
+        },
+        {
+          "constraint_id": "CON-CBM-02",
+          "resource_type": "warehouse_cbm",
+          "scope_label": "US-WEST 可用库容(cbm)",
+          "cap_limit": "16.50",
+          "allocated_amount": "16.20",
+          "remaining_headroom": "0.30"
+        },
+        {
+          "constraint_id": "CON-BUD-03",
+          "resource_type": "category_budget_base",
+          "scope_label": "Q4 旺季周度采购预算",
+          "cap_limit": "17500.00",
+          "allocated_amount": "16800.00",
+          "remaining_headroom": "700.00"
+        },
+        {
+          "constraint_id": "CON-CSH-04",
+          "resource_type": "cash_limit_base",
+          "scope_label": "SUP-A 现金占用上限",
+          "cap_limit": "13500.00",
+          "allocated_amount": "13200.00",
+          "remaining_headroom": "300.00"
+        }
+      ]
+    }
+  }
+}

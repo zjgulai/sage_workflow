@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "crossborder-vat-tax-prep",
+  "cases": [
+    {
+      "case_id": "case_01_eu_uk_vat_facilitator_split",
+      "kind": "positive",
+      "expected_verdict": "FILING_ACTION_REQUIRED",
+      "fixture_file": "fixtures/case_01_eu_uk_vat_facilitator_split.json",
+      "expected_output_file": "expected_outputs/case_01_eu_uk_vat_facilitator_split.json",
+      "description_zh": "欧盟四国（DE/FR/IT/ES）与英国（GB）VAT 含税折算：区分平台代扣代缴与 Shopify 独立站自缴申报路径。"
+    },
+    {
+      "case_id": "case_02_us_nexus_warehouse_and_msrp",
+      "kind": "positive",
+      "expected_verdict": "FILING_ACTION_REQUIRED",
+      "fixture_file": "fixtures/case_02_us_nexus_warehouse_and_msrp.json",
+      "expected_output_file": "expected_outputs/case_02_us_nexus_warehouse_and_msrp.json",
+      "description_zh": "美国五州（CA/TX/NY/FL/WA）334天观察窗口年化联结度评估（含实体仓触发）及税费一致化建议零售价求解。"
+    },
+    {
+      "case_id": "case_03_refund_reversal_clean_check",
+      "kind": "positive",
+      "expected_verdict": "COMPLIANT_PASS",
+      "fixture_file": "fixtures/case_03_refund_reversal_clean_check.json",
+      "expected_output_file": "expected_outputs/case_03_refund_reversal_clean_check.json",
+      "description_zh": "洁净合规核验样例：平台全额代扣且退款 VAT 冲回完整对齐，卖家直接应缴税额为 0.00 GBP。"
+    },
+    {
+      "case_id": "case_04_missing_jurisdiction_sales_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_jurisdiction_sales_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_jurisdiction_sales_cols.json",
+      "description_zh": "负向门禁样例：jurisdiction_sales_table 缺失 output_tax_base 与 refund_tax_reversal_base 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

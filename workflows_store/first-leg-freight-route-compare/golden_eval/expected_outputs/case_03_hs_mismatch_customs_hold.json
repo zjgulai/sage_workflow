@@ -1,0 +1,147 @@
+{
+  "schema_version": "first_leg_freight_route_compare.output.v1",
+  "verdict": "CUSTOMS_HOLD_ACTION_REQUIRED",
+  "headline_zh": "检出 1 票 HS 编码不符与 1 票关务单证缺失，已暂扣 350 件待补证；正常放行 300 件运费 535.00 EUR。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "total_demand_units": 650,
+      "total_routed_units": 300,
+      "customs_held_units": 350,
+      "total_actual_weight_kg": "150.00",
+      "total_volumetric_weight_kg": "100.00",
+      "total_chargeable_weight_kg": "150.00",
+      "baseline_unoptimized_cost_base": "680.00",
+      "selected_landed_freight_total_base": "535.00",
+      "net_freight_savings_base": "145.00",
+      "hs_mismatch_count": 1,
+      "five_leg_sla_closure_delta": "0.00",
+      "freight_cost_closure_delta": "0.00"
+    },
+    "route_cost_diff_pairs": [
+      {
+        "pair_label_zh": "基准未优化运费 vs 优选干线到门总费",
+        "left_amount": "680.00",
+        "right_amount": "535.00",
+        "delta_amount": "-145.00"
+      },
+      {
+        "pair_label_zh": "已分配实际毛重 vs 材积折算重量 (kg)",
+        "left_amount": "150.00",
+        "right_amount": "100.00",
+        "delta_amount": "-50.00"
+      },
+      {
+        "pair_label_zh": "已分配实际毛重 vs 最终计费重量 (kg)",
+        "left_amount": "150.00",
+        "right_amount": "150.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "corridor_cost_series": [
+      {
+        "route_code": "DE-HAM-OCEAN-LCL",
+        "selected_cost_base": "535.00"
+      }
+    ],
+    "route_allocation_rows": [
+      {
+        "shipment_id": "SHP-301",
+        "route_code": "DE-HAM-OCEAN-LCL",
+        "routed_units": 300,
+        "actual_weight_kg": "150.00",
+        "volumetric_weight_kg": "100.00",
+        "chargeable_weight_kg": "150.00",
+        "rate_per_kg_base": "2.50",
+        "linehaul_freight_base": "375.00",
+        "customs_fee_base": "160.00",
+        "total_landed_cost_base": "535.00"
+      }
+    ],
+    "five_leg_customs_rows": [
+      {
+        "shipment_id": "SHP-301",
+        "route_code": "DE-HAM-OCEAN-LCL",
+        "destination_market": "DE-HAM",
+        "leg1_pickup_days": "2.00",
+        "leg2_export_days": "2.00",
+        "leg3_linehaul_days": "15.00",
+        "leg4_import_days": "3.00",
+        "leg5_inbound_days": "2.00",
+        "total_transit_days": "24.00",
+        "sla_limit_days": "25.00",
+        "sla_status_zh": "达标",
+        "hs_match_status_zh": "一致",
+        "customs_doc_status_zh": "齐备",
+        "hold_reason_zh": "HS 一致且四项关务单证齐备"
+      },
+      {
+        "shipment_id": "SHP-302",
+        "route_code": "DE-HAM-OCEAN-LCL",
+        "destination_market": "DE-HAM",
+        "leg1_pickup_days": "2.00",
+        "leg2_export_days": "2.00",
+        "leg3_linehaul_days": "15.00",
+        "leg4_import_days": "3.00",
+        "leg5_inbound_days": "2.00",
+        "total_transit_days": "24.00",
+        "sla_limit_days": "20.00",
+        "sla_status_zh": "超时预警",
+        "hs_match_status_zh": "HS不符",
+        "customs_doc_status_zh": "齐备",
+        "hold_reason_zh": "申报 HS 与主数据不一致，关务暂扣待复核"
+      },
+      {
+        "shipment_id": "SHP-303",
+        "route_code": "GB-FEL-OCEAN-LCL",
+        "destination_market": "GB-FEL",
+        "leg1_pickup_days": "2.00",
+        "leg2_export_days": "2.00",
+        "leg3_linehaul_days": "12.00",
+        "leg4_import_days": "2.50",
+        "leg5_inbound_days": "2.00",
+        "total_transit_days": "20.50",
+        "sla_limit_days": "22.00",
+        "sla_status_zh": "达标",
+        "hs_match_status_zh": "一致",
+        "customs_doc_status_zh": "待补证",
+        "hold_reason_zh": "缺少合规认证与进口税号文件，单证待补"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "人工复核 SHP-302 申报 HS 编码（85167900 vs 主数据 85094000），完成归类确认前暂缓排舱。",
+        "owner_role_zh": "国际关务合规主管",
+        "expected_impact_base": "0.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "催办 SHP-303 英国进口税号与认证文件补传，防止到港滞留罚金。",
+        "owner_role_zh": "清关单证专员",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "待发运单 3 票、已分配 300 件、关务暂扣 350 件、走廊 2 条",
+    "period_window": "2026-12",
+    "methodology_zh": "计费重取实重与材积重较大值（箱数×长×宽×高÷材积系数，ROUND_HALF_UP 两位小数），叠加带电准入、走廊容量、五段物流时效求和与 HS 编码/关务单证齐备性预审。",
+    "data_completeness_zh": "货件箱规表与干线费率表必填列完整；关务单证表完整。",
+    "abstention_boundaries_zh": "本报告为只读头程路线比选与关务预审底稿，不直接执行订舱或报关申报；缺失箱规尺寸列将拒答并全额释放额度。",
+    "input_snapshot_sha256": "684befac00846ed559408d68c1696492e0892a8714ff8543e3f290bf32c98e98"
+  },
+  "download_files": {
+    "workbook_filename": "case_03_hs_mismatch_customs_hold_freight_compare.xlsx",
+    "report_filename": "case_03_hs_mismatch_customs_hold_freight_report.md",
+    "result_json_filename": "case_03_hs_mismatch_customs_hold_freight_result.json"
+  }
+}

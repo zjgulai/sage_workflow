@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "inventory-aging-clearance-pnl",
+  "cases": [
+    {
+      "case_id": "case_01_aging_180d_eight_path",
+      "kind": "positive",
+      "expected_verdict": "CLEARANCE_PLAN_RECOMMENDED",
+      "fixture_file": "fixtures/case_01_aging_180d_eight_path.json",
+      "expected_output_file": "expected_outputs/case_01_aging_180d_eight_path.json",
+      "description_zh": "可售分离与 180 天+ 八路径清仓损益。"
+    },
+    {
+      "case_id": "case_02_expiry_damaged_priority",
+      "kind": "positive",
+      "expected_verdict": "URGENT_CLEARANCE_REQUIRED",
+      "fixture_file": "fixtures/case_02_expiry_damaged_priority.json",
+      "expected_output_file": "expected_outputs/case_02_expiry_damaged_priority.json",
+      "description_zh": "临期优先与残损隔离高危清仓。"
+    },
+    {
+      "case_id": "case_03_bfcm_markdown_ladder",
+      "kind": "positive",
+      "expected_verdict": "CLEARANCE_PLAN_RECOMMENDED",
+      "fixture_file": "fixtures/case_03_bfcm_markdown_ladder.json",
+      "expected_output_file": "expected_outputs/case_03_bfcm_markdown_ladder.json",
+      "description_zh": "BFCM 阶梯折扣正损益清仓方案。"
+    },
+    {
+      "case_id": "case_04_missing_required_columns",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_required_columns.json",
+      "expected_output_file": "expected_outputs/case_04_missing_required_columns.json",
+      "description_zh": "负向缺列触发零扣费拒答保护。"
+    }
+  ]
+}

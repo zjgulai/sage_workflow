@@ -1,0 +1,30 @@
+{
+  "schema_version": "demand_replenishment_planner.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "供应商参数表缺失最小起订量与阶梯单价 2 项必填列，已中止补货计划测算并全额释放本次额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "supplier_moq_pack_table.moq_units",
+    "supplier_moq_pack_table.tiered_unit_cost_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "仓品库存 1 行、供应商参数 1 行（缺失 2 项必填列，未进入算子计算）",
+    "period_window": "2026-W50",
+    "methodology_zh": "入口门禁检测到缺失 MOQ 或阶梯单价后立即阻断所有取整及金额核算，避免估算起订量与成本。",
+    "data_completeness_zh": "sku_warehouse_inventory_table 完整；supplier_moq_pack_table 缺失 supplier_moq_pack_table.moq_units 与 supplier_moq_pack_table.tiered_unit_cost_base。",
+    "abstention_boundaries_zh": "本工作流为纯只读计划底稿且排除一切外部写入或审批发起动作；核心参数缺失时严格拒答并零扣费释放额度。",
+    "input_snapshot_sha256": "f46f62b420586e5834161234f802d45a81dc022593d14e4cf02814c0f7821457"
+  },
+  "download_files": {
+    "workbook_filename": "case_04_missing_input_template.xlsx",
+    "report_filename": "case_04_missing_input_report.md",
+    "result_json_filename": "case_04_missing_input_result.json"
+  }
+}

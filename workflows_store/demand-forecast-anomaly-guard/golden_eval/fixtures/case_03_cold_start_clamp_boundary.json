@@ -1,0 +1,85 @@
+{
+  "case_id": "case_03_cold_start_clamp_boundary",
+  "description_zh": "幅度上限闭区间压线校验：常规 SKU 精确压线 +30.00%/-30.00%，冷启动 SKU 精确压线 +45.00%/-0.00%。",
+  "inputs": {
+    "base_currency": "USD",
+    "planning_period": "2026-12",
+    "brand_alias": "HarborNest Living",
+    "demand_history_table": {
+      "file_id": "tbl_hist_case_03_cold_start_clamp_boundary",
+      "format": "xlsx",
+      "filename": "202612_demand_history.xlsx",
+      "columns": [
+        "sku_code",
+        "marketplace",
+        "period_label",
+        "observed_sales_units",
+        "in_stock_days",
+        "calendar_days",
+        "stockout_lost_units",
+        "promo_spike_units",
+        "is_cold_start"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-HN-301",
+          "marketplace": "Amazon US",
+          "period_label": "2026-12",
+          "observed_sales_units": "1000.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "0.00",
+          "is_cold_start": false
+        },
+        {
+          "sku_code": "SKU-HN-302",
+          "marketplace": "Amazon EU",
+          "period_label": "2026-12",
+          "observed_sales_units": "1000.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "0.00",
+          "is_cold_start": true
+        },
+        {
+          "sku_code": "SKU-HN-303",
+          "marketplace": "Amazon UK",
+          "period_label": "2026-12",
+          "observed_sales_units": "600.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "0.00",
+          "is_cold_start": false
+        },
+        {
+          "sku_code": "SKU-HN-304",
+          "marketplace": "Shopify DTC",
+          "period_label": "2026-12",
+          "observed_sales_units": "400.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "0.00",
+          "is_cold_start": true
+        }
+      ]
+    },
+    "forecast_override_table": {
+      "file_id": "tbl_ovr_case_03_cold_start_clamp_boundary",
+      "format": "csv",
+      "filename": "202612_forecast_overrides.csv",
+      "columns": [
+        "request_id",
+        "sku_code",
+        "marketplace",
+        "requested_adj_units",
+        "clamped_adj_units",
+        "gate_ruling"
+      ],
+      "rows": []
+    }
+  }
+}

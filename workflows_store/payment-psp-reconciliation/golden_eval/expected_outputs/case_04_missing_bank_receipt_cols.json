@@ -1,0 +1,30 @@
+{
+  "schema_version": "payment_psp_reconciliation.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "银行回单表缺失 bank_received_base 与 value_date 2 项必填列，已中止三方对账并释放零扣费额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "bank_receipt_table.bank_received_base",
+    "bank_receipt_table.value_date"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "渠道流水 2 笔、内部订单 2 笔、银行回单 2 笔（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁校验必填列契约，检测到银行到账金额或起息日缺失后立即阻断所有对账与分录计算。",
+    "data_completeness_zh": "bank_receipt_table 缺失 bank_receipt_table.bank_received_base 与 bank_receipt_table.value_date。",
+    "abstention_boundaries_zh": "缺少实到账金额严禁假设全额到账或推算差异，本次运行零扣费终止。",
+    "input_snapshot_sha256": "907c4f7426ffb7331a08d13db6c2e5ca794eaa0ccec43aa164bc2f892d347514"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_template.xlsx",
+    "report_filename": "202612_missing_input_abstention_report.md",
+    "result_json_filename": "202612_missing_input_abstention_result.json"
+  }
+}

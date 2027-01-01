@@ -1,0 +1,104 @@
+{
+  "case_id": "case_01_multichannel_gl_dcf_clv",
+  "description_zh": "多渠道总账固定与变动成本剥离勾稽（含半变动科目）与 12 个月折现 CLV 回本测算。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "annual_wacc_rate": "0.10",
+    "brand_alias": "Northstar Home & Gear",
+    "cost_ledger_table": {
+      "file_id": "tbl_cost_case_01_multichannel_gl_dcf_clv",
+      "format": "csv",
+      "filename": "202610_gl_costs.csv",
+      "columns": [
+        "account_code",
+        "sku_code",
+        "channel",
+        "cost_behavior",
+        "gl_amount_base",
+        "variable_share_ratio"
+      ],
+      "rows": [
+        {
+          "account_code": "5001-01",
+          "sku_code": "SKU-NH-101",
+          "channel": "Amazon US",
+          "cost_behavior": "VARIABLE",
+          "gl_amount_base": "42000.00",
+          "variable_share_ratio": "1.00"
+        },
+        {
+          "account_code": "5002-02",
+          "sku_code": "SKU-NH-102",
+          "channel": "Shopify DTC",
+          "cost_behavior": "SEMI_VARIABLE",
+          "gl_amount_base": "18500.00",
+          "variable_share_ratio": "0.60"
+        },
+        {
+          "account_code": "6601-01",
+          "sku_code": "SKU-NH-101",
+          "channel": "Shared",
+          "cost_behavior": "FIXED",
+          "gl_amount_base": "26000.00",
+          "variable_share_ratio": "0.00"
+        },
+        {
+          "account_code": "5101-03",
+          "sku_code": "SKU-NH-103",
+          "channel": "TikTok Shop US",
+          "cost_behavior": "SEMI_VARIABLE",
+          "gl_amount_base": "12400.00",
+          "variable_share_ratio": "0.75"
+        }
+      ]
+    },
+    "cohort_metrics_table": {
+      "file_id": "tbl_coh_case_01_multichannel_gl_dcf_clv",
+      "format": "csv",
+      "filename": "202610_cohorts.csv",
+      "columns": [
+        "cohort_id",
+        "sku_code",
+        "channel",
+        "acquired_users",
+        "cac_per_user_base",
+        "cm1_per_user_base",
+        "dcf_clv_12m_per_user_base",
+        "payback_months"
+      ],
+      "rows": [
+        {
+          "cohort_id": "COH-26Q3-AMZ",
+          "sku_code": "SKU-NH-101",
+          "channel": "Amazon US",
+          "acquired_users": 600,
+          "cac_per_user_base": "42.50",
+          "cm1_per_user_base": "38.00",
+          "dcf_clv_12m_per_user_base": "148.20",
+          "payback_months": "4.20"
+        },
+        {
+          "cohort_id": "COH-26Q3-SHP",
+          "sku_code": "SKU-NH-102",
+          "channel": "Shopify DTC",
+          "acquired_users": 450,
+          "cac_per_user_base": "56.00",
+          "cm1_per_user_base": "44.00",
+          "dcf_clv_12m_per_user_base": "196.40",
+          "payback_months": "4.80"
+        },
+        {
+          "cohort_id": "COH-26Q3-TTK",
+          "sku_code": "SKU-NH-103",
+          "channel": "TikTok Shop US",
+          "acquired_users": 350,
+          "cac_per_user_base": "48.80",
+          "cm1_per_user_base": "32.50",
+          "dcf_clv_12m_per_user_base": "112.60",
+          "payback_months": "6.50"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "case_id": "case_04_missing_required_columns",
+  "description_zh": "负向门禁样例：supplier_moq_pack_table 缺失 moq_units 与 tiered_unit_cost_base 必填列，触发零扣费拒答保护。",
+  "inputs": {
+    "base_currency": "USD",
+    "planning_week": "2026-W50",
+    "brand_alias": "Northwind Living",
+    "sku_warehouse_inventory_table": {
+      "file_id": "tbl_inv_case_04",
+      "format": "csv",
+      "filename": "2026-W50_inventory.csv",
+      "columns": [
+        "sku_code",
+        "warehouse_code",
+        "weekly_demand_mean",
+        "weekly_demand_std",
+        "protection_weeks",
+        "safety_stock_units",
+        "target_stock_units",
+        "on_hand_units",
+        "in_transit_units"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NL-401",
+          "warehouse_code": "US-WEST",
+          "weekly_demand_mean": "40.00",
+          "weekly_demand_std": "8.00",
+          "protection_weeks": "4.00",
+          "safety_stock_units": 30,
+          "target_stock_units": 190,
+          "on_hand_units": 100,
+          "in_transit_units": 20
+        }
+      ]
+    },
+    "supplier_moq_pack_table": {
+      "file_id": "tbl_sup_case_04_missing",
+      "format": "csv",
+      "filename": "2026-W50_supplier_missing_cols.csv",
+      "columns": [
+        "sku_code",
+        "supplier_code",
+        "case_pack_units",
+        "unit_cbm"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NL-401",
+          "supplier_code": "SUP-A",
+          "case_pack_units": 12,
+          "unit_cbm": "0.020"
+        }
+      ]
+    }
+  }
+}

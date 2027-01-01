@@ -1,0 +1,127 @@
+{
+  "case_id": "case_02_cutoff_and_escalated_duplicate",
+  "description_zh": "跨期截断与疑似重复退款扣款升级样例：区分可暂估在途资金与证据不足须升级不可调账金额。",
+  "inputs": {
+    "base_currency": "USD",
+    "reconciliation_period": "2026-11",
+    "materiality_threshold_base": "50.00",
+    "brand_alias": "Harborline Living",
+    "psp_statement_table": {
+      "file_id": "tbl_psp_case_02_cutoff_and_escalated_duplicate",
+      "format": "csv",
+      "filename": "202611_psp_statements.csv",
+      "columns": [
+        "batch_id",
+        "txn_id",
+        "order_id",
+        "psp_channel",
+        "currency",
+        "gross_amount_base",
+        "psp_fee_base",
+        "net_settlement_base"
+      ],
+      "rows": [
+        {
+          "batch_id": "PSP-STR-2611-01",
+          "txn_id": "TXN-S201",
+          "order_id": "ORD-902-201",
+          "psp_channel": "Stripe",
+          "currency": "USD",
+          "gross_amount_base": "18000.00",
+          "psp_fee_base": "540.00",
+          "net_settlement_base": "17460.00"
+        },
+        {
+          "batch_id": "PSP-PPL-2611-02",
+          "txn_id": "TXN-P202",
+          "order_id": "ORD-902-202",
+          "psp_channel": "PayPal",
+          "currency": "USD",
+          "gross_amount_base": "9200.00",
+          "psp_fee_base": "322.00",
+          "net_settlement_base": "8878.00"
+        },
+        {
+          "batch_id": "PSP-ADY-2611-03",
+          "txn_id": "TXN-A203",
+          "order_id": "ORD-902-203",
+          "psp_channel": "Adyen",
+          "currency": "EUR",
+          "gross_amount_base": "14000.00",
+          "psp_fee_base": "392.00",
+          "net_settlement_base": "13608.00"
+        }
+      ]
+    },
+    "internal_order_table": {
+      "file_id": "tbl_ord_case_02_cutoff_and_escalated_duplicate",
+      "format": "csv",
+      "filename": "202611_internal_orders.csv",
+      "columns": [
+        "order_id",
+        "psp_channel",
+        "order_gross_base",
+        "refund_amount_base",
+        "expected_net_base"
+      ],
+      "rows": [
+        {
+          "order_id": "ORD-902-201",
+          "psp_channel": "Stripe",
+          "order_gross_base": "18000.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "17460.00"
+        },
+        {
+          "order_id": "ORD-902-202",
+          "psp_channel": "PayPal",
+          "order_gross_base": "9200.00",
+          "refund_amount_base": "350.00",
+          "expected_net_base": "8528.00"
+        },
+        {
+          "order_id": "ORD-902-203",
+          "psp_channel": "Adyen",
+          "order_gross_base": "14000.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "13608.00"
+        }
+      ]
+    },
+    "bank_receipt_table": {
+      "file_id": "tbl_bnk_case_02_cutoff_and_escalated_duplicate",
+      "format": "csv",
+      "filename": "202611_bank_receipts.csv",
+      "columns": [
+        "receipt_id",
+        "batch_id",
+        "psp_channel",
+        "bank_received_base",
+        "value_date"
+      ],
+      "rows": [
+        {
+          "receipt_id": "BNK-201",
+          "batch_id": "PSP-STR-2611-01",
+          "psp_channel": "Stripe",
+          "bank_received_base": "17460.00",
+          "value_date": "2026-11-26"
+        },
+        {
+          "receipt_id": "BNK-202",
+          "batch_id": "PSP-PPL-2611-02",
+          "psp_channel": "PayPal",
+          "bank_received_base": "8178.00",
+          "value_date": "2026-11-29"
+        },
+        {
+          "receipt_id": "BNK-203",
+          "batch_id": "PSP-ADY-2611-03",
+          "psp_channel": "Adyen",
+          "bank_received_base": "10608.00",
+          "value_date": "2026-11-30"
+        }
+      ]
+    }
+  }
+}

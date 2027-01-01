@@ -1,0 +1,30 @@
+{
+  "schema_version": "crossborder_vat_tax_prep.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "管辖区销售税表缺失 output_tax_base 与 refund_tax_reversal_base 2 项必填列，已中止核验并释放零扣费额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "jurisdiction_sales_table.output_tax_base",
+    "jurisdiction_sales_table.refund_tax_reversal_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "管辖区销售分组 1 行、联结度门槛 1 区（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-Q4",
+    "methodology_zh": "入口门禁校验必填列契约，检测到销项税或退款冲回税额缺失后立即阻断所有税负拆分与联结度计算。",
+    "data_completeness_zh": "jurisdiction_sales_table 缺失 jurisdiction_sales_table.output_tax_base 与 jurisdiction_sales_table.refund_tax_reversal_base。",
+    "abstention_boundaries_zh": "缺少税额基准列时严禁猜测适用税率或估算自缴额，本次运行零扣费终止。",
+    "input_snapshot_sha256": "f929ba30d919da29d3ce2c2498fe0d1443aec5e4d0b8995bee8c82a06dce73e3"
+  },
+  "download_files": {
+    "workbook_filename": "2026Q4_missing_input_template.xlsx",
+    "report_filename": "2026Q4_missing_input_abstention_report.md",
+    "result_json_filename": "2026Q4_missing_input_abstention_result.json"
+  }
+}

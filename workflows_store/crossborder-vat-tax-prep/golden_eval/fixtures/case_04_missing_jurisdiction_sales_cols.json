@@ -1,0 +1,55 @@
+{
+  "case_id": "case_04_missing_jurisdiction_sales_cols",
+  "description_zh": "负向门禁样例：jurisdiction_sales_table 缺失 output_tax_base 与 refund_tax_reversal_base 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "EUR",
+    "filing_period": "2026-Q4",
+    "brand_alias": "Northstar Home & Gear",
+    "jurisdiction_sales_table": {
+      "file_id": "tbl_sales_c4_missing",
+      "format": "csv",
+      "filename": "2026Q4_sales_incomplete.csv",
+      "columns": [
+        "txn_group_id",
+        "jurisdiction_code",
+        "channel_type",
+        "price_tax_mode",
+        "gross_sales_base",
+        "marketplace_withheld_tax_base"
+      ],
+      "rows": [
+        {
+          "txn_group_id": "TG-DE-01",
+          "jurisdiction_code": "DE",
+          "channel_type": "marketplace",
+          "price_tax_mode": "VAT_INCLUSIVE",
+          "gross_sales_base": "10000.00",
+          "marketplace_withheld_tax_base": "1596.64"
+        }
+      ]
+    },
+    "nexus_threshold_table": {
+      "file_id": "tbl_nexus_c4",
+      "format": "csv",
+      "filename": "2026Q4_nexus.csv",
+      "columns": [
+        "jurisdiction_code",
+        "sales_threshold_base",
+        "orders_threshold",
+        "observed_orders",
+        "window_days",
+        "has_physical_warehouse"
+      ],
+      "rows": [
+        {
+          "jurisdiction_code": "DE",
+          "sales_threshold_base": "10000.00",
+          "orders_threshold": 200,
+          "observed_orders": 480,
+          "window_days": 365,
+          "has_physical_warehouse": true
+        }
+      ]
+    }
+  }
+}

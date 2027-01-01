@@ -1,0 +1,147 @@
+{
+  "schema_version": "payment_psp_reconciliation.output.v1",
+  "verdict": "VARIANCE_ACTION_REQUIRED",
+  "headline_zh": "2026-11 识别跨期在途 3000.00 USD 建议暂估调账，另 1 笔疑似重复退款扣款 -350.00 USD 已升级冻结待证。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "psp_gross_total_base": "41200.00",
+      "psp_fee_total_base": "1254.00",
+      "psp_net_settlement_total_base": "39946.00",
+      "internal_expected_net_total_base": "39596.00",
+      "bank_received_total_base": "36246.00",
+      "three_way_variance_total_base": "-3350.00",
+      "net_adjustment_total_base": "3000.00",
+      "escalated_unadjustable_base": "-350.00",
+      "total_debit_base": "3000.00",
+      "total_credit_base": "3000.00",
+      "journal_balance_delta": "0.00",
+      "reconciliation_closure_delta": "0.00",
+      "effective_fee_rate_pct": "3.04"
+    },
+    "three_way_diff_pairs": [
+      {
+        "pair_label_zh": "渠道结算净额 vs 内部订单应计净额",
+        "left_amount": "39946.00",
+        "right_amount": "39596.00",
+        "delta_amount": "350.00"
+      },
+      {
+        "pair_label_zh": "银行实到账 vs 渠道结算净额",
+        "left_amount": "36246.00",
+        "right_amount": "39946.00",
+        "delta_amount": "-3700.00"
+      },
+      {
+        "pair_label_zh": "银行实到账 vs 内部订单应计净额（三方净差）",
+        "left_amount": "36246.00",
+        "right_amount": "39596.00",
+        "delta_amount": "-3350.00"
+      }
+    ],
+    "discrepancy_series": [
+      {
+        "channel_label_zh": "Stripe",
+        "variance_base": "0.00"
+      },
+      {
+        "channel_label_zh": "PayPal",
+        "variance_base": "-350.00"
+      },
+      {
+        "channel_label_zh": "Adyen",
+        "variance_base": "-3000.00"
+      }
+    ],
+    "discrepancy_rows": [
+      {
+        "batch_id": "PSP-STR-2611-01",
+        "psp_channel": "Stripe",
+        "internal_expected_base": "17460.00",
+        "psp_net_base": "17460.00",
+        "bank_received_base": "17460.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "discrepancy_type_zh": "三方精确匹配",
+        "resolution_path_zh": "无差异"
+      },
+      {
+        "batch_id": "PSP-PPL-2611-02",
+        "psp_channel": "PayPal",
+        "internal_expected_base": "8528.00",
+        "psp_net_base": "8878.00",
+        "bank_received_base": "8178.00",
+        "variance_base": "-350.00",
+        "adjustment_base": "0.00",
+        "discrepancy_type_zh": "疑似重复扣减退款待通道举证",
+        "resolution_path_zh": "升级"
+      },
+      {
+        "batch_id": "PSP-ADY-2611-03",
+        "psp_channel": "Adyen",
+        "internal_expected_base": "13608.00",
+        "psp_net_base": "13608.00",
+        "bank_received_base": "10608.00",
+        "variance_base": "-3000.00",
+        "adjustment_base": "3000.00",
+        "discrepancy_type_zh": "月末跨期结算在途资金",
+        "resolution_path_zh": "暂估"
+      }
+    ],
+    "journal_draft_rows": [
+      {
+        "entry_id": "JRN-2611-01",
+        "account_code": "1012-03",
+        "account_name_zh": "其他货币资金-Adyen跨期在途",
+        "psp_channel": "Adyen",
+        "debit_base": "3000.00",
+        "credit_base": "0.00",
+        "memo_zh": "确认月末跨期未到账在途资金"
+      },
+      {
+        "entry_id": "JRN-2611-01",
+        "account_code": "1122-03",
+        "account_name_zh": "应收支付渠道款项-Adyen",
+        "psp_channel": "Adyen",
+        "debit_base": "0.00",
+        "credit_base": "3000.00",
+        "memo_zh": "结转跨期应收渠道款项"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "升级 PayPal 疑似重复退款扣款 350.00 USD 至通道技术工单核查，未取得回单前严禁擅自核销。",
+        "owner_role_zh": "财务总监与结算专员",
+        "expected_impact_base": "350.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "次月初自动核销 Adyen 跨期在途资金 3000.00 USD 银行到账回单。",
+        "owner_role_zh": "出纳与应收会计",
+        "expected_impact_base": "3000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "渠道流水 3 笔、内部订单 3 笔、银行回单 3 笔、差异批次 3 组",
+    "period_window": "2026-11",
+    "methodology_zh": "证据充分优先于差异类型：对缺乏渠道终局凭据的重复扣款标记为升级且建议调账额置零，保持整体闭合尾差严格为 0.00。",
+    "data_completeness_zh": "psp_statement_table、internal_order_table 与 bank_receipt_table 必填列齐全。",
+    "abstention_boundaries_zh": "升级项 -350.00 USD 未生成调账分录草稿，须等待 PayPal 出具书面退汇或扣款凭据后二次复核。",
+    "input_snapshot_sha256": "aaf8748deaf9f6f6b7f649f22916994896fbf36c667a19ef6fbced3dcee90e48"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_cutoff_and_escalated_duplicate_psp_recon.xlsx",
+    "report_filename": "202611_case_02_cutoff_and_escalated_duplicate_psp_recon_report.md",
+    "result_json_filename": "202611_case_02_cutoff_and_escalated_duplicate_psp_recon_result.json"
+  }
+}

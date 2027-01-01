@@ -1,0 +1,130 @@
+{
+  "case_id": "case_03_balanced_no_block_plan",
+  "description_zh": "无阻断均衡计划样例：2 行满足箱规与闸口正常放行，1 行高于目标水位无需补货。",
+  "inputs": {
+    "base_currency": "USD",
+    "planning_week": "2026-W49",
+    "brand_alias": "Northwind Living",
+    "sku_warehouse_inventory_table": {
+      "file_id": "tbl_inv_case_03_balanced_no_block_plan",
+      "format": "xlsx",
+      "filename": "2026-W49_sku_wh_inventory.xlsx",
+      "columns": [
+        "sku_code",
+        "warehouse_code",
+        "weekly_demand_mean",
+        "weekly_demand_std",
+        "protection_weeks",
+        "safety_stock_units",
+        "target_stock_units",
+        "on_hand_units",
+        "in_transit_units"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NL-301",
+          "warehouse_code": "US-EAST",
+          "weekly_demand_mean": "60.00",
+          "weekly_demand_std": "12.00",
+          "protection_weeks": "4.00",
+          "safety_stock_units": 40,
+          "target_stock_units": 280,
+          "on_hand_units": 160,
+          "in_transit_units": 40
+        },
+        {
+          "sku_code": "SKU-NL-302",
+          "warehouse_code": "GB-MAN",
+          "weekly_demand_mean": "45.00",
+          "weekly_demand_std": "9.00",
+          "protection_weeks": "4.00",
+          "safety_stock_units": 30,
+          "target_stock_units": 210,
+          "on_hand_units": 120,
+          "in_transit_units": 30
+        },
+        {
+          "sku_code": "SKU-NL-303",
+          "warehouse_code": "DE-BER",
+          "weekly_demand_mean": "50.00",
+          "weekly_demand_std": "10.00",
+          "protection_weeks": "4.00",
+          "safety_stock_units": 36,
+          "target_stock_units": 236,
+          "on_hand_units": 190,
+          "in_transit_units": 50
+        }
+      ]
+    },
+    "supplier_moq_pack_table": {
+      "file_id": "tbl_sup_case_03_balanced_no_block_plan",
+      "format": "csv",
+      "filename": "2026-W49_supplier_moq_pack.csv",
+      "columns": [
+        "sku_code",
+        "supplier_code",
+        "moq_units",
+        "case_pack_units",
+        "unit_cbm",
+        "tiered_unit_cost_base"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NL-301",
+          "supplier_code": "SUP-A",
+          "moq_units": 60,
+          "case_pack_units": 20,
+          "unit_cbm": "0.020",
+          "tiered_unit_cost_base": "12.00"
+        },
+        {
+          "sku_code": "SKU-NL-302",
+          "supplier_code": "SUP-B",
+          "moq_units": 48,
+          "case_pack_units": 12,
+          "unit_cbm": "0.015",
+          "tiered_unit_cost_base": "16.50"
+        },
+        {
+          "sku_code": "SKU-NL-303",
+          "supplier_code": "SUP-C",
+          "moq_units": 48,
+          "case_pack_units": 24,
+          "unit_cbm": "0.018",
+          "tiered_unit_cost_base": "14.00"
+        }
+      ]
+    },
+    "resource_constraints_table": {
+      "file_id": "tbl_con_case_03_balanced_no_block_plan",
+      "format": "csv",
+      "filename": "2026-W49_resource_constraints.csv",
+      "columns": [
+        "constraint_id",
+        "resource_type",
+        "scope_label",
+        "cap_limit",
+        "allocated_amount",
+        "remaining_headroom"
+      ],
+      "rows": [
+        {
+          "constraint_id": "CON-BUD-01",
+          "resource_type": "category_budget_base",
+          "scope_label": "常规周度补货预算",
+          "cap_limit": "5000.00",
+          "allocated_amount": "1950.00",
+          "remaining_headroom": "3050.00"
+        },
+        {
+          "constraint_id": "CON-CBM-02",
+          "resource_type": "warehouse_cbm",
+          "scope_label": "三仓合计预留库容(cbm)",
+          "cap_limit": "10.00",
+          "allocated_amount": "2.50",
+          "remaining_headroom": "7.50"
+        }
+      ]
+    }
+  }
+}

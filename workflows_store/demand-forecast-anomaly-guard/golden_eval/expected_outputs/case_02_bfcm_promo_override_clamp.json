@@ -1,0 +1,230 @@
+{
+  "schema_version": "demand_forecast_anomaly_guard.output.v1",
+  "verdict": "ADJUSTMENT_ACTION_REQUIRED",
+  "headline_zh": "BFCM 大促剥离脉冲 1840.00 件并完成 4 条人工覆写门禁审查（1 通过 / 1 截断 / 2 驳回），预测桥接尾差 0.00 件。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "raw_observed_total_units": "6500.00",
+      "stockout_backfill_total_units": "240.00",
+      "promo_stripped_total_units": "1840.00",
+      "normalized_baseline_total_units": "4900.00",
+      "net_clamped_adjustment_units": "720.00",
+      "final_forecast_total_units": "5620.00",
+      "confirmed_anomaly_sku_count": 2,
+      "forecast_bridge_closure_delta": "0.00"
+    },
+    "forecast_bridge_pairs": [
+      {
+        "pair_label_zh": "原始观测总销量 vs 断货回填后需求",
+        "left_amount": "6500.00",
+        "right_amount": "6740.00",
+        "delta_amount": "240.00"
+      },
+      {
+        "pair_label_zh": "断货回填后需求 vs 剥离大促脉冲基线",
+        "left_amount": "6740.00",
+        "right_amount": "4900.00",
+        "delta_amount": "-1840.00"
+      },
+      {
+        "pair_label_zh": "归一化预测基线 vs 截断调整后最终预测",
+        "left_amount": "4900.00",
+        "right_amount": "5620.00",
+        "delta_amount": "720.00"
+      }
+    ],
+    "sku_forecast_series": [
+      {
+        "sku_label": "SKU-HN-201 (US)",
+        "final_forecast_units": "1610.00",
+        "series_kind": "mature"
+      },
+      {
+        "sku_label": "SKU-HN-202 (EU)",
+        "final_forecast_units": "1430.00",
+        "series_kind": "mature"
+      },
+      {
+        "sku_label": "SKU-HN-203 (DTC)",
+        "final_forecast_units": "1000.00",
+        "series_kind": "mature"
+      },
+      {
+        "sku_label": "SKU-HN-204 (UK)",
+        "final_forecast_units": "780.00",
+        "series_kind": "cold_start"
+      },
+      {
+        "sku_label": "SKU-HN-205 (US)",
+        "final_forecast_units": "800.00",
+        "series_kind": "mature"
+      }
+    ],
+    "sku_forecast_rows": [
+      {
+        "sku_code": "SKU-HN-201",
+        "marketplace": "Amazon US",
+        "is_cold_start": false,
+        "raw_observed_units": "2100.00",
+        "stockout_backfill_units": "0.00",
+        "promo_stripped_units": "700.00",
+        "normalized_baseline_units": "1400.00",
+        "clamped_adj_units": "210.00",
+        "final_forecast_units": "1610.00",
+        "clamp_cap_pct": "30.00",
+        "clamp_triggered": false,
+        "anomaly_type_zh": "大促突增",
+        "anomaly_status_zh": "确认异常",
+        "gate_code": "GATE-01"
+      },
+      {
+        "sku_code": "SKU-HN-202",
+        "marketplace": "Amazon EU",
+        "is_cold_start": false,
+        "raw_observed_units": "1580.00",
+        "stockout_backfill_units": "0.00",
+        "promo_stripped_units": "480.00",
+        "normalized_baseline_units": "1100.00",
+        "clamped_adj_units": "330.00",
+        "final_forecast_units": "1430.00",
+        "clamp_cap_pct": "30.00",
+        "clamp_triggered": true,
+        "anomaly_type_zh": "大促突增",
+        "anomaly_status_zh": "确认异常",
+        "gate_code": "GATE-02"
+      },
+      {
+        "sku_code": "SKU-HN-203",
+        "marketplace": "Shopify DTC",
+        "is_cold_start": false,
+        "raw_observed_units": "920.00",
+        "stockout_backfill_units": "240.00",
+        "promo_stripped_units": "160.00",
+        "normalized_baseline_units": "1000.00",
+        "clamped_adj_units": "0.00",
+        "final_forecast_units": "1000.00",
+        "clamp_cap_pct": "30.00",
+        "clamp_triggered": false,
+        "anomaly_type_zh": "断货错位",
+        "anomaly_status_zh": "疑似异常",
+        "gate_code": "GATE-03"
+      },
+      {
+        "sku_code": "SKU-HN-204",
+        "marketplace": "Amazon UK",
+        "is_cold_start": true,
+        "raw_observed_units": "800.00",
+        "stockout_backfill_units": "0.00",
+        "promo_stripped_units": "200.00",
+        "normalized_baseline_units": "600.00",
+        "clamped_adj_units": "180.00",
+        "final_forecast_units": "780.00",
+        "clamp_cap_pct": "45.00",
+        "clamp_triggered": false,
+        "anomaly_type_zh": "新品脉冲",
+        "anomaly_status_zh": "误报",
+        "gate_code": "GATE-01"
+      },
+      {
+        "sku_code": "SKU-HN-205",
+        "marketplace": "TikTok Shop US",
+        "is_cold_start": false,
+        "raw_observed_units": "1100.00",
+        "stockout_backfill_units": "0.00",
+        "promo_stripped_units": "300.00",
+        "normalized_baseline_units": "800.00",
+        "clamped_adj_units": "0.00",
+        "final_forecast_units": "800.00",
+        "clamp_cap_pct": "30.00",
+        "clamp_triggered": false,
+        "anomaly_type_zh": "常规波动",
+        "anomaly_status_zh": "正常",
+        "gate_code": "GATE-04"
+      }
+    ],
+    "override_audit_rows": [
+      {
+        "request_id": "REQ-OVR-201",
+        "sku_code": "SKU-HN-201",
+        "marketplace": "Amazon US",
+        "requested_adj_units": "210.00",
+        "clamped_adj_units": "210.00",
+        "gate_ruling": "APPROVED",
+        "gate_code": "GATE-01",
+        "rationale_zh": "要件齐全且在幅度上限内，按申请量全额生效。"
+      },
+      {
+        "request_id": "REQ-OVR-202",
+        "sku_code": "SKU-HN-202",
+        "marketplace": "Amazon EU",
+        "requested_adj_units": "550.00",
+        "clamped_adj_units": "330.00",
+        "gate_ruling": "CLAMPED",
+        "gate_code": "GATE-02",
+        "rationale_zh": "申请调整超过幅度上限，按冷启动 45% 或常规 30% 硬截断生效。"
+      },
+      {
+        "request_id": "REQ-OVR-203",
+        "sku_code": "SKU-HN-203",
+        "marketplace": "Shopify DTC",
+        "requested_adj_units": "180.00",
+        "clamped_adj_units": "0.00",
+        "gate_ruling": "REJECTED_EVIDENCE",
+        "gate_code": "GATE-03",
+        "rationale_zh": "缺少有效外部促销或断货佐证，退回并保持零覆写增量。"
+      },
+      {
+        "request_id": "REQ-OVR-204",
+        "sku_code": "SKU-HN-205",
+        "marketplace": "TikTok Shop US",
+        "requested_adj_units": "-250.00",
+        "clamped_adj_units": "0.00",
+        "gate_ruling": "REJECTED_TREND",
+        "gate_code": "GATE-04",
+        "rationale_zh": "调整方向与近期动销趋势冲突且无豁免说明，驳回覆写。"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "确认 SKU-HN-202 人工上调申请 REQ-OVR-202 由 550.00 件截断至 330.00 件（30% 上限）。",
+        "owner_role_zh": "需求计划经理",
+        "expected_impact_base": "-220.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "要求提报方补齐 REQ-OVR-203 外部引流佐证，补齐前维持 0.00 件覆写。",
+        "owner_role_zh": "独立站运营岗",
+        "expected_impact_base": "0.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "复盘 REQ-OVR-204 趋势冲突驳回原因，更新下期 BFCM 后回落系数。",
+        "owner_role_zh": "预测分析专员",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "SKU-站点序列 5 条、确认异常 2 项、人工覆写审查 4 条",
+    "period_window": "2026-11",
+    "methodology_zh": "先执行断货优先判定（断货天数≥7天优先回填失销），再剥离大促脉冲还原归一化基线；调整幅度遵循常规±30%、冷启动±45%硬截断规则（ROUND_HALF_UP 保留两位小数），覆写经 GATE-01..GATE-04 门禁校验。",
+    "data_completeness_zh": "demand_history_table 必填列完整（5 行）；forecast_override_table 完整。",
+    "abstention_boundaries_zh": "本报告为只读需求纠偏与调整建议，不自动回写 ERP 或补货系统；若缺失在库天数或断货失销列，将立即拒答并全额释放额度。",
+    "input_snapshot_sha256": "dabe5d872577e170bb2b746d76c6c15bdf4027bab79b6f51e805c98af898aff9"
+  },
+  "download_files": {
+    "workbook_filename": "case_02_bfcm_promo_override_clamp_forecast_guard.xlsx",
+    "report_filename": "case_02_bfcm_promo_override_clamp_forecast_report.md",
+    "result_json_filename": "case_02_bfcm_promo_override_clamp_forecast_result.json"
+  }
+}

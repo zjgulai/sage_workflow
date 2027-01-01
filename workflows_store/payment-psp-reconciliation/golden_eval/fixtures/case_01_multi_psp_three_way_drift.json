@@ -1,0 +1,175 @@
+{
+  "case_id": "case_01_multi_psp_three_way_drift",
+  "description_zh": "五通道多币种折算三方对账：覆盖 Stripe 费率漂移、PayPal 中转行扣费、Shopify Payments 拒付冻结与 Amazon Payout 退款时差。",
+  "inputs": {
+    "base_currency": "USD",
+    "reconciliation_period": "2026-10",
+    "materiality_threshold_base": "50.00",
+    "brand_alias": "Northstar Home & Gear",
+    "psp_statement_table": {
+      "file_id": "tbl_psp_case_01_multi_psp_three_way_drift",
+      "format": "csv",
+      "filename": "202610_psp_statements.csv",
+      "columns": [
+        "batch_id",
+        "txn_id",
+        "order_id",
+        "psp_channel",
+        "currency",
+        "gross_amount_base",
+        "psp_fee_base",
+        "net_settlement_base"
+      ],
+      "rows": [
+        {
+          "batch_id": "PSP-STR-2610-01",
+          "txn_id": "TXN-S101",
+          "order_id": "ORD-902-101",
+          "psp_channel": "Stripe",
+          "currency": "USD",
+          "gross_amount_base": "12000.00",
+          "psp_fee_base": "378.00",
+          "net_settlement_base": "11622.00"
+        },
+        {
+          "batch_id": "PSP-PPL-2610-02",
+          "txn_id": "TXN-P102",
+          "order_id": "ORD-902-102",
+          "psp_channel": "PayPal",
+          "currency": "EUR",
+          "gross_amount_base": "8500.00",
+          "psp_fee_base": "340.00",
+          "net_settlement_base": "8160.00"
+        },
+        {
+          "batch_id": "PSP-ADY-2610-03",
+          "txn_id": "TXN-A103",
+          "order_id": "ORD-902-103",
+          "psp_channel": "Adyen",
+          "currency": "GBP",
+          "gross_amount_base": "9600.00",
+          "psp_fee_base": "268.80",
+          "net_settlement_base": "9331.20"
+        },
+        {
+          "batch_id": "PSP-SHP-2610-04",
+          "txn_id": "TXN-H104",
+          "order_id": "ORD-902-104",
+          "psp_channel": "Shopify Payments",
+          "currency": "USD",
+          "gross_amount_base": "15400.00",
+          "psp_fee_base": "446.60",
+          "net_settlement_base": "14953.40"
+        },
+        {
+          "batch_id": "PSP-AMZ-2610-05",
+          "txn_id": "TXN-Z105",
+          "order_id": "ORD-902-105",
+          "psp_channel": "Amazon Payout",
+          "currency": "USD",
+          "gross_amount_base": "11200.00",
+          "psp_fee_base": "1680.00",
+          "net_settlement_base": "9520.00"
+        }
+      ]
+    },
+    "internal_order_table": {
+      "file_id": "tbl_ord_case_01_multi_psp_three_way_drift",
+      "format": "csv",
+      "filename": "202610_internal_orders.csv",
+      "columns": [
+        "order_id",
+        "psp_channel",
+        "order_gross_base",
+        "refund_amount_base",
+        "expected_net_base"
+      ],
+      "rows": [
+        {
+          "order_id": "ORD-902-101",
+          "psp_channel": "Stripe",
+          "order_gross_base": "12000.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "11652.00"
+        },
+        {
+          "order_id": "ORD-902-102",
+          "psp_channel": "PayPal",
+          "order_gross_base": "8500.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "8160.00"
+        },
+        {
+          "order_id": "ORD-902-103",
+          "psp_channel": "Adyen",
+          "order_gross_base": "9600.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "9331.20"
+        },
+        {
+          "order_id": "ORD-902-104",
+          "psp_channel": "Shopify Payments",
+          "order_gross_base": "15400.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "14953.40"
+        },
+        {
+          "order_id": "ORD-902-105",
+          "psp_channel": "Amazon Payout",
+          "order_gross_base": "11200.00",
+          "refund_amount_base": "200.00",
+          "expected_net_base": "9320.00"
+        }
+      ]
+    },
+    "bank_receipt_table": {
+      "file_id": "tbl_bnk_case_01_multi_psp_three_way_drift",
+      "format": "csv",
+      "filename": "202610_bank_receipts.csv",
+      "columns": [
+        "receipt_id",
+        "batch_id",
+        "psp_channel",
+        "bank_received_base",
+        "value_date"
+      ],
+      "rows": [
+        {
+          "receipt_id": "BNK-101",
+          "batch_id": "PSP-STR-2610-01",
+          "psp_channel": "Stripe",
+          "bank_received_base": "11622.00",
+          "value_date": "2026-10-18"
+        },
+        {
+          "receipt_id": "BNK-102",
+          "batch_id": "PSP-PPL-2610-02",
+          "psp_channel": "PayPal",
+          "bank_received_base": "8135.00",
+          "value_date": "2026-10-19"
+        },
+        {
+          "receipt_id": "BNK-103",
+          "batch_id": "PSP-ADY-2610-03",
+          "psp_channel": "Adyen",
+          "bank_received_base": "9331.20",
+          "value_date": "2026-10-20"
+        },
+        {
+          "receipt_id": "BNK-104",
+          "batch_id": "PSP-SHP-2610-04",
+          "psp_channel": "Shopify Payments",
+          "bank_received_base": "14533.40",
+          "value_date": "2026-10-21"
+        },
+        {
+          "receipt_id": "BNK-105",
+          "batch_id": "PSP-AMZ-2610-05",
+          "psp_channel": "Amazon Payout",
+          "bank_received_base": "9520.00",
+          "value_date": "2026-10-22"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "case_id": "case_01_aging_180d_eight_path",
+  "description_zh": "剔除残损锁定 60 件后对 3 批超 180 天滞销库存执行 PATH_01..PATH_08 梯度出清，验证主动清仓优于被动承担长期仓储费。",
+  "inputs": {
+    "base_currency": "USD",
+    "snapshot_period": "2026-10",
+    "brand_alias": "Atlas Living Gear",
+    "passive_hold_net_value_override": "7200.00",
+    "batch_aging_ledger_table": {
+      "file_id": "tbl_batch_case_01_aging_180d_eight_path",
+      "format": "xlsx",
+      "filename": "202610_batch_aging.xlsx",
+      "columns": [
+        "batch_id",
+        "sku_code",
+        "warehouse_code",
+        "opening_units",
+        "inbound_units",
+        "outbound_units",
+        "damaged_locked_units",
+        "closing_total_units",
+        "age_days",
+        "risk_units_for_clearance",
+        "unit_book_cost_base"
+      ],
+      "rows": [
+        {
+          "batch_id": "BAT-101",
+          "sku_code": "SKU-AL-101",
+          "warehouse_code": "US-WEST",
+          "opening_units": 600,
+          "inbound_units": 100,
+          "outbound_units": 120,
+          "damaged_locked_units": 30,
+          "closing_total_units": 580,
+          "age_days": 210,
+          "risk_units_for_clearance": 300,
+          "unit_book_cost_base": "18.00"
+        },
+        {
+          "batch_id": "BAT-102",
+          "sku_code": "SKU-AL-102",
+          "warehouse_code": "US-EAST",
+          "opening_units": 450,
+          "inbound_units": 0,
+          "outbound_units": 50,
+          "damaged_locked_units": 20,
+          "closing_total_units": 400,
+          "age_days": 195,
+          "risk_units_for_clearance": 240,
+          "unit_book_cost_base": "15.00"
+        },
+        {
+          "batch_id": "BAT-103",
+          "sku_code": "SKU-AL-103",
+          "warehouse_code": "DE-BER",
+          "opening_units": 320,
+          "inbound_units": 80,
+          "outbound_units": 60,
+          "damaged_locked_units": 10,
+          "closing_total_units": 340,
+          "age_days": 240,
+          "risk_units_for_clearance": 180,
+          "unit_book_cost_base": "20.00"
+        },
+        {
+          "batch_id": "BAT-104",
+          "sku_code": "SKU-AL-104",
+          "warehouse_code": "GB-MAN",
+          "opening_units": 500,
+          "inbound_units": 50,
+          "outbound_units": 250,
+          "damaged_locked_units": 0,
+          "closing_total_units": 300,
+          "age_days": 45,
+          "risk_units_for_clearance": 0,
+          "unit_book_cost_base": "14.00"
+        }
+      ]
+    },
+    "eight_path_rules_table": {
+      "file_id": "tbl_paths_case_01_aging_180d_eight_path",
+      "format": "csv",
+      "filename": "202610_eight_paths.csv",
+      "columns": [
+        "path_code",
+        "path_rank",
+        "path_name_zh",
+        "capacity_cap_units",
+        "allocated_units",
+        "gross_proceeds_base",
+        "execution_cost_base"
+      ],
+      "rows": [
+        {
+          "path_code": "PATH_01",
+          "path_rank": 1,
+          "path_name_zh": "站内阶梯折扣清仓",
+          "capacity_cap_units": 200,
+          "allocated_units": 180,
+          "gross_proceeds_base": "3960.00",
+          "execution_cost_base": "360.00"
+        },
+        {
+          "path_code": "PATH_02",
+          "path_rank": 2,
+          "path_name_zh": "组合捆绑满减清仓",
+          "capacity_cap_units": 160,
+          "allocated_units": 140,
+          "gross_proceeds_base": "2660.00",
+          "execution_cost_base": "280.00"
+        },
+        {
+          "path_code": "PATH_03",
+          "path_rank": 3,
+          "path_name_zh": "独立站会员专享闪购",
+          "capacity_cap_units": 150,
+          "allocated_units": 120,
+          "gross_proceeds_base": "2160.00",
+          "execution_cost_base": "240.00"
+        },
+        {
+          "path_code": "PATH_04",
+          "path_rank": 4,
+          "path_name_zh": "跨仓调拨平衡周转",
+          "capacity_cap_units": 100,
+          "allocated_units": 80,
+          "gross_proceeds_base": "1440.00",
+          "execution_cost_base": "200.00"
+        },
+        {
+          "path_code": "PATH_05",
+          "path_rank": 5,
+          "path_name_zh": "尾货批量分销出清",
+          "capacity_cap_units": 120,
+          "allocated_units": 100,
+          "gross_proceeds_base": "1100.00",
+          "execution_cost_base": "150.00"
+        },
+        {
+          "path_code": "PATH_06",
+          "path_rank": 6,
+          "path_name_zh": "渠道折价返利回收",
+          "capacity_cap_units": 60,
+          "allocated_units": 50,
+          "gross_proceeds_base": "450.00",
+          "execution_cost_base": "80.00"
+        },
+        {
+          "path_code": "PATH_07",
+          "path_rank": 7,
+          "path_name_zh": "合规公益捐赠抵扣",
+          "capacity_cap_units": 40,
+          "allocated_units": 30,
+          "gross_proceeds_base": "180.00",
+          "execution_cost_base": "60.00"
+        },
+        {
+          "path_code": "PATH_08",
+          "path_rank": 8,
+          "path_name_zh": "环保销毁与报废核销",
+          "capacity_cap_units": 50,
+          "allocated_units": 20,
+          "gross_proceeds_base": "0.00",
+          "execution_cost_base": "90.00"
+        }
+      ]
+    }
+  }
+}

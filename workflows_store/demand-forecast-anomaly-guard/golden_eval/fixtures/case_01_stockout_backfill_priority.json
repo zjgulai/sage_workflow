@@ -1,0 +1,93 @@
+{
+  "case_id": "case_01_stockout_backfill_priority",
+  "description_zh": "断货优先判定：3 个 SKU 断货天数 ≥7 天优先触发失销回填，避免误判为需求萎缩；含 2 个冷启动与 4 个常规 SKU。",
+  "inputs": {
+    "base_currency": "USD",
+    "planning_period": "2026-10",
+    "brand_alias": "HarborNest Living",
+    "demand_history_table": {
+      "file_id": "tbl_hist_case_01_stockout_backfill_priority",
+      "format": "xlsx",
+      "filename": "202610_demand_history.xlsx",
+      "columns": [
+        "sku_code",
+        "marketplace",
+        "period_label",
+        "observed_sales_units",
+        "in_stock_days",
+        "calendar_days",
+        "stockout_lost_units",
+        "promo_spike_units",
+        "is_cold_start"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-HN-101",
+          "marketplace": "Amazon US",
+          "period_label": "2026-10",
+          "observed_sales_units": "420.00",
+          "in_stock_days": 18,
+          "calendar_days": 30,
+          "stockout_lost_units": "280.00",
+          "promo_spike_units": "0.00",
+          "is_cold_start": false
+        },
+        {
+          "sku_code": "SKU-HN-102",
+          "marketplace": "Amazon US",
+          "period_label": "2026-10",
+          "observed_sales_units": "980.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "120.00",
+          "is_cold_start": false
+        },
+        {
+          "sku_code": "SKU-HN-103",
+          "marketplace": "Amazon EU",
+          "period_label": "2026-10",
+          "observed_sales_units": "310.00",
+          "in_stock_days": 20,
+          "calendar_days": 30,
+          "stockout_lost_units": "155.00",
+          "promo_spike_units": "0.00",
+          "is_cold_start": false
+        },
+        {
+          "sku_code": "SKU-HN-104",
+          "marketplace": "Amazon UK",
+          "period_label": "2026-10",
+          "observed_sales_units": "640.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "0.00",
+          "is_cold_start": true
+        },
+        {
+          "sku_code": "SKU-HN-105",
+          "marketplace": "Amazon EU",
+          "period_label": "2026-10",
+          "observed_sales_units": "520.00",
+          "in_stock_days": 22,
+          "calendar_days": 30,
+          "stockout_lost_units": "180.00",
+          "promo_spike_units": "40.00",
+          "is_cold_start": false
+        },
+        {
+          "sku_code": "SKU-HN-106",
+          "marketplace": "Amazon US",
+          "period_label": "2026-10",
+          "observed_sales_units": "400.00",
+          "in_stock_days": 30,
+          "calendar_days": 30,
+          "stockout_lost_units": "0.00",
+          "promo_spike_units": "0.00",
+          "is_cold_start": true
+        }
+      ]
+    }
+  }
+}

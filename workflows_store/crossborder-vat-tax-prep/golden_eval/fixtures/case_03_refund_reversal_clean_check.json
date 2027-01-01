@@ -1,0 +1,77 @@
+{
+  "case_id": "case_03_refund_reversal_clean_check",
+  "description_zh": "洁净合规核验样例：平台全额代扣且退款 VAT 冲回完整对齐，卖家直接应缴税额为 0.00 GBP。",
+  "inputs": {
+    "base_currency": "GBP",
+    "filing_period": "2026-12",
+    "brand_alias": "Cedarbrook Goods",
+    "jurisdiction_sales_table": {
+      "file_id": "tbl_sales_case_03_refund_reversal_clean_check",
+      "format": "csv",
+      "filename": "2026-12_jurisdiction_sales.csv",
+      "columns": [
+        "txn_group_id",
+        "jurisdiction_code",
+        "channel_type",
+        "price_tax_mode",
+        "gross_sales_base",
+        "output_tax_base",
+        "marketplace_withheld_tax_base",
+        "refund_tax_reversal_base"
+      ],
+      "rows": [
+        {
+          "txn_group_id": "TG-GB-AMZ",
+          "jurisdiction_code": "GB",
+          "channel_type": "marketplace",
+          "price_tax_mode": "VAT_INCLUSIVE",
+          "gross_sales_base": "12000.00",
+          "output_tax_base": "2000.00",
+          "marketplace_withheld_tax_base": "1800.00",
+          "refund_tax_reversal_base": "200.00"
+        },
+        {
+          "txn_group_id": "TG-DE-AMZ",
+          "jurisdiction_code": "DE",
+          "channel_type": "marketplace",
+          "price_tax_mode": "VAT_INCLUSIVE",
+          "gross_sales_base": "11900.00",
+          "output_tax_base": "1900.00",
+          "marketplace_withheld_tax_base": "1750.00",
+          "refund_tax_reversal_base": "150.00"
+        }
+      ]
+    },
+    "nexus_threshold_table": {
+      "file_id": "tbl_nexus_case_03_refund_reversal_clean_check",
+      "format": "csv",
+      "filename": "2026-12_nexus_thresholds.csv",
+      "columns": [
+        "jurisdiction_code",
+        "sales_threshold_base",
+        "orders_threshold",
+        "observed_orders",
+        "window_days",
+        "has_physical_warehouse"
+      ],
+      "rows": [
+        {
+          "jurisdiction_code": "GB",
+          "sales_threshold_base": "85000.00",
+          "orders_threshold": 0,
+          "observed_orders": 180,
+          "window_days": 365,
+          "has_physical_warehouse": false
+        },
+        {
+          "jurisdiction_code": "DE",
+          "sales_threshold_base": "85000.00",
+          "orders_threshold": 0,
+          "observed_orders": 140,
+          "window_days": 365,
+          "has_physical_warehouse": false
+        }
+      ]
+    }
+  }
+}

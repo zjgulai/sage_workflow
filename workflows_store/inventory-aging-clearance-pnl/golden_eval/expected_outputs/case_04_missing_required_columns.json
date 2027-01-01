@@ -1,0 +1,30 @@
+{
+  "schema_version": "inventory_aging_clearance_pnl.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "八路径规则表缺失容量上限与执行费用 2 项必填列，已中止清仓损益核算并全额释放本次额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "eight_path_rules_table.capacity_cap_units",
+    "eight_path_rules_table.execution_cost_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "批次台账 1 批、清仓规则 1 行（缺少 2 项必填列，未进入算子计算）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁检测到缺失八路径容量上限或执行费用列后立即阻断所有瀑布损益核算，防止高估净现金回收。",
+    "data_completeness_zh": "batch_aging_ledger_table 完整；eight_path_rules_table 缺失 eight_path_rules_table.capacity_cap_units 与 eight_path_rules_table.execution_cost_base。",
+    "abstention_boundaries_zh": "因关键路径成本与容量字段缺失，严禁臆测净回收额；本次运行标记为拒答并零扣费释放额度。",
+    "input_snapshot_sha256": "1eb778164597f7cfd72e84b1eb040748c0f6c404c760526bffe9a4ae1051e4b8"
+  },
+  "download_files": {
+    "workbook_filename": "case_04_missing_input_template.xlsx",
+    "report_filename": "case_04_missing_input_report.md",
+    "result_json_filename": "case_04_missing_input_result.json"
+  }
+}

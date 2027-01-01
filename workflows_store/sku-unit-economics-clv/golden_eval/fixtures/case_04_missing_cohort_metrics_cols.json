@@ -1,0 +1,64 @@
+{
+  "case_id": "case_04_missing_cohort_metrics_cols",
+  "description_zh": "负向门禁样例：cohort_metrics_table 缺失 dcf_clv_12m_per_user_base 与 payback_months 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "annual_wacc_rate": "0.10",
+    "brand_alias": "Northstar Home & Gear",
+    "cost_ledger_table": {
+      "file_id": "tbl_cost_c4",
+      "format": "csv",
+      "filename": "202612_gl_costs.csv",
+      "columns": [
+        "account_code",
+        "sku_code",
+        "channel",
+        "cost_behavior",
+        "gl_amount_base",
+        "variable_share_ratio"
+      ],
+      "rows": [
+        {
+          "account_code": "5001-01",
+          "sku_code": "SKU-NH-101",
+          "channel": "Amazon US",
+          "cost_behavior": "VARIABLE",
+          "gl_amount_base": "42000.00",
+          "variable_share_ratio": "1.00"
+        },
+        {
+          "account_code": "5002-02",
+          "sku_code": "SKU-NH-102",
+          "channel": "Shopify DTC",
+          "cost_behavior": "SEMI_VARIABLE",
+          "gl_amount_base": "18500.00",
+          "variable_share_ratio": "0.60"
+        }
+      ]
+    },
+    "cohort_metrics_table": {
+      "file_id": "tbl_coh_c4_missing",
+      "format": "csv",
+      "filename": "202612_cohorts_incomplete.csv",
+      "columns": [
+        "cohort_id",
+        "sku_code",
+        "channel",
+        "acquired_users",
+        "cac_per_user_base",
+        "cm1_per_user_base"
+      ],
+      "rows": [
+        {
+          "cohort_id": "COH-401",
+          "sku_code": "SKU-NH-101",
+          "channel": "Amazon US",
+          "acquired_users": 200,
+          "cac_per_user_base": "40.00",
+          "cm1_per_user_base": "35.00"
+        }
+      ]
+    }
+  }
+}

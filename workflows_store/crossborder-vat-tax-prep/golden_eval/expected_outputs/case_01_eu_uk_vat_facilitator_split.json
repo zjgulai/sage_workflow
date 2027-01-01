@@ -1,0 +1,155 @@
+{
+  "schema_version": "crossborder_vat_tax_prep.output.v1",
+  "verdict": "FILING_ACTION_REQUIRED",
+  "headline_zh": "2026-Q3 欧英五国净应纳 VAT 14380.00 EUR，其中平台代扣 8090.00 EUR、卖家自缴 6290.00 EUR，触发 4 个管辖区义务。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "gross_consideration_total_base": "89980.00",
+      "tax_exclusive_net_proceeds_base": "75000.00",
+      "gross_output_tax_total_base": "14980.00",
+      "refund_tax_reversal_total_base": "600.00",
+      "net_tax_liability_total_base": "14380.00",
+      "marketplace_withheld_total_base": "8090.00",
+      "seller_direct_remit_total_base": "6290.00",
+      "triggered_nexus_count": 4,
+      "tax_liability_split_delta": "0.00",
+      "proceeds_normalization_delta": "0.00"
+    },
+    "tax_split_diff_pairs": [
+      {
+        "pair_label_zh": "含税总对价 vs 销项总税额（不含税净实收）",
+        "left_amount": "89980.00",
+        "right_amount": "14980.00",
+        "delta_amount": "75000.00"
+      },
+      {
+        "pair_label_zh": "销项总税额 vs 退款冲回税额（净应纳税额）",
+        "left_amount": "14980.00",
+        "right_amount": "600.00",
+        "delta_amount": "14380.00"
+      },
+      {
+        "pair_label_zh": "净应纳税额 vs 平台代扣税额（卖家自缴应付）",
+        "left_amount": "14380.00",
+        "right_amount": "8090.00",
+        "delta_amount": "6290.00"
+      }
+    ],
+    "jurisdiction_exposure_series": [
+      {
+        "jurisdiction_label_zh": "DE",
+        "net_tax_liability_base": "5510.00"
+      },
+      {
+        "jurisdiction_label_zh": "FR",
+        "net_tax_liability_base": "2800.00"
+      },
+      {
+        "jurisdiction_label_zh": "IT",
+        "net_tax_liability_base": "2090.00"
+      },
+      {
+        "jurisdiction_label_zh": "ES",
+        "net_tax_liability_base": "1680.00"
+      },
+      {
+        "jurisdiction_label_zh": "GB",
+        "net_tax_liability_base": "2300.00"
+      }
+    ],
+    "nexus_obligation_rows": [
+      {
+        "jurisdiction_code": "DE",
+        "annualized_net_sales_base": "30000.00",
+        "sales_threshold_base": "10000.00",
+        "annualized_orders": 480,
+        "orders_threshold": 200,
+        "has_physical_warehouse": true,
+        "nexus_triggered": true,
+        "trigger_basis_zh": "双触发（实体仓+经济门槛）",
+        "seller_remit_payable_base": "1900.00"
+      },
+      {
+        "jurisdiction_code": "FR",
+        "annualized_net_sales_base": "15000.00",
+        "sales_threshold_base": "10000.00",
+        "annualized_orders": 240,
+        "orders_threshold": 200,
+        "has_physical_warehouse": false,
+        "nexus_triggered": true,
+        "trigger_basis_zh": "仅经济门槛触发",
+        "seller_remit_payable_base": "0.00"
+      },
+      {
+        "jurisdiction_code": "IT",
+        "annualized_net_sales_base": "10000.00",
+        "sales_threshold_base": "10000.00",
+        "annualized_orders": 160,
+        "orders_threshold": 200,
+        "has_physical_warehouse": false,
+        "nexus_triggered": true,
+        "trigger_basis_zh": "仅经济门槛触发",
+        "seller_remit_payable_base": "2090.00"
+      },
+      {
+        "jurisdiction_code": "ES",
+        "annualized_net_sales_base": "8000.00",
+        "sales_threshold_base": "10000.00",
+        "annualized_orders": 110,
+        "orders_threshold": 200,
+        "has_physical_warehouse": false,
+        "nexus_triggered": false,
+        "trigger_basis_zh": "未触发-持续监测",
+        "seller_remit_payable_base": "0.00"
+      },
+      {
+        "jurisdiction_code": "GB",
+        "annualized_net_sales_base": "12000.00",
+        "sales_threshold_base": "10000.00",
+        "annualized_orders": 210,
+        "orders_threshold": 200,
+        "has_physical_warehouse": false,
+        "nexus_triggered": true,
+        "trigger_basis_zh": "仅经济门槛触发",
+        "seller_remit_payable_base": "2300.00"
+      }
+    ],
+    "msrp_solution_rows": [],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "通过 OSS 或当地税号完成 DE（1900.00 EUR）、IT（2090.00 EUR）、GB（2300.00 EUR）独立站自缴 VAT 预审申报。",
+        "owner_role_zh": "跨境税务经理",
+        "expected_impact_base": "6290.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "归档 DE/FR/ES 平台代扣税额 8090.00 EUR 对账凭证以防重复申报。",
+        "owner_role_zh": "税务专员",
+        "expected_impact_base": "8090.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "管辖区销售分组 6 行、联结度门槛 5 区、定价求解 SKU 0 行",
+    "period_window": "2026-Q3",
+    "methodology_zh": "统一剥离含税标价中的销项税额并冲减退款 VAT，按平台代扣与卖家自缴互斥拆分，净税负与收入折算尾差均为 0.00。",
+    "data_completeness_zh": "jurisdiction_sales_table 与 nexus_threshold_table 必填列齐全；未提供可选定价表。",
+    "abstention_boundaries_zh": "本报告仅作申报前底稿预审，不直接向 OSS 或 HMRC 提交正式纳税申报表。",
+    "input_snapshot_sha256": "82197aaf00c03c4f2dfc72856ab8d4e8da9ecfcc4f0c894b194babd0088a8f51"
+  },
+  "download_files": {
+    "workbook_filename": "2026-Q3_case_01_eu_uk_vat_facilitator_split_vat_prep.xlsx",
+    "report_filename": "2026-Q3_case_01_eu_uk_vat_facilitator_split_vat_prep_report.md",
+    "result_json_filename": "2026-Q3_case_01_eu_uk_vat_facilitator_split_vat_prep_result.json"
+  }
+}

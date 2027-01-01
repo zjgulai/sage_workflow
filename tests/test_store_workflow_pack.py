@@ -24,9 +24,11 @@ from scripts.compile_store_workflow_pack import (
     canonical_json_bytes,
     check_dist_parity,
     compile_pack,
+    discover_pack_dirs,
     load_reserved_slugs,
 )
-from scripts.verify_store_workflow_pack import verify_pack
+from scripts.verify_store_workflow_pack import main as verify_main, verify_pack
+from workflows_store._shared.gt_domain_assertions import verify_domain_positive_math
 
 CANARY_SLUG = "monthly-settlement-reconciliation"
 CANARY_DIR = REPO_ROOT / "workflows_store" / CANARY_SLUG
@@ -35,6 +37,7 @@ WF1A_PY_FILES: tuple[str, ...] = (
     "workflows_store/_shared/schema_202012.py",
     "workflows_store/_shared/cleanroom_scanner.py",
     "workflows_store/_shared/deliverable_view_guard.py",
+    "workflows_store/_shared/gt_domain_assertions.py",
     "workflows_store/_shared/gt_smoke_runner.py",
     "scripts/compile_store_workflow_pack.py",
     "scripts/verify_store_workflow_pack.py",
@@ -98,6 +101,7 @@ def test_positive_compile_and_verify_canary_pack(tmp_path: Path) -> None:
     assert ok, f"Canary verification failed: {gates}"
     for gate_id in ("V1", "V2", "V3", "V4", "V5"):
         assert gates[gate_id] == [], f"{gate_id} failed: {gates[gate_id]}"
+    assert verify_main(["--slug", CANARY_SLUG, "--dist-dir", str(out_dir), "--check-compile"]) == 0
 
 
 def test_reject_mgt_seat_and_same_reviewer_seat(tmp_path: Path) -> None:
@@ -277,3 +281,20 @@ def test_wf1a_python_files_respect_350_line_ceiling() -> None:
         assert path.is_file(), f"Missing WF-1A file: {rel}"
         line_count = len(path.read_text(encoding="utf-8").splitlines())
         assert line_count <= 350, f"{rel} has {line_count} lines (ceiling is 350)"
+    domain_lines = len((REPO_ROOT / "workflows_store/_shared/gt_domain_assertions.py").read_text(encoding="utf-8").splitlines())
+    assert domain_lines <= 260, f"gt_domain_assertions.py has {domain_lines} lines (ceiling is 260)"
+
+
+def test_gt_domain_assertions_fail_closed_on_unknown_slug() -> None:
+    errs: list[str] = []
+    verify_domain_positive_math("unknown-wf", "case_x", {}, {}, errs)
+    assert errs == ["case_x: unsupported workflow slug 'unknown-wf' in gt_domain_assertions"]
+
+
+def test_discover_and_verify_all_present_workflow_packs(tmp_path: Path) -> None:
+    pack_dirs = discover_pack_dirs(REPO_ROOT / "workflows_store")
+    slugs = [p.name for p in pack_dirs]
+    assert CANARY_SLUG in slugs
+    for pack_dir in pack_dirs:
+        ok, gates = verify_pack(pack_dir, tmp_path / "empty_dist", REPO_ROOT, check_dist=False)
+        assert ok, f"{pack_dir.name} failed V1..V5: {gates}"

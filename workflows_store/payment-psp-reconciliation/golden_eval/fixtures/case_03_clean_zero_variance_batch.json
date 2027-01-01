@@ -1,0 +1,151 @@
+{
+  "case_id": "case_03_clean_zero_variance_batch",
+  "description_zh": "欧元本位币洁净批次零差异对账：四通道全额精确匹配，无需调账分录草稿。",
+  "inputs": {
+    "base_currency": "EUR",
+    "reconciliation_period": "2026-12",
+    "materiality_threshold_base": "50.00",
+    "brand_alias": "Cedarbrook Goods",
+    "psp_statement_table": {
+      "file_id": "tbl_psp_case_03_clean_zero_variance_batch",
+      "format": "csv",
+      "filename": "202612_psp_statements.csv",
+      "columns": [
+        "batch_id",
+        "txn_id",
+        "order_id",
+        "psp_channel",
+        "currency",
+        "gross_amount_base",
+        "psp_fee_base",
+        "net_settlement_base"
+      ],
+      "rows": [
+        {
+          "batch_id": "PSP-STR-2612-01",
+          "txn_id": "TXN-S301",
+          "order_id": "ORD-902-301",
+          "psp_channel": "Stripe",
+          "currency": "EUR",
+          "gross_amount_base": "10000.00",
+          "psp_fee_base": "250.00",
+          "net_settlement_base": "9750.00"
+        },
+        {
+          "batch_id": "PSP-ADY-2612-02",
+          "txn_id": "TXN-A302",
+          "order_id": "ORD-902-302",
+          "psp_channel": "Adyen",
+          "currency": "EUR",
+          "gross_amount_base": "12500.00",
+          "psp_fee_base": "312.50",
+          "net_settlement_base": "12187.50"
+        },
+        {
+          "batch_id": "PSP-SHP-2612-03",
+          "txn_id": "TXN-H303",
+          "order_id": "ORD-902-303",
+          "psp_channel": "Shopify Payments",
+          "currency": "EUR",
+          "gross_amount_base": "8000.00",
+          "psp_fee_base": "216.00",
+          "net_settlement_base": "7784.00"
+        },
+        {
+          "batch_id": "PSP-AMZ-2612-04",
+          "txn_id": "TXN-Z304",
+          "order_id": "ORD-902-304",
+          "psp_channel": "Amazon Payout",
+          "currency": "EUR",
+          "gross_amount_base": "15000.00",
+          "psp_fee_base": "2250.00",
+          "net_settlement_base": "12750.00"
+        }
+      ]
+    },
+    "internal_order_table": {
+      "file_id": "tbl_ord_case_03_clean_zero_variance_batch",
+      "format": "csv",
+      "filename": "202612_internal_orders.csv",
+      "columns": [
+        "order_id",
+        "psp_channel",
+        "order_gross_base",
+        "refund_amount_base",
+        "expected_net_base"
+      ],
+      "rows": [
+        {
+          "order_id": "ORD-902-301",
+          "psp_channel": "Stripe",
+          "order_gross_base": "10000.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "9750.00"
+        },
+        {
+          "order_id": "ORD-902-302",
+          "psp_channel": "Adyen",
+          "order_gross_base": "12500.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "12187.50"
+        },
+        {
+          "order_id": "ORD-902-303",
+          "psp_channel": "Shopify Payments",
+          "order_gross_base": "8000.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "7784.00"
+        },
+        {
+          "order_id": "ORD-902-304",
+          "psp_channel": "Amazon Payout",
+          "order_gross_base": "15000.00",
+          "refund_amount_base": "0.00",
+          "expected_net_base": "12750.00"
+        }
+      ]
+    },
+    "bank_receipt_table": {
+      "file_id": "tbl_bnk_case_03_clean_zero_variance_batch",
+      "format": "csv",
+      "filename": "202612_bank_receipts.csv",
+      "columns": [
+        "receipt_id",
+        "batch_id",
+        "psp_channel",
+        "bank_received_base",
+        "value_date"
+      ],
+      "rows": [
+        {
+          "receipt_id": "BNK-301",
+          "batch_id": "PSP-STR-2612-01",
+          "psp_channel": "Stripe",
+          "bank_received_base": "9750.00",
+          "value_date": "2026-12-20"
+        },
+        {
+          "receipt_id": "BNK-302",
+          "batch_id": "PSP-ADY-2612-02",
+          "psp_channel": "Adyen",
+          "bank_received_base": "12187.50",
+          "value_date": "2026-12-21"
+        },
+        {
+          "receipt_id": "BNK-303",
+          "batch_id": "PSP-SHP-2612-03",
+          "psp_channel": "Shopify Payments",
+          "bank_received_base": "7784.00",
+          "value_date": "2026-12-22"
+        },
+        {
+          "receipt_id": "BNK-304",
+          "batch_id": "PSP-AMZ-2612-04",
+          "psp_channel": "Amazon Payout",
+          "bank_received_base": "12750.00",
+          "value_date": "2026-12-23"
+        }
+      ]
+    }
+  }
+}

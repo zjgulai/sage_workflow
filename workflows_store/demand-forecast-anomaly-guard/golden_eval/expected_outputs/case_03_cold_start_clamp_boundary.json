@@ -1,0 +1,156 @@
+{
+  "schema_version": "demand_forecast_anomaly_guard.output.v1",
+  "verdict": "FORECAST_VALIDATED_PASS",
+  "headline_zh": "冷启动 ±45% 与常规 ±30% 压线边界校验全部通过，最终预测 3570.00 件，预测桥接闭合尾差 0.00 件。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "raw_observed_total_units": "3000.00",
+      "stockout_backfill_total_units": "0.00",
+      "promo_stripped_total_units": "0.00",
+      "normalized_baseline_total_units": "3000.00",
+      "net_clamped_adjustment_units": "570.00",
+      "final_forecast_total_units": "3570.00",
+      "confirmed_anomaly_sku_count": 0,
+      "forecast_bridge_closure_delta": "0.00"
+    },
+    "forecast_bridge_pairs": [
+      {
+        "pair_label_zh": "原始观测总销量 vs 断货回填后需求",
+        "left_amount": "3000.00",
+        "right_amount": "3000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "断货回填后需求 vs 剥离大促脉冲基线",
+        "left_amount": "3000.00",
+        "right_amount": "3000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "归一化预测基线 vs 截断调整后最终预测",
+        "left_amount": "3000.00",
+        "right_amount": "3570.00",
+        "delta_amount": "570.00"
+      }
+    ],
+    "sku_forecast_series": [
+      {
+        "sku_label": "SKU-HN-301 (US)",
+        "final_forecast_units": "1300.00",
+        "series_kind": "mature"
+      },
+      {
+        "sku_label": "SKU-HN-302 (EU)",
+        "final_forecast_units": "1450.00",
+        "series_kind": "cold_start"
+      },
+      {
+        "sku_label": "SKU-HN-303 (UK)",
+        "final_forecast_units": "420.00",
+        "series_kind": "mature"
+      },
+      {
+        "sku_label": "SKU-HN-304 (DTC)",
+        "final_forecast_units": "400.00",
+        "series_kind": "cold_start"
+      }
+    ],
+    "sku_forecast_rows": [
+      {
+        "sku_code": "SKU-HN-301",
+        "marketplace": "Amazon US",
+        "is_cold_start": false,
+        "raw_observed_units": "1000.00",
+        "stockout_backfill_units": "0.00",
+        "promo_stripped_units": "0.00",
+        "normalized_baseline_units": "1000.00",
+        "clamped_adj_units": "300.00",
+        "final_forecast_units": "1300.00",
+        "clamp_cap_pct": "30.00",
+        "clamp_triggered": false,
+        "anomaly_type_zh": "边界核验",
+        "anomaly_status_zh": "正常",
+        "gate_code": "GATE-01"
+      },
+      {
+        "sku_code": "SKU-HN-302",
+        "marketplace": "Amazon EU",
+        "is_cold_start": true,
+        "raw_observed_units": "1000.00",
+        "stockout_backfill_units": "0.00",
+        "promo_stripped_units": "0.00",
+        "normalized_baseline_units": "1000.00",
+        "clamped_adj_units": "450.00",
+        "final_forecast_units": "1450.00",
+        "clamp_cap_pct": "45.00",
+        "clamp_triggered": false,
+        "anomaly_type_zh": "冷启动放量",
+        "anomaly_status_zh": "疑似异常",
+        "gate_code": "GATE-01"
+      },
+      {
+        "sku_code": "SKU-HN-303",
+        "marketplace": "Amazon UK",
+        "is_cold_start": false,
+        "raw_observed_units": "600.00",
+        "stockout_backfill_units": "0.00",
+        "promo_stripped_units": "0.00",
+        "normalized_baseline_units": "600.00",
+        "clamped_adj_units": "-180.00",
+        "final_forecast_units": "420.00",
+        "clamp_cap_pct": "30.00",
+        "clamp_triggered": false,
+        "anomaly_type_zh": "季末回落",
+        "anomaly_status_zh": "正常",
+        "gate_code": "GATE-01"
+      },
+      {
+        "sku_code": "SKU-HN-304",
+        "marketplace": "Shopify DTC",
+        "is_cold_start": true,
+        "raw_observed_units": "400.00",
+        "stockout_backfill_units": "0.00",
+        "promo_stripped_units": "0.00",
+        "normalized_baseline_units": "400.00",
+        "clamped_adj_units": "0.00",
+        "final_forecast_units": "400.00",
+        "clamp_cap_pct": "45.00",
+        "clamp_triggered": false,
+        "anomaly_type_zh": "冷启动平稳",
+        "anomaly_status_zh": "正常",
+        "gate_code": "GATE-01"
+      }
+    ],
+    "override_audit_rows": [],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "维持冷启动 SKU-HN-302 下期 45.00% 上限保护，满 3 个完整月后切换至常规 30.00% 口径。",
+        "owner_role_zh": "需求预测专员",
+        "expected_impact_base": "450.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "SKU-站点序列 4 条、确认异常 0 项、人工覆写审查 0 条",
+    "period_window": "2026-12",
+    "methodology_zh": "先执行断货优先判定（断货天数≥7天优先回填失销），再剥离大促脉冲还原归一化基线；调整幅度遵循常规±30%、冷启动±45%硬截断规则（ROUND_HALF_UP 保留两位小数），覆写经 GATE-01..GATE-04 门禁校验。",
+    "data_completeness_zh": "demand_history_table 必填列完整（4 行）；forecast_override_table 完整。",
+    "abstention_boundaries_zh": "本报告为只读需求纠偏与调整建议，不自动回写 ERP 或补货系统；若缺失在库天数或断货失销列，将立即拒答并全额释放额度。",
+    "input_snapshot_sha256": "883a9b023d738104edebfe99363d7f652e52a0289f27ff481a6ee218c7bb2ae4"
+  },
+  "download_files": {
+    "workbook_filename": "case_03_cold_start_clamp_boundary_forecast_guard.xlsx",
+    "report_filename": "case_03_cold_start_clamp_boundary_forecast_report.md",
+    "result_json_filename": "case_03_cold_start_clamp_boundary_forecast_result.json"
+  }
+}

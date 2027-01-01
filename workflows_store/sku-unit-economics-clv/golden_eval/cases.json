@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "sku-unit-economics-clv",
+  "cases": [
+    {
+      "case_id": "case_01_multichannel_gl_dcf_clv",
+      "kind": "positive",
+      "expected_verdict": "UNIT_ECON_HEALTHY",
+      "fixture_file": "fixtures/case_01_multichannel_gl_dcf_clv.json",
+      "expected_output_file": "expected_outputs/case_01_multichannel_gl_dcf_clv.json",
+      "description_zh": "多渠道总账固定与变动成本剥离勾稽（含半变动科目）与 12 个月折现 CLV 回本测算。"
+    },
+    {
+      "case_id": "case_02_q4_cac_budget_reallocation",
+      "kind": "positive",
+      "expected_verdict": "OPTIMIZATION_RECOMMENDED",
+      "fixture_file": "fixtures/case_02_q4_cac_budget_reallocation.json",
+      "expected_output_file": "expected_outputs/case_02_q4_cac_budget_reallocation.json",
+      "description_zh": "Q4 旺季 200000.00 USD 总预算守恒约束重配：在渠道上下界内由低效社媒迁移至高 LTV/CAC 渠道。"
+    },
+    {
+      "case_id": "case_03_high_cac_cohort_loss_alert",
+      "kind": "positive",
+      "expected_verdict": "COHORT_LOSS_ALERT",
+      "fixture_file": "fixtures/case_03_high_cac_cohort_loss_alert.json",
+      "expected_output_file": "expected_outputs/case_03_high_cac_cohort_loss_alert.json",
+      "description_zh": "高获客成本亏损队列预警样例（含空预算约束表）：Meta 获客队列 12M 折现 CLV 低于 CAC 触发负净值警报。"
+    },
+    {
+      "case_id": "case_04_missing_cohort_metrics_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_cohort_metrics_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_cohort_metrics_cols.json",
+      "description_zh": "负向门禁样例：cohort_metrics_table 缺失 dcf_clv_12m_per_user_base 与 payback_months 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

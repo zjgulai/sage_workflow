@@ -1,0 +1,85 @@
+{
+  "case_id": "case_03_high_cac_cohort_loss_alert",
+  "description_zh": "高获客成本亏损队列预警样例（含空预算约束表）：Meta 获客队列 12M 折现 CLV 低于 CAC 触发负净值警报。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-12",
+    "annual_wacc_rate": "0.10",
+    "brand_alias": "Cedarbrook Goods",
+    "cost_ledger_table": {
+      "file_id": "tbl_cost_case_03_high_cac_cohort_loss_alert",
+      "format": "csv",
+      "filename": "202612_gl_costs.csv",
+      "columns": [
+        "account_code",
+        "sku_code",
+        "channel",
+        "cost_behavior",
+        "gl_amount_base",
+        "variable_share_ratio"
+      ],
+      "rows": [
+        {
+          "account_code": "5001-21",
+          "sku_code": "SKU-CB-301",
+          "channel": "Amazon EU",
+          "cost_behavior": "VARIABLE",
+          "gl_amount_base": "28000.00",
+          "variable_share_ratio": "1.00"
+        },
+        {
+          "account_code": "6601-22",
+          "sku_code": "SKU-CB-302",
+          "channel": "Meta Paid Social",
+          "cost_behavior": "FIXED",
+          "gl_amount_base": "14000.00",
+          "variable_share_ratio": "0.00"
+        }
+      ]
+    },
+    "cohort_metrics_table": {
+      "file_id": "tbl_coh_case_03_high_cac_cohort_loss_alert",
+      "format": "csv",
+      "filename": "202612_cohorts.csv",
+      "columns": [
+        "cohort_id",
+        "sku_code",
+        "channel",
+        "acquired_users",
+        "cac_per_user_base",
+        "cm1_per_user_base",
+        "dcf_clv_12m_per_user_base",
+        "payback_months"
+      ],
+      "rows": [
+        {
+          "cohort_id": "COH-EU-AMZ",
+          "sku_code": "SKU-CB-301",
+          "channel": "Amazon EU",
+          "acquired_users": 300,
+          "cac_per_user_base": "35.00",
+          "cm1_per_user_base": "32.00",
+          "dcf_clv_12m_per_user_base": "110.00",
+          "payback_months": "4.50"
+        },
+        {
+          "cohort_id": "COH-EU-META",
+          "sku_code": "SKU-CB-302",
+          "channel": "Meta Paid Social",
+          "acquired_users": 500,
+          "cac_per_user_base": "92.00",
+          "cm1_per_user_base": "24.00",
+          "dcf_clv_12m_per_user_base": "64.00",
+          "payback_months": "18.50"
+        }
+      ]
+    },
+    "budget_bounds_table": {
+      "file_id": "tbl_bgt_case_03_high_cac_cohort_loss_alert",
+      "format": "csv",
+      "filename": "202612_budget_empty.csv",
+      "columns": [],
+      "rows": []
+    }
+  }
+}

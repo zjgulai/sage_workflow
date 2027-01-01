@@ -9,6 +9,7 @@ from typing import Any
 
 from workflows_store._shared.cleanroom_scanner import scan_json_document
 from workflows_store._shared.deliverable_view_guard import dry_render_deliverable_view
+from workflows_store._shared.gt_domain_assertions import verify_domain_positive_math
 from workflows_store._shared.schema_202012 import resolve_json_pointer, validate_instance_202012
 
 _Q2 = Decimal("0.01")
@@ -234,7 +235,10 @@ def run_gt_smoke(
             errors.append(f"{cid}: INDETERMINATE_MISSING_INPUT without missing required columns")
         else:
             pos_count += 1
-            _verify_positive_math(cid, inputs, expected, errors)
+            if pack_dir.name == "monthly-settlement-reconciliation":
+                _verify_positive_math(cid, inputs, expected, errors)
+            else:
+                verify_domain_positive_math(pack_dir.name, cid, inputs, expected, errors)
             _eval_criteria(cid, "positive", expected, criteria, errors)
     if pos_count < 3:
         errors.append(f"GT requires >= 3 positive cases, got {pos_count}")

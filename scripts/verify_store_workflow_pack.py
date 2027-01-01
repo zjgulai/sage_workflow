@@ -265,7 +265,13 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--all", action="store_true", help="Verify all workflow packs under workflows_store/")
     mode.add_argument("--slug", help="Verify a single pack slug")
     parser.add_argument("--dist-dir", type=Path, default=REPO_ROOT / "workflows_store" / "_dist")
-    parser.add_argument("--check-dist", action="store_true", help="Require compiled dist parity with compiler --check")
+    parser.add_argument(
+        "--check-dist",
+        "--check-compile",
+        dest="check_dist",
+        action="store_true",
+        help="Require compiled dist parity with compiler --check",
+    )
     args = parser.parse_args(argv)
 
     store_dir = REPO_ROOT / "workflows_store"
