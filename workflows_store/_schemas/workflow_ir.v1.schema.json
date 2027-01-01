@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sage.store/schemas/workflow_ir.v1.schema.json",
+  "title": "Sage Store Workflow IR (workflow_ir.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slug",
+    "pipeline_version",
+    "execution_mode",
+    "stage_order",
+    "stages"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "workflow_ir.v1"
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40,
+      "pattern": "^[a-z0-9][a-z0-9-]{1,39}$"
+    },
+    "pipeline_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "execution_mode": {
+      "type": "string",
+      "const": "declarative_6_stage_deterministic"
+    },
+    "stage_order": {
+      "type": "array",
+      "const": [
+        "input_gate",
+        "sanitization",
+        "deterministic_compute",
+        "expert_reasoning",
+        "cleanroom_honesty_gate",
+        "deliverable_packager"
+      ]
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_gate",
+        "sanitization",
+        "deterministic_compute",
+        "expert_reasoning",
+        "cleanroom_honesty_gate",
+        "deliverable_packager"
+      ],
+      "properties": {
+        "input_gate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "input_schema_ref",
+            "on_missing_required_columns",
+            "tabular_uploads"
+          ],
+          "properties": {
+            "input_schema_ref": {
+              "type": "string",
+              "const": "input.schema.json"
+            },
+            "on_missing_required_columns": {
+              "type": "string",
+              "const": "INDETERMINATE_MISSING_INPUT"
+            },
+            "tabular_uploads": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "slot",
+                  "purpose",
+                  "required",
+                  "allowed_formats",
+                  "max_rows",
+                  "required_columns"
+                ],
+                "properties": {
+                  "slot": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]{1,63}$"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "const": "wf_table"
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "allowed_formats": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "csv",
+                        "xlsx"
+                      ]
+                    }
+                  },
+                  "max_rows": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 50000
+                  },
+                  "required_columns": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sanitization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strip_html_and_bidi",
+            "xlsx_formula_injection_neutralization",
+            "sdp01_optional_slice_profile"
+          ],
+          "properties": {
+            "strip_html_and_bidi": {
+              "type": "boolean",
+              "const": true
+            },
+            "xlsx_formula_injection_neutralization": {
+              "type": "boolean",
+              "const": true
+            },
+            "sdp01_optional_slice_profile": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "deterministic_compute": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decimal_rounding",
+            "iso4217_zero_minor_currencies",
+            "required_calculators",
+            "internal_python_ops",
+            "llm_freehand_arithmetic_allowed",
+            "missing_input_verdict"
+          ],
+          "properties": {
+            "decimal_rounding": {
+              "type": "string",
+              "const": "ROUND_HALF_UP"
+            },
+            "iso4217_zero_minor_currencies": {
+              "type": "array",
+              "const": [
+                "JPY",
+                "KRW",
+                "VND"
+              ]
+            },
+            "required_calculators": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "gross_margin_breakeven_roas",
+                  "first_leg_dimensional_freight",
+                  "listing_compliance_threshold",
+                  "tiered_1688_procurement_quote"
+                ]
+              }
+            },
+            "internal_python_ops": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{2,63}$"
+              }
+            },
+            "llm_freehand_arithmetic_allowed": {
+              "type": "boolean",
+              "const": false
+            },
+            "missing_input_verdict": {
+              "type": "string",
+              "const": "INDETERMINATE_MISSING_INPUT"
+            }
+          }
+        },
+        "expert_reasoning": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attached_skill_rubrics",
+            "narrative_numeric_lock",
+            "abstain_when_indeterminate"
+          ],
+          "properties": {
+            "attached_skill_rubrics": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+              }
+            },
+            "narrative_numeric_lock": {
+              "type": "string",
+              "const": "bind_deterministic_outputs_only"
+            },
+            "abstain_when_indeterminate": {
+              "type": "boolean",
+              "const": true
+            }
+          }
+        },
+        "cleanroom_honesty_gate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enforce_d04_05_24_rules",
+            "enforce_cross_border_cleanroom_r01_r10",
+            "require_evidence_passport",
+            "action_ceiling",
+            "external_write_authorized"
+          ],
+          "properties": {
+            "enforce_d04_05_24_rules": {
+              "type": "boolean",
+              "const": true
+            },
+            "enforce_cross_border_cleanroom_r01_r10": {
+              "type": "boolean",
+              "const": true
+            },
+            "require_evidence_passport": {
+              "type": "boolean",
+              "const": true
+            },
+            "action_ceiling": {
+              "type": "string",
+              "enum": [
+                "WR-L0",
+                "WR-L1"
+              ]
+            },
+            "external_write_authorized": {
+              "type": "boolean",
+              "const": false
+            }
+          }
+        },
+        "deliverable_packager": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "output_schema_ref",
+            "view_template_ref",
+            "deliverable_kinds",
+            "settlement_matrix"
+          ],
+          "properties": {
+            "output_schema_ref": {
+              "type": "string",
+              "const": "output.schema.json"
+            },
+            "view_template_ref": {
+              "type": "string",
+              "const": "view_template.json"
+            },
+            "deliverable_kinds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "report",
+                  "result_json",
+                  "ui_blocks",
+                  "workbook"
+                ]
+              }
+            },
+            "settlement_matrix": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "completed_verified",
+                "indeterminate_missing_input",
+                "low_sample_abstained",
+                "unknown_timeout",
+                "failed_validation"
+              ],
+              "properties": {
+                "completed_verified": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "run_stop_state",
+                    "quota_settlement_state",
+                    "billable"
+                  ],
+                  "properties": {
+                    "run_stop_state": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "quota_settlement_state": {
+                      "type": "string",
+                      "const": "captured"
+                    },
+                    "billable": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  }
+                },
+                "indeterminate_missing_input": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "run_stop_state",
+                    "quota_settlement_state",
+                    "billable"
+                  ],
+                  "properties": {
+                    "run_stop_state": {
+                      "type": "string",
+                      "const": "completed_abstained"
+                    },
+                    "quota_settlement_state": {
+                      "type": "string",
+                      "const": "released_zero_credit"
+                    },
+                    "billable": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  }
+                },
+                "low_sample_abstained": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "run_stop_state",
+                    "quota_settlement_state",
+                    "billable"
+                  ],
+                  "properties": {
+                    "run_stop_state": {
+                      "type": "string",
+                      "const": "completed_abstained"
+                    },
+                    "quota_settlement_state": {
+                      "type": "string",
+                      "const": "released_low_sample_zero_credit"
+                    },
+                    "billable": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  }
+                },
+                "unknown_timeout": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "run_stop_state",
+                    "quota_settlement_state",
+                    "billable"
+                  ],
+                  "properties": {
+                    "run_stop_state": {
+                      "type": "string",
+                      "const": "unknown_timeout"
+                    },
+                    "quota_settlement_state": {
+                      "type": "string",
+                      "const": "held_pending_reconcile"
+                    },
+                    "billable": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  }
+                },
+                "failed_validation": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "run_stop_state",
+                    "quota_settlement_state",
+                    "billable"
+                  ],
+                  "properties": {
+                    "run_stop_state": {
+                      "type": "string",
+                      "const": "failed"
+                    },
+                    "quota_settlement_state": {
+                      "type": "string",
+                      "const": "released_zero_credit"
+                    },
+                    "billable": {
+                      "type": "boolean",
+                      "const": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

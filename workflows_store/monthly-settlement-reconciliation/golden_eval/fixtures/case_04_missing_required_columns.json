@@ -1,0 +1,85 @@
+{
+  "case_id": "case_04_missing_required_columns",
+  "description_zh": "负向门禁样例：settlement_table 缺失 trade_date_fx_rate 与 ledger_booked_base 必填列，触发拒答并零扣费释放额度。",
+  "inputs": {
+    "base_currency": "USD",
+    "settlement_period": "2026-12",
+    "fx_basis": "trade_date_weighted",
+    "variance_materiality_threshold": "0.0050",
+    "brand_alias": "Meridian Home & Baby",
+    "orders_table": {
+      "file_id": "tbl_orders_case_04",
+      "format": "csv",
+      "filename": "202612_orders.csv",
+      "columns": [
+        "order_id",
+        "batch_id",
+        "marketplace",
+        "sku_code",
+        "currency",
+        "order_date",
+        "gross_sales",
+        "marketplace_tax_withheld",
+        "platform_fee",
+        "refund_amount"
+      ],
+      "rows": [
+        {
+          "order_id": "ORD-4001",
+          "batch_id": "BATCH-AMZ-US-202612-01",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-101",
+          "currency": "USD",
+          "order_date": "2026-12-02",
+          "gross_sales": "5200.00",
+          "marketplace_tax_withheld": "416.00",
+          "platform_fee": "780.00",
+          "refund_amount": "0.00"
+        },
+        {
+          "order_id": "ORD-4002",
+          "batch_id": "BATCH-AMZ-EU-202612-02",
+          "marketplace": "Amazon EU",
+          "sku_code": "SKU-CB-102",
+          "currency": "EUR",
+          "order_date": "2026-12-05",
+          "gross_sales": "3800.00",
+          "marketplace_tax_withheld": "722.00",
+          "platform_fee": "570.00",
+          "refund_amount": "100.00"
+        }
+      ]
+    },
+    "settlement_table": {
+      "file_id": "tbl_settle_case_04_incomplete",
+      "format": "csv",
+      "filename": "202612_settlements_missing_cols.csv",
+      "columns": [
+        "batch_id",
+        "marketplace",
+        "currency",
+        "settlement_date",
+        "settlement_date_fx_rate",
+        "settled_net_foreign"
+      ],
+      "rows": [
+        {
+          "batch_id": "BATCH-AMZ-US-202612-01",
+          "marketplace": "Amazon US",
+          "currency": "USD",
+          "settlement_date": "2026-12-15",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "4420.00"
+        },
+        {
+          "batch_id": "BATCH-AMZ-EU-202612-02",
+          "marketplace": "Amazon EU",
+          "currency": "EUR",
+          "settlement_date": "2026-12-18",
+          "settlement_date_fx_rate": "1.0910",
+          "settled_net_foreign": "3130.00"
+        }
+      ]
+    }
+  }
+}

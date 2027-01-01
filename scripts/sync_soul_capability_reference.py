@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -186,7 +187,11 @@ def build_reference(soul_root: Path) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--soul-root", type=Path, default=DEFAULT_SOUL_ROOT)
+    parser.add_argument(
+        "--soul-root",
+        type=Path,
+        default=Path(os.environ.get("SAGE_SOUL_ROOT") or str(DEFAULT_SOUL_ROOT)),
+    )
     parser.add_argument("--out", type=Path, default=OUT_PATH)
     parser.add_argument("--check", action="store_true", help="Fail if output is stale or missing")
     args = parser.parse_args()

@@ -1,0 +1,304 @@
+{
+  "schema_version": "monthly_settlement_reconciliation.output.v1",
+  "verdict": "VARIANCE_ACTION_REQUIRED",
+  "headline_zh": "2026-10 四站点三币种对账发现 4 笔实质差异，净差异 -6427.60 USD，调账冲平后尾差 0.00 USD。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "expected_txn_basis_total": "68460.03",
+      "expected_settle_basis_total": "68581.38",
+      "fx_timing_diff_total": "121.35",
+      "actual_booked_total": "62032.43",
+      "net_variance_total": "-6427.60",
+      "total_adjustment_amount": "6427.60",
+      "reconciliation_closure_delta": "0.00",
+      "gross_profit_total": "34880.03",
+      "allocated_pool_expense_total": "0.00",
+      "operating_profit_total": "34880.03",
+      "operating_margin_pct": "50.95",
+      "breakeven_roas": "1.96",
+      "waterfall_closure_delta": "0.00"
+    },
+    "dual_basis_pairs": [
+      {
+        "pair_label_zh": "交易日加权汇率应入账 vs 结算日汇率折算",
+        "left_amount": "68460.03",
+        "right_amount": "68581.38",
+        "delta_amount": "121.35"
+      },
+      {
+        "pair_label_zh": "交易日加权汇率应入账 vs 财务账面实入账",
+        "left_amount": "68460.03",
+        "right_amount": "62032.43",
+        "delta_amount": "-6427.60"
+      },
+      {
+        "pair_label_zh": "交易日应入账基准 vs 建议调账后账面金额",
+        "left_amount": "68460.03",
+        "right_amount": "68460.03",
+        "delta_amount": "0.00"
+      }
+    ],
+    "waterfall_steps": [
+      {
+        "step_label_zh": "交易日口径净结算收入",
+        "amount_base": "68460.03",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "商品销售成本与头程成本",
+        "amount_base": "-33580.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "分摊前销售毛利",
+        "amount_base": "34880.03",
+        "step_kind": "subtotal"
+      },
+      {
+        "step_label_zh": "分摊后经营利润",
+        "amount_base": "34880.03",
+        "step_kind": "subtotal"
+      }
+    ],
+    "batch_variances": [
+      {
+        "batch_id": "BATCH-AMZ-US-202610-01",
+        "marketplace": "Amazon US",
+        "currency": "USD",
+        "expected_base": "12465.00",
+        "booked_base": "12465.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "variance_type_zh": "精确匹配",
+        "materiality_grade_zh": "无差异"
+      },
+      {
+        "batch_id": "BATCH-AMZ-EU-202610-02",
+        "marketplace": "Amazon EU",
+        "currency": "EUR",
+        "expected_base": "13447.80",
+        "booked_base": "13590.40",
+        "variance_base": "142.60",
+        "adjustment_base": "-142.60",
+        "variance_type_zh": "汇兑口径错配（误按结算日汇率入账）",
+        "materiality_grade_zh": "重要差异"
+      },
+      {
+        "batch_id": "BATCH-AMZ-US-202610-03",
+        "marketplace": "Amazon US",
+        "currency": "USD",
+        "expected_base": "11750.00",
+        "booked_base": "12870.00",
+        "variance_base": "1120.00",
+        "adjustment_base": "-1120.00",
+        "variance_type_zh": "平台代扣代缴税费误计入账面收入",
+        "materiality_grade_zh": "重大差异"
+      },
+      {
+        "batch_id": "BATCH-AMZ-UK-202610-04",
+        "marketplace": "Amazon UK",
+        "currency": "GBP",
+        "expected_base": "11051.95",
+        "booked_base": "11587.03",
+        "variance_base": "535.08",
+        "adjustment_base": "-535.08",
+        "variance_type_zh": "跨境退款未冲回账面收入",
+        "materiality_grade_zh": "重大差异"
+      },
+      {
+        "batch_id": "BATCH-AMZ-EU-202610-05",
+        "marketplace": "Amazon EU",
+        "currency": "EUR",
+        "expected_base": "8225.28",
+        "booked_base": "0.00",
+        "variance_base": "-8225.28",
+        "adjustment_base": "8225.28",
+        "variance_type_zh": "已结算批次漏入账",
+        "materiality_grade_zh": "重大差异"
+      },
+      {
+        "batch_id": "BATCH-SHP-DTC-202610-06",
+        "marketplace": "Shopify DTC",
+        "currency": "USD",
+        "expected_base": "11520.00",
+        "booked_base": "11520.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "variance_type_zh": "精确匹配",
+        "materiality_grade_zh": "无差异"
+      }
+    ],
+    "sku_channel_pnl": [
+      {
+        "cell_id": "SKU-CB-101::Amazon US",
+        "sku_code": "SKU-CB-101",
+        "marketplace": "Amazon US",
+        "net_revenue_base": "7225.00",
+        "gross_profit_base": "3775.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "3775.00",
+        "operating_margin_pct": "52.25",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-102::Amazon US",
+        "sku_code": "SKU-CB-102",
+        "marketplace": "Amazon US",
+        "net_revenue_base": "12890.00",
+        "gross_profit_base": "6710.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "6710.00",
+        "operating_margin_pct": "52.06",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-104::Amazon US",
+        "sku_code": "SKU-CB-104",
+        "marketplace": "Amazon US",
+        "net_revenue_base": "4100.00",
+        "gross_profit_base": "2010.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "2010.00",
+        "operating_margin_pct": "49.02",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-101::Amazon EU",
+        "sku_code": "SKU-CB-101",
+        "marketplace": "Amazon EU",
+        "net_revenue_base": "9023.04",
+        "gross_profit_base": "4643.04",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "4643.04",
+        "operating_margin_pct": "51.46",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-103::Amazon EU",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "Amazon EU",
+        "net_revenue_base": "4424.76",
+        "gross_profit_base": "2184.76",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "2184.76",
+        "operating_margin_pct": "49.38",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-104::Amazon EU",
+        "sku_code": "SKU-CB-104",
+        "marketplace": "Amazon EU",
+        "net_revenue_base": "4993.92",
+        "gross_profit_base": "2433.92",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "2433.92",
+        "operating_margin_pct": "48.74",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-106::Amazon EU",
+        "sku_code": "SKU-CB-106",
+        "marketplace": "Amazon EU",
+        "net_revenue_base": "3231.36",
+        "gross_profit_base": "1521.36",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "1521.36",
+        "operating_margin_pct": "47.08",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-103::Amazon UK",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "Amazon UK",
+        "net_revenue_base": "6178.90",
+        "gross_profit_base": "3058.90",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "3058.90",
+        "operating_margin_pct": "49.51",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-105::Amazon UK",
+        "sku_code": "SKU-CB-105",
+        "marketplace": "Amazon UK",
+        "net_revenue_base": "4873.05",
+        "gross_profit_base": "2413.05",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "2413.05",
+        "operating_margin_pct": "49.52",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-105::Shopify DTC",
+        "sku_code": "SKU-CB-105",
+        "marketplace": "Shopify DTC",
+        "net_revenue_base": "6767.00",
+        "gross_profit_base": "3587.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "3587.00",
+        "operating_margin_pct": "53.01",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-106::Shopify DTC",
+        "sku_code": "SKU-CB-106",
+        "marketplace": "Shopify DTC",
+        "net_revenue_base": "4753.00",
+        "gross_profit_base": "2543.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "2543.00",
+        "operating_margin_pct": "53.50",
+        "health_tag_zh": "健康盈利"
+      }
+    ],
+    "cost_pool_allocations": [],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "补录 Amazon EU 批次 BATCH-AMZ-EU-202610-05 已结算收入凭证 8225.28 USD，消除月末漏入账缺口。",
+        "owner_role_zh": "总账财务复核岗",
+        "expected_impact_base": "8225.28"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "冲减 Amazon US 批次 BATCH-AMZ-US-202610-03 误计入收入的平台代扣税费 1120.00 USD，并重分类至代扣税科目。",
+        "owner_role_zh": "税务与结算会计",
+        "expected_impact_base": "-1120.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "冲回 Amazon UK 批次 BATCH-AMZ-UK-202610-04 未入账跨境退款 535.08 USD，核对退款贷项通知单。",
+        "owner_role_zh": "跨境应收对账岗",
+        "expected_impact_base": "-535.08"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "调整 Amazon EU 批次 BATCH-AMZ-EU-202610-02 汇率折算口径差异 -142.60 USD，统一回落至交易日加权汇率并将差额转入汇兑损益。",
+        "owner_role_zh": "外币核算专员",
+        "expected_impact_base": "-142.60"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "订单流水 12 笔、平台结算批次 6 笔、SKU-站点核算单元 11 个、公共费用池 0 项",
+    "period_window": "2026-10",
+    "methodology_zh": "采用交易日加权汇率与结算日汇率双口径十进制核算（ROUND_HALF_UP 保留两位小数），逐批核验订单净额、平台代扣税费、退款冲回及漏入账差异，确保差异与调账清单严格零尾差闭合。",
+    "data_completeness_zh": "orders_table 与 settlement_table 全部必填列完整，覆盖 Amazon US、Amazon EU、Amazon UK 与 Shopify DTC 共 6 个结算批次；未上传公共费用池，分摊费用按 0.00 USD 计列。",
+    "abstention_boundaries_zh": "本报告为只读对账诊断，不直接写入财务总账或 ERP 系统；若缺少汇率列或入账金额列将自动触发拒答并全额释放额度。",
+    "input_snapshot_sha256": "5706f5ce2c90e28e7d441998c4baca9b3ba799fe5ca74c013e340301404bee59"
+  },
+  "download_files": {
+    "workbook_filename": "202610_multicurrency_fx_reconciliation_workbook.xlsx",
+    "report_filename": "202610_multicurrency_fx_reconciliation_report.md",
+    "result_json_filename": "202610_multicurrency_fx_reconciliation_result.json"
+  }
+}

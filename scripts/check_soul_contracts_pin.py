@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -67,7 +68,7 @@ def check(pin_path: Path, soul_root_override: str | None = None) -> tuple[int, l
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pin", type=Path, default=REPO_ROOT / "contracts-pin.json")
-    parser.add_argument("--soul-root", default=None)
+    parser.add_argument("--soul-root", default=os.environ.get("SAGE_SOUL_ROOT") or None)
     args = parser.parse_args()
     rc, msgs = check(args.pin, args.soul_root)
     for m in msgs:

@@ -34,7 +34,15 @@ def _backend_python() -> str:
 
 
 def _compile_all_python() -> tuple[bool, str]:
-    roots = ("skills", "src/backend/app", "src/backend/tests", "scripts", "layout/scripts")
+    roots = (
+        "skills",
+        "src/backend/app",
+        "src/backend/tests",
+        "scripts",
+        "layout/scripts",
+        "workflows_store",
+        "tests",
+    )
     errors: list[str] = []
     checked = 0
     for rel in roots:
@@ -123,6 +131,12 @@ def build_steps(
         ("capability-supply-map-check", [py, "scripts/sync_capability_supply_map.py", "--check"], repo_root / "layout", None),
         ("docs-scale-consistency", [py, "scripts/sync_docs_scale.py", "--check"], repo_root, None),
         ("admission-ledger-check", [backend_py, "scripts/verify_admission_ledger.py"], repo_root, None),
+        (
+            "store-workflow-pack-check",
+            [backend_py, "scripts/verify_store_workflow_pack.py", "--all", "--check-dist"],
+            repo_root,
+            {"PYTHONPATH": "."},
+        ),
     ]
     if s5_tests:
         steps.append(
@@ -173,6 +187,12 @@ def build_steps(
         ),
         ("governance-unit-tests", [py, "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_*.py"], repo_root / "layout", None),
         (
+            "store-workflow-pack-tests",
+            [backend_py, "-m", "pytest", "tests/test_store_workflow_pack.py", "-q", "--tb=short"],
+            repo_root,
+            {"PYTHONPATH": "."},
+        ),
+        (
             "backend-pytest",
             [backend_py, "-m", "pytest", "tests/", "-q", "--tb=short"],
             repo_root / "src" / "backend",
@@ -188,30 +208,40 @@ def full_steps(repo_root: Path = REPO_ROOT) -> list[Step]:
     npx = shutil.which("npx")
     pnpm = shutil.which("pnpm")
     if npx:
+        pyright_cmd = [npx, "--yes", "pyright@1.1.411"]
+        backend_py = _backend_python()
+        if os.access(backend_py, os.X_OK):
+            pyright_cmd += ["--pythonpath", backend_py]
+        pyright_cmd += [
+            "scripts/_common.py",
+            "scripts/sync_graph_runtime_maps.py",
+            "scripts/sync_runtime_registry.py",
+            "scripts/evaluate_skill_discovery.py",
+            "scripts/evaluate_voc_execution_quality.py",
+            "scripts/validate_voc_execution_review.py",
+            "scripts/evaluate_skill_graph_scales.py",
+            "scripts/validate_graph_consistency.py",
+            "scripts/tests/test_runtime_governance.py",
+            "../workflows_store/_shared/schema_202012.py",
+            "../workflows_store/_shared/cleanroom_scanner.py",
+            "../workflows_store/_shared/deliverable_view_guard.py",
+            "../workflows_store/_shared/gt_smoke_runner.py",
+            "../scripts/compile_store_workflow_pack.py",
+            "../scripts/verify_store_workflow_pack.py",
+            "../tests/test_store_workflow_pack.py",
+        ]
         steps.append(
             (
                 "pyright-governance",
-                [
-                    npx,
-                    "--yes",
-                    "pyright@1.1.411",
-                    "scripts/_common.py",
-                    "scripts/sync_graph_runtime_maps.py",
-                    "scripts/sync_runtime_registry.py",
-                    "scripts/evaluate_skill_discovery.py",
-                    "scripts/evaluate_voc_execution_quality.py",
-                    "scripts/validate_voc_execution_review.py",
-                    "scripts/evaluate_skill_graph_scales.py",
-                    "scripts/validate_graph_consistency.py",
-                    "scripts/tests/test_runtime_governance.py",
-                ],
+                pyright_cmd,
                 repo_root / "layout",
                 {"PYTHONPATH": ".."},
             )
         )
     if pnpm:
-        steps.append(("frontend-tsc", [pnpm, "exec", "tsc", "--noEmit"], repo_root / "src" / "frontend", None))
-        steps.append(("frontend-build", [pnpm, "build"], repo_root / "src" / "frontend", None))
+        corepack_env = {"COREPACK_ENABLE_DOWNLOAD_PROMPT": "0"}
+        steps.append(("frontend-tsc", [pnpm, "exec", "tsc", "--noEmit"], repo_root / "src" / "frontend", corepack_env))
+        steps.append(("frontend-build", [pnpm, "build"], repo_root / "src" / "frontend", corepack_env))
     return steps
 
 

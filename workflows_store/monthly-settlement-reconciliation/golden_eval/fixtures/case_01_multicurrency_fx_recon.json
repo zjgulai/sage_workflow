@@ -1,0 +1,352 @@
+{
+  "case_id": "case_01_multicurrency_fx_recon",
+  "description_zh": "2026-10 四站点三币种对账发现 4 笔实质差异，净差异 -6427.60 USD，调账冲平后尾差 0.00 USD。",
+  "inputs": {
+    "base_currency": "USD",
+    "settlement_period": "2026-10",
+    "fx_basis": "trade_date_weighted",
+    "variance_materiality_threshold": "0.0050",
+    "brand_alias": "Meridian Home & Baby",
+    "orders_table": {
+      "file_id": "tbl_orders_case_01_multicurrency_fx_recon",
+      "format": "xlsx",
+      "filename": "202610_multicurrency_fx_orders.xlsx",
+      "columns": [
+        "order_id",
+        "batch_id",
+        "marketplace",
+        "sku_code",
+        "currency",
+        "order_date",
+        "gross_sales",
+        "marketplace_tax_withheld",
+        "platform_fee",
+        "refund_amount"
+      ],
+      "rows": [
+        {
+          "order_id": "ORD-1001",
+          "batch_id": "BATCH-AMZ-US-202610-01",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-101",
+          "currency": "USD",
+          "order_date": "2026-10-04",
+          "gross_sales": "8500.00",
+          "marketplace_tax_withheld": "680.00",
+          "platform_fee": "1275.00",
+          "refund_amount": "0.00"
+        },
+        {
+          "order_id": "ORD-1002",
+          "batch_id": "BATCH-AMZ-US-202610-01",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-102",
+          "currency": "USD",
+          "order_date": "2026-10-08",
+          "gross_sales": "6400.00",
+          "marketplace_tax_withheld": "512.00",
+          "platform_fee": "960.00",
+          "refund_amount": "200.00"
+        },
+        {
+          "order_id": "ORD-1003",
+          "batch_id": "BATCH-AMZ-EU-202610-02",
+          "marketplace": "Amazon EU",
+          "sku_code": "SKU-CB-101",
+          "currency": "EUR",
+          "order_date": "2026-10-09",
+          "gross_sales": "10200.00",
+          "marketplace_tax_withheld": "1938.00",
+          "platform_fee": "1530.00",
+          "refund_amount": "350.00"
+        },
+        {
+          "order_id": "ORD-1004",
+          "batch_id": "BATCH-AMZ-EU-202610-02",
+          "marketplace": "Amazon EU",
+          "sku_code": "SKU-CB-103",
+          "currency": "EUR",
+          "order_date": "2026-10-12",
+          "gross_sales": "4800.00",
+          "marketplace_tax_withheld": "912.00",
+          "platform_fee": "720.00",
+          "refund_amount": "0.00"
+        },
+        {
+          "order_id": "ORD-1005",
+          "batch_id": "BATCH-AMZ-US-202610-03",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-102",
+          "currency": "USD",
+          "order_date": "2026-10-14",
+          "gross_sales": "9000.00",
+          "marketplace_tax_withheld": "720.00",
+          "platform_fee": "1350.00",
+          "refund_amount": "0.00"
+        },
+        {
+          "order_id": "ORD-1006",
+          "batch_id": "BATCH-AMZ-US-202610-03",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-104",
+          "currency": "USD",
+          "order_date": "2026-10-17",
+          "gross_sales": "5000.00",
+          "marketplace_tax_withheld": "400.00",
+          "platform_fee": "750.00",
+          "refund_amount": "150.00"
+        },
+        {
+          "order_id": "ORD-1007",
+          "batch_id": "BATCH-AMZ-UK-202610-04",
+          "marketplace": "Amazon UK",
+          "sku_code": "SKU-CB-103",
+          "currency": "GBP",
+          "order_date": "2026-10-18",
+          "gross_sales": "6200.00",
+          "marketplace_tax_withheld": "1240.00",
+          "platform_fee": "930.00",
+          "refund_amount": "420.00"
+        },
+        {
+          "order_id": "ORD-1008",
+          "batch_id": "BATCH-AMZ-UK-202610-04",
+          "marketplace": "Amazon UK",
+          "sku_code": "SKU-CB-105",
+          "currency": "GBP",
+          "order_date": "2026-10-20",
+          "gross_sales": "4500.00",
+          "marketplace_tax_withheld": "900.00",
+          "platform_fee": "675.00",
+          "refund_amount": "0.00"
+        },
+        {
+          "order_id": "ORD-1009",
+          "batch_id": "BATCH-AMZ-EU-202610-05",
+          "marketplace": "Amazon EU",
+          "sku_code": "SKU-CB-104",
+          "currency": "EUR",
+          "order_date": "2026-10-23",
+          "gross_sales": "5400.00",
+          "marketplace_tax_withheld": "1026.00",
+          "platform_fee": "810.00",
+          "refund_amount": "0.00"
+        },
+        {
+          "order_id": "ORD-1010",
+          "batch_id": "BATCH-AMZ-EU-202610-05",
+          "marketplace": "Amazon EU",
+          "sku_code": "SKU-CB-106",
+          "currency": "EUR",
+          "order_date": "2026-10-25",
+          "gross_sales": "3600.00",
+          "marketplace_tax_withheld": "684.00",
+          "platform_fee": "540.00",
+          "refund_amount": "90.00"
+        },
+        {
+          "order_id": "ORD-1011",
+          "batch_id": "BATCH-SHP-DTC-202610-06",
+          "marketplace": "Shopify DTC",
+          "sku_code": "SKU-CB-105",
+          "currency": "USD",
+          "order_date": "2026-10-27",
+          "gross_sales": "7100.00",
+          "marketplace_tax_withheld": "0.00",
+          "platform_fee": "213.00",
+          "refund_amount": "120.00"
+        },
+        {
+          "order_id": "ORD-1012",
+          "batch_id": "BATCH-SHP-DTC-202610-06",
+          "marketplace": "Shopify DTC",
+          "sku_code": "SKU-CB-106",
+          "currency": "USD",
+          "order_date": "2026-10-29",
+          "gross_sales": "4900.00",
+          "marketplace_tax_withheld": "0.00",
+          "platform_fee": "147.00",
+          "refund_amount": "0.00"
+        }
+      ]
+    },
+    "settlement_table": {
+      "file_id": "tbl_settle_case_01_multicurrency_fx_recon",
+      "format": "csv",
+      "filename": "202610_multicurrency_fx_settlements.csv",
+      "columns": [
+        "batch_id",
+        "marketplace",
+        "currency",
+        "settlement_date",
+        "trade_date_fx_rate",
+        "settlement_date_fx_rate",
+        "settled_net_foreign",
+        "ledger_booked_base"
+      ],
+      "rows": [
+        {
+          "batch_id": "BATCH-AMZ-US-202610-01",
+          "marketplace": "Amazon US",
+          "currency": "USD",
+          "settlement_date": "2026-10-15",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "12465.00",
+          "ledger_booked_base": "12465.00"
+        },
+        {
+          "batch_id": "BATCH-AMZ-EU-202610-02",
+          "marketplace": "Amazon EU",
+          "currency": "EUR",
+          "settlement_date": "2026-10-18",
+          "trade_date_fx_rate": "1.0845",
+          "settlement_date_fx_rate": "1.0960",
+          "settled_net_foreign": "12400.00",
+          "ledger_booked_base": "13590.40"
+        },
+        {
+          "batch_id": "BATCH-AMZ-US-202610-03",
+          "marketplace": "Amazon US",
+          "currency": "USD",
+          "settlement_date": "2026-10-22",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "11750.00",
+          "ledger_booked_base": "12870.00"
+        },
+        {
+          "batch_id": "BATCH-AMZ-UK-202610-04",
+          "marketplace": "Amazon UK",
+          "currency": "GBP",
+          "settlement_date": "2026-10-25",
+          "trade_date_fx_rate": "1.2740",
+          "settlement_date_fx_rate": "1.2685",
+          "settled_net_foreign": "8675.00",
+          "ledger_booked_base": "11587.03"
+        },
+        {
+          "batch_id": "BATCH-AMZ-EU-202610-05",
+          "marketplace": "Amazon EU",
+          "currency": "EUR",
+          "settlement_date": "2026-10-30",
+          "trade_date_fx_rate": "1.0880",
+          "settlement_date_fx_rate": "1.0915",
+          "settled_net_foreign": "7560.00",
+          "ledger_booked_base": "0.00"
+        },
+        {
+          "batch_id": "BATCH-SHP-DTC-202610-06",
+          "marketplace": "Shopify DTC",
+          "currency": "USD",
+          "settlement_date": "2026-10-31",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "11520.00",
+          "ledger_booked_base": "11520.00"
+        }
+      ]
+    },
+    "sku_channel_drivers": [
+      {
+        "cell_id": "SKU-CB-101::Amazon US",
+        "sku_code": "SKU-CB-101",
+        "marketplace": "Amazon US",
+        "units": 210,
+        "order_lines": 185,
+        "cubic_volume": "6.40",
+        "cogs_base": "3450.00"
+      },
+      {
+        "cell_id": "SKU-CB-102::Amazon US",
+        "sku_code": "SKU-CB-102",
+        "marketplace": "Amazon US",
+        "units": 360,
+        "order_lines": 320,
+        "cubic_volume": "11.20",
+        "cogs_base": "6180.00"
+      },
+      {
+        "cell_id": "SKU-CB-104::Amazon US",
+        "sku_code": "SKU-CB-104",
+        "marketplace": "Amazon US",
+        "units": 125,
+        "order_lines": 110,
+        "cubic_volume": "4.10",
+        "cogs_base": "2090.00"
+      },
+      {
+        "cell_id": "SKU-CB-101::Amazon EU",
+        "sku_code": "SKU-CB-101",
+        "marketplace": "Amazon EU",
+        "units": 240,
+        "order_lines": 215,
+        "cubic_volume": "7.30",
+        "cogs_base": "4380.00"
+      },
+      {
+        "cell_id": "SKU-CB-103::Amazon EU",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "Amazon EU",
+        "units": 130,
+        "order_lines": 115,
+        "cubic_volume": "4.50",
+        "cogs_base": "2240.00"
+      },
+      {
+        "cell_id": "SKU-CB-104::Amazon EU",
+        "sku_code": "SKU-CB-104",
+        "marketplace": "Amazon EU",
+        "units": 140,
+        "order_lines": 120,
+        "cubic_volume": "4.60",
+        "cogs_base": "2560.00"
+      },
+      {
+        "cell_id": "SKU-CB-106::Amazon EU",
+        "sku_code": "SKU-CB-106",
+        "marketplace": "Amazon EU",
+        "units": 95,
+        "order_lines": 88,
+        "cubic_volume": "3.10",
+        "cogs_base": "1710.00"
+      },
+      {
+        "cell_id": "SKU-CB-103::Amazon UK",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "Amazon UK",
+        "units": 165,
+        "order_lines": 150,
+        "cubic_volume": "5.20",
+        "cogs_base": "3120.00"
+      },
+      {
+        "cell_id": "SKU-CB-105::Amazon UK",
+        "sku_code": "SKU-CB-105",
+        "marketplace": "Amazon UK",
+        "units": 135,
+        "order_lines": 122,
+        "cubic_volume": "4.30",
+        "cogs_base": "2460.00"
+      },
+      {
+        "cell_id": "SKU-CB-105::Shopify DTC",
+        "sku_code": "SKU-CB-105",
+        "marketplace": "Shopify DTC",
+        "units": 190,
+        "order_lines": 170,
+        "cubic_volume": "5.90",
+        "cogs_base": "3180.00"
+      },
+      {
+        "cell_id": "SKU-CB-106::Shopify DTC",
+        "sku_code": "SKU-CB-106",
+        "marketplace": "Shopify DTC",
+        "units": 130,
+        "order_lines": 115,
+        "cubic_volume": "3.90",
+        "cogs_base": "2210.00"
+      }
+    ]
+  }
+}

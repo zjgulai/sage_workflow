@@ -1,0 +1,312 @@
+{
+  "schema_version": "monthly_settlement_reconciliation.output.v1",
+  "verdict": "RECONCILED_PASS",
+  "headline_zh": "BFCM 旺季 4 笔结算批次全额零差异通过，6 大共享费用池 29000.00 USD 完成零尾差多动因分摊，检出 1 个亏损 SKU 单元需预警。",
+  "status_tone": "positive",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "expected_txn_basis_total": "96600.00",
+      "expected_settle_basis_total": "96600.00",
+      "fx_timing_diff_total": "0.00",
+      "actual_booked_total": "96600.00",
+      "net_variance_total": "0.00",
+      "total_adjustment_amount": "0.00",
+      "reconciliation_closure_delta": "0.00",
+      "gross_profit_total": "51150.00",
+      "allocated_pool_expense_total": "29000.00",
+      "operating_profit_total": "22150.00",
+      "operating_margin_pct": "22.93",
+      "breakeven_roas": "1.89",
+      "waterfall_closure_delta": "0.00"
+    },
+    "dual_basis_pairs": [
+      {
+        "pair_label_zh": "交易日加权汇率应入账 vs 结算日汇率折算",
+        "left_amount": "96600.00",
+        "right_amount": "96600.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "交易日加权汇率应入账 vs 财务账面实入账",
+        "left_amount": "96600.00",
+        "right_amount": "96600.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "交易日应入账基准 vs 建议调账后账面金额",
+        "left_amount": "96600.00",
+        "right_amount": "96600.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "waterfall_steps": [
+      {
+        "step_label_zh": "交易日口径净结算收入",
+        "amount_base": "96600.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "商品销售成本与头程成本",
+        "amount_base": "-45450.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "分摊前销售毛利",
+        "amount_base": "51150.00",
+        "step_kind": "subtotal"
+      },
+      {
+        "step_label_zh": "POOL_01 BFCM 站内外联合推广广告池",
+        "amount_base": "-11450.33",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "POOL_02 跨境海运头程与清关费池",
+        "amount_base": "-4875.17",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "POOL_03 海外仓分拣与尾程派送补贴池",
+        "amount_base": "-3920.89",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "POOL_04 大促客服工单与售后处理费池",
+        "amount_base": "-2615.41",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "POOL_05 旺季库龄与仓储附加费池",
+        "amount_base": "-1890.23",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "POOL_06 达人佣金与短视频素材制作池",
+        "amount_base": "-4247.97",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "分摊后经营利润",
+        "amount_base": "22150.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "batch_variances": [
+      {
+        "batch_id": "BATCH-AMZ-BFCM-01",
+        "marketplace": "Amazon US",
+        "currency": "USD",
+        "expected_base": "44800.00",
+        "booked_base": "44800.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "variance_type_zh": "精确匹配",
+        "materiality_grade_zh": "无差异"
+      },
+      {
+        "batch_id": "BATCH-AMZ-BFCM-02",
+        "marketplace": "Amazon US",
+        "currency": "USD",
+        "expected_base": "11900.00",
+        "booked_base": "11900.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "variance_type_zh": "精确匹配",
+        "materiality_grade_zh": "无差异"
+      },
+      {
+        "batch_id": "BATCH-TTS-BFCM-03",
+        "marketplace": "TikTok Shop US",
+        "currency": "USD",
+        "expected_base": "30000.00",
+        "booked_base": "30000.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "variance_type_zh": "精确匹配",
+        "materiality_grade_zh": "无差异"
+      },
+      {
+        "batch_id": "BATCH-TTS-BFCM-04",
+        "marketplace": "TikTok Shop US",
+        "currency": "USD",
+        "expected_base": "9900.00",
+        "booked_base": "9900.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "variance_type_zh": "精确匹配",
+        "materiality_grade_zh": "无差异"
+      }
+    ],
+    "sku_channel_pnl": [
+      {
+        "cell_id": "SKU-CB-101::Amazon US",
+        "sku_code": "SKU-CB-101",
+        "marketplace": "Amazon US",
+        "net_revenue_base": "26600.00",
+        "gross_profit_base": "15400.00",
+        "allocated_expense_base": "7344.91",
+        "operating_profit_base": "8055.09",
+        "operating_margin_pct": "30.28",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-102::Amazon US",
+        "sku_code": "SKU-CB-102",
+        "marketplace": "Amazon US",
+        "net_revenue_base": "18200.00",
+        "gross_profit_base": "10050.00",
+        "allocated_expense_base": "5234.09",
+        "operating_profit_base": "4815.91",
+        "operating_margin_pct": "26.46",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-103::Amazon US",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "Amazon US",
+        "net_revenue_base": "11900.00",
+        "gross_profit_base": "6250.00",
+        "allocated_expense_base": "3703.13",
+        "operating_profit_base": "2546.87",
+        "operating_margin_pct": "21.40",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-101::TikTok Shop US",
+        "sku_code": "SKU-CB-101",
+        "marketplace": "TikTok Shop US",
+        "net_revenue_base": "17400.00",
+        "gross_profit_base": "9750.00",
+        "allocated_expense_base": "4893.92",
+        "operating_profit_base": "4856.08",
+        "operating_margin_pct": "27.91",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-102::TikTok Shop US",
+        "sku_code": "SKU-CB-102",
+        "marketplace": "TikTok Shop US",
+        "net_revenue_base": "12600.00",
+        "gross_profit_base": "6750.00",
+        "allocated_expense_base": "3768.50",
+        "operating_profit_base": "2981.50",
+        "operating_margin_pct": "23.66",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-103::TikTok Shop US",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "TikTok Shop US",
+        "net_revenue_base": "9900.00",
+        "gross_profit_base": "2950.00",
+        "allocated_expense_base": "4055.45",
+        "operating_profit_base": "-1105.45",
+        "operating_margin_pct": "-11.17",
+        "health_tag_zh": "亏损预警"
+      }
+    ],
+    "cost_pool_allocations": [
+      {
+        "pool_id": "POOL_01",
+        "pool_name_zh": "BFCM 站内外联合推广广告池",
+        "driver_name": "net_revenue",
+        "pool_total_base": "11450.33",
+        "sum_cells_base": "11450.33",
+        "penny_plug_cell_id": "SKU-CB-101::Amazon US",
+        "penny_plug_delta_base": "0.00",
+        "post_plug_residual_base": "0.00"
+      },
+      {
+        "pool_id": "POOL_02",
+        "pool_name_zh": "跨境海运头程与清关费池",
+        "driver_name": "cubic_volume",
+        "pool_total_base": "4875.17",
+        "sum_cells_base": "4875.17",
+        "penny_plug_cell_id": "SKU-CB-101::Amazon US",
+        "penny_plug_delta_base": "0.00",
+        "post_plug_residual_base": "0.00"
+      },
+      {
+        "pool_id": "POOL_03",
+        "pool_name_zh": "海外仓分拣与尾程派送补贴池",
+        "driver_name": "units",
+        "pool_total_base": "3920.89",
+        "sum_cells_base": "3920.89",
+        "penny_plug_cell_id": "SKU-CB-101::Amazon US",
+        "penny_plug_delta_base": "0.00",
+        "post_plug_residual_base": "0.00"
+      },
+      {
+        "pool_id": "POOL_04",
+        "pool_name_zh": "大促客服工单与售后处理费池",
+        "driver_name": "order_lines",
+        "pool_total_base": "2615.41",
+        "sum_cells_base": "2615.41",
+        "penny_plug_cell_id": "SKU-CB-101::Amazon US",
+        "penny_plug_delta_base": "0.00",
+        "post_plug_residual_base": "0.00"
+      },
+      {
+        "pool_id": "POOL_05",
+        "pool_name_zh": "旺季库龄与仓储附加费池",
+        "driver_name": "cubic_volume",
+        "pool_total_base": "1890.23",
+        "sum_cells_base": "1890.23",
+        "penny_plug_cell_id": "SKU-CB-101::Amazon US",
+        "penny_plug_delta_base": "0.01",
+        "post_plug_residual_base": "0.00"
+      },
+      {
+        "pool_id": "POOL_06",
+        "pool_name_zh": "达人佣金与短视频素材制作池",
+        "driver_name": "net_revenue",
+        "pool_total_base": "4247.97",
+        "sum_cells_base": "4247.97",
+        "penny_plug_cell_id": "SKU-CB-101::Amazon US",
+        "penny_plug_delta_base": "0.01",
+        "post_plug_residual_base": "0.00"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "立即复盘 SKU-CB-103 在 TikTok Shop US 站点的 BFCM 折扣深度、退货率及高抛重头程占比，当前分摊后经营利润为负，建议收紧券后价与达人佣金上限。",
+        "owner_role_zh": "经营损益与定价负责人",
+        "expected_impact_base": "1350.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "针对体积权重偏高的 SKU-CB-103 优化外箱尺寸与装箱率，降低 POOL_02 头程海运与 POOL_05 旺季仓储分摊成本。",
+        "owner_role_zh": "跨境供应链与包装优化岗",
+        "expected_impact_base": "680.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "复核 6 大共享费用池最大分摊单元尾差调平记录，确认按动因比例入账口径已归档供月度经营会审阅。",
+        "owner_role_zh": "管理会计与财务分析岗",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "订单流水 6 笔、平台结算批次 4 笔、SKU-站点核算单元 6 个、公共费用池 6 项",
+    "period_window": "2026-11",
+    "methodology_zh": "先完成订单至结算及总账的零差异核验，再按净收入、销量件数、订单行数与体积立方四类动因将 POOL_01 至 POOL_06 六项共享费用池分摊至 6 个 SKU-站点单元，并以最大权重单元确定性尾差调平保证单池与总瀑布残差均为 0.00 USD。",
+    "data_completeness_zh": "orders_table、settlement_table、cost_pool_table（6 项费用池）及 sku_channel_drivers（6 个核算单元）全部字段完整，无缺失列。",
+    "abstention_boundaries_zh": "分摊结果为只读管理会计经营诊断，不等同于法定财务报表或自动调价/停投执行指令。",
+    "input_snapshot_sha256": "e11e08996992aa676af875efe42338089b6ef50ee1d5ebe4de68c46188f488f6"
+  },
+  "download_files": {
+    "workbook_filename": "202611_bfcm_costpool_reconciliation_workbook.xlsx",
+    "report_filename": "202611_bfcm_costpool_reconciliation_report.md",
+    "result_json_filename": "202611_bfcm_costpool_reconciliation_result.json"
+  }
+}

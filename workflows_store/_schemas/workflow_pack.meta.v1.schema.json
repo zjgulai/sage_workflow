@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sage.store/schemas/workflow_pack.meta.v1.schema.json",
+  "title": "Sage Store Workflow Pack Metadata (workflow_pack.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slug",
+    "pinned_version",
+    "capability_standard_version",
+    "asset_kind",
+    "engine_interface_version",
+    "sanbao_bucket",
+    "permission_tier",
+    "automation_slot",
+    "billing_mode",
+    "unit_price_credits",
+    "price_placeholder",
+    "name_zh",
+    "name_en",
+    "summary_zh",
+    "summary_en",
+    "biz_domain_id",
+    "problem_family",
+    "channels",
+    "markets",
+    "delivery",
+    "_internal_trace_meta",
+    "file_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "workflow_pack.v1"
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40,
+      "pattern": "^[a-z0-9][a-z0-9-]{1,39}$"
+    },
+    "pinned_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "capability_standard_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "asset_kind": {
+      "type": "string",
+      "const": "workflow"
+    },
+    "engine_interface_version": {
+      "type": "string",
+      "const": "mcp-v1"
+    },
+    "sanbao_bucket": {
+      "type": "string",
+      "const": "工作流"
+    },
+    "permission_tier": {
+      "type": "string",
+      "const": "read_only"
+    },
+    "automation_slot": {
+      "type": "boolean",
+      "const": false
+    },
+    "billing_mode": {
+      "type": "string",
+      "const": "per_run_credits"
+    },
+    "unit_price_credits": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "price_placeholder": {
+      "type": "boolean",
+      "const": false
+    },
+    "name_zh": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "name_en": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 140
+    },
+    "summary_zh": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400
+    },
+    "summary_en": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 600
+    },
+    "biz_domain_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "problem_family": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      }
+    },
+    "markets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(\\*|[A-Z]{2})$"
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delivery_mode",
+        "signature_alg",
+        "requires_host_restart",
+        "seat_id",
+        "reviewer_seat_id",
+        "duty_slot_ids",
+        "required_calculators",
+        "knowledge_evidence_tier",
+        "half_life_days"
+      ],
+      "properties": {
+        "delivery_mode": {
+          "type": "string",
+          "const": "remote_managed_run"
+        },
+        "signature_alg": {
+          "type": "string",
+          "const": "none_remote_ref"
+        },
+        "requires_host_restart": {
+          "type": "boolean",
+          "const": false
+        },
+        "seat_id": {
+          "type": "string",
+          "pattern": "^AGT-0(0[1-9]|[1-4][0-9]|50)$"
+        },
+        "reviewer_seat_id": {
+          "type": "string",
+          "pattern": "^AGT-0(0[1-9]|[1-4][0-9]|50)$"
+        },
+        "duty_slot_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(?:DUTY-AGT-\\d{3}-\\d{2}|SKILL-AGT-\\d{3}-\\d{2})$"
+          }
+        },
+        "required_calculators": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "gross_margin_breakeven_roas",
+              "first_leg_dimensional_freight",
+              "listing_compliance_threshold",
+              "tiered_1688_procurement_quote"
+            ]
+          }
+        },
+        "knowledge_evidence_tier": {
+          "type": "string",
+          "enum": [
+            "official_platform_policy",
+            "accounting_standard",
+            "verified_enterprise_sop",
+            "public_market_benchmark"
+          ]
+        },
+        "half_life_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        }
+      }
+    },
+    "_internal_trace_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "store_id",
+        "ssl_id",
+        "wp_id",
+        "soul_capability_ids",
+        "batch",
+        "source_l2_name"
+      ],
+      "properties": {
+        "store_id": {
+          "type": "string",
+          "pattern": "^ST-9\\d{2}$"
+        },
+        "ssl_id": {
+          "type": "string",
+          "pattern": "^SSL-9\\d{2}$"
+        },
+        "wp_id": {
+          "type": "string",
+          "pattern": "^WP-ST-9\\d{2}$"
+        },
+        "soul_capability_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^D(?:0[1-9]|10)-\\d{2}$"
+          }
+        },
+        "batch": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "source_l2_name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        }
+      }
+    },
+    "file_sha256": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow_ir.json",
+        "input.schema.json",
+        "output.schema.json",
+        "view_template.json"
+      ],
+      "properties": {
+        "workflow_ir.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "input.schema.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "output.schema.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "view_template.json": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

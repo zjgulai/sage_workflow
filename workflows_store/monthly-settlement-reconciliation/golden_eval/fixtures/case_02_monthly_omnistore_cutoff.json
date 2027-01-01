@@ -1,0 +1,300 @@
+{
+  "case_id": "case_02_monthly_omnistore_cutoff",
+  "description_zh": "2026-11 全渠道月末截止对账检出 3 项差异（跨期暂估、退款重复冲减与促销重分类），净差异 -2240.00 USD，调账后零尾差闭合。",
+  "inputs": {
+    "base_currency": "USD",
+    "settlement_period": "2026-11",
+    "fx_basis": "trade_date_weighted",
+    "variance_materiality_threshold": "0.0050",
+    "brand_alias": "Meridian Home & Baby",
+    "orders_table": {
+      "file_id": "tbl_orders_case_02_monthly_omnistore_cutoff",
+      "format": "xlsx",
+      "filename": "202611_omnistore_cutoff_orders.xlsx",
+      "columns": [
+        "order_id",
+        "batch_id",
+        "marketplace",
+        "sku_code",
+        "currency",
+        "order_date",
+        "gross_sales",
+        "marketplace_tax_withheld",
+        "platform_fee",
+        "refund_amount"
+      ],
+      "rows": [
+        {
+          "order_id": "ORD-2001",
+          "batch_id": "BATCH-AMZ-US-202611-01",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-101",
+          "currency": "USD",
+          "order_date": "2026-11-03",
+          "gross_sales": "12000.00",
+          "marketplace_tax_withheld": "960.00",
+          "platform_fee": "1800.00",
+          "refund_amount": "200.00"
+        },
+        {
+          "order_id": "ORD-2002",
+          "batch_id": "BATCH-AMZ-US-202611-01",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-102",
+          "currency": "USD",
+          "order_date": "2026-11-07",
+          "gross_sales": "10000.00",
+          "marketplace_tax_withheld": "800.00",
+          "platform_fee": "1500.00",
+          "refund_amount": "100.00"
+        },
+        {
+          "order_id": "ORD-2003",
+          "batch_id": "BATCH-TTS-US-202611-02",
+          "marketplace": "TikTok Shop US",
+          "sku_code": "SKU-CB-102",
+          "currency": "USD",
+          "order_date": "2026-11-10",
+          "gross_sales": "8000.00",
+          "marketplace_tax_withheld": "640.00",
+          "platform_fee": "640.00",
+          "refund_amount": "260.00"
+        },
+        {
+          "order_id": "ORD-2004",
+          "batch_id": "BATCH-TTS-US-202611-02",
+          "marketplace": "TikTok Shop US",
+          "sku_code": "SKU-CB-103",
+          "currency": "USD",
+          "order_date": "2026-11-13",
+          "gross_sales": "4500.00",
+          "marketplace_tax_withheld": "360.00",
+          "platform_fee": "350.00",
+          "refund_amount": "0.00"
+        },
+        {
+          "order_id": "ORD-2005",
+          "batch_id": "BATCH-SHP-DTC-202611-03",
+          "marketplace": "Shopify DTC",
+          "sku_code": "SKU-CB-104",
+          "currency": "USD",
+          "order_date": "2026-11-16",
+          "gross_sales": "6200.00",
+          "marketplace_tax_withheld": "0.00",
+          "platform_fee": "186.00",
+          "refund_amount": "440.00"
+        },
+        {
+          "order_id": "ORD-2006",
+          "batch_id": "BATCH-SHP-DTC-202611-03",
+          "marketplace": "Shopify DTC",
+          "sku_code": "SKU-CB-105",
+          "currency": "USD",
+          "order_date": "2026-11-19",
+          "gross_sales": "4233.00",
+          "marketplace_tax_withheld": "0.00",
+          "platform_fee": "127.00",
+          "refund_amount": "0.00"
+        },
+        {
+          "order_id": "ORD-2007",
+          "batch_id": "BATCH-AMZ-US-202611-04",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-101",
+          "currency": "USD",
+          "order_date": "2026-11-24",
+          "gross_sales": "10400.00",
+          "marketplace_tax_withheld": "832.00",
+          "platform_fee": "1560.00",
+          "refund_amount": "320.00"
+        },
+        {
+          "order_id": "ORD-2008",
+          "batch_id": "BATCH-AMZ-US-202611-04",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-103",
+          "currency": "USD",
+          "order_date": "2026-11-27",
+          "gross_sales": "7000.00",
+          "marketplace_tax_withheld": "560.00",
+          "platform_fee": "1050.00",
+          "refund_amount": "150.00"
+        },
+        {
+          "order_id": "ORD-2009",
+          "batch_id": "BATCH-TTS-US-202611-05",
+          "marketplace": "TikTok Shop US",
+          "sku_code": "SKU-CB-104",
+          "currency": "USD",
+          "order_date": "2026-11-28",
+          "gross_sales": "5000.00",
+          "marketplace_tax_withheld": "400.00",
+          "platform_fee": "400.00",
+          "refund_amount": "150.00"
+        },
+        {
+          "order_id": "ORD-2010",
+          "batch_id": "BATCH-TTS-US-202611-05",
+          "marketplace": "TikTok Shop US",
+          "sku_code": "SKU-CB-105",
+          "currency": "USD",
+          "order_date": "2026-11-29",
+          "gross_sales": "3700.00",
+          "marketplace_tax_withheld": "296.00",
+          "platform_fee": "300.00",
+          "refund_amount": "0.00"
+        }
+      ]
+    },
+    "settlement_table": {
+      "file_id": "tbl_settle_case_02_monthly_omnistore_cutoff",
+      "format": "csv",
+      "filename": "202611_omnistore_cutoff_settlements.csv",
+      "columns": [
+        "batch_id",
+        "marketplace",
+        "currency",
+        "settlement_date",
+        "trade_date_fx_rate",
+        "settlement_date_fx_rate",
+        "settled_net_foreign",
+        "ledger_booked_base"
+      ],
+      "rows": [
+        {
+          "batch_id": "BATCH-AMZ-US-202611-01",
+          "marketplace": "Amazon US",
+          "currency": "USD",
+          "settlement_date": "2026-11-14",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "18400.00",
+          "ledger_booked_base": "18400.00"
+        },
+        {
+          "batch_id": "BATCH-TTS-US-202611-02",
+          "marketplace": "TikTok Shop US",
+          "currency": "USD",
+          "settlement_date": "2026-11-20",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "11250.00",
+          "ledger_booked_base": "11850.00"
+        },
+        {
+          "batch_id": "BATCH-SHP-DTC-202611-03",
+          "marketplace": "Shopify DTC",
+          "currency": "USD",
+          "settlement_date": "2026-11-24",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "9680.00",
+          "ledger_booked_base": "9240.00"
+        },
+        {
+          "batch_id": "BATCH-AMZ-US-202611-04",
+          "marketplace": "Amazon US",
+          "currency": "USD",
+          "settlement_date": "2026-11-30",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "14320.00",
+          "ledger_booked_base": "11920.00"
+        },
+        {
+          "batch_id": "BATCH-TTS-US-202611-05",
+          "marketplace": "TikTok Shop US",
+          "currency": "USD",
+          "settlement_date": "2026-11-30",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "7850.00",
+          "ledger_booked_base": "7850.00"
+        }
+      ]
+    },
+    "sku_channel_drivers": [
+      {
+        "cell_id": "SKU-CB-101::Amazon US",
+        "sku_code": "SKU-CB-101",
+        "marketplace": "Amazon US",
+        "units": 510,
+        "order_lines": 450,
+        "cubic_volume": "15.20",
+        "cogs_base": "9420.00"
+      },
+      {
+        "cell_id": "SKU-CB-102::Amazon US",
+        "sku_code": "SKU-CB-102",
+        "marketplace": "Amazon US",
+        "units": 240,
+        "order_lines": 210,
+        "cubic_volume": "7.10",
+        "cogs_base": "4310.00"
+      },
+      {
+        "cell_id": "SKU-CB-103::Amazon US",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "Amazon US",
+        "units": 170,
+        "order_lines": 152,
+        "cubic_volume": "5.40",
+        "cogs_base": "3080.00"
+      },
+      {
+        "cell_id": "SKU-CB-102::TikTok Shop US",
+        "sku_code": "SKU-CB-102",
+        "marketplace": "TikTok Shop US",
+        "units": 215,
+        "order_lines": 195,
+        "cubic_volume": "6.30",
+        "cogs_base": "3620.00"
+      },
+      {
+        "cell_id": "SKU-CB-103::TikTok Shop US",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "TikTok Shop US",
+        "units": 125,
+        "order_lines": 118,
+        "cubic_volume": "3.90",
+        "cogs_base": "2190.00"
+      },
+      {
+        "cell_id": "SKU-CB-104::TikTok Shop US",
+        "sku_code": "SKU-CB-104",
+        "marketplace": "TikTok Shop US",
+        "units": 140,
+        "order_lines": 130,
+        "cubic_volume": "4.20",
+        "cogs_base": "2310.00"
+      },
+      {
+        "cell_id": "SKU-CB-105::TikTok Shop US",
+        "sku_code": "SKU-CB-105",
+        "marketplace": "TikTok Shop US",
+        "units": 105,
+        "order_lines": 96,
+        "cubic_volume": "3.10",
+        "cogs_base": "1780.00"
+      },
+      {
+        "cell_id": "SKU-CB-104::Shopify DTC",
+        "sku_code": "SKU-CB-104",
+        "marketplace": "Shopify DTC",
+        "units": 165,
+        "order_lines": 148,
+        "cubic_volume": "5.10",
+        "cogs_base": "2740.00"
+      },
+      {
+        "cell_id": "SKU-CB-105::Shopify DTC",
+        "sku_code": "SKU-CB-105",
+        "marketplace": "Shopify DTC",
+        "units": 120,
+        "order_lines": 110,
+        "cubic_volume": "3.70",
+        "cogs_base": "1950.00"
+      }
+    ]
+  }
+}

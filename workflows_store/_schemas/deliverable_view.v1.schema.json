@@ -1,0 +1,649 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sage.store/schemas/deliverable_view.v1.schema.json",
+  "title": "Sage Deliverable View Template (sage.deliverable_view.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "JsonPointer": {
+      "type": "string",
+      "pattern": "^/(?:[^~]|~[01])*$"
+    },
+    "BlockId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{1,63}$"
+    },
+    "OperatorRef": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.:-]{1,127}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "workflow_slug",
+    "title_zh",
+    "title_en",
+    "action_ceiling",
+    "external_write_authorized",
+    "auto_create_matter_allowed",
+    "constitutional_notices",
+    "indeterminate_fallback",
+    "blocks"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "sage.deliverable_view.v1"
+    },
+    "workflow_slug": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40,
+      "pattern": "^[a-z0-9][a-z0-9-]{1,39}$"
+    },
+    "title_zh": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "title_en": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 180
+    },
+    "action_ceiling": {
+      "type": "string",
+      "enum": [
+        "WR-L0",
+        "WR-L1"
+      ]
+    },
+    "external_write_authorized": {
+      "type": "boolean",
+      "const": false
+    },
+    "auto_create_matter_allowed": {
+      "type": "boolean",
+      "const": false
+    },
+    "constitutional_notices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "matter_outcome_non_equivalence",
+        "non_equivalence_banner_zh",
+        "deterministic_arithmetic_only",
+        "indeterminate_verdict_token"
+      ],
+      "properties": {
+        "matter_outcome_non_equivalence": {
+          "type": "boolean",
+          "const": true
+        },
+        "non_equivalence_banner_zh": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 300
+        },
+        "deterministic_arithmetic_only": {
+          "type": "boolean",
+          "const": true
+        },
+        "indeterminate_verdict_token": {
+          "type": "string",
+          "const": "INDETERMINATE_MISSING_INPUT"
+        }
+      }
+    },
+    "indeterminate_fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "when_verdict_pointer",
+        "banner_title_zh",
+        "missing_fields_pointer",
+        "suppress_derived_numeric_blocks"
+      ],
+      "properties": {
+        "when_verdict_pointer": {
+          "$ref": "#/$defs/JsonPointer"
+        },
+        "banner_title_zh": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 160
+        },
+        "missing_fields_pointer": {
+          "$ref": "#/$defs/JsonPointer"
+        },
+        "suppress_derived_numeric_blocks": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 16,
+      "contains": {
+        "type": "object",
+        "required": [
+          "block_type"
+        ],
+        "properties": {
+          "block_type": {
+            "const": "evidence_passport"
+          }
+        }
+      },
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_id",
+              "block_type",
+              "title_zh",
+              "verdict_pointer",
+              "headline_pointer"
+            ],
+            "properties": {
+              "block_id": {
+                "$ref": "#/$defs/BlockId"
+              },
+              "block_type": {
+                "type": "string",
+                "const": "verdict_banner"
+              },
+              "title_zh": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 80
+              },
+              "verdict_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "headline_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "status_tone_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "severity_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_id",
+              "block_type",
+              "title_zh",
+              "items"
+            ],
+            "properties": {
+              "block_id": {
+                "$ref": "#/$defs/BlockId"
+              },
+              "block_type": {
+                "type": "string",
+                "const": "kpi_strip"
+              },
+              "title_zh": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 80
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kpi_id",
+                    "label_zh",
+                    "value_pointer",
+                    "provenance_kind",
+                    "operator_ref",
+                    "format_kind"
+                  ],
+                  "properties": {
+                    "kpi_id": {
+                      "$ref": "#/$defs/BlockId"
+                    },
+                    "label_zh": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    "value_pointer": {
+                      "$ref": "#/$defs/JsonPointer"
+                    },
+                    "provenance_kind": {
+                      "type": "string",
+                      "const": "deterministic_op"
+                    },
+                    "operator_ref": {
+                      "$ref": "#/$defs/OperatorRef"
+                    },
+                    "format_kind": {
+                      "type": "string",
+                      "enum": [
+                        "currency_decimal",
+                        "percent_decimal",
+                        "integer",
+                        "ratio_decimal"
+                      ]
+                    },
+                    "currency_pointer": {
+                      "$ref": "#/$defs/JsonPointer"
+                    },
+                    "delta_pointer": {
+                      "$ref": "#/$defs/JsonPointer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_id",
+              "block_type",
+              "title_zh",
+              "rows_pointer",
+              "empty_text_zh",
+              "columns"
+            ],
+            "properties": {
+              "block_id": {
+                "$ref": "#/$defs/BlockId"
+              },
+              "block_type": {
+                "type": "string",
+                "const": "data_table"
+              },
+              "title_zh": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 80
+              },
+              "rows_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "empty_text_zh": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 120
+              },
+              "columns": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "col_key",
+                    "header_zh",
+                    "cell_pointer",
+                    "align",
+                    "value_kind",
+                    "provenance_kind"
+                  ],
+                  "properties": {
+                    "col_key": {
+                      "$ref": "#/$defs/BlockId"
+                    },
+                    "header_zh": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    "cell_pointer": {
+                      "$ref": "#/$defs/JsonPointer"
+                    },
+                    "align": {
+                      "type": "string",
+                      "enum": [
+                        "left",
+                        "right",
+                        "center"
+                      ]
+                    },
+                    "value_kind": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "currency_decimal",
+                        "percent_decimal",
+                        "integer",
+                        "badge"
+                      ]
+                    },
+                    "provenance_kind": {
+                      "type": "string",
+                      "enum": [
+                        "deterministic_op",
+                        "input_echo",
+                        "rule_tag"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_id",
+              "block_type",
+              "title_zh",
+              "chart_type",
+              "series_pointer",
+              "x_field_pointer",
+              "y_field_pointer",
+              "provenance_kind",
+              "allow_gradients"
+            ],
+            "properties": {
+              "block_id": {
+                "$ref": "#/$defs/BlockId"
+              },
+              "block_type": {
+                "type": "string",
+                "const": "chart_spec"
+              },
+              "title_zh": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 80
+              },
+              "chart_type": {
+                "type": "string",
+                "enum": [
+                  "bar",
+                  "waterfall",
+                  "line",
+                  "quadrant"
+                ]
+              },
+              "series_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "x_field_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "y_field_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "provenance_kind": {
+                "type": "string",
+                "const": "deterministic_op"
+              },
+              "allow_gradients": {
+                "type": "boolean",
+                "const": false
+              },
+              "kind_field_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "currency_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_id",
+              "block_type",
+              "title_zh",
+              "actions_pointer",
+              "priority_field_pointer",
+              "summary_field_pointer",
+              "owner_role_field_pointer",
+              "action_mode",
+              "external_write_buttons_allowed"
+            ],
+            "properties": {
+              "block_id": {
+                "$ref": "#/$defs/BlockId"
+              },
+              "block_type": {
+                "type": "string",
+                "const": "action_board"
+              },
+              "title_zh": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 80
+              },
+              "actions_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "priority_field_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "summary_field_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "owner_role_field_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "action_mode": {
+                "type": "string",
+                "const": "read_only_advisory"
+              },
+              "external_write_buttons_allowed": {
+                "type": "boolean",
+                "const": false
+              },
+              "impact_field_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_id",
+              "block_type",
+              "title_zh",
+              "pairs_pointer",
+              "label_field_pointer",
+              "left_label_zh",
+              "left_value_pointer",
+              "right_label_zh",
+              "right_value_pointer",
+              "delta_value_pointer",
+              "provenance_kind"
+            ],
+            "properties": {
+              "block_id": {
+                "$ref": "#/$defs/BlockId"
+              },
+              "block_type": {
+                "type": "string",
+                "const": "diff_panel"
+              },
+              "title_zh": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 80
+              },
+              "pairs_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "label_field_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "left_label_zh": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "left_value_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "right_label_zh": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "right_value_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "delta_value_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "provenance_kind": {
+                "type": "string",
+                "const": "deterministic_op"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_id",
+              "block_type",
+              "title_zh",
+              "dismissible",
+              "sample_size_pointer",
+              "period_window_pointer",
+              "methodology_pointer",
+              "data_completeness_pointer",
+              "abstention_boundaries_pointer",
+              "content_digest_pointer",
+              "non_equivalence_statement_zh"
+            ],
+            "properties": {
+              "block_id": {
+                "$ref": "#/$defs/BlockId"
+              },
+              "block_type": {
+                "type": "string",
+                "const": "evidence_passport"
+              },
+              "title_zh": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 80
+              },
+              "dismissible": {
+                "type": "boolean",
+                "const": false
+              },
+              "sample_size_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "period_window_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "methodology_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "data_completeness_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "abstention_boundaries_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "content_digest_pointer": {
+                "$ref": "#/$defs/JsonPointer"
+              },
+              "non_equivalence_statement_zh": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 300
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_id",
+              "block_type",
+              "title_zh",
+              "artifacts"
+            ],
+            "properties": {
+              "block_id": {
+                "$ref": "#/$defs/BlockId"
+              },
+              "block_type": {
+                "type": "string",
+                "const": "file_downloads"
+              },
+              "title_zh": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 80
+              },
+              "artifacts": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 6,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "artifact_id",
+                    "label_zh",
+                    "deliverable_kind",
+                    "format",
+                    "filename_pointer"
+                  ],
+                  "properties": {
+                    "artifact_id": {
+                      "$ref": "#/$defs/BlockId"
+                    },
+                    "label_zh": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "deliverable_kind": {
+                      "type": "string",
+                      "enum": [
+                        "workbook",
+                        "report",
+                        "result_json"
+                      ]
+                    },
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "xlsx",
+                        "md",
+                        "json"
+                      ]
+                    },
+                    "filename_pointer": {
+                      "$ref": "#/$defs/JsonPointer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

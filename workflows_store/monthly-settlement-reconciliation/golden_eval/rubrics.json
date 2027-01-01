@@ -1,0 +1,70 @@
+{
+  "schema_version": "workflow_gt_criteria.v1",
+  "workflow_slug": "monthly-settlement-reconciliation",
+  "criteria": [
+    {
+      "criterion_id": "CRIT_RECON_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例对账差异与调账冲平后的闭合尾差必须严格等于 0.00。",
+      "pointer": "/deterministic_outputs/kpis/reconciliation_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_WATERFALL_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例毛利扣减共享费用池后的损益瀑布闭合尾差必须严格等于 0.00。",
+      "pointer": "/deterministic_outputs/kpis/waterfall_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_SIX_POOL_PENNY_PLUG_ZERO",
+      "applies_to": [
+        "case_03_bfcm_costpool_waterfall"
+      ],
+      "description_zh": "BFCM 六大共享费用池经最大单元确定性尾差调平后的单池残差必须全部等于 0.00。",
+      "pointer": "/deterministic_outputs/cost_pool_allocations/*/post_plug_residual_base",
+      "operator": "all_eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_POSITIVE_QUOTA_CAPTURED",
+      "applies_to": "positive",
+      "description_zh": "核验通过的正向案例必须记录为已完成并正常扣减运行额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "captured"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ABSTAIN_VERDICT",
+      "applies_to": "negative",
+      "description_zh": "缺失必填列的负向案例必须返回 INDETERMINATE_MISSING_INPUT 拒答裁决。",
+      "pointer": "/verdict",
+      "operator": "eq",
+      "expected_value": "INDETERMINATE_MISSING_INPUT"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_NULL_DETERMINISTIC",
+      "applies_to": "negative",
+      "description_zh": "拒答案例严禁输出任何衍生计算数值，deterministic_outputs 必须为 null。",
+      "pointer": "/deterministic_outputs",
+      "operator": "is_null"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ZERO_CREDIT_RELEASE",
+      "applies_to": "negative",
+      "description_zh": "拒答案例必须触发 released_zero_credit 零扣费额度释放。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "released_zero_credit"
+    },
+    {
+      "criterion_id": "CRIT_EVIDENCE_PASSPORT_DIGEST",
+      "applies_to": "all",
+      "description_zh": "全部案例均必须附带不可关闭证据护照及输入快照 SHA-256 摘要。",
+      "pointer": "/evidence_passport/input_snapshot_sha256",
+      "operator": "non_empty"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ source: human+ai
 | 目录 | 定位 | 准入门槛 | 退出/晋升 |
 |------|------|----------|----------|
 | `skills/` | **正式 Skill catalog** — 内容层已发布；不自动等于 Agent runtime 已激活；含一类生成型编排 Skill（见下） | 内容发布遵循 Universal Skill Schema；Agent 自动执行另需 contract/policy/eval 门禁；生成型条目由 `--check` 取代人工内容评审 | 不再维护时移到 `archive/`；通过 runtime gate 后进入 Activated 投影；生成型条目从 SoT 与 `NAMING` 移除后重跑生成器，不手工删目录 |
+| `workflows_store/` | **Store 工作流包正交编译母厂**（`workflow_pack.v1`，面向远程托管执行）— 独立于 `skills/` 与 `presets/workflows.json`，零计数污染 | 5 文件契约 + 离线 Draft 2020-12 Schema + 净室双层扫描（D04-05 24 规则 + R01–R10）+ V1..V5 闭环门禁通过 | 经 `scripts/compile_store_workflow_pack.py` 剥离 `golden_eval/` 后输出至 `workflows_store/_dist/`，并由 `scripts/verify_store_workflow_pack.py --all --check-dist` 阻断漂移 |
 | `under_review_skill/` | **预发布孵化区** — 真实任务连续试跑、迭代描述/示例 | 至少有 SKILL.md；试跑过 ≥ 1 个真实任务 | 满足 README 中的"晋升门槛"后迁入 `skills/` |
 | `core_skills_library/` | **战略与方法论资料库** — 见下文细则 | 不作为可路由 Skill | 仅人工查阅；定期归档 |
 | `docs/` | **规范与设计文档** — Schema、命名、布局、deprecation 等 | 不放运营产物 | 与代码同 PR 更新 |
@@ -40,6 +41,14 @@ source: human+ai
 - **孵化豁免**：该类条目不经 `under_review_skill/` 直接进 `skills/` —— 被评审的是 SoT 与生成器，不是逐字手写的正文。因此下文「文件落盘决策树」里的「通过质量门槛」分支对它们替换为「`--check` 绿 + `validate-skill.py` 无 error」。
 - **无执行入口**：不建 `scripts/`，只做编排说明（人设 + 成员技能名引用 + 推进顺序与交接条件），不内联成员正文。形态细节见 `docs/universal-skill-schema.md`「制品类 → workflow / playbook（组合层）」。
 - **计数影响**：catalog 251 → 259（feed `kind: workflow` 8 条），Runtime Registry 的 canonical 可执行入口仍 72。派生口径（`layout/skills_structure.csv`、`layout/skills_master_index.yaml`、`layout/skill_runtime_registry.yaml`、`src/backend/app/data/market_catalog.json`）一律由 sync/compile 脚本重生成，不手改。
+
+### workflows_store/ 正交编译母厂边界
+
+`workflows_store/` 是面向 Store 远程托管工作流（`workflow_pack.v1`，`engine_interface_version: "mcp-v1"`）的正交编译母厂，与 `skills/`（259）、`presets/workflows.json`（8 预设）及 `layout/` 派生台账保持完全隔离：
+
+- **目录结构**：`_schemas/` 存放离线 Draft 2020-12 元模型与保留 slug 互斥锁（`store_852_reserved_slugs.json`）及 D04-05 24 规则只读镜像；`_shared/` 存放离线校验、净室扫描、交付视图守卫与 GT 确定性冒烟执行器；每个 `<slug>/` 目录包含 5 个声明式 JSON 源文件（`meta.json`、`workflow_ir.json`、`input.schema.json`、`output.schema.json`、`view_template.json`）及仅限仓内评测的 `golden_eval/`。
+- **编译剥离与防漂移**：`scripts/compile_store_workflow_pack.py` 将 5 文件净室包确定性编译到 `workflows_store/_dist/<slug>/` 并生成 `manifest.json`，**物理剥离 `golden_eval/` 与任何多余文件**；`_dist/` 禁止手改，由 `scripts/verify_store_workflow_pack.py --all --check-dist` 在 `scripts/gate.py` 中无条件校验 V1..V5 门禁与字节级一致性。
+- **Slug 互斥锁**：任何新工作流 `slug`（`<= 40` 字符）不得与 Store 852 技能、本地 `skills/`、8 个旧版 Store 工作流、8 个本地预设工作流或显式缺口保留项冲突。
 
 ## core_skills_library/ 细则
 
@@ -92,16 +101,18 @@ source: human+ai
 ## 文件落盘决策树
 
 ```
-新增内容 → 是 Skill 本体（SKILL.md + 配套资源）？
-            ├─ 是 → 通过质量门槛？
-            │       ├─ 是 → skills/
-            │       └─ 否 → under_review_skill/
-            └─ 否 → 是规范/设计文档？
-                    ├─ 是 → docs/
-                    └─ 否 → 是治理产物（CSV / index / routing）？
-                            ├─ 是 → layout/
-                            └─ 否 → 是运营笔记 / 私有数据？
-                                    └─ 不应入主仓库；放 archive/ 或 git-ignored
+新增内容 → 是 Store 工作流包（workflow_pack.v1 5 文件 + golden_eval）？
+            ├─ 是 → workflows_store/<slug>/（经 compile/verify 产出至 workflows_store/_dist/）
+            └─ 否 → 是 Skill 本体（SKILL.md + 配套资源）？
+                    ├─ 是 → 通过质量门槛？
+                    │       ├─ 是 → skills/
+                    │       └─ 否 → under_review_skill/
+                    └─ 否 → 是规范/设计文档？
+                            ├─ 是 → docs/
+                            └─ 否 → 是治理产物（CSV / index / routing）？
+                                    ├─ 是 → layout/
+                                    └─ 否 → 是运营笔记 / 私有数据？
+                                            └─ 不应入主仓库；放 archive/ 或 git-ignored
 ```
 
 ## layout/ 生成物边界

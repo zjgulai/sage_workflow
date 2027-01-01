@@ -31,8 +31,10 @@ UNCONDITIONAL = [
     "capability-supply-map-check",
     "docs-scale-consistency",
     "admission-ledger-check",
+    "store-workflow-pack-check",
     "s5-contract-tests",
     "shared-tests",
+    "store-workflow-pack-tests",
 ]
 
 

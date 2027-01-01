@@ -1,0 +1,264 @@
+{
+  "case_id": "case_03_bfcm_costpool_waterfall",
+  "description_zh": "BFCM 旺季 4 笔结算批次全额零差异通过，6 大共享费用池 29000.00 USD 完成零尾差多动因分摊，检出 1 个亏损 SKU 单元需预警。",
+  "inputs": {
+    "base_currency": "USD",
+    "settlement_period": "2026-11",
+    "fx_basis": "trade_date_weighted",
+    "variance_materiality_threshold": "0.0050",
+    "brand_alias": "Meridian Home & Baby",
+    "orders_table": {
+      "file_id": "tbl_orders_case_03_bfcm_costpool_waterfall",
+      "format": "xlsx",
+      "filename": "202611_bfcm_costpool_orders.xlsx",
+      "columns": [
+        "order_id",
+        "batch_id",
+        "marketplace",
+        "sku_code",
+        "currency",
+        "order_date",
+        "gross_sales",
+        "marketplace_tax_withheld",
+        "platform_fee",
+        "refund_amount"
+      ],
+      "rows": [
+        {
+          "order_id": "ORD-3001",
+          "batch_id": "BATCH-AMZ-BFCM-01",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-101",
+          "currency": "USD",
+          "order_date": "2026-11-26",
+          "gross_sales": "32000.00",
+          "marketplace_tax_withheld": "2560.00",
+          "platform_fee": "4800.00",
+          "refund_amount": "600.00"
+        },
+        {
+          "order_id": "ORD-3002",
+          "batch_id": "BATCH-AMZ-BFCM-01",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-102",
+          "currency": "USD",
+          "order_date": "2026-11-27",
+          "gross_sales": "22000.00",
+          "marketplace_tax_withheld": "1760.00",
+          "platform_fee": "3300.00",
+          "refund_amount": "500.00"
+        },
+        {
+          "order_id": "ORD-3003",
+          "batch_id": "BATCH-AMZ-BFCM-02",
+          "marketplace": "Amazon US",
+          "sku_code": "SKU-CB-103",
+          "currency": "USD",
+          "order_date": "2026-11-29",
+          "gross_sales": "14500.00",
+          "marketplace_tax_withheld": "1160.00",
+          "platform_fee": "2175.00",
+          "refund_amount": "425.00"
+        },
+        {
+          "order_id": "ORD-3004",
+          "batch_id": "BATCH-TTS-BFCM-03",
+          "marketplace": "TikTok Shop US",
+          "sku_code": "SKU-CB-101",
+          "currency": "USD",
+          "order_date": "2026-11-27",
+          "gross_sales": "19500.00",
+          "marketplace_tax_withheld": "1560.00",
+          "platform_fee": "1560.00",
+          "refund_amount": "540.00"
+        },
+        {
+          "order_id": "ORD-3005",
+          "batch_id": "BATCH-TTS-BFCM-03",
+          "marketplace": "TikTok Shop US",
+          "sku_code": "SKU-CB-102",
+          "currency": "USD",
+          "order_date": "2026-11-28",
+          "gross_sales": "14200.00",
+          "marketplace_tax_withheld": "1136.00",
+          "platform_fee": "1136.00",
+          "refund_amount": "464.00"
+        },
+        {
+          "order_id": "ORD-3006",
+          "batch_id": "BATCH-TTS-BFCM-04",
+          "marketplace": "TikTok Shop US",
+          "sku_code": "SKU-CB-103",
+          "currency": "USD",
+          "order_date": "2026-11-30",
+          "gross_sales": "12000.00",
+          "marketplace_tax_withheld": "960.00",
+          "platform_fee": "960.00",
+          "refund_amount": "1140.00"
+        }
+      ]
+    },
+    "settlement_table": {
+      "file_id": "tbl_settle_case_03_bfcm_costpool_waterfall",
+      "format": "csv",
+      "filename": "202611_bfcm_costpool_settlements.csv",
+      "columns": [
+        "batch_id",
+        "marketplace",
+        "currency",
+        "settlement_date",
+        "trade_date_fx_rate",
+        "settlement_date_fx_rate",
+        "settled_net_foreign",
+        "ledger_booked_base"
+      ],
+      "rows": [
+        {
+          "batch_id": "BATCH-AMZ-BFCM-01",
+          "marketplace": "Amazon US",
+          "currency": "USD",
+          "settlement_date": "2026-11-28",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "44800.00",
+          "ledger_booked_base": "44800.00"
+        },
+        {
+          "batch_id": "BATCH-AMZ-BFCM-02",
+          "marketplace": "Amazon US",
+          "currency": "USD",
+          "settlement_date": "2026-11-30",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "11900.00",
+          "ledger_booked_base": "11900.00"
+        },
+        {
+          "batch_id": "BATCH-TTS-BFCM-03",
+          "marketplace": "TikTok Shop US",
+          "currency": "USD",
+          "settlement_date": "2026-11-29",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "30000.00",
+          "ledger_booked_base": "30000.00"
+        },
+        {
+          "batch_id": "BATCH-TTS-BFCM-04",
+          "marketplace": "TikTok Shop US",
+          "currency": "USD",
+          "settlement_date": "2026-11-30",
+          "trade_date_fx_rate": "1.0000",
+          "settlement_date_fx_rate": "1.0000",
+          "settled_net_foreign": "9900.00",
+          "ledger_booked_base": "9900.00"
+        }
+      ]
+    },
+    "sku_channel_drivers": [
+      {
+        "cell_id": "SKU-CB-101::Amazon US",
+        "sku_code": "SKU-CB-101",
+        "marketplace": "Amazon US",
+        "units": 640,
+        "order_lines": 560,
+        "cubic_volume": "19.20",
+        "cogs_base": "11200.00"
+      },
+      {
+        "cell_id": "SKU-CB-102::Amazon US",
+        "sku_code": "SKU-CB-102",
+        "marketplace": "Amazon US",
+        "units": 470,
+        "order_lines": 415,
+        "cubic_volume": "14.80",
+        "cogs_base": "8150.00"
+      },
+      {
+        "cell_id": "SKU-CB-103::Amazon US",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "Amazon US",
+        "units": 330,
+        "order_lines": 295,
+        "cubic_volume": "12.60",
+        "cogs_base": "5650.00"
+      },
+      {
+        "cell_id": "SKU-CB-101::TikTok Shop US",
+        "sku_code": "SKU-CB-101",
+        "marketplace": "TikTok Shop US",
+        "units": 430,
+        "order_lines": 395,
+        "cubic_volume": "13.10",
+        "cogs_base": "7650.00"
+      },
+      {
+        "cell_id": "SKU-CB-102::TikTok Shop US",
+        "sku_code": "SKU-CB-102",
+        "marketplace": "TikTok Shop US",
+        "units": 345,
+        "order_lines": 320,
+        "cubic_volume": "11.30",
+        "cogs_base": "5850.00"
+      },
+      {
+        "cell_id": "SKU-CB-103::TikTok Shop US",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "TikTok Shop US",
+        "units": 415,
+        "order_lines": 390,
+        "cubic_volume": "18.50",
+        "cogs_base": "6950.00"
+      }
+    ],
+    "cost_pool_table": {
+      "file_id": "tbl_pools_case_03_bfcm_costpool_waterfall",
+      "format": "xlsx",
+      "filename": "202611_bfcm_costpool_cost_pools.xlsx",
+      "columns": [
+        "pool_id",
+        "pool_name",
+        "allocation_driver",
+        "pool_amount_base"
+      ],
+      "rows": [
+        {
+          "pool_id": "POOL_01",
+          "pool_name": "BFCM 站内外联合推广广告池",
+          "allocation_driver": "net_revenue",
+          "pool_amount_base": "11450.33"
+        },
+        {
+          "pool_id": "POOL_02",
+          "pool_name": "跨境海运头程与清关费池",
+          "allocation_driver": "cubic_volume",
+          "pool_amount_base": "4875.17"
+        },
+        {
+          "pool_id": "POOL_03",
+          "pool_name": "海外仓分拣与尾程派送补贴池",
+          "allocation_driver": "units",
+          "pool_amount_base": "3920.89"
+        },
+        {
+          "pool_id": "POOL_04",
+          "pool_name": "大促客服工单与售后处理费池",
+          "allocation_driver": "order_lines",
+          "pool_amount_base": "2615.41"
+        },
+        {
+          "pool_id": "POOL_05",
+          "pool_name": "旺季库龄与仓储附加费池",
+          "allocation_driver": "cubic_volume",
+          "pool_amount_base": "1890.23"
+        },
+        {
+          "pool_id": "POOL_06",
+          "pool_name": "达人佣金与短视频素材制作池",
+          "allocation_driver": "net_revenue",
+          "pool_amount_base": "4247.97"
+        }
+      ]
+    }
+  }
+}

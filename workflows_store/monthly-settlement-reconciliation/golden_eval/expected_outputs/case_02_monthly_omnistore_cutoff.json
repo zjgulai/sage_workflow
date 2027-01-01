@@ -1,0 +1,265 @@
+{
+  "schema_version": "monthly_settlement_reconciliation.output.v1",
+  "verdict": "VARIANCE_ACTION_REQUIRED",
+  "headline_zh": "2026-11 全渠道月末截止对账检出 3 项差异（跨期暂估、退款重复冲减与促销重分类），净差异 -2240.00 USD，调账后零尾差闭合。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "expected_txn_basis_total": "61500.00",
+      "expected_settle_basis_total": "61500.00",
+      "fx_timing_diff_total": "0.00",
+      "actual_booked_total": "59260.00",
+      "net_variance_total": "-2240.00",
+      "total_adjustment_amount": "2240.00",
+      "reconciliation_closure_delta": "0.00",
+      "gross_profit_total": "30100.00",
+      "allocated_pool_expense_total": "0.00",
+      "operating_profit_total": "30100.00",
+      "operating_margin_pct": "48.94",
+      "breakeven_roas": "2.04",
+      "waterfall_closure_delta": "0.00"
+    },
+    "dual_basis_pairs": [
+      {
+        "pair_label_zh": "交易日加权汇率应入账 vs 结算日汇率折算",
+        "left_amount": "61500.00",
+        "right_amount": "61500.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "交易日加权汇率应入账 vs 财务账面实入账",
+        "left_amount": "61500.00",
+        "right_amount": "59260.00",
+        "delta_amount": "-2240.00"
+      },
+      {
+        "pair_label_zh": "交易日应入账基准 vs 建议调账后账面金额",
+        "left_amount": "61500.00",
+        "right_amount": "61500.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "waterfall_steps": [
+      {
+        "step_label_zh": "交易日口径净结算收入",
+        "amount_base": "61500.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "商品销售成本与头程成本",
+        "amount_base": "-31400.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "分摊前销售毛利",
+        "amount_base": "30100.00",
+        "step_kind": "subtotal"
+      },
+      {
+        "step_label_zh": "分摊后经营利润",
+        "amount_base": "30100.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "batch_variances": [
+      {
+        "batch_id": "BATCH-AMZ-US-202611-01",
+        "marketplace": "Amazon US",
+        "currency": "USD",
+        "expected_base": "18400.00",
+        "booked_base": "18400.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "variance_type_zh": "精确匹配",
+        "materiality_grade_zh": "无差异"
+      },
+      {
+        "batch_id": "BATCH-TTS-US-202611-02",
+        "marketplace": "TikTok Shop US",
+        "currency": "USD",
+        "expected_base": "11250.00",
+        "booked_base": "11850.00",
+        "variance_base": "600.00",
+        "adjustment_base": "-600.00",
+        "variance_type_zh": "平台联合促销补贴重分类差异",
+        "materiality_grade_zh": "重要差异"
+      },
+      {
+        "batch_id": "BATCH-SHP-DTC-202611-03",
+        "marketplace": "Shopify DTC",
+        "currency": "USD",
+        "expected_base": "9680.00",
+        "booked_base": "9240.00",
+        "variance_base": "-440.00",
+        "adjustment_base": "440.00",
+        "variance_type_zh": "退款凭证重复冲减",
+        "materiality_grade_zh": "重要差异"
+      },
+      {
+        "batch_id": "BATCH-AMZ-US-202611-04",
+        "marketplace": "Amazon US",
+        "currency": "USD",
+        "expected_base": "14320.00",
+        "booked_base": "11920.00",
+        "variance_base": "-2400.00",
+        "adjustment_base": "2400.00",
+        "variance_type_zh": "月末结算跨期截止暂估差异",
+        "materiality_grade_zh": "重大差异"
+      },
+      {
+        "batch_id": "BATCH-TTS-US-202611-05",
+        "marketplace": "TikTok Shop US",
+        "currency": "USD",
+        "expected_base": "7850.00",
+        "booked_base": "7850.00",
+        "variance_base": "0.00",
+        "adjustment_base": "0.00",
+        "variance_type_zh": "精确匹配",
+        "materiality_grade_zh": "无差异"
+      }
+    ],
+    "sku_channel_pnl": [
+      {
+        "cell_id": "SKU-CB-101::Amazon US",
+        "sku_code": "SKU-CB-101",
+        "marketplace": "Amazon US",
+        "net_revenue_base": "18520.00",
+        "gross_profit_base": "9100.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "9100.00",
+        "operating_margin_pct": "49.14",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-102::Amazon US",
+        "sku_code": "SKU-CB-102",
+        "marketplace": "Amazon US",
+        "net_revenue_base": "8400.00",
+        "gross_profit_base": "4090.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "4090.00",
+        "operating_margin_pct": "48.69",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-103::Amazon US",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "Amazon US",
+        "net_revenue_base": "5800.00",
+        "gross_profit_base": "2720.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "2720.00",
+        "operating_margin_pct": "46.90",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-102::TikTok Shop US",
+        "sku_code": "SKU-CB-102",
+        "marketplace": "TikTok Shop US",
+        "net_revenue_base": "7100.00",
+        "gross_profit_base": "3480.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "3480.00",
+        "operating_margin_pct": "49.01",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-103::TikTok Shop US",
+        "sku_code": "SKU-CB-103",
+        "marketplace": "TikTok Shop US",
+        "net_revenue_base": "4150.00",
+        "gross_profit_base": "1960.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "1960.00",
+        "operating_margin_pct": "47.23",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-104::TikTok Shop US",
+        "sku_code": "SKU-CB-104",
+        "marketplace": "TikTok Shop US",
+        "net_revenue_base": "4450.00",
+        "gross_profit_base": "2140.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "2140.00",
+        "operating_margin_pct": "48.09",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-105::TikTok Shop US",
+        "sku_code": "SKU-CB-105",
+        "marketplace": "TikTok Shop US",
+        "net_revenue_base": "3400.00",
+        "gross_profit_base": "1620.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "1620.00",
+        "operating_margin_pct": "47.65",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-104::Shopify DTC",
+        "sku_code": "SKU-CB-104",
+        "marketplace": "Shopify DTC",
+        "net_revenue_base": "5574.00",
+        "gross_profit_base": "2834.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "2834.00",
+        "operating_margin_pct": "50.84",
+        "health_tag_zh": "健康盈利"
+      },
+      {
+        "cell_id": "SKU-CB-105::Shopify DTC",
+        "sku_code": "SKU-CB-105",
+        "marketplace": "Shopify DTC",
+        "net_revenue_base": "4106.00",
+        "gross_profit_base": "2156.00",
+        "allocated_expense_base": "0.00",
+        "operating_profit_base": "2156.00",
+        "operating_margin_pct": "52.51",
+        "health_tag_zh": "健康盈利"
+      }
+    ],
+    "cost_pool_allocations": [],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "补提 Amazon US 月末跨期批次 BATCH-AMZ-US-202611-04 应收结算暂估 2400.00 USD，确保权责发生制截止日一致。",
+        "owner_role_zh": "总账财务复核岗",
+        "expected_impact_base": "2400.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "将 TikTok Shop US 批次 BATCH-TTS-US-202611-02 平台联合促销补贴 600.00 USD 从营业收入重分类至营销折让冲抵。",
+        "owner_role_zh": "渠道结算会计",
+        "expected_impact_base": "-600.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "红字冲销 Shopify DTC 批次 BATCH-SHP-DTC-202611-03 重复入账的退款凭证 440.00 USD。",
+        "owner_role_zh": "独立站对账专员",
+        "expected_impact_base": "440.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "订单流水 10 笔、平台结算批次 5 笔、SKU-站点核算单元 9 个、公共费用池 0 项",
+    "period_window": "2026-11",
+    "methodology_zh": "以权责发生制订单确认日为基准，逐批比对平台结算单净额与总账入账金额，识别月末跨期截止差异、重复退款冲减与联合促销重分类项，输出零尾差调账分录建议。",
+    "data_completeness_zh": "orders_table 与 settlement_table 必填字段齐备，覆盖 Amazon US、TikTok Shop US 与 Shopify DTC 共 5 个美元结算批次；本期未配置共享费用池。",
+    "abstention_boundaries_zh": "仅输出只读对账与暂估调账建议，需经财务复核人员核对银行回单及平台月结报告后方可手工过账。",
+    "input_snapshot_sha256": "9feca12026351d10a0b440292d72d7353c475881cd74803873d7ca9796dcb6ab"
+  },
+  "download_files": {
+    "workbook_filename": "202611_omnistore_cutoff_reconciliation_workbook.xlsx",
+    "report_filename": "202611_omnistore_cutoff_reconciliation_report.md",
+    "result_json_filename": "202611_omnistore_cutoff_reconciliation_result.json"
+  }
+}

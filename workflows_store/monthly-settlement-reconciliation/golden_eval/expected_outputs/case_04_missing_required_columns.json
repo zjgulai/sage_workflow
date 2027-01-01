@@ -1,0 +1,30 @@
+{
+  "schema_version": "monthly_settlement_reconciliation.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "平台结算表缺失交易日汇率与财务账面入账金额 2 项必填列，已中止数值核算并全额释放本次额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "settlement_table.ledger_booked_base",
+    "settlement_table.trade_date_fx_rate"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "订单流水 2 笔、平台结算批次 2 笔（缺少 2 项必填核算列，未进入算子计算）",
+    "period_window": "2026-12",
+    "methodology_zh": "在入口门禁阶段校验必填列契约，检测到缺失交易日汇率或财务入账金额后立即阻断所有衍生金额计算并输出结构化缺口清单。",
+    "data_completeness_zh": "orders_table 完整；settlement_table 缺失 settlement_table.ledger_booked_base 与 settlement_table.trade_date_fx_rate。",
+    "abstention_boundaries_zh": "因核心财务基准列缺失，严禁凭空补值或估算差异；本次运行标记为拒答终止并执行零扣费额度释放。",
+    "input_snapshot_sha256": "c38167f273f8faab0684fe6e7ff8581768fad4d91f0e124cc3d35068c94a8825"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_template.xlsx",
+    "report_filename": "202612_missing_input_abstention_report.md",
+    "result_json_filename": "202612_missing_input_abstention_result.json"
+  }
+}
