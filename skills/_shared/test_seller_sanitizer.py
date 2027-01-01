@@ -27,20 +27,29 @@ class TestSellerSanitizer(unittest.TestCase):
         self.sanitizer = SellerSanitizer()
 
     def test_rule_sequence_matches_contract(self) -> None:
-        self.assertEqual(len(self.sanitizer.rules), 18)
-        actual_ids = [rid for rid, _, _ in self.sanitizer.rules]
+        self.assertEqual(len(self.sanitizer.rules), 24)
+        actual_ids = [rid for rid, _, _, _ in self.sanitizer.rules]
         self.assertEqual(tuple(actual_ids), EXPECTED_RULE_SEQUENCE)
+        severities = [sev for _, _, _, sev in self.sanitizer.rules]
+        self.assertEqual(severities.count("hard_block"), 23)
+        self.assertEqual(severities.count("ui_warning"), 1)
+        self.assertEqual(self.sanitizer.rules[-1][0], "RULE-INTERNAL-PROTOCOL-JARGON")
+        self.assertEqual(self.sanitizer.rules[-1][3], "ui_warning")
 
     def test_clean_samples_have_zero_violations(self) -> None:
         data = json.loads(RULES_MIRROR.read_text(encoding="utf-8"))
-        for s in data.get("clean_samples", []):
+        clean_samples = data.get("clean_samples", [])
+        self.assertEqual(len(clean_samples), 15)
+        for s in clean_samples:
             text = s.get("sample_text", "")
             hits = scan_seller_text(text)
             self.assertEqual(hits, [], f"Clean sample {s.get('id')} produced violations: {hits}")
 
     def test_blocked_samples_detected(self) -> None:
         data = json.loads(RULES_MIRROR.read_text(encoding="utf-8"))
-        for s in data.get("blocked_samples", []):
+        blocked_samples = data.get("blocked_samples", [])
+        self.assertEqual(len(blocked_samples), 24)
+        for s in blocked_samples:
             text = s.get("sample_text") or "".join(s.get("sample_segments", []))
             expected_rules = set(s.get("expected_rule_ids", []))
             hits = scan_seller_text(text)
@@ -92,6 +101,30 @@ class TestSellerSanitizer(unittest.TestCase):
         self.assertNotIn("众智之门", clean)
         self.assertNotIn("B0SYNTH009", clean)
         self.assertIn("SKU-DEMO-01", clean)
+
+    def test_hard_block_rules_19_to_23_stripped(self) -> None:
+        raw = (
+            "审核单 ORV-20261219-001 编排 FLOW-VOC-SHOPIFY-01 "
+            "补证槽 SKILL-MGT-001-02 来源 SRC-042 成本 cost_micros 保留正文"
+        )
+        clean = sanitize_seller_text(raw)
+        for token in (
+            "ORV-20261219-001",
+            "FLOW-VOC-SHOPIFY-01",
+            "SKILL-MGT-001-02",
+            "SRC-042",
+            "cost_micros",
+        ):
+            self.assertNotIn(token, clean)
+        self.assertIn("保留正文", clean)
+
+    def test_ui_warning_rule_24_flagged_but_not_stripped(self) -> None:
+        raw = "请检查 Cordis 与 MCP 的 JSON-RPC 通道"
+        hits = scan_seller_text(raw)
+        self.assertEqual(len(hits), 3)
+        self.assertTrue(all(h["rule_id"] == "RULE-INTERNAL-PROTOCOL-JARGON" for h in hits))
+        self.assertTrue(all(h["severity"] == "ui_warning" for h in hits))
+        self.assertEqual(sanitize_seller_text(raw), raw)
 
 
 if __name__ == "__main__":

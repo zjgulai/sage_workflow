@@ -2,7 +2,7 @@
 
 Implements server-side physical stripping of internal governance identifiers,
 legacy agent brands, and clean-room red sources per Sage-Native-soul contract
-`docs/contracts/sage-d04-05-seller-sanitization-v1.json` (18 closed-list rules).
+`docs/contracts/sage-d04-05-seller-sanitization-v1.json` (24 closed-list rules: 23 hard_block + 1 ui_warning).
 
 Design invariants:
 1. Exact sequence: (rule_id, pattern, ignorecase) sequence must strictly match
@@ -42,7 +42,14 @@ EXPECTED_RULE_SEQUENCE: tuple[str, ...] = (
     "RULE-INTERNAL-SOURCE-REPO",
     "RULE-CLEANROOM-RED-SOURCE",
     "RULE-REAL-ASIN-LITERAL",
+    "RULE-OFFICIAL-REVIEW-ID",
+    "RULE-INTERNAL-FLOW-ID",
+    "RULE-MGT-SKILL-SLOT-ID",
+    "RULE-SOURCE-CATALOG-ID",
+    "RULE-INTERNAL-COST-MICROS",
+    "RULE-INTERNAL-PROTOCOL-JARGON",
 )
+VALID_SEVERITIES: frozenset[str] = frozenset({"hard_block", "ui_warning"})
 
 
 class SanitizationContractDriftError(RuntimeError):
@@ -54,7 +61,7 @@ class SellerSanitizer:
         self.mirror_path = mirror_path
         self.rules = self._load_and_verify_rules()
 
-    def _load_and_verify_rules(self) -> list[tuple[str, re.Pattern[str], str]]:
+    def _load_and_verify_rules(self) -> list[tuple[str, re.Pattern[str], str, str]]:
         if not self.mirror_path.is_file():
             raise SanitizationContractDriftError(f"Missing sanitization rules mirror: {self.mirror_path}")
 
@@ -66,13 +73,16 @@ class SellerSanitizer:
                 f"Rule count mismatch: expected {len(EXPECTED_RULE_SEQUENCE)}, got {len(raw_rules)}"
             )
 
-        compiled_rules: list[tuple[str, re.Pattern[str], str]] = []
+        compiled_rules: list[tuple[str, re.Pattern[str], str, str]] = []
         for i, r in enumerate(raw_rules):
             rid = r.get("rule_id", "")
             if rid != EXPECTED_RULE_SEQUENCE[i]:
                 raise SanitizationContractDriftError(
                     f"Rule sequence mismatch at index {i}: expected {EXPECTED_RULE_SEQUENCE[i]}, got {rid}"
                 )
+            severity = str(r.get("severity", "hard_block"))
+            if severity not in VALID_SEVERITIES:
+                raise SanitizationContractDriftError(f"Invalid severity in {rid}: {severity!r}")
             pattern_str = r.get("pattern", "")
             flags_str = r.get("flags", "")
             flags = re.IGNORECASE if "i" in flags_str else 0
@@ -80,18 +90,19 @@ class SellerSanitizer:
                 pattern = re.compile(pattern_str, flags)
             except re.error as exc:
                 raise SanitizationContractDriftError(f"Invalid pattern in {rid}: {exc}") from exc
-            compiled_rules.append((rid, pattern, r.get("replacement_guidance", "")))
+            compiled_rules.append((rid, pattern, r.get("replacement_guidance", ""), severity))
 
         return compiled_rules
 
     def scan_text(self, text: str) -> list[dict[str, Any]]:
-        """Return list of matched violations in text."""
+        """Return list of matched violations in text (includes both hard_block and ui_warning)."""
         hits: list[dict[str, Any]] = []
-        for rid, pattern, _ in self.rules:
+        for rid, pattern, _, severity in self.rules:
             for m in pattern.finditer(text):
                 hits.append(
                     {
                         "rule_id": rid,
+                        "severity": severity,
                         "matched": m.group(0),
                         "start": m.start(),
                         "end": m.end(),
@@ -100,9 +111,11 @@ class SellerSanitizer:
         return hits
 
     def sanitize_text(self, text: str) -> str:
-        """Apply closed-list rule replacements to sanitize text."""
+        """Apply closed-list hard_block replacements; ui_warning rules are advisory-only."""
         sanitized = text
-        for rid, pattern, _ in self.rules:
+        for rid, pattern, _, severity in self.rules:
+            if severity == "ui_warning":
+                continue
             if rid in ("RULE-SPECIALIST-SEAT-ID", "RULE-MANAGEMENT-SEAT-ID"):
                 # Strip internal seat IDs cleanly
                 sanitized = pattern.sub("", sanitized)

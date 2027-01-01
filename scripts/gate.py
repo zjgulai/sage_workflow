@@ -127,6 +127,7 @@ def build_steps(
         ("s5-contract-coverage-check", [py, "scripts/upgrade_s5_contracts.py", "--check"], repo_root, None),
         ("xpert-exam-packs-check", [py, "scripts/build_xpert_exam_packs.py", "--check"], repo_root, None),
         ("soul-contracts-pin-check", [py, "scripts/check_soul_contracts_pin.py"], repo_root, None),
+        ("seller-sanitization-rules-check", [py, "scripts/sync_seller_sanitization_rules.py", "--check"], repo_root, None),
         ("soul-capability-reference-check", [py, "scripts/sync_soul_capability_reference.py", "--check"], repo_root, None),
         ("capability-supply-map-check", [py, "scripts/sync_capability_supply_map.py", "--check"], repo_root / "layout", None),
         ("docs-scale-consistency", [py, "scripts/sync_docs_scale.py", "--check"], repo_root, None),

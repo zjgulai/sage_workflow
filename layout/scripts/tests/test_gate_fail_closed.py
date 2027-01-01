@@ -27,6 +27,7 @@ UNCONDITIONAL = [
     "s5-contract-coverage-check",
     "xpert-exam-packs-check",
     "soul-contracts-pin-check",
+    "seller-sanitization-rules-check",
     "soul-capability-reference-check",
     "capability-supply-map-check",
     "docs-scale-consistency",
@@ -61,7 +62,14 @@ class TestGateFailClosed(unittest.TestCase):
 
 
 class TestSoulContractsPin(unittest.TestCase):
-    def _make_soul(self, root: Path) -> Path:
+    def _make_soul(
+        self,
+        root: Path,
+        *,
+        pin_format: str = "sage-contracts-pin-v1",
+        contract_epoch: str | None = None,
+        compatibility_matrix_ref: str | None = None,
+    ) -> Path:
         cdir = root / "docs" / "contracts"
         (cdir / "bindings").mkdir(parents=True)
         (cdir / "README.md").write_text("not locked\n")
@@ -71,9 +79,12 @@ class TestSoulContractsPin(unittest.TestCase):
             {"file": "docs/contracts/a.schema.json", "kind": "schema", "sha256": pin_repin.sha256_file(cdir / "a.schema.json")},
             {"file": "docs/contracts/bindings/b.v1.json", "kind": "binding", "sha256": pin_repin.sha256_file(cdir / "bindings" / "b.v1.json")},
         ]
-        (cdir / "contracts-pin.json").write_text(
-            json.dumps({"pin_format": "sage-contracts-pin-v1", "generated_at": "x", "contracts": contracts}) + "\n"
-        )
+        pin_doc: dict[str, object] = {"pin_format": pin_format, "generated_at": "x", "contracts": contracts}
+        if contract_epoch is not None:
+            pin_doc["contract_epoch"] = contract_epoch
+        if compatibility_matrix_ref is not None:
+            pin_doc["compatibility_matrix_ref"] = compatibility_matrix_ref
+        (cdir / "contracts-pin.json").write_text(json.dumps(pin_doc) + "\n")
         return root
 
     def test_repin_then_check_green(self) -> None:
@@ -81,6 +92,31 @@ class TestSoulContractsPin(unittest.TestCase):
             soul = self._make_soul(Path(td) / "soul")
             out = Path(td) / "contracts-pin.json"
             self.assertEqual(pin_repin.repin(soul, out), [])
+            rc, msgs = pin_check.check(out)
+            self.assertEqual(rc, 0, msgs)
+            self.assertTrue(any("2 pinned" in m for m in msgs))
+
+    def test_repin_v1_1_preserves_epoch_and_relative_path(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            soul = self._make_soul(
+                Path(td) / "soul",
+                pin_format="sage-contracts-pin-v1.1",
+                contract_epoch="1.6",
+                compatibility_matrix_ref="docs/contracts/registries/sage-compatibility-matrix-v1.json",
+            )
+            out = Path(td) / "contracts-pin.json"
+            self.assertEqual(pin_repin.repin(soul, out), [])
+            raw = out.read_text(encoding="utf-8")
+            self.assertNotIn("/" + "Users" + "/", raw)
+            pin_doc = json.loads(raw)
+            self.assertEqual(pin_doc["pin_format"], "sage-contracts-pin-v1.1")
+            self.assertEqual(pin_doc["contract_epoch"], "1.6")
+            self.assertEqual(
+                pin_doc["compatibility_matrix_ref"],
+                "docs/contracts/registries/sage-compatibility-matrix-v1.json",
+            )
+            self.assertEqual(pin_doc["soul_repo"], "Sage-Native-soul")
+            self.assertEqual(pin_doc["soul_repo_path"], "soul")
             rc, msgs = pin_check.check(out)
             self.assertEqual(rc, 0, msgs)
             self.assertTrue(any("2 pinned" in m for m in msgs))

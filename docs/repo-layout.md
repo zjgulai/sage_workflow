@@ -46,7 +46,7 @@ source: human+ai
 
 `workflows_store/` 是面向 Store 远程托管工作流（`workflow_pack.v1`，`engine_interface_version: "mcp-v1"`）的正交编译母厂，与 `skills/`（259）、`presets/workflows.json`（8 预设）及 `layout/` 派生台账保持完全隔离：
 
-- **目录结构**：`_schemas/` 存放离线 Draft 2020-12 元模型与保留 slug 互斥锁（`store_852_reserved_slugs.json`）及 D04-05 24 规则只读镜像；`_shared/` 存放离线校验、净室扫描、交付视图守卫与 GT 确定性冒烟执行器；每个 `<slug>/` 目录包含 5 个声明式 JSON 源文件（`meta.json`、`workflow_ir.json`、`input.schema.json`、`output.schema.json`、`view_template.json`）及仅限仓内评测的 `golden_eval/`。
+- **目录结构**：`_schemas/` 存放离线 Draft 2020-12 元模型与保留 slug 互斥锁（`store_852_reserved_slugs.json`），D04-05 24 规则只读镜像统一复用仓内唯一规范镜像 `layout/soul_seller_sanitization_rules.v1.json`（由 `scripts/sync_seller_sanitization_rules.py --check` 对齐 `contracts-pin.json`，不在 `_schemas/` 双写副本）；`_shared/` 存放离线校验、净室扫描、交付视图守卫与 GT 确定性冒烟执行器；每个 `<slug>/` 目录包含 5 个声明式 JSON 源文件（`meta.json`、`workflow_ir.json`、`input.schema.json`、`output.schema.json`、`view_template.json`）及仅限仓内评测的 `golden_eval/`。
 - **编译剥离与防漂移**：`scripts/compile_store_workflow_pack.py` 将 5 文件净室包确定性编译到 `workflows_store/_dist/<slug>/` 并生成 `manifest.json`，**物理剥离 `golden_eval/` 与任何多余文件**；`_dist/` 禁止手改，由 `scripts/verify_store_workflow_pack.py --all --check-dist` 在 `scripts/gate.py` 中无条件校验 V1..V5 门禁与字节级一致性。
 - **Slug 互斥锁**：任何新工作流 `slug`（`<= 40` 字符）不得与 Store 852 技能、本地 `skills/`、8 个旧版 Store 工作流、8 个本地预设工作流或显式缺口保留项冲突。
 

@@ -9,7 +9,7 @@ Extracts:
 3. 53 standard specialist seats (3 MGT + 50 AGT).
 4. First-chain 3 seats / 9 duty slots from capability-binding.v1.json.
 5. Cold-start bundles required seat counts [5, 5, 6].
-6. 18 seller sanitization rules.
+6. 24 seller sanitization rules.
 
 Generates:
    layout/soul_capability_reference.v1.json
@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SOUL_ROOT = Path("/Users/pray/project/Sage_hub/Sage-Native-soul")
+DEFAULT_SOUL_ROOT = REPO_ROOT.parent / "Sage-Native-soul"
 OUT_PATH = REPO_ROOT / "layout" / "soul_capability_reference.v1.json"
 
 

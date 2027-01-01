@@ -120,7 +120,7 @@ def prepare_pack_artifacts(
     schemas_dir = repo_root / "workflows_store" / "_schemas"
     meta_schema = _load_json(schemas_dir / "workflow_pack.meta.v1.schema.json")
     ir_schema = _load_json(schemas_dir / "workflow_ir.v1.schema.json")
-    d04_05_mirror = schemas_dir / "d04_05_rules_24.json"
+    d04_05_mirror = repo_root / "layout" / "soul_seller_sanitization_rules.v1.json"
 
     errors: list[str] = []
     errors.extend(validate_instance_202012(meta_schema, compiled_meta, label="meta.json"))

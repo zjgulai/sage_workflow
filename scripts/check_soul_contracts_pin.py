@@ -32,7 +32,10 @@ def check(pin_path: Path, soul_root_override: str | None = None) -> tuple[int, l
     if not pin_path.is_file():
         return 1, [f"missing pin file: {pin_path}"]
     pin = json.loads(pin_path.read_text(encoding="utf-8"))
-    soul_root = Path(soul_root_override or pin.get("soul_repo_path", ""))
+    raw_path = soul_root_override or pin.get("soul_repo_path", "")
+    soul_root = Path(raw_path)
+    if not soul_root_override and raw_path and not soul_root.is_absolute():
+        soul_root = (pin_path.resolve().parent / soul_root).resolve()
     contracts_dir = soul_root / "docs" / "contracts"
     if not contracts_dir.is_dir():
         return 0, [f"SKIP: soul contracts dir not found at {contracts_dir} (本地无 soul checkout 时显式跳过)"]

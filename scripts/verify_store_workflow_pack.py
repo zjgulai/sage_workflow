@@ -193,7 +193,7 @@ def verify_pack(
     """Run fail-closed V1..V5 gates on a single store workflow pack."""
     results: dict[str, list[str]] = {"V1": [], "V2": [], "V3": [], "V4": [], "V5": []}
     schemas_dir = repo_root / "workflows_store" / "_schemas"
-    d04_05_mirror = schemas_dir / "d04_05_rules_24.json"
+    d04_05_mirror = repo_root / "layout" / "soul_seller_sanitization_rules.v1.json"
 
     results["V1"].extend(verify_d04_05_mirror_self_test(mirror_path=d04_05_mirror))
 

@@ -9,7 +9,7 @@ from typing import Any
 
 from workflows_store._shared.schema_202012 import escape_json_pointer_token
 
-D04_05_MIRROR_PATH = Path(__file__).resolve().parents[1] / "_schemas" / "d04_05_rules_24.json"
+D04_05_MIRROR_PATH = Path(__file__).resolve().parents[2] / "layout" / "soul_seller_sanitization_rules.v1.json"
 _RULES_CACHE: dict[tuple[str, int, int], list[tuple[str, re.Pattern[str], str]]] = {}
 
 

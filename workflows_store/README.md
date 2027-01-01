@@ -10,8 +10,8 @@ It is strictly decoupled from local runtime surfaces (`skills/**`, `presets/work
   - `workflow_pack.meta.v1.schema.json` — Pack metadata contract (23 required root keys, specialist seat bounds `AGT-001..050`, locked calculator subset, SHA-256 digests).
   - `workflow_ir.v1.schema.json` — 6-stage deterministic pipeline contract (`input_gate` -> `sanitization` -> `deterministic_compute` -> `expert_reasoning` -> `cleanroom_honesty_gate` -> `deliverable_packager`).
   - `deliverable_view.v1.schema.json` — Closed 8-block view template contract (`verdict_banner`, `kpi_strip`, `data_table`, `chart_spec`, `action_board`, `diff_panel`, `evidence_passport`, `file_downloads`) with RFC 6901 pointer validation and mandatory non-dismissible `evidence_passport`.
-  - `d04_05_rules_24.json` — Read-only mirror of `Sage-Native-soul/docs/contracts/sage-d04-05-seller-sanitization-v1.json` (24 rules, 15 clean samples, 24 blocked samples) with exact `source_sha256`.
   - `store_852_reserved_slugs.json` — Global slug mutex lock snapshot (850 Store skill packs + 8 legacy Store workflows + 1 explicit gap workflow + 8 local preset workflow IDs).
+  - *(D04-05 24-rule cleanroom mirror is unified at the single canonical mirror `layout/soul_seller_sanitization_rules.v1.json`, synced and verified against `contracts-pin.json` by `scripts/sync_seller_sanitization_rules.py`.)*
 - `workflows_store/_shared/` — Reusable offline validation, dual-layer cleanroom scanning, deliverable view guard, and golden-test smoke runner modules.
 - `workflows_store/<slug>/` — Source directory for each Store workflow pack.
 - `workflows_store/_dist/` — Deterministic cleanroom distribution output emitted by the compiler.
