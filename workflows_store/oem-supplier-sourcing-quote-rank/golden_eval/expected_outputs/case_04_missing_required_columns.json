@@ -1,0 +1,30 @@
+{
+  "schema_version": "oem_supplier_sourcing_quote_rank.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "阶梯报价表缺失关税与模具摊销 2 项必填列，已中止到岸价核算并全额释放本次额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "moq_tiered_quote_table.duty_tariff_unit_base",
+    "moq_tiered_quote_table.tooling_amort_unit_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "候选工厂 1 家、报价 1 档（缺少 2 项必填到岸成本列，未进入算子计算）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁检测到缺失关税或模具摊销字段后立即拦截，严禁以出厂价直接替代完整到岸价排序。",
+    "data_completeness_zh": "supplier_capability_table 完整；moq_tiered_quote_table 缺失 moq_tiered_quote_table.duty_tariff_unit_base 与 moq_tiered_quote_table.tooling_amort_unit_base。",
+    "abstention_boundaries_zh": "缺失单件关税与模具摊销无法闭合到岸价模型；本次运行按拒答终止并执行零扣费额度释放。",
+    "input_snapshot_sha256": "33bfab2aeaea003ac02b31b23598464280f8f55c32e6fee648ab3481ce153305"
+  },
+  "download_files": {
+    "workbook_filename": "case_04_missing_input_template.xlsx",
+    "report_filename": "case_04_missing_input_report.md",
+    "result_json_filename": "case_04_missing_input_result.json"
+  }
+}

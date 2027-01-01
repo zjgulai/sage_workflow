@@ -14,6 +14,10 @@ from workflows_store._shared.gt_growth_merch_assertions import (
     WF3_GROWTH_MERCH_SLUGS,
     verify_growth_merch_positive_math,
 )
+from workflows_store._shared.gt_sourcing_3pl_assertions import (
+    WF4_SOURCING_3PL_SLUGS,
+    verify_sourcing_3pl_positive_math,
+)
 from workflows_store._shared.schema_202012 import resolve_json_pointer, validate_instance_202012
 
 _Q2 = Decimal("0.01")
@@ -243,6 +247,8 @@ def run_gt_smoke(
                 _verify_positive_math(cid, inputs, expected, errors)
             elif pack_dir.name in WF3_GROWTH_MERCH_SLUGS:
                 verify_growth_merch_positive_math(pack_dir.name, cid, inputs, expected, errors)
+            elif pack_dir.name in WF4_SOURCING_3PL_SLUGS:
+                verify_sourcing_3pl_positive_math(pack_dir.name, cid, inputs, expected, errors)
             else:
                 verify_domain_positive_math(pack_dir.name, cid, inputs, expected, errors)
             _eval_criteria(cid, "positive", expected, criteria, errors)

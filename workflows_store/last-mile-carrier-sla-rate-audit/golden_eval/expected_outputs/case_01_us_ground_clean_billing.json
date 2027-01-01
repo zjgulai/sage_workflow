@@ -1,0 +1,160 @@
+{
+  "schema_version": "last_mile_carrier_sla_rate_audit.output.v1",
+  "verdict": "CARRIER_BILLING_CLEAN",
+  "headline_zh": "2026-10 考评 3000 票尾程包裹（综合准时率 96.60%、破损率 0.33%），核对 3 票抽样账单检出 0 票多收、净差额 0.00 USD，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_parcels_audited": 3000,
+      "blended_otd_rate_pct": "96.60",
+      "blended_damage_rate_pct": "0.33",
+      "total_billed_charge_base": "41.10",
+      "total_audited_charge_base": "41.10",
+      "total_overbilling_variance_base": "0.00",
+      "overbilled_parcel_count": 0,
+      "carrier_audit_closure_delta": "0.00"
+    },
+    "audit_diff_pairs": [
+      {
+        "pair_label_zh": "账单实收总额 vs 合约核验应收总额",
+        "left_amount": "41.10",
+        "right_amount": "41.10",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "综合准时率 vs 破损率（百分点）",
+        "left_amount": "96.60",
+        "right_amount": "0.33",
+        "delta_amount": "96.27"
+      }
+    ],
+    "carrier_otd_series": [
+      {
+        "lane_label": "UPS-Zone-2-4",
+        "otd_rate_pct": "97.00"
+      },
+      {
+        "lane_label": "FEDEX-Zone-2-4",
+        "otd_rate_pct": "96.63"
+      },
+      {
+        "lane_label": "USPS-Zone-1-5",
+        "otd_rate_pct": "96.00"
+      }
+    ],
+    "carrier_sla_rows": [
+      {
+        "carrier_code": "UPS",
+        "service_level": "Ground Commercial",
+        "lane_zone": "Zone-2-4",
+        "total_parcels": 1200,
+        "on_time_parcels": 1164,
+        "damaged_parcels": 4,
+        "otd_rate_pct": "97.00",
+        "damage_rate_pct": "0.33",
+        "rate_rank_tier_zh": "优选档"
+      },
+      {
+        "carrier_code": "FEDEX",
+        "service_level": "Home Delivery",
+        "lane_zone": "Zone-2-4",
+        "total_parcels": 950,
+        "on_time_parcels": 918,
+        "damaged_parcels": 3,
+        "otd_rate_pct": "96.63",
+        "damage_rate_pct": "0.32",
+        "rate_rank_tier_zh": "优选档"
+      },
+      {
+        "carrier_code": "USPS",
+        "service_level": "Ground Advantage",
+        "lane_zone": "Zone-1-5",
+        "total_parcels": 850,
+        "on_time_parcels": 816,
+        "damaged_parcels": 3,
+        "otd_rate_pct": "96.00",
+        "damage_rate_pct": "0.35",
+        "rate_rank_tier_zh": "优选档"
+      }
+    ],
+    "invoice_audit_rows": [
+      {
+        "parcel_id": "PCL-US-1001",
+        "carrier_code": "UPS",
+        "shipping_zone": "Zone-3",
+        "actual_weight_lb": "8.00",
+        "dim_weight_lb": "6.91",
+        "billable_weight_lb": "8.00",
+        "audited_base_freight_base": "9.20",
+        "expected_fuel_surcharge_base": "1.40",
+        "expected_residential_surcharge_base": "4.50",
+        "audited_total_charge_base": "15.10",
+        "billed_total_charge_base": "15.10",
+        "surcharge_audit_variance_base": "0.00",
+        "is_overbilled": false,
+        "audit_flag_zh": "账单一致"
+      },
+      {
+        "parcel_id": "PCL-US-1002",
+        "carrier_code": "FEDEX",
+        "shipping_zone": "Zone-4",
+        "actual_weight_lb": "6.50",
+        "dim_weight_lb": "13.81",
+        "billable_weight_lb": "13.81",
+        "audited_base_freight_base": "14.50",
+        "expected_fuel_surcharge_base": "2.10",
+        "expected_residential_surcharge_base": "4.80",
+        "audited_total_charge_base": "21.40",
+        "billed_total_charge_base": "21.40",
+        "surcharge_audit_variance_base": "0.00",
+        "is_overbilled": false,
+        "audit_flag_zh": "账单一致"
+      },
+      {
+        "parcel_id": "PCL-US-1003",
+        "carrier_code": "USPS",
+        "shipping_zone": "Zone-2",
+        "actual_weight_lb": "3.20",
+        "dim_weight_lb": "2.89",
+        "billable_weight_lb": "3.20",
+        "audited_base_freight_base": "4.00",
+        "expected_fuel_surcharge_base": "0.60",
+        "expected_residential_surcharge_base": "0.00",
+        "audited_total_charge_base": "4.60",
+        "billed_total_charge_base": "4.60",
+        "surcharge_audit_variance_base": "0.00",
+        "is_overbilled": false,
+        "audit_flag_zh": "账单一致"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "当前 UPS/FedEx/USPS 账单与合约系数一致，建议按季度复核住宅派送附加费阶梯折扣。",
+        "owner_role_zh": "尾程物流采购经理",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "承运商线路 3 条（共 3000 票）、抽样账单复算 3 票（区域 US-GROUND）",
+    "period_window": "2026-10",
+    "methodology_zh": "按线路汇总准时率与破损率并加权计算综合指标；逐票按长宽高除以材积系数取实重与材积重较大值，加总合约基础运费、燃油与住宅附加费核对账单多收差额。",
+    "data_completeness_zh": "carrier_sla_lane_table 与 parcel_invoice_audit_table 必填列完整，账单核对恒等式闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出只读承运商考评与账单争议核对底稿，不直接向承运商门户提交理赔工单或自动更改仓内打单承运商权重。",
+    "input_snapshot_sha256": "ff2eaad1af15d529db0077ef8aaacec3d41c08ba18e4e937b3652b54b79e6ed8"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_us_ground_clean_billing_carrier_audit.xlsx",
+    "report_filename": "202610_case_01_us_ground_clean_billing_carrier_audit_report.md",
+    "result_json_filename": "202610_case_01_us_ground_clean_billing_carrier_audit_result.json"
+  }
+}

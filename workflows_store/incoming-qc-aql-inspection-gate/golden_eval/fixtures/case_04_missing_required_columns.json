@@ -1,0 +1,63 @@
+{
+  "case_id": "case_04_missing_required_columns",
+  "description_zh": "负向门禁样例：aql_lot_inspection_table 缺失 Ac/Re 与致命缺陷列触发零扣费拒答。",
+  "inputs": {
+    "inspection_period": "2026-12",
+    "destination_market": "US",
+    "inspection_standard": "ISO 2859-1 General Level II",
+    "aql_lot_inspection_table": {
+      "file_id": "tbl_aql_919_04_missing",
+      "format": "csv",
+      "filename": "202612_aql_missing.csv",
+      "columns": [
+        "lot_id",
+        "sku_code",
+        "inspection_level",
+        "lot_size_units",
+        "sample_size_units",
+        "aql_minor_ac",
+        "aql_minor_re",
+        "major_defects",
+        "minor_defects"
+      ],
+      "rows": [
+        {
+          "lot_id": "LOT-401",
+          "sku_code": "SKU-MUG-401",
+          "inspection_level": "G-II-H",
+          "lot_size_units": 500,
+          "sample_size_units": 50,
+          "aql_minor_ac": 5,
+          "aql_minor_re": 6,
+          "major_defects": 1,
+          "minor_defects": 1
+        }
+      ]
+    },
+    "lab_spec_tolerance_table": {
+      "file_id": "tbl_lab_919_04",
+      "format": "csv",
+      "filename": "202612_lab.csv",
+      "columns": [
+        "spec_id",
+        "parameter_name_zh",
+        "unit_label",
+        "measured_value",
+        "lower_spec_limit",
+        "upper_spec_limit",
+        "spec_weight"
+      ],
+      "rows": [
+        {
+          "spec_id": "LAB-401",
+          "parameter_name_zh": "重量公差",
+          "unit_label": "g",
+          "measured_value": "250.00",
+          "lower_spec_limit": "245.00",
+          "upper_spec_limit": "255.00",
+          "spec_weight": "1.00"
+        }
+      ]
+    }
+  }
+}

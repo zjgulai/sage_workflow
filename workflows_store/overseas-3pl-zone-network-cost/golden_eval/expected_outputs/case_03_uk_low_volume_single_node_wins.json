@@ -1,0 +1,127 @@
+{
+  "schema_version": "overseas_3pl_zone_network_cost.output.v1",
+  "verdict": "SINGLE_NODE_PREFERRED",
+  "headline_zh": "2026-11 测算 580 笔订单与 2 个海外仓节点：尾程毛节省 756.00 GBP，扣除仓储及拖车 3225.00 GBP 后净节省 -2469.00 GBP，加权妥投 1.82 天，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "total_order_count": 580,
+      "active_warehouse_count": 2,
+      "single_node_shipping_total_base": "3728.00",
+      "multi_node_shipping_total_base": "2972.00",
+      "gross_shipping_savings_base": "756.00",
+      "total_storage_and_drayage_base": "3225.00",
+      "multi_node_total_network_cost_base": "6197.00",
+      "net_network_savings_base": "-2469.00",
+      "weighted_avg_transit_days": "1.82",
+      "network_cost_closure_delta": "0.00"
+    },
+    "network_cost_diff_pairs": [
+      {
+        "pair_label_zh": "单仓基准尾程运费 vs 多仓尾程运费",
+        "left_amount": "3728.00",
+        "right_amount": "2972.00",
+        "delta_amount": "756.00"
+      },
+      {
+        "pair_label_zh": "单仓基准尾程运费 vs 多仓总网络成本",
+        "left_amount": "3728.00",
+        "right_amount": "6197.00",
+        "delta_amount": "-2469.00"
+      },
+      {
+        "pair_label_zh": "毛运费节省 vs 仓储与拖车固定开销",
+        "left_amount": "756.00",
+        "right_amount": "3225.00",
+        "delta_amount": "-2469.00"
+      }
+    ],
+    "zone_savings_series": [
+      {
+        "zone_cluster_id": "POST-UK-SOUTH",
+        "zone_shipping_savings_base": "288.00"
+      },
+      {
+        "zone_cluster_id": "POST-UK-NORTH",
+        "zone_shipping_savings_base": "468.00"
+      }
+    ],
+    "zone_allocation_rows": [
+      {
+        "zone_cluster_id": "POST-UK-SOUTH",
+        "destination_region": "Greater London & South East",
+        "assigned_warehouse_node": "UK-FXT-3PL",
+        "shipping_zone": "Zone-1",
+        "order_count": 320,
+        "single_node_ship_cost_per_order_base": "5.80",
+        "multi_node_ship_cost_per_order_base": "4.90",
+        "transit_days_multi_node": "1.60",
+        "single_node_zone_ship_total_base": "1856.00",
+        "multi_node_zone_ship_total_base": "1568.00",
+        "zone_shipping_savings_base": "288.00"
+      },
+      {
+        "zone_cluster_id": "POST-UK-NORTH",
+        "destination_region": "Midlands & Scotland",
+        "assigned_warehouse_node": "UK-MAN-3PL",
+        "shipping_zone": "Zone-2",
+        "order_count": 260,
+        "single_node_ship_cost_per_order_base": "7.20",
+        "multi_node_ship_cost_per_order_base": "5.40",
+        "transit_days_multi_node": "2.10",
+        "single_node_zone_ship_total_base": "1872.00",
+        "multi_node_zone_ship_total_base": "1404.00",
+        "zone_shipping_savings_base": "468.00"
+      }
+    ],
+    "warehouse_cost_rows": [
+      {
+        "warehouse_node": "UK-FXT-3PL",
+        "region_hub": "Felixstowe UK",
+        "pallet_slots": 45,
+        "monthly_storage_rate_per_pallet_base": "21.00",
+        "monthly_storage_cost_base": "945.00",
+        "inbound_drayage_fixed_base": "780.00",
+        "node_fixed_and_storage_total_base": "1725.00"
+      },
+      {
+        "warehouse_node": "UK-MAN-3PL",
+        "region_hub": "Manchester UK",
+        "pallet_slots": 40,
+        "monthly_storage_rate_per_pallet_base": "19.50",
+        "monthly_storage_cost_base": "780.00",
+        "inbound_drayage_fixed_base": "720.00",
+        "node_fixed_and_storage_total_base": "1500.00"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "英国站当前单量不足以摊薄双仓固定仓储与拖车开销，建议暂缓开设第二海外仓并维持单仓集中履约。",
+        "owner_role_zh": "海外仓网络规划负责人",
+        "expected_impact_base": "2469.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "邮编分区聚类 2 组（共 580 单）、海外仓节点 2 个（区域 UK-2HUB）",
+    "period_window": "2026-11",
+    "methodology_zh": "基于邮编分区聚类订单量计算单仓与多仓尾程运费差额，叠加各仓托盘月租与固定拖车费用核算净网络节省，并按订单量加权计算多仓平均妥投天数。",
+    "data_completeness_zh": "zip_zone_demand_table 与 warehouse_node_cost_table 全部必填列齐全，成本恒等式闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出只读分仓成本与时效测算建议，不自动签署海外仓合同、不修改外部承运商路由亦不下发头程分拨指令。",
+    "input_snapshot_sha256": "42891954d4e36d7a446959ad7029d19b6bab1606c7b55b42e7ccd7c7d48ab504"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_03_uk_low_volume_single_node_wins_3pl_network_cost.xlsx",
+    "report_filename": "202611_case_03_uk_low_volume_single_node_wins_3pl_network_report.md",
+    "result_json_filename": "202611_case_03_uk_low_volume_single_node_wins_3pl_network_result.json"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "case_id": "case_03_uk_low_volume_single_node_wins",
+  "description_zh": "英国低单量双仓分仓测算（580 单），固定拖车与双仓托盘租金大于尾程分区运费节省，单仓集中履约更优。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-11",
+    "brand_alias": "Thames Craft Living",
+    "network_region": "UK-2HUB",
+    "zip_zone_demand_table": {
+      "file_id": "tbl_zip_c3",
+      "format": "csv",
+      "filename": "202611_uk_postcode_demand.csv",
+      "columns": [
+        "zone_cluster_id",
+        "destination_region",
+        "assigned_warehouse_node",
+        "shipping_zone",
+        "order_count",
+        "single_node_ship_cost_per_order_base",
+        "multi_node_ship_cost_per_order_base",
+        "transit_days_multi_node"
+      ],
+      "rows": [
+        {
+          "zone_cluster_id": "POST-UK-SOUTH",
+          "destination_region": "Greater London & South East",
+          "assigned_warehouse_node": "UK-FXT-3PL",
+          "shipping_zone": "Zone-1",
+          "order_count": 320,
+          "single_node_ship_cost_per_order_base": "5.80",
+          "multi_node_ship_cost_per_order_base": "4.90",
+          "transit_days_multi_node": "1.60"
+        },
+        {
+          "zone_cluster_id": "POST-UK-NORTH",
+          "destination_region": "Midlands & Scotland",
+          "assigned_warehouse_node": "UK-MAN-3PL",
+          "shipping_zone": "Zone-2",
+          "order_count": 260,
+          "single_node_ship_cost_per_order_base": "7.20",
+          "multi_node_ship_cost_per_order_base": "5.40",
+          "transit_days_multi_node": "2.10"
+        }
+      ]
+    },
+    "warehouse_node_cost_table": {
+      "file_id": "tbl_wh_c3",
+      "format": "csv",
+      "filename": "202611_uk_3pl_nodes.csv",
+      "columns": [
+        "warehouse_node",
+        "region_hub",
+        "pallet_slots",
+        "monthly_storage_rate_per_pallet_base",
+        "inbound_drayage_fixed_base"
+      ],
+      "rows": [
+        {
+          "warehouse_node": "UK-FXT-3PL",
+          "region_hub": "Felixstowe UK",
+          "pallet_slots": 45,
+          "monthly_storage_rate_per_pallet_base": "21.00",
+          "inbound_drayage_fixed_base": "780.00"
+        },
+        {
+          "warehouse_node": "UK-MAN-3PL",
+          "region_hub": "Manchester UK",
+          "pallet_slots": 40,
+          "monthly_storage_rate_per_pallet_base": "19.50",
+          "inbound_drayage_fixed_base": "720.00"
+        }
+      ]
+    }
+  }
+}

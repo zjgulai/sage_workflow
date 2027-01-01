@@ -1,0 +1,124 @@
+{
+  "case_id": "case_01_aql_pass_release",
+  "description_zh": "多批次 ISO 2859-1 AQL 抽检允收且实验室公差 100% 合格。",
+  "inputs": {
+    "inspection_period": "2026-10",
+    "destination_market": "US",
+    "inspection_standard": "ISO 2859-1 General Level II",
+    "aql_lot_inspection_table": {
+      "file_id": "tbl_aql_919_01",
+      "format": "csv",
+      "filename": "202610_aql_lots_pass.csv",
+      "columns": [
+        "lot_id",
+        "sku_code",
+        "inspection_level",
+        "lot_size_units",
+        "sample_size_units",
+        "aql_major_ac",
+        "aql_major_re",
+        "aql_minor_ac",
+        "aql_minor_re",
+        "critical_defects",
+        "major_defects",
+        "minor_defects"
+      ],
+      "rows": [
+        {
+          "lot_id": "LOT-101",
+          "sku_code": "SKU-MUG-301",
+          "inspection_level": "G-II-J",
+          "lot_size_units": 1200,
+          "sample_size_units": 80,
+          "aql_major_ac": 5,
+          "aql_major_re": 6,
+          "aql_minor_ac": 7,
+          "aql_minor_re": 8,
+          "critical_defects": 0,
+          "major_defects": 1,
+          "minor_defects": 2
+        },
+        {
+          "lot_id": "LOT-102",
+          "sku_code": "SKU-MUG-302",
+          "inspection_level": "G-II-K",
+          "lot_size_units": 3200,
+          "sample_size_units": 125,
+          "aql_major_ac": 7,
+          "aql_major_re": 8,
+          "aql_minor_ac": 10,
+          "aql_minor_re": 11,
+          "critical_defects": 0,
+          "major_defects": 2,
+          "minor_defects": 3
+        },
+        {
+          "lot_id": "LOT-103",
+          "sku_code": "SKU-MUG-303",
+          "inspection_level": "G-II-L",
+          "lot_size_units": 5000,
+          "sample_size_units": 200,
+          "aql_major_ac": 10,
+          "aql_major_re": 11,
+          "aql_minor_ac": 14,
+          "aql_minor_re": 15,
+          "critical_defects": 0,
+          "major_defects": 1,
+          "minor_defects": 2
+        }
+      ]
+    },
+    "lab_spec_tolerance_table": {
+      "file_id": "tbl_lab_919_01",
+      "format": "csv",
+      "filename": "202610_lab_specs_pass.csv",
+      "columns": [
+        "spec_id",
+        "parameter_name_zh",
+        "unit_label",
+        "measured_value",
+        "lower_spec_limit",
+        "upper_spec_limit",
+        "spec_weight"
+      ],
+      "rows": [
+        {
+          "spec_id": "LAB-101",
+          "parameter_name_zh": "真空保温 6 小时温降",
+          "unit_label": "degC",
+          "measured_value": "11.20",
+          "lower_spec_limit": "0.00",
+          "upper_spec_limit": "15.00",
+          "spec_weight": "0.35"
+        },
+        {
+          "spec_id": "LAB-102",
+          "parameter_name_zh": "杯盖密封负压测试",
+          "unit_label": "kPa",
+          "measured_value": "42.50",
+          "lower_spec_limit": "35.00",
+          "upper_spec_limit": "55.00",
+          "spec_weight": "0.30"
+        },
+        {
+          "spec_id": "LAB-103",
+          "parameter_name_zh": "杯身外径尺寸公差",
+          "unit_label": "mm",
+          "measured_value": "74.10",
+          "lower_spec_limit": "73.50",
+          "upper_spec_limit": "74.50",
+          "spec_weight": "0.20"
+        },
+        {
+          "spec_id": "LAB-104",
+          "parameter_name_zh": "跌落包装冲击加速度",
+          "unit_label": "G",
+          "measured_value": "48.00",
+          "lower_spec_limit": "0.00",
+          "upper_spec_limit": "60.00",
+          "spec_weight": "0.15"
+        }
+      ]
+    }
+  }
+}

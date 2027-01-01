@@ -1,0 +1,74 @@
+{
+  "case_id": "case_04_missing_required_columns",
+  "description_zh": "负向门禁样例：payment_tco_scenarios_table 缺失 WACC 与基准账期天数触发零扣费拒答。",
+  "inputs": {
+    "base_currency": "USD",
+    "negotiation_period": "2026-12",
+    "program_alias": "Missing WACC Term Column",
+    "bom_should_cost_table": {
+      "file_id": "tbl_bom_918_04",
+      "format": "csv",
+      "filename": "202612_bom.csv",
+      "columns": [
+        "bom_item_id",
+        "component_name",
+        "supplier_quoted_unit_base",
+        "should_cost_unit_base",
+        "annual_volume_units"
+      ],
+      "rows": [
+        {
+          "bom_item_id": "BOM-401",
+          "component_name": "Injection ABS Frame",
+          "supplier_quoted_unit_base": "4.20",
+          "should_cost_unit_base": "3.80",
+          "annual_volume_units": 5000
+        }
+      ]
+    },
+    "payment_tco_scenarios_table": {
+      "file_id": "tbl_tco_918_04_missing",
+      "format": "csv",
+      "filename": "202612_tco_missing.csv",
+      "columns": [
+        "option_id",
+        "payment_term_label",
+        "annual_po_spend_base",
+        "logistics_duty_tco_base",
+        "quality_rework_tco_base",
+        "payment_term_days"
+      ],
+      "rows": [
+        {
+          "option_id": "OPT-401",
+          "payment_term_label": "Net 60",
+          "annual_po_spend_base": "19000.00",
+          "logistics_duty_tco_base": "2400.00",
+          "quality_rework_tco_base": "500.00",
+          "payment_term_days": 60
+        }
+      ]
+    },
+    "contract_clause_audit_table": {
+      "file_id": "tbl_cl_918_04",
+      "format": "csv",
+      "filename": "202612_clauses.csv",
+      "columns": [
+        "clause_id",
+        "clause_topic_zh",
+        "quoted_cap_value_base",
+        "benchmark_cap_value_base",
+        "is_redline_breach"
+      ],
+      "rows": [
+        {
+          "clause_id": "CL-401",
+          "clause_topic_zh": "违约赔付上限",
+          "quoted_cap_value_base": "20000.00",
+          "benchmark_cap_value_base": "20000.00",
+          "is_redline_breach": false
+        }
+      ]
+    }
+  }
+}

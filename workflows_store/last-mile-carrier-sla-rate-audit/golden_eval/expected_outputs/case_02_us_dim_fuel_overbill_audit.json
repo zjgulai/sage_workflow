@@ -1,0 +1,167 @@
+{
+  "schema_version": "last_mile_carrier_sla_rate_audit.output.v1",
+  "verdict": "OVERBILLING_DISPUTE_READY",
+  "headline_zh": "2026-11 考评 2600 票尾程包裹（综合准时率 94.35%、破损率 0.58%），核对 4 票抽样账单检出 3 票多收、净差额 21.94 USD，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_parcels_audited": 2600,
+      "blended_otd_rate_pct": "94.35",
+      "blended_damage_rate_pct": "0.58",
+      "total_billed_charge_base": "146.08",
+      "total_audited_charge_base": "124.14",
+      "total_overbilling_variance_base": "21.94",
+      "overbilled_parcel_count": 3,
+      "carrier_audit_closure_delta": "0.00"
+    },
+    "audit_diff_pairs": [
+      {
+        "pair_label_zh": "账单实收总额 vs 合约核验应收总额",
+        "left_amount": "146.08",
+        "right_amount": "124.14",
+        "delta_amount": "21.94"
+      },
+      {
+        "pair_label_zh": "综合准时率 vs 破损率（百分点）",
+        "left_amount": "94.35",
+        "right_amount": "0.58",
+        "delta_amount": "93.77"
+      }
+    ],
+    "carrier_otd_series": [
+      {
+        "lane_label": "UPS-Zone-5-8",
+        "otd_rate_pct": "94.60"
+      },
+      {
+        "lane_label": "FEDEX-Zone-5-8",
+        "otd_rate_pct": "94.00"
+      }
+    ],
+    "carrier_sla_rows": [
+      {
+        "carrier_code": "UPS",
+        "service_level": "Ground Residential",
+        "lane_zone": "Zone-5-8",
+        "total_parcels": 1500,
+        "on_time_parcels": 1419,
+        "damaged_parcels": 8,
+        "otd_rate_pct": "94.60",
+        "damage_rate_pct": "0.53",
+        "rate_rank_tier_zh": "观察档"
+      },
+      {
+        "carrier_code": "FEDEX",
+        "service_level": "Home Delivery",
+        "lane_zone": "Zone-5-8",
+        "total_parcels": 1100,
+        "on_time_parcels": 1034,
+        "damaged_parcels": 7,
+        "otd_rate_pct": "94.00",
+        "damage_rate_pct": "0.64",
+        "rate_rank_tier_zh": "观察档"
+      }
+    ],
+    "invoice_audit_rows": [
+      {
+        "parcel_id": "PCL-US-2001",
+        "carrier_code": "UPS",
+        "shipping_zone": "Zone-6",
+        "actual_weight_lb": "9.00",
+        "dim_weight_lb": "18.22",
+        "billable_weight_lb": "18.22",
+        "audited_base_freight_base": "21.86",
+        "expected_fuel_surcharge_base": "3.20",
+        "expected_residential_surcharge_base": "5.10",
+        "audited_total_charge_base": "30.16",
+        "billed_total_charge_base": "36.40",
+        "surcharge_audit_variance_base": "6.24",
+        "is_overbilled": true,
+        "audit_flag_zh": "疑似多收"
+      },
+      {
+        "parcel_id": "PCL-US-2002",
+        "carrier_code": "FEDEX",
+        "shipping_zone": "Zone-7",
+        "actual_weight_lb": "11.00",
+        "dim_weight_lb": "21.58",
+        "billable_weight_lb": "21.58",
+        "audited_base_freight_base": "28.05",
+        "expected_fuel_surcharge_base": "4.00",
+        "expected_residential_surcharge_base": "5.30",
+        "audited_total_charge_base": "37.35",
+        "billed_total_charge_base": "44.85",
+        "surcharge_audit_variance_base": "7.50",
+        "is_overbilled": true,
+        "audit_flag_zh": "疑似多收"
+      },
+      {
+        "parcel_id": "PCL-US-2003",
+        "carrier_code": "UPS",
+        "shipping_zone": "Zone-5",
+        "actual_weight_lb": "7.50",
+        "dim_weight_lb": "6.75",
+        "billable_weight_lb": "7.50",
+        "audited_base_freight_base": "8.63",
+        "expected_fuel_surcharge_base": "1.35",
+        "expected_residential_surcharge_base": "4.90",
+        "audited_total_charge_base": "14.88",
+        "billed_total_charge_base": "14.88",
+        "surcharge_audit_variance_base": "0.00",
+        "is_overbilled": false,
+        "audit_flag_zh": "账单一致"
+      },
+      {
+        "parcel_id": "PCL-US-2004",
+        "carrier_code": "FEDEX",
+        "shipping_zone": "Zone-8",
+        "actual_weight_lb": "14.00",
+        "dim_weight_lb": "25.32",
+        "billable_weight_lb": "25.32",
+        "audited_base_freight_base": "31.65",
+        "expected_fuel_surcharge_base": "4.60",
+        "expected_residential_surcharge_base": "5.50",
+        "audited_total_charge_base": "41.75",
+        "billed_total_charge_base": "49.95",
+        "surcharge_audit_variance_base": "8.20",
+        "is_overbilled": true,
+        "audit_flag_zh": "疑似多收"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "针对 PCL-US-2001/2002/2004 三票材积重及住宅附加费多收（合计 21.94 USD），按合约附件整理离线争议凭证提交财务复核。",
+        "owner_role_zh": "物流财务对账专员",
+        "expected_impact_base": "21.94"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "核对大尺寸箱型外箱压缩方案，降低 Zone 7-8 材积重触发频率。",
+        "owner_role_zh": "包装与履约工程师",
+        "expected_impact_base": "15.70"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "承运商线路 2 条（共 2600 票）、抽样账单复算 4 票（区域 US-RESIDENTIAL）",
+    "period_window": "2026-11",
+    "methodology_zh": "按线路汇总准时率与破损率并加权计算综合指标；逐票按长宽高除以材积系数取实重与材积重较大值，加总合约基础运费、燃油与住宅附加费核对账单多收差额。",
+    "data_completeness_zh": "carrier_sla_lane_table 与 parcel_invoice_audit_table 必填列完整，账单核对恒等式闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出只读承运商考评与账单争议核对底稿，不直接向承运商门户提交理赔工单或自动更改仓内打单承运商权重。",
+    "input_snapshot_sha256": "7480bc945a6f29cc22fdd3aa964238771bbd2647c9be842222e8cf46a89ccd98"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_us_dim_fuel_overbill_audit_carrier_audit.xlsx",
+    "report_filename": "202611_case_02_us_dim_fuel_overbill_audit_carrier_audit_report.md",
+    "result_json_filename": "202611_case_02_us_dim_fuel_overbill_audit_carrier_audit_result.json"
+  }
+}

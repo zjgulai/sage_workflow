@@ -1,0 +1,150 @@
+{
+  "schema_version": "oem_should_cost_tco_negotiation.output.v1",
+  "verdict": "PAYMENT_NPV_OPTIMIZABLE",
+  "headline_zh": "T-T 预付账期产生负资金净现值，切换至 L-C 60 或 Net 90 账期可显著压降欧洲线净 TCO 并兑现 25,000.00 EUR 核价降本。",
+  "status_tone": "warning",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "total_annual_quoted_base": "314000.00",
+      "total_annual_should_cost_base": "289000.00",
+      "total_negotiation_savings_base": "25000.00",
+      "total_gross_tco_base": "1009800.00",
+      "total_payment_npv_benefit_base": "4453.77",
+      "total_net_tco_base": "1005346.23",
+      "redline_breach_clause_count": 0,
+      "should_cost_tco_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "供应商年度总报价",
+        "step_kind": "inflow",
+        "amount_base": "314000.00"
+      },
+      {
+        "step_label_zh": "议价压降：Rotomolded HDPE Shell",
+        "step_kind": "deduction",
+        "amount_base": "-17000.00"
+      },
+      {
+        "step_label_zh": "议价压降：PU Foam Insulation Core",
+        "step_kind": "deduction",
+        "amount_base": "-8000.00"
+      },
+      {
+        "step_label_zh": "BOM 核价目标基准",
+        "step_kind": "subtotal",
+        "amount_base": "289000.00"
+      }
+    ],
+    "tco_diff_pairs": [
+      {
+        "pair_label_zh": "年度报价 vs BOM 核价基准",
+        "left_amount": "314000.00",
+        "right_amount": "289000.00",
+        "delta_amount": "25000.00"
+      },
+      {
+        "pair_label_zh": "毛 TCO vs 账期折现后净 TCO",
+        "left_amount": "1009800.00",
+        "right_amount": "1005346.23",
+        "delta_amount": "4453.77"
+      }
+    ],
+    "bom_variance_rows": [
+      {
+        "bom_item_id": "BOM-201",
+        "component_name": "Rotomolded HDPE Shell",
+        "annual_volume_units": 10000,
+        "supplier_quoted_unit_base": "22.50",
+        "should_cost_unit_base": "20.80",
+        "unit_overquote_delta_base": "1.70",
+        "annual_quoted_total_base": "225000.00",
+        "annual_should_cost_total_base": "208000.00",
+        "annual_negotiation_target_base": "17000.00"
+      },
+      {
+        "bom_item_id": "BOM-202",
+        "component_name": "PU Foam Insulation Core",
+        "annual_volume_units": 10000,
+        "supplier_quoted_unit_base": "8.90",
+        "should_cost_unit_base": "8.10",
+        "unit_overquote_delta_base": "0.80",
+        "annual_quoted_total_base": "89000.00",
+        "annual_should_cost_total_base": "81000.00",
+        "annual_negotiation_target_base": "8000.00"
+      }
+    ],
+    "tco_npv_rows": [
+      {
+        "option_id": "OPT-201",
+        "payment_term_label": "T-T 30 Deposit 70 BL (15d)",
+        "gross_tco_base": "336600.00",
+        "term_delta_days": -15,
+        "working_capital_npv_benefit_base": "-890.75",
+        "net_tco_after_npv_base": "337490.75"
+      },
+      {
+        "option_id": "OPT-202",
+        "payment_term_label": "L-C 60 Days Sight",
+        "gross_tco_base": "336600.00",
+        "term_delta_days": 30,
+        "working_capital_npv_benefit_base": "1781.51",
+        "net_tco_after_npv_base": "334818.49"
+      },
+      {
+        "option_id": "OPT-203",
+        "payment_term_label": "Net 90 Open Account",
+        "gross_tco_base": "336600.00",
+        "term_delta_days": 60,
+        "working_capital_npv_benefit_base": "3563.01",
+        "net_tco_after_npv_base": "333036.99"
+      }
+    ],
+    "clause_delta_rows": [
+      {
+        "clause_id": "CL-201",
+        "clause_topic_zh": "延迟交货空运补贴上限",
+        "quoted_cap_value_base": "18000.00",
+        "benchmark_cap_value_base": "20000.00",
+        "clause_gap_base": "-2000.00",
+        "is_redline_breach": false,
+        "clause_status_zh": "符合基准"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "取消 OPT-201 预付方案，优先采用 OPT-203（Net 90）降低资金占用成本。",
+        "owner_role_zh": "资金与账期复核员",
+        "expected_impact_base": "4453.77"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "同步推动滚塑外壳与发泡内胆按核价模型压降 25,000.00 EUR。",
+        "owner_role_zh": "采购谈判经理",
+        "expected_impact_base": "25000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "BOM 组件 2 项、账期 TCO 方案 3 组、条款审核 1 条（多账期方案 NPV 收益权衡测算）",
+    "period_window": "2026-11",
+    "methodology_zh": "按 BOM 零件逐行拆解单件溢价与年度议价瀑布，按 365 天口径以年化 WACC 折算账期变动资金净现值并核验商务条款红线差异；已硬剥离合同审批提交写操作。",
+    "data_completeness_zh": "bom_should_cost_table、payment_tco_scenarios_table 与 contract_clause_audit_table 必填列 100% 完整。",
+    "abstention_boundaries_zh": "本工作流严格只读，严禁自动提交采购合同审批或外部签章；缺列时自动触发零扣费拒答保护。",
+    "input_snapshot_sha256": "eaab74fb8268a249063634f1f545d4ca006065ecdaac31a0cd2157d931d23ce5"
+  },
+  "download_files": {
+    "workbook_filename": "case_02_payment_term_npv_tradeoff_should_cost_tco.xlsx",
+    "report_filename": "case_02_payment_term_npv_tradeoff_should_cost_tco.md",
+    "result_json_filename": "case_02_payment_term_npv_tradeoff_should_cost_tco.json"
+  }
+}

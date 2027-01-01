@@ -1,0 +1,118 @@
+{
+  "case_id": "case_02_us_dim_fuel_overbill_audit",
+  "description_zh": "美国住宅派送高分区包裹检出 3 票材积系数与附加费多收差异，汇总形成账单申诉追回清单。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-11",
+    "brand_alias": "Summit Home Tech",
+    "audit_region": "US-RESIDENTIAL",
+    "carrier_sla_lane_table": {
+      "file_id": "tbl_sla_c2",
+      "format": "csv",
+      "filename": "202611_us_carrier_sla.csv",
+      "columns": [
+        "carrier_code",
+        "service_level",
+        "lane_zone",
+        "total_parcels",
+        "on_time_parcels",
+        "damaged_parcels"
+      ],
+      "rows": [
+        {
+          "carrier_code": "UPS",
+          "service_level": "Ground Residential",
+          "lane_zone": "Zone-5-8",
+          "total_parcels": 1500,
+          "on_time_parcels": 1419,
+          "damaged_parcels": 8
+        },
+        {
+          "carrier_code": "FEDEX",
+          "service_level": "Home Delivery",
+          "lane_zone": "Zone-5-8",
+          "total_parcels": 1100,
+          "on_time_parcels": 1034,
+          "damaged_parcels": 7
+        }
+      ]
+    },
+    "parcel_invoice_audit_table": {
+      "file_id": "tbl_inv_c2",
+      "format": "csv",
+      "filename": "202611_us_overbilled_invoices.csv",
+      "columns": [
+        "parcel_id",
+        "carrier_code",
+        "shipping_zone",
+        "actual_weight_lb",
+        "length_in",
+        "width_in",
+        "height_in",
+        "dim_divisor",
+        "contract_rate_per_lb_base",
+        "expected_fuel_surcharge_base",
+        "expected_residential_surcharge_base",
+        "billed_total_charge_base"
+      ],
+      "rows": [
+        {
+          "parcel_id": "PCL-US-2001",
+          "carrier_code": "UPS",
+          "shipping_zone": "Zone-6",
+          "actual_weight_lb": "9.00",
+          "length_in": "18.00",
+          "width_in": "14.00",
+          "height_in": "12.00",
+          "dim_divisor": "166.00",
+          "contract_rate_per_lb_base": "1.20",
+          "expected_fuel_surcharge_base": "3.20",
+          "expected_residential_surcharge_base": "5.10",
+          "billed_total_charge_base": "36.40"
+        },
+        {
+          "parcel_id": "PCL-US-2002",
+          "carrier_code": "FEDEX",
+          "shipping_zone": "Zone-7",
+          "actual_weight_lb": "11.00",
+          "length_in": "20.00",
+          "width_in": "15.00",
+          "height_in": "10.00",
+          "dim_divisor": "139.00",
+          "contract_rate_per_lb_base": "1.30",
+          "expected_fuel_surcharge_base": "4.00",
+          "expected_residential_surcharge_base": "5.30",
+          "billed_total_charge_base": "44.85"
+        },
+        {
+          "parcel_id": "PCL-US-2003",
+          "carrier_code": "UPS",
+          "shipping_zone": "Zone-5",
+          "actual_weight_lb": "7.50",
+          "length_in": "14.00",
+          "width_in": "10.00",
+          "height_in": "8.00",
+          "dim_divisor": "166.00",
+          "contract_rate_per_lb_base": "1.15",
+          "expected_fuel_surcharge_base": "1.35",
+          "expected_residential_surcharge_base": "4.90",
+          "billed_total_charge_base": "14.88"
+        },
+        {
+          "parcel_id": "PCL-US-2004",
+          "carrier_code": "FEDEX",
+          "shipping_zone": "Zone-8",
+          "actual_weight_lb": "14.00",
+          "length_in": "22.00",
+          "width_in": "16.00",
+          "height_in": "10.00",
+          "dim_divisor": "139.00",
+          "contract_rate_per_lb_base": "1.25",
+          "expected_fuel_surcharge_base": "4.60",
+          "expected_residential_surcharge_base": "5.50",
+          "billed_total_charge_base": "49.95"
+        }
+      ]
+    }
+  }
+}

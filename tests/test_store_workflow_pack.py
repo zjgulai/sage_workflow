@@ -30,6 +30,7 @@ from scripts.compile_store_workflow_pack import (
 from scripts.verify_store_workflow_pack import main as verify_main, verify_pack
 from workflows_store._shared.gt_domain_assertions import verify_domain_positive_math
 from workflows_store._shared.gt_growth_merch_assertions import verify_growth_merch_positive_math
+from workflows_store._shared.gt_sourcing_3pl_assertions import verify_sourcing_3pl_positive_math
 
 CANARY_SLUG = "monthly-settlement-reconciliation"
 CANARY_DIR = REPO_ROOT / "workflows_store" / CANARY_SLUG
@@ -40,6 +41,7 @@ WF1A_PY_FILES: tuple[str, ...] = (
     "workflows_store/_shared/deliverable_view_guard.py",
     "workflows_store/_shared/gt_domain_assertions.py",
     "workflows_store/_shared/gt_growth_merch_assertions.py",
+    "workflows_store/_shared/gt_sourcing_3pl_assertions.py",
     "workflows_store/_shared/gt_smoke_runner.py",
     "scripts/compile_store_workflow_pack.py",
     "scripts/verify_store_workflow_pack.py",
@@ -287,6 +289,8 @@ def test_wf1a_python_files_respect_350_line_ceiling() -> None:
     assert domain_lines <= 260, f"gt_domain_assertions.py has {domain_lines} lines (ceiling is 260)"
     growth_lines = len((REPO_ROOT / "workflows_store/_shared/gt_growth_merch_assertions.py").read_text(encoding="utf-8").splitlines())
     assert growth_lines <= 260, f"gt_growth_merch_assertions.py has {growth_lines} lines (ceiling is 260)"
+    src3pl_lines = len((REPO_ROOT / "workflows_store/_shared/gt_sourcing_3pl_assertions.py").read_text(encoding="utf-8").splitlines())
+    assert src3pl_lines <= 260, f"gt_sourcing_3pl_assertions.py has {src3pl_lines} lines (ceiling is 260)"
 
 
 def test_gt_domain_assertions_fail_closed_on_unknown_slug() -> None:
@@ -299,6 +303,12 @@ def test_gt_growth_merch_assertions_fail_closed_on_unknown_slug() -> None:
     errs: list[str] = []
     verify_growth_merch_positive_math("unknown-wf", "case_x", {}, {}, errs)
     assert errs == ["case_x: unsupported workflow slug 'unknown-wf' in gt_growth_merch_assertions"]
+
+
+def test_gt_sourcing_3pl_assertions_fail_closed_on_unknown_slug() -> None:
+    errs: list[str] = []
+    verify_sourcing_3pl_positive_math("unknown-wf", "case_x", {}, {}, errs)
+    assert errs == ["case_x: unsupported workflow slug 'unknown-wf' in gt_sourcing_3pl_assertions"]
 
 
 def test_discover_and_verify_all_present_workflow_packs(tmp_path: Path) -> None:

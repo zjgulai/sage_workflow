@@ -1,0 +1,78 @@
+{
+  "case_id": "case_03_uk_low_margin_hold_all",
+  "description_zh": "英国大件低毛利商品跨仓运费与入库配置费高于防断货毛利，全部候选批次净收益为负，建议暂缓调拨。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-11",
+    "brand_alias": "Thames Craft Living",
+    "region_scope": "UK-3PL-FBA",
+    "warehouse_atp_table": {
+      "file_id": "tbl_atp_c3",
+      "format": "csv",
+      "filename": "202611_uk_atp.csv",
+      "columns": [
+        "warehouse_node",
+        "channel_pool",
+        "sku_code",
+        "on_hand_units",
+        "reserved_units",
+        "inbound_available_units"
+      ],
+      "rows": [
+        {
+          "warehouse_node": "UK-FXT-3PL",
+          "channel_pool": "UK 3PL Overflow",
+          "sku_code": "SKU-TC-801",
+          "on_hand_units": 220,
+          "reserved_units": 40,
+          "inbound_available_units": 60
+        },
+        {
+          "warehouse_node": "UK-FBA-BHX4",
+          "channel_pool": "Amazon UK FBA",
+          "sku_code": "SKU-TC-801",
+          "on_hand_units": 85,
+          "reserved_units": 30,
+          "inbound_available_units": 20
+        }
+      ]
+    },
+    "transfer_candidate_table": {
+      "file_id": "tbl_xf_c3",
+      "format": "csv",
+      "filename": "202611_uk_transfer_candidates.csv",
+      "columns": [
+        "transfer_id",
+        "sku_code",
+        "origin_warehouse",
+        "target_warehouse",
+        "transfer_units",
+        "unit_gross_margin_base",
+        "transfer_freight_cost_base",
+        "placement_handling_fee_base"
+      ],
+      "rows": [
+        {
+          "transfer_id": "XFER-UK-201",
+          "sku_code": "SKU-TC-801",
+          "origin_warehouse": "UK-FXT-3PL",
+          "target_warehouse": "UK-FBA-BHX4",
+          "transfer_units": 70,
+          "unit_gross_margin_base": "5.20",
+          "transfer_freight_cost_base": "290.00",
+          "placement_handling_fee_base": "145.00"
+        },
+        {
+          "transfer_id": "XFER-UK-202",
+          "sku_code": "SKU-TC-804",
+          "origin_warehouse": "UK-FXT-3PL",
+          "target_warehouse": "UK-FBA-MAN2",
+          "transfer_units": 50,
+          "unit_gross_margin_base": "6.00",
+          "transfer_freight_cost_base": "260.00",
+          "placement_handling_fee_base": "130.00"
+        }
+      ]
+    }
+  }
+}

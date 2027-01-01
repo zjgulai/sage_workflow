@@ -1,0 +1,32 @@
+{
+  "case_id": "case_04_missing_required_columns",
+  "description_zh": "负向门禁样例：supplier_performance_table 缺失准时足量批次数与不良品数触发零扣费拒答。",
+  "inputs": {
+    "base_currency": "USD",
+    "review_period": "2026-Q4",
+    "portfolio_alias": "Missing OTIF & Defect Columns",
+    "supplier_performance_table": {
+      "file_id": "tbl_perf_920_04_missing",
+      "format": "csv",
+      "filename": "2026Q4_vendors_missing.csv",
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "origin_region",
+        "total_shipments",
+        "inspected_units",
+        "annual_spend_base"
+      ],
+      "rows": [
+        {
+          "supplier_id": "VND-401",
+          "supplier_name": "Suzhou Harbor Assembly Ltd",
+          "origin_region": "CN-East",
+          "total_shipments": 20,
+          "inspected_units": 10000,
+          "annual_spend_base": "100000.00"
+        }
+      ]
+    }
+  }
+}

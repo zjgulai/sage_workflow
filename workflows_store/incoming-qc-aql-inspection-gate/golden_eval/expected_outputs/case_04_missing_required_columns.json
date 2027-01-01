@@ -1,0 +1,31 @@
+{
+  "schema_version": "incoming_qc_aql_inspection_gate.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "AQL 抽检表缺失重缺陷允收/拒收数与致命缺陷数 3 项必填列，已中止验货判定并全额释放本次额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "aql_lot_inspection_table.aql_major_ac",
+    "aql_lot_inspection_table.aql_major_re",
+    "aql_lot_inspection_table.critical_defects"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "报检批次 1 批、实验室指标 1 项（缺少 3 项 AQL 核心判定列，未进入算子计算）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁检测到缺失 AQL Ac/Re 阈值或致命缺陷计数后立即拦截，严禁在缺省阈值下放行批次。",
+    "data_completeness_zh": "aql_lot_inspection_table 缺失 aql_lot_inspection_table.aql_major_ac、aql_lot_inspection_table.aql_major_re 与 aql_lot_inspection_table.critical_defects。",
+    "abstention_boundaries_zh": "本工作流严格只读且不发布质量标准；缺失抽检判定核心列已触发零扣费拒答保护。",
+    "input_snapshot_sha256": "020a755f43b60ea05c7b6f6ca8b3df44225b30692fcdd1758f0de0602e917d45"
+  },
+  "download_files": {
+    "workbook_filename": "case_04_missing_input_template.xlsx",
+    "report_filename": "case_04_missing_input_report.md",
+    "result_json_filename": "case_04_missing_input_result.json"
+  }
+}

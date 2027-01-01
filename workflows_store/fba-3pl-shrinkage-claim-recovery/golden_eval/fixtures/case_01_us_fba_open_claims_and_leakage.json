@@ -1,0 +1,112 @@
+{
+  "case_id": "case_01_us_fba_open_claims_and_leakage",
+  "description_zh": "美国 FBA 与海外仓 3 起在窗盘亏丢件（净可追偿 1535.00 USD）叠加 2 单超期未退货退款漏损（318.00 USD），具备高确定性现金追回空间。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "brand_alias": "Apex Outdoor Gear",
+    "warehouse_scope": "US-FBA-AND-3PL",
+    "shrinkage_ledger_table": {
+      "file_id": "tbl_sh_c1",
+      "format": "csv",
+      "filename": "202610_us_shrinkage_ledger.csv",
+      "columns": [
+        "event_id",
+        "warehouse_node",
+        "sku_code",
+        "event_type",
+        "shipped_or_book_units",
+        "received_or_counted_units",
+        "unit_reimbursement_value_base",
+        "days_since_event",
+        "claim_window_limit_days",
+        "already_reimbursed_base"
+      ],
+      "rows": [
+        {
+          "event_id": "SHK-US-101",
+          "warehouse_node": "US-FBA-ONT8",
+          "sku_code": "SKU-AO-501",
+          "event_type": "INBOUND_SHORTAGE",
+          "shipped_or_book_units": 200,
+          "received_or_counted_units": 176,
+          "unit_reimbursement_value_base": "32.50",
+          "days_since_event": 22,
+          "claim_window_limit_days": 60,
+          "already_reimbursed_base": "130.00"
+        },
+        {
+          "event_id": "SHK-US-102",
+          "warehouse_node": "US-FBA-ABE8",
+          "sku_code": "SKU-AO-504",
+          "event_type": "BIN_LOST_INVENTORY",
+          "shipped_or_book_units": 150,
+          "received_or_counted_units": 135,
+          "unit_reimbursement_value_base": "48.00",
+          "days_since_event": 35,
+          "claim_window_limit_days": 60,
+          "already_reimbursed_base": "0.00"
+        },
+        {
+          "event_id": "SHK-US-103",
+          "warehouse_node": "US-LAX-3PL",
+          "sku_code": "SKU-AO-509",
+          "event_type": "WAREHOUSE_DAMAGED",
+          "shipped_or_book_units": 90,
+          "received_or_counted_units": 82,
+          "unit_reimbursement_value_base": "27.50",
+          "days_since_event": 18,
+          "claim_window_limit_days": 45,
+          "already_reimbursed_base": "55.00"
+        }
+      ]
+    },
+    "refund_without_return_table": {
+      "file_id": "tbl_rf_c1",
+      "format": "csv",
+      "filename": "202610_us_refund_leakage.csv",
+      "columns": [
+        "order_ref",
+        "channel",
+        "sku_code",
+        "buyer_cluster_tag",
+        "refunded_amount_base",
+        "return_received",
+        "days_past_return_due",
+        "return_due_grace_days"
+      ],
+      "rows": [
+        {
+          "order_ref": "ORD-US-8801",
+          "channel": "Amazon US",
+          "sku_code": "SKU-AO-501",
+          "buyer_cluster_tag": "REPEAT-NO-RETURN",
+          "refunded_amount_base": "129.00",
+          "return_received": false,
+          "days_past_return_due": 58,
+          "return_due_grace_days": 45
+        },
+        {
+          "order_ref": "ORD-US-8802",
+          "channel": "Amazon US",
+          "sku_code": "SKU-AO-504",
+          "buyer_cluster_tag": "HIGH-VALUE-SWAP",
+          "refunded_amount_base": "189.00",
+          "return_received": false,
+          "days_past_return_due": 52,
+          "return_due_grace_days": 45
+        },
+        {
+          "order_ref": "ORD-US-8803",
+          "channel": "Shopify DTC",
+          "sku_code": "SKU-AO-509",
+          "buyer_cluster_tag": "NORMAL-RETURN",
+          "refunded_amount_base": "74.00",
+          "return_received": true,
+          "days_past_return_due": 12,
+          "return_due_grace_days": 30
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "case_04_missing_transfer_cost_cols",
+  "description_zh": "负向门禁样例：transfer_candidate_table 缺失 placement_handling_fee_base 与 unit_gross_margin_base 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "ClearPath Kitchen",
+    "region_scope": "US-3PL-FBA-FBT",
+    "warehouse_atp_table": {
+      "file_id": "tbl_atp_c4",
+      "format": "csv",
+      "filename": "202612_us_atp.csv",
+      "columns": [
+        "warehouse_node",
+        "channel_pool",
+        "sku_code",
+        "on_hand_units",
+        "reserved_units",
+        "inbound_available_units"
+      ],
+      "rows": [
+        {
+          "warehouse_node": "US-LAX-3PL",
+          "channel_pool": "Shopify DTC Reserve",
+          "sku_code": "SKU-CK-101",
+          "on_hand_units": 400,
+          "reserved_units": 50,
+          "inbound_available_units": 100
+        }
+      ]
+    },
+    "transfer_candidate_table": {
+      "file_id": "tbl_xf_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_transfer_incomplete.csv",
+      "columns": [
+        "transfer_id",
+        "sku_code",
+        "origin_warehouse",
+        "target_warehouse",
+        "transfer_units",
+        "transfer_freight_cost_base"
+      ],
+      "rows": [
+        {
+          "transfer_id": "XFER-US-901",
+          "sku_code": "SKU-CK-101",
+          "origin_warehouse": "US-LAX-3PL",
+          "target_warehouse": "US-FBA-ONT8",
+          "transfer_units": 100,
+          "transfer_freight_cost_base": "220.00"
+        }
+      ]
+    }
+  }
+}

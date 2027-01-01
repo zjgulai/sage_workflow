@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "supplier-otif-quality-scorecard",
+  "cases": [
+    {
+      "case_id": "case_01_balanced_multi_region_base",
+      "kind": "positive",
+      "expected_verdict": "SUPPLIER_BASE_HEALTHY",
+      "fixture_file": "fixtures/case_01_balanced_multi_region_base.json",
+      "expected_output_file": "expected_outputs/case_01_balanced_multi_region_base.json",
+      "description_zh": "多产区均衡供应、OTIF 与 DPPM 均健康且无集中度超标。"
+    },
+    {
+      "case_id": "case_02_single_vendor_hhi_concentration",
+      "kind": "positive",
+      "expected_verdict": "CONCENTRATION_HHI_WARNING",
+      "fixture_file": "fixtures/case_02_single_vendor_hhi_concentration.json",
+      "expected_output_file": "expected_outputs/case_02_single_vendor_hhi_concentration.json",
+      "description_zh": "绩效达标但单一供应商占比 60% 触发 HHI 集中度与双源预警。"
+    },
+    {
+      "case_id": "case_03_port_delay_dppm_breach",
+      "kind": "positive",
+      "expected_verdict": "VENDOR_RECTIFICATION_REQUIRED",
+      "fixture_file": "fixtures/case_03_port_delay_dppm_breach.json",
+      "expected_output_file": "expected_outputs/case_03_port_delay_dppm_breach.json",
+      "description_zh": "海运截仓延误与 DPPM 缺陷超标触发 TIER_C 限期整改。"
+    },
+    {
+      "case_id": "case_04_missing_required_columns",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_required_columns.json",
+      "expected_output_file": "expected_outputs/case_04_missing_required_columns.json",
+      "description_zh": "负向缺列触发零扣费拒答保护。"
+    }
+  ]
+}

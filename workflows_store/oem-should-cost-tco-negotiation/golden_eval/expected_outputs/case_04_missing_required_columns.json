@@ -1,0 +1,30 @@
+{
+  "schema_version": "oem_should_cost_tco_negotiation.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "账期方案表缺失基准账期天数与年化 WACC 2 项必填列，已中止 TCO/NPV 测算并全额释放本次额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "payment_tco_scenarios_table.annual_wacc_rate",
+    "payment_tco_scenarios_table.baseline_term_days"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "BOM 1 项、账期方案 1 组、条款 1 条（缺少 2 项折现核心列，未进入算子计算）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁检测到缺失 WACC 或基准账期天数后立即拦截，严禁私自假设资金成本估算净 TCO。",
+    "data_completeness_zh": "payment_tco_scenarios_table 缺失 payment_tco_scenarios_table.annual_wacc_rate 与 payment_tco_scenarios_table.baseline_term_days。",
+    "abstention_boundaries_zh": "本工作流严格只读且不含合同审批提交；缺失资金折现参数无法核算账期净现值，已执行零扣费拒答保护。",
+    "input_snapshot_sha256": "77e2249423ff34b41a80d0d755c53785e54fde52e4cb1f5b929d97f7e2106253"
+  },
+  "download_files": {
+    "workbook_filename": "case_04_missing_input_template.xlsx",
+    "report_filename": "case_04_missing_input_report.md",
+    "result_json_filename": "case_04_missing_input_result.json"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": "supplier_otif_quality_scorecard.output.v1",
+  "verdict": "CONCENTRATION_HHI_WARNING",
+  "headline_zh": "3 家工厂交期与良率均达 TIER_A/B，但 VND-201 单一采购占比达 60.00%（HHI 4450.00），触发集中度与双源备份预警。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "supplier_count": 3,
+      "total_shipments": 105,
+      "total_otif_shipments": 101,
+      "portfolio_otif_rate_pct": "96.19",
+      "total_inspected_units": 130000,
+      "total_defect_units": 183,
+      "portfolio_dppm_score": "1407.69",
+      "total_annual_spend_base": "1000000.00",
+      "spend_hhi_index": "4450.00",
+      "rectification_vendor_count": 1,
+      "scorecard_closure_delta": "0.00"
+    },
+    "scorecard_diff_pairs": [
+      {
+        "pair_label_zh": "整体 OTIF 准交率 vs 95.00% 标杆线",
+        "left_amount": "96.19",
+        "right_amount": "95.00",
+        "delta_amount": "1.19"
+      },
+      {
+        "pair_label_zh": "采购集中度 HHI vs 2500.00 高集中阈值",
+        "left_amount": "4450.00",
+        "right_amount": "2500.00",
+        "delta_amount": "1950.00"
+      }
+    ],
+    "hhi_share_series": [
+      {
+        "supplier_id": "VND-201",
+        "spend_share_pct": "60.00"
+      },
+      {
+        "supplier_id": "VND-202",
+        "spend_share_pct": "25.00"
+      },
+      {
+        "supplier_id": "VND-203",
+        "spend_share_pct": "15.00"
+      }
+    ],
+    "supplier_scorecard_rows": [
+      {
+        "supplier_id": "VND-201",
+        "supplier_name": "Ningbo Anchor Appliances Ltd",
+        "origin_region": "CN-East",
+        "total_shipments": 60,
+        "on_time_and_in_full_shipments": 58,
+        "inspected_units": 80000,
+        "defect_units": 96,
+        "annual_spend_base": "600000.00",
+        "otif_rate_pct": "96.67",
+        "dppm_score": "1200.00",
+        "spend_share_pct": "60.00",
+        "hhi_component": "3600.00",
+        "vendor_tier": "TIER_A",
+        "rectification_required": true,
+        "rectification_reason_zh": "绩效达标但采购份额超过 40% 集中度红线，须启动二供备份"
+      },
+      {
+        "supplier_id": "VND-202",
+        "supplier_name": "Danang Metal Craft Co",
+        "origin_region": "VN-Central",
+        "total_shipments": 25,
+        "on_time_and_in_full_shipments": 24,
+        "inspected_units": 30000,
+        "defect_units": 39,
+        "annual_spend_base": "250000.00",
+        "otif_rate_pct": "96.00",
+        "dppm_score": "1300.00",
+        "spend_share_pct": "25.00",
+        "hhi_component": "625.00",
+        "vendor_tier": "TIER_A",
+        "rectification_required": false,
+        "rectification_reason_zh": "交期良率与采购占比均处于健康区间"
+      },
+      {
+        "supplier_id": "VND-203",
+        "supplier_name": "Tijuana Electro Subassembly SA",
+        "origin_region": "MX-North",
+        "total_shipments": 20,
+        "on_time_and_in_full_shipments": 19,
+        "inspected_units": 20000,
+        "defect_units": 48,
+        "annual_spend_base": "150000.00",
+        "otif_rate_pct": "95.00",
+        "dppm_score": "2400.00",
+        "spend_share_pct": "15.00",
+        "hhi_component": "225.00",
+        "vendor_tier": "TIER_B",
+        "rectification_required": false,
+        "rectification_reason_zh": "交期良率与采购占比均处于健康区间"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "针对 VND-201 制定双源备份计划，下季度将 20% 份额逐步切分至 VND-202 产线。",
+        "owner_role_zh": "供应链风险复核员",
+        "expected_impact_base": "120000.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "提前完成二供模具复制与试产验证，降低单一港口断链风险。",
+        "owner_role_zh": "生产协同经理",
+        "expected_impact_base": "35000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "考评供应商 3 家、发运 105 批、质检 130000 件（绩效达标但单一供应商 HHI 集中度超标）",
+    "period_window": "2026-Q4",
+    "methodology_zh": "按严格十进制口径核算各厂 OTIF 准时足量率、DPPM 百万件不良率、年度采购占比及 HHI 平方和指数，并按 TIER_A/B/C 与 40% 单源上限判定整改门禁。",
+    "data_completeness_zh": "supplier_performance_table 必填列 100% 完整，无缺列拒答触发。",
+    "abstention_boundaries_zh": "本报告仅为只读供应商绩效考评与集中度预警，不自动变更 ERP 供应商状态或冻结货款；缺列时自动触发零扣费拒答。",
+    "input_snapshot_sha256": "294841afa4587d7cbc88696be63baa0b9daf25b193a5932547177b503a38411b"
+  },
+  "download_files": {
+    "workbook_filename": "case_02_single_vendor_hhi_concentration_vendor_scorecard.xlsx",
+    "report_filename": "case_02_single_vendor_hhi_concentration_vendor_scorecard.md",
+    "result_json_filename": "case_02_single_vendor_hhi_concentration_vendor_scorecard.json"
+  }
+}

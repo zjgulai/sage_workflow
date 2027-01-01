@@ -1,0 +1,112 @@
+{
+  "case_id": "case_03_eu_peak_sla_and_surcharge_breach",
+  "description_zh": "欧洲旺季三条承运商线路准时率跌破 90%、综合破损率达 2.00%，且全量抽样账单均存在燃油与旺季附加费多收。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-12",
+    "brand_alias": "Alpine Living EU",
+    "audit_region": "EU-PEAK",
+    "carrier_sla_lane_table": {
+      "file_id": "tbl_sla_c3",
+      "format": "csv",
+      "filename": "202612_eu_peak_sla.csv",
+      "columns": [
+        "carrier_code",
+        "service_level",
+        "lane_zone",
+        "total_parcels",
+        "on_time_parcels",
+        "damaged_parcels"
+      ],
+      "rows": [
+        {
+          "carrier_code": "DHL-DE",
+          "service_level": "Paket Standard",
+          "lane_zone": "DE-Domestic",
+          "total_parcels": 1000,
+          "on_time_parcels": 890,
+          "damaged_parcels": 14
+        },
+        {
+          "carrier_code": "DPD-EU",
+          "service_level": "Classic Crossborder",
+          "lane_zone": "DE-FR-NL",
+          "total_parcels": 800,
+          "on_time_parcels": 688,
+          "damaged_parcels": 18
+        },
+        {
+          "carrier_code": "GLS-EU",
+          "service_level": "EuroBusiness",
+          "lane_zone": "DE-IT-ES",
+          "total_parcels": 600,
+          "on_time_parcels": 510,
+          "damaged_parcels": 16
+        }
+      ]
+    },
+    "parcel_invoice_audit_table": {
+      "file_id": "tbl_inv_c3",
+      "format": "csv",
+      "filename": "202612_eu_peak_invoices.csv",
+      "columns": [
+        "parcel_id",
+        "carrier_code",
+        "shipping_zone",
+        "actual_weight_lb",
+        "length_in",
+        "width_in",
+        "height_in",
+        "dim_divisor",
+        "contract_rate_per_lb_base",
+        "expected_fuel_surcharge_base",
+        "expected_residential_surcharge_base",
+        "billed_total_charge_base"
+      ],
+      "rows": [
+        {
+          "parcel_id": "PCL-EU-3001",
+          "carrier_code": "DHL-DE",
+          "shipping_zone": "Zone-2",
+          "actual_weight_lb": "10.00",
+          "length_in": "16.00",
+          "width_in": "12.00",
+          "height_in": "12.00",
+          "dim_divisor": "139.00",
+          "contract_rate_per_lb_base": "0.95",
+          "expected_fuel_surcharge_base": "2.40",
+          "expected_residential_surcharge_base": "3.20",
+          "billed_total_charge_base": "26.85"
+        },
+        {
+          "parcel_id": "PCL-EU-3002",
+          "carrier_code": "DPD-EU",
+          "shipping_zone": "Zone-4",
+          "actual_weight_lb": "12.50",
+          "length_in": "18.00",
+          "width_in": "14.00",
+          "height_in": "10.00",
+          "dim_divisor": "139.00",
+          "contract_rate_per_lb_base": "1.10",
+          "expected_fuel_surcharge_base": "3.10",
+          "expected_residential_surcharge_base": "3.80",
+          "billed_total_charge_base": "33.34"
+        },
+        {
+          "parcel_id": "PCL-EU-3003",
+          "carrier_code": "GLS-EU",
+          "shipping_zone": "Zone-5",
+          "actual_weight_lb": "15.00",
+          "length_in": "15.00",
+          "width_in": "12.00",
+          "height_in": "8.00",
+          "dim_divisor": "139.00",
+          "contract_rate_per_lb_base": "1.00",
+          "expected_fuel_surcharge_base": "2.50",
+          "expected_residential_surcharge_base": "3.00",
+          "billed_total_charge_base": "25.00"
+        }
+      ]
+    }
+  }
+}

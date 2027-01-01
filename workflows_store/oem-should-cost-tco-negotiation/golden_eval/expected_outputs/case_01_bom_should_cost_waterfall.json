@@ -1,0 +1,167 @@
+{
+  "schema_version": "oem_should_cost_tco_negotiation.output.v1",
+  "verdict": "NEGOTIATION_TARGET_QUANTIFIED",
+  "headline_zh": "3 项核心 BOM 组件识别年度议价降本空间 63,000.00 USD，条款 0 红线触发，Net 90 账期可额外释放 6,720.00 USD 资金净现值。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_annual_quoted_base": "574000.00",
+      "total_annual_should_cost_base": "511000.00",
+      "total_negotiation_savings_base": "63000.00",
+      "total_gross_tco_base": "1183800.00",
+      "total_payment_npv_benefit_base": "10080.00",
+      "total_net_tco_base": "1173720.00",
+      "redline_breach_clause_count": 0,
+      "should_cost_tco_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "供应商年度总报价",
+        "step_kind": "inflow",
+        "amount_base": "574000.00"
+      },
+      {
+        "step_label_zh": "议价压降：Thermoblock Heater Assembly",
+        "step_kind": "deduction",
+        "amount_base": "-32000.00"
+      },
+      {
+        "step_label_zh": "议价压降：15-Bar Vibratory Pump",
+        "step_kind": "deduction",
+        "amount_base": "-16000.00"
+      },
+      {
+        "step_label_zh": "议价压降：Brushed Stainless Housing",
+        "step_kind": "deduction",
+        "amount_base": "-15000.00"
+      },
+      {
+        "step_label_zh": "BOM 核价目标基准",
+        "step_kind": "subtotal",
+        "amount_base": "511000.00"
+      }
+    ],
+    "tco_diff_pairs": [
+      {
+        "pair_label_zh": "年度报价 vs BOM 核价基准",
+        "left_amount": "574000.00",
+        "right_amount": "511000.00",
+        "delta_amount": "63000.00"
+      },
+      {
+        "pair_label_zh": "毛 TCO vs 账期折现后净 TCO",
+        "left_amount": "1183800.00",
+        "right_amount": "1173720.00",
+        "delta_amount": "10080.00"
+      }
+    ],
+    "bom_variance_rows": [
+      {
+        "bom_item_id": "BOM-101",
+        "component_name": "Thermoblock Heater Assembly",
+        "annual_volume_units": 20000,
+        "supplier_quoted_unit_base": "11.80",
+        "should_cost_unit_base": "10.20",
+        "unit_overquote_delta_base": "1.60",
+        "annual_quoted_total_base": "236000.00",
+        "annual_should_cost_total_base": "204000.00",
+        "annual_negotiation_target_base": "32000.00"
+      },
+      {
+        "bom_item_id": "BOM-102",
+        "component_name": "15-Bar Vibratory Pump",
+        "annual_volume_units": 20000,
+        "supplier_quoted_unit_base": "7.40",
+        "should_cost_unit_base": "6.60",
+        "unit_overquote_delta_base": "0.80",
+        "annual_quoted_total_base": "148000.00",
+        "annual_should_cost_total_base": "132000.00",
+        "annual_negotiation_target_base": "16000.00"
+      },
+      {
+        "bom_item_id": "BOM-103",
+        "component_name": "Brushed Stainless Housing",
+        "annual_volume_units": 20000,
+        "supplier_quoted_unit_base": "9.50",
+        "should_cost_unit_base": "8.75",
+        "unit_overquote_delta_base": "0.75",
+        "annual_quoted_total_base": "190000.00",
+        "annual_should_cost_total_base": "175000.00",
+        "annual_negotiation_target_base": "15000.00"
+      }
+    ],
+    "tco_npv_rows": [
+      {
+        "option_id": "OPT-101",
+        "payment_term_label": "Net 60 Open Account",
+        "gross_tco_base": "591900.00",
+        "term_delta_days": 30,
+        "working_capital_npv_benefit_base": "3360.00",
+        "net_tco_after_npv_base": "588540.00"
+      },
+      {
+        "option_id": "OPT-102",
+        "payment_term_label": "Net 90 Supply Chain Term",
+        "gross_tco_base": "591900.00",
+        "term_delta_days": 60,
+        "working_capital_npv_benefit_base": "6720.00",
+        "net_tco_after_npv_base": "585180.00"
+      }
+    ],
+    "clause_delta_rows": [
+      {
+        "clause_id": "CL-101",
+        "clause_topic_zh": "年度质保赔付上限",
+        "quoted_cap_value_base": "120000.00",
+        "benchmark_cap_value_base": "120000.00",
+        "clause_gap_base": "0.00",
+        "is_redline_breach": false,
+        "clause_status_zh": "符合基准"
+      },
+      {
+        "clause_id": "CL-102",
+        "clause_topic_zh": "模具返修违约金上限",
+        "quoted_cap_value_base": "35000.00",
+        "benchmark_cap_value_base": "35000.00",
+        "clause_gap_base": "0.00",
+        "is_redline_breach": false,
+        "clause_status_zh": "符合基准"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "以 Thermoblock 加热块（单件溢价 1.60 USD）作为首轮核价压降锚点。",
+        "owner_role_zh": "采购谈判经理",
+        "expected_impact_base": "32000.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "结合财务 WACC 8% 测算争取 Net 90 账期，谈判完成后由人工走线下审批流程。",
+        "owner_role_zh": "经营财务复核员",
+        "expected_impact_base": "6720.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "BOM 组件 3 项、账期 TCO 方案 2 组、条款审核 2 条（BOM 核价瀑布与正常账期 NPV 测算）",
+    "period_window": "2026-10",
+    "methodology_zh": "按 BOM 零件逐行拆解单件溢价与年度议价瀑布，按 365 天口径以年化 WACC 折算账期变动资金净现值并核验商务条款红线差异；已硬剥离合同审批提交写操作。",
+    "data_completeness_zh": "bom_should_cost_table、payment_tco_scenarios_table 与 contract_clause_audit_table 必填列 100% 完整。",
+    "abstention_boundaries_zh": "本工作流严格只读，严禁自动提交采购合同审批或外部签章；缺列时自动触发零扣费拒答保护。",
+    "input_snapshot_sha256": "dcbc89b23f46671cca4541e0bf84f47600d029587dd7044c689c9c3dbe0f23f2"
+  },
+  "download_files": {
+    "workbook_filename": "case_01_bom_should_cost_waterfall_should_cost_tco.xlsx",
+    "report_filename": "case_01_bom_should_cost_waterfall_should_cost_tco.md",
+    "result_json_filename": "case_01_bom_should_cost_waterfall_should_cost_tco.json"
+  }
+}

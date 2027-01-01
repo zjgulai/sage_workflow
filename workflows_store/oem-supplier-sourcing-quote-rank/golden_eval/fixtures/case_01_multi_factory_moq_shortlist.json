@@ -1,0 +1,143 @@
+{
+  "case_id": "case_01_multi_factory_moq_shortlist",
+  "description_zh": "多产区合规 OEM 工厂评分与 MOQ 阶梯到岸价优选。",
+  "inputs": {
+    "base_currency": "USD",
+    "sourcing_period": "2026-10",
+    "category_alias": "Small Kitchen Appliances Export OEM",
+    "supplier_capability_table": {
+      "file_id": "tbl_cap_917_01",
+      "format": "csv",
+      "filename": "202610_oem_factories.csv",
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "origin_country",
+        "quality_score",
+        "delivery_score",
+        "cost_score",
+        "compliance_score",
+        "quality_weight",
+        "delivery_weight",
+        "cost_weight",
+        "compliance_weight",
+        "cert_iso9001_valid",
+        "export_cert_valid"
+      ],
+      "rows": [
+        {
+          "supplier_id": "SUP-101",
+          "supplier_name": "Ningbo Crest Metalworks Ltd",
+          "origin_country": "CN",
+          "quality_score": "92.00",
+          "delivery_score": "88.00",
+          "cost_score": "85.00",
+          "compliance_score": "94.00",
+          "quality_weight": "0.35",
+          "delivery_weight": "0.25",
+          "cost_weight": "0.25",
+          "compliance_weight": "0.15",
+          "cert_iso9001_valid": true,
+          "export_cert_valid": true
+        },
+        {
+          "supplier_id": "SUP-102",
+          "supplier_name": "Ho Chi Minh Precision Assembly Co",
+          "origin_country": "VN",
+          "quality_score": "86.00",
+          "delivery_score": "84.00",
+          "cost_score": "91.00",
+          "compliance_score": "88.00",
+          "quality_weight": "0.35",
+          "delivery_weight": "0.25",
+          "cost_weight": "0.25",
+          "compliance_weight": "0.15",
+          "cert_iso9001_valid": true,
+          "export_cert_valid": true
+        },
+        {
+          "supplier_id": "SUP-103",
+          "supplier_name": "Monterrey Alloy Homeware SA",
+          "origin_country": "MX",
+          "quality_score": "90.00",
+          "delivery_score": "93.00",
+          "cost_score": "78.00",
+          "compliance_score": "92.00",
+          "quality_weight": "0.35",
+          "delivery_weight": "0.25",
+          "cost_weight": "0.25",
+          "compliance_weight": "0.15",
+          "cert_iso9001_valid": true,
+          "export_cert_valid": true
+        }
+      ]
+    },
+    "moq_tiered_quote_table": {
+      "file_id": "tbl_qt_917_01",
+      "format": "csv",
+      "filename": "202610_moq_quotes.csv",
+      "columns": [
+        "quote_id",
+        "supplier_id",
+        "sku_code",
+        "incoterm",
+        "tier_moq_units",
+        "order_qty_units",
+        "exw_unit_price_base",
+        "inland_export_freight_unit_base",
+        "duty_tariff_unit_base",
+        "tooling_amort_unit_base"
+      ],
+      "rows": [
+        {
+          "quote_id": "QT-101A",
+          "supplier_id": "SUP-101",
+          "sku_code": "SKU-BLD-201",
+          "incoterm": "FOB",
+          "tier_moq_units": 3000,
+          "order_qty_units": 5000,
+          "exw_unit_price_base": "14.20",
+          "inland_export_freight_unit_base": "0.85",
+          "duty_tariff_unit_base": "2.15",
+          "tooling_amort_unit_base": "0.40"
+        },
+        {
+          "quote_id": "QT-101B",
+          "supplier_id": "SUP-101",
+          "sku_code": "SKU-BLD-201",
+          "incoterm": "DDP",
+          "tier_moq_units": 5000,
+          "order_qty_units": 5000,
+          "exw_unit_price_base": "13.80",
+          "inland_export_freight_unit_base": "1.10",
+          "duty_tariff_unit_base": "2.10",
+          "tooling_amort_unit_base": "0.35"
+        },
+        {
+          "quote_id": "QT-102A",
+          "supplier_id": "SUP-102",
+          "sku_code": "SKU-BLD-201",
+          "incoterm": "FOB",
+          "tier_moq_units": 3000,
+          "order_qty_units": 5000,
+          "exw_unit_price_base": "14.60",
+          "inland_export_freight_unit_base": "0.95",
+          "duty_tariff_unit_base": "0.75",
+          "tooling_amort_unit_base": "0.45"
+        },
+        {
+          "quote_id": "QT-103A",
+          "supplier_id": "SUP-103",
+          "sku_code": "SKU-BLD-201",
+          "incoterm": "EXW",
+          "tier_moq_units": 2000,
+          "order_qty_units": 5000,
+          "exw_unit_price_base": "16.40",
+          "inland_export_freight_unit_base": "0.60",
+          "duty_tariff_unit_base": "0.00",
+          "tooling_amort_unit_base": "0.50"
+        }
+      ]
+    }
+  }
+}

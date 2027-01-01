@@ -1,0 +1,99 @@
+{
+  "case_id": "case_03_contract_redline_breach",
+  "description_zh": "商务合同召回赔付上限与模具买断费触发红线预警。",
+  "inputs": {
+    "base_currency": "GBP",
+    "negotiation_period": "2026-12",
+    "program_alias": "UK Cordless Vacuum ODM Contract Review",
+    "bom_should_cost_table": {
+      "file_id": "tbl_bom_918_03",
+      "format": "csv",
+      "filename": "202612_uk_bom.csv",
+      "columns": [
+        "bom_item_id",
+        "component_name",
+        "supplier_quoted_unit_base",
+        "should_cost_unit_base",
+        "annual_volume_units"
+      ],
+      "rows": [
+        {
+          "bom_item_id": "BOM-301",
+          "component_name": "Brushless BLDC Motor Module",
+          "supplier_quoted_unit_base": "19.20",
+          "should_cost_unit_base": "17.00",
+          "annual_volume_units": 15000
+        },
+        {
+          "bom_item_id": "BOM-302",
+          "component_name": "21700 Lithium Battery Pack",
+          "supplier_quoted_unit_base": "14.60",
+          "should_cost_unit_base": "13.40",
+          "annual_volume_units": 15000
+        }
+      ]
+    },
+    "payment_tco_scenarios_table": {
+      "file_id": "tbl_tco_918_03",
+      "format": "csv",
+      "filename": "202612_uk_tco.csv",
+      "columns": [
+        "option_id",
+        "payment_term_label",
+        "annual_po_spend_base",
+        "logistics_duty_tco_base",
+        "quality_rework_tco_base",
+        "payment_term_days",
+        "baseline_term_days",
+        "annual_wacc_rate"
+      ],
+      "rows": [
+        {
+          "option_id": "OPT-301",
+          "payment_term_label": "Net 45 Standard",
+          "annual_po_spend_base": "456000.00",
+          "logistics_duty_tco_base": "52000.00",
+          "quality_rework_tco_base": "19500.00",
+          "payment_term_days": 45,
+          "baseline_term_days": 30,
+          "annual_wacc_rate": "0.0900"
+        }
+      ]
+    },
+    "contract_clause_audit_table": {
+      "file_id": "tbl_cl_918_03",
+      "format": "csv",
+      "filename": "202612_uk_clauses.csv",
+      "columns": [
+        "clause_id",
+        "clause_topic_zh",
+        "quoted_cap_value_base",
+        "benchmark_cap_value_base",
+        "is_redline_breach"
+      ],
+      "rows": [
+        {
+          "clause_id": "CL-301",
+          "clause_topic_zh": "产品召回责任赔付上限",
+          "quoted_cap_value_base": "40000.00",
+          "benchmark_cap_value_base": "150000.00",
+          "is_redline_breach": true
+        },
+        {
+          "clause_id": "CL-302",
+          "clause_topic_zh": "模具知识产权买断上限",
+          "quoted_cap_value_base": "85000.00",
+          "benchmark_cap_value_base": "45000.00",
+          "is_redline_breach": true
+        },
+        {
+          "clause_id": "CL-303",
+          "clause_topic_zh": "年度备品免费比例折算额",
+          "quoted_cap_value_base": "9000.00",
+          "benchmark_cap_value_base": "9000.00",
+          "is_redline_breach": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "case_id": "case_03_critical_and_major_reject",
+  "description_zh": "致命缺陷零容忍与重缺陷超标触发双批次拒收隔离。",
+  "inputs": {
+    "inspection_period": "2026-12",
+    "destination_market": "US",
+    "inspection_standard": "ANSI/ASQ Z1.4 General Level II",
+    "aql_lot_inspection_table": {
+      "file_id": "tbl_aql_919_03",
+      "format": "csv",
+      "filename": "202612_aql_lots_reject.csv",
+      "columns": [
+        "lot_id",
+        "sku_code",
+        "inspection_level",
+        "lot_size_units",
+        "sample_size_units",
+        "aql_major_ac",
+        "aql_major_re",
+        "aql_minor_ac",
+        "aql_minor_re",
+        "critical_defects",
+        "major_defects",
+        "minor_defects"
+      ],
+      "rows": [
+        {
+          "lot_id": "LOT-301",
+          "sku_code": "SKU-TOY-701",
+          "inspection_level": "G-II-K",
+          "lot_size_units": 3000,
+          "sample_size_units": 125,
+          "aql_major_ac": 7,
+          "aql_major_re": 8,
+          "aql_minor_ac": 10,
+          "aql_minor_re": 11,
+          "critical_defects": 1,
+          "major_defects": 3,
+          "minor_defects": 2
+        },
+        {
+          "lot_id": "LOT-302",
+          "sku_code": "SKU-TOY-702",
+          "inspection_level": "G-II-J",
+          "lot_size_units": 1200,
+          "sample_size_units": 80,
+          "aql_major_ac": 5,
+          "aql_major_re": 6,
+          "aql_minor_ac": 7,
+          "aql_minor_re": 8,
+          "critical_defects": 0,
+          "major_defects": 7,
+          "minor_defects": 4
+        },
+        {
+          "lot_id": "LOT-303",
+          "sku_code": "SKU-TOY-703",
+          "inspection_level": "G-II-H",
+          "lot_size_units": 500,
+          "sample_size_units": 50,
+          "aql_major_ac": 3,
+          "aql_major_re": 4,
+          "aql_minor_ac": 5,
+          "aql_minor_re": 6,
+          "critical_defects": 0,
+          "major_defects": 1,
+          "minor_defects": 2
+        }
+      ]
+    },
+    "lab_spec_tolerance_table": {
+      "file_id": "tbl_lab_919_03",
+      "format": "csv",
+      "filename": "202612_lab_specs_reject.csv",
+      "columns": [
+        "spec_id",
+        "parameter_name_zh",
+        "unit_label",
+        "measured_value",
+        "lower_spec_limit",
+        "upper_spec_limit",
+        "spec_weight"
+      ],
+      "rows": [
+        {
+          "spec_id": "LAB-301",
+          "parameter_name_zh": "小部件拉力安全测试",
+          "unit_label": "N",
+          "measured_value": "62.00",
+          "lower_spec_limit": "70.00",
+          "upper_spec_limit": "120.00",
+          "spec_weight": "0.50"
+        },
+        {
+          "spec_id": "LAB-302",
+          "parameter_name_zh": "涂层总铅含量限值",
+          "unit_label": "ppm",
+          "measured_value": "24.50",
+          "lower_spec_limit": "0.00",
+          "upper_spec_limit": "90.00",
+          "spec_weight": "0.50"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "case_id": "case_02_eu_mixed_expired_window_claims",
+  "description_zh": "欧洲站 1 起超 60 天索赔窗失效损失（420.00 EUR）、1 起在窗部分已赔剩余可追（324.00 EUR）及 1 起盘盈零索赔，叠加 1 单超期未退货异常退款。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "Alpine Living EU",
+    "warehouse_scope": "EU-FBA-DE-FR",
+    "shrinkage_ledger_table": {
+      "file_id": "tbl_sh_c2",
+      "format": "csv",
+      "filename": "202611_eu_shrinkage_ledger.csv",
+      "columns": [
+        "event_id",
+        "warehouse_node",
+        "sku_code",
+        "event_type",
+        "shipped_or_book_units",
+        "received_or_counted_units",
+        "unit_reimbursement_value_base",
+        "days_since_event",
+        "claim_window_limit_days",
+        "already_reimbursed_base"
+      ],
+      "rows": [
+        {
+          "event_id": "SHK-EU-201",
+          "warehouse_node": "EU-FBA-FRA3",
+          "sku_code": "SKU-AL-301",
+          "event_type": "INBOUND_SHORTAGE",
+          "shipped_or_book_units": 120,
+          "received_or_counted_units": 108,
+          "unit_reimbursement_value_base": "36.00",
+          "days_since_event": 28,
+          "claim_window_limit_days": 60,
+          "already_reimbursed_base": "108.00"
+        },
+        {
+          "event_id": "SHK-EU-202",
+          "warehouse_node": "EU-FBA-ORY4",
+          "sku_code": "SKU-AL-305",
+          "event_type": "BIN_LOST_INVENTORY",
+          "shipped_or_book_units": 80,
+          "received_or_counted_units": 70,
+          "unit_reimbursement_value_base": "42.00",
+          "days_since_event": 74,
+          "claim_window_limit_days": 60,
+          "already_reimbursed_base": "0.00"
+        },
+        {
+          "event_id": "SHK-EU-203",
+          "warehouse_node": "DE-HAM-3PL",
+          "sku_code": "SKU-AL-312",
+          "event_type": "CYCLE_COUNT_SURPLUS",
+          "shipped_or_book_units": 60,
+          "received_or_counted_units": 62,
+          "unit_reimbursement_value_base": "25.00",
+          "days_since_event": 10,
+          "claim_window_limit_days": 45,
+          "already_reimbursed_base": "0.00"
+        }
+      ]
+    },
+    "refund_without_return_table": {
+      "file_id": "tbl_rf_c2",
+      "format": "csv",
+      "filename": "202611_eu_refund_leakage.csv",
+      "columns": [
+        "order_ref",
+        "channel",
+        "sku_code",
+        "buyer_cluster_tag",
+        "refunded_amount_base",
+        "return_received",
+        "days_past_return_due",
+        "return_due_grace_days"
+      ],
+      "rows": [
+        {
+          "order_ref": "ORD-EU-9101",
+          "channel": "Amazon DE",
+          "sku_code": "SKU-AL-301",
+          "buyer_cluster_tag": "SERIAL-RETURNLESS",
+          "refunded_amount_base": "112.50",
+          "return_received": false,
+          "days_past_return_due": 51,
+          "return_due_grace_days": 45
+        },
+        {
+          "order_ref": "ORD-EU-9102",
+          "channel": "Amazon FR",
+          "sku_code": "SKU-AL-305",
+          "buyer_cluster_tag": "IN-TRANSIT-GRACE",
+          "refunded_amount_base": "95.00",
+          "return_received": false,
+          "days_past_return_due": 30,
+          "return_due_grace_days": 45
+        },
+        {
+          "order_ref": "ORD-EU-9103",
+          "channel": "Amazon DE",
+          "sku_code": "SKU-AL-312",
+          "buyer_cluster_tag": "NORMAL-RETURN",
+          "refunded_amount_base": "68.00",
+          "return_received": true,
+          "days_past_return_due": 15,
+          "return_due_grace_days": 45
+        }
+      ]
+    }
+  }
+}

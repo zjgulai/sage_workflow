@@ -1,0 +1,30 @@
+{
+  "schema_version": "fba_3pl_shrinkage_claim_recovery.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "盘亏台账表缺失 claim_window_limit_days 与 unit_reimbursement_value_base 2 项必填列，已中止索赔估值并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "shrinkage_ledger_table.claim_window_limit_days",
+    "shrinkage_ledger_table.unit_reimbursement_value_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "盘亏台账 1 起、退款核查 1 单（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁校验盘亏台账与异常退款表必填列，缺少索赔窗口上限或单件可赔金额时立即阻断全部估值计算。",
+    "data_completeness_zh": "shrinkage_ledger_table 缺失 shrinkage_ledger_table.claim_window_limit_days 与 shrinkage_ledger_table.unit_reimbursement_value_base。",
+    "abstention_boundaries_zh": "索赔时效窗口或单件估值缺失时严禁假设平台规则，本次运行零扣费终止。",
+    "input_snapshot_sha256": "ffbd0dcc777f6187891334dc1d03afff47288c41199a2197f82cbee93ec3a1aa"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_shrinkage_template.xlsx",
+    "report_filename": "202612_missing_input_shrinkage_abstention_report.md",
+    "result_json_filename": "202612_missing_input_shrinkage_abstention_result.json"
+  }
+}

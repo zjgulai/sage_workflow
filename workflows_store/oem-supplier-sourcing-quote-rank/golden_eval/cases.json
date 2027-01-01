@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "oem-supplier-sourcing-quote-rank",
+  "cases": [
+    {
+      "case_id": "case_01_multi_factory_moq_shortlist",
+      "kind": "positive",
+      "expected_verdict": "SHORTLIST_RANKED_OPTIMAL",
+      "fixture_file": "fixtures/case_01_multi_factory_moq_shortlist.json",
+      "expected_output_file": "expected_outputs/case_01_multi_factory_moq_shortlist.json",
+      "description_zh": "多产区合规 OEM 工厂评分与 MOQ 阶梯到岸价优选。"
+    },
+    {
+      "case_id": "case_02_export_cert_disqualification",
+      "kind": "positive",
+      "expected_verdict": "QUALIFICATION_GATE_WARNING",
+      "fixture_file": "fixtures/case_02_export_cert_disqualification.json",
+      "expected_output_file": "expected_outputs/case_02_export_cert_disqualification.json",
+      "description_zh": "出口合规资质缺失触发门禁拦截低价工厂。"
+    },
+    {
+      "case_id": "case_03_below_moq_tier_alert",
+      "kind": "positive",
+      "expected_verdict": "MOQ_THRESHOLD_ALERT",
+      "fixture_file": "fixtures/case_03_below_moq_tier_alert.json",
+      "expected_output_file": "expected_outputs/case_03_below_moq_tier_alert.json",
+      "description_zh": "欧洲小批量试销触发 MOQ 起订量门槛预警。"
+    },
+    {
+      "case_id": "case_04_missing_required_columns",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_required_columns.json",
+      "expected_output_file": "expected_outputs/case_04_missing_required_columns.json",
+      "description_zh": "负向缺列触发零扣费拒答保护。"
+    }
+  ]
+}

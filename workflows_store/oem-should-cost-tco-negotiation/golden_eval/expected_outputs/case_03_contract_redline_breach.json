@@ -1,0 +1,152 @@
+{
+  "schema_version": "oem_should_cost_tco_negotiation.output.v1",
+  "verdict": "CONTRACT_REDLINE_BREACH_ALERT",
+  "headline_zh": "检出 2 项商务合同红线条款（召回赔付上限不足、模具买断费超标），须先退回谈判修订，严禁进入线下签约审批。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "total_annual_quoted_base": "507000.00",
+      "total_annual_should_cost_base": "456000.00",
+      "total_negotiation_savings_base": "51000.00",
+      "total_gross_tco_base": "527500.00",
+      "total_payment_npv_benefit_base": "1686.58",
+      "total_net_tco_base": "525813.42",
+      "redline_breach_clause_count": 2,
+      "should_cost_tco_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "供应商年度总报价",
+        "step_kind": "inflow",
+        "amount_base": "507000.00"
+      },
+      {
+        "step_label_zh": "议价压降：Brushless BLDC Motor Module",
+        "step_kind": "deduction",
+        "amount_base": "-33000.00"
+      },
+      {
+        "step_label_zh": "议价压降：21700 Lithium Battery Pack",
+        "step_kind": "deduction",
+        "amount_base": "-18000.00"
+      },
+      {
+        "step_label_zh": "BOM 核价目标基准",
+        "step_kind": "subtotal",
+        "amount_base": "456000.00"
+      }
+    ],
+    "tco_diff_pairs": [
+      {
+        "pair_label_zh": "年度报价 vs BOM 核价基准",
+        "left_amount": "507000.00",
+        "right_amount": "456000.00",
+        "delta_amount": "51000.00"
+      },
+      {
+        "pair_label_zh": "毛 TCO vs 账期折现后净 TCO",
+        "left_amount": "527500.00",
+        "right_amount": "525813.42",
+        "delta_amount": "1686.58"
+      }
+    ],
+    "bom_variance_rows": [
+      {
+        "bom_item_id": "BOM-301",
+        "component_name": "Brushless BLDC Motor Module",
+        "annual_volume_units": 15000,
+        "supplier_quoted_unit_base": "19.20",
+        "should_cost_unit_base": "17.00",
+        "unit_overquote_delta_base": "2.20",
+        "annual_quoted_total_base": "288000.00",
+        "annual_should_cost_total_base": "255000.00",
+        "annual_negotiation_target_base": "33000.00"
+      },
+      {
+        "bom_item_id": "BOM-302",
+        "component_name": "21700 Lithium Battery Pack",
+        "annual_volume_units": 15000,
+        "supplier_quoted_unit_base": "14.60",
+        "should_cost_unit_base": "13.40",
+        "unit_overquote_delta_base": "1.20",
+        "annual_quoted_total_base": "219000.00",
+        "annual_should_cost_total_base": "201000.00",
+        "annual_negotiation_target_base": "18000.00"
+      }
+    ],
+    "tco_npv_rows": [
+      {
+        "option_id": "OPT-301",
+        "payment_term_label": "Net 45 Standard",
+        "gross_tco_base": "527500.00",
+        "term_delta_days": 15,
+        "working_capital_npv_benefit_base": "1686.58",
+        "net_tco_after_npv_base": "525813.42"
+      }
+    ],
+    "clause_delta_rows": [
+      {
+        "clause_id": "CL-301",
+        "clause_topic_zh": "产品召回责任赔付上限",
+        "quoted_cap_value_base": "40000.00",
+        "benchmark_cap_value_base": "150000.00",
+        "clause_gap_base": "-110000.00",
+        "is_redline_breach": true,
+        "clause_status_zh": "触发红线"
+      },
+      {
+        "clause_id": "CL-302",
+        "clause_topic_zh": "模具知识产权买断上限",
+        "quoted_cap_value_base": "85000.00",
+        "benchmark_cap_value_base": "45000.00",
+        "clause_gap_base": "40000.00",
+        "is_redline_breach": true,
+        "clause_status_zh": "触发红线"
+      },
+      {
+        "clause_id": "CL-303",
+        "clause_topic_zh": "年度备品免费比例折算额",
+        "quoted_cap_value_base": "9000.00",
+        "benchmark_cap_value_base": "9000.00",
+        "clause_gap_base": "0.00",
+        "is_redline_breach": false,
+        "clause_status_zh": "符合基准"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "要求工厂将产品召回赔付上限补足至 150,000.00 GBP 基准并重议模具买断条款。",
+        "owner_role_zh": "采购法务复核员",
+        "expected_impact_base": "150000.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "就无刷电机与电芯包推进 51,000.00 GBP 年度核价降本谈判。",
+        "owner_role_zh": "采购谈判经理",
+        "expected_impact_base": "51000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "BOM 组件 2 项、账期 TCO 方案 1 组、条款审核 3 条（合同红线条款偏离预警与核价测算）",
+    "period_window": "2026-12",
+    "methodology_zh": "按 BOM 零件逐行拆解单件溢价与年度议价瀑布，按 365 天口径以年化 WACC 折算账期变动资金净现值并核验商务条款红线差异；已硬剥离合同审批提交写操作。",
+    "data_completeness_zh": "bom_should_cost_table、payment_tco_scenarios_table 与 contract_clause_audit_table 必填列 100% 完整。",
+    "abstention_boundaries_zh": "本工作流严格只读，严禁自动提交采购合同审批或外部签章；缺列时自动触发零扣费拒答保护。",
+    "input_snapshot_sha256": "716d8deea6a981e12356b46082d2a4acdbd2c9c50f43f3319714a0e8234b7eb6"
+  },
+  "download_files": {
+    "workbook_filename": "case_03_contract_redline_breach_should_cost_tco.xlsx",
+    "report_filename": "case_03_contract_redline_breach_should_cost_tco.md",
+    "result_json_filename": "case_03_contract_redline_breach_should_cost_tco.json"
+  }
+}

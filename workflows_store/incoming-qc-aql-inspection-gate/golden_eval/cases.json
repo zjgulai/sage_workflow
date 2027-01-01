@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "incoming-qc-aql-inspection-gate",
+  "cases": [
+    {
+      "case_id": "case_01_aql_pass_release",
+      "kind": "positive",
+      "expected_verdict": "LOT_RELEASE_APPROVED",
+      "fixture_file": "fixtures/case_01_aql_pass_release.json",
+      "expected_output_file": "expected_outputs/case_01_aql_pass_release.json",
+      "description_zh": "多批次 ISO 2859-1 AQL 抽检允收且实验室公差 100% 合格。"
+    },
+    {
+      "case_id": "case_02_lab_tolerance_drift",
+      "kind": "positive",
+      "expected_verdict": "CONDITIONAL_LAB_RETEST_REQUIRED",
+      "fixture_file": "fixtures/case_02_lab_tolerance_drift.json",
+      "expected_output_file": "expected_outputs/case_02_lab_tolerance_drift.json",
+      "description_zh": "AQL 外观允收但实验室电源纹波指标超公差要求复测。"
+    },
+    {
+      "case_id": "case_03_critical_and_major_reject",
+      "kind": "positive",
+      "expected_verdict": "LOT_REJECT_QUARANTINE",
+      "fixture_file": "fixtures/case_03_critical_and_major_reject.json",
+      "expected_output_file": "expected_outputs/case_03_critical_and_major_reject.json",
+      "description_zh": "致命缺陷零容忍与重缺陷超标触发双批次拒收隔离。"
+    },
+    {
+      "case_id": "case_04_missing_required_columns",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_required_columns.json",
+      "expected_output_file": "expected_outputs/case_04_missing_required_columns.json",
+      "description_zh": "负向缺列触发零扣费拒答保护。"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "case_id": "case_03_below_moq_tier_alert",
+  "description_zh": "欧洲小批量试销触发 MOQ 起订量门槛预警。",
+  "inputs": {
+    "base_currency": "EUR",
+    "sourcing_period": "2026-12",
+    "category_alias": "EU Smart Lighting Trial Batch OEM",
+    "supplier_capability_table": {
+      "file_id": "tbl_cap_917_03",
+      "format": "csv",
+      "filename": "202612_eu_lighting_factories.csv",
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "origin_country",
+        "quality_score",
+        "delivery_score",
+        "cost_score",
+        "compliance_score",
+        "quality_weight",
+        "delivery_weight",
+        "cost_weight",
+        "compliance_weight",
+        "cert_iso9001_valid",
+        "export_cert_valid"
+      ],
+      "rows": [
+        {
+          "supplier_id": "SUP-301",
+          "supplier_name": "Gdansk Opto Fixtures Sp",
+          "origin_country": "PL",
+          "quality_score": "93.00",
+          "delivery_score": "92.00",
+          "cost_score": "76.00",
+          "compliance_score": "96.00",
+          "quality_weight": "0.30",
+          "delivery_weight": "0.30",
+          "cost_weight": "0.20",
+          "compliance_weight": "0.20",
+          "cert_iso9001_valid": true,
+          "export_cert_valid": true
+        },
+        {
+          "supplier_id": "SUP-302",
+          "supplier_name": "Xiamen Lumina Tech Ltd",
+          "origin_country": "CN",
+          "quality_score": "89.00",
+          "delivery_score": "85.00",
+          "cost_score": "90.00",
+          "compliance_score": "92.00",
+          "quality_weight": "0.30",
+          "delivery_weight": "0.30",
+          "cost_weight": "0.20",
+          "compliance_weight": "0.20",
+          "cert_iso9001_valid": true,
+          "export_cert_valid": true
+        }
+      ]
+    },
+    "moq_tiered_quote_table": {
+      "file_id": "tbl_qt_917_03",
+      "format": "csv",
+      "filename": "202612_eu_lighting_quotes.csv",
+      "columns": [
+        "quote_id",
+        "supplier_id",
+        "sku_code",
+        "incoterm",
+        "tier_moq_units",
+        "order_qty_units",
+        "exw_unit_price_base",
+        "inland_export_freight_unit_base",
+        "duty_tariff_unit_base",
+        "tooling_amort_unit_base"
+      ],
+      "rows": [
+        {
+          "quote_id": "QT-301A",
+          "supplier_id": "SUP-301",
+          "sku_code": "SKU-LGT-901",
+          "incoterm": "DDP",
+          "tier_moq_units": 500,
+          "order_qty_units": 800,
+          "exw_unit_price_base": "18.50",
+          "inland_export_freight_unit_base": "1.20",
+          "duty_tariff_unit_base": "0.00",
+          "tooling_amort_unit_base": "0.80"
+        },
+        {
+          "quote_id": "QT-302A",
+          "supplier_id": "SUP-302",
+          "sku_code": "SKU-LGT-901",
+          "incoterm": "FOB",
+          "tier_moq_units": 2000,
+          "order_qty_units": 800,
+          "exw_unit_price_base": "12.80",
+          "inland_export_freight_unit_base": "1.45",
+          "duty_tariff_unit_base": "1.15",
+          "tooling_amort_unit_base": "0.60"
+        },
+        {
+          "quote_id": "QT-302B",
+          "supplier_id": "SUP-302",
+          "sku_code": "SKU-LGT-901",
+          "incoterm": "CIF",
+          "tier_moq_units": 1500,
+          "order_qty_units": 800,
+          "exw_unit_price_base": "13.40",
+          "inland_export_freight_unit_base": "1.55",
+          "duty_tariff_unit_base": "1.15",
+          "tooling_amort_unit_base": "0.60"
+        }
+      ]
+    }
+  }
+}

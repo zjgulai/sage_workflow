@@ -1,0 +1,139 @@
+{
+  "schema_version": "oem_supplier_sourcing_quote_rank.output.v1",
+  "verdict": "MOQ_THRESHOLD_ALERT",
+  "headline_zh": "欧洲试销 800 件订单低于 SUP-302 两档 MOQ 门槛，仅 QT-301A 满足起订量（20.50 EUR/件）。",
+  "status_tone": "warning",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "evaluated_supplier_count": 2,
+      "qualified_supplier_count": 2,
+      "disqualified_supplier_count": 0,
+      "evaluated_quote_tier_count": 3,
+      "moq_compliant_quote_count": 1,
+      "total_quoted_landed_spend_base": "42560.00",
+      "lowest_unit_landed_cost_base": "16.00",
+      "highest_unit_landed_cost_base": "20.50",
+      "unit_quote_spread_base": "4.50",
+      "sourcing_rank_closure_delta": "0.00"
+    },
+    "quote_diff_pairs": [
+      {
+        "pair_label_zh": "最高 vs 最低单件到岸价极差",
+        "left_amount": "20.50",
+        "right_amount": "16.00",
+        "delta_amount": "4.50"
+      },
+      {
+        "pair_label_zh": "最高与最低能力分工厂得分差",
+        "left_amount": "89.90",
+        "right_amount": "88.60",
+        "delta_amount": "1.30"
+      }
+    ],
+    "quote_cost_series": [
+      {
+        "quote_id": "QT-301A",
+        "unit_landed_cost_base": "20.50"
+      },
+      {
+        "quote_id": "QT-302A",
+        "unit_landed_cost_base": "16.00"
+      },
+      {
+        "quote_id": "QT-302B",
+        "unit_landed_cost_base": "16.70"
+      }
+    ],
+    "capability_score_rows": [
+      {
+        "supplier_id": "SUP-301",
+        "supplier_name": "Gdansk Opto Fixtures Sp",
+        "origin_country": "PL",
+        "weighted_capability_score": "89.90",
+        "qualification_gate_passed": true,
+        "gate_status_zh": "通过准入"
+      },
+      {
+        "supplier_id": "SUP-302",
+        "supplier_name": "Xiamen Lumina Tech Ltd",
+        "origin_country": "CN",
+        "weighted_capability_score": "88.60",
+        "qualification_gate_passed": true,
+        "gate_status_zh": "通过准入"
+      }
+    ],
+    "tiered_landed_quote_rows": [
+      {
+        "quote_id": "QT-301A",
+        "supplier_id": "SUP-301",
+        "sku_code": "SKU-LGT-901",
+        "incoterm": "DDP",
+        "tier_moq_units": 500,
+        "order_qty_units": 800,
+        "unit_landed_cost_base": "20.50",
+        "tier_total_landed_spend_base": "16400.00",
+        "moq_compliant": true,
+        "moq_status_zh": "满足起订量"
+      },
+      {
+        "quote_id": "QT-302A",
+        "supplier_id": "SUP-302",
+        "sku_code": "SKU-LGT-901",
+        "incoterm": "FOB",
+        "tier_moq_units": 2000,
+        "order_qty_units": 800,
+        "unit_landed_cost_base": "16.00",
+        "tier_total_landed_spend_base": "12800.00",
+        "moq_compliant": false,
+        "moq_status_zh": "低于起订量"
+      },
+      {
+        "quote_id": "QT-302B",
+        "supplier_id": "SUP-302",
+        "sku_code": "SKU-LGT-901",
+        "incoterm": "CIF",
+        "tier_moq_units": 1500,
+        "order_qty_units": 800,
+        "unit_landed_cost_base": "16.70",
+        "tier_total_landed_spend_base": "13360.00",
+        "moq_compliant": false,
+        "moq_status_zh": "低于起订量"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "首单试销可采用 SUP-301（MOQ 500）快速验证动销，避免超额锁仓。",
+        "owner_role_zh": "欧洲采购经理",
+        "expected_impact_base": "3600.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "与 SUP-302 协商拼单或小批量加价档位以衔接二期补货。",
+        "owner_role_zh": "OEM寻源专员",
+        "expected_impact_base": "2400.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "候选 OEM 工厂 2 家、MOQ 阶梯报价 3 档（小批量试销触发 MOQ 门槛预警）",
+    "period_window": "2026-12",
+    "methodology_zh": "采用四维加权能力矩阵（权重和严格等于 1.00）叠加 ISO 9001 与出口合规双门禁，并按 EXW/内陆出口运杂/关税/模具摊销逐项累加核算单件到岸价与总到岸额。",
+    "data_completeness_zh": "supplier_capability_table 与 moq_tiered_quote_table 必填列 100% 完整，无缺列拒答触发。",
+    "abstention_boundaries_zh": "本报告仅为只读寻源评估与阶梯比价底稿，不自动下发打样单或采购授标指令；缺列时自动触发零扣费拒答。",
+    "input_snapshot_sha256": "578e2bc899ac2b3f9136add408815c20479cefc13a0e1098fffca508fb6b3005"
+  },
+  "download_files": {
+    "workbook_filename": "case_03_below_moq_tier_alert_sourcing_rank.xlsx",
+    "report_filename": "case_03_below_moq_tier_alert_sourcing_rank.md",
+    "result_json_filename": "case_03_below_moq_tier_alert_sourcing_rank.json"
+  }
+}

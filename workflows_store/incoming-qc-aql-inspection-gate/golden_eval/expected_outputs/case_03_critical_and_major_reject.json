@@ -1,0 +1,162 @@
+{
+  "schema_version": "incoming_qc_aql_inspection_gate.output.v1",
+  "verdict": "LOT_REJECT_QUARANTINE",
+  "headline_zh": "LOT-301 检出 1 件致命缺陷、LOT-302 重缺陷超限，共 2 批次触发 AQL 拒收且拉力安全测试未达下限，须全数隔离返工。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "total_lot_units": 4700,
+      "total_sampled_units": 255,
+      "total_defect_units": 20,
+      "blended_defect_rate_pct": "7.84",
+      "accepted_lot_count": 1,
+      "rejected_lot_count": 2,
+      "weighted_tolerance_pass_rate_pct": "50.00",
+      "aql_gate_closure_delta": "0.00"
+    },
+    "aql_diff_pairs": [
+      {
+        "pair_label_zh": "综合抽检不良率 vs 2.50% AQL 警戒线",
+        "left_amount": "7.84",
+        "right_amount": "2.50",
+        "delta_amount": "5.34"
+      },
+      {
+        "pair_label_zh": "实验室加权公差合格率 vs 100.00% 放行基准",
+        "left_amount": "50.00",
+        "right_amount": "100.00",
+        "delta_amount": "-50.00"
+      }
+    ],
+    "lot_defect_series": [
+      {
+        "lot_id": "LOT-301",
+        "defect_rate_pct": "4.80"
+      },
+      {
+        "lot_id": "LOT-302",
+        "defect_rate_pct": "13.75"
+      },
+      {
+        "lot_id": "LOT-303",
+        "defect_rate_pct": "6.00"
+      }
+    ],
+    "lot_verdict_rows": [
+      {
+        "lot_id": "LOT-301",
+        "sku_code": "SKU-TOY-701",
+        "inspection_level": "G-II-K",
+        "lot_size_units": 3000,
+        "sample_size_units": 125,
+        "aql_major_ac": 7,
+        "aql_major_re": 8,
+        "aql_minor_ac": 10,
+        "aql_minor_re": 11,
+        "critical_defects": 1,
+        "major_defects": 3,
+        "minor_defects": 2,
+        "total_defect_units": 6,
+        "defect_rate_pct": "4.80",
+        "lot_acceptance_verdict": "REJECT",
+        "verdict_reason_zh": "检出 1 件致命缺陷，直接触发零容忍拒收"
+      },
+      {
+        "lot_id": "LOT-302",
+        "sku_code": "SKU-TOY-702",
+        "inspection_level": "G-II-J",
+        "lot_size_units": 1200,
+        "sample_size_units": 80,
+        "aql_major_ac": 5,
+        "aql_major_re": 6,
+        "aql_minor_ac": 7,
+        "aql_minor_re": 8,
+        "critical_defects": 0,
+        "major_defects": 7,
+        "minor_defects": 4,
+        "total_defect_units": 11,
+        "defect_rate_pct": "13.75",
+        "lot_acceptance_verdict": "REJECT",
+        "verdict_reason_zh": "重缺陷 7 件超过允收上限 5 件，触发拒收"
+      },
+      {
+        "lot_id": "LOT-303",
+        "sku_code": "SKU-TOY-703",
+        "inspection_level": "G-II-H",
+        "lot_size_units": 500,
+        "sample_size_units": 50,
+        "aql_major_ac": 3,
+        "aql_major_re": 4,
+        "aql_minor_ac": 5,
+        "aql_minor_re": 6,
+        "critical_defects": 0,
+        "major_defects": 1,
+        "minor_defects": 2,
+        "total_defect_units": 3,
+        "defect_rate_pct": "6.00",
+        "lot_acceptance_verdict": "ACCEPT",
+        "verdict_reason_zh": "零致命缺陷且重/轻缺陷均在 AQL 允收上限内"
+      }
+    ],
+    "spec_tolerance_rows": [
+      {
+        "spec_id": "LAB-301",
+        "parameter_name_zh": "小部件拉力安全测试",
+        "unit_label": "N",
+        "measured_value": "62.00",
+        "lower_spec_limit": "70.00",
+        "upper_spec_limit": "120.00",
+        "spec_weight": "0.50",
+        "within_tolerance": false,
+        "weighted_pass_contribution_pct": "0.00",
+        "tolerance_status_zh": "超出公差"
+      },
+      {
+        "spec_id": "LAB-302",
+        "parameter_name_zh": "涂层总铅含量限值",
+        "unit_label": "ppm",
+        "measured_value": "24.50",
+        "lower_spec_limit": "0.00",
+        "upper_spec_limit": "90.00",
+        "spec_weight": "0.50",
+        "within_tolerance": true,
+        "weighted_pass_contribution_pct": "50.00",
+        "tolerance_status_zh": "公差合格"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "立即隔离 LOT-301 与 LOT-302，严禁发往美国仓并启动 100% 全检与返工。",
+        "owner_role_zh": "质量控制主管",
+        "expected_impact_base": "48000.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "仅对通过 AQL 与无安全隐患的 LOT-303 单独复核出货计划。",
+        "owner_role_zh": "产品验证工程师",
+        "expected_impact_base": "9500.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "报检批次 3 批（总计 4700 件，抽检 255 件）、实验室指标 2 项（致命缺陷与重缺陷超标触发双批拒收）",
+    "period_window": "2026-12",
+    "methodology_zh": "依据 ISO 2859-1 / ANSI Z1.4 一般检验水平 II 执行零致命缺陷与 Major/Minor Ac/Re 硬门槛判定，并叠加权重和等于 1.00 的实验室公差核验；已硬剥离发布质量标准写操作。",
+    "data_completeness_zh": "aql_lot_inspection_table 与 lab_spec_tolerance_table 必填列 100% 完整，所有抽样数与 Ac/Re 关系均通过校验。",
+    "abstention_boundaries_zh": "本工作流严格只读，不直接发布质量标准或签发外部物流放行指令；缺列时自动触发零扣费拒答保护。",
+    "input_snapshot_sha256": "12c497cf5bf91608c3cd0b3bf57110e601d20beb4bc600489b5a13e77049bd71"
+  },
+  "download_files": {
+    "workbook_filename": "case_03_critical_and_major_reject_aql_gate.xlsx",
+    "report_filename": "case_03_critical_and_major_reject_aql_gate.md",
+    "result_json_filename": "case_03_critical_and_major_reject_aql_gate.json"
+  }
+}

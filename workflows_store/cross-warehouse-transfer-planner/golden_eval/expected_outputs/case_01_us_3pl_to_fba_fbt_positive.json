@@ -1,0 +1,155 @@
+{
+  "schema_version": "cross_warehouse_transfer_planner.output.v1",
+  "verdict": "TRANSFER_PLAN_POSITIVE",
+  "headline_zh": "2026-10 核算全渠道净可承诺库存 1425 件，评估 3 批跨仓方案（建议移库 3 批），防断货毛利 13920.00 USD、移库总成本 2030.00 USD、净收益 11890.00 USD，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_on_hand_units": 1250,
+      "total_reserved_units": 255,
+      "total_inbound_available_units": 430,
+      "total_atp_units": 1425,
+      "recommended_transfer_count": 3,
+      "total_avoided_margin_base": "13920.00",
+      "total_transfer_cost_base": "2030.00",
+      "total_transfer_net_benefit_base": "11890.00",
+      "transfer_plan_closure_delta": "0.00"
+    },
+    "transfer_benefit_diff_pairs": [
+      {
+        "pair_label_zh": "防断货毛利总额 vs 移库总成本",
+        "left_amount": "13920.00",
+        "right_amount": "2030.00",
+        "delta_amount": "11890.00"
+      }
+    ],
+    "transfer_net_benefit_series": [
+      {
+        "transfer_id": "XFER-US-001",
+        "transfer_net_benefit_base": "5230.00"
+      },
+      {
+        "transfer_id": "XFER-US-002",
+        "transfer_net_benefit_base": "3600.00"
+      },
+      {
+        "transfer_id": "XFER-US-003",
+        "transfer_net_benefit_base": "3060.00"
+      }
+    ],
+    "atp_allocation_rows": [
+      {
+        "warehouse_node": "US-LAX-3PL",
+        "channel_pool": "Shopify DTC Reserve",
+        "sku_code": "SKU-CK-101",
+        "on_hand_units": 980,
+        "reserved_units": 120,
+        "inbound_available_units": 300,
+        "available_to_promise_units": 1160,
+        "pool_status_zh": "库存充裕"
+      },
+      {
+        "warehouse_node": "US-FBA-ONT8",
+        "channel_pool": "Amazon US FBA",
+        "sku_code": "SKU-CK-101",
+        "on_hand_units": 160,
+        "reserved_units": 90,
+        "inbound_available_units": 50,
+        "available_to_promise_units": 120,
+        "pool_status_zh": "低水位预警"
+      },
+      {
+        "warehouse_node": "US-FBT-NJ01",
+        "channel_pool": "TikTok Shop FBT",
+        "sku_code": "SKU-CK-205",
+        "on_hand_units": 110,
+        "reserved_units": 45,
+        "inbound_available_units": 80,
+        "available_to_promise_units": 145,
+        "pool_status_zh": "低水位预警"
+      }
+    ],
+    "transfer_plan_rows": [
+      {
+        "transfer_id": "XFER-US-001",
+        "sku_code": "SKU-CK-101",
+        "origin_warehouse": "US-LAX-3PL",
+        "target_warehouse": "US-FBA-ONT8",
+        "transfer_units": 320,
+        "unit_gross_margin_base": "18.50",
+        "avoided_stockout_gross_margin_base": "5920.00",
+        "transfer_freight_cost_base": "480.00",
+        "placement_handling_fee_base": "210.00",
+        "total_transfer_cost_base": "690.00",
+        "transfer_net_benefit_base": "5230.00",
+        "recommend_execute": true,
+        "priority_tag_zh": "建议优先调拨"
+      },
+      {
+        "transfer_id": "XFER-US-002",
+        "sku_code": "SKU-CK-205",
+        "origin_warehouse": "US-LAX-3PL",
+        "target_warehouse": "US-FBT-NJ01",
+        "transfer_units": 200,
+        "unit_gross_margin_base": "22.00",
+        "avoided_stockout_gross_margin_base": "4400.00",
+        "transfer_freight_cost_base": "620.00",
+        "placement_handling_fee_base": "180.00",
+        "total_transfer_cost_base": "800.00",
+        "transfer_net_benefit_base": "3600.00",
+        "recommend_execute": true,
+        "priority_tag_zh": "建议优先调拨"
+      },
+      {
+        "transfer_id": "XFER-US-003",
+        "sku_code": "SKU-CK-309",
+        "origin_warehouse": "US-AWD-WEST",
+        "target_warehouse": "US-FBA-ABE8",
+        "transfer_units": 250,
+        "unit_gross_margin_base": "14.40",
+        "avoided_stockout_gross_margin_base": "3600.00",
+        "transfer_freight_cost_base": "390.00",
+        "placement_handling_fee_base": "150.00",
+        "total_transfer_cost_base": "540.00",
+        "transfer_net_benefit_base": "3060.00",
+        "recommend_execute": true,
+        "priority_tag_zh": "建议优先调拨"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "优先安排 XFER-US-001（US-LAX-3PL -> US-FBA-ONT8，320 件）人工复核建单，预计防断货净收益 5230.00 USD。",
+        "owner_role_zh": "库存计划主管",
+        "expected_impact_base": "5230.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "为 XFER-US-002 预留 US-LAX-3PL 渠道安全库存后，由仓配团队人工安排整托发运以摊薄单位移库运费。",
+        "owner_role_zh": "海外仓调拨专员",
+        "expected_impact_base": "3600.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "渠道库存配额行 3 条（总 ATP 1425 件）、跨仓候选批次 3 批（区域 US-3PL-FBA-FBT）",
+    "period_window": "2026-10",
+    "methodology_zh": "按在库减预占加在途可售计算各节点净可承诺库存；逐批对比防断货毛利与移库运费及入库配置费之和，以净收益大于零为建议移库门槛。",
+    "data_completeness_zh": "warehouse_atp_table 与 transfer_candidate_table 必填列完整，配额与收益恒等式闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本工作流仅输出只读配额与跨仓收益测算，严禁自动向仓库或平台下发移库单或流转任何外部写入。",
+    "input_snapshot_sha256": "4b7e59ef46951908a17fc531d4cae8c486746b78178e660171d90bc94a840b6f"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_us_3pl_to_fba_fbt_positive_transfer_plan.xlsx",
+    "report_filename": "202610_case_01_us_3pl_to_fba_fbt_positive_transfer_report.md",
+    "result_json_filename": "202610_case_01_us_3pl_to_fba_fbt_positive_transfer_result.json"
+  }
+}

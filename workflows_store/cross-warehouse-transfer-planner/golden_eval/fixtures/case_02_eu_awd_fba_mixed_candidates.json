@@ -1,0 +1,96 @@
+{
+  "case_id": "case_02_eu_awd_fba_mixed_candidates",
+  "description_zh": "欧洲海外仓至德/法/意平台仓三批候选分化：前两批正向盈利，第三批低毛利小批量因入库配置费偏高为负收益，应选择性剔除。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "Nordic Home Atelier",
+    "region_scope": "EU-3PL-FBA",
+    "warehouse_atp_table": {
+      "file_id": "tbl_atp_c2",
+      "format": "csv",
+      "filename": "202611_eu_atp.csv",
+      "columns": [
+        "warehouse_node",
+        "channel_pool",
+        "sku_code",
+        "on_hand_units",
+        "reserved_units",
+        "inbound_available_units"
+      ],
+      "rows": [
+        {
+          "warehouse_node": "DE-HAM-3PL",
+          "channel_pool": "EU Central Reserve",
+          "sku_code": "SKU-NH-401",
+          "on_hand_units": 640,
+          "reserved_units": 85,
+          "inbound_available_units": 150
+        },
+        {
+          "warehouse_node": "EU-FBA-FRA3",
+          "channel_pool": "Amazon DE FBA",
+          "sku_code": "SKU-NH-401",
+          "on_hand_units": 95,
+          "reserved_units": 50,
+          "inbound_available_units": 40
+        },
+        {
+          "warehouse_node": "EU-FBA-ORY4",
+          "channel_pool": "Amazon FR FBA",
+          "sku_code": "SKU-NH-408",
+          "on_hand_units": 70,
+          "reserved_units": 25,
+          "inbound_available_units": 30
+        }
+      ]
+    },
+    "transfer_candidate_table": {
+      "file_id": "tbl_xf_c2",
+      "format": "csv",
+      "filename": "202611_eu_transfer_candidates.csv",
+      "columns": [
+        "transfer_id",
+        "sku_code",
+        "origin_warehouse",
+        "target_warehouse",
+        "transfer_units",
+        "unit_gross_margin_base",
+        "transfer_freight_cost_base",
+        "placement_handling_fee_base"
+      ],
+      "rows": [
+        {
+          "transfer_id": "XFER-EU-101",
+          "sku_code": "SKU-NH-401",
+          "origin_warehouse": "DE-HAM-3PL",
+          "target_warehouse": "EU-FBA-FRA3",
+          "transfer_units": 240,
+          "unit_gross_margin_base": "16.50",
+          "transfer_freight_cost_base": "340.00",
+          "placement_handling_fee_base": "160.00"
+        },
+        {
+          "transfer_id": "XFER-EU-102",
+          "sku_code": "SKU-NH-408",
+          "origin_warehouse": "DE-HAM-3PL",
+          "target_warehouse": "EU-FBA-ORY4",
+          "transfer_units": 140,
+          "unit_gross_margin_base": "12.00",
+          "transfer_freight_cost_base": "380.00",
+          "placement_handling_fee_base": "190.00"
+        },
+        {
+          "transfer_id": "XFER-EU-103",
+          "sku_code": "SKU-NH-415",
+          "origin_warehouse": "NL-RTM-3PL",
+          "target_warehouse": "EU-FBA-MXP5",
+          "transfer_units": 60,
+          "unit_gross_margin_base": "6.50",
+          "transfer_freight_cost_base": "310.00",
+          "placement_handling_fee_base": "185.00"
+        }
+      ]
+    }
+  }
+}

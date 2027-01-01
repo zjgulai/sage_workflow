@@ -1,0 +1,30 @@
+{
+  "schema_version": "overseas_3pl_zone_network_cost.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "海外仓节点成本表缺失 inbound_drayage_fixed_base 与 monthly_storage_rate_per_pallet_base 2 项必填列，已中止分仓测算并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "warehouse_node_cost_table.inbound_drayage_fixed_base",
+    "warehouse_node_cost_table.monthly_storage_rate_per_pallet_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "邮编分区聚类 1 组、海外仓节点 1 个（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁校验邮编分区与海外仓节点成本表必填列，缺少月度仓租或拖车固定费率时立即拒答。",
+    "data_completeness_zh": "warehouse_node_cost_table 缺失 warehouse_node_cost_table.inbound_drayage_fixed_base 与 warehouse_node_cost_table.monthly_storage_rate_per_pallet_base。",
+    "abstention_boundaries_zh": "海外仓固定成本或仓储单价缺失时严禁估算补零，本次测算零扣费终止。",
+    "input_snapshot_sha256": "362ac853dbe35706171fb26737d38210cd9409127ed60e7449a5338dd26c067f"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_3pl_template.xlsx",
+    "report_filename": "202612_missing_input_3pl_abstention_report.md",
+    "result_json_filename": "202612_missing_input_3pl_abstention_result.json"
+  }
+}

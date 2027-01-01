@@ -1,0 +1,56 @@
+{
+  "case_id": "case_02_single_vendor_hhi_concentration",
+  "description_zh": "绩效达标但单一供应商占比 60% 触发 HHI 集中度与双源预警。",
+  "inputs": {
+    "base_currency": "USD",
+    "review_period": "2026-Q4",
+    "portfolio_alias": "US Core Appliance Single-Vendor Dependency",
+    "supplier_performance_table": {
+      "file_id": "tbl_perf_920_02",
+      "format": "csv",
+      "filename": "2026Q4_hhi_concentration.csv",
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "origin_region",
+        "total_shipments",
+        "on_time_and_in_full_shipments",
+        "inspected_units",
+        "defect_units",
+        "annual_spend_base"
+      ],
+      "rows": [
+        {
+          "supplier_id": "VND-201",
+          "supplier_name": "Ningbo Anchor Appliances Ltd",
+          "origin_region": "CN-East",
+          "total_shipments": 60,
+          "on_time_and_in_full_shipments": 58,
+          "inspected_units": 80000,
+          "defect_units": 96,
+          "annual_spend_base": "600000.00"
+        },
+        {
+          "supplier_id": "VND-202",
+          "supplier_name": "Danang Metal Craft Co",
+          "origin_region": "VN-Central",
+          "total_shipments": 25,
+          "on_time_and_in_full_shipments": 24,
+          "inspected_units": 30000,
+          "defect_units": 39,
+          "annual_spend_base": "250000.00"
+        },
+        {
+          "supplier_id": "VND-203",
+          "supplier_name": "Tijuana Electro Subassembly SA",
+          "origin_region": "MX-North",
+          "total_shipments": 20,
+          "on_time_and_in_full_shipments": 19,
+          "inspected_units": 20000,
+          "defect_units": 48,
+          "annual_spend_base": "150000.00"
+        }
+      ]
+    }
+  }
+}

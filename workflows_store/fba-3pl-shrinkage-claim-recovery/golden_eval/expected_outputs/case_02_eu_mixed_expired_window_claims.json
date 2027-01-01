@@ -1,0 +1,184 @@
+{
+  "schema_version": "fba_3pl_shrinkage_claim_recovery.output.v1",
+  "verdict": "WINDOW_EXPIRY_MIXED_RECOVERY",
+  "headline_zh": "2026-11 核验盘亏 22 件（在窗待追偿 1 起、净可追偿 324.00 EUR），检出未退货异常退款 1 单（敞口 112.50 EUR），综合可追回机会 436.50 EUR，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "total_shrinkage_units": 22,
+      "gross_shrinkage_claim_total_base": "852.00",
+      "already_reimbursed_total_base": "108.00",
+      "net_recoverable_claim_total_base": "324.00",
+      "open_claim_count": 1,
+      "refund_leakage_order_count": 1,
+      "refund_leakage_total_base": "112.50",
+      "total_recovery_opportunity_base": "436.50",
+      "shrinkage_claim_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "盘亏丢件毛可赔总额",
+        "amount_base": "852.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "超期失效不可索赔额",
+        "amount_base": "-420.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "在窗已获赔抵扣额",
+        "amount_base": "-108.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "窗口内净可追偿额",
+        "amount_base": "324.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "recovery_diff_pairs": [
+      {
+        "pair_label_zh": "盘亏毛可赔额 vs 窗口内净可追偿额",
+        "left_amount": "852.00",
+        "right_amount": "324.00",
+        "delta_amount": "528.00"
+      },
+      {
+        "pair_label_zh": "窗口内净可追偿额 vs 异常退款防损敞口",
+        "left_amount": "324.00",
+        "right_amount": "112.50",
+        "delta_amount": "211.50"
+      }
+    ],
+    "shrinkage_claim_rows": [
+      {
+        "event_id": "SHK-EU-201",
+        "warehouse_node": "EU-FBA-FRA3",
+        "sku_code": "SKU-AL-301",
+        "event_type": "INBOUND_SHORTAGE",
+        "shipped_or_book_units": 120,
+        "received_or_counted_units": 108,
+        "shrinkage_units": 12,
+        "unit_reimbursement_value_base": "36.00",
+        "gross_claim_value_base": "432.00",
+        "days_since_event": 28,
+        "claim_window_limit_days": 60,
+        "claim_window_open": true,
+        "already_reimbursed_base": "108.00",
+        "net_recoverable_claim_base": "324.00",
+        "claim_status_zh": "在窗可追偿"
+      },
+      {
+        "event_id": "SHK-EU-202",
+        "warehouse_node": "EU-FBA-ORY4",
+        "sku_code": "SKU-AL-305",
+        "event_type": "BIN_LOST_INVENTORY",
+        "shipped_or_book_units": 80,
+        "received_or_counted_units": 70,
+        "shrinkage_units": 10,
+        "unit_reimbursement_value_base": "42.00",
+        "gross_claim_value_base": "420.00",
+        "days_since_event": 74,
+        "claim_window_limit_days": 60,
+        "claim_window_open": false,
+        "already_reimbursed_base": "0.00",
+        "net_recoverable_claim_base": "0.00",
+        "claim_status_zh": "超窗失效"
+      },
+      {
+        "event_id": "SHK-EU-203",
+        "warehouse_node": "DE-HAM-3PL",
+        "sku_code": "SKU-AL-312",
+        "event_type": "CYCLE_COUNT_SURPLUS",
+        "shipped_or_book_units": 60,
+        "received_or_counted_units": 62,
+        "shrinkage_units": 0,
+        "unit_reimbursement_value_base": "25.00",
+        "gross_claim_value_base": "0.00",
+        "days_since_event": 10,
+        "claim_window_limit_days": 45,
+        "claim_window_open": true,
+        "already_reimbursed_base": "0.00",
+        "net_recoverable_claim_base": "0.00",
+        "claim_status_zh": "无盘亏差异"
+      }
+    ],
+    "refund_leakage_rows": [
+      {
+        "order_ref": "ORD-EU-9101",
+        "channel": "Amazon DE",
+        "sku_code": "SKU-AL-301",
+        "buyer_cluster_tag": "SERIAL-RETURNLESS",
+        "refunded_amount_base": "112.50",
+        "return_received": false,
+        "days_past_return_due": 51,
+        "return_due_grace_days": 45,
+        "is_unreturned_leakage": true,
+        "leakage_exposure_base": "112.50",
+        "leakage_tag_zh": "未退货漏损"
+      },
+      {
+        "order_ref": "ORD-EU-9102",
+        "channel": "Amazon FR",
+        "sku_code": "SKU-AL-305",
+        "buyer_cluster_tag": "IN-TRANSIT-GRACE",
+        "refunded_amount_base": "95.00",
+        "return_received": false,
+        "days_past_return_due": 30,
+        "return_due_grace_days": 45,
+        "is_unreturned_leakage": false,
+        "leakage_exposure_base": "0.00",
+        "leakage_tag_zh": "宽限期内"
+      },
+      {
+        "order_ref": "ORD-EU-9103",
+        "channel": "Amazon DE",
+        "sku_code": "SKU-AL-312",
+        "buyer_cluster_tag": "NORMAL-RETURN",
+        "refunded_amount_base": "68.00",
+        "return_received": true,
+        "days_past_return_due": 15,
+        "return_due_grace_days": 45,
+        "is_unreturned_leakage": false,
+        "leakage_exposure_base": "0.00",
+        "leakage_tag_zh": "已收退货"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "优先追偿在窗事件 SHK-EU-201 剩余差额 324.00 EUR，并针对超窗失效事件 SHK-EU-202 建立 T+30 天自动预警巡检机制。",
+        "owner_role_zh": "欧洲仓储运营主管",
+        "expected_impact_base": "324.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "核查 ORD-EU-9101 超宽限期未退货订单并追踪 ORD-EU-9102 逆向物流签收进度。",
+        "owner_role_zh": "内控审计专员",
+        "expected_impact_base": "112.50"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "盘亏台账 3 起（共盘亏 22 件）、退款防损核查 3 单（仓网范围 EU-FBA-DE-FR）",
+    "period_window": "2026-11",
+    "methodology_zh": "对入库实收与在库盘点差异按索赔时效窗口核算净可追偿额，并通过瀑布桥接扣减超窗失效额与已获赔额；同步筛查超宽限期未收退货的退款漏损敞口。",
+    "data_completeness_zh": "shrinkage_ledger_table 与 refund_without_return_table 必填列完整，索赔瀑布与防损敞口闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出只读索赔备证与退款防损审计底稿，不自动向平台提交工单、不改动仓库库存账务亦不触发外部资金划转。",
+    "input_snapshot_sha256": "db278d522dab22c25cbeda8d52fb98e7d7e2cb2b4d52e72be8fe1ad9573235fa"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_eu_mixed_expired_window_claims_shrinkage_claim.xlsx",
+    "report_filename": "202611_case_02_eu_mixed_expired_window_claims_shrinkage_report.md",
+    "result_json_filename": "202611_case_02_eu_mixed_expired_window_claims_shrinkage_result.json"
+  }
+}

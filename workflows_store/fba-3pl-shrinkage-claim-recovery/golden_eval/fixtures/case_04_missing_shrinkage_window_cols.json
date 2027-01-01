@@ -1,0 +1,64 @@
+{
+  "case_id": "case_04_missing_shrinkage_window_cols",
+  "description_zh": "负向门禁样例：shrinkage_ledger_table 缺失 claim_window_limit_days 与 unit_reimbursement_value_base 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "Apex Outdoor Gear",
+    "warehouse_scope": "US-FBA-AND-3PL",
+    "shrinkage_ledger_table": {
+      "file_id": "tbl_sh_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_shrinkage_incomplete.csv",
+      "columns": [
+        "event_id",
+        "warehouse_node",
+        "sku_code",
+        "event_type",
+        "shipped_or_book_units",
+        "received_or_counted_units",
+        "days_since_event",
+        "already_reimbursed_base"
+      ],
+      "rows": [
+        {
+          "event_id": "SHK-US-901",
+          "warehouse_node": "US-FBA-ONT8",
+          "sku_code": "SKU-AO-501",
+          "event_type": "INBOUND_SHORTAGE",
+          "shipped_or_book_units": 100,
+          "received_or_counted_units": 94,
+          "days_since_event": 15,
+          "already_reimbursed_base": "0.00"
+        }
+      ]
+    },
+    "refund_without_return_table": {
+      "file_id": "tbl_rf_c4",
+      "format": "csv",
+      "filename": "202612_us_refund_leakage.csv",
+      "columns": [
+        "order_ref",
+        "channel",
+        "sku_code",
+        "buyer_cluster_tag",
+        "refunded_amount_base",
+        "return_received",
+        "days_past_return_due",
+        "return_due_grace_days"
+      ],
+      "rows": [
+        {
+          "order_ref": "ORD-US-9901",
+          "channel": "Amazon US",
+          "sku_code": "SKU-AO-501",
+          "buyer_cluster_tag": "NORMAL-RETURN",
+          "refunded_amount_base": "85.00",
+          "return_received": true,
+          "days_past_return_due": 8,
+          "return_due_grace_days": 45
+        }
+      ]
+    }
+  }
+}

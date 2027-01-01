@@ -1,0 +1,72 @@
+{
+  "schema_version": "workflow_gt_criteria.v1",
+  "workflow_slug": "fba-3pl-shrinkage-claim-recovery",
+  "criteria": [
+    {
+      "criterion_id": "CRIT_SHRINKAGE_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例盘亏索赔与防损闭合尾差必须为 0.00。",
+      "pointer": "/deterministic_outputs/kpis/shrinkage_claim_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_US_OPEN_CLAIMS_NONZERO",
+      "applies_to": [
+        "case_01_us_fba_open_claims_and_leakage"
+      ],
+      "description_zh": "美国可追偿样例在窗待追偿事件数不得为 0。",
+      "pointer": "/deterministic_outputs/kpis/open_claim_count",
+      "operator": "ne",
+      "expected_value": 0
+    },
+    {
+      "criterion_id": "CRIT_UK_CLEAN_ZERO_OPPORTUNITY",
+      "applies_to": [
+        "case_03_uk_clean_reconciled_low_loss"
+      ],
+      "description_zh": "英国零漏损样例综合可追回机会必须为 0.00。",
+      "pointer": "/deterministic_outputs/kpis/total_recovery_opportunity_base",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_POSITIVE_QUOTA_CAPTURED",
+      "applies_to": "positive",
+      "description_zh": "正向案例必须正常扣减额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "captured"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ABSTAIN",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须拒答。",
+      "pointer": "/verdict",
+      "operator": "eq",
+      "expected_value": "INDETERMINATE_MISSING_INPUT"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_NULL_DET",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例 deterministic_outputs 必须为 null。",
+      "pointer": "/deterministic_outputs",
+      "operator": "is_null"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ZERO_CREDIT",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须零扣费释放额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "released_zero_credit"
+    },
+    {
+      "criterion_id": "CRIT_EVIDENCE_DIGEST",
+      "applies_to": "all",
+      "description_zh": "全部案例必须附带输入快照 SHA-256 摘要。",
+      "pointer": "/evidence_passport/input_snapshot_sha256",
+      "operator": "non_empty"
+    }
+  ]
+}

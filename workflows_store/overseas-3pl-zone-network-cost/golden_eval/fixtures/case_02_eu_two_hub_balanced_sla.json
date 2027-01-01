@@ -1,0 +1,85 @@
+{
+  "case_id": "case_02_eu_two_hub_balanced_sla",
+  "description_zh": "欧洲德荷双仓分仓测算（2000 单），尾程毛节省略高于双仓仓储及拖车总开销，进入帕累托边际平衡区间。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "Nordic Home Atelier",
+    "network_region": "EU-2HUB",
+    "zip_zone_demand_table": {
+      "file_id": "tbl_zip_c2",
+      "format": "csv",
+      "filename": "202611_eu_postcode_demand.csv",
+      "columns": [
+        "zone_cluster_id",
+        "destination_region",
+        "assigned_warehouse_node",
+        "shipping_zone",
+        "order_count",
+        "single_node_ship_cost_per_order_base",
+        "multi_node_ship_cost_per_order_base",
+        "transit_days_multi_node"
+      ],
+      "rows": [
+        {
+          "zone_cluster_id": "POST-DE-NORTH",
+          "destination_region": "Germany North & Central",
+          "assigned_warehouse_node": "DE-HAM-3PL",
+          "shipping_zone": "Zone-1",
+          "order_count": 850,
+          "single_node_ship_cost_per_order_base": "7.90",
+          "multi_node_ship_cost_per_order_base": "5.60",
+          "transit_days_multi_node": "1.80"
+        },
+        {
+          "zone_cluster_id": "POST-BENELUX-FR",
+          "destination_region": "Benelux & Northern France",
+          "assigned_warehouse_node": "NL-RTM-3PL",
+          "shipping_zone": "Zone-2",
+          "order_count": 720,
+          "single_node_ship_cost_per_order_base": "11.40",
+          "multi_node_ship_cost_per_order_base": "6.50",
+          "transit_days_multi_node": "2.20"
+        },
+        {
+          "zone_cluster_id": "POST-DE-SOUTH-AT",
+          "destination_region": "Bavaria & Austria",
+          "assigned_warehouse_node": "DE-HAM-3PL",
+          "shipping_zone": "Zone-3",
+          "order_count": 430,
+          "single_node_ship_cost_per_order_base": "9.80",
+          "multi_node_ship_cost_per_order_base": "7.40",
+          "transit_days_multi_node": "2.90"
+        }
+      ]
+    },
+    "warehouse_node_cost_table": {
+      "file_id": "tbl_wh_c2",
+      "format": "csv",
+      "filename": "202611_eu_3pl_nodes.csv",
+      "columns": [
+        "warehouse_node",
+        "region_hub",
+        "pallet_slots",
+        "monthly_storage_rate_per_pallet_base",
+        "inbound_drayage_fixed_base"
+      ],
+      "rows": [
+        {
+          "warehouse_node": "DE-HAM-3PL",
+          "region_hub": "Hamburg DE",
+          "pallet_slots": 80,
+          "monthly_storage_rate_per_pallet_base": "22.50",
+          "inbound_drayage_fixed_base": "1200.00"
+        },
+        {
+          "warehouse_node": "NL-RTM-3PL",
+          "region_hub": "Rotterdam NL",
+          "pallet_slots": 65,
+          "monthly_storage_rate_per_pallet_base": "24.00",
+          "inbound_drayage_fixed_base": "1150.00"
+        }
+      ]
+    }
+  }
+}

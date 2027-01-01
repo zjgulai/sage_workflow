@@ -1,0 +1,166 @@
+{
+  "schema_version": "last_mile_carrier_sla_rate_audit.output.v1",
+  "verdict": "SLA_AND_SURCHARGE_BREACH",
+  "headline_zh": "2026-12 考评 2400 票尾程包裹（综合准时率 87.00%、破损率 2.00%），核对 3 票抽样账单检出 3 票多收、净差额 16.50 EUR，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "total_parcels_audited": 2400,
+      "blended_otd_rate_pct": "87.00",
+      "blended_damage_rate_pct": "2.00",
+      "total_billed_charge_base": "85.19",
+      "total_audited_charge_base": "68.69",
+      "total_overbilling_variance_base": "16.50",
+      "overbilled_parcel_count": 3,
+      "carrier_audit_closure_delta": "0.00"
+    },
+    "audit_diff_pairs": [
+      {
+        "pair_label_zh": "账单实收总额 vs 合约核验应收总额",
+        "left_amount": "85.19",
+        "right_amount": "68.69",
+        "delta_amount": "16.50"
+      },
+      {
+        "pair_label_zh": "综合准时率 vs 破损率（百分点）",
+        "left_amount": "87.00",
+        "right_amount": "2.00",
+        "delta_amount": "85.00"
+      }
+    ],
+    "carrier_otd_series": [
+      {
+        "lane_label": "DHL-DE-DE-Domestic",
+        "otd_rate_pct": "89.00"
+      },
+      {
+        "lane_label": "DPD-EU-DE-FR-NL",
+        "otd_rate_pct": "86.00"
+      },
+      {
+        "lane_label": "GLS-EU-DE-IT-ES",
+        "otd_rate_pct": "85.00"
+      }
+    ],
+    "carrier_sla_rows": [
+      {
+        "carrier_code": "DHL-DE",
+        "service_level": "Paket Standard",
+        "lane_zone": "DE-Domestic",
+        "total_parcels": 1000,
+        "on_time_parcels": 890,
+        "damaged_parcels": 14,
+        "otd_rate_pct": "89.00",
+        "damage_rate_pct": "1.40",
+        "rate_rank_tier_zh": "整改档"
+      },
+      {
+        "carrier_code": "DPD-EU",
+        "service_level": "Classic Crossborder",
+        "lane_zone": "DE-FR-NL",
+        "total_parcels": 800,
+        "on_time_parcels": 688,
+        "damaged_parcels": 18,
+        "otd_rate_pct": "86.00",
+        "damage_rate_pct": "2.25",
+        "rate_rank_tier_zh": "整改档"
+      },
+      {
+        "carrier_code": "GLS-EU",
+        "service_level": "EuroBusiness",
+        "lane_zone": "DE-IT-ES",
+        "total_parcels": 600,
+        "on_time_parcels": 510,
+        "damaged_parcels": 16,
+        "otd_rate_pct": "85.00",
+        "damage_rate_pct": "2.67",
+        "rate_rank_tier_zh": "整改档"
+      }
+    ],
+    "invoice_audit_rows": [
+      {
+        "parcel_id": "PCL-EU-3001",
+        "carrier_code": "DHL-DE",
+        "shipping_zone": "Zone-2",
+        "actual_weight_lb": "10.00",
+        "dim_weight_lb": "16.58",
+        "billable_weight_lb": "16.58",
+        "audited_base_freight_base": "15.75",
+        "expected_fuel_surcharge_base": "2.40",
+        "expected_residential_surcharge_base": "3.20",
+        "audited_total_charge_base": "21.35",
+        "billed_total_charge_base": "26.85",
+        "surcharge_audit_variance_base": "5.50",
+        "is_overbilled": true,
+        "audit_flag_zh": "疑似多收"
+      },
+      {
+        "parcel_id": "PCL-EU-3002",
+        "carrier_code": "DPD-EU",
+        "shipping_zone": "Zone-4",
+        "actual_weight_lb": "12.50",
+        "dim_weight_lb": "18.13",
+        "billable_weight_lb": "18.13",
+        "audited_base_freight_base": "19.94",
+        "expected_fuel_surcharge_base": "3.10",
+        "expected_residential_surcharge_base": "3.80",
+        "audited_total_charge_base": "26.84",
+        "billed_total_charge_base": "33.34",
+        "surcharge_audit_variance_base": "6.50",
+        "is_overbilled": true,
+        "audit_flag_zh": "疑似多收"
+      },
+      {
+        "parcel_id": "PCL-EU-3003",
+        "carrier_code": "GLS-EU",
+        "shipping_zone": "Zone-5",
+        "actual_weight_lb": "15.00",
+        "dim_weight_lb": "10.36",
+        "billable_weight_lb": "15.00",
+        "audited_base_freight_base": "15.00",
+        "expected_fuel_surcharge_base": "2.50",
+        "expected_residential_surcharge_base": "3.00",
+        "audited_total_charge_base": "20.50",
+        "billed_total_charge_base": "25.00",
+        "surcharge_audit_variance_base": "4.50",
+        "is_overbilled": true,
+        "audit_flag_zh": "疑似多收"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "DPD-EU 与 GLS-EU 旺季准时率分别降至 86.00% 与 85.00% 且破损率超 2%，建议触发承运商月度整改考评并缩减跨区份额。",
+        "owner_role_zh": "欧洲物流运力负责人",
+        "expected_impact_base": "16.50"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "汇总 3 票多收明细（合计 16.50 EUR）并要求承运商按协议返还旺季误收附加费。",
+        "owner_role_zh": "财务对账经理",
+        "expected_impact_base": "16.50"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "承运商线路 3 条（共 2400 票）、抽样账单复算 3 票（区域 EU-PEAK）",
+    "period_window": "2026-12",
+    "methodology_zh": "按线路汇总准时率与破损率并加权计算综合指标；逐票按长宽高除以材积系数取实重与材积重较大值，加总合约基础运费、燃油与住宅附加费核对账单多收差额。",
+    "data_completeness_zh": "carrier_sla_lane_table 与 parcel_invoice_audit_table 必填列完整，账单核对恒等式闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出只读承运商考评与账单争议核对底稿，不直接向承运商门户提交理赔工单或自动更改仓内打单承运商权重。",
+    "input_snapshot_sha256": "f71d4807ac38163bc72c4b148a733405dd60adbd238e79996cbdc838decb364a"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_eu_peak_sla_and_surcharge_breach_carrier_audit.xlsx",
+    "report_filename": "202612_case_03_eu_peak_sla_and_surcharge_breach_carrier_audit_report.md",
+    "result_json_filename": "202612_case_03_eu_peak_sla_and_surcharge_breach_carrier_audit_result.json"
+  }
+}

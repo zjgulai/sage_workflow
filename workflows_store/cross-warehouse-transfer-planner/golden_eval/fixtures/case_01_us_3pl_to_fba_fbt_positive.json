@@ -1,0 +1,96 @@
+{
+  "case_id": "case_01_us_3pl_to_fba_fbt_positive",
+  "description_zh": "美国 3PL/AWD 向 Amazon FBA 与 TikTok FBT 跨仓移库三批候选均实现显著正向防断货净收益。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "brand_alias": "ClearPath Kitchen",
+    "region_scope": "US-3PL-FBA-FBT",
+    "warehouse_atp_table": {
+      "file_id": "tbl_atp_c1",
+      "format": "csv",
+      "filename": "202610_us_atp.csv",
+      "columns": [
+        "warehouse_node",
+        "channel_pool",
+        "sku_code",
+        "on_hand_units",
+        "reserved_units",
+        "inbound_available_units"
+      ],
+      "rows": [
+        {
+          "warehouse_node": "US-LAX-3PL",
+          "channel_pool": "Shopify DTC Reserve",
+          "sku_code": "SKU-CK-101",
+          "on_hand_units": 980,
+          "reserved_units": 120,
+          "inbound_available_units": 300
+        },
+        {
+          "warehouse_node": "US-FBA-ONT8",
+          "channel_pool": "Amazon US FBA",
+          "sku_code": "SKU-CK-101",
+          "on_hand_units": 160,
+          "reserved_units": 90,
+          "inbound_available_units": 50
+        },
+        {
+          "warehouse_node": "US-FBT-NJ01",
+          "channel_pool": "TikTok Shop FBT",
+          "sku_code": "SKU-CK-205",
+          "on_hand_units": 110,
+          "reserved_units": 45,
+          "inbound_available_units": 80
+        }
+      ]
+    },
+    "transfer_candidate_table": {
+      "file_id": "tbl_xf_c1",
+      "format": "csv",
+      "filename": "202610_us_transfer_candidates.csv",
+      "columns": [
+        "transfer_id",
+        "sku_code",
+        "origin_warehouse",
+        "target_warehouse",
+        "transfer_units",
+        "unit_gross_margin_base",
+        "transfer_freight_cost_base",
+        "placement_handling_fee_base"
+      ],
+      "rows": [
+        {
+          "transfer_id": "XFER-US-001",
+          "sku_code": "SKU-CK-101",
+          "origin_warehouse": "US-LAX-3PL",
+          "target_warehouse": "US-FBA-ONT8",
+          "transfer_units": 320,
+          "unit_gross_margin_base": "18.50",
+          "transfer_freight_cost_base": "480.00",
+          "placement_handling_fee_base": "210.00"
+        },
+        {
+          "transfer_id": "XFER-US-002",
+          "sku_code": "SKU-CK-205",
+          "origin_warehouse": "US-LAX-3PL",
+          "target_warehouse": "US-FBT-NJ01",
+          "transfer_units": 200,
+          "unit_gross_margin_base": "22.00",
+          "transfer_freight_cost_base": "620.00",
+          "placement_handling_fee_base": "180.00"
+        },
+        {
+          "transfer_id": "XFER-US-003",
+          "sku_code": "SKU-CK-309",
+          "origin_warehouse": "US-AWD-WEST",
+          "target_warehouse": "US-FBA-ABE8",
+          "transfer_units": 250,
+          "unit_gross_margin_base": "14.40",
+          "transfer_freight_cost_base": "390.00",
+          "placement_handling_fee_base": "150.00"
+        }
+      ]
+    }
+  }
+}

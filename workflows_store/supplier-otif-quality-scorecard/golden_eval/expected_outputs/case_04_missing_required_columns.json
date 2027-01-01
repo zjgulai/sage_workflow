@@ -1,0 +1,30 @@
+{
+  "schema_version": "supplier_otif_quality_scorecard.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "供应商绩效表缺失准时足量批次数与不良品数 2 项必填列，已中止考评计算并全额释放本次额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "supplier_performance_table.defect_units",
+    "supplier_performance_table.on_time_and_in_full_shipments"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "待考评供应商 1 家（缺少 2 项交期与良率核心列，未进入算子计算）",
+    "period_window": "2026-Q4",
+    "methodology_zh": "入口门禁检测到缺失准时足量发运数或质检不良品数后立即拦截，严禁缺失分母/分子时强行分级。",
+    "data_completeness_zh": "supplier_performance_table 缺失 supplier_performance_table.defect_units 与 supplier_performance_table.on_time_and_in_full_shipments。",
+    "abstention_boundaries_zh": "缺失 OTIF 与 DPPM 核算核心字段无法完成供应商考评；本次运行按拒答终止并执行零扣费额度释放。",
+    "input_snapshot_sha256": "164a3d922abb610576ecbef8a446934f1f4b5399ea7c7d0185a37ce7758343c1"
+  },
+  "download_files": {
+    "workbook_filename": "case_04_missing_input_template.xlsx",
+    "report_filename": "case_04_missing_input_report.md",
+    "result_json_filename": "case_04_missing_input_result.json"
+  }
+}

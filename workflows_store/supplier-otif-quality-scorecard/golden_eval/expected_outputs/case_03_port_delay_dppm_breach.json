@@ -1,0 +1,158 @@
+{
+  "schema_version": "supplier_otif_quality_scorecard.output.v1",
+  "verdict": "VENDOR_RECTIFICATION_REQUIRED",
+  "headline_zh": "VND-301（OTIF 85.00%/DPPM 4200 且占比 45.00%）与 VND-302 落入 TIER_C，共 2 家供应商触发限期整改与海运截仓复盘。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "supplier_count": 4,
+      "total_shipments": 100,
+      "total_otif_shipments": 89,
+      "portfolio_otif_rate_pct": "89.00",
+      "total_inspected_units": 110000,
+      "total_defect_units": 372,
+      "portfolio_dppm_score": "3381.82",
+      "total_annual_spend_base": "1000000.00",
+      "spend_hhi_index": "3050.00",
+      "rectification_vendor_count": 2,
+      "scorecard_closure_delta": "0.00"
+    },
+    "scorecard_diff_pairs": [
+      {
+        "pair_label_zh": "整体 OTIF 准交率 vs 95.00% 标杆线",
+        "left_amount": "89.00",
+        "right_amount": "95.00",
+        "delta_amount": "-6.00"
+      },
+      {
+        "pair_label_zh": "采购集中度 HHI vs 2500.00 高集中阈值",
+        "left_amount": "3050.00",
+        "right_amount": "2500.00",
+        "delta_amount": "550.00"
+      }
+    ],
+    "hhi_share_series": [
+      {
+        "supplier_id": "VND-301",
+        "spend_share_pct": "45.00"
+      },
+      {
+        "supplier_id": "VND-302",
+        "spend_share_pct": "20.00"
+      },
+      {
+        "supplier_id": "VND-303",
+        "spend_share_pct": "20.00"
+      },
+      {
+        "supplier_id": "VND-304",
+        "spend_share_pct": "15.00"
+      }
+    ],
+    "supplier_scorecard_rows": [
+      {
+        "supplier_id": "VND-301",
+        "supplier_name": "Wenzhou Peak Electrical Ltd",
+        "origin_region": "CN-East",
+        "total_shipments": 40,
+        "on_time_and_in_full_shipments": 34,
+        "inspected_units": 50000,
+        "defect_units": 210,
+        "annual_spend_base": "450000.00",
+        "otif_rate_pct": "85.00",
+        "dppm_score": "4200.00",
+        "spend_share_pct": "45.00",
+        "hhi_component": "2025.00",
+        "vendor_tier": "TIER_C",
+        "rectification_required": true,
+        "rectification_reason_zh": "绩效落入 TIER_C 且单一采购占比超 40%，须紧急整改并双源切分"
+      },
+      {
+        "supplier_id": "VND-302",
+        "supplier_name": "Bursa Home Components AS",
+        "origin_region": "TR-West",
+        "total_shipments": 25,
+        "on_time_and_in_full_shipments": 22,
+        "inspected_units": 20000,
+        "defect_units": 96,
+        "annual_spend_base": "200000.00",
+        "otif_rate_pct": "88.00",
+        "dppm_score": "4800.00",
+        "spend_share_pct": "20.00",
+        "hhi_component": "400.00",
+        "vendor_tier": "TIER_C",
+        "rectification_required": true,
+        "rectification_reason_zh": "OTIF 低于 90% 或 DPPM 超 3500，进入限期整改与复审观察"
+      },
+      {
+        "supplier_id": "VND-303",
+        "supplier_name": "Brno Precision Parts sro",
+        "origin_region": "CZ-South",
+        "total_shipments": 20,
+        "on_time_and_in_full_shipments": 19,
+        "inspected_units": 25000,
+        "defect_units": 30,
+        "annual_spend_base": "200000.00",
+        "otif_rate_pct": "95.00",
+        "dppm_score": "1200.00",
+        "spend_share_pct": "20.00",
+        "hhi_component": "400.00",
+        "vendor_tier": "TIER_A",
+        "rectification_required": false,
+        "rectification_reason_zh": "交期良率与采购占比均处于健康区间"
+      },
+      {
+        "supplier_id": "VND-304",
+        "supplier_name": "Porto Polymer Molding Lda",
+        "origin_region": "PT-North",
+        "total_shipments": 15,
+        "on_time_and_in_full_shipments": 14,
+        "inspected_units": 15000,
+        "defect_units": 36,
+        "annual_spend_base": "150000.00",
+        "otif_rate_pct": "93.33",
+        "dppm_score": "2400.00",
+        "spend_share_pct": "15.00",
+        "hhi_component": "225.00",
+        "vendor_tier": "TIER_B",
+        "rectification_required": false,
+        "rectification_reason_zh": "交期良率与采购占比均处于健康区间"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "对 VND-301 下发 8D 质量整改与海运截仓提前期锁定清单，并同步削减 15% 份额至 VND-303。",
+        "owner_role_zh": "生产与质量控制主管",
+        "expected_impact_base": "67500.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "对 VND-302 启动驻厂加严抽检，连续两批 DPPM 低于 3500 后方可解除观察。",
+        "owner_role_zh": "内控审计复核员",
+        "expected_impact_base": "24000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "考评供应商 4 家、发运 100 批、质检 110000 件（海运截仓延误与 DPPM 超标触发 TIER_C 整改）",
+    "period_window": "2026-Q4",
+    "methodology_zh": "按严格十进制口径核算各厂 OTIF 准时足量率、DPPM 百万件不良率、年度采购占比及 HHI 平方和指数，并按 TIER_A/B/C 与 40% 单源上限判定整改门禁。",
+    "data_completeness_zh": "supplier_performance_table 必填列 100% 完整，无缺列拒答触发。",
+    "abstention_boundaries_zh": "本报告仅为只读供应商绩效考评与集中度预警，不自动变更 ERP 供应商状态或冻结货款；缺列时自动触发零扣费拒答。",
+    "input_snapshot_sha256": "d4ca3ac0f6c0f55a4bf959b0931e2f4d9277a0c83fb0337577754a043399c622"
+  },
+  "download_files": {
+    "workbook_filename": "case_03_port_delay_dppm_breach_vendor_scorecard.xlsx",
+    "report_filename": "case_03_port_delay_dppm_breach_vendor_scorecard.md",
+    "result_json_filename": "case_03_port_delay_dppm_breach_vendor_scorecard.json"
+  }
+}

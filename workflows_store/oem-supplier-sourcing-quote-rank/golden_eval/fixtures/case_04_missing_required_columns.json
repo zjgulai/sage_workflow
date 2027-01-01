@@ -1,0 +1,73 @@
+{
+  "case_id": "case_04_missing_required_columns",
+  "description_zh": "负向门禁样例：moq_tiered_quote_table 缺失关税与模具摊销列触发零扣费拒答。",
+  "inputs": {
+    "base_currency": "USD",
+    "sourcing_period": "2026-12",
+    "category_alias": "Missing Tariff Column Trial",
+    "supplier_capability_table": {
+      "file_id": "tbl_cap_917_04",
+      "format": "csv",
+      "filename": "202612_factories.csv",
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "origin_country",
+        "quality_score",
+        "delivery_score",
+        "cost_score",
+        "compliance_score",
+        "quality_weight",
+        "delivery_weight",
+        "cost_weight",
+        "compliance_weight",
+        "cert_iso9001_valid",
+        "export_cert_valid"
+      ],
+      "rows": [
+        {
+          "supplier_id": "SUP-401",
+          "supplier_name": "Suzhou Horizon Plastics Ltd",
+          "origin_country": "CN",
+          "quality_score": "88.00",
+          "delivery_score": "86.00",
+          "cost_score": "84.00",
+          "compliance_score": "90.00",
+          "quality_weight": "0.25",
+          "delivery_weight": "0.25",
+          "cost_weight": "0.25",
+          "compliance_weight": "0.25",
+          "cert_iso9001_valid": true,
+          "export_cert_valid": true
+        }
+      ]
+    },
+    "moq_tiered_quote_table": {
+      "file_id": "tbl_qt_917_04_missing",
+      "format": "csv",
+      "filename": "202612_quotes_missing_cols.csv",
+      "columns": [
+        "quote_id",
+        "supplier_id",
+        "sku_code",
+        "incoterm",
+        "tier_moq_units",
+        "order_qty_units",
+        "exw_unit_price_base",
+        "inland_export_freight_unit_base"
+      ],
+      "rows": [
+        {
+          "quote_id": "QT-401A",
+          "supplier_id": "SUP-401",
+          "sku_code": "SKU-PLS-101",
+          "incoterm": "FOB",
+          "tier_moq_units": 1000,
+          "order_qty_units": 1500,
+          "exw_unit_price_base": "6.50",
+          "inland_export_freight_unit_base": "0.45"
+        }
+      ]
+    }
+  }
+}

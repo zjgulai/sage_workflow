@@ -1,0 +1,90 @@
+{
+  "case_id": "case_03_uk_clean_reconciled_low_loss",
+  "description_zh": "英国站历史盘亏已足额获赔且在库盘点零差异，退款订单均已退回或处于宽限期内，净可追偿与异常漏损均为 0.00 GBP。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-11",
+    "brand_alias": "Thames Craft Living",
+    "warehouse_scope": "UK-FBA-AND-3PL",
+    "shrinkage_ledger_table": {
+      "file_id": "tbl_sh_c3",
+      "format": "csv",
+      "filename": "202611_uk_shrinkage_clean.csv",
+      "columns": [
+        "event_id",
+        "warehouse_node",
+        "sku_code",
+        "event_type",
+        "shipped_or_book_units",
+        "received_or_counted_units",
+        "unit_reimbursement_value_base",
+        "days_since_event",
+        "claim_window_limit_days",
+        "already_reimbursed_base"
+      ],
+      "rows": [
+        {
+          "event_id": "SHK-UK-301",
+          "warehouse_node": "UK-FBA-BHX4",
+          "sku_code": "SKU-TC-601",
+          "event_type": "INBOUND_SHORTAGE",
+          "shipped_or_book_units": 100,
+          "received_or_counted_units": 98,
+          "unit_reimbursement_value_base": "40.00",
+          "days_since_event": 20,
+          "claim_window_limit_days": 60,
+          "already_reimbursed_base": "80.00"
+        },
+        {
+          "event_id": "SHK-UK-302",
+          "warehouse_node": "UK-FXT-3PL",
+          "sku_code": "SKU-TC-605",
+          "event_type": "CYCLE_COUNT_CLEAN",
+          "shipped_or_book_units": 50,
+          "received_or_counted_units": 50,
+          "unit_reimbursement_value_base": "35.00",
+          "days_since_event": 12,
+          "claim_window_limit_days": 45,
+          "already_reimbursed_base": "0.00"
+        }
+      ]
+    },
+    "refund_without_return_table": {
+      "file_id": "tbl_rf_c3",
+      "format": "csv",
+      "filename": "202611_uk_refund_clean.csv",
+      "columns": [
+        "order_ref",
+        "channel",
+        "sku_code",
+        "buyer_cluster_tag",
+        "refunded_amount_base",
+        "return_received",
+        "days_past_return_due",
+        "return_due_grace_days"
+      ],
+      "rows": [
+        {
+          "order_ref": "ORD-UK-7201",
+          "channel": "Amazon UK",
+          "sku_code": "SKU-TC-601",
+          "buyer_cluster_tag": "NORMAL-RETURN",
+          "refunded_amount_base": "58.00",
+          "return_received": true,
+          "days_past_return_due": 10,
+          "return_due_grace_days": 45
+        },
+        {
+          "order_ref": "ORD-UK-7202",
+          "channel": "Shopify DTC",
+          "sku_code": "SKU-TC-605",
+          "buyer_cluster_tag": "IN-TRANSIT-GRACE",
+          "refunded_amount_base": "49.00",
+          "return_received": false,
+          "days_past_return_due": 18,
+          "return_due_grace_days": 30
+        }
+      ]
+    }
+  }
+}

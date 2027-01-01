@@ -1,0 +1,180 @@
+{
+  "schema_version": "incoming_qc_aql_inspection_gate.output.v1",
+  "verdict": "LOT_RELEASE_APPROVED",
+  "headline_zh": "3 个出货前报检批次全部通过 ISO 2859-1 AQL 允收门禁，实验室 4 项公差 100.00% 合格，建议放行装柜。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "total_lot_units": 9400,
+      "total_sampled_units": 405,
+      "total_defect_units": 11,
+      "blended_defect_rate_pct": "2.72",
+      "accepted_lot_count": 3,
+      "rejected_lot_count": 0,
+      "weighted_tolerance_pass_rate_pct": "100.00",
+      "aql_gate_closure_delta": "0.00"
+    },
+    "aql_diff_pairs": [
+      {
+        "pair_label_zh": "综合抽检不良率 vs 2.50% AQL 警戒线",
+        "left_amount": "2.72",
+        "right_amount": "2.50",
+        "delta_amount": "0.22"
+      },
+      {
+        "pair_label_zh": "实验室加权公差合格率 vs 100.00% 放行基准",
+        "left_amount": "100.00",
+        "right_amount": "100.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "lot_defect_series": [
+      {
+        "lot_id": "LOT-101",
+        "defect_rate_pct": "3.75"
+      },
+      {
+        "lot_id": "LOT-102",
+        "defect_rate_pct": "4.00"
+      },
+      {
+        "lot_id": "LOT-103",
+        "defect_rate_pct": "1.50"
+      }
+    ],
+    "lot_verdict_rows": [
+      {
+        "lot_id": "LOT-101",
+        "sku_code": "SKU-MUG-301",
+        "inspection_level": "G-II-J",
+        "lot_size_units": 1200,
+        "sample_size_units": 80,
+        "aql_major_ac": 5,
+        "aql_major_re": 6,
+        "aql_minor_ac": 7,
+        "aql_minor_re": 8,
+        "critical_defects": 0,
+        "major_defects": 1,
+        "minor_defects": 2,
+        "total_defect_units": 3,
+        "defect_rate_pct": "3.75",
+        "lot_acceptance_verdict": "ACCEPT",
+        "verdict_reason_zh": "零致命缺陷且重/轻缺陷均在 AQL 允收上限内"
+      },
+      {
+        "lot_id": "LOT-102",
+        "sku_code": "SKU-MUG-302",
+        "inspection_level": "G-II-K",
+        "lot_size_units": 3200,
+        "sample_size_units": 125,
+        "aql_major_ac": 7,
+        "aql_major_re": 8,
+        "aql_minor_ac": 10,
+        "aql_minor_re": 11,
+        "critical_defects": 0,
+        "major_defects": 2,
+        "minor_defects": 3,
+        "total_defect_units": 5,
+        "defect_rate_pct": "4.00",
+        "lot_acceptance_verdict": "ACCEPT",
+        "verdict_reason_zh": "零致命缺陷且重/轻缺陷均在 AQL 允收上限内"
+      },
+      {
+        "lot_id": "LOT-103",
+        "sku_code": "SKU-MUG-303",
+        "inspection_level": "G-II-L",
+        "lot_size_units": 5000,
+        "sample_size_units": 200,
+        "aql_major_ac": 10,
+        "aql_major_re": 11,
+        "aql_minor_ac": 14,
+        "aql_minor_re": 15,
+        "critical_defects": 0,
+        "major_defects": 1,
+        "minor_defects": 2,
+        "total_defect_units": 3,
+        "defect_rate_pct": "1.50",
+        "lot_acceptance_verdict": "ACCEPT",
+        "verdict_reason_zh": "零致命缺陷且重/轻缺陷均在 AQL 允收上限内"
+      }
+    ],
+    "spec_tolerance_rows": [
+      {
+        "spec_id": "LAB-101",
+        "parameter_name_zh": "真空保温 6 小时温降",
+        "unit_label": "degC",
+        "measured_value": "11.20",
+        "lower_spec_limit": "0.00",
+        "upper_spec_limit": "15.00",
+        "spec_weight": "0.35",
+        "within_tolerance": true,
+        "weighted_pass_contribution_pct": "35.00",
+        "tolerance_status_zh": "公差合格"
+      },
+      {
+        "spec_id": "LAB-102",
+        "parameter_name_zh": "杯盖密封负压测试",
+        "unit_label": "kPa",
+        "measured_value": "42.50",
+        "lower_spec_limit": "35.00",
+        "upper_spec_limit": "55.00",
+        "spec_weight": "0.30",
+        "within_tolerance": true,
+        "weighted_pass_contribution_pct": "30.00",
+        "tolerance_status_zh": "公差合格"
+      },
+      {
+        "spec_id": "LAB-103",
+        "parameter_name_zh": "杯身外径尺寸公差",
+        "unit_label": "mm",
+        "measured_value": "74.10",
+        "lower_spec_limit": "73.50",
+        "upper_spec_limit": "74.50",
+        "spec_weight": "0.20",
+        "within_tolerance": true,
+        "weighted_pass_contribution_pct": "20.00",
+        "tolerance_status_zh": "公差合格"
+      },
+      {
+        "spec_id": "LAB-104",
+        "parameter_name_zh": "跌落包装冲击加速度",
+        "unit_label": "G",
+        "measured_value": "48.00",
+        "lower_spec_limit": "0.00",
+        "upper_spec_limit": "60.00",
+        "spec_weight": "0.15",
+        "within_tolerance": true,
+        "weighted_pass_contribution_pct": "15.00",
+        "tolerance_status_zh": "公差合格"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "留存本批次 ISTA-3A 跌落与保温实验室报告备查亚马逊北美仓抽审。",
+        "owner_role_zh": "质量控制工程师",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "报检批次 3 批（总计 9400 件，抽检 405 件）、实验室指标 4 项（全批次 AQL 允收与实验室公差 100% 合格）",
+    "period_window": "2026-10",
+    "methodology_zh": "依据 ISO 2859-1 / ANSI Z1.4 一般检验水平 II 执行零致命缺陷与 Major/Minor Ac/Re 硬门槛判定，并叠加权重和等于 1.00 的实验室公差核验；已硬剥离发布质量标准写操作。",
+    "data_completeness_zh": "aql_lot_inspection_table 与 lab_spec_tolerance_table 必填列 100% 完整，所有抽样数与 Ac/Re 关系均通过校验。",
+    "abstention_boundaries_zh": "本工作流严格只读，不直接发布质量标准或签发外部物流放行指令；缺列时自动触发零扣费拒答保护。",
+    "input_snapshot_sha256": "dbee318742061d91410e21198b116591193ed5786bf66c1ac3fa8eeff0b5a233"
+  },
+  "download_files": {
+    "workbook_filename": "case_01_aql_pass_release_aql_gate.xlsx",
+    "report_filename": "case_01_aql_pass_release_aql_gate.md",
+    "result_json_filename": "case_01_aql_pass_release_aql_gate.json"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": "supplier_otif_quality_scorecard.output.v1",
+  "verdict": "SUPPLIER_BASE_HEALTHY",
+  "headline_zh": "4 家跨产区供应商整体 OTIF 96.58%、DPPM 1340.74、HHI 2550.00 且无单厂超 40% 红线，0 家触发整改。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "supplier_count": 4,
+      "total_shipments": 117,
+      "total_otif_shipments": 113,
+      "portfolio_otif_rate_pct": "96.58",
+      "total_inspected_units": 135000,
+      "total_defect_units": 181,
+      "portfolio_dppm_score": "1340.74",
+      "total_annual_spend_base": "1000000.00",
+      "spend_hhi_index": "2550.00",
+      "rectification_vendor_count": 0,
+      "scorecard_closure_delta": "0.00"
+    },
+    "scorecard_diff_pairs": [
+      {
+        "pair_label_zh": "整体 OTIF 准交率 vs 95.00% 标杆线",
+        "left_amount": "96.58",
+        "right_amount": "95.00",
+        "delta_amount": "1.58"
+      },
+      {
+        "pair_label_zh": "采购集中度 HHI vs 2500.00 高集中阈值",
+        "left_amount": "2550.00",
+        "right_amount": "2500.00",
+        "delta_amount": "50.00"
+      }
+    ],
+    "hhi_share_series": [
+      {
+        "supplier_id": "VND-101",
+        "spend_share_pct": "30.00"
+      },
+      {
+        "supplier_id": "VND-102",
+        "spend_share_pct": "25.00"
+      },
+      {
+        "supplier_id": "VND-103",
+        "spend_share_pct": "25.00"
+      },
+      {
+        "supplier_id": "VND-104",
+        "spend_share_pct": "20.00"
+      }
+    ],
+    "supplier_scorecard_rows": [
+      {
+        "supplier_id": "VND-101",
+        "supplier_name": "Shenzhen Apex Hardware Co",
+        "origin_region": "CN-South",
+        "total_shipments": 40,
+        "on_time_and_in_full_shipments": 39,
+        "inspected_units": 50000,
+        "defect_units": 55,
+        "annual_spend_base": "300000.00",
+        "otif_rate_pct": "97.50",
+        "dppm_score": "1100.00",
+        "spend_share_pct": "30.00",
+        "hhi_component": "900.00",
+        "vendor_tier": "TIER_A",
+        "rectification_required": false,
+        "rectification_reason_zh": "交期良率与采购占比均处于健康区间"
+      },
+      {
+        "supplier_id": "VND-102",
+        "supplier_name": "Haiphong Delta Plastics Ltd",
+        "origin_region": "VN-North",
+        "total_shipments": 32,
+        "on_time_and_in_full_shipments": 31,
+        "inspected_units": 40000,
+        "defect_units": 52,
+        "annual_spend_base": "250000.00",
+        "otif_rate_pct": "96.88",
+        "dppm_score": "1300.00",
+        "spend_share_pct": "25.00",
+        "hhi_component": "625.00",
+        "vendor_tier": "TIER_A",
+        "rectification_required": false,
+        "rectification_reason_zh": "交期良率与采购占比均处于健康区间"
+      },
+      {
+        "supplier_id": "VND-103",
+        "supplier_name": "Krakow Precision Molding Sp",
+        "origin_region": "PL-South",
+        "total_shipments": 25,
+        "on_time_and_in_full_shipments": 24,
+        "inspected_units": 25000,
+        "defect_units": 30,
+        "annual_spend_base": "250000.00",
+        "otif_rate_pct": "96.00",
+        "dppm_score": "1200.00",
+        "spend_share_pct": "25.00",
+        "hhi_component": "625.00",
+        "vendor_tier": "TIER_A",
+        "rectification_required": false,
+        "rectification_reason_zh": "交期良率与采购占比均处于健康区间"
+      },
+      {
+        "supplier_id": "VND-104",
+        "supplier_name": "Queretaro Assembly Group SA",
+        "origin_region": "MX-Central",
+        "total_shipments": 20,
+        "on_time_and_in_full_shipments": 19,
+        "inspected_units": 20000,
+        "defect_units": 44,
+        "annual_spend_base": "200000.00",
+        "otif_rate_pct": "95.00",
+        "dppm_score": "2200.00",
+        "spend_share_pct": "20.00",
+        "hhi_component": "400.00",
+        "vendor_tier": "TIER_B",
+        "rectification_required": false,
+        "rectification_reason_zh": "交期良率与采购占比均处于健康区间"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "维持四大产区均衡配额，并跟踪 VND-104（TIER_B）将 DPPM 从 2200 降至 1500 以下。",
+        "owner_role_zh": "供应商质量工程师",
+        "expected_impact_base": "4500.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "考评供应商 4 家、发运 117 批、质检 135000 件（多产区均衡供应且绩效健康）",
+    "period_window": "2026-Q3",
+    "methodology_zh": "按严格十进制口径核算各厂 OTIF 准时足量率、DPPM 百万件不良率、年度采购占比及 HHI 平方和指数，并按 TIER_A/B/C 与 40% 单源上限判定整改门禁。",
+    "data_completeness_zh": "supplier_performance_table 必填列 100% 完整，无缺列拒答触发。",
+    "abstention_boundaries_zh": "本报告仅为只读供应商绩效考评与集中度预警，不自动变更 ERP 供应商状态或冻结货款；缺列时自动触发零扣费拒答。",
+    "input_snapshot_sha256": "5ebcff9b66bcd881e365bb6cca31bc580912064654cf0062ff94fc772282f9f5"
+  },
+  "download_files": {
+    "workbook_filename": "case_01_balanced_multi_region_base_vendor_scorecard.xlsx",
+    "report_filename": "case_01_balanced_multi_region_base_vendor_scorecard.md",
+    "result_json_filename": "case_01_balanced_multi_region_base_vendor_scorecard.json"
+  }
+}

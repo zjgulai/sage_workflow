@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "oem-should-cost-tco-negotiation",
+  "cases": [
+    {
+      "case_id": "case_01_bom_should_cost_waterfall",
+      "kind": "positive",
+      "expected_verdict": "NEGOTIATION_TARGET_QUANTIFIED",
+      "fixture_file": "fixtures/case_01_bom_should_cost_waterfall.json",
+      "expected_output_file": "expected_outputs/case_01_bom_should_cost_waterfall.json",
+      "description_zh": "BOM 核价瀑布与 Net 60/90 账期 NPV 收益测算。"
+    },
+    {
+      "case_id": "case_02_payment_term_npv_tradeoff",
+      "kind": "positive",
+      "expected_verdict": "PAYMENT_NPV_OPTIMIZABLE",
+      "fixture_file": "fixtures/case_02_payment_term_npv_tradeoff.json",
+      "expected_output_file": "expected_outputs/case_02_payment_term_npv_tradeoff.json",
+      "description_zh": "欧洲户外耐用品 T-T/L-C/Net 账期资金净现值对比。"
+    },
+    {
+      "case_id": "case_03_contract_redline_breach",
+      "kind": "positive",
+      "expected_verdict": "CONTRACT_REDLINE_BREACH_ALERT",
+      "fixture_file": "fixtures/case_03_contract_redline_breach.json",
+      "expected_output_file": "expected_outputs/case_03_contract_redline_breach.json",
+      "description_zh": "商务合同召回赔付上限与模具买断费触发红线预警。"
+    },
+    {
+      "case_id": "case_04_missing_required_columns",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_required_columns.json",
+      "expected_output_file": "expected_outputs/case_04_missing_required_columns.json",
+      "description_zh": "负向缺列触发零扣费拒答保护。"
+    }
+  ]
+}

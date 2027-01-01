@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "last-mile-carrier-sla-rate-audit",
+  "cases": [
+    {
+      "case_id": "case_01_us_ground_clean_billing",
+      "kind": "positive",
+      "expected_verdict": "CARRIER_BILLING_CLEAN",
+      "fixture_file": "fixtures/case_01_us_ground_clean_billing.json",
+      "expected_output_file": "expected_outputs/case_01_us_ground_clean_billing.json",
+      "description_zh": "美国陆运三条承运商线路准时率均高于 96%、破损率低于 0.4%，抽样包裹账单与合约价卡逐票零差异一致。"
+    },
+    {
+      "case_id": "case_02_us_dim_fuel_overbill_audit",
+      "kind": "positive",
+      "expected_verdict": "OVERBILLING_DISPUTE_READY",
+      "fixture_file": "fixtures/case_02_us_dim_fuel_overbill_audit.json",
+      "expected_output_file": "expected_outputs/case_02_us_dim_fuel_overbill_audit.json",
+      "description_zh": "美国住宅派送高分区包裹检出 3 票材积系数与附加费多收差异，汇总形成账单申诉追回清单。"
+    },
+    {
+      "case_id": "case_03_eu_peak_sla_and_surcharge_breach",
+      "kind": "positive",
+      "expected_verdict": "SLA_AND_SURCHARGE_BREACH",
+      "fixture_file": "fixtures/case_03_eu_peak_sla_and_surcharge_breach.json",
+      "expected_output_file": "expected_outputs/case_03_eu_peak_sla_and_surcharge_breach.json",
+      "description_zh": "欧洲旺季三条承运商线路准时率跌破 90%、综合破损率达 2.00%，且全量抽样账单均存在燃油与旺季附加费多收。"
+    },
+    {
+      "case_id": "case_04_missing_invoice_dim_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_invoice_dim_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_invoice_dim_cols.json",
+      "description_zh": "负向门禁样例：parcel_invoice_audit_table 缺失 dim_divisor 与 billed_total_charge_base 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

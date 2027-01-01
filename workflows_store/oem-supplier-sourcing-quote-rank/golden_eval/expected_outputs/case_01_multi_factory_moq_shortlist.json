@@ -1,0 +1,163 @@
+{
+  "schema_version": "oem_supplier_sourcing_quote_rank.output.v1",
+  "verdict": "SHORTLIST_RANKED_OPTIMAL",
+  "headline_zh": "3 家跨产区 OEM 工厂全部通过 ISO 9001 与出口合规门禁，4 档阶梯报价均满足起订量，QT-102A 单件到岸价 16.75 USD 最优。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "evaluated_supplier_count": 3,
+      "qualified_supplier_count": 3,
+      "disqualified_supplier_count": 0,
+      "evaluated_quote_tier_count": 4,
+      "moq_compliant_quote_count": 4,
+      "total_quoted_landed_spend_base": "346000.00",
+      "lowest_unit_landed_cost_base": "16.75",
+      "highest_unit_landed_cost_base": "17.60",
+      "unit_quote_spread_base": "0.85",
+      "sourcing_rank_closure_delta": "0.00"
+    },
+    "quote_diff_pairs": [
+      {
+        "pair_label_zh": "最高 vs 最低单件到岸价极差",
+        "left_amount": "17.60",
+        "right_amount": "16.75",
+        "delta_amount": "0.85"
+      },
+      {
+        "pair_label_zh": "最高与最低能力分工厂得分差",
+        "left_amount": "89.55",
+        "right_amount": "87.05",
+        "delta_amount": "2.50"
+      }
+    ],
+    "quote_cost_series": [
+      {
+        "quote_id": "QT-101A",
+        "unit_landed_cost_base": "17.60"
+      },
+      {
+        "quote_id": "QT-101B",
+        "unit_landed_cost_base": "17.35"
+      },
+      {
+        "quote_id": "QT-102A",
+        "unit_landed_cost_base": "16.75"
+      },
+      {
+        "quote_id": "QT-103A",
+        "unit_landed_cost_base": "17.50"
+      }
+    ],
+    "capability_score_rows": [
+      {
+        "supplier_id": "SUP-101",
+        "supplier_name": "Ningbo Crest Metalworks Ltd",
+        "origin_country": "CN",
+        "weighted_capability_score": "89.55",
+        "qualification_gate_passed": true,
+        "gate_status_zh": "通过准入"
+      },
+      {
+        "supplier_id": "SUP-102",
+        "supplier_name": "Ho Chi Minh Precision Assembly Co",
+        "origin_country": "VN",
+        "weighted_capability_score": "87.05",
+        "qualification_gate_passed": true,
+        "gate_status_zh": "通过准入"
+      },
+      {
+        "supplier_id": "SUP-103",
+        "supplier_name": "Monterrey Alloy Homeware SA",
+        "origin_country": "MX",
+        "weighted_capability_score": "88.05",
+        "qualification_gate_passed": true,
+        "gate_status_zh": "通过准入"
+      }
+    ],
+    "tiered_landed_quote_rows": [
+      {
+        "quote_id": "QT-101A",
+        "supplier_id": "SUP-101",
+        "sku_code": "SKU-BLD-201",
+        "incoterm": "FOB",
+        "tier_moq_units": 3000,
+        "order_qty_units": 5000,
+        "unit_landed_cost_base": "17.60",
+        "tier_total_landed_spend_base": "88000.00",
+        "moq_compliant": true,
+        "moq_status_zh": "满足起订量"
+      },
+      {
+        "quote_id": "QT-101B",
+        "supplier_id": "SUP-101",
+        "sku_code": "SKU-BLD-201",
+        "incoterm": "DDP",
+        "tier_moq_units": 5000,
+        "order_qty_units": 5000,
+        "unit_landed_cost_base": "17.35",
+        "tier_total_landed_spend_base": "86750.00",
+        "moq_compliant": true,
+        "moq_status_zh": "满足起订量"
+      },
+      {
+        "quote_id": "QT-102A",
+        "supplier_id": "SUP-102",
+        "sku_code": "SKU-BLD-201",
+        "incoterm": "FOB",
+        "tier_moq_units": 3000,
+        "order_qty_units": 5000,
+        "unit_landed_cost_base": "16.75",
+        "tier_total_landed_spend_base": "83750.00",
+        "moq_compliant": true,
+        "moq_status_zh": "满足起订量"
+      },
+      {
+        "quote_id": "QT-103A",
+        "supplier_id": "SUP-103",
+        "sku_code": "SKU-BLD-201",
+        "incoterm": "EXW",
+        "tier_moq_units": 2000,
+        "order_qty_units": 5000,
+        "unit_landed_cost_base": "17.50",
+        "tier_total_landed_spend_base": "87500.00",
+        "moq_compliant": true,
+        "moq_status_zh": "满足起订量"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "优先安排 SUP-102（越南低关税优势）与 SUP-101（最高能力分 89.55）并行打样验证。",
+        "owner_role_zh": "OEM寻源专员",
+        "expected_impact_base": "3750.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "保留 SUP-103 作为北美近岸应急备选产能并锁定模具摊销口径。",
+        "owner_role_zh": "采购寻源主管",
+        "expected_impact_base": "1200.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "候选 OEM 工厂 3 家、MOQ 阶梯报价 4 档（多产区合格工厂与 MOQ 阶梯比价）",
+    "period_window": "2026-10",
+    "methodology_zh": "采用四维加权能力矩阵（权重和严格等于 1.00）叠加 ISO 9001 与出口合规双门禁，并按 EXW/内陆出口运杂/关税/模具摊销逐项累加核算单件到岸价与总到岸额。",
+    "data_completeness_zh": "supplier_capability_table 与 moq_tiered_quote_table 必填列 100% 完整，无缺列拒答触发。",
+    "abstention_boundaries_zh": "本报告仅为只读寻源评估与阶梯比价底稿，不自动下发打样单或采购授标指令；缺列时自动触发零扣费拒答。",
+    "input_snapshot_sha256": "2993e2cda11000a3f62e40f0293482a7b86e8898c6773934c0587ae1f8e279d4"
+  },
+  "download_files": {
+    "workbook_filename": "case_01_multi_factory_moq_shortlist_sourcing_rank.xlsx",
+    "report_filename": "case_01_multi_factory_moq_shortlist_sourcing_rank.md",
+    "result_json_filename": "case_01_multi_factory_moq_shortlist_sourcing_rank.json"
+  }
+}

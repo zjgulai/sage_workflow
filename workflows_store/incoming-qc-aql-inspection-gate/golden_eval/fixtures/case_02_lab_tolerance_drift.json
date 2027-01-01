@@ -1,0 +1,101 @@
+{
+  "case_id": "case_02_lab_tolerance_drift",
+  "description_zh": "AQL 外观允收但实验室电源纹波指标超公差要求复测。",
+  "inputs": {
+    "inspection_period": "2026-11",
+    "destination_market": "EU",
+    "inspection_standard": "ISO 2859-1 General Level II",
+    "aql_lot_inspection_table": {
+      "file_id": "tbl_aql_919_02",
+      "format": "csv",
+      "filename": "202611_aql_lots_lab_drift.csv",
+      "columns": [
+        "lot_id",
+        "sku_code",
+        "inspection_level",
+        "lot_size_units",
+        "sample_size_units",
+        "aql_major_ac",
+        "aql_major_re",
+        "aql_minor_ac",
+        "aql_minor_re",
+        "critical_defects",
+        "major_defects",
+        "minor_defects"
+      ],
+      "rows": [
+        {
+          "lot_id": "LOT-201",
+          "sku_code": "SKU-CHG-501",
+          "inspection_level": "G-II-J",
+          "lot_size_units": 1000,
+          "sample_size_units": 80,
+          "aql_major_ac": 5,
+          "aql_major_re": 6,
+          "aql_minor_ac": 7,
+          "aql_minor_re": 8,
+          "critical_defects": 0,
+          "major_defects": 2,
+          "minor_defects": 2
+        },
+        {
+          "lot_id": "LOT-202",
+          "sku_code": "SKU-CHG-502",
+          "inspection_level": "G-II-H",
+          "lot_size_units": 500,
+          "sample_size_units": 50,
+          "aql_major_ac": 3,
+          "aql_major_re": 4,
+          "aql_minor_ac": 5,
+          "aql_minor_re": 6,
+          "critical_defects": 0,
+          "major_defects": 1,
+          "minor_defects": 1
+        }
+      ]
+    },
+    "lab_spec_tolerance_table": {
+      "file_id": "tbl_lab_919_02",
+      "format": "csv",
+      "filename": "202611_lab_specs_drift.csv",
+      "columns": [
+        "spec_id",
+        "parameter_name_zh",
+        "unit_label",
+        "measured_value",
+        "lower_spec_limit",
+        "upper_spec_limit",
+        "spec_weight"
+      ],
+      "rows": [
+        {
+          "spec_id": "LAB-201",
+          "parameter_name_zh": "满载输出纹波电压",
+          "unit_label": "mV",
+          "measured_value": "118.50",
+          "lower_spec_limit": "0.00",
+          "upper_spec_limit": "100.00",
+          "spec_weight": "0.25"
+        },
+        {
+          "spec_id": "LAB-202",
+          "parameter_name_zh": "温升外壳最高温度",
+          "unit_label": "degC",
+          "measured_value": "58.40",
+          "lower_spec_limit": "20.00",
+          "upper_spec_limit": "65.00",
+          "spec_weight": "0.35"
+        },
+        {
+          "spec_id": "LAB-203",
+          "parameter_name_zh": "耐压绝缘泄漏电流",
+          "unit_label": "mA",
+          "measured_value": "0.18",
+          "lower_spec_limit": "0.00",
+          "upper_spec_limit": "0.25",
+          "spec_weight": "0.40"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "case_id": "case_02_payment_term_npv_tradeoff",
+  "description_zh": "欧洲户外耐用品 T-T/L-C/Net 账期资金净现值对比。",
+  "inputs": {
+    "base_currency": "EUR",
+    "negotiation_period": "2026-11",
+    "program_alias": "EU Outdoor Portable Cooler OEM",
+    "bom_should_cost_table": {
+      "file_id": "tbl_bom_918_02",
+      "format": "csv",
+      "filename": "202611_eu_bom.csv",
+      "columns": [
+        "bom_item_id",
+        "component_name",
+        "supplier_quoted_unit_base",
+        "should_cost_unit_base",
+        "annual_volume_units"
+      ],
+      "rows": [
+        {
+          "bom_item_id": "BOM-201",
+          "component_name": "Rotomolded HDPE Shell",
+          "supplier_quoted_unit_base": "22.50",
+          "should_cost_unit_base": "20.80",
+          "annual_volume_units": 10000
+        },
+        {
+          "bom_item_id": "BOM-202",
+          "component_name": "PU Foam Insulation Core",
+          "supplier_quoted_unit_base": "8.90",
+          "should_cost_unit_base": "8.10",
+          "annual_volume_units": 10000
+        }
+      ]
+    },
+    "payment_tco_scenarios_table": {
+      "file_id": "tbl_tco_918_02",
+      "format": "csv",
+      "filename": "202611_eu_tco.csv",
+      "columns": [
+        "option_id",
+        "payment_term_label",
+        "annual_po_spend_base",
+        "logistics_duty_tco_base",
+        "quality_rework_tco_base",
+        "payment_term_days",
+        "baseline_term_days",
+        "annual_wacc_rate"
+      ],
+      "rows": [
+        {
+          "option_id": "OPT-201",
+          "payment_term_label": "T-T 30 Deposit 70 BL (15d)",
+          "annual_po_spend_base": "289000.00",
+          "logistics_duty_tco_base": "41200.00",
+          "quality_rework_tco_base": "6400.00",
+          "payment_term_days": 15,
+          "baseline_term_days": 30,
+          "annual_wacc_rate": "0.0750"
+        },
+        {
+          "option_id": "OPT-202",
+          "payment_term_label": "L-C 60 Days Sight",
+          "annual_po_spend_base": "289000.00",
+          "logistics_duty_tco_base": "41200.00",
+          "quality_rework_tco_base": "6400.00",
+          "payment_term_days": 60,
+          "baseline_term_days": 30,
+          "annual_wacc_rate": "0.0750"
+        },
+        {
+          "option_id": "OPT-203",
+          "payment_term_label": "Net 90 Open Account",
+          "annual_po_spend_base": "289000.00",
+          "logistics_duty_tco_base": "41200.00",
+          "quality_rework_tco_base": "6400.00",
+          "payment_term_days": 90,
+          "baseline_term_days": 30,
+          "annual_wacc_rate": "0.0750"
+        }
+      ]
+    },
+    "contract_clause_audit_table": {
+      "file_id": "tbl_cl_918_02",
+      "format": "csv",
+      "filename": "202611_eu_clauses.csv",
+      "columns": [
+        "clause_id",
+        "clause_topic_zh",
+        "quoted_cap_value_base",
+        "benchmark_cap_value_base",
+        "is_redline_breach"
+      ],
+      "rows": [
+        {
+          "clause_id": "CL-201",
+          "clause_topic_zh": "延迟交货空运补贴上限",
+          "quoted_cap_value_base": "18000.00",
+          "benchmark_cap_value_base": "20000.00",
+          "is_redline_breach": false
+        }
+      ]
+    }
+  }
+}

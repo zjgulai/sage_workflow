@@ -1,0 +1,109 @@
+{
+  "case_id": "case_01_bom_should_cost_waterfall",
+  "description_zh": "BOM 核价瀑布与 Net 60/90 账期 NPV 收益测算。",
+  "inputs": {
+    "base_currency": "USD",
+    "negotiation_period": "2026-10",
+    "program_alias": "Countertop Espresso OEM Renewal",
+    "bom_should_cost_table": {
+      "file_id": "tbl_bom_918_01",
+      "format": "csv",
+      "filename": "202610_bom_should_cost.csv",
+      "columns": [
+        "bom_item_id",
+        "component_name",
+        "supplier_quoted_unit_base",
+        "should_cost_unit_base",
+        "annual_volume_units"
+      ],
+      "rows": [
+        {
+          "bom_item_id": "BOM-101",
+          "component_name": "Thermoblock Heater Assembly",
+          "supplier_quoted_unit_base": "11.80",
+          "should_cost_unit_base": "10.20",
+          "annual_volume_units": 20000
+        },
+        {
+          "bom_item_id": "BOM-102",
+          "component_name": "15-Bar Vibratory Pump",
+          "supplier_quoted_unit_base": "7.40",
+          "should_cost_unit_base": "6.60",
+          "annual_volume_units": 20000
+        },
+        {
+          "bom_item_id": "BOM-103",
+          "component_name": "Brushed Stainless Housing",
+          "supplier_quoted_unit_base": "9.50",
+          "should_cost_unit_base": "8.75",
+          "annual_volume_units": 20000
+        }
+      ]
+    },
+    "payment_tco_scenarios_table": {
+      "file_id": "tbl_tco_918_01",
+      "format": "csv",
+      "filename": "202610_tco_scenarios.csv",
+      "columns": [
+        "option_id",
+        "payment_term_label",
+        "annual_po_spend_base",
+        "logistics_duty_tco_base",
+        "quality_rework_tco_base",
+        "payment_term_days",
+        "baseline_term_days",
+        "annual_wacc_rate"
+      ],
+      "rows": [
+        {
+          "option_id": "OPT-101",
+          "payment_term_label": "Net 60 Open Account",
+          "annual_po_spend_base": "511000.00",
+          "logistics_duty_tco_base": "68400.00",
+          "quality_rework_tco_base": "12500.00",
+          "payment_term_days": 60,
+          "baseline_term_days": 30,
+          "annual_wacc_rate": "0.0800"
+        },
+        {
+          "option_id": "OPT-102",
+          "payment_term_label": "Net 90 Supply Chain Term",
+          "annual_po_spend_base": "511000.00",
+          "logistics_duty_tco_base": "68400.00",
+          "quality_rework_tco_base": "12500.00",
+          "payment_term_days": 90,
+          "baseline_term_days": 30,
+          "annual_wacc_rate": "0.0800"
+        }
+      ]
+    },
+    "contract_clause_audit_table": {
+      "file_id": "tbl_cl_918_01",
+      "format": "csv",
+      "filename": "202610_contract_clauses.csv",
+      "columns": [
+        "clause_id",
+        "clause_topic_zh",
+        "quoted_cap_value_base",
+        "benchmark_cap_value_base",
+        "is_redline_breach"
+      ],
+      "rows": [
+        {
+          "clause_id": "CL-101",
+          "clause_topic_zh": "年度质保赔付上限",
+          "quoted_cap_value_base": "120000.00",
+          "benchmark_cap_value_base": "120000.00",
+          "is_redline_breach": false
+        },
+        {
+          "clause_id": "CL-102",
+          "clause_topic_zh": "模具返修违约金上限",
+          "quoted_cap_value_base": "35000.00",
+          "benchmark_cap_value_base": "35000.00",
+          "is_redline_breach": false
+        }
+      ]
+    }
+  }
+}

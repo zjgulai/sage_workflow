@@ -1,0 +1,66 @@
+{
+  "case_id": "case_03_port_delay_dppm_breach",
+  "description_zh": "海运截仓延误与 DPPM 缺陷超标触发 TIER_C 限期整改。",
+  "inputs": {
+    "base_currency": "EUR",
+    "review_period": "2026-Q4",
+    "portfolio_alias": "EU Seasonal Replenishment Quality & Cutoff Audit",
+    "supplier_performance_table": {
+      "file_id": "tbl_perf_920_03",
+      "format": "csv",
+      "filename": "2026Q4_eu_rectification.csv",
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "origin_region",
+        "total_shipments",
+        "on_time_and_in_full_shipments",
+        "inspected_units",
+        "defect_units",
+        "annual_spend_base"
+      ],
+      "rows": [
+        {
+          "supplier_id": "VND-301",
+          "supplier_name": "Wenzhou Peak Electrical Ltd",
+          "origin_region": "CN-East",
+          "total_shipments": 40,
+          "on_time_and_in_full_shipments": 34,
+          "inspected_units": 50000,
+          "defect_units": 210,
+          "annual_spend_base": "450000.00"
+        },
+        {
+          "supplier_id": "VND-302",
+          "supplier_name": "Bursa Home Components AS",
+          "origin_region": "TR-West",
+          "total_shipments": 25,
+          "on_time_and_in_full_shipments": 22,
+          "inspected_units": 20000,
+          "defect_units": 96,
+          "annual_spend_base": "200000.00"
+        },
+        {
+          "supplier_id": "VND-303",
+          "supplier_name": "Brno Precision Parts sro",
+          "origin_region": "CZ-South",
+          "total_shipments": 20,
+          "on_time_and_in_full_shipments": 19,
+          "inspected_units": 25000,
+          "defect_units": 30,
+          "annual_spend_base": "200000.00"
+        },
+        {
+          "supplier_id": "VND-304",
+          "supplier_name": "Porto Polymer Molding Lda",
+          "origin_region": "PT-North",
+          "total_shipments": 15,
+          "on_time_and_in_full_shipments": 14,
+          "inspected_units": 15000,
+          "defect_units": 36,
+          "annual_spend_base": "150000.00"
+        }
+      ]
+    }
+  }
+}

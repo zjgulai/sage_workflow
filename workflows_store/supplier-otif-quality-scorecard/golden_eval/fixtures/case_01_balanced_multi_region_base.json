@@ -1,0 +1,66 @@
+{
+  "case_id": "case_01_balanced_multi_region_base",
+  "description_zh": "多产区均衡供应、OTIF 与 DPPM 均健康且无集中度超标。",
+  "inputs": {
+    "base_currency": "USD",
+    "review_period": "2026-Q3",
+    "portfolio_alias": "North America Multi-Region OEM Base",
+    "supplier_performance_table": {
+      "file_id": "tbl_perf_920_01",
+      "format": "csv",
+      "filename": "2026Q3_balanced_vendors.csv",
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "origin_region",
+        "total_shipments",
+        "on_time_and_in_full_shipments",
+        "inspected_units",
+        "defect_units",
+        "annual_spend_base"
+      ],
+      "rows": [
+        {
+          "supplier_id": "VND-101",
+          "supplier_name": "Shenzhen Apex Hardware Co",
+          "origin_region": "CN-South",
+          "total_shipments": 40,
+          "on_time_and_in_full_shipments": 39,
+          "inspected_units": 50000,
+          "defect_units": 55,
+          "annual_spend_base": "300000.00"
+        },
+        {
+          "supplier_id": "VND-102",
+          "supplier_name": "Haiphong Delta Plastics Ltd",
+          "origin_region": "VN-North",
+          "total_shipments": 32,
+          "on_time_and_in_full_shipments": 31,
+          "inspected_units": 40000,
+          "defect_units": 52,
+          "annual_spend_base": "250000.00"
+        },
+        {
+          "supplier_id": "VND-103",
+          "supplier_name": "Krakow Precision Molding Sp",
+          "origin_region": "PL-South",
+          "total_shipments": 25,
+          "on_time_and_in_full_shipments": 24,
+          "inspected_units": 25000,
+          "defect_units": 30,
+          "annual_spend_base": "250000.00"
+        },
+        {
+          "supplier_id": "VND-104",
+          "supplier_name": "Queretaro Assembly Group SA",
+          "origin_region": "MX-Central",
+          "total_shipments": 20,
+          "on_time_and_in_full_shipments": 19,
+          "inspected_units": 20000,
+          "defect_units": 44,
+          "annual_spend_base": "200000.00"
+        }
+      ]
+    }
+  }
+}

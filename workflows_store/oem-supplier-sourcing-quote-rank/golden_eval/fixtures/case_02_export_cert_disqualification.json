@@ -1,0 +1,131 @@
+{
+  "case_id": "case_02_export_cert_disqualification",
+  "description_zh": "出口合规资质缺失触发门禁拦截低价工厂。",
+  "inputs": {
+    "base_currency": "USD",
+    "sourcing_period": "2026-11",
+    "category_alias": "Food-Contact Silicone Ware Export OEM",
+    "supplier_capability_table": {
+      "file_id": "tbl_cap_917_02",
+      "format": "csv",
+      "filename": "202611_silicone_factories.csv",
+      "columns": [
+        "supplier_id",
+        "supplier_name",
+        "origin_country",
+        "quality_score",
+        "delivery_score",
+        "cost_score",
+        "compliance_score",
+        "quality_weight",
+        "delivery_weight",
+        "cost_weight",
+        "compliance_weight",
+        "cert_iso9001_valid",
+        "export_cert_valid"
+      ],
+      "rows": [
+        {
+          "supplier_id": "SUP-201",
+          "supplier_name": "Dongguan Harbor Silicone Ltd",
+          "origin_country": "CN",
+          "quality_score": "91.00",
+          "delivery_score": "89.00",
+          "cost_score": "82.00",
+          "compliance_score": "95.00",
+          "quality_weight": "0.30",
+          "delivery_weight": "0.20",
+          "cost_weight": "0.30",
+          "compliance_weight": "0.20",
+          "cert_iso9001_valid": true,
+          "export_cert_valid": true
+        },
+        {
+          "supplier_id": "SUP-202",
+          "supplier_name": "Penang Polymer Crafts Sdn",
+          "origin_country": "MY",
+          "quality_score": "84.00",
+          "delivery_score": "80.00",
+          "cost_score": "94.00",
+          "compliance_score": "62.00",
+          "quality_weight": "0.30",
+          "delivery_weight": "0.20",
+          "cost_weight": "0.30",
+          "compliance_weight": "0.20",
+          "cert_iso9001_valid": true,
+          "export_cert_valid": false
+        },
+        {
+          "supplier_id": "SUP-203",
+          "supplier_name": "Izmir Eco Moldings AS",
+          "origin_country": "TR",
+          "quality_score": "88.00",
+          "delivery_score": "87.00",
+          "cost_score": "79.00",
+          "compliance_score": "91.00",
+          "quality_weight": "0.30",
+          "delivery_weight": "0.20",
+          "cost_weight": "0.30",
+          "compliance_weight": "0.20",
+          "cert_iso9001_valid": true,
+          "export_cert_valid": true
+        }
+      ]
+    },
+    "moq_tiered_quote_table": {
+      "file_id": "tbl_qt_917_02",
+      "format": "csv",
+      "filename": "202611_silicone_quotes.csv",
+      "columns": [
+        "quote_id",
+        "supplier_id",
+        "sku_code",
+        "incoterm",
+        "tier_moq_units",
+        "order_qty_units",
+        "exw_unit_price_base",
+        "inland_export_freight_unit_base",
+        "duty_tariff_unit_base",
+        "tooling_amort_unit_base"
+      ],
+      "rows": [
+        {
+          "quote_id": "QT-201A",
+          "supplier_id": "SUP-201",
+          "sku_code": "SKU-SIL-405",
+          "incoterm": "FOB",
+          "tier_moq_units": 2000,
+          "order_qty_units": 4000,
+          "exw_unit_price_base": "4.80",
+          "inland_export_freight_unit_base": "0.35",
+          "duty_tariff_unit_base": "0.65",
+          "tooling_amort_unit_base": "0.20"
+        },
+        {
+          "quote_id": "QT-202A",
+          "supplier_id": "SUP-202",
+          "sku_code": "SKU-SIL-405",
+          "incoterm": "FOB",
+          "tier_moq_units": 2000,
+          "order_qty_units": 4000,
+          "exw_unit_price_base": "4.10",
+          "inland_export_freight_unit_base": "0.40",
+          "duty_tariff_unit_base": "0.30",
+          "tooling_amort_unit_base": "0.15"
+        },
+        {
+          "quote_id": "QT-203A",
+          "supplier_id": "SUP-203",
+          "sku_code": "SKU-SIL-405",
+          "incoterm": "DDP",
+          "tier_moq_units": 2500,
+          "order_qty_units": 4000,
+          "exw_unit_price_base": "5.35",
+          "inland_export_freight_unit_base": "0.55",
+          "duty_tariff_unit_base": "0.25",
+          "tooling_amort_unit_base": "0.25"
+        }
+      ]
+    }
+  }
+}

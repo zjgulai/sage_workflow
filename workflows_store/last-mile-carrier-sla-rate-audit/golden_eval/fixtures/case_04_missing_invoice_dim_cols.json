@@ -1,0 +1,64 @@
+{
+  "case_id": "case_04_missing_invoice_dim_cols",
+  "description_zh": "负向门禁样例：parcel_invoice_audit_table 缺失 dim_divisor 与 billed_total_charge_base 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "Summit Home Tech",
+    "audit_region": "US-GROUND",
+    "carrier_sla_lane_table": {
+      "file_id": "tbl_sla_c4",
+      "format": "csv",
+      "filename": "202612_us_carrier_sla.csv",
+      "columns": [
+        "carrier_code",
+        "service_level",
+        "lane_zone",
+        "total_parcels",
+        "on_time_parcels",
+        "damaged_parcels"
+      ],
+      "rows": [
+        {
+          "carrier_code": "UPS",
+          "service_level": "Ground Commercial",
+          "lane_zone": "Zone-2-4",
+          "total_parcels": 500,
+          "on_time_parcels": 485,
+          "damaged_parcels": 2
+        }
+      ]
+    },
+    "parcel_invoice_audit_table": {
+      "file_id": "tbl_inv_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_invoices_incomplete.csv",
+      "columns": [
+        "parcel_id",
+        "carrier_code",
+        "shipping_zone",
+        "actual_weight_lb",
+        "length_in",
+        "width_in",
+        "height_in",
+        "contract_rate_per_lb_base",
+        "expected_fuel_surcharge_base",
+        "expected_residential_surcharge_base"
+      ],
+      "rows": [
+        {
+          "parcel_id": "PCL-US-4001",
+          "carrier_code": "UPS",
+          "shipping_zone": "Zone-3",
+          "actual_weight_lb": "8.00",
+          "length_in": "12.00",
+          "width_in": "10.00",
+          "height_in": "8.00",
+          "contract_rate_per_lb_base": "1.15",
+          "expected_fuel_surcharge_base": "1.40",
+          "expected_residential_surcharge_base": "4.50"
+        }
+      ]
+    }
+  }
+}

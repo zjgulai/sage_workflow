@@ -1,0 +1,102 @@
+{
+  "case_id": "case_01_us_three_hub_net_savings",
+  "description_zh": "美国美西/美东/美中三仓布局（4200 单），尾程跨区运费显著下降并大幅覆盖新增仓储与拖车开销。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "brand_alias": "Apex Outdoor Gear",
+    "network_region": "US-3HUB",
+    "zip_zone_demand_table": {
+      "file_id": "tbl_zip_c1",
+      "format": "csv",
+      "filename": "202610_us_zip_zone_demand.csv",
+      "columns": [
+        "zone_cluster_id",
+        "destination_region",
+        "assigned_warehouse_node",
+        "shipping_zone",
+        "order_count",
+        "single_node_ship_cost_per_order_base",
+        "multi_node_ship_cost_per_order_base",
+        "transit_days_multi_node"
+      ],
+      "rows": [
+        {
+          "zone_cluster_id": "ZIP-US-WEST",
+          "destination_region": "California & Pacific",
+          "assigned_warehouse_node": "US-LAX-3PL",
+          "shipping_zone": "Zone-2",
+          "order_count": 1200,
+          "single_node_ship_cost_per_order_base": "9.20",
+          "multi_node_ship_cost_per_order_base": "6.80",
+          "transit_days_multi_node": "2.10"
+        },
+        {
+          "zone_cluster_id": "ZIP-US-EAST",
+          "destination_region": "NY-NJ-PA Corridor",
+          "assigned_warehouse_node": "US-EWR-3PL",
+          "shipping_zone": "Zone-2",
+          "order_count": 1600,
+          "single_node_ship_cost_per_order_base": "14.50",
+          "multi_node_ship_cost_per_order_base": "7.10",
+          "transit_days_multi_node": "2.20"
+        },
+        {
+          "zone_cluster_id": "ZIP-US-SOUTH",
+          "destination_region": "Texas & Southeast",
+          "assigned_warehouse_node": "US-DFW-3PL",
+          "shipping_zone": "Zone-3",
+          "order_count": 900,
+          "single_node_ship_cost_per_order_base": "12.80",
+          "multi_node_ship_cost_per_order_base": "7.40",
+          "transit_days_multi_node": "2.60"
+        },
+        {
+          "zone_cluster_id": "ZIP-US-MID",
+          "destination_region": "Midwest & Great Lakes",
+          "assigned_warehouse_node": "US-DFW-3PL",
+          "shipping_zone": "Zone-4",
+          "order_count": 500,
+          "single_node_ship_cost_per_order_base": "13.10",
+          "multi_node_ship_cost_per_order_base": "8.30",
+          "transit_days_multi_node": "3.10"
+        }
+      ]
+    },
+    "warehouse_node_cost_table": {
+      "file_id": "tbl_wh_c1",
+      "format": "csv",
+      "filename": "202610_us_3pl_nodes.csv",
+      "columns": [
+        "warehouse_node",
+        "region_hub",
+        "pallet_slots",
+        "monthly_storage_rate_per_pallet_base",
+        "inbound_drayage_fixed_base"
+      ],
+      "rows": [
+        {
+          "warehouse_node": "US-LAX-3PL",
+          "region_hub": "Los Angeles CA",
+          "pallet_slots": 95,
+          "monthly_storage_rate_per_pallet_base": "28.00",
+          "inbound_drayage_fixed_base": "1450.00"
+        },
+        {
+          "warehouse_node": "US-EWR-3PL",
+          "region_hub": "Newark NJ",
+          "pallet_slots": 120,
+          "monthly_storage_rate_per_pallet_base": "31.50",
+          "inbound_drayage_fixed_base": "1900.00"
+        },
+        {
+          "warehouse_node": "US-DFW-3PL",
+          "region_hub": "Dallas TX",
+          "pallet_slots": 70,
+          "monthly_storage_rate_per_pallet_base": "24.00",
+          "inbound_drayage_fixed_base": "1350.00"
+        }
+      ]
+    }
+  }
+}

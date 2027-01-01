@@ -1,0 +1,144 @@
+{
+  "schema_version": "overseas_3pl_zone_network_cost.output.v1",
+  "verdict": "PARETO_MARGINAL_SPLIT",
+  "headline_zh": "2026-11 测算 2000 笔订单与 2 个海外仓节点：尾程毛节省 6515.00 EUR，扣除仓储及拖车 5710.00 EUR 后净节省 805.00 EUR，加权妥投 2.18 天，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "total_order_count": 2000,
+      "active_warehouse_count": 2,
+      "single_node_shipping_total_base": "19137.00",
+      "multi_node_shipping_total_base": "12622.00",
+      "gross_shipping_savings_base": "6515.00",
+      "total_storage_and_drayage_base": "5710.00",
+      "multi_node_total_network_cost_base": "18332.00",
+      "net_network_savings_base": "805.00",
+      "weighted_avg_transit_days": "2.18",
+      "network_cost_closure_delta": "0.00"
+    },
+    "network_cost_diff_pairs": [
+      {
+        "pair_label_zh": "单仓基准尾程运费 vs 多仓尾程运费",
+        "left_amount": "19137.00",
+        "right_amount": "12622.00",
+        "delta_amount": "6515.00"
+      },
+      {
+        "pair_label_zh": "单仓基准尾程运费 vs 多仓总网络成本",
+        "left_amount": "19137.00",
+        "right_amount": "18332.00",
+        "delta_amount": "805.00"
+      },
+      {
+        "pair_label_zh": "毛运费节省 vs 仓储与拖车固定开销",
+        "left_amount": "6515.00",
+        "right_amount": "5710.00",
+        "delta_amount": "805.00"
+      }
+    ],
+    "zone_savings_series": [
+      {
+        "zone_cluster_id": "POST-DE-NORTH",
+        "zone_shipping_savings_base": "1955.00"
+      },
+      {
+        "zone_cluster_id": "POST-BENELUX-FR",
+        "zone_shipping_savings_base": "3528.00"
+      },
+      {
+        "zone_cluster_id": "POST-DE-SOUTH-AT",
+        "zone_shipping_savings_base": "1032.00"
+      }
+    ],
+    "zone_allocation_rows": [
+      {
+        "zone_cluster_id": "POST-DE-NORTH",
+        "destination_region": "Germany North & Central",
+        "assigned_warehouse_node": "DE-HAM-3PL",
+        "shipping_zone": "Zone-1",
+        "order_count": 850,
+        "single_node_ship_cost_per_order_base": "7.90",
+        "multi_node_ship_cost_per_order_base": "5.60",
+        "transit_days_multi_node": "1.80",
+        "single_node_zone_ship_total_base": "6715.00",
+        "multi_node_zone_ship_total_base": "4760.00",
+        "zone_shipping_savings_base": "1955.00"
+      },
+      {
+        "zone_cluster_id": "POST-BENELUX-FR",
+        "destination_region": "Benelux & Northern France",
+        "assigned_warehouse_node": "NL-RTM-3PL",
+        "shipping_zone": "Zone-2",
+        "order_count": 720,
+        "single_node_ship_cost_per_order_base": "11.40",
+        "multi_node_ship_cost_per_order_base": "6.50",
+        "transit_days_multi_node": "2.20",
+        "single_node_zone_ship_total_base": "8208.00",
+        "multi_node_zone_ship_total_base": "4680.00",
+        "zone_shipping_savings_base": "3528.00"
+      },
+      {
+        "zone_cluster_id": "POST-DE-SOUTH-AT",
+        "destination_region": "Bavaria & Austria",
+        "assigned_warehouse_node": "DE-HAM-3PL",
+        "shipping_zone": "Zone-3",
+        "order_count": 430,
+        "single_node_ship_cost_per_order_base": "9.80",
+        "multi_node_ship_cost_per_order_base": "7.40",
+        "transit_days_multi_node": "2.90",
+        "single_node_zone_ship_total_base": "4214.00",
+        "multi_node_zone_ship_total_base": "3182.00",
+        "zone_shipping_savings_base": "1032.00"
+      }
+    ],
+    "warehouse_cost_rows": [
+      {
+        "warehouse_node": "DE-HAM-3PL",
+        "region_hub": "Hamburg DE",
+        "pallet_slots": 80,
+        "monthly_storage_rate_per_pallet_base": "22.50",
+        "monthly_storage_cost_base": "1800.00",
+        "inbound_drayage_fixed_base": "1200.00",
+        "node_fixed_and_storage_total_base": "3000.00"
+      },
+      {
+        "warehouse_node": "NL-RTM-3PL",
+        "region_hub": "Rotterdam NL",
+        "pallet_slots": 65,
+        "monthly_storage_rate_per_pallet_base": "24.00",
+        "monthly_storage_cost_base": "1560.00",
+        "inbound_drayage_fixed_base": "1150.00",
+        "node_fixed_and_storage_total_base": "2710.00"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "保留 DE-HAM-3PL 与 NL-RTM-3PL 双仓结构以维持 2.18 天加权时效，同时核对鹿特丹仓淡季托盘下限。",
+        "owner_role_zh": "欧洲履约规划经理",
+        "expected_impact_base": "805.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "邮编分区聚类 3 组（共 2000 单）、海外仓节点 2 个（区域 EU-2HUB）",
+    "period_window": "2026-11",
+    "methodology_zh": "基于邮编分区聚类订单量计算单仓与多仓尾程运费差额，叠加各仓托盘月租与固定拖车费用核算净网络节省，并按订单量加权计算多仓平均妥投天数。",
+    "data_completeness_zh": "zip_zone_demand_table 与 warehouse_node_cost_table 全部必填列齐全，成本恒等式闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出只读分仓成本与时效测算建议，不自动签署海外仓合同、不修改外部承运商路由亦不下发头程分拨指令。",
+    "input_snapshot_sha256": "1d6f66dc8efe0e328248f5f29af62312f430c3009c250e12eba732f3b7899dd5"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_eu_two_hub_balanced_sla_3pl_network_cost.xlsx",
+    "report_filename": "202611_case_02_eu_two_hub_balanced_sla_3pl_network_report.md",
+    "result_json_filename": "202611_case_02_eu_two_hub_balanced_sla_3pl_network_result.json"
+  }
+}

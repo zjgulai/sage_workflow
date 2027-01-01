@@ -1,0 +1,62 @@
+{
+  "schema_version": "workflow_gt_criteria.v1",
+  "workflow_slug": "oem-should-cost-tco-negotiation",
+  "criteria": [
+    {
+      "criterion_id": "CRIT_TCO_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例核价 TCO 闭合尾差必须严格等于 0.00。",
+      "pointer": "/deterministic_outputs/kpis/should_cost_tco_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_REDLINE_BREACH_DETECTED",
+      "applies_to": [
+        "case_03_contract_redline_breach"
+      ],
+      "description_zh": "条款红线案例必须检出 2 项合同红线偏离。",
+      "pointer": "/deterministic_outputs/kpis/redline_breach_clause_count",
+      "operator": "eq",
+      "expected_value": 2
+    },
+    {
+      "criterion_id": "CRIT_POSITIVE_QUOTA_CAPTURED",
+      "applies_to": "positive",
+      "description_zh": "正向案例必须记录为已扣减运行额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "captured"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ABSTAIN",
+      "applies_to": "negative",
+      "description_zh": "缺列案例必须返回 INDETERMINATE_MISSING_INPUT。",
+      "pointer": "/verdict",
+      "operator": "eq",
+      "expected_value": "INDETERMINATE_MISSING_INPUT"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_NULL_DET",
+      "applies_to": "negative",
+      "description_zh": "拒答案例 deterministic_outputs 必须为 null。",
+      "pointer": "/deterministic_outputs",
+      "operator": "is_null"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_RELEASE",
+      "applies_to": "negative",
+      "description_zh": "拒答案例必须触发 released_zero_credit 零扣费释放。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "released_zero_credit"
+    },
+    {
+      "criterion_id": "CRIT_PASSPORT_DIGEST",
+      "applies_to": "all",
+      "description_zh": "全部案例均须携带输入快照 SHA-256 摘要。",
+      "pointer": "/evidence_passport/input_snapshot_sha256",
+      "operator": "non_empty"
+    }
+  ]
+}

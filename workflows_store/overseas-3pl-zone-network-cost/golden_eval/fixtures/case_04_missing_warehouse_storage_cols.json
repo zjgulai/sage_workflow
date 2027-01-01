@@ -1,0 +1,54 @@
+{
+  "case_id": "case_04_missing_warehouse_storage_cols",
+  "description_zh": "负向门禁样例：warehouse_node_cost_table 缺失 monthly_storage_rate_per_pallet_base 与 inbound_drayage_fixed_base 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "Apex Outdoor Gear",
+    "network_region": "US-3HUB",
+    "zip_zone_demand_table": {
+      "file_id": "tbl_zip_c4",
+      "format": "csv",
+      "filename": "202612_us_zip_zone_demand.csv",
+      "columns": [
+        "zone_cluster_id",
+        "destination_region",
+        "assigned_warehouse_node",
+        "shipping_zone",
+        "order_count",
+        "single_node_ship_cost_per_order_base",
+        "multi_node_ship_cost_per_order_base",
+        "transit_days_multi_node"
+      ],
+      "rows": [
+        {
+          "zone_cluster_id": "ZIP-US-WEST",
+          "destination_region": "California & Pacific",
+          "assigned_warehouse_node": "US-LAX-3PL",
+          "shipping_zone": "Zone-2",
+          "order_count": 400,
+          "single_node_ship_cost_per_order_base": "9.00",
+          "multi_node_ship_cost_per_order_base": "6.50",
+          "transit_days_multi_node": "2.00"
+        }
+      ]
+    },
+    "warehouse_node_cost_table": {
+      "file_id": "tbl_wh_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_3pl_nodes_incomplete.csv",
+      "columns": [
+        "warehouse_node",
+        "region_hub",
+        "pallet_slots"
+      ],
+      "rows": [
+        {
+          "warehouse_node": "US-LAX-3PL",
+          "region_hub": "Los Angeles CA",
+          "pallet_slots": 60
+        }
+      ]
+    }
+  }
+}

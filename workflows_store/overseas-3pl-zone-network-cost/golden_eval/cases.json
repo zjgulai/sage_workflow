@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "overseas-3pl-zone-network-cost",
+  "cases": [
+    {
+      "case_id": "case_01_us_three_hub_net_savings",
+      "kind": "positive",
+      "expected_verdict": "MULTI_NODE_NET_POSITIVE",
+      "fixture_file": "fixtures/case_01_us_three_hub_net_savings.json",
+      "expected_output_file": "expected_outputs/case_01_us_three_hub_net_savings.json",
+      "description_zh": "美国美西/美东/美中三仓布局（4200 单），尾程跨区运费显著下降并大幅覆盖新增仓储与拖车开销。"
+    },
+    {
+      "case_id": "case_02_eu_two_hub_balanced_sla",
+      "kind": "positive",
+      "expected_verdict": "PARETO_MARGINAL_SPLIT",
+      "fixture_file": "fixtures/case_02_eu_two_hub_balanced_sla.json",
+      "expected_output_file": "expected_outputs/case_02_eu_two_hub_balanced_sla.json",
+      "description_zh": "欧洲德荷双仓分仓测算（2000 单），尾程毛节省略高于双仓仓储及拖车总开销，进入帕累托边际平衡区间。"
+    },
+    {
+      "case_id": "case_03_uk_low_volume_single_node_wins",
+      "kind": "positive",
+      "expected_verdict": "SINGLE_NODE_PREFERRED",
+      "fixture_file": "fixtures/case_03_uk_low_volume_single_node_wins.json",
+      "expected_output_file": "expected_outputs/case_03_uk_low_volume_single_node_wins.json",
+      "description_zh": "英国低单量双仓分仓测算（580 单），固定拖车与双仓托盘租金大于尾程分区运费节省，单仓集中履约更优。"
+    },
+    {
+      "case_id": "case_04_missing_warehouse_storage_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_warehouse_storage_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_warehouse_storage_cols.json",
+      "description_zh": "负向门禁样例：warehouse_node_cost_table 缺失 monthly_storage_rate_per_pallet_base 与 inbound_drayage_fixed_base 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

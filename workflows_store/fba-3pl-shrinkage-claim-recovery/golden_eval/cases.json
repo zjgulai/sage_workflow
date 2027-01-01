@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "fba-3pl-shrinkage-claim-recovery",
+  "cases": [
+    {
+      "case_id": "case_01_us_fba_open_claims_and_leakage",
+      "kind": "positive",
+      "expected_verdict": "CLAIMS_AND_LEAKAGE_ACTIONABLE",
+      "fixture_file": "fixtures/case_01_us_fba_open_claims_and_leakage.json",
+      "expected_output_file": "expected_outputs/case_01_us_fba_open_claims_and_leakage.json",
+      "description_zh": "美国 FBA 与海外仓 3 起在窗盘亏丢件（净可追偿 1535.00 USD）叠加 2 单超期未退货退款漏损（318.00 USD），具备高确定性现金追回空间。"
+    },
+    {
+      "case_id": "case_02_eu_mixed_expired_window_claims",
+      "kind": "positive",
+      "expected_verdict": "WINDOW_EXPIRY_MIXED_RECOVERY",
+      "fixture_file": "fixtures/case_02_eu_mixed_expired_window_claims.json",
+      "expected_output_file": "expected_outputs/case_02_eu_mixed_expired_window_claims.json",
+      "description_zh": "欧洲站 1 起超 60 天索赔窗失效损失（420.00 EUR）、1 起在窗部分已赔剩余可追（324.00 EUR）及 1 起盘盈零索赔，叠加 1 单超期未退货异常退款。"
+    },
+    {
+      "case_id": "case_03_uk_clean_reconciled_low_loss",
+      "kind": "positive",
+      "expected_verdict": "LOW_SHRINKAGE_MONITOR_ONLY",
+      "fixture_file": "fixtures/case_03_uk_clean_reconciled_low_loss.json",
+      "expected_output_file": "expected_outputs/case_03_uk_clean_reconciled_low_loss.json",
+      "description_zh": "英国站历史盘亏已足额获赔且在库盘点零差异，退款订单均已退回或处于宽限期内，净可追偿与异常漏损均为 0.00 GBP。"
+    },
+    {
+      "case_id": "case_04_missing_shrinkage_window_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_shrinkage_window_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_shrinkage_window_cols.json",
+      "description_zh": "负向门禁样例：shrinkage_ledger_table 缺失 claim_window_limit_days 与 unit_reimbursement_value_base 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}
