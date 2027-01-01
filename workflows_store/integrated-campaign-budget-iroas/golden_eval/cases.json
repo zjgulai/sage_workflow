@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "integrated-campaign-budget-iroas",
+  "cases": [
+    {
+      "case_id": "case_01_us_prime_day_halo_aligned",
+      "kind": "positive",
+      "expected_verdict": "CAMPAIGN_HALO_PROFITABLE_ALIGNED",
+      "fixture_file": "fixtures/case_01_us_prime_day_halo_aligned.json",
+      "expected_output_file": "expected_outputs/case_01_us_prime_day_halo_aligned.json",
+      "description_zh": "美国站 Prime Day 全渠道整合传播高盈利与口径全通过样例：4 渠道均正收益、光环拉动显著，4 件跨渠道素材全部合规。"
+    },
+    {
+      "case_id": "case_02_de_bfcm_mixed_halo_claim_gaps",
+      "kind": "positive",
+      "expected_verdict": "MIXED_CHANNEL_HALO_CLAIM_GAPS",
+      "fixture_file": "fixtures/case_02_de_bfcm_mixed_halo_claim_gaps.json",
+      "expected_output_file": "expected_outputs/case_02_de_bfcm_mixed_halo_claim_gaps.json",
+      "description_zh": "德国站 BFCM 渠道盈利分化且存在口径缺口样例：整体净利为正，PR 渠道负利，4 件素材中 2 件缺失实证或卖点偏离（通过率 50.00%）。"
+    },
+    {
+      "case_id": "case_03_gb_holiday_negative_roi_reallocate",
+      "kind": "positive",
+      "expected_verdict": "NEGATIVE_CAMPAIGN_ROI_REALLOCATE",
+      "fixture_file": "fixtures/case_03_gb_holiday_negative_roi_reallocate.json",
+      "expected_output_file": "expected_outputs/case_03_gb_holiday_negative_roi_reallocate.json",
+      "description_zh": "英国站 Holiday 负利传播与低口径通过率样例：全渠道增量毛利贡献低于总预算导致净亏损，3 件素材仅 1 件通过口径核验（33.33%）。"
+    },
+    {
+      "case_id": "case_04_missing_halo_and_substantiation_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_halo_and_substantiation_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_halo_and_substantiation_cols.json",
+      "description_zh": "负向门禁样例：campaign_channel_budget_table 缺失 halo_lift_gmv_base 且 claim_consistency_table 缺失 substantiation_attached，触发拒答并零扣费释放。"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "case_id": "case_02_eu_mixed_cutoff_recalibration",
+  "description_zh": "欧洲独立站 3DS 混合客群：3 笔订单仅 1 笔建议暂缓查验且组合期望净收益为正，最优拦截阈值需校准至 75 分以减少误拒。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "VeloHome Audio",
+    "checkout_scope": "EU-DTC-3DS-CHECKOUT",
+    "order_risk_signal_table": {
+      "file_id": "tbl_ord_c2",
+      "format": "csv",
+      "filename": "202611_eu_dtc_order_signals.csv",
+      "columns": [
+        "order_ref",
+        "channel",
+        "order_amount_base",
+        "unit_margin_rate",
+        "avs_mismatch",
+        "cvv_mismatch",
+        "bin_ip_country_mismatch",
+        "velocity_24h_count",
+        "fraud_prob_rate",
+        "chargeback_fee_base"
+      ],
+      "rows": [
+        {
+          "order_ref": "ORD-CB-8201",
+          "channel": "Shopify DTC",
+          "order_amount_base": "290.00",
+          "unit_margin_rate": "0.44",
+          "avs_mismatch": true,
+          "cvv_mismatch": false,
+          "bin_ip_country_mismatch": true,
+          "velocity_24h_count": 3,
+          "fraud_prob_rate": "0.48",
+          "chargeback_fee_base": "20.00"
+        },
+        {
+          "order_ref": "ORD-CB-8202",
+          "channel": "Shopify DTC",
+          "order_amount_base": "240.00",
+          "unit_margin_rate": "0.46",
+          "avs_mismatch": false,
+          "cvv_mismatch": false,
+          "bin_ip_country_mismatch": true,
+          "velocity_24h_count": 1,
+          "fraud_prob_rate": "0.08",
+          "chargeback_fee_base": "20.00"
+        },
+        {
+          "order_ref": "ORD-CB-8203",
+          "channel": "Amazon EU",
+          "order_amount_base": "310.00",
+          "unit_margin_rate": "0.40",
+          "avs_mismatch": false,
+          "cvv_mismatch": false,
+          "bin_ip_country_mismatch": false,
+          "velocity_24h_count": 1,
+          "fraud_prob_rate": "0.02",
+          "chargeback_fee_base": "18.00"
+        }
+      ]
+    },
+    "cutoff_threshold_table": {
+      "file_id": "tbl_cut_c2",
+      "format": "csv",
+      "filename": "202611_eu_dtc_cutoff_frontier.csv",
+      "columns": [
+        "cutoff_score",
+        "blocked_fraud_orders",
+        "blocked_fraud_gmv_base",
+        "false_decline_orders",
+        "false_decline_margin_loss_base",
+        "escaped_fraud_orders",
+        "escaped_fraud_loss_base",
+        "escaped_cb_fees_base"
+      ],
+      "rows": [
+        {
+          "cutoff_score": 55,
+          "blocked_fraud_orders": 18,
+          "blocked_fraud_gmv_base": "5400.00",
+          "false_decline_orders": 19,
+          "false_decline_margin_loss_base": "1420.00",
+          "escaped_fraud_orders": 1,
+          "escaped_fraud_loss_base": "260.00",
+          "escaped_cb_fees_base": "20.00"
+        },
+        {
+          "cutoff_score": 65,
+          "blocked_fraud_orders": 16,
+          "blocked_fraud_gmv_base": "4920.00",
+          "false_decline_orders": 10,
+          "false_decline_margin_loss_base": "740.00",
+          "escaped_fraud_orders": 2,
+          "escaped_fraud_loss_base": "520.00",
+          "escaped_cb_fees_base": "40.00"
+        },
+        {
+          "cutoff_score": 75,
+          "blocked_fraud_orders": 14,
+          "blocked_fraud_gmv_base": "4380.00",
+          "false_decline_orders": 3,
+          "false_decline_margin_loss_base": "225.00",
+          "escaped_fraud_orders": 3,
+          "escaped_fraud_loss_base": "780.00",
+          "escaped_cb_fees_base": "60.00"
+        },
+        {
+          "cutoff_score": 85,
+          "blocked_fraud_orders": 9,
+          "blocked_fraud_gmv_base": "2850.00",
+          "false_decline_orders": 1,
+          "false_decline_margin_loss_base": "75.00",
+          "escaped_fraud_orders": 7,
+          "escaped_fraud_loss_base": "1890.00",
+          "escaped_cb_fees_base": "140.00"
+        }
+      ]
+    }
+  }
+}

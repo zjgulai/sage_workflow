@@ -1,0 +1,84 @@
+{
+  "case_id": "case_03_gb_holiday_negative_roi_reallocate",
+  "description_zh": "英国站 Holiday 负利传播与低口径通过率样例：全渠道增量毛利贡献低于总预算导致净亏损，3 件素材仅 1 件通过口径核验（33.33%）。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-12",
+    "brand_alias": "LumenDesk Electronics",
+    "campaign_theme": "Holiday 2026 GB Awareness Push",
+    "campaign_channel_budget_table": {
+      "file_id": "tbl_cb_c3",
+      "format": "csv",
+      "filename": "202612_gb_campaign_budget.csv",
+      "columns": [
+        "channel_id",
+        "campaign_wave",
+        "allocated_budget_base",
+        "direct_incremental_gmv_base",
+        "halo_lift_gmv_base",
+        "blended_cm_rate"
+      ],
+      "rows": [
+        {
+          "channel_id": "YouTube Brand Video",
+          "campaign_wave": "Holiday 2026",
+          "allocated_budget_base": "12000.00",
+          "direct_incremental_gmv_base": "11000.00",
+          "halo_lift_gmv_base": "13000.00",
+          "blended_cm_rate": "0.38"
+        },
+        {
+          "channel_id": "Meta Reels & Social",
+          "campaign_wave": "Holiday 2026",
+          "allocated_budget_base": "8000.00",
+          "direct_incremental_gmv_base": "9500.00",
+          "halo_lift_gmv_base": "6500.00",
+          "blended_cm_rate": "0.38"
+        },
+        {
+          "channel_id": "PR & Editorial",
+          "campaign_wave": "Holiday 2026",
+          "allocated_budget_base": "5000.00",
+          "direct_incremental_gmv_base": "2200.00",
+          "halo_lift_gmv_base": "4800.00",
+          "blended_cm_rate": "0.35"
+        }
+      ]
+    },
+    "claim_consistency_table": {
+      "file_id": "tbl_cl_c3",
+      "format": "csv",
+      "filename": "202612_gb_claim_audit.csv",
+      "columns": [
+        "asset_id",
+        "channel_id",
+        "market_code",
+        "core_claim_aligned",
+        "substantiation_attached"
+      ],
+      "rows": [
+        {
+          "asset_id": "AST-YT-301",
+          "channel_id": "YouTube Brand Video",
+          "market_code": "GB",
+          "core_claim_aligned": true,
+          "substantiation_attached": true
+        },
+        {
+          "asset_id": "AST-MT-302",
+          "channel_id": "Meta Reels & Social",
+          "market_code": "GB",
+          "core_claim_aligned": false,
+          "substantiation_attached": false
+        },
+        {
+          "asset_id": "AST-PR-303",
+          "channel_id": "PR & Editorial",
+          "market_code": "GB",
+          "core_claim_aligned": true,
+          "substantiation_attached": false
+        }
+      ]
+    }
+  }
+}

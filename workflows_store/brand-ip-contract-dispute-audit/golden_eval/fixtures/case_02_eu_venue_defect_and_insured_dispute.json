@@ -1,0 +1,78 @@
+{
+  "case_id": "case_02_eu_venue_defect_and_insured_dispute",
+  "description_zh": "欧洲主体 1 项条款管辖地不符合标准（CL-EU-201），2 起知产争议毛敞口 26500.00 EUR 中保险覆盖 15000.00 EUR（其中 IPD-EU-302 全额覆盖），净敞口收窄至 11500.00 EUR。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "Nordic Living Tech",
+    "legal_entity_scope": "EU-MUNICH-GMBH",
+    "contract_redline_table": {
+      "file_id": "tbl_cr_c2",
+      "format": "csv",
+      "filename": "202611_eu_contract_redlines.csv",
+      "columns": [
+        "clause_id",
+        "counterparty_code",
+        "clause_topic",
+        "counterparty_liability_cap_base",
+        "standard_liability_cap_base",
+        "signatory_authorized",
+        "jurisdiction_acceptable"
+      ],
+      "rows": [
+        {
+          "clause_id": "CL-EU-201",
+          "counterparty_code": "CP-RETAIL-DE",
+          "clause_topic": "ARBITRATION_VENUE_CLAUSE",
+          "counterparty_liability_cap_base": "120000.00",
+          "standard_liability_cap_base": "120000.00",
+          "signatory_authorized": true,
+          "jurisdiction_acceptable": false
+        },
+        {
+          "clause_id": "CL-EU-202",
+          "counterparty_code": "CP-DIST-NL",
+          "clause_topic": "PRODUCT_LIABILITY_CAP",
+          "counterparty_liability_cap_base": "90000.00",
+          "standard_liability_cap_base": "100000.00",
+          "signatory_authorized": true,
+          "jurisdiction_acceptable": true
+        }
+      ]
+    },
+    "ip_dispute_exposure_table": {
+      "file_id": "tbl_ip_c2",
+      "format": "csv",
+      "filename": "202611_eu_ip_disputes.csv",
+      "columns": [
+        "dispute_id",
+        "sku_code",
+        "ip_right_type",
+        "frozen_escrow_base",
+        "estimated_settlement_base",
+        "defense_legal_fee_base",
+        "insurance_recovery_base"
+      ],
+      "rows": [
+        {
+          "dispute_id": "IPD-EU-301",
+          "sku_code": "SKU-CB-812",
+          "ip_right_type": "DESIGN_PATENT",
+          "frozen_escrow_base": "9500.00",
+          "estimated_settlement_base": "8000.00",
+          "defense_legal_fee_base": "4000.00",
+          "insurance_recovery_base": "10000.00"
+        },
+        {
+          "dispute_id": "IPD-EU-302",
+          "sku_code": "SKU-CB-815",
+          "ip_right_type": "COPYRIGHT_MEDIA",
+          "frozen_escrow_base": "0.00",
+          "estimated_settlement_base": "3500.00",
+          "defense_legal_fee_base": "1500.00",
+          "insurance_recovery_base": "5000.00"
+        }
+      ]
+    }
+  }
+}

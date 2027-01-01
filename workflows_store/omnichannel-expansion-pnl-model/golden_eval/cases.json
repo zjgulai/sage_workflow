@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "omnichannel-expansion-pnl-model",
+  "cases": [
+    {
+      "case_id": "case_01_us_multi_marketplace_selective_go",
+      "kind": "positive",
+      "expected_verdict": "EXPANSION_GO_SELECTIVE",
+      "fixture_file": "fixtures/case_01_us_multi_marketplace_selective_go.json",
+      "expected_output_file": "expected_outputs/case_01_us_multi_marketplace_selective_go.json",
+      "description_zh": "北美 3 平台扩张测算：TikTok Shop US 与 Walmart Marketplace 达标准入，Temu 跨境因回本周期超限暂缓。"
+    },
+    {
+      "case_id": "case_02_eu_sg_mixed_compliance_and_payback",
+      "kind": "positive",
+      "expected_verdict": "EXPANSION_MIXED_GATED",
+      "fixture_file": "fixtures/case_02_eu_sg_mixed_compliance_and_payback.json",
+      "expected_output_file": "expected_outputs/case_02_eu_sg_mixed_compliance_and_payback.json",
+      "description_zh": "欧洲与新加坡 3 平台混合门禁：德国站达标，英国站合规未就绪阻断，新加坡站增量亏损触发 999.00 回本熔断。"
+    },
+    {
+      "case_id": "case_03_uk_eu_all_blocked_negative_ebitda",
+      "kind": "positive",
+      "expected_verdict": "EXPANSION_HOLD_NEGATIVE_EBITDA",
+      "fixture_file": "fixtures/case_03_uk_eu_all_blocked_negative_ebitda.json",
+      "expected_output_file": "expected_outputs/case_03_uk_eu_all_blocked_negative_ebitda.json",
+      "description_zh": "英德高费率压力测试：2 个候选平台增量 EBITDA 均为负，达标渠道数为 0，全面暂缓投入。"
+    },
+    {
+      "case_id": "case_04_missing_cannibalization_and_guardrail_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_cannibalization_and_guardrail_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_cannibalization_and_guardrail_cols.json",
+      "description_zh": "负向门禁样例：缺失 cannibalization_rate、existing_channel_cm_rate 与 max_payback_months 3 项必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "store-account-health-poa-audit",
+  "cases": [
+    {
+      "case_id": "case_01_us_multi_channel_deactivation_risk",
+      "kind": "positive",
+      "expected_verdict": "DEACTIVATION_RISK_POA_URGENT",
+      "fixture_file": "fixtures/case_01_us_multi_channel_deactivation_risk.json",
+      "expected_output_file": "expected_outputs/case_01_us_multi_channel_deactivation_risk.json",
+      "description_zh": "美国多站点 2 家店铺触发停用预警（Amazon US ODR/LSR/AHR 三重越线，TikTok Shop US VTR 跌破 95%），3 起违规中 2 起申诉证据尚不齐备，潜在受限资金 25370.50 USD。"
+    },
+    {
+      "case_id": "case_02_eu_ahr_borderline_poa_ready",
+      "kind": "positive",
+      "expected_verdict": "MIXED_BUFFER_POA_READY",
+      "fixture_file": "fixtures/case_02_eu_ahr_borderline_poa_ready.json",
+      "expected_output_file": "expected_outputs/case_02_eu_ahr_borderline_poa_ready.json",
+      "description_zh": "欧洲三站 ODR/LSR/VTR 均在红线内，但德国站 AHR 跌至 188（低于 200 停用底线），2 起政策违规申诉证据已 100% 齐备可供人工复核。"
+    },
+    {
+      "case_id": "case_03_uk_healthy_buffer_monitor_only",
+      "kind": "positive",
+      "expected_verdict": "ALL_STORES_HEALTHY_MONITOR_ONLY",
+      "fixture_file": "fixtures/case_03_uk_healthy_buffer_monitor_only.json",
+      "expected_output_file": "expected_outputs/case_03_uk_healthy_buffer_monitor_only.json",
+      "description_zh": "英国 2 家核心店铺全部绩效指标与 AHR 远高于停用底线，潜在受限资金 0.00 GBP 且历史低级别提醒证据 100% 齐备，维持例行只读监测。"
+    },
+    {
+      "case_id": "case_04_missing_ahr_and_poa_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_ahr_and_poa_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_ahr_and_poa_cols.json",
+      "description_zh": "负向门禁样例：account_metrics_table 缺失 ahr_deactivation_floor 与 vtr_min_pct，policy_violation_poa_table 缺失 verified_evidence_items，触发拒答并零扣费释放。"
+    }
+  ]
+}

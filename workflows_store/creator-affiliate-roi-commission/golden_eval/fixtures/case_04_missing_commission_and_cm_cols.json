@@ -1,0 +1,58 @@
+{
+  "case_id": "case_04_missing_commission_and_cm_cols",
+  "description_zh": "负向门禁样例：creator_economics_table 缺失 commission_rate 与 product_cm_rate 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "NovaGrid Smart Home",
+    "campaign_wave_label": "Holiday 2026 Missing Cols Check",
+    "creator_vetting_table": {
+      "file_id": "tbl_cv_c4",
+      "format": "csv",
+      "filename": "202612_us_creator_vetting.csv",
+      "columns": [
+        "creator_handle",
+        "platform",
+        "audience_fit_score",
+        "real_engagement_rate_pct",
+        "suspicious_follower_pct",
+        "min_fit_score",
+        "max_suspicious_pct"
+      ],
+      "rows": [
+        {
+          "creator_handle": "@techdesk_demo_01",
+          "platform": "TikTok Shop Affiliate",
+          "audience_fit_score": "85.00",
+          "real_engagement_rate_pct": "5.50",
+          "suspicious_follower_pct": "4.50",
+          "min_fit_score": "75.00",
+          "max_suspicious_pct": "12.00"
+        }
+      ]
+    },
+    "creator_economics_table": {
+      "file_id": "tbl_ce_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_creator_economics_incomplete.csv",
+      "columns": [
+        "creator_handle",
+        "samples_sent_units",
+        "sample_unit_cost_base",
+        "post_completion_rate",
+        "flat_fee_base",
+        "expected_attributed_gmv_base"
+      ],
+      "rows": [
+        {
+          "creator_handle": "@techdesk_demo_01",
+          "samples_sent_units": 6,
+          "sample_unit_cost_base": "45.00",
+          "post_completion_rate": "0.85",
+          "flat_fee_base": "500.00",
+          "expected_attributed_gmv_base": "12000.00"
+        }
+      ]
+    }
+  }
+}

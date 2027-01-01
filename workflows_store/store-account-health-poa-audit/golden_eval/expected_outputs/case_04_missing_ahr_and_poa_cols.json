@@ -1,0 +1,31 @@
+{
+  "schema_version": "store_account_health_poa_audit.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "店铺绩效表与违规申诉表合计缺失 3 项必填列，已中止健康度风险评分并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "account_metrics_table.ahr_deactivation_floor",
+    "account_metrics_table.vtr_min_pct",
+    "policy_violation_poa_table.verified_evidence_items"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "店铺绩效 1 家、违规记录 1 起（缺少 3 项必填列，未执行算子）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁校验店铺绩效表与违规申诉证据表必填列，缺失停用底线、VTR 下限或已核证据数时立即阻断全部风险评分计算。",
+    "data_completeness_zh": "缺失 account_metrics_table.ahr_deactivation_floor、account_metrics_table.vtr_min_pct 与 policy_violation_poa_table.verified_evidence_items。",
+    "abstention_boundaries_zh": "平台停用底线或申诉已核证据项缺失时严禁估算安全缓冲与完备率，本次运行零扣费终止。",
+    "input_snapshot_sha256": "d6d61d6bf62a186f7b35e500b70501636fa031822b61b0a840c69e73da7028e9"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_account_health_template.xlsx",
+    "report_filename": "202612_missing_input_account_health_abstention_report.md",
+    "result_json_filename": "202612_missing_input_account_health_abstention_result.json"
+  }
+}

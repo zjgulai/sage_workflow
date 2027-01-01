@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "order-chargeback-fraud-risk-gate",
+  "cases": [
+    {
+      "case_id": "case_01_us_dtc_card_attack_hold",
+      "kind": "positive",
+      "expected_verdict": "HIGH_FRAUD_HOLD_ADVISORY",
+      "fixture_file": "fixtures/case_01_us_dtc_card_attack_hold.json",
+      "expected_output_file": "expected_outputs/case_01_us_dtc_card_attack_hold.json",
+      "description_zh": "美国独立站与跨境渠道高发盗刷场景：4 笔订单中 3 笔期望净收益为负（含 24h 频次封顶 20 分边界），最优拦截阈值落于 65 分。"
+    },
+    {
+      "case_id": "case_02_eu_mixed_cutoff_recalibration",
+      "kind": "positive",
+      "expected_verdict": "MODERATE_CUTOFF_RECALIBRATION",
+      "fixture_file": "fixtures/case_02_eu_mixed_cutoff_recalibration.json",
+      "expected_output_file": "expected_outputs/case_02_eu_mixed_cutoff_recalibration.json",
+      "description_zh": "欧洲独立站 3DS 混合客群：3 笔订单仅 1 笔建议暂缓查验且组合期望净收益为正，最优拦截阈值需校准至 75 分以减少误拒。"
+    },
+    {
+      "case_id": "case_03_uk_clean_low_fraud_monitor",
+      "kind": "positive",
+      "expected_verdict": "LOW_FRAUD_BASELINE_MONITOR",
+      "fixture_file": "fixtures/case_03_uk_clean_low_fraud_monitor.json",
+      "expected_output_file": "expected_outputs/case_03_uk_clean_low_fraud_monitor.json",
+      "description_zh": "英国低风险复购客群：3 笔订单均无校验偏差且建议暂缓查验为 0 笔，最优阈值落于 85 分保持低误拒运行。"
+    },
+    {
+      "case_id": "case_04_missing_avs_and_cutoff_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_avs_and_cutoff_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_avs_and_cutoff_cols.json",
+      "description_zh": "负向门禁样例：缺失 escaped_cb_fees_base、avs_mismatch 与 fraud_prob_rate 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

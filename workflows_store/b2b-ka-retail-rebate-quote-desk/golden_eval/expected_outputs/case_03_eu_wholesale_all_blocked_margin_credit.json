@@ -1,0 +1,163 @@
+{
+  "schema_version": "b2b_ka_retail_rebate_quote_desk.output.v1",
+  "verdict": "KA_QUOTE_BLOCKED_MARGIN_AND_CREDIT",
+  "headline_zh": "2026-12 核算 2 行商超 KA 报价（毛开票 286000.00 EUR），底价达标 0/2 行、授信达标 0/2 户，净口袋毛利 39177.94 EUR（综合口袋毛利率 13.70%），闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "quote_line_count": 2,
+      "price_floor_pass_count": 0,
+      "credit_gate_pass_count": 0,
+      "total_gross_invoice_base": "286000.00",
+      "total_rebate_deduction_base": "27220.00",
+      "total_mdf_cb_deduction_base": "25050.00",
+      "total_ar_carrying_cost_base": "7052.06",
+      "total_net_pocket_revenue_base": "226677.94",
+      "total_cogs_base": "187500.00",
+      "total_pocket_margin_base": "39177.94",
+      "blended_pocket_margin_pct": "13.70",
+      "ka_pocket_margin_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "批发账面毛开票总额",
+        "amount_base": "286000.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "阶梯返利扣减",
+        "amount_base": "-27220.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "MDF 联营与扣款预提",
+        "amount_base": "-25050.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "应收账期资金占用成本",
+        "amount_base": "-7052.06",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "大货商品销售成本合计",
+        "amount_base": "-187500.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "KA 净口袋毛利总额",
+        "amount_base": "39177.94",
+        "step_kind": "subtotal"
+      }
+    ],
+    "quote_diff_pairs": [
+      {
+        "pair_label_zh": "批发毛开票总额 vs 口袋净收入总额",
+        "left_amount": "286000.00",
+        "right_amount": "226677.94",
+        "delta_amount": "59322.06"
+      },
+      {
+        "pair_label_zh": "口袋净收入总额 vs 净口袋毛利总额",
+        "left_amount": "226677.94",
+        "right_amount": "39177.94",
+        "delta_amount": "187500.00"
+      }
+    ],
+    "ka_pocket_margin_rows": [
+      {
+        "quote_line_id": "QL-EU-301",
+        "ka_account_code": "KA-EU-MMK01",
+        "sku_code": "SKU-CB-401",
+        "order_units": 2000,
+        "list_wholesale_unit_base": "74.00",
+        "gross_invoice_base": "148000.00",
+        "rebate_deduction_base": "14800.00",
+        "mdf_and_cb_deduction_base": "13320.00",
+        "ar_carrying_cost_base": "3649.32",
+        "net_pocket_revenue_base": "116230.68",
+        "total_cogs_base": "96000.00",
+        "pocket_margin_base": "20230.68",
+        "pocket_margin_pct": "13.67",
+        "min_pocket_margin_pct": "24.00",
+        "payment_term_days": 90,
+        "price_floor_passed": false,
+        "floor_status_zh": "击穿底价"
+      },
+      {
+        "quote_line_id": "QL-EU-302",
+        "ka_account_code": "KA-EU-FNX02",
+        "sku_code": "SKU-CB-402",
+        "order_units": 1500,
+        "list_wholesale_unit_base": "92.00",
+        "gross_invoice_base": "138000.00",
+        "rebate_deduction_base": "12420.00",
+        "mdf_and_cb_deduction_base": "11730.00",
+        "ar_carrying_cost_base": "3402.74",
+        "net_pocket_revenue_base": "110447.26",
+        "total_cogs_base": "91500.00",
+        "pocket_margin_base": "18947.26",
+        "pocket_margin_pct": "13.73",
+        "min_pocket_margin_pct": "25.00",
+        "payment_term_days": 90,
+        "price_floor_passed": false,
+        "floor_status_zh": "击穿底价"
+      }
+    ],
+    "ka_credit_rows": [
+      {
+        "ka_account_code": "KA-EU-MMK01",
+        "credit_limit_base": "220000.00",
+        "existing_ar_base": "245000.00",
+        "credit_headroom_base": "-25000.00",
+        "credit_insured": false,
+        "credit_gate_passed": false,
+        "credit_status_zh": "超额且缺保"
+      },
+      {
+        "ka_account_code": "KA-EU-FNX02",
+        "credit_limit_base": "160000.00",
+        "existing_ar_base": "172500.00",
+        "credit_headroom_base": "-12500.00",
+        "credit_insured": true,
+        "credit_gate_passed": false,
+        "credit_status_zh": "超额阻断"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "欧洲 2 行商超报价均击穿口袋毛利率红线（综合口袋毛利率仅 13.70%）且 2 户客户授信全部阻断，严禁按当前返利与 Net90 条件放行。",
+        "owner_role_zh": "财务总监与商业定价官",
+        "expected_impact_base": "52270.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "将阶梯返利与 MDF 联营让利合计封顶于 10% 以内，并要求 KA-EU-MMK01 与 KA-EU-FNX02 先结清超限应收余额并落实信用保险覆盖。",
+        "owner_role_zh": "欧洲大客户业务负责人",
+        "expected_impact_base": "7052.06"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "KA 报价行 2 条、授信客户 2 户（范围 EU-BIGBOX-WINTER-CLOSEOUT）",
+    "period_window": "2026-12",
+    "methodology_zh": "基于确定性十进制算子按 365 天基准逐行扣减阶梯返利、MDF 与扣款预提、Net30/60/90 应收账期资金占用成本及商品销售成本，核验口袋毛利率底线与客户含险授信剩余空间，保证瀑布桥接闭合尾差 0.00。",
+    "data_completeness_zh": "ka_quote_tier_table 与 ka_credit_guardrail_table 必填列完整，口袋毛利瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出纯只读阶梯报价核算与底价守门底稿，不自动对外发送报价单、签署合同或变更财务授信额度。",
+    "input_snapshot_sha256": "630a24cdc564d2bca122247e587e3574ee2bc040244a8275271f7720ce2e9f48"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_eu_wholesale_all_blocked_margin_credit_ka_quote_desk.xlsx",
+    "report_filename": "202612_case_03_eu_wholesale_all_blocked_margin_credit_ka_quote_report.md",
+    "result_json_filename": "202612_case_03_eu_wholesale_all_blocked_margin_credit_ka_quote_result.json"
+  }
+}

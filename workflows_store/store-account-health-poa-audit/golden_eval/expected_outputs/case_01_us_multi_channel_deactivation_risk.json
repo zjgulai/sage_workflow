@@ -1,0 +1,183 @@
+{
+  "schema_version": "store_account_health_poa_audit.output.v1",
+  "verdict": "DEACTIVATION_RISK_POA_URGENT",
+  "headline_zh": "2026-10 核验 3 家跨境店铺共 4050 单，检出停用风险店铺 2 家、潜在受限资金 25370.50 USD，违规申诉证据齐备 1 起、待补 2 起（整体完备率 69.23%），闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "evaluated_store_count": 3,
+      "deactivation_risk_store_count": 2,
+      "total_orders_evaluated": 4050,
+      "blended_odr_pct": "0.99",
+      "blended_lsr_pct": "3.48",
+      "blended_vtr_pct": "95.51",
+      "total_violation_points": 18,
+      "total_at_risk_funds_base": "25370.50",
+      "poa_ready_count": 1,
+      "poa_incomplete_count": 2,
+      "overall_poa_completeness_pct": "69.23",
+      "account_health_closure_delta": "0.00"
+    },
+    "health_diff_pairs": [
+      {
+        "pair_label_zh": "加权订单缺陷率 ODR(%) vs 平台 1.00% 上限",
+        "left_amount": "0.99",
+        "right_amount": "1.00",
+        "delta_amount": "0.01"
+      },
+      {
+        "pair_label_zh": "加权有效追踪率 VTR(%) vs 平台 95.00% 下限",
+        "left_amount": "95.51",
+        "right_amount": "95.00",
+        "delta_amount": "0.51"
+      },
+      {
+        "pair_label_zh": "整体申诉证据完备率(%) vs 100.00% 递交门槛",
+        "left_amount": "69.23",
+        "right_amount": "100.00",
+        "delta_amount": "-30.77"
+      }
+    ],
+    "account_health_rows": [
+      {
+        "store_code": "STR-US-AMZ-01",
+        "marketplace": "Amazon US",
+        "total_orders": 2000,
+        "defect_orders": 26,
+        "late_ship_orders": 90,
+        "valid_tracking_orders": 1930,
+        "odr_pct": "1.30",
+        "lsr_pct": "4.50",
+        "vtr_pct": "96.50",
+        "odr_limit_pct": "1.00",
+        "lsr_limit_pct": "4.00",
+        "vtr_min_pct": "95.00",
+        "odr_buffer_pct": "-0.30",
+        "lsr_buffer_pct": "-0.50",
+        "vtr_buffer_pct": "1.50",
+        "ahr_score": 176,
+        "ahr_deactivation_floor": 200,
+        "ahr_buffer_points": -24,
+        "deactivation_risk_flag": true,
+        "health_tier_zh": "停用预警"
+      },
+      {
+        "store_code": "STR-US-TTS-02",
+        "marketplace": "TikTok Shop US",
+        "total_orders": 1250,
+        "defect_orders": 10,
+        "late_ship_orders": 35,
+        "valid_tracking_orders": 1150,
+        "odr_pct": "0.80",
+        "lsr_pct": "2.80",
+        "vtr_pct": "92.00",
+        "odr_limit_pct": "1.00",
+        "lsr_limit_pct": "4.00",
+        "vtr_min_pct": "95.00",
+        "odr_buffer_pct": "0.20",
+        "lsr_buffer_pct": "1.20",
+        "vtr_buffer_pct": "-3.00",
+        "ahr_score": 215,
+        "ahr_deactivation_floor": 200,
+        "ahr_buffer_points": 15,
+        "deactivation_risk_flag": true,
+        "health_tier_zh": "停用预警"
+      },
+      {
+        "store_code": "STR-US-WMT-03",
+        "marketplace": "Walmart Marketplace",
+        "total_orders": 800,
+        "defect_orders": 4,
+        "late_ship_orders": 16,
+        "valid_tracking_orders": 788,
+        "odr_pct": "0.50",
+        "lsr_pct": "2.00",
+        "vtr_pct": "98.50",
+        "odr_limit_pct": "1.00",
+        "lsr_limit_pct": "4.00",
+        "vtr_min_pct": "95.00",
+        "odr_buffer_pct": "0.50",
+        "lsr_buffer_pct": "2.00",
+        "vtr_buffer_pct": "3.50",
+        "ahr_score": 264,
+        "ahr_deactivation_floor": 200,
+        "ahr_buffer_points": 64,
+        "deactivation_risk_flag": false,
+        "health_tier_zh": "健康达标"
+      }
+    ],
+    "violation_poa_rows": [
+      {
+        "violation_id": "VIO-US-101",
+        "store_code": "STR-US-AMZ-01",
+        "policy_category": "INTELLECTUAL_PROPERTY_COMPLAINT",
+        "severity_points": 8,
+        "at_risk_funds_base": "14200.00",
+        "required_evidence_items": 5,
+        "verified_evidence_items": 3,
+        "poa_completeness_pct": "60.00",
+        "poa_ready": false,
+        "poa_status_zh": "待补证据"
+      },
+      {
+        "violation_id": "VIO-US-102",
+        "store_code": "STR-US-AMZ-01",
+        "policy_category": "PRODUCT_AUTHENTICITY_INVOICE",
+        "severity_points": 4,
+        "at_risk_funds_base": "6850.00",
+        "required_evidence_items": 4,
+        "verified_evidence_items": 4,
+        "poa_completeness_pct": "100.00",
+        "poa_ready": true,
+        "poa_status_zh": "证据齐备"
+      },
+      {
+        "violation_id": "VIO-US-103",
+        "store_code": "STR-US-TTS-02",
+        "policy_category": "VALID_TRACKING_SLA_BREACH",
+        "severity_points": 6,
+        "at_risk_funds_base": "4320.50",
+        "required_evidence_items": 4,
+        "verified_evidence_items": 2,
+        "poa_completeness_pct": "50.00",
+        "poa_ready": false,
+        "poa_status_zh": "待补证据"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "优先补齐 STR-US-AMZ-01 违规 VIO-US-101 缺失的 2 项授权链与采购发票证据，核对完备后由合规负责人人工复核申诉稿以保护 14200.00 USD 敞口。",
+        "owner_role_zh": "账号合规与申诉专员",
+        "expected_impact_base": "14200.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "核查 STR-US-TTS-02 承运商扫描回传链路并补齐 VIO-US-103 剩余 2 项发货凭证，推动 VTR 回升至 95.00% 红线以上。",
+        "owner_role_zh": "履约运营主管",
+        "expected_impact_base": "4320.50"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "店铺健康绩效 3 家（4050 单）、政策违规申诉 3 起（范围 US-MULTI-CHANNEL）",
+    "period_window": "2026-10",
+    "methodology_zh": "按确定性十进制算子逐店计算 ODR/LSR/VTR 及 AHR 停用红线安全缓冲，同步核验各违规单申诉证据项完备率与潜在受限资金敞口。",
+    "data_completeness_zh": "account_metrics_table 与 policy_violation_poa_table 必填列完整，健康度与申诉证据核验闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅提供纯只读风险评分与申诉证据核验（不含平台侧写操作），不自动递交平台申诉或修改店铺权限状态。",
+    "input_snapshot_sha256": "47d92dd2a8c6c566188e01f84d55eb3d186b894538b391e468fe1fd8bc63be77"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_us_multi_channel_deactivation_risk_account_health_poa.xlsx",
+    "report_filename": "202610_case_01_us_multi_channel_deactivation_risk_account_health_poa_report.md",
+    "result_json_filename": "202610_case_01_us_multi_channel_deactivation_risk_account_health_poa_result.json"
+  }
+}

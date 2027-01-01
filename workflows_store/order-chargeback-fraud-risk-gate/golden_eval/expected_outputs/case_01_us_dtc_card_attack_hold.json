@@ -1,0 +1,200 @@
+{
+  "schema_version": "order_chargeback_fraud_risk_gate.output.v1",
+  "verdict": "HIGH_FRAUD_HOLD_ADVISORY",
+  "headline_zh": "2026-10 评估 4 笔结账订单（总金额 1200.00 USD），检出 3 笔负净期望收益建议暂缓查验，组合期望净收益 -389.20 USD，最优拦截阈值 65 分，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "evaluated_order_count": 4,
+      "advisory_hold_order_count": 3,
+      "total_order_gmv_base": "1200.00",
+      "total_expected_cb_loss_base": "637.35",
+      "total_expected_good_margin_base": "248.15",
+      "total_net_expected_value_base": "-389.20",
+      "optimal_cutoff_score": 65,
+      "optimal_cutoff_total_cost_base": "2100.00",
+      "fraud_cutoff_closure_delta": "0.00"
+    },
+    "fraud_diff_pairs": [
+      {
+        "pair_label_zh": "期望正常订单毛利 vs 期望拒付总损失",
+        "left_amount": "248.15",
+        "right_amount": "637.35",
+        "delta_amount": "-389.20"
+      },
+      {
+        "pair_label_zh": "最高损失候选阈值 vs 最优阈值综合损失",
+        "left_amount": "4880.00",
+        "right_amount": "2100.00",
+        "delta_amount": "2780.00"
+      }
+    ],
+    "order_risk_rows": [
+      {
+        "order_ref": "ORD-CB-8101",
+        "channel": "Shopify DTC",
+        "order_amount_base": "480.00",
+        "unit_margin_rate": "0.42",
+        "avs_mismatch": true,
+        "cvv_mismatch": true,
+        "bin_ip_country_mismatch": true,
+        "velocity_24h_count": 6,
+        "fraud_prob_rate": "0.72",
+        "chargeback_fee_base": "25.00",
+        "risk_signal_score": 100,
+        "expected_chargeback_loss_base": "363.60",
+        "expected_good_margin_base": "56.45",
+        "net_expected_order_value_base": "-307.15",
+        "recommend_hold_advisory": true,
+        "hold_advisory_zh": "建议人工暂缓查验"
+      },
+      {
+        "order_ref": "ORD-CB-8102",
+        "channel": "Shopify DTC",
+        "order_amount_base": "340.00",
+        "unit_margin_rate": "0.40",
+        "avs_mismatch": true,
+        "cvv_mismatch": false,
+        "bin_ip_country_mismatch": true,
+        "velocity_24h_count": 3,
+        "fraud_prob_rate": "0.54",
+        "chargeback_fee_base": "25.00",
+        "risk_signal_score": 70,
+        "expected_chargeback_loss_base": "197.10",
+        "expected_good_margin_base": "62.56",
+        "net_expected_order_value_base": "-134.54",
+        "recommend_hold_advisory": true,
+        "hold_advisory_zh": "建议人工暂缓查验"
+      },
+      {
+        "order_ref": "ORD-CB-8103",
+        "channel": "TikTok Shop US",
+        "order_amount_base": "215.00",
+        "unit_margin_rate": "0.38",
+        "avs_mismatch": false,
+        "cvv_mismatch": true,
+        "bin_ip_country_mismatch": false,
+        "velocity_24h_count": 2,
+        "fraud_prob_rate": "0.31",
+        "chargeback_fee_base": "20.00",
+        "risk_signal_score": 35,
+        "expected_chargeback_loss_base": "72.85",
+        "expected_good_margin_base": "56.37",
+        "net_expected_order_value_base": "-16.48",
+        "recommend_hold_advisory": true,
+        "hold_advisory_zh": "建议人工暂缓查验"
+      },
+      {
+        "order_ref": "ORD-CB-8104",
+        "channel": "Shopify DTC",
+        "order_amount_base": "165.00",
+        "unit_margin_rate": "0.45",
+        "avs_mismatch": false,
+        "cvv_mismatch": false,
+        "bin_ip_country_mismatch": false,
+        "velocity_24h_count": 1,
+        "fraud_prob_rate": "0.02",
+        "chargeback_fee_base": "25.00",
+        "risk_signal_score": 5,
+        "expected_chargeback_loss_base": "3.80",
+        "expected_good_margin_base": "72.77",
+        "net_expected_order_value_base": "68.97",
+        "recommend_hold_advisory": false,
+        "hold_advisory_zh": "低风险放行参考"
+      }
+    ],
+    "cutoff_frontier_rows": [
+      {
+        "cutoff_score": 50,
+        "cutoff_label_zh": "阈值 50 分",
+        "blocked_fraud_orders": 42,
+        "blocked_fraud_gmv_base": "16800.00",
+        "false_decline_orders": 28,
+        "false_decline_margin_loss_base": "2240.00",
+        "escaped_fraud_orders": 2,
+        "escaped_fraud_loss_base": "640.00",
+        "escaped_cb_fees_base": "50.00",
+        "total_fraud_and_decline_cost_base": "2930.00",
+        "is_optimal_cutoff": false,
+        "frontier_tag_zh": "候选阈值"
+      },
+      {
+        "cutoff_score": 65,
+        "cutoff_label_zh": "阈值 65 分",
+        "blocked_fraud_orders": 39,
+        "blocked_fraud_gmv_base": "15900.00",
+        "false_decline_orders": 11,
+        "false_decline_margin_loss_base": "880.00",
+        "escaped_fraud_orders": 4,
+        "escaped_fraud_loss_base": "1120.00",
+        "escaped_cb_fees_base": "100.00",
+        "total_fraud_and_decline_cost_base": "2100.00",
+        "is_optimal_cutoff": true,
+        "frontier_tag_zh": "利润最优阈值"
+      },
+      {
+        "cutoff_score": 75,
+        "cutoff_label_zh": "阈值 75 分",
+        "blocked_fraud_orders": 31,
+        "blocked_fraud_gmv_base": "13100.00",
+        "false_decline_orders": 5,
+        "false_decline_margin_loss_base": "410.00",
+        "escaped_fraud_orders": 9,
+        "escaped_fraud_loss_base": "2450.00",
+        "escaped_cb_fees_base": "225.00",
+        "total_fraud_and_decline_cost_base": "3085.00",
+        "is_optimal_cutoff": false,
+        "frontier_tag_zh": "候选阈值"
+      },
+      {
+        "cutoff_score": 85,
+        "cutoff_label_zh": "阈值 85 分",
+        "blocked_fraud_orders": 20,
+        "blocked_fraud_gmv_base": "8900.00",
+        "false_decline_orders": 2,
+        "false_decline_margin_loss_base": "160.00",
+        "escaped_fraud_orders": 16,
+        "escaped_fraud_loss_base": "4320.00",
+        "escaped_cb_fees_base": "400.00",
+        "total_fraud_and_decline_cost_base": "4880.00",
+        "is_optimal_cutoff": false,
+        "frontier_tag_zh": "候选阈值"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "针对期望净收益为负的 3 笔高风险独立站与跨境订单（ORD-CB-8101/8102/8103），由风控专员线下核验账单地址与收货轨迹并准备争议举证材料，避免潜在期望拒付损失 637.35 USD。",
+        "owner_role_zh": "支付风控专员",
+        "expected_impact_base": "637.35"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "参考前沿求解结果将线下评审参考分界线校准至 65 分（综合风控损失 2100.00 USD），相较最高损失档位可压降综合成本 2780.00 USD。",
+        "owner_role_zh": "独立站风控负责人",
+        "expected_impact_base": "2780.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "评分订单 4 笔（建议暂缓查验 3 笔）、阈值前沿 4 档（结账范围 US-SHOPIFY-CARD-CHECKOUT）",
+    "period_window": "2026-10",
+    "methodology_zh": "基于 AVS、CVV、发卡行国家与 IP 偏移及 24 小时高频下单次数计算风险分；按单笔期望正常毛利与期望拒付损失差额给出只读暂缓建议，并在候选阈值前沿中最小化误拒毛利损与漏放拒付成本总和。",
+    "data_completeness_zh": "order_risk_signal_table 与 cutoff_threshold_table 必填列完整，逐单期望净收益与阈值前沿核算闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读反欺诈评分与拒付风控测算（不含外部复核工单提交与交易状态写入），不自动取消订单、不自动改动支付风控拦截参数。",
+    "input_snapshot_sha256": "9789631117cee04e3166cf123fcfaad6766e9ed4c5801e003b8624652d415ac0"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_us_dtc_card_attack_hold_fraud_cutoff.xlsx",
+    "report_filename": "202610_case_01_us_dtc_card_attack_hold_fraud_report.md",
+    "result_json_filename": "202610_case_01_us_dtc_card_attack_hold_fraud_result.json"
+  }
+}

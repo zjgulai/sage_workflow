@@ -1,0 +1,133 @@
+{
+  "schema_version": "brand_ip_contract_dispute_audit.output.v1",
+  "verdict": "CONTRACTS_CLEAN_LOW_EXPOSURE",
+  "headline_zh": "2026-12 核查商业合同条款 2 项（红线越界 0 项、授权/管辖不合 0 项），测算品牌侵权毛敞口 2200.00 GBP、保险抵扣 2200.00 GBP、净敞口 0.00 GBP，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "audited_clause_count": 2,
+      "redline_breach_count": 0,
+      "authority_venue_fail_count": 0,
+      "total_liability_cap_delta_base": "-5000.00",
+      "total_frozen_escrow_base": "0.00",
+      "total_gross_ip_exposure_base": "2200.00",
+      "total_insurance_recovery_base": "2200.00",
+      "total_net_ip_exposure_base": "0.00",
+      "contract_exposure_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "品牌侵权争议毛敞口总额",
+        "amount_base": "2200.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "知产与产品责任保险预计抵扣",
+        "amount_base": "-2200.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "品牌侵权争议净敞口总额",
+        "amount_base": "0.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "exposure_diff_pairs": [
+      {
+        "pair_label_zh": "相对方责任上限汇总 vs 企业标准上限汇总",
+        "left_amount": "125000.00",
+        "right_amount": "130000.00",
+        "delta_amount": "-5000.00"
+      },
+      {
+        "pair_label_zh": "品牌侵权争议毛敞口 vs 保险抵扣后净敞口",
+        "left_amount": "2200.00",
+        "right_amount": "0.00",
+        "delta_amount": "2200.00"
+      }
+    ],
+    "contract_redline_rows": [
+      {
+        "clause_id": "CL-UK-301",
+        "counterparty_code": "CP-WHOLESALE-UK",
+        "clause_topic": "IP_INDEMNITY_CAP",
+        "counterparty_liability_cap_base": "75000.00",
+        "standard_liability_cap_base": "80000.00",
+        "liability_cap_delta_base": "-5000.00",
+        "signatory_authorized": true,
+        "jurisdiction_acceptable": true,
+        "authority_and_venue_pass": true,
+        "clause_redline_breach": false,
+        "clause_verdict_zh": "合规放行"
+      },
+      {
+        "clause_id": "CL-UK-302",
+        "counterparty_code": "CP-DTC-AGENCY",
+        "clause_topic": "DATA_AND_BRAND_LICENSE",
+        "counterparty_liability_cap_base": "50000.00",
+        "standard_liability_cap_base": "50000.00",
+        "liability_cap_delta_base": "0.00",
+        "signatory_authorized": true,
+        "jurisdiction_acceptable": true,
+        "authority_and_venue_pass": true,
+        "clause_redline_breach": false,
+        "clause_verdict_zh": "合规放行"
+      }
+    ],
+    "ip_exposure_rows": [
+      {
+        "dispute_id": "IPD-UK-401",
+        "sku_code": "SKU-CB-901",
+        "ip_right_type": "TRADEMARK_WORDMARK",
+        "frozen_escrow_base": "0.00",
+        "estimated_settlement_base": "0.00",
+        "defense_legal_fee_base": "2200.00",
+        "gross_dispute_exposure_base": "2200.00",
+        "insurance_recovery_base": "2200.00",
+        "net_dispute_exposure_base": "0.00",
+        "exposure_tier_zh": "保险全覆盖"
+      },
+      {
+        "dispute_id": "IPD-UK-402",
+        "sku_code": "SKU-CB-902",
+        "ip_right_type": "COPYRIGHT_MEDIA",
+        "frozen_escrow_base": "0.00",
+        "estimated_settlement_base": "0.00",
+        "defense_legal_fee_base": "0.00",
+        "gross_dispute_exposure_base": "0.00",
+        "insurance_recovery_base": "0.00",
+        "net_dispute_exposure_base": "0.00",
+        "exposure_tier_zh": "保险全覆盖"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "当前英国主体商业合同条款均满足红线与管辖要求且无净知产敞口，建议完成只读台账归档并按季复核续签条款。",
+        "owner_role_zh": "商业合同法务主管",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "合同红线条款 2 项、品牌侵权争议 2 起（主体范围 UK-LONDON-LTD）",
+    "period_window": "2026-12",
+    "methodology_zh": "逐条计算相对方责任上限与企业标准红线差额并核验签字授权及争议管辖矩阵；对侵权争议按托管冻结、和解估值、法务抗辩费加总并扣减保险追偿形成毛到净瀑布。",
+    "data_completeness_zh": "contract_redline_table 与 ip_dispute_exposure_table 必填列完整，合同红线与侵权净敞口瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出只读商业合同红线比对与品牌侵权争议敞口测算底稿，不自动签发法律函件、修改签约文档或触发外部付款动作。",
+    "input_snapshot_sha256": "42b87b872cfc9773de267ceca7be8a4af1f33f17749ce3ce2ef700ea3bbf1731"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_uk_clean_redlines_zero_net_exposure_contract_ip_audit.xlsx",
+    "report_filename": "202612_case_03_uk_clean_redlines_zero_net_exposure_contract_ip_audit_report.md",
+    "result_json_filename": "202612_case_03_uk_clean_redlines_zero_net_exposure_contract_ip_audit_result.json"
+  }
+}

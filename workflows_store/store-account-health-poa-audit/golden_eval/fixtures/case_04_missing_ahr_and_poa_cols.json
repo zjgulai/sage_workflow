@@ -1,0 +1,62 @@
+{
+  "case_id": "case_04_missing_ahr_and_poa_cols",
+  "description_zh": "负向门禁样例：account_metrics_table 缺失 ahr_deactivation_floor 与 vtr_min_pct，policy_violation_poa_table 缺失 verified_evidence_items，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "Northstar Smart Home",
+    "account_group_scope": "US-MULTI-CHANNEL",
+    "account_metrics_table": {
+      "file_id": "tbl_ah_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_account_metrics_incomplete.csv",
+      "columns": [
+        "store_code",
+        "marketplace",
+        "total_orders",
+        "defect_orders",
+        "late_ship_orders",
+        "valid_tracking_orders",
+        "odr_limit_pct",
+        "lsr_limit_pct",
+        "ahr_score"
+      ],
+      "rows": [
+        {
+          "store_code": "STR-US-AMZ-09",
+          "marketplace": "Amazon US",
+          "total_orders": 500,
+          "defect_orders": 5,
+          "late_ship_orders": 12,
+          "valid_tracking_orders": 485,
+          "odr_limit_pct": "1.00",
+          "lsr_limit_pct": "4.00",
+          "ahr_score": 210
+        }
+      ]
+    },
+    "policy_violation_poa_table": {
+      "file_id": "tbl_poa_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_policy_violations_incomplete.csv",
+      "columns": [
+        "violation_id",
+        "store_code",
+        "policy_category",
+        "severity_points",
+        "at_risk_funds_base",
+        "required_evidence_items"
+      ],
+      "rows": [
+        {
+          "violation_id": "VIO-US-901",
+          "store_code": "STR-US-AMZ-09",
+          "policy_category": "PRODUCT_AUTHENTICITY_INVOICE",
+          "severity_points": 4,
+          "at_risk_funds_base": "3200.00",
+          "required_evidence_items": 4
+        }
+      ]
+    }
+  }
+}

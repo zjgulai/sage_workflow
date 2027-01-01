@@ -1,0 +1,90 @@
+{
+  "schema_version": "workflow_gt_criteria.v1",
+  "workflow_slug": "integrated-campaign-budget-iroas",
+  "criteria": [
+    {
+      "criterion_id": "CRIT_CAMPAIGN_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例传播复盘闭合尾差必须严格为 0.00。",
+      "pointer": "/deterministic_outputs/kpis/campaign_halo_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_US_CLAIM_FULL_PASS",
+      "applies_to": [
+        "case_01_us_prime_day_halo_aligned"
+      ],
+      "description_zh": "美国 Prime Day 样例跨渠道口径通过率必须为 100.00%。",
+      "pointer": "/deterministic_outputs/kpis/claim_consistency_pass_rate_pct",
+      "operator": "eq",
+      "expected_value": "100.00"
+    },
+    {
+      "criterion_id": "CRIT_DE_CLAIM_HALF_PASS",
+      "applies_to": [
+        "case_02_de_bfcm_mixed_halo_claim_gaps"
+      ],
+      "description_zh": "德国 BFCM 混合样例跨渠道口径通过率必须为 50.00%。",
+      "pointer": "/deterministic_outputs/kpis/claim_consistency_pass_rate_pct",
+      "operator": "eq",
+      "expected_value": "50.00"
+    },
+    {
+      "criterion_id": "CRIT_GB_CLAIM_ONE_PASS",
+      "applies_to": [
+        "case_03_gb_holiday_negative_roi_reallocate"
+      ],
+      "description_zh": "英国负利重分配样例口径合规素材数必须为 1 件。",
+      "pointer": "/deterministic_outputs/kpis/claim_consistency_pass_count",
+      "operator": "eq",
+      "expected_value": 1
+    },
+    {
+      "criterion_id": "CRIT_POSITIVE_QUOTA_CAPTURED",
+      "applies_to": "positive",
+      "description_zh": "正向案例必须正常扣减额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "captured"
+    },
+    {
+      "criterion_id": "CRIT_POSITIVE_BILLABLE_TRUE",
+      "applies_to": "positive",
+      "description_zh": "正向案例 billable 标记必须为 true。",
+      "pointer": "/settlement_accounting/billable",
+      "operator": "eq",
+      "expected_value": true
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ABSTAIN",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须输出 INDETERMINATE_MISSING_INPUT 拒答。",
+      "pointer": "/verdict",
+      "operator": "eq",
+      "expected_value": "INDETERMINATE_MISSING_INPUT"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_NULL_DET",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例 deterministic_outputs 必须为 null。",
+      "pointer": "/deterministic_outputs",
+      "operator": "is_null"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ZERO_CREDIT",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须零扣费释放额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "released_zero_credit"
+    },
+    {
+      "criterion_id": "CRIT_EVIDENCE_DIGEST",
+      "applies_to": "all",
+      "description_zh": "全部案例必须附带非空输入快照 SHA-256 摘要。",
+      "pointer": "/evidence_passport/input_snapshot_sha256",
+      "operator": "non_empty"
+    }
+  ]
+}

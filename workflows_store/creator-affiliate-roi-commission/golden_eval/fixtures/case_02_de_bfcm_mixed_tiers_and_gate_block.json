@@ -1,0 +1,100 @@
+{
+  "case_id": "case_02_de_bfcm_mixed_tiers_and_gate_block",
+  "description_zh": "德国站 BFCM 混合梯队样例：2 位达人通过门禁、1 位因异常粉超限被拦截且落入 C 级暂停，覆盖 TIER_S_SCALE / TIER_A_KEEP / TIER_C_PAUSE 三类分层。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "VoltCraft Home Audio",
+    "campaign_wave_label": "BFCM 2026 DE Affiliate Wave",
+    "creator_vetting_table": {
+      "file_id": "tbl_cv_c2",
+      "format": "csv",
+      "filename": "202611_de_creator_vetting.csv",
+      "columns": [
+        "creator_handle",
+        "platform",
+        "audience_fit_score",
+        "real_engagement_rate_pct",
+        "suspicious_follower_pct",
+        "min_fit_score",
+        "max_suspicious_pct"
+      ],
+      "rows": [
+        {
+          "creator_handle": "@eurosetup_demo_04",
+          "platform": "YouTube Shopping",
+          "audience_fit_score": "86.00",
+          "real_engagement_rate_pct": "5.20",
+          "suspicious_follower_pct": "4.80",
+          "min_fit_score": "75.00",
+          "max_suspicious_pct": "12.00"
+        },
+        {
+          "creator_handle": "@cleanhome_demo_05",
+          "platform": "TikTok Shop Affiliate",
+          "audience_fit_score": "79.50",
+          "real_engagement_rate_pct": "4.10",
+          "suspicious_follower_pct": "9.40",
+          "min_fit_score": "75.00",
+          "max_suspicious_pct": "12.00"
+        },
+        {
+          "creator_handle": "@deskgear_demo_06",
+          "platform": "Instagram Creator",
+          "audience_fit_score": "68.00",
+          "real_engagement_rate_pct": "2.10",
+          "suspicious_follower_pct": "18.60",
+          "min_fit_score": "75.00",
+          "max_suspicious_pct": "12.00"
+        }
+      ]
+    },
+    "creator_economics_table": {
+      "file_id": "tbl_ce_c2",
+      "format": "csv",
+      "filename": "202611_de_creator_economics.csv",
+      "columns": [
+        "creator_handle",
+        "samples_sent_units",
+        "sample_unit_cost_base",
+        "post_completion_rate",
+        "flat_fee_base",
+        "commission_rate",
+        "product_cm_rate",
+        "expected_attributed_gmv_base"
+      ],
+      "rows": [
+        {
+          "creator_handle": "@eurosetup_demo_04",
+          "samples_sent_units": 6,
+          "sample_unit_cost_base": "50.00",
+          "post_completion_rate": "0.90",
+          "flat_fee_base": "550.00",
+          "commission_rate": "0.10",
+          "product_cm_rate": "0.45",
+          "expected_attributed_gmv_base": "14000.00"
+        },
+        {
+          "creator_handle": "@cleanhome_demo_05",
+          "samples_sent_units": 10,
+          "sample_unit_cost_base": "32.00",
+          "post_completion_rate": "0.75",
+          "flat_fee_base": "450.00",
+          "commission_rate": "0.14",
+          "product_cm_rate": "0.40",
+          "expected_attributed_gmv_base": "4200.00"
+        },
+        {
+          "creator_handle": "@deskgear_demo_06",
+          "samples_sent_units": 12,
+          "sample_unit_cost_base": "40.00",
+          "post_completion_rate": "0.50",
+          "flat_fee_base": "800.00",
+          "commission_rate": "0.15",
+          "product_cm_rate": "0.38",
+          "expected_attributed_gmv_base": "2600.00"
+        }
+      ]
+    }
+  }
+}

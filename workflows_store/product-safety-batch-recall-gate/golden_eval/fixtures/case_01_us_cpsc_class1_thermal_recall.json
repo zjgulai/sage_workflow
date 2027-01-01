@@ -1,0 +1,104 @@
+{
+  "case_id": "case_01_us_cpsc_class1_thermal_recall",
+  "description_zh": "美国站 3 个小家电批次涵盖一级热安全高危、二级强制通报及三级观测，含 40 件待核对库存缺口，精确核算逆向回收、核销与销毁补偿总成本。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "brand_alias": "NorthPeak Home Appliances",
+    "regulatory_scope": "US-CPSC-APPLIANCE",
+    "lot_trace_inventory_table": {
+      "file_id": "tbl_lot_c1",
+      "format": "csv",
+      "filename": "202610_us_lot_trace_inventory.csv",
+      "columns": [
+        "lot_id",
+        "sku_code",
+        "channel_node",
+        "produced_units",
+        "shipped_to_buyer_units",
+        "warehouse_hold_units",
+        "unit_cogs_base",
+        "reverse_logistics_unit_base",
+        "disposal_unit_base",
+        "remediation_credit_unit_base"
+      ],
+      "rows": [
+        {
+          "lot_id": "LOT-26Q3-AF01",
+          "sku_code": "SKU-CB-701",
+          "channel_node": "Amazon US",
+          "produced_units": 1200,
+          "shipped_to_buyer_units": 780,
+          "warehouse_hold_units": 390,
+          "unit_cogs_base": "28.50",
+          "reverse_logistics_unit_base": "14.20",
+          "disposal_unit_base": "3.80",
+          "remediation_credit_unit_base": "20.00"
+        },
+        {
+          "lot_id": "LOT-26Q3-VC02",
+          "sku_code": "SKU-CB-702",
+          "channel_node": "Walmart Marketplace",
+          "produced_units": 600,
+          "shipped_to_buyer_units": 410,
+          "warehouse_hold_units": 180,
+          "unit_cogs_base": "42.00",
+          "reverse_logistics_unit_base": "18.50",
+          "disposal_unit_base": "4.50",
+          "remediation_credit_unit_base": "25.00"
+        },
+        {
+          "lot_id": "LOT-26Q3-AF03",
+          "sku_code": "SKU-CB-701",
+          "channel_node": "Shopify DTC",
+          "produced_units": 450,
+          "shipped_to_buyer_units": 260,
+          "warehouse_hold_units": 190,
+          "unit_cogs_base": "28.50",
+          "reverse_logistics_unit_base": "15.00",
+          "disposal_unit_base": "3.50",
+          "remediation_credit_unit_base": "20.00"
+        }
+      ]
+    },
+    "safety_incident_severity_table": {
+      "file_id": "tbl_inc_c1",
+      "format": "csv",
+      "filename": "202610_us_safety_incidents.csv",
+      "columns": [
+        "incident_id",
+        "lot_id",
+        "regulatory_regime",
+        "reported_incidents",
+        "injury_or_thermal_flag",
+        "mandatory_report_threshold"
+      ],
+      "rows": [
+        {
+          "incident_id": "INC-US-7101",
+          "lot_id": "LOT-26Q3-AF01",
+          "regulatory_regime": "US-CPSC",
+          "reported_incidents": 5,
+          "injury_or_thermal_flag": true,
+          "mandatory_report_threshold": 3
+        },
+        {
+          "incident_id": "INC-US-7102",
+          "lot_id": "LOT-26Q3-VC02",
+          "regulatory_regime": "US-CPSC",
+          "reported_incidents": 4,
+          "injury_or_thermal_flag": false,
+          "mandatory_report_threshold": 3
+        },
+        {
+          "incident_id": "INC-US-7103",
+          "lot_id": "LOT-26Q3-AF03",
+          "regulatory_regime": "US-CPSC",
+          "reported_incidents": 1,
+          "injury_or_thermal_flag": false,
+          "mandatory_report_threshold": 3
+        }
+      ]
+    }
+  }
+}

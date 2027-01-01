@@ -1,0 +1,50 @@
+{
+  "case_id": "case_04_missing_halo_and_substantiation_cols",
+  "description_zh": "负向门禁样例：campaign_channel_budget_table 缺失 halo_lift_gmv_base 且 claim_consistency_table 缺失 substantiation_attached，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "NovaGrid Smart Home",
+    "campaign_theme": "Holiday 2026 Missing Cols Check",
+    "campaign_channel_budget_table": {
+      "file_id": "tbl_cb_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_campaign_budget_incomplete.csv",
+      "columns": [
+        "channel_id",
+        "campaign_wave",
+        "allocated_budget_base",
+        "direct_incremental_gmv_base",
+        "blended_cm_rate"
+      ],
+      "rows": [
+        {
+          "channel_id": "YouTube Brand Video",
+          "campaign_wave": "Holiday 2026",
+          "allocated_budget_base": "10000.00",
+          "direct_incremental_gmv_base": "22000.00",
+          "blended_cm_rate": "0.42"
+        }
+      ]
+    },
+    "claim_consistency_table": {
+      "file_id": "tbl_cl_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_claim_audit_incomplete.csv",
+      "columns": [
+        "asset_id",
+        "channel_id",
+        "market_code",
+        "core_claim_aligned"
+      ],
+      "rows": [
+        {
+          "asset_id": "AST-YT-901",
+          "channel_id": "YouTube Brand Video",
+          "market_code": "US",
+          "core_claim_aligned": true
+        }
+      ]
+    }
+  }
+}

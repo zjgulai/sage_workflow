@@ -1,0 +1,104 @@
+{
+  "case_id": "case_02_us_net90_partial_floor_and_credit_breach",
+  "description_zh": "北美旺季 Net90 混合报价：1 行因高返利与 90 天账期击穿底价，授信表中 1 户超额、1 户未投保信用险被阻断。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-11",
+    "brand_alias": "Lumina Home Electronics",
+    "retail_region_scope": "US-BIGBOX-HOLIDAY-NET90",
+    "ka_quote_tier_table": {
+      "file_id": "tbl_ka_q_c2",
+      "format": "csv",
+      "filename": "202611_us_ka_net90_quote.csv",
+      "columns": [
+        "quote_line_id",
+        "ka_account_code",
+        "sku_code",
+        "order_units",
+        "list_wholesale_unit_base",
+        "unit_cogs_base",
+        "tier_rebate_rate",
+        "mdf_coop_rate",
+        "chargeback_allowance_rate",
+        "payment_term_days",
+        "annual_wacc_rate",
+        "min_pocket_margin_pct"
+      ],
+      "rows": [
+        {
+          "quote_line_id": "QL-US-201",
+          "ka_account_code": "KA-US-WMT01",
+          "sku_code": "SKU-CB-201",
+          "order_units": 2500,
+          "list_wholesale_unit_base": "66.00",
+          "unit_cogs_base": "34.50",
+          "tier_rebate_rate": "0.05",
+          "mdf_coop_rate": "0.03",
+          "chargeback_allowance_rate": "0.015",
+          "payment_term_days": 60,
+          "annual_wacc_rate": "0.095",
+          "min_pocket_margin_pct": "30.00"
+        },
+        {
+          "quote_line_id": "QL-US-202",
+          "ka_account_code": "KA-US-BBY03",
+          "sku_code": "SKU-CB-304",
+          "order_units": 1800,
+          "list_wholesale_unit_base": "85.00",
+          "unit_cogs_base": "51.00",
+          "tier_rebate_rate": "0.08",
+          "mdf_coop_rate": "0.05",
+          "chargeback_allowance_rate": "0.025",
+          "payment_term_days": 90,
+          "annual_wacc_rate": "0.095",
+          "min_pocket_margin_pct": "28.00"
+        },
+        {
+          "quote_line_id": "QL-US-203",
+          "ka_account_code": "KA-US-REG04",
+          "sku_code": "SKU-CB-205",
+          "order_units": 1200,
+          "list_wholesale_unit_base": "58.00",
+          "unit_cogs_base": "28.00",
+          "tier_rebate_rate": "0.04",
+          "mdf_coop_rate": "0.02",
+          "chargeback_allowance_rate": "0.01",
+          "payment_term_days": 30,
+          "annual_wacc_rate": "0.095",
+          "min_pocket_margin_pct": "35.00"
+        }
+      ]
+    },
+    "ka_credit_guardrail_table": {
+      "file_id": "tbl_ka_c_c2",
+      "format": "csv",
+      "filename": "202611_us_ka_credit_guardrails.csv",
+      "columns": [
+        "ka_account_code",
+        "credit_limit_base",
+        "existing_ar_base",
+        "credit_insured"
+      ],
+      "rows": [
+        {
+          "ka_account_code": "KA-US-WMT01",
+          "credit_limit_base": "850000.00",
+          "existing_ar_base": "410000.00",
+          "credit_insured": true
+        },
+        {
+          "ka_account_code": "KA-US-BBY03",
+          "credit_limit_base": "300000.00",
+          "existing_ar_base": "342000.00",
+          "credit_insured": true
+        },
+        {
+          "ka_account_code": "KA-US-REG04",
+          "credit_limit_base": "180000.00",
+          "existing_ar_base": "65000.00",
+          "credit_insured": false
+        }
+      ]
+    }
+  }
+}

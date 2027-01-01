@@ -1,0 +1,84 @@
+{
+  "case_id": "case_02_eu_uk_class2_cord_mandatory",
+  "description_zh": "欧英站点 2 个厨电批次中 1 起事件恰好达到 EU-GPSR 强制通报阈值（3/3，无热伤），1 起处于 UKCA 三级观测范围。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "NordicCraft Smart Living",
+    "regulatory_scope": "EU-GPSR-AND-UKCA",
+    "lot_trace_inventory_table": {
+      "file_id": "tbl_lot_c2",
+      "format": "csv",
+      "filename": "202611_eu_lot_trace_inventory.csv",
+      "columns": [
+        "lot_id",
+        "sku_code",
+        "channel_node",
+        "produced_units",
+        "shipped_to_buyer_units",
+        "warehouse_hold_units",
+        "unit_cogs_base",
+        "reverse_logistics_unit_base",
+        "disposal_unit_base",
+        "remediation_credit_unit_base"
+      ],
+      "rows": [
+        {
+          "lot_id": "LOT-26Q4-EK11",
+          "sku_code": "SKU-CB-705",
+          "channel_node": "Amazon EU",
+          "produced_units": 800,
+          "shipped_to_buyer_units": 320,
+          "warehouse_hold_units": 465,
+          "unit_cogs_base": "21.40",
+          "reverse_logistics_unit_base": "11.75",
+          "disposal_unit_base": "2.90",
+          "remediation_credit_unit_base": "15.00"
+        },
+        {
+          "lot_id": "LOT-26Q4-DH12",
+          "sku_code": "SKU-CB-708",
+          "channel_node": "Amazon UK",
+          "produced_units": 500,
+          "shipped_to_buyer_units": 140,
+          "warehouse_hold_units": 360,
+          "unit_cogs_base": "36.25",
+          "reverse_logistics_unit_base": "16.40",
+          "disposal_unit_base": "4.10",
+          "remediation_credit_unit_base": "18.50"
+        }
+      ]
+    },
+    "safety_incident_severity_table": {
+      "file_id": "tbl_inc_c2",
+      "format": "csv",
+      "filename": "202611_eu_safety_incidents.csv",
+      "columns": [
+        "incident_id",
+        "lot_id",
+        "regulatory_regime",
+        "reported_incidents",
+        "injury_or_thermal_flag",
+        "mandatory_report_threshold"
+      ],
+      "rows": [
+        {
+          "incident_id": "INC-EU-7201",
+          "lot_id": "LOT-26Q4-EK11",
+          "regulatory_regime": "EU-GPSR",
+          "reported_incidents": 3,
+          "injury_or_thermal_flag": false,
+          "mandatory_report_threshold": 3
+        },
+        {
+          "incident_id": "INC-UK-7202",
+          "lot_id": "LOT-26Q4-DH12",
+          "regulatory_regime": "UKCA-OPSS",
+          "reported_incidents": 1,
+          "injury_or_thermal_flag": false,
+          "mandatory_report_threshold": 3
+        }
+      ]
+    }
+  }
+}

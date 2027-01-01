@@ -1,0 +1,112 @@
+{
+  "case_id": "case_01_us_multi_channel_deactivation_risk",
+  "description_zh": "美国多站点 2 家店铺触发停用预警（Amazon US ODR/LSR/AHR 三重越线，TikTok Shop US VTR 跌破 95%），3 起违规中 2 起申诉证据尚不齐备，潜在受限资金 25370.50 USD。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "brand_alias": "Northstar Smart Home",
+    "account_group_scope": "US-MULTI-CHANNEL",
+    "account_metrics_table": {
+      "file_id": "tbl_ah_c1",
+      "format": "csv",
+      "filename": "202610_us_account_metrics.csv",
+      "columns": [
+        "store_code",
+        "marketplace",
+        "total_orders",
+        "defect_orders",
+        "late_ship_orders",
+        "valid_tracking_orders",
+        "odr_limit_pct",
+        "lsr_limit_pct",
+        "vtr_min_pct",
+        "ahr_score",
+        "ahr_deactivation_floor"
+      ],
+      "rows": [
+        {
+          "store_code": "STR-US-AMZ-01",
+          "marketplace": "Amazon US",
+          "total_orders": 2000,
+          "defect_orders": 26,
+          "late_ship_orders": 90,
+          "valid_tracking_orders": 1930,
+          "odr_limit_pct": "1.00",
+          "lsr_limit_pct": "4.00",
+          "vtr_min_pct": "95.00",
+          "ahr_score": 176,
+          "ahr_deactivation_floor": 200
+        },
+        {
+          "store_code": "STR-US-TTS-02",
+          "marketplace": "TikTok Shop US",
+          "total_orders": 1250,
+          "defect_orders": 10,
+          "late_ship_orders": 35,
+          "valid_tracking_orders": 1150,
+          "odr_limit_pct": "1.00",
+          "lsr_limit_pct": "4.00",
+          "vtr_min_pct": "95.00",
+          "ahr_score": 215,
+          "ahr_deactivation_floor": 200
+        },
+        {
+          "store_code": "STR-US-WMT-03",
+          "marketplace": "Walmart Marketplace",
+          "total_orders": 800,
+          "defect_orders": 4,
+          "late_ship_orders": 16,
+          "valid_tracking_orders": 788,
+          "odr_limit_pct": "1.00",
+          "lsr_limit_pct": "4.00",
+          "vtr_min_pct": "95.00",
+          "ahr_score": 264,
+          "ahr_deactivation_floor": 200
+        }
+      ]
+    },
+    "policy_violation_poa_table": {
+      "file_id": "tbl_poa_c1",
+      "format": "csv",
+      "filename": "202610_us_policy_violations.csv",
+      "columns": [
+        "violation_id",
+        "store_code",
+        "policy_category",
+        "severity_points",
+        "at_risk_funds_base",
+        "required_evidence_items",
+        "verified_evidence_items"
+      ],
+      "rows": [
+        {
+          "violation_id": "VIO-US-101",
+          "store_code": "STR-US-AMZ-01",
+          "policy_category": "INTELLECTUAL_PROPERTY_COMPLAINT",
+          "severity_points": 8,
+          "at_risk_funds_base": "14200.00",
+          "required_evidence_items": 5,
+          "verified_evidence_items": 3
+        },
+        {
+          "violation_id": "VIO-US-102",
+          "store_code": "STR-US-AMZ-01",
+          "policy_category": "PRODUCT_AUTHENTICITY_INVOICE",
+          "severity_points": 4,
+          "at_risk_funds_base": "6850.00",
+          "required_evidence_items": 4,
+          "verified_evidence_items": 4
+        },
+        {
+          "violation_id": "VIO-US-103",
+          "store_code": "STR-US-TTS-02",
+          "policy_category": "VALID_TRACKING_SLA_BREACH",
+          "severity_points": 6,
+          "at_risk_funds_base": "4320.50",
+          "required_evidence_items": 4,
+          "verified_evidence_items": 2
+        }
+      ]
+    }
+  }
+}

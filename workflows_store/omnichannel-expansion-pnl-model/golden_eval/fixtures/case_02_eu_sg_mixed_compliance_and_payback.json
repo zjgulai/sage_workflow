@@ -1,0 +1,100 @@
+{
+  "case_id": "case_02_eu_sg_mixed_compliance_and_payback",
+  "description_zh": "欧洲与新加坡 3 平台混合门禁：德国站达标，英国站合规未就绪阻断，新加坡站增量亏损触发 999.00 回本熔断。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "NordicVolt Smart Devices",
+    "expansion_scope": "EU-UK-SEA-EXPANSION",
+    "channel_unit_pnl_table": {
+      "file_id": "tbl_omni_pnl_c2",
+      "format": "csv",
+      "filename": "202611_eu_sg_channel_unit_pnl.csv",
+      "columns": [
+        "channel_code",
+        "market_code",
+        "projected_monthly_gmv_base",
+        "cogs_rate",
+        "commission_rate",
+        "fulfillment_rate",
+        "ad_spend_rate",
+        "cannibalization_rate",
+        "existing_channel_cm_rate",
+        "fixed_monthly_opex_base",
+        "one_time_launch_capex_base"
+      ],
+      "rows": [
+        {
+          "channel_code": "AMAZON-DE-EU",
+          "market_code": "DE",
+          "projected_monthly_gmv_base": "130000.00",
+          "cogs_rate": "0.30",
+          "commission_rate": "0.15",
+          "fulfillment_rate": "0.14",
+          "ad_spend_rate": "0.12",
+          "cannibalization_rate": "0.10",
+          "existing_channel_cm_rate": "0.32",
+          "fixed_monthly_opex_base": "8500.00",
+          "one_time_launch_capex_base": "72000.00"
+        },
+        {
+          "channel_code": "AMAZON-GB-UK",
+          "market_code": "GB",
+          "projected_monthly_gmv_base": "95000.00",
+          "cogs_rate": "0.31",
+          "commission_rate": "0.15",
+          "fulfillment_rate": "0.15",
+          "ad_spend_rate": "0.11",
+          "cannibalization_rate": "0.09",
+          "existing_channel_cm_rate": "0.32",
+          "fixed_monthly_opex_base": "6400.00",
+          "one_time_launch_capex_base": "54000.00"
+        },
+        {
+          "channel_code": "SHOPEE-SG-SEA",
+          "market_code": "SG",
+          "projected_monthly_gmv_base": "48000.00",
+          "cogs_rate": "0.36",
+          "commission_rate": "0.11",
+          "fulfillment_rate": "0.17",
+          "ad_spend_rate": "0.19",
+          "cannibalization_rate": "0.15",
+          "existing_channel_cm_rate": "0.30",
+          "fixed_monthly_opex_base": "7500.00",
+          "one_time_launch_capex_base": "40000.00"
+        }
+      ]
+    },
+    "entry_guardrail_table": {
+      "file_id": "tbl_omni_grd_c2",
+      "format": "csv",
+      "filename": "202611_eu_sg_entry_guardrails.csv",
+      "columns": [
+        "channel_code",
+        "min_incremental_ebitda_base",
+        "max_payback_months",
+        "compliance_ready"
+      ],
+      "rows": [
+        {
+          "channel_code": "AMAZON-DE-EU",
+          "min_incremental_ebitda_base": "15000.00",
+          "max_payback_months": "6.00",
+          "compliance_ready": true
+        },
+        {
+          "channel_code": "AMAZON-GB-UK",
+          "min_incremental_ebitda_base": "10000.00",
+          "max_payback_months": "6.00",
+          "compliance_ready": false
+        },
+        {
+          "channel_code": "SHOPEE-SG-SEA",
+          "min_incremental_ebitda_base": "5000.00",
+          "max_payback_months": "8.00",
+          "compliance_ready": true
+        }
+      ]
+    }
+  }
+}

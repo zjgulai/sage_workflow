@@ -1,0 +1,62 @@
+{
+  "case_id": "case_04_missing_avs_and_cutoff_cols",
+  "description_zh": "负向门禁样例：缺失 escaped_cb_fees_base、avs_mismatch 与 fraud_prob_rate 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "HarborLine Electronics",
+    "checkout_scope": "US-SHOPIFY-CARD-CHECKOUT",
+    "order_risk_signal_table": {
+      "file_id": "tbl_ord_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_order_signals_incomplete.csv",
+      "columns": [
+        "order_ref",
+        "channel",
+        "order_amount_base",
+        "unit_margin_rate",
+        "cvv_mismatch",
+        "bin_ip_country_mismatch",
+        "velocity_24h_count",
+        "chargeback_fee_base"
+      ],
+      "rows": [
+        {
+          "order_ref": "ORD-CB-8901",
+          "channel": "Shopify DTC",
+          "order_amount_base": "260.00",
+          "unit_margin_rate": "0.42",
+          "cvv_mismatch": false,
+          "bin_ip_country_mismatch": true,
+          "velocity_24h_count": 2,
+          "chargeback_fee_base": "25.00"
+        }
+      ]
+    },
+    "cutoff_threshold_table": {
+      "file_id": "tbl_cut_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_cutoff_incomplete.csv",
+      "columns": [
+        "cutoff_score",
+        "blocked_fraud_orders",
+        "blocked_fraud_gmv_base",
+        "false_decline_orders",
+        "false_decline_margin_loss_base",
+        "escaped_fraud_orders",
+        "escaped_fraud_loss_base"
+      ],
+      "rows": [
+        {
+          "cutoff_score": 70,
+          "blocked_fraud_orders": 10,
+          "blocked_fraud_gmv_base": "3200.00",
+          "false_decline_orders": 4,
+          "false_decline_margin_loss_base": "310.00",
+          "escaped_fraud_orders": 2,
+          "escaped_fraud_loss_base": "540.00"
+        }
+      ]
+    }
+  }
+}

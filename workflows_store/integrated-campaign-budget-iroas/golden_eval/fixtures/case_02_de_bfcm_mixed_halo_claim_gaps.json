@@ -1,0 +1,99 @@
+{
+  "case_id": "case_02_de_bfcm_mixed_halo_claim_gaps",
+  "description_zh": "德国站 BFCM 渠道盈利分化且存在口径缺口样例：整体净利为正，PR 渠道负利，4 件素材中 2 件缺失实证或卖点偏离（通过率 50.00%）。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "VoltCraft Home Audio",
+    "campaign_theme": "BFCM 2026 DE Brand Awareness Wave",
+    "campaign_channel_budget_table": {
+      "file_id": "tbl_cb_c2",
+      "format": "csv",
+      "filename": "202611_de_campaign_budget.csv",
+      "columns": [
+        "channel_id",
+        "campaign_wave",
+        "allocated_budget_base",
+        "direct_incremental_gmv_base",
+        "halo_lift_gmv_base",
+        "blended_cm_rate"
+      ],
+      "rows": [
+        {
+          "channel_id": "YouTube Brand Video",
+          "campaign_wave": "BFCM 2026",
+          "allocated_budget_base": "14000.00",
+          "direct_incremental_gmv_base": "21000.00",
+          "halo_lift_gmv_base": "25000.00",
+          "blended_cm_rate": "0.42"
+        },
+        {
+          "channel_id": "TikTok Content Spark",
+          "campaign_wave": "BFCM 2026",
+          "allocated_budget_base": "9000.00",
+          "direct_incremental_gmv_base": "17500.00",
+          "halo_lift_gmv_base": "9500.00",
+          "blended_cm_rate": "0.40"
+        },
+        {
+          "channel_id": "Google Brand Search",
+          "campaign_wave": "BFCM 2026",
+          "allocated_budget_base": "8000.00",
+          "direct_incremental_gmv_base": "24000.00",
+          "halo_lift_gmv_base": "6000.00",
+          "blended_cm_rate": "0.44"
+        },
+        {
+          "channel_id": "PR & Editorial",
+          "campaign_wave": "BFCM 2026",
+          "allocated_budget_base": "9000.00",
+          "direct_incremental_gmv_base": "4500.00",
+          "halo_lift_gmv_base": "11500.00",
+          "blended_cm_rate": "0.38"
+        }
+      ]
+    },
+    "claim_consistency_table": {
+      "file_id": "tbl_cl_c2",
+      "format": "csv",
+      "filename": "202611_de_claim_audit.csv",
+      "columns": [
+        "asset_id",
+        "channel_id",
+        "market_code",
+        "core_claim_aligned",
+        "substantiation_attached"
+      ],
+      "rows": [
+        {
+          "asset_id": "AST-YT-201",
+          "channel_id": "YouTube Brand Video",
+          "market_code": "DE",
+          "core_claim_aligned": true,
+          "substantiation_attached": true
+        },
+        {
+          "asset_id": "AST-TT-202",
+          "channel_id": "TikTok Content Spark",
+          "market_code": "DE",
+          "core_claim_aligned": true,
+          "substantiation_attached": false
+        },
+        {
+          "asset_id": "AST-GG-203",
+          "channel_id": "Google Brand Search",
+          "market_code": "DE",
+          "core_claim_aligned": true,
+          "substantiation_attached": true
+        },
+        {
+          "asset_id": "AST-PR-204",
+          "channel_id": "PR & Editorial",
+          "market_code": "DE",
+          "core_claim_aligned": false,
+          "substantiation_attached": true
+        }
+      ]
+    }
+  }
+}

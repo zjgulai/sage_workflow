@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "b2b-ka-retail-rebate-quote-desk",
+  "cases": [
+    {
+      "case_id": "case_01_us_bigbox_all_gates_pass",
+      "kind": "positive",
+      "expected_verdict": "KA_QUOTE_ALL_GATES_PASS",
+      "fixture_file": "fixtures/case_01_us_bigbox_all_gates_pass.json",
+      "expected_output_file": "expected_outputs/case_01_us_bigbox_all_gates_pass.json",
+      "description_zh": "北美商超 3 行阶梯报价（Net30/60）全部守住口袋毛利率底线，2 户客户含险授信余额充足。"
+    },
+    {
+      "case_id": "case_02_us_net90_partial_floor_and_credit_breach",
+      "kind": "positive",
+      "expected_verdict": "KA_QUOTE_PARTIAL_BREACH",
+      "fixture_file": "fixtures/case_02_us_net90_partial_floor_and_credit_breach.json",
+      "expected_output_file": "expected_outputs/case_02_us_net90_partial_floor_and_credit_breach.json",
+      "description_zh": "北美旺季 Net90 混合报价：1 行因高返利与 90 天账期击穿底价，授信表中 1 户超额、1 户未投保信用险被阻断。"
+    },
+    {
+      "case_id": "case_03_eu_wholesale_all_blocked_margin_credit",
+      "kind": "positive",
+      "expected_verdict": "KA_QUOTE_BLOCKED_MARGIN_AND_CREDIT",
+      "fixture_file": "fixtures/case_03_eu_wholesale_all_blocked_margin_credit.json",
+      "expected_output_file": "expected_outputs/case_03_eu_wholesale_all_blocked_margin_credit.json",
+      "description_zh": "欧洲大商超清仓报价压力测试：2 行报价全部击穿底价且 2 户客户授信均未通过门禁。"
+    },
+    {
+      "case_id": "case_04_missing_rebate_wacc_and_credit_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_rebate_wacc_and_credit_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_rebate_wacc_and_credit_cols.json",
+      "description_zh": "负向门禁样例：缺失 annual_wacc_rate、tier_rebate_rate 与 credit_insured 3 项必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

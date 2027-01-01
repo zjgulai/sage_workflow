@@ -1,0 +1,196 @@
+{
+  "schema_version": "integrated_campaign_budget_iroas.output.v1",
+  "verdict": "CAMPAIGN_HALO_PROFITABLE_ALIGNED",
+  "headline_zh": "2026-07 美国 Prime Day 4 个传播渠道全部实现正向净利，总增量 GMV 210000.00 USD、混合 iROAS 4.20、净增量利润 38640.00 USD，4 件素材口径 100.00% 通过，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "channel_count": 4,
+      "total_allocated_budget_base": "50000.00",
+      "total_direct_gmv_base": "125500.00",
+      "total_halo_lift_gmv_base": "84500.00",
+      "total_incremental_gmv_base": "210000.00",
+      "total_incremental_contribution_base": "88640.00",
+      "total_net_campaign_profit_base": "38640.00",
+      "blended_campaign_iroas": "4.20",
+      "audited_claim_count": 4,
+      "claim_consistency_pass_count": 4,
+      "claim_consistency_pass_rate_pct": "100.00",
+      "campaign_halo_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "全渠道增量毛利贡献总额",
+        "amount_base": "88640.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "全渠道传播投入预算总额",
+        "amount_base": "-50000.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "整合传播净增量利润",
+        "amount_base": "38640.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "campaign_diff_pairs": [
+      {
+        "pair_label_zh": "直接增量 GMV vs 光环拉动 GMV",
+        "left_amount": "125500.00",
+        "right_amount": "84500.00",
+        "delta_amount": "41000.00"
+      },
+      {
+        "pair_label_zh": "增量毛利贡献总额 vs 全渠道传播总预算",
+        "left_amount": "88640.00",
+        "right_amount": "50000.00",
+        "delta_amount": "38640.00"
+      }
+    ],
+    "campaign_channel_rows": [
+      {
+        "channel_id": "YouTube Brand Video",
+        "campaign_wave": "Prime Day 2026",
+        "allocated_budget_base": "18000.00",
+        "direct_incremental_gmv_base": "34000.00",
+        "halo_lift_gmv_base": "42000.00",
+        "blended_cm_rate": "0.42",
+        "total_incremental_gmv_base": "76000.00",
+        "incremental_contribution_base": "31920.00",
+        "net_campaign_profit_base": "13920.00",
+        "channel_iroas": "4.22",
+        "channel_profit_roi": "1.77",
+        "budget_share_pct": "36.00",
+        "efficiency_tag_zh": "高效放量"
+      },
+      {
+        "channel_id": "TikTok Content Spark",
+        "campaign_wave": "Prime Day 2026",
+        "allocated_budget_base": "12000.00",
+        "direct_incremental_gmv_base": "31000.00",
+        "halo_lift_gmv_base": "19000.00",
+        "blended_cm_rate": "0.40",
+        "total_incremental_gmv_base": "50000.00",
+        "incremental_contribution_base": "20000.00",
+        "net_campaign_profit_base": "8000.00",
+        "channel_iroas": "4.17",
+        "channel_profit_roi": "1.67",
+        "budget_share_pct": "24.00",
+        "efficiency_tag_zh": "高效放量"
+      },
+      {
+        "channel_id": "Meta Reels & Social",
+        "campaign_wave": "Prime Day 2026",
+        "allocated_budget_base": "10000.00",
+        "direct_incremental_gmv_base": "22500.00",
+        "halo_lift_gmv_base": "13500.00",
+        "blended_cm_rate": "0.42",
+        "total_incremental_gmv_base": "36000.00",
+        "incremental_contribution_base": "15120.00",
+        "net_campaign_profit_base": "5120.00",
+        "channel_iroas": "3.60",
+        "channel_profit_roi": "1.51",
+        "budget_share_pct": "20.00",
+        "efficiency_tag_zh": "高效放量"
+      },
+      {
+        "channel_id": "Google Brand Search",
+        "campaign_wave": "Prime Day 2026",
+        "allocated_budget_base": "10000.00",
+        "direct_incremental_gmv_base": "38000.00",
+        "halo_lift_gmv_base": "10000.00",
+        "blended_cm_rate": "0.45",
+        "total_incremental_gmv_base": "48000.00",
+        "incremental_contribution_base": "21600.00",
+        "net_campaign_profit_base": "11600.00",
+        "channel_iroas": "4.80",
+        "channel_profit_roi": "2.16",
+        "budget_share_pct": "20.00",
+        "efficiency_tag_zh": "高效放量"
+      }
+    ],
+    "claim_audit_rows": [
+      {
+        "asset_id": "AST-YT-101",
+        "channel_id": "YouTube Brand Video",
+        "market_code": "US",
+        "core_claim_aligned": true,
+        "substantiation_attached": true,
+        "claim_gate_passed": true,
+        "alignment_label_zh": "一致",
+        "substantiation_label_zh": "已附",
+        "audit_status_zh": "口径合规"
+      },
+      {
+        "asset_id": "AST-TT-102",
+        "channel_id": "TikTok Content Spark",
+        "market_code": "US",
+        "core_claim_aligned": true,
+        "substantiation_attached": true,
+        "claim_gate_passed": true,
+        "alignment_label_zh": "一致",
+        "substantiation_label_zh": "已附",
+        "audit_status_zh": "口径合规"
+      },
+      {
+        "asset_id": "AST-MT-103",
+        "channel_id": "Meta Reels & Social",
+        "market_code": "US",
+        "core_claim_aligned": true,
+        "substantiation_attached": true,
+        "claim_gate_passed": true,
+        "alignment_label_zh": "一致",
+        "substantiation_label_zh": "已附",
+        "audit_status_zh": "口径合规"
+      },
+      {
+        "asset_id": "AST-GG-104",
+        "channel_id": "Google Brand Search",
+        "market_code": "US",
+        "core_claim_aligned": true,
+        "substantiation_attached": true,
+        "claim_gate_passed": true,
+        "alignment_label_zh": "一致",
+        "substantiation_label_zh": "已附",
+        "audit_status_zh": "口径合规"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "维持 Google Brand Search 与 YouTube Brand Video 协同节奏，利用后者光环拉动承接前者品牌搜索收口，下波次可由投放负责人复核预算微调。",
+        "owner_role_zh": "品牌整合传播主管",
+        "expected_impact_base": "25520.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "复用本次 100.00% 口径合规的 4 组 SKU-CB-201 核心卖点与实证素材包作为后续大促多渠道标准底稿。",
+        "owner_role_zh": "品牌内容合规专员",
+        "expected_impact_base": "8000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "复盘传播渠道 4 个、核验素材口径 4 件（主题 Prime Day 2026 Smart Desk Launch）",
+    "period_window": "2026-07",
+    "methodology_zh": "基于确定性十进制算子汇总直接增量与光环拉动 GMV，按各渠道综合毛利率核算增量毛利贡献并通过瀑布桥接扣减传播预算，同步执行跨渠道核心卖点与实证附件一致性门禁。",
+    "data_completeness_zh": "campaign_channel_budget_table 与 claim_consistency_table 必填列完整，传播利润瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅提供只读整合传播预算分配复盘与口径合规底稿，不直接修改广告账户预算、不下发媒介采购单亦不自动上线传播素材。",
+    "input_snapshot_sha256": "f803a5ece3a5d4914d0739a3873935c23c92de0f4563629401b8e8a115861710"
+  },
+  "download_files": {
+    "workbook_filename": "202607_case_01_us_prime_day_halo_aligned_campaign_iroas.xlsx",
+    "report_filename": "202607_case_01_us_prime_day_halo_aligned_campaign_iroas_report.md",
+    "result_json_filename": "202607_case_01_us_prime_day_halo_aligned_campaign_iroas_result.json"
+  }
+}

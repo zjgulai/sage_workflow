@@ -1,0 +1,134 @@
+{
+  "case_id": "case_01_us_dtc_card_attack_hold",
+  "description_zh": "美国独立站与跨境渠道高发盗刷场景：4 笔订单中 3 笔期望净收益为负（含 24h 频次封顶 20 分边界），最优拦截阈值落于 65 分。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "brand_alias": "HarborLine Electronics",
+    "checkout_scope": "US-SHOPIFY-CARD-CHECKOUT",
+    "order_risk_signal_table": {
+      "file_id": "tbl_ord_c1",
+      "format": "csv",
+      "filename": "202610_us_dtc_order_signals.csv",
+      "columns": [
+        "order_ref",
+        "channel",
+        "order_amount_base",
+        "unit_margin_rate",
+        "avs_mismatch",
+        "cvv_mismatch",
+        "bin_ip_country_mismatch",
+        "velocity_24h_count",
+        "fraud_prob_rate",
+        "chargeback_fee_base"
+      ],
+      "rows": [
+        {
+          "order_ref": "ORD-CB-8101",
+          "channel": "Shopify DTC",
+          "order_amount_base": "480.00",
+          "unit_margin_rate": "0.42",
+          "avs_mismatch": true,
+          "cvv_mismatch": true,
+          "bin_ip_country_mismatch": true,
+          "velocity_24h_count": 6,
+          "fraud_prob_rate": "0.72",
+          "chargeback_fee_base": "25.00"
+        },
+        {
+          "order_ref": "ORD-CB-8102",
+          "channel": "Shopify DTC",
+          "order_amount_base": "340.00",
+          "unit_margin_rate": "0.40",
+          "avs_mismatch": true,
+          "cvv_mismatch": false,
+          "bin_ip_country_mismatch": true,
+          "velocity_24h_count": 3,
+          "fraud_prob_rate": "0.54",
+          "chargeback_fee_base": "25.00"
+        },
+        {
+          "order_ref": "ORD-CB-8103",
+          "channel": "TikTok Shop US",
+          "order_amount_base": "215.00",
+          "unit_margin_rate": "0.38",
+          "avs_mismatch": false,
+          "cvv_mismatch": true,
+          "bin_ip_country_mismatch": false,
+          "velocity_24h_count": 2,
+          "fraud_prob_rate": "0.31",
+          "chargeback_fee_base": "20.00"
+        },
+        {
+          "order_ref": "ORD-CB-8104",
+          "channel": "Shopify DTC",
+          "order_amount_base": "165.00",
+          "unit_margin_rate": "0.45",
+          "avs_mismatch": false,
+          "cvv_mismatch": false,
+          "bin_ip_country_mismatch": false,
+          "velocity_24h_count": 1,
+          "fraud_prob_rate": "0.02",
+          "chargeback_fee_base": "25.00"
+        }
+      ]
+    },
+    "cutoff_threshold_table": {
+      "file_id": "tbl_cut_c1",
+      "format": "csv",
+      "filename": "202610_us_dtc_cutoff_frontier.csv",
+      "columns": [
+        "cutoff_score",
+        "blocked_fraud_orders",
+        "blocked_fraud_gmv_base",
+        "false_decline_orders",
+        "false_decline_margin_loss_base",
+        "escaped_fraud_orders",
+        "escaped_fraud_loss_base",
+        "escaped_cb_fees_base"
+      ],
+      "rows": [
+        {
+          "cutoff_score": 50,
+          "blocked_fraud_orders": 42,
+          "blocked_fraud_gmv_base": "16800.00",
+          "false_decline_orders": 28,
+          "false_decline_margin_loss_base": "2240.00",
+          "escaped_fraud_orders": 2,
+          "escaped_fraud_loss_base": "640.00",
+          "escaped_cb_fees_base": "50.00"
+        },
+        {
+          "cutoff_score": 65,
+          "blocked_fraud_orders": 39,
+          "blocked_fraud_gmv_base": "15900.00",
+          "false_decline_orders": 11,
+          "false_decline_margin_loss_base": "880.00",
+          "escaped_fraud_orders": 4,
+          "escaped_fraud_loss_base": "1120.00",
+          "escaped_cb_fees_base": "100.00"
+        },
+        {
+          "cutoff_score": 75,
+          "blocked_fraud_orders": 31,
+          "blocked_fraud_gmv_base": "13100.00",
+          "false_decline_orders": 5,
+          "false_decline_margin_loss_base": "410.00",
+          "escaped_fraud_orders": 9,
+          "escaped_fraud_loss_base": "2450.00",
+          "escaped_cb_fees_base": "225.00"
+        },
+        {
+          "cutoff_score": 85,
+          "blocked_fraud_orders": 20,
+          "blocked_fraud_gmv_base": "8900.00",
+          "false_decline_orders": 2,
+          "false_decline_margin_loss_base": "160.00",
+          "escaped_fraud_orders": 16,
+          "escaped_fraud_loss_base": "4320.00",
+          "escaped_cb_fees_base": "400.00"
+        }
+      ]
+    }
+  }
+}

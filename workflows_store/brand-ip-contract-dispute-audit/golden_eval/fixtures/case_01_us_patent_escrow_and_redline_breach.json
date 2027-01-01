@@ -1,0 +1,96 @@
+{
+  "case_id": "case_01_us_patent_escrow_and_redline_breach",
+  "description_zh": "美国站 2 项合同条款触发红线越界（CL-US-101 责任上限超标准 100000.00 USD，CL-US-102 签字授权与管辖均未通过），叠加 3 起专利/商标争议毛敞口 150500.00 USD、保险抵扣 40000.00 USD、净敞口 110500.00 USD。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "brand_alias": "Northstar Smart Home",
+    "legal_entity_scope": "US-DELAWARE-LLC",
+    "contract_redline_table": {
+      "file_id": "tbl_cr_c1",
+      "format": "csv",
+      "filename": "202610_us_contract_redlines.csv",
+      "columns": [
+        "clause_id",
+        "counterparty_code",
+        "clause_topic",
+        "counterparty_liability_cap_base",
+        "standard_liability_cap_base",
+        "signatory_authorized",
+        "jurisdiction_acceptable"
+      ],
+      "rows": [
+        {
+          "clause_id": "CL-US-101",
+          "counterparty_code": "CP-DIST-WEST",
+          "clause_topic": "IP_INDEMNITY_CAP",
+          "counterparty_liability_cap_base": "250000.00",
+          "standard_liability_cap_base": "150000.00",
+          "signatory_authorized": true,
+          "jurisdiction_acceptable": true
+        },
+        {
+          "clause_id": "CL-US-102",
+          "counterparty_code": "CP-ODM-CORE",
+          "clause_topic": "GOVERNING_LAW_AND_VENUE",
+          "counterparty_liability_cap_base": "100000.00",
+          "standard_liability_cap_base": "100000.00",
+          "signatory_authorized": false,
+          "jurisdiction_acceptable": false
+        },
+        {
+          "clause_id": "CL-US-103",
+          "counterparty_code": "CP-3PL-EAST",
+          "clause_topic": "CONSEQUENTIAL_DAMAGE_CAP",
+          "counterparty_liability_cap_base": "80000.00",
+          "standard_liability_cap_base": "100000.00",
+          "signatory_authorized": true,
+          "jurisdiction_acceptable": true
+        }
+      ]
+    },
+    "ip_dispute_exposure_table": {
+      "file_id": "tbl_ip_c1",
+      "format": "csv",
+      "filename": "202610_us_ip_disputes.csv",
+      "columns": [
+        "dispute_id",
+        "sku_code",
+        "ip_right_type",
+        "frozen_escrow_base",
+        "estimated_settlement_base",
+        "defense_legal_fee_base",
+        "insurance_recovery_base"
+      ],
+      "rows": [
+        {
+          "dispute_id": "IPD-US-201",
+          "sku_code": "SKU-CB-701",
+          "ip_right_type": "UTILITY_PATENT",
+          "frozen_escrow_base": "42000.00",
+          "estimated_settlement_base": "35000.00",
+          "defense_legal_fee_base": "18500.00",
+          "insurance_recovery_base": "25000.00"
+        },
+        {
+          "dispute_id": "IPD-US-202",
+          "sku_code": "SKU-CB-704",
+          "ip_right_type": "TRADEMARK_WORDMARK",
+          "frozen_escrow_base": "16800.00",
+          "estimated_settlement_base": "12000.00",
+          "defense_legal_fee_base": "7200.00",
+          "insurance_recovery_base": "10000.00"
+        },
+        {
+          "dispute_id": "IPD-US-203",
+          "sku_code": "SKU-CB-709",
+          "ip_right_type": "DESIGN_PATENT",
+          "frozen_escrow_base": "8400.00",
+          "estimated_settlement_base": "6500.00",
+          "defense_legal_fee_base": "4100.00",
+          "insurance_recovery_base": "5000.00"
+        }
+      ]
+    }
+  }
+}

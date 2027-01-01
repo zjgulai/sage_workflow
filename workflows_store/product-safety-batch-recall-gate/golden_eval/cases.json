@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "product-safety-batch-recall-gate",
+  "cases": [
+    {
+      "case_id": "case_01_us_cpsc_class1_thermal_recall",
+      "kind": "positive",
+      "expected_verdict": "CLASS_I_RECALL_CRITICAL_HOLD",
+      "fixture_file": "fixtures/case_01_us_cpsc_class1_thermal_recall.json",
+      "expected_output_file": "expected_outputs/case_01_us_cpsc_class1_thermal_recall.json",
+      "description_zh": "美国站 3 个小家电批次涵盖一级热安全高危、二级强制通报及三级观测，含 40 件待核对库存缺口，精确核算逆向回收、核销与销毁补偿总成本。"
+    },
+    {
+      "case_id": "case_02_eu_uk_class2_cord_mandatory",
+      "kind": "positive",
+      "expected_verdict": "CLASS_II_MANDATORY_FILING_SCOPE",
+      "fixture_file": "fixtures/case_02_eu_uk_class2_cord_mandatory.json",
+      "expected_output_file": "expected_outputs/case_02_eu_uk_class2_cord_mandatory.json",
+      "description_zh": "欧英站点 2 个厨电批次中 1 起事件恰好达到 EU-GPSR 强制通报阈值（3/3，无热伤），1 起处于 UKCA 三级观测范围。"
+    },
+    {
+      "case_id": "case_03_uk_class3_advisory_monitor",
+      "kind": "positive",
+      "expected_verdict": "CLASS_III_ADVISORY_MONITOR_ONLY",
+      "fixture_file": "fixtures/case_03_uk_class3_advisory_monitor.json",
+      "expected_output_file": "expected_outputs/case_03_uk_class3_advisory_monitor.json",
+      "description_zh": "英欧站点 2 个智能小家电批次全部库存守恒（待核对 0 件）且强制通报触发数为 0，仅保留例行质量监测。"
+    },
+    {
+      "case_id": "case_04_missing_lot_cost_and_severity_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_lot_cost_and_severity_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_lot_cost_and_severity_cols.json",
+      "description_zh": "负向门禁样例：缺失 disposal_unit_base、reverse_logistics_unit_base 与 injury_or_thermal_flag 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

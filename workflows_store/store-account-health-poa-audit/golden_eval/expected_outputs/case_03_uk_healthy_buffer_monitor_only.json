@@ -1,0 +1,143 @@
+{
+  "schema_version": "store_account_health_poa_audit.output.v1",
+  "verdict": "ALL_STORES_HEALTHY_MONITOR_ONLY",
+  "headline_zh": "2026-12 核验 2 家跨境店铺共 2500 单，检出停用风险店铺 0 家、潜在受限资金 0.00 GBP，违规申诉证据齐备 2 起、待补 0 起（整体完备率 100.00%），闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_store_count": 2,
+      "deactivation_risk_store_count": 0,
+      "total_orders_evaluated": 2500,
+      "blended_odr_pct": "0.36",
+      "blended_lsr_pct": "1.32",
+      "blended_vtr_pct": "98.76",
+      "total_violation_points": 2,
+      "total_at_risk_funds_base": "0.00",
+      "poa_ready_count": 2,
+      "poa_incomplete_count": 0,
+      "overall_poa_completeness_pct": "100.00",
+      "account_health_closure_delta": "0.00"
+    },
+    "health_diff_pairs": [
+      {
+        "pair_label_zh": "加权订单缺陷率 ODR(%) vs 平台 1.00% 上限",
+        "left_amount": "0.36",
+        "right_amount": "1.00",
+        "delta_amount": "0.64"
+      },
+      {
+        "pair_label_zh": "加权有效追踪率 VTR(%) vs 平台 95.00% 下限",
+        "left_amount": "98.76",
+        "right_amount": "95.00",
+        "delta_amount": "3.76"
+      },
+      {
+        "pair_label_zh": "整体申诉证据完备率(%) vs 100.00% 递交门槛",
+        "left_amount": "100.00",
+        "right_amount": "100.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "account_health_rows": [
+      {
+        "store_code": "STR-UK-AMZ-01",
+        "marketplace": "Amazon UK",
+        "total_orders": 1500,
+        "defect_orders": 6,
+        "late_ship_orders": 21,
+        "valid_tracking_orders": 1479,
+        "odr_pct": "0.40",
+        "lsr_pct": "1.40",
+        "vtr_pct": "98.60",
+        "odr_limit_pct": "1.00",
+        "lsr_limit_pct": "4.00",
+        "vtr_min_pct": "95.00",
+        "odr_buffer_pct": "0.60",
+        "lsr_buffer_pct": "2.60",
+        "vtr_buffer_pct": "3.60",
+        "ahr_score": 312,
+        "ahr_deactivation_floor": 200,
+        "ahr_buffer_points": 112,
+        "deactivation_risk_flag": false,
+        "health_tier_zh": "健康达标"
+      },
+      {
+        "store_code": "STR-UK-WMT-02",
+        "marketplace": "Walmart Marketplace",
+        "total_orders": 1000,
+        "defect_orders": 3,
+        "late_ship_orders": 12,
+        "valid_tracking_orders": 990,
+        "odr_pct": "0.30",
+        "lsr_pct": "1.20",
+        "vtr_pct": "99.00",
+        "odr_limit_pct": "1.00",
+        "lsr_limit_pct": "4.00",
+        "vtr_min_pct": "95.00",
+        "odr_buffer_pct": "0.70",
+        "lsr_buffer_pct": "2.80",
+        "vtr_buffer_pct": "4.00",
+        "ahr_score": 288,
+        "ahr_deactivation_floor": 200,
+        "ahr_buffer_points": 88,
+        "deactivation_risk_flag": false,
+        "health_tier_zh": "健康达标"
+      }
+    ],
+    "violation_poa_rows": [
+      {
+        "violation_id": "VIO-UK-301",
+        "store_code": "STR-UK-AMZ-01",
+        "policy_category": "MINOR_CONTENT_CLARIFICATION",
+        "severity_points": 2,
+        "at_risk_funds_base": "0.00",
+        "required_evidence_items": 3,
+        "verified_evidence_items": 3,
+        "poa_completeness_pct": "100.00",
+        "poa_ready": true,
+        "poa_status_zh": "证据齐备"
+      },
+      {
+        "violation_id": "VIO-UK-302",
+        "store_code": "STR-UK-WMT-02",
+        "policy_category": "PACKAGING_DOC_CHECK",
+        "severity_points": 0,
+        "at_risk_funds_base": "0.00",
+        "required_evidence_items": 2,
+        "verified_evidence_items": 2,
+        "poa_completeness_pct": "100.00",
+        "poa_ready": true,
+        "poa_status_zh": "证据齐备"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "当前英国各站点健康度缓冲充裕且无受限资金敞口，建议按周导出绩效快照并归档既有申诉备证资料。",
+        "owner_role_zh": "店铺风险监测专员",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "店铺健康绩效 2 家（2500 单）、政策违规申诉 2 起（范围 UK-CORE-STORES）",
+    "period_window": "2026-12",
+    "methodology_zh": "按确定性十进制算子逐店计算 ODR/LSR/VTR 及 AHR 停用红线安全缓冲，同步核验各违规单申诉证据项完备率与潜在受限资金敞口。",
+    "data_completeness_zh": "account_metrics_table 与 policy_violation_poa_table 必填列完整，健康度与申诉证据核验闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅提供纯只读风险评分与申诉证据核验（不含平台侧写操作），不自动递交平台申诉或修改店铺权限状态。",
+    "input_snapshot_sha256": "a5aef507f9663617dbd7b629c7301b63b61dbb88e1545dcd4091a8f2258451ef"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_uk_healthy_buffer_monitor_only_account_health_poa.xlsx",
+    "report_filename": "202612_case_03_uk_healthy_buffer_monitor_only_account_health_poa_report.md",
+    "result_json_filename": "202612_case_03_uk_healthy_buffer_monitor_only_account_health_poa_result.json"
+  }
+}

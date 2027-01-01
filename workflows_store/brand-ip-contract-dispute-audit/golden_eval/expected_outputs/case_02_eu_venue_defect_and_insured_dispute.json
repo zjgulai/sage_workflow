@@ -1,0 +1,139 @@
+{
+  "schema_version": "brand_ip_contract_dispute_audit.output.v1",
+  "verdict": "PARTIAL_VENUE_DEFECT_INSURED_EXPOSURE",
+  "headline_zh": "2026-11 核查商业合同条款 2 项（红线越界 1 项、授权/管辖不合 1 项），测算品牌侵权毛敞口 26500.00 EUR、保险抵扣 15000.00 EUR、净敞口 11500.00 EUR，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "audited_clause_count": 2,
+      "redline_breach_count": 1,
+      "authority_venue_fail_count": 1,
+      "total_liability_cap_delta_base": "-10000.00",
+      "total_frozen_escrow_base": "9500.00",
+      "total_gross_ip_exposure_base": "26500.00",
+      "total_insurance_recovery_base": "15000.00",
+      "total_net_ip_exposure_base": "11500.00",
+      "contract_exposure_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "品牌侵权争议毛敞口总额",
+        "amount_base": "26500.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "知产与产品责任保险预计抵扣",
+        "amount_base": "-15000.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "品牌侵权争议净敞口总额",
+        "amount_base": "11500.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "exposure_diff_pairs": [
+      {
+        "pair_label_zh": "相对方责任上限汇总 vs 企业标准上限汇总",
+        "left_amount": "210000.00",
+        "right_amount": "220000.00",
+        "delta_amount": "-10000.00"
+      },
+      {
+        "pair_label_zh": "品牌侵权争议毛敞口 vs 保险抵扣后净敞口",
+        "left_amount": "26500.00",
+        "right_amount": "11500.00",
+        "delta_amount": "15000.00"
+      }
+    ],
+    "contract_redline_rows": [
+      {
+        "clause_id": "CL-EU-201",
+        "counterparty_code": "CP-RETAIL-DE",
+        "clause_topic": "ARBITRATION_VENUE_CLAUSE",
+        "counterparty_liability_cap_base": "120000.00",
+        "standard_liability_cap_base": "120000.00",
+        "liability_cap_delta_base": "0.00",
+        "signatory_authorized": true,
+        "jurisdiction_acceptable": false,
+        "authority_and_venue_pass": false,
+        "clause_redline_breach": true,
+        "clause_verdict_zh": "红线越界"
+      },
+      {
+        "clause_id": "CL-EU-202",
+        "counterparty_code": "CP-DIST-NL",
+        "clause_topic": "PRODUCT_LIABILITY_CAP",
+        "counterparty_liability_cap_base": "90000.00",
+        "standard_liability_cap_base": "100000.00",
+        "liability_cap_delta_base": "-10000.00",
+        "signatory_authorized": true,
+        "jurisdiction_acceptable": true,
+        "authority_and_venue_pass": true,
+        "clause_redline_breach": false,
+        "clause_verdict_zh": "合规放行"
+      }
+    ],
+    "ip_exposure_rows": [
+      {
+        "dispute_id": "IPD-EU-301",
+        "sku_code": "SKU-CB-812",
+        "ip_right_type": "DESIGN_PATENT",
+        "frozen_escrow_base": "9500.00",
+        "estimated_settlement_base": "8000.00",
+        "defense_legal_fee_base": "4000.00",
+        "gross_dispute_exposure_base": "21500.00",
+        "insurance_recovery_base": "10000.00",
+        "net_dispute_exposure_base": "11500.00",
+        "exposure_tier_zh": "中敞口争议"
+      },
+      {
+        "dispute_id": "IPD-EU-302",
+        "sku_code": "SKU-CB-815",
+        "ip_right_type": "COPYRIGHT_MEDIA",
+        "frozen_escrow_base": "0.00",
+        "estimated_settlement_base": "3500.00",
+        "defense_legal_fee_base": "1500.00",
+        "gross_dispute_exposure_base": "5000.00",
+        "insurance_recovery_base": "5000.00",
+        "net_dispute_exposure_base": "0.00",
+        "exposure_tier_zh": "保险全覆盖"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "就 CL-EU-201 仲裁管辖地向 CP-RETAIL-DE 提交书面修订意见，避免不利司法管辖引发额外跨境抗辩成本。",
+        "owner_role_zh": "欧洲商法合规顾问",
+        "expected_impact_base": "11500.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "归档 IPD-EU-301 与 IPD-EU-302 保险理赔定损凭证，持续追踪 9500.00 EUR 托管资金解冻进度。",
+        "owner_role_zh": "法务风控专员",
+        "expected_impact_base": "9500.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "合同红线条款 2 项、品牌侵权争议 2 起（主体范围 EU-MUNICH-GMBH）",
+    "period_window": "2026-11",
+    "methodology_zh": "逐条计算相对方责任上限与企业标准红线差额并核验签字授权及争议管辖矩阵；对侵权争议按托管冻结、和解估值、法务抗辩费加总并扣减保险追偿形成毛到净瀑布。",
+    "data_completeness_zh": "contract_redline_table 与 ip_dispute_exposure_table 必填列完整，合同红线与侵权净敞口瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出只读商业合同红线比对与品牌侵权争议敞口测算底稿，不自动签发法律函件、修改签约文档或触发外部付款动作。",
+    "input_snapshot_sha256": "593f54629debc1c2d2e44c0cc75a1bf804fc98e62e25725658bf98148bc5bbda"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_eu_venue_defect_and_insured_dispute_contract_ip_audit.xlsx",
+    "report_filename": "202611_case_02_eu_venue_defect_and_insured_dispute_contract_ip_audit_report.md",
+    "result_json_filename": "202611_case_02_eu_venue_defect_and_insured_dispute_contract_ip_audit_result.json"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "case_id": "case_02_eu_ahr_borderline_poa_ready",
+  "description_zh": "欧洲三站 ODR/LSR/VTR 均在红线内，但德国站 AHR 跌至 188（低于 200 停用底线），2 起政策违规申诉证据已 100% 齐备可供人工复核。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "Nordic Living Tech",
+    "account_group_scope": "EU-PAN-STORE",
+    "account_metrics_table": {
+      "file_id": "tbl_ah_c2",
+      "format": "csv",
+      "filename": "202611_eu_account_metrics.csv",
+      "columns": [
+        "store_code",
+        "marketplace",
+        "total_orders",
+        "defect_orders",
+        "late_ship_orders",
+        "valid_tracking_orders",
+        "odr_limit_pct",
+        "lsr_limit_pct",
+        "vtr_min_pct",
+        "ahr_score",
+        "ahr_deactivation_floor"
+      ],
+      "rows": [
+        {
+          "store_code": "STR-EU-DE-01",
+          "marketplace": "Amazon EU",
+          "total_orders": 1600,
+          "defect_orders": 12,
+          "late_ship_orders": 48,
+          "valid_tracking_orders": 1544,
+          "odr_limit_pct": "1.00",
+          "lsr_limit_pct": "4.00",
+          "vtr_min_pct": "95.00",
+          "ahr_score": 188,
+          "ahr_deactivation_floor": 200
+        },
+        {
+          "store_code": "STR-EU-FR-02",
+          "marketplace": "Amazon EU",
+          "total_orders": 1000,
+          "defect_orders": 6,
+          "late_ship_orders": 22,
+          "valid_tracking_orders": 976,
+          "odr_limit_pct": "1.00",
+          "lsr_limit_pct": "4.00",
+          "vtr_min_pct": "95.00",
+          "ahr_score": 240,
+          "ahr_deactivation_floor": 200
+        },
+        {
+          "store_code": "STR-EU-IT-03",
+          "marketplace": "Amazon EU",
+          "total_orders": 900,
+          "defect_orders": 5,
+          "late_ship_orders": 18,
+          "valid_tracking_orders": 873,
+          "odr_limit_pct": "1.00",
+          "lsr_limit_pct": "4.00",
+          "vtr_min_pct": "95.00",
+          "ahr_score": 252,
+          "ahr_deactivation_floor": 200
+        }
+      ]
+    },
+    "policy_violation_poa_table": {
+      "file_id": "tbl_poa_c2",
+      "format": "csv",
+      "filename": "202611_eu_policy_violations.csv",
+      "columns": [
+        "violation_id",
+        "store_code",
+        "policy_category",
+        "severity_points",
+        "at_risk_funds_base",
+        "required_evidence_items",
+        "verified_evidence_items"
+      ],
+      "rows": [
+        {
+          "violation_id": "VIO-EU-201",
+          "store_code": "STR-EU-DE-01",
+          "policy_category": "EU_PRODUCT_SAFETY_LABELING",
+          "severity_points": 6,
+          "at_risk_funds_base": "9400.00",
+          "required_evidence_items": 4,
+          "verified_evidence_items": 4
+        },
+        {
+          "violation_id": "VIO-EU-202",
+          "store_code": "STR-EU-FR-02",
+          "policy_category": "LISTING_VARIATION_MISUSE",
+          "severity_points": 2,
+          "at_risk_funds_base": "2150.00",
+          "required_evidence_items": 3,
+          "verified_evidence_items": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": "store_account_health_poa_audit.output.v1",
+  "verdict": "MIXED_BUFFER_POA_READY",
+  "headline_zh": "2026-11 核验 3 家跨境店铺共 3500 单，检出停用风险店铺 1 家、潜在受限资金 11550.00 EUR，违规申诉证据齐备 2 起、待补 0 起（整体完备率 100.00%），闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "evaluated_store_count": 3,
+      "deactivation_risk_store_count": 1,
+      "total_orders_evaluated": 3500,
+      "blended_odr_pct": "0.66",
+      "blended_lsr_pct": "2.51",
+      "blended_vtr_pct": "96.94",
+      "total_violation_points": 8,
+      "total_at_risk_funds_base": "11550.00",
+      "poa_ready_count": 2,
+      "poa_incomplete_count": 0,
+      "overall_poa_completeness_pct": "100.00",
+      "account_health_closure_delta": "0.00"
+    },
+    "health_diff_pairs": [
+      {
+        "pair_label_zh": "加权订单缺陷率 ODR(%) vs 平台 1.00% 上限",
+        "left_amount": "0.66",
+        "right_amount": "1.00",
+        "delta_amount": "0.34"
+      },
+      {
+        "pair_label_zh": "加权有效追踪率 VTR(%) vs 平台 95.00% 下限",
+        "left_amount": "96.94",
+        "right_amount": "95.00",
+        "delta_amount": "1.94"
+      },
+      {
+        "pair_label_zh": "整体申诉证据完备率(%) vs 100.00% 递交门槛",
+        "left_amount": "100.00",
+        "right_amount": "100.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "account_health_rows": [
+      {
+        "store_code": "STR-EU-DE-01",
+        "marketplace": "Amazon EU",
+        "total_orders": 1600,
+        "defect_orders": 12,
+        "late_ship_orders": 48,
+        "valid_tracking_orders": 1544,
+        "odr_pct": "0.75",
+        "lsr_pct": "3.00",
+        "vtr_pct": "96.50",
+        "odr_limit_pct": "1.00",
+        "lsr_limit_pct": "4.00",
+        "vtr_min_pct": "95.00",
+        "odr_buffer_pct": "0.25",
+        "lsr_buffer_pct": "1.00",
+        "vtr_buffer_pct": "1.50",
+        "ahr_score": 188,
+        "ahr_deactivation_floor": 200,
+        "ahr_buffer_points": -12,
+        "deactivation_risk_flag": true,
+        "health_tier_zh": "停用预警"
+      },
+      {
+        "store_code": "STR-EU-FR-02",
+        "marketplace": "Amazon EU",
+        "total_orders": 1000,
+        "defect_orders": 6,
+        "late_ship_orders": 22,
+        "valid_tracking_orders": 976,
+        "odr_pct": "0.60",
+        "lsr_pct": "2.20",
+        "vtr_pct": "97.60",
+        "odr_limit_pct": "1.00",
+        "lsr_limit_pct": "4.00",
+        "vtr_min_pct": "95.00",
+        "odr_buffer_pct": "0.40",
+        "lsr_buffer_pct": "1.80",
+        "vtr_buffer_pct": "2.60",
+        "ahr_score": 240,
+        "ahr_deactivation_floor": 200,
+        "ahr_buffer_points": 40,
+        "deactivation_risk_flag": false,
+        "health_tier_zh": "健康达标"
+      },
+      {
+        "store_code": "STR-EU-IT-03",
+        "marketplace": "Amazon EU",
+        "total_orders": 900,
+        "defect_orders": 5,
+        "late_ship_orders": 18,
+        "valid_tracking_orders": 873,
+        "odr_pct": "0.56",
+        "lsr_pct": "2.00",
+        "vtr_pct": "97.00",
+        "odr_limit_pct": "1.00",
+        "lsr_limit_pct": "4.00",
+        "vtr_min_pct": "95.00",
+        "odr_buffer_pct": "0.44",
+        "lsr_buffer_pct": "2.00",
+        "vtr_buffer_pct": "2.00",
+        "ahr_score": 252,
+        "ahr_deactivation_floor": 200,
+        "ahr_buffer_points": 52,
+        "deactivation_risk_flag": false,
+        "health_tier_zh": "健康达标"
+      }
+    ],
+    "violation_poa_rows": [
+      {
+        "violation_id": "VIO-EU-201",
+        "store_code": "STR-EU-DE-01",
+        "policy_category": "EU_PRODUCT_SAFETY_LABELING",
+        "severity_points": 6,
+        "at_risk_funds_base": "9400.00",
+        "required_evidence_items": 4,
+        "verified_evidence_items": 4,
+        "poa_completeness_pct": "100.00",
+        "poa_ready": true,
+        "poa_status_zh": "证据齐备"
+      },
+      {
+        "violation_id": "VIO-EU-202",
+        "store_code": "STR-EU-FR-02",
+        "policy_category": "LISTING_VARIATION_MISUSE",
+        "severity_points": 2,
+        "at_risk_funds_base": "2150.00",
+        "required_evidence_items": 3,
+        "verified_evidence_items": 3,
+        "poa_completeness_pct": "100.00",
+        "poa_ready": true,
+        "poa_status_zh": "证据齐备"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "STR-EU-DE-01 的 VIO-EU-201 证据已 100% 齐备，建议由合规主管终审 CE 符合性声明与标签实拍图后人工提交申诉以恢复 AHR 至 200 以上。",
+        "owner_role_zh": "欧洲合规主管",
+        "expected_impact_base": "9400.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "复核 STR-EU-FR-02 变体整改说明 VIO-EU-202 并归档至站点合规台账，保持 FR/IT 站点健康缓冲。",
+        "owner_role_zh": "站点运营专员",
+        "expected_impact_base": "2150.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "店铺健康绩效 3 家（3500 单）、政策违规申诉 2 起（范围 EU-PAN-STORE）",
+    "period_window": "2026-11",
+    "methodology_zh": "按确定性十进制算子逐店计算 ODR/LSR/VTR 及 AHR 停用红线安全缓冲，同步核验各违规单申诉证据项完备率与潜在受限资金敞口。",
+    "data_completeness_zh": "account_metrics_table 与 policy_violation_poa_table 必填列完整，健康度与申诉证据核验闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅提供纯只读风险评分与申诉证据核验（不含平台侧写操作），不自动递交平台申诉或修改店铺权限状态。",
+    "input_snapshot_sha256": "8728b629fe11066b9e9aa9801dc600b3c51c8906c16703f95c1c9e39b92f8fd5"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_eu_ahr_borderline_poa_ready_account_health_poa.xlsx",
+    "report_filename": "202611_case_02_eu_ahr_borderline_poa_ready_account_health_poa_report.md",
+    "result_json_filename": "202611_case_02_eu_ahr_borderline_poa_ready_account_health_poa_result.json"
+  }
+}

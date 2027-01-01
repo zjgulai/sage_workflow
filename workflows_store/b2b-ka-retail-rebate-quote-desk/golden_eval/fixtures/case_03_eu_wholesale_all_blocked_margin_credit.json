@@ -1,0 +1,84 @@
+{
+  "case_id": "case_03_eu_wholesale_all_blocked_margin_credit",
+  "description_zh": "欧洲大商超清仓报价压力测试：2 行报价全部击穿底价且 2 户客户授信均未通过门禁。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-12",
+    "brand_alias": "NordicVolt Smart Devices",
+    "retail_region_scope": "EU-BIGBOX-WINTER-CLOSEOUT",
+    "ka_quote_tier_table": {
+      "file_id": "tbl_ka_q_c3",
+      "format": "csv",
+      "filename": "202612_eu_ka_blocked_quote.csv",
+      "columns": [
+        "quote_line_id",
+        "ka_account_code",
+        "sku_code",
+        "order_units",
+        "list_wholesale_unit_base",
+        "unit_cogs_base",
+        "tier_rebate_rate",
+        "mdf_coop_rate",
+        "chargeback_allowance_rate",
+        "payment_term_days",
+        "annual_wacc_rate",
+        "min_pocket_margin_pct"
+      ],
+      "rows": [
+        {
+          "quote_line_id": "QL-EU-301",
+          "ka_account_code": "KA-EU-MMK01",
+          "sku_code": "SKU-CB-401",
+          "order_units": 2000,
+          "list_wholesale_unit_base": "74.00",
+          "unit_cogs_base": "48.00",
+          "tier_rebate_rate": "0.10",
+          "mdf_coop_rate": "0.06",
+          "chargeback_allowance_rate": "0.03",
+          "payment_term_days": 90,
+          "annual_wacc_rate": "0.10",
+          "min_pocket_margin_pct": "24.00"
+        },
+        {
+          "quote_line_id": "QL-EU-302",
+          "ka_account_code": "KA-EU-FNX02",
+          "sku_code": "SKU-CB-402",
+          "order_units": 1500,
+          "list_wholesale_unit_base": "92.00",
+          "unit_cogs_base": "61.00",
+          "tier_rebate_rate": "0.09",
+          "mdf_coop_rate": "0.05",
+          "chargeback_allowance_rate": "0.035",
+          "payment_term_days": 90,
+          "annual_wacc_rate": "0.10",
+          "min_pocket_margin_pct": "25.00"
+        }
+      ]
+    },
+    "ka_credit_guardrail_table": {
+      "file_id": "tbl_ka_c_c3",
+      "format": "csv",
+      "filename": "202612_eu_ka_credit_blocked.csv",
+      "columns": [
+        "ka_account_code",
+        "credit_limit_base",
+        "existing_ar_base",
+        "credit_insured"
+      ],
+      "rows": [
+        {
+          "ka_account_code": "KA-EU-MMK01",
+          "credit_limit_base": "220000.00",
+          "existing_ar_base": "245000.00",
+          "credit_insured": false
+        },
+        {
+          "ka_account_code": "KA-EU-FNX02",
+          "credit_limit_base": "160000.00",
+          "existing_ar_base": "172500.00",
+          "credit_insured": true
+        }
+      ]
+    }
+  }
+}

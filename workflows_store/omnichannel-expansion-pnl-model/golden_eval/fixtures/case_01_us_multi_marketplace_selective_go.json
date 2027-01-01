@@ -1,0 +1,100 @@
+{
+  "case_id": "case_01_us_multi_marketplace_selective_go",
+  "description_zh": "北美 3 平台扩张测算：TikTok Shop US 与 Walmart Marketplace 达标准入，Temu 跨境因回本周期超限暂缓。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "brand_alias": "Lumina Home Electronics",
+    "expansion_scope": "US-OMNI-EXPANSION-Q4",
+    "channel_unit_pnl_table": {
+      "file_id": "tbl_omni_pnl_c1",
+      "format": "csv",
+      "filename": "202610_us_channel_unit_pnl.csv",
+      "columns": [
+        "channel_code",
+        "market_code",
+        "projected_monthly_gmv_base",
+        "cogs_rate",
+        "commission_rate",
+        "fulfillment_rate",
+        "ad_spend_rate",
+        "cannibalization_rate",
+        "existing_channel_cm_rate",
+        "fixed_monthly_opex_base",
+        "one_time_launch_capex_base"
+      ],
+      "rows": [
+        {
+          "channel_code": "TIKTOK-SHOP-US",
+          "market_code": "US",
+          "projected_monthly_gmv_base": "180000.00",
+          "cogs_rate": "0.31",
+          "commission_rate": "0.08",
+          "fulfillment_rate": "0.14",
+          "ad_spend_rate": "0.16",
+          "cannibalization_rate": "0.12",
+          "existing_channel_cm_rate": "0.34",
+          "fixed_monthly_opex_base": "12500.00",
+          "one_time_launch_capex_base": "95000.00"
+        },
+        {
+          "channel_code": "WALMART-MKT-US",
+          "market_code": "US",
+          "projected_monthly_gmv_base": "145000.00",
+          "cogs_rate": "0.32",
+          "commission_rate": "0.15",
+          "fulfillment_rate": "0.13",
+          "ad_spend_rate": "0.11",
+          "cannibalization_rate": "0.08",
+          "existing_channel_cm_rate": "0.34",
+          "fixed_monthly_opex_base": "9800.00",
+          "one_time_launch_capex_base": "78000.00"
+        },
+        {
+          "channel_code": "TEMU-CB-US",
+          "market_code": "US",
+          "projected_monthly_gmv_base": "80000.00",
+          "cogs_rate": "0.35",
+          "commission_rate": "0.12",
+          "fulfillment_rate": "0.18",
+          "ad_spend_rate": "0.15",
+          "cannibalization_rate": "0.18",
+          "existing_channel_cm_rate": "0.34",
+          "fixed_monthly_opex_base": "7200.00",
+          "one_time_launch_capex_base": "62000.00"
+        }
+      ]
+    },
+    "entry_guardrail_table": {
+      "file_id": "tbl_omni_grd_c1",
+      "format": "csv",
+      "filename": "202610_us_entry_guardrails.csv",
+      "columns": [
+        "channel_code",
+        "min_incremental_ebitda_base",
+        "max_payback_months",
+        "compliance_ready"
+      ],
+      "rows": [
+        {
+          "channel_code": "TIKTOK-SHOP-US",
+          "min_incremental_ebitda_base": "15000.00",
+          "max_payback_months": "6.00",
+          "compliance_ready": true
+        },
+        {
+          "channel_code": "WALMART-MKT-US",
+          "min_incremental_ebitda_base": "12000.00",
+          "max_payback_months": "6.00",
+          "compliance_ready": true
+        },
+        {
+          "channel_code": "TEMU-CB-US",
+          "min_incremental_ebitda_base": "3000.00",
+          "max_payback_months": "9.00",
+          "compliance_ready": true
+        }
+      ]
+    }
+  }
+}

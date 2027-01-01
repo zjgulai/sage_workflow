@@ -1,0 +1,132 @@
+{
+  "schema_version": "product_safety_batch_recall_gate.output.v1",
+  "verdict": "CLASS_II_MANDATORY_FILING_SCOPE",
+  "headline_zh": "2026-11 追溯 2 个欧英厨电批次（总产 1300 件、待核对 15 件），检出 1 起触及 EU-GPSR 强制通报阈值（无热伤事件），预估召回总成本 51515.50 EUR，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "traced_lot_count": 2,
+      "total_produced_units": 1300,
+      "total_shipped_buyer_units": 460,
+      "total_warehouse_hold_units": 825,
+      "total_unaccounted_units": 15,
+      "mandatory_filing_incident_count": 1,
+      "total_reverse_logistics_cost_base": "6056.00",
+      "total_inventory_writeoff_base": "35245.00",
+      "total_disposal_remediation_base": "10214.50",
+      "total_recall_cost_base": "51515.50",
+      "recall_cost_closure_delta": "0.00"
+    },
+    "recall_diff_pairs": [
+      {
+        "pair_label_zh": "受影响库存核销总额 vs 逆向回收物流总成本",
+        "left_amount": "35245.00",
+        "right_amount": "6056.00",
+        "delta_amount": "29189.00"
+      },
+      {
+        "pair_label_zh": "预估召回总成本 vs 销毁与买家补偿总额",
+        "left_amount": "51515.50",
+        "right_amount": "10214.50",
+        "delta_amount": "41301.00"
+      }
+    ],
+    "lot_recall_rows": [
+      {
+        "lot_id": "LOT-26Q4-EK11",
+        "sku_code": "SKU-CB-705",
+        "channel_node": "Amazon EU",
+        "produced_units": 800,
+        "shipped_to_buyer_units": 320,
+        "warehouse_hold_units": 465,
+        "unaccounted_units": 15,
+        "unit_cogs_base": "21.40",
+        "reverse_logistics_unit_base": "11.75",
+        "disposal_unit_base": "2.90",
+        "remediation_credit_unit_base": "15.00",
+        "reverse_logistics_cost_base": "3760.00",
+        "inventory_writeoff_cost_base": "17120.00",
+        "disposal_and_remediation_cost_base": "6148.50",
+        "lot_total_recall_cost_base": "27028.50",
+        "lot_disposition_zh": "强制通报范围暂扣复核"
+      },
+      {
+        "lot_id": "LOT-26Q4-DH12",
+        "sku_code": "SKU-CB-708",
+        "channel_node": "Amazon UK",
+        "produced_units": 500,
+        "shipped_to_buyer_units": 140,
+        "warehouse_hold_units": 360,
+        "unaccounted_units": 0,
+        "unit_cogs_base": "36.25",
+        "reverse_logistics_unit_base": "16.40",
+        "disposal_unit_base": "4.10",
+        "remediation_credit_unit_base": "18.50",
+        "reverse_logistics_cost_base": "2296.00",
+        "inventory_writeoff_cost_base": "18125.00",
+        "disposal_and_remediation_cost_base": "4066.00",
+        "lot_total_recall_cost_base": "24487.00",
+        "lot_disposition_zh": "低风险例行质量监测"
+      }
+    ],
+    "incident_severity_rows": [
+      {
+        "incident_id": "INC-EU-7201",
+        "lot_id": "LOT-26Q4-EK11",
+        "regulatory_regime": "EU-GPSR",
+        "reported_incidents": 3,
+        "injury_or_thermal_flag": false,
+        "mandatory_report_threshold": 3,
+        "mandatory_filing_triggered": true,
+        "severity_tier": "CLASS_II_MANDATORY",
+        "filing_status_zh": "触发强制通报"
+      },
+      {
+        "incident_id": "INC-UK-7202",
+        "lot_id": "LOT-26Q4-DH12",
+        "regulatory_regime": "UKCA-OPSS",
+        "reported_incidents": 1,
+        "injury_or_thermal_flag": false,
+        "mandatory_report_threshold": 3,
+        "mandatory_filing_triggered": false,
+        "severity_tier": "CLASS_III_ADVISORY",
+        "filing_status_zh": "例行质量观测"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "LOT-26Q4-EK11（SKU-CB-705 温控手冲壶电源护套批次）事件数已触及 EU-GPSR 阈值 3 起，请欧盟授权代表与合规专员复核技术文档并核清 15 件待核对库存，批次预估成本 27028.50 EUR。",
+        "owner_role_zh": "欧洲合规专员",
+        "expected_impact_base": "27028.50"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "LOT-26Q4-DH12（SKU-CB-708 智能除湿机）未达 UKCA-OPSS 强制通报阈值，保持常规售后客诉抽检与仓内留样观察。",
+        "owner_role_zh": "质量保证工程师",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "问题批次追溯 2 个（生产总计 1300 件、待核对 15 件）、安全事件分级 2 条（法规范围 EU-GPSR-AND-UKCA）",
+    "period_window": "2026-11",
+    "methodology_zh": "核对欧盟与英国站点问题批次出货及仓内暂扣明细，依据 EU-GPSR 与 UKCA-OPSS 强制通报阈值分级并测算逆向回收、核销与销毁补偿总额。",
+    "data_completeness_zh": "lot_trace_inventory_table 与 safety_incident_severity_table 必填列完整，批次成本守恒闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读安全合规评估与召回成本测算（不含外部审批提交与状态写入），不自动向欧盟安全门户发送通报亦不修改渠道商品状态。",
+    "input_snapshot_sha256": "d3b4a80c0195bc33d1e018c80f939d4216b0e5f0f5f5654c9d9ebcc5e977929b"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_eu_uk_class2_cord_mandatory_recall_cost.xlsx",
+    "report_filename": "202611_case_02_eu_uk_class2_cord_mandatory_safety_report.md",
+    "result_json_filename": "202611_case_02_eu_uk_class2_cord_mandatory_safety_result.json"
+  }
+}

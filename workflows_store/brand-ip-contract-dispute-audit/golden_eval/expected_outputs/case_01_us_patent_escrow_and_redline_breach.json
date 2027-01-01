@@ -1,0 +1,164 @@
+{
+  "schema_version": "brand_ip_contract_dispute_audit.output.v1",
+  "verdict": "REDLINE_BREACH_AND_HIGH_IP_EXPOSURE",
+  "headline_zh": "2026-10 核查商业合同条款 3 项（红线越界 2 项、授权/管辖不合 1 项），测算品牌侵权毛敞口 150500.00 USD、保险抵扣 40000.00 USD、净敞口 110500.00 USD，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "audited_clause_count": 3,
+      "redline_breach_count": 2,
+      "authority_venue_fail_count": 1,
+      "total_liability_cap_delta_base": "80000.00",
+      "total_frozen_escrow_base": "67200.00",
+      "total_gross_ip_exposure_base": "150500.00",
+      "total_insurance_recovery_base": "40000.00",
+      "total_net_ip_exposure_base": "110500.00",
+      "contract_exposure_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "品牌侵权争议毛敞口总额",
+        "amount_base": "150500.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "知产与产品责任保险预计抵扣",
+        "amount_base": "-40000.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "品牌侵权争议净敞口总额",
+        "amount_base": "110500.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "exposure_diff_pairs": [
+      {
+        "pair_label_zh": "相对方责任上限汇总 vs 企业标准上限汇总",
+        "left_amount": "430000.00",
+        "right_amount": "350000.00",
+        "delta_amount": "80000.00"
+      },
+      {
+        "pair_label_zh": "品牌侵权争议毛敞口 vs 保险抵扣后净敞口",
+        "left_amount": "150500.00",
+        "right_amount": "110500.00",
+        "delta_amount": "40000.00"
+      }
+    ],
+    "contract_redline_rows": [
+      {
+        "clause_id": "CL-US-101",
+        "counterparty_code": "CP-DIST-WEST",
+        "clause_topic": "IP_INDEMNITY_CAP",
+        "counterparty_liability_cap_base": "250000.00",
+        "standard_liability_cap_base": "150000.00",
+        "liability_cap_delta_base": "100000.00",
+        "signatory_authorized": true,
+        "jurisdiction_acceptable": true,
+        "authority_and_venue_pass": true,
+        "clause_redline_breach": true,
+        "clause_verdict_zh": "红线越界"
+      },
+      {
+        "clause_id": "CL-US-102",
+        "counterparty_code": "CP-ODM-CORE",
+        "clause_topic": "GOVERNING_LAW_AND_VENUE",
+        "counterparty_liability_cap_base": "100000.00",
+        "standard_liability_cap_base": "100000.00",
+        "liability_cap_delta_base": "0.00",
+        "signatory_authorized": false,
+        "jurisdiction_acceptable": false,
+        "authority_and_venue_pass": false,
+        "clause_redline_breach": true,
+        "clause_verdict_zh": "红线越界"
+      },
+      {
+        "clause_id": "CL-US-103",
+        "counterparty_code": "CP-3PL-EAST",
+        "clause_topic": "CONSEQUENTIAL_DAMAGE_CAP",
+        "counterparty_liability_cap_base": "80000.00",
+        "standard_liability_cap_base": "100000.00",
+        "liability_cap_delta_base": "-20000.00",
+        "signatory_authorized": true,
+        "jurisdiction_acceptable": true,
+        "authority_and_venue_pass": true,
+        "clause_redline_breach": false,
+        "clause_verdict_zh": "合规放行"
+      }
+    ],
+    "ip_exposure_rows": [
+      {
+        "dispute_id": "IPD-US-201",
+        "sku_code": "SKU-CB-701",
+        "ip_right_type": "UTILITY_PATENT",
+        "frozen_escrow_base": "42000.00",
+        "estimated_settlement_base": "35000.00",
+        "defense_legal_fee_base": "18500.00",
+        "gross_dispute_exposure_base": "95500.00",
+        "insurance_recovery_base": "25000.00",
+        "net_dispute_exposure_base": "70500.00",
+        "exposure_tier_zh": "高敞口争议"
+      },
+      {
+        "dispute_id": "IPD-US-202",
+        "sku_code": "SKU-CB-704",
+        "ip_right_type": "TRADEMARK_WORDMARK",
+        "frozen_escrow_base": "16800.00",
+        "estimated_settlement_base": "12000.00",
+        "defense_legal_fee_base": "7200.00",
+        "gross_dispute_exposure_base": "36000.00",
+        "insurance_recovery_base": "10000.00",
+        "net_dispute_exposure_base": "26000.00",
+        "exposure_tier_zh": "高敞口争议"
+      },
+      {
+        "dispute_id": "IPD-US-203",
+        "sku_code": "SKU-CB-709",
+        "ip_right_type": "DESIGN_PATENT",
+        "frozen_escrow_base": "8400.00",
+        "estimated_settlement_base": "6500.00",
+        "defense_legal_fee_base": "4100.00",
+        "gross_dispute_exposure_base": "19000.00",
+        "insurance_recovery_base": "5000.00",
+        "net_dispute_exposure_base": "14000.00",
+        "exposure_tier_zh": "中敞口争议"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "针对 IPD-US-201（SKU-CB-701 发明专利争议）核对托管冻结 42000.00 USD 对应在售批次，整理现有技术比对材料与保单报案回执以压降 70500.00 USD 净敞口。",
+        "owner_role_zh": "知产法务顾问",
+        "expected_impact_base": "70500.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "将 CL-US-101 赔偿上限压回企业标准 150000.00 USD 红线内，并要求 CP-ODM-CORE 补齐 CL-US-102 授权签字人证明与中立管辖地条款。",
+        "owner_role_zh": "商业合同法务主管",
+        "expected_impact_base": "100000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "合同红线条款 3 项、品牌侵权争议 3 起（主体范围 US-DELAWARE-LLC）",
+    "period_window": "2026-10",
+    "methodology_zh": "逐条计算相对方责任上限与企业标准红线差额并核验签字授权及争议管辖矩阵；对侵权争议按托管冻结、和解估值、法务抗辩费加总并扣减保险追偿形成毛到净瀑布。",
+    "data_completeness_zh": "contract_redline_table 与 ip_dispute_exposure_table 必填列完整，合同红线与侵权净敞口瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出只读商业合同红线比对与品牌侵权争议敞口测算底稿，不自动签发法律函件、修改签约文档或触发外部付款动作。",
+    "input_snapshot_sha256": "9bbc62b4cc9bf1e642c8d2a9df93bf563c772fe26e36fe80ad69cd768cffe250"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_us_patent_escrow_and_redline_breach_contract_ip_audit.xlsx",
+    "report_filename": "202610_case_01_us_patent_escrow_and_redline_breach_contract_ip_audit_report.md",
+    "result_json_filename": "202610_case_01_us_patent_escrow_and_redline_breach_contract_ip_audit_result.json"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "case_id": "case_03_uk_eu_all_blocked_negative_ebitda",
+  "description_zh": "英德高费率压力测试：2 个候选平台增量 EBITDA 均为负，达标渠道数为 0，全面暂缓投入。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-12",
+    "brand_alias": "NordicVolt Smart Devices",
+    "expansion_scope": "UK-DE-WINTER-STRESS-TEST",
+    "channel_unit_pnl_table": {
+      "file_id": "tbl_omni_pnl_c3",
+      "format": "csv",
+      "filename": "202612_uk_eu_stress_pnl.csv",
+      "columns": [
+        "channel_code",
+        "market_code",
+        "projected_monthly_gmv_base",
+        "cogs_rate",
+        "commission_rate",
+        "fulfillment_rate",
+        "ad_spend_rate",
+        "cannibalization_rate",
+        "existing_channel_cm_rate",
+        "fixed_monthly_opex_base",
+        "one_time_launch_capex_base"
+      ],
+      "rows": [
+        {
+          "channel_code": "TIKTOK-SHOP-UK",
+          "market_code": "GB",
+          "projected_monthly_gmv_base": "62000.00",
+          "cogs_rate": "0.35",
+          "commission_rate": "0.09",
+          "fulfillment_rate": "0.18",
+          "ad_spend_rate": "0.24",
+          "cannibalization_rate": "0.22",
+          "existing_channel_cm_rate": "0.33",
+          "fixed_monthly_opex_base": "9600.00",
+          "one_time_launch_capex_base": "58000.00"
+        },
+        {
+          "channel_code": "TEMU-CB-DE",
+          "market_code": "DE",
+          "projected_monthly_gmv_base": "54000.00",
+          "cogs_rate": "0.36",
+          "commission_rate": "0.12",
+          "fulfillment_rate": "0.19",
+          "ad_spend_rate": "0.17",
+          "cannibalization_rate": "0.20",
+          "existing_channel_cm_rate": "0.33",
+          "fixed_monthly_opex_base": "7400.00",
+          "one_time_launch_capex_base": "49000.00"
+        }
+      ]
+    },
+    "entry_guardrail_table": {
+      "file_id": "tbl_omni_grd_c3",
+      "format": "csv",
+      "filename": "202612_uk_eu_stress_guardrails.csv",
+      "columns": [
+        "channel_code",
+        "min_incremental_ebitda_base",
+        "max_payback_months",
+        "compliance_ready"
+      ],
+      "rows": [
+        {
+          "channel_code": "TIKTOK-SHOP-UK",
+          "min_incremental_ebitda_base": "6000.00",
+          "max_payback_months": "8.00",
+          "compliance_ready": true
+        },
+        {
+          "channel_code": "TEMU-CB-DE",
+          "min_incremental_ebitda_base": "5000.00",
+          "max_payback_months": "8.00",
+          "compliance_ready": true
+        }
+      ]
+    }
+  }
+}

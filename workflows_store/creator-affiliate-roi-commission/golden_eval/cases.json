@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "creator-affiliate-roi-commission",
+  "cases": [
+    {
+      "case_id": "case_01_us_prime_day_scale_ready",
+      "kind": "positive",
+      "expected_verdict": "CREATOR_PORTFOLIO_SCALE_READY",
+      "fixture_file": "fixtures/case_01_us_prime_day_scale_ready.json",
+      "expected_output_file": "expected_outputs/case_01_us_prime_day_scale_ready.json",
+      "description_zh": "美国站 Prime Day 3 位海外达人全部通过真实性门禁，含 2 位 S 级扩量与 1 位 A 级保留达人，组合预期净 iROAS 高于 2.00。"
+    },
+    {
+      "case_id": "case_02_de_bfcm_mixed_tiers_and_gate_block",
+      "kind": "positive",
+      "expected_verdict": "MIXED_TIER_SEEDING_OPTIMIZE",
+      "fixture_file": "fixtures/case_02_de_bfcm_mixed_tiers_and_gate_block.json",
+      "expected_output_file": "expected_outputs/case_02_de_bfcm_mixed_tiers_and_gate_block.json",
+      "description_zh": "德国站 BFCM 混合梯队样例：2 位达人通过门禁、1 位因异常粉超限被拦截且落入 C 级暂停，覆盖 TIER_S_SCALE / TIER_A_KEEP / TIER_C_PAUSE 三类分层。"
+    },
+    {
+      "case_id": "case_03_gb_holiday_high_seeding_loss",
+      "kind": "positive",
+      "expected_verdict": "HIGH_SEEDING_LOSS_PAUSE_REVIEW",
+      "fixture_file": "fixtures/case_03_gb_holiday_high_seeding_loss.json",
+      "expected_output_file": "expected_outputs/case_03_gb_holiday_high_seeding_loss.json",
+      "description_zh": "英国站 Holiday 高寄样损耗与低 ROI 样例：发帖履约率偏低且固定坑位费过高，3 位达人均落入 TIER_C_PAUSE 且组合净利为负。"
+    },
+    {
+      "case_id": "case_04_missing_commission_and_cm_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_commission_and_cm_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_commission_and_cm_cols.json",
+      "description_zh": "负向门禁样例：creator_economics_table 缺失 commission_rate 与 product_cm_rate 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

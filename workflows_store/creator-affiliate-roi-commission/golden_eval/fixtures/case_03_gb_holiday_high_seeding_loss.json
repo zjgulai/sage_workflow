@@ -1,0 +1,100 @@
+{
+  "case_id": "case_03_gb_holiday_high_seeding_loss",
+  "description_zh": "英国站 Holiday 高寄样损耗与低 ROI 样例：发帖履约率偏低且固定坑位费过高，3 位达人均落入 TIER_C_PAUSE 且组合净利为负。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-12",
+    "brand_alias": "LumenDesk Electronics",
+    "campaign_wave_label": "Holiday 2026 GB Seeding Audit",
+    "creator_vetting_table": {
+      "file_id": "tbl_cv_c3",
+      "format": "csv",
+      "filename": "202612_gb_creator_vetting.csv",
+      "columns": [
+        "creator_handle",
+        "platform",
+        "audience_fit_score",
+        "real_engagement_rate_pct",
+        "suspicious_follower_pct",
+        "min_fit_score",
+        "max_suspicious_pct"
+      ],
+      "rows": [
+        {
+          "creator_handle": "@ukgadget_demo_07",
+          "platform": "Shopify Collabs",
+          "audience_fit_score": "77.00",
+          "real_engagement_rate_pct": "3.40",
+          "suspicious_follower_pct": "10.50",
+          "min_fit_score": "75.00",
+          "max_suspicious_pct": "12.00"
+        },
+        {
+          "creator_handle": "@homehub_demo_08",
+          "platform": "TikTok Shop Affiliate",
+          "audience_fit_score": "70.50",
+          "real_engagement_rate_pct": "2.60",
+          "suspicious_follower_pct": "15.20",
+          "min_fit_score": "75.00",
+          "max_suspicious_pct": "12.00"
+        },
+        {
+          "creator_handle": "@soundlab_demo_09",
+          "platform": "Instagram Creator",
+          "audience_fit_score": "66.00",
+          "real_engagement_rate_pct": "1.90",
+          "suspicious_follower_pct": "19.80",
+          "min_fit_score": "75.00",
+          "max_suspicious_pct": "12.00"
+        }
+      ]
+    },
+    "creator_economics_table": {
+      "file_id": "tbl_ce_c3",
+      "format": "csv",
+      "filename": "202612_gb_creator_economics.csv",
+      "columns": [
+        "creator_handle",
+        "samples_sent_units",
+        "sample_unit_cost_base",
+        "post_completion_rate",
+        "flat_fee_base",
+        "commission_rate",
+        "product_cm_rate",
+        "expected_attributed_gmv_base"
+      ],
+      "rows": [
+        {
+          "creator_handle": "@ukgadget_demo_07",
+          "samples_sent_units": 15,
+          "sample_unit_cost_base": "42.00",
+          "post_completion_rate": "0.55",
+          "flat_fee_base": "700.00",
+          "commission_rate": "0.14",
+          "product_cm_rate": "0.38",
+          "expected_attributed_gmv_base": "3500.00"
+        },
+        {
+          "creator_handle": "@homehub_demo_08",
+          "samples_sent_units": 20,
+          "sample_unit_cost_base": "35.00",
+          "post_completion_rate": "0.45",
+          "flat_fee_base": "850.00",
+          "commission_rate": "0.15",
+          "product_cm_rate": "0.36",
+          "expected_attributed_gmv_base": "2800.00"
+        },
+        {
+          "creator_handle": "@soundlab_demo_09",
+          "samples_sent_units": 18,
+          "sample_unit_cost_base": "48.00",
+          "post_completion_rate": "0.50",
+          "flat_fee_base": "900.00",
+          "commission_rate": "0.12",
+          "product_cm_rate": "0.35",
+          "expected_attributed_gmv_base": "2500.00"
+        }
+      ]
+    }
+  }
+}

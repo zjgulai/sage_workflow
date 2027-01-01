@@ -1,0 +1,196 @@
+{
+  "schema_version": "integrated_campaign_budget_iroas.output.v1",
+  "verdict": "MIXED_CHANNEL_HALO_CLAIM_GAPS",
+  "headline_zh": "2026-11 德国 BFCM 整体净增量利润 9400.00 EUR（混合 iROAS 2.98），但 PR & Editorial 渠道负利且跨渠道素材口径通过率仅 50.00%，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "channel_count": 4,
+      "total_allocated_budget_base": "40000.00",
+      "total_direct_gmv_base": "67000.00",
+      "total_halo_lift_gmv_base": "52000.00",
+      "total_incremental_gmv_base": "119000.00",
+      "total_incremental_contribution_base": "49400.00",
+      "total_net_campaign_profit_base": "9400.00",
+      "blended_campaign_iroas": "2.98",
+      "audited_claim_count": 4,
+      "claim_consistency_pass_count": 2,
+      "claim_consistency_pass_rate_pct": "50.00",
+      "campaign_halo_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "全渠道增量毛利贡献总额",
+        "amount_base": "49400.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "全渠道传播投入预算总额",
+        "amount_base": "-40000.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "整合传播净增量利润",
+        "amount_base": "9400.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "campaign_diff_pairs": [
+      {
+        "pair_label_zh": "直接增量 GMV vs 光环拉动 GMV",
+        "left_amount": "67000.00",
+        "right_amount": "52000.00",
+        "delta_amount": "15000.00"
+      },
+      {
+        "pair_label_zh": "增量毛利贡献总额 vs 全渠道传播总预算",
+        "left_amount": "49400.00",
+        "right_amount": "40000.00",
+        "delta_amount": "9400.00"
+      }
+    ],
+    "campaign_channel_rows": [
+      {
+        "channel_id": "YouTube Brand Video",
+        "campaign_wave": "BFCM 2026",
+        "allocated_budget_base": "14000.00",
+        "direct_incremental_gmv_base": "21000.00",
+        "halo_lift_gmv_base": "25000.00",
+        "blended_cm_rate": "0.42",
+        "total_incremental_gmv_base": "46000.00",
+        "incremental_contribution_base": "19320.00",
+        "net_campaign_profit_base": "5320.00",
+        "channel_iroas": "3.29",
+        "channel_profit_roi": "1.38",
+        "budget_share_pct": "35.00",
+        "efficiency_tag_zh": "保本稳健"
+      },
+      {
+        "channel_id": "TikTok Content Spark",
+        "campaign_wave": "BFCM 2026",
+        "allocated_budget_base": "9000.00",
+        "direct_incremental_gmv_base": "17500.00",
+        "halo_lift_gmv_base": "9500.00",
+        "blended_cm_rate": "0.40",
+        "total_incremental_gmv_base": "27000.00",
+        "incremental_contribution_base": "10800.00",
+        "net_campaign_profit_base": "1800.00",
+        "channel_iroas": "3.00",
+        "channel_profit_roi": "1.20",
+        "budget_share_pct": "22.50",
+        "efficiency_tag_zh": "保本稳健"
+      },
+      {
+        "channel_id": "Google Brand Search",
+        "campaign_wave": "BFCM 2026",
+        "allocated_budget_base": "8000.00",
+        "direct_incremental_gmv_base": "24000.00",
+        "halo_lift_gmv_base": "6000.00",
+        "blended_cm_rate": "0.44",
+        "total_incremental_gmv_base": "30000.00",
+        "incremental_contribution_base": "13200.00",
+        "net_campaign_profit_base": "5200.00",
+        "channel_iroas": "3.75",
+        "channel_profit_roi": "1.65",
+        "budget_share_pct": "20.00",
+        "efficiency_tag_zh": "高效放量"
+      },
+      {
+        "channel_id": "PR & Editorial",
+        "campaign_wave": "BFCM 2026",
+        "allocated_budget_base": "9000.00",
+        "direct_incremental_gmv_base": "4500.00",
+        "halo_lift_gmv_base": "11500.00",
+        "blended_cm_rate": "0.38",
+        "total_incremental_gmv_base": "16000.00",
+        "incremental_contribution_base": "6080.00",
+        "net_campaign_profit_base": "-2920.00",
+        "channel_iroas": "1.78",
+        "channel_profit_roi": "0.68",
+        "budget_share_pct": "22.50",
+        "efficiency_tag_zh": "负利待调"
+      }
+    ],
+    "claim_audit_rows": [
+      {
+        "asset_id": "AST-YT-201",
+        "channel_id": "YouTube Brand Video",
+        "market_code": "DE",
+        "core_claim_aligned": true,
+        "substantiation_attached": true,
+        "claim_gate_passed": true,
+        "alignment_label_zh": "一致",
+        "substantiation_label_zh": "已附",
+        "audit_status_zh": "口径合规"
+      },
+      {
+        "asset_id": "AST-TT-202",
+        "channel_id": "TikTok Content Spark",
+        "market_code": "DE",
+        "core_claim_aligned": true,
+        "substantiation_attached": false,
+        "claim_gate_passed": false,
+        "alignment_label_zh": "一致",
+        "substantiation_label_zh": "缺失",
+        "audit_status_zh": "缺实证或偏离"
+      },
+      {
+        "asset_id": "AST-GG-203",
+        "channel_id": "Google Brand Search",
+        "market_code": "DE",
+        "core_claim_aligned": true,
+        "substantiation_attached": true,
+        "claim_gate_passed": true,
+        "alignment_label_zh": "一致",
+        "substantiation_label_zh": "已附",
+        "audit_status_zh": "口径合规"
+      },
+      {
+        "asset_id": "AST-PR-204",
+        "channel_id": "PR & Editorial",
+        "market_code": "DE",
+        "core_claim_aligned": false,
+        "substantiation_attached": true,
+        "claim_gate_passed": false,
+        "alignment_label_zh": "偏离",
+        "substantiation_label_zh": "已附",
+        "audit_status_zh": "缺实证或偏离"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "为德国站素材 AST-TT-202 补齐能效与声学测试实证附件，并修正 AST-PR-204 偏离核心卖点的公关表述后再由品牌法务人工放行。",
+        "owner_role_zh": "欧洲品牌合规专员",
+        "expected_impact_base": "2920.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "复盘 PR & Editorial 渠道负利 2920.00 EUR 原因，下轮建议将部分公关预算转向毛利 ROI 更高的 YouTube Brand Video 与 Google Brand Search。",
+        "owner_role_zh": "欧洲整合传播主管",
+        "expected_impact_base": "5320.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "复盘传播渠道 4 个、核验素材口径 4 件（主题 BFCM 2026 DE Brand Awareness Wave）",
+    "period_window": "2026-11",
+    "methodology_zh": "基于确定性十进制算子汇总直接增量与光环拉动 GMV，按各渠道综合毛利率核算增量毛利贡献并通过瀑布桥接扣减传播预算，同步执行跨渠道核心卖点与实证附件一致性门禁。",
+    "data_completeness_zh": "campaign_channel_budget_table 与 claim_consistency_table 必填列完整，传播利润瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅提供只读整合传播预算分配复盘与口径合规底稿，不直接修改广告账户预算、不下发媒介采购单亦不自动上线传播素材。",
+    "input_snapshot_sha256": "4be8c2e5dfa5c82e8f66c39c28a1d92ae8b775a55e1f264ac7a5a489d61d6f8a"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_de_bfcm_mixed_halo_claim_gaps_campaign_iroas.xlsx",
+    "report_filename": "202611_case_02_de_bfcm_mixed_halo_claim_gaps_campaign_iroas_report.md",
+    "result_json_filename": "202611_case_02_de_bfcm_mixed_halo_claim_gaps_campaign_iroas_result.json"
+  }
+}

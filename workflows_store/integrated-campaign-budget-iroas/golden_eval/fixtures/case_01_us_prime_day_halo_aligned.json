@@ -1,0 +1,99 @@
+{
+  "case_id": "case_01_us_prime_day_halo_aligned",
+  "description_zh": "美国站 Prime Day 全渠道整合传播高盈利与口径全通过样例：4 渠道均正收益、光环拉动显著，4 件跨渠道素材全部合规。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-07",
+    "brand_alias": "NovaGrid Smart Home",
+    "campaign_theme": "Prime Day 2026 Smart Desk Launch",
+    "campaign_channel_budget_table": {
+      "file_id": "tbl_cb_c1",
+      "format": "csv",
+      "filename": "202607_us_campaign_budget.csv",
+      "columns": [
+        "channel_id",
+        "campaign_wave",
+        "allocated_budget_base",
+        "direct_incremental_gmv_base",
+        "halo_lift_gmv_base",
+        "blended_cm_rate"
+      ],
+      "rows": [
+        {
+          "channel_id": "YouTube Brand Video",
+          "campaign_wave": "Prime Day 2026",
+          "allocated_budget_base": "18000.00",
+          "direct_incremental_gmv_base": "34000.00",
+          "halo_lift_gmv_base": "42000.00",
+          "blended_cm_rate": "0.42"
+        },
+        {
+          "channel_id": "TikTok Content Spark",
+          "campaign_wave": "Prime Day 2026",
+          "allocated_budget_base": "12000.00",
+          "direct_incremental_gmv_base": "31000.00",
+          "halo_lift_gmv_base": "19000.00",
+          "blended_cm_rate": "0.40"
+        },
+        {
+          "channel_id": "Meta Reels & Social",
+          "campaign_wave": "Prime Day 2026",
+          "allocated_budget_base": "10000.00",
+          "direct_incremental_gmv_base": "22500.00",
+          "halo_lift_gmv_base": "13500.00",
+          "blended_cm_rate": "0.42"
+        },
+        {
+          "channel_id": "Google Brand Search",
+          "campaign_wave": "Prime Day 2026",
+          "allocated_budget_base": "10000.00",
+          "direct_incremental_gmv_base": "38000.00",
+          "halo_lift_gmv_base": "10000.00",
+          "blended_cm_rate": "0.45"
+        }
+      ]
+    },
+    "claim_consistency_table": {
+      "file_id": "tbl_cl_c1",
+      "format": "csv",
+      "filename": "202607_us_claim_audit.csv",
+      "columns": [
+        "asset_id",
+        "channel_id",
+        "market_code",
+        "core_claim_aligned",
+        "substantiation_attached"
+      ],
+      "rows": [
+        {
+          "asset_id": "AST-YT-101",
+          "channel_id": "YouTube Brand Video",
+          "market_code": "US",
+          "core_claim_aligned": true,
+          "substantiation_attached": true
+        },
+        {
+          "asset_id": "AST-TT-102",
+          "channel_id": "TikTok Content Spark",
+          "market_code": "US",
+          "core_claim_aligned": true,
+          "substantiation_attached": true
+        },
+        {
+          "asset_id": "AST-MT-103",
+          "channel_id": "Meta Reels & Social",
+          "market_code": "US",
+          "core_claim_aligned": true,
+          "substantiation_attached": true
+        },
+        {
+          "asset_id": "AST-GG-104",
+          "channel_id": "Google Brand Search",
+          "market_code": "US",
+          "core_claim_aligned": true,
+          "substantiation_attached": true
+        }
+      ]
+    }
+  }
+}

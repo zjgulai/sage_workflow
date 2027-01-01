@@ -1,0 +1,78 @@
+{
+  "case_id": "case_03_uk_clean_redlines_zero_net_exposure",
+  "description_zh": "英国主体 2 项商业合同条款均处于责任上限红线内且授权管辖双合规，历史知产抗辩费用 2200.00 GBP 由保险全额覆盖，净敞口 0.00 GBP。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-12",
+    "brand_alias": "Thames Home Electronics",
+    "legal_entity_scope": "UK-LONDON-LTD",
+    "contract_redline_table": {
+      "file_id": "tbl_cr_c3",
+      "format": "csv",
+      "filename": "202612_uk_contract_redlines.csv",
+      "columns": [
+        "clause_id",
+        "counterparty_code",
+        "clause_topic",
+        "counterparty_liability_cap_base",
+        "standard_liability_cap_base",
+        "signatory_authorized",
+        "jurisdiction_acceptable"
+      ],
+      "rows": [
+        {
+          "clause_id": "CL-UK-301",
+          "counterparty_code": "CP-WHOLESALE-UK",
+          "clause_topic": "IP_INDEMNITY_CAP",
+          "counterparty_liability_cap_base": "75000.00",
+          "standard_liability_cap_base": "80000.00",
+          "signatory_authorized": true,
+          "jurisdiction_acceptable": true
+        },
+        {
+          "clause_id": "CL-UK-302",
+          "counterparty_code": "CP-DTC-AGENCY",
+          "clause_topic": "DATA_AND_BRAND_LICENSE",
+          "counterparty_liability_cap_base": "50000.00",
+          "standard_liability_cap_base": "50000.00",
+          "signatory_authorized": true,
+          "jurisdiction_acceptable": true
+        }
+      ]
+    },
+    "ip_dispute_exposure_table": {
+      "file_id": "tbl_ip_c3",
+      "format": "csv",
+      "filename": "202612_uk_ip_disputes.csv",
+      "columns": [
+        "dispute_id",
+        "sku_code",
+        "ip_right_type",
+        "frozen_escrow_base",
+        "estimated_settlement_base",
+        "defense_legal_fee_base",
+        "insurance_recovery_base"
+      ],
+      "rows": [
+        {
+          "dispute_id": "IPD-UK-401",
+          "sku_code": "SKU-CB-901",
+          "ip_right_type": "TRADEMARK_WORDMARK",
+          "frozen_escrow_base": "0.00",
+          "estimated_settlement_base": "0.00",
+          "defense_legal_fee_base": "2200.00",
+          "insurance_recovery_base": "2200.00"
+        },
+        {
+          "dispute_id": "IPD-UK-402",
+          "sku_code": "SKU-CB-902",
+          "ip_right_type": "COPYRIGHT_MEDIA",
+          "frozen_escrow_base": "0.00",
+          "estimated_settlement_base": "0.00",
+          "defense_legal_fee_base": "0.00",
+          "insurance_recovery_base": "0.00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "workflow_gt_criteria.v1",
+  "workflow_slug": "b2b-ka-retail-rebate-quote-desk",
+  "criteria": [
+    {
+      "criterion_id": "CRIT_KA_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例口袋毛利闭合尾差必须为 0.00。",
+      "pointer": "/deterministic_outputs/kpis/ka_pocket_margin_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_US_ALL_GATES_PASS",
+      "applies_to": [
+        "case_01_us_bigbox_all_gates_pass"
+      ],
+      "description_zh": "北美全达标样例 3 行报价必须全部通过底价守门。",
+      "pointer": "/deterministic_outputs/kpis/price_floor_pass_count",
+      "operator": "eq",
+      "expected_value": 3
+    },
+    {
+      "criterion_id": "CRIT_US_PARTIAL_CREDIT_ONE_PASS",
+      "applies_to": [
+        "case_02_us_net90_partial_floor_and_credit_breach"
+      ],
+      "description_zh": "北美混合样例中超额与缺保客户被阻断，授信达标客户数必须为 1。",
+      "pointer": "/deterministic_outputs/kpis/credit_gate_pass_count",
+      "operator": "eq",
+      "expected_value": 1
+    },
+    {
+      "criterion_id": "CRIT_EU_ALL_BLOCKED_ZERO_FLOOR",
+      "applies_to": [
+        "case_03_eu_wholesale_all_blocked_margin_credit"
+      ],
+      "description_zh": "欧洲全阻断样例底价达标行数必须为 0。",
+      "pointer": "/deterministic_outputs/kpis/price_floor_pass_count",
+      "operator": "eq",
+      "expected_value": 0
+    },
+    {
+      "criterion_id": "CRIT_POSITIVE_QUOTA_CAPTURED",
+      "applies_to": "positive",
+      "description_zh": "正向案例必须正常扣减额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "captured"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ABSTAIN",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须返回拒答裁决。",
+      "pointer": "/verdict",
+      "operator": "eq",
+      "expected_value": "INDETERMINATE_MISSING_INPUT"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_NULL_DET",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例 deterministic_outputs 必须为 null。",
+      "pointer": "/deterministic_outputs",
+      "operator": "is_null"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ZERO_CREDIT",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须零扣费释放额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "released_zero_credit"
+    },
+    {
+      "criterion_id": "CRIT_EVIDENCE_DIGEST",
+      "applies_to": "all",
+      "description_zh": "全部案例必须附带输入快照 SHA-256 摘要。",
+      "pointer": "/evidence_passport/input_snapshot_sha256",
+      "operator": "non_empty"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "integrated_campaign_budget_iroas.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "渠道预算表缺失 halo_lift_gmv_base 且口径核验表缺失 substantiation_attached，已中止增量 ROI 复盘并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "campaign_channel_budget_table.halo_lift_gmv_base",
+    "claim_consistency_table.substantiation_attached"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "渠道预算表 1 条、口径核验表 1 条（跨表缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁校验渠道预算增量表与跨渠道口径核验表全部必填列，缺少光环拉动 GMV 或实证附件标记时立即阻断汇总核算。",
+    "data_completeness_zh": "缺失 campaign_channel_budget_table.halo_lift_gmv_base 与 claim_consistency_table.substantiation_attached。",
+    "abstention_boundaries_zh": "光环增量数据或实证附件核验字段缺失时严禁默认按零或通过处理，本次运行零扣费终止。",
+    "input_snapshot_sha256": "01cf923e5bc4efe4402d6eeafebf9c3341cfacfb41173cce93ca237bd4518dfe"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_campaign_iroas_template.xlsx",
+    "report_filename": "202612_missing_input_campaign_iroas_abstention_report.md",
+    "result_json_filename": "202612_missing_input_campaign_iroas_abstention_result.json"
+  }
+}

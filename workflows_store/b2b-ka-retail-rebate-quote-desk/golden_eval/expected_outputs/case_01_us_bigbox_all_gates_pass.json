@@ -1,0 +1,176 @@
+{
+  "schema_version": "b2b_ka_retail_rebate_quote_desk.output.v1",
+  "verdict": "KA_QUOTE_ALL_GATES_PASS",
+  "headline_zh": "2026-10 核算 3 行商超 KA 报价（毛开票 516200.00 USD），底价达标 3/3 行、授信达标 2/2 户，净口袋毛利 202178.42 USD（综合口袋毛利率 39.17%），闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "quote_line_count": 3,
+      "price_floor_pass_count": 3,
+      "credit_gate_pass_count": 2,
+      "total_gross_invoice_base": "516200.00",
+      "total_rebate_deduction_base": "26468.00",
+      "total_mdf_cb_deduction_base": "21668.00",
+      "total_ar_carrying_cost_base": "6725.58",
+      "total_net_pocket_revenue_base": "461338.42",
+      "total_cogs_base": "259160.00",
+      "total_pocket_margin_base": "202178.42",
+      "blended_pocket_margin_pct": "39.17",
+      "ka_pocket_margin_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "批发账面毛开票总额",
+        "amount_base": "516200.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "阶梯返利扣减",
+        "amount_base": "-26468.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "MDF 联营与扣款预提",
+        "amount_base": "-21668.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "应收账期资金占用成本",
+        "amount_base": "-6725.58",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "大货商品销售成本合计",
+        "amount_base": "-259160.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "KA 净口袋毛利总额",
+        "amount_base": "202178.42",
+        "step_kind": "subtotal"
+      }
+    ],
+    "quote_diff_pairs": [
+      {
+        "pair_label_zh": "批发毛开票总额 vs 口袋净收入总额",
+        "left_amount": "516200.00",
+        "right_amount": "461338.42",
+        "delta_amount": "54861.58"
+      },
+      {
+        "pair_label_zh": "口袋净收入总额 vs 净口袋毛利总额",
+        "left_amount": "461338.42",
+        "right_amount": "202178.42",
+        "delta_amount": "259160.00"
+      }
+    ],
+    "ka_pocket_margin_rows": [
+      {
+        "quote_line_id": "QL-US-101",
+        "ka_account_code": "KA-US-WMT01",
+        "sku_code": "SKU-CB-201",
+        "order_units": 3000,
+        "list_wholesale_unit_base": "68.00",
+        "gross_invoice_base": "204000.00",
+        "rebate_deduction_base": "10200.00",
+        "mdf_and_cb_deduction_base": "9180.00",
+        "ar_carrying_cost_base": "3018.08",
+        "net_pocket_revenue_base": "181601.92",
+        "total_cogs_base": "103500.00",
+        "pocket_margin_base": "78101.92",
+        "pocket_margin_pct": "38.29",
+        "min_pocket_margin_pct": "32.00",
+        "payment_term_days": 60,
+        "price_floor_passed": true,
+        "floor_status_zh": "底价达标"
+      },
+      {
+        "quote_line_id": "QL-US-102",
+        "ka_account_code": "KA-US-WMT01",
+        "sku_code": "SKU-CB-202",
+        "order_units": 4500,
+        "list_wholesale_unit_base": "42.00",
+        "gross_invoice_base": "189000.00",
+        "rebate_deduction_base": "11340.00",
+        "mdf_and_cb_deduction_base": "7560.00",
+        "ar_carrying_cost_base": "2796.16",
+        "net_pocket_revenue_base": "167303.84",
+        "total_cogs_base": "94500.00",
+        "pocket_margin_base": "72803.84",
+        "pocket_margin_pct": "38.52",
+        "min_pocket_margin_pct": "32.00",
+        "payment_term_days": 60,
+        "price_floor_passed": true,
+        "floor_status_zh": "底价达标"
+      },
+      {
+        "quote_line_id": "QL-US-103",
+        "ka_account_code": "KA-US-TGT02",
+        "sku_code": "SKU-CB-205",
+        "order_units": 2200,
+        "list_wholesale_unit_base": "56.00",
+        "gross_invoice_base": "123200.00",
+        "rebate_deduction_base": "4928.00",
+        "mdf_and_cb_deduction_base": "4928.00",
+        "ar_carrying_cost_base": "911.34",
+        "net_pocket_revenue_base": "112432.66",
+        "total_cogs_base": "61160.00",
+        "pocket_margin_base": "51272.66",
+        "pocket_margin_pct": "41.62",
+        "min_pocket_margin_pct": "35.00",
+        "payment_term_days": 30,
+        "price_floor_passed": true,
+        "floor_status_zh": "底价达标"
+      }
+    ],
+    "ka_credit_rows": [
+      {
+        "ka_account_code": "KA-US-WMT01",
+        "credit_limit_base": "850000.00",
+        "existing_ar_base": "320000.00",
+        "credit_headroom_base": "530000.00",
+        "credit_insured": true,
+        "credit_gate_passed": true,
+        "credit_status_zh": "授信放行"
+      },
+      {
+        "ka_account_code": "KA-US-TGT02",
+        "credit_limit_base": "420000.00",
+        "existing_ar_base": "145000.00",
+        "credit_headroom_base": "275000.00",
+        "credit_insured": true,
+        "credit_gate_passed": true,
+        "credit_status_zh": "授信放行"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "全部 3 行商超报价均守住底价且 2 户客户授信含险充足，净口袋毛利 202178.42 USD（综合口袋毛利率 39.17%），可归档作为线下商业谈判参考底稿。",
+        "owner_role_zh": "大客户销售总监",
+        "expected_impact_base": "202178.42"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "KA 报价行 3 条、授信客户 2 户（范围 US-BIGBOX-Q4-REPLENISH）",
+    "period_window": "2026-10",
+    "methodology_zh": "基于确定性十进制算子按 365 天基准逐行扣减阶梯返利、MDF 与扣款预提、Net30/60/90 应收账期资金占用成本及商品销售成本，核验口袋毛利率底线与客户含险授信剩余空间，保证瀑布桥接闭合尾差 0.00。",
+    "data_completeness_zh": "ka_quote_tier_table 与 ka_credit_guardrail_table 必填列完整，口袋毛利瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出纯只读阶梯报价核算与底价守门底稿，不自动对外发送报价单、签署合同或变更财务授信额度。",
+    "input_snapshot_sha256": "cf3c53166b4c9ee15803895b92fc2da67d38e9e4691a82337a261c86f79655db"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_us_bigbox_all_gates_pass_ka_quote_desk.xlsx",
+    "report_filename": "202610_case_01_us_bigbox_all_gates_pass_ka_quote_report.md",
+    "result_json_filename": "202610_case_01_us_bigbox_all_gates_pass_ka_quote_result.json"
+  }
+}

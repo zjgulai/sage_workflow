@@ -1,0 +1,31 @@
+{
+  "schema_version": "product_safety_batch_recall_gate.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "批次库存追溯表与安全事件表缺失 3 项必填列（disposal_unit_base、reverse_logistics_unit_base、injury_or_thermal_flag），已中止测算并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "lot_trace_inventory_table.disposal_unit_base",
+    "lot_trace_inventory_table.reverse_logistics_unit_base",
+    "safety_incident_severity_table.injury_or_thermal_flag"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "批次台账 1 条、安全事件 1 条（缺少 3 项必填列，未执行算子）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁校验批次库存表与安全事件表全部必填列，缺少逆向物流费率、销毁单价或热伤标志时立即阻断分级与成本测算。",
+    "data_completeness_zh": "缺失 lot_trace_inventory_table.disposal_unit_base、lot_trace_inventory_table.reverse_logistics_unit_base 与 safety_incident_severity_table.injury_or_thermal_flag。",
+    "abstention_boundaries_zh": "安全事件热伤标志或召回分项单价缺失时严禁补猜默认值，本次纯只读安全合规评估已零扣费终止。",
+    "input_snapshot_sha256": "e656ce6e252957a7dda94dd039673e09887761b413b3deb407bd6d92ed2b7479"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_recall_template.xlsx",
+    "report_filename": "202612_missing_input_recall_abstention_report.md",
+    "result_json_filename": "202612_missing_input_recall_abstention_result.json"
+  }
+}

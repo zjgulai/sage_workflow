@@ -1,0 +1,126 @@
+{
+  "schema_version": "omnichannel_expansion_pnl_model.output.v1",
+  "verdict": "EXPANSION_HOLD_NEGATIVE_EBITDA",
+  "headline_zh": "2026-12 评估 2 个候选新平台（预估月度 GMV 116000.00 GBP），通过准入门禁 0 个，合计增量月度 EBITDA -7745.20 GBP，开站投入 107000.00 GBP，模型闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_channel_count": 2,
+      "approved_entry_channel_count": 0,
+      "total_projected_monthly_gmv_base": "116000.00",
+      "total_channel_cm_base": "17320.00",
+      "total_cannibalization_drag_base": "8065.20",
+      "total_fixed_opex_base": "17000.00",
+      "total_incremental_ebitda_base": "-7745.20",
+      "total_launch_capex_base": "107000.00",
+      "expansion_pnl_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "候选渠道贡献毛利总额",
+        "amount_base": "17320.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "存量渠道蚕食毛利拖累",
+        "amount_base": "-8065.20",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "新渠道月度固定运营费用",
+        "amount_base": "-17000.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "全渠道增量月度 EBITDA",
+        "amount_base": "-7745.20",
+        "step_kind": "subtotal"
+      }
+    ],
+    "expansion_diff_pairs": [
+      {
+        "pair_label_zh": "渠道贡献毛利总额 vs 增量月度 EBITDA",
+        "left_amount": "17320.00",
+        "right_amount": "-7745.20",
+        "delta_amount": "25065.20"
+      },
+      {
+        "pair_label_zh": "一次性开站 CapEx vs 增量月度 EBITDA",
+        "left_amount": "107000.00",
+        "right_amount": "-7745.20",
+        "delta_amount": "114745.20"
+      }
+    ],
+    "channel_pnl_rows": [
+      {
+        "channel_code": "TIKTOK-SHOP-UK",
+        "market_code": "GB",
+        "projected_monthly_gmv_base": "62000.00",
+        "take_rate_pct": "51.00",
+        "channel_contribution_margin_base": "8680.00",
+        "cannibalization_margin_drag_base": "4501.20",
+        "fixed_monthly_opex_base": "9600.00",
+        "incremental_monthly_ebitda_base": "-5421.20",
+        "one_time_launch_capex_base": "58000.00",
+        "payback_months": "999.00",
+        "min_incremental_ebitda_base": "6000.00",
+        "max_payback_months": "8.00",
+        "compliance_ready": true,
+        "entry_gate_passed": false,
+        "entry_decision_zh": "增量亏损阻断"
+      },
+      {
+        "channel_code": "TEMU-CB-DE",
+        "market_code": "DE",
+        "projected_monthly_gmv_base": "54000.00",
+        "take_rate_pct": "48.00",
+        "channel_contribution_margin_base": "8640.00",
+        "cannibalization_margin_drag_base": "3564.00",
+        "fixed_monthly_opex_base": "7400.00",
+        "incremental_monthly_ebitda_base": "-2324.00",
+        "one_time_launch_capex_base": "49000.00",
+        "payback_months": "999.00",
+        "min_incremental_ebitda_base": "5000.00",
+        "max_payback_months": "8.00",
+        "compliance_ready": true,
+        "entry_gate_passed": false,
+        "entry_decision_zh": "增量亏损阻断"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "全面暂缓本次 2 个候选平台扩张计划，避免一次性开站 CapEx 107000.00 GBP 沉淀与月度增量亏损 -7745.20 GBP。",
+        "owner_role_zh": "经营总控负责人",
+        "expected_impact_base": "107000.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "重谈头程与尾程履约报价并将广告投放费率上限压降至 15% 以下，待单店模型转正后重新运行准入测算。",
+        "owner_role_zh": "跨境财务负责人",
+        "expected_impact_base": "7745.20"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "候选扩张平台 2 个、准入门禁规则 2 条（范围 UK-DE-WINTER-STRESS-TEST）",
+    "period_window": "2026-12",
+    "methodology_zh": "基于确定性十进制算子逐平台核算综合费率、渠道贡献毛利、存量蚕食拖累与增量月度 EBITDA，按开站投入计算回本周期并执行合规及阈值门禁校验，确保瀑布桥接闭合尾差为 0.00。",
+    "data_completeness_zh": "channel_unit_pnl_table 与 entry_guardrail_table 必填列完整且 channel_code 逐行一致，盈利瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出纯只读盈利测算与准入门禁底稿，不自动触发平台入驻签约、预算划拨或任何外部系统写入操作。",
+    "input_snapshot_sha256": "dd237cf3a88b69e5445755a0fe5d0fb76a9fd7b784aeacf31bf0b1bdd415bfa1"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_uk_eu_all_blocked_negative_ebitda_expansion_pnl.xlsx",
+    "report_filename": "202612_case_03_uk_eu_all_blocked_negative_ebitda_expansion_report.md",
+    "result_json_filename": "202612_case_03_uk_eu_all_blocked_negative_ebitda_expansion_result.json"
+  }
+}

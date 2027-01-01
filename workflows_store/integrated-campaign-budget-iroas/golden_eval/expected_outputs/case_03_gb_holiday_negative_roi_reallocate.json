@@ -1,0 +1,170 @@
+{
+  "schema_version": "integrated_campaign_budget_iroas.output.v1",
+  "verdict": "NEGATIVE_CAMPAIGN_ROI_REALLOCATE",
+  "headline_zh": "2026-12 英国 Holiday 3 个渠道均未覆盖传播成本，整合传播净亏损 -7350.00 GBP（混合 iROAS 1.88），素材口径通过率仅 33.33%，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "channel_count": 3,
+      "total_allocated_budget_base": "25000.00",
+      "total_direct_gmv_base": "22700.00",
+      "total_halo_lift_gmv_base": "24300.00",
+      "total_incremental_gmv_base": "47000.00",
+      "total_incremental_contribution_base": "17650.00",
+      "total_net_campaign_profit_base": "-7350.00",
+      "blended_campaign_iroas": "1.88",
+      "audited_claim_count": 3,
+      "claim_consistency_pass_count": 1,
+      "claim_consistency_pass_rate_pct": "33.33",
+      "campaign_halo_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "全渠道增量毛利贡献总额",
+        "amount_base": "17650.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "全渠道传播投入预算总额",
+        "amount_base": "-25000.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "整合传播净增量利润",
+        "amount_base": "-7350.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "campaign_diff_pairs": [
+      {
+        "pair_label_zh": "直接增量 GMV vs 光环拉动 GMV",
+        "left_amount": "22700.00",
+        "right_amount": "24300.00",
+        "delta_amount": "-1600.00"
+      },
+      {
+        "pair_label_zh": "增量毛利贡献总额 vs 全渠道传播总预算",
+        "left_amount": "17650.00",
+        "right_amount": "25000.00",
+        "delta_amount": "-7350.00"
+      }
+    ],
+    "campaign_channel_rows": [
+      {
+        "channel_id": "YouTube Brand Video",
+        "campaign_wave": "Holiday 2026",
+        "allocated_budget_base": "12000.00",
+        "direct_incremental_gmv_base": "11000.00",
+        "halo_lift_gmv_base": "13000.00",
+        "blended_cm_rate": "0.38",
+        "total_incremental_gmv_base": "24000.00",
+        "incremental_contribution_base": "9120.00",
+        "net_campaign_profit_base": "-2880.00",
+        "channel_iroas": "2.00",
+        "channel_profit_roi": "0.76",
+        "budget_share_pct": "48.00",
+        "efficiency_tag_zh": "负利待调"
+      },
+      {
+        "channel_id": "Meta Reels & Social",
+        "campaign_wave": "Holiday 2026",
+        "allocated_budget_base": "8000.00",
+        "direct_incremental_gmv_base": "9500.00",
+        "halo_lift_gmv_base": "6500.00",
+        "blended_cm_rate": "0.38",
+        "total_incremental_gmv_base": "16000.00",
+        "incremental_contribution_base": "6080.00",
+        "net_campaign_profit_base": "-1920.00",
+        "channel_iroas": "2.00",
+        "channel_profit_roi": "0.76",
+        "budget_share_pct": "32.00",
+        "efficiency_tag_zh": "负利待调"
+      },
+      {
+        "channel_id": "PR & Editorial",
+        "campaign_wave": "Holiday 2026",
+        "allocated_budget_base": "5000.00",
+        "direct_incremental_gmv_base": "2200.00",
+        "halo_lift_gmv_base": "4800.00",
+        "blended_cm_rate": "0.35",
+        "total_incremental_gmv_base": "7000.00",
+        "incremental_contribution_base": "2450.00",
+        "net_campaign_profit_base": "-2550.00",
+        "channel_iroas": "1.40",
+        "channel_profit_roi": "0.49",
+        "budget_share_pct": "20.00",
+        "efficiency_tag_zh": "负利待调"
+      }
+    ],
+    "claim_audit_rows": [
+      {
+        "asset_id": "AST-YT-301",
+        "channel_id": "YouTube Brand Video",
+        "market_code": "GB",
+        "core_claim_aligned": true,
+        "substantiation_attached": true,
+        "claim_gate_passed": true,
+        "alignment_label_zh": "一致",
+        "substantiation_label_zh": "已附",
+        "audit_status_zh": "口径合规"
+      },
+      {
+        "asset_id": "AST-MT-302",
+        "channel_id": "Meta Reels & Social",
+        "market_code": "GB",
+        "core_claim_aligned": false,
+        "substantiation_attached": false,
+        "claim_gate_passed": false,
+        "alignment_label_zh": "偏离",
+        "substantiation_label_zh": "缺失",
+        "audit_status_zh": "缺实证或偏离"
+      },
+      {
+        "asset_id": "AST-PR-303",
+        "channel_id": "PR & Editorial",
+        "market_code": "GB",
+        "core_claim_aligned": true,
+        "substantiation_attached": false,
+        "claim_gate_passed": false,
+        "alignment_label_zh": "一致",
+        "substantiation_label_zh": "缺失",
+        "audit_status_zh": "缺实证或偏离"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "英国 Holiday 波次增量毛利贡献低于传播总预算，净亏损 -7350.00 GBP；建议在下轮预算评审中削减低效品牌泛曝光占比。",
+        "owner_role_zh": "英国增长与媒介负责人",
+        "expected_impact_base": "7350.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "立即拦截并修订 AST-MT-302 与 AST-PR-303 两件口径未通过素材，待卖点一致且附齐检测报告后再行复核。",
+        "owner_role_zh": "品牌合规审核专员",
+        "expected_impact_base": "5000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "复盘传播渠道 3 个、核验素材口径 3 件（主题 Holiday 2026 GB Awareness Push）",
+    "period_window": "2026-12",
+    "methodology_zh": "基于确定性十进制算子汇总直接增量与光环拉动 GMV，按各渠道综合毛利率核算增量毛利贡献并通过瀑布桥接扣减传播预算，同步执行跨渠道核心卖点与实证附件一致性门禁。",
+    "data_completeness_zh": "campaign_channel_budget_table 与 claim_consistency_table 必填列完整，传播利润瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅提供只读整合传播预算分配复盘与口径合规底稿，不直接修改广告账户预算、不下发媒介采购单亦不自动上线传播素材。",
+    "input_snapshot_sha256": "5786b5e134d828192c3d72c4154598ff0c971fbd03c7b42d725fe0a5254444ea"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_gb_holiday_negative_roi_reallocate_campaign_iroas.xlsx",
+    "report_filename": "202612_case_03_gb_holiday_negative_roi_reallocate_campaign_iroas_report.md",
+    "result_json_filename": "202612_case_03_gb_holiday_negative_roi_reallocate_campaign_iroas_result.json"
+  }
+}

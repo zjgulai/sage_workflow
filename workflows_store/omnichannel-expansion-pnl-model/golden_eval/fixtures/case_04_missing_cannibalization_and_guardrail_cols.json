@@ -1,0 +1,56 @@
+{
+  "case_id": "case_04_missing_cannibalization_and_guardrail_cols",
+  "description_zh": "负向门禁样例：缺失 cannibalization_rate、existing_channel_cm_rate 与 max_payback_months 3 项必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "Lumina Home Electronics",
+    "expansion_scope": "US-OMNI-INCOMPLETE",
+    "channel_unit_pnl_table": {
+      "file_id": "tbl_omni_pnl_c4_missing",
+      "format": "csv",
+      "filename": "202612_channel_unit_pnl_incomplete.csv",
+      "columns": [
+        "channel_code",
+        "market_code",
+        "projected_monthly_gmv_base",
+        "cogs_rate",
+        "commission_rate",
+        "fulfillment_rate",
+        "ad_spend_rate",
+        "fixed_monthly_opex_base",
+        "one_time_launch_capex_base"
+      ],
+      "rows": [
+        {
+          "channel_code": "TIKTOK-SHOP-US",
+          "market_code": "US",
+          "projected_monthly_gmv_base": "120000.00",
+          "cogs_rate": "0.32",
+          "commission_rate": "0.08",
+          "fulfillment_rate": "0.14",
+          "ad_spend_rate": "0.16",
+          "fixed_monthly_opex_base": "10000.00",
+          "one_time_launch_capex_base": "60000.00"
+        }
+      ]
+    },
+    "entry_guardrail_table": {
+      "file_id": "tbl_omni_grd_c4_missing",
+      "format": "csv",
+      "filename": "202612_entry_guardrails_incomplete.csv",
+      "columns": [
+        "channel_code",
+        "min_incremental_ebitda_base",
+        "compliance_ready"
+      ],
+      "rows": [
+        {
+          "channel_code": "TIKTOK-SHOP-US",
+          "min_incremental_ebitda_base": "10000.00",
+          "compliance_ready": true
+        }
+      ]
+    }
+  }
+}

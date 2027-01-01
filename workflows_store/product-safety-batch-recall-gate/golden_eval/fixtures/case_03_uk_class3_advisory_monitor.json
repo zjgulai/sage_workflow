@@ -1,0 +1,84 @@
+{
+  "case_id": "case_03_uk_class3_advisory_monitor",
+  "description_zh": "英欧站点 2 个智能小家电批次全部库存守恒（待核对 0 件）且强制通报触发数为 0，仅保留例行质量监测。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-11",
+    "brand_alias": "ThamesLine Kitchen Tech",
+    "regulatory_scope": "UKCA-AND-EU-GPSR",
+    "lot_trace_inventory_table": {
+      "file_id": "tbl_lot_c3",
+      "format": "csv",
+      "filename": "202611_uk_lot_trace_inventory.csv",
+      "columns": [
+        "lot_id",
+        "sku_code",
+        "channel_node",
+        "produced_units",
+        "shipped_to_buyer_units",
+        "warehouse_hold_units",
+        "unit_cogs_base",
+        "reverse_logistics_unit_base",
+        "disposal_unit_base",
+        "remediation_credit_unit_base"
+      ],
+      "rows": [
+        {
+          "lot_id": "LOT-26Q4-IC21",
+          "sku_code": "SKU-CB-711",
+          "channel_node": "Amazon UK",
+          "produced_units": 300,
+          "shipped_to_buyer_units": 120,
+          "warehouse_hold_units": 180,
+          "unit_cogs_base": "19.80",
+          "reverse_logistics_unit_base": "9.50",
+          "disposal_unit_base": "2.40",
+          "remediation_credit_unit_base": "10.00"
+        },
+        {
+          "lot_id": "LOT-26Q4-LD22",
+          "sku_code": "SKU-CB-714",
+          "channel_node": "Shopify DTC",
+          "produced_units": 250,
+          "shipped_to_buyer_units": 80,
+          "warehouse_hold_units": 170,
+          "unit_cogs_base": "12.60",
+          "reverse_logistics_unit_base": "7.25",
+          "disposal_unit_base": "1.80",
+          "remediation_credit_unit_base": "8.00"
+        }
+      ]
+    },
+    "safety_incident_severity_table": {
+      "file_id": "tbl_inc_c3",
+      "format": "csv",
+      "filename": "202611_uk_safety_incidents.csv",
+      "columns": [
+        "incident_id",
+        "lot_id",
+        "regulatory_regime",
+        "reported_incidents",
+        "injury_or_thermal_flag",
+        "mandatory_report_threshold"
+      ],
+      "rows": [
+        {
+          "incident_id": "INC-UK-7301",
+          "lot_id": "LOT-26Q4-IC21",
+          "regulatory_regime": "UKCA-OPSS",
+          "reported_incidents": 1,
+          "injury_or_thermal_flag": false,
+          "mandatory_report_threshold": 4
+        },
+        {
+          "incident_id": "INC-UK-7302",
+          "lot_id": "LOT-26Q4-LD22",
+          "regulatory_regime": "EU-GPSR",
+          "reported_incidents": 0,
+          "injury_or_thermal_flag": false,
+          "mandatory_report_threshold": 3
+        }
+      ]
+    }
+  }
+}

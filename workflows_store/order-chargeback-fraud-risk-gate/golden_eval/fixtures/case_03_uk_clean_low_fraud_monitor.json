@@ -1,0 +1,112 @@
+{
+  "case_id": "case_03_uk_clean_low_fraud_monitor",
+  "description_zh": "英国低风险复购客群：3 笔订单均无校验偏差且建议暂缓查验为 0 笔，最优阈值落于 85 分保持低误拒运行。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-11",
+    "brand_alias": "CrestWave Smart Gear",
+    "checkout_scope": "UK-SHOPIFY-RETURNING-COHORT",
+    "order_risk_signal_table": {
+      "file_id": "tbl_ord_c3",
+      "format": "csv",
+      "filename": "202611_uk_clean_order_signals.csv",
+      "columns": [
+        "order_ref",
+        "channel",
+        "order_amount_base",
+        "unit_margin_rate",
+        "avs_mismatch",
+        "cvv_mismatch",
+        "bin_ip_country_mismatch",
+        "velocity_24h_count",
+        "fraud_prob_rate",
+        "chargeback_fee_base"
+      ],
+      "rows": [
+        {
+          "order_ref": "ORD-CB-8301",
+          "channel": "Shopify DTC",
+          "order_amount_base": "180.00",
+          "unit_margin_rate": "0.45",
+          "avs_mismatch": false,
+          "cvv_mismatch": false,
+          "bin_ip_country_mismatch": false,
+          "velocity_24h_count": 1,
+          "fraud_prob_rate": "0.01",
+          "chargeback_fee_base": "15.00"
+        },
+        {
+          "order_ref": "ORD-CB-8302",
+          "channel": "Shopify DTC",
+          "order_amount_base": "220.00",
+          "unit_margin_rate": "0.42",
+          "avs_mismatch": false,
+          "cvv_mismatch": false,
+          "bin_ip_country_mismatch": false,
+          "velocity_24h_count": 1,
+          "fraud_prob_rate": "0.02",
+          "chargeback_fee_base": "15.00"
+        },
+        {
+          "order_ref": "ORD-CB-8303",
+          "channel": "Amazon US",
+          "order_amount_base": "150.00",
+          "unit_margin_rate": "0.48",
+          "avs_mismatch": false,
+          "cvv_mismatch": false,
+          "bin_ip_country_mismatch": false,
+          "velocity_24h_count": 0,
+          "fraud_prob_rate": "0.01",
+          "chargeback_fee_base": "15.00"
+        }
+      ]
+    },
+    "cutoff_threshold_table": {
+      "file_id": "tbl_cut_c3",
+      "format": "csv",
+      "filename": "202611_uk_clean_cutoff_frontier.csv",
+      "columns": [
+        "cutoff_score",
+        "blocked_fraud_orders",
+        "blocked_fraud_gmv_base",
+        "false_decline_orders",
+        "false_decline_margin_loss_base",
+        "escaped_fraud_orders",
+        "escaped_fraud_loss_base",
+        "escaped_cb_fees_base"
+      ],
+      "rows": [
+        {
+          "cutoff_score": 65,
+          "blocked_fraud_orders": 3,
+          "blocked_fraud_gmv_base": "540.00",
+          "false_decline_orders": 14,
+          "false_decline_margin_loss_base": "980.00",
+          "escaped_fraud_orders": 0,
+          "escaped_fraud_loss_base": "0.00",
+          "escaped_cb_fees_base": "0.00"
+        },
+        {
+          "cutoff_score": 75,
+          "blocked_fraud_orders": 3,
+          "blocked_fraud_gmv_base": "540.00",
+          "false_decline_orders": 6,
+          "false_decline_margin_loss_base": "420.00",
+          "escaped_fraud_orders": 1,
+          "escaped_fraud_loss_base": "165.00",
+          "escaped_cb_fees_base": "15.00"
+        },
+        {
+          "cutoff_score": 85,
+          "blocked_fraud_orders": 2,
+          "blocked_fraud_gmv_base": "360.00",
+          "false_decline_orders": 1,
+          "false_decline_margin_loss_base": "70.00",
+          "escaped_fraud_orders": 1,
+          "escaped_fraud_loss_base": "180.00",
+          "escaped_cb_fees_base": "15.00"
+        }
+      ]
+    }
+  }
+}

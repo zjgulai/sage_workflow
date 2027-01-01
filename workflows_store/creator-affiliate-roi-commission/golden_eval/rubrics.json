@@ -1,0 +1,90 @@
+{
+  "schema_version": "workflow_gt_criteria.v1",
+  "workflow_slug": "creator-affiliate-roi-commission",
+  "criteria": [
+    {
+      "criterion_id": "CRIT_CREATOR_ROI_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例达人收益测算闭合尾差必须严格为 0.00。",
+      "pointer": "/deterministic_outputs/kpis/creator_roi_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_US_ALL_AUTHENTIC",
+      "applies_to": [
+        "case_01_us_prime_day_scale_ready"
+      ],
+      "description_zh": "美国 Prime Day 样例全部 3 位达人必须通过真实性门禁。",
+      "pointer": "/deterministic_outputs/kpis/authentic_creator_count",
+      "operator": "eq",
+      "expected_value": 3
+    },
+    {
+      "criterion_id": "CRIT_DE_MIXED_TIER_BLOCK",
+      "applies_to": [
+        "case_02_de_bfcm_mixed_tiers_and_gate_block"
+      ],
+      "description_zh": "德国混合梯队样例真实性通过达人数必须为 2 位。",
+      "pointer": "/deterministic_outputs/kpis/authentic_creator_count",
+      "operator": "eq",
+      "expected_value": 2
+    },
+    {
+      "criterion_id": "CRIT_GB_ALL_PAUSE_TIER",
+      "applies_to": [
+        "case_03_gb_holiday_high_seeding_loss"
+      ],
+      "description_zh": "英国高寄样损耗样例全部达人必须归为 TIER_C_PAUSE。",
+      "pointer": "/deterministic_outputs/creator_roi_rows/*/portfolio_tier",
+      "operator": "all_eq",
+      "expected_value": "TIER_C_PAUSE"
+    },
+    {
+      "criterion_id": "CRIT_POSITIVE_QUOTA_CAPTURED",
+      "applies_to": "positive",
+      "description_zh": "正向案例必须正常扣减额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "captured"
+    },
+    {
+      "criterion_id": "CRIT_POSITIVE_BILLABLE_TRUE",
+      "applies_to": "positive",
+      "description_zh": "正向案例 billable 标记必须为 true。",
+      "pointer": "/settlement_accounting/billable",
+      "operator": "eq",
+      "expected_value": true
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ABSTAIN",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须输出 INDETERMINATE_MISSING_INPUT 拒答。",
+      "pointer": "/verdict",
+      "operator": "eq",
+      "expected_value": "INDETERMINATE_MISSING_INPUT"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_NULL_DET",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例 deterministic_outputs 必须为 null。",
+      "pointer": "/deterministic_outputs",
+      "operator": "is_null"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ZERO_CREDIT",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须零扣费释放额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "released_zero_credit"
+    },
+    {
+      "criterion_id": "CRIT_EVIDENCE_DIGEST",
+      "applies_to": "all",
+      "description_zh": "全部案例必须附带非空输入快照 SHA-256 摘要。",
+      "pointer": "/evidence_passport/input_snapshot_sha256",
+      "operator": "non_empty"
+    }
+  ]
+}

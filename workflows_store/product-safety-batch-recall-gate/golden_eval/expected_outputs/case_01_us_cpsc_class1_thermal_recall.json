@@ -1,0 +1,161 @@
+{
+  "schema_version": "product_safety_batch_recall_gate.output.v1",
+  "verdict": "CLASS_I_RECALL_CRITICAL_HOLD",
+  "headline_zh": "2026-10 追溯 3 个小家电生产批次（总产 2250 件、待核对 40 件），检出 2 起触发 US-CPSC 强制通报（含热安全高危分级），预估召回总成本 128793.00 USD，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "traced_lot_count": 3,
+      "total_produced_units": 2250,
+      "total_shipped_buyer_units": 1450,
+      "total_warehouse_hold_units": 760,
+      "total_unaccounted_units": 40,
+      "mandatory_filing_incident_count": 2,
+      "total_reverse_logistics_cost_base": "22561.00",
+      "total_inventory_writeoff_base": "72225.00",
+      "total_disposal_remediation_base": "34007.00",
+      "total_recall_cost_base": "128793.00",
+      "recall_cost_closure_delta": "0.00"
+    },
+    "recall_diff_pairs": [
+      {
+        "pair_label_zh": "受影响库存核销总额 vs 逆向回收物流总成本",
+        "left_amount": "72225.00",
+        "right_amount": "22561.00",
+        "delta_amount": "49664.00"
+      },
+      {
+        "pair_label_zh": "预估召回总成本 vs 销毁与买家补偿总额",
+        "left_amount": "128793.00",
+        "right_amount": "34007.00",
+        "delta_amount": "94786.00"
+      }
+    ],
+    "lot_recall_rows": [
+      {
+        "lot_id": "LOT-26Q3-AF01",
+        "sku_code": "SKU-CB-701",
+        "channel_node": "Amazon US",
+        "produced_units": 1200,
+        "shipped_to_buyer_units": 780,
+        "warehouse_hold_units": 390,
+        "unaccounted_units": 30,
+        "unit_cogs_base": "28.50",
+        "reverse_logistics_unit_base": "14.20",
+        "disposal_unit_base": "3.80",
+        "remediation_credit_unit_base": "20.00",
+        "reverse_logistics_cost_base": "11076.00",
+        "inventory_writeoff_cost_base": "34200.00",
+        "disposal_and_remediation_cost_base": "17082.00",
+        "lot_total_recall_cost_base": "62358.00",
+        "lot_disposition_zh": "紧急隔离与全渠道召回测算"
+      },
+      {
+        "lot_id": "LOT-26Q3-VC02",
+        "sku_code": "SKU-CB-702",
+        "channel_node": "Walmart Marketplace",
+        "produced_units": 600,
+        "shipped_to_buyer_units": 410,
+        "warehouse_hold_units": 180,
+        "unaccounted_units": 10,
+        "unit_cogs_base": "42.00",
+        "reverse_logistics_unit_base": "18.50",
+        "disposal_unit_base": "4.50",
+        "remediation_credit_unit_base": "25.00",
+        "reverse_logistics_cost_base": "7585.00",
+        "inventory_writeoff_cost_base": "25200.00",
+        "disposal_and_remediation_cost_base": "11060.00",
+        "lot_total_recall_cost_base": "43845.00",
+        "lot_disposition_zh": "强制通报范围暂扣复核"
+      },
+      {
+        "lot_id": "LOT-26Q3-AF03",
+        "sku_code": "SKU-CB-701",
+        "channel_node": "Shopify DTC",
+        "produced_units": 450,
+        "shipped_to_buyer_units": 260,
+        "warehouse_hold_units": 190,
+        "unaccounted_units": 0,
+        "unit_cogs_base": "28.50",
+        "reverse_logistics_unit_base": "15.00",
+        "disposal_unit_base": "3.50",
+        "remediation_credit_unit_base": "20.00",
+        "reverse_logistics_cost_base": "3900.00",
+        "inventory_writeoff_cost_base": "12825.00",
+        "disposal_and_remediation_cost_base": "5865.00",
+        "lot_total_recall_cost_base": "22590.00",
+        "lot_disposition_zh": "低风险例行质量监测"
+      }
+    ],
+    "incident_severity_rows": [
+      {
+        "incident_id": "INC-US-7101",
+        "lot_id": "LOT-26Q3-AF01",
+        "regulatory_regime": "US-CPSC",
+        "reported_incidents": 5,
+        "injury_or_thermal_flag": true,
+        "mandatory_report_threshold": 3,
+        "mandatory_filing_triggered": true,
+        "severity_tier": "CLASS_I_CRITICAL",
+        "filing_status_zh": "触发强制通报"
+      },
+      {
+        "incident_id": "INC-US-7102",
+        "lot_id": "LOT-26Q3-VC02",
+        "regulatory_regime": "US-CPSC",
+        "reported_incidents": 4,
+        "injury_or_thermal_flag": false,
+        "mandatory_report_threshold": 3,
+        "mandatory_filing_triggered": true,
+        "severity_tier": "CLASS_II_MANDATORY",
+        "filing_status_zh": "触发强制通报"
+      },
+      {
+        "incident_id": "INC-US-7103",
+        "lot_id": "LOT-26Q3-AF03",
+        "regulatory_regime": "US-CPSC",
+        "reported_incidents": 1,
+        "injury_or_thermal_flag": false,
+        "mandatory_report_threshold": 3,
+        "mandatory_filing_triggered": false,
+        "severity_tier": "CLASS_III_ADVISORY",
+        "filing_status_zh": "例行质量观测"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "针对触发热安全异常的 LOT-26Q3-AF01（SKU-CB-701 智能空气炸锅温控熔断器批次），先由法务与品控团队线下核验 CPSC 通报底稿及 30 件待核对库存去向，全批次预估成本 62358.00 USD。",
+        "owner_role_zh": "商品安全合规负责人",
+        "expected_impact_base": "62358.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "针对达标强制通报阈值的 LOT-26Q3-VC02（SKU-CB-702 无线吸尘器电源线批次），整理电池保护板与线材绝缘抽检报告供合规团队复核，测算召回成本 43845.00 USD。",
+        "owner_role_zh": "供应链品控主管",
+        "expected_impact_base": "43845.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "问题批次追溯 3 个（生产总计 2250 件、待核对 40 件）、安全事件分级 3 条（法规范围 US-CPSC-APPLIANCE）",
+    "period_window": "2026-10",
+    "methodology_zh": "按批次核对生产、已售发件与仓内暂扣库存守恒并识别待核对缺口；结合热安全异常标志与强制通报阈值判定三级严重度，采用确定性十进制算子汇总逆向回收、库存核销及销毁补偿总成本。",
+    "data_completeness_zh": "lot_trace_inventory_table 与 safety_incident_severity_table 必填列完整，批次成本合计与分项总计闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读安全合规评估与召回成本测算（不含外部审批提交与状态写入），不自动向 CPSC 或平台发送申报、不改动商品上架及库存锁定状态。",
+    "input_snapshot_sha256": "b56cc719dcd59ff21cf2413aafe886a5185cf1ec29892864167c6c130533ffa0"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_us_cpsc_class1_thermal_recall_recall_cost.xlsx",
+    "report_filename": "202610_case_01_us_cpsc_class1_thermal_recall_safety_report.md",
+    "result_json_filename": "202610_case_01_us_cpsc_class1_thermal_recall_safety_result.json"
+  }
+}

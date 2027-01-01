@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "brand-ip-contract-dispute-audit",
+  "cases": [
+    {
+      "case_id": "case_01_us_patent_escrow_and_redline_breach",
+      "kind": "positive",
+      "expected_verdict": "REDLINE_BREACH_AND_HIGH_IP_EXPOSURE",
+      "fixture_file": "fixtures/case_01_us_patent_escrow_and_redline_breach.json",
+      "expected_output_file": "expected_outputs/case_01_us_patent_escrow_and_redline_breach.json",
+      "description_zh": "美国站 2 项合同条款触发红线越界（CL-US-101 责任上限超标准 100000.00 USD，CL-US-102 签字授权与管辖均未通过），叠加 3 起专利/商标争议毛敞口 150500.00 USD、保险抵扣 40000.00 USD、净敞口 110500.00 USD。"
+    },
+    {
+      "case_id": "case_02_eu_venue_defect_and_insured_dispute",
+      "kind": "positive",
+      "expected_verdict": "PARTIAL_VENUE_DEFECT_INSURED_EXPOSURE",
+      "fixture_file": "fixtures/case_02_eu_venue_defect_and_insured_dispute.json",
+      "expected_output_file": "expected_outputs/case_02_eu_venue_defect_and_insured_dispute.json",
+      "description_zh": "欧洲主体 1 项条款管辖地不符合标准（CL-EU-201），2 起知产争议毛敞口 26500.00 EUR 中保险覆盖 15000.00 EUR（其中 IPD-EU-302 全额覆盖），净敞口收窄至 11500.00 EUR。"
+    },
+    {
+      "case_id": "case_03_uk_clean_redlines_zero_net_exposure",
+      "kind": "positive",
+      "expected_verdict": "CONTRACTS_CLEAN_LOW_EXPOSURE",
+      "fixture_file": "fixtures/case_03_uk_clean_redlines_zero_net_exposure.json",
+      "expected_output_file": "expected_outputs/case_03_uk_clean_redlines_zero_net_exposure.json",
+      "description_zh": "英国主体 2 项商业合同条款均处于责任上限红线内且授权管辖双合规，历史知产抗辩费用 2200.00 GBP 由保险全额覆盖，净敞口 0.00 GBP。"
+    },
+    {
+      "case_id": "case_04_missing_redline_and_escrow_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_redline_and_escrow_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_redline_and_escrow_cols.json",
+      "description_zh": "负向门禁样例：contract_redline_table 缺失 jurisdiction_acceptable 与 standard_liability_cap_base，ip_dispute_exposure_table 缺失 frozen_escrow_base，触发拒答并零扣费释放。"
+    }
+  ]
+}

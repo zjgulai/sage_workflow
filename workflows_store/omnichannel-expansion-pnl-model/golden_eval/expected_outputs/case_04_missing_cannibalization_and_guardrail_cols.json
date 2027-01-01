@@ -1,0 +1,31 @@
+{
+  "schema_version": "omnichannel_expansion_pnl_model.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "渠道单店盈利表与准入门禁表缺失 3 项必填列，已中止盈利测算并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "channel_unit_pnl_table.cannibalization_rate",
+    "channel_unit_pnl_table.existing_channel_cm_rate",
+    "entry_guardrail_table.max_payback_months"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "候选平台 1 个、门禁规则 1 条（缺失 3 项必填列，未执行算子）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁校验渠道单店盈利表与准入门禁表全部必填列，缺少蚕食系数、存量渠道毛利率或最大回本周期时立即阻断测算。",
+    "data_completeness_zh": "缺失 channel_unit_pnl_table.cannibalization_rate、channel_unit_pnl_table.existing_channel_cm_rate 与 entry_guardrail_table.max_payback_months。",
+    "abstention_boundaries_zh": "存量蚕食假设或回本周期阈值缺失时严禁凭经验估算，本次运行零扣费终止。",
+    "input_snapshot_sha256": "e9d2a0abeeb971f8f3c179ebca94fcd2e0be79f056743b930634a428da2aaf94"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_expansion_template.xlsx",
+    "report_filename": "202612_missing_input_expansion_abstention_report.md",
+    "result_json_filename": "202612_missing_input_expansion_abstention_result.json"
+  }
+}

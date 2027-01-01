@@ -1,0 +1,31 @@
+{
+  "schema_version": "brand_ip_contract_dispute_audit.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "合同红线表与侵权争议表合计缺失 3 项必填列，已中止合同红线比对与净敞口测算并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "contract_redline_table.jurisdiction_acceptable",
+    "contract_redline_table.standard_liability_cap_base",
+    "ip_dispute_exposure_table.frozen_escrow_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "合同条款 1 项、侵权争议 1 起（缺少 3 项必填列，未执行算子）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁校验合同红线表与侵权争议表必填列，缺失标准上限、管辖判定或托管冻结额时立即阻断全部核算。",
+    "data_completeness_zh": "缺失 contract_redline_table.jurisdiction_acceptable、contract_redline_table.standard_liability_cap_base 与 ip_dispute_exposure_table.frozen_escrow_base。",
+    "abstention_boundaries_zh": "企业标准责任上限、管辖矩阵或托管冻结额缺失时严禁假设法律敞口，本次运行零扣费终止。",
+    "input_snapshot_sha256": "b8eef057ce59d67f16ac45a0d63be84cabc84ec4b0567daa61cc3469535e6a74"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_contract_ip_template.xlsx",
+    "report_filename": "202612_missing_input_contract_ip_abstention_report.md",
+    "result_json_filename": "202612_missing_input_contract_ip_abstention_result.json"
+  }
+}

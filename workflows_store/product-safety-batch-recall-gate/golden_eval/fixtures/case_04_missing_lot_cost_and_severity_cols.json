@@ -1,0 +1,58 @@
+{
+  "case_id": "case_04_missing_lot_cost_and_severity_cols",
+  "description_zh": "负向门禁样例：缺失 disposal_unit_base、reverse_logistics_unit_base 与 injury_or_thermal_flag 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "NorthPeak Home Appliances",
+    "regulatory_scope": "US-CPSC-APPLIANCE",
+    "lot_trace_inventory_table": {
+      "file_id": "tbl_lot_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_lot_incomplete.csv",
+      "columns": [
+        "lot_id",
+        "sku_code",
+        "channel_node",
+        "produced_units",
+        "shipped_to_buyer_units",
+        "warehouse_hold_units",
+        "unit_cogs_base",
+        "remediation_credit_unit_base"
+      ],
+      "rows": [
+        {
+          "lot_id": "LOT-26Q4-MS99",
+          "sku_code": "SKU-CB-701",
+          "channel_node": "Amazon US",
+          "produced_units": 500,
+          "shipped_to_buyer_units": 200,
+          "warehouse_hold_units": 300,
+          "unit_cogs_base": "28.50",
+          "remediation_credit_unit_base": "20.00"
+        }
+      ]
+    },
+    "safety_incident_severity_table": {
+      "file_id": "tbl_inc_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_incidents_incomplete.csv",
+      "columns": [
+        "incident_id",
+        "lot_id",
+        "regulatory_regime",
+        "reported_incidents",
+        "mandatory_report_threshold"
+      ],
+      "rows": [
+        {
+          "incident_id": "INC-US-7901",
+          "lot_id": "LOT-26Q4-MS99",
+          "regulatory_regime": "US-CPSC",
+          "reported_incidents": 2,
+          "mandatory_report_threshold": 3
+        }
+      ]
+    }
+  }
+}

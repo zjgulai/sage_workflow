@@ -1,0 +1,58 @@
+{
+  "case_id": "case_04_missing_rebate_wacc_and_credit_cols",
+  "description_zh": "负向门禁样例：缺失 annual_wacc_rate、tier_rebate_rate 与 credit_insured 3 项必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "Lumina Home Electronics",
+    "retail_region_scope": "US-BIGBOX-INCOMPLETE",
+    "ka_quote_tier_table": {
+      "file_id": "tbl_ka_q_c4_missing",
+      "format": "csv",
+      "filename": "202612_ka_quote_incomplete.csv",
+      "columns": [
+        "quote_line_id",
+        "ka_account_code",
+        "sku_code",
+        "order_units",
+        "list_wholesale_unit_base",
+        "unit_cogs_base",
+        "mdf_coop_rate",
+        "chargeback_allowance_rate",
+        "payment_term_days",
+        "min_pocket_margin_pct"
+      ],
+      "rows": [
+        {
+          "quote_line_id": "QL-US-901",
+          "ka_account_code": "KA-US-WMT01",
+          "sku_code": "SKU-CB-201",
+          "order_units": 1000,
+          "list_wholesale_unit_base": "65.00",
+          "unit_cogs_base": "34.00",
+          "mdf_coop_rate": "0.03",
+          "chargeback_allowance_rate": "0.015",
+          "payment_term_days": 60,
+          "min_pocket_margin_pct": "30.00"
+        }
+      ]
+    },
+    "ka_credit_guardrail_table": {
+      "file_id": "tbl_ka_c_c4_missing",
+      "format": "csv",
+      "filename": "202612_ka_credit_incomplete.csv",
+      "columns": [
+        "ka_account_code",
+        "credit_limit_base",
+        "existing_ar_base"
+      ],
+      "rows": [
+        {
+          "ka_account_code": "KA-US-WMT01",
+          "credit_limit_base": "500000.00",
+          "existing_ar_base": "200000.00"
+        }
+      ]
+    }
+  }
+}

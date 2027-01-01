@@ -1,0 +1,54 @@
+{
+  "case_id": "case_04_missing_redline_and_escrow_cols",
+  "description_zh": "负向门禁样例：contract_redline_table 缺失 jurisdiction_acceptable 与 standard_liability_cap_base，ip_dispute_exposure_table 缺失 frozen_escrow_base，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "Northstar Smart Home",
+    "legal_entity_scope": "US-DELAWARE-LLC",
+    "contract_redline_table": {
+      "file_id": "tbl_cr_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_contract_redlines_incomplete.csv",
+      "columns": [
+        "clause_id",
+        "counterparty_code",
+        "clause_topic",
+        "counterparty_liability_cap_base",
+        "signatory_authorized"
+      ],
+      "rows": [
+        {
+          "clause_id": "CL-US-901",
+          "counterparty_code": "CP-DIST-WEST",
+          "clause_topic": "IP_INDEMNITY_CAP",
+          "counterparty_liability_cap_base": "200000.00",
+          "signatory_authorized": true
+        }
+      ]
+    },
+    "ip_dispute_exposure_table": {
+      "file_id": "tbl_ip_c4_missing",
+      "format": "csv",
+      "filename": "202612_us_ip_disputes_incomplete.csv",
+      "columns": [
+        "dispute_id",
+        "sku_code",
+        "ip_right_type",
+        "estimated_settlement_base",
+        "defense_legal_fee_base",
+        "insurance_recovery_base"
+      ],
+      "rows": [
+        {
+          "dispute_id": "IPD-US-901",
+          "sku_code": "SKU-CB-701",
+          "ip_right_type": "UTILITY_PATENT",
+          "estimated_settlement_base": "20000.00",
+          "defense_legal_fee_base": "8000.00",
+          "insurance_recovery_base": "10000.00"
+        }
+      ]
+    }
+  }
+}

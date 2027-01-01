@@ -1,0 +1,162 @@
+{
+  "schema_version": "order_chargeback_fraud_risk_gate.output.v1",
+  "verdict": "LOW_FRAUD_BASELINE_MONITOR",
+  "headline_zh": "2026-11 评估 3 笔低风险复购订单（总金额 550.00 GBP），建议暂缓查验 0 笔，组合期望净收益 233.72 GBP，最优阈值 85 分，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_order_count": 3,
+      "advisory_hold_order_count": 0,
+      "total_order_gmv_base": "550.00",
+      "total_expected_cb_loss_base": "8.30",
+      "total_expected_good_margin_base": "242.02",
+      "total_net_expected_value_base": "233.72",
+      "optimal_cutoff_score": 85,
+      "optimal_cutoff_total_cost_base": "265.00",
+      "fraud_cutoff_closure_delta": "0.00"
+    },
+    "fraud_diff_pairs": [
+      {
+        "pair_label_zh": "期望正常订单毛利 vs 期望拒付总损失",
+        "left_amount": "242.02",
+        "right_amount": "8.30",
+        "delta_amount": "233.72"
+      },
+      {
+        "pair_label_zh": "最高损失候选阈值 vs 最优阈值综合损失",
+        "left_amount": "980.00",
+        "right_amount": "265.00",
+        "delta_amount": "715.00"
+      }
+    ],
+    "order_risk_rows": [
+      {
+        "order_ref": "ORD-CB-8301",
+        "channel": "Shopify DTC",
+        "order_amount_base": "180.00",
+        "unit_margin_rate": "0.45",
+        "avs_mismatch": false,
+        "cvv_mismatch": false,
+        "bin_ip_country_mismatch": false,
+        "velocity_24h_count": 1,
+        "fraud_prob_rate": "0.01",
+        "chargeback_fee_base": "15.00",
+        "risk_signal_score": 5,
+        "expected_chargeback_loss_base": "1.95",
+        "expected_good_margin_base": "80.19",
+        "net_expected_order_value_base": "78.24",
+        "recommend_hold_advisory": false,
+        "hold_advisory_zh": "低风险放行参考"
+      },
+      {
+        "order_ref": "ORD-CB-8302",
+        "channel": "Shopify DTC",
+        "order_amount_base": "220.00",
+        "unit_margin_rate": "0.42",
+        "avs_mismatch": false,
+        "cvv_mismatch": false,
+        "bin_ip_country_mismatch": false,
+        "velocity_24h_count": 1,
+        "fraud_prob_rate": "0.02",
+        "chargeback_fee_base": "15.00",
+        "risk_signal_score": 5,
+        "expected_chargeback_loss_base": "4.70",
+        "expected_good_margin_base": "90.55",
+        "net_expected_order_value_base": "85.85",
+        "recommend_hold_advisory": false,
+        "hold_advisory_zh": "低风险放行参考"
+      },
+      {
+        "order_ref": "ORD-CB-8303",
+        "channel": "Amazon US",
+        "order_amount_base": "150.00",
+        "unit_margin_rate": "0.48",
+        "avs_mismatch": false,
+        "cvv_mismatch": false,
+        "bin_ip_country_mismatch": false,
+        "velocity_24h_count": 0,
+        "fraud_prob_rate": "0.01",
+        "chargeback_fee_base": "15.00",
+        "risk_signal_score": 0,
+        "expected_chargeback_loss_base": "1.65",
+        "expected_good_margin_base": "71.28",
+        "net_expected_order_value_base": "69.63",
+        "recommend_hold_advisory": false,
+        "hold_advisory_zh": "低风险放行参考"
+      }
+    ],
+    "cutoff_frontier_rows": [
+      {
+        "cutoff_score": 65,
+        "cutoff_label_zh": "阈值 65 分",
+        "blocked_fraud_orders": 3,
+        "blocked_fraud_gmv_base": "540.00",
+        "false_decline_orders": 14,
+        "false_decline_margin_loss_base": "980.00",
+        "escaped_fraud_orders": 0,
+        "escaped_fraud_loss_base": "0.00",
+        "escaped_cb_fees_base": "0.00",
+        "total_fraud_and_decline_cost_base": "980.00",
+        "is_optimal_cutoff": false,
+        "frontier_tag_zh": "候选阈值"
+      },
+      {
+        "cutoff_score": 75,
+        "cutoff_label_zh": "阈值 75 分",
+        "blocked_fraud_orders": 3,
+        "blocked_fraud_gmv_base": "540.00",
+        "false_decline_orders": 6,
+        "false_decline_margin_loss_base": "420.00",
+        "escaped_fraud_orders": 1,
+        "escaped_fraud_loss_base": "165.00",
+        "escaped_cb_fees_base": "15.00",
+        "total_fraud_and_decline_cost_base": "600.00",
+        "is_optimal_cutoff": false,
+        "frontier_tag_zh": "候选阈值"
+      },
+      {
+        "cutoff_score": 85,
+        "cutoff_label_zh": "阈值 85 分",
+        "blocked_fraud_orders": 2,
+        "blocked_fraud_gmv_base": "360.00",
+        "false_decline_orders": 1,
+        "false_decline_margin_loss_base": "70.00",
+        "escaped_fraud_orders": 1,
+        "escaped_fraud_loss_base": "180.00",
+        "escaped_cb_fees_base": "15.00",
+        "total_fraud_and_decline_cost_base": "265.00",
+        "is_optimal_cutoff": true,
+        "frontier_tag_zh": "利润最优阈值"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "本期评估订单全部为正期望净收益（建议暂缓查验 0 笔），最优阈值位于 85 分，维持宽松低误拒基线并按周监测拒付率即可。",
+        "owner_role_zh": "支付风控专员",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "评分订单 3 笔（建议暂缓查验 0 笔）、阈值前沿 3 档（结账范围 UK-SHOPIFY-RETURNING-COHORT）",
+    "period_window": "2026-11",
+    "methodology_zh": "在低欺诈率复购客群下验证 AVS/CVV/发卡行国家一致性与单笔正期望净收益，并核实高阈值档位对降低好单误拒毛利损的收益。",
+    "data_completeness_zh": "order_risk_signal_table 与 cutoff_threshold_table 必填列完整，反欺诈评分与前沿成本闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读反欺诈评分与拒付风控测算（不含外部复核工单提交与交易状态写入），仅作常规风控基线观测参考。",
+    "input_snapshot_sha256": "fbddcd4b85c8a4e2e717b76910f523323218bf4c7fcfb146a8f94c5a3b18f5bc"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_03_uk_clean_low_fraud_monitor_fraud_cutoff.xlsx",
+    "report_filename": "202611_case_03_uk_clean_low_fraud_monitor_fraud_report.md",
+    "result_json_filename": "202611_case_03_uk_clean_low_fraud_monitor_fraud_result.json"
+  }
+}

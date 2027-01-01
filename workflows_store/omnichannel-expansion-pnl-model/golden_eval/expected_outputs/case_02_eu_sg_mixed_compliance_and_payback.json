@@ -1,0 +1,143 @@
+{
+  "schema_version": "omnichannel_expansion_pnl_model.output.v1",
+  "verdict": "EXPANSION_MIXED_GATED",
+  "headline_zh": "2026-11 评估 3 个候选新平台（预估月度 GMV 273000.00 EUR），通过准入门禁 1 个，合计增量月度 EBITDA 41004.00 EUR，开站投入 166000.00 EUR，模型闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "evaluated_channel_count": 3,
+      "approved_entry_channel_count": 1,
+      "total_projected_monthly_gmv_base": "273000.00",
+      "total_channel_cm_base": "72460.00",
+      "total_cannibalization_drag_base": "9056.00",
+      "total_fixed_opex_base": "22400.00",
+      "total_incremental_ebitda_base": "41004.00",
+      "total_launch_capex_base": "166000.00",
+      "expansion_pnl_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "候选渠道贡献毛利总额",
+        "amount_base": "72460.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "存量渠道蚕食毛利拖累",
+        "amount_base": "-9056.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "新渠道月度固定运营费用",
+        "amount_base": "-22400.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "全渠道增量月度 EBITDA",
+        "amount_base": "41004.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "expansion_diff_pairs": [
+      {
+        "pair_label_zh": "渠道贡献毛利总额 vs 增量月度 EBITDA",
+        "left_amount": "72460.00",
+        "right_amount": "41004.00",
+        "delta_amount": "31456.00"
+      },
+      {
+        "pair_label_zh": "一次性开站 CapEx vs 增量月度 EBITDA",
+        "left_amount": "166000.00",
+        "right_amount": "41004.00",
+        "delta_amount": "124996.00"
+      }
+    ],
+    "channel_pnl_rows": [
+      {
+        "channel_code": "AMAZON-DE-EU",
+        "market_code": "DE",
+        "projected_monthly_gmv_base": "130000.00",
+        "take_rate_pct": "41.00",
+        "channel_contribution_margin_base": "37700.00",
+        "cannibalization_margin_drag_base": "4160.00",
+        "fixed_monthly_opex_base": "8500.00",
+        "incremental_monthly_ebitda_base": "25040.00",
+        "one_time_launch_capex_base": "72000.00",
+        "payback_months": "2.88",
+        "min_incremental_ebitda_base": "15000.00",
+        "max_payback_months": "6.00",
+        "compliance_ready": true,
+        "entry_gate_passed": true,
+        "entry_decision_zh": "达标准入"
+      },
+      {
+        "channel_code": "AMAZON-GB-UK",
+        "market_code": "GB",
+        "projected_monthly_gmv_base": "95000.00",
+        "take_rate_pct": "41.00",
+        "channel_contribution_margin_base": "26600.00",
+        "cannibalization_margin_drag_base": "2736.00",
+        "fixed_monthly_opex_base": "6400.00",
+        "incremental_monthly_ebitda_base": "17464.00",
+        "one_time_launch_capex_base": "54000.00",
+        "payback_months": "3.09",
+        "min_incremental_ebitda_base": "10000.00",
+        "max_payback_months": "6.00",
+        "compliance_ready": false,
+        "entry_gate_passed": false,
+        "entry_decision_zh": "合规未就绪"
+      },
+      {
+        "channel_code": "SHOPEE-SG-SEA",
+        "market_code": "SG",
+        "projected_monthly_gmv_base": "48000.00",
+        "take_rate_pct": "47.00",
+        "channel_contribution_margin_base": "8160.00",
+        "cannibalization_margin_drag_base": "2160.00",
+        "fixed_monthly_opex_base": "7500.00",
+        "incremental_monthly_ebitda_base": "-1500.00",
+        "one_time_launch_capex_base": "40000.00",
+        "payback_months": "999.00",
+        "min_incremental_ebitda_base": "5000.00",
+        "max_payback_months": "8.00",
+        "compliance_ready": true,
+        "entry_gate_passed": false,
+        "entry_decision_zh": "增量亏损阻断"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "AMAZON-DE-EU 合规就绪且回本周期 2.88 个月达标，可纳入首批线下试点排期；同步冻结 SHOPEE-SG-SEA 亏损投入（月度增量 EBITDA -1500.00 EUR）。",
+        "owner_role_zh": "区域拓展总监",
+        "expected_impact_base": "25040.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "AMAZON-GB-UK 财务模型达标但 compliance_ready 为否，需补齐英国 VAT 与包装回收合规证照后再解锁准入（潜在月度增量 EBITDA 17464.00 EUR）。",
+        "owner_role_zh": "合规准入专员",
+        "expected_impact_base": "17464.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "候选扩张平台 3 个、准入门禁规则 3 条（范围 EU-UK-SEA-EXPANSION）",
+    "period_window": "2026-11",
+    "methodology_zh": "基于确定性十进制算子逐平台核算综合费率、渠道贡献毛利、存量蚕食拖累与增量月度 EBITDA，按开站投入计算回本周期并执行合规及阈值门禁校验，确保瀑布桥接闭合尾差为 0.00。",
+    "data_completeness_zh": "channel_unit_pnl_table 与 entry_guardrail_table 必填列完整且 channel_code 逐行一致，盈利瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告仅输出纯只读盈利测算与准入门禁底稿，不自动触发平台入驻签约、预算划拨或任何外部系统写入操作。",
+    "input_snapshot_sha256": "f749cdca55ec29b0773ad64f868eaf190fd50648a2163f6b5eeacaa02e7c13b3"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_eu_sg_mixed_compliance_and_payback_expansion_pnl.xlsx",
+    "report_filename": "202611_case_02_eu_sg_mixed_compliance_and_payback_expansion_report.md",
+    "result_json_filename": "202611_case_02_eu_sg_mixed_compliance_and_payback_expansion_result.json"
+  }
+}

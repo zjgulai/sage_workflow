@@ -1,0 +1,31 @@
+{
+  "schema_version": "order_chargeback_fraud_risk_gate.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "订单风险信号表与阈值前沿表缺失 3 项必填列（escaped_cb_fees_base、avs_mismatch、fraud_prob_rate），已中止风控测算并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "cutoff_threshold_table.escaped_cb_fees_base",
+    "order_risk_signal_table.avs_mismatch",
+    "order_risk_signal_table.fraud_prob_rate"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "订单信号 1 笔、阈值档位 1 档（缺少 3 项必填列，未执行算子）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁校验订单风险信号表与阈值前沿表全部必填列，缺少 AVS 标志、欺诈概率或拒付手续费列时立即阻断评分与阈值求解。",
+    "data_completeness_zh": "缺失 cutoff_threshold_table.escaped_cb_fees_base、order_risk_signal_table.avs_mismatch 与 order_risk_signal_table.fraud_prob_rate。",
+    "abstention_boundaries_zh": "风险信号或拒付费用列缺失时严禁补猜概率参数，本次纯只读反欺诈风控测算已零扣费终止。",
+    "input_snapshot_sha256": "41804691310865f533fc1b767213278deff10e186ca1359b2d5ce46dd7053ebe"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_fraud_template.xlsx",
+    "report_filename": "202612_missing_input_fraud_abstention_report.md",
+    "result_json_filename": "202612_missing_input_fraud_abstention_result.json"
+  }
+}

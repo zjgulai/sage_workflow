@@ -1,0 +1,126 @@
+{
+  "schema_version": "product_safety_batch_recall_gate.output.v1",
+  "verdict": "CLASS_III_ADVISORY_MONITOR_ONLY",
+  "headline_zh": "2026-11 追溯 2 个英欧批次（总产 550 件、待核对 0 件），强制通报触发数为 0（全为三级观测级别），情景参考召回总成本 13388.00 GBP，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "traced_lot_count": 2,
+      "total_produced_units": 550,
+      "total_shipped_buyer_units": 200,
+      "total_warehouse_hold_units": 350,
+      "total_unaccounted_units": 0,
+      "mandatory_filing_incident_count": 0,
+      "total_reverse_logistics_cost_base": "1720.00",
+      "total_inventory_writeoff_base": "9090.00",
+      "total_disposal_remediation_base": "2578.00",
+      "total_recall_cost_base": "13388.00",
+      "recall_cost_closure_delta": "0.00"
+    },
+    "recall_diff_pairs": [
+      {
+        "pair_label_zh": "受影响库存核销总额 vs 逆向回收物流总成本",
+        "left_amount": "9090.00",
+        "right_amount": "1720.00",
+        "delta_amount": "7370.00"
+      },
+      {
+        "pair_label_zh": "预估召回总成本 vs 销毁与买家补偿总额",
+        "left_amount": "13388.00",
+        "right_amount": "2578.00",
+        "delta_amount": "10810.00"
+      }
+    ],
+    "lot_recall_rows": [
+      {
+        "lot_id": "LOT-26Q4-IC21",
+        "sku_code": "SKU-CB-711",
+        "channel_node": "Amazon UK",
+        "produced_units": 300,
+        "shipped_to_buyer_units": 120,
+        "warehouse_hold_units": 180,
+        "unaccounted_units": 0,
+        "unit_cogs_base": "19.80",
+        "reverse_logistics_unit_base": "9.50",
+        "disposal_unit_base": "2.40",
+        "remediation_credit_unit_base": "10.00",
+        "reverse_logistics_cost_base": "1140.00",
+        "inventory_writeoff_cost_base": "5940.00",
+        "disposal_and_remediation_cost_base": "1632.00",
+        "lot_total_recall_cost_base": "8712.00",
+        "lot_disposition_zh": "低风险例行质量监测"
+      },
+      {
+        "lot_id": "LOT-26Q4-LD22",
+        "sku_code": "SKU-CB-714",
+        "channel_node": "Shopify DTC",
+        "produced_units": 250,
+        "shipped_to_buyer_units": 80,
+        "warehouse_hold_units": 170,
+        "unaccounted_units": 0,
+        "unit_cogs_base": "12.60",
+        "reverse_logistics_unit_base": "7.25",
+        "disposal_unit_base": "1.80",
+        "remediation_credit_unit_base": "8.00",
+        "reverse_logistics_cost_base": "580.00",
+        "inventory_writeoff_cost_base": "3150.00",
+        "disposal_and_remediation_cost_base": "946.00",
+        "lot_total_recall_cost_base": "4676.00",
+        "lot_disposition_zh": "低风险例行质量监测"
+      }
+    ],
+    "incident_severity_rows": [
+      {
+        "incident_id": "INC-UK-7301",
+        "lot_id": "LOT-26Q4-IC21",
+        "regulatory_regime": "UKCA-OPSS",
+        "reported_incidents": 1,
+        "injury_or_thermal_flag": false,
+        "mandatory_report_threshold": 4,
+        "mandatory_filing_triggered": false,
+        "severity_tier": "CLASS_III_ADVISORY",
+        "filing_status_zh": "例行质量观测"
+      },
+      {
+        "incident_id": "INC-UK-7302",
+        "lot_id": "LOT-26Q4-LD22",
+        "regulatory_regime": "EU-GPSR",
+        "reported_incidents": 0,
+        "injury_or_thermal_flag": false,
+        "mandatory_report_threshold": 3,
+        "mandatory_filing_triggered": false,
+        "severity_tier": "CLASS_III_ADVISORY",
+        "filing_status_zh": "例行质量观测"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "两批次小家电均未触发强制通报且库存去向完全守恒（待核对 0 件），建议保留常规客诉监测台账并按月复盘。",
+        "owner_role_zh": "质量保证工程师",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "问题批次追溯 2 个（生产总计 550 件、待核对 0 件）、安全事件分级 2 条（法规范围 UKCA-AND-EU-GPSR）",
+    "period_window": "2026-11",
+    "methodology_zh": "核对生产批次全量库存去向守恒并对照 UKCA-OPSS 与 EU-GPSR 强制通报阈值，输出低风险情景参考成本基线。",
+    "data_completeness_zh": "lot_trace_inventory_table 与 safety_incident_severity_table 必填列完整，批次守恒且闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读安全合规评估与召回成本测算（不含外部审批提交与状态写入），仅作常规质量监控基线参考。",
+    "input_snapshot_sha256": "b6c953873c3365a8336e11c8f60ce901d7f8fe4ff2122fc97148928e204dbf46"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_03_uk_class3_advisory_monitor_recall_cost.xlsx",
+    "report_filename": "202611_case_03_uk_class3_advisory_monitor_safety_report.md",
+    "result_json_filename": "202611_case_03_uk_class3_advisory_monitor_safety_result.json"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "case_id": "case_03_uk_healthy_buffer_monitor_only",
+  "description_zh": "英国 2 家核心店铺全部绩效指标与 AHR 远高于停用底线，潜在受限资金 0.00 GBP 且历史低级别提醒证据 100% 齐备，维持例行只读监测。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-12",
+    "brand_alias": "Thames Home Electronics",
+    "account_group_scope": "UK-CORE-STORES",
+    "account_metrics_table": {
+      "file_id": "tbl_ah_c3",
+      "format": "csv",
+      "filename": "202612_uk_account_metrics.csv",
+      "columns": [
+        "store_code",
+        "marketplace",
+        "total_orders",
+        "defect_orders",
+        "late_ship_orders",
+        "valid_tracking_orders",
+        "odr_limit_pct",
+        "lsr_limit_pct",
+        "vtr_min_pct",
+        "ahr_score",
+        "ahr_deactivation_floor"
+      ],
+      "rows": [
+        {
+          "store_code": "STR-UK-AMZ-01",
+          "marketplace": "Amazon UK",
+          "total_orders": 1500,
+          "defect_orders": 6,
+          "late_ship_orders": 21,
+          "valid_tracking_orders": 1479,
+          "odr_limit_pct": "1.00",
+          "lsr_limit_pct": "4.00",
+          "vtr_min_pct": "95.00",
+          "ahr_score": 312,
+          "ahr_deactivation_floor": 200
+        },
+        {
+          "store_code": "STR-UK-WMT-02",
+          "marketplace": "Walmart Marketplace",
+          "total_orders": 1000,
+          "defect_orders": 3,
+          "late_ship_orders": 12,
+          "valid_tracking_orders": 990,
+          "odr_limit_pct": "1.00",
+          "lsr_limit_pct": "4.00",
+          "vtr_min_pct": "95.00",
+          "ahr_score": 288,
+          "ahr_deactivation_floor": 200
+        }
+      ]
+    },
+    "policy_violation_poa_table": {
+      "file_id": "tbl_poa_c3",
+      "format": "csv",
+      "filename": "202612_uk_policy_violations.csv",
+      "columns": [
+        "violation_id",
+        "store_code",
+        "policy_category",
+        "severity_points",
+        "at_risk_funds_base",
+        "required_evidence_items",
+        "verified_evidence_items"
+      ],
+      "rows": [
+        {
+          "violation_id": "VIO-UK-301",
+          "store_code": "STR-UK-AMZ-01",
+          "policy_category": "MINOR_CONTENT_CLARIFICATION",
+          "severity_points": 2,
+          "at_risk_funds_base": "0.00",
+          "required_evidence_items": 3,
+          "verified_evidence_items": 3
+        },
+        {
+          "violation_id": "VIO-UK-302",
+          "store_code": "STR-UK-WMT-02",
+          "policy_category": "PACKAGING_DOC_CHECK",
+          "severity_points": 0,
+          "at_risk_funds_base": "0.00",
+          "required_evidence_items": 2,
+          "verified_evidence_items": 2
+        }
+      ]
+    }
+  }
+}
