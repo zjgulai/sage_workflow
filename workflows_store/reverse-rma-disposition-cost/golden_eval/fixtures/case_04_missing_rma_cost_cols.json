@@ -1,0 +1,66 @@
+{
+  "case_id": "case_04_missing_rma_cost_cols",
+  "description_zh": "负向门禁样例：reverse_cost_ledger_table 缺失 refurbishment_cost_base 与 salvage_gross_recovery_base 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "brand_alias": "Northstar Home & Gear",
+    "warehouse_code": "US-LAX-3PL",
+    "rma_qc_reconciliation_table": {
+      "file_id": "tbl_qc_c4",
+      "format": "csv",
+      "filename": "202612_rma_qc.csv",
+      "columns": [
+        "rma_id",
+        "sku_code",
+        "channel",
+        "return_reason",
+        "authorized_units",
+        "qc_received_units",
+        "unauthorized_units",
+        "unit_retail_value_base",
+        "expected_grade",
+        "actual_qc_grade",
+        "missing_accessory_deduction_base",
+        "disposition_route"
+      ],
+      "rows": [
+        {
+          "rma_id": "RMA-US-261201",
+          "sku_code": "SKU-NH-210",
+          "channel": "Amazon US",
+          "return_reason": "CHANGED_MIND",
+          "authorized_units": 5,
+          "qc_received_units": 5,
+          "unauthorized_units": 0,
+          "unit_retail_value_base": "80.00",
+          "expected_grade": "GRADE-A",
+          "actual_qc_grade": "GRADE-A",
+          "missing_accessory_deduction_base": "0.00",
+          "disposition_route": "RESTOCK_REVIEW_ONLY"
+        }
+      ]
+    },
+    "reverse_cost_ledger_table": {
+      "file_id": "tbl_cost_c4_missing",
+      "format": "csv",
+      "filename": "202612_reverse_costs_incomplete.csv",
+      "columns": [
+        "rma_id",
+        "gross_return_value_base",
+        "reverse_freight_cost_base",
+        "qc_handling_cost_base",
+        "grade_depreciation_loss_base"
+      ],
+      "rows": [
+        {
+          "rma_id": "RMA-US-261201",
+          "gross_return_value_base": "400.00",
+          "reverse_freight_cost_base": "30.00",
+          "qc_handling_cost_base": "10.00",
+          "grade_depreciation_loss_base": "20.00"
+        }
+      ]
+    }
+  }
+}

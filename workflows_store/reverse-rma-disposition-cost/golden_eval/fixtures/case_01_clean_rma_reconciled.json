@@ -1,0 +1,116 @@
+{
+  "case_id": "case_01_clean_rma_reconciled",
+  "description_zh": "美国仓 3 张 RMA 单四维零差异且零未授权收货，全量原品级一致并输出净残值瀑布。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "brand_alias": "Northstar Home & Gear",
+    "warehouse_code": "US-LAX-3PL",
+    "rma_qc_reconciliation_table": {
+      "file_id": "tbl_qc_case_01_clean_rma_reconciled",
+      "format": "csv",
+      "filename": "202610_us-lax-3pl_rma_qc.csv",
+      "columns": [
+        "rma_id",
+        "sku_code",
+        "channel",
+        "return_reason",
+        "authorized_units",
+        "qc_received_units",
+        "unauthorized_units",
+        "unit_retail_value_base",
+        "expected_grade",
+        "actual_qc_grade",
+        "missing_accessory_deduction_base",
+        "disposition_route"
+      ],
+      "rows": [
+        {
+          "rma_id": "RMA-US-261001",
+          "sku_code": "SKU-NH-201",
+          "channel": "Amazon US",
+          "return_reason": "CHANGED_MIND",
+          "authorized_units": 12,
+          "qc_received_units": 12,
+          "unauthorized_units": 0,
+          "unit_retail_value_base": "85.00",
+          "expected_grade": "GRADE-A",
+          "actual_qc_grade": "GRADE-A",
+          "missing_accessory_deduction_base": "0.00",
+          "disposition_route": "RESTOCK_REVIEW_ONLY"
+        },
+        {
+          "rma_id": "RMA-US-261002",
+          "sku_code": "SKU-NH-204",
+          "channel": "Shopify DTC",
+          "return_reason": "SIZE_EXCHANGE",
+          "authorized_units": 8,
+          "qc_received_units": 8,
+          "unauthorized_units": 0,
+          "unit_retail_value_base": "120.00",
+          "expected_grade": "GRADE-A",
+          "actual_qc_grade": "GRADE-A",
+          "missing_accessory_deduction_base": "0.00",
+          "disposition_route": "RESTOCK_REVIEW_ONLY"
+        },
+        {
+          "rma_id": "RMA-US-261003",
+          "sku_code": "SKU-NH-209",
+          "channel": "TikTok Shop US",
+          "return_reason": "COLOR_PREFERENCE",
+          "authorized_units": 10,
+          "qc_received_units": 10,
+          "unauthorized_units": 0,
+          "unit_retail_value_base": "64.00",
+          "expected_grade": "GRADE-B",
+          "actual_qc_grade": "GRADE-B",
+          "missing_accessory_deduction_base": "0.00",
+          "disposition_route": "REFURB_RELIST_REVIEW"
+        }
+      ]
+    },
+    "reverse_cost_ledger_table": {
+      "file_id": "tbl_cost_case_01_clean_rma_reconciled",
+      "format": "csv",
+      "filename": "202610_us-lax-3pl_reverse_costs.csv",
+      "columns": [
+        "rma_id",
+        "gross_return_value_base",
+        "salvage_gross_recovery_base",
+        "reverse_freight_cost_base",
+        "qc_handling_cost_base",
+        "grade_depreciation_loss_base",
+        "refurbishment_cost_base"
+      ],
+      "rows": [
+        {
+          "rma_id": "RMA-US-261001",
+          "gross_return_value_base": "1020.00",
+          "salvage_gross_recovery_base": "969.00",
+          "reverse_freight_cost_base": "78.00",
+          "qc_handling_cost_base": "24.00",
+          "grade_depreciation_loss_base": "51.00",
+          "refurbishment_cost_base": "0.00"
+        },
+        {
+          "rma_id": "RMA-US-261002",
+          "gross_return_value_base": "960.00",
+          "salvage_gross_recovery_base": "912.00",
+          "reverse_freight_cost_base": "64.00",
+          "qc_handling_cost_base": "18.00",
+          "grade_depreciation_loss_base": "48.00",
+          "refurbishment_cost_base": "0.00"
+        },
+        {
+          "rma_id": "RMA-US-261003",
+          "gross_return_value_base": "640.00",
+          "salvage_gross_recovery_base": "512.00",
+          "reverse_freight_cost_base": "52.00",
+          "qc_handling_cost_base": "22.00",
+          "grade_depreciation_loss_base": "128.00",
+          "refurbishment_cost_base": "35.00"
+        }
+      ]
+    }
+  }
+}

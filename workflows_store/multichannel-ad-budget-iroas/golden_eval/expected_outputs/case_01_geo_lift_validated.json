@@ -1,0 +1,203 @@
+{
+  "schema_version": "multichannel_ad_budget_iroas.output.v1",
+  "verdict": "GEO_LIFT_VALIDATED",
+  "headline_zh": "2026-10 跨渠道预算池 120000.00 USD 守恒闭合（活跃 108000.00 + 预备 12000.00），有效配对 3 组（剔除污染 0 组），综合 iROAS 3.70，归因虚高差额 10500.00 USD。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_budget_pool_base": "120000.00",
+      "contingency_reserve_budget_base": "12000.00",
+      "active_allocated_budget_total_base": "108000.00",
+      "valid_geo_pair_count": 3,
+      "excluded_contaminated_pair_count": 0,
+      "platform_attributed_rev_total_base": "110500.00",
+      "did_incremental_rev_total_base": "100000.00",
+      "attribution_gap_total_base": "10500.00",
+      "geo_test_spend_total_base": "27000.00",
+      "blended_geo_iroas": "3.70",
+      "budget_pool_closure_delta": "0.00",
+      "geo_iroas_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "平台归因收入总额",
+        "amount_base": "110500.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "GEO-PAIR-01 归因虚高扣减",
+        "amount_base": "-4500.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "GEO-PAIR-02 归因虚高扣减",
+        "amount_base": "-3200.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "GEO-PAIR-03 归因虚高扣减",
+        "amount_base": "-2800.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "DiD 真实增量收入总额",
+        "amount_base": "100000.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "budget_geo_diff_pairs": [
+      {
+        "pair_label_zh": "预算总池 vs 活跃分配加机动预备",
+        "left_amount": "120000.00",
+        "right_amount": "120000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "平台归因收入总额 vs DiD 真实增量收入",
+        "left_amount": "110500.00",
+        "right_amount": "100000.00",
+        "delta_amount": "10500.00"
+      },
+      {
+        "pair_label_zh": "活跃分配预算 vs 区域实验花费",
+        "left_amount": "108000.00",
+        "right_amount": "27000.00",
+        "delta_amount": "81000.00"
+      }
+    ],
+    "channel_allocation_rows": [
+      {
+        "channel": "Amazon US",
+        "market_code": "US",
+        "stage_phase": "PEAK",
+        "prior_budget_base": "36000.00",
+        "allocated_active_budget_base": "40000.00",
+        "channel_cap_base": "45000.00",
+        "target_cpa_base": "28.00",
+        "cpa_tolerance_multiplier": "1.05",
+        "effective_stage_cpa_base": "29.40",
+        "projected_paid_orders": 1360,
+        "inventory_cover_days": "48.00",
+        "guardrail_tag_zh": "护栏通过"
+      },
+      {
+        "channel": "Shopify DTC",
+        "market_code": "US",
+        "stage_phase": "WARMUP",
+        "prior_budget_base": "26000.00",
+        "allocated_active_budget_base": "28000.00",
+        "channel_cap_base": "32000.00",
+        "target_cpa_base": "34.00",
+        "cpa_tolerance_multiplier": "1.15",
+        "effective_stage_cpa_base": "39.10",
+        "projected_paid_orders": 716,
+        "inventory_cover_days": "52.00",
+        "guardrail_tag_zh": "护栏通过"
+      },
+      {
+        "channel": "Google Shopping",
+        "market_code": "US",
+        "stage_phase": "PEAK",
+        "prior_budget_base": "24000.00",
+        "allocated_active_budget_base": "24000.00",
+        "channel_cap_base": "28000.00",
+        "target_cpa_base": "26.50",
+        "cpa_tolerance_multiplier": "1.00",
+        "effective_stage_cpa_base": "26.50",
+        "projected_paid_orders": 905,
+        "inventory_cover_days": "45.00",
+        "guardrail_tag_zh": "护栏通过"
+      },
+      {
+        "channel": "Meta Paid Social",
+        "market_code": "US",
+        "stage_phase": "ENCORE",
+        "prior_budget_base": "18000.00",
+        "allocated_active_budget_base": "16000.00",
+        "channel_cap_base": "22000.00",
+        "target_cpa_base": "31.00",
+        "cpa_tolerance_multiplier": "0.95",
+        "effective_stage_cpa_base": "29.45",
+        "projected_paid_orders": 543,
+        "inventory_cover_days": "40.00",
+        "guardrail_tag_zh": "护栏通过"
+      }
+    ],
+    "geo_lift_pair_rows": [
+      {
+        "pair_id": "GEO-PAIR-01",
+        "market_code": "US",
+        "channel": "Amazon US",
+        "treat_delta_rev_base": "62000.00",
+        "ctrl_delta_rev_base": "14000.00",
+        "did_incremental_rev_base": "48000.00",
+        "incremental_ad_spend_base": "12000.00",
+        "pair_iroas": "4.00",
+        "platform_attributed_rev_base": "52500.00",
+        "attribution_inflation_gap_base": "4500.00",
+        "lift_tag_zh": "增量有效"
+      },
+      {
+        "pair_id": "GEO-PAIR-02",
+        "market_code": "US",
+        "channel": "Shopify DTC",
+        "treat_delta_rev_base": "39000.00",
+        "ctrl_delta_rev_base": "8000.00",
+        "did_incremental_rev_base": "31000.00",
+        "incremental_ad_spend_base": "9000.00",
+        "pair_iroas": "3.44",
+        "platform_attributed_rev_base": "34200.00",
+        "attribution_inflation_gap_base": "3200.00",
+        "lift_tag_zh": "增量有效"
+      },
+      {
+        "pair_id": "GEO-PAIR-03",
+        "market_code": "US",
+        "channel": "Google Shopping",
+        "treat_delta_rev_base": "28500.00",
+        "ctrl_delta_rev_base": "7500.00",
+        "did_incremental_rev_base": "21000.00",
+        "incremental_ad_spend_base": "6000.00",
+        "pair_iroas": "3.50",
+        "platform_attributed_rev_base": "23800.00",
+        "attribution_inflation_gap_base": "2800.00",
+        "lift_tag_zh": "增量有效"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "Amazon US 与 Shopify DTC 经留白检验真实增量稳健，维持上限内优先保障预算并留存 12000.00 预备池。",
+        "owner_role_zh": "增长投放经理",
+        "expected_impact_base": "79000.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "持续校准跨渠道归因窗口，按周复核平台归因与留白基准差异。",
+        "owner_role_zh": "营销分析师",
+        "expected_impact_base": "10500.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "渠道预算分配 4 行、区域留白配对 3 组（有效 3 / 剔除污染 0）",
+    "period_window": "2026-10",
+    "methodology_zh": "按预热/爆发/返场三阶段 CPA 容忍系数反推有效 CPA 与预计支付单量，并通过未污染实验/对照区域前后差中差（DiD）核定真实增量收入与 iROAS。",
+    "data_completeness_zh": "channel_budget_pool_table 与 geo_holdout_pairs_table 必填列齐全，预算守恒与 DiD 增量闭合。",
+    "abstention_boundaries_zh": "本模型仅服务于跨渠道预算分配与增量复盘，不直接向任何外部广告平台下发账户建单或出价变更。",
+    "input_snapshot_sha256": "889284501670cd28983221168424085bf579bcb0fcbdf5446597ad679be77bbb"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_geo_lift_validated_budget_iroas.xlsx",
+    "report_filename": "202610_case_01_geo_lift_validated_budget_iroas_report.md",
+    "result_json_filename": "202610_case_01_geo_lift_validated_budget_iroas_result.json"
+  }
+}

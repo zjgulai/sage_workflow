@@ -1,0 +1,156 @@
+{
+  "case_id": "case_02_marginal_roi_review",
+  "description_zh": "边际微利复核样例：欧区高优惠券补贴拉低整体净 ROI，局部低活跃分层呈现负增量。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "observation_window_days": 14,
+    "brand_alias": "Lumina Kitchen & Pet",
+    "churn_screening_pool_table": {
+      "file_id": "tbl_pool_case_02_marginal_roi_review",
+      "format": "csv",
+      "filename": "202611_churn_pool_eu.csv",
+      "columns": [
+        "stratum_code",
+        "lifecycle_stage",
+        "total_pool_members",
+        "suppressed_blacklist",
+        "suppressed_open_ticket",
+        "suppressed_recent_order",
+        "suppressed_invalid_contact",
+        "treatment_assigned_members",
+        "control_assigned_members"
+      ],
+      "rows": [
+        {
+          "stratum_code": "STRAT-01",
+          "lifecycle_stage": "AT_RISK_DAY_60_90",
+          "total_pool_members": 200,
+          "suppressed_blacklist": 5,
+          "suppressed_open_ticket": 4,
+          "suppressed_recent_order": 6,
+          "suppressed_invalid_contact": 5,
+          "treatment_assigned_members": 92,
+          "control_assigned_members": 88
+        },
+        {
+          "stratum_code": "STRAT-02",
+          "lifecycle_stage": "LAPSED_DAY_91_150",
+          "total_pool_members": 210,
+          "suppressed_blacklist": 6,
+          "suppressed_open_ticket": 5,
+          "suppressed_recent_order": 3,
+          "suppressed_invalid_contact": 6,
+          "treatment_assigned_members": 95,
+          "control_assigned_members": 95
+        },
+        {
+          "stratum_code": "STRAT-03",
+          "lifecycle_stage": "DORMANT_DAY_151_240",
+          "total_pool_members": 180,
+          "suppressed_blacklist": 4,
+          "suppressed_open_ticket": 4,
+          "suppressed_recent_order": 2,
+          "suppressed_invalid_contact": 4,
+          "treatment_assigned_members": 84,
+          "control_assigned_members": 82
+        },
+        {
+          "stratum_code": "STRAT-04",
+          "lifecycle_stage": "HIGH_VALUE_COOLING",
+          "total_pool_members": 130,
+          "suppressed_blacklist": 3,
+          "suppressed_open_ticket": 2,
+          "suppressed_recent_order": 3,
+          "suppressed_invalid_contact": 2,
+          "treatment_assigned_members": 60,
+          "control_assigned_members": 60
+        },
+        {
+          "stratum_code": "STRAT-05",
+          "lifecycle_stage": "LOW_ENGAGE_SUBSCRIBER",
+          "total_pool_members": 140,
+          "suppressed_blacklist": 4,
+          "suppressed_open_ticket": 3,
+          "suppressed_recent_order": 2,
+          "suppressed_invalid_contact": 5,
+          "treatment_assigned_members": 64,
+          "control_assigned_members": 62
+        }
+      ]
+    },
+    "winback_experiment_strata_table": {
+      "file_id": "tbl_exp_case_02_marginal_roi_review",
+      "format": "csv",
+      "filename": "202611_winback_strata_eu.csv",
+      "columns": [
+        "stratum_code",
+        "treatment_members",
+        "treatment_converters",
+        "treatment_gross_profit_base",
+        "control_members",
+        "control_converters",
+        "control_gross_profit_base",
+        "outreach_touch_cost_base",
+        "coupon_subsidy_cost_base"
+      ],
+      "rows": [
+        {
+          "stratum_code": "STRAT-01",
+          "treatment_members": 92,
+          "treatment_converters": 14,
+          "treatment_gross_profit_base": "1680.00",
+          "control_members": 88,
+          "control_converters": 7,
+          "control_gross_profit_base": "810.00",
+          "outreach_touch_cost_base": "165.00",
+          "coupon_subsidy_cost_base": "560.00"
+        },
+        {
+          "stratum_code": "STRAT-02",
+          "treatment_members": 95,
+          "treatment_converters": 13,
+          "treatment_gross_profit_base": "1495.00",
+          "control_members": 95,
+          "control_converters": 6,
+          "control_gross_profit_base": "690.00",
+          "outreach_touch_cost_base": "172.00",
+          "coupon_subsidy_cost_base": "510.00"
+        },
+        {
+          "stratum_code": "STRAT-03",
+          "treatment_members": 84,
+          "treatment_converters": 9,
+          "treatment_gross_profit_base": "1040.00",
+          "control_members": 82,
+          "control_converters": 4,
+          "control_gross_profit_base": "455.00",
+          "outreach_touch_cost_base": "155.00",
+          "coupon_subsidy_cost_base": "340.00"
+        },
+        {
+          "stratum_code": "STRAT-04",
+          "treatment_members": 60,
+          "treatment_converters": 10,
+          "treatment_gross_profit_base": "1320.00",
+          "control_members": 60,
+          "control_converters": 5,
+          "control_gross_profit_base": "645.00",
+          "outreach_touch_cost_base": "110.00",
+          "coupon_subsidy_cost_base": "420.00"
+        },
+        {
+          "stratum_code": "STRAT-05",
+          "treatment_members": 64,
+          "treatment_converters": 6,
+          "treatment_gross_profit_base": "660.00",
+          "control_members": 62,
+          "control_converters": 4,
+          "control_gross_profit_base": "425.00",
+          "outreach_touch_cost_base": "125.00",
+          "coupon_subsidy_cost_base": "260.00"
+        }
+      ]
+    }
+  }
+}

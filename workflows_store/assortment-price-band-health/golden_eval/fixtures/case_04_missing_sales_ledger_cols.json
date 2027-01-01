@@ -1,0 +1,61 @@
+{
+  "case_id": "case_04_missing_sales_ledger_cols",
+  "description_zh": "负向门禁样例：sku_channel_sales_table 缺失 net_sales_base 与 return_refund_base 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2027-02",
+    "brand_alias": "Lumina Kitchen & Pet",
+    "sku_channel_sales_table": {
+      "file_id": "tbl_sales_c4_missing",
+      "format": "csv",
+      "filename": "202702_sales_incomplete.csv",
+      "columns": [
+        "record_id",
+        "sku_code",
+        "category_code",
+        "price_band_code",
+        "channel",
+        "lifecycle_stage",
+        "units_sold",
+        "gross_sales_base",
+        "coupon_discount_base",
+        "gross_profit_base",
+        "health_score"
+      ],
+      "rows": [
+        {
+          "record_id": "REC-401",
+          "sku_code": "SKU-LK-201",
+          "category_code": "CAT-CKW",
+          "price_band_code": "PBAND-02",
+          "channel": "Amazon US",
+          "lifecycle_stage": "MATURE",
+          "units_sold": 300,
+          "gross_sales_base": "22000.00",
+          "coupon_discount_base": "1000.00",
+          "gross_profit_base": "7200.00",
+          "health_score": "80.00"
+        }
+      ]
+    },
+    "price_band_baseline_table": {
+      "file_id": "tbl_band_c4",
+      "format": "csv",
+      "filename": "202702_bands.csv",
+      "columns": [
+        "price_band_code",
+        "band_label_zh",
+        "prior_net_sales_base",
+        "current_net_sales_base"
+      ],
+      "rows": [
+        {
+          "price_band_code": "PBAND-02",
+          "band_label_zh": "主销带 40-89 USD",
+          "prior_net_sales_base": "20000.00",
+          "current_net_sales_base": "20000.00"
+        }
+      ]
+    }
+  }
+}

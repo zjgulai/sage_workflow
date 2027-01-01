@@ -1,0 +1,166 @@
+{
+  "case_id": "case_02_eu_target_gap_reprice",
+  "description_zh": "欧洲多站前瞻定价压测（缺省自定义步长表）：2 组 SKU 高于底价但低于目标毛利价，按授权竞品中位价给出只读上调建议。",
+  "inputs": {
+    "base_currency": "EUR",
+    "simulation_window": "2027-04",
+    "promo_event_label": "Spring Refresh",
+    "brand_alias": "Harborline Living",
+    "sku_cost_stack_table": {
+      "file_id": "tbl_cost_st911_c2",
+      "format": "csv",
+      "filename": "202704_eu_cost_stack.csv",
+      "columns": [
+        "sku_code",
+        "channel",
+        "proposed_list_price_base",
+        "unit_cogs_base",
+        "fulfillment_fee_base",
+        "referral_fee_rate",
+        "payment_fee_rate",
+        "return_reserve_rate",
+        "max_stack_coupon_base",
+        "target_margin_rate",
+        "redline_floor_margin_rate"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-HB-401",
+          "channel": "Amazon DE",
+          "proposed_list_price_base": "68.00",
+          "unit_cogs_base": "19.50",
+          "fulfillment_fee_base": "7.80",
+          "referral_fee_rate": "0.15",
+          "payment_fee_rate": "0.00",
+          "return_reserve_rate": "0.05",
+          "max_stack_coupon_base": "6.00",
+          "target_margin_rate": "0.42",
+          "redline_floor_margin_rate": "0.20"
+        },
+        {
+          "sku_code": "SKU-HB-402",
+          "channel": "Amazon UK",
+          "proposed_list_price_base": "85.00",
+          "unit_cogs_base": "24.20",
+          "fulfillment_fee_base": "8.90",
+          "referral_fee_rate": "0.15",
+          "payment_fee_rate": "0.00",
+          "return_reserve_rate": "0.04",
+          "max_stack_coupon_base": "7.00",
+          "target_margin_rate": "0.44",
+          "redline_floor_margin_rate": "0.22"
+        },
+        {
+          "sku_code": "SKU-HB-403",
+          "channel": "Shopify DTC",
+          "proposed_list_price_base": "92.00",
+          "unit_cogs_base": "22.00",
+          "fulfillment_fee_base": "8.50",
+          "referral_fee_rate": "0.00",
+          "payment_fee_rate": "0.03",
+          "return_reserve_rate": "0.04",
+          "max_stack_coupon_base": "6.00",
+          "target_margin_rate": "0.38",
+          "redline_floor_margin_rate": "0.20"
+        }
+      ]
+    },
+    "competitor_quote_table": {
+      "file_id": "tbl_quote_st911_c2",
+      "format": "csv",
+      "filename": "202704_eu_quotes.csv",
+      "columns": [
+        "quote_id",
+        "sku_code",
+        "competitor_alias",
+        "channel",
+        "normalized_unit_price_base",
+        "is_authorized_seller",
+        "is_outlier_excluded"
+      ],
+      "rows": [
+        {
+          "quote_id": "QT-201",
+          "sku_code": "SKU-HB-401",
+          "competitor_alias": "NordWerk A",
+          "channel": "Amazon DE",
+          "normalized_unit_price_base": "71.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-202",
+          "sku_code": "SKU-HB-401",
+          "competitor_alias": "NordWerk B",
+          "channel": "Amazon DE",
+          "normalized_unit_price_base": "75.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-203",
+          "sku_code": "SKU-HB-401",
+          "competitor_alias": "ClearanceShop",
+          "channel": "Amazon DE",
+          "normalized_unit_price_base": "42.00",
+          "is_authorized_seller": false,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-204",
+          "sku_code": "SKU-HB-402",
+          "competitor_alias": "BritLiving C",
+          "channel": "Amazon UK",
+          "normalized_unit_price_base": "89.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-205",
+          "sku_code": "SKU-HB-402",
+          "competitor_alias": "BritLiving D",
+          "channel": "Amazon UK",
+          "normalized_unit_price_base": "93.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-206",
+          "sku_code": "SKU-HB-402",
+          "competitor_alias": "ResellLot Q",
+          "channel": "Amazon UK",
+          "normalized_unit_price_base": "145.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": true
+        },
+        {
+          "quote_id": "QT-207",
+          "sku_code": "SKU-HB-403",
+          "competitor_alias": "HausDirect E",
+          "channel": "Shopify DTC",
+          "normalized_unit_price_base": "90.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-208",
+          "sku_code": "SKU-HB-403",
+          "competitor_alias": "HausDirect F",
+          "channel": "Shopify DTC",
+          "normalized_unit_price_base": "96.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-209",
+          "sku_code": "SKU-HB-403",
+          "competitor_alias": "GreyDirect G",
+          "channel": "Shopify DTC",
+          "normalized_unit_price_base": "59.00",
+          "is_authorized_seller": false,
+          "is_outlier_excluded": true
+        }
+      ]
+    }
+  }
+}

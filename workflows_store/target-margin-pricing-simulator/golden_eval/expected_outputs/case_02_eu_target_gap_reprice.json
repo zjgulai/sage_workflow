@@ -1,0 +1,302 @@
+{
+  "schema_version": "target_margin_pricing_simulator.output.v1",
+  "verdict": "REPRICE_RECOMMENDED",
+  "headline_zh": "2027-04 压测未破底价，但 2 组低于目标毛利价，实收合计 226.00 EUR，净利合计 101.86 EUR，尾差 0.00 EUR。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "total_quotes_ingested": 9,
+      "valid_benchmark_quote_count": 6,
+      "excluded_quote_count": 3,
+      "audited_sku_channel_count": 3,
+      "floor_breach_count": 0,
+      "post_coupon_revenue_sum_base": "226.00",
+      "post_coupon_cost_sum_base": "124.14",
+      "post_coupon_profit_sum_base": "101.86",
+      "portfolio_post_coupon_margin_rate": "0.45",
+      "portfolio_breakeven_roas": "2.22",
+      "pricing_stack_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "建议挂牌价合计",
+        "amount_base": "245.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "最大叠券折让合计",
+        "amount_base": "-19.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "固定成本合计（采购与履约）",
+        "amount_base": "-90.90",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "变动费率合计（佣金支付退货）",
+        "amount_base": "-33.24",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "叠券后单件净利合计",
+        "amount_base": "101.86",
+        "step_kind": "subtotal"
+      }
+    ],
+    "pricing_diff_pairs": [
+      {
+        "pair_label_zh": "建议挂牌价合计 vs 叠券后实收价合计",
+        "left_amount": "245.00",
+        "right_amount": "226.00",
+        "delta_amount": "19.00"
+      },
+      {
+        "pair_label_zh": "叠券后实收价合计 vs 总成本合计",
+        "left_amount": "226.00",
+        "right_amount": "124.14",
+        "delta_amount": "101.86"
+      },
+      {
+        "pair_label_zh": "叠券净利勾稽尾差校验",
+        "left_amount": "101.86",
+        "right_amount": "101.86",
+        "delta_amount": "0.00"
+      }
+    ],
+    "sku_pricing_audit_rows": [
+      {
+        "sku_code": "SKU-HB-401",
+        "channel": "Amazon DE",
+        "proposed_list_price_base": "68.00",
+        "max_stack_coupon_base": "6.00",
+        "post_coupon_realized_price_base": "62.00",
+        "unit_fixed_cost_base": "27.30",
+        "variable_fee_total_base": "12.40",
+        "total_unit_cost_base": "39.70",
+        "post_coupon_unit_profit_base": "22.30",
+        "post_coupon_margin_rate": "0.36",
+        "target_price_base": "71.84",
+        "redline_floor_price_base": "45.50",
+        "authorized_median_comp_price_base": "73.00",
+        "floor_breach": false,
+        "pricing_tag_zh": "低于目标"
+      },
+      {
+        "sku_code": "SKU-HB-402",
+        "channel": "Amazon UK",
+        "proposed_list_price_base": "85.00",
+        "max_stack_coupon_base": "7.00",
+        "post_coupon_realized_price_base": "78.00",
+        "unit_fixed_cost_base": "33.10",
+        "variable_fee_total_base": "14.82",
+        "total_unit_cost_base": "47.92",
+        "post_coupon_unit_profit_base": "30.08",
+        "post_coupon_margin_rate": "0.39",
+        "target_price_base": "89.46",
+        "redline_floor_price_base": "56.10",
+        "authorized_median_comp_price_base": "91.00",
+        "floor_breach": false,
+        "pricing_tag_zh": "低于目标"
+      },
+      {
+        "sku_code": "SKU-HB-403",
+        "channel": "Shopify DTC",
+        "proposed_list_price_base": "92.00",
+        "max_stack_coupon_base": "6.00",
+        "post_coupon_realized_price_base": "86.00",
+        "unit_fixed_cost_base": "30.50",
+        "variable_fee_total_base": "6.02",
+        "total_unit_cost_base": "36.52",
+        "post_coupon_unit_profit_base": "49.48",
+        "post_coupon_margin_rate": "0.58",
+        "target_price_base": "55.45",
+        "redline_floor_price_base": "41.78",
+        "authorized_median_comp_price_base": "93.00",
+        "floor_breach": false,
+        "pricing_tag_zh": "毛利达标"
+      }
+    ],
+    "six_tier_sensitivity_rows": [
+      {
+        "tier_code": "TIER-1",
+        "sku_code": "SKU-HB-401",
+        "channel": "Amazon DE",
+        "price_change_rate": "-0.10",
+        "simulated_price_base": "55.80",
+        "simulated_units": 1044,
+        "simulated_revenue_base": "58255.20",
+        "simulated_total_cost_base": "40152.24",
+        "simulated_gross_profit_base": "18102.96",
+        "simulated_margin_rate": "0.31"
+      },
+      {
+        "tier_code": "TIER-2",
+        "sku_code": "SKU-HB-401",
+        "channel": "Amazon DE",
+        "price_change_rate": "-0.05",
+        "simulated_price_base": "58.90",
+        "simulated_units": 963,
+        "simulated_revenue_base": "56720.70",
+        "simulated_total_cost_base": "37634.04",
+        "simulated_gross_profit_base": "19086.66",
+        "simulated_margin_rate": "0.34"
+      },
+      {
+        "tier_code": "TIER-3",
+        "sku_code": "SKU-HB-401",
+        "channel": "Amazon DE",
+        "price_change_rate": "0.00",
+        "simulated_price_base": "62.00",
+        "simulated_units": 900,
+        "simulated_revenue_base": "55800.00",
+        "simulated_total_cost_base": "35730.00",
+        "simulated_gross_profit_base": "20070.00",
+        "simulated_margin_rate": "0.36"
+      },
+      {
+        "tier_code": "TIER-4",
+        "sku_code": "SKU-HB-401",
+        "channel": "Amazon DE",
+        "price_change_rate": "0.05",
+        "simulated_price_base": "65.10",
+        "simulated_units": 842,
+        "simulated_revenue_base": "54814.20",
+        "simulated_total_cost_base": "33949.44",
+        "simulated_gross_profit_base": "20864.76",
+        "simulated_margin_rate": "0.38"
+      },
+      {
+        "tier_code": "TIER-5",
+        "sku_code": "SKU-HB-401",
+        "channel": "Amazon DE",
+        "price_change_rate": "0.10",
+        "simulated_price_base": "68.20",
+        "simulated_units": 765,
+        "simulated_revenue_base": "52173.00",
+        "simulated_total_cost_base": "31319.10",
+        "simulated_gross_profit_base": "20853.90",
+        "simulated_margin_rate": "0.40"
+      },
+      {
+        "tier_code": "TIER-6",
+        "sku_code": "SKU-HB-401",
+        "channel": "Amazon DE",
+        "price_change_rate": "0.15",
+        "simulated_price_base": "71.30",
+        "simulated_units": 657,
+        "simulated_revenue_base": "46844.10",
+        "simulated_total_cost_base": "27304.92",
+        "simulated_gross_profit_base": "19539.18",
+        "simulated_margin_rate": "0.42"
+      },
+      {
+        "tier_code": "TIER-1",
+        "sku_code": "SKU-HB-402",
+        "channel": "Amazon UK",
+        "price_change_rate": "-0.10",
+        "simulated_price_base": "70.20",
+        "simulated_units": 870,
+        "simulated_revenue_base": "61074.00",
+        "simulated_total_cost_base": "40402.80",
+        "simulated_gross_profit_base": "20671.20",
+        "simulated_margin_rate": "0.34"
+      },
+      {
+        "tier_code": "TIER-2",
+        "sku_code": "SKU-HB-402",
+        "channel": "Amazon UK",
+        "price_change_rate": "-0.05",
+        "simulated_price_base": "74.10",
+        "simulated_units": 803,
+        "simulated_revenue_base": "59502.30",
+        "simulated_total_cost_base": "37885.54",
+        "simulated_gross_profit_base": "21616.76",
+        "simulated_margin_rate": "0.36"
+      },
+      {
+        "tier_code": "TIER-3",
+        "sku_code": "SKU-HB-402",
+        "channel": "Amazon UK",
+        "price_change_rate": "0.00",
+        "simulated_price_base": "78.00",
+        "simulated_units": 750,
+        "simulated_revenue_base": "58500.00",
+        "simulated_total_cost_base": "35940.00",
+        "simulated_gross_profit_base": "22560.00",
+        "simulated_margin_rate": "0.39"
+      },
+      {
+        "tier_code": "TIER-4",
+        "sku_code": "SKU-HB-402",
+        "channel": "Amazon UK",
+        "price_change_rate": "0.05",
+        "simulated_price_base": "81.90",
+        "simulated_units": 701,
+        "simulated_revenue_base": "57411.90",
+        "simulated_total_cost_base": "34110.66",
+        "simulated_gross_profit_base": "23301.24",
+        "simulated_margin_rate": "0.41"
+      },
+      {
+        "tier_code": "TIER-5",
+        "sku_code": "SKU-HB-402",
+        "channel": "Amazon UK",
+        "price_change_rate": "0.10",
+        "simulated_price_base": "85.80",
+        "simulated_units": 638,
+        "simulated_revenue_base": "54740.40",
+        "simulated_total_cost_base": "31517.20",
+        "simulated_gross_profit_base": "23223.20",
+        "simulated_margin_rate": "0.42"
+      },
+      {
+        "tier_code": "TIER-6",
+        "sku_code": "SKU-HB-402",
+        "channel": "Amazon UK",
+        "price_change_rate": "0.15",
+        "simulated_price_base": "89.70",
+        "simulated_units": 548,
+        "simulated_revenue_base": "49155.60",
+        "simulated_total_cost_base": "27476.72",
+        "simulated_gross_profit_base": "21678.88",
+        "simulated_margin_rate": "0.44"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "Amazon DE 站 SKU-HB-401 实收 62.00 EUR 低于目标价 71.84 EUR，建议收窄叠券或向授权中位价 73.00 EUR 靠拢。",
+        "owner_role_zh": "欧洲站点定价经理",
+        "expected_impact_base": "8.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "Amazon UK 站 SKU-HB-402 实收 78.00 EUR 低于目标价 89.46 EUR，建议结合 EU Omnibus Directive 历史参考价规范评估调价幅度。",
+        "owner_role_zh": "合规与定价主管",
+        "expected_impact_base": "9.50"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "成本栈 3 组、竞品报价 9 条（有效基准 6 条，剔除 3 条）、六档弹性模拟 12 行",
+    "period_window": "2027-04",
+    "methodology_zh": "先清洗未授权或异常竞品报价并计算中位数基准；按叠券后实收价计算变动费率与总成本，以成本倒推目标毛利价与红线底价，并按六档价格变化与弹性系数开展前瞻敏感性模拟。",
+    "data_completeness_zh": "sku_cost_stack_table 与 competitor_quote_table 必填列齐全；未上传自定义步长表，已采用默认六档弹性步长。",
+    "abstention_boundaries_zh": "本测算仅限上市前与大促前瞻定价模拟，不对历史站点价格做复盘归因，且不自动执行线上价格变更或促销券配置写入。",
+    "input_snapshot_sha256": "418c18860991561b9ae461aa258777e7b3e3f75b06623cd198870e2c38e3daac"
+  },
+  "download_files": {
+    "workbook_filename": "202704_case_02_eu_target_gap_reprice_pricing_sim.xlsx",
+    "report_filename": "202704_case_02_eu_target_gap_reprice_pricing_sim_report.md",
+    "result_json_filename": "202704_case_02_eu_target_gap_reprice_pricing_sim_result.json"
+  }
+}

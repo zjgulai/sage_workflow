@@ -1,0 +1,116 @@
+{
+  "case_id": "case_03_severe_red_sku_alert",
+  "description_zh": "货盘组合高风险预警样例（未提供连带组合表）：半数商品落入红灯且两档价格带同比双降，触发组合止损警报。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2027-01",
+    "brand_alias": "Harborline Living",
+    "sku_channel_sales_table": {
+      "file_id": "tbl_sales_c3",
+      "format": "csv",
+      "filename": "202701_hb_de_sales.csv",
+      "columns": [
+        "record_id",
+        "sku_code",
+        "category_code",
+        "price_band_code",
+        "channel",
+        "lifecycle_stage",
+        "units_sold",
+        "gross_sales_base",
+        "coupon_discount_base",
+        "return_refund_base",
+        "net_sales_base",
+        "gross_profit_base",
+        "health_score"
+      ],
+      "rows": [
+        {
+          "record_id": "REC-301",
+          "sku_code": "SKU-HB-401",
+          "category_code": "CAT-LIT",
+          "price_band_code": "PBAND-02",
+          "channel": "Amazon DE",
+          "lifecycle_stage": "MATURE",
+          "units_sold": 350,
+          "gross_sales_base": "26000.00",
+          "coupon_discount_base": "2000.00",
+          "return_refund_base": "4000.00",
+          "net_sales_base": "20000.00",
+          "gross_profit_base": "3000.00",
+          "health_score": "44.00"
+        },
+        {
+          "record_id": "REC-302",
+          "sku_code": "SKU-HB-402",
+          "category_code": "CAT-LIT",
+          "price_band_code": "PBAND-01",
+          "channel": "TikTok Shop US",
+          "lifecycle_stage": "DECLINE",
+          "units_sold": 480,
+          "gross_sales_base": "19500.00",
+          "coupon_discount_base": "3000.00",
+          "return_refund_base": "3500.00",
+          "net_sales_base": "13000.00",
+          "gross_profit_base": "910.00",
+          "health_score": "36.00"
+        },
+        {
+          "record_id": "REC-303",
+          "sku_code": "SKU-HB-403",
+          "category_code": "CAT-TEX",
+          "price_band_code": "PBAND-01",
+          "channel": "Amazon DE",
+          "lifecycle_stage": "MATURE",
+          "units_sold": 420,
+          "gross_sales_base": "18000.00",
+          "coupon_discount_base": "1800.00",
+          "return_refund_base": "1200.00",
+          "net_sales_base": "15000.00",
+          "gross_profit_base": "3750.00",
+          "health_score": "61.00"
+        },
+        {
+          "record_id": "REC-304",
+          "sku_code": "SKU-HB-404",
+          "category_code": "CAT-TEX",
+          "price_band_code": "PBAND-02",
+          "channel": "Amazon DE",
+          "lifecycle_stage": "GROWTH",
+          "units_sold": 310,
+          "gross_sales_base": "24000.00",
+          "coupon_discount_base": "1200.00",
+          "return_refund_base": "800.00",
+          "net_sales_base": "22000.00",
+          "gross_profit_base": "8800.00",
+          "health_score": "83.00"
+        }
+      ]
+    },
+    "price_band_baseline_table": {
+      "file_id": "tbl_band_c3",
+      "format": "csv",
+      "filename": "202701_hb_de_bands.csv",
+      "columns": [
+        "price_band_code",
+        "band_label_zh",
+        "prior_net_sales_base",
+        "current_net_sales_base"
+      ],
+      "rows": [
+        {
+          "price_band_code": "PBAND-01",
+          "band_label_zh": "入门带 0-39 EUR",
+          "prior_net_sales_base": "35000.00",
+          "current_net_sales_base": "28000.00"
+        },
+        {
+          "price_band_code": "PBAND-02",
+          "band_label_zh": "主销带 40-89 EUR",
+          "prior_net_sales_base": "48000.00",
+          "current_net_sales_base": "42000.00"
+        }
+      ]
+    }
+  }
+}

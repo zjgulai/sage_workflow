@@ -1,0 +1,146 @@
+{
+  "case_id": "case_01_eu_uk_launch_ready",
+  "description_zh": "欧盟与英国市场离线预检全通过：6 格规格零缺陷，3 组应税 SKU 完成 CE / UKCA 与进口 VAT 综合到岸核算。",
+  "inputs": {
+    "base_currency": "EUR",
+    "audit_period": "2027-01",
+    "compliance_standard_tag": "CE / UKCA",
+    "brand_alias": "Lumina Kitchen & Pet",
+    "erp_spec_conversion_table": {
+      "file_id": "tbl_spec_st912_c1",
+      "format": "csv",
+      "filename": "202701_eu_uk_specs.csv",
+      "columns": [
+        "sku_code",
+        "target_market",
+        "field_code",
+        "metric_source_value",
+        "source_unit",
+        "conversion_factor",
+        "target_unit",
+        "historical_exported_value"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-LK-401",
+          "target_market": "DE",
+          "field_code": "NET_WEIGHT",
+          "metric_source_value": "850.00",
+          "source_unit": "g",
+          "conversion_factor": "0.001000",
+          "target_unit": "kg",
+          "historical_exported_value": "0.85"
+        },
+        {
+          "sku_code": "SKU-LK-401",
+          "target_market": "DE",
+          "field_code": "PKG_LENGTH",
+          "metric_source_value": "24.50",
+          "source_unit": "cm",
+          "conversion_factor": "1.000000",
+          "target_unit": "cm",
+          "historical_exported_value": "24.50"
+        },
+        {
+          "sku_code": "SKU-LK-402",
+          "target_market": "GB",
+          "field_code": "NET_WEIGHT",
+          "metric_source_value": "1200.00",
+          "source_unit": "g",
+          "conversion_factor": "0.001000",
+          "target_unit": "kg",
+          "historical_exported_value": "1.20"
+        },
+        {
+          "sku_code": "SKU-LK-402",
+          "target_market": "GB",
+          "field_code": "LIQUID_VOL",
+          "metric_source_value": "500.00",
+          "source_unit": "ml",
+          "conversion_factor": "0.001000",
+          "target_unit": "L",
+          "historical_exported_value": "0.50"
+        },
+        {
+          "sku_code": "SKU-LK-403",
+          "target_market": "DE",
+          "field_code": "PKG_WIDTH",
+          "metric_source_value": "18.00",
+          "source_unit": "cm",
+          "conversion_factor": "1.000000",
+          "target_unit": "cm",
+          "historical_exported_value": "18.00"
+        },
+        {
+          "sku_code": "SKU-LK-403",
+          "target_market": "GB",
+          "field_code": "PKG_HEIGHT",
+          "metric_source_value": "12.60",
+          "source_unit": "cm",
+          "conversion_factor": "1.000000",
+          "target_unit": "cm",
+          "historical_exported_value": "12.60"
+        }
+      ]
+    },
+    "sku_tax_duty_table": {
+      "file_id": "tbl_tax_st912_c1",
+      "format": "csv",
+      "filename": "202701_eu_uk_tax_duty.csv",
+      "columns": [
+        "sku_code",
+        "target_market",
+        "channel",
+        "hs_code",
+        "declared_value_base",
+        "freight_alloc_base",
+        "de_minimis_threshold_base",
+        "duty_rate",
+        "vat_rate",
+        "channel_commission_rate",
+        "payment_fixed_fee_base"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-LK-401",
+          "target_market": "DE",
+          "channel": "Amazon DE",
+          "hs_code": "8509.40.00",
+          "declared_value_base": "220.00",
+          "freight_alloc_base": "28.00",
+          "de_minimis_threshold_base": "150.00",
+          "duty_rate": "0.04",
+          "vat_rate": "0.19",
+          "channel_commission_rate": "0.15",
+          "payment_fixed_fee_base": "0.35"
+        },
+        {
+          "sku_code": "SKU-LK-402",
+          "target_market": "GB",
+          "channel": "Amazon UK",
+          "hs_code": "3924.10.00",
+          "declared_value_base": "195.00",
+          "freight_alloc_base": "24.50",
+          "de_minimis_threshold_base": "135.00",
+          "duty_rate": "0.06",
+          "vat_rate": "0.20",
+          "channel_commission_rate": "0.15",
+          "payment_fixed_fee_base": "0.30"
+        },
+        {
+          "sku_code": "SKU-LK-403",
+          "target_market": "DE",
+          "channel": "Shopify DTC",
+          "hs_code": "9405.20.00",
+          "declared_value_base": "180.00",
+          "freight_alloc_base": "21.00",
+          "de_minimis_threshold_base": "150.00",
+          "duty_rate": "0.03",
+          "vat_rate": "0.19",
+          "channel_commission_rate": "0.03",
+          "payment_fixed_fee_base": "0.25"
+        }
+      ]
+    }
+  }
+}

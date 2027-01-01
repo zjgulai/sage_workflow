@@ -1,0 +1,139 @@
+{
+  "case_id": "case_03_unauthorized_receipt_alert",
+  "description_zh": "英国仓 4 张 RMA 单检出 5 件未授权收货（超授权、已取消单及无单退件）并触发预警与暂扣核查建议。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-11",
+    "brand_alias": "VelaFit Outdoor",
+    "warehouse_code": "UK-BHX-3PL",
+    "rma_qc_reconciliation_table": {
+      "file_id": "tbl_qc_case_03_unauthorized_receipt_alert",
+      "format": "csv",
+      "filename": "202611_uk-bhx-3pl_rma_qc.csv",
+      "columns": [
+        "rma_id",
+        "sku_code",
+        "channel",
+        "return_reason",
+        "authorized_units",
+        "qc_received_units",
+        "unauthorized_units",
+        "unit_retail_value_base",
+        "expected_grade",
+        "actual_qc_grade",
+        "missing_accessory_deduction_base",
+        "disposition_route"
+      ],
+      "rows": [
+        {
+          "rma_id": "RMA-UK-261101",
+          "sku_code": "SKU-VF-401",
+          "channel": "Amazon DE",
+          "return_reason": "OVER_RETURN",
+          "authorized_units": 4,
+          "qc_received_units": 6,
+          "unauthorized_units": 2,
+          "unit_retail_value_base": "72.00",
+          "expected_grade": "GRADE-A",
+          "actual_qc_grade": "GRADE-B",
+          "missing_accessory_deduction_base": "12.00",
+          "disposition_route": "CARRIER_CLAIM_HOLD"
+        },
+        {
+          "rma_id": "RMA-UK-261102",
+          "sku_code": "SKU-VF-405",
+          "channel": "Shopify DTC",
+          "return_reason": "CANCELED_RMA",
+          "authorized_units": 0,
+          "qc_received_units": 2,
+          "unauthorized_units": 2,
+          "unit_retail_value_base": "98.00",
+          "expected_grade": "GRADE-A",
+          "actual_qc_grade": "GRADE-C",
+          "missing_accessory_deduction_base": "0.00",
+          "disposition_route": "CARRIER_CLAIM_HOLD"
+        },
+        {
+          "rma_id": "RMA-UK-261103",
+          "sku_code": "SKU-VF-409",
+          "channel": "TikTok Shop US",
+          "return_reason": "NO_RMA_PARCEL",
+          "authorized_units": 0,
+          "qc_received_units": 1,
+          "unauthorized_units": 1,
+          "unit_retail_value_base": "54.00",
+          "expected_grade": "GRADE-B",
+          "actual_qc_grade": "SCRAP",
+          "missing_accessory_deduction_base": "15.00",
+          "disposition_route": "RECYCLE_DESTROY"
+        },
+        {
+          "rma_id": "RMA-UK-261104",
+          "sku_code": "SKU-VF-412",
+          "channel": "Shopify DTC",
+          "return_reason": "SIZE_EXCHANGE",
+          "authorized_units": 5,
+          "qc_received_units": 5,
+          "unauthorized_units": 0,
+          "unit_retail_value_base": "68.00",
+          "expected_grade": "GRADE-A",
+          "actual_qc_grade": "GRADE-A",
+          "missing_accessory_deduction_base": "0.00",
+          "disposition_route": "RESTOCK_REVIEW_ONLY"
+        }
+      ]
+    },
+    "reverse_cost_ledger_table": {
+      "file_id": "tbl_cost_case_03_unauthorized_receipt_alert",
+      "format": "csv",
+      "filename": "202611_uk-bhx-3pl_reverse_costs.csv",
+      "columns": [
+        "rma_id",
+        "gross_return_value_base",
+        "salvage_gross_recovery_base",
+        "reverse_freight_cost_base",
+        "qc_handling_cost_base",
+        "grade_depreciation_loss_base",
+        "refurbishment_cost_base"
+      ],
+      "rows": [
+        {
+          "rma_id": "RMA-UK-261101",
+          "gross_return_value_base": "432.00",
+          "salvage_gross_recovery_base": "275.00",
+          "reverse_freight_cost_base": "54.00",
+          "qc_handling_cost_base": "20.00",
+          "grade_depreciation_loss_base": "157.00",
+          "refurbishment_cost_base": "28.00"
+        },
+        {
+          "rma_id": "RMA-UK-261102",
+          "gross_return_value_base": "196.00",
+          "salvage_gross_recovery_base": "98.00",
+          "reverse_freight_cost_base": "32.00",
+          "qc_handling_cost_base": "16.00",
+          "grade_depreciation_loss_base": "98.00",
+          "refurbishment_cost_base": "12.00"
+        },
+        {
+          "rma_id": "RMA-UK-261103",
+          "gross_return_value_base": "54.00",
+          "salvage_gross_recovery_base": "18.00",
+          "reverse_freight_cost_base": "15.00",
+          "qc_handling_cost_base": "10.00",
+          "grade_depreciation_loss_base": "36.00",
+          "refurbishment_cost_base": "0.00"
+        },
+        {
+          "rma_id": "RMA-UK-261104",
+          "gross_return_value_base": "340.00",
+          "salvage_gross_recovery_base": "323.00",
+          "reverse_freight_cost_base": "30.00",
+          "qc_handling_cost_base": "12.00",
+          "grade_depreciation_loss_base": "17.00",
+          "refurbishment_cost_base": "0.00"
+        }
+      ]
+    }
+  }
+}

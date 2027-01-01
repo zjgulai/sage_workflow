@@ -1,0 +1,230 @@
+{
+  "schema_version": "target_margin_pricing_simulator.output.v1",
+  "verdict": "FLOOR_BREACH_ALERT",
+  "headline_zh": "2026-11 叠券压测发现 2 组商品渠道跌破红线底价，实收合计 153.00 USD，净利合计 41.83 USD，尾差 0.00 USD。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_quotes_ingested": 7,
+      "valid_benchmark_quote_count": 5,
+      "excluded_quote_count": 2,
+      "audited_sku_channel_count": 3,
+      "floor_breach_count": 2,
+      "post_coupon_revenue_sum_base": "153.00",
+      "post_coupon_cost_sum_base": "111.17",
+      "post_coupon_profit_sum_base": "41.83",
+      "portfolio_post_coupon_margin_rate": "0.27",
+      "portfolio_breakeven_roas": "3.70",
+      "pricing_stack_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "建议挂牌价合计",
+        "amount_base": "185.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "最大叠券折让合计",
+        "amount_base": "-32.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "固定成本合计（采购与履约）",
+        "amount_base": "-81.50",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "变动费率合计（佣金支付退货）",
+        "amount_base": "-29.67",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "叠券后单件净利合计",
+        "amount_base": "41.83",
+        "step_kind": "subtotal"
+      }
+    ],
+    "pricing_diff_pairs": [
+      {
+        "pair_label_zh": "建议挂牌价合计 vs 叠券后实收价合计",
+        "left_amount": "185.00",
+        "right_amount": "153.00",
+        "delta_amount": "32.00"
+      },
+      {
+        "pair_label_zh": "叠券后实收价合计 vs 总成本合计",
+        "left_amount": "153.00",
+        "right_amount": "111.17",
+        "delta_amount": "41.83"
+      },
+      {
+        "pair_label_zh": "叠券净利勾稽尾差校验",
+        "left_amount": "41.83",
+        "right_amount": "41.83",
+        "delta_amount": "0.00"
+      }
+    ],
+    "sku_pricing_audit_rows": [
+      {
+        "sku_code": "SKU-VL-301",
+        "channel": "Amazon US",
+        "proposed_list_price_base": "62.00",
+        "max_stack_coupon_base": "14.00",
+        "post_coupon_realized_price_base": "48.00",
+        "unit_fixed_cost_base": "30.20",
+        "variable_fee_total_base": "10.08",
+        "total_unit_cost_base": "40.28",
+        "post_coupon_unit_profit_base": "7.72",
+        "post_coupon_margin_rate": "0.16",
+        "target_price_base": "59.22",
+        "redline_floor_price_base": "49.51",
+        "authorized_median_comp_price_base": "62.50",
+        "floor_breach": true,
+        "pricing_tag_zh": "底价破线"
+      },
+      {
+        "sku_code": "SKU-VL-302",
+        "channel": "TikTok Shop US",
+        "proposed_list_price_base": "49.00",
+        "max_stack_coupon_base": "13.00",
+        "post_coupon_realized_price_base": "36.00",
+        "unit_fixed_cost_base": "24.30",
+        "variable_fee_total_base": "6.48",
+        "total_unit_cost_base": "30.78",
+        "post_coupon_unit_profit_base": "5.22",
+        "post_coupon_margin_rate": "0.15",
+        "target_price_base": "43.39",
+        "redline_floor_price_base": "36.82",
+        "authorized_median_comp_price_base": "49.25",
+        "floor_breach": true,
+        "pricing_tag_zh": "底价破线"
+      },
+      {
+        "sku_code": "SKU-VL-303",
+        "channel": "Walmart Marketplace",
+        "proposed_list_price_base": "74.00",
+        "max_stack_coupon_base": "5.00",
+        "post_coupon_realized_price_base": "69.00",
+        "unit_fixed_cost_base": "27.00",
+        "variable_fee_total_base": "13.11",
+        "total_unit_cost_base": "40.11",
+        "post_coupon_unit_profit_base": "28.89",
+        "post_coupon_margin_rate": "0.42",
+        "target_price_base": "58.70",
+        "redline_floor_price_base": "44.26",
+        "authorized_median_comp_price_base": "73.00",
+        "floor_breach": false,
+        "pricing_tag_zh": "毛利达标"
+      }
+    ],
+    "six_tier_sensitivity_rows": [
+      {
+        "tier_code": "TIER-1",
+        "sku_code": "SKU-VL-301",
+        "channel": "Amazon US",
+        "price_change_rate": "-0.10",
+        "simulated_price_base": "43.20",
+        "simulated_units": 1740,
+        "simulated_revenue_base": "75168.00",
+        "simulated_total_cost_base": "68329.80",
+        "simulated_gross_profit_base": "6838.20",
+        "simulated_margin_rate": "0.09"
+      },
+      {
+        "tier_code": "TIER-2",
+        "sku_code": "SKU-VL-301",
+        "channel": "Amazon US",
+        "price_change_rate": "-0.05",
+        "simulated_price_base": "45.60",
+        "simulated_units": 1605,
+        "simulated_revenue_base": "73188.00",
+        "simulated_total_cost_base": "63846.90",
+        "simulated_gross_profit_base": "9341.10",
+        "simulated_margin_rate": "0.13"
+      },
+      {
+        "tier_code": "TIER-3",
+        "sku_code": "SKU-VL-301",
+        "channel": "Amazon US",
+        "price_change_rate": "0.00",
+        "simulated_price_base": "48.00",
+        "simulated_units": 1500,
+        "simulated_revenue_base": "72000.00",
+        "simulated_total_cost_base": "60420.00",
+        "simulated_gross_profit_base": "11580.00",
+        "simulated_margin_rate": "0.16"
+      },
+      {
+        "tier_code": "TIER-4",
+        "sku_code": "SKU-VL-301",
+        "channel": "Amazon US",
+        "price_change_rate": "0.05",
+        "simulated_price_base": "50.40",
+        "simulated_units": 1403,
+        "simulated_revenue_base": "70711.20",
+        "simulated_total_cost_base": "57214.34",
+        "simulated_gross_profit_base": "13496.86",
+        "simulated_margin_rate": "0.19"
+      },
+      {
+        "tier_code": "TIER-5",
+        "sku_code": "SKU-VL-301",
+        "channel": "Amazon US",
+        "price_change_rate": "0.10",
+        "simulated_price_base": "52.80",
+        "simulated_units": 1275,
+        "simulated_revenue_base": "67320.00",
+        "simulated_total_cost_base": "52644.75",
+        "simulated_gross_profit_base": "14675.25",
+        "simulated_margin_rate": "0.22"
+      },
+      {
+        "tier_code": "TIER-6",
+        "sku_code": "SKU-VL-301",
+        "channel": "Amazon US",
+        "price_change_rate": "0.15",
+        "simulated_price_base": "55.20",
+        "simulated_units": 1095,
+        "simulated_revenue_base": "60444.00",
+        "simulated_total_cost_base": "45760.05",
+        "simulated_gross_profit_base": "14683.95",
+        "simulated_margin_rate": "0.24"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "立即拦截 Amazon US 站 SKU-VL-301 14.00 USD 叠券方案，建议将券额上限压缩至红线底价 49.51 USD 之上。",
+        "owner_role_zh": "大促定价负责人",
+        "expected_impact_base": "12.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "拦截 TikTok Shop US 站 SKU-VL-302 13.00 USD 叠券叠加，建议将券额压低至红线底价 36.82 USD 之上。",
+        "owner_role_zh": "促销风控经理",
+        "expected_impact_base": "8.50"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "成本栈 3 组、竞品报价 7 条（有效基准 5 条，剔除 2 条）、六档弹性模拟 6 行",
+    "period_window": "2026-11",
+    "methodology_zh": "先清洗未授权或异常竞品报价并计算中位数基准；按叠券后实收价计算变动费率与总成本，以成本倒推目标毛利价与红线底价，并按六档价格变化与弹性系数开展前瞻敏感性模拟。",
+    "data_completeness_zh": "sku_cost_stack_table 与 competitor_quote_table 必填列齐全；已使用自定义六档价格步长表。",
+    "abstention_boundaries_zh": "本测算仅限上市前与大促前瞻定价模拟，不对历史站点价格做复盘归因，且不自动执行线上价格变更或促销券配置写入。",
+    "input_snapshot_sha256": "ae06c069d9e1e00196ece7be02e1bc14865feaa25fb1588b475906302cc67269"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_03_bfcm_coupon_floor_breach_pricing_sim.xlsx",
+    "report_filename": "202611_case_03_bfcm_coupon_floor_breach_pricing_sim_report.md",
+    "result_json_filename": "202611_case_03_bfcm_coupon_floor_breach_pricing_sim_result.json"
+  }
+}

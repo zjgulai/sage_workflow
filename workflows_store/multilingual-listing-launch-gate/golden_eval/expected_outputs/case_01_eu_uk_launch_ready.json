@@ -1,0 +1,232 @@
+{
+  "schema_version": "multilingual_listing_launch_gate.output.v1",
+  "verdict": "LAUNCH_GATE_READY",
+  "headline_zh": "2027-01 离线预检全部通过：6 格规格零缺陷，综合到岸成本 897.20 EUR，尾差 0.00 EUR。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "audited_spec_cell_count": 6,
+      "spec_defect_count": 0,
+      "duty_exempt_sku_count": 0,
+      "total_declared_value_base": "595.00",
+      "total_freight_alloc_base": "73.50",
+      "total_import_duty_base": "25.90",
+      "total_import_vat_base": "134.25",
+      "total_channel_fee_base": "68.55",
+      "total_landed_tax_fee_base": "302.20",
+      "total_landed_cost_base": "897.20",
+      "landed_cost_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "申报货值总额",
+        "amount_base": "595.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "分摊头程运费总额",
+        "amount_base": "73.50",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "关税总额",
+        "amount_base": "25.90",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "进口 VAT 总额",
+        "amount_base": "134.25",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "渠道佣金与固定费总额",
+        "amount_base": "68.55",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "综合到岸成本总额",
+        "amount_base": "897.20",
+        "step_kind": "subtotal"
+      }
+    ],
+    "readiness_diff_pairs": [
+      {
+        "pair_label_zh": "申报货值总额 vs 综合到岸成本总额",
+        "left_amount": "595.00",
+        "right_amount": "897.20",
+        "delta_amount": "302.20"
+      },
+      {
+        "pair_label_zh": "分项税费佣金加总 vs 总到岸税费",
+        "left_amount": "302.20",
+        "right_amount": "302.20",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "综合到岸成本闭环校验",
+        "left_amount": "897.20",
+        "right_amount": "897.20",
+        "delta_amount": "0.00"
+      }
+    ],
+    "localized_spec_rows": [
+      {
+        "sku_code": "SKU-LK-401",
+        "target_market": "DE",
+        "field_code": "NET_WEIGHT",
+        "metric_source_value": "850.00",
+        "source_unit": "g",
+        "target_unit": "kg",
+        "converted_locale_value": "0.85",
+        "historical_exported_value": "0.85",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      },
+      {
+        "sku_code": "SKU-LK-401",
+        "target_market": "DE",
+        "field_code": "PKG_LENGTH",
+        "metric_source_value": "24.50",
+        "source_unit": "cm",
+        "target_unit": "cm",
+        "converted_locale_value": "24.50",
+        "historical_exported_value": "24.50",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      },
+      {
+        "sku_code": "SKU-LK-402",
+        "target_market": "GB",
+        "field_code": "NET_WEIGHT",
+        "metric_source_value": "1200.00",
+        "source_unit": "g",
+        "target_unit": "kg",
+        "converted_locale_value": "1.20",
+        "historical_exported_value": "1.20",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      },
+      {
+        "sku_code": "SKU-LK-402",
+        "target_market": "GB",
+        "field_code": "LIQUID_VOL",
+        "metric_source_value": "500.00",
+        "source_unit": "ml",
+        "target_unit": "L",
+        "converted_locale_value": "0.50",
+        "historical_exported_value": "0.50",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      },
+      {
+        "sku_code": "SKU-LK-403",
+        "target_market": "DE",
+        "field_code": "PKG_WIDTH",
+        "metric_source_value": "18.00",
+        "source_unit": "cm",
+        "target_unit": "cm",
+        "converted_locale_value": "18.00",
+        "historical_exported_value": "18.00",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      },
+      {
+        "sku_code": "SKU-LK-403",
+        "target_market": "GB",
+        "field_code": "PKG_HEIGHT",
+        "metric_source_value": "12.60",
+        "source_unit": "cm",
+        "target_unit": "cm",
+        "converted_locale_value": "12.60",
+        "historical_exported_value": "12.60",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      }
+    ],
+    "landed_tax_fee_rows": [
+      {
+        "sku_code": "SKU-LK-401",
+        "target_market": "DE",
+        "channel": "Amazon DE",
+        "hs_code": "8509.40.00",
+        "declared_value_base": "220.00",
+        "freight_alloc_base": "28.00",
+        "de_minimis_threshold_base": "150.00",
+        "duty_exempt": false,
+        "import_duty_base": "8.80",
+        "import_vat_base": "48.79",
+        "channel_fee_base": "33.35",
+        "total_landed_tax_fee_base": "118.94",
+        "total_landed_cost_base": "338.94",
+        "readiness_tag_zh": "应税预检"
+      },
+      {
+        "sku_code": "SKU-LK-402",
+        "target_market": "GB",
+        "channel": "Amazon UK",
+        "hs_code": "3924.10.00",
+        "declared_value_base": "195.00",
+        "freight_alloc_base": "24.50",
+        "de_minimis_threshold_base": "135.00",
+        "duty_exempt": false,
+        "import_duty_base": "11.70",
+        "import_vat_base": "46.24",
+        "channel_fee_base": "29.55",
+        "total_landed_tax_fee_base": "111.99",
+        "total_landed_cost_base": "306.99",
+        "readiness_tag_zh": "应税预检"
+      },
+      {
+        "sku_code": "SKU-LK-403",
+        "target_market": "DE",
+        "channel": "Shopify DTC",
+        "hs_code": "9405.20.00",
+        "declared_value_base": "180.00",
+        "freight_alloc_base": "21.00",
+        "de_minimis_threshold_base": "150.00",
+        "duty_exempt": false,
+        "import_duty_base": "5.40",
+        "import_vat_base": "39.22",
+        "channel_fee_base": "5.65",
+        "total_landed_tax_fee_base": "71.27",
+        "total_landed_cost_base": "251.27",
+        "readiness_tag_zh": "应税预检"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "规格零缺陷且税费闭合为零，可归档离线预检底稿并交由合规专员人工复核 CE / UKCA 文件。",
+        "owner_role_zh": "跨境合规专员",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "规格换算比对 6 格（检出缺陷 0 格）、税费矩阵 3 组（关税豁免 0 组）",
+    "period_window": "2027-01",
+    "methodology_zh": "按目标市场单位字典系数执行公英制确定性换算并与历史导出逐格差分；按申报值与豁免门槛比较判定关税豁免，依次核算关税、进口 VAT、渠道佣金及综合到岸成本。",
+    "data_completeness_zh": "erp_spec_conversion_table 与 sku_tax_duty_table 必填列齐全，零估算补值。",
+    "abstention_boundaries_zh": "本工作流仅执行离线商品规格换算、缺陷回归与税费到岸预检，不调用任何外部站点刊登接口，亦不自动修改线上商品页面。",
+    "input_snapshot_sha256": "f7eca259adee5737979ebd44e5646cf00e71eb9278b671af58b9aed227eef02b"
+  },
+  "download_files": {
+    "workbook_filename": "202701_case_01_eu_uk_launch_ready_launch_gate.xlsx",
+    "report_filename": "202701_case_01_eu_uk_launch_ready_launch_gate_report.md",
+    "result_json_filename": "202701_case_01_eu_uk_launch_ready_launch_gate_result.json"
+  }
+}

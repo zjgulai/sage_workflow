@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "assortment-price-band-health",
+  "cases": [
+    {
+      "case_id": "case_01_healthy_midband_migration",
+      "kind": "positive",
+      "expected_verdict": "ASSORTMENT_HEALTHY",
+      "fixture_file": "fixtures/case_01_healthy_midband_migration.json",
+      "expected_output_file": "expected_outputs/case_01_healthy_midband_migration.json",
+      "description_zh": "北美厨具宠物货盘健康样例：中高端价格带 PBAND-02 与 PBAND-03 显著增长，4 绿 1 黄 0 红，五层净销与四层毛利完全闭合。"
+    },
+    {
+      "case_id": "case_02_discount_drag_rebalance",
+      "kind": "positive",
+      "expected_verdict": "PRICE_BAND_REBALANCE_NEEDED",
+      "fixture_file": "fixtures/case_02_discount_drag_rebalance.json",
+      "expected_output_file": "expected_outputs/case_02_discount_drag_rebalance.json",
+      "description_zh": "英国站 GBP 口径叠券拖累诊断：入门带退坡且衰退款 SKU-NH-304 跌入红灯，触发价格带结构重配建议。"
+    },
+    {
+      "case_id": "case_03_severe_red_sku_alert",
+      "kind": "positive",
+      "expected_verdict": "PORTFOLIO_RISK_ALERT",
+      "fixture_file": "fixtures/case_03_severe_red_sku_alert.json",
+      "expected_output_file": "expected_outputs/case_03_severe_red_sku_alert.json",
+      "description_zh": "货盘组合高风险预警样例（未提供连带组合表）：半数商品落入红灯且两档价格带同比双降，触发组合止损警报。"
+    },
+    {
+      "case_id": "case_04_missing_sales_ledger_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_sales_ledger_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_sales_ledger_cols.json",
+      "description_zh": "负向门禁样例：sku_channel_sales_table 缺失 net_sales_base 与 return_refund_base 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "case_id": "case_02_inflation_gap_warning",
+  "description_zh": "欧洲市场 Q4 旺季 90000.00 EUR 跨渠道复盘检出显著平台归因虚高与 1 条低库存覆盖天数护栏预警。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "total_budget_pool_base": "90000.00",
+    "contingency_reserve_budget_base": "9000.00",
+    "brand_alias": "Lumina Kitchen & Pet",
+    "campaign_window_label": "Q4 Peak Cross-Channel",
+    "channel_budget_pool_table": {
+      "file_id": "tbl_ch_case_02_inflation_gap_warning",
+      "format": "csv",
+      "filename": "202611_channel_budgets.csv",
+      "columns": [
+        "channel",
+        "market_code",
+        "stage_phase",
+        "prior_budget_base",
+        "allocated_active_budget_base",
+        "channel_cap_base",
+        "cpa_tolerance_multiplier",
+        "target_cpa_base",
+        "inventory_cover_days"
+      ],
+      "rows": [
+        {
+          "channel": "Amazon DE",
+          "market_code": "DE",
+          "stage_phase": "PEAK",
+          "prior_budget_base": "28000.00",
+          "allocated_active_budget_base": "30000.00",
+          "channel_cap_base": "35000.00",
+          "cpa_tolerance_multiplier": "1.05",
+          "target_cpa_base": "25.00",
+          "inventory_cover_days": "38.00"
+        },
+        {
+          "channel": "Shopify DTC",
+          "market_code": "DE",
+          "stage_phase": "WARMUP",
+          "prior_budget_base": "18000.00",
+          "allocated_active_budget_base": "18000.00",
+          "channel_cap_base": "22000.00",
+          "cpa_tolerance_multiplier": "1.10",
+          "target_cpa_base": "30.00",
+          "inventory_cover_days": "42.00"
+        },
+        {
+          "channel": "Google Shopping",
+          "market_code": "DE",
+          "stage_phase": "PEAK",
+          "prior_budget_base": "15000.00",
+          "allocated_active_budget_base": "18000.00",
+          "channel_cap_base": "20000.00",
+          "cpa_tolerance_multiplier": "1.00",
+          "target_cpa_base": "24.00",
+          "inventory_cover_days": "19.50"
+        },
+        {
+          "channel": "Meta Paid Social",
+          "market_code": "DE",
+          "stage_phase": "ENCORE",
+          "prior_budget_base": "19000.00",
+          "allocated_active_budget_base": "15000.00",
+          "channel_cap_base": "20000.00",
+          "cpa_tolerance_multiplier": "0.90",
+          "target_cpa_base": "32.00",
+          "inventory_cover_days": "34.00"
+        }
+      ]
+    },
+    "geo_holdout_pairs_table": {
+      "file_id": "tbl_geo_case_02_inflation_gap_warning",
+      "format": "csv",
+      "filename": "202611_geo_holdout_pairs.csv",
+      "columns": [
+        "pair_id",
+        "market_code",
+        "channel",
+        "is_contaminated_excluded",
+        "treat_pre_rev_base",
+        "treat_post_rev_base",
+        "ctrl_pre_rev_base",
+        "ctrl_post_rev_base",
+        "incremental_ad_spend_base",
+        "platform_attributed_rev_base"
+      ],
+      "rows": [
+        {
+          "pair_id": "GEO-PAIR-04",
+          "market_code": "DE",
+          "channel": "Amazon DE",
+          "is_contaminated_excluded": false,
+          "treat_pre_rev_base": "70000.00",
+          "treat_post_rev_base": "104000.00",
+          "ctrl_pre_rev_base": "68000.00",
+          "ctrl_post_rev_base": "81000.00",
+          "incremental_ad_spend_base": "10000.00",
+          "platform_attributed_rev_base": "31500.00"
+        },
+        {
+          "pair_id": "GEO-PAIR-05",
+          "market_code": "DE",
+          "channel": "Meta Paid Social",
+          "is_contaminated_excluded": false,
+          "treat_pre_rev_base": "48000.00",
+          "treat_post_rev_base": "66000.00",
+          "ctrl_pre_rev_base": "47000.00",
+          "ctrl_post_rev_base": "56500.00",
+          "incremental_ad_spend_base": "8500.00",
+          "platform_attributed_rev_base": "26800.00"
+        },
+        {
+          "pair_id": "GEO-PAIR-06",
+          "market_code": "DE",
+          "channel": "Google Shopping",
+          "is_contaminated_excluded": false,
+          "treat_pre_rev_base": "42000.00",
+          "treat_post_rev_base": "60500.00",
+          "ctrl_pre_rev_base": "41000.00",
+          "ctrl_post_rev_base": "48000.00",
+          "incremental_ad_spend_base": "6000.00",
+          "platform_attributed_rev_base": "17900.00"
+        }
+      ]
+    }
+  }
+}

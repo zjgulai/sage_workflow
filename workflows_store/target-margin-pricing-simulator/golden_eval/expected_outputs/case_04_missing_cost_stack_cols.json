@@ -1,0 +1,30 @@
+{
+  "schema_version": "target_margin_pricing_simulator.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "成本栈表缺失 max_stack_coupon_base 与 redline_floor_margin_rate 2 项必填列，已中止压测并释放零扣费额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "sku_cost_stack_table.max_stack_coupon_base",
+    "sku_cost_stack_table.redline_floor_margin_rate"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "成本栈 1 组、竞品报价 1 条（缺少 2 项必填列，未执行压测算子）",
+    "period_window": "2026-11",
+    "methodology_zh": "入口门禁校验必填列契约，缺失叠券上限或红线毛利率后立即阻断所有底价求解与弹性计算。",
+    "data_completeness_zh": "sku_cost_stack_table 缺失 sku_cost_stack_table.max_stack_coupon_base 与 sku_cost_stack_table.redline_floor_margin_rate。",
+    "abstention_boundaries_zh": "关键促销叠券与红线底价参数缺失时严禁补值或猜测，本次运行零扣费终止。",
+    "input_snapshot_sha256": "f68e43655f6c2c6ce67d8a85ef218de944cb4e77d9c911d1dfd694879fde0a69"
+  },
+  "download_files": {
+    "workbook_filename": "202611_missing_input_template.xlsx",
+    "report_filename": "202611_missing_input_abstention_report.md",
+    "result_json_filename": "202611_missing_input_abstention_result.json"
+  }
+}

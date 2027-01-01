@@ -1,0 +1,64 @@
+{
+  "case_id": "case_04_missing_cost_stack_cols",
+  "description_zh": "负向门禁样例：sku_cost_stack_table 缺失 max_stack_coupon_base 与 redline_floor_margin_rate 必填列，触发零扣费拒答。",
+  "inputs": {
+    "base_currency": "USD",
+    "simulation_window": "2026-11",
+    "promo_event_label": "BFCM",
+    "brand_alias": "VelaFit Outdoor",
+    "sku_cost_stack_table": {
+      "file_id": "tbl_cost_st911_c4_missing",
+      "format": "csv",
+      "filename": "202611_incomplete_cost_stack.csv",
+      "columns": [
+        "sku_code",
+        "channel",
+        "proposed_list_price_base",
+        "unit_cogs_base",
+        "fulfillment_fee_base",
+        "referral_fee_rate",
+        "payment_fee_rate",
+        "return_reserve_rate",
+        "target_margin_rate"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-VL-301",
+          "channel": "Amazon US",
+          "proposed_list_price_base": "62.00",
+          "unit_cogs_base": "21.00",
+          "fulfillment_fee_base": "9.20",
+          "referral_fee_rate": "0.15",
+          "payment_fee_rate": "0.00",
+          "return_reserve_rate": "0.06",
+          "target_margin_rate": "0.28"
+        }
+      ]
+    },
+    "competitor_quote_table": {
+      "file_id": "tbl_quote_st911_c4",
+      "format": "csv",
+      "filename": "202611_quotes.csv",
+      "columns": [
+        "quote_id",
+        "sku_code",
+        "competitor_alias",
+        "channel",
+        "normalized_unit_price_base",
+        "is_authorized_seller",
+        "is_outlier_excluded"
+      ],
+      "rows": [
+        {
+          "quote_id": "QT-401",
+          "sku_code": "SKU-VL-301",
+          "competitor_alias": "TrailGear A",
+          "channel": "Amazon US",
+          "normalized_unit_price_base": "61.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        }
+      ]
+    }
+  }
+}

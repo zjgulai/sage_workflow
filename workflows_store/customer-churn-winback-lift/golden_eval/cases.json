@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "customer-churn-winback-lift",
+  "cases": [
+    {
+      "case_id": "case_01_winback_lift_positive",
+      "kind": "positive",
+      "expected_verdict": "WINBACK_LIFT_POSITIVE",
+      "fixture_file": "fixtures/case_01_winback_lift_positive.json",
+      "expected_output_file": "expected_outputs/case_01_winback_lift_positive.json",
+      "description_zh": "正向高净增量样例：6 分层不等样本量随机对照缩放基线核算，全分层净增量利润为正。"
+    },
+    {
+      "case_id": "case_02_marginal_roi_review",
+      "kind": "positive",
+      "expected_verdict": "MARGINAL_ROI_REVIEW",
+      "fixture_file": "fixtures/case_02_marginal_roi_review.json",
+      "expected_output_file": "expected_outputs/case_02_marginal_roi_review.json",
+      "description_zh": "边际微利复核样例：欧区高优惠券补贴拉低整体净 ROI，局部低活跃分层呈现负增量。"
+    },
+    {
+      "case_id": "case_03_negative_roi_stop",
+      "kind": "positive",
+      "expected_verdict": "NEGATIVE_ROI_STOP",
+      "fixture_file": "fixtures/case_03_negative_roi_stop.json",
+      "expected_output_file": "expected_outputs/case_03_negative_roi_stop.json",
+      "description_zh": "负 ROI 止损样例：旺季自然复购基线偏高叠加高折让补贴，净增量利润显著为负。"
+    },
+    {
+      "case_id": "case_04_missing_experiment_strata_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_experiment_strata_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_experiment_strata_cols.json",
+      "description_zh": "负向门禁样例：winback_experiment_strata_table 缺失对照组毛利与券补贴成本列，零扣费拒答。"
+    }
+  ]
+}

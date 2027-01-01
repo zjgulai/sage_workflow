@@ -1,0 +1,139 @@
+{
+  "case_id": "case_03_de_minimis_boundary_mx_us",
+  "description_zh": "豁免门槛精确边界压测：含申报值恰等于门槛（豁免）与超 0.01 USD（应税）及 Mercado Libre MX 16% IVA 核算。",
+  "inputs": {
+    "base_currency": "USD",
+    "audit_period": "2027-03",
+    "compliance_standard_tag": "US Section 321 / Mexico IVA",
+    "brand_alias": "Harborline Living",
+    "erp_spec_conversion_table": {
+      "file_id": "tbl_spec_st912_c3",
+      "format": "csv",
+      "filename": "202703_boundary_specs.csv",
+      "columns": [
+        "sku_code",
+        "target_market",
+        "field_code",
+        "metric_source_value",
+        "source_unit",
+        "conversion_factor",
+        "target_unit",
+        "historical_exported_value"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-HB-601",
+          "target_market": "US",
+          "field_code": "NET_WEIGHT",
+          "metric_source_value": "500.00",
+          "source_unit": "g",
+          "conversion_factor": "0.035274",
+          "target_unit": "oz",
+          "historical_exported_value": "17.64"
+        },
+        {
+          "sku_code": "SKU-HB-602",
+          "target_market": "US",
+          "field_code": "PKG_LENGTH",
+          "metric_source_value": "30.00",
+          "source_unit": "cm",
+          "conversion_factor": "0.393701",
+          "target_unit": "in",
+          "historical_exported_value": "11.81"
+        },
+        {
+          "sku_code": "SKU-HB-603",
+          "target_market": "MX",
+          "field_code": "NET_WEIGHT",
+          "metric_source_value": "720.00",
+          "source_unit": "g",
+          "conversion_factor": "0.001000",
+          "target_unit": "kg",
+          "historical_exported_value": "0.72"
+        },
+        {
+          "sku_code": "SKU-HB-604",
+          "target_market": "MX",
+          "field_code": "PKG_WIDTH",
+          "metric_source_value": "22.50",
+          "source_unit": "cm",
+          "conversion_factor": "1.000000",
+          "target_unit": "cm",
+          "historical_exported_value": "22.40"
+        }
+      ]
+    },
+    "sku_tax_duty_table": {
+      "file_id": "tbl_tax_st912_c3",
+      "format": "csv",
+      "filename": "202703_boundary_tax.csv",
+      "columns": [
+        "sku_code",
+        "target_market",
+        "channel",
+        "hs_code",
+        "declared_value_base",
+        "freight_alloc_base",
+        "de_minimis_threshold_base",
+        "duty_rate",
+        "vat_rate",
+        "channel_commission_rate",
+        "payment_fixed_fee_base"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-HB-601",
+          "target_market": "US",
+          "channel": "Amazon US",
+          "hs_code": "9405.20.00",
+          "declared_value_base": "800.00",
+          "freight_alloc_base": "50.00",
+          "de_minimis_threshold_base": "800.00",
+          "duty_rate": "0.06",
+          "vat_rate": "0.00",
+          "channel_commission_rate": "0.15",
+          "payment_fixed_fee_base": "0.00"
+        },
+        {
+          "sku_code": "SKU-HB-602",
+          "target_market": "US",
+          "channel": "Shopify DTC",
+          "hs_code": "9405.20.00",
+          "declared_value_base": "800.01",
+          "freight_alloc_base": "50.00",
+          "de_minimis_threshold_base": "800.00",
+          "duty_rate": "0.06",
+          "vat_rate": "0.00",
+          "channel_commission_rate": "0.03",
+          "payment_fixed_fee_base": "0.30"
+        },
+        {
+          "sku_code": "SKU-HB-603",
+          "target_market": "MX",
+          "channel": "Mercado Libre MX",
+          "hs_code": "3924.10.00",
+          "declared_value_base": "50.00",
+          "freight_alloc_base": "12.00",
+          "de_minimis_threshold_base": "50.00",
+          "duty_rate": "0.10",
+          "vat_rate": "0.16",
+          "channel_commission_rate": "0.16",
+          "payment_fixed_fee_base": "0.40"
+        },
+        {
+          "sku_code": "SKU-HB-604",
+          "target_market": "MX",
+          "channel": "Mercado Libre MX",
+          "hs_code": "3924.10.00",
+          "declared_value_base": "120.00",
+          "freight_alloc_base": "18.00",
+          "de_minimis_threshold_base": "50.00",
+          "duty_rate": "0.10",
+          "vat_rate": "0.16",
+          "channel_commission_rate": "0.16",
+          "payment_fixed_fee_base": "0.40"
+        }
+      ]
+    }
+  }
+}

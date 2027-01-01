@@ -1,0 +1,191 @@
+{
+  "schema_version": "customer_churn_winback_lift.output.v1",
+  "verdict": "NEGATIVE_ROI_STOP",
+  "headline_zh": "2026-12 召回实验触发负 ROI 止损提示：净增量利润 -1465.00 USD，净 ROI 为 -0.77，建议在后续离线评审中中止该高补贴策略。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_pool_members": 620,
+      "total_suppressed_members": 60,
+      "total_contactable_members": 560,
+      "total_treatment_members": 280,
+      "total_control_members": 280,
+      "treatment_gross_profit_total_base": "2590.00",
+      "scaled_control_baseline_total_base": "2145.00",
+      "incremental_gross_profit_total_base": "445.00",
+      "total_campaign_cost_base": "1910.00",
+      "net_winback_profit_total_base": "-1465.00",
+      "incremental_winback_roi": "-0.77",
+      "breakeven_roas": "4.29",
+      "sample_conservation_delta": "0.00",
+      "winback_roi_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "实验组观察窗总毛利",
+        "amount_base": "2590.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "扣减：等比例缩放对照组自然复购基线",
+        "amount_base": "-2145.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "扣减：历史触达与优惠券补贴总成本",
+        "amount_base": "-1910.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "净增量利润",
+        "amount_base": "-1465.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "conservation_diff_pairs": [
+      {
+        "pair_label_zh": "实验组总毛利 vs 缩放对照组基线毛利",
+        "left_amount": "2590.00",
+        "right_amount": "2145.00",
+        "delta_amount": "445.00"
+      },
+      {
+        "pair_label_zh": "增量毛利总额 vs 历史召回总成本",
+        "left_amount": "445.00",
+        "right_amount": "1910.00",
+        "delta_amount": "-1465.00"
+      },
+      {
+        "pair_label_zh": "合规筛洗后可评估样本 vs 实验与对照分配总和",
+        "left_amount": "560.00",
+        "right_amount": "560.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "strata_lift_rows": [
+      {
+        "stratum_code": "STRAT-01",
+        "lifecycle_stage": "AT_RISK_DAY_60_90",
+        "total_pool_members": 180,
+        "suppressed_total_members": 20,
+        "contactable_members": 160,
+        "treatment_members": 80,
+        "control_members": 80,
+        "treatment_converters": 10,
+        "control_converters": 9,
+        "treatment_cvr": "0.1250",
+        "control_cvr": "0.1125",
+        "treatment_gross_profit_base": "960.00",
+        "scaled_control_baseline_gp_base": "850.00",
+        "incremental_gross_profit_base": "110.00",
+        "outreach_touch_cost_base": "140.00",
+        "coupon_subsidy_cost_base": "460.00",
+        "total_winback_cost_base": "600.00",
+        "net_incremental_profit_base": "-490.00",
+        "stratum_winback_roi": "-0.82",
+        "uplift_tag_zh": "负增量止损"
+      },
+      {
+        "stratum_code": "STRAT-02",
+        "lifecycle_stage": "LAPSED_DAY_91_150",
+        "total_pool_members": 160,
+        "suppressed_total_members": 16,
+        "contactable_members": 144,
+        "treatment_members": 72,
+        "control_members": 72,
+        "treatment_converters": 8,
+        "control_converters": 7,
+        "treatment_cvr": "0.1111",
+        "control_cvr": "0.0972",
+        "treatment_gross_profit_base": "760.00",
+        "scaled_control_baseline_gp_base": "640.00",
+        "incremental_gross_profit_base": "120.00",
+        "outreach_touch_cost_base": "130.00",
+        "coupon_subsidy_cost_base": "390.00",
+        "total_winback_cost_base": "520.00",
+        "net_incremental_profit_base": "-400.00",
+        "stratum_winback_roi": "-0.77",
+        "uplift_tag_zh": "负增量止损"
+      },
+      {
+        "stratum_code": "STRAT-03",
+        "lifecycle_stage": "DORMANT_DAY_151_240",
+        "total_pool_members": 150,
+        "suppressed_total_members": 14,
+        "contactable_members": 136,
+        "treatment_members": 68,
+        "control_members": 68,
+        "treatment_converters": 5,
+        "control_converters": 4,
+        "treatment_cvr": "0.0735",
+        "control_cvr": "0.0588",
+        "treatment_gross_profit_base": "490.00",
+        "scaled_control_baseline_gp_base": "380.00",
+        "incremental_gross_profit_base": "110.00",
+        "outreach_touch_cost_base": "125.00",
+        "coupon_subsidy_cost_base": "310.00",
+        "total_winback_cost_base": "435.00",
+        "net_incremental_profit_base": "-325.00",
+        "stratum_winback_roi": "-0.75",
+        "uplift_tag_zh": "负增量止损"
+      },
+      {
+        "stratum_code": "STRAT-04",
+        "lifecycle_stage": "LOW_ENGAGE_SUBSCRIBER",
+        "total_pool_members": 130,
+        "suppressed_total_members": 10,
+        "contactable_members": 120,
+        "treatment_members": 60,
+        "control_members": 60,
+        "treatment_converters": 4,
+        "control_converters": 3,
+        "treatment_cvr": "0.0667",
+        "control_cvr": "0.0500",
+        "treatment_gross_profit_base": "380.00",
+        "scaled_control_baseline_gp_base": "275.00",
+        "incremental_gross_profit_base": "105.00",
+        "outreach_touch_cost_base": "110.00",
+        "coupon_subsidy_cost_base": "245.00",
+        "total_winback_cost_base": "355.00",
+        "net_incremental_profit_base": "-250.00",
+        "stratum_winback_roi": "-0.70",
+        "uplift_tag_zh": "负增量止损"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "建议在后续离线立项评审中冻结同类高折让补贴历史模板，避免自然复购蚕食毛利。",
+        "owner_role_zh": "商业财务评审负责人",
+        "expected_impact_base": "1465.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "核查 BFCM 旺季自然复购基线抬升因素，分离旺季效应与真实增量毛利。",
+        "owner_role_zh": "因果推断分析师",
+        "expected_impact_base": "445.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "初始流失池 620 人、合规剔除 60 人、实验 280 人 vs 对照 280 人（4 个分层）",
+    "period_window": "2026-12（观察窗 14 天）",
+    "methodology_zh": "按随机对照分层计算自然复购基线与净增量利润，显式揭示补贴成本高于增量毛利导致的负向回报。",
+    "data_completeness_zh": "churn_screening_pool_table 与 winback_experiment_strata_table 必填列齐全，4 个分层全部闭环。",
+    "abstention_boundaries_zh": "本次评估为只读止损诊断，不对外部 CRM 平台写入任何停用或变更指令，所有后续决策须经人工审批。",
+    "input_snapshot_sha256": "edb29459e301f270ecfc1eefd9ae41c2b46f8e1a4cb6e9e33ca0e41700857b3f"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_negative_roi_stop_winback_lift.xlsx",
+    "report_filename": "202612_case_03_negative_roi_stop_winback_lift_report.md",
+    "result_json_filename": "202612_case_03_negative_roi_stop_winback_lift_result.json"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "case_id": "case_02_us_spec_regression_blocked",
+  "description_zh": "美国市场历史导出回归阻断：6 格检出 3 格缺陷（oz/fl oz 混用、小数截断、重复换算），叠加 US Section 321 豁免与超限关税对比。",
+  "inputs": {
+    "base_currency": "USD",
+    "audit_period": "2026-12",
+    "compliance_standard_tag": "FCC / FTC Guides",
+    "brand_alias": "Northstar Home & Gear",
+    "erp_spec_conversion_table": {
+      "file_id": "tbl_spec_st912_c2",
+      "format": "csv",
+      "filename": "202612_us_specs_regression.csv",
+      "columns": [
+        "sku_code",
+        "target_market",
+        "field_code",
+        "metric_source_value",
+        "source_unit",
+        "conversion_factor",
+        "target_unit",
+        "historical_exported_value"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NH-501",
+          "target_market": "US",
+          "field_code": "NET_WEIGHT",
+          "metric_source_value": "450.00",
+          "source_unit": "g",
+          "conversion_factor": "0.035274",
+          "target_unit": "oz",
+          "historical_exported_value": "15.22"
+        },
+        {
+          "sku_code": "SKU-NH-501",
+          "target_market": "US",
+          "field_code": "PKG_LENGTH",
+          "metric_source_value": "25.40",
+          "source_unit": "cm",
+          "conversion_factor": "0.393701",
+          "target_unit": "in",
+          "historical_exported_value": "10.00"
+        },
+        {
+          "sku_code": "SKU-NH-502",
+          "target_market": "US",
+          "field_code": "LIQUID_VOL",
+          "metric_source_value": "300.00",
+          "source_unit": "ml",
+          "conversion_factor": "0.033814",
+          "target_unit": "fl oz",
+          "historical_exported_value": "10.10"
+        },
+        {
+          "sku_code": "SKU-NH-502",
+          "target_market": "US",
+          "field_code": "SHIP_WEIGHT",
+          "metric_source_value": "1000.00",
+          "source_unit": "g",
+          "conversion_factor": "0.002205",
+          "target_unit": "lb",
+          "historical_exported_value": "4.86"
+        },
+        {
+          "sku_code": "SKU-NH-503",
+          "target_market": "US",
+          "field_code": "PKG_WIDTH",
+          "metric_source_value": "20.00",
+          "source_unit": "cm",
+          "conversion_factor": "0.393701",
+          "target_unit": "in",
+          "historical_exported_value": "7.87"
+        },
+        {
+          "sku_code": "SKU-NH-503",
+          "target_market": "US",
+          "field_code": "PKG_HEIGHT",
+          "metric_source_value": "15.00",
+          "source_unit": "cm",
+          "conversion_factor": "0.393701",
+          "target_unit": "in",
+          "historical_exported_value": "5.91"
+        }
+      ]
+    },
+    "sku_tax_duty_table": {
+      "file_id": "tbl_tax_st912_c2",
+      "format": "csv",
+      "filename": "202612_us_section321_tax.csv",
+      "columns": [
+        "sku_code",
+        "target_market",
+        "channel",
+        "hs_code",
+        "declared_value_base",
+        "freight_alloc_base",
+        "de_minimis_threshold_base",
+        "duty_rate",
+        "vat_rate",
+        "channel_commission_rate",
+        "payment_fixed_fee_base"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NH-501",
+          "target_market": "US",
+          "channel": "Amazon US",
+          "hs_code": "6302.60.00",
+          "declared_value_base": "480.00",
+          "freight_alloc_base": "42.00",
+          "de_minimis_threshold_base": "800.00",
+          "duty_rate": "0.07",
+          "vat_rate": "0.00",
+          "channel_commission_rate": "0.15",
+          "payment_fixed_fee_base": "0.00"
+        },
+        {
+          "sku_code": "SKU-NH-502",
+          "target_market": "US",
+          "channel": "Walmart Marketplace",
+          "hs_code": "3924.10.00",
+          "declared_value_base": "620.00",
+          "freight_alloc_base": "55.00",
+          "de_minimis_threshold_base": "800.00",
+          "duty_rate": "0.05",
+          "vat_rate": "0.00",
+          "channel_commission_rate": "0.15",
+          "payment_fixed_fee_base": "0.00"
+        },
+        {
+          "sku_code": "SKU-NH-503",
+          "target_market": "US",
+          "channel": "Shopify DTC",
+          "hs_code": "8509.40.00",
+          "declared_value_base": "950.00",
+          "freight_alloc_base": "68.00",
+          "de_minimis_threshold_base": "800.00",
+          "duty_rate": "0.04",
+          "vat_rate": "0.00",
+          "channel_commission_rate": "0.03",
+          "payment_fixed_fee_base": "0.30"
+        }
+      ]
+    }
+  }
+}

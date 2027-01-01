@@ -1,0 +1,139 @@
+{
+  "case_id": "case_02_four_dim_discrepancy_detected",
+  "description_zh": "德国仓 4 张 RMA 单中 3 张检出数量少收、等级降级与配件缺失差异，零未授权件并匹配整备/尾货分流。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "brand_alias": "Harborline Living",
+    "warehouse_code": "DE-FRA-3PL",
+    "rma_qc_reconciliation_table": {
+      "file_id": "tbl_qc_case_02_four_dim_discrepancy_detected",
+      "format": "csv",
+      "filename": "202611_de-fra-3pl_rma_qc.csv",
+      "columns": [
+        "rma_id",
+        "sku_code",
+        "channel",
+        "return_reason",
+        "authorized_units",
+        "qc_received_units",
+        "unauthorized_units",
+        "unit_retail_value_base",
+        "expected_grade",
+        "actual_qc_grade",
+        "missing_accessory_deduction_base",
+        "disposition_route"
+      ],
+      "rows": [
+        {
+          "rma_id": "RMA-DE-261101",
+          "sku_code": "SKU-HL-301",
+          "channel": "Amazon DE",
+          "return_reason": "DAMAGED_BOX",
+          "authorized_units": 10,
+          "qc_received_units": 9,
+          "unauthorized_units": 0,
+          "unit_retail_value_base": "95.00",
+          "expected_grade": "GRADE-A",
+          "actual_qc_grade": "GRADE-B",
+          "missing_accessory_deduction_base": "18.50",
+          "disposition_route": "REFURB_RELIST_REVIEW"
+        },
+        {
+          "rma_id": "RMA-DE-261102",
+          "sku_code": "SKU-HL-305",
+          "channel": "Amazon DE",
+          "return_reason": "MISSING_PARTS",
+          "authorized_units": 6,
+          "qc_received_units": 6,
+          "unauthorized_units": 0,
+          "unit_retail_value_base": "140.00",
+          "expected_grade": "GRADE-A",
+          "actual_qc_grade": "GRADE-C",
+          "missing_accessory_deduction_base": "42.00",
+          "disposition_route": "LIQUIDATION_LOT"
+        },
+        {
+          "rma_id": "RMA-DE-261103",
+          "sku_code": "SKU-HL-308",
+          "channel": "Shopify DTC",
+          "return_reason": "FIT_ISSUE",
+          "authorized_units": 5,
+          "qc_received_units": 5,
+          "unauthorized_units": 0,
+          "unit_retail_value_base": "78.00",
+          "expected_grade": "GRADE-A",
+          "actual_qc_grade": "GRADE-A",
+          "missing_accessory_deduction_base": "0.00",
+          "disposition_route": "RESTOCK_REVIEW_ONLY"
+        },
+        {
+          "rma_id": "RMA-DE-261104",
+          "sku_code": "SKU-HL-312",
+          "channel": "Shopify DTC",
+          "return_reason": "DEFECT_CLAIM",
+          "authorized_units": 8,
+          "qc_received_units": 7,
+          "unauthorized_units": 0,
+          "unit_retail_value_base": "110.00",
+          "expected_grade": "GRADE-B",
+          "actual_qc_grade": "SCRAP",
+          "missing_accessory_deduction_base": "25.00",
+          "disposition_route": "RECYCLE_DESTROY"
+        }
+      ]
+    },
+    "reverse_cost_ledger_table": {
+      "file_id": "tbl_cost_case_02_four_dim_discrepancy_detected",
+      "format": "csv",
+      "filename": "202611_de-fra-3pl_reverse_costs.csv",
+      "columns": [
+        "rma_id",
+        "gross_return_value_base",
+        "salvage_gross_recovery_base",
+        "reverse_freight_cost_base",
+        "qc_handling_cost_base",
+        "grade_depreciation_loss_base",
+        "refurbishment_cost_base"
+      ],
+      "rows": [
+        {
+          "rma_id": "RMA-DE-261101",
+          "gross_return_value_base": "950.00",
+          "salvage_gross_recovery_base": "612.00",
+          "reverse_freight_cost_base": "86.00",
+          "qc_handling_cost_base": "28.00",
+          "grade_depreciation_loss_base": "243.00",
+          "refurbishment_cost_base": "45.00"
+        },
+        {
+          "rma_id": "RMA-DE-261102",
+          "gross_return_value_base": "840.00",
+          "salvage_gross_recovery_base": "378.00",
+          "reverse_freight_cost_base": "74.00",
+          "qc_handling_cost_base": "22.00",
+          "grade_depreciation_loss_base": "462.00",
+          "refurbishment_cost_base": "20.00"
+        },
+        {
+          "rma_id": "RMA-DE-261103",
+          "gross_return_value_base": "390.00",
+          "salvage_gross_recovery_base": "370.50",
+          "reverse_freight_cost_base": "41.00",
+          "qc_handling_cost_base": "14.00",
+          "grade_depreciation_loss_base": "19.50",
+          "refurbishment_cost_base": "0.00"
+        },
+        {
+          "rma_id": "RMA-DE-261104",
+          "gross_return_value_base": "880.00",
+          "salvage_gross_recovery_base": "120.00",
+          "reverse_freight_cost_base": "68.00",
+          "qc_handling_cost_base": "26.00",
+          "grade_depreciation_loss_base": "760.00",
+          "refurbishment_cost_base": "0.00"
+        }
+      ]
+    }
+  }
+}

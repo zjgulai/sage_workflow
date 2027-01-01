@@ -1,0 +1,203 @@
+{
+  "schema_version": "multichannel_ad_budget_iroas.output.v1",
+  "verdict": "CONTAMINATED_PAIR_EXCLUDED",
+  "headline_zh": "2026-09 跨渠道预算池 80000.00 USD 守恒闭合（活跃 72000.00 + 预备 8000.00），有效配对 3 组（剔除污染 1 组），综合 iROAS 2.86，归因虚高差额 11900.00 USD。",
+  "status_tone": "warning",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_budget_pool_base": "80000.00",
+      "contingency_reserve_budget_base": "8000.00",
+      "active_allocated_budget_total_base": "72000.00",
+      "valid_geo_pair_count": 3,
+      "excluded_contaminated_pair_count": 1,
+      "platform_attributed_rev_total_base": "63400.00",
+      "did_incremental_rev_total_base": "51500.00",
+      "attribution_gap_total_base": "11900.00",
+      "geo_test_spend_total_base": "18000.00",
+      "blended_geo_iroas": "2.86",
+      "budget_pool_closure_delta": "0.00",
+      "geo_iroas_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "平台归因收入总额",
+        "amount_base": "63400.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "GEO-PAIR-07 归因虚高扣减",
+        "amount_base": "-4300.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "GEO-PAIR-08 归因虚高扣减",
+        "amount_base": "-4900.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "GEO-PAIR-10 归因虚高扣减",
+        "amount_base": "-2700.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "DiD 真实增量收入总额",
+        "amount_base": "51500.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "budget_geo_diff_pairs": [
+      {
+        "pair_label_zh": "预算总池 vs 活跃分配加机动预备",
+        "left_amount": "80000.00",
+        "right_amount": "80000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "平台归因收入总额 vs DiD 真实增量收入",
+        "left_amount": "63400.00",
+        "right_amount": "51500.00",
+        "delta_amount": "11900.00"
+      },
+      {
+        "pair_label_zh": "活跃分配预算 vs 区域实验花费",
+        "left_amount": "72000.00",
+        "right_amount": "18000.00",
+        "delta_amount": "54000.00"
+      }
+    ],
+    "channel_allocation_rows": [
+      {
+        "channel": "Amazon US",
+        "market_code": "US",
+        "stage_phase": "WARMUP",
+        "prior_budget_base": "22000.00",
+        "allocated_active_budget_base": "24000.00",
+        "channel_cap_base": "28000.00",
+        "target_cpa_base": "27.50",
+        "cpa_tolerance_multiplier": "1.10",
+        "effective_stage_cpa_base": "30.25",
+        "projected_paid_orders": 793,
+        "inventory_cover_days": "44.00",
+        "guardrail_tag_zh": "护栏通过"
+      },
+      {
+        "channel": "TikTok Shop US",
+        "market_code": "US",
+        "stage_phase": "PEAK",
+        "prior_budget_base": "18000.00",
+        "allocated_active_budget_base": "20000.00",
+        "channel_cap_base": "24000.00",
+        "target_cpa_base": "22.00",
+        "cpa_tolerance_multiplier": "1.05",
+        "effective_stage_cpa_base": "23.10",
+        "projected_paid_orders": 865,
+        "inventory_cover_days": "36.00",
+        "guardrail_tag_zh": "护栏通过"
+      },
+      {
+        "channel": "Google Shopping",
+        "market_code": "US",
+        "stage_phase": "PEAK",
+        "prior_budget_base": "16000.00",
+        "allocated_active_budget_base": "16000.00",
+        "channel_cap_base": "20000.00",
+        "target_cpa_base": "25.00",
+        "cpa_tolerance_multiplier": "1.00",
+        "effective_stage_cpa_base": "25.00",
+        "projected_paid_orders": 640,
+        "inventory_cover_days": "41.00",
+        "guardrail_tag_zh": "护栏通过"
+      },
+      {
+        "channel": "Meta Paid Social",
+        "market_code": "US",
+        "stage_phase": "ENCORE",
+        "prior_budget_base": "14000.00",
+        "allocated_active_budget_base": "12000.00",
+        "channel_cap_base": "16000.00",
+        "target_cpa_base": "29.00",
+        "cpa_tolerance_multiplier": "0.95",
+        "effective_stage_cpa_base": "27.55",
+        "projected_paid_orders": 435,
+        "inventory_cover_days": "39.00",
+        "guardrail_tag_zh": "护栏通过"
+      }
+    ],
+    "geo_lift_pair_rows": [
+      {
+        "pair_id": "GEO-PAIR-07",
+        "market_code": "US",
+        "channel": "Amazon US",
+        "treat_delta_rev_base": "31000.00",
+        "ctrl_delta_rev_base": "8500.00",
+        "did_incremental_rev_base": "22500.00",
+        "incremental_ad_spend_base": "7500.00",
+        "pair_iroas": "3.00",
+        "platform_attributed_rev_base": "26800.00",
+        "attribution_inflation_gap_base": "4300.00",
+        "lift_tag_zh": "增量有效"
+      },
+      {
+        "pair_id": "GEO-PAIR-08",
+        "market_code": "US",
+        "channel": "TikTok Shop US",
+        "treat_delta_rev_base": "26000.00",
+        "ctrl_delta_rev_base": "8500.00",
+        "did_incremental_rev_base": "17500.00",
+        "incremental_ad_spend_base": "6000.00",
+        "pair_iroas": "2.92",
+        "platform_attributed_rev_base": "22400.00",
+        "attribution_inflation_gap_base": "4900.00",
+        "lift_tag_zh": "归因虚高"
+      },
+      {
+        "pair_id": "GEO-PAIR-10",
+        "market_code": "US",
+        "channel": "Google Shopping",
+        "treat_delta_rev_base": "18000.00",
+        "ctrl_delta_rev_base": "6500.00",
+        "did_incremental_rev_base": "11500.00",
+        "incremental_ad_spend_base": "4500.00",
+        "pair_iroas": "2.56",
+        "platform_attributed_rev_base": "14200.00",
+        "attribution_inflation_gap_base": "2700.00",
+        "lift_tag_zh": "增量待观察"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "GEO-PAIR-09 受外部区域促销污染已隔离剔除，下周期重选独立对照州复测 Meta Paid Social 增量。",
+        "owner_role_zh": "实验分析主管",
+        "expected_impact_base": "12000.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "维持 Amazon US 与 TikTok Shop US 有效配对渠道的阶段有效 CPA 护栏。",
+        "owner_role_zh": "增长投放经理",
+        "expected_impact_base": "40000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "渠道预算分配 4 行、区域留白配对 4 组（有效 3 / 剔除污染 1）",
+    "period_window": "2026-09",
+    "methodology_zh": "在执行 DiD 双差分计算前先依据污染标记严格剔除受外部串扰的区域配对，确保综合 iROAS 与瀑布差额仅汇总有效配对。",
+    "data_completeness_zh": "channel_budget_pool_table 与 geo_holdout_pairs_table 必填列齐全，预算守恒与 DiD 增量闭合。",
+    "abstention_boundaries_zh": "被剔除的污染配对不参与任何增量倍数加权或预算上调背书，需另行重做区域隔离测试。",
+    "input_snapshot_sha256": "c7087bfa4f0419ce606fda53413eefab314f528968d706ae42e453ba9f445193"
+  },
+  "download_files": {
+    "workbook_filename": "202609_case_03_contaminated_pair_excluded_budget_iroas.xlsx",
+    "report_filename": "202609_case_03_contaminated_pair_excluded_budget_iroas_report.md",
+    "result_json_filename": "202609_case_03_contaminated_pair_excluded_budget_iroas_result.json"
+  }
+}

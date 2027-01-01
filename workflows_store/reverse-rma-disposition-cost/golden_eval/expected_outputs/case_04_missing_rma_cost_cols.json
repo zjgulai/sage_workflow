@@ -1,0 +1,30 @@
+{
+  "schema_version": "reverse_rma_disposition_cost.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "逆向成本表缺失 refurbishment_cost_base 与 salvage_gross_recovery_base 2 项必填列，已中止归因并释放零扣费额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "reverse_cost_ledger_table.refurbishment_cost_base",
+    "reverse_cost_ledger_table.salvage_gross_recovery_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "RMA 质检核验 1 单、逆向成本账单 1 行（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-12",
+    "methodology_zh": "入口门禁校验必填列契约，缺失整备翻新费或毛残值回收额时立即阻断全部逆向成本与瀑布计算。",
+    "data_completeness_zh": "reverse_cost_ledger_table 缺失 reverse_cost_ledger_table.refurbishment_cost_base 与 reverse_cost_ledger_table.salvage_gross_recovery_base。",
+    "abstention_boundaries_zh": "关键逆向成本或回收口径缺失时严禁补零或外推，本次运行零扣费终止。",
+    "input_snapshot_sha256": "6a8696bbc6936fe677480513b381d01507431c3b26520d720cf0802cb77e91e9"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_input_template.xlsx",
+    "report_filename": "202612_missing_input_abstention_report.md",
+    "result_json_filename": "202612_missing_input_abstention_result.json"
+  }
+}

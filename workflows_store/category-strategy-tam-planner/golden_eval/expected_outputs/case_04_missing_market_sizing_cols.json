@@ -1,0 +1,30 @@
+{
+  "schema_version": "category_strategy_tam_planner.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "容量表缺失 som_share_cap_ratio 与 supply_cap_gmv_base 2 项必填列，已中止测算并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "market_sizing_table.som_share_cap_ratio",
+    "market_sizing_table.supply_cap_gmv_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "细分子品类 1 行、目标表 1 行（缺少 2 项必填列，未执行算子）",
+    "period_window": "2027-04",
+    "methodology_zh": "入口门禁校验必填列契约，缺失可达份额上限或产能上限后立即阻断漏斗测算与目标平衡计算。",
+    "data_completeness_zh": "market_sizing_table 缺失 market_sizing_table.som_share_cap_ratio 与 market_sizing_table.supply_cap_gmv_base。",
+    "abstention_boundaries_zh": "核心约束参数缺失时严禁外推或默认值替代，本次运行零扣费终止。",
+    "input_snapshot_sha256": "d141616adbd2c0d9595dd0022674939065c64cbe8f952706e4d740a63af9c910"
+  },
+  "download_files": {
+    "workbook_filename": "202704_missing_input_template.xlsx",
+    "report_filename": "202704_missing_input_abstention_report.md",
+    "result_json_filename": "202704_missing_input_abstention_result.json"
+  }
+}

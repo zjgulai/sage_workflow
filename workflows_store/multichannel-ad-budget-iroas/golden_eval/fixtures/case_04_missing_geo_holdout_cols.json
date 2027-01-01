@@ -1,0 +1,68 @@
+{
+  "case_id": "case_04_missing_geo_holdout_cols",
+  "description_zh": "负向门禁样例：geo_holdout_pairs_table 缺失 ctrl_post_rev_base 与 treat_post_rev_base 必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "total_budget_pool_base": "60000.00",
+    "contingency_reserve_budget_base": "6000.00",
+    "brand_alias": "Northstar Home & Gear",
+    "campaign_window_label": "Year-End Review",
+    "channel_budget_pool_table": {
+      "file_id": "tbl_ch_c4",
+      "format": "csv",
+      "filename": "202612_channel_budgets.csv",
+      "columns": [
+        "channel",
+        "market_code",
+        "stage_phase",
+        "prior_budget_base",
+        "allocated_active_budget_base",
+        "channel_cap_base",
+        "cpa_tolerance_multiplier",
+        "target_cpa_base",
+        "inventory_cover_days"
+      ],
+      "rows": [
+        {
+          "channel": "Amazon US",
+          "market_code": "US",
+          "stage_phase": "PEAK",
+          "prior_budget_base": "50000.00",
+          "allocated_active_budget_base": "54000.00",
+          "channel_cap_base": "60000.00",
+          "cpa_tolerance_multiplier": "1.05",
+          "target_cpa_base": "28.00",
+          "inventory_cover_days": "40.00"
+        }
+      ]
+    },
+    "geo_holdout_pairs_table": {
+      "file_id": "tbl_geo_c4_missing",
+      "format": "csv",
+      "filename": "202612_geo_holdout_incomplete.csv",
+      "columns": [
+        "pair_id",
+        "market_code",
+        "channel",
+        "is_contaminated_excluded",
+        "treat_pre_rev_base",
+        "ctrl_pre_rev_base",
+        "incremental_ad_spend_base",
+        "platform_attributed_rev_base"
+      ],
+      "rows": [
+        {
+          "pair_id": "GEO-PAIR-11",
+          "market_code": "US",
+          "channel": "Amazon US",
+          "is_contaminated_excluded": false,
+          "treat_pre_rev_base": "40000.00",
+          "ctrl_pre_rev_base": "39000.00",
+          "incremental_ad_spend_base": "5000.00",
+          "platform_attributed_rev_base": "18000.00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "schema_version": "multichannel_ad_budget_iroas.output.v1",
+  "verdict": "INFLATION_GAP_WARNING",
+  "headline_zh": "2026-11 跨渠道预算池 90000.00 EUR 守恒闭合（活跃 81000.00 + 预备 9000.00），有效配对 3 组（剔除污染 0 组），综合 iROAS 1.67，归因虚高差额 35200.00 EUR。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "total_budget_pool_base": "90000.00",
+      "contingency_reserve_budget_base": "9000.00",
+      "active_allocated_budget_total_base": "81000.00",
+      "valid_geo_pair_count": 3,
+      "excluded_contaminated_pair_count": 0,
+      "platform_attributed_rev_total_base": "76200.00",
+      "did_incremental_rev_total_base": "41000.00",
+      "attribution_gap_total_base": "35200.00",
+      "geo_test_spend_total_base": "24500.00",
+      "blended_geo_iroas": "1.67",
+      "budget_pool_closure_delta": "0.00",
+      "geo_iroas_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "平台归因收入总额",
+        "amount_base": "76200.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "GEO-PAIR-04 归因虚高扣减",
+        "amount_base": "-10500.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "GEO-PAIR-05 归因虚高扣减",
+        "amount_base": "-18300.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "GEO-PAIR-06 归因虚高扣减",
+        "amount_base": "-6400.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "DiD 真实增量收入总额",
+        "amount_base": "41000.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "budget_geo_diff_pairs": [
+      {
+        "pair_label_zh": "预算总池 vs 活跃分配加机动预备",
+        "left_amount": "90000.00",
+        "right_amount": "90000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "平台归因收入总额 vs DiD 真实增量收入",
+        "left_amount": "76200.00",
+        "right_amount": "41000.00",
+        "delta_amount": "35200.00"
+      },
+      {
+        "pair_label_zh": "活跃分配预算 vs 区域实验花费",
+        "left_amount": "81000.00",
+        "right_amount": "24500.00",
+        "delta_amount": "56500.00"
+      }
+    ],
+    "channel_allocation_rows": [
+      {
+        "channel": "Amazon DE",
+        "market_code": "DE",
+        "stage_phase": "PEAK",
+        "prior_budget_base": "28000.00",
+        "allocated_active_budget_base": "30000.00",
+        "channel_cap_base": "35000.00",
+        "target_cpa_base": "25.00",
+        "cpa_tolerance_multiplier": "1.05",
+        "effective_stage_cpa_base": "26.25",
+        "projected_paid_orders": 1142,
+        "inventory_cover_days": "38.00",
+        "guardrail_tag_zh": "护栏通过"
+      },
+      {
+        "channel": "Shopify DTC",
+        "market_code": "DE",
+        "stage_phase": "WARMUP",
+        "prior_budget_base": "18000.00",
+        "allocated_active_budget_base": "18000.00",
+        "channel_cap_base": "22000.00",
+        "target_cpa_base": "30.00",
+        "cpa_tolerance_multiplier": "1.10",
+        "effective_stage_cpa_base": "33.00",
+        "projected_paid_orders": 545,
+        "inventory_cover_days": "42.00",
+        "guardrail_tag_zh": "护栏通过"
+      },
+      {
+        "channel": "Google Shopping",
+        "market_code": "DE",
+        "stage_phase": "PEAK",
+        "prior_budget_base": "15000.00",
+        "allocated_active_budget_base": "18000.00",
+        "channel_cap_base": "20000.00",
+        "target_cpa_base": "24.00",
+        "cpa_tolerance_multiplier": "1.00",
+        "effective_stage_cpa_base": "24.00",
+        "projected_paid_orders": 750,
+        "inventory_cover_days": "19.50",
+        "guardrail_tag_zh": "低库存预警"
+      },
+      {
+        "channel": "Meta Paid Social",
+        "market_code": "DE",
+        "stage_phase": "ENCORE",
+        "prior_budget_base": "19000.00",
+        "allocated_active_budget_base": "15000.00",
+        "channel_cap_base": "20000.00",
+        "target_cpa_base": "32.00",
+        "cpa_tolerance_multiplier": "0.90",
+        "effective_stage_cpa_base": "28.80",
+        "projected_paid_orders": 520,
+        "inventory_cover_days": "34.00",
+        "guardrail_tag_zh": "护栏通过"
+      }
+    ],
+    "geo_lift_pair_rows": [
+      {
+        "pair_id": "GEO-PAIR-04",
+        "market_code": "DE",
+        "channel": "Amazon DE",
+        "treat_delta_rev_base": "34000.00",
+        "ctrl_delta_rev_base": "13000.00",
+        "did_incremental_rev_base": "21000.00",
+        "incremental_ad_spend_base": "10000.00",
+        "pair_iroas": "2.10",
+        "platform_attributed_rev_base": "31500.00",
+        "attribution_inflation_gap_base": "10500.00",
+        "lift_tag_zh": "归因虚高"
+      },
+      {
+        "pair_id": "GEO-PAIR-05",
+        "market_code": "DE",
+        "channel": "Meta Paid Social",
+        "treat_delta_rev_base": "18000.00",
+        "ctrl_delta_rev_base": "9500.00",
+        "did_incremental_rev_base": "8500.00",
+        "incremental_ad_spend_base": "8500.00",
+        "pair_iroas": "1.00",
+        "platform_attributed_rev_base": "26800.00",
+        "attribution_inflation_gap_base": "18300.00",
+        "lift_tag_zh": "归因虚高"
+      },
+      {
+        "pair_id": "GEO-PAIR-06",
+        "market_code": "DE",
+        "channel": "Google Shopping",
+        "treat_delta_rev_base": "18500.00",
+        "ctrl_delta_rev_base": "7000.00",
+        "did_incremental_rev_base": "11500.00",
+        "incremental_ad_spend_base": "6000.00",
+        "pair_iroas": "1.92",
+        "platform_attributed_rev_base": "17900.00",
+        "attribution_inflation_gap_base": "6400.00",
+        "lift_tag_zh": "归因虚高"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "Meta Paid Social 平台归因虚高 18300.00 EUR，建议下调归因采信权重并暂缓追投扩量。",
+        "owner_role_zh": "增长投放经理",
+        "expected_impact_base": "18300.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "Google Shopping 库存覆盖仅 19.50 天低于 25 天护栏，复核在途补货进度前锁定渠道预算上限。",
+        "owner_role_zh": "供应链计划专员",
+        "expected_impact_base": "18000.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "对 Amazon DE 复核交叉重叠归因口径，保持 9000.00 EUR 预备金机动调配。",
+        "owner_role_zh": "营销分析师",
+        "expected_impact_base": "10500.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "渠道预算分配 4 行、区域留白配对 3 组（有效 3 / 剔除污染 0）",
+    "period_window": "2026-11",
+    "methodology_zh": "将平台自报归因收入与区域留白双差分（DiD）真实增量收入逐配对对比，量化虚高差额并叠加库存覆盖天数护栏预警。",
+    "data_completeness_zh": "channel_budget_pool_table 与 geo_holdout_pairs_table 必填列齐全，预算守恒与 DiD 增量闭合。",
+    "abstention_boundaries_zh": "所有预算锁定与降权意见仅为只读决策参考，未触发任何广告平台账户改动或自动停投。",
+    "input_snapshot_sha256": "e676d714beb46275974a9c63b258bf462a9aa7422ba840aea89815eb5c995ba3"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_inflation_gap_warning_budget_iroas.xlsx",
+    "report_filename": "202611_case_02_inflation_gap_warning_budget_iroas_report.md",
+    "result_json_filename": "202611_case_02_inflation_gap_warning_budget_iroas_result.json"
+  }
+}

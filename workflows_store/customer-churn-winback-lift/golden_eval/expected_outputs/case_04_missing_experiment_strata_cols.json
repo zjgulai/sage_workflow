@@ -1,0 +1,30 @@
+{
+  "schema_version": "customer_churn_winback_lift.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "实验分层表缺失 control_gross_profit_base 与 coupon_subsidy_cost_base 2 项必填列，已中止评估并释放零扣费额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "winback_experiment_strata_table.control_gross_profit_base",
+    "winback_experiment_strata_table.coupon_subsidy_cost_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "流失筛选池 1 层、实验结果表 1 层（缺失 2 项必填列，未执行算子）",
+    "period_window": "2026-12（观察窗 14 天）",
+    "methodology_zh": "入口门禁校验对照毛利与补贴成本必填列契约，缺失任一字段即阻断因果增量与净 ROI 计算。",
+    "data_completeness_zh": "winback_experiment_strata_table 缺失 winback_experiment_strata_table.control_gross_profit_base 与 winback_experiment_strata_table.coupon_subsidy_cost_base。",
+    "abstention_boundaries_zh": "对照组基线毛利或优惠券补贴成本缺失时严禁补零估算增量 ROI，本次运行零扣费终止。",
+    "input_snapshot_sha256": "6e1694af9311e5be89d478deca76dffed41c74247406dce277f31746dbfe4380"
+  },
+  "download_files": {
+    "workbook_filename": "202612_missing_winback_template.xlsx",
+    "report_filename": "202612_missing_winback_abstention_report.md",
+    "result_json_filename": "202612_missing_winback_abstention_result.json"
+  }
+}

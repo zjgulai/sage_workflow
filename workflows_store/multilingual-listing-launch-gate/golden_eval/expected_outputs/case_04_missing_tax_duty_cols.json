@@ -1,0 +1,30 @@
+{
+  "schema_version": "multilingual_listing_launch_gate.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "税费表缺失 de_minimis_threshold_base 与 vat_rate 2 项必填列，已中止预检并释放零扣费额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "sku_tax_duty_table.de_minimis_threshold_base",
+    "sku_tax_duty_table.vat_rate"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "规格换算 1 格、税费矩阵 1 组（缺少 2 项必填列，未执行预检算子）",
+    "period_window": "2027-01",
+    "methodology_zh": "入口门禁校验必填列契约，缺失豁免门槛或进口 VAT 税率后立即阻断到岸成本计算。",
+    "data_completeness_zh": "sku_tax_duty_table 缺失 sku_tax_duty_table.de_minimis_threshold_base 与 sku_tax_duty_table.vat_rate。",
+    "abstention_boundaries_zh": "目的国豁免门槛与增值税率缺失时严禁默认免税或补值，本次运行零扣费终止。",
+    "input_snapshot_sha256": "3cf33ecced97d05b3185b6925479a368a8b838bdfa1f129fd4b89a9bad13e613"
+  },
+  "download_files": {
+    "workbook_filename": "202701_missing_input_template.xlsx",
+    "report_filename": "202701_missing_input_abstention_report.md",
+    "result_json_filename": "202701_missing_input_abstention_result.json"
+  }
+}

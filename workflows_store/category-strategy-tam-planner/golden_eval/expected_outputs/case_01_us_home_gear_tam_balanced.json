@@ -1,0 +1,240 @@
+{
+  "schema_version": "category_strategy_tam_planner.output.v1",
+  "verdict": "TARGET_BALANCED",
+  "headline_zh": "2027-01 北美组合 TAM 31572600.00 USD、受限 SOM 949157.60 USD，等额平衡目标 840000.00 USD（尾差 0.00）。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_tam_gmv_base": "31572600.00",
+      "total_sam_gmv_base": "12501120.00",
+      "total_som_gmv_base": "949157.60",
+      "sam_to_tam_ratio": "0.40",
+      "draft_group_gmv_total_base": "840000.00",
+      "balanced_group_gmv_total_base": "840000.00",
+      "balanced_group_gross_profit_base": "300100.00",
+      "balanced_weighted_margin_rate": "0.36",
+      "total_ad_pool_allocated_base": "112000.00",
+      "total_inventory_pool_allocated_base": "303000.00",
+      "funnel_monotonicity_closure_delta": "0.00",
+      "gmv_rebalance_closure_delta": "0.00"
+    },
+    "funnel_steps": [
+      {
+        "step_label_zh": "TAM 总容量",
+        "amount_base": "31572600.00",
+        "step_kind": "tam"
+      },
+      {
+        "step_label_zh": "SAM 可服务容量",
+        "amount_base": "12501120.00",
+        "step_kind": "sam"
+      },
+      {
+        "step_label_zh": "受限可达 SOM",
+        "amount_base": "949157.60",
+        "step_kind": "som"
+      }
+    ],
+    "rebalance_diff_pairs": [
+      {
+        "pair_label_zh": "TAM 总容量 vs SAM 可服务容量",
+        "left_amount": "31572600.00",
+        "right_amount": "12501120.00",
+        "delta_amount": "19071480.00"
+      },
+      {
+        "pair_label_zh": "草案目标 GMV 合计 vs 平衡目标 GMV 合计（等额校验）",
+        "left_amount": "840000.00",
+        "right_amount": "840000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "平衡目标毛利合计 vs 广告与备货总投入",
+        "left_amount": "300100.00",
+        "right_amount": "415000.00",
+        "delta_amount": "-114900.00"
+      }
+    ],
+    "sizing_funnel_rows": [
+      {
+        "subcat_id": "SUB-KIT-01",
+        "subcat_name_zh": "厨房收纳套装",
+        "market_code": "US",
+        "channel": "Amazon US",
+        "tam_gmv_base": "12441600.00",
+        "sam_gmv_base": "5598720.00",
+        "uncapped_som_gmv_base": "447897.60",
+        "supply_cap_gmv_base": "620000.00",
+        "constrained_som_gmv_base": "447897.60",
+        "binding_constraint_zh": "份额封顶",
+        "category_role_zh": "核心规模"
+      },
+      {
+        "subcat_id": "SUB-CLN-02",
+        "subcat_name_zh": "环保清洁工具",
+        "market_code": "US",
+        "channel": "Shopify DTC",
+        "tam_gmv_base": "7695000.00",
+        "sam_gmv_base": "3078000.00",
+        "uncapped_som_gmv_base": "307800.00",
+        "supply_cap_gmv_base": "350000.00",
+        "constrained_som_gmv_base": "307800.00",
+        "binding_constraint_zh": "份额封顶",
+        "category_role_zh": "利润增长"
+      },
+      {
+        "subcat_id": "SUB-STO-03",
+        "subcat_name_zh": "模块化衣橱架",
+        "market_code": "US",
+        "channel": "Walmart Marketplace",
+        "tam_gmv_base": "7872000.00",
+        "sam_gmv_base": "2755200.00",
+        "uncapped_som_gmv_base": "165312.00",
+        "supply_cap_gmv_base": "140000.00",
+        "constrained_som_gmv_base": "140000.00",
+        "binding_constraint_zh": "产能封顶",
+        "category_role_zh": "引流获客"
+      },
+      {
+        "subcat_id": "SUB-OUT-04",
+        "subcat_name_zh": "便携露营灯具",
+        "market_code": "US",
+        "channel": "TikTok Shop US",
+        "tam_gmv_base": "3564000.00",
+        "sam_gmv_base": "1069200.00",
+        "uncapped_som_gmv_base": "53460.00",
+        "supply_cap_gmv_base": "90000.00",
+        "constrained_som_gmv_base": "53460.00",
+        "binding_constraint_zh": "份额封顶",
+        "category_role_zh": "合规观察"
+      }
+    ],
+    "target_balance_rows": [
+      {
+        "subcat_id": "SUB-KIT-01",
+        "baseline_gmv_base": "320000.00",
+        "draft_target_gmv_base": "410000.00",
+        "balanced_target_gmv_base": "380000.00",
+        "target_gross_margin_rate": "0.34",
+        "balanced_gross_profit_base": "129200.00",
+        "return_rate": "0.04",
+        "ad_budget_alloc_base": "52000.00",
+        "inventory_budget_alloc_base": "140000.00",
+        "is_compliance_frozen": false,
+        "rebalance_status_zh": "调减目标"
+      },
+      {
+        "subcat_id": "SUB-CLN-02",
+        "baseline_gmv_base": "210000.00",
+        "draft_target_gmv_base": "250000.00",
+        "balanced_target_gmv_base": "290000.00",
+        "target_gross_margin_rate": "0.42",
+        "balanced_gross_profit_base": "121800.00",
+        "return_rate": "0.03",
+        "ad_budget_alloc_base": "38000.00",
+        "inventory_budget_alloc_base": "95000.00",
+        "is_compliance_frozen": false,
+        "rebalance_status_zh": "调增目标"
+      },
+      {
+        "subcat_id": "SUB-STO-03",
+        "baseline_gmv_base": "95000.00",
+        "draft_target_gmv_base": "130000.00",
+        "balanced_target_gmv_base": "120000.00",
+        "target_gross_margin_rate": "0.28",
+        "balanced_gross_profit_base": "33600.00",
+        "return_rate": "0.06",
+        "ad_budget_alloc_base": "16000.00",
+        "inventory_budget_alloc_base": "50000.00",
+        "is_compliance_frozen": false,
+        "rebalance_status_zh": "调减目标"
+      },
+      {
+        "subcat_id": "SUB-OUT-04",
+        "baseline_gmv_base": "40000.00",
+        "draft_target_gmv_base": "50000.00",
+        "balanced_target_gmv_base": "50000.00",
+        "target_gross_margin_rate": "0.31",
+        "balanced_gross_profit_base": "15500.00",
+        "return_rate": "0.05",
+        "ad_budget_alloc_base": "6000.00",
+        "inventory_budget_alloc_base": "18000.00",
+        "is_compliance_frozen": true,
+        "rebalance_status_zh": "合规冻结"
+      }
+    ],
+    "opportunity_rank_rows": [
+      {
+        "subcat_id": "SUB-CLN-02",
+        "attractiveness_score": "84.00",
+        "capability_fit_score": "88.00",
+        "constraint_penalty_score": "12.00",
+        "net_priority_score": "160.00",
+        "priority_rank": 1,
+        "decision_tag_zh": "立项推进"
+      },
+      {
+        "subcat_id": "SUB-KIT-01",
+        "attractiveness_score": "86.00",
+        "capability_fit_score": "82.00",
+        "constraint_penalty_score": "18.00",
+        "net_priority_score": "150.00",
+        "priority_rank": 2,
+        "decision_tag_zh": "立项推进"
+      },
+      {
+        "subcat_id": "SUB-STO-03",
+        "attractiveness_score": "72.00",
+        "capability_fit_score": "68.00",
+        "constraint_penalty_score": "22.00",
+        "net_priority_score": "118.00",
+        "priority_rank": 3,
+        "decision_tag_zh": "条件观察"
+      },
+      {
+        "subcat_id": "SUB-OUT-04",
+        "attractiveness_score": "65.00",
+        "capability_fit_score": "60.00",
+        "constraint_penalty_score": "35.00",
+        "net_priority_score": "90.00",
+        "priority_rank": 4,
+        "decision_tag_zh": "暂缓进入"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "将环保清洁工具目标由 250000.00 USD 调增至 290000.00 USD 以放大高毛利增长。",
+        "owner_role_zh": "品类战略经理",
+        "expected_impact_base": "16800.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "维持便携露营灯具合规冻结目标 50000.00 USD，待 FCC 复核通过后再解封扩产。",
+        "owner_role_zh": "合规运营专员",
+        "expected_impact_base": "50000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "细分子品类 4 条、目标平衡 4 行、选品评分 4 行",
+    "period_window": "2027-01",
+    "methodology_zh": "按有效目标家庭数×渗透率×年均件数×客单价自下而上测算 TAM，逐层乘触达比与份额上限并与产能上限取最小值得到受限 SOM，合规冻结项保持草案目标不变。",
+    "data_completeness_zh": "market_sizing_table、category_target_table 与 opportunity_score_table 必填列齐全，覆盖 4 条子品类。",
+    "abstention_boundaries_zh": "本测算基于公开行业基准与内部目标草案，不构成采购下单或广告预算自动划拨授权；合规冻结子品类在解封前严禁调增目标。",
+    "input_snapshot_sha256": "c1a5c51fd77f0277e2f609afe6634e5d4e51aa85cc49ec6b1ced649d07bea096"
+  },
+  "download_files": {
+    "workbook_filename": "202701_case_01_us_home_gear_tam_balanced_tam_planner.xlsx",
+    "report_filename": "202701_case_01_us_home_gear_tam_balanced_tam_planner_report.md",
+    "result_json_filename": "202701_case_01_us_home_gear_tam_balanced_tam_planner_result.json"
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": "reverse_rma_disposition_cost.output.v1",
+  "verdict": "UNAUTHORIZED_ALERT",
+  "headline_zh": "2026-11 核验 4 张 RMA 单（差异 3 单、未授权 5 件），净残值变现 485.00 GBP，四项逆向总成本 537.00 GBP，勾稽尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "total_authorized_units": 9,
+      "total_qc_received_units": 14,
+      "total_unauthorized_units": 5,
+      "discrepancy_rma_count": 3,
+      "gross_return_value_total_base": "1022.00",
+      "salvage_gross_recovery_total_base": "714.00",
+      "direct_reverse_expense_total_base": "229.00",
+      "grade_depreciation_total_base": "308.00",
+      "four_component_cost_total_base": "537.00",
+      "net_salvage_realization_total_base": "485.00",
+      "unrecovered_net_loss_total_base": "537.00",
+      "salvage_recovery_rate_pct": "47.46",
+      "rma_cost_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "毛残值回收总额",
+        "amount_base": "714.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "逆向退货运费",
+        "amount_base": "-131.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "质检清点操作费",
+        "amount_base": "-58.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "整备翻新费用",
+        "amount_base": "-40.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "净残值变现总额",
+        "amount_base": "485.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "cost_diff_pairs": [
+      {
+        "pair_label_zh": "退货原值总额 vs 净残值变现额",
+        "left_amount": "1022.00",
+        "right_amount": "485.00",
+        "delta_amount": "537.00"
+      },
+      {
+        "pair_label_zh": "毛残值回收额 vs 直接逆向履约费",
+        "left_amount": "714.00",
+        "right_amount": "229.00",
+        "delta_amount": "485.00"
+      },
+      {
+        "pair_label_zh": "四项逆向总成本 vs 直接费用加等级折价",
+        "left_amount": "537.00",
+        "right_amount": "537.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "rma_variance_rows": [
+      {
+        "rma_id": "RMA-UK-261101",
+        "sku_code": "SKU-VF-401",
+        "channel": "Amazon DE",
+        "return_reason": "OVER_RETURN",
+        "authorized_units": 4,
+        "qc_received_units": 6,
+        "net_qty_delta_units": 2,
+        "unauthorized_units": 2,
+        "expected_grade": "GRADE-A",
+        "actual_qc_grade": "GRADE-B",
+        "missing_accessory_deduction_base": "12.00",
+        "disposition_route": "CARRIER_CLAIM_HOLD",
+        "has_4d_discrepancy": true,
+        "review_tag_zh": "未授权预警"
+      },
+      {
+        "rma_id": "RMA-UK-261102",
+        "sku_code": "SKU-VF-405",
+        "channel": "Shopify DTC",
+        "return_reason": "CANCELED_RMA",
+        "authorized_units": 0,
+        "qc_received_units": 2,
+        "net_qty_delta_units": 2,
+        "unauthorized_units": 2,
+        "expected_grade": "GRADE-A",
+        "actual_qc_grade": "GRADE-C",
+        "missing_accessory_deduction_base": "0.00",
+        "disposition_route": "CARRIER_CLAIM_HOLD",
+        "has_4d_discrepancy": true,
+        "review_tag_zh": "未授权预警"
+      },
+      {
+        "rma_id": "RMA-UK-261103",
+        "sku_code": "SKU-VF-409",
+        "channel": "TikTok Shop US",
+        "return_reason": "NO_RMA_PARCEL",
+        "authorized_units": 0,
+        "qc_received_units": 1,
+        "net_qty_delta_units": 1,
+        "unauthorized_units": 1,
+        "expected_grade": "GRADE-B",
+        "actual_qc_grade": "SCRAP",
+        "missing_accessory_deduction_base": "15.00",
+        "disposition_route": "RECYCLE_DESTROY",
+        "has_4d_discrepancy": true,
+        "review_tag_zh": "未授权预警"
+      },
+      {
+        "rma_id": "RMA-UK-261104",
+        "sku_code": "SKU-VF-412",
+        "channel": "Shopify DTC",
+        "return_reason": "SIZE_EXCHANGE",
+        "authorized_units": 5,
+        "qc_received_units": 5,
+        "net_qty_delta_units": 0,
+        "unauthorized_units": 0,
+        "expected_grade": "GRADE-A",
+        "actual_qc_grade": "GRADE-A",
+        "missing_accessory_deduction_base": "0.00",
+        "disposition_route": "RESTOCK_REVIEW_ONLY",
+        "has_4d_discrepancy": false,
+        "review_tag_zh": "一致通过"
+      }
+    ],
+    "disposition_cost_rows": [
+      {
+        "rma_id": "RMA-UK-261101",
+        "gross_return_value_base": "432.00",
+        "salvage_gross_recovery_base": "275.00",
+        "reverse_freight_cost_base": "54.00",
+        "qc_handling_cost_base": "20.00",
+        "refurbishment_cost_base": "28.00",
+        "grade_depreciation_loss_base": "157.00",
+        "direct_reverse_expense_base": "102.00",
+        "total_four_component_cost_base": "259.00",
+        "net_salvage_realization_base": "173.00",
+        "unrecovered_net_loss_base": "259.00",
+        "route_advice_zh": "建议暂扣核查并向承运商索赔"
+      },
+      {
+        "rma_id": "RMA-UK-261102",
+        "gross_return_value_base": "196.00",
+        "salvage_gross_recovery_base": "98.00",
+        "reverse_freight_cost_base": "32.00",
+        "qc_handling_cost_base": "16.00",
+        "refurbishment_cost_base": "12.00",
+        "grade_depreciation_loss_base": "98.00",
+        "direct_reverse_expense_base": "60.00",
+        "total_four_component_cost_base": "158.00",
+        "net_salvage_realization_base": "38.00",
+        "unrecovered_net_loss_base": "158.00",
+        "route_advice_zh": "建议暂扣核查并向承运商索赔"
+      },
+      {
+        "rma_id": "RMA-UK-261103",
+        "gross_return_value_base": "54.00",
+        "salvage_gross_recovery_base": "18.00",
+        "reverse_freight_cost_base": "15.00",
+        "qc_handling_cost_base": "10.00",
+        "refurbishment_cost_base": "0.00",
+        "grade_depreciation_loss_base": "36.00",
+        "direct_reverse_expense_base": "25.00",
+        "total_four_component_cost_base": "61.00",
+        "net_salvage_realization_base": "-7.00",
+        "unrecovered_net_loss_base": "61.00",
+        "route_advice_zh": "建议合规环保报废核销"
+      },
+      {
+        "rma_id": "RMA-UK-261104",
+        "gross_return_value_base": "340.00",
+        "salvage_gross_recovery_base": "323.00",
+        "reverse_freight_cost_base": "30.00",
+        "qc_handling_cost_base": "12.00",
+        "refurbishment_cost_base": "0.00",
+        "grade_depreciation_loss_base": "17.00",
+        "direct_reverse_expense_base": "42.00",
+        "total_four_component_cost_base": "59.00",
+        "net_salvage_realization_base": "281.00",
+        "unrecovered_net_loss_base": "59.00",
+        "route_advice_zh": "建议复核原品级备售"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "隔离 5 件未授权收货退件（超授权 2、已取消 2、无单 1），人工核实 Royal Mail 退回面单与售后单据。",
+        "owner_role_zh": "退货仓库主管",
+        "expected_impact_base": "394.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "排查超授权与已取消 RMA 的重复寄回模式，防范保修滥用与逆向运费失血。",
+        "owner_role_zh": "售后风控专员",
+        "expected_impact_base": "144.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "复核无单报废件环保处置费用并确认无误入正常可售核算池。",
+        "owner_role_zh": "财务结算专员",
+        "expected_impact_base": "61.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "RMA 质检核验 4 单、逆向成本账单 4 行（仓储节点 UK-BHX-3PL）",
+    "period_window": "2026-11",
+    "methodology_zh": "交叉校验授权件数与实收件数识别超授权、已取消单与无单包裹三类未授权场景，并将直接逆向费用与等级折价分别计入四项成本。",
+    "data_completeness_zh": "rma_qc_reconciliation_table 与 reverse_cost_ledger_table 必填列齐全，RMA 单号一一对应闭合。",
+    "abstention_boundaries_zh": "未授权件仅作离线暂扣核查与风险预警建议，绝不自动触发仓库账面变更、拒收退回或客户处罚。",
+    "input_snapshot_sha256": "ee56073ed7d4ee57356cc63f3477fec8a523696d3819a9b47f66b82e1dcd77c3"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_03_unauthorized_receipt_alert_rma_cost.xlsx",
+    "report_filename": "202611_case_03_unauthorized_receipt_alert_rma_cost_report.md",
+    "result_json_filename": "202611_case_03_unauthorized_receipt_alert_rma_cost_result.json"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "case_id": "case_04_missing_experiment_strata_cols",
+  "description_zh": "负向门禁样例：winback_experiment_strata_table 缺失对照组毛利与券补贴成本列，零扣费拒答。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "observation_window_days": 14,
+    "brand_alias": "Northstar Home & Gear",
+    "churn_screening_pool_table": {
+      "file_id": "tbl_pool_case_04_missing_experiment_strata_cols",
+      "format": "csv",
+      "filename": "202612_churn_pool.csv",
+      "columns": [
+        "stratum_code",
+        "lifecycle_stage",
+        "total_pool_members",
+        "suppressed_blacklist",
+        "suppressed_open_ticket",
+        "suppressed_recent_order",
+        "suppressed_invalid_contact",
+        "treatment_assigned_members",
+        "control_assigned_members"
+      ],
+      "rows": [
+        {
+          "stratum_code": "STRAT-01",
+          "lifecycle_stage": "AT_RISK_DAY_60_90",
+          "total_pool_members": 120,
+          "suppressed_blacklist": 4,
+          "suppressed_open_ticket": 2,
+          "suppressed_recent_order": 3,
+          "suppressed_invalid_contact": 1,
+          "treatment_assigned_members": 55,
+          "control_assigned_members": 55
+        }
+      ]
+    },
+    "winback_experiment_strata_table": {
+      "file_id": "tbl_exp_case_04_missing_experiment_strata_cols",
+      "format": "csv",
+      "filename": "202612_winback_incomplete.csv",
+      "columns": [
+        "stratum_code",
+        "treatment_members",
+        "treatment_converters",
+        "treatment_gross_profit_base",
+        "control_members",
+        "control_converters",
+        "outreach_touch_cost_base"
+      ],
+      "rows": [
+        {
+          "stratum_code": "STRAT-01",
+          "treatment_members": 55,
+          "treatment_converters": 10,
+          "treatment_gross_profit_base": "1100.00",
+          "control_members": 55,
+          "control_converters": 5,
+          "outreach_touch_cost_base": "95.00"
+        }
+      ]
+    }
+  }
+}

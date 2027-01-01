@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "multilingual-listing-launch-gate",
+  "cases": [
+    {
+      "case_id": "case_01_eu_uk_launch_ready",
+      "kind": "positive",
+      "expected_verdict": "LAUNCH_GATE_READY",
+      "fixture_file": "fixtures/case_01_eu_uk_launch_ready.json",
+      "expected_output_file": "expected_outputs/case_01_eu_uk_launch_ready.json",
+      "description_zh": "欧盟与英国市场离线预检全通过：6 格规格零缺陷，3 组应税 SKU 完成 CE / UKCA 与进口 VAT 综合到岸核算。"
+    },
+    {
+      "case_id": "case_02_us_spec_regression_blocked",
+      "kind": "positive",
+      "expected_verdict": "SPEC_DEFECT_BLOCKED",
+      "fixture_file": "fixtures/case_02_us_spec_regression_blocked.json",
+      "expected_output_file": "expected_outputs/case_02_us_spec_regression_blocked.json",
+      "description_zh": "美国市场历史导出回归阻断：6 格检出 3 格缺陷（oz/fl oz 混用、小数截断、重复换算），叠加 US Section 321 豁免与超限关税对比。"
+    },
+    {
+      "case_id": "case_03_de_minimis_boundary_mx_us",
+      "kind": "positive",
+      "expected_verdict": "TAX_BOUNDARY_REVIEW",
+      "fixture_file": "fixtures/case_03_de_minimis_boundary_mx_us.json",
+      "expected_output_file": "expected_outputs/case_03_de_minimis_boundary_mx_us.json",
+      "description_zh": "豁免门槛精确边界压测：含申报值恰等于门槛（豁免）与超 0.01 USD（应税）及 Mercado Libre MX 16% IVA 核算。"
+    },
+    {
+      "case_id": "case_04_missing_tax_duty_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_tax_duty_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_tax_duty_cols.json",
+      "description_zh": "负向门禁样例：sku_tax_duty_table 缺失 de_minimis_threshold_base 与 vat_rate 必填列，触发零扣费拒答。"
+    }
+  ]
+}

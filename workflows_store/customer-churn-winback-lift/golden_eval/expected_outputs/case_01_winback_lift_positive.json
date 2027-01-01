@@ -1,0 +1,235 @@
+{
+  "schema_version": "customer_churn_winback_lift.output.v1",
+  "verdict": "WINBACK_LIFT_POSITIVE",
+  "headline_zh": "2026-10 离线召回增量评估验证正向收益：可评估样本 1167 人，增量毛利 7058.06 USD，净增量利润 4008.06 USD，净 ROI 为 1.31。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_pool_members": 1270,
+      "total_suppressed_members": 103,
+      "total_contactable_members": 1167,
+      "total_treatment_members": 593,
+      "total_control_members": 574,
+      "treatment_gross_profit_total_base": "11812.00",
+      "scaled_control_baseline_total_base": "4753.94",
+      "incremental_gross_profit_total_base": "7058.06",
+      "total_campaign_cost_base": "3050.00",
+      "net_winback_profit_total_base": "4008.06",
+      "incremental_winback_roi": "1.31",
+      "breakeven_roas": "0.43",
+      "sample_conservation_delta": "0.00",
+      "winback_roi_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "实验组观察窗总毛利",
+        "amount_base": "11812.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "扣减：等比例缩放对照组自然复购基线",
+        "amount_base": "-4753.94",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "扣减：历史触达与优惠券补贴总成本",
+        "amount_base": "-3050.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "净增量利润",
+        "amount_base": "4008.06",
+        "step_kind": "subtotal"
+      }
+    ],
+    "conservation_diff_pairs": [
+      {
+        "pair_label_zh": "实验组总毛利 vs 缩放对照组基线毛利",
+        "left_amount": "11812.00",
+        "right_amount": "4753.94",
+        "delta_amount": "7058.06"
+      },
+      {
+        "pair_label_zh": "增量毛利总额 vs 历史召回总成本",
+        "left_amount": "7058.06",
+        "right_amount": "3050.00",
+        "delta_amount": "4008.06"
+      },
+      {
+        "pair_label_zh": "合规筛洗后可评估样本 vs 实验与对照分配总和",
+        "left_amount": "1167.00",
+        "right_amount": "1167.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "strata_lift_rows": [
+      {
+        "stratum_code": "STRAT-01",
+        "lifecycle_stage": "AT_RISK_DAY_60_90",
+        "total_pool_members": 260,
+        "suppressed_total_members": 24,
+        "contactable_members": 236,
+        "treatment_members": 120,
+        "control_members": 116,
+        "treatment_converters": 24,
+        "control_converters": 10,
+        "treatment_cvr": "0.2000",
+        "control_cvr": "0.0862",
+        "treatment_gross_profit_base": "2940.00",
+        "scaled_control_baseline_gp_base": "1200.00",
+        "incremental_gross_profit_base": "1740.00",
+        "outreach_touch_cost_base": "185.00",
+        "coupon_subsidy_cost_base": "480.00",
+        "total_winback_cost_base": "665.00",
+        "net_incremental_profit_base": "1075.00",
+        "stratum_winback_roi": "1.62",
+        "uplift_tag_zh": "高净增量"
+      },
+      {
+        "stratum_code": "STRAT-02",
+        "lifecycle_stage": "LAPSED_DAY_91_150",
+        "total_pool_members": 310,
+        "suppressed_total_members": 25,
+        "contactable_members": 285,
+        "treatment_members": 145,
+        "control_members": 140,
+        "treatment_converters": 21,
+        "control_converters": 8,
+        "treatment_cvr": "0.1448",
+        "control_cvr": "0.0571",
+        "treatment_gross_profit_base": "2625.00",
+        "scaled_control_baseline_gp_base": "1015.00",
+        "incremental_gross_profit_base": "1610.00",
+        "outreach_touch_cost_base": "220.00",
+        "coupon_subsidy_cost_base": "525.00",
+        "total_winback_cost_base": "745.00",
+        "net_incremental_profit_base": "865.00",
+        "stratum_winback_roi": "1.16",
+        "uplift_tag_zh": "高净增量"
+      },
+      {
+        "stratum_code": "STRAT-03",
+        "lifecycle_stage": "DORMANT_DAY_151_240",
+        "total_pool_members": 220,
+        "suppressed_total_members": 16,
+        "contactable_members": 204,
+        "treatment_members": 104,
+        "control_members": 100,
+        "treatment_converters": 13,
+        "control_converters": 4,
+        "treatment_cvr": "0.1250",
+        "control_cvr": "0.0400",
+        "treatment_gross_profit_base": "1690.00",
+        "scaled_control_baseline_gp_base": "540.80",
+        "incremental_gross_profit_base": "1149.20",
+        "outreach_touch_cost_base": "160.00",
+        "coupon_subsidy_cost_base": "325.00",
+        "total_winback_cost_base": "485.00",
+        "net_incremental_profit_base": "664.20",
+        "stratum_winback_roi": "1.37",
+        "uplift_tag_zh": "高净增量"
+      },
+      {
+        "stratum_code": "STRAT-04",
+        "lifecycle_stage": "HIGH_VALUE_COOLING",
+        "total_pool_members": 150,
+        "suppressed_total_members": 12,
+        "contactable_members": 138,
+        "treatment_members": 70,
+        "control_members": 68,
+        "treatment_converters": 16,
+        "control_converters": 7,
+        "treatment_cvr": "0.2286",
+        "control_cvr": "0.1029",
+        "treatment_gross_profit_base": "2480.00",
+        "scaled_control_baseline_gp_base": "1080.88",
+        "incremental_gross_profit_base": "1399.12",
+        "outreach_touch_cost_base": "115.00",
+        "coupon_subsidy_cost_base": "360.00",
+        "total_winback_cost_base": "475.00",
+        "net_incremental_profit_base": "924.12",
+        "stratum_winback_roi": "1.95",
+        "uplift_tag_zh": "高净增量"
+      },
+      {
+        "stratum_code": "STRAT-05",
+        "lifecycle_stage": "MID_VALUE_SINGLE_BUY",
+        "total_pool_members": 190,
+        "suppressed_total_members": 14,
+        "contactable_members": 176,
+        "treatment_members": 88,
+        "control_members": 88,
+        "treatment_converters": 11,
+        "control_converters": 5,
+        "treatment_cvr": "0.1250",
+        "control_cvr": "0.0568",
+        "treatment_gross_profit_base": "1265.00",
+        "scaled_control_baseline_gp_base": "550.00",
+        "incremental_gross_profit_base": "715.00",
+        "outreach_touch_cost_base": "132.00",
+        "coupon_subsidy_cost_base": "275.00",
+        "total_winback_cost_base": "407.00",
+        "net_incremental_profit_base": "308.00",
+        "stratum_winback_roi": "0.76",
+        "uplift_tag_zh": "高净增量"
+      },
+      {
+        "stratum_code": "STRAT-06",
+        "lifecycle_stage": "LOW_ENGAGE_SUBSCRIBER",
+        "total_pool_members": 140,
+        "suppressed_total_members": 12,
+        "contactable_members": 128,
+        "treatment_members": 66,
+        "control_members": 62,
+        "treatment_converters": 7,
+        "control_converters": 3,
+        "treatment_cvr": "0.1061",
+        "control_cvr": "0.0484",
+        "treatment_gross_profit_base": "812.00",
+        "scaled_control_baseline_gp_base": "367.26",
+        "incremental_gross_profit_base": "444.74",
+        "outreach_touch_cost_base": "98.00",
+        "coupon_subsidy_cost_base": "175.00",
+        "total_winback_cost_base": "273.00",
+        "net_incremental_profit_base": "171.74",
+        "stratum_winback_roi": "0.63",
+        "uplift_tag_zh": "高净增量"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "在下一轮离线样本评审中保留 STRAT-01 与 STRAT-02 作为高净增量基准分层用于对照校验。",
+        "owner_role_zh": "增长实验分析主管",
+        "expected_impact_base": "1940.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "定期复核 14 天观察窗内的自然复购基线漂移，确保 TCPA 与 CAN-SPAM 退订名单剔除完整。",
+        "owner_role_zh": "CRM 合规治理专员",
+        "expected_impact_base": "420.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "初始流失池 1270 人、合规剔除 103 人、实验 593 人 vs 对照 574 人（6 个分层）",
+    "period_window": "2026-10（观察窗 14 天）",
+    "methodology_zh": "先依据黑名单、在途客诉工单、近期成交与无效通道 4 类规则筛洗样本并校验人数守恒；再按实验组人数对对照组毛利做等比例缩放，扣减历史触达与补贴成本核算分层净增量利润及整体净 ROI。",
+    "data_completeness_zh": "churn_screening_pool_table 与 winback_experiment_strata_table 必填列齐全，6 个分层顺序严格一一对应。",
+    "abstention_boundaries_zh": "本报告为只读离线因果增量审计结果，不包含任何外部渠道下发动作；历史样本结论不可未经重检直接外推至节假日大促窗口。",
+    "input_snapshot_sha256": "2516d32cae2992794b9c5f99595542637692433e209dd615e586726ac4e065ea"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_winback_lift_positive_winback_lift.xlsx",
+    "report_filename": "202610_case_01_winback_lift_positive_winback_lift_report.md",
+    "result_json_filename": "202610_case_01_winback_lift_positive_winback_lift_result.json"
+  }
+}

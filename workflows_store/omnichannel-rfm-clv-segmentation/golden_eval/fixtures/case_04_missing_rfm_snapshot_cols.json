@@ -1,0 +1,58 @@
+{
+  "case_id": "case_04_missing_rfm_snapshot_cols",
+  "description_zh": "负向门禁样例：customer_rfm_snapshot_table 缺失 benefit_cost_base 与 retention_clv_pred_base，零扣费拒答。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "baseline_as_of_date": "2026-12-31",
+    "brand_alias": "Northstar Home & Gear",
+    "customer_rfm_snapshot_table": {
+      "file_id": "tbl_rfm_case_04_missing_rfm_snapshot_cols",
+      "format": "csv",
+      "filename": "202612_rfm_incomplete.csv",
+      "columns": [
+        "customer_id",
+        "primary_channel",
+        "t1_tier",
+        "t2_tier",
+        "recency_days",
+        "valid_orders_365d",
+        "net_gmv_365d_base",
+        "returns_deduction_base"
+      ],
+      "rows": [
+        {
+          "customer_id": "MEM-US-301",
+          "primary_channel": "Shopify DTC",
+          "t1_tier": "TIER-SILVER",
+          "t2_tier": "TIER-GOLD",
+          "recency_days": 18,
+          "valid_orders_365d": 5,
+          "net_gmv_365d_base": "620.00",
+          "returns_deduction_base": "25.00"
+        }
+      ]
+    },
+    "id_stitching_summary_table": {
+      "file_id": "tbl_stitch_case_04_missing_rfm_snapshot_cols",
+      "format": "csv",
+      "filename": "202612_id_stitching.csv",
+      "columns": [
+        "source_channel",
+        "raw_event_records",
+        "deduped_event_records",
+        "matched_customers",
+        "conflict_records"
+      ],
+      "rows": [
+        {
+          "source_channel": "Shopify DTC",
+          "raw_event_records": 40,
+          "deduped_event_records": 38,
+          "matched_customers": 1,
+          "conflict_records": 0
+        }
+      ]
+    }
+  }
+}

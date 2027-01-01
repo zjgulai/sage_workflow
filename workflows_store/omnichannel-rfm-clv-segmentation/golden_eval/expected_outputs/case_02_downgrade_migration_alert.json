@@ -1,0 +1,239 @@
+{
+  "schema_version": "omnichannel_rfm_clv_segmentation.output.v1",
+  "verdict": "DOWNGRADE_MIGRATION_ALERT",
+  "headline_zh": "2026-11 触发降级预警：共现会员 12 名中降级 7 名多于升级 1 名，净升级率 -0.50，组合总 CLV 9272.50 EUR。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "co_registered_member_count": 12,
+      "upgraded_member_count": 1,
+      "retained_member_count": 4,
+      "downgraded_member_count": 7,
+      "stitched_raw_events": 885,
+      "stitched_deduped_events": 821,
+      "stitching_conflict_records": 8,
+      "historical_net_contrib_total_base": "5600.00",
+      "predicted_retention_clv_total_base": "3672.50",
+      "portfolio_total_clv_base": "9272.50",
+      "avg_member_total_clv_base": "772.71",
+      "net_upgrade_rate": "-0.50",
+      "breakeven_roas": "1.14",
+      "migration_conservation_delta": "0.00",
+      "clv_closure_delta": "0.00"
+    },
+    "tier_migration_rows": [
+      {
+        "t1_tier": "TIER-PLATINUM",
+        "t2_tier": "TIER-PLATINUM",
+        "customer_count": 1,
+        "migration_direction": "RETENTION",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-PLATINUM",
+        "t2_tier": "TIER-GOLD",
+        "customer_count": 1,
+        "migration_direction": "DOWNGRADE",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-PLATINUM",
+        "t2_tier": "TIER-SILVER",
+        "customer_count": 1,
+        "migration_direction": "DOWNGRADE",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-GOLD",
+        "t2_tier": "TIER-GOLD",
+        "customer_count": 1,
+        "migration_direction": "RETENTION",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-GOLD",
+        "t2_tier": "TIER-SILVER",
+        "customer_count": 1,
+        "migration_direction": "DOWNGRADE",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-GOLD",
+        "t2_tier": "TIER-STANDARD",
+        "customer_count": 1,
+        "migration_direction": "DOWNGRADE",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-SILVER",
+        "t2_tier": "TIER-SILVER",
+        "customer_count": 1,
+        "migration_direction": "RETENTION",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-SILVER",
+        "t2_tier": "TIER-STANDARD",
+        "customer_count": 1,
+        "migration_direction": "DOWNGRADE",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-SILVER",
+        "t2_tier": "TIER-DORMANT",
+        "customer_count": 1,
+        "migration_direction": "DOWNGRADE",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-STANDARD",
+        "t2_tier": "TIER-SILVER",
+        "customer_count": 1,
+        "migration_direction": "UPGRADE",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-STANDARD",
+        "t2_tier": "TIER-STANDARD",
+        "customer_count": 1,
+        "migration_direction": "RETENTION",
+        "share_of_members": "0.0833"
+      },
+      {
+        "t1_tier": "TIER-STANDARD",
+        "t2_tier": "TIER-DORMANT",
+        "customer_count": 1,
+        "migration_direction": "DOWNGRADE",
+        "share_of_members": "0.0833"
+      }
+    ],
+    "tier_clv_rollup_rows": [
+      {
+        "t2_tier": "TIER-PLATINUM",
+        "member_count": 1,
+        "historical_net_contrib_base": "1430.00",
+        "predicted_retention_clv_base": "1120.00",
+        "total_member_clv_base": "2550.00",
+        "avg_clv_per_member_base": "2550.00",
+        "clv_share_ratio": "0.2750"
+      },
+      {
+        "t2_tier": "TIER-GOLD",
+        "member_count": 2,
+        "historical_net_contrib_base": "1590.00",
+        "predicted_retention_clv_base": "1070.00",
+        "total_member_clv_base": "2660.00",
+        "avg_clv_per_member_base": "1330.00",
+        "clv_share_ratio": "0.2869"
+      },
+      {
+        "t2_tier": "TIER-SILVER",
+        "member_count": 4,
+        "historical_net_contrib_base": "1735.00",
+        "predicted_retention_clv_base": "1050.50",
+        "total_member_clv_base": "2785.50",
+        "avg_clv_per_member_base": "696.38",
+        "clv_share_ratio": "0.3004"
+      },
+      {
+        "t2_tier": "TIER-STANDARD",
+        "member_count": 3,
+        "historical_net_contrib_base": "656.00",
+        "predicted_retention_clv_base": "360.00",
+        "total_member_clv_base": "1016.00",
+        "avg_clv_per_member_base": "338.67",
+        "clv_share_ratio": "0.1096"
+      },
+      {
+        "t2_tier": "TIER-DORMANT",
+        "member_count": 2,
+        "historical_net_contrib_base": "189.00",
+        "predicted_retention_clv_base": "72.00",
+        "total_member_clv_base": "261.00",
+        "avg_clv_per_member_base": "130.50",
+        "clv_share_ratio": "0.0281"
+      }
+    ],
+    "stitching_summary_rows": [
+      {
+        "source_channel": "Shopify DTC",
+        "raw_event_records": 380,
+        "deduped_event_records": 352,
+        "matched_customers": 9,
+        "conflict_records": 4,
+        "dedup_retention_rate": "0.9263"
+      },
+      {
+        "source_channel": "Amazon US",
+        "raw_event_records": 295,
+        "deduped_event_records": 274,
+        "matched_customers": 6,
+        "conflict_records": 3,
+        "dedup_retention_rate": "0.9288"
+      },
+      {
+        "source_channel": "Klaviyo Email",
+        "raw_event_records": 210,
+        "deduped_event_records": 195,
+        "matched_customers": 5,
+        "conflict_records": 1,
+        "dedup_retention_rate": "0.9286"
+      }
+    ],
+    "clv_diff_pairs": [
+      {
+        "pair_label_zh": "365天净 GMV 总额 vs 退货及权益扣减总额",
+        "left_amount": "6405.00",
+        "right_amount": "805.00",
+        "delta_amount": "5600.00"
+      },
+      {
+        "pair_label_zh": "预测留存 CLV 总额 vs 历史净贡献总额",
+        "left_amount": "3672.50",
+        "right_amount": "5600.00",
+        "delta_amount": "-1927.50"
+      },
+      {
+        "pair_label_zh": "组合总 CLV（快照汇总） vs T2 层级汇总核对",
+        "left_amount": "9272.50",
+        "right_amount": "9272.50",
+        "delta_amount": "0.00"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "排查 2 名从 TIER-PLATINUM 降级会员的退货与复购断点，并在离线会议中评估高价值挽回优先级。",
+        "owner_role_zh": "CRM 数据分析负责人",
+        "expected_impact_base": "805.50"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "复核 8 笔跨渠道 ID 拼接冲突记录，确认是否存在同人双账户导致的虚假降级误判。",
+        "owner_role_zh": "数据工程主管",
+        "expected_impact_base": "345.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "全渠道快照会员 12 名、ID 拼接通道 3 条、去重事件 821 笔",
+    "period_window": "2026-11（基准日 2026-12-01）",
+    "methodology_zh": "按欧区匿名会员快照核对 T1 至 T2 迁移方向与退货冲销后的历史净贡献，并对 ID 拼接冲突集中渠道输出异常标记。",
+    "data_completeness_zh": "customer_rfm_snapshot_table 与 id_stitching_summary_table 必填列齐全，共现会员 12 名无缺失。",
+    "abstention_boundaries_zh": "降级诊断受限于已匹配共现窗口，未关联的线下或未登录访客订单不计入本次迁移归因。",
+    "input_snapshot_sha256": "0031808d7c57c4dddb834448930d385be76505f734cb29223e14afdc311fa5a8"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_downgrade_migration_alert_rfm_clv.xlsx",
+    "report_filename": "202611_case_02_downgrade_migration_alert_rfm_clv_report.md",
+    "result_json_filename": "202611_case_02_downgrade_migration_alert_rfm_clv_result.json"
+  }
+}

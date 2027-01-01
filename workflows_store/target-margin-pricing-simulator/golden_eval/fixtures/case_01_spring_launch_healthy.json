@@ -1,0 +1,199 @@
+{
+  "case_id": "case_01_spring_launch_healthy",
+  "description_zh": "Spring Refresh 新品上市前目标毛利定价压测：3 组 SKU 渠道叠券后均达目标毛利，含 2 条未授权或离群报价剔除。",
+  "inputs": {
+    "base_currency": "USD",
+    "simulation_window": "2027-02",
+    "promo_event_label": "Spring Refresh",
+    "brand_alias": "Northstar Home & Gear",
+    "sku_cost_stack_table": {
+      "file_id": "tbl_cost_st911_c1",
+      "format": "csv",
+      "filename": "202702_spring_cost_stack.csv",
+      "columns": [
+        "sku_code",
+        "channel",
+        "proposed_list_price_base",
+        "unit_cogs_base",
+        "fulfillment_fee_base",
+        "referral_fee_rate",
+        "payment_fee_rate",
+        "return_reserve_rate",
+        "max_stack_coupon_base",
+        "target_margin_rate",
+        "redline_floor_margin_rate"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-NH-301",
+          "channel": "Amazon US",
+          "proposed_list_price_base": "79.00",
+          "unit_cogs_base": "18.50",
+          "fulfillment_fee_base": "8.40",
+          "referral_fee_rate": "0.15",
+          "payment_fee_rate": "0.00",
+          "return_reserve_rate": "0.04",
+          "max_stack_coupon_base": "5.00",
+          "target_margin_rate": "0.32",
+          "redline_floor_margin_rate": "0.18"
+        },
+        {
+          "sku_code": "SKU-NH-302",
+          "channel": "Shopify DTC",
+          "proposed_list_price_base": "98.00",
+          "unit_cogs_base": "24.00",
+          "fulfillment_fee_base": "9.20",
+          "referral_fee_rate": "0.00",
+          "payment_fee_rate": "0.03",
+          "return_reserve_rate": "0.05",
+          "max_stack_coupon_base": "8.00",
+          "target_margin_rate": "0.40",
+          "redline_floor_margin_rate": "0.22"
+        },
+        {
+          "sku_code": "SKU-NH-303",
+          "channel": "Walmart Marketplace",
+          "proposed_list_price_base": "64.00",
+          "unit_cogs_base": "16.00",
+          "fulfillment_fee_base": "7.10",
+          "referral_fee_rate": "0.15",
+          "payment_fee_rate": "0.00",
+          "return_reserve_rate": "0.04",
+          "max_stack_coupon_base": "4.00",
+          "target_margin_rate": "0.30",
+          "redline_floor_margin_rate": "0.15"
+        }
+      ]
+    },
+    "competitor_quote_table": {
+      "file_id": "tbl_quote_st911_c1",
+      "format": "csv",
+      "filename": "202702_competitor_quotes.csv",
+      "columns": [
+        "quote_id",
+        "sku_code",
+        "competitor_alias",
+        "channel",
+        "normalized_unit_price_base",
+        "is_authorized_seller",
+        "is_outlier_excluded"
+      ],
+      "rows": [
+        {
+          "quote_id": "QT-101",
+          "sku_code": "SKU-NH-301",
+          "competitor_alias": "PeerLine A",
+          "channel": "Amazon US",
+          "normalized_unit_price_base": "76.50",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-102",
+          "sku_code": "SKU-NH-301",
+          "competitor_alias": "PeerLine B",
+          "channel": "Amazon US",
+          "normalized_unit_price_base": "79.90",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-103",
+          "sku_code": "SKU-NH-301",
+          "competitor_alias": "GrayBroker X",
+          "channel": "Amazon US",
+          "normalized_unit_price_base": "51.00",
+          "is_authorized_seller": false,
+          "is_outlier_excluded": true
+        },
+        {
+          "quote_id": "QT-104",
+          "sku_code": "SKU-NH-302",
+          "competitor_alias": "CraftHome C",
+          "channel": "Shopify DTC",
+          "normalized_unit_price_base": "95.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-105",
+          "sku_code": "SKU-NH-302",
+          "competitor_alias": "CraftHome D",
+          "channel": "Shopify DTC",
+          "normalized_unit_price_base": "99.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-106",
+          "sku_code": "SKU-NH-302",
+          "competitor_alias": "OutlierLot Z",
+          "channel": "Shopify DTC",
+          "normalized_unit_price_base": "168.00",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": true
+        },
+        {
+          "quote_id": "QT-107",
+          "sku_code": "SKU-NH-303",
+          "competitor_alias": "ValuePeak E",
+          "channel": "Walmart Marketplace",
+          "normalized_unit_price_base": "61.50",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        },
+        {
+          "quote_id": "QT-108",
+          "sku_code": "SKU-NH-303",
+          "competitor_alias": "ValuePeak F",
+          "channel": "Walmart Marketplace",
+          "normalized_unit_price_base": "64.90",
+          "is_authorized_seller": true,
+          "is_outlier_excluded": false
+        }
+      ]
+    },
+    "six_tier_step_table": {
+      "file_id": "tbl_tier_st911_c1",
+      "format": "csv",
+      "filename": "202702_six_tiers.csv",
+      "columns": [
+        "tier_code",
+        "price_change_rate",
+        "volume_elasticity_factor"
+      ],
+      "rows": [
+        {
+          "tier_code": "TIER-1",
+          "price_change_rate": "-0.10",
+          "volume_elasticity_factor": "-1.60"
+        },
+        {
+          "tier_code": "TIER-2",
+          "price_change_rate": "-0.05",
+          "volume_elasticity_factor": "-1.40"
+        },
+        {
+          "tier_code": "TIER-3",
+          "price_change_rate": "0.00",
+          "volume_elasticity_factor": "0.00"
+        },
+        {
+          "tier_code": "TIER-4",
+          "price_change_rate": "0.05",
+          "volume_elasticity_factor": "-1.30"
+        },
+        {
+          "tier_code": "TIER-5",
+          "price_change_rate": "0.10",
+          "volume_elasticity_factor": "-1.50"
+        },
+        {
+          "tier_code": "TIER-6",
+          "price_change_rate": "0.15",
+          "volume_elasticity_factor": "-1.80"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": "assortment_price_band_health.output.v1",
+  "verdict": "PORTFOLIO_RISK_ALERT",
+  "headline_zh": "2027-01 组合触发严重风险警报：红灯商品 2/4 款，净销 70000.00 EUR 同比下滑 -13000.00 EUR。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "portfolio_net_sales_total_base": "70000.00",
+      "portfolio_gross_profit_total_base": "16460.00",
+      "portfolio_gross_margin_rate": "0.24",
+      "prior_net_sales_total_base": "83000.00",
+      "portfolio_yoy_delta_base": "-13000.00",
+      "active_sku_count": 4,
+      "green_sku_count": 1,
+      "amber_sku_count": 1,
+      "red_sku_count": 2,
+      "five_layer_closure_delta": "0.00"
+    },
+    "closure_diff_pairs": [
+      {
+        "pair_label_zh": "销售明细净销 vs SKU 汇总净销",
+        "left_amount": "70000.00",
+        "right_amount": "70000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "SKU 汇总净销 vs 品类汇总净销",
+        "left_amount": "70000.00",
+        "right_amount": "70000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "品类汇总净销 vs 价格带汇总净销",
+        "left_amount": "70000.00",
+        "right_amount": "70000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "价格带汇总净销 vs 渠道汇总净销",
+        "left_amount": "70000.00",
+        "right_amount": "70000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "销售明细毛利 vs 渠道汇总毛利",
+        "left_amount": "16460.00",
+        "right_amount": "16460.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "sku_health_rows": [
+      {
+        "sku_code": "SKU-HB-401",
+        "category_code": "CAT-LIT",
+        "units_sold": 350,
+        "net_sales_base": "20000.00",
+        "gross_profit_base": "3000.00",
+        "gross_margin_rate": "0.15",
+        "weighted_health_score": "44.00",
+        "rag_status": "RED",
+        "rag_action_zh": "止损重评"
+      },
+      {
+        "sku_code": "SKU-HB-402",
+        "category_code": "CAT-LIT",
+        "units_sold": 480,
+        "net_sales_base": "13000.00",
+        "gross_profit_base": "910.00",
+        "gross_margin_rate": "0.07",
+        "weighted_health_score": "36.00",
+        "rag_status": "RED",
+        "rag_action_zh": "止损重评"
+      },
+      {
+        "sku_code": "SKU-HB-403",
+        "category_code": "CAT-TEX",
+        "units_sold": 420,
+        "net_sales_base": "15000.00",
+        "gross_profit_base": "3750.00",
+        "gross_margin_rate": "0.25",
+        "weighted_health_score": "61.00",
+        "rag_status": "AMBER",
+        "rag_action_zh": "结构调优"
+      },
+      {
+        "sku_code": "SKU-HB-404",
+        "category_code": "CAT-TEX",
+        "units_sold": 310,
+        "net_sales_base": "22000.00",
+        "gross_profit_base": "8800.00",
+        "gross_margin_rate": "0.40",
+        "weighted_health_score": "83.00",
+        "rag_status": "GREEN",
+        "rag_action_zh": "保持扩容"
+      }
+    ],
+    "category_rollup_rows": [
+      {
+        "category_code": "CAT-LIT",
+        "category_label_zh": "居家灯具",
+        "sku_count": 2,
+        "net_sales_base": "33000.00",
+        "gross_profit_base": "3910.00",
+        "sales_share_ratio": "0.47",
+        "gross_margin_rate": "0.12"
+      },
+      {
+        "category_code": "CAT-TEX",
+        "category_label_zh": "家纺布艺",
+        "sku_count": 2,
+        "net_sales_base": "37000.00",
+        "gross_profit_base": "12550.00",
+        "sales_share_ratio": "0.53",
+        "gross_margin_rate": "0.34"
+      }
+    ],
+    "price_band_rollup_rows": [
+      {
+        "price_band_code": "PBAND-01",
+        "band_label_zh": "入门带 0-39 EUR",
+        "prior_net_sales_base": "35000.00",
+        "net_sales_base": "28000.00",
+        "yoy_delta_base": "-7000.00",
+        "yoy_growth_ratio": "-0.20"
+      },
+      {
+        "price_band_code": "PBAND-02",
+        "band_label_zh": "主销带 40-89 EUR",
+        "prior_net_sales_base": "48000.00",
+        "net_sales_base": "42000.00",
+        "yoy_delta_base": "-6000.00",
+        "yoy_growth_ratio": "-0.13"
+      }
+    ],
+    "channel_rollup_rows": [
+      {
+        "channel": "Amazon DE",
+        "units_sold": 1080,
+        "net_sales_base": "57000.00",
+        "gross_profit_base": "15550.00",
+        "gross_margin_rate": "0.27",
+        "channel_share_ratio": "0.81"
+      },
+      {
+        "channel": "TikTok Shop US",
+        "units_sold": 480,
+        "net_sales_base": "13000.00",
+        "gross_profit_base": "910.00",
+        "gross_margin_rate": "0.07",
+        "channel_share_ratio": "0.19"
+      }
+    ],
+    "basket_affinity_rows": [],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "对红灯款 SKU-HB-401 与 SKU-HB-402 启动高退货根因排查与止损重评。",
+        "owner_role_zh": "品控与供应链经理",
+        "expected_impact_base": "7500.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "保住绿灯款 SKU-HB-404 在 Amazon DE 的备货水位，暂缓低效款补单。",
+        "owner_role_zh": "欧洲运营总监",
+        "expected_impact_base": "8800.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "明细记录 4 行、商品 4 款、价格带 2 档、连带 0 对",
+    "period_window": "2027-01",
+    "methodology_zh": "按五层金额闭合口径校验销售结构与价格带同比滑坡，未上传连带表时保持 basket_affinity_rows 为空，不伪造关联组合。",
+    "data_completeness_zh": "核心必填表齐全；可选表 basket_affinity_table 未上传，basket_affinity_rows 输出为空数组。",
+    "abstention_boundaries_zh": "缺失共单数据时不推断连带搭售机会；红灯止损建议仅作内部评审输入，不自动下架线上商品。",
+    "input_snapshot_sha256": "a953c19db533f17c1a6c16b7cac66834dd712293697f4886f75fc10cf6fadc28"
+  },
+  "download_files": {
+    "workbook_filename": "202701_case_03_severe_red_sku_alert_assortment_health.xlsx",
+    "report_filename": "202701_case_03_severe_red_sku_alert_assortment_health_report.md",
+    "result_json_filename": "202701_case_03_severe_red_sku_alert_assortment_health_result.json"
+  }
+}

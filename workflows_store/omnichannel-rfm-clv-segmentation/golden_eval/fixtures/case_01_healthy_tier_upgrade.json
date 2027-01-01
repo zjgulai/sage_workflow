@@ -1,0 +1,215 @@
+{
+  "case_id": "case_01_healthy_tier_upgrade",
+  "description_zh": "多渠道健康净升级样例：12 名匿名会员跨 5 渠道完成 ID 拼接与 T1/T2 迁移守恒核算。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "baseline_as_of_date": "2026-11-01",
+    "brand_alias": "Northstar Home & Gear",
+    "customer_rfm_snapshot_table": {
+      "file_id": "tbl_rfm_case_01_healthy_tier_upgrade",
+      "format": "csv",
+      "filename": "202610_rfm_snapshots_us.csv",
+      "columns": [
+        "customer_id",
+        "primary_channel",
+        "t1_tier",
+        "t2_tier",
+        "recency_days",
+        "valid_orders_365d",
+        "net_gmv_365d_base",
+        "returns_deduction_base",
+        "benefit_cost_base",
+        "retention_clv_pred_base"
+      ],
+      "rows": [
+        {
+          "customer_id": "MEM-US-001",
+          "primary_channel": "Shopify DTC",
+          "t1_tier": "TIER-GOLD",
+          "t2_tier": "TIER-PLATINUM",
+          "recency_days": 12,
+          "valid_orders_365d": 9,
+          "net_gmv_365d_base": "1480.00",
+          "returns_deduction_base": "65.00",
+          "benefit_cost_base": "42.00",
+          "retention_clv_pred_base": "1120.50"
+        },
+        {
+          "customer_id": "MEM-US-002",
+          "primary_channel": "Amazon US",
+          "t1_tier": "TIER-PLATINUM",
+          "t2_tier": "TIER-PLATINUM",
+          "recency_days": 19,
+          "valid_orders_365d": 11,
+          "net_gmv_365d_base": "1820.00",
+          "returns_deduction_base": "90.00",
+          "benefit_cost_base": "55.00",
+          "retention_clv_pred_base": "1340.00"
+        },
+        {
+          "customer_id": "MEM-US-003",
+          "primary_channel": "Shopify DTC",
+          "t1_tier": "TIER-SILVER",
+          "t2_tier": "TIER-GOLD",
+          "recency_days": 24,
+          "valid_orders_365d": 6,
+          "net_gmv_365d_base": "890.00",
+          "returns_deduction_base": "40.00",
+          "benefit_cost_base": "28.00",
+          "retention_clv_pred_base": "680.25"
+        },
+        {
+          "customer_id": "MEM-US-004",
+          "primary_channel": "Klaviyo Email",
+          "t1_tier": "TIER-SILVER",
+          "t2_tier": "TIER-GOLD",
+          "recency_days": 28,
+          "valid_orders_365d": 5,
+          "net_gmv_365d_base": "760.00",
+          "returns_deduction_base": "22.50",
+          "benefit_cost_base": "24.50",
+          "retention_clv_pred_base": "595.00"
+        },
+        {
+          "customer_id": "MEM-US-005",
+          "primary_channel": "Amazon US",
+          "t1_tier": "TIER-GOLD",
+          "t2_tier": "TIER-GOLD",
+          "recency_days": 33,
+          "valid_orders_365d": 5,
+          "net_gmv_365d_base": "720.00",
+          "returns_deduction_base": "35.00",
+          "benefit_cost_base": "21.00",
+          "retention_clv_pred_base": "540.00"
+        },
+        {
+          "customer_id": "MEM-US-006",
+          "primary_channel": "TikTok Shop US",
+          "t1_tier": "TIER-STANDARD",
+          "t2_tier": "TIER-SILVER",
+          "recency_days": 41,
+          "valid_orders_365d": 4,
+          "net_gmv_365d_base": "460.00",
+          "returns_deduction_base": "18.00",
+          "benefit_cost_base": "15.00",
+          "retention_clv_pred_base": "365.40"
+        },
+        {
+          "customer_id": "MEM-US-007",
+          "primary_channel": "Attentive SMS",
+          "t1_tier": "TIER-STANDARD",
+          "t2_tier": "TIER-SILVER",
+          "recency_days": 45,
+          "valid_orders_365d": 3,
+          "net_gmv_365d_base": "410.00",
+          "returns_deduction_base": "12.00",
+          "benefit_cost_base": "14.00",
+          "retention_clv_pred_base": "320.00"
+        },
+        {
+          "customer_id": "MEM-US-008",
+          "primary_channel": "Amazon US",
+          "t1_tier": "TIER-SILVER",
+          "t2_tier": "TIER-SILVER",
+          "recency_days": 52,
+          "valid_orders_365d": 3,
+          "net_gmv_365d_base": "385.00",
+          "returns_deduction_base": "15.00",
+          "benefit_cost_base": "11.00",
+          "retention_clv_pred_base": "285.80"
+        },
+        {
+          "customer_id": "MEM-US-009",
+          "primary_channel": "Meta Paid Social",
+          "t1_tier": "TIER-DORMANT",
+          "t2_tier": "TIER-STANDARD",
+          "recency_days": 67,
+          "valid_orders_365d": 2,
+          "net_gmv_365d_base": "230.00",
+          "returns_deduction_base": "10.00",
+          "benefit_cost_base": "9.00",
+          "retention_clv_pred_base": "175.00"
+        },
+        {
+          "customer_id": "MEM-US-010",
+          "primary_channel": "Shopify DTC",
+          "t1_tier": "TIER-STANDARD",
+          "t2_tier": "TIER-STANDARD",
+          "recency_days": 78,
+          "valid_orders_365d": 2,
+          "net_gmv_365d_base": "195.00",
+          "returns_deduction_base": "0.00",
+          "benefit_cost_base": "8.00",
+          "retention_clv_pred_base": "142.30"
+        },
+        {
+          "customer_id": "MEM-US-011",
+          "primary_channel": "Amazon US",
+          "t1_tier": "TIER-GOLD",
+          "t2_tier": "TIER-SILVER",
+          "recency_days": 95,
+          "valid_orders_365d": 2,
+          "net_gmv_365d_base": "340.00",
+          "returns_deduction_base": "45.00",
+          "benefit_cost_base": "16.00",
+          "retention_clv_pred_base": "210.00"
+        },
+        {
+          "customer_id": "MEM-US-012",
+          "primary_channel": "TikTok Shop US",
+          "t1_tier": "TIER-STANDARD",
+          "t2_tier": "TIER-DORMANT",
+          "recency_days": 210,
+          "valid_orders_365d": 1,
+          "net_gmv_365d_base": "95.00",
+          "returns_deduction_base": "0.00",
+          "benefit_cost_base": "5.00",
+          "retention_clv_pred_base": "45.00"
+        }
+      ]
+    },
+    "id_stitching_summary_table": {
+      "file_id": "tbl_stitch_case_01_healthy_tier_upgrade",
+      "format": "csv",
+      "filename": "202610_id_stitching_us.csv",
+      "columns": [
+        "source_channel",
+        "raw_event_records",
+        "deduped_event_records",
+        "matched_customers",
+        "conflict_records"
+      ],
+      "rows": [
+        {
+          "source_channel": "Shopify DTC",
+          "raw_event_records": 420,
+          "deduped_event_records": 398,
+          "matched_customers": 10,
+          "conflict_records": 1
+        },
+        {
+          "source_channel": "Amazon US",
+          "raw_event_records": 510,
+          "deduped_event_records": 482,
+          "matched_customers": 11,
+          "conflict_records": 2
+        },
+        {
+          "source_channel": "Klaviyo Email",
+          "raw_event_records": 195,
+          "deduped_event_records": 186,
+          "matched_customers": 8,
+          "conflict_records": 0
+        },
+        {
+          "source_channel": "TikTok Shop US",
+          "raw_event_records": 140,
+          "deduped_event_records": 129,
+          "matched_customers": 5,
+          "conflict_records": 1
+        }
+      ]
+    }
+  }
+}

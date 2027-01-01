@@ -1,0 +1,141 @@
+{
+  "case_id": "case_03_contaminated_pair_excluded",
+  "description_zh": "美国市场春季焕新 80000.00 USD 复盘包含 4 组留白配对，其中 GEO-PAIR-09 因外部活动串扰被污染剔除，仅余 3 组入算。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-09",
+    "total_budget_pool_base": "80000.00",
+    "contingency_reserve_budget_base": "8000.00",
+    "brand_alias": "VelaFit Outdoor",
+    "campaign_window_label": "Spring Refresh Follow-On",
+    "channel_budget_pool_table": {
+      "file_id": "tbl_ch_case_03_contaminated_pair_excluded",
+      "format": "csv",
+      "filename": "202609_channel_budgets.csv",
+      "columns": [
+        "channel",
+        "market_code",
+        "stage_phase",
+        "prior_budget_base",
+        "allocated_active_budget_base",
+        "channel_cap_base",
+        "cpa_tolerance_multiplier",
+        "target_cpa_base",
+        "inventory_cover_days"
+      ],
+      "rows": [
+        {
+          "channel": "Amazon US",
+          "market_code": "US",
+          "stage_phase": "WARMUP",
+          "prior_budget_base": "22000.00",
+          "allocated_active_budget_base": "24000.00",
+          "channel_cap_base": "28000.00",
+          "cpa_tolerance_multiplier": "1.10",
+          "target_cpa_base": "27.50",
+          "inventory_cover_days": "44.00"
+        },
+        {
+          "channel": "TikTok Shop US",
+          "market_code": "US",
+          "stage_phase": "PEAK",
+          "prior_budget_base": "18000.00",
+          "allocated_active_budget_base": "20000.00",
+          "channel_cap_base": "24000.00",
+          "cpa_tolerance_multiplier": "1.05",
+          "target_cpa_base": "22.00",
+          "inventory_cover_days": "36.00"
+        },
+        {
+          "channel": "Google Shopping",
+          "market_code": "US",
+          "stage_phase": "PEAK",
+          "prior_budget_base": "16000.00",
+          "allocated_active_budget_base": "16000.00",
+          "channel_cap_base": "20000.00",
+          "cpa_tolerance_multiplier": "1.00",
+          "target_cpa_base": "25.00",
+          "inventory_cover_days": "41.00"
+        },
+        {
+          "channel": "Meta Paid Social",
+          "market_code": "US",
+          "stage_phase": "ENCORE",
+          "prior_budget_base": "14000.00",
+          "allocated_active_budget_base": "12000.00",
+          "channel_cap_base": "16000.00",
+          "cpa_tolerance_multiplier": "0.95",
+          "target_cpa_base": "29.00",
+          "inventory_cover_days": "39.00"
+        }
+      ]
+    },
+    "geo_holdout_pairs_table": {
+      "file_id": "tbl_geo_case_03_contaminated_pair_excluded",
+      "format": "csv",
+      "filename": "202609_geo_holdout_pairs.csv",
+      "columns": [
+        "pair_id",
+        "market_code",
+        "channel",
+        "is_contaminated_excluded",
+        "treat_pre_rev_base",
+        "treat_post_rev_base",
+        "ctrl_pre_rev_base",
+        "ctrl_post_rev_base",
+        "incremental_ad_spend_base",
+        "platform_attributed_rev_base"
+      ],
+      "rows": [
+        {
+          "pair_id": "GEO-PAIR-07",
+          "market_code": "US",
+          "channel": "Amazon US",
+          "is_contaminated_excluded": false,
+          "treat_pre_rev_base": "55000.00",
+          "treat_post_rev_base": "86000.00",
+          "ctrl_pre_rev_base": "54000.00",
+          "ctrl_post_rev_base": "62500.00",
+          "incremental_ad_spend_base": "7500.00",
+          "platform_attributed_rev_base": "26800.00"
+        },
+        {
+          "pair_id": "GEO-PAIR-08",
+          "market_code": "US",
+          "channel": "TikTok Shop US",
+          "is_contaminated_excluded": false,
+          "treat_pre_rev_base": "41000.00",
+          "treat_post_rev_base": "67000.00",
+          "ctrl_pre_rev_base": "40000.00",
+          "ctrl_post_rev_base": "48500.00",
+          "incremental_ad_spend_base": "6000.00",
+          "platform_attributed_rev_base": "22400.00"
+        },
+        {
+          "pair_id": "GEO-PAIR-09",
+          "market_code": "US",
+          "channel": "Meta Paid Social",
+          "is_contaminated_excluded": true,
+          "treat_pre_rev_base": "35000.00",
+          "treat_post_rev_base": "79000.00",
+          "ctrl_pre_rev_base": "34500.00",
+          "ctrl_post_rev_base": "49000.00",
+          "incremental_ad_spend_base": "5000.00",
+          "platform_attributed_rev_base": "28000.00"
+        },
+        {
+          "pair_id": "GEO-PAIR-10",
+          "market_code": "US",
+          "channel": "Google Shopping",
+          "is_contaminated_excluded": false,
+          "treat_pre_rev_base": "38000.00",
+          "treat_post_rev_base": "56000.00",
+          "ctrl_pre_rev_base": "37500.00",
+          "ctrl_post_rev_base": "44000.00",
+          "incremental_ad_spend_base": "4500.00",
+          "platform_attributed_rev_base": "14200.00"
+        }
+      ]
+    }
+  }
+}

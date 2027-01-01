@@ -1,0 +1,240 @@
+{
+  "schema_version": "category_strategy_tam_planner.output.v1",
+  "verdict": "REBALANCE_REQUIRED",
+  "headline_zh": "2027-02 德英组合草案目标超出局部产能上限，建议等额重配至 580000.00 EUR（毛利合计 216900.00 EUR）。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "total_tam_gmv_base": "17375360.00",
+      "total_sam_gmv_base": "6851840.80",
+      "total_som_gmv_base": "532597.86",
+      "sam_to_tam_ratio": "0.39",
+      "draft_group_gmv_total_base": "580000.00",
+      "balanced_group_gmv_total_base": "580000.00",
+      "balanced_group_gross_profit_base": "216900.00",
+      "balanced_weighted_margin_rate": "0.37",
+      "total_ad_pool_allocated_base": "78000.00",
+      "total_inventory_pool_allocated_base": "208000.00",
+      "funnel_monotonicity_closure_delta": "0.00",
+      "gmv_rebalance_closure_delta": "0.00"
+    },
+    "funnel_steps": [
+      {
+        "step_label_zh": "TAM 总容量",
+        "amount_base": "17375360.00",
+        "step_kind": "tam"
+      },
+      {
+        "step_label_zh": "SAM 可服务容量",
+        "amount_base": "6851840.80",
+        "step_kind": "sam"
+      },
+      {
+        "step_label_zh": "受限可达 SOM",
+        "amount_base": "532597.86",
+        "step_kind": "som"
+      }
+    ],
+    "rebalance_diff_pairs": [
+      {
+        "pair_label_zh": "TAM 总容量 vs SAM 可服务容量",
+        "left_amount": "17375360.00",
+        "right_amount": "6851840.80",
+        "delta_amount": "10523519.20"
+      },
+      {
+        "pair_label_zh": "草案目标 GMV 合计 vs 平衡目标 GMV 合计（等额校验）",
+        "left_amount": "580000.00",
+        "right_amount": "580000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "平衡目标毛利合计 vs 广告与备货总投入",
+        "left_amount": "216900.00",
+        "right_amount": "286000.00",
+        "delta_amount": "-69100.00"
+      }
+    ],
+    "sizing_funnel_rows": [
+      {
+        "subcat_id": "SUB-BED-01",
+        "subcat_name_zh": "有机棉床品四件套",
+        "market_code": "DE",
+        "channel": "Amazon DE",
+        "tam_gmv_base": "7854000.00",
+        "sam_gmv_base": "3298680.00",
+        "uncapped_som_gmv_base": "296881.20",
+        "supply_cap_gmv_base": "260000.00",
+        "constrained_som_gmv_base": "260000.00",
+        "binding_constraint_zh": "产能封顶",
+        "category_role_zh": "核心规模"
+      },
+      {
+        "subcat_id": "SUB-BAT-02",
+        "subcat_name_zh": "快干华夫格浴巾",
+        "market_code": "GB",
+        "channel": "Amazon UK",
+        "tam_gmv_base": "4444160.00",
+        "sam_gmv_base": "1688780.80",
+        "uncapped_som_gmv_base": "135102.46",
+        "supply_cap_gmv_base": "180000.00",
+        "constrained_som_gmv_base": "135102.46",
+        "binding_constraint_zh": "份额封顶",
+        "category_role_zh": "利润增长"
+      },
+      {
+        "subcat_id": "SUB-LIT-03",
+        "subcat_name_zh": "简约护眼台灯",
+        "market_code": "DE",
+        "channel": "Shopify DTC",
+        "tam_gmv_base": "3330000.00",
+        "sam_gmv_base": "1165500.00",
+        "uncapped_som_gmv_base": "81585.00",
+        "supply_cap_gmv_base": "150000.00",
+        "constrained_som_gmv_base": "81585.00",
+        "binding_constraint_zh": "份额封顶",
+        "category_role_zh": "高毛利扩盘"
+      },
+      {
+        "subcat_id": "SUB-ORG-04",
+        "subcat_name_zh": "桌面毛毡收纳箱",
+        "market_code": "GB",
+        "channel": "Shopify DTC",
+        "tam_gmv_base": "1747200.00",
+        "sam_gmv_base": "698880.00",
+        "uncapped_som_gmv_base": "55910.40",
+        "supply_cap_gmv_base": "70000.00",
+        "constrained_som_gmv_base": "55910.40",
+        "binding_constraint_zh": "份额封顶",
+        "category_role_zh": "合规观察"
+      }
+    ],
+    "target_balance_rows": [
+      {
+        "subcat_id": "SUB-BED-01",
+        "baseline_gmv_base": "195000.00",
+        "draft_target_gmv_base": "280000.00",
+        "balanced_target_gmv_base": "250000.00",
+        "target_gross_margin_rate": "0.36",
+        "balanced_gross_profit_base": "90000.00",
+        "return_rate": "0.07",
+        "ad_budget_alloc_base": "32000.00",
+        "inventory_budget_alloc_base": "88000.00",
+        "is_compliance_frozen": false,
+        "rebalance_status_zh": "调减目标"
+      },
+      {
+        "subcat_id": "SUB-BAT-02",
+        "baseline_gmv_base": "110000.00",
+        "draft_target_gmv_base": "160000.00",
+        "balanced_target_gmv_base": "150000.00",
+        "target_gross_margin_rate": "0.39",
+        "balanced_gross_profit_base": "58500.00",
+        "return_rate": "0.04",
+        "ad_budget_alloc_base": "21000.00",
+        "inventory_budget_alloc_base": "56000.00",
+        "is_compliance_frozen": false,
+        "rebalance_status_zh": "调减目标"
+      },
+      {
+        "subcat_id": "SUB-LIT-03",
+        "baseline_gmv_base": "60000.00",
+        "draft_target_gmv_base": "80000.00",
+        "balanced_target_gmv_base": "120000.00",
+        "target_gross_margin_rate": "0.44",
+        "balanced_gross_profit_base": "52800.00",
+        "return_rate": "0.05",
+        "ad_budget_alloc_base": "18000.00",
+        "inventory_budget_alloc_base": "42000.00",
+        "is_compliance_frozen": false,
+        "rebalance_status_zh": "调增目标"
+      },
+      {
+        "subcat_id": "SUB-ORG-04",
+        "baseline_gmv_base": "48000.00",
+        "draft_target_gmv_base": "60000.00",
+        "balanced_target_gmv_base": "60000.00",
+        "target_gross_margin_rate": "0.26",
+        "balanced_gross_profit_base": "15600.00",
+        "return_rate": "0.03",
+        "ad_budget_alloc_base": "7000.00",
+        "inventory_budget_alloc_base": "22000.00",
+        "is_compliance_frozen": true,
+        "rebalance_status_zh": "合规冻结"
+      }
+    ],
+    "opportunity_rank_rows": [
+      {
+        "subcat_id": "SUB-LIT-03",
+        "attractiveness_score": "82.00",
+        "capability_fit_score": "79.00",
+        "constraint_penalty_score": "14.00",
+        "net_priority_score": "147.00",
+        "priority_rank": 1,
+        "decision_tag_zh": "立项推进"
+      },
+      {
+        "subcat_id": "SUB-BED-01",
+        "attractiveness_score": "80.00",
+        "capability_fit_score": "76.00",
+        "constraint_penalty_score": "24.00",
+        "net_priority_score": "132.00",
+        "priority_rank": 2,
+        "decision_tag_zh": "条件观察"
+      },
+      {
+        "subcat_id": "SUB-BAT-02",
+        "attractiveness_score": "74.00",
+        "capability_fit_score": "75.00",
+        "constraint_penalty_score": "18.00",
+        "net_priority_score": "131.00",
+        "priority_rank": 3,
+        "decision_tag_zh": "条件观察"
+      },
+      {
+        "subcat_id": "SUB-ORG-04",
+        "attractiveness_score": "58.00",
+        "capability_fit_score": "64.00",
+        "constraint_penalty_score": "28.00",
+        "net_priority_score": "94.00",
+        "priority_rank": 4,
+        "decision_tag_zh": "暂缓进入"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "有机棉床品产能封顶 260000.00 EUR 低于原草案 280000.00 EUR，需下调至 250000.00 EUR。",
+        "owner_role_zh": "供应链计划经理",
+        "expected_impact_base": "30000.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "将 40000.00 EUR 缺口平移至高毛利护眼台灯以保持总目标等额且提升毛利。",
+        "owner_role_zh": "欧洲品类负责人",
+        "expected_impact_base": "17600.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "细分子品类 4 条、目标平衡 4 行、选品评分 4 行",
+    "period_window": "2027-02",
+    "methodology_zh": "统一按 EUR 口径汇总德英双市场家庭基盘与产能上限，识别草案目标超越产能上限的子品类并验证等额重配与合规冻结约束。",
+    "data_completeness_zh": "三张输入表必填列齐全，覆盖 DE 与 GB 市场共 4 条子品类与 CE 合规冻结标签。",
+    "abstention_boundaries_zh": "跨站点汇率假设与海外仓周转天数未纳入本静态模型，实际补货需结合 DE-FRA-3PL 与 UK-BHX-3PL 在库水位。",
+    "input_snapshot_sha256": "42612af60c0aab99dcebcd0dad70fa309bf720ae1d15848b7ac9814bcad1298e"
+  },
+  "download_files": {
+    "workbook_filename": "202702_case_02_eu_multi_market_rebalance_tam_planner.xlsx",
+    "report_filename": "202702_case_02_eu_multi_market_rebalance_tam_planner_report.md",
+    "result_json_filename": "202702_case_02_eu_multi_market_rebalance_tam_planner_result.json"
+  }
+}

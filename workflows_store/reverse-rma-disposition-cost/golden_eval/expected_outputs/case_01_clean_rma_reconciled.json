@@ -1,0 +1,199 @@
+{
+  "schema_version": "reverse_rma_disposition_cost.output.v1",
+  "verdict": "RMA_CLEAN_RECONCILED",
+  "headline_zh": "2026-10 核验 3 张 RMA 单（差异 0 单、未授权 0 件），净残值变现 2100.00 USD，四项逆向总成本 520.00 USD，勾稽尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_authorized_units": 30,
+      "total_qc_received_units": 30,
+      "total_unauthorized_units": 0,
+      "discrepancy_rma_count": 0,
+      "gross_return_value_total_base": "2620.00",
+      "salvage_gross_recovery_total_base": "2393.00",
+      "direct_reverse_expense_total_base": "293.00",
+      "grade_depreciation_total_base": "227.00",
+      "four_component_cost_total_base": "520.00",
+      "net_salvage_realization_total_base": "2100.00",
+      "unrecovered_net_loss_total_base": "520.00",
+      "salvage_recovery_rate_pct": "80.15",
+      "rma_cost_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "毛残值回收总额",
+        "amount_base": "2393.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "逆向退货运费",
+        "amount_base": "-194.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "质检清点操作费",
+        "amount_base": "-64.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "整备翻新费用",
+        "amount_base": "-35.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "净残值变现总额",
+        "amount_base": "2100.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "cost_diff_pairs": [
+      {
+        "pair_label_zh": "退货原值总额 vs 净残值变现额",
+        "left_amount": "2620.00",
+        "right_amount": "2100.00",
+        "delta_amount": "520.00"
+      },
+      {
+        "pair_label_zh": "毛残值回收额 vs 直接逆向履约费",
+        "left_amount": "2393.00",
+        "right_amount": "293.00",
+        "delta_amount": "2100.00"
+      },
+      {
+        "pair_label_zh": "四项逆向总成本 vs 直接费用加等级折价",
+        "left_amount": "520.00",
+        "right_amount": "520.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "rma_variance_rows": [
+      {
+        "rma_id": "RMA-US-261001",
+        "sku_code": "SKU-NH-201",
+        "channel": "Amazon US",
+        "return_reason": "CHANGED_MIND",
+        "authorized_units": 12,
+        "qc_received_units": 12,
+        "net_qty_delta_units": 0,
+        "unauthorized_units": 0,
+        "expected_grade": "GRADE-A",
+        "actual_qc_grade": "GRADE-A",
+        "missing_accessory_deduction_base": "0.00",
+        "disposition_route": "RESTOCK_REVIEW_ONLY",
+        "has_4d_discrepancy": false,
+        "review_tag_zh": "一致通过"
+      },
+      {
+        "rma_id": "RMA-US-261002",
+        "sku_code": "SKU-NH-204",
+        "channel": "Shopify DTC",
+        "return_reason": "SIZE_EXCHANGE",
+        "authorized_units": 8,
+        "qc_received_units": 8,
+        "net_qty_delta_units": 0,
+        "unauthorized_units": 0,
+        "expected_grade": "GRADE-A",
+        "actual_qc_grade": "GRADE-A",
+        "missing_accessory_deduction_base": "0.00",
+        "disposition_route": "RESTOCK_REVIEW_ONLY",
+        "has_4d_discrepancy": false,
+        "review_tag_zh": "一致通过"
+      },
+      {
+        "rma_id": "RMA-US-261003",
+        "sku_code": "SKU-NH-209",
+        "channel": "TikTok Shop US",
+        "return_reason": "COLOR_PREFERENCE",
+        "authorized_units": 10,
+        "qc_received_units": 10,
+        "net_qty_delta_units": 0,
+        "unauthorized_units": 0,
+        "expected_grade": "GRADE-B",
+        "actual_qc_grade": "GRADE-B",
+        "missing_accessory_deduction_base": "0.00",
+        "disposition_route": "REFURB_RELIST_REVIEW",
+        "has_4d_discrepancy": false,
+        "review_tag_zh": "一致通过"
+      }
+    ],
+    "disposition_cost_rows": [
+      {
+        "rma_id": "RMA-US-261001",
+        "gross_return_value_base": "1020.00",
+        "salvage_gross_recovery_base": "969.00",
+        "reverse_freight_cost_base": "78.00",
+        "qc_handling_cost_base": "24.00",
+        "refurbishment_cost_base": "0.00",
+        "grade_depreciation_loss_base": "51.00",
+        "direct_reverse_expense_base": "102.00",
+        "total_four_component_cost_base": "153.00",
+        "net_salvage_realization_base": "867.00",
+        "unrecovered_net_loss_base": "153.00",
+        "route_advice_zh": "建议复核原品级备售"
+      },
+      {
+        "rma_id": "RMA-US-261002",
+        "gross_return_value_base": "960.00",
+        "salvage_gross_recovery_base": "912.00",
+        "reverse_freight_cost_base": "64.00",
+        "qc_handling_cost_base": "18.00",
+        "refurbishment_cost_base": "0.00",
+        "grade_depreciation_loss_base": "48.00",
+        "direct_reverse_expense_base": "82.00",
+        "total_four_component_cost_base": "130.00",
+        "net_salvage_realization_base": "830.00",
+        "unrecovered_net_loss_base": "130.00",
+        "route_advice_zh": "建议复核原品级备售"
+      },
+      {
+        "rma_id": "RMA-US-261003",
+        "gross_return_value_base": "640.00",
+        "salvage_gross_recovery_base": "512.00",
+        "reverse_freight_cost_base": "52.00",
+        "qc_handling_cost_base": "22.00",
+        "refurbishment_cost_base": "35.00",
+        "grade_depreciation_loss_base": "128.00",
+        "direct_reverse_expense_base": "109.00",
+        "total_four_component_cost_base": "237.00",
+        "net_salvage_realization_base": "403.00",
+        "unrecovered_net_loss_base": "237.00",
+        "route_advice_zh": "建议整备翻新重售评估"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "复核 TikTok Shop US 退货色差原因，评估商品详情色温提示以降低无理由逆向运费。",
+        "owner_role_zh": "渠道运营经理",
+        "expected_impact_base": "109.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "复核 UPS 与 USPS 退货面单合约费率，压缩高客单退货逆向运费单件成本。",
+        "owner_role_zh": "逆向履约主管",
+        "expected_impact_base": "45.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "RMA 质检核验 3 单、逆向成本账单 3 行（仓储节点 US-LAX-3PL）",
+    "period_window": "2026-10",
+    "methodology_zh": "按数量、等级、配件、未授权四维执行 RMA 与线下质检交叉比对，并按逆向运费、质检操作费、整备翻新费归集直接费用，叠加等级折价核算四项逆向总成本。",
+    "data_completeness_zh": "rma_qc_reconciliation_table 与 reverse_cost_ledger_table 必填列齐全，RMA 单号一一对应闭合。",
+    "abstention_boundaries_zh": "仅输出离线核验结果与处置分流建议，不执行仓库账面数量或状态变更，亦不发起任何外部退款或承运商索赔。",
+    "input_snapshot_sha256": "d51f83c685689e4d4bd271700f918942d089b2c360f4b82d3f683f1b62b16bfd"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_01_clean_rma_reconciled_rma_cost.xlsx",
+    "report_filename": "202610_case_01_clean_rma_reconciled_rma_cost_report.md",
+    "result_json_filename": "202610_case_01_clean_rma_reconciled_rma_cost_result.json"
+  }
+}

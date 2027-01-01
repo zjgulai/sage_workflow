@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "reverse-rma-disposition-cost",
+  "cases": [
+    {
+      "case_id": "case_01_clean_rma_reconciled",
+      "kind": "positive",
+      "expected_verdict": "RMA_CLEAN_RECONCILED",
+      "fixture_file": "fixtures/case_01_clean_rma_reconciled.json",
+      "expected_output_file": "expected_outputs/case_01_clean_rma_reconciled.json",
+      "description_zh": "美国仓 3 张 RMA 单四维零差异且零未授权收货，全量原品级一致并输出净残值瀑布。"
+    },
+    {
+      "case_id": "case_02_four_dim_discrepancy_detected",
+      "kind": "positive",
+      "expected_verdict": "DISCREPANCY_DETECTED",
+      "fixture_file": "fixtures/case_02_four_dim_discrepancy_detected.json",
+      "expected_output_file": "expected_outputs/case_02_four_dim_discrepancy_detected.json",
+      "description_zh": "德国仓 4 张 RMA 单中 3 张检出数量少收、等级降级与配件缺失差异，零未授权件并匹配整备/尾货分流。"
+    },
+    {
+      "case_id": "case_03_unauthorized_receipt_alert",
+      "kind": "positive",
+      "expected_verdict": "UNAUTHORIZED_ALERT",
+      "fixture_file": "fixtures/case_03_unauthorized_receipt_alert.json",
+      "expected_output_file": "expected_outputs/case_03_unauthorized_receipt_alert.json",
+      "description_zh": "英国仓 4 张 RMA 单检出 5 件未授权收货（超授权、已取消单及无单退件）并触发预警与暂扣核查建议。"
+    },
+    {
+      "case_id": "case_04_missing_rma_cost_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_rma_cost_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_rma_cost_cols.json",
+      "description_zh": "负向门禁样例：reverse_cost_ledger_table 缺失 refurbishment_cost_base 与 salvage_gross_recovery_base 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

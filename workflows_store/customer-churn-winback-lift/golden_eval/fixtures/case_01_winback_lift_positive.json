@@ -1,0 +1,178 @@
+{
+  "case_id": "case_01_winback_lift_positive",
+  "description_zh": "正向高净增量样例：6 分层不等样本量随机对照缩放基线核算，全分层净增量利润为正。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "observation_window_days": 14,
+    "brand_alias": "Northstar Home & Gear",
+    "churn_screening_pool_table": {
+      "file_id": "tbl_pool_case_01_winback_lift_positive",
+      "format": "csv",
+      "filename": "202610_churn_pool_us.csv",
+      "columns": [
+        "stratum_code",
+        "lifecycle_stage",
+        "total_pool_members",
+        "suppressed_blacklist",
+        "suppressed_open_ticket",
+        "suppressed_recent_order",
+        "suppressed_invalid_contact",
+        "treatment_assigned_members",
+        "control_assigned_members"
+      ],
+      "rows": [
+        {
+          "stratum_code": "STRAT-01",
+          "lifecycle_stage": "AT_RISK_DAY_60_90",
+          "total_pool_members": 260,
+          "suppressed_blacklist": 6,
+          "suppressed_open_ticket": 5,
+          "suppressed_recent_order": 9,
+          "suppressed_invalid_contact": 4,
+          "treatment_assigned_members": 120,
+          "control_assigned_members": 116
+        },
+        {
+          "stratum_code": "STRAT-02",
+          "lifecycle_stage": "LAPSED_DAY_91_150",
+          "total_pool_members": 310,
+          "suppressed_blacklist": 8,
+          "suppressed_open_ticket": 6,
+          "suppressed_recent_order": 4,
+          "suppressed_invalid_contact": 7,
+          "treatment_assigned_members": 145,
+          "control_assigned_members": 140
+        },
+        {
+          "stratum_code": "STRAT-03",
+          "lifecycle_stage": "DORMANT_DAY_151_240",
+          "total_pool_members": 220,
+          "suppressed_blacklist": 5,
+          "suppressed_open_ticket": 4,
+          "suppressed_recent_order": 2,
+          "suppressed_invalid_contact": 5,
+          "treatment_assigned_members": 104,
+          "control_assigned_members": 100
+        },
+        {
+          "stratum_code": "STRAT-04",
+          "lifecycle_stage": "HIGH_VALUE_COOLING",
+          "total_pool_members": 150,
+          "suppressed_blacklist": 3,
+          "suppressed_open_ticket": 3,
+          "suppressed_recent_order": 4,
+          "suppressed_invalid_contact": 2,
+          "treatment_assigned_members": 70,
+          "control_assigned_members": 68
+        },
+        {
+          "stratum_code": "STRAT-05",
+          "lifecycle_stage": "MID_VALUE_SINGLE_BUY",
+          "total_pool_members": 190,
+          "suppressed_blacklist": 4,
+          "suppressed_open_ticket": 3,
+          "suppressed_recent_order": 3,
+          "suppressed_invalid_contact": 4,
+          "treatment_assigned_members": 88,
+          "control_assigned_members": 88
+        },
+        {
+          "stratum_code": "STRAT-06",
+          "lifecycle_stage": "LOW_ENGAGE_SUBSCRIBER",
+          "total_pool_members": 140,
+          "suppressed_blacklist": 5,
+          "suppressed_open_ticket": 2,
+          "suppressed_recent_order": 1,
+          "suppressed_invalid_contact": 4,
+          "treatment_assigned_members": 66,
+          "control_assigned_members": 62
+        }
+      ]
+    },
+    "winback_experiment_strata_table": {
+      "file_id": "tbl_exp_case_01_winback_lift_positive",
+      "format": "csv",
+      "filename": "202610_winback_strata_us.csv",
+      "columns": [
+        "stratum_code",
+        "treatment_members",
+        "treatment_converters",
+        "treatment_gross_profit_base",
+        "control_members",
+        "control_converters",
+        "control_gross_profit_base",
+        "outreach_touch_cost_base",
+        "coupon_subsidy_cost_base"
+      ],
+      "rows": [
+        {
+          "stratum_code": "STRAT-01",
+          "treatment_members": 120,
+          "treatment_converters": 24,
+          "treatment_gross_profit_base": "2940.00",
+          "control_members": 116,
+          "control_converters": 10,
+          "control_gross_profit_base": "1160.00",
+          "outreach_touch_cost_base": "185.00",
+          "coupon_subsidy_cost_base": "480.00"
+        },
+        {
+          "stratum_code": "STRAT-02",
+          "treatment_members": 145,
+          "treatment_converters": 21,
+          "treatment_gross_profit_base": "2625.00",
+          "control_members": 140,
+          "control_converters": 8,
+          "control_gross_profit_base": "980.00",
+          "outreach_touch_cost_base": "220.00",
+          "coupon_subsidy_cost_base": "525.00"
+        },
+        {
+          "stratum_code": "STRAT-03",
+          "treatment_members": 104,
+          "treatment_converters": 13,
+          "treatment_gross_profit_base": "1690.00",
+          "control_members": 100,
+          "control_converters": 4,
+          "control_gross_profit_base": "520.00",
+          "outreach_touch_cost_base": "160.00",
+          "coupon_subsidy_cost_base": "325.00"
+        },
+        {
+          "stratum_code": "STRAT-04",
+          "treatment_members": 70,
+          "treatment_converters": 16,
+          "treatment_gross_profit_base": "2480.00",
+          "control_members": 68,
+          "control_converters": 7,
+          "control_gross_profit_base": "1050.00",
+          "outreach_touch_cost_base": "115.00",
+          "coupon_subsidy_cost_base": "360.00"
+        },
+        {
+          "stratum_code": "STRAT-05",
+          "treatment_members": 88,
+          "treatment_converters": 11,
+          "treatment_gross_profit_base": "1265.00",
+          "control_members": 88,
+          "control_converters": 5,
+          "control_gross_profit_base": "550.00",
+          "outreach_touch_cost_base": "132.00",
+          "coupon_subsidy_cost_base": "275.00"
+        },
+        {
+          "stratum_code": "STRAT-06",
+          "treatment_members": 66,
+          "treatment_converters": 7,
+          "treatment_gross_profit_base": "812.00",
+          "control_members": 62,
+          "control_converters": 3,
+          "control_gross_profit_base": "345.00",
+          "outreach_touch_cost_base": "98.00",
+          "coupon_subsidy_cost_base": "175.00"
+        }
+      ]
+    }
+  }
+}

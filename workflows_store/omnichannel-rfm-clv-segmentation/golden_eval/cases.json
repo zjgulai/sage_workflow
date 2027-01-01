@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "omnichannel-rfm-clv-segmentation",
+  "cases": [
+    {
+      "case_id": "case_01_healthy_tier_upgrade",
+      "kind": "positive",
+      "expected_verdict": "PORTFOLIO_UPGRADE_HEALTHY",
+      "fixture_file": "fixtures/case_01_healthy_tier_upgrade.json",
+      "expected_output_file": "expected_outputs/case_01_healthy_tier_upgrade.json",
+      "description_zh": "多渠道健康净升级样例：12 名匿名会员跨 5 渠道完成 ID 拼接与 T1/T2 迁移守恒核算。"
+    },
+    {
+      "case_id": "case_02_downgrade_migration_alert",
+      "kind": "positive",
+      "expected_verdict": "DOWNGRADE_MIGRATION_ALERT",
+      "fixture_file": "fixtures/case_02_downgrade_migration_alert.json",
+      "expected_output_file": "expected_outputs/case_02_downgrade_migration_alert.json",
+      "description_zh": "欧区高价值降级预警样例：8 笔 ID 拼接冲突伴随净降级趋势，触发重点核查。"
+    },
+    {
+      "case_id": "case_03_promo_transient_check",
+      "kind": "positive",
+      "expected_verdict": "PROMO_TRANSIENT_REVIEW",
+      "fixture_file": "fixtures/case_03_promo_transient_check.json",
+      "expected_output_file": "expected_outputs/case_03_promo_transient_check.json",
+      "description_zh": "BFCM 旺季脉冲复核样例：高退货与高权益补贴抵消表观跨级，触发剔除脉冲复评提示。"
+    },
+    {
+      "case_id": "case_04_missing_rfm_snapshot_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_rfm_snapshot_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_rfm_snapshot_cols.json",
+      "description_zh": "负向门禁样例：customer_rfm_snapshot_table 缺失 benefit_cost_base 与 retention_clv_pred_base，零扣费拒答。"
+    }
+  ]
+}

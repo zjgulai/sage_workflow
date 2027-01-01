@@ -1,0 +1,171 @@
+{
+  "case_id": "case_02_discount_drag_rebalance",
+  "description_zh": "英国站 GBP 口径叠券拖累诊断：入门带退坡且衰退款 SKU-NH-304 跌入红灯，触发价格带结构重配建议。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-12",
+    "brand_alias": "Northstar Home & Gear",
+    "sku_channel_sales_table": {
+      "file_id": "tbl_sales_c2",
+      "format": "csv",
+      "filename": "202612_nh_uk_sales.csv",
+      "columns": [
+        "record_id",
+        "sku_code",
+        "category_code",
+        "price_band_code",
+        "channel",
+        "lifecycle_stage",
+        "units_sold",
+        "gross_sales_base",
+        "coupon_discount_base",
+        "return_refund_base",
+        "net_sales_base",
+        "gross_profit_base",
+        "health_score"
+      ],
+      "rows": [
+        {
+          "record_id": "REC-201",
+          "sku_code": "SKU-NH-301",
+          "category_code": "CAT-APP",
+          "price_band_code": "PBAND-03",
+          "channel": "Shopify DTC",
+          "lifecycle_stage": "MATURE",
+          "units_sold": 300,
+          "gross_sales_base": "42000.00",
+          "coupon_discount_base": "2000.00",
+          "return_refund_base": "2000.00",
+          "net_sales_base": "38000.00",
+          "gross_profit_base": "16720.00",
+          "health_score": "82.00"
+        },
+        {
+          "record_id": "REC-202",
+          "sku_code": "SKU-NH-302",
+          "category_code": "CAT-APP",
+          "price_band_code": "PBAND-02",
+          "channel": "Amazon UK",
+          "lifecycle_stage": "GROWTH",
+          "units_sold": 550,
+          "gross_sales_base": "38500.00",
+          "coupon_discount_base": "4500.00",
+          "return_refund_base": "2000.00",
+          "net_sales_base": "32000.00",
+          "gross_profit_base": "8640.00",
+          "health_score": "65.00"
+        },
+        {
+          "record_id": "REC-203",
+          "sku_code": "SKU-NH-302",
+          "category_code": "CAT-APP",
+          "price_band_code": "PBAND-02",
+          "channel": "Shopify DTC",
+          "lifecycle_stage": "GROWTH",
+          "units_sold": 280,
+          "gross_sales_base": "19800.00",
+          "coupon_discount_base": "1800.00",
+          "return_refund_base": "1000.00",
+          "net_sales_base": "17000.00",
+          "gross_profit_base": "5610.00",
+          "health_score": "72.00"
+        },
+        {
+          "record_id": "REC-204",
+          "sku_code": "SKU-NH-303",
+          "category_code": "CAT-CLN",
+          "price_band_code": "PBAND-02",
+          "channel": "Amazon UK",
+          "lifecycle_stage": "MATURE",
+          "units_sold": 420,
+          "gross_sales_base": "24000.00",
+          "coupon_discount_base": "3200.00",
+          "return_refund_base": "1800.00",
+          "net_sales_base": "19000.00",
+          "gross_profit_base": "4940.00",
+          "health_score": "58.00"
+        },
+        {
+          "record_id": "REC-205",
+          "sku_code": "SKU-NH-304",
+          "category_code": "CAT-CLN",
+          "price_band_code": "PBAND-01",
+          "channel": "Amazon UK",
+          "lifecycle_stage": "DECLINE",
+          "units_sold": 700,
+          "gross_sales_base": "26000.00",
+          "coupon_discount_base": "5500.00",
+          "return_refund_base": "2500.00",
+          "net_sales_base": "18000.00",
+          "gross_profit_base": "1620.00",
+          "health_score": "42.00"
+        },
+        {
+          "record_id": "REC-206",
+          "sku_code": "SKU-NH-304",
+          "category_code": "CAT-CLN",
+          "price_band_code": "PBAND-01",
+          "channel": "Shopify DTC",
+          "lifecycle_stage": "DECLINE",
+          "units_sold": 220,
+          "gross_sales_base": "8200.00",
+          "coupon_discount_base": "1200.00",
+          "return_refund_base": "1000.00",
+          "net_sales_base": "6000.00",
+          "gross_profit_base": "780.00",
+          "health_score": "46.00"
+        }
+      ]
+    },
+    "price_band_baseline_table": {
+      "file_id": "tbl_band_c2",
+      "format": "csv",
+      "filename": "202612_nh_uk_bands.csv",
+      "columns": [
+        "price_band_code",
+        "band_label_zh",
+        "prior_net_sales_base",
+        "current_net_sales_base"
+      ],
+      "rows": [
+        {
+          "price_band_code": "PBAND-01",
+          "band_label_zh": "入门带 0-35 GBP",
+          "prior_net_sales_base": "28000.00",
+          "current_net_sales_base": "24000.00"
+        },
+        {
+          "price_band_code": "PBAND-02",
+          "band_label_zh": "主销带 36-79 GBP",
+          "prior_net_sales_base": "62000.00",
+          "current_net_sales_base": "68000.00"
+        },
+        {
+          "price_band_code": "PBAND-03",
+          "band_label_zh": "高端带 80+ GBP",
+          "prior_net_sales_base": "32000.00",
+          "current_net_sales_base": "38000.00"
+        }
+      ]
+    },
+    "basket_affinity_table": {
+      "file_id": "tbl_basket_c2",
+      "format": "csv",
+      "filename": "202612_nh_uk_baskets.csv",
+      "columns": [
+        "anchor_sku_code",
+        "attached_sku_code",
+        "co_order_count",
+        "attached_net_sales_base"
+      ],
+      "rows": [
+        {
+          "anchor_sku_code": "SKU-NH-301",
+          "attached_sku_code": "SKU-NH-303",
+          "co_order_count": 64,
+          "attached_net_sales_base": "2880.00"
+        }
+      ]
+    }
+  }
+}

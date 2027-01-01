@@ -1,0 +1,191 @@
+{
+  "case_id": "case_03_promo_transient_check",
+  "description_zh": "BFCM 旺季脉冲复核样例：高退货与高权益补贴抵消表观跨级，触发剔除脉冲复评提示。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "baseline_as_of_date": "2026-12-15",
+    "brand_alias": "VelaFit Outdoor",
+    "customer_rfm_snapshot_table": {
+      "file_id": "tbl_rfm_case_03_promo_transient_check",
+      "format": "csv",
+      "filename": "202612_rfm_bfcm_check.csv",
+      "columns": [
+        "customer_id",
+        "primary_channel",
+        "t1_tier",
+        "t2_tier",
+        "recency_days",
+        "valid_orders_365d",
+        "net_gmv_365d_base",
+        "returns_deduction_base",
+        "benefit_cost_base",
+        "retention_clv_pred_base"
+      ],
+      "rows": [
+        {
+          "customer_id": "MEM-US-201",
+          "primary_channel": "TikTok Shop US",
+          "t1_tier": "TIER-STANDARD",
+          "t2_tier": "TIER-GOLD",
+          "recency_days": 9,
+          "valid_orders_365d": 4,
+          "net_gmv_365d_base": "680.00",
+          "returns_deduction_base": "195.00",
+          "benefit_cost_base": "145.00",
+          "retention_clv_pred_base": "180.00"
+        },
+        {
+          "customer_id": "MEM-US-202",
+          "primary_channel": "Meta Paid Social",
+          "t1_tier": "TIER-STANDARD",
+          "t2_tier": "TIER-GOLD",
+          "recency_days": 11,
+          "valid_orders_365d": 4,
+          "net_gmv_365d_base": "640.00",
+          "returns_deduction_base": "170.00",
+          "benefit_cost_base": "138.00",
+          "retention_clv_pred_base": "165.00"
+        },
+        {
+          "customer_id": "MEM-US-203",
+          "primary_channel": "Shopify DTC",
+          "t1_tier": "TIER-SILVER",
+          "t2_tier": "TIER-PLATINUM",
+          "recency_days": 7,
+          "valid_orders_365d": 6,
+          "net_gmv_365d_base": "1150.00",
+          "returns_deduction_base": "290.00",
+          "benefit_cost_base": "230.00",
+          "retention_clv_pred_base": "310.00"
+        },
+        {
+          "customer_id": "MEM-US-204",
+          "primary_channel": "Amazon US",
+          "t1_tier": "TIER-SILVER",
+          "t2_tier": "TIER-GOLD",
+          "recency_days": 14,
+          "valid_orders_365d": 5,
+          "net_gmv_365d_base": "790.00",
+          "returns_deduction_base": "180.00",
+          "benefit_cost_base": "160.00",
+          "retention_clv_pred_base": "215.00"
+        },
+        {
+          "customer_id": "MEM-US-205",
+          "primary_channel": "Shopify DTC",
+          "t1_tier": "TIER-GOLD",
+          "t2_tier": "TIER-GOLD",
+          "recency_days": 29,
+          "valid_orders_365d": 5,
+          "net_gmv_365d_base": "810.00",
+          "returns_deduction_base": "65.00",
+          "benefit_cost_base": "42.00",
+          "retention_clv_pred_base": "560.00"
+        },
+        {
+          "customer_id": "MEM-US-206",
+          "primary_channel": "Klaviyo Email",
+          "t1_tier": "TIER-SILVER",
+          "t2_tier": "TIER-SILVER",
+          "recency_days": 46,
+          "valid_orders_365d": 3,
+          "net_gmv_365d_base": "420.00",
+          "returns_deduction_base": "24.00",
+          "benefit_cost_base": "19.00",
+          "retention_clv_pred_base": "290.00"
+        },
+        {
+          "customer_id": "MEM-US-207",
+          "primary_channel": "Amazon US",
+          "t1_tier": "TIER-STANDARD",
+          "t2_tier": "TIER-STANDARD",
+          "recency_days": 71,
+          "valid_orders_365d": 2,
+          "net_gmv_365d_base": "240.00",
+          "returns_deduction_base": "15.00",
+          "benefit_cost_base": "12.00",
+          "retention_clv_pred_base": "150.00"
+        },
+        {
+          "customer_id": "MEM-US-208",
+          "primary_channel": "Attentive SMS",
+          "t1_tier": "TIER-DORMANT",
+          "t2_tier": "TIER-SILVER",
+          "recency_days": 10,
+          "valid_orders_365d": 2,
+          "net_gmv_365d_base": "310.00",
+          "returns_deduction_base": "95.00",
+          "benefit_cost_base": "74.00",
+          "retention_clv_pred_base": "95.00"
+        },
+        {
+          "customer_id": "MEM-US-209",
+          "primary_channel": "Shopify DTC",
+          "t1_tier": "TIER-GOLD",
+          "t2_tier": "TIER-SILVER",
+          "recency_days": 108,
+          "valid_orders_365d": 2,
+          "net_gmv_365d_base": "330.00",
+          "returns_deduction_base": "40.00",
+          "benefit_cost_base": "18.00",
+          "retention_clv_pred_base": "185.00"
+        },
+        {
+          "customer_id": "MEM-US-210",
+          "primary_channel": "Amazon US",
+          "t1_tier": "TIER-STANDARD",
+          "t2_tier": "TIER-DORMANT",
+          "recency_days": 205,
+          "valid_orders_365d": 1,
+          "net_gmv_365d_base": "115.00",
+          "returns_deduction_base": "0.00",
+          "benefit_cost_base": "6.00",
+          "retention_clv_pred_base": "48.00"
+        }
+      ]
+    },
+    "id_stitching_summary_table": {
+      "file_id": "tbl_stitch_case_03_promo_transient_check",
+      "format": "csv",
+      "filename": "202612_id_stitching_bfcm.csv",
+      "columns": [
+        "source_channel",
+        "raw_event_records",
+        "deduped_event_records",
+        "matched_customers",
+        "conflict_records"
+      ],
+      "rows": [
+        {
+          "source_channel": "TikTok Shop US",
+          "raw_event_records": 310,
+          "deduped_event_records": 284,
+          "matched_customers": 6,
+          "conflict_records": 2
+        },
+        {
+          "source_channel": "Meta Paid Social",
+          "raw_event_records": 265,
+          "deduped_event_records": 241,
+          "matched_customers": 5,
+          "conflict_records": 2
+        },
+        {
+          "source_channel": "Shopify DTC",
+          "raw_event_records": 290,
+          "deduped_event_records": 276,
+          "matched_customers": 8,
+          "conflict_records": 0
+        },
+        {
+          "source_channel": "Amazon US",
+          "raw_event_records": 240,
+          "deduped_event_records": 229,
+          "matched_customers": 7,
+          "conflict_records": 1
+        }
+      ]
+    }
+  }
+}

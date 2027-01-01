@@ -1,0 +1,226 @@
+{
+  "schema_version": "omnichannel_rfm_clv_segmentation.output.v1",
+  "verdict": "PROMO_TRANSIENT_REVIEW",
+  "headline_zh": "2026-12 触发大促脉冲复核：会员权益与退货扣减 1918.00 USD，历史净贡献 3567.00 USD，组合总 CLV 5765.00 USD。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "co_registered_member_count": 10,
+      "upgraded_member_count": 5,
+      "retained_member_count": 3,
+      "downgraded_member_count": 2,
+      "stitched_raw_events": 1105,
+      "stitched_deduped_events": 1030,
+      "stitching_conflict_records": 5,
+      "historical_net_contrib_total_base": "3567.00",
+      "predicted_retention_clv_total_base": "2198.00",
+      "portfolio_total_clv_base": "5765.00",
+      "avg_member_total_clv_base": "576.50",
+      "net_upgrade_rate": "0.30",
+      "breakeven_roas": "1.54",
+      "migration_conservation_delta": "0.00",
+      "clv_closure_delta": "0.00"
+    },
+    "tier_migration_rows": [
+      {
+        "t1_tier": "TIER-GOLD",
+        "t2_tier": "TIER-GOLD",
+        "customer_count": 1,
+        "migration_direction": "RETENTION",
+        "share_of_members": "0.1000"
+      },
+      {
+        "t1_tier": "TIER-GOLD",
+        "t2_tier": "TIER-SILVER",
+        "customer_count": 1,
+        "migration_direction": "DOWNGRADE",
+        "share_of_members": "0.1000"
+      },
+      {
+        "t1_tier": "TIER-SILVER",
+        "t2_tier": "TIER-PLATINUM",
+        "customer_count": 1,
+        "migration_direction": "UPGRADE",
+        "share_of_members": "0.1000"
+      },
+      {
+        "t1_tier": "TIER-SILVER",
+        "t2_tier": "TIER-GOLD",
+        "customer_count": 1,
+        "migration_direction": "UPGRADE",
+        "share_of_members": "0.1000"
+      },
+      {
+        "t1_tier": "TIER-SILVER",
+        "t2_tier": "TIER-SILVER",
+        "customer_count": 1,
+        "migration_direction": "RETENTION",
+        "share_of_members": "0.1000"
+      },
+      {
+        "t1_tier": "TIER-STANDARD",
+        "t2_tier": "TIER-GOLD",
+        "customer_count": 2,
+        "migration_direction": "UPGRADE",
+        "share_of_members": "0.2000"
+      },
+      {
+        "t1_tier": "TIER-STANDARD",
+        "t2_tier": "TIER-STANDARD",
+        "customer_count": 1,
+        "migration_direction": "RETENTION",
+        "share_of_members": "0.1000"
+      },
+      {
+        "t1_tier": "TIER-STANDARD",
+        "t2_tier": "TIER-DORMANT",
+        "customer_count": 1,
+        "migration_direction": "DOWNGRADE",
+        "share_of_members": "0.1000"
+      },
+      {
+        "t1_tier": "TIER-DORMANT",
+        "t2_tier": "TIER-SILVER",
+        "customer_count": 1,
+        "migration_direction": "UPGRADE",
+        "share_of_members": "0.1000"
+      }
+    ],
+    "tier_clv_rollup_rows": [
+      {
+        "t2_tier": "TIER-PLATINUM",
+        "member_count": 1,
+        "historical_net_contrib_base": "630.00",
+        "predicted_retention_clv_base": "310.00",
+        "total_member_clv_base": "940.00",
+        "avg_clv_per_member_base": "940.00",
+        "clv_share_ratio": "0.1631"
+      },
+      {
+        "t2_tier": "TIER-GOLD",
+        "member_count": 4,
+        "historical_net_contrib_base": "1825.00",
+        "predicted_retention_clv_base": "1120.00",
+        "total_member_clv_base": "2945.00",
+        "avg_clv_per_member_base": "736.25",
+        "clv_share_ratio": "0.5108"
+      },
+      {
+        "t2_tier": "TIER-SILVER",
+        "member_count": 3,
+        "historical_net_contrib_base": "790.00",
+        "predicted_retention_clv_base": "570.00",
+        "total_member_clv_base": "1360.00",
+        "avg_clv_per_member_base": "453.33",
+        "clv_share_ratio": "0.2359"
+      },
+      {
+        "t2_tier": "TIER-STANDARD",
+        "member_count": 1,
+        "historical_net_contrib_base": "213.00",
+        "predicted_retention_clv_base": "150.00",
+        "total_member_clv_base": "363.00",
+        "avg_clv_per_member_base": "363.00",
+        "clv_share_ratio": "0.0630"
+      },
+      {
+        "t2_tier": "TIER-DORMANT",
+        "member_count": 1,
+        "historical_net_contrib_base": "109.00",
+        "predicted_retention_clv_base": "48.00",
+        "total_member_clv_base": "157.00",
+        "avg_clv_per_member_base": "157.00",
+        "clv_share_ratio": "0.0272"
+      }
+    ],
+    "stitching_summary_rows": [
+      {
+        "source_channel": "TikTok Shop US",
+        "raw_event_records": 310,
+        "deduped_event_records": 284,
+        "matched_customers": 6,
+        "conflict_records": 2,
+        "dedup_retention_rate": "0.9161"
+      },
+      {
+        "source_channel": "Meta Paid Social",
+        "raw_event_records": 265,
+        "deduped_event_records": 241,
+        "matched_customers": 5,
+        "conflict_records": 2,
+        "dedup_retention_rate": "0.9094"
+      },
+      {
+        "source_channel": "Shopify DTC",
+        "raw_event_records": 290,
+        "deduped_event_records": 276,
+        "matched_customers": 8,
+        "conflict_records": 0,
+        "dedup_retention_rate": "0.9517"
+      },
+      {
+        "source_channel": "Amazon US",
+        "raw_event_records": 240,
+        "deduped_event_records": 229,
+        "matched_customers": 7,
+        "conflict_records": 1,
+        "dedup_retention_rate": "0.9542"
+      }
+    ],
+    "clv_diff_pairs": [
+      {
+        "pair_label_zh": "365天净 GMV 总额 vs 退货及权益扣减总额",
+        "left_amount": "5485.00",
+        "right_amount": "1918.00",
+        "delta_amount": "3567.00"
+      },
+      {
+        "pair_label_zh": "预测留存 CLV 总额 vs 历史净贡献总额",
+        "left_amount": "2198.00",
+        "right_amount": "3567.00",
+        "delta_amount": "-1369.00"
+      },
+      {
+        "pair_label_zh": "组合总 CLV（快照汇总） vs T2 层级汇总核对",
+        "left_amount": "5765.00",
+        "right_amount": "5765.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "对 BFCM 旺季期间高退货与高权益补贴的跃迁会员执行剔除脉冲单后的二次边界复核。",
+        "owner_role_zh": "商业分析与定价主管",
+        "expected_impact_base": "1074.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "跟踪 5 名跨级脉冲会员在 Q4 Peak 结束后 60 天内的无补贴自然复购率。",
+        "owner_role_zh": "客户留存分析师",
+        "expected_impact_base": "965.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "全渠道快照会员 10 名、ID 拼接通道 4 条、去重事件 1030 笔",
+    "period_window": "2026-12（基准日 2026-12-15）",
+    "methodology_zh": "在大促旺季快照下显式剥离退货扣减与权益补贴成本后再核算历史净贡献，识别表观升级但单位贡献偏弱的脉冲会员。",
+    "data_completeness_zh": "customer_rfm_snapshot_table 与 id_stitching_summary_table 必填列齐全，10 名共现会员全部纳入。",
+    "abstention_boundaries_zh": "大促脉冲期内高退货订单可能存在结算滞后，需待退货闭环后复评；严禁据此直接授予全年刚性高等级权益。",
+    "input_snapshot_sha256": "83385a69a2bfd16b77855425eb4b367587da4a026cd081af15826c8a11fbb875"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_promo_transient_check_rfm_clv.xlsx",
+    "report_filename": "202612_case_03_promo_transient_check_rfm_clv_report.md",
+    "result_json_filename": "202612_case_03_promo_transient_check_rfm_clv_result.json"
+  }
+}

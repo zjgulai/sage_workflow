@@ -1,0 +1,177 @@
+{
+  "schema_version": "category_strategy_tam_planner.output.v1",
+  "verdict": "CAPACITY_CONSTRAINT_ALERT",
+  "headline_zh": "2027-03 全部 3 条子品类触发产能封顶警报，受限 SOM 总计 260000.00 USD，已按等额口径守恒重配目标 255000.00 USD。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "total_tam_gmv_base": "12282000.00",
+      "total_sam_gmv_base": "5098200.00",
+      "total_som_gmv_base": "260000.00",
+      "sam_to_tam_ratio": "0.42",
+      "draft_group_gmv_total_base": "255000.00",
+      "balanced_group_gmv_total_base": "255000.00",
+      "balanced_group_gross_profit_base": "92950.00",
+      "balanced_weighted_margin_rate": "0.36",
+      "total_ad_pool_allocated_base": "31500.00",
+      "total_inventory_pool_allocated_base": "90500.00",
+      "funnel_monotonicity_closure_delta": "0.00",
+      "gmv_rebalance_closure_delta": "0.00"
+    },
+    "funnel_steps": [
+      {
+        "step_label_zh": "TAM 总容量",
+        "amount_base": "12282000.00",
+        "step_kind": "tam"
+      },
+      {
+        "step_label_zh": "SAM 可服务容量",
+        "amount_base": "5098200.00",
+        "step_kind": "sam"
+      },
+      {
+        "step_label_zh": "受限可达 SOM",
+        "amount_base": "260000.00",
+        "step_kind": "som"
+      }
+    ],
+    "rebalance_diff_pairs": [
+      {
+        "pair_label_zh": "TAM 总容量 vs SAM 可服务容量",
+        "left_amount": "12282000.00",
+        "right_amount": "5098200.00",
+        "delta_amount": "7183800.00"
+      },
+      {
+        "pair_label_zh": "草案目标 GMV 合计 vs 平衡目标 GMV 合计（等额校验）",
+        "left_amount": "255000.00",
+        "right_amount": "255000.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "平衡目标毛利合计 vs 广告与备货总投入",
+        "left_amount": "92950.00",
+        "right_amount": "122000.00",
+        "delta_amount": "-29050.00"
+      }
+    ],
+    "sizing_funnel_rows": [
+      {
+        "subcat_id": "SUB-HYD-01",
+        "subcat_name_zh": "轻量化运动水壶",
+        "market_code": "US",
+        "channel": "Amazon US",
+        "tam_gmv_base": "6084000.00",
+        "sam_gmv_base": "2737800.00",
+        "uncapped_som_gmv_base": "273780.00",
+        "supply_cap_gmv_base": "120000.00",
+        "constrained_som_gmv_base": "120000.00",
+        "binding_constraint_zh": "产能封顶",
+        "category_role_zh": "核心规模"
+      },
+      {
+        "subcat_id": "SUB-REC-02",
+        "subcat_name_zh": "拉伸筋膜滚轴",
+        "market_code": "US",
+        "channel": "Shopify DTC",
+        "tam_gmv_base": "3822000.00",
+        "sam_gmv_base": "1528800.00",
+        "uncapped_som_gmv_base": "137592.00",
+        "supply_cap_gmv_base": "85000.00",
+        "constrained_som_gmv_base": "85000.00",
+        "binding_constraint_zh": "产能封顶",
+        "category_role_zh": "利润增长"
+      },
+      {
+        "subcat_id": "SUB-TRV-03",
+        "subcat_name_zh": "快干压缩收纳袋",
+        "market_code": "US",
+        "channel": "TikTok Shop US",
+        "tam_gmv_base": "2376000.00",
+        "sam_gmv_base": "831600.00",
+        "uncapped_som_gmv_base": "66528.00",
+        "supply_cap_gmv_base": "55000.00",
+        "constrained_som_gmv_base": "55000.00",
+        "binding_constraint_zh": "产能封顶",
+        "category_role_zh": "引流获客"
+      }
+    ],
+    "target_balance_rows": [
+      {
+        "subcat_id": "SUB-HYD-01",
+        "baseline_gmv_base": "92000.00",
+        "draft_target_gmv_base": "135000.00",
+        "balanced_target_gmv_base": "120000.00",
+        "target_gross_margin_rate": "0.33",
+        "balanced_gross_profit_base": "39600.00",
+        "return_rate": "0.04",
+        "ad_budget_alloc_base": "14000.00",
+        "inventory_budget_alloc_base": "42000.00",
+        "is_compliance_frozen": false,
+        "rebalance_status_zh": "调减目标"
+      },
+      {
+        "subcat_id": "SUB-REC-02",
+        "baseline_gmv_base": "68000.00",
+        "draft_target_gmv_base": "75000.00",
+        "balanced_target_gmv_base": "85000.00",
+        "target_gross_margin_rate": "0.41",
+        "balanced_gross_profit_base": "34850.00",
+        "return_rate": "0.05",
+        "ad_budget_alloc_base": "11000.00",
+        "inventory_budget_alloc_base": "31000.00",
+        "is_compliance_frozen": false,
+        "rebalance_status_zh": "调增目标"
+      },
+      {
+        "subcat_id": "SUB-TRV-03",
+        "baseline_gmv_base": "38000.00",
+        "draft_target_gmv_base": "45000.00",
+        "balanced_target_gmv_base": "50000.00",
+        "target_gross_margin_rate": "0.37",
+        "balanced_gross_profit_base": "18500.00",
+        "return_rate": "0.03",
+        "ad_budget_alloc_base": "6500.00",
+        "inventory_budget_alloc_base": "17500.00",
+        "is_compliance_frozen": false,
+        "rebalance_status_zh": "调增目标"
+      }
+    ],
+    "opportunity_rank_rows": [],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "全部 3 条子品类受供应链产能封顶，受限 SOM 仅达 260000.00 USD，建议提前锁定 Q4 Peak 备选代工。",
+        "owner_role_zh": "采购寻源经理",
+        "expected_impact_base": "260000.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "补充上传 opportunity_score_table 以输出产能扩张立项优先级排序。",
+        "owner_role_zh": "品类运营主管",
+        "expected_impact_base": "15000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "细分子品类 3 条、目标平衡 3 行、选品评分 0 行",
+    "period_window": "2027-03",
+    "methodology_zh": "对比理论份额上限 SOM 与供应端产能上限，识别全面产能受限风险；未提供选品评分表时保持机会排序表为空，严禁主观打分。",
+    "data_completeness_zh": "核心必填表齐全；可选表 opportunity_score_table 未上传，opportunity_rank_rows 输出为空数组。",
+    "abstention_boundaries_zh": "缺失选品评分输入时不得凭空生成吸引力或能力匹配分，产能扩充前需另行核实阶梯采购报价。",
+    "input_snapshot_sha256": "3f083049f003cc0170eb2f6eba453cb36c89ae8aac13e378dc920b23c9df4cf9"
+  },
+  "download_files": {
+    "workbook_filename": "202703_case_03_supply_cap_alert_no_scores_tam_planner.xlsx",
+    "report_filename": "202703_case_03_supply_cap_alert_no_scores_tam_planner_report.md",
+    "result_json_filename": "202703_case_03_supply_cap_alert_no_scores_tam_planner_result.json"
+  }
+}

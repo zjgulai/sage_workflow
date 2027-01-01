@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "target-margin-pricing-simulator",
+  "cases": [
+    {
+      "case_id": "case_01_spring_launch_healthy",
+      "kind": "positive",
+      "expected_verdict": "PRICING_HEALTHY",
+      "fixture_file": "fixtures/case_01_spring_launch_healthy.json",
+      "expected_output_file": "expected_outputs/case_01_spring_launch_healthy.json",
+      "description_zh": "Spring Refresh 新品上市前目标毛利定价压测：3 组 SKU 渠道叠券后均达目标毛利，含 2 条未授权或离群报价剔除。"
+    },
+    {
+      "case_id": "case_02_eu_target_gap_reprice",
+      "kind": "positive",
+      "expected_verdict": "REPRICE_RECOMMENDED",
+      "fixture_file": "fixtures/case_02_eu_target_gap_reprice.json",
+      "expected_output_file": "expected_outputs/case_02_eu_target_gap_reprice.json",
+      "description_zh": "欧洲多站前瞻定价压测（缺省自定义步长表）：2 组 SKU 高于底价但低于目标毛利价，按授权竞品中位价给出只读上调建议。"
+    },
+    {
+      "case_id": "case_03_bfcm_coupon_floor_breach",
+      "kind": "positive",
+      "expected_verdict": "FLOOR_BREACH_ALERT",
+      "fixture_file": "fixtures/case_03_bfcm_coupon_floor_breach.json",
+      "expected_output_file": "expected_outputs/case_03_bfcm_coupon_floor_breach.json",
+      "description_zh": "BFCM 旺季叠券极限压测：2 组 SKU 在最大叠券后跌破红线底价并触发 FLOOR_BREACH_ALERT，只读建议收紧券码预算。"
+    },
+    {
+      "case_id": "case_04_missing_cost_stack_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_cost_stack_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_cost_stack_cols.json",
+      "description_zh": "负向门禁样例：sku_cost_stack_table 缺失 max_stack_coupon_base 与 redline_floor_margin_rate 必填列，触发零扣费拒答。"
+    }
+  ]
+}

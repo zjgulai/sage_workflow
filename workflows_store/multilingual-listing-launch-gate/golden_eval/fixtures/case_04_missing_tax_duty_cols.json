@@ -1,0 +1,66 @@
+{
+  "case_id": "case_04_missing_tax_duty_cols",
+  "description_zh": "负向门禁样例：sku_tax_duty_table 缺失 de_minimis_threshold_base 与 vat_rate 必填列，触发零扣费拒答。",
+  "inputs": {
+    "base_currency": "USD",
+    "audit_period": "2027-01",
+    "compliance_standard_tag": "US Section 321",
+    "brand_alias": "Lumina Kitchen & Pet",
+    "erp_spec_conversion_table": {
+      "file_id": "tbl_spec_st912_c4",
+      "format": "csv",
+      "filename": "202701_specs.csv",
+      "columns": [
+        "sku_code",
+        "target_market",
+        "field_code",
+        "metric_source_value",
+        "source_unit",
+        "conversion_factor",
+        "target_unit",
+        "historical_exported_value"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-LK-401",
+          "target_market": "US",
+          "field_code": "NET_WEIGHT",
+          "metric_source_value": "500.00",
+          "source_unit": "g",
+          "conversion_factor": "0.035274",
+          "target_unit": "oz",
+          "historical_exported_value": "17.64"
+        }
+      ]
+    },
+    "sku_tax_duty_table": {
+      "file_id": "tbl_tax_st912_c4_missing",
+      "format": "csv",
+      "filename": "202701_incomplete_tax_duty.csv",
+      "columns": [
+        "sku_code",
+        "target_market",
+        "channel",
+        "hs_code",
+        "declared_value_base",
+        "freight_alloc_base",
+        "duty_rate",
+        "channel_commission_rate",
+        "payment_fixed_fee_base"
+      ],
+      "rows": [
+        {
+          "sku_code": "SKU-LK-401",
+          "target_market": "US",
+          "channel": "Amazon US",
+          "hs_code": "8509.40.00",
+          "declared_value_base": "220.00",
+          "freight_alloc_base": "28.00",
+          "duty_rate": "0.04",
+          "channel_commission_rate": "0.15",
+          "payment_fixed_fee_base": "0.35"
+        }
+      ]
+    }
+  }
+}

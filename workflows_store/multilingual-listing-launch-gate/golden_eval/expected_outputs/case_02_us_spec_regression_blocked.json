@@ -1,0 +1,244 @@
+{
+  "schema_version": "multilingual_listing_launch_gate.output.v1",
+  "verdict": "SPEC_DEFECT_BLOCKED",
+  "headline_zh": "2026-12 离线预检阻断：共核验 6 格发现 3 格历史导出回归缺陷，综合到岸成本 2446.80 USD，尾差 0.00 USD。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "audited_spec_cell_count": 6,
+      "spec_defect_count": 3,
+      "duty_exempt_sku_count": 2,
+      "total_declared_value_base": "2050.00",
+      "total_freight_alloc_base": "165.00",
+      "total_import_duty_base": "38.00",
+      "total_import_vat_base": "0.00",
+      "total_channel_fee_base": "193.80",
+      "total_landed_tax_fee_base": "396.80",
+      "total_landed_cost_base": "2446.80",
+      "landed_cost_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "申报货值总额",
+        "amount_base": "2050.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "分摊头程运费总额",
+        "amount_base": "165.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "关税总额",
+        "amount_base": "38.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "进口 VAT 总额",
+        "amount_base": "0.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "渠道佣金与固定费总额",
+        "amount_base": "193.80",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "综合到岸成本总额",
+        "amount_base": "2446.80",
+        "step_kind": "subtotal"
+      }
+    ],
+    "readiness_diff_pairs": [
+      {
+        "pair_label_zh": "申报货值总额 vs 综合到岸成本总额",
+        "left_amount": "2050.00",
+        "right_amount": "2446.80",
+        "delta_amount": "396.80"
+      },
+      {
+        "pair_label_zh": "分项税费佣金加总 vs 总到岸税费",
+        "left_amount": "396.80",
+        "right_amount": "396.80",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "综合到岸成本闭环校验",
+        "left_amount": "2446.80",
+        "right_amount": "2446.80",
+        "delta_amount": "0.00"
+      }
+    ],
+    "localized_spec_rows": [
+      {
+        "sku_code": "SKU-NH-501",
+        "target_market": "US",
+        "field_code": "NET_WEIGHT",
+        "metric_source_value": "450.00",
+        "source_unit": "g",
+        "target_unit": "oz",
+        "converted_locale_value": "15.87",
+        "historical_exported_value": "15.22",
+        "export_diff_delta": "0.65",
+        "has_regression_defect": true,
+        "defect_tag_zh": "单位混用"
+      },
+      {
+        "sku_code": "SKU-NH-501",
+        "target_market": "US",
+        "field_code": "PKG_LENGTH",
+        "metric_source_value": "25.40",
+        "source_unit": "cm",
+        "target_unit": "in",
+        "converted_locale_value": "10.00",
+        "historical_exported_value": "10.00",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      },
+      {
+        "sku_code": "SKU-NH-502",
+        "target_market": "US",
+        "field_code": "LIQUID_VOL",
+        "metric_source_value": "300.00",
+        "source_unit": "ml",
+        "target_unit": "fl oz",
+        "converted_locale_value": "10.14",
+        "historical_exported_value": "10.10",
+        "export_diff_delta": "0.04",
+        "has_regression_defect": true,
+        "defect_tag_zh": "小数截断"
+      },
+      {
+        "sku_code": "SKU-NH-502",
+        "target_market": "US",
+        "field_code": "SHIP_WEIGHT",
+        "metric_source_value": "1000.00",
+        "source_unit": "g",
+        "target_unit": "lb",
+        "converted_locale_value": "2.21",
+        "historical_exported_value": "4.86",
+        "export_diff_delta": "-2.65",
+        "has_regression_defect": true,
+        "defect_tag_zh": "重复换算"
+      },
+      {
+        "sku_code": "SKU-NH-503",
+        "target_market": "US",
+        "field_code": "PKG_WIDTH",
+        "metric_source_value": "20.00",
+        "source_unit": "cm",
+        "target_unit": "in",
+        "converted_locale_value": "7.87",
+        "historical_exported_value": "7.87",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      },
+      {
+        "sku_code": "SKU-NH-503",
+        "target_market": "US",
+        "field_code": "PKG_HEIGHT",
+        "metric_source_value": "15.00",
+        "source_unit": "cm",
+        "target_unit": "in",
+        "converted_locale_value": "5.91",
+        "historical_exported_value": "5.91",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      }
+    ],
+    "landed_tax_fee_rows": [
+      {
+        "sku_code": "SKU-NH-501",
+        "target_market": "US",
+        "channel": "Amazon US",
+        "hs_code": "6302.60.00",
+        "declared_value_base": "480.00",
+        "freight_alloc_base": "42.00",
+        "de_minimis_threshold_base": "800.00",
+        "duty_exempt": true,
+        "import_duty_base": "0.00",
+        "import_vat_base": "0.00",
+        "channel_fee_base": "72.00",
+        "total_landed_tax_fee_base": "114.00",
+        "total_landed_cost_base": "594.00",
+        "readiness_tag_zh": "豁免放行"
+      },
+      {
+        "sku_code": "SKU-NH-502",
+        "target_market": "US",
+        "channel": "Walmart Marketplace",
+        "hs_code": "3924.10.00",
+        "declared_value_base": "620.00",
+        "freight_alloc_base": "55.00",
+        "de_minimis_threshold_base": "800.00",
+        "duty_exempt": true,
+        "import_duty_base": "0.00",
+        "import_vat_base": "0.00",
+        "channel_fee_base": "93.00",
+        "total_landed_tax_fee_base": "148.00",
+        "total_landed_cost_base": "768.00",
+        "readiness_tag_zh": "豁免放行"
+      },
+      {
+        "sku_code": "SKU-NH-503",
+        "target_market": "US",
+        "channel": "Shopify DTC",
+        "hs_code": "8509.40.00",
+        "declared_value_base": "950.00",
+        "freight_alloc_base": "68.00",
+        "de_minimis_threshold_base": "800.00",
+        "duty_exempt": false,
+        "import_duty_base": "38.00",
+        "import_vat_base": "0.00",
+        "channel_fee_base": "28.80",
+        "total_landed_tax_fee_base": "134.80",
+        "total_landed_cost_base": "1084.80",
+        "readiness_tag_zh": "应税预检"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "修正 SKU-NH-501 净重 oz/fl oz 混用缺陷（差值 0.65 oz），防止头程计费与页面标注不一致。",
+        "owner_role_zh": "商品本地化专员",
+        "expected_impact_base": "42.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "修正 SKU-NH-502 物流重量重复换算缺陷（导出 4.86 lb 应为 2.21 lb），避免履约运费高估。",
+        "owner_role_zh": "海外仓数据运营",
+        "expected_impact_base": "55.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "SKU-NH-503 申报值 950.00 USD 超过 US Section 321 豁免门槛 800.00 USD，已按应税计入 38.00 USD 关税。",
+        "owner_role_zh": "关务合规经理",
+        "expected_impact_base": "38.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "规格换算比对 6 格（检出缺陷 3 格）、税费矩阵 3 组（关税豁免 2 组）",
+    "period_window": "2026-12",
+    "methodology_zh": "按目标市场单位字典系数执行公英制确定性换算并与历史导出逐格差分；按申报值与豁免门槛比较判定关税豁免，依次核算关税、进口 VAT、渠道佣金及综合到岸成本。",
+    "data_completeness_zh": "erp_spec_conversion_table 与 sku_tax_duty_table 必填列齐全，零估算补值。",
+    "abstention_boundaries_zh": "本工作流仅执行离线商品规格换算、缺陷回归与税费到岸预检，不调用任何外部站点刊登接口，亦不自动修改线上商品页面。",
+    "input_snapshot_sha256": "0618a18e4fc195a8aacaed4f24ff2d901a775904ce6947db4f5d5e162ace9be3"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_02_us_spec_regression_blocked_launch_gate.xlsx",
+    "report_filename": "202612_case_02_us_spec_regression_blocked_launch_gate_report.md",
+    "result_json_filename": "202612_case_02_us_spec_regression_blocked_launch_gate_result.json"
+  }
+}

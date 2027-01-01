@@ -1,0 +1,134 @@
+{
+  "case_id": "case_03_negative_roi_stop",
+  "description_zh": "负 ROI 止损样例：旺季自然复购基线偏高叠加高折让补贴，净增量利润显著为负。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "observation_window_days": 14,
+    "brand_alias": "Harborline Living",
+    "churn_screening_pool_table": {
+      "file_id": "tbl_pool_case_03_negative_roi_stop",
+      "format": "csv",
+      "filename": "202612_churn_pool_stop.csv",
+      "columns": [
+        "stratum_code",
+        "lifecycle_stage",
+        "total_pool_members",
+        "suppressed_blacklist",
+        "suppressed_open_ticket",
+        "suppressed_recent_order",
+        "suppressed_invalid_contact",
+        "treatment_assigned_members",
+        "control_assigned_members"
+      ],
+      "rows": [
+        {
+          "stratum_code": "STRAT-01",
+          "lifecycle_stage": "AT_RISK_DAY_60_90",
+          "total_pool_members": 180,
+          "suppressed_blacklist": 6,
+          "suppressed_open_ticket": 4,
+          "suppressed_recent_order": 8,
+          "suppressed_invalid_contact": 2,
+          "treatment_assigned_members": 80,
+          "control_assigned_members": 80
+        },
+        {
+          "stratum_code": "STRAT-02",
+          "lifecycle_stage": "LAPSED_DAY_91_150",
+          "total_pool_members": 160,
+          "suppressed_blacklist": 4,
+          "suppressed_open_ticket": 4,
+          "suppressed_recent_order": 5,
+          "suppressed_invalid_contact": 3,
+          "treatment_assigned_members": 72,
+          "control_assigned_members": 72
+        },
+        {
+          "stratum_code": "STRAT-03",
+          "lifecycle_stage": "DORMANT_DAY_151_240",
+          "total_pool_members": 150,
+          "suppressed_blacklist": 5,
+          "suppressed_open_ticket": 3,
+          "suppressed_recent_order": 2,
+          "suppressed_invalid_contact": 4,
+          "treatment_assigned_members": 68,
+          "control_assigned_members": 68
+        },
+        {
+          "stratum_code": "STRAT-04",
+          "lifecycle_stage": "LOW_ENGAGE_SUBSCRIBER",
+          "total_pool_members": 130,
+          "suppressed_blacklist": 4,
+          "suppressed_open_ticket": 2,
+          "suppressed_recent_order": 1,
+          "suppressed_invalid_contact": 3,
+          "treatment_assigned_members": 60,
+          "control_assigned_members": 60
+        }
+      ]
+    },
+    "winback_experiment_strata_table": {
+      "file_id": "tbl_exp_case_03_negative_roi_stop",
+      "format": "csv",
+      "filename": "202612_winback_strata_stop.csv",
+      "columns": [
+        "stratum_code",
+        "treatment_members",
+        "treatment_converters",
+        "treatment_gross_profit_base",
+        "control_members",
+        "control_converters",
+        "control_gross_profit_base",
+        "outreach_touch_cost_base",
+        "coupon_subsidy_cost_base"
+      ],
+      "rows": [
+        {
+          "stratum_code": "STRAT-01",
+          "treatment_members": 80,
+          "treatment_converters": 10,
+          "treatment_gross_profit_base": "960.00",
+          "control_members": 80,
+          "control_converters": 9,
+          "control_gross_profit_base": "850.00",
+          "outreach_touch_cost_base": "140.00",
+          "coupon_subsidy_cost_base": "460.00"
+        },
+        {
+          "stratum_code": "STRAT-02",
+          "treatment_members": 72,
+          "treatment_converters": 8,
+          "treatment_gross_profit_base": "760.00",
+          "control_members": 72,
+          "control_converters": 7,
+          "control_gross_profit_base": "640.00",
+          "outreach_touch_cost_base": "130.00",
+          "coupon_subsidy_cost_base": "390.00"
+        },
+        {
+          "stratum_code": "STRAT-03",
+          "treatment_members": 68,
+          "treatment_converters": 5,
+          "treatment_gross_profit_base": "490.00",
+          "control_members": 68,
+          "control_converters": 4,
+          "control_gross_profit_base": "380.00",
+          "outreach_touch_cost_base": "125.00",
+          "coupon_subsidy_cost_base": "310.00"
+        },
+        {
+          "stratum_code": "STRAT-04",
+          "treatment_members": 60,
+          "treatment_converters": 4,
+          "treatment_gross_profit_base": "380.00",
+          "control_members": 60,
+          "control_converters": 3,
+          "control_gross_profit_base": "275.00",
+          "outreach_touch_cost_base": "110.00",
+          "coupon_subsidy_cost_base": "245.00"
+        }
+      ]
+    }
+  }
+}

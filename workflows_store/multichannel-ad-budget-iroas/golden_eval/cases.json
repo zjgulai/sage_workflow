@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "multichannel-ad-budget-iroas",
+  "cases": [
+    {
+      "case_id": "case_01_geo_lift_validated",
+      "kind": "positive",
+      "expected_verdict": "GEO_LIFT_VALIDATED",
+      "fixture_file": "fixtures/case_01_geo_lift_validated.json",
+      "expected_output_file": "expected_outputs/case_01_geo_lift_validated.json",
+      "description_zh": "美国市场 BFCM 预热至爆发期 120000.00 USD 预算守恒分配，3 组区域留白配对无污染且综合 DiD iROAS 达标。"
+    },
+    {
+      "case_id": "case_02_inflation_gap_warning",
+      "kind": "positive",
+      "expected_verdict": "INFLATION_GAP_WARNING",
+      "fixture_file": "fixtures/case_02_inflation_gap_warning.json",
+      "expected_output_file": "expected_outputs/case_02_inflation_gap_warning.json",
+      "description_zh": "欧洲市场 Q4 旺季 90000.00 EUR 跨渠道复盘检出显著平台归因虚高与 1 条低库存覆盖天数护栏预警。"
+    },
+    {
+      "case_id": "case_03_contaminated_pair_excluded",
+      "kind": "positive",
+      "expected_verdict": "CONTAMINATED_PAIR_EXCLUDED",
+      "fixture_file": "fixtures/case_03_contaminated_pair_excluded.json",
+      "expected_output_file": "expected_outputs/case_03_contaminated_pair_excluded.json",
+      "description_zh": "美国市场春季焕新 80000.00 USD 复盘包含 4 组留白配对，其中 GEO-PAIR-09 因外部活动串扰被污染剔除，仅余 3 组入算。"
+    },
+    {
+      "case_id": "case_04_missing_geo_holdout_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_geo_holdout_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_geo_holdout_cols.json",
+      "description_zh": "负向门禁样例：geo_holdout_pairs_table 缺失 ctrl_post_rev_base 与 treat_post_rev_base 必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

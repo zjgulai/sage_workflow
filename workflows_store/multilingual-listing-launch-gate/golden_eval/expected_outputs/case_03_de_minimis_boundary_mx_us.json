@@ -1,0 +1,228 @@
+{
+  "schema_version": "multilingual_listing_launch_gate.output.v1",
+  "verdict": "TAX_BOUNDARY_REVIEW",
+  "headline_zh": "2027-03 税费边界待复核：4 组 SKU 含 2 组豁免边界记录、1 格规格差异，综合到岸成本 2166.23 USD，尾差 0.00 USD。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "audited_spec_cell_count": 4,
+      "spec_defect_count": 1,
+      "duty_exempt_sku_count": 2,
+      "total_declared_value_base": "1770.01",
+      "total_freight_alloc_base": "130.00",
+      "total_import_duty_base": "60.00",
+      "total_import_vat_base": "33.92",
+      "total_channel_fee_base": "172.30",
+      "total_landed_tax_fee_base": "396.22",
+      "total_landed_cost_base": "2166.23",
+      "landed_cost_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "申报货值总额",
+        "amount_base": "1770.01",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "分摊头程运费总额",
+        "amount_base": "130.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "关税总额",
+        "amount_base": "60.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "进口 VAT 总额",
+        "amount_base": "33.92",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "渠道佣金与固定费总额",
+        "amount_base": "172.30",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "综合到岸成本总额",
+        "amount_base": "2166.23",
+        "step_kind": "subtotal"
+      }
+    ],
+    "readiness_diff_pairs": [
+      {
+        "pair_label_zh": "申报货值总额 vs 综合到岸成本总额",
+        "left_amount": "1770.01",
+        "right_amount": "2166.23",
+        "delta_amount": "396.22"
+      },
+      {
+        "pair_label_zh": "分项税费佣金加总 vs 总到岸税费",
+        "left_amount": "396.22",
+        "right_amount": "396.22",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "综合到岸成本闭环校验",
+        "left_amount": "2166.23",
+        "right_amount": "2166.23",
+        "delta_amount": "0.00"
+      }
+    ],
+    "localized_spec_rows": [
+      {
+        "sku_code": "SKU-HB-601",
+        "target_market": "US",
+        "field_code": "NET_WEIGHT",
+        "metric_source_value": "500.00",
+        "source_unit": "g",
+        "target_unit": "oz",
+        "converted_locale_value": "17.64",
+        "historical_exported_value": "17.64",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      },
+      {
+        "sku_code": "SKU-HB-602",
+        "target_market": "US",
+        "field_code": "PKG_LENGTH",
+        "metric_source_value": "30.00",
+        "source_unit": "cm",
+        "target_unit": "in",
+        "converted_locale_value": "11.81",
+        "historical_exported_value": "11.81",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      },
+      {
+        "sku_code": "SKU-HB-603",
+        "target_market": "MX",
+        "field_code": "NET_WEIGHT",
+        "metric_source_value": "720.00",
+        "source_unit": "g",
+        "target_unit": "kg",
+        "converted_locale_value": "0.72",
+        "historical_exported_value": "0.72",
+        "export_diff_delta": "0.00",
+        "has_regression_defect": false,
+        "defect_tag_zh": "无缺陷"
+      },
+      {
+        "sku_code": "SKU-HB-604",
+        "target_market": "MX",
+        "field_code": "PKG_WIDTH",
+        "metric_source_value": "22.50",
+        "source_unit": "cm",
+        "target_unit": "cm",
+        "converted_locale_value": "22.50",
+        "historical_exported_value": "22.40",
+        "export_diff_delta": "0.10",
+        "has_regression_defect": true,
+        "defect_tag_zh": "规格偏差"
+      }
+    ],
+    "landed_tax_fee_rows": [
+      {
+        "sku_code": "SKU-HB-601",
+        "target_market": "US",
+        "channel": "Amazon US",
+        "hs_code": "9405.20.00",
+        "declared_value_base": "800.00",
+        "freight_alloc_base": "50.00",
+        "de_minimis_threshold_base": "800.00",
+        "duty_exempt": true,
+        "import_duty_base": "0.00",
+        "import_vat_base": "0.00",
+        "channel_fee_base": "120.00",
+        "total_landed_tax_fee_base": "170.00",
+        "total_landed_cost_base": "970.00",
+        "readiness_tag_zh": "豁免放行"
+      },
+      {
+        "sku_code": "SKU-HB-602",
+        "target_market": "US",
+        "channel": "Shopify DTC",
+        "hs_code": "9405.20.00",
+        "declared_value_base": "800.01",
+        "freight_alloc_base": "50.00",
+        "de_minimis_threshold_base": "800.00",
+        "duty_exempt": false,
+        "import_duty_base": "48.00",
+        "import_vat_base": "0.00",
+        "channel_fee_base": "24.30",
+        "total_landed_tax_fee_base": "122.30",
+        "total_landed_cost_base": "922.31",
+        "readiness_tag_zh": "应税预检"
+      },
+      {
+        "sku_code": "SKU-HB-603",
+        "target_market": "MX",
+        "channel": "Mercado Libre MX",
+        "hs_code": "3924.10.00",
+        "declared_value_base": "50.00",
+        "freight_alloc_base": "12.00",
+        "de_minimis_threshold_base": "50.00",
+        "duty_exempt": true,
+        "import_duty_base": "0.00",
+        "import_vat_base": "9.92",
+        "channel_fee_base": "8.40",
+        "total_landed_tax_fee_base": "30.32",
+        "total_landed_cost_base": "80.32",
+        "readiness_tag_zh": "豁免放行"
+      },
+      {
+        "sku_code": "SKU-HB-604",
+        "target_market": "MX",
+        "channel": "Mercado Libre MX",
+        "hs_code": "3924.10.00",
+        "declared_value_base": "120.00",
+        "freight_alloc_base": "18.00",
+        "de_minimis_threshold_base": "50.00",
+        "duty_exempt": false,
+        "import_duty_base": "12.00",
+        "import_vat_base": "24.00",
+        "channel_fee_base": "19.60",
+        "total_landed_tax_fee_base": "73.60",
+        "total_landed_cost_base": "193.60",
+        "readiness_tag_zh": "应税预检"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "SKU-HB-602 申报值 800.01 USD 仅超门槛 0.01 USD 即触发 48.00 USD 关税，建议复核申报包口径。",
+        "owner_role_zh": "关务合规经理",
+        "expected_impact_base": "48.00"
+      },
+      {
+        "priority": "P2",
+        "summary_zh": "修正 SKU-HB-604 包装宽度历史导出值 22.40 cm 为 22.50 cm，保持与 ERP 源数据一致。",
+        "owner_role_zh": "商品本地化专员",
+        "expected_impact_base": "0.10"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "规格换算比对 4 格（检出缺陷 1 格）、税费矩阵 4 组（关税豁免 2 组）",
+    "period_window": "2027-03",
+    "methodology_zh": "按目标市场单位字典系数执行公英制确定性换算并与历史导出逐格差分；按申报值与豁免门槛比较判定关税豁免，依次核算关税、进口 VAT、渠道佣金及综合到岸成本。",
+    "data_completeness_zh": "erp_spec_conversion_table 与 sku_tax_duty_table 必填列齐全，零估算补值。",
+    "abstention_boundaries_zh": "本工作流仅执行离线商品规格换算、缺陷回归与税费到岸预检，不调用任何外部站点刊登接口，亦不自动修改线上商品页面。",
+    "input_snapshot_sha256": "7a65cd67036bde33faba892847af45d0dd56d6675d17a250de02f57210b480b9"
+  },
+  "download_files": {
+    "workbook_filename": "202703_case_03_de_minimis_boundary_mx_us_launch_gate.xlsx",
+    "report_filename": "202703_case_03_de_minimis_boundary_mx_us_launch_gate_report.md",
+    "result_json_filename": "202703_case_03_de_minimis_boundary_mx_us_launch_gate_result.json"
+  }
+}

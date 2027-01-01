@@ -10,6 +10,10 @@ from typing import Any
 from workflows_store._shared.cleanroom_scanner import scan_json_document
 from workflows_store._shared.deliverable_view_guard import dry_render_deliverable_view
 from workflows_store._shared.gt_domain_assertions import verify_domain_positive_math
+from workflows_store._shared.gt_growth_merch_assertions import (
+    WF3_GROWTH_MERCH_SLUGS,
+    verify_growth_merch_positive_math,
+)
 from workflows_store._shared.schema_202012 import resolve_json_pointer, validate_instance_202012
 
 _Q2 = Decimal("0.01")
@@ -237,6 +241,8 @@ def run_gt_smoke(
             pos_count += 1
             if pack_dir.name == "monthly-settlement-reconciliation":
                 _verify_positive_math(cid, inputs, expected, errors)
+            elif pack_dir.name in WF3_GROWTH_MERCH_SLUGS:
+                verify_growth_merch_positive_math(pack_dir.name, cid, inputs, expected, errors)
             else:
                 verify_domain_positive_math(pack_dir.name, cid, inputs, expected, errors)
             _eval_criteria(cid, "positive", expected, criteria, errors)
