@@ -1,0 +1,135 @@
+{
+  "schema_version": "presale_advisory_routing_guard.output.v1",
+  "verdict": "PRESALE_ROUTING_SLA_ADVISORY",
+  "headline_zh": "2026-10 欧洲站德语队列跨时区 SLA 降至 0.8900 且命中 2 条绝对化功效宣称（敞口 290.00 EUR），整体仍实现防错净保护价值 2086.00 EUR，建议人工复核德语排班与知识库话术。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "evaluated_queue_count": 2,
+      "total_presale_tickets": 600,
+      "total_within_sla_tickets": 544,
+      "total_escalated_tickets": 74,
+      "overall_sla_pass_rate": "0.9067",
+      "overall_escalation_rate": "0.1233",
+      "total_prevented_size_spec_errors": 78,
+      "total_avoided_return_cost_base": "2376.00",
+      "total_audited_replies": 240,
+      "total_compliant_kb_replies": 230,
+      "total_prohibited_claim_hits": 2,
+      "blocked_guardrail_group_count": 1,
+      "overall_compliance_pass_rate": "0.9583",
+      "total_prohibited_claim_exposure_base": "290.00",
+      "net_advisory_protection_value_base": "2086.00",
+      "presale_guard_closure_delta": "0.00"
+    },
+    "advisory_value_diff_pairs": [
+      {
+        "pair_label_zh": "尺码规格防错节省逆向成本 vs 违规宣称潜在风险敞口",
+        "left_amount": "2376.00",
+        "right_amount": "290.00",
+        "delta_amount": "2086.00"
+      },
+      {
+        "pair_label_zh": "跨时区 SLA 达标率 vs 售前答复合规通过率（比率差）",
+        "left_amount": "0.9067",
+        "right_amount": "0.9583",
+        "delta_amount": "-0.0516"
+      }
+    ],
+    "presale_routing_rows": [
+      {
+        "queue_id": "PQ-DE-01",
+        "locale_code": "de-DE",
+        "fulfillment_mode": "overseas_warehouse",
+        "total_tickets": 400,
+        "tickets_within_tz_sla": 356,
+        "escalated_tickets": 52,
+        "sla_pass_rate": "0.8900",
+        "escalation_rate": "0.1300",
+        "size_spec_prevented_errors": 50,
+        "avg_reverse_rma_cost_base": "31.00",
+        "avoided_return_cost_base": "1550.00",
+        "sla_health_tier": "SLA_WATCH",
+        "sla_health_label_zh": "时效预警"
+      },
+      {
+        "queue_id": "PQ-FR-01",
+        "locale_code": "fr-FR",
+        "fulfillment_mode": "direct_parcel_ioss",
+        "total_tickets": 200,
+        "tickets_within_tz_sla": 188,
+        "escalated_tickets": 22,
+        "sla_pass_rate": "0.9400",
+        "escalation_rate": "0.1100",
+        "size_spec_prevented_errors": 28,
+        "avg_reverse_rma_cost_base": "29.50",
+        "avoided_return_cost_base": "826.00",
+        "sla_health_tier": "SLA_HEALTHY",
+        "sla_health_label_zh": "跨时区达标"
+      }
+    ],
+    "reply_guardrail_rows": [
+      {
+        "audit_id": "PA-DE-01",
+        "locale_code": "de-DE",
+        "claim_category": "voltage_spec_and_ce_mark",
+        "audited_replies": 160,
+        "compliant_kb_replies": 152,
+        "non_compliant_replies": 8,
+        "prohibited_claim_hits": 2,
+        "compliance_pass_rate": "0.9500",
+        "prohibited_claim_exposure_base": "290.00",
+        "guardrail_status": "BLOCK",
+        "guardrail_status_zh": "违规阻断"
+      },
+      {
+        "audit_id": "PA-FR-01",
+        "locale_code": "fr-FR",
+        "claim_category": "ioss_vat_and_delivery_eta",
+        "audited_replies": 80,
+        "compliant_kb_replies": 78,
+        "non_compliant_replies": 2,
+        "prohibited_claim_hits": 0,
+        "compliance_pass_rate": "0.9750",
+        "prohibited_claim_exposure_base": "0.00",
+        "guardrail_status": "PASS",
+        "guardrail_status_zh": "合规放行"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "人工复核 de-DE 队列 2 条未引用 CE 认证原文的电压规格答复，更新只读标准话术模板以消除 290.00 EUR 合规敞口。",
+        "owner_role_zh": "合规复核专员",
+        "expected_impact_base": "290.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "优化德语晚间跨时区班次覆盖，将 de-DE 售前 SLA 达标率由 0.8900 提升至 0.9200 以上。",
+        "owner_role_zh": "多语客服排班主管",
+        "expected_impact_base": "1550.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验多语售前队列 2 组（总工单 600 条）、答复合规抽检分组 2 组（抽检 240 条）",
+    "period_window": "2026-10",
+    "methodology_zh": "按十进制四舍五入核算跨时区多语售前 SLA 达标率、升级分流率、答复知识库引用合规通过率，并量化尺码规格防错节省的逆向退货成本与违规宣称敞口净差。",
+    "data_completeness_zh": "presale_routing_sla_table 与 presale_reply_guardrail_table 必填列完整，售前防错闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告严格限定为纯只读售前多语导购防错与路由合规门禁（无外部写操作），不自动发送客户回复、不修改客服路由规则或创建工单升级单。",
+    "input_snapshot_sha256": "87763b52df0338ec866f1c002f9bae14377f7dc10e0d620c0eaa2cce19d024a1"
+  },
+  "download_files": {
+    "workbook_filename": "202610_eu_c2_presale_guard.xlsx",
+    "report_filename": "202610_eu_c2_presale_guard_report.md",
+    "result_json_filename": "202610_eu_c2_presale_guard_result.json"
+  }
+}

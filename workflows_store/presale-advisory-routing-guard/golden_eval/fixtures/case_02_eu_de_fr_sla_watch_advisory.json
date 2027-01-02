@@ -1,0 +1,81 @@
+{
+  "case_id": "case_02_eu_de_fr_sla_watch_advisory",
+  "description_zh": "欧洲站德/法队列出现跨时区 SLA 预警（0.8900）与 2 条违禁宣称命中，输出只读整改建议。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-10",
+    "desk_alias": "AlpenHaus EU Presale Desk",
+    "storefront_alias": "AlpenHaus EU Direct",
+    "presale_routing_sla_table": {
+      "file_id": "tbl_ps_sla_c2",
+      "format": "csv",
+      "filename": "202610_eu_presale_routing_sla.csv",
+      "columns": [
+        "queue_id",
+        "locale_code",
+        "fulfillment_mode",
+        "total_tickets",
+        "tickets_within_tz_sla",
+        "escalated_tickets",
+        "size_spec_prevented_errors",
+        "avg_reverse_rma_cost_base"
+      ],
+      "rows": [
+        {
+          "queue_id": "PQ-DE-01",
+          "locale_code": "de-DE",
+          "fulfillment_mode": "overseas_warehouse",
+          "total_tickets": 400,
+          "tickets_within_tz_sla": 356,
+          "escalated_tickets": 52,
+          "size_spec_prevented_errors": 50,
+          "avg_reverse_rma_cost_base": "31.00"
+        },
+        {
+          "queue_id": "PQ-FR-01",
+          "locale_code": "fr-FR",
+          "fulfillment_mode": "direct_parcel_ioss",
+          "total_tickets": 200,
+          "tickets_within_tz_sla": 188,
+          "escalated_tickets": 22,
+          "size_spec_prevented_errors": 28,
+          "avg_reverse_rma_cost_base": "29.50"
+        }
+      ]
+    },
+    "presale_reply_guardrail_table": {
+      "file_id": "tbl_ps_rep_c2",
+      "format": "csv",
+      "filename": "202610_eu_presale_reply_audit.csv",
+      "columns": [
+        "audit_id",
+        "locale_code",
+        "claim_category",
+        "audited_replies",
+        "compliant_kb_replies",
+        "prohibited_claim_hits",
+        "avg_order_value_base"
+      ],
+      "rows": [
+        {
+          "audit_id": "PA-DE-01",
+          "locale_code": "de-DE",
+          "claim_category": "voltage_spec_and_ce_mark",
+          "audited_replies": 160,
+          "compliant_kb_replies": 152,
+          "prohibited_claim_hits": 2,
+          "avg_order_value_base": "145.00"
+        },
+        {
+          "audit_id": "PA-FR-01",
+          "locale_code": "fr-FR",
+          "claim_category": "ioss_vat_and_delivery_eta",
+          "audited_replies": 80,
+          "compliant_kb_replies": 78,
+          "prohibited_claim_hits": 0,
+          "avg_order_value_base": "112.00"
+        }
+      ]
+    }
+  }
+}

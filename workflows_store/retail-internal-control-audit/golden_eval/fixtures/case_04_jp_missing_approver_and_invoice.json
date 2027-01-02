@@ -1,0 +1,63 @@
+{
+  "case_id": "case_04_jp_missing_approver_and_invoice",
+  "description_zh": "日本实体负向样例：缺失 approver_actor_id 与 invoice_amt_base，零扣费拒答。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-10",
+    "entity_group_alias": "Kuroshio JP Missing Cols",
+    "audit_contact_alias": "audit-jp@example.org",
+    "materiality_threshold_base": "4500000.00",
+    "control_sampling_table": {
+      "file_id": "tbl_ic_ctrl_c4",
+      "format": "csv",
+      "filename": "202610_jp_control_sampling.csv",
+      "columns": [
+        "control_id",
+        "process_domain",
+        "tested_samples",
+        "failed_samples",
+        "precision_allowance",
+        "tolerable_deviation_rate",
+        "potential_financial_exposure_base",
+        "remediation_age_days"
+      ],
+      "rows": [
+        {
+          "control_id": "CTRL-JP-P2P-01",
+          "process_domain": "procurement_three_way_match",
+          "tested_samples": 30,
+          "failed_samples": 0,
+          "precision_allowance": "0.0250",
+          "tolerable_deviation_rate": "0.0500",
+          "potential_financial_exposure_base": "0.00",
+          "remediation_age_days": 0
+        }
+      ]
+    },
+    "procurement_sod_table": {
+      "file_id": "tbl_ic_sod_c4_missing",
+      "format": "csv",
+      "filename": "202610_jp_procurement_sod_incomplete.csv",
+      "columns": [
+        "tx_id",
+        "entity_code",
+        "creator_actor_id",
+        "payer_actor_id",
+        "po_qty",
+        "po_unit_price_base",
+        "grn_qty"
+      ],
+      "rows": [
+        {
+          "tx_id": "TXN-JP-4001",
+          "entity_code": "ENT-JP-01",
+          "creator_actor_id": "ACTOR-REQ-91",
+          "payer_actor_id": "ACTOR-PAY-93",
+          "po_qty": 120,
+          "po_unit_price_base": "11500.00",
+          "grn_qty": 120
+        }
+      ]
+    }
+  }
+}

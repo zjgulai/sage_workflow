@@ -1,0 +1,124 @@
+{
+  "case_id": "case_01_us_fx_hedge_protected_on_target",
+  "description_zh": "美国资金池远期锁汇对冲保护充分，零 SKU 触发汇率调价，到岸成本闭合。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-07",
+    "treasury_alias": "Meridian Trade Treasury US",
+    "fx_cycle_label": "FY2026 Jul USD Pool Forward Hedge Audit",
+    "fx_exposure_hedge_table": {
+      "file_id": "tbl_fx_c1",
+      "format": "csv",
+      "filename": "202607_us_fx_exposure.csv",
+      "columns": [
+        "exposure_id",
+        "market_code",
+        "foreign_currency",
+        "receivables_ccy",
+        "payables_ccy",
+        "spot_t0_rate",
+        "spot_t1_rate",
+        "forward_rate",
+        "hedge_ratio"
+      ],
+      "rows": [
+        {
+          "exposure_id": "FX-US-101",
+          "market_code": "DE",
+          "foreign_currency": "EUR",
+          "receivables_ccy": "240000.00",
+          "payables_ccy": "60000.00",
+          "spot_t0_rate": "1.1050",
+          "spot_t1_rate": "1.0650",
+          "forward_rate": "1.0980",
+          "hedge_ratio": "0.7500"
+        },
+        {
+          "exposure_id": "FX-US-102",
+          "market_code": "GB",
+          "foreign_currency": "GBP",
+          "receivables_ccy": "155000.00",
+          "payables_ccy": "35000.00",
+          "spot_t0_rate": "1.2850",
+          "spot_t1_rate": "1.2450",
+          "forward_rate": "1.2790",
+          "hedge_ratio": "0.8000"
+        }
+      ]
+    },
+    "fx_repricing_threshold_table": {
+      "file_id": "tbl_rp_c1",
+      "format": "csv",
+      "filename": "202607_us_fx_repricing.csv",
+      "columns": [
+        "reprice_line_id",
+        "sku_code",
+        "local_currency",
+        "home_landed_cost_base",
+        "local_net_price",
+        "target_margin_floor",
+        "platform_fee_rate",
+        "current_spot_rate"
+      ],
+      "rows": [
+        {
+          "reprice_line_id": "RP-US-101",
+          "sku_code": "MT-AIR-11",
+          "local_currency": "EUR",
+          "home_landed_cost_base": "28.50",
+          "local_net_price": "56.00",
+          "target_margin_floor": "0.2400",
+          "platform_fee_rate": "0.1500",
+          "current_spot_rate": "1.0650"
+        },
+        {
+          "reprice_line_id": "RP-US-102",
+          "sku_code": "MT-LAMP-12",
+          "local_currency": "GBP",
+          "home_landed_cost_base": "34.20",
+          "local_net_price": "52.00",
+          "target_margin_floor": "0.2500",
+          "platform_fee_rate": "0.1500",
+          "current_spot_rate": "1.2450"
+        }
+      ]
+    },
+    "landed_cost_stack_table": {
+      "file_id": "tbl_lc_c1",
+      "format": "csv",
+      "filename": "202607_us_landed_cost.csv",
+      "columns": [
+        "cost_line_id",
+        "sku_code",
+        "destination_market",
+        "exw_cost_base",
+        "first_leg_freight_base",
+        "customs_duty_base",
+        "non_recoverable_vat_base",
+        "fx_conversion_spread_base"
+      ],
+      "rows": [
+        {
+          "cost_line_id": "LC-US-101",
+          "sku_code": "MT-AIR-11",
+          "destination_market": "DE",
+          "exw_cost_base": "18200.00",
+          "first_leg_freight_base": "4100.00",
+          "customs_duty_base": "1450.00",
+          "non_recoverable_vat_base": "680.00",
+          "fx_conversion_spread_base": "370.00"
+        },
+        {
+          "cost_line_id": "LC-US-102",
+          "sku_code": "MT-LAMP-12",
+          "destination_market": "GB",
+          "exw_cost_base": "22400.00",
+          "first_leg_freight_base": "4850.00",
+          "customs_duty_base": "1920.00",
+          "non_recoverable_vat_base": "740.00",
+          "fx_conversion_spread_base": "440.00"
+        }
+      ]
+    }
+  }
+}

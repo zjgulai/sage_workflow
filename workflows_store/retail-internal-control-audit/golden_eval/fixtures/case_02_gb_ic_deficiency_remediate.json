@@ -1,0 +1,88 @@
+{
+  "case_id": "case_02_gb_ic_deficiency_remediate",
+  "description_zh": "英国实体出现 2 项重要缺陷、1 笔三单偏差与 1 笔 SoD 冲突（无重大缺陷）。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-10",
+    "entity_group_alias": "Harbor UK Operations Entity",
+    "audit_contact_alias": "audit-uk@example.org",
+    "materiality_threshold_base": "20000.00",
+    "control_sampling_table": {
+      "file_id": "tbl_ic_ctrl_c2",
+      "format": "csv",
+      "filename": "202610_gb_control_sampling.csv",
+      "columns": [
+        "control_id",
+        "process_domain",
+        "tested_samples",
+        "failed_samples",
+        "precision_allowance",
+        "tolerable_deviation_rate",
+        "potential_financial_exposure_base",
+        "remediation_age_days"
+      ],
+      "rows": [
+        {
+          "control_id": "CTRL-GB-P2P-01",
+          "process_domain": "procurement_three_way_match",
+          "tested_samples": 40,
+          "failed_samples": 2,
+          "precision_allowance": "0.0350",
+          "tolerable_deviation_rate": "0.0600",
+          "potential_financial_exposure_base": "9400.00",
+          "remediation_age_days": 65
+        },
+        {
+          "control_id": "CTRL-GB-TRS-02",
+          "process_domain": "treasury_payment_dual_sign",
+          "tested_samples": 50,
+          "failed_samples": 1,
+          "precision_allowance": "0.0250",
+          "tolerable_deviation_rate": "0.0500",
+          "potential_financial_exposure_base": "4200.00",
+          "remediation_age_days": 105
+        }
+      ]
+    },
+    "procurement_sod_table": {
+      "file_id": "tbl_ic_sod_c2",
+      "format": "csv",
+      "filename": "202610_gb_procurement_sod.csv",
+      "columns": [
+        "tx_id",
+        "entity_code",
+        "creator_actor_id",
+        "approver_actor_id",
+        "payer_actor_id",
+        "po_qty",
+        "po_unit_price_base",
+        "grn_qty",
+        "invoice_amt_base"
+      ],
+      "rows": [
+        {
+          "tx_id": "TXN-GB-2001",
+          "entity_code": "ENT-GB-01",
+          "creator_actor_id": "ACTOR-REQ-41",
+          "approver_actor_id": "ACTOR-APR-51",
+          "payer_actor_id": "ACTOR-PAY-61",
+          "po_qty": 250,
+          "po_unit_price_base": "48.00",
+          "grn_qty": 240,
+          "invoice_amt_base": "12650.00"
+        },
+        {
+          "tx_id": "TXN-GB-2002",
+          "entity_code": "ENT-GB-01",
+          "creator_actor_id": "ACTOR-REQ-42",
+          "approver_actor_id": "ACTOR-REQ-42",
+          "payer_actor_id": "ACTOR-PAY-62",
+          "po_qty": 200,
+          "po_unit_price_base": "55.00",
+          "grn_qty": 200,
+          "invoice_amt_base": "11000.00"
+        }
+      ]
+    }
+  }
+}

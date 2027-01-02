@@ -1,0 +1,88 @@
+{
+  "case_id": "case_03_de_material_weakness_escalate",
+  "description_zh": "德国实体双项关键控制触发 SOX 重大缺陷并伴随双重 SoD 与三单金额偏差。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-10",
+    "entity_group_alias": "Solstice DE Retail Entity",
+    "audit_contact_alias": "audit-de@example.com",
+    "materiality_threshold_base": "30000.00",
+    "control_sampling_table": {
+      "file_id": "tbl_ic_ctrl_c3",
+      "format": "csv",
+      "filename": "202610_de_control_sampling.csv",
+      "columns": [
+        "control_id",
+        "process_domain",
+        "tested_samples",
+        "failed_samples",
+        "precision_allowance",
+        "tolerable_deviation_rate",
+        "potential_financial_exposure_base",
+        "remediation_age_days"
+      ],
+      "rows": [
+        {
+          "control_id": "CTRL-DE-P2P-01",
+          "process_domain": "procurement_three_way_match",
+          "tested_samples": 40,
+          "failed_samples": 5,
+          "precision_allowance": "0.0400",
+          "tolerable_deviation_rate": "0.0500",
+          "potential_financial_exposure_base": "48500.00",
+          "remediation_age_days": 120
+        },
+        {
+          "control_id": "CTRL-DE-PRC-02",
+          "process_domain": "promo_price_override_approval",
+          "tested_samples": 40,
+          "failed_samples": 4,
+          "precision_allowance": "0.0350",
+          "tolerable_deviation_rate": "0.0500",
+          "potential_financial_exposure_base": "34000.00",
+          "remediation_age_days": 95
+        }
+      ]
+    },
+    "procurement_sod_table": {
+      "file_id": "tbl_ic_sod_c3",
+      "format": "csv",
+      "filename": "202610_de_procurement_sod.csv",
+      "columns": [
+        "tx_id",
+        "entity_code",
+        "creator_actor_id",
+        "approver_actor_id",
+        "payer_actor_id",
+        "po_qty",
+        "po_unit_price_base",
+        "grn_qty",
+        "invoice_amt_base"
+      ],
+      "rows": [
+        {
+          "tx_id": "TXN-DE-3001",
+          "entity_code": "ENT-DE-01",
+          "creator_actor_id": "ACTOR-REQ-71",
+          "approver_actor_id": "ACTOR-APR-81",
+          "payer_actor_id": "ACTOR-APR-81",
+          "po_qty": 500,
+          "po_unit_price_base": "64.00",
+          "grn_qty": 460,
+          "invoice_amt_base": "35200.00"
+        },
+        {
+          "tx_id": "TXN-DE-3002",
+          "entity_code": "ENT-DE-01",
+          "creator_actor_id": "ACTOR-REQ-72",
+          "approver_actor_id": "ACTOR-REQ-72",
+          "payer_actor_id": "ACTOR-PAY-92",
+          "po_qty": 350,
+          "po_unit_price_base": "72.00",
+          "grn_qty": 330,
+          "invoice_amt_base": "27000.00"
+        }
+      ]
+    }
+  }
+}

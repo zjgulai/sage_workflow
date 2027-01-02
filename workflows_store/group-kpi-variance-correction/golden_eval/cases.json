@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "group-kpi-variance-correction",
+  "cases": [
+    {
+      "case_id": "case_01_us_kpi_on_track_conserved",
+      "kind": "positive",
+      "expected_verdict": "KPI_ON_TRACK_CONSERVED",
+      "fixture_file": "fixtures/case_01_us_kpi_on_track_conserved.json",
+      "expected_output_file": "expected_outputs/case_01_us_kpi_on_track_conserved.json",
+      "description_zh": "美国区 2 事业部 GMV/EBIT 目标严格守恒、总体毛利超额且局部缺口全额覆盖。"
+    },
+    {
+      "case_id": "case_02_de_variance_correction_ready",
+      "kind": "positive",
+      "expected_verdict": "KPI_VARIANCE_CORRECTION_PLAN_READY",
+      "fixture_file": "fixtures/case_02_de_variance_correction_ready.json",
+      "expected_output_file": "expected_outputs/case_02_de_variance_correction_ready.json",
+      "description_zh": "德国区出现单事业部严重毛利缺口，2 项纠偏举措风险调整覆盖率 1.1235。"
+    },
+    {
+      "case_id": "case_03_gb_gap_uncovered_escalate",
+      "kind": "positive",
+      "expected_verdict": "KPI_GAP_UNCOVERED_ESCALATE",
+      "fixture_file": "fixtures/case_03_gb_gap_uncovered_escalate.json",
+      "expected_output_file": "expected_outputs/case_03_gb_gap_uncovered_escalate.json",
+      "description_zh": "英国区双事业部严重缺口且纠偏举措仅覆盖 26.52%，触发升级补齐预警。"
+    },
+    {
+      "case_id": "case_04_jp_missing_actual_asp_and_margin",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_actual_asp_and_margin.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_actual_asp_and_margin.json",
+      "description_zh": "日本区负向样例：缺失 actual_asp_base 与 actual_unit_margin_base，零扣费拒答。"
+    }
+  ]
+}

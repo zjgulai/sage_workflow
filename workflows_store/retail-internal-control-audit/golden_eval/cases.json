@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "retail-internal-control-audit",
+  "cases": [
+    {
+      "case_id": "case_01_us_ic_controls_effective",
+      "kind": "positive",
+      "expected_verdict": "INTERNAL_CONTROL_EFFECTIVE",
+      "fixture_file": "fixtures/case_01_us_ic_controls_effective.json",
+      "expected_output_file": "expected_outputs/case_01_us_ic_controls_effective.json",
+      "description_zh": "美国实体 2 项关键控制 90 笔抽样零偏差，采购三单匹配与 SoD 全部通过。"
+    },
+    {
+      "case_id": "case_02_gb_ic_deficiency_remediate",
+      "kind": "positive",
+      "expected_verdict": "INTERNAL_CONTROL_DEFICIENCY_REMEDIATE",
+      "fixture_file": "fixtures/case_02_gb_ic_deficiency_remediate.json",
+      "expected_output_file": "expected_outputs/case_02_gb_ic_deficiency_remediate.json",
+      "description_zh": "英国实体出现 2 项重要缺陷、1 笔三单偏差与 1 笔 SoD 冲突（无重大缺陷）。"
+    },
+    {
+      "case_id": "case_03_de_material_weakness_escalate",
+      "kind": "positive",
+      "expected_verdict": "MATERIAL_WEAKNESS_HOLD_ESCALATE",
+      "fixture_file": "fixtures/case_03_de_material_weakness_escalate.json",
+      "expected_output_file": "expected_outputs/case_03_de_material_weakness_escalate.json",
+      "description_zh": "德国实体双项关键控制触发 SOX 重大缺陷并伴随双重 SoD 与三单金额偏差。"
+    },
+    {
+      "case_id": "case_04_jp_missing_approver_and_invoice",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_approver_and_invoice.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_approver_and_invoice.json",
+      "description_zh": "日本实体负向样例：缺失 approver_actor_id 与 invoice_amt_base，零扣费拒答。"
+    }
+  ]
+}

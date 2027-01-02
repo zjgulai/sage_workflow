@@ -1,0 +1,84 @@
+{
+  "case_id": "case_03_gb_chargeback_red_alert",
+  "description_zh": "英国站 2 笔高额客诉全部超时触发高危拒付预警（347.00 GBP），定责补救超红线 110.00 GBP。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-10",
+    "desk_alias": "AlbionWay UK Complaint Desk",
+    "storefront_alias": "AlbionWay UK Store",
+    "complaint_sla_ticket_table": {
+      "file_id": "tbl_cm_sla_c3",
+      "format": "csv",
+      "filename": "202610_gb_complaint_sla.csv",
+      "columns": [
+        "ticket_id",
+        "locale_code",
+        "dispute_channel",
+        "order_value_base",
+        "is_overdue_sla",
+        "escalation_prob_rate",
+        "dispute_fee_base",
+        "policy_tier_cap_base",
+        "expected_retained_clv_base",
+        "max_remedy_clv_ratio"
+      ],
+      "rows": [
+        {
+          "ticket_id": "CM-GB-01",
+          "locale_code": "en-GB",
+          "dispute_channel": "amazon_atoz_queue",
+          "order_value_base": "360.00",
+          "is_overdue_sla": true,
+          "escalation_prob_rate": "0.4500",
+          "dispute_fee_base": "25.00",
+          "policy_tier_cap_base": "120.00",
+          "expected_retained_clv_base": "420.00",
+          "max_remedy_clv_ratio": "0.2500"
+        },
+        {
+          "ticket_id": "CM-GB-02",
+          "locale_code": "en-GB",
+          "dispute_channel": "paypal_dispute_queue",
+          "order_value_base": "280.00",
+          "is_overdue_sla": true,
+          "escalation_prob_rate": "0.5000",
+          "dispute_fee_base": "20.00",
+          "policy_tier_cap_base": "95.00",
+          "expected_retained_clv_base": "340.00",
+          "max_remedy_clv_ratio": "0.2500"
+        }
+      ]
+    },
+    "fault_attribution_table": {
+      "file_id": "tbl_cm_flt_c3",
+      "format": "csv",
+      "filename": "202610_gb_fault_attribution.csv",
+      "columns": [
+        "fault_id",
+        "fault_owner_code",
+        "attributed_ticket_count",
+        "remedy_cost_base"
+      ],
+      "rows": [
+        {
+          "fault_id": "FL-GB-01",
+          "fault_owner_code": "FACTORY_QUALITY",
+          "attributed_ticket_count": 1,
+          "remedy_cost_base": "150.00"
+        },
+        {
+          "fault_id": "FL-GB-02",
+          "fault_owner_code": "CARRIER_LOGISTICS",
+          "attributed_ticket_count": 1,
+          "remedy_cost_base": "90.00"
+        },
+        {
+          "fault_id": "FL-GB-03",
+          "fault_owner_code": "OPS_LISTING",
+          "attributed_ticket_count": 0,
+          "remedy_cost_base": "60.00"
+        }
+      ]
+    }
+  }
+}

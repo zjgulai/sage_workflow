@@ -1,0 +1,30 @@
+{
+  "schema_version": "group_kpi_variance_correction.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "dept_kpi_rollup_table 缺失 actual_asp_base 与 actual_unit_margin_base 2 项必填列，已中止量价毛利归因并零扣费释放。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "dept_kpi_rollup_table.actual_asp_base",
+    "dept_kpi_rollup_table.actual_unit_margin_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "事业部目标表 1 条、纠偏举措表 1 条（缺少 2 项必填列，未执行量价分解算子）",
+    "period_window": "2026-10",
+    "methodology_zh": "入口门禁强制校验实际均价与实际单件毛利列，缺失时禁止以预算口径推算实际偏差。",
+    "data_completeness_zh": "dept_kpi_rollup_table 缺失 dept_kpi_rollup_table.actual_asp_base 与 dept_kpi_rollup_table.actual_unit_margin_base。",
+    "abstention_boundaries_zh": "缺少实际单价与单件毛利时无法完成量价结构闭合归因，本次零扣费终止且无外部写操作。",
+    "input_snapshot_sha256": "b58955f4326e20a59d7c82427883da0d565269a1a06a20845156826e99b420e6"
+  },
+  "download_files": {
+    "workbook_filename": "202610_missing_input_group_kpi_template.xlsx",
+    "report_filename": "202610_missing_input_group_kpi_abstention_report.md",
+    "result_json_filename": "202610_missing_input_group_kpi_abstention_result.json"
+  }
+}

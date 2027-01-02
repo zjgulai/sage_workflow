@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "pr-media-sentiment-fact-audit",
+  "cases": [
+    {
+      "case_id": "case_01_us_pr_release_fact_verified",
+      "kind": "positive",
+      "expected_verdict": "PR_RELEASE_FACT_VERIFIED",
+      "fixture_file": "fixtures/case_01_us_pr_release_fact_verified.json",
+      "expected_output_file": "expected_outputs/case_01_us_pr_release_fact_verified.json",
+      "description_zh": "美国站合成媒体报道倾向正面、无扩散预警，通稿主张 100% 一手核验且法务签核齐备。"
+    },
+    {
+      "case_id": "case_02_de_media_sentiment_watch_advisory",
+      "kind": "positive",
+      "expected_verdict": "MEDIA_SENTIMENT_WATCH_ADVISORY",
+      "fixture_file": "fixtures/case_02_de_media_sentiment_watch_advisory.json",
+      "expected_output_file": "expected_outputs/case_02_de_media_sentiment_watch_advisory.json",
+      "description_zh": "德国站通稿核验齐备但 1 家一级合成媒体 24 小时扩散速率超 1.50，触发只读口径观察建议。"
+    },
+    {
+      "case_id": "case_03_gb_fact_gap_release_blocked",
+      "kind": "positive",
+      "expected_verdict": "FACT_GAP_RELEASE_BLOCKED",
+      "fixture_file": "fixtures/case_03_gb_fact_gap_release_blocked.json",
+      "expected_output_file": "expected_outputs/case_03_gb_fact_gap_release_blocked.json",
+      "description_zh": "英国站通稿存在未核验主张与法务缺口且核心媒体负面加速扩散，触发发布阻断门禁。"
+    },
+    {
+      "case_id": "case_04_jp_missing_fact_and_legal_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_fact_and_legal_cols.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_fact_and_legal_cols.json",
+      "description_zh": "负向门禁样例：pr_fact_claim_table 缺失 claims_with_primary_source 与 legal_signoff_attached，触发零扣费拒答。"
+    }
+  ]
+}

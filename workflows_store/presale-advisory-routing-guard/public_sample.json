@@ -1,0 +1,217 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "presale-advisory-routing-guard",
+  "sample_id": "DEMO-ST-945-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "完全合成的公开试跑样本，与评测夹具数值、标识符与行指纹严格隔离。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "desk_alias": "DemoBridge US Trial Presale Desk",
+    "storefront_alias": "DemoBridge Home US",
+    "presale_routing_sla_table": {
+      "file_id": "DEMO-FILE-PS-SLA-01",
+      "format": "csv",
+      "filename": "demo_202612_us_presale_routing_sla.csv",
+      "columns": [
+        "queue_id",
+        "locale_code",
+        "fulfillment_mode",
+        "total_tickets",
+        "tickets_within_tz_sla",
+        "escalated_tickets",
+        "size_spec_prevented_errors",
+        "avg_reverse_rma_cost_base"
+      ],
+      "rows": [
+        {
+          "queue_id": "DEMO-PQ-01",
+          "locale_code": "en-US",
+          "fulfillment_mode": "overseas_warehouse",
+          "total_tickets": 360,
+          "tickets_within_tz_sla": 342,
+          "escalated_tickets": 27,
+          "size_spec_prevented_errors": 44,
+          "avg_reverse_rma_cost_base": "27.25"
+        },
+        {
+          "queue_id": "DEMO-PQ-02",
+          "locale_code": "fr-CA",
+          "fulfillment_mode": "direct_parcel_ddp",
+          "total_tickets": 190,
+          "tickets_within_tz_sla": 181,
+          "escalated_tickets": 19,
+          "size_spec_prevented_errors": 26,
+          "avg_reverse_rma_cost_base": "31.75"
+        }
+      ]
+    },
+    "presale_reply_guardrail_table": {
+      "file_id": "DEMO-FILE-PS-REP-01",
+      "format": "csv",
+      "filename": "demo_202612_us_presale_reply_audit.csv",
+      "columns": [
+        "audit_id",
+        "locale_code",
+        "claim_category",
+        "audited_replies",
+        "compliant_kb_replies",
+        "prohibited_claim_hits",
+        "avg_order_value_base"
+      ],
+      "rows": [
+        {
+          "audit_id": "DEMO-PA-01",
+          "locale_code": "en-US",
+          "claim_category": "size_chart_and_fabric_spec",
+          "audited_replies": 140,
+          "compliant_kb_replies": 137,
+          "prohibited_claim_hits": 0,
+          "avg_order_value_base": "129.50"
+        },
+        {
+          "audit_id": "DEMO-PA-02",
+          "locale_code": "fr-CA",
+          "claim_category": "duty_clear_and_care_guide",
+          "audited_replies": 85,
+          "compliant_kb_replies": 83,
+          "prohibited_claim_hits": 0,
+          "avg_order_value_base": "153.25"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "presale_advisory_routing_guard.output.v1",
+    "verdict": "PRESALE_GUARD_READY",
+    "headline_zh": "公开试跑样例：2026-12 北美双语售前队列跨时区 SLA 达标率 0.9509、答复合规通过率 0.9778 且零违禁宣称，规避逆向退货成本 2024.50 USD，闭合尾差 0.00。",
+    "status_tone": "positive",
+    "severity_grade": "NONE",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_queue_count": 2,
+        "total_presale_tickets": 550,
+        "total_within_sla_tickets": 523,
+        "total_escalated_tickets": 46,
+        "overall_sla_pass_rate": "0.9509",
+        "overall_escalation_rate": "0.0836",
+        "total_prevented_size_spec_errors": 70,
+        "total_avoided_return_cost_base": "2024.50",
+        "total_audited_replies": 225,
+        "total_compliant_kb_replies": 220,
+        "total_prohibited_claim_hits": 0,
+        "blocked_guardrail_group_count": 0,
+        "overall_compliance_pass_rate": "0.9778",
+        "total_prohibited_claim_exposure_base": "0.00",
+        "net_advisory_protection_value_base": "2024.50",
+        "presale_guard_closure_delta": "0.00"
+      },
+      "advisory_value_diff_pairs": [
+        {
+          "pair_label_zh": "尺码规格防错节省逆向成本 vs 违规宣称潜在风险敞口",
+          "left_amount": "2024.50",
+          "right_amount": "0.00",
+          "delta_amount": "2024.50"
+        },
+        {
+          "pair_label_zh": "跨时区 SLA 达标率 vs 售前答复合规通过率（比率差）",
+          "left_amount": "0.9509",
+          "right_amount": "0.9778",
+          "delta_amount": "-0.0269"
+        }
+      ],
+      "presale_routing_rows": [
+        {
+          "queue_id": "DEMO-PQ-01",
+          "locale_code": "en-US",
+          "fulfillment_mode": "overseas_warehouse",
+          "total_tickets": 360,
+          "tickets_within_tz_sla": 342,
+          "escalated_tickets": 27,
+          "sla_pass_rate": "0.9500",
+          "escalation_rate": "0.0750",
+          "size_spec_prevented_errors": 44,
+          "avg_reverse_rma_cost_base": "27.25",
+          "avoided_return_cost_base": "1199.00",
+          "sla_health_tier": "SLA_HEALTHY",
+          "sla_health_label_zh": "跨时区达标"
+        },
+        {
+          "queue_id": "DEMO-PQ-02",
+          "locale_code": "fr-CA",
+          "fulfillment_mode": "direct_parcel_ddp",
+          "total_tickets": 190,
+          "tickets_within_tz_sla": 181,
+          "escalated_tickets": 19,
+          "sla_pass_rate": "0.9526",
+          "escalation_rate": "0.1000",
+          "size_spec_prevented_errors": 26,
+          "avg_reverse_rma_cost_base": "31.75",
+          "avoided_return_cost_base": "825.50",
+          "sla_health_tier": "SLA_HEALTHY",
+          "sla_health_label_zh": "跨时区达标"
+        }
+      ],
+      "reply_guardrail_rows": [
+        {
+          "audit_id": "DEMO-PA-01",
+          "locale_code": "en-US",
+          "claim_category": "size_chart_and_fabric_spec",
+          "audited_replies": 140,
+          "compliant_kb_replies": 137,
+          "non_compliant_replies": 3,
+          "prohibited_claim_hits": 0,
+          "compliance_pass_rate": "0.9786",
+          "prohibited_claim_exposure_base": "0.00",
+          "guardrail_status": "PASS",
+          "guardrail_status_zh": "合规放行"
+        },
+        {
+          "audit_id": "DEMO-PA-02",
+          "locale_code": "fr-CA",
+          "claim_category": "duty_clear_and_care_guide",
+          "audited_replies": 85,
+          "compliant_kb_replies": 83,
+          "non_compliant_replies": 2,
+          "prohibited_claim_hits": 0,
+          "compliance_pass_rate": "0.9765",
+          "prohibited_claim_exposure_base": "0.00",
+          "guardrail_status": "PASS",
+          "guardrail_status_zh": "合规放行"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P2",
+          "summary_zh": "en-US 与 fr-CA 试跑队列均达成跨时区 SLA 与知识库引用合规标准，建议维持当前只读抽检频次。",
+          "owner_role_zh": "售前导购专员",
+          "expected_impact_base": "2024.50"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "核验多语售前队列 2 组（总工单 550 条）、答复合规抽检分组 2 组（抽检 225 条）",
+      "period_window": "2026-12",
+      "methodology_zh": "按十进制四舍五入核算跨时区多语售前 SLA 达标率、升级分流率、答复知识库引用合规通过率，并量化尺码规格防错节省的逆向退货成本与违规宣称敞口净差。",
+      "data_completeness_zh": "presale_routing_sla_table 与 presale_reply_guardrail_table 必填列完整，售前防错闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告严格限定为纯只读售前多语导购防错与路由合规门禁（无外部写操作），不自动发送客户回复、不修改客服路由规则或创建工单升级单。",
+      "input_snapshot_sha256": "bfce0b699bf187284fe876570517a1cf1ccdad5064be152056acb8390d0d1e00"
+    },
+    "download_files": {
+      "workbook_filename": "202612_demo_st945_01_presale_guard.xlsx",
+      "report_filename": "202612_demo_st945_01_presale_guard_report.md",
+      "result_json_filename": "202612_demo_st945_01_presale_guard_result.json"
+    }
+  }
+}

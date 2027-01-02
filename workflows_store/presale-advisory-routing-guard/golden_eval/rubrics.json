@@ -1,0 +1,90 @@
+{
+  "schema_version": "workflow_gt_criteria.v1",
+  "workflow_slug": "presale-advisory-routing-guard",
+  "criteria": [
+    {
+      "criterion_id": "CRIT_PRESALE_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例售前防错闭合尾差必须严格为 0.00。",
+      "pointer": "/deterministic_outputs/kpis/presale_guard_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_US_ZERO_PROHIBITED",
+      "applies_to": [
+        "case_01_us_multilingual_presale_guard_ready"
+      ],
+      "description_zh": "美国健康样例禁限宣称命中数必须为 0。",
+      "pointer": "/deterministic_outputs/kpis/total_prohibited_claim_hits",
+      "operator": "eq",
+      "expected_value": 0
+    },
+    {
+      "criterion_id": "CRIT_EU_EXPOSURE_DETECTED",
+      "applies_to": [
+        "case_02_eu_de_fr_sla_watch_advisory"
+      ],
+      "description_zh": "欧洲预警样例必须识别 290.00 EUR 违禁宣称敞口。",
+      "pointer": "/deterministic_outputs/kpis/total_prohibited_claim_exposure_base",
+      "operator": "eq",
+      "expected_value": "290.00"
+    },
+    {
+      "criterion_id": "CRIT_GB_ALL_BLOCKED",
+      "applies_to": [
+        "case_03_gb_prohibited_claim_hold_blocked"
+      ],
+      "description_zh": "英国阻断样例所有答复抽检分组必须归为 BLOCK。",
+      "pointer": "/deterministic_outputs/reply_guardrail_rows/*/guardrail_status",
+      "operator": "all_eq",
+      "expected_value": "BLOCK"
+    },
+    {
+      "criterion_id": "CRIT_POS_CAPTURED",
+      "applies_to": "positive",
+      "description_zh": "正向案例必须正常扣减额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "captured"
+    },
+    {
+      "criterion_id": "CRIT_POS_BILLABLE",
+      "applies_to": "positive",
+      "description_zh": "正向案例 billable 必须为 true。",
+      "pointer": "/settlement_accounting/billable",
+      "operator": "eq",
+      "expected_value": true
+    },
+    {
+      "criterion_id": "CRIT_NEG_ABSTAIN",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须拒答。",
+      "pointer": "/verdict",
+      "operator": "eq",
+      "expected_value": "INDETERMINATE_MISSING_INPUT"
+    },
+    {
+      "criterion_id": "CRIT_NEG_NULL",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例 deterministic_outputs 必须为 null。",
+      "pointer": "/deterministic_outputs",
+      "operator": "is_null"
+    },
+    {
+      "criterion_id": "CRIT_NEG_ZERO_CREDIT",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须零扣费释放。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "released_zero_credit"
+    },
+    {
+      "criterion_id": "CRIT_EVIDENCE_DIGEST",
+      "applies_to": "all",
+      "description_zh": "全部案例必须附带非空输入快照摘要。",
+      "pointer": "/evidence_passport/input_snapshot_sha256",
+      "operator": "non_empty"
+    }
+  ]
+}

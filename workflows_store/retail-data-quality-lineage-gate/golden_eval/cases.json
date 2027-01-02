@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "retail-data-quality-lineage-gate",
+  "cases": [
+    {
+      "case_id": "case_01_us_data_governance_ready",
+      "kind": "positive",
+      "expected_verdict": "DATA_GOVERNANCE_READY",
+      "fixture_file": "fixtures/case_01_us_data_governance_ready.json",
+      "expected_output_file": "expected_outputs/case_01_us_data_governance_ready.json",
+      "description_zh": "美国站六维数据质量全部达标、零上游断链且 OMS/WMS 跨表漂移在阈值内。"
+    },
+    {
+      "case_id": "case_02_de_lineage_drift_watch_advisory",
+      "kind": "positive",
+      "expected_verdict": "LINEAGE_DRIFT_WATCH_ADVISORY",
+      "fixture_file": "fixtures/case_02_de_lineage_drift_watch_advisory.json",
+      "expected_output_file": "expected_outputs/case_02_de_lineage_drift_watch_advisory.json",
+      "description_zh": "德国站及时性轻微跌破门槛且 1 条 ERP 上游断链伴随轻度跨表漂移，输出只读治理建议。"
+    },
+    {
+      "case_id": "case_03_gb_migration_blast_blocked",
+      "kind": "positive",
+      "expected_verdict": "MIGRATION_BLAST_RADIUS_BLOCKED",
+      "fixture_file": "fixtures/case_03_gb_migration_blast_blocked.json",
+      "expected_output_file": "expected_outputs/case_03_gb_migration_blast_blocked.json",
+      "description_zh": "英国站 OMS→WMS 切换期 3 项质量维度异常、双链路断链高危扩散且跨表漂移严重超阈，触发门禁阻断。"
+    },
+    {
+      "case_id": "case_04_jp_missing_oms_and_failed_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_oms_and_failed_cols.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_oms_and_failed_cols.json",
+      "description_zh": "负向门禁样例：缺失 failed_rows 与 oms_order_sum_base 两项必填列，触发拒答并零扣费释放。"
+    }
+  ]
+}

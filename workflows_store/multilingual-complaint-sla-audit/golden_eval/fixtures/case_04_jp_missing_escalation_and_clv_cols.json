@@ -1,0 +1,56 @@
+{
+  "case_id": "case_04_jp_missing_escalation_and_clv_cols",
+  "description_zh": "日本站负向样例：缺失 escalation_prob_rate 与 expected_retained_clv_base，零扣费拒答。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-10",
+    "desk_alias": "SoraDesk JP Incomplete",
+    "storefront_alias": "SoraHome JP",
+    "complaint_sla_ticket_table": {
+      "file_id": "tbl_cm_sla_c4_missing",
+      "format": "csv",
+      "filename": "202610_jp_complaint_sla_incomplete.csv",
+      "columns": [
+        "ticket_id",
+        "locale_code",
+        "dispute_channel",
+        "order_value_base",
+        "is_overdue_sla",
+        "dispute_fee_base",
+        "policy_tier_cap_base",
+        "max_remedy_clv_ratio"
+      ],
+      "rows": [
+        {
+          "ticket_id": "CM-JP-01",
+          "locale_code": "ja-JP",
+          "dispute_channel": "amazon_atoz_queue",
+          "order_value_base": "24000.00",
+          "is_overdue_sla": true,
+          "dispute_fee_base": "2500.00",
+          "policy_tier_cap_base": "8000.00",
+          "max_remedy_clv_ratio": "0.2000"
+        }
+      ]
+    },
+    "fault_attribution_table": {
+      "file_id": "tbl_cm_flt_c4",
+      "format": "csv",
+      "filename": "202610_jp_fault_attribution.csv",
+      "columns": [
+        "fault_id",
+        "fault_owner_code",
+        "attributed_ticket_count",
+        "remedy_cost_base"
+      ],
+      "rows": [
+        {
+          "fault_id": "FL-JP-01",
+          "fault_owner_code": "CARRIER_LOGISTICS",
+          "attributed_ticket_count": 1,
+          "remedy_cost_base": "5000.00"
+        }
+      ]
+    }
+  }
+}

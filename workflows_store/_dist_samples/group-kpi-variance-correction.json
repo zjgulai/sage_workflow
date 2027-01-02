@@ -1,0 +1,222 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "group-kpi-variance-correction",
+  "sample_id": "DEMO-ST-943-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "完全合成的公开试跑样本，与评测夹具数值、标识符与行指纹严格隔离。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "group_alias": "DemoNorth Global Trial Group",
+    "review_cycle_label": "DEMO-Q4-M3-Review",
+    "group_gmv_target_base": "487500.00",
+    "group_ebit_target_base": "69250.00",
+    "dept_kpi_rollup_table": {
+      "file_id": "DEMO-FILE-KPI-DEPT-01",
+      "format": "csv",
+      "filename": "demo_202612_us_dept_kpi_rollup.csv",
+      "columns": [
+        "dept_id",
+        "dept_code",
+        "region_code",
+        "dept_gmv_target_base",
+        "dept_ebit_target_base",
+        "budget_units",
+        "actual_units",
+        "budget_asp_base",
+        "actual_asp_base",
+        "budget_unit_margin_base",
+        "actual_unit_margin_base"
+      ],
+      "rows": [
+        {
+          "dept_id": "DEMO-BU-NA-01",
+          "dept_code": "DEMO-NA-CORE",
+          "region_code": "US",
+          "dept_gmv_target_base": "295250.00",
+          "dept_ebit_target_base": "41750.00",
+          "budget_units": 3500,
+          "actual_units": 3650,
+          "budget_asp_base": "84.00",
+          "actual_asp_base": "85.50",
+          "budget_unit_margin_base": "25.20",
+          "actual_unit_margin_base": "26.10"
+        },
+        {
+          "dept_id": "DEMO-BU-NA-02",
+          "dept_code": "DEMO-NA-GROW",
+          "region_code": "US",
+          "dept_gmv_target_base": "192250.00",
+          "dept_ebit_target_base": "27500.00",
+          "budget_units": 2600,
+          "actual_units": 2450,
+          "budget_asp_base": "74.00",
+          "actual_asp_base": "73.20",
+          "budget_unit_margin_base": "21.40",
+          "actual_unit_margin_base": "20.80"
+        }
+      ]
+    },
+    "gap_closure_lever_table": {
+      "file_id": "DEMO-FILE-KPI-LVR-01",
+      "format": "csv",
+      "filename": "demo_202612_us_gap_levers.csv",
+      "columns": [
+        "lever_id",
+        "dept_code",
+        "lever_type",
+        "incremental_units",
+        "unit_margin_lift_base",
+        "execution_cost_base",
+        "confidence_rate"
+      ],
+      "rows": [
+        {
+          "lever_id": "DEMO-LVR-01",
+          "dept_code": "DEMO-NA-GROW",
+          "lever_type": "bundle_mix_uplift",
+          "incremental_units": 320,
+          "unit_margin_lift_base": "23.50",
+          "execution_cost_base": "1325.00",
+          "confidence_rate": "0.8500"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "group_kpi_variance_correction.output.v1",
+    "verdict": "KPI_ON_TRACK_CONSERVED",
+    "headline_zh": "公开试跑样例：2026-12 试跑集团 2 个事业部 GMV/EBIT 目标严格守恒，毛利净超额 +2385.00 USD，局部缺口 4680.00 USD 已被纠偏举措覆盖 1.1252 倍，闭合尾差 0.00。",
+    "status_tone": "positive",
+    "severity_grade": "NONE",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_dept_count": 2,
+        "evaluated_lever_count": 1,
+        "critical_gap_dept_count": 0,
+        "group_gmv_target_base": "487500.00",
+        "group_ebit_target_base": "69250.00",
+        "total_budget_rev_base": "486400.00",
+        "total_actual_rev_base": "491415.00",
+        "total_rev_vol_effect_base": "1500.00",
+        "total_rev_price_effect_base": "3515.00",
+        "total_rev_variance_base": "5015.00",
+        "total_budget_gm_base": "143840.00",
+        "total_actual_gm_base": "146225.00",
+        "total_gm_vol_effect_base": "570.00",
+        "total_gm_rate_effect_base": "1815.00",
+        "total_gm_variance_base": "2385.00",
+        "total_margin_shortfall_base": "4680.00",
+        "total_lever_risk_adj_margin_base": "5265.75",
+        "gap_closure_rate": "1.1252",
+        "kpi_variance_closure_delta": "0.00"
+      },
+      "pvm_bridge_diff_pairs": [
+        {
+          "pair_label_zh": "跨国事业部实际营收合计 vs 预算营收合计（量价总偏差）",
+          "left_amount": "491415.00",
+          "right_amount": "486400.00",
+          "delta_amount": "5015.00"
+        },
+        {
+          "pair_label_zh": "跨国事业部实际毛利合计 vs 预算毛利合计（毛利净偏差）",
+          "left_amount": "146225.00",
+          "right_amount": "143840.00",
+          "delta_amount": "2385.00"
+        },
+        {
+          "pair_label_zh": "纠偏举措风险调整增量毛利 vs 亏损单元毛利总缺口",
+          "left_amount": "5265.75",
+          "right_amount": "4680.00",
+          "delta_amount": "585.75"
+        }
+      ],
+      "dept_variance_rows": [
+        {
+          "dept_id": "DEMO-BU-NA-01",
+          "dept_code": "DEMO-NA-CORE",
+          "region_code": "US",
+          "dept_gmv_target_base": "295250.00",
+          "dept_ebit_target_base": "41750.00",
+          "budget_rev_base": "294000.00",
+          "actual_rev_base": "312075.00",
+          "rev_vol_effect_base": "12600.00",
+          "rev_price_effect_base": "5475.00",
+          "rev_variance_base": "18075.00",
+          "budget_gm_base": "88200.00",
+          "actual_gm_base": "95265.00",
+          "gm_vol_effect_base": "3780.00",
+          "gm_rate_effect_base": "3285.00",
+          "gm_variance_base": "7065.00",
+          "dept_status": "ON_TARGET",
+          "dept_status_zh": "达标可控"
+        },
+        {
+          "dept_id": "DEMO-BU-NA-02",
+          "dept_code": "DEMO-NA-GROW",
+          "region_code": "US",
+          "dept_gmv_target_base": "192250.00",
+          "dept_ebit_target_base": "27500.00",
+          "budget_rev_base": "192400.00",
+          "actual_rev_base": "179340.00",
+          "rev_vol_effect_base": "-11100.00",
+          "rev_price_effect_base": "-1960.00",
+          "rev_variance_base": "-13060.00",
+          "budget_gm_base": "55640.00",
+          "actual_gm_base": "50960.00",
+          "gm_vol_effect_base": "-3210.00",
+          "gm_rate_effect_base": "-1470.00",
+          "gm_variance_base": "-4680.00",
+          "dept_status": "WATCH_GAP",
+          "dept_status_zh": "轻度缺口预警"
+        }
+      ],
+      "gap_closure_lever_rows": [
+        {
+          "lever_id": "DEMO-LVR-01",
+          "dept_code": "DEMO-NA-GROW",
+          "lever_type": "bundle_mix_uplift",
+          "incremental_units": 320,
+          "gross_margin_lift_base": "7520.00",
+          "execution_cost_base": "1325.00",
+          "net_incremental_margin_base": "6195.00",
+          "confidence_rate": "0.8500",
+          "risk_adjusted_margin_base": "5265.75",
+          "lever_roi": "4.68"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P1",
+          "summary_zh": "DEMO-NA-GROW 维持组合包提价举措，人工复核执行进度即可覆盖全部局部缺口。",
+          "owner_role_zh": "经营分析专员",
+          "expected_impact_base": "5265.75"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "核验跨国事业部 2 个、经营纠偏举措 1 项（集团 GMV 与 EBIT 目标守恒核验通过）",
+      "period_window": "2026-12",
+      "methodology_zh": "按十进制四舍五入核验跨部门 GMV/EBIT 目标守恒汇总，执行实际对比预算的量价结构（PVM）营收与毛利分解，并以置信度加权测算纠偏举措对毛利缺口的闭环覆盖率。",
+      "data_completeness_zh": "dept_kpi_rollup_table 与 gap_closure_lever_table 必填列完整，目标守恒与量价分解闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告严格限定为纯只读跨国经营目标守恒校验、毛利量价偏差归因与纠偏推演（无外部写操作），不自动下发预算指标、不修改财务系统目标或触发审批流程。",
+      "input_snapshot_sha256": "3ef49b7e8226b11c3bf1e2e37c6b0650609bdb4547dc02db128436e1be7c971a"
+    },
+    "download_files": {
+      "workbook_filename": "202612_demo_st943_01_group_kpi_variance.xlsx",
+      "report_filename": "202612_demo_st943_01_group_kpi_variance_report.md",
+      "result_json_filename": "202612_demo_st943_01_group_kpi_variance_result.json"
+    }
+  }
+}

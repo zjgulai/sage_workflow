@@ -1,0 +1,96 @@
+{
+  "case_id": "case_01_us_pr_release_fact_verified",
+  "description_zh": "美国站合成媒体报道倾向正面、无扩散预警，通稿主张 100% 一手核验且法务签核齐备。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-07",
+    "brand_alias": "CinderLeaf Appliances US",
+    "campaign_cycle_label": "US Autumn Product Launch Press Brief",
+    "media_coverage_sentiment_table": {
+      "file_id": "tbl_cov_c1_us",
+      "format": "csv",
+      "filename": "202607_us_media_sentiment.csv",
+      "columns": [
+        "coverage_id",
+        "outlet_alias",
+        "media_tier",
+        "market",
+        "tier_reach_weight",
+        "tone_score",
+        "brand_mentions",
+        "category_mentions",
+        "tier1_neg_mentions_24h",
+        "baseline_daily_mentions"
+      ],
+      "rows": [
+        {
+          "coverage_id": "COV-US-101",
+          "outlet_alias": "NorthTech Review",
+          "media_tier": "TIER1",
+          "market": "US",
+          "tier_reach_weight": "4.00",
+          "tone_score": "64.50",
+          "brand_mentions": 48,
+          "category_mentions": 320,
+          "tier1_neg_mentions_24h": 4,
+          "baseline_daily_mentions": "10.00"
+        },
+        {
+          "coverage_id": "COV-US-102",
+          "outlet_alias": "Pacific Consumer Wire",
+          "media_tier": "TIER2",
+          "market": "US",
+          "tier_reach_weight": "2.50",
+          "tone_score": "52.00",
+          "brand_mentions": 36,
+          "category_mentions": 240,
+          "tier1_neg_mentions_24h": 3,
+          "baseline_daily_mentions": "8.00"
+        },
+        {
+          "coverage_id": "COV-US-103",
+          "outlet_alias": "HomeLab Digest",
+          "media_tier": "TIER3",
+          "market": "US",
+          "tier_reach_weight": "1.50",
+          "tone_score": "41.00",
+          "brand_mentions": 21,
+          "category_mentions": 190,
+          "tier1_neg_mentions_24h": 2,
+          "baseline_daily_mentions": "5.00"
+        }
+      ]
+    },
+    "pr_fact_claim_table": {
+      "file_id": "tbl_clm_c1_us",
+      "format": "csv",
+      "filename": "202607_us_pr_fact_claims.csv",
+      "columns": [
+        "claim_id",
+        "draft_section",
+        "total_pr_claims",
+        "claims_with_primary_source",
+        "legal_signoff_attached",
+        "reputational_exposure_base"
+      ],
+      "rows": [
+        {
+          "claim_id": "CLM-US-101",
+          "draft_section": "Acoustic Lab Benchmark",
+          "total_pr_claims": 8,
+          "claims_with_primary_source": 8,
+          "legal_signoff_attached": true,
+          "reputational_exposure_base": "14500.00"
+        },
+        {
+          "claim_id": "CLM-US-102",
+          "draft_section": "Packaging Material Statement",
+          "total_pr_claims": 6,
+          "claims_with_primary_source": 6,
+          "legal_signoff_attached": true,
+          "reputational_exposure_base": "11200.00"
+        }
+      ]
+    }
+  }
+}

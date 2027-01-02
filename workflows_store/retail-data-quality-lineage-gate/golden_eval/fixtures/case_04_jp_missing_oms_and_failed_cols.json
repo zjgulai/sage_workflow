@@ -1,0 +1,75 @@
+{
+  "case_id": "case_04_jp_missing_oms_and_failed_cols",
+  "description_zh": "负向门禁样例：缺失 failed_rows 与 oms_order_sum_base 两项必填列，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-10",
+    "warehouse_alias": "HokutoMart Ops JP",
+    "migration_wave_label": "JP Missing DQ & OMS Columns Check",
+    "dq_dimension_audit_table": {
+      "file_id": "tbl_dq_c4_missing",
+      "format": "csv",
+      "filename": "202610_jp_dq_incomplete.csv",
+      "columns": [
+        "dim_rule_id",
+        "dq_dimension",
+        "dim_weight",
+        "total_rows",
+        "pass_threshold_rate"
+      ],
+      "rows": [
+        {
+          "dim_rule_id": "DQ-JP-401",
+          "dq_dimension": "completeness",
+          "dim_weight": "1.0000",
+          "total_rows": 25000,
+          "pass_threshold_rate": "0.9950"
+        }
+      ]
+    },
+    "lineage_blast_radius_table": {
+      "file_id": "tbl_lin_c4_jp",
+      "format": "csv",
+      "filename": "202610_jp_lineage.csv",
+      "columns": [
+        "lineage_edge_id",
+        "upstream_table",
+        "downstream_report",
+        "upstream_broken_flag",
+        "downstream_report_gmv_base",
+        "total_tier0_metrics",
+        "impacted_tier0_metrics"
+      ],
+      "rows": [
+        {
+          "lineage_edge_id": "LIN-JP-401",
+          "upstream_table": "dwd_oms_order_jp",
+          "downstream_report": "ads_jp_sales_summary",
+          "upstream_broken_flag": false,
+          "downstream_report_gmv_base": "18500000.00",
+          "total_tier0_metrics": 10,
+          "impacted_tier0_metrics": 0
+        }
+      ]
+    },
+    "cross_system_recon_table": {
+      "file_id": "tbl_rec_c4_missing",
+      "format": "csv",
+      "filename": "202610_jp_recon_incomplete.csv",
+      "columns": [
+        "recon_id",
+        "domain_entity",
+        "wms_ship_sum_base",
+        "max_drift_tolerance_rate"
+      ],
+      "rows": [
+        {
+          "recon_id": "REC-JP-401",
+          "domain_entity": "JP_FBA_FULFILLMENT",
+          "wms_ship_sum_base": "16200000.00",
+          "max_drift_tolerance_rate": "0.0040"
+        }
+      ]
+    }
+  }
+}

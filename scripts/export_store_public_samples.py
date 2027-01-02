@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export and verify public non-exam demo samples for WF-6 (Batch 3 E9+E10) packs."""
+"""Export and verify public non-exam demo samples for Batch 3 (E9-E12, 16 packs)."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from scripts.compile_store_workflow_pack import canonical_json_bytes, sha256_byt
 from workflows_store._shared.cleanroom_scanner import scan_json_document
 from workflows_store._shared.deliverable_view_guard import dry_render_deliverable_view
 from workflows_store._shared.gt_batch3_e9_e10_assertions import WF6_BATCH3_E9_E10_SLUGS, verify_batch3_e9_e10_positive_math
+from workflows_store._shared.gt_batch3_e11_e12_assertions import WF7_BATCH3_E11_E12_SLUGS, verify_batch3_e11_e12_positive_math
 from workflows_store._shared.schema_202012 import validate_instance_202012
 
 SAMPLE_SCHEMA_VERSION = "workflow_public_sample.v1"
@@ -156,7 +157,10 @@ def verify_public_sample(pack_dir: Path, repo_root: Path = REPO_ROOT) -> list[st
     if expected.get("verdict") == "INDETERMINATE_MISSING_INPUT":
         errors.append(f"{sample_id}: public sample verdict must not be INDETERMINATE_MISSING_INPUT")
 
-    verify_batch3_e9_e10_positive_math(slug, sample_id, inputs, expected, errors)
+    if slug in WF7_BATCH3_E11_E12_SLUGS:
+        verify_batch3_e11_e12_positive_math(slug, sample_id, inputs, expected, errors)
+    else:
+        verify_batch3_e9_e10_positive_math(slug, sample_id, inputs, expected, errors)
     _check_anti_leakage(pack_dir, sample_id, inputs, errors)
     return errors
 
@@ -172,12 +176,12 @@ def _atomic_write_bytes(path: Path, data: bytes) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all", action="store_true", help="Export or check all 8 Batch 3 E9/E10 public samples")
+    parser.add_argument("--all", action="store_true", help="Export or check all 16 Batch 3 E9-E12 public samples")
     parser.add_argument("--check", action="store_true", help="100% read-only verification of source & _dist_samples/")
     parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "workflows_store" / "_dist_samples")
     args = parser.parse_args(argv)
 
-    store_dir, slugs = REPO_ROOT / "workflows_store", sorted(WF6_BATCH3_E9_E10_SLUGS)
+    store_dir, slugs = REPO_ROOT / "workflows_store", sorted(WF6_BATCH3_E9_E10_SLUGS | WF7_BATCH3_E11_E12_SLUGS)
     errors, rendered = list[str](), dict[str, bytes]()
     for slug in slugs:
         pack_dir = store_dir / slug

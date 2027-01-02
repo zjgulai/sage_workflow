@@ -1,0 +1,58 @@
+{
+  "case_id": "case_04_jp_missing_sla_and_claim_cols",
+  "description_zh": "日本站负向样例：缺失 tickets_within_tz_sla 与 prohibited_claim_hits，零扣费拒答。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-10",
+    "desk_alias": "KazeDesk JP Incomplete",
+    "storefront_alias": "KazeHome JP",
+    "presale_routing_sla_table": {
+      "file_id": "tbl_ps_sla_c4_missing",
+      "format": "csv",
+      "filename": "202610_jp_presale_sla_incomplete.csv",
+      "columns": [
+        "queue_id",
+        "locale_code",
+        "fulfillment_mode",
+        "total_tickets",
+        "escalated_tickets",
+        "size_spec_prevented_errors",
+        "avg_reverse_rma_cost_base"
+      ],
+      "rows": [
+        {
+          "queue_id": "PQ-JP-01",
+          "locale_code": "ja-JP",
+          "fulfillment_mode": "overseas_warehouse",
+          "total_tickets": 150,
+          "escalated_tickets": 12,
+          "size_spec_prevented_errors": 14,
+          "avg_reverse_rma_cost_base": "3200.00"
+        }
+      ]
+    },
+    "presale_reply_guardrail_table": {
+      "file_id": "tbl_ps_rep_c4_missing",
+      "format": "csv",
+      "filename": "202610_jp_presale_reply_incomplete.csv",
+      "columns": [
+        "audit_id",
+        "locale_code",
+        "claim_category",
+        "audited_replies",
+        "compliant_kb_replies",
+        "avg_order_value_base"
+      ],
+      "rows": [
+        {
+          "audit_id": "PA-JP-01",
+          "locale_code": "ja-JP",
+          "claim_category": "voltage_and_pse_spec",
+          "audited_replies": 60,
+          "compliant_kb_replies": 58,
+          "avg_order_value_base": "14800.00"
+        }
+      ]
+    }
+  }
+}

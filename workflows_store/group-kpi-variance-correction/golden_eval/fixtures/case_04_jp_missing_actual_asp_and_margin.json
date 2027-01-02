@@ -1,0 +1,66 @@
+{
+  "case_id": "case_04_jp_missing_actual_asp_and_margin",
+  "description_zh": "日本区负向样例：缺失 actual_asp_base 与 actual_unit_margin_base，零扣费拒答。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-10",
+    "group_alias": "Kuroshio JP Missing Cols",
+    "review_cycle_label": "Q4-M1-JP-Check",
+    "group_gmv_target_base": "84000000.00",
+    "group_ebit_target_base": "11200000.00",
+    "dept_kpi_rollup_table": {
+      "file_id": "tbl_kpi_dept_c4_missing",
+      "format": "csv",
+      "filename": "202610_jp_dept_kpi_incomplete.csv",
+      "columns": [
+        "dept_id",
+        "dept_code",
+        "region_code",
+        "dept_gmv_target_base",
+        "dept_ebit_target_base",
+        "budget_units",
+        "actual_units",
+        "budget_asp_base",
+        "budget_unit_margin_base"
+      ],
+      "rows": [
+        {
+          "dept_id": "BU-JP-LIVING-01",
+          "dept_code": "JP-LIVING",
+          "region_code": "JP",
+          "dept_gmv_target_base": "84000000.00",
+          "dept_ebit_target_base": "11200000.00",
+          "budget_units": 7000,
+          "actual_units": 6800,
+          "budget_asp_base": "12000.00",
+          "budget_unit_margin_base": "3200.00"
+        }
+      ]
+    },
+    "gap_closure_lever_table": {
+      "file_id": "tbl_kpi_lever_c4",
+      "format": "csv",
+      "filename": "202610_jp_gap_levers.csv",
+      "columns": [
+        "lever_id",
+        "dept_code",
+        "lever_type",
+        "incremental_units",
+        "unit_margin_lift_base",
+        "execution_cost_base",
+        "confidence_rate"
+      ],
+      "rows": [
+        {
+          "lever_id": "LVR-JP-01",
+          "dept_code": "JP-LIVING",
+          "lever_type": "bundle_pricing_guard",
+          "incremental_units": 300,
+          "unit_margin_lift_base": "2800.00",
+          "execution_cost_base": "180000.00",
+          "confidence_rate": "0.8000"
+        }
+      ]
+    }
+  }
+}

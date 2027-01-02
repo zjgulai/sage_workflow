@@ -1,0 +1,162 @@
+{
+  "schema_version": "annual_budget_rolling_forecast.output.v1",
+  "verdict": "FORECAST_VARIANCE_WATCH",
+  "headline_zh": "德国集团 2 家实体三表勾稽全部闭合（差额 0.00），但全财年滚动预测 578600.00 EUR 低于年度预算 21400.00 EUR，需关注需求放缓下的 EBIT 缓冲收窄。",
+  "status_tone": "warning",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "evaluated_entity_count": 2,
+      "articulation_passed_count": 2,
+      "closed_period_count": 2,
+      "open_period_count": 2,
+      "stress_breach_scenario_count": 0,
+      "total_net_revenue_base": "600000.00",
+      "total_ebitda_base": "120000.00",
+      "total_implied_cash_delta_base": "57700.00",
+      "total_reported_cash_delta_base": "57700.00",
+      "total_articulation_gap_base": "0.00",
+      "total_fy_budget_base": "600000.00",
+      "total_closed_actual_base": "283000.00",
+      "total_open_togo_base": "295600.00",
+      "total_fy_rolling_forecast_base": "578600.00",
+      "total_rf_var_vs_budget_base": "-21400.00",
+      "worst_case_shocked_ebit_base": "60200.00",
+      "budget_closure_delta": "0.00"
+    },
+    "budget_diff_pairs": [
+      {
+        "pair_label_zh": "推算现金流变动 vs 资产负债表现金变动",
+        "left_amount": "57700.00",
+        "right_amount": "57700.00",
+        "delta_amount": "0.00"
+      },
+      {
+        "pair_label_zh": "全财年 Actual+To-Go 滚动预测 vs 年度预算",
+        "left_amount": "578600.00",
+        "right_amount": "600000.00",
+        "delta_amount": "-21400.00"
+      }
+    ],
+    "three_statement_rows": [
+      {
+        "entity_line_id": "ENT-DE-201",
+        "market_code": "DE",
+        "entity_code": "RB-DE-AMZ",
+        "net_revenue_base": "390000.00",
+        "ebitda_base": "78000.00",
+        "implied_cash_delta_base": "36800.00",
+        "reported_cash_delta_base": "36800.00",
+        "articulation_gap_base": "0.00",
+        "articulation_passed": true,
+        "articulation_status_zh": "三表勾稽闭合"
+      },
+      {
+        "entity_line_id": "ENT-DE-202",
+        "market_code": "DE",
+        "entity_code": "RB-DE-DTC",
+        "net_revenue_base": "210000.00",
+        "ebitda_base": "42000.00",
+        "implied_cash_delta_base": "20900.00",
+        "reported_cash_delta_base": "20900.00",
+        "articulation_gap_base": "0.00",
+        "articulation_passed": true,
+        "articulation_status_zh": "三表勾稽闭合"
+      }
+    ],
+    "rolling_forecast_rows": [
+      {
+        "period_line_id": "PER-DE-201",
+        "market_code": "DE",
+        "period_code": "2026-Q1",
+        "period_status": "CLOSED",
+        "fy_budget_base": "145000.00",
+        "effective_rf_base": "139200.00",
+        "var_vs_budget_base": "-5800.00",
+        "attainment_pct": "96.00",
+        "rf_status_zh": "低于年度预算"
+      },
+      {
+        "period_line_id": "PER-DE-202",
+        "market_code": "DE",
+        "period_code": "2026-Q2",
+        "period_status": "CLOSED",
+        "fy_budget_base": "150000.00",
+        "effective_rf_base": "143800.00",
+        "var_vs_budget_base": "-6200.00",
+        "attainment_pct": "95.87",
+        "rf_status_zh": "低于年度预算"
+      },
+      {
+        "period_line_id": "PER-DE-203",
+        "market_code": "DE",
+        "period_code": "2026-Q3",
+        "period_status": "OPEN",
+        "fy_budget_base": "152000.00",
+        "effective_rf_base": "146500.00",
+        "var_vs_budget_base": "-5500.00",
+        "attainment_pct": "96.38",
+        "rf_status_zh": "低于年度预算"
+      },
+      {
+        "period_line_id": "PER-DE-204",
+        "market_code": "DE",
+        "period_code": "2026-Q4",
+        "period_status": "OPEN",
+        "fy_budget_base": "153000.00",
+        "effective_rf_base": "149100.00",
+        "var_vs_budget_base": "-3900.00",
+        "attainment_pct": "97.45",
+        "rf_status_zh": "低于年度预算"
+      }
+    ],
+    "stress_scenario_rows": [
+      {
+        "scenario_id": "STRESS-DE-201",
+        "scenario_name_zh": "欧洲消费需求放缓情景",
+        "base_ebit_base": "92000.00",
+        "gmv_cm_impact_base": "-17100.00",
+        "shocked_ebit_base": "60200.00",
+        "ebit_delta_base": "-31800.00",
+        "ebit_resilience_tier": "BUFFER_WATCH"
+      },
+      {
+        "scenario_id": "STRESS-DE-202",
+        "scenario_name_zh": "促销提频叠加广告通胀情景",
+        "base_ebit_base": "92000.00",
+        "gmv_cm_impact_base": "8360.00",
+        "shocked_ebit_base": "82460.00",
+        "ebit_delta_base": "-9540.00",
+        "ebit_resilience_tier": "BUFFER_WATCH"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "针对 2026-Q3/Q4 预算缺口 21400.00 EUR 制定只读费用压降与渠道投放效率优化清单，守住 EBIT 基准线。",
+        "owner_role_zh": "欧洲财务分析负责人",
+        "expected_impact_base": "21400.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验跨国实体 2 家（三表勾稽闭合 2/2），滚动预测期间 4 期，压测情景 2 组",
+    "period_window": "2026-08",
+    "methodology_zh": "基于十进制四舍五入精确核算实体 EBITDA 与现金桥三表勾稽、已结账实际叠加未结账滚动预测（Actual+To-Go）预算偏差，以及 GMV/运费/广告冲击对 EBIT 的敏感性。",
+    "data_completeness_zh": "budget_three_statement_table、rolling_forecast_period_table 与 assumption_shock_table 必填列齐全，预算勾稽闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读跨国集团年度预算编制与滚动预测勾稽底稿（无外部写操作，不含提交经营预算审批），不自动回写财务预算系统。",
+    "input_snapshot_sha256": "6d9a30c198813690a7d5e23fe801b214a88084cb84399ab29964de278e598ab6"
+  },
+  "download_files": {
+    "workbook_filename": "202608_de_c2_budget_rf_articulation.xlsx",
+    "report_filename": "202608_de_c2_budget_rf_report.md",
+    "result_json_filename": "202608_de_c2_budget_rf_result.json"
+  }
+}

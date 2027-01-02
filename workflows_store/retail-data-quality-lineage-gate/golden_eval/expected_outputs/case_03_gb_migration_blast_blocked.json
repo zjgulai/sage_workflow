@@ -1,0 +1,183 @@
+{
+  "schema_version": "retail_data_quality_lineage_gate.output.v1",
+  "verdict": "MIGRATION_BLAST_RADIUS_BLOCKED",
+  "headline_zh": "英国站 OMS→WMS 切换期 3 项质量维度失守（综合分 0.9749），2 条上游断链波及 960000.00 GBP GMV 报表（核心指标违约率 0.4000），跨表漂移 28975.00 GBP 触发阻断。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_dq_dim_count": 6,
+      "passed_dq_dim_count": 3,
+      "impacted_lineage_node_count": 2,
+      "total_tier0_metrics_count": 30,
+      "impacted_tier0_metrics_count": 12,
+      "recon_breach_count": 2,
+      "composite_dq_score": "0.9749",
+      "total_blast_gmv_exposure_base": "960000.00",
+      "overall_sla_breach_ratio": "0.4000",
+      "total_oms_order_sum_base": "835000.00",
+      "total_wms_ship_sum_base": "806025.00",
+      "total_abs_drift_amount_base": "28975.00",
+      "blended_cross_table_drift_rate": "0.0347",
+      "data_governance_closure_delta": "0.00"
+    },
+    "governance_diff_pairs": [
+      {
+        "pair_label_zh": "OMS 履约订单总额 vs WMS 实际出库总额",
+        "left_amount": "835000.00",
+        "right_amount": "806025.00",
+        "delta_amount": "28975.00"
+      },
+      {
+        "pair_label_zh": "六维数据质量综合评分 vs 1.0000 满分基线",
+        "left_amount": "0.9749",
+        "right_amount": "1.0000",
+        "delta_amount": "-0.0251"
+      }
+    ],
+    "dq_dimension_rows": [
+      {
+        "dim_rule_id": "DQ-GB-3-01",
+        "dq_dimension": "completeness",
+        "dim_weight": "0.2000",
+        "total_rows": 80000,
+        "failed_rows": 3600,
+        "pass_rate": "0.9550",
+        "weighted_score_contrib": "0.1910",
+        "dim_gate_passed": false,
+        "dim_status_zh": "异常阻断"
+      },
+      {
+        "dim_rule_id": "DQ-GB-3-02",
+        "dq_dimension": "uniqueness",
+        "dim_weight": "0.1500",
+        "total_rows": 80000,
+        "failed_rows": 120,
+        "pass_rate": "0.9985",
+        "weighted_score_contrib": "0.1498",
+        "dim_gate_passed": true,
+        "dim_status_zh": "达标"
+      },
+      {
+        "dim_rule_id": "DQ-GB-3-03",
+        "dq_dimension": "timeliness",
+        "dim_weight": "0.1500",
+        "total_rows": 60000,
+        "failed_rows": 2700,
+        "pass_rate": "0.9550",
+        "weighted_score_contrib": "0.1433",
+        "dim_gate_passed": false,
+        "dim_status_zh": "异常阻断"
+      },
+      {
+        "dim_rule_id": "DQ-GB-3-04",
+        "dq_dimension": "validity",
+        "dim_weight": "0.2000",
+        "total_rows": 80000,
+        "failed_rows": 240,
+        "pass_rate": "0.9970",
+        "weighted_score_contrib": "0.1994",
+        "dim_gate_passed": true,
+        "dim_status_zh": "达标"
+      },
+      {
+        "dim_rule_id": "DQ-GB-3-05",
+        "dq_dimension": "consistency",
+        "dim_weight": "0.1500",
+        "total_rows": 60000,
+        "failed_rows": 3300,
+        "pass_rate": "0.9450",
+        "weighted_score_contrib": "0.1418",
+        "dim_gate_passed": false,
+        "dim_status_zh": "异常阻断"
+      },
+      {
+        "dim_rule_id": "DQ-GB-3-06",
+        "dq_dimension": "accuracy",
+        "dim_weight": "0.1500",
+        "total_rows": 80000,
+        "failed_rows": 210,
+        "pass_rate": "0.9974",
+        "weighted_score_contrib": "0.1496",
+        "dim_gate_passed": true,
+        "dim_status_zh": "达标"
+      }
+    ],
+    "lineage_blast_rows": [
+      {
+        "lineage_edge_id": "LIN-GB-301",
+        "upstream_table": "ods_oms_shipment_cutover_gb",
+        "downstream_report": "ads_gb_gross_margin_board",
+        "upstream_broken_flag": true,
+        "blast_gmv_exposure_base": "618000.00",
+        "sla_breach_ratio": "0.4375",
+        "blast_tier_zh": "高危扩散"
+      },
+      {
+        "lineage_edge_id": "LIN-GB-302",
+        "upstream_table": "ods_wms_pick_confirm_gb",
+        "downstream_report": "ads_gb_on_time_dispatch",
+        "upstream_broken_flag": true,
+        "blast_gmv_exposure_base": "342000.00",
+        "sla_breach_ratio": "0.3571",
+        "blast_tier_zh": "高危扩散"
+      }
+    ],
+    "cross_system_recon_rows": [
+      {
+        "recon_id": "REC-GB-301",
+        "domain_entity": "GB_OMS_WMS_MIGRATION_WAVE1",
+        "oms_order_sum_base": "540000.00",
+        "wms_ship_sum_base": "518400.00",
+        "abs_drift_amount_base": "21600.00",
+        "drift_rate": "0.0400",
+        "drift_gate_passed": false,
+        "recon_status_zh": "跨表漂移超阈"
+      },
+      {
+        "recon_id": "REC-GB-302",
+        "domain_entity": "GB_ERP_REVENUE_POSTING",
+        "oms_order_sum_base": "295000.00",
+        "wms_ship_sum_base": "287625.00",
+        "abs_drift_amount_base": "7375.00",
+        "drift_rate": "0.0250",
+        "drift_gate_passed": false,
+        "recon_status_zh": "跨表漂移超阈"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "阻断英国站切换期经营看板自动发布口径，优先回溯 ods_oms_shipment_cutover_gb 缺失主键与重复回传批次。",
+        "owner_role_zh": "数据工程负责人",
+        "expected_impact_base": "21600.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "协同业务口径与主数据团队冻结受影响的 12 项核心指标快照，待 OMS/WMS/ERP 漂移率回落至 0.0050 以下再复核。",
+        "owner_role_zh": "业务口径与主数据复核人",
+        "expected_impact_base": "7375.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验六维数据质量 6 项（达标 3/6）、血缘链路 2 条（受累 2 条）、跨系统对账 2 组（超阈 2 组）",
+    "period_window": "2026-09",
+    "methodology_zh": "基于十进制四舍五入精确核算六维数据质量加权评分、上游断链下游血缘 GMV 敞口与核心指标违约率，并复核 OMS/WMS/ERP 跨表漂移率。",
+    "data_completeness_zh": "dq_dimension_audit_table、lineage_blast_radius_table 与 cross_system_recon_table 必填列完整，治理核算闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读跨境零售主数据血缘与质量治理门禁（无外部写操作），已剪除数据访问权限分配动作，不改动数仓 DDL、ACL 或在线 ETL 调度。",
+    "input_snapshot_sha256": "ee58e391c516b686704c6a4d517d602a78ff0b669fe378494a69ff5f2e3354b6"
+  },
+  "download_files": {
+    "workbook_filename": "202609_gb_c3_retail_dq_lineage_gate.xlsx",
+    "report_filename": "202609_gb_c3_retail_dq_lineage_gate_report.md",
+    "result_json_filename": "202609_gb_c3_retail_dq_lineage_gate_result.json"
+  }
+}

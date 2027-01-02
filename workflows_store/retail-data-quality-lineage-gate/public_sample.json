@@ -1,0 +1,319 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "retail-data-quality-lineage-gate",
+  "sample_id": "DEMO-ST-948-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "独立合成公开试跑样本，与考卷夹具数值及编号完全隔离，用于零扣费预览跨境零售主数据血缘与六维数据质量治理门禁效果。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-06",
+    "warehouse_alias": "Pinecrest Commerce Demo",
+    "migration_wave_label": "Demo Public Trial Retail DQ & Lineage Gate",
+    "dq_dimension_audit_table": {
+      "file_id": "DEMO-TBL-DQ-01",
+      "format": "csv",
+      "filename": "demo_202606_dq_scorecard.csv",
+      "columns": [
+        "dim_rule_id",
+        "dq_dimension",
+        "dim_weight",
+        "total_rows",
+        "failed_rows",
+        "pass_threshold_rate"
+      ],
+      "rows": [
+        {
+          "dim_rule_id": "DEMO-DQ-9-01",
+          "dq_dimension": "completeness",
+          "dim_weight": "0.2000",
+          "total_rows": 52000,
+          "failed_rows": 145,
+          "pass_threshold_rate": "0.9950"
+        },
+        {
+          "dim_rule_id": "DEMO-DQ-9-02",
+          "dq_dimension": "uniqueness",
+          "dim_weight": "0.1500",
+          "total_rows": 52000,
+          "failed_rows": 52,
+          "pass_threshold_rate": "0.9980"
+        },
+        {
+          "dim_rule_id": "DEMO-DQ-9-03",
+          "dq_dimension": "timeliness",
+          "dim_weight": "0.1500",
+          "total_rows": 42000,
+          "failed_rows": 798,
+          "pass_threshold_rate": "0.9900"
+        },
+        {
+          "dim_rule_id": "DEMO-DQ-9-04",
+          "dq_dimension": "validity",
+          "dim_weight": "0.2000",
+          "total_rows": 52000,
+          "failed_rows": 168,
+          "pass_threshold_rate": "0.9950"
+        },
+        {
+          "dim_rule_id": "DEMO-DQ-9-05",
+          "dq_dimension": "consistency",
+          "dim_weight": "0.1500",
+          "total_rows": 42000,
+          "failed_rows": 136,
+          "pass_threshold_rate": "0.9940"
+        },
+        {
+          "dim_rule_id": "DEMO-DQ-9-06",
+          "dq_dimension": "accuracy",
+          "dim_weight": "0.1500",
+          "total_rows": 52000,
+          "failed_rows": 114,
+          "pass_threshold_rate": "0.9950"
+        }
+      ]
+    },
+    "lineage_blast_radius_table": {
+      "file_id": "DEMO-TBL-LIN-01",
+      "format": "csv",
+      "filename": "demo_202606_lineage_blast.csv",
+      "columns": [
+        "lineage_edge_id",
+        "upstream_table",
+        "downstream_report",
+        "upstream_broken_flag",
+        "downstream_report_gmv_base",
+        "total_tier0_metrics",
+        "impacted_tier0_metrics"
+      ],
+      "rows": [
+        {
+          "lineage_edge_id": "DEMO-LIN-901",
+          "upstream_table": "dwd_oms_demo_order_fact",
+          "downstream_report": "ads_demo_channel_margin",
+          "upstream_broken_flag": true,
+          "downstream_report_gmv_base": "243500.00",
+          "total_tier0_metrics": 11,
+          "impacted_tier0_metrics": 2
+        },
+        {
+          "lineage_edge_id": "DEMO-LIN-902",
+          "upstream_table": "dwd_wms_demo_stock_snap",
+          "downstream_report": "ads_demo_stock_cover",
+          "upstream_broken_flag": false,
+          "downstream_report_gmv_base": "178250.00",
+          "total_tier0_metrics": 9,
+          "impacted_tier0_metrics": 0
+        }
+      ]
+    },
+    "cross_system_recon_table": {
+      "file_id": "DEMO-TBL-REC-01",
+      "format": "csv",
+      "filename": "demo_202606_cross_recon.csv",
+      "columns": [
+        "recon_id",
+        "domain_entity",
+        "oms_order_sum_base",
+        "wms_ship_sum_base",
+        "max_drift_tolerance_rate"
+      ],
+      "rows": [
+        {
+          "recon_id": "DEMO-REC-901",
+          "domain_entity": "DEMO_WEST_WMS_HUB",
+          "oms_order_sum_base": "364250.00",
+          "wms_ship_sum_base": "361420.00",
+          "max_drift_tolerance_rate": "0.0050"
+        },
+        {
+          "recon_id": "DEMO-REC-902",
+          "domain_entity": "DEMO_EAST_3PL_HUB",
+          "oms_order_sum_base": "158750.00",
+          "wms_ship_sum_base": "158310.00",
+          "max_drift_tolerance_rate": "0.0050"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "retail_data_quality_lineage_gate.output.v1",
+    "verdict": "LINEAGE_DRIFT_WATCH_ADVISORY",
+    "headline_zh": "公开试跑样本：六维数据质量综合分 0.9951（5/6 维度达标），1 条上游断链波及 243500.00 USD GMV 报表，DEMO_WEST_WMS_HUB 漂移率 0.0078 超阈，闭合尾差 0.00。",
+    "status_tone": "warning",
+    "severity_grade": "MINOR",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_dq_dim_count": 6,
+        "passed_dq_dim_count": 5,
+        "impacted_lineage_node_count": 1,
+        "total_tier0_metrics_count": 20,
+        "impacted_tier0_metrics_count": 2,
+        "recon_breach_count": 1,
+        "composite_dq_score": "0.9951",
+        "total_blast_gmv_exposure_base": "243500.00",
+        "overall_sla_breach_ratio": "0.1000",
+        "total_oms_order_sum_base": "523000.00",
+        "total_wms_ship_sum_base": "519730.00",
+        "total_abs_drift_amount_base": "3270.00",
+        "blended_cross_table_drift_rate": "0.0063",
+        "data_governance_closure_delta": "0.00"
+      },
+      "governance_diff_pairs": [
+        {
+          "pair_label_zh": "OMS 履约订单总额 vs WMS 实际出库总额",
+          "left_amount": "523000.00",
+          "right_amount": "519730.00",
+          "delta_amount": "3270.00"
+        },
+        {
+          "pair_label_zh": "六维数据质量综合评分 vs 1.0000 满分基线",
+          "left_amount": "0.9951",
+          "right_amount": "1.0000",
+          "delta_amount": "-0.0049"
+        }
+      ],
+      "dq_dimension_rows": [
+        {
+          "dim_rule_id": "DEMO-DQ-9-01",
+          "dq_dimension": "completeness",
+          "dim_weight": "0.2000",
+          "total_rows": 52000,
+          "failed_rows": 145,
+          "pass_rate": "0.9972",
+          "weighted_score_contrib": "0.1994",
+          "dim_gate_passed": true,
+          "dim_status_zh": "达标"
+        },
+        {
+          "dim_rule_id": "DEMO-DQ-9-02",
+          "dq_dimension": "uniqueness",
+          "dim_weight": "0.1500",
+          "total_rows": 52000,
+          "failed_rows": 52,
+          "pass_rate": "0.9990",
+          "weighted_score_contrib": "0.1499",
+          "dim_gate_passed": true,
+          "dim_status_zh": "达标"
+        },
+        {
+          "dim_rule_id": "DEMO-DQ-9-03",
+          "dq_dimension": "timeliness",
+          "dim_weight": "0.1500",
+          "total_rows": 42000,
+          "failed_rows": 798,
+          "pass_rate": "0.9810",
+          "weighted_score_contrib": "0.1472",
+          "dim_gate_passed": false,
+          "dim_status_zh": "异常阻断"
+        },
+        {
+          "dim_rule_id": "DEMO-DQ-9-04",
+          "dq_dimension": "validity",
+          "dim_weight": "0.2000",
+          "total_rows": 52000,
+          "failed_rows": 168,
+          "pass_rate": "0.9968",
+          "weighted_score_contrib": "0.1994",
+          "dim_gate_passed": true,
+          "dim_status_zh": "达标"
+        },
+        {
+          "dim_rule_id": "DEMO-DQ-9-05",
+          "dq_dimension": "consistency",
+          "dim_weight": "0.1500",
+          "total_rows": 42000,
+          "failed_rows": 136,
+          "pass_rate": "0.9968",
+          "weighted_score_contrib": "0.1495",
+          "dim_gate_passed": true,
+          "dim_status_zh": "达标"
+        },
+        {
+          "dim_rule_id": "DEMO-DQ-9-06",
+          "dq_dimension": "accuracy",
+          "dim_weight": "0.1500",
+          "total_rows": 52000,
+          "failed_rows": 114,
+          "pass_rate": "0.9978",
+          "weighted_score_contrib": "0.1497",
+          "dim_gate_passed": true,
+          "dim_status_zh": "达标"
+        }
+      ],
+      "lineage_blast_rows": [
+        {
+          "lineage_edge_id": "DEMO-LIN-901",
+          "upstream_table": "dwd_oms_demo_order_fact",
+          "downstream_report": "ads_demo_channel_margin",
+          "upstream_broken_flag": true,
+          "blast_gmv_exposure_base": "243500.00",
+          "sla_breach_ratio": "0.1818",
+          "blast_tier_zh": "中危受累"
+        },
+        {
+          "lineage_edge_id": "DEMO-LIN-902",
+          "upstream_table": "dwd_wms_demo_stock_snap",
+          "downstream_report": "ads_demo_stock_cover",
+          "upstream_broken_flag": false,
+          "blast_gmv_exposure_base": "0.00",
+          "sla_breach_ratio": "0.0000",
+          "blast_tier_zh": "无影响"
+        }
+      ],
+      "cross_system_recon_rows": [
+        {
+          "recon_id": "DEMO-REC-901",
+          "domain_entity": "DEMO_WEST_WMS_HUB",
+          "oms_order_sum_base": "364250.00",
+          "wms_ship_sum_base": "361420.00",
+          "abs_drift_amount_base": "2830.00",
+          "drift_rate": "0.0078",
+          "drift_gate_passed": false,
+          "recon_status_zh": "跨表漂移超阈"
+        },
+        {
+          "recon_id": "DEMO-REC-902",
+          "domain_entity": "DEMO_EAST_3PL_HUB",
+          "oms_order_sum_base": "158750.00",
+          "wms_ship_sum_base": "158310.00",
+          "abs_drift_amount_base": "440.00",
+          "drift_rate": "0.0028",
+          "drift_gate_passed": true,
+          "recon_status_zh": "对账闭合"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P1",
+          "summary_zh": "核查 dwd_oms_demo_order_fact 批次延迟并复核 DEMO_WEST_WMS_HUB 跨表差异 2830.00 USD 的在途履约单据。",
+          "owner_role_zh": "数据工程与口径复核人",
+          "expected_impact_base": "2830.00"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "核验六维数据质量 6 项（达标 5/6）、血缘链路 2 条（受累 1 条）、跨系统对账 2 组（超阈 1 组）",
+      "period_window": "2026-06",
+      "methodology_zh": "基于十进制四舍五入精确核算六维数据质量加权评分、上游断链下游血缘 GMV 敞口与核心指标违约率，并复核 OMS/WMS/ERP 跨表漂移率。",
+      "data_completeness_zh": "dq_dimension_audit_table、lineage_blast_radius_table 与 cross_system_recon_table 必填列完整，治理核算闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告为纯只读跨境零售主数据血缘与质量治理门禁（无外部写操作），已剪除数据访问权限分配动作，不改动数仓 DDL、ACL 或在线 ETL 调度。",
+      "input_snapshot_sha256": "923fc537c437bab6fd18bcec2676e1e063377688c4396d08422524c40b8d63ba"
+    },
+    "download_files": {
+      "workbook_filename": "202606_demo_st_948_01_retail_dq_lineage_gate.xlsx",
+      "report_filename": "202606_demo_st_948_01_retail_dq_lineage_gate_report.md",
+      "result_json_filename": "202606_demo_st_948_01_retail_dq_lineage_gate_result.json"
+    }
+  }
+}

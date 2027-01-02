@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "presale-advisory-routing-guard",
+  "cases": [
+    {
+      "case_id": "case_01_us_multilingual_presale_guard_ready",
+      "kind": "positive",
+      "expected_verdict": "PRESALE_GUARD_READY",
+      "fixture_file": "fixtures/case_01_us_multilingual_presale_guard_ready.json",
+      "expected_output_file": "expected_outputs/case_01_us_multilingual_presale_guard_ready.json",
+      "description_zh": "美国站英/西双语队列跨时区 SLA 0.9533、零违禁宣称且规避逆向退货成本 2488.50 USD。"
+    },
+    {
+      "case_id": "case_02_eu_de_fr_sla_watch_advisory",
+      "kind": "positive",
+      "expected_verdict": "PRESALE_ROUTING_SLA_ADVISORY",
+      "fixture_file": "fixtures/case_02_eu_de_fr_sla_watch_advisory.json",
+      "expected_output_file": "expected_outputs/case_02_eu_de_fr_sla_watch_advisory.json",
+      "description_zh": "欧洲站德/法队列出现跨时区 SLA 预警（0.8900）与 2 条违禁宣称命中，输出只读整改建议。"
+    },
+    {
+      "case_id": "case_03_gb_prohibited_claim_hold_blocked",
+      "kind": "positive",
+      "expected_verdict": "PRESALE_COMPLIANCE_HOLD_BLOCKED",
+      "fixture_file": "fixtures/case_03_gb_prohibited_claim_hold_blocked.json",
+      "expected_output_file": "expected_outputs/case_03_gb_prohibited_claim_hold_blocked.json",
+      "description_zh": "英国站跨时区 SLA 跌破 0.8500 且命中 12 条违禁宣称（敞口 1640.00 GBP），触发阻断。"
+    },
+    {
+      "case_id": "case_04_jp_missing_sla_and_claim_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_sla_and_claim_cols.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_sla_and_claim_cols.json",
+      "description_zh": "日本站负向样例：缺失 tickets_within_tz_sla 与 prohibited_claim_hits，零扣费拒答。"
+    }
+  ]
+}

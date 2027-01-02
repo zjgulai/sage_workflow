@@ -1,0 +1,144 @@
+{
+  "schema_version": "group_kpi_variance_correction.output.v1",
+  "verdict": "KPI_GAP_UNCOVERED_ESCALATE",
+  "headline_zh": "2026-10 英国区 2 个事业部均落入严重毛利缺口（总缺口 44500.00 GBP），现有纠偏举措风险调整增量仅 11800.00 GBP（覆盖率 0.2652），需升级经营委员会补齐举措。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_dept_count": 2,
+      "evaluated_lever_count": 2,
+      "critical_gap_dept_count": 2,
+      "group_gmv_target_base": "610000.00",
+      "group_ebit_target_base": "76000.00",
+      "total_budget_rev_base": "610000.00",
+      "total_actual_rev_base": "513300.00",
+      "total_rev_vol_effect_base": "-68000.00",
+      "total_rev_price_effect_base": "-28700.00",
+      "total_rev_variance_base": "-96700.00",
+      "total_budget_gm_base": "197000.00",
+      "total_actual_gm_base": "152500.00",
+      "total_gm_vol_effect_base": "-22000.00",
+      "total_gm_rate_effect_base": "-22500.00",
+      "total_gm_variance_base": "-44500.00",
+      "total_margin_shortfall_base": "44500.00",
+      "total_lever_risk_adj_margin_base": "11800.00",
+      "gap_closure_rate": "0.2652",
+      "kpi_variance_closure_delta": "0.00"
+    },
+    "pvm_bridge_diff_pairs": [
+      {
+        "pair_label_zh": "跨国事业部实际营收合计 vs 预算营收合计（量价总偏差）",
+        "left_amount": "513300.00",
+        "right_amount": "610000.00",
+        "delta_amount": "-96700.00"
+      },
+      {
+        "pair_label_zh": "跨国事业部实际毛利合计 vs 预算毛利合计（毛利净偏差）",
+        "left_amount": "152500.00",
+        "right_amount": "197000.00",
+        "delta_amount": "-44500.00"
+      },
+      {
+        "pair_label_zh": "纠偏举措风险调整增量毛利 vs 亏损单元毛利总缺口",
+        "left_amount": "11800.00",
+        "right_amount": "44500.00",
+        "delta_amount": "-32700.00"
+      }
+    ],
+    "dept_variance_rows": [
+      {
+        "dept_id": "BU-GB-AUDIO-01",
+        "dept_code": "GB-AUDIO",
+        "region_code": "GB",
+        "dept_gmv_target_base": "360000.00",
+        "dept_ebit_target_base": "45000.00",
+        "budget_rev_base": "360000.00",
+        "actual_rev_base": "292500.00",
+        "rev_vol_effect_base": "-48000.00",
+        "rev_price_effect_base": "-19500.00",
+        "rev_variance_base": "-67500.00",
+        "budget_gm_base": "117000.00",
+        "actual_gm_base": "85800.00",
+        "gm_vol_effect_base": "-15600.00",
+        "gm_rate_effect_base": "-15600.00",
+        "gm_variance_base": "-31200.00",
+        "dept_status": "CRITICAL_GAP",
+        "dept_status_zh": "严重缺口纠偏"
+      },
+      {
+        "dept_id": "BU-GB-LIGHT-02",
+        "dept_code": "GB-LIGHT",
+        "region_code": "GB",
+        "dept_gmv_target_base": "250000.00",
+        "dept_ebit_target_base": "31000.00",
+        "budget_rev_base": "250000.00",
+        "actual_rev_base": "220800.00",
+        "rev_vol_effect_base": "-20000.00",
+        "rev_price_effect_base": "-9200.00",
+        "rev_variance_base": "-29200.00",
+        "budget_gm_base": "80000.00",
+        "actual_gm_base": "66700.00",
+        "gm_vol_effect_base": "-6400.00",
+        "gm_rate_effect_base": "-6900.00",
+        "gm_variance_base": "-13300.00",
+        "dept_status": "CRITICAL_GAP",
+        "dept_status_zh": "严重缺口纠偏"
+      }
+    ],
+    "gap_closure_lever_rows": [
+      {
+        "lever_id": "LVR-GB-01",
+        "dept_code": "GB-AUDIO",
+        "lever_type": "slow_mover_ad_pause",
+        "incremental_units": 600,
+        "gross_margin_lift_base": "12000.00",
+        "execution_cost_base": "2500.00",
+        "net_incremental_margin_base": "9500.00",
+        "confidence_rate": "0.8000",
+        "risk_adjusted_margin_base": "7600.00",
+        "lever_roi": "3.80"
+      },
+      {
+        "lever_id": "LVR-GB-02",
+        "dept_code": "GB-LIGHT",
+        "lever_type": "freight_consolidation",
+        "incremental_units": 500,
+        "gross_margin_lift_base": "7000.00",
+        "execution_cost_base": "1400.00",
+        "net_incremental_margin_base": "5600.00",
+        "confidence_rate": "0.7500",
+        "risk_adjusted_margin_base": "4200.00",
+        "lever_roi": "4.00"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "GB-AUDIO 与 GB-LIGHT 毛利缺口覆盖不足 30%，建议立即召开经营复盘会补充新品定价与供应链降本备选方案。",
+        "owner_role_zh": "跨国经营总监",
+        "expected_impact_base": "32700.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验跨国事业部 2 个、经营纠偏举措 2 项（集团 GMV 与 EBIT 目标守恒核验通过）",
+    "period_window": "2026-10",
+    "methodology_zh": "按十进制四舍五入核验跨部门 GMV/EBIT 目标守恒汇总，执行实际对比预算的量价结构（PVM）营收与毛利分解，并以置信度加权测算纠偏举措对毛利缺口的闭环覆盖率。",
+    "data_completeness_zh": "dept_kpi_rollup_table 与 gap_closure_lever_table 必填列完整，目标守恒与量价分解闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告严格限定为纯只读跨国经营目标守恒校验、毛利量价偏差归因与纠偏推演（无外部写操作），不自动下发预算指标、不修改财务系统目标或触发审批流程。",
+    "input_snapshot_sha256": "90c9f14ca6054f6f31a6bbc778aaa6b6aa40373617c7a28a553d04fb6e6a7efa"
+  },
+  "download_files": {
+    "workbook_filename": "202610_gb_gap_escalate_group_kpi_variance.xlsx",
+    "report_filename": "202610_gb_gap_escalate_group_kpi_variance_report.md",
+    "result_json_filename": "202610_gb_gap_escalate_group_kpi_variance_result.json"
+  }
+}

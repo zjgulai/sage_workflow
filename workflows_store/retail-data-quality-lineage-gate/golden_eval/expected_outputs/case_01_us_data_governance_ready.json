@@ -1,0 +1,177 @@
+{
+  "schema_version": "retail_data_quality_lineage_gate.output.v1",
+  "verdict": "DATA_GOVERNANCE_READY",
+  "headline_zh": "美国站六维数据质量全部达标（综合分 0.9974）、0 条断链血缘影响且 OMS/WMS 跨表漂移率 0.0014 低于容忍阈值，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "evaluated_dq_dim_count": 6,
+      "passed_dq_dim_count": 6,
+      "impacted_lineage_node_count": 0,
+      "total_tier0_metrics_count": 20,
+      "impacted_tier0_metrics_count": 0,
+      "recon_breach_count": 0,
+      "composite_dq_score": "0.9974",
+      "total_blast_gmv_exposure_base": "0.00",
+      "overall_sla_breach_ratio": "0.0000",
+      "total_oms_order_sum_base": "608900.00",
+      "total_wms_ship_sum_base": "608070.00",
+      "total_abs_drift_amount_base": "830.00",
+      "blended_cross_table_drift_rate": "0.0014",
+      "data_governance_closure_delta": "0.00"
+    },
+    "governance_diff_pairs": [
+      {
+        "pair_label_zh": "OMS 履约订单总额 vs WMS 实际出库总额",
+        "left_amount": "608900.00",
+        "right_amount": "608070.00",
+        "delta_amount": "830.00"
+      },
+      {
+        "pair_label_zh": "六维数据质量综合评分 vs 1.0000 满分基线",
+        "left_amount": "0.9974",
+        "right_amount": "1.0000",
+        "delta_amount": "-0.0026"
+      }
+    ],
+    "dq_dimension_rows": [
+      {
+        "dim_rule_id": "DQ-US-1-01",
+        "dq_dimension": "completeness",
+        "dim_weight": "0.2000",
+        "total_rows": 50000,
+        "failed_rows": 120,
+        "pass_rate": "0.9976",
+        "weighted_score_contrib": "0.1995",
+        "dim_gate_passed": true,
+        "dim_status_zh": "达标"
+      },
+      {
+        "dim_rule_id": "DQ-US-1-02",
+        "dq_dimension": "uniqueness",
+        "dim_weight": "0.1500",
+        "total_rows": 50000,
+        "failed_rows": 45,
+        "pass_rate": "0.9991",
+        "weighted_score_contrib": "0.1499",
+        "dim_gate_passed": true,
+        "dim_status_zh": "达标"
+      },
+      {
+        "dim_rule_id": "DQ-US-1-03",
+        "dq_dimension": "timeliness",
+        "dim_weight": "0.1500",
+        "total_rows": 40000,
+        "failed_rows": 160,
+        "pass_rate": "0.9960",
+        "weighted_score_contrib": "0.1494",
+        "dim_gate_passed": true,
+        "dim_status_zh": "达标"
+      },
+      {
+        "dim_rule_id": "DQ-US-1-04",
+        "dq_dimension": "validity",
+        "dim_weight": "0.2000",
+        "total_rows": 50000,
+        "failed_rows": 180,
+        "pass_rate": "0.9964",
+        "weighted_score_contrib": "0.1993",
+        "dim_gate_passed": true,
+        "dim_status_zh": "达标"
+      },
+      {
+        "dim_rule_id": "DQ-US-1-05",
+        "dq_dimension": "consistency",
+        "dim_weight": "0.1500",
+        "total_rows": 40000,
+        "failed_rows": 110,
+        "pass_rate": "0.9973",
+        "weighted_score_contrib": "0.1496",
+        "dim_gate_passed": true,
+        "dim_status_zh": "达标"
+      },
+      {
+        "dim_rule_id": "DQ-US-1-06",
+        "dq_dimension": "accuracy",
+        "dim_weight": "0.1500",
+        "total_rows": 50000,
+        "failed_rows": 95,
+        "pass_rate": "0.9981",
+        "weighted_score_contrib": "0.1497",
+        "dim_gate_passed": true,
+        "dim_status_zh": "达标"
+      }
+    ],
+    "lineage_blast_rows": [
+      {
+        "lineage_edge_id": "LIN-US-101",
+        "upstream_table": "dwd_oms_order_line_us",
+        "downstream_report": "ads_us_daily_margin_kpi",
+        "upstream_broken_flag": false,
+        "blast_gmv_exposure_base": "0.00",
+        "sla_breach_ratio": "0.0000",
+        "blast_tier_zh": "无影响"
+      },
+      {
+        "lineage_edge_id": "LIN-US-102",
+        "upstream_table": "dwd_wms_outbound_us",
+        "downstream_report": "ads_us_fulfillment_sla",
+        "upstream_broken_flag": false,
+        "blast_gmv_exposure_base": "0.00",
+        "sla_breach_ratio": "0.0000",
+        "blast_tier_zh": "无影响"
+      }
+    ],
+    "cross_system_recon_rows": [
+      {
+        "recon_id": "REC-US-101",
+        "domain_entity": "US_FBA_FULFILLMENT",
+        "oms_order_sum_base": "412500.00",
+        "wms_ship_sum_base": "411950.00",
+        "abs_drift_amount_base": "550.00",
+        "drift_rate": "0.0013",
+        "drift_gate_passed": true,
+        "recon_status_zh": "对账闭合"
+      },
+      {
+        "recon_id": "REC-US-102",
+        "domain_entity": "US_DTC_PARCEL_HUB",
+        "oms_order_sum_base": "196400.00",
+        "wms_ship_sum_base": "196120.00",
+        "abs_drift_amount_base": "280.00",
+        "drift_rate": "0.0014",
+        "drift_gate_passed": true,
+        "recon_status_zh": "对账闭合"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "归档本期指标口径目录与六维质量基线快照，供主数据与数仓团队周期复核。",
+        "owner_role_zh": "数据工程与质量专员",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验六维数据质量 6 项（达标 6/6）、血缘链路 2 条（受累 0 条）、跨系统对账 2 组（超阈 0 组）",
+    "period_window": "2026-07",
+    "methodology_zh": "基于十进制四舍五入精确核算六维数据质量加权评分、上游断链下游血缘 GMV 敞口与核心指标违约率，并复核 OMS/WMS/ERP 跨表漂移率。",
+    "data_completeness_zh": "dq_dimension_audit_table、lineage_blast_radius_table 与 cross_system_recon_table 必填列完整，治理核算闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读跨境零售主数据血缘与质量治理门禁（无外部写操作），已剪除数据访问权限分配动作，不改动数仓 DDL、ACL 或在线 ETL 调度。",
+    "input_snapshot_sha256": "b13aae3e63a20f71da944e596692d5fdc7de904897cfda69e44caa6fbe73b1c8"
+  },
+  "download_files": {
+    "workbook_filename": "202607_us_c1_retail_dq_lineage_gate.xlsx",
+    "report_filename": "202607_us_c1_retail_dq_lineage_gate_report.md",
+    "result_json_filename": "202607_us_c1_retail_dq_lineage_gate_result.json"
+  }
+}

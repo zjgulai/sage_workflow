@@ -1,0 +1,92 @@
+{
+  "case_id": "case_03_gb_gap_uncovered_escalate",
+  "description_zh": "英国区双事业部严重缺口且纠偏举措仅覆盖 26.52%，触发升级补齐预警。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-10",
+    "group_alias": "Harbor UK Commerce Group",
+    "review_cycle_label": "Q4-M1-UK-Escalation",
+    "group_gmv_target_base": "610000.00",
+    "group_ebit_target_base": "76000.00",
+    "dept_kpi_rollup_table": {
+      "file_id": "tbl_kpi_dept_c3",
+      "format": "csv",
+      "filename": "202610_gb_dept_kpi_rollup.csv",
+      "columns": [
+        "dept_id",
+        "dept_code",
+        "region_code",
+        "dept_gmv_target_base",
+        "dept_ebit_target_base",
+        "budget_units",
+        "actual_units",
+        "budget_asp_base",
+        "actual_asp_base",
+        "budget_unit_margin_base",
+        "actual_unit_margin_base"
+      ],
+      "rows": [
+        {
+          "dept_id": "BU-GB-AUDIO-01",
+          "dept_code": "GB-AUDIO",
+          "region_code": "GB",
+          "dept_gmv_target_base": "360000.00",
+          "dept_ebit_target_base": "45000.00",
+          "budget_units": 4500,
+          "actual_units": 3900,
+          "budget_asp_base": "80.00",
+          "actual_asp_base": "75.00",
+          "budget_unit_margin_base": "26.00",
+          "actual_unit_margin_base": "22.00"
+        },
+        {
+          "dept_id": "BU-GB-LIGHT-02",
+          "dept_code": "GB-LIGHT",
+          "region_code": "GB",
+          "dept_gmv_target_base": "250000.00",
+          "dept_ebit_target_base": "31000.00",
+          "budget_units": 5000,
+          "actual_units": 4600,
+          "budget_asp_base": "50.00",
+          "actual_asp_base": "48.00",
+          "budget_unit_margin_base": "16.00",
+          "actual_unit_margin_base": "14.50"
+        }
+      ]
+    },
+    "gap_closure_lever_table": {
+      "file_id": "tbl_kpi_lever_c3",
+      "format": "csv",
+      "filename": "202610_gb_gap_levers.csv",
+      "columns": [
+        "lever_id",
+        "dept_code",
+        "lever_type",
+        "incremental_units",
+        "unit_margin_lift_base",
+        "execution_cost_base",
+        "confidence_rate"
+      ],
+      "rows": [
+        {
+          "lever_id": "LVR-GB-01",
+          "dept_code": "GB-AUDIO",
+          "lever_type": "slow_mover_ad_pause",
+          "incremental_units": 600,
+          "unit_margin_lift_base": "20.00",
+          "execution_cost_base": "2500.00",
+          "confidence_rate": "0.8000"
+        },
+        {
+          "lever_id": "LVR-GB-02",
+          "dept_code": "GB-LIGHT",
+          "lever_type": "freight_consolidation",
+          "incremental_units": 500,
+          "unit_margin_lift_base": "14.00",
+          "execution_cost_base": "1400.00",
+          "confidence_rate": "0.7500"
+        }
+      ]
+    }
+  }
+}

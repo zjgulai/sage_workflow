@@ -1,0 +1,135 @@
+{
+  "schema_version": "presale_advisory_routing_guard.output.v1",
+  "verdict": "PRESALE_COMPLIANCE_HOLD_BLOCKED",
+  "headline_zh": "2026-10 英国站 2 组队列跨时区 SLA 跌破 0.8500（0.8000）且命中 12 条违禁医疗/免税宣称（敞口 1640.00 GBP），净保护价值为 -940.00 GBP，已触发合规阻断告警。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_queue_count": 2,
+      "total_presale_tickets": 500,
+      "total_within_sla_tickets": 400,
+      "total_escalated_tickets": 109,
+      "overall_sla_pass_rate": "0.8000",
+      "overall_escalation_rate": "0.2180",
+      "total_prevented_size_spec_errors": 30,
+      "total_avoided_return_cost_base": "700.00",
+      "total_audited_replies": 200,
+      "total_compliant_kb_replies": 166,
+      "total_prohibited_claim_hits": 12,
+      "blocked_guardrail_group_count": 2,
+      "overall_compliance_pass_rate": "0.8300",
+      "total_prohibited_claim_exposure_base": "1640.00",
+      "net_advisory_protection_value_base": "-940.00",
+      "presale_guard_closure_delta": "0.00"
+    },
+    "advisory_value_diff_pairs": [
+      {
+        "pair_label_zh": "尺码规格防错节省逆向成本 vs 违规宣称潜在风险敞口",
+        "left_amount": "700.00",
+        "right_amount": "1640.00",
+        "delta_amount": "-940.00"
+      },
+      {
+        "pair_label_zh": "跨时区 SLA 达标率 vs 售前答复合规通过率（比率差）",
+        "left_amount": "0.8000",
+        "right_amount": "0.8300",
+        "delta_amount": "-0.0300"
+      }
+    ],
+    "presale_routing_rows": [
+      {
+        "queue_id": "PQ-GB-01",
+        "locale_code": "en-GB",
+        "fulfillment_mode": "overseas_warehouse",
+        "total_tickets": 320,
+        "tickets_within_tz_sla": 256,
+        "escalated_tickets": 64,
+        "sla_pass_rate": "0.8000",
+        "escalation_rate": "0.2000",
+        "size_spec_prevented_errors": 20,
+        "avg_reverse_rma_cost_base": "22.00",
+        "avoided_return_cost_base": "440.00",
+        "sla_health_tier": "SLA_BREACH",
+        "sla_health_label_zh": "超时告警"
+      },
+      {
+        "queue_id": "PQ-GB-02",
+        "locale_code": "en-GB",
+        "fulfillment_mode": "direct_parcel_uk_vat",
+        "total_tickets": 180,
+        "tickets_within_tz_sla": 144,
+        "escalated_tickets": 45,
+        "sla_pass_rate": "0.8000",
+        "escalation_rate": "0.2500",
+        "size_spec_prevented_errors": 10,
+        "avg_reverse_rma_cost_base": "26.00",
+        "avoided_return_cost_base": "260.00",
+        "sla_health_tier": "SLA_BREACH",
+        "sla_health_label_zh": "超时告警"
+      }
+    ],
+    "reply_guardrail_rows": [
+      {
+        "audit_id": "PA-GB-01",
+        "locale_code": "en-GB",
+        "claim_category": "infant_skin_safety_claim",
+        "audited_replies": 120,
+        "compliant_kb_replies": 96,
+        "non_compliant_replies": 24,
+        "prohibited_claim_hits": 8,
+        "compliance_pass_rate": "0.8000",
+        "prohibited_claim_exposure_base": "1000.00",
+        "guardrail_status": "BLOCK",
+        "guardrail_status_zh": "违规阻断"
+      },
+      {
+        "audit_id": "PA-GB-02",
+        "locale_code": "en-GB",
+        "claim_category": "ukca_material_and_duty",
+        "audited_replies": 80,
+        "compliant_kb_replies": 70,
+        "non_compliant_replies": 10,
+        "prohibited_claim_hits": 4,
+        "compliance_pass_rate": "0.8750",
+        "prohibited_claim_exposure_base": "640.00",
+        "guardrail_status": "BLOCK",
+        "guardrail_status_zh": "违规阻断"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "立即组织人工合规团队停用英国站未核验的婴童安全与关税包赔口头话术（12 条违规命中，敞口 1640.00 GBP）。",
+        "owner_role_zh": "产品合规负责人",
+        "expected_impact_base": "1640.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "重建英国站海外仓与直邮两类工单的升级分流阈值，将升级占比由 0.2180 压回 0.1500 以内。",
+        "owner_role_zh": "跨境客服总监",
+        "expected_impact_base": "700.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验多语售前队列 2 组（总工单 500 条）、答复合规抽检分组 2 组（抽检 200 条）",
+    "period_window": "2026-10",
+    "methodology_zh": "按十进制四舍五入核算跨时区多语售前 SLA 达标率、升级分流率、答复知识库引用合规通过率，并量化尺码规格防错节省的逆向退货成本与违规宣称敞口净差。",
+    "data_completeness_zh": "presale_routing_sla_table 与 presale_reply_guardrail_table 必填列完整，售前防错闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告严格限定为纯只读售前多语导购防错与路由合规门禁（无外部写操作），不自动发送客户回复、不修改客服路由规则或创建工单升级单。",
+    "input_snapshot_sha256": "6e0ec408098123647b3e13bea92db1c330c6d9ae0d219c50ff738dd890c8a973"
+  },
+  "download_files": {
+    "workbook_filename": "202610_gb_c3_presale_guard.xlsx",
+    "report_filename": "202610_gb_c3_presale_guard_report.md",
+    "result_json_filename": "202610_gb_c3_presale_guard_result.json"
+  }
+}

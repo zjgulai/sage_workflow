@@ -1,0 +1,317 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "annual-budget-rolling-forecast",
+  "sample_id": "DEMO-ST-941-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "独立合成公开试跑样本，与考卷夹具数值及编号完全隔离，用于零扣费预览跨国集团年度预算编制与滚动预测勾稽效果。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-06",
+    "group_alias": "BeaconHarbor Global Demo",
+    "budget_cycle_label": "Demo Public Trial FY2026 Rolling Forecast",
+    "budget_three_statement_table": {
+      "file_id": "DEMO-TBL-BS-941",
+      "format": "csv",
+      "filename": "demo_202606_three_statement.csv",
+      "columns": [
+        "entity_line_id",
+        "market_code",
+        "entity_code",
+        "net_revenue_base",
+        "cogs_base",
+        "fulfillment_base",
+        "marketing_base",
+        "opex_base",
+        "delta_wc_base",
+        "capex_base",
+        "tax_paid_base",
+        "beg_cash_base",
+        "end_cash_base"
+      ],
+      "rows": [
+        {
+          "entity_line_id": "DEMO-ENT-9411",
+          "market_code": "US",
+          "entity_code": "DEMO-BH-US",
+          "net_revenue_base": "335120.00",
+          "cogs_base": "134048.00",
+          "fulfillment_base": "43566.00",
+          "marketing_base": "40214.00",
+          "opex_base": "33512.00",
+          "delta_wc_base": "12380.00",
+          "capex_base": "8940.00",
+          "tax_paid_base": "14660.00",
+          "beg_cash_base": "104350.00",
+          "end_cash_base": "152150.00"
+        },
+        {
+          "entity_line_id": "DEMO-ENT-9412",
+          "market_code": "US",
+          "entity_code": "DEMO-BH-CA",
+          "net_revenue_base": "178450.00",
+          "cogs_base": "69595.00",
+          "fulfillment_base": "21414.00",
+          "marketing_base": "24983.00",
+          "opex_base": "21414.00",
+          "delta_wc_base": "6244.00",
+          "capex_base": "4320.00",
+          "tax_paid_base": "7180.00",
+          "beg_cash_base": "56720.00",
+          "end_cash_base": "80020.00"
+        }
+      ]
+    },
+    "rolling_forecast_period_table": {
+      "file_id": "DEMO-TBL-RF-941",
+      "format": "csv",
+      "filename": "demo_202606_rolling_forecast.csv",
+      "columns": [
+        "period_line_id",
+        "market_code",
+        "period_code",
+        "period_status",
+        "fy_budget_base",
+        "actual_rev_base",
+        "togo_forecast_base"
+      ],
+      "rows": [
+        {
+          "period_line_id": "DEMO-PER-9411",
+          "market_code": "US",
+          "period_code": "2026-Q1",
+          "period_status": "CLOSED",
+          "fy_budget_base": "124300.00",
+          "actual_rev_base": "128950.00",
+          "togo_forecast_base": "0.00"
+        },
+        {
+          "period_line_id": "DEMO-PER-9412",
+          "market_code": "US",
+          "period_code": "2026-Q2",
+          "period_status": "CLOSED",
+          "fy_budget_base": "127800.00",
+          "actual_rev_base": "131420.00",
+          "togo_forecast_base": "0.00"
+        },
+        {
+          "period_line_id": "DEMO-PER-9413",
+          "market_code": "US",
+          "period_code": "2026-Q3",
+          "period_status": "OPEN",
+          "fy_budget_base": "129650.00",
+          "actual_rev_base": "0.00",
+          "togo_forecast_base": "132180.00"
+        },
+        {
+          "period_line_id": "DEMO-PER-9414",
+          "market_code": "US",
+          "period_code": "2026-Q4",
+          "period_status": "OPEN",
+          "fy_budget_base": "131820.00",
+          "actual_rev_base": "0.00",
+          "togo_forecast_base": "135240.00"
+        }
+      ]
+    },
+    "assumption_shock_table": {
+      "file_id": "DEMO-TBL-SHK-941",
+      "format": "csv",
+      "filename": "demo_202606_stress_matrix.csv",
+      "columns": [
+        "scenario_id",
+        "scenario_name_zh",
+        "base_ebit_base",
+        "delta_gmv_base",
+        "cm_rate",
+        "delta_freight_cost_base",
+        "delta_ad_spend_base"
+      ],
+      "rows": [
+        {
+          "scenario_id": "DEMO-STRESS-9411",
+          "scenario_name_zh": "公开样本旺季增量情景",
+          "base_ebit_base": "101240.00",
+          "delta_gmv_base": "37600.00",
+          "cm_rate": "0.4100",
+          "delta_freight_cost_base": "3280.00",
+          "delta_ad_spend_base": "4890.00"
+        },
+        {
+          "scenario_id": "DEMO-STRESS-9412",
+          "scenario_name_zh": "公开样本运费温和上浮情景",
+          "base_ebit_base": "101240.00",
+          "delta_gmv_base": "-14350.00",
+          "cm_rate": "0.4100",
+          "delta_freight_cost_base": "5190.00",
+          "delta_ad_spend_base": "2740.00"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "annual_budget_rolling_forecast.output.v1",
+    "verdict": "BUDGET_ARTICULATED_ON_TRACK",
+    "headline_zh": "公开试跑样本：2 家示范实体三表勾稽全部闭合（差额 0.00），全财年滚动预测 527790.00 USD 超预算 14220.00 USD，2 组压测 EBIT 均为正，闭合尾差 0.00。",
+    "status_tone": "positive",
+    "severity_grade": "NONE",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_entity_count": 2,
+        "articulation_passed_count": 2,
+        "closed_period_count": 2,
+        "open_period_count": 2,
+        "stress_breach_scenario_count": 0,
+        "total_net_revenue_base": "513570.00",
+        "total_ebitda_base": "124824.00",
+        "total_implied_cash_delta_base": "71100.00",
+        "total_reported_cash_delta_base": "71100.00",
+        "total_articulation_gap_base": "0.00",
+        "total_fy_budget_base": "513570.00",
+        "total_closed_actual_base": "260370.00",
+        "total_open_togo_base": "267420.00",
+        "total_fy_rolling_forecast_base": "527790.00",
+        "total_rf_var_vs_budget_base": "14220.00",
+        "worst_case_shocked_ebit_base": "87426.50",
+        "budget_closure_delta": "0.00"
+      },
+      "budget_diff_pairs": [
+        {
+          "pair_label_zh": "推算现金流变动 vs 资产负债表现金变动",
+          "left_amount": "71100.00",
+          "right_amount": "71100.00",
+          "delta_amount": "0.00"
+        },
+        {
+          "pair_label_zh": "全财年 Actual+To-Go 滚动预测 vs 年度预算",
+          "left_amount": "527790.00",
+          "right_amount": "513570.00",
+          "delta_amount": "14220.00"
+        }
+      ],
+      "three_statement_rows": [
+        {
+          "entity_line_id": "DEMO-ENT-9411",
+          "market_code": "US",
+          "entity_code": "DEMO-BH-US",
+          "net_revenue_base": "335120.00",
+          "ebitda_base": "83780.00",
+          "implied_cash_delta_base": "47800.00",
+          "reported_cash_delta_base": "47800.00",
+          "articulation_gap_base": "0.00",
+          "articulation_passed": true,
+          "articulation_status_zh": "三表勾稽闭合"
+        },
+        {
+          "entity_line_id": "DEMO-ENT-9412",
+          "market_code": "US",
+          "entity_code": "DEMO-BH-CA",
+          "net_revenue_base": "178450.00",
+          "ebitda_base": "41044.00",
+          "implied_cash_delta_base": "23300.00",
+          "reported_cash_delta_base": "23300.00",
+          "articulation_gap_base": "0.00",
+          "articulation_passed": true,
+          "articulation_status_zh": "三表勾稽闭合"
+        }
+      ],
+      "rolling_forecast_rows": [
+        {
+          "period_line_id": "DEMO-PER-9411",
+          "market_code": "US",
+          "period_code": "2026-Q1",
+          "period_status": "CLOSED",
+          "fy_budget_base": "124300.00",
+          "effective_rf_base": "128950.00",
+          "var_vs_budget_base": "4650.00",
+          "attainment_pct": "103.74",
+          "rf_status_zh": "超预算达成"
+        },
+        {
+          "period_line_id": "DEMO-PER-9412",
+          "market_code": "US",
+          "period_code": "2026-Q2",
+          "period_status": "CLOSED",
+          "fy_budget_base": "127800.00",
+          "effective_rf_base": "131420.00",
+          "var_vs_budget_base": "3620.00",
+          "attainment_pct": "102.83",
+          "rf_status_zh": "超预算达成"
+        },
+        {
+          "period_line_id": "DEMO-PER-9413",
+          "market_code": "US",
+          "period_code": "2026-Q3",
+          "period_status": "OPEN",
+          "fy_budget_base": "129650.00",
+          "effective_rf_base": "132180.00",
+          "var_vs_budget_base": "2530.00",
+          "attainment_pct": "101.95",
+          "rf_status_zh": "超预算达成"
+        },
+        {
+          "period_line_id": "DEMO-PER-9414",
+          "market_code": "US",
+          "period_code": "2026-Q4",
+          "period_status": "OPEN",
+          "fy_budget_base": "131820.00",
+          "effective_rf_base": "135240.00",
+          "var_vs_budget_base": "3420.00",
+          "attainment_pct": "102.59",
+          "rf_status_zh": "超预算达成"
+        }
+      ],
+      "stress_scenario_rows": [
+        {
+          "scenario_id": "DEMO-STRESS-9411",
+          "scenario_name_zh": "公开样本旺季增量情景",
+          "base_ebit_base": "101240.00",
+          "gmv_cm_impact_base": "15416.00",
+          "shocked_ebit_base": "108486.00",
+          "ebit_delta_base": "7246.00",
+          "ebit_resilience_tier": "RESILIENT"
+        },
+        {
+          "scenario_id": "DEMO-STRESS-9412",
+          "scenario_name_zh": "公开样本运费温和上浮情景",
+          "base_ebit_base": "101240.00",
+          "gmv_cm_impact_base": "-5883.50",
+          "shocked_ebit_base": "87426.50",
+          "ebit_delta_base": "-13813.50",
+          "ebit_resilience_tier": "BUFFER_WATCH"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P2",
+          "summary_zh": "持续跟踪 DEMO-BH-US 与 DEMO-BH-CA 季度滚动预测偏差，预留 7930.00 USD 运费与投放波动缓冲。",
+          "owner_role_zh": "经营财务与资金负责人",
+          "expected_impact_base": "7930.00"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "核验跨国实体 2 家（三表勾稽闭合 2/2），滚动预测期间 4 期，压测情景 2 组",
+      "period_window": "2026-06",
+      "methodology_zh": "基于十进制四舍五入精确核算实体 EBITDA 与现金桥三表勾稽、已结账实际叠加未结账滚动预测（Actual+To-Go）预算偏差，以及 GMV/运费/广告冲击对 EBIT 的敏感性。",
+      "data_completeness_zh": "budget_three_statement_table、rolling_forecast_period_table 与 assumption_shock_table 必填列齐全，预算勾稽闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告为纯只读跨国集团年度预算编制与滚动预测勾稽底稿（无外部写操作，不含提交经营预算审批），不自动回写财务预算系统。",
+      "input_snapshot_sha256": "4133e370a0f30cc7ec403167183396fb83a2b9bb1f66a3aa26c9a0a74e51cb19"
+    },
+    "download_files": {
+      "workbook_filename": "202606_demo_st_941_01_budget_rf_articulation.xlsx",
+      "report_filename": "202606_demo_st_941_01_budget_rf_report.md",
+      "result_json_filename": "202606_demo_st_941_01_budget_rf_result.json"
+    }
+  }
+}

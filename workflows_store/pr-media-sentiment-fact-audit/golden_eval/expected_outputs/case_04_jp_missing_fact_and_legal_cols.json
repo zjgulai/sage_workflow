@@ -1,0 +1,30 @@
+{
+  "schema_version": "pr_media_sentiment_fact_audit.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "公关通稿事实核验表缺失 claims_with_primary_source 与 legal_signoff_attached 2 项必填列，已中止核验并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "pr_fact_claim_table.claims_with_primary_source",
+    "pr_fact_claim_table.legal_signoff_attached"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "媒体监测表 1 条、公关通稿表 1 条（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-10",
+    "methodology_zh": "入口门禁校验媒体监测表与公关事实核验表必填列，缺少一手信源核验数或法务签核标记时立即阻断并零扣费拒答。",
+    "data_completeness_zh": "pr_fact_claim_table 缺失 pr_fact_claim_table.claims_with_primary_source 与 pr_fact_claim_table.legal_signoff_attached。",
+    "abstention_boundaries_zh": "公关事实核验核心列缺失时严禁凭空推断放行结论，本次只读门禁零扣费终止。",
+    "input_snapshot_sha256": "9b22de12c44bef5105a40437d875829d139762ef66ccb70aee597de3dab4e5a4"
+  },
+  "download_files": {
+    "workbook_filename": "202610_missing_input_pr_audit_template.xlsx",
+    "report_filename": "202610_missing_input_pr_audit_abstention_report.md",
+    "result_json_filename": "202610_missing_input_pr_audit_abstention_result.json"
+  }
+}

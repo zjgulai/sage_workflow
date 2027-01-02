@@ -1,0 +1,135 @@
+{
+  "case_id": "case_02_de_lineage_drift_watch_advisory",
+  "description_zh": "德国站及时性轻微跌破门槛且 1 条 ERP 上游断链伴随轻度跨表漂移，输出只读治理建议。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-08",
+    "warehouse_alias": "Nordkante Retail DE",
+    "migration_wave_label": "DE ERP SKU Catalog Sync Watch",
+    "dq_dimension_audit_table": {
+      "file_id": "tbl_dq_c2_de",
+      "format": "csv",
+      "filename": "202608_de_dq_scorecard.csv",
+      "columns": [
+        "dim_rule_id",
+        "dq_dimension",
+        "dim_weight",
+        "total_rows",
+        "failed_rows",
+        "pass_threshold_rate"
+      ],
+      "rows": [
+        {
+          "dim_rule_id": "DQ-DE-2-01",
+          "dq_dimension": "completeness",
+          "dim_weight": "0.2000",
+          "total_rows": 60000,
+          "failed_rows": 190,
+          "pass_threshold_rate": "0.9950"
+        },
+        {
+          "dim_rule_id": "DQ-DE-2-02",
+          "dq_dimension": "uniqueness",
+          "dim_weight": "0.1500",
+          "total_rows": 60000,
+          "failed_rows": 80,
+          "pass_threshold_rate": "0.9980"
+        },
+        {
+          "dim_rule_id": "DQ-DE-2-03",
+          "dq_dimension": "timeliness",
+          "dim_weight": "0.1500",
+          "total_rows": 45000,
+          "failed_rows": 990,
+          "pass_threshold_rate": "0.9900"
+        },
+        {
+          "dim_rule_id": "DQ-DE-2-04",
+          "dq_dimension": "validity",
+          "dim_weight": "0.2000",
+          "total_rows": 60000,
+          "failed_rows": 210,
+          "pass_threshold_rate": "0.9950"
+        },
+        {
+          "dim_rule_id": "DQ-DE-2-05",
+          "dq_dimension": "consistency",
+          "dim_weight": "0.1500",
+          "total_rows": 45000,
+          "failed_rows": 180,
+          "pass_threshold_rate": "0.9940"
+        },
+        {
+          "dim_rule_id": "DQ-DE-2-06",
+          "dq_dimension": "accuracy",
+          "dim_weight": "0.1500",
+          "total_rows": 60000,
+          "failed_rows": 150,
+          "pass_threshold_rate": "0.9950"
+        }
+      ]
+    },
+    "lineage_blast_radius_table": {
+      "file_id": "tbl_lin_c2_de",
+      "format": "csv",
+      "filename": "202608_de_lineage_blast.csv",
+      "columns": [
+        "lineage_edge_id",
+        "upstream_table",
+        "downstream_report",
+        "upstream_broken_flag",
+        "downstream_report_gmv_base",
+        "total_tier0_metrics",
+        "impacted_tier0_metrics"
+      ],
+      "rows": [
+        {
+          "lineage_edge_id": "LIN-DE-201",
+          "upstream_table": "dwd_erp_sku_cost_eu",
+          "downstream_report": "ads_de_unit_economics",
+          "upstream_broken_flag": true,
+          "downstream_report_gmv_base": "276000.00",
+          "total_tier0_metrics": 15,
+          "impacted_tier0_metrics": 3
+        },
+        {
+          "lineage_edge_id": "LIN-DE-202",
+          "upstream_table": "dwd_wms_stock_ledger_eu",
+          "downstream_report": "ads_de_inventory_turn",
+          "upstream_broken_flag": false,
+          "downstream_report_gmv_base": "194000.00",
+          "total_tier0_metrics": 10,
+          "impacted_tier0_metrics": 0
+        }
+      ]
+    },
+    "cross_system_recon_table": {
+      "file_id": "tbl_rec_c2_de",
+      "format": "csv",
+      "filename": "202608_de_cross_recon.csv",
+      "columns": [
+        "recon_id",
+        "domain_entity",
+        "oms_order_sum_base",
+        "wms_ship_sum_base",
+        "max_drift_tolerance_rate"
+      ],
+      "rows": [
+        {
+          "recon_id": "REC-DE-201",
+          "domain_entity": "DE_FBA_PANEU_ORDERS",
+          "oms_order_sum_base": "328000.00",
+          "wms_ship_sum_base": "325200.00",
+          "max_drift_tolerance_rate": "0.0050"
+        },
+        {
+          "recon_id": "REC-DE-202",
+          "domain_entity": "DE_3PL_RETURNS_LEDGER",
+          "oms_order_sum_base": "114500.00",
+          "wms_ship_sum_base": "114280.00",
+          "max_drift_tolerance_rate": "0.0050"
+        }
+      ]
+    }
+  }
+}

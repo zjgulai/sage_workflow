@@ -1,0 +1,81 @@
+{
+  "case_id": "case_03_gb_prohibited_claim_hold_blocked",
+  "description_zh": "英国站跨时区 SLA 跌破 0.8500 且命中 12 条违禁宣称（敞口 1640.00 GBP），触发阻断。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-10",
+    "desk_alias": "ThamesGear UK Presale Desk",
+    "storefront_alias": "ThamesGear UK Store",
+    "presale_routing_sla_table": {
+      "file_id": "tbl_ps_sla_c3",
+      "format": "csv",
+      "filename": "202610_gb_presale_routing_sla.csv",
+      "columns": [
+        "queue_id",
+        "locale_code",
+        "fulfillment_mode",
+        "total_tickets",
+        "tickets_within_tz_sla",
+        "escalated_tickets",
+        "size_spec_prevented_errors",
+        "avg_reverse_rma_cost_base"
+      ],
+      "rows": [
+        {
+          "queue_id": "PQ-GB-01",
+          "locale_code": "en-GB",
+          "fulfillment_mode": "overseas_warehouse",
+          "total_tickets": 320,
+          "tickets_within_tz_sla": 256,
+          "escalated_tickets": 64,
+          "size_spec_prevented_errors": 20,
+          "avg_reverse_rma_cost_base": "22.00"
+        },
+        {
+          "queue_id": "PQ-GB-02",
+          "locale_code": "en-GB",
+          "fulfillment_mode": "direct_parcel_uk_vat",
+          "total_tickets": 180,
+          "tickets_within_tz_sla": 144,
+          "escalated_tickets": 45,
+          "size_spec_prevented_errors": 10,
+          "avg_reverse_rma_cost_base": "26.00"
+        }
+      ]
+    },
+    "presale_reply_guardrail_table": {
+      "file_id": "tbl_ps_rep_c3",
+      "format": "csv",
+      "filename": "202610_gb_presale_reply_audit.csv",
+      "columns": [
+        "audit_id",
+        "locale_code",
+        "claim_category",
+        "audited_replies",
+        "compliant_kb_replies",
+        "prohibited_claim_hits",
+        "avg_order_value_base"
+      ],
+      "rows": [
+        {
+          "audit_id": "PA-GB-01",
+          "locale_code": "en-GB",
+          "claim_category": "infant_skin_safety_claim",
+          "audited_replies": 120,
+          "compliant_kb_replies": 96,
+          "prohibited_claim_hits": 8,
+          "avg_order_value_base": "125.00"
+        },
+        {
+          "audit_id": "PA-GB-02",
+          "locale_code": "en-GB",
+          "claim_category": "ukca_material_and_duty",
+          "audited_replies": 80,
+          "compliant_kb_replies": 70,
+          "prohibited_claim_hits": 4,
+          "avg_order_value_base": "160.00"
+        }
+      ]
+    }
+  }
+}

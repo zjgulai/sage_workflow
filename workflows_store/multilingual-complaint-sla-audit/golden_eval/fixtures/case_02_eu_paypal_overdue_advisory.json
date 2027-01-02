@@ -1,0 +1,78 @@
+{
+  "case_id": "case_02_eu_paypal_overdue_advisory",
+  "description_zh": "欧洲站 1 笔德语 PayPal 客诉超时产生 84.00 EUR 拒付敞口，输出只读补救红线建议。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-10",
+    "desk_alias": "RheinCraft EU Complaint Desk",
+    "storefront_alias": "RheinCraft EU Direct",
+    "complaint_sla_ticket_table": {
+      "file_id": "tbl_cm_sla_c2",
+      "format": "csv",
+      "filename": "202610_eu_complaint_sla.csv",
+      "columns": [
+        "ticket_id",
+        "locale_code",
+        "dispute_channel",
+        "order_value_base",
+        "is_overdue_sla",
+        "escalation_prob_rate",
+        "dispute_fee_base",
+        "policy_tier_cap_base",
+        "expected_retained_clv_base",
+        "max_remedy_clv_ratio"
+      ],
+      "rows": [
+        {
+          "ticket_id": "CM-DE-01",
+          "locale_code": "de-DE",
+          "dispute_channel": "paypal_dispute_queue",
+          "order_value_base": "220.00",
+          "is_overdue_sla": true,
+          "escalation_prob_rate": "0.3000",
+          "dispute_fee_base": "18.00",
+          "policy_tier_cap_base": "90.00",
+          "expected_retained_clv_base": "400.00",
+          "max_remedy_clv_ratio": "0.2000"
+        },
+        {
+          "ticket_id": "CM-DE-02",
+          "locale_code": "fr-FR",
+          "dispute_channel": "amazon_atoz_queue",
+          "order_value_base": "160.00",
+          "is_overdue_sla": false,
+          "escalation_prob_rate": "0.2000",
+          "dispute_fee_base": "20.00",
+          "policy_tier_cap_base": "70.00",
+          "expected_retained_clv_base": "300.00",
+          "max_remedy_clv_ratio": "0.2500"
+        }
+      ]
+    },
+    "fault_attribution_table": {
+      "file_id": "tbl_cm_flt_c2",
+      "format": "csv",
+      "filename": "202610_eu_fault_attribution.csv",
+      "columns": [
+        "fault_id",
+        "fault_owner_code",
+        "attributed_ticket_count",
+        "remedy_cost_base"
+      ],
+      "rows": [
+        {
+          "fault_id": "FL-DE-01",
+          "fault_owner_code": "FACTORY_QUALITY",
+          "attributed_ticket_count": 1,
+          "remedy_cost_base": "72.00"
+        },
+        {
+          "fault_id": "FL-DE-02",
+          "fault_owner_code": "CARRIER_LOGISTICS",
+          "attributed_ticket_count": 1,
+          "remedy_cost_base": "48.00"
+        }
+      ]
+    }
+  }
+}

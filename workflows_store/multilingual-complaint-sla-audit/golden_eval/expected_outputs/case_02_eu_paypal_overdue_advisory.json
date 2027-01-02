@@ -1,0 +1,121 @@
+{
+  "schema_version": "multilingual_complaint_sla_audit.output.v1",
+  "verdict": "COMPLAINT_ESCALATION_ADVISORY",
+  "headline_zh": "2026-10 欧洲站 1 笔德语 PayPal 客诉超时产生拒付风险敞口 84.00 EUR（准时率 0.5000），定责补救 120.00 EUR 仍在红线 150.00 EUR 内，建议人工按红线上限优先安抚止损。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "evaluated_ticket_count": 2,
+      "overdue_sla_ticket_count": 1,
+      "critical_escalation_ticket_count": 0,
+      "on_time_sla_rate": "0.5000",
+      "total_order_value_base": "380.00",
+      "total_chargeback_risk_cost_base": "84.00",
+      "total_recommended_remedy_cap_base": "150.00",
+      "total_attributed_fault_tickets": 2,
+      "total_attributed_remedy_cost_base": "120.00",
+      "fault_share_sum_rate": "1.0000",
+      "remedy_cap_headroom_base": "30.00",
+      "complaint_audit_closure_delta": "0.00"
+    },
+    "remedy_risk_diff_pairs": [
+      {
+        "pair_label_zh": "建议补救红线上限合计 vs 定责分摊补救成本合计",
+        "left_amount": "150.00",
+        "right_amount": "120.00",
+        "delta_amount": "30.00"
+      },
+      {
+        "pair_label_zh": "超时升级拒付风险敞口 vs 建议补救红线上限合计",
+        "left_amount": "84.00",
+        "right_amount": "150.00",
+        "delta_amount": "-66.00"
+      }
+    ],
+    "complaint_sla_rows": [
+      {
+        "ticket_id": "CM-DE-01",
+        "locale_code": "de-DE",
+        "dispute_channel": "paypal_dispute_queue",
+        "order_value_base": "220.00",
+        "is_overdue_sla": true,
+        "escalation_prob_rate": "0.3000",
+        "dispute_fee_base": "18.00",
+        "chargeback_risk_cost_base": "84.00",
+        "policy_tier_cap_base": "90.00",
+        "clv_remedy_ceiling_base": "80.00",
+        "recommended_remedy_cap_base": "80.00",
+        "sla_triage_tier": "SLA_OVERDUE_WATCH",
+        "sla_triage_label_zh": "超时待跟进"
+      },
+      {
+        "ticket_id": "CM-DE-02",
+        "locale_code": "fr-FR",
+        "dispute_channel": "amazon_atoz_queue",
+        "order_value_base": "160.00",
+        "is_overdue_sla": false,
+        "escalation_prob_rate": "0.2000",
+        "dispute_fee_base": "20.00",
+        "chargeback_risk_cost_base": "0.00",
+        "policy_tier_cap_base": "70.00",
+        "clv_remedy_ceiling_base": "75.00",
+        "recommended_remedy_cap_base": "70.00",
+        "sla_triage_tier": "ON_SLA_CONTROLLED",
+        "sla_triage_label_zh": "时效受控"
+      }
+    ],
+    "fault_attribution_rows": [
+      {
+        "fault_id": "FL-DE-01",
+        "fault_owner_code": "FACTORY_QUALITY",
+        "fault_owner_label_zh": "工厂品控缺陷责任",
+        "attributed_ticket_count": 1,
+        "remedy_cost_base": "72.00",
+        "fault_share_rate": "0.6000"
+      },
+      {
+        "fault_id": "FL-DE-02",
+        "fault_owner_code": "CARRIER_LOGISTICS",
+        "fault_owner_label_zh": "尾程物流承运责任",
+        "attributed_ticket_count": 1,
+        "remedy_cost_base": "48.00",
+        "fault_share_rate": "0.4000"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "人工优先跟进 de-DE 超时 PayPal 客诉单，在 80.00 EUR 建议红线内给出换货或部分折让方案以化解 84.00 EUR 拒付风险（无自动退款操作）。",
+        "owner_role_zh": "德语高级客诉专员",
+        "expected_impact_base": "84.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "将工厂品控归因补救 72.00 EUR（占比 0.6000）纳入月度品质复盘与供应商扣款备忘。",
+        "owner_role_zh": "质量与内控复核员",
+        "expected_impact_base": "72.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验多语客诉工单 2 笔（超时 1 笔）、责任归属分摊矩阵 2 类（占比之和 1.0000）",
+    "period_window": "2026-10",
+    "methodology_zh": "按十进制四舍五入核验超时客诉升级 A-to-Z 与拒付风险成本、按责任方归一化拆分补救成本矩阵（占比严格闭合 1.0000），并取政策档位上限与留存 CLV 比例上限之较小值确定只读补救红线。",
+    "data_completeness_zh": "complaint_sla_ticket_table 与 fault_attribution_table 必填列完整，责任分摊与补救红线闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告严格限定为纯只读多语客诉 SLA 分级、定责与补救红线核算（无外部写操作，已剥离提交客户补偿审批动作），不自动发起退款、不提交审批单或不写入外部工单系统。",
+    "input_snapshot_sha256": "f7388f2137776c8dff8d36e41cc2814a05b550ce32861c9e4911fe6ef7cd4d5d"
+  },
+  "download_files": {
+    "workbook_filename": "202610_eu_c2_complaint_sla_audit.xlsx",
+    "report_filename": "202610_eu_c2_complaint_sla_audit_report.md",
+    "result_json_filename": "202610_eu_c2_complaint_sla_audit_result.json"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": "fx_hedge_exposure_landed_cost.output.v1",
+  "verdict": "FX_REPRICING_BUFFER_ADVISORY",
+  "headline_zh": "德国资金池锁汇减损 5321.60 EUR，但 1/2 款 SKU（NH-KETT-22）即期汇率跌破保底毛利临界点触发调价预警，到岸总成本 63510.00 EUR，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "evaluated_exposure_count": 2,
+      "evaluated_repricing_sku_count": 2,
+      "repricing_triggered_sku_count": 1,
+      "evaluated_landed_sku_count": 2,
+      "total_unhedged_fx_pnl_base": "-12320.00",
+      "total_hedged_fx_pnl_base": "-6998.40",
+      "total_hedge_protection_delta_base": "5321.60",
+      "total_exw_cost_base": "45900.00",
+      "total_first_leg_freight_base": "9900.00",
+      "total_customs_duty_base": "4630.00",
+      "total_non_recoverable_vat_base": "1980.00",
+      "total_fx_conversion_spread_base": "1100.00",
+      "total_landed_cost_base": "63510.00",
+      "blended_duty_vat_fx_share_pct": "12.14",
+      "fx_landed_closure_delta": "0.00"
+    },
+    "fx_hedge_diff_pairs": [
+      {
+        "pair_label_zh": "远期锁汇后损益 vs 未锁汇敞口损益",
+        "left_amount": "-6998.40",
+        "right_amount": "-12320.00",
+        "delta_amount": "5321.60"
+      },
+      {
+        "pair_label_zh": "全链路到岸总成本 vs 出厂 EXW 采购总成本",
+        "left_amount": "63510.00",
+        "right_amount": "45900.00",
+        "delta_amount": "17610.00"
+      }
+    ],
+    "fx_exposure_rows": [
+      {
+        "exposure_id": "FX-DE-201",
+        "market_code": "GB",
+        "foreign_currency": "GBP",
+        "net_exposure_ccy": "148000.00",
+        "hedge_ratio": "0.6000",
+        "unhedged_pnl_base": "-5920.00",
+        "hedged_pnl_base": "-3078.40",
+        "hedge_protection_delta_base": "2841.60",
+        "hedge_status_zh": "锁汇保护生效"
+      },
+      {
+        "exposure_id": "FX-DE-202",
+        "market_code": "US",
+        "foreign_currency": "USD",
+        "net_exposure_ccy": "160000.00",
+        "hedge_ratio": "0.5000",
+        "unhedged_pnl_base": "-6400.00",
+        "hedged_pnl_base": "-3920.00",
+        "hedge_protection_delta_base": "2480.00",
+        "hedge_status_zh": "锁汇保护生效"
+      }
+    ],
+    "fx_repricing_rows": [
+      {
+        "reprice_line_id": "RP-DE-201",
+        "sku_code": "NH-GRILL-21",
+        "local_currency": "GBP",
+        "fx_floor_rate": "1.0798",
+        "current_spot_rate": "1.1420",
+        "fx_buffer_rate": "0.0622",
+        "repricing_triggered": false,
+        "repricing_status_zh": "安全缓冲内"
+      },
+      {
+        "reprice_line_id": "RP-DE-202",
+        "sku_code": "NH-KETT-22",
+        "local_currency": "USD",
+        "fx_floor_rate": "0.9468",
+        "current_spot_rate": "0.8950",
+        "fx_buffer_rate": "-0.0518",
+        "repricing_triggered": true,
+        "repricing_status_zh": "触发汇率调价"
+      }
+    ],
+    "landed_cost_rows": [
+      {
+        "cost_line_id": "LC-DE-201",
+        "sku_code": "NH-GRILL-21",
+        "destination_market": "GB",
+        "exw_cost_base": "26500.00",
+        "first_leg_freight_base": "5600.00",
+        "duty_vat_fx_overhead_base": "4210.00",
+        "landed_cost_base": "36310.00",
+        "overhead_share_pct": "11.59"
+      },
+      {
+        "cost_line_id": "LC-DE-202",
+        "sku_code": "NH-KETT-22",
+        "destination_market": "US",
+        "exw_cost_base": "19400.00",
+        "first_leg_freight_base": "4300.00",
+        "duty_vat_fx_overhead_base": "3500.00",
+        "landed_cost_base": "27200.00",
+        "overhead_share_pct": "12.87"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "针对跌破保底汇率阈值的 NH-KETT-22 输出只读美站售价上调测算清单，并评估将 USD 锁汇比例由 50% 提升至 75%。",
+        "owner_role_zh": "欧洲定价与资金专员",
+        "expected_impact_base": "5321.60"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验多币种敞口 2 项，汇率调价监控 SKU 2 款（触发调价 1 款），到岸成本链路 2 款",
+    "period_window": "2026-08",
+    "methodology_zh": "基于十进制四舍五入精确核算多币种应收应付净敞口、远期锁汇对冲保护差额、保底毛利汇率调价临界点与 EXW/头程/关税/VAT/换汇点差到岸总成本。",
+    "data_completeness_zh": "fx_exposure_hedge_table、fx_repricing_threshold_table 与 landed_cost_stack_table 必填列齐全，汇兑成本闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读多币种汇率敞口、锁汇对冲与到岸成本核算底稿（无外部写操作），不自动发起银行锁汇交易亦不自动调整站内售价。",
+    "input_snapshot_sha256": "f9873326aef0df7ff7444f0eb916682301dc6ff69077ada7c2af00df91e6b86e"
+  },
+  "download_files": {
+    "workbook_filename": "202608_de_c2_fx_hedge_landed_cost.xlsx",
+    "report_filename": "202608_de_c2_fx_hedge_landed_cost_report.md",
+    "result_json_filename": "202608_de_c2_fx_hedge_landed_cost_result.json"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "retail-internal-control-audit",
+  "sample_id": "DEMO-ST-944-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "完全合成的公开试跑样本，与评测夹具数值、标识符与行指纹严格隔离。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "entity_group_alias": "DemoAudit US Trial Entity",
+    "audit_contact_alias": "demo-audit@example.com",
+    "materiality_threshold_base": "27350.00",
+    "control_sampling_table": {
+      "file_id": "DEMO-FILE-IC-CTRL-01",
+      "format": "csv",
+      "filename": "demo_202612_us_control_sampling.csv",
+      "columns": [
+        "control_id",
+        "process_domain",
+        "tested_samples",
+        "failed_samples",
+        "precision_allowance",
+        "tolerable_deviation_rate",
+        "potential_financial_exposure_base",
+        "remediation_age_days"
+      ],
+      "rows": [
+        {
+          "control_id": "DEMO-CTRL-01",
+          "process_domain": "procurement_three_way_match",
+          "tested_samples": 45,
+          "failed_samples": 1,
+          "precision_allowance": "0.0220",
+          "tolerable_deviation_rate": "0.0500",
+          "potential_financial_exposure_base": "3125.00",
+          "remediation_age_days": 22
+        },
+        {
+          "control_id": "DEMO-CTRL-02",
+          "process_domain": "treasury_payment_dual_sign",
+          "tested_samples": 35,
+          "failed_samples": 0,
+          "precision_allowance": "0.0210",
+          "tolerable_deviation_rate": "0.0450",
+          "potential_financial_exposure_base": "0.00",
+          "remediation_age_days": 0
+        }
+      ]
+    },
+    "procurement_sod_table": {
+      "file_id": "DEMO-FILE-IC-SOD-01",
+      "format": "csv",
+      "filename": "demo_202612_us_procurement_sod.csv",
+      "columns": [
+        "tx_id",
+        "entity_code",
+        "creator_actor_id",
+        "approver_actor_id",
+        "payer_actor_id",
+        "po_qty",
+        "po_unit_price_base",
+        "grn_qty",
+        "invoice_amt_base"
+      ],
+      "rows": [
+        {
+          "tx_id": "DEMO-TXN-01",
+          "entity_code": "DEMO-ENT-US",
+          "creator_actor_id": "DEMO-USR-REQ-01",
+          "approver_actor_id": "DEMO-USR-APR-02",
+          "payer_actor_id": "DEMO-USR-PAY-03",
+          "po_qty": 220,
+          "po_unit_price_base": "51.50",
+          "grn_qty": 220,
+          "invoice_amt_base": "11330.00"
+        },
+        {
+          "tx_id": "DEMO-TXN-02",
+          "entity_code": "DEMO-ENT-US",
+          "creator_actor_id": "DEMO-USR-REQ-04",
+          "approver_actor_id": "DEMO-USR-APR-05",
+          "payer_actor_id": "DEMO-USR-PAY-06",
+          "po_qty": 180,
+          "po_unit_price_base": "68.25",
+          "grn_qty": 180,
+          "invoice_amt_base": "12285.00"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "retail_internal_control_audit.output.v1",
+    "verdict": "INTERNAL_CONTROL_EFFECTIVE",
+    "headline_zh": "公开试跑样例：2026-12 美国试跑实体 2 项关键控制误差上限均低于可容忍率且无重大/重要缺陷，2 笔采购三单匹配与 SoD 全部通过，闭合尾差 0.00。",
+    "status_tone": "positive",
+    "severity_grade": "NONE",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_control_count": 2,
+        "material_weakness_count": 0,
+        "significant_deficiency_count": 0,
+        "total_tested_samples": 80,
+        "total_failed_samples": 1,
+        "blended_deviation_rate": "0.0125",
+        "evaluated_tx_count": 2,
+        "sod_violation_count": 0,
+        "total_po_amount_base": "23615.00",
+        "total_invoice_amount_base": "23615.00",
+        "total_match_variance_base": "0.00",
+        "total_potential_exposure_base": "3125.00",
+        "total_audit_risk_exposure_base": "3125.00",
+        "ic_audit_closure_delta": "0.00"
+      },
+      "ic_audit_diff_pairs": [
+        {
+          "pair_label_zh": "采购发票入账总额 vs 采购订单核定总额（发票偏差）",
+          "left_amount": "23615.00",
+          "right_amount": "23615.00",
+          "delta_amount": "0.00"
+        },
+        {
+          "pair_label_zh": "控制测试潜在财务敞口合计 vs 本期审计重要性阈值",
+          "left_amount": "3125.00",
+          "right_amount": "27350.00",
+          "delta_amount": "-24225.00"
+        }
+      ],
+      "control_test_rows": [
+        {
+          "control_id": "DEMO-CTRL-01",
+          "process_domain": "procurement_three_way_match",
+          "tested_samples": 45,
+          "failed_samples": 1,
+          "deviation_rate": "0.0222",
+          "upper_error_limit": "0.0442",
+          "tolerable_deviation_rate": "0.0500",
+          "potential_financial_exposure_base": "3125.00",
+          "remediation_age_days": 22,
+          "material_weakness": false,
+          "control_effective": true,
+          "deficiency_grade": "EFFECTIVE",
+          "deficiency_grade_zh": "控制有效"
+        },
+        {
+          "control_id": "DEMO-CTRL-02",
+          "process_domain": "treasury_payment_dual_sign",
+          "tested_samples": 35,
+          "failed_samples": 0,
+          "deviation_rate": "0.0000",
+          "upper_error_limit": "0.0210",
+          "tolerable_deviation_rate": "0.0450",
+          "potential_financial_exposure_base": "0.00",
+          "remediation_age_days": 0,
+          "material_weakness": false,
+          "control_effective": true,
+          "deficiency_grade": "EFFECTIVE",
+          "deficiency_grade_zh": "控制有效"
+        }
+      ],
+      "procurement_sod_rows": [
+        {
+          "tx_id": "DEMO-TXN-01",
+          "entity_code": "DEMO-ENT-US",
+          "po_amount_base": "11330.00",
+          "grn_amount_base": "11330.00",
+          "invoice_amt_base": "11330.00",
+          "match_variance_base": "0.00",
+          "qty_variance": 0,
+          "sod_violation": false,
+          "tx_audit_status": "PASS",
+          "tx_audit_status_zh": "三单匹配与职责分离通过"
+        },
+        {
+          "tx_id": "DEMO-TXN-02",
+          "entity_code": "DEMO-ENT-US",
+          "po_amount_base": "12285.00",
+          "grn_amount_base": "12285.00",
+          "invoice_amt_base": "12285.00",
+          "match_variance_base": "0.00",
+          "qty_variance": 0,
+          "sod_violation": false,
+          "tx_audit_status": "PASS",
+          "tx_audit_status_zh": "三单匹配与职责分离通过"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P2",
+          "summary_zh": "DEMO-CTRL-01 检出 1 笔低额单点偏差且误差上限仍在可容忍阈值内，建议人工复核单据归档完整性。",
+          "owner_role_zh": "内控测试专员",
+          "expected_impact_base": "3125.00"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "测试关键内控点 2 项（抽样 80 笔、异常 1 笔），核验采购三单与职责分离交易 2 笔",
+      "period_window": "2026-12",
+      "methodology_zh": "依据 COSO 与 SOX 属性抽样规范计算偏差率与误差上限，核验采购订单、入库单与发票三单匹配金额/数量偏差及创建-审批-付款职责分离（SoD）冲突，并对照重要性阈值定级重大缺陷。",
+      "data_completeness_zh": "control_sampling_table 与 procurement_sod_table 必填列完整，内控敞口与三单匹配偏差闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告严格限定为纯只读内控抽样测试与反舞弊缺陷审计底稿（无外部写操作），不自动冻结账户、不更改 ERP 审批权限矩阵或发起人事处置。",
+      "input_snapshot_sha256": "b7ccf38ca31b38584b275606629f2ce6f53f8586cc5c52e6fb6d4a063ce130b6"
+    },
+    "download_files": {
+      "workbook_filename": "202612_demo_st944_01_ic_audit_workpaper.xlsx",
+      "report_filename": "202612_demo_st944_01_ic_audit_report.md",
+      "result_json_filename": "202612_demo_st944_01_ic_audit_result.json"
+    }
+  }
+}

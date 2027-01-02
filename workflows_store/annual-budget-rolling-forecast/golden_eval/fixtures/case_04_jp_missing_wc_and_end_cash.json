@@ -1,0 +1,93 @@
+{
+  "case_id": "case_04_jp_missing_wc_and_end_cash",
+  "description_zh": "负向门禁样例：budget_three_statement_table 缺失 delta_wc_base 与 end_cash_base，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-10",
+    "group_alias": "KantoPeak Retail KK",
+    "budget_cycle_label": "FY2026 JP Missing Cash Bridge Check",
+    "budget_three_statement_table": {
+      "file_id": "tbl_bs_c4_missing",
+      "format": "csv",
+      "filename": "202610_jp_three_statement_incomplete.csv",
+      "columns": [
+        "entity_line_id",
+        "market_code",
+        "entity_code",
+        "net_revenue_base",
+        "cogs_base",
+        "fulfillment_base",
+        "marketing_base",
+        "opex_base",
+        "capex_base",
+        "tax_paid_base",
+        "beg_cash_base"
+      ],
+      "rows": [
+        {
+          "entity_line_id": "ENT-JP-401",
+          "market_code": "JP",
+          "entity_code": "KP-JP-AMZ",
+          "net_revenue_base": "52000000.00",
+          "cogs_base": "21800000.00",
+          "fulfillment_base": "7100000.00",
+          "marketing_base": "6800000.00",
+          "opex_base": "5400000.00",
+          "capex_base": "1600000.00",
+          "tax_paid_base": "2100000.00",
+          "beg_cash_base": "14200000.00"
+        }
+      ]
+    },
+    "rolling_forecast_period_table": {
+      "file_id": "tbl_rf_c4",
+      "format": "csv",
+      "filename": "202610_jp_rolling_forecast.csv",
+      "columns": [
+        "period_line_id",
+        "market_code",
+        "period_code",
+        "period_status",
+        "fy_budget_base",
+        "actual_rev_base",
+        "togo_forecast_base"
+      ],
+      "rows": [
+        {
+          "period_line_id": "PER-JP-401",
+          "market_code": "JP",
+          "period_code": "2026-Q1",
+          "period_status": "CLOSED",
+          "fy_budget_base": "13000000.00",
+          "actual_rev_base": "13400000.00",
+          "togo_forecast_base": "0.00"
+        }
+      ]
+    },
+    "assumption_shock_table": {
+      "file_id": "tbl_shk_c4",
+      "format": "csv",
+      "filename": "202610_jp_stress_matrix.csv",
+      "columns": [
+        "scenario_id",
+        "scenario_name_zh",
+        "base_ebit_base",
+        "delta_gmv_base",
+        "cm_rate",
+        "delta_freight_cost_base",
+        "delta_ad_spend_base"
+      ],
+      "rows": [
+        {
+          "scenario_id": "STRESS-JP-401",
+          "scenario_name_zh": "日本站运费微调情景",
+          "base_ebit_base": "9800000.00",
+          "delta_gmv_base": "1500000.00",
+          "cm_rate": "0.4000",
+          "delta_freight_cost_base": "420000.00",
+          "delta_ad_spend_base": "310000.00"
+        }
+      ]
+    }
+  }
+}

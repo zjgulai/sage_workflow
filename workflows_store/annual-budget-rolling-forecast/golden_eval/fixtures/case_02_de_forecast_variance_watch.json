@@ -1,0 +1,148 @@
+{
+  "case_id": "case_02_de_forecast_variance_watch",
+  "description_zh": "德国集团三表勾稽闭合但滚动预测低于年度预算，触发预算偏差预警。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-08",
+    "group_alias": "RheinBridge Commerce GmbH",
+    "budget_cycle_label": "FY2026 Q3 DE Rolling Forecast Watch",
+    "budget_three_statement_table": {
+      "file_id": "tbl_bs_c2",
+      "format": "csv",
+      "filename": "202608_de_three_statement.csv",
+      "columns": [
+        "entity_line_id",
+        "market_code",
+        "entity_code",
+        "net_revenue_base",
+        "cogs_base",
+        "fulfillment_base",
+        "marketing_base",
+        "opex_base",
+        "delta_wc_base",
+        "capex_base",
+        "tax_paid_base",
+        "beg_cash_base",
+        "end_cash_base"
+      ],
+      "rows": [
+        {
+          "entity_line_id": "ENT-DE-201",
+          "market_code": "DE",
+          "entity_code": "RB-DE-AMZ",
+          "net_revenue_base": "390000.00",
+          "cogs_base": "163800.00",
+          "fulfillment_base": "54600.00",
+          "marketing_base": "50700.00",
+          "opex_base": "42900.00",
+          "delta_wc_base": "14600.00",
+          "capex_base": "11400.00",
+          "tax_paid_base": "15200.00",
+          "beg_cash_base": "112000.00",
+          "end_cash_base": "148800.00"
+        },
+        {
+          "entity_line_id": "ENT-DE-202",
+          "market_code": "DE",
+          "entity_code": "RB-DE-DTC",
+          "net_revenue_base": "210000.00",
+          "cogs_base": "86100.00",
+          "fulfillment_base": "27300.00",
+          "marketing_base": "29400.00",
+          "opex_base": "25200.00",
+          "delta_wc_base": "7400.00",
+          "capex_base": "5600.00",
+          "tax_paid_base": "8100.00",
+          "beg_cash_base": "64000.00",
+          "end_cash_base": "84900.00"
+        }
+      ]
+    },
+    "rolling_forecast_period_table": {
+      "file_id": "tbl_rf_c2",
+      "format": "csv",
+      "filename": "202608_de_rolling_forecast.csv",
+      "columns": [
+        "period_line_id",
+        "market_code",
+        "period_code",
+        "period_status",
+        "fy_budget_base",
+        "actual_rev_base",
+        "togo_forecast_base"
+      ],
+      "rows": [
+        {
+          "period_line_id": "PER-DE-201",
+          "market_code": "DE",
+          "period_code": "2026-Q1",
+          "period_status": "CLOSED",
+          "fy_budget_base": "145000.00",
+          "actual_rev_base": "139200.00",
+          "togo_forecast_base": "0.00"
+        },
+        {
+          "period_line_id": "PER-DE-202",
+          "market_code": "DE",
+          "period_code": "2026-Q2",
+          "period_status": "CLOSED",
+          "fy_budget_base": "150000.00",
+          "actual_rev_base": "143800.00",
+          "togo_forecast_base": "0.00"
+        },
+        {
+          "period_line_id": "PER-DE-203",
+          "market_code": "DE",
+          "period_code": "2026-Q3",
+          "period_status": "OPEN",
+          "fy_budget_base": "152000.00",
+          "actual_rev_base": "0.00",
+          "togo_forecast_base": "146500.00"
+        },
+        {
+          "period_line_id": "PER-DE-204",
+          "market_code": "DE",
+          "period_code": "2026-Q4",
+          "period_status": "OPEN",
+          "fy_budget_base": "153000.00",
+          "actual_rev_base": "0.00",
+          "togo_forecast_base": "149100.00"
+        }
+      ]
+    },
+    "assumption_shock_table": {
+      "file_id": "tbl_shk_c2",
+      "format": "csv",
+      "filename": "202608_de_stress_matrix.csv",
+      "columns": [
+        "scenario_id",
+        "scenario_name_zh",
+        "base_ebit_base",
+        "delta_gmv_base",
+        "cm_rate",
+        "delta_freight_cost_base",
+        "delta_ad_spend_base"
+      ],
+      "rows": [
+        {
+          "scenario_id": "STRESS-DE-201",
+          "scenario_name_zh": "欧洲消费需求放缓情景",
+          "base_ebit_base": "92000.00",
+          "delta_gmv_base": "-45000.00",
+          "cm_rate": "0.3800",
+          "delta_freight_cost_base": "8500.00",
+          "delta_ad_spend_base": "6200.00"
+        },
+        {
+          "scenario_id": "STRESS-DE-202",
+          "scenario_name_zh": "促销提频叠加广告通胀情景",
+          "base_ebit_base": "92000.00",
+          "delta_gmv_base": "22000.00",
+          "cm_rate": "0.3800",
+          "delta_freight_cost_base": "3100.00",
+          "delta_ad_spend_base": "14800.00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": "fx_hedge_exposure_landed_cost.output.v1",
+  "verdict": "FX_HEDGE_PROTECTED_ON_TARGET",
+  "headline_zh": "美国资金池 EUR/GBP 远期锁汇产生 7719.00 USD 对冲保护，2 款 SKU 均处于汇率安全缓冲内（0 款触发调价），到岸总成本 55150.00 USD，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "evaluated_exposure_count": 2,
+      "evaluated_repricing_sku_count": 2,
+      "repricing_triggered_sku_count": 0,
+      "evaluated_landed_sku_count": 2,
+      "total_unhedged_fx_pnl_base": "-12000.00",
+      "total_hedged_fx_pnl_base": "-4281.00",
+      "total_hedge_protection_delta_base": "7719.00",
+      "total_exw_cost_base": "40600.00",
+      "total_first_leg_freight_base": "8950.00",
+      "total_customs_duty_base": "3370.00",
+      "total_non_recoverable_vat_base": "1420.00",
+      "total_fx_conversion_spread_base": "810.00",
+      "total_landed_cost_base": "55150.00",
+      "blended_duty_vat_fx_share_pct": "10.15",
+      "fx_landed_closure_delta": "0.00"
+    },
+    "fx_hedge_diff_pairs": [
+      {
+        "pair_label_zh": "远期锁汇后损益 vs 未锁汇敞口损益",
+        "left_amount": "-4281.00",
+        "right_amount": "-12000.00",
+        "delta_amount": "7719.00"
+      },
+      {
+        "pair_label_zh": "全链路到岸总成本 vs 出厂 EXW 采购总成本",
+        "left_amount": "55150.00",
+        "right_amount": "40600.00",
+        "delta_amount": "14550.00"
+      }
+    ],
+    "fx_exposure_rows": [
+      {
+        "exposure_id": "FX-US-101",
+        "market_code": "DE",
+        "foreign_currency": "EUR",
+        "net_exposure_ccy": "180000.00",
+        "hedge_ratio": "0.7500",
+        "unhedged_pnl_base": "-7200.00",
+        "hedged_pnl_base": "-2745.00",
+        "hedge_protection_delta_base": "4455.00",
+        "hedge_status_zh": "锁汇保护生效"
+      },
+      {
+        "exposure_id": "FX-US-102",
+        "market_code": "GB",
+        "foreign_currency": "GBP",
+        "net_exposure_ccy": "120000.00",
+        "hedge_ratio": "0.8000",
+        "unhedged_pnl_base": "-4800.00",
+        "hedged_pnl_base": "-1536.00",
+        "hedge_protection_delta_base": "3264.00",
+        "hedge_status_zh": "锁汇保护生效"
+      }
+    ],
+    "fx_repricing_rows": [
+      {
+        "reprice_line_id": "RP-US-101",
+        "sku_code": "MT-AIR-11",
+        "local_currency": "EUR",
+        "fx_floor_rate": "0.8343",
+        "current_spot_rate": "1.0650",
+        "fx_buffer_rate": "0.2307",
+        "repricing_triggered": false,
+        "repricing_status_zh": "安全缓冲内"
+      },
+      {
+        "reprice_line_id": "RP-US-102",
+        "sku_code": "MT-LAMP-12",
+        "local_currency": "GBP",
+        "fx_floor_rate": "1.0962",
+        "current_spot_rate": "1.2450",
+        "fx_buffer_rate": "0.1488",
+        "repricing_triggered": false,
+        "repricing_status_zh": "安全缓冲内"
+      }
+    ],
+    "landed_cost_rows": [
+      {
+        "cost_line_id": "LC-US-101",
+        "sku_code": "MT-AIR-11",
+        "destination_market": "DE",
+        "exw_cost_base": "18200.00",
+        "first_leg_freight_base": "4100.00",
+        "duty_vat_fx_overhead_base": "2500.00",
+        "landed_cost_base": "24800.00",
+        "overhead_share_pct": "10.08"
+      },
+      {
+        "cost_line_id": "LC-US-102",
+        "sku_code": "MT-LAMP-12",
+        "destination_market": "GB",
+        "exw_cost_base": "22400.00",
+        "first_leg_freight_base": "4850.00",
+        "duty_vat_fx_overhead_base": "3100.00",
+        "landed_cost_base": "30350.00",
+        "overhead_share_pct": "10.21"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "维持 EUR 75% 与 GBP 80% 远期锁汇覆盖纪律，持续监控税费汇差占比（当前 10.15%）。",
+        "owner_role_zh": "税务与跨境资金负责人",
+        "expected_impact_base": "7719.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验多币种敞口 2 项，汇率调价监控 SKU 2 款（触发调价 0 款），到岸成本链路 2 款",
+    "period_window": "2026-07",
+    "methodology_zh": "基于十进制四舍五入精确核算多币种应收应付净敞口、远期锁汇对冲保护差额、保底毛利汇率调价临界点与 EXW/头程/关税/VAT/换汇点差到岸总成本。",
+    "data_completeness_zh": "fx_exposure_hedge_table、fx_repricing_threshold_table 与 landed_cost_stack_table 必填列齐全，汇兑成本闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读多币种汇率敞口、锁汇对冲与到岸成本核算底稿（无外部写操作），不自动发起银行锁汇交易亦不自动调整站内售价。",
+    "input_snapshot_sha256": "ed06aff62b0528c5127dce49759b88cc075c29512029d03658e4dba9b40b15c7"
+  },
+  "download_files": {
+    "workbook_filename": "202607_us_c1_fx_hedge_landed_cost.xlsx",
+    "report_filename": "202607_us_c1_fx_hedge_landed_cost_report.md",
+    "result_json_filename": "202607_us_c1_fx_hedge_landed_cost_result.json"
+  }
+}

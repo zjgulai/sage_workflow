@@ -1,0 +1,200 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "multilingual-complaint-sla-audit",
+  "sample_id": "DEMO-ST-946-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "完全合成的公开试跑样本，与评测夹具数值、标识符与行指纹严格隔离。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "desk_alias": "DemoCare US Trial Complaint Desk",
+    "storefront_alias": "DemoCare US Store",
+    "complaint_sla_ticket_table": {
+      "file_id": "DEMO-FILE-CM-SLA-01",
+      "format": "csv",
+      "filename": "demo_202612_us_complaint_sla.csv",
+      "columns": [
+        "ticket_id",
+        "locale_code",
+        "dispute_channel",
+        "order_value_base",
+        "is_overdue_sla",
+        "escalation_prob_rate",
+        "dispute_fee_base",
+        "policy_tier_cap_base",
+        "expected_retained_clv_base",
+        "max_remedy_clv_ratio"
+      ],
+      "rows": [
+        {
+          "ticket_id": "DEMO-CM-01",
+          "locale_code": "en-US",
+          "dispute_channel": "shopify_support_queue",
+          "order_value_base": "195.00",
+          "is_overdue_sla": false,
+          "escalation_prob_rate": "0.1200",
+          "dispute_fee_base": "16.00",
+          "policy_tier_cap_base": "64.00",
+          "expected_retained_clv_base": "355.00",
+          "max_remedy_clv_ratio": "0.2000"
+        },
+        {
+          "ticket_id": "DEMO-CM-02",
+          "locale_code": "fr-CA",
+          "dispute_channel": "amazon_atoz_queue",
+          "order_value_base": "165.00",
+          "is_overdue_sla": false,
+          "escalation_prob_rate": "0.1400",
+          "dispute_fee_base": "18.00",
+          "policy_tier_cap_base": "58.00",
+          "expected_retained_clv_base": "275.00",
+          "max_remedy_clv_ratio": "0.2000"
+        }
+      ]
+    },
+    "fault_attribution_table": {
+      "file_id": "DEMO-FILE-CM-FLT-01",
+      "format": "csv",
+      "filename": "demo_202612_us_fault_attribution.csv",
+      "columns": [
+        "fault_id",
+        "fault_owner_code",
+        "attributed_ticket_count",
+        "remedy_cost_base"
+      ],
+      "rows": [
+        {
+          "fault_id": "DEMO-FL-01",
+          "fault_owner_code": "CARRIER_LOGISTICS",
+          "attributed_ticket_count": 1,
+          "remedy_cost_base": "55.00"
+        },
+        {
+          "fault_id": "DEMO-FL-02",
+          "fault_owner_code": "FACTORY_QUALITY",
+          "attributed_ticket_count": 1,
+          "remedy_cost_base": "45.00"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "multilingual_complaint_sla_audit.output.v1",
+    "verdict": "COMPLAINT_SLA_CONTROLLED",
+    "headline_zh": "公开试跑样例：2026-12 北美双语 2 笔客诉均在 SLA 时限内闭环（零拒付风险敞口），定责补救 100.00 USD 低于建议红线 119.00 USD（余量 19.00 USD），责任占比闭合 1.0000。",
+    "status_tone": "positive",
+    "severity_grade": "NONE",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_ticket_count": 2,
+        "overdue_sla_ticket_count": 0,
+        "critical_escalation_ticket_count": 0,
+        "on_time_sla_rate": "1.0000",
+        "total_order_value_base": "360.00",
+        "total_chargeback_risk_cost_base": "0.00",
+        "total_recommended_remedy_cap_base": "119.00",
+        "total_attributed_fault_tickets": 2,
+        "total_attributed_remedy_cost_base": "100.00",
+        "fault_share_sum_rate": "1.0000",
+        "remedy_cap_headroom_base": "19.00",
+        "complaint_audit_closure_delta": "0.00"
+      },
+      "remedy_risk_diff_pairs": [
+        {
+          "pair_label_zh": "建议补救红线上限合计 vs 定责分摊补救成本合计",
+          "left_amount": "119.00",
+          "right_amount": "100.00",
+          "delta_amount": "19.00"
+        },
+        {
+          "pair_label_zh": "超时升级拒付风险敞口 vs 建议补救红线上限合计",
+          "left_amount": "0.00",
+          "right_amount": "119.00",
+          "delta_amount": "-119.00"
+        }
+      ],
+      "complaint_sla_rows": [
+        {
+          "ticket_id": "DEMO-CM-01",
+          "locale_code": "en-US",
+          "dispute_channel": "shopify_support_queue",
+          "order_value_base": "195.00",
+          "is_overdue_sla": false,
+          "escalation_prob_rate": "0.1200",
+          "dispute_fee_base": "16.00",
+          "chargeback_risk_cost_base": "0.00",
+          "policy_tier_cap_base": "64.00",
+          "clv_remedy_ceiling_base": "71.00",
+          "recommended_remedy_cap_base": "64.00",
+          "sla_triage_tier": "ON_SLA_CONTROLLED",
+          "sla_triage_label_zh": "时效受控"
+        },
+        {
+          "ticket_id": "DEMO-CM-02",
+          "locale_code": "fr-CA",
+          "dispute_channel": "amazon_atoz_queue",
+          "order_value_base": "165.00",
+          "is_overdue_sla": false,
+          "escalation_prob_rate": "0.1400",
+          "dispute_fee_base": "18.00",
+          "chargeback_risk_cost_base": "0.00",
+          "policy_tier_cap_base": "58.00",
+          "clv_remedy_ceiling_base": "55.00",
+          "recommended_remedy_cap_base": "55.00",
+          "sla_triage_tier": "ON_SLA_CONTROLLED",
+          "sla_triage_label_zh": "时效受控"
+        }
+      ],
+      "fault_attribution_rows": [
+        {
+          "fault_id": "DEMO-FL-01",
+          "fault_owner_code": "CARRIER_LOGISTICS",
+          "fault_owner_label_zh": "尾程物流承运责任",
+          "attributed_ticket_count": 1,
+          "remedy_cost_base": "55.00",
+          "fault_share_rate": "0.5500"
+        },
+        {
+          "fault_id": "DEMO-FL-02",
+          "fault_owner_code": "FACTORY_QUALITY",
+          "fault_owner_label_zh": "工厂品控缺陷责任",
+          "attributed_ticket_count": 1,
+          "remedy_cost_base": "45.00",
+          "fault_share_rate": "0.4500"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P2",
+          "summary_zh": "北美试跑客诉工单时效与红线均受控，建议将物流与工厂责任占比（0.5500 / 0.4500）归档至只读月度复盘底稿。",
+          "owner_role_zh": "售后客诉专员",
+          "expected_impact_base": "55.00"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "核验多语客诉工单 2 笔（超时 0 笔）、责任归属分摊矩阵 2 类（占比之和 1.0000）",
+      "period_window": "2026-12",
+      "methodology_zh": "按十进制四舍五入核验超时客诉升级 A-to-Z 与拒付风险成本、按责任方归一化拆分补救成本矩阵（占比严格闭合 1.0000），并取政策档位上限与留存 CLV 比例上限之较小值确定只读补救红线。",
+      "data_completeness_zh": "complaint_sla_ticket_table 与 fault_attribution_table 必填列完整，责任分摊与补救红线闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告严格限定为纯只读多语客诉 SLA 分级、定责与补救红线核算（无外部写操作，已剥离提交客户补偿审批动作），不自动发起退款、不提交审批单或不写入外部工单系统。",
+      "input_snapshot_sha256": "2e2f89dce2f0b4e7dc4604132de937396016e3d090060081f38eeb99aa7a817e"
+    },
+    "download_files": {
+      "workbook_filename": "202612_demo_st946_01_complaint_sla_audit.xlsx",
+      "report_filename": "202612_demo_st946_01_complaint_sla_audit_report.md",
+      "result_json_filename": "202612_demo_st946_01_complaint_sla_audit_result.json"
+    }
+  }
+}

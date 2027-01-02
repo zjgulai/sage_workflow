@@ -1,0 +1,89 @@
+{
+  "case_id": "case_04_jp_missing_forward_and_hedge_ratio",
+  "description_zh": "负向门禁样例：fx_exposure_hedge_table 缺失 forward_rate 与 hedge_ratio，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-10",
+    "treasury_alias": "PacificWave Treasury KK",
+    "fx_cycle_label": "FY2026 Oct JPY Missing Hedge Terms Gate",
+    "fx_exposure_hedge_table": {
+      "file_id": "tbl_fx_c4_missing",
+      "format": "csv",
+      "filename": "202610_jp_fx_exposure_incomplete.csv",
+      "columns": [
+        "exposure_id",
+        "market_code",
+        "foreign_currency",
+        "receivables_ccy",
+        "payables_ccy",
+        "spot_t0_rate",
+        "spot_t1_rate"
+      ],
+      "rows": [
+        {
+          "exposure_id": "FX-JP-401",
+          "market_code": "US",
+          "foreign_currency": "USD",
+          "receivables_ccy": "125000.00",
+          "payables_ccy": "30000.00",
+          "spot_t0_rate": "152.4000",
+          "spot_t1_rate": "147.8000"
+        }
+      ]
+    },
+    "fx_repricing_threshold_table": {
+      "file_id": "tbl_rp_c4",
+      "format": "csv",
+      "filename": "202610_jp_fx_repricing.csv",
+      "columns": [
+        "reprice_line_id",
+        "sku_code",
+        "local_currency",
+        "home_landed_cost_base",
+        "local_net_price",
+        "target_margin_floor",
+        "platform_fee_rate",
+        "current_spot_rate"
+      ],
+      "rows": [
+        {
+          "reprice_line_id": "RP-JP-401",
+          "sku_code": "PW-MAT-41",
+          "local_currency": "USD",
+          "home_landed_cost_base": "3850.00",
+          "local_net_price": "48.00",
+          "target_margin_floor": "0.2400",
+          "platform_fee_rate": "0.1500",
+          "current_spot_rate": "147.8000"
+        }
+      ]
+    },
+    "landed_cost_stack_table": {
+      "file_id": "tbl_lc_c4",
+      "format": "csv",
+      "filename": "202610_jp_landed_cost.csv",
+      "columns": [
+        "cost_line_id",
+        "sku_code",
+        "destination_market",
+        "exw_cost_base",
+        "first_leg_freight_base",
+        "customs_duty_base",
+        "non_recoverable_vat_base",
+        "fx_conversion_spread_base"
+      ],
+      "rows": [
+        {
+          "cost_line_id": "LC-JP-401",
+          "sku_code": "PW-MAT-41",
+          "destination_market": "US",
+          "exw_cost_base": "2400000.00",
+          "first_leg_freight_base": "510000.00",
+          "customs_duty_base": "265000.00",
+          "non_recoverable_vat_base": "118000.00",
+          "fx_conversion_spread_base": "87000.00"
+        }
+      ]
+    }
+  }
+}

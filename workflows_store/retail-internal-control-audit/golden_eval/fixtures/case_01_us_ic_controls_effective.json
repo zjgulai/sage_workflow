@@ -1,0 +1,88 @@
+{
+  "case_id": "case_01_us_ic_controls_effective",
+  "description_zh": "美国实体 2 项关键控制 90 笔抽样零偏差，采购三单匹配与 SoD 全部通过。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "entity_group_alias": "Vertex US Commerce Entity",
+    "audit_contact_alias": "audit-us@example.com",
+    "materiality_threshold_base": "25000.00",
+    "control_sampling_table": {
+      "file_id": "tbl_ic_ctrl_c1",
+      "format": "csv",
+      "filename": "202610_us_control_sampling.csv",
+      "columns": [
+        "control_id",
+        "process_domain",
+        "tested_samples",
+        "failed_samples",
+        "precision_allowance",
+        "tolerable_deviation_rate",
+        "potential_financial_exposure_base",
+        "remediation_age_days"
+      ],
+      "rows": [
+        {
+          "control_id": "CTRL-US-P2P-01",
+          "process_domain": "procurement_three_way_match",
+          "tested_samples": 40,
+          "failed_samples": 0,
+          "precision_allowance": "0.0250",
+          "tolerable_deviation_rate": "0.0500",
+          "potential_financial_exposure_base": "0.00",
+          "remediation_age_days": 0
+        },
+        {
+          "control_id": "CTRL-US-PRC-02",
+          "process_domain": "promo_price_override_approval",
+          "tested_samples": 50,
+          "failed_samples": 0,
+          "precision_allowance": "0.0200",
+          "tolerable_deviation_rate": "0.0400",
+          "potential_financial_exposure_base": "0.00",
+          "remediation_age_days": 0
+        }
+      ]
+    },
+    "procurement_sod_table": {
+      "file_id": "tbl_ic_sod_c1",
+      "format": "csv",
+      "filename": "202610_us_procurement_sod.csv",
+      "columns": [
+        "tx_id",
+        "entity_code",
+        "creator_actor_id",
+        "approver_actor_id",
+        "payer_actor_id",
+        "po_qty",
+        "po_unit_price_base",
+        "grn_qty",
+        "invoice_amt_base"
+      ],
+      "rows": [
+        {
+          "tx_id": "TXN-US-1001",
+          "entity_code": "ENT-US-01",
+          "creator_actor_id": "ACTOR-REQ-11",
+          "approver_actor_id": "ACTOR-APR-21",
+          "payer_actor_id": "ACTOR-PAY-31",
+          "po_qty": 400,
+          "po_unit_price_base": "45.00",
+          "grn_qty": 400,
+          "invoice_amt_base": "18000.00"
+        },
+        {
+          "tx_id": "TXN-US-1002",
+          "entity_code": "ENT-US-01",
+          "creator_actor_id": "ACTOR-REQ-12",
+          "approver_actor_id": "ACTOR-APR-22",
+          "payer_actor_id": "ACTOR-PAY-32",
+          "po_qty": 300,
+          "po_unit_price_base": "62.00",
+          "grn_qty": 300,
+          "invoice_amt_base": "18600.00"
+        }
+      ]
+    }
+  }
+}

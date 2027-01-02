@@ -1,0 +1,30 @@
+{
+  "schema_version": "retail_data_quality_lineage_gate.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "跨系统对账表与数据质量表缺失 oms_order_sum_base 与 failed_rows 2 项必填列，已中止治理门禁核算并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "cross_system_recon_table.oms_order_sum_base",
+    "dq_dimension_audit_table.failed_rows"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "数据质量表 1 条、血缘表 1 条、跨系统对账表 1 条（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-10",
+    "methodology_zh": "入口门禁校验六维质量表、血缘影响表与跨系统对账表必填列，缺失异常行数或 OMS 订单总额列时立即拒答。",
+    "data_completeness_zh": "缺失 cross_system_recon_table.oms_order_sum_base 与 dq_dimension_audit_table.failed_rows。",
+    "abstention_boundaries_zh": "核心数据质量与对账列缺失时严禁估算评分或漂移率，本次只读门禁零扣费终止。",
+    "input_snapshot_sha256": "922089b2ec5e28ea963d8cf3979555c51b784e0c04be21686605c4960639f323"
+  },
+  "download_files": {
+    "workbook_filename": "202610_missing_input_dq_lineage_template.xlsx",
+    "report_filename": "202610_missing_input_dq_lineage_abstention_report.md",
+    "result_json_filename": "202610_missing_input_dq_lineage_abstention_result.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "pr_media_sentiment_fact_audit.output.v1",
+  "verdict": "MEDIA_SENTIMENT_WATCH_ADVISORY",
+  "headline_zh": "德国站通稿 15/15 项主张核验通过且未核验敞口 0.00 EUR，但 AlpenTech Journal 24 小时扩散速率达 1.75，触发媒体倾向观察与口径预案提示。",
+  "status_tone": "warning",
+  "severity_grade": "MINOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "evaluated_outlet_count": 2,
+      "escalation_alert_count": 1,
+      "evaluated_claim_section_count": 2,
+      "passed_claim_section_count": 2,
+      "blocked_claim_section_count": 0,
+      "total_pr_claims_count": 15,
+      "total_verified_claims_count": 15,
+      "total_unverified_claims_count": 0,
+      "total_reach_weight": "8.00",
+      "weighted_media_tone_score": "-5.00",
+      "blended_share_of_voice_pct": "14.43",
+      "max_escalation_velocity_index": "1.75",
+      "overall_fact_verified_rate": "1.0000",
+      "total_unverified_risk_exposure_base": "0.00",
+      "pr_fact_audit_closure_delta": "0.00"
+    },
+    "pr_audit_diff_pairs": [
+      {
+        "pair_label_zh": "公关通稿总事实核验率 vs 100% 放行门槛",
+        "left_amount": "1.0000",
+        "right_amount": "1.0000",
+        "delta_amount": "0.0000"
+      },
+      {
+        "pair_label_zh": "未核验披露敞口 vs 覆盖章节总声誉风险基数",
+        "left_amount": "0.00",
+        "right_amount": "38200.00",
+        "delta_amount": "-38200.00"
+      }
+    ],
+    "media_coverage_rows": [
+      {
+        "coverage_id": "COV-DE-201",
+        "outlet_alias": "AlpenTech Journal",
+        "media_tier": "TIER1",
+        "market": "DE",
+        "tier_reach_weight": "5.00",
+        "tone_score": "-28.40",
+        "weighted_tone_contrib": "-142.00",
+        "share_of_voice_pct": "15.12",
+        "velocity_index": "1.75",
+        "escalation_alert": true,
+        "tone_band_zh": "负面预警"
+      },
+      {
+        "coverage_id": "COV-DE-202",
+        "outlet_alias": "Rhein Consumer Dispatch",
+        "media_tier": "TIER2",
+        "market": "DE",
+        "tier_reach_weight": "3.00",
+        "tone_score": "34.00",
+        "weighted_tone_contrib": "102.00",
+        "share_of_voice_pct": "13.45",
+        "velocity_index": "0.60",
+        "escalation_alert": false,
+        "tone_band_zh": "正面报道"
+      }
+    ],
+    "pr_fact_claim_rows": [
+      {
+        "claim_id": "CLM-DE-201",
+        "draft_section": "EU Energy Label Clarifications",
+        "total_pr_claims": 10,
+        "claims_with_primary_source": 10,
+        "unverified_claim_count": 0,
+        "fact_verified_rate": "1.0000",
+        "release_gate_passed": true,
+        "fact_gate_status": "PASS",
+        "unverified_risk_exposure_base": "0.00",
+        "fact_status_zh": "核验通过可定稿"
+      },
+      {
+        "claim_id": "CLM-DE-202",
+        "draft_section": "After-Sales Service SLA Note",
+        "total_pr_claims": 5,
+        "claims_with_primary_source": 5,
+        "unverified_claim_count": 0,
+        "fact_verified_rate": "1.0000",
+        "release_gate_passed": true,
+        "fact_gate_status": "PASS",
+        "unverified_risk_exposure_base": "0.00",
+        "fact_status_zh": "核验通过可定稿"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "针对 AlpenTech Journal 负面报道议题补充 EU 能效标签测试原始附件摘要，形成只读 Q&A 备查口径交法务复核。",
+        "owner_role_zh": "品牌传播与法务复核人",
+        "expected_impact_base": "22400.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "监测合成海外媒体 2 家（扩散预警 1 家），核验公关通稿章节 2 个（放行 2/2）",
+    "period_window": "2026-08",
+    "methodology_zh": "采用十进制四舍五入精确核算媒体层级加权报道倾向分、综合声量占比、24 小时负面扩散速率及通稿主张一手信源 100% 核验门禁。",
+    "data_completeness_zh": "media_coverage_sentiment_table 与 pr_fact_claim_table 必填列完整，公关核算闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读海外媒体倾向监测与公关事实核验门禁（无外部写操作），不自动发送媒体通稿或回复记者邮件，亦不替代法务终审。",
+    "input_snapshot_sha256": "95604d680ef91cb61a1a8ccb60cb2571ffcc6c247d171eace35df5d5f4aff23a"
+  },
+  "download_files": {
+    "workbook_filename": "202608_de_c2_pr_media_fact_audit.xlsx",
+    "report_filename": "202608_de_c2_pr_media_fact_audit_report.md",
+    "result_json_filename": "202608_de_c2_pr_media_fact_audit_result.json"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "case_id": "case_01_us_multilingual_presale_guard_ready",
+  "description_zh": "美国站英/西双语队列跨时区 SLA 0.9533、零违禁宣称且规避逆向退货成本 2488.50 USD。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "desk_alias": "NorthStar US Presale Desk",
+    "storefront_alias": "NorthStar Home US",
+    "presale_routing_sla_table": {
+      "file_id": "tbl_ps_sla_c1",
+      "format": "csv",
+      "filename": "202610_us_presale_routing_sla.csv",
+      "columns": [
+        "queue_id",
+        "locale_code",
+        "fulfillment_mode",
+        "total_tickets",
+        "tickets_within_tz_sla",
+        "escalated_tickets",
+        "size_spec_prevented_errors",
+        "avg_reverse_rma_cost_base"
+      ],
+      "rows": [
+        {
+          "queue_id": "PQ-US-01",
+          "locale_code": "en-US",
+          "fulfillment_mode": "overseas_warehouse",
+          "total_tickets": 500,
+          "tickets_within_tz_sla": 480,
+          "escalated_tickets": 40,
+          "size_spec_prevented_errors": 65,
+          "avg_reverse_rma_cost_base": "24.50"
+        },
+        {
+          "queue_id": "PQ-US-02",
+          "locale_code": "es-US",
+          "fulfillment_mode": "direct_parcel_ddp",
+          "total_tickets": 250,
+          "tickets_within_tz_sla": 235,
+          "escalated_tickets": 25,
+          "size_spec_prevented_errors": 32,
+          "avg_reverse_rma_cost_base": "28.00"
+        }
+      ]
+    },
+    "presale_reply_guardrail_table": {
+      "file_id": "tbl_ps_rep_c1",
+      "format": "csv",
+      "filename": "202610_us_presale_reply_audit.csv",
+      "columns": [
+        "audit_id",
+        "locale_code",
+        "claim_category",
+        "audited_replies",
+        "compliant_kb_replies",
+        "prohibited_claim_hits",
+        "avg_order_value_base"
+      ],
+      "rows": [
+        {
+          "audit_id": "PA-US-01",
+          "locale_code": "en-US",
+          "claim_category": "size_fit_and_material",
+          "audited_replies": 200,
+          "compliant_kb_replies": 196,
+          "prohibited_claim_hits": 0,
+          "avg_order_value_base": "118.00"
+        },
+        {
+          "audit_id": "PA-US-02",
+          "locale_code": "es-US",
+          "claim_category": "customs_duty_and_warranty",
+          "audited_replies": 100,
+          "compliant_kb_replies": 97,
+          "prohibited_claim_hits": 0,
+          "avg_order_value_base": "134.00"
+        }
+      ]
+    }
+  }
+}

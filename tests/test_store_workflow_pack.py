@@ -45,6 +45,7 @@ WF1A_PY_FILES: tuple[str, ...] = (
     "workflows_store/_shared/gt_sourcing_3pl_assertions.py",
     "workflows_store/_shared/gt_risk_omni_assertions.py",
     "workflows_store/_shared/gt_batch3_e9_e10_assertions.py",
+    "workflows_store/_shared/gt_batch3_e11_e12_assertions.py",
     "workflows_store/_shared/gt_smoke_runner.py",
     "scripts/compile_store_workflow_pack.py",
     "scripts/verify_store_workflow_pack.py",

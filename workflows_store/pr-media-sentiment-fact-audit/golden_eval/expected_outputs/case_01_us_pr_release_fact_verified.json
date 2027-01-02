@@ -1,0 +1,135 @@
+{
+  "schema_version": "pr_media_sentiment_fact_audit.output.v1",
+  "verdict": "PR_RELEASE_FACT_VERIFIED",
+  "headline_zh": "美国站 3 家合成监测媒体加权倾向分 56.19、无 24 小时扩散预警，2 个通稿章节 14/14 项主张一手信源与法务签核齐备，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "evaluated_outlet_count": 3,
+      "escalation_alert_count": 0,
+      "evaluated_claim_section_count": 2,
+      "passed_claim_section_count": 2,
+      "blocked_claim_section_count": 0,
+      "total_pr_claims_count": 14,
+      "total_verified_claims_count": 14,
+      "total_unverified_claims_count": 0,
+      "total_reach_weight": "8.00",
+      "weighted_media_tone_score": "56.19",
+      "blended_share_of_voice_pct": "14.00",
+      "max_escalation_velocity_index": "0.40",
+      "overall_fact_verified_rate": "1.0000",
+      "total_unverified_risk_exposure_base": "0.00",
+      "pr_fact_audit_closure_delta": "0.00"
+    },
+    "pr_audit_diff_pairs": [
+      {
+        "pair_label_zh": "公关通稿总事实核验率 vs 100% 放行门槛",
+        "left_amount": "1.0000",
+        "right_amount": "1.0000",
+        "delta_amount": "0.0000"
+      },
+      {
+        "pair_label_zh": "未核验披露敞口 vs 覆盖章节总声誉风险基数",
+        "left_amount": "0.00",
+        "right_amount": "25700.00",
+        "delta_amount": "-25700.00"
+      }
+    ],
+    "media_coverage_rows": [
+      {
+        "coverage_id": "COV-US-101",
+        "outlet_alias": "NorthTech Review",
+        "media_tier": "TIER1",
+        "market": "US",
+        "tier_reach_weight": "4.00",
+        "tone_score": "64.50",
+        "weighted_tone_contrib": "258.00",
+        "share_of_voice_pct": "15.00",
+        "velocity_index": "0.40",
+        "escalation_alert": false,
+        "tone_band_zh": "正面报道"
+      },
+      {
+        "coverage_id": "COV-US-102",
+        "outlet_alias": "Pacific Consumer Wire",
+        "media_tier": "TIER2",
+        "market": "US",
+        "tier_reach_weight": "2.50",
+        "tone_score": "52.00",
+        "weighted_tone_contrib": "130.00",
+        "share_of_voice_pct": "15.00",
+        "velocity_index": "0.38",
+        "escalation_alert": false,
+        "tone_band_zh": "正面报道"
+      },
+      {
+        "coverage_id": "COV-US-103",
+        "outlet_alias": "HomeLab Digest",
+        "media_tier": "TIER3",
+        "market": "US",
+        "tier_reach_weight": "1.50",
+        "tone_score": "41.00",
+        "weighted_tone_contrib": "61.50",
+        "share_of_voice_pct": "11.05",
+        "velocity_index": "0.40",
+        "escalation_alert": false,
+        "tone_band_zh": "正面报道"
+      }
+    ],
+    "pr_fact_claim_rows": [
+      {
+        "claim_id": "CLM-US-101",
+        "draft_section": "Acoustic Lab Benchmark",
+        "total_pr_claims": 8,
+        "claims_with_primary_source": 8,
+        "unverified_claim_count": 0,
+        "fact_verified_rate": "1.0000",
+        "release_gate_passed": true,
+        "fact_gate_status": "PASS",
+        "unverified_risk_exposure_base": "0.00",
+        "fact_status_zh": "核验通过可定稿"
+      },
+      {
+        "claim_id": "CLM-US-102",
+        "draft_section": "Packaging Material Statement",
+        "total_pr_claims": 6,
+        "claims_with_primary_source": 6,
+        "unverified_claim_count": 0,
+        "fact_verified_rate": "1.0000",
+        "release_gate_passed": true,
+        "fact_gate_status": "PASS",
+        "unverified_risk_exposure_base": "0.00",
+        "fact_status_zh": "核验通过可定稿"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P2",
+        "summary_zh": "保留现行只读公关口径底稿与实验报告索引，供法务与传播团队按常规排期复核。",
+        "owner_role_zh": "品牌公关传播专员",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "监测合成海外媒体 3 家（扩散预警 0 家），核验公关通稿章节 2 个（放行 2/2）",
+    "period_window": "2026-07",
+    "methodology_zh": "采用十进制四舍五入精确核算媒体层级加权报道倾向分、综合声量占比、24 小时负面扩散速率及通稿主张一手信源 100% 核验门禁。",
+    "data_completeness_zh": "media_coverage_sentiment_table 与 pr_fact_claim_table 必填列完整，公关核算闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读海外媒体倾向监测与公关事实核验门禁（无外部写操作），不自动发送媒体通稿或回复记者邮件，亦不替代法务终审。",
+    "input_snapshot_sha256": "8d281e4478aa512829ae7bcd4524438e31e517e480e867f38794f9cab23dc57f"
+  },
+  "download_files": {
+    "workbook_filename": "202607_us_c1_pr_media_fact_audit.xlsx",
+    "report_filename": "202607_us_c1_pr_media_fact_audit_report.md",
+    "result_json_filename": "202607_us_c1_pr_media_fact_audit_result.json"
+  }
+}

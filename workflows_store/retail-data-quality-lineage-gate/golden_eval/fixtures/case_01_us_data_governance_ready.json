@@ -1,0 +1,135 @@
+{
+  "case_id": "case_01_us_data_governance_ready",
+  "description_zh": "美国站六维数据质量全部达标、零上游断链且 OMS/WMS 跨表漂移在阈值内。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-07",
+    "warehouse_alias": "MeridianWare Commerce US",
+    "migration_wave_label": "US Steady-State Catalog & Lineage Check",
+    "dq_dimension_audit_table": {
+      "file_id": "tbl_dq_c1_us",
+      "format": "csv",
+      "filename": "202607_us_dq_scorecard.csv",
+      "columns": [
+        "dim_rule_id",
+        "dq_dimension",
+        "dim_weight",
+        "total_rows",
+        "failed_rows",
+        "pass_threshold_rate"
+      ],
+      "rows": [
+        {
+          "dim_rule_id": "DQ-US-1-01",
+          "dq_dimension": "completeness",
+          "dim_weight": "0.2000",
+          "total_rows": 50000,
+          "failed_rows": 120,
+          "pass_threshold_rate": "0.9950"
+        },
+        {
+          "dim_rule_id": "DQ-US-1-02",
+          "dq_dimension": "uniqueness",
+          "dim_weight": "0.1500",
+          "total_rows": 50000,
+          "failed_rows": 45,
+          "pass_threshold_rate": "0.9980"
+        },
+        {
+          "dim_rule_id": "DQ-US-1-03",
+          "dq_dimension": "timeliness",
+          "dim_weight": "0.1500",
+          "total_rows": 40000,
+          "failed_rows": 160,
+          "pass_threshold_rate": "0.9900"
+        },
+        {
+          "dim_rule_id": "DQ-US-1-04",
+          "dq_dimension": "validity",
+          "dim_weight": "0.2000",
+          "total_rows": 50000,
+          "failed_rows": 180,
+          "pass_threshold_rate": "0.9950"
+        },
+        {
+          "dim_rule_id": "DQ-US-1-05",
+          "dq_dimension": "consistency",
+          "dim_weight": "0.1500",
+          "total_rows": 40000,
+          "failed_rows": 110,
+          "pass_threshold_rate": "0.9950"
+        },
+        {
+          "dim_rule_id": "DQ-US-1-06",
+          "dq_dimension": "accuracy",
+          "dim_weight": "0.1500",
+          "total_rows": 50000,
+          "failed_rows": 95,
+          "pass_threshold_rate": "0.9960"
+        }
+      ]
+    },
+    "lineage_blast_radius_table": {
+      "file_id": "tbl_lin_c1_us",
+      "format": "csv",
+      "filename": "202607_us_lineage_blast.csv",
+      "columns": [
+        "lineage_edge_id",
+        "upstream_table",
+        "downstream_report",
+        "upstream_broken_flag",
+        "downstream_report_gmv_base",
+        "total_tier0_metrics",
+        "impacted_tier0_metrics"
+      ],
+      "rows": [
+        {
+          "lineage_edge_id": "LIN-US-101",
+          "upstream_table": "dwd_oms_order_line_us",
+          "downstream_report": "ads_us_daily_margin_kpi",
+          "upstream_broken_flag": false,
+          "downstream_report_gmv_base": "485000.00",
+          "total_tier0_metrics": 12,
+          "impacted_tier0_metrics": 0
+        },
+        {
+          "lineage_edge_id": "LIN-US-102",
+          "upstream_table": "dwd_wms_outbound_us",
+          "downstream_report": "ads_us_fulfillment_sla",
+          "upstream_broken_flag": false,
+          "downstream_report_gmv_base": "312000.00",
+          "total_tier0_metrics": 8,
+          "impacted_tier0_metrics": 0
+        }
+      ]
+    },
+    "cross_system_recon_table": {
+      "file_id": "tbl_rec_c1_us",
+      "format": "csv",
+      "filename": "202607_us_cross_recon.csv",
+      "columns": [
+        "recon_id",
+        "domain_entity",
+        "oms_order_sum_base",
+        "wms_ship_sum_base",
+        "max_drift_tolerance_rate"
+      ],
+      "rows": [
+        {
+          "recon_id": "REC-US-101",
+          "domain_entity": "US_FBA_FULFILLMENT",
+          "oms_order_sum_base": "412500.00",
+          "wms_ship_sum_base": "411950.00",
+          "max_drift_tolerance_rate": "0.0030"
+        },
+        {
+          "recon_id": "REC-US-102",
+          "domain_entity": "US_DTC_PARCEL_HUB",
+          "oms_order_sum_base": "196400.00",
+          "wms_ship_sum_base": "196120.00",
+          "max_drift_tolerance_rate": "0.0030"
+        }
+      ]
+    }
+  }
+}

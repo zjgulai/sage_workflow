@@ -1,0 +1,267 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "fx-hedge-exposure-landed-cost",
+  "sample_id": "DEMO-ST-942-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "独立合成公开试跑样本，与考卷夹具数值及编号完全隔离，用于零扣费预览多币种汇率敞口、锁汇对冲与到岸成本核算效果。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-06",
+    "treasury_alias": "BeaconHarbor FX Treasury Demo",
+    "fx_cycle_label": "Demo Public Trial FX Hedge & Landed Cost",
+    "fx_exposure_hedge_table": {
+      "file_id": "DEMO-TBL-FX-942",
+      "format": "csv",
+      "filename": "demo_202606_fx_exposure.csv",
+      "columns": [
+        "exposure_id",
+        "market_code",
+        "foreign_currency",
+        "receivables_ccy",
+        "payables_ccy",
+        "spot_t0_rate",
+        "spot_t1_rate",
+        "forward_rate",
+        "hedge_ratio"
+      ],
+      "rows": [
+        {
+          "exposure_id": "DEMO-FX-9421",
+          "market_code": "DE",
+          "foreign_currency": "EUR",
+          "receivables_ccy": "168500.00",
+          "payables_ccy": "41200.00",
+          "spot_t0_rate": "1.0940",
+          "spot_t1_rate": "1.0580",
+          "forward_rate": "1.0870",
+          "hedge_ratio": "0.7000"
+        },
+        {
+          "exposure_id": "DEMO-FX-9422",
+          "market_code": "CA",
+          "foreign_currency": "CAD",
+          "receivables_ccy": "134800.00",
+          "payables_ccy": "29400.00",
+          "spot_t0_rate": "0.7420",
+          "spot_t1_rate": "0.7180",
+          "forward_rate": "0.7360",
+          "hedge_ratio": "0.7500"
+        }
+      ]
+    },
+    "fx_repricing_threshold_table": {
+      "file_id": "DEMO-TBL-RP-942",
+      "format": "csv",
+      "filename": "demo_202606_fx_repricing.csv",
+      "columns": [
+        "reprice_line_id",
+        "sku_code",
+        "local_currency",
+        "home_landed_cost_base",
+        "local_net_price",
+        "target_margin_floor",
+        "platform_fee_rate",
+        "current_spot_rate"
+      ],
+      "rows": [
+        {
+          "reprice_line_id": "DEMO-RP-9421",
+          "sku_code": "DEMO-BLEND-91",
+          "local_currency": "EUR",
+          "home_landed_cost_base": "26.40",
+          "local_net_price": "54.00",
+          "target_margin_floor": "0.2300",
+          "platform_fee_rate": "0.1500",
+          "current_spot_rate": "1.0580"
+        },
+        {
+          "reprice_line_id": "DEMO-RP-9422",
+          "sku_code": "DEMO-THERM-92",
+          "local_currency": "CAD",
+          "home_landed_cost_base": "19.80",
+          "local_net_price": "49.00",
+          "target_margin_floor": "0.2400",
+          "platform_fee_rate": "0.1500",
+          "current_spot_rate": "0.7180"
+        }
+      ]
+    },
+    "landed_cost_stack_table": {
+      "file_id": "DEMO-TBL-LC-942",
+      "format": "csv",
+      "filename": "demo_202606_landed_cost.csv",
+      "columns": [
+        "cost_line_id",
+        "sku_code",
+        "destination_market",
+        "exw_cost_base",
+        "first_leg_freight_base",
+        "customs_duty_base",
+        "non_recoverable_vat_base",
+        "fx_conversion_spread_base"
+      ],
+      "rows": [
+        {
+          "cost_line_id": "DEMO-LC-9421",
+          "sku_code": "DEMO-BLEND-91",
+          "destination_market": "DE",
+          "exw_cost_base": "15320.00",
+          "first_leg_freight_base": "3460.00",
+          "customs_duty_base": "1290.00",
+          "non_recoverable_vat_base": "595.00",
+          "fx_conversion_spread_base": "315.00"
+        },
+        {
+          "cost_line_id": "DEMO-LC-9422",
+          "sku_code": "DEMO-THERM-92",
+          "destination_market": "CA",
+          "exw_cost_base": "13780.00",
+          "first_leg_freight_base": "2890.00",
+          "customs_duty_base": "1140.00",
+          "non_recoverable_vat_base": "520.00",
+          "fx_conversion_spread_base": "275.00"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "fx_hedge_exposure_landed_cost.output.v1",
+    "verdict": "FX_HEDGE_PROTECTED_ON_TARGET",
+    "headline_zh": "公开试跑样本：示范资金池 EUR/CAD 锁汇净保护 4007.09 USD，2 款 SKU 均在安全汇率缓冲内（0 款触发调价），到岸总成本 39585.00 USD，闭合尾差 0.00。",
+    "status_tone": "positive",
+    "severity_grade": "NONE",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_exposure_count": 2,
+        "evaluated_repricing_sku_count": 2,
+        "repricing_triggered_sku_count": 0,
+        "evaluated_landed_sku_count": 2,
+        "total_unhedged_fx_pnl_base": "-7112.40",
+        "total_hedged_fx_pnl_base": "-3105.31",
+        "total_hedge_protection_delta_base": "4007.09",
+        "total_exw_cost_base": "29100.00",
+        "total_first_leg_freight_base": "6350.00",
+        "total_customs_duty_base": "2430.00",
+        "total_non_recoverable_vat_base": "1115.00",
+        "total_fx_conversion_spread_base": "590.00",
+        "total_landed_cost_base": "39585.00",
+        "blended_duty_vat_fx_share_pct": "10.45",
+        "fx_landed_closure_delta": "0.00"
+      },
+      "fx_hedge_diff_pairs": [
+        {
+          "pair_label_zh": "远期锁汇后损益 vs 未锁汇敞口损益",
+          "left_amount": "-3105.31",
+          "right_amount": "-7112.40",
+          "delta_amount": "4007.09"
+        },
+        {
+          "pair_label_zh": "全链路到岸总成本 vs 出厂 EXW 采购总成本",
+          "left_amount": "39585.00",
+          "right_amount": "29100.00",
+          "delta_amount": "10485.00"
+        }
+      ],
+      "fx_exposure_rows": [
+        {
+          "exposure_id": "DEMO-FX-9421",
+          "market_code": "DE",
+          "foreign_currency": "EUR",
+          "net_exposure_ccy": "127300.00",
+          "hedge_ratio": "0.7000",
+          "unhedged_pnl_base": "-4582.80",
+          "hedged_pnl_base": "-1998.61",
+          "hedge_protection_delta_base": "2584.19",
+          "hedge_status_zh": "锁汇保护生效"
+        },
+        {
+          "exposure_id": "DEMO-FX-9422",
+          "market_code": "CA",
+          "foreign_currency": "CAD",
+          "net_exposure_ccy": "105400.00",
+          "hedge_ratio": "0.7500",
+          "unhedged_pnl_base": "-2529.60",
+          "hedged_pnl_base": "-1106.70",
+          "hedge_protection_delta_base": "1422.90",
+          "hedge_status_zh": "锁汇保护生效"
+        }
+      ],
+      "fx_repricing_rows": [
+        {
+          "reprice_line_id": "DEMO-RP-9421",
+          "sku_code": "DEMO-BLEND-91",
+          "local_currency": "EUR",
+          "fx_floor_rate": "0.7885",
+          "current_spot_rate": "1.0580",
+          "fx_buffer_rate": "0.2695",
+          "repricing_triggered": false,
+          "repricing_status_zh": "安全缓冲内"
+        },
+        {
+          "reprice_line_id": "DEMO-RP-9422",
+          "sku_code": "DEMO-THERM-92",
+          "local_currency": "CAD",
+          "fx_floor_rate": "0.6624",
+          "current_spot_rate": "0.7180",
+          "fx_buffer_rate": "0.0556",
+          "repricing_triggered": false,
+          "repricing_status_zh": "安全缓冲内"
+        }
+      ],
+      "landed_cost_rows": [
+        {
+          "cost_line_id": "DEMO-LC-9421",
+          "sku_code": "DEMO-BLEND-91",
+          "destination_market": "DE",
+          "exw_cost_base": "15320.00",
+          "first_leg_freight_base": "3460.00",
+          "duty_vat_fx_overhead_base": "2200.00",
+          "landed_cost_base": "20980.00",
+          "overhead_share_pct": "10.49"
+        },
+        {
+          "cost_line_id": "DEMO-LC-9422",
+          "sku_code": "DEMO-THERM-92",
+          "destination_market": "CA",
+          "exw_cost_base": "13780.00",
+          "first_leg_freight_base": "2890.00",
+          "duty_vat_fx_overhead_base": "1935.00",
+          "landed_cost_base": "18605.00",
+          "overhead_share_pct": "10.40"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P2",
+          "summary_zh": "保持 DEMO-FX-9421 与 DEMO-FX-9422 远期锁汇比例，持续监控税费汇差占比（当前 10.45%）。",
+          "owner_role_zh": "税务与跨境实体协作专员",
+          "expected_impact_base": "4007.09"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "核验多币种敞口 2 项，汇率调价监控 SKU 2 款（触发调价 0 款），到岸成本链路 2 款",
+      "period_window": "2026-06",
+      "methodology_zh": "基于十进制四舍五入精确核算多币种应收应付净敞口、远期锁汇对冲保护差额、保底毛利汇率调价临界点与 EXW/头程/关税/VAT/换汇点差到岸总成本。",
+      "data_completeness_zh": "fx_exposure_hedge_table、fx_repricing_threshold_table 与 landed_cost_stack_table 必填列齐全，汇兑成本闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告为纯只读多币种汇率敞口、锁汇对冲与到岸成本核算底稿（无外部写操作），不自动发起银行锁汇交易亦不自动调整站内售价。",
+      "input_snapshot_sha256": "f84e6b426ca9fdb83fec910208bf554a554a60cc95eb45fcb9db6aa258c16a69"
+    },
+    "download_files": {
+      "workbook_filename": "202606_demo_st_942_01_fx_hedge_landed_cost.xlsx",
+      "report_filename": "202606_demo_st_942_01_fx_hedge_landed_cost_report.md",
+      "result_json_filename": "202606_demo_st_942_01_fx_hedge_landed_cost_result.json"
+    }
+  }
+}

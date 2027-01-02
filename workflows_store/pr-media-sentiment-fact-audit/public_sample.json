@@ -1,0 +1,213 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "pr-media-sentiment-fact-audit",
+  "sample_id": "DEMO-ST-947-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "独立合成公开试跑样本，全部媒体名、品牌别名与数值与考卷夹具完全隔离，用于零扣费预览海外媒体倾向监测与公关事实核验门禁效果。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-06",
+    "brand_alias": "SolsticeCraft Living Demo",
+    "campaign_cycle_label": "Demo Public Trial Media Sentiment Fact Gate",
+    "media_coverage_sentiment_table": {
+      "file_id": "DEMO-TBL-COV-01",
+      "format": "csv",
+      "filename": "demo_202606_media_sentiment.csv",
+      "columns": [
+        "coverage_id",
+        "outlet_alias",
+        "media_tier",
+        "market",
+        "tier_reach_weight",
+        "tone_score",
+        "brand_mentions",
+        "category_mentions",
+        "tier1_neg_mentions_24h",
+        "baseline_daily_mentions"
+      ],
+      "rows": [
+        {
+          "coverage_id": "DEMO-COV-901",
+          "outlet_alias": "Cascadia Tech Ledger",
+          "media_tier": "TIER1",
+          "market": "US",
+          "tier_reach_weight": "3.60",
+          "tone_score": "-21.50",
+          "brand_mentions": 53,
+          "category_mentions": 365,
+          "tier1_neg_mentions_24h": 19,
+          "baseline_daily_mentions": "11.50"
+        },
+        {
+          "coverage_id": "DEMO-COV-902",
+          "outlet_alias": "Bayview Home Chronicle",
+          "media_tier": "TIER2",
+          "market": "US",
+          "tier_reach_weight": "2.40",
+          "tone_score": "47.50",
+          "brand_mentions": 31,
+          "category_mentions": 235,
+          "tier1_neg_mentions_24h": 5,
+          "baseline_daily_mentions": "7.50"
+        }
+      ]
+    },
+    "pr_fact_claim_table": {
+      "file_id": "DEMO-TBL-CLM-01",
+      "format": "csv",
+      "filename": "demo_202606_pr_fact_claims.csv",
+      "columns": [
+        "claim_id",
+        "draft_section",
+        "total_pr_claims",
+        "claims_with_primary_source",
+        "legal_signoff_attached",
+        "reputational_exposure_base"
+      ],
+      "rows": [
+        {
+          "claim_id": "DEMO-CLM-901",
+          "draft_section": "Battery Durability Test Summary",
+          "total_pr_claims": 7,
+          "claims_with_primary_source": 7,
+          "legal_signoff_attached": true,
+          "reputational_exposure_base": "16750.00"
+        },
+        {
+          "claim_id": "DEMO-CLM-902",
+          "draft_section": "Recycled Enclosure Material Note",
+          "total_pr_claims": 4,
+          "claims_with_primary_source": 4,
+          "legal_signoff_attached": true,
+          "reputational_exposure_base": "13350.00"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "pr_media_sentiment_fact_audit.output.v1",
+    "verdict": "MEDIA_SENTIMENT_WATCH_ADVISORY",
+    "headline_zh": "公开试跑样本：2 个公关通稿章节 11/11 项主张核验放行（未核验敞口 0.00 USD），但 Cascadia Tech Ledger 24 小时扩散速率 1.65 触发观察预警，闭合尾差 0.00。",
+    "status_tone": "warning",
+    "severity_grade": "MINOR",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_outlet_count": 2,
+        "escalation_alert_count": 1,
+        "evaluated_claim_section_count": 2,
+        "passed_claim_section_count": 2,
+        "blocked_claim_section_count": 0,
+        "total_pr_claims_count": 11,
+        "total_verified_claims_count": 11,
+        "total_unverified_claims_count": 0,
+        "total_reach_weight": "6.00",
+        "weighted_media_tone_score": "6.10",
+        "blended_share_of_voice_pct": "14.00",
+        "max_escalation_velocity_index": "1.65",
+        "overall_fact_verified_rate": "1.0000",
+        "total_unverified_risk_exposure_base": "0.00",
+        "pr_fact_audit_closure_delta": "0.00"
+      },
+      "pr_audit_diff_pairs": [
+        {
+          "pair_label_zh": "公关通稿总事实核验率 vs 100% 放行门槛",
+          "left_amount": "1.0000",
+          "right_amount": "1.0000",
+          "delta_amount": "0.0000"
+        },
+        {
+          "pair_label_zh": "未核验披露敞口 vs 覆盖章节总声誉风险基数",
+          "left_amount": "0.00",
+          "right_amount": "30100.00",
+          "delta_amount": "-30100.00"
+        }
+      ],
+      "media_coverage_rows": [
+        {
+          "coverage_id": "DEMO-COV-901",
+          "outlet_alias": "Cascadia Tech Ledger",
+          "media_tier": "TIER1",
+          "market": "US",
+          "tier_reach_weight": "3.60",
+          "tone_score": "-21.50",
+          "weighted_tone_contrib": "-77.40",
+          "share_of_voice_pct": "14.52",
+          "velocity_index": "1.65",
+          "escalation_alert": true,
+          "tone_band_zh": "负面预警"
+        },
+        {
+          "coverage_id": "DEMO-COV-902",
+          "outlet_alias": "Bayview Home Chronicle",
+          "media_tier": "TIER2",
+          "market": "US",
+          "tier_reach_weight": "2.40",
+          "tone_score": "47.50",
+          "weighted_tone_contrib": "114.00",
+          "share_of_voice_pct": "13.19",
+          "velocity_index": "0.67",
+          "escalation_alert": false,
+          "tone_band_zh": "正面报道"
+        }
+      ],
+      "pr_fact_claim_rows": [
+        {
+          "claim_id": "DEMO-CLM-901",
+          "draft_section": "Battery Durability Test Summary",
+          "total_pr_claims": 7,
+          "claims_with_primary_source": 7,
+          "unverified_claim_count": 0,
+          "fact_verified_rate": "1.0000",
+          "release_gate_passed": true,
+          "fact_gate_status": "PASS",
+          "unverified_risk_exposure_base": "0.00",
+          "fact_status_zh": "核验通过可定稿"
+        },
+        {
+          "claim_id": "DEMO-CLM-902",
+          "draft_section": "Recycled Enclosure Material Note",
+          "total_pr_claims": 4,
+          "claims_with_primary_source": 4,
+          "unverified_claim_count": 0,
+          "fact_verified_rate": "1.0000",
+          "release_gate_passed": true,
+          "fact_gate_status": "PASS",
+          "unverified_risk_exposure_base": "0.00",
+          "fact_status_zh": "核验通过可定稿"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P1",
+          "summary_zh": "为 Cascadia Tech Ledger 关注的续航测试口径准备只读一手测试方法说明，送交品牌传播与法务团队备查。",
+          "owner_role_zh": "海外品牌公关专员",
+          "expected_impact_base": "16750.00"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "监测合成海外媒体 2 家（扩散预警 1 家），核验公关通稿章节 2 个（放行 2/2）",
+      "period_window": "2026-06",
+      "methodology_zh": "采用十进制四舍五入精确核算媒体层级加权报道倾向分、综合声量占比、24 小时负面扩散速率及通稿主张一手信源 100% 核验门禁。",
+      "data_completeness_zh": "media_coverage_sentiment_table 与 pr_fact_claim_table 必填列完整，公关核算闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告为纯只读海外媒体倾向监测与公关事实核验门禁（无外部写操作），不自动发送媒体通稿或回复记者邮件，亦不替代法务终审。",
+      "input_snapshot_sha256": "a42d2f945acc9ef698c8065ffce20a304e5c117e6c4597734e93f1bf4e3209da"
+    },
+    "download_files": {
+      "workbook_filename": "202606_demo_st_947_01_pr_media_fact_audit.xlsx",
+      "report_filename": "202606_demo_st_947_01_pr_media_fact_audit_report.md",
+      "result_json_filename": "202606_demo_st_947_01_pr_media_fact_audit_result.json"
+    }
+  }
+}

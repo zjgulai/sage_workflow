@@ -1,0 +1,148 @@
+{
+  "case_id": "case_03_gb_articulation_gap_stress_breach",
+  "description_zh": "英国集团存在三表现金流勾稽断层且压测情景击穿 EBIT 盈亏平衡点。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-09",
+    "group_alias": "ThamesPeak Commerce Ltd",
+    "budget_cycle_label": "FY2026 Q3 GB Articulation Break Audit",
+    "budget_three_statement_table": {
+      "file_id": "tbl_bs_c3",
+      "format": "csv",
+      "filename": "202609_gb_three_statement.csv",
+      "columns": [
+        "entity_line_id",
+        "market_code",
+        "entity_code",
+        "net_revenue_base",
+        "cogs_base",
+        "fulfillment_base",
+        "marketing_base",
+        "opex_base",
+        "delta_wc_base",
+        "capex_base",
+        "tax_paid_base",
+        "beg_cash_base",
+        "end_cash_base"
+      ],
+      "rows": [
+        {
+          "entity_line_id": "ENT-GB-301",
+          "market_code": "GB",
+          "entity_code": "TP-GB-AMZ",
+          "net_revenue_base": "310000.00",
+          "cogs_base": "139500.00",
+          "fulfillment_base": "49600.00",
+          "marketing_base": "46500.00",
+          "opex_base": "37200.00",
+          "delta_wc_base": "16200.00",
+          "capex_base": "9800.00",
+          "tax_paid_base": "7400.00",
+          "beg_cash_base": "95000.00",
+          "end_cash_base": "92300.00"
+        },
+        {
+          "entity_line_id": "ENT-GB-302",
+          "market_code": "GB",
+          "entity_code": "TP-GB-DTC",
+          "net_revenue_base": "165000.00",
+          "cogs_base": "72600.00",
+          "fulfillment_base": "24750.00",
+          "marketing_base": "23100.00",
+          "opex_base": "19800.00",
+          "delta_wc_base": "6150.00",
+          "capex_base": "4500.00",
+          "tax_paid_base": "3900.00",
+          "beg_cash_base": "48000.00",
+          "end_cash_base": "58200.00"
+        }
+      ]
+    },
+    "rolling_forecast_period_table": {
+      "file_id": "tbl_rf_c3",
+      "format": "csv",
+      "filename": "202609_gb_rolling_forecast.csv",
+      "columns": [
+        "period_line_id",
+        "market_code",
+        "period_code",
+        "period_status",
+        "fy_budget_base",
+        "actual_rev_base",
+        "togo_forecast_base"
+      ],
+      "rows": [
+        {
+          "period_line_id": "PER-GB-301",
+          "market_code": "GB",
+          "period_code": "2026-Q1",
+          "period_status": "CLOSED",
+          "fy_budget_base": "118000.00",
+          "actual_rev_base": "109400.00",
+          "togo_forecast_base": "0.00"
+        },
+        {
+          "period_line_id": "PER-GB-302",
+          "market_code": "GB",
+          "period_code": "2026-Q2",
+          "period_status": "CLOSED",
+          "fy_budget_base": "120000.00",
+          "actual_rev_base": "111800.00",
+          "togo_forecast_base": "0.00"
+        },
+        {
+          "period_line_id": "PER-GB-303",
+          "market_code": "GB",
+          "period_code": "2026-Q3",
+          "period_status": "OPEN",
+          "fy_budget_base": "119000.00",
+          "actual_rev_base": "0.00",
+          "togo_forecast_base": "108600.00"
+        },
+        {
+          "period_line_id": "PER-GB-304",
+          "market_code": "GB",
+          "period_code": "2026-Q4",
+          "period_status": "OPEN",
+          "fy_budget_base": "118000.00",
+          "actual_rev_base": "0.00",
+          "togo_forecast_base": "107200.00"
+        }
+      ]
+    },
+    "assumption_shock_table": {
+      "file_id": "tbl_shk_c3",
+      "format": "csv",
+      "filename": "202609_gb_stress_matrix.csv",
+      "columns": [
+        "scenario_id",
+        "scenario_name_zh",
+        "base_ebit_base",
+        "delta_gmv_base",
+        "cm_rate",
+        "delta_freight_cost_base",
+        "delta_ad_spend_base"
+      ],
+      "rows": [
+        {
+          "scenario_id": "STRESS-GB-301",
+          "scenario_name_zh": "红海绕行运费飙升叠加需求下滑情景",
+          "base_ebit_base": "41500.00",
+          "delta_gmv_base": "-82000.00",
+          "cm_rate": "0.3500",
+          "delta_freight_cost_base": "19500.00",
+          "delta_ad_spend_base": "9800.00"
+        },
+        {
+          "scenario_id": "STRESS-GB-302",
+          "scenario_name_zh": "英镑促销折价压缩边际情景",
+          "base_ebit_base": "41500.00",
+          "delta_gmv_base": "-36000.00",
+          "cm_rate": "0.3500",
+          "delta_freight_cost_base": "12400.00",
+          "delta_ad_spend_base": "18200.00"
+        }
+      ]
+    }
+  }
+}

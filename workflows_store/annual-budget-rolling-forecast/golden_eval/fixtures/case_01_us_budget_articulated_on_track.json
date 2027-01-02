@@ -1,0 +1,148 @@
+{
+  "case_id": "case_01_us_budget_articulated_on_track",
+  "description_zh": "美国集团年度预算三表 100% 闭合、滚动预测超预算且压力测试全部承压稳健。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-07",
+    "group_alias": "NorthStar Retail Holdings",
+    "budget_cycle_label": "FY2026 Q3 US Group Rolling Forecast",
+    "budget_three_statement_table": {
+      "file_id": "tbl_bs_c1",
+      "format": "csv",
+      "filename": "202607_us_three_statement.csv",
+      "columns": [
+        "entity_line_id",
+        "market_code",
+        "entity_code",
+        "net_revenue_base",
+        "cogs_base",
+        "fulfillment_base",
+        "marketing_base",
+        "opex_base",
+        "delta_wc_base",
+        "capex_base",
+        "tax_paid_base",
+        "beg_cash_base",
+        "end_cash_base"
+      ],
+      "rows": [
+        {
+          "entity_line_id": "ENT-US-101",
+          "market_code": "US",
+          "entity_code": "NS-US-AMZ",
+          "net_revenue_base": "480000.00",
+          "cogs_base": "192000.00",
+          "fulfillment_base": "62400.00",
+          "marketing_base": "57600.00",
+          "opex_base": "48000.00",
+          "delta_wc_base": "18500.00",
+          "capex_base": "14000.00",
+          "tax_paid_base": "21500.00",
+          "beg_cash_base": "145000.00",
+          "end_cash_base": "211000.00"
+        },
+        {
+          "entity_line_id": "ENT-US-102",
+          "market_code": "US",
+          "entity_code": "NS-US-DTC",
+          "net_revenue_base": "260000.00",
+          "cogs_base": "98800.00",
+          "fulfillment_base": "28600.00",
+          "marketing_base": "36400.00",
+          "opex_base": "31200.00",
+          "delta_wc_base": "9200.00",
+          "capex_base": "6800.00",
+          "tax_paid_base": "11000.00",
+          "beg_cash_base": "82000.00",
+          "end_cash_base": "120000.00"
+        }
+      ]
+    },
+    "rolling_forecast_period_table": {
+      "file_id": "tbl_rf_c1",
+      "format": "csv",
+      "filename": "202607_us_rolling_forecast.csv",
+      "columns": [
+        "period_line_id",
+        "market_code",
+        "period_code",
+        "period_status",
+        "fy_budget_base",
+        "actual_rev_base",
+        "togo_forecast_base"
+      ],
+      "rows": [
+        {
+          "period_line_id": "PER-US-101",
+          "market_code": "US",
+          "period_code": "2026-Q1",
+          "period_status": "CLOSED",
+          "fy_budget_base": "175000.00",
+          "actual_rev_base": "182400.00",
+          "togo_forecast_base": "0.00"
+        },
+        {
+          "period_line_id": "PER-US-102",
+          "market_code": "US",
+          "period_code": "2026-Q2",
+          "period_status": "CLOSED",
+          "fy_budget_base": "185000.00",
+          "actual_rev_base": "191600.00",
+          "togo_forecast_base": "0.00"
+        },
+        {
+          "period_line_id": "PER-US-103",
+          "market_code": "US",
+          "period_code": "2026-Q3",
+          "period_status": "OPEN",
+          "fy_budget_base": "190000.00",
+          "actual_rev_base": "0.00",
+          "togo_forecast_base": "194500.00"
+        },
+        {
+          "period_line_id": "PER-US-104",
+          "market_code": "US",
+          "period_code": "2026-Q4",
+          "period_status": "OPEN",
+          "fy_budget_base": "190000.00",
+          "actual_rev_base": "0.00",
+          "togo_forecast_base": "196500.00"
+        }
+      ]
+    },
+    "assumption_shock_table": {
+      "file_id": "tbl_shk_c1",
+      "format": "csv",
+      "filename": "202607_us_stress_matrix.csv",
+      "columns": [
+        "scenario_id",
+        "scenario_name_zh",
+        "base_ebit_base",
+        "delta_gmv_base",
+        "cm_rate",
+        "delta_freight_cost_base",
+        "delta_ad_spend_base"
+      ],
+      "rows": [
+        {
+          "scenario_id": "STRESS-US-101",
+          "scenario_name_zh": "旺季放量与头程微涨情景",
+          "base_ebit_base": "148000.00",
+          "delta_gmv_base": "55000.00",
+          "cm_rate": "0.4200",
+          "delta_freight_cost_base": "4200.00",
+          "delta_ad_spend_base": "6100.00"
+        },
+        {
+          "scenario_id": "STRESS-US-102",
+          "scenario_name_zh": "海运附加费温和承压情景",
+          "base_ebit_base": "148000.00",
+          "delta_gmv_base": "-18000.00",
+          "cm_rate": "0.4200",
+          "delta_freight_cost_base": "7400.00",
+          "delta_ad_spend_base": "3500.00"
+        }
+      ]
+    }
+  }
+}

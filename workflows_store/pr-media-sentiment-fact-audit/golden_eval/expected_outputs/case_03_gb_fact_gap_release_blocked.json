@@ -1,0 +1,128 @@
+{
+  "schema_version": "pr_media_sentiment_fact_audit.output.v1",
+  "verdict": "FACT_GAP_RELEASE_BLOCKED",
+  "headline_zh": "英国站 2 家核心媒体均触发高危扩散预警（峰值速率 3.00），且通稿存在 5 条缺源主张与法务未签核缺口，未核验披露敞口 66500.00 GBP，阻断定稿。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_outlet_count": 2,
+      "escalation_alert_count": 2,
+      "evaluated_claim_section_count": 2,
+      "passed_claim_section_count": 0,
+      "blocked_claim_section_count": 2,
+      "total_pr_claims_count": 20,
+      "total_verified_claims_count": 15,
+      "total_unverified_claims_count": 5,
+      "total_reach_weight": "8.00",
+      "weighted_media_tone_score": "-48.59",
+      "blended_share_of_voice_pct": "18.31",
+      "max_escalation_velocity_index": "3.00",
+      "overall_fact_verified_rate": "0.7500",
+      "total_unverified_risk_exposure_base": "66500.00",
+      "pr_fact_audit_closure_delta": "0.00"
+    },
+    "pr_audit_diff_pairs": [
+      {
+        "pair_label_zh": "公关通稿总事实核验率 vs 100% 放行门槛",
+        "left_amount": "0.7500",
+        "right_amount": "1.0000",
+        "delta_amount": "-0.2500"
+      },
+      {
+        "pair_label_zh": "未核验披露敞口 vs 覆盖章节总声誉风险基数",
+        "left_amount": "66500.00",
+        "right_amount": "66500.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "media_coverage_rows": [
+      {
+        "coverage_id": "COV-GB-301",
+        "outlet_alias": "Thames Hardware Gazette",
+        "media_tier": "TIER1",
+        "market": "GB",
+        "tier_reach_weight": "4.50",
+        "tone_score": "-58.00",
+        "weighted_tone_contrib": "-261.00",
+        "share_of_voice_pct": "19.47",
+        "velocity_index": "3.00",
+        "escalation_alert": true,
+        "tone_band_zh": "负面预警"
+      },
+      {
+        "coverage_id": "COV-GB-302",
+        "outlet_alias": "Albion Retail Monitor",
+        "media_tier": "TIER1",
+        "market": "GB",
+        "tier_reach_weight": "3.50",
+        "tone_score": "-36.50",
+        "weighted_tone_contrib": "-127.75",
+        "share_of_voice_pct": "16.67",
+        "velocity_index": "2.00",
+        "escalation_alert": true,
+        "tone_band_zh": "负面预警"
+      }
+    ],
+    "pr_fact_claim_rows": [
+      {
+        "claim_id": "CLM-GB-301",
+        "draft_section": "Root Cause Engineering Summary",
+        "total_pr_claims": 12,
+        "claims_with_primary_source": 9,
+        "unverified_claim_count": 3,
+        "fact_verified_rate": "0.7500",
+        "release_gate_passed": false,
+        "fact_gate_status": "BLOCK",
+        "unverified_risk_exposure_base": "38600.00",
+        "fact_status_zh": "事实或法务缺口阻断"
+      },
+      {
+        "claim_id": "CLM-GB-302",
+        "draft_section": "Replacement Logistics Timeline",
+        "total_pr_claims": 8,
+        "claims_with_primary_source": 6,
+        "unverified_claim_count": 2,
+        "fact_verified_rate": "0.7500",
+        "release_gate_passed": false,
+        "fact_gate_status": "BLOCK",
+        "unverified_risk_exposure_base": "27900.00",
+        "fact_status_zh": "事实或法务缺口阻断"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "立即补齐 Root Cause Engineering Summary 缺失的 3 项一手实验室原始数据并送交法务复核签章，阻断未核验声明外发。",
+        "owner_role_zh": "法务合规复核专员",
+        "expected_impact_base": "38600.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "核对 Replacement Logistics Timeline 中 2 项履约时效承诺的一手仓配证明，未达 100% 核验率前维持只读阻断状态。",
+        "owner_role_zh": "海外公关危机统筹",
+        "expected_impact_base": "27900.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "监测合成海外媒体 2 家（扩散预警 2 家），核验公关通稿章节 2 个（放行 0/2）",
+    "period_window": "2026-09",
+    "methodology_zh": "采用十进制四舍五入精确核算媒体层级加权报道倾向分、综合声量占比、24 小时负面扩散速率及通稿主张一手信源 100% 核验门禁。",
+    "data_completeness_zh": "media_coverage_sentiment_table 与 pr_fact_claim_table 必填列完整，公关核算闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读海外媒体倾向监测与公关事实核验门禁（无外部写操作），不自动发送媒体通稿或回复记者邮件，亦不替代法务终审。",
+    "input_snapshot_sha256": "a67806672f8a604e860572bb272d2470caa67760b85eee637f75401d67bf9217"
+  },
+  "download_files": {
+    "workbook_filename": "202609_gb_c3_pr_media_fact_audit.xlsx",
+    "report_filename": "202609_gb_c3_pr_media_fact_audit_report.md",
+    "result_json_filename": "202609_gb_c3_pr_media_fact_audit_result.json"
+  }
+}

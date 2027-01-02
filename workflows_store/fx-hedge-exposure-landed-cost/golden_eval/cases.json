@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "fx-hedge-exposure-landed-cost",
+  "cases": [
+    {
+      "case_id": "case_01_us_fx_hedge_protected_on_target",
+      "kind": "positive",
+      "expected_verdict": "FX_HEDGE_PROTECTED_ON_TARGET",
+      "fixture_file": "fixtures/case_01_us_fx_hedge_protected_on_target.json",
+      "expected_output_file": "expected_outputs/case_01_us_fx_hedge_protected_on_target.json",
+      "description_zh": "美国资金池远期锁汇对冲保护充分，零 SKU 触发汇率调价，到岸成本闭合。"
+    },
+    {
+      "case_id": "case_02_de_fx_repricing_buffer_advisory",
+      "kind": "positive",
+      "expected_verdict": "FX_REPRICING_BUFFER_ADVISORY",
+      "fixture_file": "fixtures/case_02_de_fx_repricing_buffer_advisory.json",
+      "expected_output_file": "expected_outputs/case_02_de_fx_repricing_buffer_advisory.json",
+      "description_zh": "德国资金池远期锁汇减损但 1 款 SKU 击穿保底毛利汇率阈值，输出调价预警。"
+    },
+    {
+      "case_id": "case_03_gb_fx_exposure_unhedged_breach",
+      "kind": "positive",
+      "expected_verdict": "FX_EXPOSURE_UNHEDGED_BREACH",
+      "fixture_file": "fixtures/case_03_gb_fx_exposure_unhedged_breach.json",
+      "expected_output_file": "expected_outputs/case_03_gb_fx_exposure_unhedged_breach.json",
+      "description_zh": "英国资金池低锁汇覆盖叠加双币贬值，全部 SKU 跌破保底毛利汇率下限。"
+    },
+    {
+      "case_id": "case_04_jp_missing_forward_and_hedge_ratio",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_forward_and_hedge_ratio.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_forward_and_hedge_ratio.json",
+      "description_zh": "负向门禁样例：fx_exposure_hedge_table 缺失 forward_rate 与 hedge_ratio，触发拒答并零扣费释放。"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "case_id": "case_03_gb_migration_blast_blocked",
+  "description_zh": "英国站 OMS→WMS 切换期 3 项质量维度异常、双链路断链高危扩散且跨表漂移严重超阈，触发门禁阻断。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-09",
+    "warehouse_alias": "CotswoldGrid Retail GB",
+    "migration_wave_label": "GB OMS-to-WMS Cutover Blast Radius Gate",
+    "dq_dimension_audit_table": {
+      "file_id": "tbl_dq_c3_gb",
+      "format": "csv",
+      "filename": "202609_gb_dq_scorecard.csv",
+      "columns": [
+        "dim_rule_id",
+        "dq_dimension",
+        "dim_weight",
+        "total_rows",
+        "failed_rows",
+        "pass_threshold_rate"
+      ],
+      "rows": [
+        {
+          "dim_rule_id": "DQ-GB-3-01",
+          "dq_dimension": "completeness",
+          "dim_weight": "0.2000",
+          "total_rows": 80000,
+          "failed_rows": 3600,
+          "pass_threshold_rate": "0.9900"
+        },
+        {
+          "dim_rule_id": "DQ-GB-3-02",
+          "dq_dimension": "uniqueness",
+          "dim_weight": "0.1500",
+          "total_rows": 80000,
+          "failed_rows": 120,
+          "pass_threshold_rate": "0.9980"
+        },
+        {
+          "dim_rule_id": "DQ-GB-3-03",
+          "dq_dimension": "timeliness",
+          "dim_weight": "0.1500",
+          "total_rows": 60000,
+          "failed_rows": 2700,
+          "pass_threshold_rate": "0.9900"
+        },
+        {
+          "dim_rule_id": "DQ-GB-3-04",
+          "dq_dimension": "validity",
+          "dim_weight": "0.2000",
+          "total_rows": 80000,
+          "failed_rows": 240,
+          "pass_threshold_rate": "0.9950"
+        },
+        {
+          "dim_rule_id": "DQ-GB-3-05",
+          "dq_dimension": "consistency",
+          "dim_weight": "0.1500",
+          "total_rows": 60000,
+          "failed_rows": 3300,
+          "pass_threshold_rate": "0.9920"
+        },
+        {
+          "dim_rule_id": "DQ-GB-3-06",
+          "dq_dimension": "accuracy",
+          "dim_weight": "0.1500",
+          "total_rows": 80000,
+          "failed_rows": 210,
+          "pass_threshold_rate": "0.9950"
+        }
+      ]
+    },
+    "lineage_blast_radius_table": {
+      "file_id": "tbl_lin_c3_gb",
+      "format": "csv",
+      "filename": "202609_gb_lineage_blast.csv",
+      "columns": [
+        "lineage_edge_id",
+        "upstream_table",
+        "downstream_report",
+        "upstream_broken_flag",
+        "downstream_report_gmv_base",
+        "total_tier0_metrics",
+        "impacted_tier0_metrics"
+      ],
+      "rows": [
+        {
+          "lineage_edge_id": "LIN-GB-301",
+          "upstream_table": "ods_oms_shipment_cutover_gb",
+          "downstream_report": "ads_gb_gross_margin_board",
+          "upstream_broken_flag": true,
+          "downstream_report_gmv_base": "618000.00",
+          "total_tier0_metrics": 16,
+          "impacted_tier0_metrics": 7
+        },
+        {
+          "lineage_edge_id": "LIN-GB-302",
+          "upstream_table": "ods_wms_pick_confirm_gb",
+          "downstream_report": "ads_gb_on_time_dispatch",
+          "upstream_broken_flag": true,
+          "downstream_report_gmv_base": "342000.00",
+          "total_tier0_metrics": 14,
+          "impacted_tier0_metrics": 5
+        }
+      ]
+    },
+    "cross_system_recon_table": {
+      "file_id": "tbl_rec_c3_gb",
+      "format": "csv",
+      "filename": "202609_gb_cross_recon.csv",
+      "columns": [
+        "recon_id",
+        "domain_entity",
+        "oms_order_sum_base",
+        "wms_ship_sum_base",
+        "max_drift_tolerance_rate"
+      ],
+      "rows": [
+        {
+          "recon_id": "REC-GB-301",
+          "domain_entity": "GB_OMS_WMS_MIGRATION_WAVE1",
+          "oms_order_sum_base": "540000.00",
+          "wms_ship_sum_base": "518400.00",
+          "max_drift_tolerance_rate": "0.0050"
+        },
+        {
+          "recon_id": "REC-GB-302",
+          "domain_entity": "GB_ERP_REVENUE_POSTING",
+          "oms_order_sum_base": "295000.00",
+          "wms_ship_sum_base": "287625.00",
+          "max_drift_tolerance_rate": "0.0050"
+        }
+      ]
+    }
+  }
+}

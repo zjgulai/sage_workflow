@@ -1,0 +1,84 @@
+{
+  "case_id": "case_02_de_media_sentiment_watch_advisory",
+  "description_zh": "德国站通稿核验齐备但 1 家一级合成媒体 24 小时扩散速率超 1.50，触发只读口径观察建议。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-08",
+    "brand_alias": "VellumGear Home DE",
+    "campaign_cycle_label": "DE Trade Fair Media Watch & Fact Gate",
+    "media_coverage_sentiment_table": {
+      "file_id": "tbl_cov_c2_de",
+      "format": "csv",
+      "filename": "202608_de_media_sentiment.csv",
+      "columns": [
+        "coverage_id",
+        "outlet_alias",
+        "media_tier",
+        "market",
+        "tier_reach_weight",
+        "tone_score",
+        "brand_mentions",
+        "category_mentions",
+        "tier1_neg_mentions_24h",
+        "baseline_daily_mentions"
+      ],
+      "rows": [
+        {
+          "coverage_id": "COV-DE-201",
+          "outlet_alias": "AlpenTech Journal",
+          "media_tier": "TIER1",
+          "market": "DE",
+          "tier_reach_weight": "5.00",
+          "tone_score": "-28.40",
+          "brand_mentions": 62,
+          "category_mentions": 410,
+          "tier1_neg_mentions_24h": 21,
+          "baseline_daily_mentions": "12.00"
+        },
+        {
+          "coverage_id": "COV-DE-202",
+          "outlet_alias": "Rhein Consumer Dispatch",
+          "media_tier": "TIER2",
+          "market": "DE",
+          "tier_reach_weight": "3.00",
+          "tone_score": "34.00",
+          "brand_mentions": 39,
+          "category_mentions": 290,
+          "tier1_neg_mentions_24h": 6,
+          "baseline_daily_mentions": "10.00"
+        }
+      ]
+    },
+    "pr_fact_claim_table": {
+      "file_id": "tbl_clm_c2_de",
+      "format": "csv",
+      "filename": "202608_de_pr_fact_claims.csv",
+      "columns": [
+        "claim_id",
+        "draft_section",
+        "total_pr_claims",
+        "claims_with_primary_source",
+        "legal_signoff_attached",
+        "reputational_exposure_base"
+      ],
+      "rows": [
+        {
+          "claim_id": "CLM-DE-201",
+          "draft_section": "EU Energy Label Clarifications",
+          "total_pr_claims": 10,
+          "claims_with_primary_source": 10,
+          "legal_signoff_attached": true,
+          "reputational_exposure_base": "22400.00"
+        },
+        {
+          "claim_id": "CLM-DE-202",
+          "draft_section": "After-Sales Service SLA Note",
+          "total_pr_claims": 5,
+          "claims_with_primary_source": 5,
+          "legal_signoff_attached": true,
+          "reputational_exposure_base": "15800.00"
+        }
+      ]
+    }
+  }
+}

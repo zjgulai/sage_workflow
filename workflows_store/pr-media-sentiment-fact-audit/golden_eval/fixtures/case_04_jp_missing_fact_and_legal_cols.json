@@ -1,0 +1,60 @@
+{
+  "case_id": "case_04_jp_missing_fact_and_legal_cols",
+  "description_zh": "负向门禁样例：pr_fact_claim_table 缺失 claims_with_primary_source 与 legal_signoff_attached，触发零扣费拒答。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-10",
+    "brand_alias": "KestrelTech Living JP",
+    "campaign_cycle_label": "JP Missing Fact Verification Columns Check",
+    "media_coverage_sentiment_table": {
+      "file_id": "tbl_cov_c4_jp",
+      "format": "csv",
+      "filename": "202610_jp_media_sentiment.csv",
+      "columns": [
+        "coverage_id",
+        "outlet_alias",
+        "media_tier",
+        "market",
+        "tier_reach_weight",
+        "tone_score",
+        "brand_mentions",
+        "category_mentions",
+        "tier1_neg_mentions_24h",
+        "baseline_daily_mentions"
+      ],
+      "rows": [
+        {
+          "coverage_id": "COV-JP-401",
+          "outlet_alias": "Kanto Gear Chronicle",
+          "media_tier": "TIER1",
+          "market": "JP",
+          "tier_reach_weight": "3.00",
+          "tone_score": "22.00",
+          "brand_mentions": 25,
+          "category_mentions": 250,
+          "tier1_neg_mentions_24h": 4,
+          "baseline_daily_mentions": "8.00"
+        }
+      ]
+    },
+    "pr_fact_claim_table": {
+      "file_id": "tbl_clm_c4_missing",
+      "format": "csv",
+      "filename": "202610_jp_pr_fact_claims_incomplete.csv",
+      "columns": [
+        "claim_id",
+        "draft_section",
+        "total_pr_claims",
+        "reputational_exposure_base"
+      ],
+      "rows": [
+        {
+          "claim_id": "CLM-JP-401",
+          "draft_section": "JP Launch Key Claims",
+          "total_pr_claims": 5,
+          "reputational_exposure_base": "1950000.00"
+        }
+      ]
+    }
+  }
+}

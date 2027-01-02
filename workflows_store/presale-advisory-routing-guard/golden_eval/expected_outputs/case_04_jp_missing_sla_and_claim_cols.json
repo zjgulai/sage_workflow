@@ -1,0 +1,30 @@
+{
+  "schema_version": "presale_advisory_routing_guard.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "输入表缺失 presale_reply_guardrail_table.prohibited_claim_hits 与 presale_routing_sla_table.tickets_within_tz_sla 2 项必填列，已中止售前门禁核算并零扣费释放。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "presale_reply_guardrail_table.prohibited_claim_hits",
+    "presale_routing_sla_table.tickets_within_tz_sla"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "多语路由队列 1 条、答复抽检分组 1 条（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-10",
+    "methodology_zh": "入口门禁校验跨时区 SLA 达标工单数与禁限宣称命中数必填列，缺列时严禁以默认值推算放行。",
+    "data_completeness_zh": "缺失 presale_reply_guardrail_table.prohibited_claim_hits 与 presale_routing_sla_table.tickets_within_tz_sla。",
+    "abstention_boundaries_zh": "缺少跨时区 SLA 达标数或违禁宣称命中数时无法做出准确合规裁决，本次零扣费终止且无外部写操作。",
+    "input_snapshot_sha256": "9a8fc205f9af891835d38cc4d7b17c082edcb2bd885e4e7d95cdb6d1ad6f4e81"
+  },
+  "download_files": {
+    "workbook_filename": "202610_missing_input_presale_guard_template.xlsx",
+    "report_filename": "202610_missing_input_presale_guard_abstention_report.md",
+    "result_json_filename": "202610_missing_input_presale_guard_abstention_result.json"
+  }
+}

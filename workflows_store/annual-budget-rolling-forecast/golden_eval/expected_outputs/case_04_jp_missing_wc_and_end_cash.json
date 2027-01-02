@@ -1,0 +1,30 @@
+{
+  "schema_version": "annual_budget_rolling_forecast.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "预算三表勾稽表缺失 delta_wc_base 与 end_cash_base 2 项必填列，已中止三表现金桥与滚动预测核算并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "budget_three_statement_table.delta_wc_base",
+    "budget_three_statement_table.end_cash_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "三表勾稽表 1 条、滚动预测表 1 条、压测表 1 条（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-10",
+    "methodology_zh": "入口门禁校验三表勾稽表、滚动预测表与压测情景表必填列，缺少营运资金变动或期末现金列时立即阻断核算。",
+    "data_completeness_zh": "budget_three_statement_table 缺失 budget_three_statement_table.delta_wc_base 与 budget_three_statement_table.end_cash_base。",
+    "abstention_boundaries_zh": "现金流三表勾稽核心列缺失时严禁凭经验补数估算，本次只读门禁核验零扣费终止。",
+    "input_snapshot_sha256": "39e78e2620843599f09722082ada5364f193b88db019de0bed712d19ffb7298e"
+  },
+  "download_files": {
+    "workbook_filename": "202610_missing_input_budget_rf_template.xlsx",
+    "report_filename": "202610_missing_input_budget_rf_abstention_report.md",
+    "result_json_filename": "202610_missing_input_budget_rf_abstention_result.json"
+  }
+}

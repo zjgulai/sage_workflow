@@ -1,0 +1,124 @@
+{
+  "case_id": "case_03_gb_fx_exposure_unhedged_breach",
+  "description_zh": "英国资金池低锁汇覆盖叠加双币贬值，全部 SKU 跌破保底毛利汇率下限。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-09",
+    "treasury_alias": "AlbionPort Trade Treasury Ltd",
+    "fx_cycle_label": "FY2026 Sep GBP Unhedged Exposure Breach",
+    "fx_exposure_hedge_table": {
+      "file_id": "tbl_fx_c3",
+      "format": "csv",
+      "filename": "202609_gb_fx_exposure.csv",
+      "columns": [
+        "exposure_id",
+        "market_code",
+        "foreign_currency",
+        "receivables_ccy",
+        "payables_ccy",
+        "spot_t0_rate",
+        "spot_t1_rate",
+        "forward_rate",
+        "hedge_ratio"
+      ],
+      "rows": [
+        {
+          "exposure_id": "FX-GB-301",
+          "market_code": "DE",
+          "foreign_currency": "EUR",
+          "receivables_ccy": "280000.00",
+          "payables_ccy": "45000.00",
+          "spot_t0_rate": "0.8650",
+          "spot_t1_rate": "0.8150",
+          "forward_rate": "0.8580",
+          "hedge_ratio": "0.2000"
+        },
+        {
+          "exposure_id": "FX-GB-302",
+          "market_code": "US",
+          "foreign_currency": "USD",
+          "receivables_ccy": "310000.00",
+          "payables_ccy": "62000.00",
+          "spot_t0_rate": "0.8050",
+          "spot_t1_rate": "0.7550",
+          "forward_rate": "0.7990",
+          "hedge_ratio": "0.1500"
+        }
+      ]
+    },
+    "fx_repricing_threshold_table": {
+      "file_id": "tbl_rp_c3",
+      "format": "csv",
+      "filename": "202609_gb_fx_repricing.csv",
+      "columns": [
+        "reprice_line_id",
+        "sku_code",
+        "local_currency",
+        "home_landed_cost_base",
+        "local_net_price",
+        "target_margin_floor",
+        "platform_fee_rate",
+        "current_spot_rate"
+      ],
+      "rows": [
+        {
+          "reprice_line_id": "RP-GB-301",
+          "sku_code": "AP-PUMP-31",
+          "local_currency": "EUR",
+          "home_landed_cost_base": "31.50",
+          "local_net_price": "62.00",
+          "target_margin_floor": "0.2400",
+          "platform_fee_rate": "0.1600",
+          "current_spot_rate": "0.8150"
+        },
+        {
+          "reprice_line_id": "RP-GB-302",
+          "sku_code": "AP-DRILL-32",
+          "local_currency": "USD",
+          "home_landed_cost_base": "36.80",
+          "local_net_price": "78.00",
+          "target_margin_floor": "0.2500",
+          "platform_fee_rate": "0.1500",
+          "current_spot_rate": "0.7550"
+        }
+      ]
+    },
+    "landed_cost_stack_table": {
+      "file_id": "tbl_lc_c3",
+      "format": "csv",
+      "filename": "202609_gb_landed_cost.csv",
+      "columns": [
+        "cost_line_id",
+        "sku_code",
+        "destination_market",
+        "exw_cost_base",
+        "first_leg_freight_base",
+        "customs_duty_base",
+        "non_recoverable_vat_base",
+        "fx_conversion_spread_base"
+      ],
+      "rows": [
+        {
+          "cost_line_id": "LC-GB-301",
+          "sku_code": "AP-PUMP-31",
+          "destination_market": "DE",
+          "exw_cost_base": "21800.00",
+          "first_leg_freight_base": "5120.00",
+          "customs_duty_base": "2840.00",
+          "non_recoverable_vat_base": "1460.00",
+          "fx_conversion_spread_base": "780.00"
+        },
+        {
+          "cost_line_id": "LC-GB-302",
+          "sku_code": "AP-DRILL-32",
+          "destination_market": "US",
+          "exw_cost_base": "27400.00",
+          "first_leg_freight_base": "6280.00",
+          "customs_duty_base": "3690.00",
+          "non_recoverable_vat_base": "1540.00",
+          "fx_conversion_spread_base": "890.00"
+        }
+      ]
+    }
+  }
+}

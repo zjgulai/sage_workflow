@@ -1,0 +1,168 @@
+{
+  "schema_version": "annual_budget_rolling_forecast.output.v1",
+  "verdict": "ARTICULATION_GAP_AND_STRESS_BREACH",
+  "headline_zh": "英国集团 ENT-GB-301 存在 6500.00 GBP 现金流三表勾稽断层，全财年滚动预测落后预算 38000.00 GBP，且 2 组极端压测情景均击穿 EBIT 盈亏平衡点。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_entity_count": 2,
+      "articulation_passed_count": 1,
+      "closed_period_count": 2,
+      "open_period_count": 2,
+      "stress_breach_scenario_count": 2,
+      "total_net_revenue_base": "475000.00",
+      "total_ebitda_base": "61950.00",
+      "total_implied_cash_delta_base": "14000.00",
+      "total_reported_cash_delta_base": "7500.00",
+      "total_articulation_gap_base": "6500.00",
+      "total_fy_budget_base": "475000.00",
+      "total_closed_actual_base": "221200.00",
+      "total_open_togo_base": "215800.00",
+      "total_fy_rolling_forecast_base": "437000.00",
+      "total_rf_var_vs_budget_base": "-38000.00",
+      "worst_case_shocked_ebit_base": "-16500.00",
+      "budget_closure_delta": "0.00"
+    },
+    "budget_diff_pairs": [
+      {
+        "pair_label_zh": "推算现金流变动 vs 资产负债表现金变动",
+        "left_amount": "14000.00",
+        "right_amount": "7500.00",
+        "delta_amount": "6500.00"
+      },
+      {
+        "pair_label_zh": "全财年 Actual+To-Go 滚动预测 vs 年度预算",
+        "left_amount": "437000.00",
+        "right_amount": "475000.00",
+        "delta_amount": "-38000.00"
+      }
+    ],
+    "three_statement_rows": [
+      {
+        "entity_line_id": "ENT-GB-301",
+        "market_code": "GB",
+        "entity_code": "TP-GB-AMZ",
+        "net_revenue_base": "310000.00",
+        "ebitda_base": "37200.00",
+        "implied_cash_delta_base": "3800.00",
+        "reported_cash_delta_base": "-2700.00",
+        "articulation_gap_base": "6500.00",
+        "articulation_passed": false,
+        "articulation_status_zh": "现金流勾稽断层"
+      },
+      {
+        "entity_line_id": "ENT-GB-302",
+        "market_code": "GB",
+        "entity_code": "TP-GB-DTC",
+        "net_revenue_base": "165000.00",
+        "ebitda_base": "24750.00",
+        "implied_cash_delta_base": "10200.00",
+        "reported_cash_delta_base": "10200.00",
+        "articulation_gap_base": "0.00",
+        "articulation_passed": true,
+        "articulation_status_zh": "三表勾稽闭合"
+      }
+    ],
+    "rolling_forecast_rows": [
+      {
+        "period_line_id": "PER-GB-301",
+        "market_code": "GB",
+        "period_code": "2026-Q1",
+        "period_status": "CLOSED",
+        "fy_budget_base": "118000.00",
+        "effective_rf_base": "109400.00",
+        "var_vs_budget_base": "-8600.00",
+        "attainment_pct": "92.71",
+        "rf_status_zh": "低于年度预算"
+      },
+      {
+        "period_line_id": "PER-GB-302",
+        "market_code": "GB",
+        "period_code": "2026-Q2",
+        "period_status": "CLOSED",
+        "fy_budget_base": "120000.00",
+        "effective_rf_base": "111800.00",
+        "var_vs_budget_base": "-8200.00",
+        "attainment_pct": "93.17",
+        "rf_status_zh": "低于年度预算"
+      },
+      {
+        "period_line_id": "PER-GB-303",
+        "market_code": "GB",
+        "period_code": "2026-Q3",
+        "period_status": "OPEN",
+        "fy_budget_base": "119000.00",
+        "effective_rf_base": "108600.00",
+        "var_vs_budget_base": "-10400.00",
+        "attainment_pct": "91.26",
+        "rf_status_zh": "低于年度预算"
+      },
+      {
+        "period_line_id": "PER-GB-304",
+        "market_code": "GB",
+        "period_code": "2026-Q4",
+        "period_status": "OPEN",
+        "fy_budget_base": "118000.00",
+        "effective_rf_base": "107200.00",
+        "var_vs_budget_base": "-10800.00",
+        "attainment_pct": "90.85",
+        "rf_status_zh": "低于年度预算"
+      }
+    ],
+    "stress_scenario_rows": [
+      {
+        "scenario_id": "STRESS-GB-301",
+        "scenario_name_zh": "红海绕行运费飙升叠加需求下滑情景",
+        "base_ebit_base": "41500.00",
+        "gmv_cm_impact_base": "-28700.00",
+        "shocked_ebit_base": "-16500.00",
+        "ebit_delta_base": "-58000.00",
+        "ebit_resilience_tier": "LOSS_BREACH"
+      },
+      {
+        "scenario_id": "STRESS-GB-302",
+        "scenario_name_zh": "英镑促销折价压缩边际情景",
+        "base_ebit_base": "41500.00",
+        "gmv_cm_impact_base": "-12600.00",
+        "shocked_ebit_base": "-1700.00",
+        "ebit_delta_base": "-43200.00",
+        "ebit_resilience_tier": "LOSS_BREACH"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "立即排查 ENT-GB-301 期末现金与营运资金变动 6500.00 GBP 勾稽断层，完成底稿对账后再进入人工预算评审。",
+        "owner_role_zh": "集团总账与资金会计",
+        "expected_impact_base": "6500.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "针对极端运费与广告冲击导致最差 EBIT 跌至 -16500.00 GBP，输出只读停投低效广告组与头程锁价预案。",
+        "owner_role_zh": "经营财务与资金负责人",
+        "expected_impact_base": "16500.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验跨国实体 2 家（三表勾稽闭合 1/2），滚动预测期间 4 期，压测情景 2 组",
+    "period_window": "2026-09",
+    "methodology_zh": "基于十进制四舍五入精确核算实体 EBITDA 与现金桥三表勾稽、已结账实际叠加未结账滚动预测（Actual+To-Go）预算偏差，以及 GMV/运费/广告冲击对 EBIT 的敏感性。",
+    "data_completeness_zh": "budget_three_statement_table、rolling_forecast_period_table 与 assumption_shock_table 必填列齐全，预算勾稽闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读跨国集团年度预算编制与滚动预测勾稽底稿（无外部写操作，不含提交经营预算审批），不自动回写财务预算系统。",
+    "input_snapshot_sha256": "54a303f8b2eee85772d8225733dd8f3e28448ebe3b03c761f5fbd279f95bf93c"
+  },
+  "download_files": {
+    "workbook_filename": "202609_gb_c3_budget_rf_articulation.xlsx",
+    "report_filename": "202609_gb_c3_budget_rf_report.md",
+    "result_json_filename": "202609_gb_c3_budget_rf_result.json"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "multilingual-complaint-sla-audit",
+  "cases": [
+    {
+      "case_id": "case_01_us_complaint_sla_controlled",
+      "kind": "positive",
+      "expected_verdict": "COMPLAINT_SLA_CONTROLLED",
+      "fixture_file": "fixtures/case_01_us_complaint_sla_controlled.json",
+      "expected_output_file": "expected_outputs/case_01_us_complaint_sla_controlled.json",
+      "description_zh": "美国站 2 笔多语客诉零超时、零拒付风险且定责补救在 CLV 红线以内。"
+    },
+    {
+      "case_id": "case_02_eu_paypal_overdue_advisory",
+      "kind": "positive",
+      "expected_verdict": "COMPLAINT_ESCALATION_ADVISORY",
+      "fixture_file": "fixtures/case_02_eu_paypal_overdue_advisory.json",
+      "expected_output_file": "expected_outputs/case_02_eu_paypal_overdue_advisory.json",
+      "description_zh": "欧洲站 1 笔德语 PayPal 客诉超时产生 84.00 EUR 拒付敞口，输出只读补救红线建议。"
+    },
+    {
+      "case_id": "case_03_gb_chargeback_red_alert",
+      "kind": "positive",
+      "expected_verdict": "COMPLAINT_CHARGEBACK_RED_ALERT",
+      "fixture_file": "fixtures/case_03_gb_chargeback_red_alert.json",
+      "expected_output_file": "expected_outputs/case_03_gb_chargeback_red_alert.json",
+      "description_zh": "英国站 2 笔高额客诉全部超时触发高危拒付预警（347.00 GBP），定责补救超红线 110.00 GBP。"
+    },
+    {
+      "case_id": "case_04_jp_missing_escalation_and_clv_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_escalation_and_clv_cols.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_escalation_and_clv_cols.json",
+      "description_zh": "日本站负向样例：缺失 escalation_prob_rate 与 expected_retained_clv_base，零扣费拒答。"
+    }
+  ]
+}

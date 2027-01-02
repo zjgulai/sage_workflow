@@ -1,0 +1,125 @@
+{
+  "schema_version": "retail_internal_control_audit.output.v1",
+  "verdict": "INTERNAL_CONTROL_DEFICIENCY_REMEDIATE",
+  "headline_zh": "2026-10 英国实体检出 2 项重要缺陷（无重大缺陷）、1 笔三单偏差 650.00 GBP 及 1 笔 SoD 冲突，审计综合风险敞口 14250.00 GBP，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_control_count": 2,
+      "material_weakness_count": 0,
+      "significant_deficiency_count": 2,
+      "total_tested_samples": 90,
+      "total_failed_samples": 3,
+      "blended_deviation_rate": "0.0333",
+      "evaluated_tx_count": 2,
+      "sod_violation_count": 1,
+      "total_po_amount_base": "23000.00",
+      "total_invoice_amount_base": "23650.00",
+      "total_match_variance_base": "650.00",
+      "total_potential_exposure_base": "13600.00",
+      "total_audit_risk_exposure_base": "14250.00",
+      "ic_audit_closure_delta": "0.00"
+    },
+    "ic_audit_diff_pairs": [
+      {
+        "pair_label_zh": "采购发票入账总额 vs 采购订单核定总额（发票偏差）",
+        "left_amount": "23650.00",
+        "right_amount": "23000.00",
+        "delta_amount": "650.00"
+      },
+      {
+        "pair_label_zh": "控制测试潜在财务敞口合计 vs 本期审计重要性阈值",
+        "left_amount": "13600.00",
+        "right_amount": "20000.00",
+        "delta_amount": "-6400.00"
+      }
+    ],
+    "control_test_rows": [
+      {
+        "control_id": "CTRL-GB-P2P-01",
+        "process_domain": "procurement_three_way_match",
+        "tested_samples": 40,
+        "failed_samples": 2,
+        "deviation_rate": "0.0500",
+        "upper_error_limit": "0.0850",
+        "tolerable_deviation_rate": "0.0600",
+        "potential_financial_exposure_base": "9400.00",
+        "remediation_age_days": 65,
+        "material_weakness": false,
+        "control_effective": false,
+        "deficiency_grade": "SIGNIFICANT_DEFICIENCY",
+        "deficiency_grade_zh": "重要缺陷整改"
+      },
+      {
+        "control_id": "CTRL-GB-TRS-02",
+        "process_domain": "treasury_payment_dual_sign",
+        "tested_samples": 50,
+        "failed_samples": 1,
+        "deviation_rate": "0.0200",
+        "upper_error_limit": "0.0450",
+        "tolerable_deviation_rate": "0.0500",
+        "potential_financial_exposure_base": "4200.00",
+        "remediation_age_days": 105,
+        "material_weakness": false,
+        "control_effective": false,
+        "deficiency_grade": "SIGNIFICANT_DEFICIENCY",
+        "deficiency_grade_zh": "重要缺陷整改"
+      }
+    ],
+    "procurement_sod_rows": [
+      {
+        "tx_id": "TXN-GB-2001",
+        "entity_code": "ENT-GB-01",
+        "po_amount_base": "12000.00",
+        "grn_amount_base": "11520.00",
+        "invoice_amt_base": "12650.00",
+        "match_variance_base": "650.00",
+        "qty_variance": 10,
+        "sod_violation": false,
+        "tx_audit_status": "FAIL_THREE_WAY_MATCH",
+        "tx_audit_status_zh": "三单匹配异常"
+      },
+      {
+        "tx_id": "TXN-GB-2002",
+        "entity_code": "ENT-GB-01",
+        "po_amount_base": "11000.00",
+        "grn_amount_base": "11000.00",
+        "invoice_amt_base": "11000.00",
+        "match_variance_base": "0.00",
+        "qty_variance": 0,
+        "sod_violation": true,
+        "tx_audit_status": "FAIL_SOD",
+        "tx_audit_status_zh": "职责分离冲突"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "针对 TXN-GB-2002 创建与审批同人冲突及 CTRL-GB-TRS-02 超 90 天逾期整改项，由内控负责人人工复核权限分离并补录测试底稿。",
+        "owner_role_zh": "英国实体内控负责人",
+        "expected_impact_base": "14250.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "测试关键内控点 2 项（抽样 90 笔、异常 3 笔），核验采购三单与职责分离交易 2 笔",
+    "period_window": "2026-10",
+    "methodology_zh": "依据 COSO 与 SOX 属性抽样规范计算偏差率与误差上限，核验采购订单、入库单与发票三单匹配金额/数量偏差及创建-审批-付款职责分离（SoD）冲突，并对照重要性阈值定级重大缺陷。",
+    "data_completeness_zh": "control_sampling_table 与 procurement_sod_table 必填列完整，内控敞口与三单匹配偏差闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告严格限定为纯只读内控抽样测试与反舞弊缺陷审计底稿（无外部写操作），不自动冻结账户、不更改 ERP 审批权限矩阵或发起人事处置。",
+    "input_snapshot_sha256": "c4d8b9e8b40823d421c4c3487c1e261ddff0a93ac8e454f7d3e5eae6bfcafad6"
+  },
+  "download_files": {
+    "workbook_filename": "202610_gb_ic_remediate_ic_audit_workpaper.xlsx",
+    "report_filename": "202610_gb_ic_remediate_ic_audit_report.md",
+    "result_json_filename": "202610_gb_ic_remediate_ic_audit_result.json"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": "fx_hedge_exposure_landed_cost.output.v1",
+  "verdict": "FX_EXPOSURE_UNHEDGED_BREACH",
+  "headline_zh": "英国资金池锁汇比例偏低导致锁汇后仍录得 -20492.20 GBP 汇兑净亏，且 2/2 款 SKU 全部击穿保底毛利汇率下限，到岸总成本 71800.00 GBP。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_exposure_count": 2,
+      "evaluated_repricing_sku_count": 2,
+      "repricing_triggered_sku_count": 2,
+      "evaluated_landed_sku_count": 2,
+      "total_unhedged_fx_pnl_base": "-24150.00",
+      "total_hedged_fx_pnl_base": "-20492.20",
+      "total_hedge_protection_delta_base": "3657.80",
+      "total_exw_cost_base": "49200.00",
+      "total_first_leg_freight_base": "11400.00",
+      "total_customs_duty_base": "6530.00",
+      "total_non_recoverable_vat_base": "3000.00",
+      "total_fx_conversion_spread_base": "1670.00",
+      "total_landed_cost_base": "71800.00",
+      "blended_duty_vat_fx_share_pct": "15.60",
+      "fx_landed_closure_delta": "0.00"
+    },
+    "fx_hedge_diff_pairs": [
+      {
+        "pair_label_zh": "远期锁汇后损益 vs 未锁汇敞口损益",
+        "left_amount": "-20492.20",
+        "right_amount": "-24150.00",
+        "delta_amount": "3657.80"
+      },
+      {
+        "pair_label_zh": "全链路到岸总成本 vs 出厂 EXW 采购总成本",
+        "left_amount": "71800.00",
+        "right_amount": "49200.00",
+        "delta_amount": "22600.00"
+      }
+    ],
+    "fx_exposure_rows": [
+      {
+        "exposure_id": "FX-GB-301",
+        "market_code": "DE",
+        "foreign_currency": "EUR",
+        "net_exposure_ccy": "235000.00",
+        "hedge_ratio": "0.2000",
+        "unhedged_pnl_base": "-11750.00",
+        "hedged_pnl_base": "-9729.00",
+        "hedge_protection_delta_base": "2021.00",
+        "hedge_status_zh": "锁汇保护生效"
+      },
+      {
+        "exposure_id": "FX-GB-302",
+        "market_code": "US",
+        "foreign_currency": "USD",
+        "net_exposure_ccy": "248000.00",
+        "hedge_ratio": "0.1500",
+        "unhedged_pnl_base": "-12400.00",
+        "hedged_pnl_base": "-10763.20",
+        "hedge_protection_delta_base": "1636.80",
+        "hedge_status_zh": "锁汇保护生效"
+      }
+    ],
+    "fx_repricing_rows": [
+      {
+        "reprice_line_id": "RP-GB-301",
+        "sku_code": "AP-PUMP-31",
+        "local_currency": "EUR",
+        "fx_floor_rate": "0.8468",
+        "current_spot_rate": "0.8150",
+        "fx_buffer_rate": "-0.0318",
+        "repricing_triggered": true,
+        "repricing_status_zh": "触发汇率调价"
+      },
+      {
+        "reprice_line_id": "RP-GB-302",
+        "sku_code": "AP-DRILL-32",
+        "local_currency": "USD",
+        "fx_floor_rate": "0.7863",
+        "current_spot_rate": "0.7550",
+        "fx_buffer_rate": "-0.0313",
+        "repricing_triggered": true,
+        "repricing_status_zh": "触发汇率调价"
+      }
+    ],
+    "landed_cost_rows": [
+      {
+        "cost_line_id": "LC-GB-301",
+        "sku_code": "AP-PUMP-31",
+        "destination_market": "DE",
+        "exw_cost_base": "21800.00",
+        "first_leg_freight_base": "5120.00",
+        "duty_vat_fx_overhead_base": "5080.00",
+        "landed_cost_base": "32000.00",
+        "overhead_share_pct": "15.88"
+      },
+      {
+        "cost_line_id": "LC-GB-302",
+        "sku_code": "AP-DRILL-32",
+        "destination_market": "US",
+        "exw_cost_base": "27400.00",
+        "first_leg_freight_base": "6280.00",
+        "duty_vat_fx_overhead_base": "6120.00",
+        "landed_cost_base": "39800.00",
+        "overhead_share_pct": "15.38"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "针对 EUR/USD 敞口锁汇比例过低（20%/15%），制定只读远期锁汇阶梯覆盖方案，严控下一结算周期汇兑回撤。",
+        "owner_role_zh": "集团经营财务与资金负责人",
+        "expected_impact_base": "18500.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "对 AP-PUMP-31 与 AP-DRILL-32 输出只读欧/美站提价与换汇渠道降费测算表，恢复目标毛利底线。",
+        "owner_role_zh": "税务与跨境实体协作专员",
+        "expected_impact_base": "1670.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验多币种敞口 2 项，汇率调价监控 SKU 2 款（触发调价 2 款），到岸成本链路 2 款",
+    "period_window": "2026-09",
+    "methodology_zh": "基于十进制四舍五入精确核算多币种应收应付净敞口、远期锁汇对冲保护差额、保底毛利汇率调价临界点与 EXW/头程/关税/VAT/换汇点差到岸总成本。",
+    "data_completeness_zh": "fx_exposure_hedge_table、fx_repricing_threshold_table 与 landed_cost_stack_table 必填列齐全，汇兑成本闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读多币种汇率敞口、锁汇对冲与到岸成本核算底稿（无外部写操作），不自动发起银行锁汇交易亦不自动调整站内售价。",
+    "input_snapshot_sha256": "8a58cbe5f5ba0af92cf92af06be5efd13386a4aaff4b17209113d704ddc85e25"
+  },
+  "download_files": {
+    "workbook_filename": "202609_gb_c3_fx_hedge_landed_cost.xlsx",
+    "report_filename": "202609_gb_c3_fx_hedge_landed_cost_report.md",
+    "result_json_filename": "202609_gb_c3_fx_hedge_landed_cost_result.json"
+  }
+}

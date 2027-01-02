@@ -1,0 +1,92 @@
+{
+  "case_id": "case_02_de_variance_correction_ready",
+  "description_zh": "德国区出现单事业部严重毛利缺口，2 项纠偏举措风险调整覆盖率 1.1235。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-10",
+    "group_alias": "Solstice Europe Retail Group",
+    "review_cycle_label": "Q4-M1-EU-Review",
+    "group_gmv_target_base": "740000.00",
+    "group_ebit_target_base": "98000.00",
+    "dept_kpi_rollup_table": {
+      "file_id": "tbl_kpi_dept_c2",
+      "format": "csv",
+      "filename": "202610_de_dept_kpi_rollup.csv",
+      "columns": [
+        "dept_id",
+        "dept_code",
+        "region_code",
+        "dept_gmv_target_base",
+        "dept_ebit_target_base",
+        "budget_units",
+        "actual_units",
+        "budget_asp_base",
+        "actual_asp_base",
+        "budget_unit_margin_base",
+        "actual_unit_margin_base"
+      ],
+      "rows": [
+        {
+          "dept_id": "BU-DE-KITCHEN-01",
+          "dept_code": "DE-KITCHEN",
+          "region_code": "DE",
+          "dept_gmv_target_base": "420000.00",
+          "dept_ebit_target_base": "58000.00",
+          "budget_units": 6000,
+          "actual_units": 5600,
+          "budget_asp_base": "70.00",
+          "actual_asp_base": "68.50",
+          "budget_unit_margin_base": "20.00",
+          "actual_unit_margin_base": "19.00"
+        },
+        {
+          "dept_id": "BU-DE-STORAGE-02",
+          "dept_code": "DE-STORAGE",
+          "region_code": "DE",
+          "dept_gmv_target_base": "320000.00",
+          "dept_ebit_target_base": "40000.00",
+          "budget_units": 4000,
+          "actual_units": 4100,
+          "budget_asp_base": "80.00",
+          "actual_asp_base": "81.00",
+          "budget_unit_margin_base": "23.00",
+          "actual_unit_margin_base": "23.50"
+        }
+      ]
+    },
+    "gap_closure_lever_table": {
+      "file_id": "tbl_kpi_lever_c2",
+      "format": "csv",
+      "filename": "202610_de_gap_levers.csv",
+      "columns": [
+        "lever_id",
+        "dept_code",
+        "lever_type",
+        "incremental_units",
+        "unit_margin_lift_base",
+        "execution_cost_base",
+        "confidence_rate"
+      ],
+      "rows": [
+        {
+          "lever_id": "LVR-DE-01",
+          "dept_code": "DE-KITCHEN",
+          "lever_type": "fba_fee_tier_repack",
+          "incremental_units": 800,
+          "unit_margin_lift_base": "15.00",
+          "execution_cost_base": "2200.00",
+          "confidence_rate": "0.9000"
+        },
+        {
+          "lever_id": "LVR-DE-02",
+          "dept_code": "DE-KITCHEN",
+          "lever_type": "promo_coupon_floor_tighten",
+          "incremental_units": 650,
+          "unit_margin_lift_base": "14.00",
+          "execution_cost_base": "1500.00",
+          "confidence_rate": "0.8500"
+        }
+      ]
+    }
+  }
+}

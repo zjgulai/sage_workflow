@@ -1,0 +1,92 @@
+{
+  "case_id": "case_01_us_kpi_on_track_conserved",
+  "description_zh": "美国区 2 事业部 GMV/EBIT 目标严格守恒、总体毛利超额且局部缺口全额覆盖。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-10",
+    "group_alias": "Meridian North America Group",
+    "review_cycle_label": "Q4-M1-BFCM-Prep",
+    "group_gmv_target_base": "950000.00",
+    "group_ebit_target_base": "142000.00",
+    "dept_kpi_rollup_table": {
+      "file_id": "tbl_kpi_dept_c1",
+      "format": "csv",
+      "filename": "202610_us_dept_kpi_rollup.csv",
+      "columns": [
+        "dept_id",
+        "dept_code",
+        "region_code",
+        "dept_gmv_target_base",
+        "dept_ebit_target_base",
+        "budget_units",
+        "actual_units",
+        "budget_asp_base",
+        "actual_asp_base",
+        "budget_unit_margin_base",
+        "actual_unit_margin_base"
+      ],
+      "rows": [
+        {
+          "dept_id": "BU-US-HOME-01",
+          "dept_code": "US-HOME",
+          "region_code": "US",
+          "dept_gmv_target_base": "560000.00",
+          "dept_ebit_target_base": "86000.00",
+          "budget_units": 7000,
+          "actual_units": 7400,
+          "budget_asp_base": "80.00",
+          "actual_asp_base": "82.00",
+          "budget_unit_margin_base": "24.00",
+          "actual_unit_margin_base": "25.00"
+        },
+        {
+          "dept_id": "BU-US-OUTDOOR-02",
+          "dept_code": "US-OUTDOOR",
+          "region_code": "US",
+          "dept_gmv_target_base": "390000.00",
+          "dept_ebit_target_base": "56000.00",
+          "budget_units": 5000,
+          "actual_units": 4850,
+          "budget_asp_base": "78.00",
+          "actual_asp_base": "77.00",
+          "budget_unit_margin_base": "22.00",
+          "actual_unit_margin_base": "21.50"
+        }
+      ]
+    },
+    "gap_closure_lever_table": {
+      "file_id": "tbl_kpi_lever_c1",
+      "format": "csv",
+      "filename": "202610_us_gap_levers.csv",
+      "columns": [
+        "lever_id",
+        "dept_code",
+        "lever_type",
+        "incremental_units",
+        "unit_margin_lift_base",
+        "execution_cost_base",
+        "confidence_rate"
+      ],
+      "rows": [
+        {
+          "lever_id": "LVR-US-01",
+          "dept_code": "US-OUTDOOR",
+          "lever_type": "bundle_asp_recovery",
+          "incremental_units": 450,
+          "unit_margin_lift_base": "22.00",
+          "execution_cost_base": "1900.00",
+          "confidence_rate": "0.8500"
+        },
+        {
+          "lever_id": "LVR-US-02",
+          "dept_code": "US-OUTDOOR",
+          "lever_type": "ad_roas_bid_rebalance",
+          "incremental_units": 200,
+          "unit_margin_lift_base": "18.00",
+          "execution_cost_base": "800.00",
+          "confidence_rate": "0.8000"
+        }
+      ]
+    }
+  }
+}
