@@ -1,0 +1,117 @@
+{
+  "case_id": "case_02_gb_amazon_live_traffic_optimize",
+  "description_zh": "英国站 Amazon Live 出现 1 次分钟级流量骤降告警、1 个亏损坑位及中危合规风险。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-10",
+    "storefront_alias": "NorthPeak UK Direct",
+    "session_label": "Autumn Deals UK Amazon Live",
+    "live_slot_conversion_table": {
+      "file_id": "tbl_lv_slot_c2",
+      "format": "csv",
+      "filename": "202610_gb_live_slots.csv",
+      "columns": [
+        "slot_id",
+        "sku_code",
+        "total_views",
+        "sku_gmv_base",
+        "gross_margin_rate",
+        "platform_fee_rate",
+        "paid_boost_spend_base",
+        "host_commission_base"
+      ],
+      "rows": [
+        {
+          "slot_id": "SL-GB-01",
+          "sku_code": "SKU-LV-201",
+          "total_views": 30000,
+          "sku_gmv_base": "2100.00",
+          "gross_margin_rate": "0.50",
+          "platform_fee_rate": "0.10",
+          "paid_boost_spend_base": "260.00",
+          "host_commission_base": "180.00"
+        },
+        {
+          "slot_id": "SL-GB-02",
+          "sku_code": "SKU-LV-202",
+          "total_views": 25000,
+          "sku_gmv_base": "850.00",
+          "gross_margin_rate": "0.42",
+          "platform_fee_rate": "0.10",
+          "paid_boost_spend_base": "150.00",
+          "host_commission_base": "95.00"
+        },
+        {
+          "slot_id": "SL-GB-03",
+          "sku_code": "SKU-LV-203",
+          "total_views": 20000,
+          "sku_gmv_base": "500.00",
+          "gross_margin_rate": "0.38",
+          "platform_fee_rate": "0.10",
+          "paid_boost_spend_base": "130.00",
+          "host_commission_base": "70.00"
+        }
+      ]
+    },
+    "minute_traffic_table": {
+      "file_id": "tbl_lv_trf_c2",
+      "format": "csv",
+      "filename": "202610_gb_minute_traffic.csv",
+      "columns": [
+        "checkpoint_id",
+        "minute_label",
+        "curr_min_viewers",
+        "rolling_mean_viewers",
+        "rolling_std_viewers"
+      ],
+      "rows": [
+        {
+          "checkpoint_id": "CP-GB-01",
+          "minute_label": "18:10 UTC",
+          "curr_min_viewers": 920,
+          "rolling_mean_viewers": "940.00",
+          "rolling_std_viewers": "80.00"
+        },
+        {
+          "checkpoint_id": "CP-GB-02",
+          "minute_label": "18:35 UTC",
+          "curr_min_viewers": 580,
+          "rolling_mean_viewers": "910.00",
+          "rolling_std_viewers": "110.00"
+        },
+        {
+          "checkpoint_id": "CP-GB-03",
+          "minute_label": "19:00 UTC",
+          "curr_min_viewers": 810,
+          "rolling_mean_viewers": "840.00",
+          "rolling_std_viewers": "90.00"
+        }
+      ]
+    },
+    "compliance_event_table": {
+      "file_id": "tbl_lv_cmp_c2",
+      "format": "csv",
+      "filename": "202610_gb_compliance_events.csv",
+      "columns": [
+        "event_id",
+        "risk_category",
+        "severity_weight",
+        "hit_count"
+      ],
+      "rows": [
+        {
+          "event_id": "EV-GB-01",
+          "risk_category": "missing_warranty_disclaimer",
+          "severity_weight": "3.00",
+          "hit_count": 2
+        },
+        {
+          "event_id": "EV-GB-02",
+          "risk_category": "unverified_comparison_claim",
+          "severity_weight": "2.00",
+          "hit_count": 1
+        }
+      ]
+    }
+  }
+}

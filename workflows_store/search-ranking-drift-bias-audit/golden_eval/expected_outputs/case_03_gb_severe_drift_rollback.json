@@ -1,0 +1,155 @@
+{
+  "schema_version": "search_ranking_drift_bias_audit.output.v1",
+  "verdict": "SEVERE_DRIFT_ROLLBACK_ADVISORY",
+  "headline_zh": "2026-10 英国站库存深度特征严重漂移（PSI 0.4776 >= 0.20）且曝光基尼高达 0.4833，3 个流量位 GMV 累计下滑 14803.20 GBP、毛利缩水 5680.85 GBP，建议人工评审回滚至基线排序模型，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "drift_bin_count": 3,
+      "evaluated_slot_count": 3,
+      "total_impressions": 200000,
+      "total_feature_psi": "0.4776",
+      "max_ks_drift_gap": "0.2800",
+      "exposure_gini": "0.4833",
+      "total_gmv_t0_base": "35112.00",
+      "total_gmv_t1_base": "20308.80",
+      "total_gmv_delta_base": "-14803.20",
+      "total_margin_delta_base": "-5680.85",
+      "ranking_audit_closure_delta": "0.00"
+    },
+    "ranking_audit_diff_pairs": [
+      {
+        "pair_label_zh": "实验期总 GMV(T1) vs 基线期总 GMV(T0)",
+        "left_amount": "20308.80",
+        "right_amount": "35112.00",
+        "delta_amount": "-14803.20"
+      },
+      {
+        "pair_label_zh": "特征漂移 PSI vs 警戒红线(0.2000)",
+        "left_amount": "0.4776",
+        "right_amount": "0.2000",
+        "delta_amount": "0.2776"
+      }
+    ],
+    "feature_drift_rows": [
+      {
+        "bin_id": "BIN-GB-01",
+        "feature_name": "stock_depth_high",
+        "expected_share": "0.5000",
+        "actual_share": "0.2200",
+        "bin_psi": "0.2299",
+        "cum_ks_gap": "0.2800",
+        "bin_drift_flag": true,
+        "bin_status_zh": "显著漂移"
+      },
+      {
+        "bin_id": "BIN-GB-02",
+        "feature_name": "stock_depth_mid",
+        "expected_share": "0.3500",
+        "actual_share": "0.3800",
+        "bin_psi": "0.0025",
+        "cum_ks_gap": "0.2500",
+        "bin_drift_flag": false,
+        "bin_status_zh": "分布稳定"
+      },
+      {
+        "bin_id": "BIN-GB-03",
+        "feature_name": "stock_depth_low",
+        "expected_share": "0.1500",
+        "actual_share": "0.4000",
+        "bin_psi": "0.2452",
+        "cum_ks_gap": "0.0000",
+        "bin_drift_flag": true,
+        "bin_status_zh": "显著漂移"
+      }
+    ],
+    "ranking_slot_rows": [
+      {
+        "slot_id": "SLOT-GB-01",
+        "slot_name": "Search Main Feed",
+        "impressions": 160000,
+        "ctr_t0": "0.0550",
+        "cvr_t0": "0.0500",
+        "aov_t0_base": "72.00",
+        "ctr_t1": "0.0420",
+        "cvr_t1": "0.0400",
+        "aov_t1_base": "68.00",
+        "gross_margin_rate": "0.38",
+        "gmv_t0_base": "31680.00",
+        "gmv_t1_base": "18278.40",
+        "gmv_delta_base": "-13401.60",
+        "margin_delta_base": "-5092.61",
+        "slot_status_zh": "排序衰退"
+      },
+      {
+        "slot_id": "SLOT-GB-02",
+        "slot_name": "PDP Similar Items",
+        "impressions": 25000,
+        "ctr_t0": "0.0380",
+        "cvr_t0": "0.0450",
+        "aov_t0_base": "64.00",
+        "ctr_t1": "0.0300",
+        "cvr_t1": "0.0360",
+        "aov_t1_base": "62.00",
+        "gross_margin_rate": "0.41",
+        "gmv_t0_base": "2736.00",
+        "gmv_t1_base": "1674.00",
+        "gmv_delta_base": "-1062.00",
+        "margin_delta_base": "-435.42",
+        "slot_status_zh": "排序衰退"
+      },
+      {
+        "slot_id": "SLOT-GB-03",
+        "slot_name": "Cold-Start Discovery",
+        "impressions": 15000,
+        "ctr_t0": "0.0250",
+        "cvr_t0": "0.0320",
+        "aov_t0_base": "58.00",
+        "ctr_t1": "0.0180",
+        "cvr_t1": "0.0240",
+        "aov_t1_base": "55.00",
+        "gross_margin_rate": "0.45",
+        "gmv_t0_base": "696.00",
+        "gmv_t1_base": "356.40",
+        "gmv_delta_base": "-339.60",
+        "margin_delta_base": "-152.82",
+        "slot_status_zh": "排序衰退"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "库存低位分箱占比由 15% 激增至 40% 导致 Search Main Feed 损失 13401.60 GBP GMV（毛利缩水 5092.61 GBP），建议算法与实验双席位人工审批回滚至 T0 排序版本。",
+        "owner_role_zh": "软件算法负责人",
+        "expected_impact_base": "5092.61"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "修复低库存特征归一化管道（恢复 PDP Similar Items 与冷启动位 588.24 GBP 毛利）后再重新开展只读离线漂移校验，严禁在未验收前直接写入线上策略参数。",
+        "owner_role_zh": "数据工程主管",
+        "expected_impact_base": "588.24"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验特征分箱 3 组、搜索推荐流量位 3 个（总曝光 200000 次）",
+    "period_window": "2026-10",
+    "methodology_zh": "基于十进制对数与四舍五入精确计算特征分箱 PSI 与累计 KS 最大偏差，拆解流量位 CTR×CVR×AOV 变动 GMV 及毛利增量，并核算曝光基尼系数。",
+    "data_completeness_zh": "feature_drift_bin_table 与 ranking_slot_perf_table 必填列完整，排序审计闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读站内搜索与推荐排序漂移审计（不含配置推荐策略参数），不自动写入推荐策略权重、不操作线上流量分桶亦不触发自动回滚。",
+    "input_snapshot_sha256": "c1f989485a34b82d90cc62de33f65cf84c3c6134af31b98d142f1c100e80df5f"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_03_gb_severe_drift_rollback_ranking_drift_audit.xlsx",
+    "report_filename": "202610_case_03_gb_severe_drift_rollback_ranking_drift_audit_report.md",
+    "result_json_filename": "202610_case_03_gb_severe_drift_rollback_ranking_drift_audit_result.json"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "case_id": "case_01_us_launch_gate_ready",
+  "description_zh": "美国站新品 3 项 PRD 必备验收全部通过且打样试产零延期，门禁裁决放行。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-08",
+    "brand_alias": "NordPeak Kitchen Labs",
+    "launch_wave_label": "US Fall 2026 Smart Kettle Launch",
+    "prd_acceptance_table": {
+      "file_id": "tbl_prd_c1",
+      "format": "csv",
+      "filename": "202608_us_prd_acceptance.csv",
+      "columns": [
+        "item_id",
+        "sku_code",
+        "market",
+        "total_must_criteria",
+        "passed_must_criteria",
+        "criteria_weight",
+        "readiness_score_pct"
+      ],
+      "rows": [
+        {
+          "item_id": "PRD-US-101",
+          "sku_code": "NP-KTL-01",
+          "market": "US",
+          "total_must_criteria": 8,
+          "passed_must_criteria": 8,
+          "criteria_weight": "0.40",
+          "readiness_score_pct": "94.00"
+        },
+        {
+          "item_id": "PRD-US-102",
+          "sku_code": "NP-KTL-01",
+          "market": "US",
+          "total_must_criteria": 6,
+          "passed_must_criteria": 6,
+          "criteria_weight": "0.35",
+          "readiness_score_pct": "90.00"
+        },
+        {
+          "item_id": "PRD-US-103",
+          "sku_code": "NP-KTL-01",
+          "market": "US",
+          "total_must_criteria": 5,
+          "passed_must_criteria": 5,
+          "criteria_weight": "0.25",
+          "readiness_score_pct": "92.00"
+        }
+      ]
+    },
+    "milestone_schedule_table": {
+      "file_id": "tbl_mil_c1",
+      "format": "csv",
+      "filename": "202608_us_milestone_schedule.csv",
+      "columns": [
+        "milestone_id",
+        "sku_code",
+        "stage_name",
+        "planned_duration_days",
+        "baseline_day",
+        "forecast_day",
+        "daily_planned_units",
+        "unit_contribution_margin_base"
+      ],
+      "rows": [
+        {
+          "milestone_id": "MIL-US-01",
+          "sku_code": "NP-KTL-01",
+          "stage_name": "EVT Engineering Sample",
+          "planned_duration_days": 20,
+          "baseline_day": 20,
+          "forecast_day": 19,
+          "daily_planned_units": 120,
+          "unit_contribution_margin_base": "14.50"
+        },
+        {
+          "milestone_id": "MIL-US-02",
+          "sku_code": "NP-KTL-01",
+          "stage_name": "DVT Golden Sample",
+          "planned_duration_days": 25,
+          "baseline_day": 45,
+          "forecast_day": 45,
+          "daily_planned_units": 120,
+          "unit_contribution_margin_base": "14.50"
+        },
+        {
+          "milestone_id": "MIL-US-03",
+          "sku_code": "NP-KTL-01",
+          "stage_name": "PVT Pilot Run",
+          "planned_duration_days": 15,
+          "baseline_day": 60,
+          "forecast_day": 60,
+          "daily_planned_units": 120,
+          "unit_contribution_margin_base": "14.50"
+        }
+      ]
+    }
+  }
+}

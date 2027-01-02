@@ -1,0 +1,153 @@
+{
+  "schema_version": "pdp_video_cro_funnel_experiment.output.v1",
+  "verdict": "CRO_MIXED_POWER_PRIORITIZE_TOP",
+  "headline_zh": "2026-09 德国站 Amazon A+ 漏斗可挽回毛利 17902.08 EUR，3 项实验功效分化（1 项 14 天内可执行、1 项需 35 天拉长周期、1 项样本不足需 136 天），闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "evaluated_funnel_stage_count": 2,
+      "evaluated_experiment_count": 3,
+      "ready_experiment_count": 1,
+      "total_dropoff_sessions": 42840,
+      "total_recoverable_gmv_base": "42624.00",
+      "total_recoverable_cm_base": "17902.08",
+      "blended_recoverable_cm_pct": "42.00",
+      "top_ice_score": "446.25",
+      "total_required_sample_all_arms": 130450,
+      "cro_funnel_closure_delta": "0.00"
+    },
+    "cro_value_diff_pairs": [
+      {
+        "pair_label_zh": "商详与结算漏斗可挽回 GMV vs 可挽回贡献毛利",
+        "left_amount": "42624.00",
+        "right_amount": "17902.08",
+        "delta_amount": "24721.92"
+      },
+      {
+        "pair_label_zh": "最高创意 ICE 得分 vs 实验排期参考基线(300.00)",
+        "left_amount": "446.25",
+        "right_amount": "300.00",
+        "delta_amount": "146.25"
+      }
+    ],
+    "funnel_stage_rows": [
+      {
+        "stage_id": "STG-DE-01",
+        "stage_name": "PDP Detail View to Cart",
+        "prev_step_sessions": 45000,
+        "curr_step_sessions": 3600,
+        "stage_cvr_pct": "8.00",
+        "dropoff_sessions": 41400,
+        "target_cvr_lift": "0.012",
+        "aov_base": "64.00",
+        "product_cm_rate": "0.42",
+        "recoverable_gmv_base": "34560.00",
+        "recoverable_cm_base": "14515.20"
+      },
+      {
+        "stage_id": "STG-DE-02",
+        "stage_name": "Cart to Order Completed",
+        "prev_step_sessions": 3600,
+        "curr_step_sessions": 2160,
+        "stage_cvr_pct": "60.00",
+        "dropoff_sessions": 1440,
+        "target_cvr_lift": "0.035",
+        "aov_base": "64.00",
+        "product_cm_rate": "0.42",
+        "recoverable_gmv_base": "8064.00",
+        "recoverable_cm_base": "3386.88"
+      }
+    ],
+    "experiment_design_rows": [
+      {
+        "experiment_id": "EXP-DE-01",
+        "hypothesis_title": "A+ First-Fold 20s Assembly Video",
+        "baseline_cvr": "0.080",
+        "target_cvr": "0.095",
+        "mde_abs_pct": "1.50",
+        "z_alpha": "1.96",
+        "z_beta": "0.84",
+        "daily_arm_sessions": 400,
+        "n_per_arm": 5561,
+        "required_days": 14,
+        "impact_score": "8.50",
+        "confidence_score": "7.50",
+        "ease_score": "7.00",
+        "ice_score": "446.25",
+        "experiment_feasibility": "READY_TO_RUN",
+        "feasibility_label_zh": "可立即排期实验"
+      },
+      {
+        "experiment_id": "EXP-DE-02",
+        "hypothesis_title": "Spec Comparison Matrix Table",
+        "baseline_cvr": "0.080",
+        "target_cvr": "0.090",
+        "mde_abs_pct": "1.00",
+        "z_alpha": "1.96",
+        "z_beta": "0.84",
+        "daily_arm_sessions": 350,
+        "n_per_arm": 12192,
+        "required_days": 35,
+        "impact_score": "7.00",
+        "confidence_score": "7.00",
+        "ease_score": "8.00",
+        "ice_score": "392.00",
+        "experiment_feasibility": "EXTENDED_WINDOW",
+        "feasibility_label_zh": "需拉长实验周期"
+      },
+      {
+        "experiment_id": "EXP-DE-03",
+        "hypothesis_title": "Micro Copy Badge Tweaks",
+        "baseline_cvr": "0.080",
+        "target_cvr": "0.085",
+        "mde_abs_pct": "0.50",
+        "z_alpha": "1.96",
+        "z_beta": "0.84",
+        "daily_arm_sessions": 350,
+        "n_per_arm": 47472,
+        "required_days": 136,
+        "impact_score": "5.00",
+        "confidence_score": "6.00",
+        "ease_score": "9.00",
+        "ice_score": "270.00",
+        "experiment_feasibility": "UNDERPOWERED_REDESIGN",
+        "feasibility_label_zh": "样本不足待重构"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "优先安排 14 天内可收敛的 A+ 首屏 20 秒装配视频实验（EXP-DE-01，ICE 446.25），由团队人工配置上架测试。",
+        "owner_role_zh": "德国站视觉内容主管",
+        "expected_impact_base": "14515.20"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "搁置微小文案角标实验（EXP-DE-03，需 136 天样本周期），避免低 MDE 挤占有限自然流量。",
+        "owner_role_zh": "增长实验统计复核专员",
+        "expected_impact_base": "3386.88"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "诊断转化漏斗环节 2 个、评估商详视频与页面实验假设 3 项（28 天内可执行 1 项）",
+    "period_window": "2026-09",
+    "methodology_zh": "按十进制精确测算漏斗各环节流失会话与可挽回 GMV/贡献毛利，以双侧检验正态近似向上取整推导单组最小样本量 n_per_arm 与所需天数，并按 ICE 乘积排序。",
+    "data_completeness_zh": "funnel_stage_dropoff_table 与 cro_experiment_hypothesis_table 必填列完整，漏斗流失与可挽回毛利闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告严格限定为纯只读商详视频与页面转化漏斗评估（不含发布转化优化方案与配置转化实验方案），不自动修改店铺主题、A/B 分流工具或商详页素材。",
+    "input_snapshot_sha256": "7713ad668b6c75712a80732d3ca51380de3e1e589fe6a66dc9526be0801dc460"
+  },
+  "download_files": {
+    "workbook_filename": "202609_case_02_de_amazon_aplus_mixed_power_pdp_cro_experiment.xlsx",
+    "report_filename": "202609_case_02_de_amazon_aplus_mixed_power_pdp_cro_experiment_report.md",
+    "result_json_filename": "202609_case_02_de_amazon_aplus_mixed_power_pdp_cro_experiment_result.json"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": "product_prd_acceptance_gate.output.v1",
+  "verdict": "LAUNCH_GATE_READY",
+  "headline_zh": "2026-08 美国站新品 3 项 PRD 必备验收全额通过（加权就绪分 92.10），打样与试产里程碑零延期（风险敞口 0.00 USD），闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "evaluated_prd_count": 3,
+      "passed_prd_count": 3,
+      "blocked_prd_count": 0,
+      "total_must_criteria_count": 19,
+      "total_passed_must_criteria_count": 19,
+      "overall_mandatory_pass_rate": "1.0000",
+      "weighted_readiness_score": "92.10",
+      "total_effective_delay_days": 0,
+      "critical_delay_milestone_count": 0,
+      "total_delay_margin_at_risk_base": "0.00",
+      "prd_gate_closure_delta": "0.00"
+    },
+    "prd_gate_diff_pairs": [
+      {
+        "pair_label_zh": "规划周期预期毛利基准 vs 延期毛利风险敞口",
+        "left_amount": "104400.00",
+        "right_amount": "0.00",
+        "delta_amount": "104400.00"
+      },
+      {
+        "pair_label_zh": "加权验收就绪分 vs 上市放行基准线(85.00)",
+        "left_amount": "92.10",
+        "right_amount": "85.00",
+        "delta_amount": "7.10"
+      }
+    ],
+    "prd_acceptance_rows": [
+      {
+        "item_id": "PRD-US-101",
+        "sku_code": "NP-KTL-01",
+        "market": "US",
+        "total_must_criteria": 8,
+        "passed_must_criteria": 8,
+        "criteria_weight": "0.40",
+        "readiness_score_pct": "94.00",
+        "mandatory_pass_rate": "1.0000",
+        "weighted_readiness_points": "37.60",
+        "acceptance_gate_passed": true,
+        "gate_status": "PASS",
+        "gate_status_zh": "放行通过"
+      },
+      {
+        "item_id": "PRD-US-102",
+        "sku_code": "NP-KTL-01",
+        "market": "US",
+        "total_must_criteria": 6,
+        "passed_must_criteria": 6,
+        "criteria_weight": "0.35",
+        "readiness_score_pct": "90.00",
+        "mandatory_pass_rate": "1.0000",
+        "weighted_readiness_points": "31.50",
+        "acceptance_gate_passed": true,
+        "gate_status": "PASS",
+        "gate_status_zh": "放行通过"
+      },
+      {
+        "item_id": "PRD-US-103",
+        "sku_code": "NP-KTL-01",
+        "market": "US",
+        "total_must_criteria": 5,
+        "passed_must_criteria": 5,
+        "criteria_weight": "0.25",
+        "readiness_score_pct": "92.00",
+        "mandatory_pass_rate": "1.0000",
+        "weighted_readiness_points": "23.00",
+        "acceptance_gate_passed": true,
+        "gate_status": "PASS",
+        "gate_status_zh": "放行通过"
+      }
+    ],
+    "milestone_slippage_rows": [
+      {
+        "milestone_id": "MIL-US-01",
+        "sku_code": "NP-KTL-01",
+        "stage_name": "EVT Engineering Sample",
+        "planned_duration_days": 20,
+        "baseline_day": 20,
+        "forecast_day": 19,
+        "slip_days": -1,
+        "effective_delay_days": 0,
+        "slippage_ratio": "-0.0500",
+        "daily_planned_units": 120,
+        "unit_contribution_margin_base": "14.50",
+        "delay_margin_at_risk_base": "0.00",
+        "schedule_risk_tier": "ON_TRACK",
+        "schedule_risk_label_zh": "按期推进"
+      },
+      {
+        "milestone_id": "MIL-US-02",
+        "sku_code": "NP-KTL-01",
+        "stage_name": "DVT Golden Sample",
+        "planned_duration_days": 25,
+        "baseline_day": 45,
+        "forecast_day": 45,
+        "slip_days": 0,
+        "effective_delay_days": 0,
+        "slippage_ratio": "0.0000",
+        "daily_planned_units": 120,
+        "unit_contribution_margin_base": "14.50",
+        "delay_margin_at_risk_base": "0.00",
+        "schedule_risk_tier": "ON_TRACK",
+        "schedule_risk_label_zh": "按期推进"
+      },
+      {
+        "milestone_id": "MIL-US-03",
+        "sku_code": "NP-KTL-01",
+        "stage_name": "PVT Pilot Run",
+        "planned_duration_days": 15,
+        "baseline_day": 60,
+        "forecast_day": 60,
+        "slip_days": 0,
+        "effective_delay_days": 0,
+        "slippage_ratio": "0.0000",
+        "daily_planned_units": 120,
+        "unit_contribution_margin_base": "14.50",
+        "delay_margin_at_risk_base": "0.00",
+        "schedule_risk_tier": "ON_TRACK",
+        "schedule_risk_label_zh": "按期推进"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "NP-KTL-01 三阶段研发里程碑均按期完成，建议人工复核大货首单锁舱计划并留存黄金样封样记录。",
+        "owner_role_zh": "研发项目经理",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验 PRD 验收项 3 条（通过 3 条），追踪打样与试产里程碑 3 个",
+    "period_window": "2026-08",
+    "methodology_zh": "基于十进制四舍五入精确计算 PRD 必备验收项通过率、加权就绪评分、里程碑延期率及延期毛利风险敞口，并执行放行/阻断门禁判定。",
+    "data_completeness_zh": "prd_acceptance_table 与 milestone_schedule_table 必填列完整，门禁核算闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读新品研发需求与上市验收门禁核验（不含执行产品验收测试与提交产品发布审批），不自动触发研发测试流程亦不提交外部发布审批。",
+    "input_snapshot_sha256": "a7460e465ac61fd88487554f2137a92381e4c5eff400137bd487b4dc5813ad04"
+  },
+  "download_files": {
+    "workbook_filename": "202608_case_01_us_launch_gate_ready_prd_acceptance_gate.xlsx",
+    "report_filename": "202608_case_01_us_launch_gate_ready_prd_acceptance_gate_report.md",
+    "result_json_filename": "202608_case_01_us_launch_gate_ready_prd_acceptance_gate_result.json"
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "listing-claim-compliance-gate",
+  "sample_id": "DEMO-ST-935-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "独立合成公开试跑样本，与考卷夹具数值及编号完全隔离，用于零扣费预览商品宣称依据与禁限售合规门禁效果。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-06",
+    "brand_alias": "HarborPure Kitchen Demo",
+    "compliance_batch_label": "Demo Public Trial Claim Compliance Gate",
+    "claim_evidence_table": {
+      "file_id": "DEMO-TBL-CLM-01",
+      "format": "csv",
+      "filename": "demo_202606_claim_evidence.csv",
+      "columns": [
+        "claim_id",
+        "sku_code",
+        "market",
+        "claim_category",
+        "evidence_attached",
+        "launch_date",
+        "cert_expiry_date",
+        "min_buffer_days"
+      ],
+      "rows": [
+        {
+          "claim_id": "DEMO-CLM-901",
+          "sku_code": "DEMO-CUP-11",
+          "market": "US",
+          "claim_category": "FOOD_GRADE_SILICONE",
+          "evidence_attached": true,
+          "launch_date": "2026-06-10",
+          "cert_expiry_date": "2027-01-25",
+          "min_buffer_days": 60
+        },
+        {
+          "claim_id": "DEMO-CLM-902",
+          "sku_code": "DEMO-CUP-12",
+          "market": "US",
+          "claim_category": "DISHWASHER_SAFE_TEST",
+          "evidence_attached": true,
+          "launch_date": "2026-06-10",
+          "cert_expiry_date": "2026-07-15",
+          "min_buffer_days": 60
+        }
+      ]
+    },
+    "restricted_policy_table": {
+      "file_id": "DEMO-TBL-POL-01",
+      "format": "csv",
+      "filename": "demo_202606_restricted_policy.csv",
+      "columns": [
+        "rule_id",
+        "sku_code",
+        "market",
+        "regulation_code",
+        "sku_monthly_gmv_base",
+        "takedown_prob_rate",
+        "penalty_cap_base",
+        "policy_breach_flag"
+      ],
+      "rows": [
+        {
+          "rule_id": "DEMO-RUL-901",
+          "sku_code": "DEMO-CUP-11",
+          "market": "US",
+          "regulation_code": "US-CPSC-CHILDREN-LEAD",
+          "sku_monthly_gmv_base": "19450.00",
+          "takedown_prob_rate": "0.2500",
+          "penalty_cap_base": "4350.00",
+          "policy_breach_flag": true
+        },
+        {
+          "rule_id": "DEMO-RUL-902",
+          "sku_code": "DEMO-CUP-12",
+          "market": "US",
+          "regulation_code": "US-FTC-MADE-IN-LABEL",
+          "sku_monthly_gmv_base": "13750.00",
+          "takedown_prob_rate": "0.0800",
+          "penalty_cap_base": "2650.00",
+          "policy_breach_flag": false
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "listing_claim_compliance_gate.output.v1",
+    "verdict": "RESTRICTED_POLICY_LAUNCH_BLOCKED",
+    "headline_zh": "公开试跑样本：1 项宣称检测报告临期阻断（剩余 35 天），1 条儿童产品含铅合规规则命中阻断（总风险敞口 9212.50 USD），闭合尾差 0.00。",
+    "status_tone": "warning",
+    "severity_grade": "MAJOR",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "total_regulated_claim_count": 2,
+        "valid_substantiated_claim_count": 1,
+        "blocked_claim_count": 1,
+        "claim_evidence_coverage_rate": "0.5000",
+        "evaluated_policy_rule_count": 2,
+        "policy_breach_count": 1,
+        "total_takedown_gmv_exposure_base": "4862.50",
+        "total_statutory_penalty_exposure_base": "4350.00",
+        "total_compliance_risk_exposure_base": "9212.50",
+        "compliance_gate_closure_delta": "0.00"
+      },
+      "compliance_risk_diff_pairs": [
+        {
+          "pair_label_zh": "受审 SKU 月度 GMV 总额 vs 下架 GMV 风险敞口",
+          "left_amount": "33200.00",
+          "right_amount": "4862.50",
+          "delta_amount": "28337.50"
+        },
+        {
+          "pair_label_zh": "合规风险总敞口 vs 潜在法定罚金上限",
+          "left_amount": "9212.50",
+          "right_amount": "4350.00",
+          "delta_amount": "4862.50"
+        }
+      ],
+      "claim_audit_rows": [
+        {
+          "claim_id": "DEMO-CLM-901",
+          "sku_code": "DEMO-CUP-11",
+          "market": "US",
+          "claim_category": "FOOD_GRADE_SILICONE",
+          "evidence_attached": true,
+          "launch_date": "2026-06-10",
+          "cert_expiry_date": "2027-01-25",
+          "min_buffer_days": 60,
+          "remaining_buffer_days": 229,
+          "cert_buffer_passed": true,
+          "claim_gate_status": "PASS",
+          "claim_gate_label_zh": "依据有效放行"
+        },
+        {
+          "claim_id": "DEMO-CLM-902",
+          "sku_code": "DEMO-CUP-12",
+          "market": "US",
+          "claim_category": "DISHWASHER_SAFE_TEST",
+          "evidence_attached": true,
+          "launch_date": "2026-06-10",
+          "cert_expiry_date": "2026-07-15",
+          "min_buffer_days": 60,
+          "remaining_buffer_days": 35,
+          "cert_buffer_passed": false,
+          "claim_gate_status": "BLOCK",
+          "claim_gate_label_zh": "缺证或临期阻断"
+        }
+      ],
+      "policy_risk_rows": [
+        {
+          "rule_id": "DEMO-RUL-901",
+          "sku_code": "DEMO-CUP-11",
+          "market": "US",
+          "regulation_code": "US-CPSC-CHILDREN-LEAD",
+          "sku_monthly_gmv_base": "19450.00",
+          "takedown_prob_rate": "0.2500",
+          "penalty_cap_base": "4350.00",
+          "policy_breach_flag": true,
+          "takedown_gmv_exposure_base": "4862.50",
+          "statutory_penalty_exposure_base": "4350.00",
+          "total_rule_risk_exposure_base": "9212.50",
+          "policy_status_zh": "命中禁限售阻断"
+        },
+        {
+          "rule_id": "DEMO-RUL-902",
+          "sku_code": "DEMO-CUP-12",
+          "market": "US",
+          "regulation_code": "US-FTC-MADE-IN-LABEL",
+          "sku_monthly_gmv_base": "13750.00",
+          "takedown_prob_rate": "0.0800",
+          "penalty_cap_base": "2650.00",
+          "policy_breach_flag": false,
+          "takedown_gmv_exposure_base": "0.00",
+          "statutory_penalty_exposure_base": "0.00",
+          "total_rule_risk_exposure_base": "0.00",
+          "policy_status_zh": "规则校验通过"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P0",
+          "summary_zh": "补齐 DEMO-CUP-11 的 CPSC 合规检测证书后再重新执行上市前只读门禁核验。",
+          "owner_role_zh": "产品合规专员",
+          "expected_impact_base": "9212.50"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "核验卖点宣称 2 项（有效放行 1 项），评估禁限售合规规则 2 条（命中阻断 1 条）",
+      "period_window": "2026-06",
+      "methodology_zh": "按上市日期与检测报告到期日差值核验有效期缓冲天数与宣称依据覆盖率，按禁限售命中规则精确核算下架 GMV 风险与法定罚金敞口。",
+      "data_completeness_zh": "claim_evidence_table 与 restricted_policy_table 必填列完整，合规门禁闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告为纯只读上市前商品卖点宣称与禁限售合规门禁（无外部写操作），不自动修改站点 Listing 文案亦不执行上下架操作。",
+      "input_snapshot_sha256": "7eea5c03e65fe08d14a20b50fbcafe65ba83416c07651a1c3e4f6b3f39826e18"
+    },
+    "download_files": {
+      "workbook_filename": "202606_demo_st_935_01_listing_claim_gate.xlsx",
+      "report_filename": "202606_demo_st_935_01_listing_claim_gate_report.md",
+      "result_json_filename": "202606_demo_st_935_01_listing_claim_gate_result.json"
+    }
+  }
+}

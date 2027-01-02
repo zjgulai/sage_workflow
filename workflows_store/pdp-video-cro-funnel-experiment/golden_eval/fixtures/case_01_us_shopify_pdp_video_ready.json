@@ -1,0 +1,96 @@
+{
+  "case_id": "case_01_us_shopify_pdp_video_ready",
+  "description_zh": "美国站 Shopify 2 项主图视频与结算页实验均在 28 天内达成 80% 检验功效。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-08",
+    "storefront_alias": "PulseTech US Shopify",
+    "funnel_scope_label": "US PDP Hero Video & Checkout CRO",
+    "funnel_stage_dropoff_table": {
+      "file_id": "tbl_cr_fnl_c1",
+      "format": "csv",
+      "filename": "202608_us_funnel_stages.csv",
+      "columns": [
+        "stage_id",
+        "stage_name",
+        "prev_step_sessions",
+        "curr_step_sessions",
+        "target_cvr_lift",
+        "aov_base",
+        "product_cm_rate"
+      ],
+      "rows": [
+        {
+          "stage_id": "STG-US-01",
+          "stage_name": "PDP View to Add-to-Cart",
+          "prev_step_sessions": 80000,
+          "curr_step_sessions": 7200,
+          "target_cvr_lift": "0.015",
+          "aov_base": "78.00",
+          "product_cm_rate": "0.45"
+        },
+        {
+          "stage_id": "STG-US-02",
+          "stage_name": "Cart to Checkout Init",
+          "prev_step_sessions": 7200,
+          "curr_step_sessions": 4320,
+          "target_cvr_lift": "0.040",
+          "aov_base": "78.00",
+          "product_cm_rate": "0.45"
+        },
+        {
+          "stage_id": "STG-US-03",
+          "stage_name": "Checkout to Paid Order",
+          "prev_step_sessions": 4320,
+          "curr_step_sessions": 2808,
+          "target_cvr_lift": "0.030",
+          "aov_base": "78.00",
+          "product_cm_rate": "0.45"
+        }
+      ]
+    },
+    "cro_experiment_hypothesis_table": {
+      "file_id": "tbl_cr_exp_c1",
+      "format": "csv",
+      "filename": "202608_us_cro_experiments.csv",
+      "columns": [
+        "experiment_id",
+        "hypothesis_title",
+        "baseline_cvr",
+        "target_cvr",
+        "z_alpha",
+        "z_beta",
+        "daily_arm_sessions",
+        "impact_score",
+        "confidence_score",
+        "ease_score"
+      ],
+      "rows": [
+        {
+          "experiment_id": "EXP-US-01",
+          "hypothesis_title": "Hero 15s Product Demo Video Autoplay",
+          "baseline_cvr": "0.090",
+          "target_cvr": "0.105",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 1200,
+          "impact_score": "8.50",
+          "confidence_score": "8.00",
+          "ease_score": "7.50"
+        },
+        {
+          "experiment_id": "EXP-US-02",
+          "hypothesis_title": "Checkout Free-Shipping Progress Bar",
+          "baseline_cvr": "0.600",
+          "target_cvr": "0.640",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 450,
+          "impact_score": "8.00",
+          "confidence_score": "8.50",
+          "ease_score": "8.00"
+        }
+      ]
+    }
+  }
+}

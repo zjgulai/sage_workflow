@@ -1,0 +1,133 @@
+{
+  "schema_version": "customs_hs_origin_duty_gate.output.v1",
+  "verdict": "TARIFF_OPTIMIZATION_ADVISORY",
+  "headline_zh": "2026-09 美国清关批次监管证件 100% 齐套，但 PC-BAG-01 区域价值成分仅 0.4000 未达 0.5000 门槛，批次净应缴关税达 25242.00 USD（完税落地货值 106742.00 USD），闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "declaration_line_count": 2,
+      "fta_eligible_line_count": 1,
+      "permit_passed_line_count": 2,
+      "total_cif_value_base": "81500.00",
+      "total_mfn_duty_base": "10645.00",
+      "total_additional_tariff_base": "15650.00",
+      "total_fta_tariff_savings_base": "1053.00",
+      "total_net_duty_base": "25242.00",
+      "total_landed_duty_inclusive_base": "106742.00",
+      "overall_permit_pass_rate": "1.0000",
+      "total_customs_hold_risk_base": "0.00",
+      "customs_duty_closure_delta": "0.00"
+    },
+    "customs_duty_diff_pairs": [
+      {
+        "pair_label_zh": "最惠国与附加关税毛税额 vs 自贸原产地减免额",
+        "left_amount": "26295.00",
+        "right_amount": "1053.00",
+        "delta_amount": "25242.00"
+      },
+      {
+        "pair_label_zh": "完税后总落地货值 vs CIF 完税申报总额",
+        "left_amount": "106742.00",
+        "right_amount": "81500.00",
+        "delta_amount": "25242.00"
+      }
+    ],
+    "customs_duty_rows": [
+      {
+        "decl_id": "DECL-US-201",
+        "sku_code": "PC-BAG-01",
+        "destination_market": "US",
+        "hs_code": "4202.92.3120",
+        "fob_value_base": "50000.00",
+        "cif_value_base": "54500.00",
+        "rvc_rate": "0.4000",
+        "fta_min_rvc_rate": "0.5000",
+        "fta_origin_eligible": false,
+        "effective_tariff_rate": "0.4260",
+        "mfn_duty_base": "9592.00",
+        "additional_tariff_base": "13625.00",
+        "fta_tariff_savings_base": "0.00",
+        "net_total_duty_base": "23217.00",
+        "landed_duty_inclusive_base": "77717.00",
+        "origin_status_zh": "未达 RVC 门槛按标准税率"
+      },
+      {
+        "decl_id": "DECL-US-202",
+        "sku_code": "PC-LMP-02",
+        "destination_market": "US",
+        "hs_code": "9405.21.8010",
+        "fob_value_base": "25000.00",
+        "cif_value_base": "27000.00",
+        "rvc_rate": "0.6400",
+        "fta_min_rvc_rate": "0.5500",
+        "fta_origin_eligible": true,
+        "effective_tariff_rate": "0.0750",
+        "mfn_duty_base": "1053.00",
+        "additional_tariff_base": "2025.00",
+        "fta_tariff_savings_base": "1053.00",
+        "net_total_duty_base": "2025.00",
+        "landed_duty_inclusive_base": "29025.00",
+        "origin_status_zh": "符合自贸原产地优惠"
+      }
+    ],
+    "hs_permit_rows": [
+      {
+        "permit_line_id": "PERM-US-201",
+        "sku_code": "PC-BAG-01",
+        "hs_code": "4202.92.3120",
+        "required_hs_permits": 2,
+        "verified_mandatory_permits": 2,
+        "doc_completeness_rate": "1.0000",
+        "permit_gate_passed": true,
+        "customs_hold_risk_base": "0.00",
+        "permit_status_zh": "证件齐套可申报"
+      },
+      {
+        "permit_line_id": "PERM-US-202",
+        "sku_code": "PC-LMP-02",
+        "hs_code": "9405.21.8010",
+        "required_hs_permits": 3,
+        "verified_mandatory_permits": 3,
+        "doc_completeness_rate": "1.0000",
+        "permit_gate_passed": true,
+        "customs_hold_risk_base": "0.00",
+        "permit_status_zh": "证件齐套可申报"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "PC-BAG-01 非原产料件占比 60% 导致错失自贸优惠且叠加 25% 附加关税（税额 13625.00 USD），建议供应链评估高本地化 BOM 替代方案。",
+        "owner_role_zh": "跨境关务与采购主管",
+        "expected_impact_base": "2725.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "PC-LMP-02 已达 0.6400 RVC 门槛并节省 1053.00 USD 关税，建议固定随货原产地证模板。",
+        "owner_role_zh": "跨境物流经理",
+        "expected_impact_base": "1053.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验报关归类项 2 条（符合 FTA 原产地 1 条），监管证件齐套 2/2 条",
+    "period_window": "2026-09",
+    "methodology_zh": "基于十进制四舍五入精确核算 CIF 完税价格、区域价值成分 RVC 比例、MFN 与附加关税叠加净税额，并测算缺证滞港查验风险。",
+    "data_completeness_zh": "customs_declaration_table 与 hs_permit_compliance_table 必填列完整，关税完税核算闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读跨境关务 HS 编码归类、原产地与完税申报门禁（无外部写操作），不自动向海关申报系统推单亦不修改清关发票。",
+    "input_snapshot_sha256": "3db6674d1898be22317efc866c4e314194e2f8f75d29cbc8764bb05e8a8aec98"
+  },
+  "download_files": {
+    "workbook_filename": "202609_case_02_us_tariff_optimization_advisory_customs_duty_gate.xlsx",
+    "report_filename": "202609_case_02_us_tariff_optimization_advisory_customs_duty_gate_report.md",
+    "result_json_filename": "202609_case_02_us_tariff_optimization_advisory_customs_duty_gate_result.json"
+  }
+}

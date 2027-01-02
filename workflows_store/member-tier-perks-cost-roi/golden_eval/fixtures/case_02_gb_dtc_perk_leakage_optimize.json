@@ -1,0 +1,88 @@
+{
+  "case_id": "case_02_gb_dtc_perk_leakage_optimize",
+  "description_zh": "英国站同时出现超发泄漏（650 GBP）与漏发负债（300 GBP）且档位 ROI 分化。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-09",
+    "program_alias": "NorthPeak UK Circle",
+    "storefront_alias": "NorthPeak UK Store",
+    "perk_issuance_recon_table": {
+      "file_id": "tbl_mb_rec_c2",
+      "format": "csv",
+      "filename": "202609_gb_perk_recon.csv",
+      "columns": [
+        "recon_id",
+        "tier_code",
+        "perk_type",
+        "entitled_value_base",
+        "issued_value_base"
+      ],
+      "rows": [
+        {
+          "recon_id": "RC-GB-01",
+          "tier_code": "SILVER",
+          "perk_type": "birthday_coupon",
+          "entitled_value_base": "1500.00",
+          "issued_value_base": "2150.00"
+        },
+        {
+          "recon_id": "RC-GB-02",
+          "tier_code": "GOLD",
+          "perk_type": "points_rebate",
+          "entitled_value_base": "2800.00",
+          "issued_value_base": "2500.00"
+        },
+        {
+          "recon_id": "RC-GB-03",
+          "tier_code": "PLATINUM",
+          "perk_type": "express_ship_perk",
+          "entitled_value_base": "1200.00",
+          "issued_value_base": "1200.00"
+        }
+      ]
+    },
+    "member_tier_economics_table": {
+      "file_id": "tbl_mb_eco_c2",
+      "format": "csv",
+      "filename": "202609_gb_tier_economics.csv",
+      "columns": [
+        "tier_id",
+        "tier_code",
+        "active_members",
+        "coupon_burn_base",
+        "points_liability_base",
+        "free_ship_subsidy_base",
+        "gift_cogs_base",
+        "member_gross_margin_base",
+        "matched_incremental_margin_base",
+        "subscription_fee_rev_base"
+      ],
+      "rows": [
+        {
+          "tier_id": "TR-GB-01",
+          "tier_code": "SILVER",
+          "active_members": 900,
+          "coupon_burn_base": "1950.00",
+          "points_liability_base": "750.00",
+          "free_ship_subsidy_base": "650.00",
+          "gift_cogs_base": "250.00",
+          "member_gross_margin_base": "18000.00",
+          "matched_incremental_margin_base": "2900.00",
+          "subscription_fee_rev_base": "1200.00"
+        },
+        {
+          "tier_id": "TR-GB-02",
+          "tier_code": "GOLD",
+          "active_members": 450,
+          "coupon_burn_base": "1600.00",
+          "points_liability_base": "900.00",
+          "free_ship_subsidy_base": "700.00",
+          "gift_cogs_base": "400.00",
+          "member_gross_margin_base": "24000.00",
+          "matched_incremental_margin_base": "6100.00",
+          "subscription_fee_rev_base": "2100.00"
+        }
+      ]
+    }
+  }
+}

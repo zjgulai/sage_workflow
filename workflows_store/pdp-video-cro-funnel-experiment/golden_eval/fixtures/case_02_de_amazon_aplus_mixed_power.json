@@ -1,0 +1,99 @@
+{
+  "case_id": "case_02_de_amazon_aplus_mixed_power",
+  "description_zh": "德国站 Amazon A+ 3 项实验分别落入 READY_TO_RUN / EXTENDED_WINDOW / UNDERPOWERED_REDESIGN。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-09",
+    "storefront_alias": "KlarTech DE Amazon",
+    "funnel_scope_label": "DE Amazon A+ Video & Comparison Module",
+    "funnel_stage_dropoff_table": {
+      "file_id": "tbl_cr_fnl_c2",
+      "format": "csv",
+      "filename": "202609_de_funnel_stages.csv",
+      "columns": [
+        "stage_id",
+        "stage_name",
+        "prev_step_sessions",
+        "curr_step_sessions",
+        "target_cvr_lift",
+        "aov_base",
+        "product_cm_rate"
+      ],
+      "rows": [
+        {
+          "stage_id": "STG-DE-01",
+          "stage_name": "PDP Detail View to Cart",
+          "prev_step_sessions": 45000,
+          "curr_step_sessions": 3600,
+          "target_cvr_lift": "0.012",
+          "aov_base": "64.00",
+          "product_cm_rate": "0.42"
+        },
+        {
+          "stage_id": "STG-DE-02",
+          "stage_name": "Cart to Order Completed",
+          "prev_step_sessions": 3600,
+          "curr_step_sessions": 2160,
+          "target_cvr_lift": "0.035",
+          "aov_base": "64.00",
+          "product_cm_rate": "0.42"
+        }
+      ]
+    },
+    "cro_experiment_hypothesis_table": {
+      "file_id": "tbl_cr_exp_c2",
+      "format": "csv",
+      "filename": "202609_de_cro_experiments.csv",
+      "columns": [
+        "experiment_id",
+        "hypothesis_title",
+        "baseline_cvr",
+        "target_cvr",
+        "z_alpha",
+        "z_beta",
+        "daily_arm_sessions",
+        "impact_score",
+        "confidence_score",
+        "ease_score"
+      ],
+      "rows": [
+        {
+          "experiment_id": "EXP-DE-01",
+          "hypothesis_title": "A+ First-Fold 20s Assembly Video",
+          "baseline_cvr": "0.080",
+          "target_cvr": "0.095",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 400,
+          "impact_score": "8.50",
+          "confidence_score": "7.50",
+          "ease_score": "7.00"
+        },
+        {
+          "experiment_id": "EXP-DE-02",
+          "hypothesis_title": "Spec Comparison Matrix Table",
+          "baseline_cvr": "0.080",
+          "target_cvr": "0.090",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 350,
+          "impact_score": "7.00",
+          "confidence_score": "7.00",
+          "ease_score": "8.00"
+        },
+        {
+          "experiment_id": "EXP-DE-03",
+          "hypothesis_title": "Micro Copy Badge Tweaks",
+          "baseline_cvr": "0.080",
+          "target_cvr": "0.085",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 350,
+          "impact_score": "5.00",
+          "confidence_score": "6.00",
+          "ease_score": "9.00"
+        }
+      ]
+    }
+  }
+}

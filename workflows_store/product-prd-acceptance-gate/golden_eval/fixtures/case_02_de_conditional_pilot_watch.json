@@ -1,0 +1,90 @@
+{
+  "case_id": "case_02_de_conditional_pilot_watch",
+  "description_zh": "德国站新品必备条目全通过但 1 项就绪分略低且里程碑轻度延期 5 天，输出条件放行预警。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-09",
+    "brand_alias": "AlpenGlow Home Tech",
+    "launch_wave_label": "DE Q4 Air Purifier Pilot",
+    "prd_acceptance_table": {
+      "file_id": "tbl_prd_c2",
+      "format": "csv",
+      "filename": "202609_de_prd_acceptance.csv",
+      "columns": [
+        "item_id",
+        "sku_code",
+        "market",
+        "total_must_criteria",
+        "passed_must_criteria",
+        "criteria_weight",
+        "readiness_score_pct"
+      ],
+      "rows": [
+        {
+          "item_id": "PRD-DE-201",
+          "sku_code": "AG-PUR-02",
+          "market": "DE",
+          "total_must_criteria": 10,
+          "passed_must_criteria": 10,
+          "criteria_weight": "0.50",
+          "readiness_score_pct": "91.00"
+        },
+        {
+          "item_id": "PRD-DE-202",
+          "sku_code": "AG-PUR-02",
+          "market": "DE",
+          "total_must_criteria": 8,
+          "passed_must_criteria": 8,
+          "criteria_weight": "0.30",
+          "readiness_score_pct": "88.00"
+        },
+        {
+          "item_id": "PRD-DE-203",
+          "sku_code": "AG-PUR-02",
+          "market": "DE",
+          "total_must_criteria": 5,
+          "passed_must_criteria": 5,
+          "criteria_weight": "0.20",
+          "readiness_score_pct": "82.00"
+        }
+      ]
+    },
+    "milestone_schedule_table": {
+      "file_id": "tbl_mil_c2",
+      "format": "csv",
+      "filename": "202609_de_milestone_schedule.csv",
+      "columns": [
+        "milestone_id",
+        "sku_code",
+        "stage_name",
+        "planned_duration_days",
+        "baseline_day",
+        "forecast_day",
+        "daily_planned_units",
+        "unit_contribution_margin_base"
+      ],
+      "rows": [
+        {
+          "milestone_id": "MIL-DE-01",
+          "sku_code": "AG-PUR-02",
+          "stage_name": "DVT Acoustic Tuning",
+          "planned_duration_days": 20,
+          "baseline_day": 30,
+          "forecast_day": 32,
+          "daily_planned_units": 95,
+          "unit_contribution_margin_base": "18.20"
+        },
+        {
+          "milestone_id": "MIL-DE-02",
+          "sku_code": "AG-PUR-02",
+          "stage_name": "PVT Packaging Drop Check",
+          "planned_duration_days": 20,
+          "baseline_day": 50,
+          "forecast_day": 53,
+          "daily_planned_units": 95,
+          "unit_contribution_margin_base": "18.20"
+        }
+      ]
+    }
+  }
+}

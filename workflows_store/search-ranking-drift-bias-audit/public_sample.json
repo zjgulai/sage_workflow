@@ -1,0 +1,223 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "search-ranking-drift-bias-audit",
+  "sample_id": "DEMO-ST-934-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "独立合成公开试跑样本，与考卷夹具数值及编号完全隔离，用于零扣费预览站内搜索推荐漂移审计效果。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-06",
+    "brand_alias": "CedarTrail Lifestyle DTC",
+    "experiment_label": "Demo Public Trial Ranking Stability Audit",
+    "feature_drift_bin_table": {
+      "file_id": "DEMO-TBL-BIN-01",
+      "format": "csv",
+      "filename": "demo_202606_feature_drift_bins.csv",
+      "columns": [
+        "bin_id",
+        "feature_name",
+        "expected_share",
+        "actual_share"
+      ],
+      "rows": [
+        {
+          "bin_id": "DEMO-BIN-901",
+          "feature_name": "demo_price_tier_a",
+          "expected_share": "0.3300",
+          "actual_share": "0.3100"
+        },
+        {
+          "bin_id": "DEMO-BIN-902",
+          "feature_name": "demo_price_tier_b",
+          "expected_share": "0.4200",
+          "actual_share": "0.4300"
+        },
+        {
+          "bin_id": "DEMO-BIN-903",
+          "feature_name": "demo_price_tier_c",
+          "expected_share": "0.2500",
+          "actual_share": "0.2600"
+        }
+      ]
+    },
+    "ranking_slot_perf_table": {
+      "file_id": "DEMO-TBL-SLOT-01",
+      "format": "csv",
+      "filename": "demo_202606_ranking_slots.csv",
+      "columns": [
+        "slot_id",
+        "slot_name",
+        "impressions",
+        "ctr_t0",
+        "cvr_t0",
+        "aov_t0_base",
+        "ctr_t1",
+        "cvr_t1",
+        "aov_t1_base",
+        "gross_margin_rate"
+      ],
+      "rows": [
+        {
+          "slot_id": "DEMO-SLOT-901",
+          "slot_name": "Demo Homepage Discovery",
+          "impressions": 74500,
+          "ctr_t0": "0.0410",
+          "cvr_t0": "0.0480",
+          "aov_t0_base": "77.50",
+          "ctr_t1": "0.0435",
+          "cvr_t1": "0.0505",
+          "aov_t1_base": "79.00",
+          "gross_margin_rate": "0.43"
+        },
+        {
+          "slot_id": "DEMO-SLOT-902",
+          "slot_name": "Demo Search Listing Grid",
+          "impressions": 53200,
+          "ctr_t0": "0.0580",
+          "cvr_t0": "0.0610",
+          "aov_t0_base": "69.50",
+          "ctr_t1": "0.0600",
+          "cvr_t1": "0.0635",
+          "aov_t1_base": "71.00",
+          "gross_margin_rate": "0.41"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "search_ranking_drift_bias_audit.output.v1",
+    "verdict": "RANKING_STABLE_HEALTHY",
+    "headline_zh": "公开试跑样本：特征分布稳定（PSI 0.0019、曝光基尼 0.0834），2 个流量位排序 GMV 净增 2875.96 USD、毛利净增 1210.47 USD，闭合尾差 0.00。",
+    "status_tone": "positive",
+    "severity_grade": "NONE",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "drift_bin_count": 3,
+        "evaluated_slot_count": 2,
+        "total_impressions": 127700,
+        "total_feature_psi": "0.0019",
+        "max_ks_drift_gap": "0.0200",
+        "exposure_gini": "0.0834",
+        "total_gmv_t0_base": "24444.14",
+        "total_gmv_t1_base": "27320.10",
+        "total_gmv_delta_base": "2875.96",
+        "total_margin_delta_base": "1210.47",
+        "ranking_audit_closure_delta": "0.00"
+      },
+      "ranking_audit_diff_pairs": [
+        {
+          "pair_label_zh": "实验期总 GMV(T1) vs 基线期总 GMV(T0)",
+          "left_amount": "27320.10",
+          "right_amount": "24444.14",
+          "delta_amount": "2875.96"
+        },
+        {
+          "pair_label_zh": "特征漂移 PSI vs 警戒红线(0.2000)",
+          "left_amount": "0.0019",
+          "right_amount": "0.2000",
+          "delta_amount": "-0.1981"
+        }
+      ],
+      "feature_drift_rows": [
+        {
+          "bin_id": "DEMO-BIN-901",
+          "feature_name": "demo_price_tier_a",
+          "expected_share": "0.3300",
+          "actual_share": "0.3100",
+          "bin_psi": "0.0013",
+          "cum_ks_gap": "0.0200",
+          "bin_drift_flag": false,
+          "bin_status_zh": "分布稳定"
+        },
+        {
+          "bin_id": "DEMO-BIN-902",
+          "feature_name": "demo_price_tier_b",
+          "expected_share": "0.4200",
+          "actual_share": "0.4300",
+          "bin_psi": "0.0002",
+          "cum_ks_gap": "0.0100",
+          "bin_drift_flag": false,
+          "bin_status_zh": "分布稳定"
+        },
+        {
+          "bin_id": "DEMO-BIN-903",
+          "feature_name": "demo_price_tier_c",
+          "expected_share": "0.2500",
+          "actual_share": "0.2600",
+          "bin_psi": "0.0004",
+          "cum_ks_gap": "0.0000",
+          "bin_drift_flag": false,
+          "bin_status_zh": "分布稳定"
+        }
+      ],
+      "ranking_slot_rows": [
+        {
+          "slot_id": "DEMO-SLOT-901",
+          "slot_name": "Demo Homepage Discovery",
+          "impressions": 74500,
+          "ctr_t0": "0.0410",
+          "cvr_t0": "0.0480",
+          "aov_t0_base": "77.50",
+          "ctr_t1": "0.0435",
+          "cvr_t1": "0.0505",
+          "aov_t1_base": "79.00",
+          "gross_margin_rate": "0.43",
+          "gmv_t0_base": "11362.74",
+          "gmv_t1_base": "12928.97",
+          "gmv_delta_base": "1566.23",
+          "margin_delta_base": "673.48",
+          "slot_status_zh": "正向增益"
+        },
+        {
+          "slot_id": "DEMO-SLOT-902",
+          "slot_name": "Demo Search Listing Grid",
+          "impressions": 53200,
+          "ctr_t0": "0.0580",
+          "cvr_t0": "0.0610",
+          "aov_t0_base": "69.50",
+          "ctr_t1": "0.0600",
+          "cvr_t1": "0.0635",
+          "aov_t1_base": "71.00",
+          "gross_margin_rate": "0.41",
+          "gmv_t0_base": "13081.40",
+          "gmv_t1_base": "14391.13",
+          "gmv_delta_base": "1309.73",
+          "margin_delta_base": "536.99",
+          "slot_status_zh": "正向增益"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P1",
+          "summary_zh": "Demo 流量位整体呈正向转化提升且无头部垄断，建议继续按周执行只读漂移巡检。",
+          "owner_role_zh": "算法运营分析师",
+          "expected_impact_base": "1210.47"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "核验特征分箱 3 组、搜索推荐流量位 2 个（总曝光 127700 次）",
+      "period_window": "2026-06",
+      "methodology_zh": "基于十进制对数与四舍五入精确计算特征分箱 PSI 与累计 KS 最大偏差，拆解流量位 CTR×CVR×AOV 变动 GMV 及毛利增量，并核算曝光基尼系数。",
+      "data_completeness_zh": "feature_drift_bin_table 与 ranking_slot_perf_table 必填列完整，排序审计闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告为纯只读站内搜索与推荐排序漂移审计（不含配置推荐策略参数），不自动写入推荐策略权重、不操作线上流量分桶亦不触发自动回滚。",
+      "input_snapshot_sha256": "65c5b5f8117c260ef64c61a9b9b5db931820dba633a31942700d1d1028e166ee"
+    },
+    "download_files": {
+      "workbook_filename": "202606_demo_st_934_01_ranking_drift_audit.xlsx",
+      "report_filename": "202606_demo_st_934_01_ranking_drift_audit_report.md",
+      "result_json_filename": "202606_demo_st_934_01_ranking_drift_audit_result.json"
+    }
+  }
+}

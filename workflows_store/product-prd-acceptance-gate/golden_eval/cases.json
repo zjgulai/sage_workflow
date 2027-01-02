@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "product-prd-acceptance-gate",
+  "cases": [
+    {
+      "case_id": "case_01_us_launch_gate_ready",
+      "kind": "positive",
+      "expected_verdict": "LAUNCH_GATE_READY",
+      "fixture_file": "fixtures/case_01_us_launch_gate_ready.json",
+      "expected_output_file": "expected_outputs/case_01_us_launch_gate_ready.json",
+      "description_zh": "美国站新品 3 项 PRD 必备验收全部通过且打样试产零延期，门禁裁决放行。"
+    },
+    {
+      "case_id": "case_02_de_conditional_pilot_watch",
+      "kind": "positive",
+      "expected_verdict": "CONDITIONAL_PILOT_WATCH",
+      "fixture_file": "fixtures/case_02_de_conditional_pilot_watch.json",
+      "expected_output_file": "expected_outputs/case_02_de_conditional_pilot_watch.json",
+      "description_zh": "德国站新品必备条目全通过但 1 项就绪分略低且里程碑轻度延期 5 天，输出条件放行预警。"
+    },
+    {
+      "case_id": "case_03_gb_launch_gate_blocked",
+      "kind": "positive",
+      "expected_verdict": "LAUNCH_GATE_BLOCKED",
+      "fixture_file": "fixtures/case_03_gb_launch_gate_blocked.json",
+      "expected_output_file": "expected_outputs/case_03_gb_launch_gate_blocked.json",
+      "description_zh": "英国站新品 2 项 PRD 必备条目均未全过且里程碑严重延期 13 天，触发上市阻断。"
+    },
+    {
+      "case_id": "case_04_missing_forecast_and_margin_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_forecast_and_margin_cols.json",
+      "expected_output_file": "expected_outputs/case_04_missing_forecast_and_margin_cols.json",
+      "description_zh": "负向门禁样例：milestone_schedule_table 缺失 forecast_day 与 unit_contribution_margin_base，触发拒答并零扣费释放。"
+    }
+  ]
+}

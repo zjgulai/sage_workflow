@@ -1,0 +1,84 @@
+{
+  "case_id": "case_03_gb_restricted_policy_blocked",
+  "description_zh": "英国站命中 2 条禁限售规则且含无依据医疗宣称，触发阻断。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-10",
+    "brand_alias": "BeaconWellness UK",
+    "compliance_batch_label": "GB Restricted Medical Claim Block",
+    "claim_evidence_table": {
+      "file_id": "tbl_clm_c3",
+      "format": "csv",
+      "filename": "202610_gb_claim_evidence.csv",
+      "columns": [
+        "claim_id",
+        "sku_code",
+        "market",
+        "claim_category",
+        "evidence_attached",
+        "launch_date",
+        "cert_expiry_date",
+        "min_buffer_days"
+      ],
+      "rows": [
+        {
+          "claim_id": "CLM-GB-301",
+          "sku_code": "BW-LED-01",
+          "market": "GB",
+          "claim_category": "SKIN_THERAPY_MEDICAL",
+          "evidence_attached": false,
+          "launch_date": "2026-10-01",
+          "cert_expiry_date": "2026-09-15",
+          "min_buffer_days": 90
+        },
+        {
+          "claim_id": "CLM-GB-302",
+          "sku_code": "BW-LED-02",
+          "market": "GB",
+          "claim_category": "UV_SAFETY_SHIELD",
+          "evidence_attached": true,
+          "launch_date": "2026-10-01",
+          "cert_expiry_date": "2027-05-01",
+          "min_buffer_days": 90
+        }
+      ]
+    },
+    "restricted_policy_table": {
+      "file_id": "tbl_pol_c3",
+      "format": "csv",
+      "filename": "202610_gb_restricted_policy.csv",
+      "columns": [
+        "rule_id",
+        "sku_code",
+        "market",
+        "regulation_code",
+        "sku_monthly_gmv_base",
+        "takedown_prob_rate",
+        "penalty_cap_base",
+        "policy_breach_flag"
+      ],
+      "rows": [
+        {
+          "rule_id": "RUL-GB-301",
+          "sku_code": "BW-LED-01",
+          "market": "GB",
+          "regulation_code": "UK-MHRA-MEDICAL-CLAIM",
+          "sku_monthly_gmv_base": "50000.00",
+          "takedown_prob_rate": "0.6000",
+          "penalty_cap_base": "15000.00",
+          "policy_breach_flag": true
+        },
+        {
+          "rule_id": "RUL-GB-302",
+          "sku_code": "BW-LED-02",
+          "market": "GB",
+          "regulation_code": "UK-UKCA-EMC-DIRECTIVE",
+          "sku_monthly_gmv_base": "30000.00",
+          "takedown_prob_rate": "0.3500",
+          "penalty_cap_base": "7500.00",
+          "policy_breach_flag": true
+        }
+      ]
+    }
+  }
+}

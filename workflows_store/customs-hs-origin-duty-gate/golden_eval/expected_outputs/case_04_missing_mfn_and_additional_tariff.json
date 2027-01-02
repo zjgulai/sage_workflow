@@ -1,0 +1,30 @@
+{
+  "schema_version": "customs_hs_origin_duty_gate.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "关务申报价值表缺失 additional_tariff_rate 与 mfn_duty_rate 2 项必填列，已中止完税关税叠加测算并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "customs_declaration_table.additional_tariff_rate",
+    "customs_declaration_table.mfn_duty_rate"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "关务申报表 1 条、HS 证件表 1 条（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-11",
+    "methodology_zh": "入口门禁校验关务申报表与 HS 监管证件表必填列，缺少最惠国税率或附加关税率时立即阻断完税核算。",
+    "data_completeness_zh": "customs_declaration_table 缺失 customs_declaration_table.additional_tariff_rate 与 customs_declaration_table.mfn_duty_rate。",
+    "abstention_boundaries_zh": "法定税率列缺失时严禁凭经验估算税额，本次只读门禁核验零扣费终止。",
+    "input_snapshot_sha256": "82da78bc0cbac24d99c8c3699b831b61b1e7cd0a9755df6190cad7abbb18d888"
+  },
+  "download_files": {
+    "workbook_filename": "202611_missing_input_customs_gate_template.xlsx",
+    "report_filename": "202611_missing_input_customs_gate_abstention_report.md",
+    "result_json_filename": "202611_missing_input_customs_gate_abstention_result.json"
+  }
+}

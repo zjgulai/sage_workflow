@@ -1,0 +1,195 @@
+{
+  "schema_version": "mega_promo_war_room_margin_pnl.output.v1",
+  "verdict": "WAR_ROOM_PROMO_PROFITABLE_GO",
+  "headline_zh": "2026-07 美国站 Prime Day 3 款候选 SKU 全部通过历史价与毛利底线门禁，活动总 GMV 145900.00 USD、活动净利 63400.00 USD、净增量利润 25900.00 USD，达成指数 1.0771 且 0 断货预警，瀑布闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "evaluated_sku_count": 3,
+      "eligible_sku_count": 3,
+      "stockout_alert_slot_count": 0,
+      "total_promo_gmv_base": "145900.00",
+      "total_var_cost_base": "68600.00",
+      "total_platform_deal_fee_base": "3500.00",
+      "total_promo_ad_spend_base": "10400.00",
+      "total_baseline_markdown_subsidy_base": "9750.00",
+      "total_promo_net_profit_base": "63400.00",
+      "total_incremental_net_profit_base": "25900.00",
+      "blended_pacing_index": "1.0771",
+      "promo_pnl_waterfall_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "活动总 GMV",
+        "amount_base": "145900.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "减：商品变动成本",
+        "amount_base": "-68600.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "减：平台活动位费",
+        "amount_base": "-3500.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "减：大促站内广告费",
+        "amount_base": "-10400.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "活动净利",
+        "amount_base": "63400.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "promo_economics_diff_pairs": [
+      {
+        "pair_label_zh": "活动总 GMV vs 变动成本与费用合计",
+        "left_amount": "145900.00",
+        "right_amount": "82500.00",
+        "delta_amount": "63400.00"
+      },
+      {
+        "pair_label_zh": "活动净利 vs 剔除存量折让后增量净利",
+        "left_amount": "63400.00",
+        "right_amount": "25900.00",
+        "delta_amount": "37500.00"
+      }
+    ],
+    "promo_sku_rows": [
+      {
+        "promo_sku_id": "PM-US-01",
+        "sku_code": "SKU-PM-101",
+        "min_30d_price_base": "80.00",
+        "required_discount_pct": "0.15",
+        "promo_price_base": "68.00",
+        "max_allowed_promo_price_base": "68.00",
+        "unit_var_cost_base": "32.00",
+        "unit_contrib_after_promo_base": "36.00",
+        "min_unit_margin_floor_base": "25.00",
+        "price_floor_gate_passed": true,
+        "eligibility_status_zh": "达标可入池",
+        "baseline_units": 300,
+        "incremental_units": 500,
+        "total_promo_units": 800,
+        "promo_gmv_base": "54400.00",
+        "total_var_cost_base": "25600.00",
+        "baseline_markdown_subsidy_base": "3600.00",
+        "platform_deal_fee_base": "1200.00",
+        "promo_ad_spend_base": "3800.00",
+        "promo_net_profit_base": "23800.00",
+        "incremental_net_profit_base": "9400.00"
+      },
+      {
+        "promo_sku_id": "PM-US-02",
+        "sku_code": "SKU-PM-102",
+        "min_30d_price_base": "120.00",
+        "required_discount_pct": "0.20",
+        "promo_price_base": "95.00",
+        "max_allowed_promo_price_base": "96.00",
+        "unit_var_cost_base": "46.00",
+        "unit_contrib_after_promo_base": "49.00",
+        "min_unit_margin_floor_base": "35.00",
+        "price_floor_gate_passed": true,
+        "eligibility_status_zh": "达标可入池",
+        "baseline_units": 150,
+        "incremental_units": 350,
+        "total_promo_units": 500,
+        "promo_gmv_base": "47500.00",
+        "total_var_cost_base": "23000.00",
+        "baseline_markdown_subsidy_base": "3750.00",
+        "platform_deal_fee_base": "1500.00",
+        "promo_ad_spend_base": "4200.00",
+        "promo_net_profit_base": "18800.00",
+        "incremental_net_profit_base": "7700.00"
+      },
+      {
+        "promo_sku_id": "PM-US-03",
+        "sku_code": "SKU-PM-103",
+        "min_30d_price_base": "50.00",
+        "required_discount_pct": "0.10",
+        "promo_price_base": "44.00",
+        "max_allowed_promo_price_base": "45.00",
+        "unit_var_cost_base": "20.00",
+        "unit_contrib_after_promo_base": "24.00",
+        "min_unit_margin_floor_base": "18.00",
+        "price_floor_gate_passed": true,
+        "eligibility_status_zh": "达标可入池",
+        "baseline_units": 400,
+        "incremental_units": 600,
+        "total_promo_units": 1000,
+        "promo_gmv_base": "44000.00",
+        "total_var_cost_base": "20000.00",
+        "baseline_markdown_subsidy_base": "2400.00",
+        "platform_deal_fee_base": "800.00",
+        "promo_ad_spend_base": "2400.00",
+        "promo_net_profit_base": "20800.00",
+        "incremental_net_profit_base": "8800.00"
+      }
+    ],
+    "war_room_pacing_rows": [
+      {
+        "slot_id": "WR-US-01",
+        "channel_slot": "Amazon Lightning Deal AM",
+        "planned_gmv_to_hour_base": "45000.00",
+        "actual_gmv_to_hour_base": "49500.00",
+        "pacing_index": "1.1000",
+        "remaining_sellable_units": 1800,
+        "trailing_hourly_velocity": "60.00",
+        "stockout_hours": "30.00",
+        "stockout_alert": false,
+        "pacing_status_zh": "库存充足"
+      },
+      {
+        "slot_id": "WR-US-02",
+        "channel_slot": "Amazon Best Deal PM",
+        "planned_gmv_to_hour_base": "60000.00",
+        "actual_gmv_to_hour_base": "63600.00",
+        "pacing_index": "1.0600",
+        "remaining_sellable_units": 2100,
+        "trailing_hourly_velocity": "75.00",
+        "stockout_hours": "28.00",
+        "stockout_alert": false,
+        "pacing_status_zh": "库存充足"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "按当前报名价与毛利底线方案推进 3 款 Prime Day 货盘，由定价与活动团队人工复核后执行提报。",
+        "owner_role_zh": "北美大促作战室主管",
+        "expected_impact_base": "25900.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "持续跟踪 Amazon Best Deal PM 小时级流速，保持库存安全垫高于 24 小时。",
+        "owner_role_zh": "跨境库存计划专员",
+        "expected_impact_base": "63600.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验大促候选 SKU 3 款（达标 3 款）、作战室坑位进度 2 路（断货预警 0 路）",
+    "period_window": "2026-07",
+    "methodology_zh": "按历史 30 天最低价折扣上限与单件毛利底线执行只读选品门禁；基于十进制精确构建活动 GMV 至活动净利瀑布恒等式，并拆解存量折让补贴、增量净利与小时级断货 ETA。",
+    "data_completeness_zh": "promo_sku_pnl_table 与 war_room_pacing_table 必填列完整，活动 GMV 至活动净利瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读平台大促作战室测算底稿，不自动向跨境平台提报大促商品、不执行实时改价亦不修改广告预算。",
+    "input_snapshot_sha256": "0f3d3e77b6d75938c5fd6071fc57d9a9c2741ea58de3555b3861b82c0d498db9"
+  },
+  "download_files": {
+    "workbook_filename": "202607_case_01_us_prime_day_profitable_go_mega_promo_war_room.xlsx",
+    "report_filename": "202607_case_01_us_prime_day_profitable_go_mega_promo_war_room_report.md",
+    "result_json_filename": "202607_case_01_us_prime_day_profitable_go_mega_promo_war_room_result.json"
+  }
+}

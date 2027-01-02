@@ -1,0 +1,96 @@
+{
+  "case_id": "case_01_us_ranking_stable_healthy",
+  "description_zh": "美国站搜索推荐特征分布稳定（PSI < 0.01）、曝光均衡且 3 个流量位 GMV 全面正向增长。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-08",
+    "brand_alias": "VeloGear Outdoor DTC",
+    "experiment_label": "US Storefront Search v2.4 Holdout",
+    "feature_drift_bin_table": {
+      "file_id": "tbl_bin_c1",
+      "format": "csv",
+      "filename": "202608_us_feature_drift_bins.csv",
+      "columns": [
+        "bin_id",
+        "feature_name",
+        "expected_share",
+        "actual_share"
+      ],
+      "rows": [
+        {
+          "bin_id": "BIN-US-01",
+          "feature_name": "price_band_low",
+          "expected_share": "0.3000",
+          "actual_share": "0.2900"
+        },
+        {
+          "bin_id": "BIN-US-02",
+          "feature_name": "price_band_mid",
+          "expected_share": "0.4500",
+          "actual_share": "0.4600"
+        },
+        {
+          "bin_id": "BIN-US-03",
+          "feature_name": "price_band_high",
+          "expected_share": "0.2500",
+          "actual_share": "0.2500"
+        }
+      ]
+    },
+    "ranking_slot_perf_table": {
+      "file_id": "tbl_slot_c1",
+      "format": "csv",
+      "filename": "202608_us_ranking_slots.csv",
+      "columns": [
+        "slot_id",
+        "slot_name",
+        "impressions",
+        "ctr_t0",
+        "cvr_t0",
+        "aov_t0_base",
+        "ctr_t1",
+        "cvr_t1",
+        "aov_t1_base",
+        "gross_margin_rate"
+      ],
+      "rows": [
+        {
+          "slot_id": "SLOT-US-01",
+          "slot_name": "Home Hero Recs",
+          "impressions": 100000,
+          "ctr_t0": "0.0400",
+          "cvr_t0": "0.0500",
+          "aov_t0_base": "80.00",
+          "ctr_t1": "0.0450",
+          "cvr_t1": "0.0520",
+          "aov_t1_base": "82.00",
+          "gross_margin_rate": "0.45"
+        },
+        {
+          "slot_id": "SLOT-US-02",
+          "slot_name": "Search Top Grid",
+          "impressions": 80000,
+          "ctr_t0": "0.0600",
+          "cvr_t0": "0.0650",
+          "aov_t0_base": "75.00",
+          "ctr_t1": "0.0620",
+          "cvr_t1": "0.0680",
+          "aov_t1_base": "76.00",
+          "gross_margin_rate": "0.42"
+        },
+        {
+          "slot_id": "SLOT-US-03",
+          "slot_name": "PDP Cross-Sell",
+          "impressions": 60000,
+          "ctr_t0": "0.0300",
+          "cvr_t0": "0.0400",
+          "aov_t0_base": "60.00",
+          "ctr_t1": "0.0320",
+          "cvr_t1": "0.0420",
+          "aov_t1_base": "62.00",
+          "gross_margin_rate": "0.48"
+        }
+      ]
+    }
+  }
+}

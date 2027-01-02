@@ -1,0 +1,30 @@
+{
+  "schema_version": "product_prd_acceptance_gate.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "打样里程碑表缺失 forecast_day 与 unit_contribution_margin_base 2 项必填列，已中止延期毛利风险测算并零扣费释放额度。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "milestone_schedule_table.forecast_day",
+    "milestone_schedule_table.unit_contribution_margin_base"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "PRD 验收表 1 条、打样里程碑表 1 条（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-11",
+    "methodology_zh": "入口门禁校验 PRD 验收矩阵与打样里程碑表必填列，缺少预测完工日或单件贡献毛利时立即阻断计算。",
+    "data_completeness_zh": "milestone_schedule_table 缺失 milestone_schedule_table.forecast_day 与 milestone_schedule_table.unit_contribution_margin_base。",
+    "abstention_boundaries_zh": "里程碑预测完工日或单件贡献毛利缺失时严禁估算补填，本次只读核验零扣费终止。",
+    "input_snapshot_sha256": "1ba34eabd9733d5b44ea73ffaf2c5ad9b7c78e30e11837cbcc6d0581f1e36e94"
+  },
+  "download_files": {
+    "workbook_filename": "202611_missing_input_prd_gate_template.xlsx",
+    "report_filename": "202611_missing_input_prd_gate_abstention_report.md",
+    "result_json_filename": "202611_missing_input_prd_gate_abstention_result.json"
+  }
+}

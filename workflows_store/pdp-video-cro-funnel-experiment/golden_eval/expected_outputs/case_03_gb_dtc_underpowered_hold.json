@@ -1,0 +1,129 @@
+{
+  "schema_version": "pdp_video_cro_funnel_experiment.output.v1",
+  "verdict": "CRO_TRAFFIC_UNDERPOWERED_HOLD",
+  "headline_zh": "2026-10 英国站细分品类日均流量偏低，2 项 A/B 实验所需周期均超 56 天（0 项 28 天内可执行），建议暂缓精细 A/B 分流改为定性可用性复核，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_funnel_stage_count": 2,
+      "evaluated_experiment_count": 2,
+      "ready_experiment_count": 0,
+      "total_dropoff_sessions": 8622,
+      "total_recoverable_gmv_base": "4653.00",
+      "total_recoverable_cm_base": "1861.20",
+      "blended_recoverable_cm_pct": "40.00",
+      "top_ice_score": "270.00",
+      "total_required_sample_all_arms": 143286,
+      "cro_funnel_closure_delta": "0.00"
+    },
+    "cro_value_diff_pairs": [
+      {
+        "pair_label_zh": "商详与结算漏斗可挽回 GMV vs 可挽回贡献毛利",
+        "left_amount": "4653.00",
+        "right_amount": "1861.20",
+        "delta_amount": "2791.80"
+      },
+      {
+        "pair_label_zh": "最高创意 ICE 得分 vs 实验排期参考基线(300.00)",
+        "left_amount": "270.00",
+        "right_amount": "300.00",
+        "delta_amount": "-30.00"
+      }
+    ],
+    "funnel_stage_rows": [
+      {
+        "stage_id": "STG-GB-01",
+        "stage_name": "PDP View to Add-to-Cart",
+        "prev_step_sessions": 9000,
+        "curr_step_sessions": 630,
+        "stage_cvr_pct": "7.00",
+        "dropoff_sessions": 8370,
+        "target_cvr_lift": "0.008",
+        "aov_base": "55.00",
+        "product_cm_rate": "0.40",
+        "recoverable_gmv_base": "3960.00",
+        "recoverable_cm_base": "1584.00"
+      },
+      {
+        "stage_id": "STG-GB-02",
+        "stage_name": "Checkout Shipping Step",
+        "prev_step_sessions": 630,
+        "curr_step_sessions": 378,
+        "stage_cvr_pct": "60.00",
+        "dropoff_sessions": 252,
+        "target_cvr_lift": "0.020",
+        "aov_base": "55.00",
+        "product_cm_rate": "0.40",
+        "recoverable_gmv_base": "693.00",
+        "recoverable_cm_base": "277.20"
+      }
+    ],
+    "experiment_design_rows": [
+      {
+        "experiment_id": "EXP-GB-01",
+        "hypothesis_title": "PDP Gallery Video Thumbnail Order",
+        "baseline_cvr": "0.070",
+        "target_cvr": "0.076",
+        "mde_abs_pct": "0.60",
+        "z_alpha": "1.96",
+        "z_beta": "0.84",
+        "daily_arm_sessions": 140,
+        "n_per_arm": 29471,
+        "required_days": 211,
+        "impact_score": "6.00",
+        "confidence_score": "6.00",
+        "ease_score": "7.50",
+        "ice_score": "270.00",
+        "experiment_feasibility": "UNDERPOWERED_REDESIGN",
+        "feasibility_label_zh": "样本不足待重构"
+      },
+      {
+        "experiment_id": "EXP-GB-02",
+        "hypothesis_title": "Cart Upsell Drawer Copy",
+        "baseline_cvr": "0.070",
+        "target_cvr": "0.075",
+        "mde_abs_pct": "0.50",
+        "z_alpha": "1.96",
+        "z_beta": "0.84",
+        "daily_arm_sessions": 120,
+        "n_per_arm": 42172,
+        "required_days": 352,
+        "impact_score": "5.50",
+        "confidence_score": "5.50",
+        "ease_score": "8.00",
+        "ice_score": "242.00",
+        "experiment_feasibility": "UNDERPOWERED_REDESIGN",
+        "feasibility_label_zh": "样本不足待重构"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "暂停小流量微调 A/B 实验排期，改为合并大幅度首屏视频与运费透明化改版并采用用户访谈与热图定性验证。",
+        "owner_role_zh": "增长实验统计复核专员",
+        "expected_impact_base": "1861.20"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "诊断转化漏斗环节 2 个、评估商详视频与页面实验假设 2 项（28 天内可执行 0 项）",
+    "period_window": "2026-10",
+    "methodology_zh": "按十进制精确测算漏斗各环节流失会话与可挽回 GMV/贡献毛利，以双侧检验正态近似向上取整推导单组最小样本量 n_per_arm 与所需天数，并按 ICE 乘积排序。",
+    "data_completeness_zh": "funnel_stage_dropoff_table 与 cro_experiment_hypothesis_table 必填列完整，漏斗流失与可挽回毛利闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告严格限定为纯只读商详视频与页面转化漏斗评估（不含发布转化优化方案与配置转化实验方案），不自动修改店铺主题、A/B 分流工具或商详页素材。",
+    "input_snapshot_sha256": "2da85093ef368bb33f27e294fbca37022374c694591963b53adface82e9c8fb5"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_03_gb_dtc_underpowered_hold_pdp_cro_experiment.xlsx",
+    "report_filename": "202610_case_03_gb_dtc_underpowered_hold_pdp_cro_experiment_report.md",
+    "result_json_filename": "202610_case_03_gb_dtc_underpowered_hold_pdp_cro_experiment_result.json"
+  }
+}

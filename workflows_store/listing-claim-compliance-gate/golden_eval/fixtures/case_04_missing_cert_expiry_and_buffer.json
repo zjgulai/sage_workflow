@@ -1,0 +1,60 @@
+{
+  "case_id": "case_04_missing_cert_expiry_and_buffer",
+  "description_zh": "负向门禁样例：claim_evidence_table 缺失 cert_expiry_date 与 min_buffer_days，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-11",
+    "brand_alias": "HanaTech JP",
+    "compliance_batch_label": "JP Missing Cert Expiry Audit",
+    "claim_evidence_table": {
+      "file_id": "tbl_clm_c4_missing",
+      "format": "csv",
+      "filename": "202611_jp_claim_incomplete.csv",
+      "columns": [
+        "claim_id",
+        "sku_code",
+        "market",
+        "claim_category",
+        "evidence_attached",
+        "launch_date"
+      ],
+      "rows": [
+        {
+          "claim_id": "CLM-JP-401",
+          "sku_code": "HT-ION-01",
+          "market": "JP",
+          "claim_category": "ANTIBACTERIAL_RATE",
+          "evidence_attached": true,
+          "launch_date": "2026-11-01"
+        }
+      ]
+    },
+    "restricted_policy_table": {
+      "file_id": "tbl_pol_c4",
+      "format": "csv",
+      "filename": "202611_jp_restricted_policy.csv",
+      "columns": [
+        "rule_id",
+        "sku_code",
+        "market",
+        "regulation_code",
+        "sku_monthly_gmv_base",
+        "takedown_prob_rate",
+        "penalty_cap_base",
+        "policy_breach_flag"
+      ],
+      "rows": [
+        {
+          "rule_id": "RUL-JP-401",
+          "sku_code": "HT-ION-01",
+          "market": "JP",
+          "regulation_code": "JP-PSE-ELECTRICAL",
+          "sku_monthly_gmv_base": "3200000.00",
+          "takedown_prob_rate": "0.1000",
+          "penalty_cap_base": "500000.00",
+          "policy_breach_flag": false
+        }
+      ]
+    }
+  }
+}

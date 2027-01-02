@@ -1,0 +1,155 @@
+{
+  "schema_version": "search_ranking_drift_bias_audit.output.v1",
+  "verdict": "DRIFT_OR_BIAS_WATCH",
+  "headline_zh": "2026-09 德国站新品时效特征出现中度漂移（PSI 0.1215）且曝光基尼升至 0.4000，总体 GMV 净降 946.64 EUR、毛利净降 383.37 EUR，建议人工复核冷启动扶持配额，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "drift_bin_count": 3,
+      "evaluated_slot_count": 3,
+      "total_impressions": 200000,
+      "total_feature_psi": "0.1215",
+      "max_ks_drift_gap": "0.1500",
+      "exposure_gini": "0.4000",
+      "total_gmv_t0_base": "34398.00",
+      "total_gmv_t1_base": "33451.36",
+      "total_gmv_delta_base": "-946.64",
+      "total_margin_delta_base": "-383.37",
+      "ranking_audit_closure_delta": "0.00"
+    },
+    "ranking_audit_diff_pairs": [
+      {
+        "pair_label_zh": "实验期总 GMV(T1) vs 基线期总 GMV(T0)",
+        "left_amount": "33451.36",
+        "right_amount": "34398.00",
+        "delta_amount": "-946.64"
+      },
+      {
+        "pair_label_zh": "特征漂移 PSI vs 警戒红线(0.2000)",
+        "left_amount": "0.1215",
+        "right_amount": "0.2000",
+        "delta_amount": "-0.0785"
+      }
+    ],
+    "feature_drift_rows": [
+      {
+        "bin_id": "BIN-DE-01",
+        "feature_name": "freshness_0_7d",
+        "expected_share": "0.2500",
+        "actual_share": "0.1400",
+        "bin_psi": "0.0638",
+        "cum_ks_gap": "0.1100",
+        "bin_drift_flag": true,
+        "bin_status_zh": "显著漂移"
+      },
+      {
+        "bin_id": "BIN-DE-02",
+        "feature_name": "freshness_8_30d",
+        "expected_share": "0.4000",
+        "actual_share": "0.3600",
+        "bin_psi": "0.0042",
+        "cum_ks_gap": "0.1500",
+        "bin_drift_flag": false,
+        "bin_status_zh": "分布稳定"
+      },
+      {
+        "bin_id": "BIN-DE-03",
+        "feature_name": "freshness_31d_plus",
+        "expected_share": "0.3500",
+        "actual_share": "0.5000",
+        "bin_psi": "0.0535",
+        "cum_ks_gap": "0.0000",
+        "bin_drift_flag": true,
+        "bin_status_zh": "显著漂移"
+      }
+    ],
+    "ranking_slot_rows": [
+      {
+        "slot_id": "SLOT-DE-01",
+        "slot_name": "Category Top Banner",
+        "impressions": 140000,
+        "ctr_t0": "0.0500",
+        "cvr_t0": "0.0450",
+        "aov_t0_base": "90.00",
+        "ctr_t1": "0.0510",
+        "cvr_t1": "0.0440",
+        "aov_t1_base": "88.00",
+        "gross_margin_rate": "0.40",
+        "gmv_t0_base": "28350.00",
+        "gmv_t1_base": "27646.08",
+        "gmv_delta_base": "-703.92",
+        "margin_delta_base": "-281.57",
+        "slot_status_zh": "排序衰退"
+      },
+      {
+        "slot_id": "SLOT-DE-02",
+        "slot_name": "New Arrivals Rail",
+        "impressions": 20000,
+        "ctr_t0": "0.0350",
+        "cvr_t0": "0.0400",
+        "aov_t0_base": "95.00",
+        "ctr_t1": "0.0310",
+        "cvr_t1": "0.0380",
+        "aov_t1_base": "92.00",
+        "gross_margin_rate": "0.44",
+        "gmv_t0_base": "2660.00",
+        "gmv_t1_base": "2167.52",
+        "gmv_delta_base": "-492.48",
+        "margin_delta_base": "-216.69",
+        "slot_status_zh": "排序衰退"
+      },
+      {
+        "slot_id": "SLOT-DE-03",
+        "slot_name": "Cart Upsell Shelf",
+        "impressions": 40000,
+        "ctr_t0": "0.0280",
+        "cvr_t0": "0.0550",
+        "aov_t0_base": "55.00",
+        "ctr_t1": "0.0290",
+        "cvr_t1": "0.0560",
+        "aov_t1_base": "56.00",
+        "gross_margin_rate": "0.46",
+        "gmv_t0_base": "3388.00",
+        "gmv_t1_base": "3637.76",
+        "gmv_delta_base": "249.76",
+        "margin_delta_base": "114.89",
+        "slot_status_zh": "正向增益"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "New Arrivals Rail 曝光占比仅 10% 且出现 492.48 EUR GMV 衰退，建议算法团队人工评估新品曝光保底策略（不自动写参数）。",
+        "owner_role_zh": "推荐算法工程师",
+        "expected_impact_base": "492.48"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "核查 Category Top Banner 客单价下滑 2.00 EUR 的召回候选池变化（GMV 降 703.92 EUR）并补做增量实验验证。",
+        "owner_role_zh": "增长实验分析师",
+        "expected_impact_base": "703.92"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验特征分箱 3 组、搜索推荐流量位 3 个（总曝光 200000 次）",
+    "period_window": "2026-09",
+    "methodology_zh": "基于十进制对数与四舍五入精确计算特征分箱 PSI 与累计 KS 最大偏差，拆解流量位 CTR×CVR×AOV 变动 GMV 及毛利增量，并核算曝光基尼系数。",
+    "data_completeness_zh": "feature_drift_bin_table 与 ranking_slot_perf_table 必填列完整，排序审计闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读站内搜索与推荐排序漂移审计（不含配置推荐策略参数），不自动写入推荐策略权重、不操作线上流量分桶亦不触发自动回滚。",
+    "input_snapshot_sha256": "ca055d93e6adf73d21ab660c25217c37b27680ba1259dee7d23813fe69095c38"
+  },
+  "download_files": {
+    "workbook_filename": "202609_case_02_de_drift_or_bias_watch_ranking_drift_audit.xlsx",
+    "report_filename": "202609_case_02_de_drift_or_bias_watch_ranking_drift_audit_report.md",
+    "result_json_filename": "202609_case_02_de_drift_or_bias_watch_ranking_drift_audit_result.json"
+  }
+}

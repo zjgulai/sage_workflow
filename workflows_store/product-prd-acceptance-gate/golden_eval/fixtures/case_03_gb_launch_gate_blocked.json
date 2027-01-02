@@ -1,0 +1,81 @@
+{
+  "case_id": "case_03_gb_launch_gate_blocked",
+  "description_zh": "英国站新品 2 项 PRD 必备条目均未全过且里程碑严重延期 13 天，触发上市阻断。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-10",
+    "brand_alias": "ThamesCraft Audio",
+    "launch_wave_label": "GB Winter Headset Gate",
+    "prd_acceptance_table": {
+      "file_id": "tbl_prd_c3",
+      "format": "csv",
+      "filename": "202610_gb_prd_acceptance.csv",
+      "columns": [
+        "item_id",
+        "sku_code",
+        "market",
+        "total_must_criteria",
+        "passed_must_criteria",
+        "criteria_weight",
+        "readiness_score_pct"
+      ],
+      "rows": [
+        {
+          "item_id": "PRD-GB-301",
+          "sku_code": "TC-HDS-03",
+          "market": "GB",
+          "total_must_criteria": 10,
+          "passed_must_criteria": 7,
+          "criteria_weight": "0.50",
+          "readiness_score_pct": "74.00"
+        },
+        {
+          "item_id": "PRD-GB-302",
+          "sku_code": "TC-HDS-03",
+          "market": "GB",
+          "total_must_criteria": 8,
+          "passed_must_criteria": 6,
+          "criteria_weight": "0.50",
+          "readiness_score_pct": "78.00"
+        }
+      ]
+    },
+    "milestone_schedule_table": {
+      "file_id": "tbl_mil_c3",
+      "format": "csv",
+      "filename": "202610_gb_milestone_schedule.csv",
+      "columns": [
+        "milestone_id",
+        "sku_code",
+        "stage_name",
+        "planned_duration_days",
+        "baseline_day",
+        "forecast_day",
+        "daily_planned_units",
+        "unit_contribution_margin_base"
+      ],
+      "rows": [
+        {
+          "milestone_id": "MIL-GB-01",
+          "sku_code": "TC-HDS-03",
+          "stage_name": "DVT Battery Thermal Guard",
+          "planned_duration_days": 20,
+          "baseline_day": 35,
+          "forecast_day": 43,
+          "daily_planned_units": 150,
+          "unit_contribution_margin_base": "12.40"
+        },
+        {
+          "milestone_id": "MIL-GB-02",
+          "sku_code": "TC-HDS-03",
+          "stage_name": "PVT Line Yield Signoff",
+          "planned_duration_days": 16,
+          "baseline_day": 51,
+          "forecast_day": 56,
+          "daily_planned_units": 150,
+          "unit_contribution_margin_base": "12.40"
+        }
+      ]
+    }
+  }
+}

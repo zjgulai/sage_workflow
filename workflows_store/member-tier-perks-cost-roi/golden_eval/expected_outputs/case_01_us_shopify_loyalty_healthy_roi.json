@@ -1,0 +1,167 @@
+{
+  "schema_version": "member_tier_perks_cost_roi.output.v1",
+  "verdict": "LOYALTY_PROGRAM_ROI_HEALTHY",
+  "headline_zh": "2026-08 美国站会员体系 3 档全部实现应发实发零误差勾稽，权益总成本 12000.00 USD（占会员毛利 13.64%），体系净收益 21500.00 USD、综合净 ROI 1.79，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "evaluated_tier_count": 3,
+      "total_active_members": 2000,
+      "total_entitled_perk_value_base": "7800.00",
+      "total_issued_perk_value_base": "7800.00",
+      "total_over_issuance_leakage_base": "0.00",
+      "total_under_issuance_liability_base": "0.00",
+      "total_perk_cost_base": "12000.00",
+      "total_member_gross_margin_base": "88000.00",
+      "blended_perk_cost_ratio_pct": "13.64",
+      "total_matched_incremental_margin_base": "24500.00",
+      "total_subscription_fee_rev_base": "9000.00",
+      "total_net_program_profit_base": "21500.00",
+      "blended_net_program_roi": "1.79",
+      "perk_recon_and_roi_closure_delta": "0.00"
+    },
+    "loyalty_economics_diff_pairs": [
+      {
+        "pair_label_zh": "分层匹配增量毛利与会费合计 vs 会员权益总成本",
+        "left_amount": "33500.00",
+        "right_amount": "12000.00",
+        "delta_amount": "21500.00"
+      },
+      {
+        "pair_label_zh": "会员权益实发总额 vs 应发总额（净差额）",
+        "left_amount": "7800.00",
+        "right_amount": "7800.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "perk_issuance_recon_rows": [
+      {
+        "recon_id": "RC-US-01",
+        "tier_code": "SILVER",
+        "perk_type": "welcome_coupon",
+        "entitled_value_base": "2400.00",
+        "issued_value_base": "2400.00",
+        "variance_base": "0.00",
+        "over_issuance_leakage_base": "0.00",
+        "under_issuance_liability_base": "0.00",
+        "recon_status": "MATCHED",
+        "recon_status_zh": "勾稽一致"
+      },
+      {
+        "recon_id": "RC-US-02",
+        "tier_code": "GOLD",
+        "perk_type": "free_shipping_voucher",
+        "entitled_value_base": "3600.00",
+        "issued_value_base": "3600.00",
+        "variance_base": "0.00",
+        "over_issuance_leakage_base": "0.00",
+        "under_issuance_liability_base": "0.00",
+        "recon_status": "MATCHED",
+        "recon_status_zh": "勾稽一致"
+      },
+      {
+        "recon_id": "RC-US-03",
+        "tier_code": "PLATINUM",
+        "perk_type": "anniversary_gift",
+        "entitled_value_base": "1800.00",
+        "issued_value_base": "1800.00",
+        "variance_base": "0.00",
+        "over_issuance_leakage_base": "0.00",
+        "under_issuance_liability_base": "0.00",
+        "recon_status": "MATCHED",
+        "recon_status_zh": "勾稽一致"
+      }
+    ],
+    "member_tier_rows": [
+      {
+        "tier_id": "TR-US-01",
+        "tier_code": "SILVER",
+        "active_members": 1200,
+        "coupon_burn_base": "1800.00",
+        "points_liability_base": "900.00",
+        "free_ship_subsidy_base": "600.00",
+        "gift_cogs_base": "300.00",
+        "tier_perk_cost_base": "3600.00",
+        "member_gross_margin_base": "24000.00",
+        "perk_cost_ratio_pct": "15.00",
+        "matched_incremental_margin_base": "6200.00",
+        "subscription_fee_rev_base": "2400.00",
+        "tier_net_program_profit_base": "5000.00",
+        "tier_net_program_roi": "1.39",
+        "tier_roi_health": "HEALTHY_SCALE",
+        "health_label_zh": "健康扩量档位"
+      },
+      {
+        "tier_id": "TR-US-02",
+        "tier_code": "GOLD",
+        "active_members": 600,
+        "coupon_burn_base": "2200.00",
+        "points_liability_base": "1100.00",
+        "free_ship_subsidy_base": "900.00",
+        "gift_cogs_base": "800.00",
+        "tier_perk_cost_base": "5000.00",
+        "member_gross_margin_base": "36000.00",
+        "perk_cost_ratio_pct": "13.89",
+        "matched_incremental_margin_base": "9500.00",
+        "subscription_fee_rev_base": "3600.00",
+        "tier_net_program_profit_base": "8100.00",
+        "tier_net_program_roi": "1.62",
+        "tier_roi_health": "HEALTHY_SCALE",
+        "health_label_zh": "健康扩量档位"
+      },
+      {
+        "tier_id": "TR-US-03",
+        "tier_code": "PLATINUM",
+        "active_members": 200,
+        "coupon_burn_base": "1200.00",
+        "points_liability_base": "800.00",
+        "free_ship_subsidy_base": "600.00",
+        "gift_cogs_base": "800.00",
+        "tier_perk_cost_base": "3400.00",
+        "member_gross_margin_base": "28000.00",
+        "perk_cost_ratio_pct": "12.14",
+        "matched_incremental_margin_base": "8800.00",
+        "subscription_fee_rev_base": "3000.00",
+        "tier_net_program_profit_base": "8400.00",
+        "tier_net_program_roi": "2.47",
+        "tier_roi_health": "HEALTHY_SCALE",
+        "health_label_zh": "健康扩量档位"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "维持当前 PLATINUM 与 GOLD 档位订阅会费与权益配比，在财务复核下扩大高价值客群会员招募触达。",
+        "owner_role_zh": "北美会员增长负责人",
+        "expected_impact_base": "16500.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "按月复核积分核销率与包邮补贴单均成本，保持综合权益成本占毛利比低于 15.00%。",
+        "owner_role_zh": "经营财务复核专员",
+        "expected_impact_base": "5000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验会员等级 3 档（活跃会员 2000 人）、权益应发实发勾稽条目 3 项",
+    "period_window": "2026-08",
+    "methodology_zh": "按十进制四舍五入核验券/积分/包邮/赠品四维权益成本池与应发实发勾稽差额，并结合分层匹配增量毛利与订阅会费计算会员体系净 ROI。",
+    "data_completeness_zh": "perk_issuance_recon_table 与 member_tier_economics_table 必填列完整，权益勾稽与 ROI 闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告严格限定为纯只读会员权益成本与增量 ROI 测算（不含配置会员升级条件与配置会员权益规则），不自动修改线上会员等级规则或补发权益。",
+    "input_snapshot_sha256": "a4ba331235f327c57c31989442ab9578a7f62f82561e50cb3e32cde9b9704bc7"
+  },
+  "download_files": {
+    "workbook_filename": "202608_case_01_us_shopify_loyalty_healthy_roi_member_perks_roi.xlsx",
+    "report_filename": "202608_case_01_us_shopify_loyalty_healthy_roi_member_perks_roi_report.md",
+    "result_json_filename": "202608_case_01_us_shopify_loyalty_healthy_roi_member_perks_roi_result.json"
+  }
+}

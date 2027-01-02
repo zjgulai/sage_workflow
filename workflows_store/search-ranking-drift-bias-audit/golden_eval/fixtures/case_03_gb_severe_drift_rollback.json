@@ -1,0 +1,96 @@
+{
+  "case_id": "case_03_gb_severe_drift_rollback",
+  "description_zh": "英国站库存深度特征严重漂移（PSI >= 0.20）且曝光高度集中，GMV 与毛利大幅下滑，输出只读回滚建议。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-10",
+    "brand_alias": "Albion Kitchen Direct",
+    "experiment_label": "GB Search Rerank Drift Alert",
+    "feature_drift_bin_table": {
+      "file_id": "tbl_bin_c3",
+      "format": "csv",
+      "filename": "202610_gb_feature_drift_bins.csv",
+      "columns": [
+        "bin_id",
+        "feature_name",
+        "expected_share",
+        "actual_share"
+      ],
+      "rows": [
+        {
+          "bin_id": "BIN-GB-01",
+          "feature_name": "stock_depth_high",
+          "expected_share": "0.5000",
+          "actual_share": "0.2200"
+        },
+        {
+          "bin_id": "BIN-GB-02",
+          "feature_name": "stock_depth_mid",
+          "expected_share": "0.3500",
+          "actual_share": "0.3800"
+        },
+        {
+          "bin_id": "BIN-GB-03",
+          "feature_name": "stock_depth_low",
+          "expected_share": "0.1500",
+          "actual_share": "0.4000"
+        }
+      ]
+    },
+    "ranking_slot_perf_table": {
+      "file_id": "tbl_slot_c3",
+      "format": "csv",
+      "filename": "202610_gb_ranking_slots.csv",
+      "columns": [
+        "slot_id",
+        "slot_name",
+        "impressions",
+        "ctr_t0",
+        "cvr_t0",
+        "aov_t0_base",
+        "ctr_t1",
+        "cvr_t1",
+        "aov_t1_base",
+        "gross_margin_rate"
+      ],
+      "rows": [
+        {
+          "slot_id": "SLOT-GB-01",
+          "slot_name": "Search Main Feed",
+          "impressions": 160000,
+          "ctr_t0": "0.0550",
+          "cvr_t0": "0.0500",
+          "aov_t0_base": "72.00",
+          "ctr_t1": "0.0420",
+          "cvr_t1": "0.0400",
+          "aov_t1_base": "68.00",
+          "gross_margin_rate": "0.38"
+        },
+        {
+          "slot_id": "SLOT-GB-02",
+          "slot_name": "PDP Similar Items",
+          "impressions": 25000,
+          "ctr_t0": "0.0380",
+          "cvr_t0": "0.0450",
+          "aov_t0_base": "64.00",
+          "ctr_t1": "0.0300",
+          "cvr_t1": "0.0360",
+          "aov_t1_base": "62.00",
+          "gross_margin_rate": "0.41"
+        },
+        {
+          "slot_id": "SLOT-GB-03",
+          "slot_name": "Cold-Start Discovery",
+          "impressions": 15000,
+          "ctr_t0": "0.0250",
+          "cvr_t0": "0.0320",
+          "aov_t0_base": "58.00",
+          "ctr_t1": "0.0180",
+          "cvr_t1": "0.0240",
+          "aov_t1_base": "55.00",
+          "gross_margin_rate": "0.45"
+        }
+      ]
+    }
+  }
+}

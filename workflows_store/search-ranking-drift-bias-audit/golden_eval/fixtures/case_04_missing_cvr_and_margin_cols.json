@@ -1,0 +1,56 @@
+{
+  "case_id": "case_04_missing_cvr_and_margin_cols",
+  "description_zh": "负向门禁样例：ranking_slot_perf_table 缺失 cvr_t1 与 gross_margin_rate，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-11",
+    "brand_alias": "KazeCraft JP Store",
+    "experiment_label": "JP Missing Slot Metrics Check",
+    "feature_drift_bin_table": {
+      "file_id": "tbl_bin_c4",
+      "format": "csv",
+      "filename": "202611_jp_feature_drift_bins.csv",
+      "columns": [
+        "bin_id",
+        "feature_name",
+        "expected_share",
+        "actual_share"
+      ],
+      "rows": [
+        {
+          "bin_id": "BIN-JP-01",
+          "feature_name": "price_band_all",
+          "expected_share": "1.0000",
+          "actual_share": "1.0000"
+        }
+      ]
+    },
+    "ranking_slot_perf_table": {
+      "file_id": "tbl_slot_c4_missing",
+      "format": "csv",
+      "filename": "202611_jp_ranking_slots_incomplete.csv",
+      "columns": [
+        "slot_id",
+        "slot_name",
+        "impressions",
+        "ctr_t0",
+        "cvr_t0",
+        "aov_t0_base",
+        "ctr_t1",
+        "aov_t1_base"
+      ],
+      "rows": [
+        {
+          "slot_id": "SLOT-JP-01",
+          "slot_name": "Search Main Grid",
+          "impressions": 50000,
+          "ctr_t0": "0.0400",
+          "cvr_t0": "0.0500",
+          "aov_t0_base": "8500.00",
+          "ctr_t1": "0.0410",
+          "aov_t1_base": "8600.00"
+        }
+      ]
+    }
+  }
+}

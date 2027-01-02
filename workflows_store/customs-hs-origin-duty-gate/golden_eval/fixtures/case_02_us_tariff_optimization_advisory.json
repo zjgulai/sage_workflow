@@ -1,0 +1,96 @@
+{
+  "case_id": "case_02_us_tariff_optimization_advisory",
+  "description_zh": "美国清关批次证件齐套但 1 项未达 RVC 门槛且叠加附加关税，输出税负优化建议。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-09",
+    "brand_alias": "PacificCrest Gear US",
+    "shipment_batch_label": "US Sec301 Tariff Optimization Review",
+    "customs_declaration_table": {
+      "file_id": "tbl_decl_c2",
+      "format": "csv",
+      "filename": "202609_us_customs_decl.csv",
+      "columns": [
+        "decl_id",
+        "sku_code",
+        "destination_market",
+        "hs_code",
+        "fob_value_base",
+        "non_originating_bom_base",
+        "fta_min_rvc_rate",
+        "intl_freight_base",
+        "insurance_base",
+        "mfn_duty_rate",
+        "additional_tariff_rate",
+        "fta_pref_discount_rate"
+      ],
+      "rows": [
+        {
+          "decl_id": "DECL-US-201",
+          "sku_code": "PC-BAG-01",
+          "destination_market": "US",
+          "hs_code": "4202.92.3120",
+          "fob_value_base": "50000.00",
+          "non_originating_bom_base": "30000.00",
+          "fta_min_rvc_rate": "0.5000",
+          "intl_freight_base": "4200.00",
+          "insurance_base": "300.00",
+          "mfn_duty_rate": "0.1760",
+          "additional_tariff_rate": "0.2500",
+          "fta_pref_discount_rate": "0.0500"
+        },
+        {
+          "decl_id": "DECL-US-202",
+          "sku_code": "PC-LMP-02",
+          "destination_market": "US",
+          "hs_code": "9405.21.8010",
+          "fob_value_base": "25000.00",
+          "non_originating_bom_base": "9000.00",
+          "fta_min_rvc_rate": "0.5500",
+          "intl_freight_base": "1800.00",
+          "insurance_base": "200.00",
+          "mfn_duty_rate": "0.0390",
+          "additional_tariff_rate": "0.0750",
+          "fta_pref_discount_rate": "0.0390"
+        }
+      ]
+    },
+    "hs_permit_compliance_table": {
+      "file_id": "tbl_perm_c2",
+      "format": "csv",
+      "filename": "202609_us_hs_permits.csv",
+      "columns": [
+        "permit_line_id",
+        "sku_code",
+        "hs_code",
+        "required_hs_permits",
+        "verified_mandatory_permits",
+        "shipment_value_base",
+        "demurrage_rate_per_day",
+        "expected_hold_days"
+      ],
+      "rows": [
+        {
+          "permit_line_id": "PERM-US-201",
+          "sku_code": "PC-BAG-01",
+          "hs_code": "4202.92.3120",
+          "required_hs_permits": 2,
+          "verified_mandatory_permits": 2,
+          "shipment_value_base": "54500.00",
+          "demurrage_rate_per_day": "0.0040",
+          "expected_hold_days": 6
+        },
+        {
+          "permit_line_id": "PERM-US-202",
+          "sku_code": "PC-LMP-02",
+          "hs_code": "9405.21.8010",
+          "required_hs_permits": 3,
+          "verified_mandatory_permits": 3,
+          "shipment_value_base": "27000.00",
+          "demurrage_rate_per_day": "0.0040",
+          "expected_hold_days": 6
+        }
+      ]
+    }
+  }
+}

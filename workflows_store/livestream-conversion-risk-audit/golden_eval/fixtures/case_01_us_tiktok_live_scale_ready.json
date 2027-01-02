@@ -1,0 +1,117 @@
+{
+  "case_id": "case_01_us_tiktok_live_scale_ready",
+  "description_zh": "美国站 TikTok Live 3 坑位全部盈利放量，0 流量骤降告警且低合规风险。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-07",
+    "storefront_alias": "AeroHome US Flagship",
+    "session_label": "Prime Week US TikTok Live Peak",
+    "live_slot_conversion_table": {
+      "file_id": "tbl_lv_slot_c1",
+      "format": "csv",
+      "filename": "202607_us_live_slots.csv",
+      "columns": [
+        "slot_id",
+        "sku_code",
+        "total_views",
+        "sku_gmv_base",
+        "gross_margin_rate",
+        "platform_fee_rate",
+        "paid_boost_spend_base",
+        "host_commission_base"
+      ],
+      "rows": [
+        {
+          "slot_id": "SL-US-01",
+          "sku_code": "SKU-LV-101",
+          "total_views": 42000,
+          "sku_gmv_base": "4800.00",
+          "gross_margin_rate": "0.52",
+          "platform_fee_rate": "0.08",
+          "paid_boost_spend_base": "420.00",
+          "host_commission_base": "380.00"
+        },
+        {
+          "slot_id": "SL-US-02",
+          "sku_code": "SKU-LV-102",
+          "total_views": 35000,
+          "sku_gmv_base": "3600.00",
+          "gross_margin_rate": "0.48",
+          "platform_fee_rate": "0.08",
+          "paid_boost_spend_base": "310.00",
+          "host_commission_base": "290.00"
+        },
+        {
+          "slot_id": "SL-US-03",
+          "sku_code": "SKU-LV-103",
+          "total_views": 23000,
+          "sku_gmv_base": "1600.00",
+          "gross_margin_rate": "0.45",
+          "platform_fee_rate": "0.08",
+          "paid_boost_spend_base": "180.00",
+          "host_commission_base": "140.00"
+        }
+      ]
+    },
+    "minute_traffic_table": {
+      "file_id": "tbl_lv_trf_c1",
+      "format": "csv",
+      "filename": "202607_us_minute_traffic.csv",
+      "columns": [
+        "checkpoint_id",
+        "minute_label",
+        "curr_min_viewers",
+        "rolling_mean_viewers",
+        "rolling_std_viewers"
+      ],
+      "rows": [
+        {
+          "checkpoint_id": "CP-US-01",
+          "minute_label": "19:15 UTC",
+          "curr_min_viewers": 1480,
+          "rolling_mean_viewers": "1420.00",
+          "rolling_std_viewers": "120.00"
+        },
+        {
+          "checkpoint_id": "CP-US-02",
+          "minute_label": "19:45 UTC",
+          "curr_min_viewers": 1360,
+          "rolling_mean_viewers": "1450.00",
+          "rolling_std_viewers": "110.00"
+        },
+        {
+          "checkpoint_id": "CP-US-03",
+          "minute_label": "20:15 UTC",
+          "curr_min_viewers": 1590,
+          "rolling_mean_viewers": "1510.00",
+          "rolling_std_viewers": "100.00"
+        }
+      ]
+    },
+    "compliance_event_table": {
+      "file_id": "tbl_lv_cmp_c1",
+      "format": "csv",
+      "filename": "202607_us_compliance_events.csv",
+      "columns": [
+        "event_id",
+        "risk_category",
+        "severity_weight",
+        "hit_count"
+      ],
+      "rows": [
+        {
+          "event_id": "EV-US-01",
+          "risk_category": "unverified_superlative_claim",
+          "severity_weight": "2.50",
+          "hit_count": 1
+        },
+        {
+          "event_id": "EV-US-02",
+          "risk_category": "price_anchor_disclosure_gap",
+          "severity_weight": "1.50",
+          "hit_count": 1
+        }
+      ]
+    }
+  }
+}

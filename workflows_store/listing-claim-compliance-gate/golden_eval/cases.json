@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "listing-claim-compliance-gate",
+  "cases": [
+    {
+      "case_id": "case_01_de_compliance_cleared",
+      "kind": "positive",
+      "expected_verdict": "LISTING_COMPLIANCE_CLEARED",
+      "fixture_file": "fixtures/case_01_de_compliance_cleared.json",
+      "expected_output_file": "expected_outputs/case_01_de_compliance_cleared.json",
+      "description_zh": "德国站 3 项宣称依据全部有效且禁限售零命中，准入放行。"
+    },
+    {
+      "case_id": "case_02_us_claim_remediation_needed",
+      "kind": "positive",
+      "expected_verdict": "CLAIM_EVIDENCE_REMEDIATION_NEEDED",
+      "fixture_file": "fixtures/case_02_us_claim_remediation_needed.json",
+      "expected_output_file": "expected_outputs/case_02_us_claim_remediation_needed.json",
+      "description_zh": "美国站禁限售零命中但 2 项宣称缺证或临期，需补齐依据后上架。"
+    },
+    {
+      "case_id": "case_03_gb_restricted_policy_blocked",
+      "kind": "positive",
+      "expected_verdict": "RESTRICTED_POLICY_LAUNCH_BLOCKED",
+      "fixture_file": "fixtures/case_03_gb_restricted_policy_blocked.json",
+      "expected_output_file": "expected_outputs/case_03_gb_restricted_policy_blocked.json",
+      "description_zh": "英国站命中 2 条禁限售规则且含无依据医疗宣称，触发阻断。"
+    },
+    {
+      "case_id": "case_04_missing_cert_expiry_and_buffer",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_missing_cert_expiry_and_buffer.json",
+      "expected_output_file": "expected_outputs/case_04_missing_cert_expiry_and_buffer.json",
+      "description_zh": "负向门禁样例：claim_evidence_table 缺失 cert_expiry_date 与 min_buffer_days，触发拒答并零扣费释放。"
+    }
+  ]
+}

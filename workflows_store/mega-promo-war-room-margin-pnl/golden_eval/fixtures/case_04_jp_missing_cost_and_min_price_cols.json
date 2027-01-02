@@ -1,0 +1,62 @@
+{
+  "case_id": "case_04_jp_missing_cost_and_min_price_cols",
+  "description_zh": "日本站负向样例：缺失 min_30d_price_base 与 unit_var_cost_base，零扣费拒答。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-07",
+    "campaign_event_name": "Amazon Prime Day JP Missing Cols",
+    "storefront_alias": "HanaLiving JP",
+    "promo_sku_pnl_table": {
+      "file_id": "tbl_pm_sku_c4_missing",
+      "format": "csv",
+      "filename": "202607_jp_promo_incomplete.csv",
+      "columns": [
+        "promo_sku_id",
+        "sku_code",
+        "required_discount_pct",
+        "promo_price_base",
+        "min_unit_margin_floor_base",
+        "baseline_units",
+        "incremental_units",
+        "platform_deal_fee_base",
+        "promo_ad_spend_base"
+      ],
+      "rows": [
+        {
+          "promo_sku_id": "PM-JP-01",
+          "sku_code": "SKU-PM-401",
+          "required_discount_pct": "0.15",
+          "promo_price_base": "6800.00",
+          "min_unit_margin_floor_base": "1800.00",
+          "baseline_units": 120,
+          "incremental_units": 180,
+          "platform_deal_fee_base": "95000.00",
+          "promo_ad_spend_base": "180000.00"
+        }
+      ]
+    },
+    "war_room_pacing_table": {
+      "file_id": "tbl_pm_pace_c4",
+      "format": "csv",
+      "filename": "202607_jp_pacing.csv",
+      "columns": [
+        "slot_id",
+        "channel_slot",
+        "planned_gmv_to_hour_base",
+        "actual_gmv_to_hour_base",
+        "remaining_sellable_units",
+        "trailing_hourly_velocity"
+      ],
+      "rows": [
+        {
+          "slot_id": "WR-JP-01",
+          "channel_slot": "Amazon JP Prime Deal",
+          "planned_gmv_to_hour_base": "1500000.00",
+          "actual_gmv_to_hour_base": "1560000.00",
+          "remaining_sellable_units": 600,
+          "trailing_hourly_velocity": "25.00"
+        }
+      ]
+    }
+  }
+}

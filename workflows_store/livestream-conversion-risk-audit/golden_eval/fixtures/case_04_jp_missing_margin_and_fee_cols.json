@@ -1,0 +1,73 @@
+{
+  "case_id": "case_04_jp_missing_margin_and_fee_cols",
+  "description_zh": "日本站负向样例：缺失 gross_margin_rate 与 platform_fee_rate，零扣费拒答。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-12",
+    "storefront_alias": "KazeCraft JP Live",
+    "session_label": "Winter Sale JP Missing Cols Check",
+    "live_slot_conversion_table": {
+      "file_id": "tbl_lv_slot_c4_missing",
+      "format": "csv",
+      "filename": "202612_jp_live_slots_incomplete.csv",
+      "columns": [
+        "slot_id",
+        "sku_code",
+        "total_views",
+        "sku_gmv_base",
+        "paid_boost_spend_base",
+        "host_commission_base"
+      ],
+      "rows": [
+        {
+          "slot_id": "SL-JP-01",
+          "sku_code": "SKU-LV-401",
+          "total_views": 18000,
+          "sku_gmv_base": "450000.00",
+          "paid_boost_spend_base": "42000.00",
+          "host_commission_base": "36000.00"
+        }
+      ]
+    },
+    "minute_traffic_table": {
+      "file_id": "tbl_lv_trf_c4",
+      "format": "csv",
+      "filename": "202612_jp_minute_traffic.csv",
+      "columns": [
+        "checkpoint_id",
+        "minute_label",
+        "curr_min_viewers",
+        "rolling_mean_viewers",
+        "rolling_std_viewers"
+      ],
+      "rows": [
+        {
+          "checkpoint_id": "CP-JP-01",
+          "minute_label": "11:00 UTC",
+          "curr_min_viewers": 640,
+          "rolling_mean_viewers": "650.00",
+          "rolling_std_viewers": "50.00"
+        }
+      ]
+    },
+    "compliance_event_table": {
+      "file_id": "tbl_lv_cmp_c4",
+      "format": "csv",
+      "filename": "202612_jp_compliance_events.csv",
+      "columns": [
+        "event_id",
+        "risk_category",
+        "severity_weight",
+        "hit_count"
+      ],
+      "rows": [
+        {
+          "event_id": "EV-JP-01",
+          "risk_category": "price_anchor_disclosure_gap",
+          "severity_weight": "1.50",
+          "hit_count": 0
+        }
+      ]
+    }
+  }
+}

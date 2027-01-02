@@ -1,0 +1,172 @@
+{
+  "schema_version": "mega_promo_war_room_margin_pnl.output.v1",
+  "verdict": "WAR_ROOM_STOCKOUT_AND_MARGIN_WATCH",
+  "headline_zh": "2026-11 德国站 BFCM 活动净利 27900.00 EUR，但 SKU-PM-202 未达 20% 历史价折扣门槛，且 Hero Banner 坑位断货 ETA 仅 8.00 小时触发预警，瀑布闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "evaluated_sku_count": 2,
+      "eligible_sku_count": 1,
+      "stockout_alert_slot_count": 1,
+      "total_promo_gmv_base": "67500.00",
+      "total_var_cost_base": "33300.00",
+      "total_platform_deal_fee_base": "1600.00",
+      "total_promo_ad_spend_base": "4700.00",
+      "total_baseline_markdown_subsidy_base": "5800.00",
+      "total_promo_net_profit_base": "27900.00",
+      "total_incremental_net_profit_base": "7520.00",
+      "blended_pacing_index": "1.0780",
+      "promo_pnl_waterfall_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "活动总 GMV",
+        "amount_base": "67500.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "减：商品变动成本",
+        "amount_base": "-33300.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "减：平台活动位费",
+        "amount_base": "-1600.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "减：大促站内广告费",
+        "amount_base": "-4700.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "活动净利",
+        "amount_base": "27900.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "promo_economics_diff_pairs": [
+      {
+        "pair_label_zh": "活动总 GMV vs 变动成本与费用合计",
+        "left_amount": "67500.00",
+        "right_amount": "39600.00",
+        "delta_amount": "27900.00"
+      },
+      {
+        "pair_label_zh": "活动净利 vs 剔除存量折让后增量净利",
+        "left_amount": "27900.00",
+        "right_amount": "7520.00",
+        "delta_amount": "20380.00"
+      }
+    ],
+    "promo_sku_rows": [
+      {
+        "promo_sku_id": "PM-DE-01",
+        "sku_code": "SKU-PM-201",
+        "min_30d_price_base": "90.00",
+        "required_discount_pct": "0.15",
+        "promo_price_base": "75.00",
+        "max_allowed_promo_price_base": "76.50",
+        "unit_var_cost_base": "36.00",
+        "unit_contrib_after_promo_base": "39.00",
+        "min_unit_margin_floor_base": "30.00",
+        "price_floor_gate_passed": true,
+        "eligibility_status_zh": "达标可入池",
+        "baseline_units": 220,
+        "incremental_units": 380,
+        "total_promo_units": 600,
+        "promo_gmv_base": "45000.00",
+        "total_var_cost_base": "21600.00",
+        "baseline_markdown_subsidy_base": "3300.00",
+        "platform_deal_fee_base": "950.00",
+        "promo_ad_spend_base": "2900.00",
+        "promo_net_profit_base": "19550.00",
+        "incremental_net_profit_base": "7670.00"
+      },
+      {
+        "promo_sku_id": "PM-DE-02",
+        "sku_code": "SKU-PM-202",
+        "min_30d_price_base": "60.00",
+        "required_discount_pct": "0.20",
+        "promo_price_base": "50.00",
+        "max_allowed_promo_price_base": "48.00",
+        "unit_var_cost_base": "26.00",
+        "unit_contrib_after_promo_base": "24.00",
+        "min_unit_margin_floor_base": "22.00",
+        "price_floor_gate_passed": false,
+        "eligibility_status_zh": "破价或破底线拦截",
+        "baseline_units": 250,
+        "incremental_units": 200,
+        "total_promo_units": 450,
+        "promo_gmv_base": "22500.00",
+        "total_var_cost_base": "11700.00",
+        "baseline_markdown_subsidy_base": "2500.00",
+        "platform_deal_fee_base": "650.00",
+        "promo_ad_spend_base": "1800.00",
+        "promo_net_profit_base": "8350.00",
+        "incremental_net_profit_base": "-150.00"
+      }
+    ],
+    "war_room_pacing_rows": [
+      {
+        "slot_id": "WR-DE-01",
+        "channel_slot": "Shopify BFCM Hero Banner",
+        "planned_gmv_to_hour_base": "32000.00",
+        "actual_gmv_to_hour_base": "36800.00",
+        "pacing_index": "1.1500",
+        "remaining_sellable_units": 360,
+        "trailing_hourly_velocity": "45.00",
+        "stockout_hours": "8.00",
+        "stockout_alert": true,
+        "pacing_status_zh": "断货预警"
+      },
+      {
+        "slot_id": "WR-DE-02",
+        "channel_slot": "Shopify VIP Flash Bundle",
+        "planned_gmv_to_hour_base": "18000.00",
+        "actual_gmv_to_hour_base": "17100.00",
+        "pacing_index": "0.9500",
+        "remaining_sellable_units": 720,
+        "trailing_hourly_velocity": "30.00",
+        "stockout_hours": "24.00",
+        "stockout_alert": false,
+        "pacing_status_zh": "库存充足"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "针对断货 ETA 仅 8.00 小时的 Hero Banner 坑位及时复核备货与限购节奏，由欧洲仓配团队人工调度。",
+        "owner_role_zh": "欧洲大促供应链专员",
+        "expected_impact_base": "19550.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "重审 SKU-PM-202 报价（当前 50.00 EUR 高于 48.00 EUR 平台折后上限），避免提报被驳回。",
+        "owner_role_zh": "定价促销复核专员",
+        "expected_impact_base": "8350.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验大促候选 SKU 2 款（达标 1 款）、作战室坑位进度 2 路（断货预警 1 路）",
+    "period_window": "2026-11",
+    "methodology_zh": "按历史 30 天最低价折扣上限与单件毛利底线执行只读选品门禁；基于十进制精确构建活动 GMV 至活动净利瀑布恒等式，并拆解存量折让补贴、增量净利与小时级断货 ETA。",
+    "data_completeness_zh": "promo_sku_pnl_table 与 war_room_pacing_table 必填列完整，活动 GMV 至活动净利瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读平台大促作战室测算底稿，不自动向跨境平台提报大促商品、不执行实时改价亦不修改广告预算。",
+    "input_snapshot_sha256": "d39579489576874bb111574503651e964a8fa6cf6e5f543053173f7945758904"
+  },
+  "download_files": {
+    "workbook_filename": "202611_case_02_de_bfcm_stockout_and_margin_watch_mega_promo_war_room.xlsx",
+    "report_filename": "202611_case_02_de_bfcm_stockout_and_margin_watch_mega_promo_war_room_report.md",
+    "result_json_filename": "202611_case_02_de_bfcm_stockout_and_margin_watch_mega_promo_war_room_result.json"
+  }
+}

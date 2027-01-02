@@ -1,0 +1,72 @@
+{
+  "schema_version": "workflow_gt_criteria.v1",
+  "workflow_slug": "search-ranking-drift-bias-audit",
+  "criteria": [
+    {
+      "criterion_id": "CRIT_RANKING_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例排序审计闭合尾差必须严格为 0.00。",
+      "pointer": "/deterministic_outputs/kpis/ranking_audit_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_US_STABLE_SLOTS",
+      "applies_to": [
+        "case_01_us_ranking_stable_healthy"
+      ],
+      "description_zh": "美国站稳定样例全部流量位表现必须为正向增益。",
+      "pointer": "/deterministic_outputs/ranking_slot_rows/*/slot_status_zh",
+      "operator": "all_eq",
+      "expected_value": "正向增益"
+    },
+    {
+      "criterion_id": "CRIT_GB_SEVERE_SLOTS",
+      "applies_to": [
+        "case_03_gb_severe_drift_rollback"
+      ],
+      "description_zh": "英国站严重漂移样例全部流量位表现必须为排序衰退。",
+      "pointer": "/deterministic_outputs/ranking_slot_rows/*/slot_status_zh",
+      "operator": "all_eq",
+      "expected_value": "排序衰退"
+    },
+    {
+      "criterion_id": "CRIT_POSITIVE_CAPTURED",
+      "applies_to": "positive",
+      "description_zh": "正向案例必须正常扣减额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "captured"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ABSTAIN",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须拒答。",
+      "pointer": "/verdict",
+      "operator": "eq",
+      "expected_value": "INDETERMINATE_MISSING_INPUT"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_NULL_DET",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例 deterministic_outputs 必须为 null。",
+      "pointer": "/deterministic_outputs",
+      "operator": "is_null"
+    },
+    {
+      "criterion_id": "CRIT_NEGATIVE_ZERO_CREDIT",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须零扣费释放额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "released_zero_credit"
+    },
+    {
+      "criterion_id": "CRIT_EVIDENCE_DIGEST",
+      "applies_to": "all",
+      "description_zh": "全部案例必须附带非空输入快照 SHA-256 摘要。",
+      "pointer": "/evidence_passport/input_snapshot_sha256",
+      "operator": "non_empty"
+    }
+  ]
+}

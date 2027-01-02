@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "member-tier-perks-cost-roi",
+  "cases": [
+    {
+      "case_id": "case_01_us_shopify_loyalty_healthy_roi",
+      "kind": "positive",
+      "expected_verdict": "LOYALTY_PROGRAM_ROI_HEALTHY",
+      "fixture_file": "fixtures/case_01_us_shopify_loyalty_healthy_roi.json",
+      "expected_output_file": "expected_outputs/case_01_us_shopify_loyalty_healthy_roi.json",
+      "description_zh": "美国站 3 档会员应发实发零误差、权益成本占毛利 13.64% 且体系净 ROI 1.79。"
+    },
+    {
+      "case_id": "case_02_gb_dtc_perk_leakage_optimize",
+      "kind": "positive",
+      "expected_verdict": "LOYALTY_PERK_LEAKAGE_OPTIMIZE",
+      "fixture_file": "fixtures/case_02_gb_dtc_perk_leakage_optimize.json",
+      "expected_output_file": "expected_outputs/case_02_gb_dtc_perk_leakage_optimize.json",
+      "description_zh": "英国站同时出现超发泄漏（650 GBP）与漏发负债（300 GBP）且档位 ROI 分化。"
+    },
+    {
+      "case_id": "case_03_de_vip_cost_deficit_redesign",
+      "kind": "positive",
+      "expected_verdict": "LOYALTY_COST_DEFICIT_REDESIGN",
+      "fixture_file": "fixtures/case_03_de_vip_cost_deficit_redesign.json",
+      "expected_output_file": "expected_outputs/case_03_de_vip_cost_deficit_redesign.json",
+      "description_zh": "德国站会员权益总成本超出增量毛利与会费导致体系净亏及超发泄漏。"
+    },
+    {
+      "case_id": "case_04_jp_missing_points_and_lift_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_points_and_lift_cols.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_points_and_lift_cols.json",
+      "description_zh": "日本站负向样例：缺失 points_liability_base 与 matched_incremental_margin_base，零扣费拒答。"
+    }
+  ]
+}

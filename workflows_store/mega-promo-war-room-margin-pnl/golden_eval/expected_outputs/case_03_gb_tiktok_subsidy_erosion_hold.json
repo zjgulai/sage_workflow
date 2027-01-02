@@ -1,0 +1,154 @@
+{
+  "schema_version": "mega_promo_war_room_margin_pnl.output.v1",
+  "verdict": "WAR_ROOM_SUBSIDY_EROSION_HOLD",
+  "headline_zh": "2026-12 英国站 Holiday 专场 2 款 SKU 均跌破单件毛利底线，活动净亏 -4000.00 GBP、净增量利润 -17800.00 GBP，达成指数仅 0.7000，建议人工撤回低毛利报名方案。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_sku_count": 2,
+      "eligible_sku_count": 0,
+      "stockout_alert_slot_count": 0,
+      "total_promo_gmv_base": "35900.00",
+      "total_var_cost_base": "28800.00",
+      "total_platform_deal_fee_base": "4200.00",
+      "total_promo_ad_spend_base": "6900.00",
+      "total_baseline_markdown_subsidy_base": "8700.00",
+      "total_promo_net_profit_base": "-4000.00",
+      "total_incremental_net_profit_base": "-17800.00",
+      "blended_pacing_index": "0.7000",
+      "promo_pnl_waterfall_closure_delta": "0.00"
+    },
+    "waterfall_steps": [
+      {
+        "step_label_zh": "活动总 GMV",
+        "amount_base": "35900.00",
+        "step_kind": "inflow"
+      },
+      {
+        "step_label_zh": "减：商品变动成本",
+        "amount_base": "-28800.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "减：平台活动位费",
+        "amount_base": "-4200.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "减：大促站内广告费",
+        "amount_base": "-6900.00",
+        "step_kind": "deduction"
+      },
+      {
+        "step_label_zh": "活动净利",
+        "amount_base": "-4000.00",
+        "step_kind": "subtotal"
+      }
+    ],
+    "promo_economics_diff_pairs": [
+      {
+        "pair_label_zh": "活动总 GMV vs 变动成本与费用合计",
+        "left_amount": "35900.00",
+        "right_amount": "39900.00",
+        "delta_amount": "-4000.00"
+      },
+      {
+        "pair_label_zh": "活动净利 vs 剔除存量折让后增量净利",
+        "left_amount": "-4000.00",
+        "right_amount": "-17800.00",
+        "delta_amount": "13800.00"
+      }
+    ],
+    "promo_sku_rows": [
+      {
+        "promo_sku_id": "PM-GB-01",
+        "sku_code": "SKU-PM-301",
+        "min_30d_price_base": "45.00",
+        "required_discount_pct": "0.20",
+        "promo_price_base": "34.00",
+        "max_allowed_promo_price_base": "36.00",
+        "unit_var_cost_base": "27.00",
+        "unit_contrib_after_promo_base": "7.00",
+        "min_unit_margin_floor_base": "12.00",
+        "price_floor_gate_passed": false,
+        "eligibility_status_zh": "破价或破底线拦截",
+        "baseline_units": 500,
+        "incremental_units": 200,
+        "total_promo_units": 700,
+        "promo_gmv_base": "23800.00",
+        "total_var_cost_base": "18900.00",
+        "baseline_markdown_subsidy_base": "5500.00",
+        "platform_deal_fee_base": "2400.00",
+        "promo_ad_spend_base": "4100.00",
+        "promo_net_profit_base": "-1600.00",
+        "incremental_net_profit_base": "-10600.00"
+      },
+      {
+        "promo_sku_id": "PM-GB-02",
+        "sku_code": "SKU-PM-302",
+        "min_30d_price_base": "30.00",
+        "required_discount_pct": "0.25",
+        "promo_price_base": "22.00",
+        "max_allowed_promo_price_base": "22.50",
+        "unit_var_cost_base": "18.00",
+        "unit_contrib_after_promo_base": "4.00",
+        "min_unit_margin_floor_base": "8.00",
+        "price_floor_gate_passed": false,
+        "eligibility_status_zh": "破价或破底线拦截",
+        "baseline_units": 400,
+        "incremental_units": 150,
+        "total_promo_units": 550,
+        "promo_gmv_base": "12100.00",
+        "total_var_cost_base": "9900.00",
+        "baseline_markdown_subsidy_base": "3200.00",
+        "platform_deal_fee_base": "1800.00",
+        "promo_ad_spend_base": "2800.00",
+        "promo_net_profit_base": "-2400.00",
+        "incremental_net_profit_base": "-7200.00"
+      }
+    ],
+    "war_room_pacing_rows": [
+      {
+        "slot_id": "WR-GB-01",
+        "channel_slot": "TikTok Holiday Flash Tab",
+        "planned_gmv_to_hour_base": "28000.00",
+        "actual_gmv_to_hour_base": "19600.00",
+        "pacing_index": "0.7000",
+        "remaining_sellable_units": 950,
+        "trailing_hourly_velocity": "25.00",
+        "stockout_hours": "38.00",
+        "stockout_alert": false,
+        "pacing_status_zh": "库存充足"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "暂停以当前深折价与高额专场费提报 SKU-PM-301/302，改用组合装提升客单毛利后再由财务与定价席位复核。",
+        "owner_role_zh": "英国站大促盈利负责人",
+        "expected_impact_base": "4000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验大促候选 SKU 2 款（达标 0 款）、作战室坑位进度 1 路（断货预警 0 路）",
+    "period_window": "2026-12",
+    "methodology_zh": "按历史 30 天最低价折扣上限与单件毛利底线执行只读选品门禁；基于十进制精确构建活动 GMV 至活动净利瀑布恒等式，并拆解存量折让补贴、增量净利与小时级断货 ETA。",
+    "data_completeness_zh": "promo_sku_pnl_table 与 war_room_pacing_table 必填列完整，活动 GMV 至活动净利瀑布闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读平台大促作战室测算底稿，不自动向跨境平台提报大促商品、不执行实时改价亦不修改广告预算。",
+    "input_snapshot_sha256": "2ce31087ec8dc4d818d6fe61655a2f3f3ca6124033f005f0d4b2c689ead81243"
+  },
+  "download_files": {
+    "workbook_filename": "202612_case_03_gb_tiktok_subsidy_erosion_hold_mega_promo_war_room.xlsx",
+    "report_filename": "202612_case_03_gb_tiktok_subsidy_erosion_hold_mega_promo_war_room_report.md",
+    "result_json_filename": "202612_case_03_gb_tiktok_subsidy_erosion_hold_mega_promo_war_room_result.json"
+  }
+}

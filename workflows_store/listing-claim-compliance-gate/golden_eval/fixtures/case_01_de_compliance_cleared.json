@@ -1,0 +1,94 @@
+{
+  "case_id": "case_01_de_compliance_cleared",
+  "description_zh": "德国站 3 项宣称依据全部有效且禁限售零命中，准入放行。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-08",
+    "brand_alias": "KlarLuft Home EU",
+    "compliance_batch_label": "EU GPSR & CE Pre-Launch Clear",
+    "claim_evidence_table": {
+      "file_id": "tbl_clm_c1",
+      "format": "csv",
+      "filename": "202608_de_claim_evidence.csv",
+      "columns": [
+        "claim_id",
+        "sku_code",
+        "market",
+        "claim_category",
+        "evidence_attached",
+        "launch_date",
+        "cert_expiry_date",
+        "min_buffer_days"
+      ],
+      "rows": [
+        {
+          "claim_id": "CLM-DE-101",
+          "sku_code": "KL-FLT-01",
+          "market": "DE",
+          "claim_category": "HEPA_FILTRATION",
+          "evidence_attached": true,
+          "launch_date": "2026-08-15",
+          "cert_expiry_date": "2027-06-30",
+          "min_buffer_days": 90
+        },
+        {
+          "claim_id": "CLM-DE-102",
+          "sku_code": "KL-FLT-01",
+          "market": "DE",
+          "claim_category": "LOW_NOISE_DB",
+          "evidence_attached": true,
+          "launch_date": "2026-08-15",
+          "cert_expiry_date": "2027-04-15",
+          "min_buffer_days": 90
+        },
+        {
+          "claim_id": "CLM-DE-103",
+          "sku_code": "KL-FLT-02",
+          "market": "DE",
+          "claim_category": "RECYCLED_HOUSING",
+          "evidence_attached": true,
+          "launch_date": "2026-08-15",
+          "cert_expiry_date": "2027-02-28",
+          "min_buffer_days": 90
+        }
+      ]
+    },
+    "restricted_policy_table": {
+      "file_id": "tbl_pol_c1",
+      "format": "csv",
+      "filename": "202608_de_restricted_policy.csv",
+      "columns": [
+        "rule_id",
+        "sku_code",
+        "market",
+        "regulation_code",
+        "sku_monthly_gmv_base",
+        "takedown_prob_rate",
+        "penalty_cap_base",
+        "policy_breach_flag"
+      ],
+      "rows": [
+        {
+          "rule_id": "RUL-DE-101",
+          "sku_code": "KL-FLT-01",
+          "market": "DE",
+          "regulation_code": "EU-GPSR-2023-988",
+          "sku_monthly_gmv_base": "42000.00",
+          "takedown_prob_rate": "0.0500",
+          "penalty_cap_base": "5000.00",
+          "policy_breach_flag": false
+        },
+        {
+          "rule_id": "RUL-DE-102",
+          "sku_code": "KL-FLT-02",
+          "market": "DE",
+          "regulation_code": "EU-REACH-SVHC",
+          "sku_monthly_gmv_base": "28000.00",
+          "takedown_prob_rate": "0.0400",
+          "penalty_cap_base": "4000.00",
+          "policy_breach_flag": false
+        }
+      ]
+    }
+  }
+}

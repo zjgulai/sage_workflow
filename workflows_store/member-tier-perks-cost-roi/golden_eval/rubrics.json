@@ -1,0 +1,90 @@
+{
+  "schema_version": "workflow_gt_criteria.v1",
+  "workflow_slug": "member-tier-perks-cost-roi",
+  "criteria": [
+    {
+      "criterion_id": "CRIT_PERK_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例权益勾稽与 ROI 闭合尾差必须严格为 0.00。",
+      "pointer": "/deterministic_outputs/kpis/perk_recon_and_roi_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_US_ZERO_LEAKAGE",
+      "applies_to": [
+        "case_01_us_shopify_loyalty_healthy_roi"
+      ],
+      "description_zh": "美国健康样例超发泄漏额必须为 0.00。",
+      "pointer": "/deterministic_outputs/kpis/total_over_issuance_leakage_base",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_GB_LEAKAGE_DETECTED",
+      "applies_to": [
+        "case_02_gb_dtc_perk_leakage_optimize"
+      ],
+      "description_zh": "英国控漏样例必须识别 650.00 GBP 超发泄漏。",
+      "pointer": "/deterministic_outputs/kpis/total_over_issuance_leakage_base",
+      "operator": "eq",
+      "expected_value": "650.00"
+    },
+    {
+      "criterion_id": "CRIT_DE_ALL_DEFICIT",
+      "applies_to": [
+        "case_03_de_vip_cost_deficit_redesign"
+      ],
+      "description_zh": "德国倒挂样例所有档位必须归为 DEFICIT_TRIM。",
+      "pointer": "/deterministic_outputs/member_tier_rows/*/tier_roi_health",
+      "operator": "all_eq",
+      "expected_value": "DEFICIT_TRIM"
+    },
+    {
+      "criterion_id": "CRIT_POS_CAPTURED",
+      "applies_to": "positive",
+      "description_zh": "正向案例必须正常扣减额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "captured"
+    },
+    {
+      "criterion_id": "CRIT_POS_BILLABLE",
+      "applies_to": "positive",
+      "description_zh": "正向案例 billable 必须为 true。",
+      "pointer": "/settlement_accounting/billable",
+      "operator": "eq",
+      "expected_value": true
+    },
+    {
+      "criterion_id": "CRIT_NEG_ABSTAIN",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须拒答。",
+      "pointer": "/verdict",
+      "operator": "eq",
+      "expected_value": "INDETERMINATE_MISSING_INPUT"
+    },
+    {
+      "criterion_id": "CRIT_NEG_NULL",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例 deterministic_outputs 必须为 null。",
+      "pointer": "/deterministic_outputs",
+      "operator": "is_null"
+    },
+    {
+      "criterion_id": "CRIT_NEG_ZERO_CREDIT",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须零扣费释放。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "released_zero_credit"
+    },
+    {
+      "criterion_id": "CRIT_EVIDENCE_DIGEST",
+      "applies_to": "all",
+      "description_zh": "全部案例必须附带非空输入快照摘要。",
+      "pointer": "/evidence_passport/input_snapshot_sha256",
+      "operator": "non_empty"
+    }
+  ]
+}

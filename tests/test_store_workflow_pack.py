@@ -44,10 +44,13 @@ WF1A_PY_FILES: tuple[str, ...] = (
     "workflows_store/_shared/gt_growth_merch_assertions.py",
     "workflows_store/_shared/gt_sourcing_3pl_assertions.py",
     "workflows_store/_shared/gt_risk_omni_assertions.py",
+    "workflows_store/_shared/gt_batch3_e9_e10_assertions.py",
     "workflows_store/_shared/gt_smoke_runner.py",
     "scripts/compile_store_workflow_pack.py",
     "scripts/verify_store_workflow_pack.py",
+    "scripts/export_store_public_samples.py",
     "tests/test_store_workflow_pack.py",
+    "tests/test_store_public_samples.py",
 )
 
 
@@ -295,6 +298,8 @@ def test_wf1a_python_files_respect_350_line_ceiling() -> None:
     assert src3pl_lines <= 260, f"gt_sourcing_3pl_assertions.py has {src3pl_lines} lines (ceiling is 260)"
     risk_lines = len((REPO_ROOT / "workflows_store/_shared/gt_risk_omni_assertions.py").read_text(encoding="utf-8").splitlines())
     assert risk_lines <= 260, f"gt_risk_omni_assertions.py has {risk_lines} lines (ceiling is 260)"
+    b3_lines = len((REPO_ROOT / "workflows_store/_shared/gt_batch3_e9_e10_assertions.py").read_text(encoding="utf-8").splitlines())
+    assert b3_lines <= 260, f"gt_batch3_e9_e10_assertions.py has {b3_lines} lines (ceiling is 260)"
 
 
 def test_gt_domain_assertions_fail_closed_on_unknown_slug() -> None:

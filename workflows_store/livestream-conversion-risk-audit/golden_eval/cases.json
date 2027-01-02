@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "livestream-conversion-risk-audit",
+  "cases": [
+    {
+      "case_id": "case_01_us_tiktok_live_scale_ready",
+      "kind": "positive",
+      "expected_verdict": "LIVE_SESSION_SCALE_READY",
+      "fixture_file": "fixtures/case_01_us_tiktok_live_scale_ready.json",
+      "expected_output_file": "expected_outputs/case_01_us_tiktok_live_scale_ready.json",
+      "description_zh": "美国站 TikTok Live 3 坑位全部盈利放量，0 流量骤降告警且低合规风险。"
+    },
+    {
+      "case_id": "case_02_gb_amazon_live_traffic_optimize",
+      "kind": "positive",
+      "expected_verdict": "LIVE_SESSION_TRAFFIC_OPTIMIZE",
+      "fixture_file": "fixtures/case_02_gb_amazon_live_traffic_optimize.json",
+      "expected_output_file": "expected_outputs/case_02_gb_amazon_live_traffic_optimize.json",
+      "description_zh": "英国站 Amazon Live 出现 1 次分钟级流量骤降告警、1 个亏损坑位及中危合规风险。"
+    },
+    {
+      "case_id": "case_03_de_tiktok_live_compliance_hold",
+      "kind": "positive",
+      "expected_verdict": "LIVE_SESSION_COMPLIANCE_HOLD",
+      "fixture_file": "fixtures/case_03_de_tiktok_live_compliance_hold.json",
+      "expected_output_file": "expected_outputs/case_03_de_tiktok_live_compliance_hold.json",
+      "description_zh": "德国站 TikTok Live 触发高危合规红线（>=12.00）、2 次骤降告警且整体亏损。"
+    },
+    {
+      "case_id": "case_04_jp_missing_margin_and_fee_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_margin_and_fee_cols.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_margin_and_fee_cols.json",
+      "description_zh": "日本站负向样例：缺失 gross_margin_rate 与 platform_fee_rate，零扣费拒答。"
+    }
+  ]
+}

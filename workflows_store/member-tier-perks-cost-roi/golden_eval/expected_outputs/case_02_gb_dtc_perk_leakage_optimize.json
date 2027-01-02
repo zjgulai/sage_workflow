@@ -1,0 +1,149 @@
+{
+  "schema_version": "member_tier_perks_cost_roi.output.v1",
+  "verdict": "LOYALTY_PERK_LEAKAGE_OPTIMIZE",
+  "headline_zh": "2026-09 英国站会员体系整体净收益 5100.00 GBP（净 ROI 0.71），但 SILVER 生日券存在 650.00 GBP 超发泄漏且 GOLD 积分存在 300.00 GBP 漏发负债，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MODERATE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_tier_count": 2,
+      "total_active_members": 1350,
+      "total_entitled_perk_value_base": "5500.00",
+      "total_issued_perk_value_base": "5850.00",
+      "total_over_issuance_leakage_base": "650.00",
+      "total_under_issuance_liability_base": "300.00",
+      "total_perk_cost_base": "7200.00",
+      "total_member_gross_margin_base": "42000.00",
+      "blended_perk_cost_ratio_pct": "17.14",
+      "total_matched_incremental_margin_base": "9000.00",
+      "total_subscription_fee_rev_base": "3300.00",
+      "total_net_program_profit_base": "5100.00",
+      "blended_net_program_roi": "0.71",
+      "perk_recon_and_roi_closure_delta": "0.00"
+    },
+    "loyalty_economics_diff_pairs": [
+      {
+        "pair_label_zh": "分层匹配增量毛利与会费合计 vs 会员权益总成本",
+        "left_amount": "12300.00",
+        "right_amount": "7200.00",
+        "delta_amount": "5100.00"
+      },
+      {
+        "pair_label_zh": "会员权益实发总额 vs 应发总额（净差额）",
+        "left_amount": "5850.00",
+        "right_amount": "5500.00",
+        "delta_amount": "350.00"
+      }
+    ],
+    "perk_issuance_recon_rows": [
+      {
+        "recon_id": "RC-GB-01",
+        "tier_code": "SILVER",
+        "perk_type": "birthday_coupon",
+        "entitled_value_base": "1500.00",
+        "issued_value_base": "2150.00",
+        "variance_base": "650.00",
+        "over_issuance_leakage_base": "650.00",
+        "under_issuance_liability_base": "0.00",
+        "recon_status": "OVER_ISSUED",
+        "recon_status_zh": "超发泄漏"
+      },
+      {
+        "recon_id": "RC-GB-02",
+        "tier_code": "GOLD",
+        "perk_type": "points_rebate",
+        "entitled_value_base": "2800.00",
+        "issued_value_base": "2500.00",
+        "variance_base": "-300.00",
+        "over_issuance_leakage_base": "0.00",
+        "under_issuance_liability_base": "300.00",
+        "recon_status": "UNDER_ISSUED",
+        "recon_status_zh": "漏发负债"
+      },
+      {
+        "recon_id": "RC-GB-03",
+        "tier_code": "PLATINUM",
+        "perk_type": "express_ship_perk",
+        "entitled_value_base": "1200.00",
+        "issued_value_base": "1200.00",
+        "variance_base": "0.00",
+        "over_issuance_leakage_base": "0.00",
+        "under_issuance_liability_base": "0.00",
+        "recon_status": "MATCHED",
+        "recon_status_zh": "勾稽一致"
+      }
+    ],
+    "member_tier_rows": [
+      {
+        "tier_id": "TR-GB-01",
+        "tier_code": "SILVER",
+        "active_members": 900,
+        "coupon_burn_base": "1950.00",
+        "points_liability_base": "750.00",
+        "free_ship_subsidy_base": "650.00",
+        "gift_cogs_base": "250.00",
+        "tier_perk_cost_base": "3600.00",
+        "member_gross_margin_base": "18000.00",
+        "perk_cost_ratio_pct": "20.00",
+        "matched_incremental_margin_base": "2900.00",
+        "subscription_fee_rev_base": "1200.00",
+        "tier_net_program_profit_base": "500.00",
+        "tier_net_program_roi": "0.14",
+        "tier_roi_health": "WATCH_COST",
+        "health_label_zh": "成本观察档位"
+      },
+      {
+        "tier_id": "TR-GB-02",
+        "tier_code": "GOLD",
+        "active_members": 450,
+        "coupon_burn_base": "1600.00",
+        "points_liability_base": "900.00",
+        "free_ship_subsidy_base": "700.00",
+        "gift_cogs_base": "400.00",
+        "tier_perk_cost_base": "3600.00",
+        "member_gross_margin_base": "24000.00",
+        "perk_cost_ratio_pct": "15.00",
+        "matched_incremental_margin_base": "6100.00",
+        "subscription_fee_rev_base": "2100.00",
+        "tier_net_program_profit_base": "4600.00",
+        "tier_net_program_roi": "1.28",
+        "tier_roi_health": "HEALTHY_SCALE",
+        "health_label_zh": "健康扩量档位"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "人工排查 SILVER 档位生日券重复触发口径并堵住 650.00 GBP 超发泄漏，同时核对 GOLD 档位 300.00 GBP 漏发积分负债。",
+        "owner_role_zh": "英国会员运营主管",
+        "expected_impact_base": "950.00"
+      },
+      {
+        "priority": "P1",
+        "summary_zh": "观察 SILVER 档位净 ROI（0.14），评估在下一财季由团队人工调整低客单包邮门槛。",
+        "owner_role_zh": "财务与会员收益专员",
+        "expected_impact_base": "500.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验会员等级 2 档（活跃会员 1350 人）、权益应发实发勾稽条目 3 项",
+    "period_window": "2026-09",
+    "methodology_zh": "按十进制四舍五入核验券/积分/包邮/赠品四维权益成本池与应发实发勾稽差额，并结合分层匹配增量毛利与订阅会费计算会员体系净 ROI。",
+    "data_completeness_zh": "perk_issuance_recon_table 与 member_tier_economics_table 必填列完整，权益勾稽与 ROI 闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告严格限定为纯只读会员权益成本与增量 ROI 测算（不含配置会员升级条件与配置会员权益规则），不自动修改线上会员等级规则或补发权益。",
+    "input_snapshot_sha256": "de18e0cf507805fd4cf1859dafba31ca65cddf2f59271dff61bffccb809d5529"
+  },
+  "download_files": {
+    "workbook_filename": "202609_case_02_gb_dtc_perk_leakage_optimize_member_perks_roi.xlsx",
+    "report_filename": "202609_case_02_gb_dtc_perk_leakage_optimize_member_perks_roi_report.md",
+    "result_json_filename": "202609_case_02_gb_dtc_perk_leakage_optimize_member_perks_roi_result.json"
+  }
+}

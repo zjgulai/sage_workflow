@@ -1,0 +1,149 @@
+{
+  "schema_version": "search_ranking_drift_bias_audit.output.v1",
+  "verdict": "RANKING_STABLE_HEALTHY",
+  "headline_zh": "2026-08 美国独立站搜索推荐特征分布高度稳定（PSI 0.0005、曝光基尼 0.1111），3 个流量位 GMV 净增 6100.96 USD、毛利净增 2698.83 USD，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "USD",
+      "drift_bin_count": 3,
+      "evaluated_slot_count": 3,
+      "total_impressions": 240000,
+      "total_feature_psi": "0.0005",
+      "max_ks_drift_gap": "0.0100",
+      "exposure_gini": "0.1111",
+      "total_gmv_t0_base": "43720.00",
+      "total_gmv_t1_base": "49820.96",
+      "total_gmv_delta_base": "6100.96",
+      "total_margin_delta_base": "2698.83",
+      "ranking_audit_closure_delta": "0.00"
+    },
+    "ranking_audit_diff_pairs": [
+      {
+        "pair_label_zh": "实验期总 GMV(T1) vs 基线期总 GMV(T0)",
+        "left_amount": "49820.96",
+        "right_amount": "43720.00",
+        "delta_amount": "6100.96"
+      },
+      {
+        "pair_label_zh": "特征漂移 PSI vs 警戒红线(0.2000)",
+        "left_amount": "0.0005",
+        "right_amount": "0.2000",
+        "delta_amount": "-0.1995"
+      }
+    ],
+    "feature_drift_rows": [
+      {
+        "bin_id": "BIN-US-01",
+        "feature_name": "price_band_low",
+        "expected_share": "0.3000",
+        "actual_share": "0.2900",
+        "bin_psi": "0.0003",
+        "cum_ks_gap": "0.0100",
+        "bin_drift_flag": false,
+        "bin_status_zh": "分布稳定"
+      },
+      {
+        "bin_id": "BIN-US-02",
+        "feature_name": "price_band_mid",
+        "expected_share": "0.4500",
+        "actual_share": "0.4600",
+        "bin_psi": "0.0002",
+        "cum_ks_gap": "0.0000",
+        "bin_drift_flag": false,
+        "bin_status_zh": "分布稳定"
+      },
+      {
+        "bin_id": "BIN-US-03",
+        "feature_name": "price_band_high",
+        "expected_share": "0.2500",
+        "actual_share": "0.2500",
+        "bin_psi": "0.0000",
+        "cum_ks_gap": "0.0000",
+        "bin_drift_flag": false,
+        "bin_status_zh": "分布稳定"
+      }
+    ],
+    "ranking_slot_rows": [
+      {
+        "slot_id": "SLOT-US-01",
+        "slot_name": "Home Hero Recs",
+        "impressions": 100000,
+        "ctr_t0": "0.0400",
+        "cvr_t0": "0.0500",
+        "aov_t0_base": "80.00",
+        "ctr_t1": "0.0450",
+        "cvr_t1": "0.0520",
+        "aov_t1_base": "82.00",
+        "gross_margin_rate": "0.45",
+        "gmv_t0_base": "16000.00",
+        "gmv_t1_base": "19188.00",
+        "gmv_delta_base": "3188.00",
+        "margin_delta_base": "1434.60",
+        "slot_status_zh": "正向增益"
+      },
+      {
+        "slot_id": "SLOT-US-02",
+        "slot_name": "Search Top Grid",
+        "impressions": 80000,
+        "ctr_t0": "0.0600",
+        "cvr_t0": "0.0650",
+        "aov_t0_base": "75.00",
+        "ctr_t1": "0.0620",
+        "cvr_t1": "0.0680",
+        "aov_t1_base": "76.00",
+        "gross_margin_rate": "0.42",
+        "gmv_t0_base": "23400.00",
+        "gmv_t1_base": "25633.28",
+        "gmv_delta_base": "2233.28",
+        "margin_delta_base": "937.98",
+        "slot_status_zh": "正向增益"
+      },
+      {
+        "slot_id": "SLOT-US-03",
+        "slot_name": "PDP Cross-Sell",
+        "impressions": 60000,
+        "ctr_t0": "0.0300",
+        "cvr_t0": "0.0400",
+        "aov_t0_base": "60.00",
+        "ctr_t1": "0.0320",
+        "cvr_t1": "0.0420",
+        "aov_t1_base": "62.00",
+        "gross_margin_rate": "0.48",
+        "gmv_t0_base": "4320.00",
+        "gmv_t1_base": "4999.68",
+        "gmv_delta_base": "679.68",
+        "margin_delta_base": "326.25",
+        "slot_status_zh": "正向增益"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "Search Top Grid 与 Home Hero Recs 均实现正向 GMV 增益且曝光分布均衡，建议维持只读周度 PSI 巡检并保留灰度基线对照。",
+        "owner_role_zh": "搜索算法运营负责人",
+        "expected_impact_base": "2698.83"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验特征分箱 3 组、搜索推荐流量位 3 个（总曝光 240000 次）",
+    "period_window": "2026-08",
+    "methodology_zh": "基于十进制对数与四舍五入精确计算特征分箱 PSI 与累计 KS 最大偏差，拆解流量位 CTR×CVR×AOV 变动 GMV 及毛利增量，并核算曝光基尼系数。",
+    "data_completeness_zh": "feature_drift_bin_table 与 ranking_slot_perf_table 必填列完整，排序审计闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读站内搜索与推荐排序漂移审计（不含配置推荐策略参数），不自动写入推荐策略权重、不操作线上流量分桶亦不触发自动回滚。",
+    "input_snapshot_sha256": "fab0c752e97649c5e408833e59ed6b07b37f942bedf200cd2e2632810dd48dd5"
+  },
+  "download_files": {
+    "workbook_filename": "202608_case_01_us_ranking_stable_healthy_ranking_drift_audit.xlsx",
+    "report_filename": "202608_case_01_us_ranking_stable_healthy_ranking_drift_audit_report.md",
+    "result_json_filename": "202608_case_01_us_ranking_stable_healthy_ranking_drift_audit_result.json"
+  }
+}

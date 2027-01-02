@@ -1,0 +1,90 @@
+{
+  "schema_version": "workflow_gt_criteria.v1",
+  "workflow_slug": "pdp-video-cro-funnel-experiment",
+  "criteria": [
+    {
+      "criterion_id": "CRIT_CRO_CLOSURE_ZERO",
+      "applies_to": "positive",
+      "description_zh": "正向案例漏斗估值闭合尾差必须严格为 0.00。",
+      "pointer": "/deterministic_outputs/kpis/cro_funnel_closure_delta",
+      "operator": "eq",
+      "expected_value": "0.00"
+    },
+    {
+      "criterion_id": "CRIT_US_ALL_READY",
+      "applies_to": [
+        "case_01_us_shopify_pdp_video_ready"
+      ],
+      "description_zh": "美国样例 2 项实验必须全部 READY_TO_RUN。",
+      "pointer": "/deterministic_outputs/kpis/ready_experiment_count",
+      "operator": "eq",
+      "expected_value": 2
+    },
+    {
+      "criterion_id": "CRIT_DE_ONE_READY",
+      "applies_to": [
+        "case_02_de_amazon_aplus_mixed_power"
+      ],
+      "description_zh": "德国混合功效样例可执行实验数必须为 1。",
+      "pointer": "/deterministic_outputs/kpis/ready_experiment_count",
+      "operator": "eq",
+      "expected_value": 1
+    },
+    {
+      "criterion_id": "CRIT_GB_ALL_UNDERPOWERED",
+      "applies_to": [
+        "case_03_gb_dtc_underpowered_hold"
+      ],
+      "description_zh": "英国小流量样例所有实验必须归为 UNDERPOWERED_REDESIGN。",
+      "pointer": "/deterministic_outputs/experiment_design_rows/*/experiment_feasibility",
+      "operator": "all_eq",
+      "expected_value": "UNDERPOWERED_REDESIGN"
+    },
+    {
+      "criterion_id": "CRIT_POS_CAPTURED",
+      "applies_to": "positive",
+      "description_zh": "正向案例必须正常扣减额度。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "captured"
+    },
+    {
+      "criterion_id": "CRIT_POS_BILLABLE",
+      "applies_to": "positive",
+      "description_zh": "正向案例 billable 必须为 true。",
+      "pointer": "/settlement_accounting/billable",
+      "operator": "eq",
+      "expected_value": true
+    },
+    {
+      "criterion_id": "CRIT_NEG_ABSTAIN",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须拒答。",
+      "pointer": "/verdict",
+      "operator": "eq",
+      "expected_value": "INDETERMINATE_MISSING_INPUT"
+    },
+    {
+      "criterion_id": "CRIT_NEG_NULL",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例 deterministic_outputs 必须为 null。",
+      "pointer": "/deterministic_outputs",
+      "operator": "is_null"
+    },
+    {
+      "criterion_id": "CRIT_NEG_ZERO_CREDIT",
+      "applies_to": "negative",
+      "description_zh": "缺列负向案例必须零扣费释放。",
+      "pointer": "/settlement_accounting/quota_settlement_state",
+      "operator": "eq",
+      "expected_value": "released_zero_credit"
+    },
+    {
+      "criterion_id": "CRIT_EVIDENCE_DIGEST",
+      "applies_to": "all",
+      "description_zh": "全部案例必须附带非空输入快照摘要。",
+      "pointer": "/evidence_passport/input_snapshot_sha256",
+      "operator": "non_empty"
+    }
+  ]
+}

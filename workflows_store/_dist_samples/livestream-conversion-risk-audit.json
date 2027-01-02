@@ -1,0 +1,229 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "livestream-conversion-risk-audit",
+  "sample_id": "DEMO-ST-937-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "完全合成的公开试跑样本，与评测夹具数值、标识符与行指纹严格隔离。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-08",
+    "storefront_alias": "DemoPulse Kitchen US",
+    "session_label": "Summer Live Trial Session",
+    "live_slot_conversion_table": {
+      "file_id": "DEMO-FILE-LV-SLOT-01",
+      "format": "csv",
+      "filename": "demo_202608_us_live_slots.csv",
+      "columns": [
+        "slot_id",
+        "sku_code",
+        "total_views",
+        "sku_gmv_base",
+        "gross_margin_rate",
+        "platform_fee_rate",
+        "paid_boost_spend_base",
+        "host_commission_base"
+      ],
+      "rows": [
+        {
+          "slot_id": "DEMO-SL-01",
+          "sku_code": "DEMO-SKU-LV-01",
+          "total_views": 31500,
+          "sku_gmv_base": "3780.00",
+          "gross_margin_rate": "0.51",
+          "platform_fee_rate": "0.07",
+          "paid_boost_spend_base": "335.00",
+          "host_commission_base": "275.00"
+        },
+        {
+          "slot_id": "DEMO-SL-02",
+          "sku_code": "DEMO-SKU-LV-02",
+          "total_views": 26400,
+          "sku_gmv_base": "2640.00",
+          "gross_margin_rate": "0.49",
+          "platform_fee_rate": "0.07",
+          "paid_boost_spend_base": "245.00",
+          "host_commission_base": "195.00"
+        }
+      ]
+    },
+    "minute_traffic_table": {
+      "file_id": "DEMO-FILE-LV-TRF-01",
+      "format": "csv",
+      "filename": "demo_202608_us_minute_traffic.csv",
+      "columns": [
+        "checkpoint_id",
+        "minute_label",
+        "curr_min_viewers",
+        "rolling_mean_viewers",
+        "rolling_std_viewers"
+      ],
+      "rows": [
+        {
+          "checkpoint_id": "DEMO-CP-01",
+          "minute_label": "16:15 UTC",
+          "curr_min_viewers": 1185,
+          "rolling_mean_viewers": "1145.00",
+          "rolling_std_viewers": "115.00"
+        },
+        {
+          "checkpoint_id": "DEMO-CP-02",
+          "minute_label": "16:45 UTC",
+          "curr_min_viewers": 1240,
+          "rolling_mean_viewers": "1195.00",
+          "rolling_std_viewers": "105.00"
+        }
+      ]
+    },
+    "compliance_event_table": {
+      "file_id": "DEMO-FILE-LV-CMP-01",
+      "format": "csv",
+      "filename": "demo_202608_us_compliance_events.csv",
+      "columns": [
+        "event_id",
+        "risk_category",
+        "severity_weight",
+        "hit_count"
+      ],
+      "rows": [
+        {
+          "event_id": "DEMO-EV-01",
+          "risk_category": "price_anchor_disclosure_gap",
+          "severity_weight": "1.25",
+          "hit_count": 2
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "livestream_conversion_risk_audit.output.v1",
+    "verdict": "LIVE_SESSION_SCALE_READY",
+    "headline_zh": "公开试跑样例：2026-08 美国站直播间 2 个挂车坑位综合 GPM 达 110.88 USD、坑位净利 1722.00 USD，无流量骤降告警且合规风险指数 2.50（LOW），闭合尾差 0.00。",
+    "status_tone": "positive",
+    "severity_grade": "NONE",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_slot_count": 2,
+        "total_views": 57900,
+        "total_session_gmv_base": "6420.00",
+        "blended_gpm_base": "110.88",
+        "total_gross_margin_after_fee_base": "2772.00",
+        "total_paid_boost_spend_base": "580.00",
+        "total_host_commission_base": "470.00",
+        "total_slot_net_profit_base": "1722.00",
+        "traffic_drop_alert_count": 0,
+        "violation_risk_index": "2.50",
+        "freeze_risk_level": "LOW",
+        "livestream_pnl_closure_delta": "0.00"
+      },
+      "live_economics_diff_pairs": [
+        {
+          "pair_label_zh": "扣费后商品毛利总额 vs 付费推流与主播佣金合计",
+          "left_amount": "2772.00",
+          "right_amount": "1050.00",
+          "delta_amount": "1722.00"
+        },
+        {
+          "pair_label_zh": "高危封禁风险红线 vs 本场合规风险指数",
+          "left_amount": "12.00",
+          "right_amount": "2.50",
+          "delta_amount": "9.50"
+        }
+      ],
+      "live_slot_rows": [
+        {
+          "slot_id": "DEMO-SL-01",
+          "sku_code": "DEMO-SKU-LV-01",
+          "total_views": 31500,
+          "sku_gmv_base": "3780.00",
+          "gross_margin_rate": "0.51",
+          "platform_fee_rate": "0.07",
+          "paid_boost_spend_base": "335.00",
+          "host_commission_base": "275.00",
+          "gpm_base": "120.00",
+          "gross_margin_after_fee_base": "1663.20",
+          "slot_net_profit_base": "1053.20",
+          "slot_efficiency_tier": "SCALE_SLOT",
+          "tier_label_zh": "放量主推坑位"
+        },
+        {
+          "slot_id": "DEMO-SL-02",
+          "sku_code": "DEMO-SKU-LV-02",
+          "total_views": 26400,
+          "sku_gmv_base": "2640.00",
+          "gross_margin_rate": "0.49",
+          "platform_fee_rate": "0.07",
+          "paid_boost_spend_base": "245.00",
+          "host_commission_base": "195.00",
+          "gpm_base": "100.00",
+          "gross_margin_after_fee_base": "1108.80",
+          "slot_net_profit_base": "668.80",
+          "slot_efficiency_tier": "SCALE_SLOT",
+          "tier_label_zh": "放量主推坑位"
+        }
+      ],
+      "minute_traffic_rows": [
+        {
+          "checkpoint_id": "DEMO-CP-01",
+          "minute_label": "16:15 UTC",
+          "curr_min_viewers": 1185,
+          "rolling_mean_viewers": "1145.00",
+          "rolling_std_viewers": "115.00",
+          "z_score": "0.35",
+          "drop_alert_triggered": false,
+          "alert_status_zh": "流量平稳"
+        },
+        {
+          "checkpoint_id": "DEMO-CP-02",
+          "minute_label": "16:45 UTC",
+          "curr_min_viewers": 1240,
+          "rolling_mean_viewers": "1195.00",
+          "rolling_std_viewers": "105.00",
+          "z_score": "0.43",
+          "drop_alert_triggered": false,
+          "alert_status_zh": "流量平稳"
+        }
+      ],
+      "compliance_event_rows": [
+        {
+          "event_id": "DEMO-EV-01",
+          "risk_category": "price_anchor_disclosure_gap",
+          "severity_weight": "1.25",
+          "hit_count": 2,
+          "weighted_risk_points": "2.50"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P0",
+          "summary_zh": "保留 DEMO-SKU-LV-01 与 DEMO-SKU-LV-02 作为主推坑位组合，由运营团队人工排期确认。",
+          "owner_role_zh": "直播场控运营",
+          "expected_impact_base": "1722.00"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "复盘挂车坑位 2 个、分钟流量监测点 2 个、合规事件项 1 类（冻结风险 LOW）",
+      "period_window": "2026-08",
+      "methodology_zh": "基于十进制四舍五入精确计算单坑位 GPM、扣平台费毛利及坑位净利，以分钟级 Z-Score（<=-2.50）识别流量骤降，并按违规权重汇总合规风险指数。",
+      "data_completeness_zh": "live_slot_conversion_table、minute_traffic_table 与 compliance_event_table 必填列完整，场控盈亏闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告严格限定为纯只读跨境直播间复盘与风险门禁（不含调整直播商品顺序与配置直播商品链接），不触发任何直播间后台写操作。",
+      "input_snapshot_sha256": "5cd94e7e3d27a5a23427508edf7676a29c2e396a29795aedb166289c7835fddd"
+    },
+    "download_files": {
+      "workbook_filename": "202608_demo_st937_01_livestream_audit.xlsx",
+      "report_filename": "202608_demo_st937_01_livestream_audit_report.md",
+      "result_json_filename": "202608_demo_st937_01_livestream_audit_result.json"
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": "listing_claim_compliance_gate.output.v1",
+  "verdict": "LISTING_COMPLIANCE_CLEARED",
+  "headline_zh": "2026-08 德国站 3 项卖点宣称检测依据全部齐套且剩余缓冲均大于 90 天（覆盖率 1.0000），欧盟 GPSR 与 REACH 规则零命中，风险敞口 0.00 EUR，闭合尾差 0.00。",
+  "status_tone": "positive",
+  "severity_grade": "NONE",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "EUR",
+      "total_regulated_claim_count": 3,
+      "valid_substantiated_claim_count": 3,
+      "blocked_claim_count": 0,
+      "claim_evidence_coverage_rate": "1.0000",
+      "evaluated_policy_rule_count": 2,
+      "policy_breach_count": 0,
+      "total_takedown_gmv_exposure_base": "0.00",
+      "total_statutory_penalty_exposure_base": "0.00",
+      "total_compliance_risk_exposure_base": "0.00",
+      "compliance_gate_closure_delta": "0.00"
+    },
+    "compliance_risk_diff_pairs": [
+      {
+        "pair_label_zh": "受审 SKU 月度 GMV 总额 vs 下架 GMV 风险敞口",
+        "left_amount": "70000.00",
+        "right_amount": "0.00",
+        "delta_amount": "70000.00"
+      },
+      {
+        "pair_label_zh": "合规风险总敞口 vs 潜在法定罚金上限",
+        "left_amount": "0.00",
+        "right_amount": "0.00",
+        "delta_amount": "0.00"
+      }
+    ],
+    "claim_audit_rows": [
+      {
+        "claim_id": "CLM-DE-101",
+        "sku_code": "KL-FLT-01",
+        "market": "DE",
+        "claim_category": "HEPA_FILTRATION",
+        "evidence_attached": true,
+        "launch_date": "2026-08-15",
+        "cert_expiry_date": "2027-06-30",
+        "min_buffer_days": 90,
+        "remaining_buffer_days": 319,
+        "cert_buffer_passed": true,
+        "claim_gate_status": "PASS",
+        "claim_gate_label_zh": "依据有效放行"
+      },
+      {
+        "claim_id": "CLM-DE-102",
+        "sku_code": "KL-FLT-01",
+        "market": "DE",
+        "claim_category": "LOW_NOISE_DB",
+        "evidence_attached": true,
+        "launch_date": "2026-08-15",
+        "cert_expiry_date": "2027-04-15",
+        "min_buffer_days": 90,
+        "remaining_buffer_days": 243,
+        "cert_buffer_passed": true,
+        "claim_gate_status": "PASS",
+        "claim_gate_label_zh": "依据有效放行"
+      },
+      {
+        "claim_id": "CLM-DE-103",
+        "sku_code": "KL-FLT-02",
+        "market": "DE",
+        "claim_category": "RECYCLED_HOUSING",
+        "evidence_attached": true,
+        "launch_date": "2026-08-15",
+        "cert_expiry_date": "2027-02-28",
+        "min_buffer_days": 90,
+        "remaining_buffer_days": 197,
+        "cert_buffer_passed": true,
+        "claim_gate_status": "PASS",
+        "claim_gate_label_zh": "依据有效放行"
+      }
+    ],
+    "policy_risk_rows": [
+      {
+        "rule_id": "RUL-DE-101",
+        "sku_code": "KL-FLT-01",
+        "market": "DE",
+        "regulation_code": "EU-GPSR-2023-988",
+        "sku_monthly_gmv_base": "42000.00",
+        "takedown_prob_rate": "0.0500",
+        "penalty_cap_base": "5000.00",
+        "policy_breach_flag": false,
+        "takedown_gmv_exposure_base": "0.00",
+        "statutory_penalty_exposure_base": "0.00",
+        "total_rule_risk_exposure_base": "0.00",
+        "policy_status_zh": "规则校验通过"
+      },
+      {
+        "rule_id": "RUL-DE-102",
+        "sku_code": "KL-FLT-02",
+        "market": "DE",
+        "regulation_code": "EU-REACH-SVHC",
+        "sku_monthly_gmv_base": "28000.00",
+        "takedown_prob_rate": "0.0400",
+        "penalty_cap_base": "4000.00",
+        "policy_breach_flag": false,
+        "takedown_gmv_exposure_base": "0.00",
+        "statutory_penalty_exposure_base": "0.00",
+        "total_rule_risk_exposure_base": "0.00",
+        "policy_status_zh": "规则校验通过"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P1",
+        "summary_zh": "KL-FLT-01 与 KL-FLT-02 宣称依据及欧盟合规校验全部通过，建议按 EU GPSR 留存技术文件备查。",
+        "owner_role_zh": "欧洲产品合规专员",
+        "expected_impact_base": "0.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验卖点宣称 3 项（有效放行 3 项），评估禁限售合规规则 2 条（命中阻断 0 条）",
+    "period_window": "2026-08",
+    "methodology_zh": "按上市日期与检测报告到期日差值核验有效期缓冲天数与宣称依据覆盖率，按禁限售命中规则精确核算下架 GMV 风险与法定罚金敞口。",
+    "data_completeness_zh": "claim_evidence_table 与 restricted_policy_table 必填列完整，合规门禁闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读上市前商品卖点宣称与禁限售合规门禁（无外部写操作），不自动修改站点 Listing 文案亦不执行上下架操作。",
+    "input_snapshot_sha256": "b47fd2fcc0be2dc58a18b27c93b6195bf9315209f150aa6f7c8bbff0d543e33d"
+  },
+  "download_files": {
+    "workbook_filename": "202608_case_01_de_compliance_cleared_listing_claim_gate.xlsx",
+    "report_filename": "202608_case_01_de_compliance_cleared_listing_claim_gate_report.md",
+    "result_json_filename": "202608_case_01_de_compliance_cleared_listing_claim_gate_result.json"
+  }
+}

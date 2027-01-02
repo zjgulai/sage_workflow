@@ -1,0 +1,79 @@
+{
+  "case_id": "case_03_gb_tiktok_subsidy_erosion_hold",
+  "description_zh": "英国站深折补贴侵蚀毛利导致活动净利与增量净利双负，建议撤回方案。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-12",
+    "campaign_event_name": "TikTok Shop Holiday Campaign GB",
+    "storefront_alias": "BrightNest UK Direct",
+    "promo_sku_pnl_table": {
+      "file_id": "tbl_pm_sku_c3",
+      "format": "csv",
+      "filename": "202612_gb_campaign_skus.csv",
+      "columns": [
+        "promo_sku_id",
+        "sku_code",
+        "min_30d_price_base",
+        "required_discount_pct",
+        "promo_price_base",
+        "unit_var_cost_base",
+        "min_unit_margin_floor_base",
+        "baseline_units",
+        "incremental_units",
+        "platform_deal_fee_base",
+        "promo_ad_spend_base"
+      ],
+      "rows": [
+        {
+          "promo_sku_id": "PM-GB-01",
+          "sku_code": "SKU-PM-301",
+          "min_30d_price_base": "45.00",
+          "required_discount_pct": "0.20",
+          "promo_price_base": "34.00",
+          "unit_var_cost_base": "27.00",
+          "min_unit_margin_floor_base": "12.00",
+          "baseline_units": 500,
+          "incremental_units": 200,
+          "platform_deal_fee_base": "2400.00",
+          "promo_ad_spend_base": "4100.00"
+        },
+        {
+          "promo_sku_id": "PM-GB-02",
+          "sku_code": "SKU-PM-302",
+          "min_30d_price_base": "30.00",
+          "required_discount_pct": "0.25",
+          "promo_price_base": "22.00",
+          "unit_var_cost_base": "18.00",
+          "min_unit_margin_floor_base": "8.00",
+          "baseline_units": 400,
+          "incremental_units": 150,
+          "platform_deal_fee_base": "1800.00",
+          "promo_ad_spend_base": "2800.00"
+        }
+      ]
+    },
+    "war_room_pacing_table": {
+      "file_id": "tbl_pm_pace_c3",
+      "format": "csv",
+      "filename": "202612_gb_campaign_pacing.csv",
+      "columns": [
+        "slot_id",
+        "channel_slot",
+        "planned_gmv_to_hour_base",
+        "actual_gmv_to_hour_base",
+        "remaining_sellable_units",
+        "trailing_hourly_velocity"
+      ],
+      "rows": [
+        {
+          "slot_id": "WR-GB-01",
+          "channel_slot": "TikTok Holiday Flash Tab",
+          "planned_gmv_to_hour_base": "28000.00",
+          "actual_gmv_to_hour_base": "19600.00",
+          "remaining_sellable_units": 950,
+          "trailing_hourly_velocity": "25.00"
+        }
+      ]
+    }
+  }
+}

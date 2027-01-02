@@ -1,0 +1,100 @@
+{
+  "case_id": "case_01_us_prime_day_profitable_go",
+  "description_zh": "美国站 Prime Day 3 款 SKU 全达标、活动净利与增量净利双正且无断货预警。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-07",
+    "campaign_event_name": "Amazon Prime Day 2026 US",
+    "storefront_alias": "VeloHome US Official",
+    "promo_sku_pnl_table": {
+      "file_id": "tbl_pm_sku_c1",
+      "format": "csv",
+      "filename": "202607_us_prime_day_skus.csv",
+      "columns": [
+        "promo_sku_id",
+        "sku_code",
+        "min_30d_price_base",
+        "required_discount_pct",
+        "promo_price_base",
+        "unit_var_cost_base",
+        "min_unit_margin_floor_base",
+        "baseline_units",
+        "incremental_units",
+        "platform_deal_fee_base",
+        "promo_ad_spend_base"
+      ],
+      "rows": [
+        {
+          "promo_sku_id": "PM-US-01",
+          "sku_code": "SKU-PM-101",
+          "min_30d_price_base": "80.00",
+          "required_discount_pct": "0.15",
+          "promo_price_base": "68.00",
+          "unit_var_cost_base": "32.00",
+          "min_unit_margin_floor_base": "25.00",
+          "baseline_units": 300,
+          "incremental_units": 500,
+          "platform_deal_fee_base": "1200.00",
+          "promo_ad_spend_base": "3800.00"
+        },
+        {
+          "promo_sku_id": "PM-US-02",
+          "sku_code": "SKU-PM-102",
+          "min_30d_price_base": "120.00",
+          "required_discount_pct": "0.20",
+          "promo_price_base": "95.00",
+          "unit_var_cost_base": "46.00",
+          "min_unit_margin_floor_base": "35.00",
+          "baseline_units": 150,
+          "incremental_units": 350,
+          "platform_deal_fee_base": "1500.00",
+          "promo_ad_spend_base": "4200.00"
+        },
+        {
+          "promo_sku_id": "PM-US-03",
+          "sku_code": "SKU-PM-103",
+          "min_30d_price_base": "50.00",
+          "required_discount_pct": "0.10",
+          "promo_price_base": "44.00",
+          "unit_var_cost_base": "20.00",
+          "min_unit_margin_floor_base": "18.00",
+          "baseline_units": 400,
+          "incremental_units": 600,
+          "platform_deal_fee_base": "800.00",
+          "promo_ad_spend_base": "2400.00"
+        }
+      ]
+    },
+    "war_room_pacing_table": {
+      "file_id": "tbl_pm_pace_c1",
+      "format": "csv",
+      "filename": "202607_us_prime_day_pacing.csv",
+      "columns": [
+        "slot_id",
+        "channel_slot",
+        "planned_gmv_to_hour_base",
+        "actual_gmv_to_hour_base",
+        "remaining_sellable_units",
+        "trailing_hourly_velocity"
+      ],
+      "rows": [
+        {
+          "slot_id": "WR-US-01",
+          "channel_slot": "Amazon Lightning Deal AM",
+          "planned_gmv_to_hour_base": "45000.00",
+          "actual_gmv_to_hour_base": "49500.00",
+          "remaining_sellable_units": 1800,
+          "trailing_hourly_velocity": "60.00"
+        },
+        {
+          "slot_id": "WR-US-02",
+          "channel_slot": "Amazon Best Deal PM",
+          "planned_gmv_to_hour_base": "60000.00",
+          "actual_gmv_to_hour_base": "63600.00",
+          "remaining_sellable_units": 2100,
+          "trailing_hourly_velocity": "75.00"
+        }
+      ]
+    }
+  }
+}

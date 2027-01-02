@@ -189,7 +189,7 @@ def build_steps(
         ("governance-unit-tests", [py, "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_*.py"], repo_root / "layout", None),
         (
             "store-workflow-pack-tests",
-            [backend_py, "-m", "pytest", "tests/test_store_workflow_pack.py", "-q", "--tb=short"],
+            [backend_py, "-m", "pytest", "tests/test_store_workflow_pack.py", "tests/test_store_public_samples.py", "-q", "--tb=short"],
             repo_root,
             {"PYTHONPATH": "."},
         ),
@@ -234,6 +234,9 @@ def full_steps(repo_root: Path = REPO_ROOT) -> list[Step]:
             "../workflows_store/_shared/gt_growth_merch_assertions.py",
             "../workflows_store/_shared/gt_sourcing_3pl_assertions.py",
             "../workflows_store/_shared/gt_risk_omni_assertions.py",
+            "../workflows_store/_shared/gt_batch3_e9_e10_assertions.py",
+            "../scripts/export_store_public_samples.py",
+            "../tests/test_store_public_samples.py",
         ]
         steps.append(
             (

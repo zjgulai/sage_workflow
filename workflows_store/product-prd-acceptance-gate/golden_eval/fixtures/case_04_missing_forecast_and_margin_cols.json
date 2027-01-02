@@ -1,0 +1,58 @@
+{
+  "case_id": "case_04_missing_forecast_and_margin_cols",
+  "description_zh": "负向门禁样例：milestone_schedule_table 缺失 forecast_day 与 unit_contribution_margin_base，触发拒答并零扣费释放。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-11",
+    "brand_alias": "KuroWave Living",
+    "launch_wave_label": "JP Winter Missing Cols Audit",
+    "prd_acceptance_table": {
+      "file_id": "tbl_prd_c4",
+      "format": "csv",
+      "filename": "202611_jp_prd_acceptance.csv",
+      "columns": [
+        "item_id",
+        "sku_code",
+        "market",
+        "total_must_criteria",
+        "passed_must_criteria",
+        "criteria_weight",
+        "readiness_score_pct"
+      ],
+      "rows": [
+        {
+          "item_id": "PRD-JP-401",
+          "sku_code": "KW-HUM-04",
+          "market": "JP",
+          "total_must_criteria": 6,
+          "passed_must_criteria": 6,
+          "criteria_weight": "1.00",
+          "readiness_score_pct": "90.00"
+        }
+      ]
+    },
+    "milestone_schedule_table": {
+      "file_id": "tbl_mil_c4_missing",
+      "format": "csv",
+      "filename": "202611_jp_milestone_incomplete.csv",
+      "columns": [
+        "milestone_id",
+        "sku_code",
+        "stage_name",
+        "planned_duration_days",
+        "baseline_day",
+        "daily_planned_units"
+      ],
+      "rows": [
+        {
+          "milestone_id": "MIL-JP-01",
+          "sku_code": "KW-HUM-04",
+          "stage_name": "PVT Pilot Run",
+          "planned_duration_days": 15,
+          "baseline_day": 40,
+          "daily_planned_units": 80
+        }
+      ]
+    }
+  }
+}

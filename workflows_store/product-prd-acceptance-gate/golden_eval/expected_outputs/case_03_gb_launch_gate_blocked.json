@@ -1,0 +1,134 @@
+{
+  "schema_version": "product_prd_acceptance_gate.output.v1",
+  "verdict": "LAUNCH_GATE_BLOCKED",
+  "headline_zh": "2026-10 英国站新品 2 项 PRD 必备验收均未全过（总通过率 0.7222），且 2 个里程碑严重延期 13 天（毛利风险 24180.00 GBP），触发上市门禁阻断，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "evaluated_prd_count": 2,
+      "passed_prd_count": 0,
+      "blocked_prd_count": 2,
+      "total_must_criteria_count": 18,
+      "total_passed_must_criteria_count": 13,
+      "overall_mandatory_pass_rate": "0.7222",
+      "weighted_readiness_score": "76.00",
+      "total_effective_delay_days": 13,
+      "critical_delay_milestone_count": 2,
+      "total_delay_margin_at_risk_base": "24180.00",
+      "prd_gate_closure_delta": "0.00"
+    },
+    "prd_gate_diff_pairs": [
+      {
+        "pair_label_zh": "规划周期预期毛利基准 vs 延期毛利风险敞口",
+        "left_amount": "66960.00",
+        "right_amount": "24180.00",
+        "delta_amount": "42780.00"
+      },
+      {
+        "pair_label_zh": "加权验收就绪分 vs 上市放行基准线(85.00)",
+        "left_amount": "76.00",
+        "right_amount": "85.00",
+        "delta_amount": "-9.00"
+      }
+    ],
+    "prd_acceptance_rows": [
+      {
+        "item_id": "PRD-GB-301",
+        "sku_code": "TC-HDS-03",
+        "market": "GB",
+        "total_must_criteria": 10,
+        "passed_must_criteria": 7,
+        "criteria_weight": "0.50",
+        "readiness_score_pct": "74.00",
+        "mandatory_pass_rate": "0.7000",
+        "weighted_readiness_points": "37.00",
+        "acceptance_gate_passed": false,
+        "gate_status": "BLOCK",
+        "gate_status_zh": "阻断待整改"
+      },
+      {
+        "item_id": "PRD-GB-302",
+        "sku_code": "TC-HDS-03",
+        "market": "GB",
+        "total_must_criteria": 8,
+        "passed_must_criteria": 6,
+        "criteria_weight": "0.50",
+        "readiness_score_pct": "78.00",
+        "mandatory_pass_rate": "0.7500",
+        "weighted_readiness_points": "39.00",
+        "acceptance_gate_passed": false,
+        "gate_status": "BLOCK",
+        "gate_status_zh": "阻断待整改"
+      }
+    ],
+    "milestone_slippage_rows": [
+      {
+        "milestone_id": "MIL-GB-01",
+        "sku_code": "TC-HDS-03",
+        "stage_name": "DVT Battery Thermal Guard",
+        "planned_duration_days": 20,
+        "baseline_day": 35,
+        "forecast_day": 43,
+        "slip_days": 8,
+        "effective_delay_days": 8,
+        "slippage_ratio": "0.4000",
+        "daily_planned_units": 150,
+        "unit_contribution_margin_base": "12.40",
+        "delay_margin_at_risk_base": "14880.00",
+        "schedule_risk_tier": "CRITICAL_DELAY",
+        "schedule_risk_label_zh": "严重延期"
+      },
+      {
+        "milestone_id": "MIL-GB-02",
+        "sku_code": "TC-HDS-03",
+        "stage_name": "PVT Line Yield Signoff",
+        "planned_duration_days": 16,
+        "baseline_day": 51,
+        "forecast_day": 56,
+        "slip_days": 5,
+        "effective_delay_days": 5,
+        "slippage_ratio": "0.3125",
+        "daily_planned_units": 150,
+        "unit_contribution_margin_base": "12.40",
+        "delay_margin_at_risk_base": "9300.00",
+        "schedule_risk_tier": "CRITICAL_DELAY",
+        "schedule_risk_label_zh": "严重延期"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "暂停 TC-HDS-03 上市放行，优先关闭 PRD-GB-301 缺失的 3 项电池温控必备验收并复测 DVT 样机。",
+        "owner_role_zh": "产品验证与研发负责人",
+        "expected_impact_base": "14880.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "针对 PVT 良率签收 5 天严重延期制定双班返工评估方案，待全部必备项 100% 通过后重新跑门禁。",
+        "owner_role_zh": "工厂质量工程经理",
+        "expected_impact_base": "9300.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验 PRD 验收项 2 条（通过 0 条），追踪打样与试产里程碑 2 个",
+    "period_window": "2026-10",
+    "methodology_zh": "基于十进制四舍五入精确计算 PRD 必备验收项通过率、加权就绪评分、里程碑延期率及延期毛利风险敞口，并执行放行/阻断门禁判定。",
+    "data_completeness_zh": "prd_acceptance_table 与 milestone_schedule_table 必填列完整，门禁核算闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读新品研发需求与上市验收门禁核验（不含执行产品验收测试与提交产品发布审批），不自动触发研发测试流程亦不提交外部发布审批。",
+    "input_snapshot_sha256": "c4c777dffacac4cfd691e1df3eaa0c6eee5f8d0737f609561c2bcab7e5d078ba"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_03_gb_launch_gate_blocked_prd_acceptance_gate.xlsx",
+    "report_filename": "202610_case_03_gb_launch_gate_blocked_prd_acceptance_gate_report.md",
+    "result_json_filename": "202610_case_03_gb_launch_gate_blocked_prd_acceptance_gate_result.json"
+  }
+}

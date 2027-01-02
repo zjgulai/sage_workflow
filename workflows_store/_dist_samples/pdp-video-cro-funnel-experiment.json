@@ -1,0 +1,223 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "pdp-video-cro-funnel-experiment",
+  "sample_id": "DEMO-ST-940-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "完全合成的公开试跑样本，与评测夹具数值、标识符与行指纹严格隔离。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-12",
+    "storefront_alias": "DemoStore US Trial",
+    "funnel_scope_label": "Demo PDP Video & Checkout Trial",
+    "funnel_stage_dropoff_table": {
+      "file_id": "DEMO-FILE-CR-FNL-01",
+      "format": "csv",
+      "filename": "demo_202612_us_funnel.csv",
+      "columns": [
+        "stage_id",
+        "stage_name",
+        "prev_step_sessions",
+        "curr_step_sessions",
+        "target_cvr_lift",
+        "aov_base",
+        "product_cm_rate"
+      ],
+      "rows": [
+        {
+          "stage_id": "DEMO-STG-01",
+          "stage_name": "PDP View to Add-to-Cart",
+          "prev_step_sessions": 62500,
+          "curr_step_sessions": 5625,
+          "target_cvr_lift": "0.014",
+          "aov_base": "84.00",
+          "product_cm_rate": "0.46"
+        },
+        {
+          "stage_id": "DEMO-STG-02",
+          "stage_name": "Cart to Paid Order",
+          "prev_step_sessions": 5625,
+          "curr_step_sessions": 3375,
+          "target_cvr_lift": "0.032",
+          "aov_base": "84.00",
+          "product_cm_rate": "0.46"
+        }
+      ]
+    },
+    "cro_experiment_hypothesis_table": {
+      "file_id": "DEMO-FILE-CR-EXP-01",
+      "format": "csv",
+      "filename": "demo_202612_us_experiments.csv",
+      "columns": [
+        "experiment_id",
+        "hypothesis_title",
+        "baseline_cvr",
+        "target_cvr",
+        "z_alpha",
+        "z_beta",
+        "daily_arm_sessions",
+        "impact_score",
+        "confidence_score",
+        "ease_score"
+      ],
+      "rows": [
+        {
+          "experiment_id": "DEMO-EXP-01",
+          "hypothesis_title": "Demo 12s Hero Video Feature Cut",
+          "baseline_cvr": "0.088",
+          "target_cvr": "0.104",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 1050,
+          "impact_score": "8.20",
+          "confidence_score": "8.10",
+          "ease_score": "7.60"
+        },
+        {
+          "experiment_id": "DEMO-EXP-02",
+          "hypothesis_title": "Demo Checkout Express Pay Placement",
+          "baseline_cvr": "0.580",
+          "target_cvr": "0.625",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 380,
+          "impact_score": "7.80",
+          "confidence_score": "8.40",
+          "ease_score": "8.20"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "pdp_video_cro_funnel_experiment.output.v1",
+    "verdict": "CRO_EXPERIMENTS_READY_TO_LAUNCH",
+    "headline_zh": "公开试跑样例：2026-12 美国站 2 个漏斗环节可挽回贡献毛利 40765.20 USD，2 项商详视频与结算页 A/B 实验均可在 28 天内达成 80% 检验功效，闭合尾差 0.00。",
+    "status_tone": "positive",
+    "severity_grade": "NONE",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_funnel_stage_count": 2,
+        "evaluated_experiment_count": 2,
+        "ready_experiment_count": 2,
+        "total_dropoff_sessions": 59125,
+        "total_recoverable_gmv_base": "88620.00",
+        "total_recoverable_cm_base": "40765.20",
+        "blended_recoverable_cm_pct": "46.00",
+        "top_ice_score": "537.26",
+        "total_required_sample_all_arms": 14326,
+        "cro_funnel_closure_delta": "0.00"
+      },
+      "cro_value_diff_pairs": [
+        {
+          "pair_label_zh": "商详与结算漏斗可挽回 GMV vs 可挽回贡献毛利",
+          "left_amount": "88620.00",
+          "right_amount": "40765.20",
+          "delta_amount": "47854.80"
+        },
+        {
+          "pair_label_zh": "最高创意 ICE 得分 vs 实验排期参考基线(300.00)",
+          "left_amount": "537.26",
+          "right_amount": "300.00",
+          "delta_amount": "237.26"
+        }
+      ],
+      "funnel_stage_rows": [
+        {
+          "stage_id": "DEMO-STG-01",
+          "stage_name": "PDP View to Add-to-Cart",
+          "prev_step_sessions": 62500,
+          "curr_step_sessions": 5625,
+          "stage_cvr_pct": "9.00",
+          "dropoff_sessions": 56875,
+          "target_cvr_lift": "0.014",
+          "aov_base": "84.00",
+          "product_cm_rate": "0.46",
+          "recoverable_gmv_base": "73500.00",
+          "recoverable_cm_base": "33810.00"
+        },
+        {
+          "stage_id": "DEMO-STG-02",
+          "stage_name": "Cart to Paid Order",
+          "prev_step_sessions": 5625,
+          "curr_step_sessions": 3375,
+          "stage_cvr_pct": "60.00",
+          "dropoff_sessions": 2250,
+          "target_cvr_lift": "0.032",
+          "aov_base": "84.00",
+          "product_cm_rate": "0.46",
+          "recoverable_gmv_base": "15120.00",
+          "recoverable_cm_base": "6955.20"
+        }
+      ],
+      "experiment_design_rows": [
+        {
+          "experiment_id": "DEMO-EXP-01",
+          "hypothesis_title": "Demo 12s Hero Video Feature Cut",
+          "baseline_cvr": "0.088",
+          "target_cvr": "0.104",
+          "mde_abs_pct": "1.60",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 1050,
+          "n_per_arm": 5312,
+          "required_days": 6,
+          "impact_score": "8.20",
+          "confidence_score": "8.10",
+          "ease_score": "7.60",
+          "ice_score": "504.79",
+          "experiment_feasibility": "READY_TO_RUN",
+          "feasibility_label_zh": "可立即排期实验"
+        },
+        {
+          "experiment_id": "DEMO-EXP-02",
+          "hypothesis_title": "Demo Checkout Express Pay Placement",
+          "baseline_cvr": "0.580",
+          "target_cvr": "0.625",
+          "mde_abs_pct": "4.50",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 380,
+          "n_per_arm": 1851,
+          "required_days": 5,
+          "impact_score": "7.80",
+          "confidence_score": "8.40",
+          "ease_score": "8.20",
+          "ice_score": "537.26",
+          "experiment_feasibility": "READY_TO_RUN",
+          "feasibility_label_zh": "可立即排期实验"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P0",
+          "summary_zh": "优先安排高 ICE（537.26）的结算页快捷支付布局实验与 12 秒商详主图视频实验，由运营团队人工排期。",
+          "owner_role_zh": "转化率优化专员",
+          "expected_impact_base": "40765.20"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "诊断转化漏斗环节 2 个、评估商详视频与页面实验假设 2 项（28 天内可执行 2 项）",
+      "period_window": "2026-12",
+      "methodology_zh": "按十进制精确测算漏斗各环节流失会话与可挽回 GMV/贡献毛利，以双侧检验正态近似向上取整推导单组最小样本量 n_per_arm 与所需天数，并按 ICE 乘积排序。",
+      "data_completeness_zh": "funnel_stage_dropoff_table 与 cro_experiment_hypothesis_table 必填列完整，漏斗流失与可挽回毛利闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告严格限定为纯只读商详视频与页面转化漏斗评估（不含发布转化优化方案与配置转化实验方案），不自动修改店铺主题、A/B 分流工具或商详页素材。",
+      "input_snapshot_sha256": "f1366a19122246e2112b6ea61f921403dfc71e8c2c355eed4b2b9ee260eec0e8"
+    },
+    "download_files": {
+      "workbook_filename": "202612_demo_st940_01_pdp_cro_experiment.xlsx",
+      "report_filename": "202612_demo_st940_01_pdp_cro_experiment_report.md",
+      "result_json_filename": "202612_demo_st940_01_pdp_cro_experiment_result.json"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "pdp-video-cro-funnel-experiment",
+  "cases": [
+    {
+      "case_id": "case_01_us_shopify_pdp_video_ready",
+      "kind": "positive",
+      "expected_verdict": "CRO_EXPERIMENTS_READY_TO_LAUNCH",
+      "fixture_file": "fixtures/case_01_us_shopify_pdp_video_ready.json",
+      "expected_output_file": "expected_outputs/case_01_us_shopify_pdp_video_ready.json",
+      "description_zh": "美国站 Shopify 2 项主图视频与结算页实验均在 28 天内达成 80% 检验功效。"
+    },
+    {
+      "case_id": "case_02_de_amazon_aplus_mixed_power",
+      "kind": "positive",
+      "expected_verdict": "CRO_MIXED_POWER_PRIORITIZE_TOP",
+      "fixture_file": "fixtures/case_02_de_amazon_aplus_mixed_power.json",
+      "expected_output_file": "expected_outputs/case_02_de_amazon_aplus_mixed_power.json",
+      "description_zh": "德国站 Amazon A+ 3 项实验分别落入 READY_TO_RUN / EXTENDED_WINDOW / UNDERPOWERED_REDESIGN。"
+    },
+    {
+      "case_id": "case_03_gb_dtc_underpowered_hold",
+      "kind": "positive",
+      "expected_verdict": "CRO_TRAFFIC_UNDERPOWERED_HOLD",
+      "fixture_file": "fixtures/case_03_gb_dtc_underpowered_hold.json",
+      "expected_output_file": "expected_outputs/case_03_gb_dtc_underpowered_hold.json",
+      "description_zh": "英国站小流量品类所有实验所需周期均超 56 天，建议改用定性验证。"
+    },
+    {
+      "case_id": "case_04_jp_missing_cvr_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_cvr_cols.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_cvr_cols.json",
+      "description_zh": "日本站负向样例：缺失 baseline_cvr 与 target_cvr，零扣费拒答。"
+    }
+  ]
+}

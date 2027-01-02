@@ -1,0 +1,87 @@
+{
+  "case_id": "case_03_gb_dtc_underpowered_hold",
+  "description_zh": "英国站小流量品类所有实验所需周期均超 56 天，建议改用定性验证。",
+  "inputs": {
+    "base_currency": "GBP",
+    "analysis_period": "2026-10",
+    "storefront_alias": "PeakHome UK WooCommerce",
+    "funnel_scope_label": "UK Niche Category Low-Traffic CRO",
+    "funnel_stage_dropoff_table": {
+      "file_id": "tbl_cr_fnl_c3",
+      "format": "csv",
+      "filename": "202610_gb_funnel_stages.csv",
+      "columns": [
+        "stage_id",
+        "stage_name",
+        "prev_step_sessions",
+        "curr_step_sessions",
+        "target_cvr_lift",
+        "aov_base",
+        "product_cm_rate"
+      ],
+      "rows": [
+        {
+          "stage_id": "STG-GB-01",
+          "stage_name": "PDP View to Add-to-Cart",
+          "prev_step_sessions": 9000,
+          "curr_step_sessions": 630,
+          "target_cvr_lift": "0.008",
+          "aov_base": "55.00",
+          "product_cm_rate": "0.40"
+        },
+        {
+          "stage_id": "STG-GB-02",
+          "stage_name": "Checkout Shipping Step",
+          "prev_step_sessions": 630,
+          "curr_step_sessions": 378,
+          "target_cvr_lift": "0.020",
+          "aov_base": "55.00",
+          "product_cm_rate": "0.40"
+        }
+      ]
+    },
+    "cro_experiment_hypothesis_table": {
+      "file_id": "tbl_cr_exp_c3",
+      "format": "csv",
+      "filename": "202610_gb_cro_experiments.csv",
+      "columns": [
+        "experiment_id",
+        "hypothesis_title",
+        "baseline_cvr",
+        "target_cvr",
+        "z_alpha",
+        "z_beta",
+        "daily_arm_sessions",
+        "impact_score",
+        "confidence_score",
+        "ease_score"
+      ],
+      "rows": [
+        {
+          "experiment_id": "EXP-GB-01",
+          "hypothesis_title": "PDP Gallery Video Thumbnail Order",
+          "baseline_cvr": "0.070",
+          "target_cvr": "0.076",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 140,
+          "impact_score": "6.00",
+          "confidence_score": "6.00",
+          "ease_score": "7.50"
+        },
+        {
+          "experiment_id": "EXP-GB-02",
+          "hypothesis_title": "Cart Upsell Drawer Copy",
+          "baseline_cvr": "0.070",
+          "target_cvr": "0.075",
+          "z_alpha": "1.96",
+          "z_beta": "0.84",
+          "daily_arm_sessions": 120,
+          "impact_score": "5.50",
+          "confidence_score": "5.50",
+          "ease_score": "8.00"
+        }
+      ]
+    }
+  }
+}

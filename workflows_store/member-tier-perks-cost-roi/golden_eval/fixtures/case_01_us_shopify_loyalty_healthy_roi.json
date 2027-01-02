@@ -1,0 +1,100 @@
+{
+  "case_id": "case_01_us_shopify_loyalty_healthy_roi",
+  "description_zh": "美国站 3 档会员应发实发零误差、权益成本占毛利 13.64% 且体系净 ROI 1.79。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-08",
+    "program_alias": "AeroClub US VIP Loyalty",
+    "storefront_alias": "AeroGear US DTC",
+    "perk_issuance_recon_table": {
+      "file_id": "tbl_mb_rec_c1",
+      "format": "csv",
+      "filename": "202608_us_perk_recon.csv",
+      "columns": [
+        "recon_id",
+        "tier_code",
+        "perk_type",
+        "entitled_value_base",
+        "issued_value_base"
+      ],
+      "rows": [
+        {
+          "recon_id": "RC-US-01",
+          "tier_code": "SILVER",
+          "perk_type": "welcome_coupon",
+          "entitled_value_base": "2400.00",
+          "issued_value_base": "2400.00"
+        },
+        {
+          "recon_id": "RC-US-02",
+          "tier_code": "GOLD",
+          "perk_type": "free_shipping_voucher",
+          "entitled_value_base": "3600.00",
+          "issued_value_base": "3600.00"
+        },
+        {
+          "recon_id": "RC-US-03",
+          "tier_code": "PLATINUM",
+          "perk_type": "anniversary_gift",
+          "entitled_value_base": "1800.00",
+          "issued_value_base": "1800.00"
+        }
+      ]
+    },
+    "member_tier_economics_table": {
+      "file_id": "tbl_mb_eco_c1",
+      "format": "csv",
+      "filename": "202608_us_tier_economics.csv",
+      "columns": [
+        "tier_id",
+        "tier_code",
+        "active_members",
+        "coupon_burn_base",
+        "points_liability_base",
+        "free_ship_subsidy_base",
+        "gift_cogs_base",
+        "member_gross_margin_base",
+        "matched_incremental_margin_base",
+        "subscription_fee_rev_base"
+      ],
+      "rows": [
+        {
+          "tier_id": "TR-US-01",
+          "tier_code": "SILVER",
+          "active_members": 1200,
+          "coupon_burn_base": "1800.00",
+          "points_liability_base": "900.00",
+          "free_ship_subsidy_base": "600.00",
+          "gift_cogs_base": "300.00",
+          "member_gross_margin_base": "24000.00",
+          "matched_incremental_margin_base": "6200.00",
+          "subscription_fee_rev_base": "2400.00"
+        },
+        {
+          "tier_id": "TR-US-02",
+          "tier_code": "GOLD",
+          "active_members": 600,
+          "coupon_burn_base": "2200.00",
+          "points_liability_base": "1100.00",
+          "free_ship_subsidy_base": "900.00",
+          "gift_cogs_base": "800.00",
+          "member_gross_margin_base": "36000.00",
+          "matched_incremental_margin_base": "9500.00",
+          "subscription_fee_rev_base": "3600.00"
+        },
+        {
+          "tier_id": "TR-US-03",
+          "tier_code": "PLATINUM",
+          "active_members": 200,
+          "coupon_burn_base": "1200.00",
+          "points_liability_base": "800.00",
+          "free_ship_subsidy_base": "600.00",
+          "gift_cogs_base": "800.00",
+          "member_gross_margin_base": "28000.00",
+          "matched_incremental_margin_base": "8800.00",
+          "subscription_fee_rev_base": "3000.00"
+        }
+      ]
+    }
+  }
+}

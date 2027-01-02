@@ -1,0 +1,216 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "product-prd-acceptance-gate",
+  "sample_id": "DEMO-ST-933-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "独立合成公开试跑样本，与考卷夹具数值及编号完全隔离，用于零扣费预览新品研发验收门禁效果。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-06",
+    "brand_alias": "Solstice Brew Studio",
+    "launch_wave_label": "Demo Public Trial Espresso Grinder Gate",
+    "prd_acceptance_table": {
+      "file_id": "DEMO-TBL-PRD-01",
+      "format": "csv",
+      "filename": "demo_202606_prd_acceptance.csv",
+      "columns": [
+        "item_id",
+        "sku_code",
+        "market",
+        "total_must_criteria",
+        "passed_must_criteria",
+        "criteria_weight",
+        "readiness_score_pct"
+      ],
+      "rows": [
+        {
+          "item_id": "DEMO-PRD-901",
+          "sku_code": "DEMO-GRD-11",
+          "market": "US",
+          "total_must_criteria": 9,
+          "passed_must_criteria": 9,
+          "criteria_weight": "0.60",
+          "readiness_score_pct": "89.50"
+        },
+        {
+          "item_id": "DEMO-PRD-902",
+          "sku_code": "DEMO-GRD-11",
+          "market": "US",
+          "total_must_criteria": 7,
+          "passed_must_criteria": 7,
+          "criteria_weight": "0.40",
+          "readiness_score_pct": "86.50"
+        }
+      ]
+    },
+    "milestone_schedule_table": {
+      "file_id": "DEMO-TBL-MIL-01",
+      "format": "csv",
+      "filename": "demo_202606_milestone_schedule.csv",
+      "columns": [
+        "milestone_id",
+        "sku_code",
+        "stage_name",
+        "planned_duration_days",
+        "baseline_day",
+        "forecast_day",
+        "daily_planned_units",
+        "unit_contribution_margin_base"
+      ],
+      "rows": [
+        {
+          "milestone_id": "DEMO-MIL-901",
+          "sku_code": "DEMO-GRD-11",
+          "stage_name": "Demo DVT Burr Calibration",
+          "planned_duration_days": 18,
+          "baseline_day": 28,
+          "forecast_day": 30,
+          "daily_planned_units": 73,
+          "unit_contribution_margin_base": "16.75"
+        },
+        {
+          "milestone_id": "DEMO-MIL-902",
+          "sku_code": "DEMO-GRD-11",
+          "stage_name": "Demo PVT Safety Packaging",
+          "planned_duration_days": 14,
+          "baseline_day": 42,
+          "forecast_day": 43,
+          "daily_planned_units": 73,
+          "unit_contribution_margin_base": "16.75"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "product_prd_acceptance_gate.output.v1",
+    "verdict": "CONDITIONAL_PILOT_WATCH",
+    "headline_zh": "公开试跑样本：2 项 PRD 必备验收全部通过（加权就绪分 88.30），2 个打样里程碑轻度延期 3 天（延期毛利风险 3668.25 USD），闭合尾差 0.00。",
+    "status_tone": "warning",
+    "severity_grade": "MINOR",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_prd_count": 2,
+        "passed_prd_count": 2,
+        "blocked_prd_count": 0,
+        "total_must_criteria_count": 16,
+        "total_passed_must_criteria_count": 16,
+        "overall_mandatory_pass_rate": "1.0000",
+        "weighted_readiness_score": "88.30",
+        "total_effective_delay_days": 3,
+        "critical_delay_milestone_count": 0,
+        "total_delay_margin_at_risk_base": "3668.25",
+        "prd_gate_closure_delta": "0.00"
+      },
+      "prd_gate_diff_pairs": [
+        {
+          "pair_label_zh": "规划周期预期毛利基准 vs 延期毛利风险敞口",
+          "left_amount": "39128.00",
+          "right_amount": "3668.25",
+          "delta_amount": "35459.75"
+        },
+        {
+          "pair_label_zh": "加权验收就绪分 vs 上市放行基准线(85.00)",
+          "left_amount": "88.30",
+          "right_amount": "85.00",
+          "delta_amount": "3.30"
+        }
+      ],
+      "prd_acceptance_rows": [
+        {
+          "item_id": "DEMO-PRD-901",
+          "sku_code": "DEMO-GRD-11",
+          "market": "US",
+          "total_must_criteria": 9,
+          "passed_must_criteria": 9,
+          "criteria_weight": "0.60",
+          "readiness_score_pct": "89.50",
+          "mandatory_pass_rate": "1.0000",
+          "weighted_readiness_points": "53.70",
+          "acceptance_gate_passed": true,
+          "gate_status": "PASS",
+          "gate_status_zh": "放行通过"
+        },
+        {
+          "item_id": "DEMO-PRD-902",
+          "sku_code": "DEMO-GRD-11",
+          "market": "US",
+          "total_must_criteria": 7,
+          "passed_must_criteria": 7,
+          "criteria_weight": "0.40",
+          "readiness_score_pct": "86.50",
+          "mandatory_pass_rate": "1.0000",
+          "weighted_readiness_points": "34.60",
+          "acceptance_gate_passed": true,
+          "gate_status": "PASS",
+          "gate_status_zh": "放行通过"
+        }
+      ],
+      "milestone_slippage_rows": [
+        {
+          "milestone_id": "DEMO-MIL-901",
+          "sku_code": "DEMO-GRD-11",
+          "stage_name": "Demo DVT Burr Calibration",
+          "planned_duration_days": 18,
+          "baseline_day": 28,
+          "forecast_day": 30,
+          "slip_days": 2,
+          "effective_delay_days": 2,
+          "slippage_ratio": "0.1111",
+          "daily_planned_units": 73,
+          "unit_contribution_margin_base": "16.75",
+          "delay_margin_at_risk_base": "2445.50",
+          "schedule_risk_tier": "WATCH",
+          "schedule_risk_label_zh": "轻度预警"
+        },
+        {
+          "milestone_id": "DEMO-MIL-902",
+          "sku_code": "DEMO-GRD-11",
+          "stage_name": "Demo PVT Safety Packaging",
+          "planned_duration_days": 14,
+          "baseline_day": 42,
+          "forecast_day": 43,
+          "slip_days": 1,
+          "effective_delay_days": 1,
+          "slippage_ratio": "0.0714",
+          "daily_planned_units": 73,
+          "unit_contribution_margin_base": "16.75",
+          "delay_margin_at_risk_base": "1222.75",
+          "schedule_risk_tier": "WATCH",
+          "schedule_risk_label_zh": "轻度预警"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P1",
+          "summary_zh": "压缩 Demo DVT 刀盘校准 2 天偏差以降低 2445.50 USD 延期毛利敞口，由项目团队人工确认。",
+          "owner_role_zh": "研发项目主管",
+          "expected_impact_base": "2445.50"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "核验 PRD 验收项 2 条（通过 2 条），追踪打样与试产里程碑 2 个",
+      "period_window": "2026-06",
+      "methodology_zh": "基于十进制四舍五入精确计算 PRD 必备验收项通过率、加权就绪评分、里程碑延期率及延期毛利风险敞口，并执行放行/阻断门禁判定。",
+      "data_completeness_zh": "prd_acceptance_table 与 milestone_schedule_table 必填列完整，门禁核算闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告为纯只读新品研发需求与上市验收门禁核验（不含执行产品验收测试与提交产品发布审批），不自动触发研发测试流程亦不提交外部发布审批。",
+      "input_snapshot_sha256": "82ccecf33f6f97c4df8a371da99eb768ac049ad2c29ab53a44f3d6caf0ffa97b"
+    },
+    "download_files": {
+      "workbook_filename": "202606_demo_st_933_01_prd_acceptance_gate.xlsx",
+      "report_filename": "202606_demo_st_933_01_prd_acceptance_gate_report.md",
+      "result_json_filename": "202606_demo_st_933_01_prd_acceptance_gate_result.json"
+    }
+  }
+}

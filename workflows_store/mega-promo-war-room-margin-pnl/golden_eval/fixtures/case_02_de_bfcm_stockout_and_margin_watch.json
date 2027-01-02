@@ -1,0 +1,87 @@
+{
+  "case_id": "case_02_de_bfcm_stockout_and_margin_watch",
+  "description_zh": "德国站 BFCM 1 款 SKU 破历史价上限且主坑位触发 8 小时断货预警。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "campaign_event_name": "Shopify BFCM 2026 DE",
+    "storefront_alias": "NordLicht DE Store",
+    "promo_sku_pnl_table": {
+      "file_id": "tbl_pm_sku_c2",
+      "format": "csv",
+      "filename": "202611_de_bfcm_skus.csv",
+      "columns": [
+        "promo_sku_id",
+        "sku_code",
+        "min_30d_price_base",
+        "required_discount_pct",
+        "promo_price_base",
+        "unit_var_cost_base",
+        "min_unit_margin_floor_base",
+        "baseline_units",
+        "incremental_units",
+        "platform_deal_fee_base",
+        "promo_ad_spend_base"
+      ],
+      "rows": [
+        {
+          "promo_sku_id": "PM-DE-01",
+          "sku_code": "SKU-PM-201",
+          "min_30d_price_base": "90.00",
+          "required_discount_pct": "0.15",
+          "promo_price_base": "75.00",
+          "unit_var_cost_base": "36.00",
+          "min_unit_margin_floor_base": "30.00",
+          "baseline_units": 220,
+          "incremental_units": 380,
+          "platform_deal_fee_base": "950.00",
+          "promo_ad_spend_base": "2900.00"
+        },
+        {
+          "promo_sku_id": "PM-DE-02",
+          "sku_code": "SKU-PM-202",
+          "min_30d_price_base": "60.00",
+          "required_discount_pct": "0.20",
+          "promo_price_base": "50.00",
+          "unit_var_cost_base": "26.00",
+          "min_unit_margin_floor_base": "22.00",
+          "baseline_units": 250,
+          "incremental_units": 200,
+          "platform_deal_fee_base": "650.00",
+          "promo_ad_spend_base": "1800.00"
+        }
+      ]
+    },
+    "war_room_pacing_table": {
+      "file_id": "tbl_pm_pace_c2",
+      "format": "csv",
+      "filename": "202611_de_bfcm_pacing.csv",
+      "columns": [
+        "slot_id",
+        "channel_slot",
+        "planned_gmv_to_hour_base",
+        "actual_gmv_to_hour_base",
+        "remaining_sellable_units",
+        "trailing_hourly_velocity"
+      ],
+      "rows": [
+        {
+          "slot_id": "WR-DE-01",
+          "channel_slot": "Shopify BFCM Hero Banner",
+          "planned_gmv_to_hour_base": "32000.00",
+          "actual_gmv_to_hour_base": "36800.00",
+          "remaining_sellable_units": 360,
+          "trailing_hourly_velocity": "45.00"
+        },
+        {
+          "slot_id": "WR-DE-02",
+          "channel_slot": "Shopify VIP Flash Bundle",
+          "planned_gmv_to_hour_base": "18000.00",
+          "actual_gmv_to_hour_base": "17100.00",
+          "remaining_sellable_units": 720,
+          "trailing_hourly_velocity": "30.00"
+        }
+      ]
+    }
+  }
+}

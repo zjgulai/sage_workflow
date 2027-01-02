@@ -1,0 +1,94 @@
+{
+  "case_id": "case_02_us_claim_remediation_needed",
+  "description_zh": "美国站禁限售零命中但 2 项宣称缺证或临期，需补齐依据后上架。",
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-09",
+    "brand_alias": "SunRidge Care US",
+    "compliance_batch_label": "US FTC Claim Cert Buffer Check",
+    "claim_evidence_table": {
+      "file_id": "tbl_clm_c2",
+      "format": "csv",
+      "filename": "202609_us_claim_evidence.csv",
+      "columns": [
+        "claim_id",
+        "sku_code",
+        "market",
+        "claim_category",
+        "evidence_attached",
+        "launch_date",
+        "cert_expiry_date",
+        "min_buffer_days"
+      ],
+      "rows": [
+        {
+          "claim_id": "CLM-US-201",
+          "sku_code": "SR-BOT-01",
+          "market": "US",
+          "claim_category": "BPA_FREE_MATERIAL",
+          "evidence_attached": true,
+          "launch_date": "2026-09-01",
+          "cert_expiry_date": "2027-03-15",
+          "min_buffer_days": 90
+        },
+        {
+          "claim_id": "CLM-US-202",
+          "sku_code": "SR-BOT-01",
+          "market": "US",
+          "claim_category": "THERMAL_24H_HOLD",
+          "evidence_attached": true,
+          "launch_date": "2026-09-01",
+          "cert_expiry_date": "2026-10-20",
+          "min_buffer_days": 90
+        },
+        {
+          "claim_id": "CLM-US-203",
+          "sku_code": "SR-BOT-02",
+          "market": "US",
+          "claim_category": "ECO_BIODEGRADABLE",
+          "evidence_attached": false,
+          "launch_date": "2026-09-01",
+          "cert_expiry_date": "2027-01-10",
+          "min_buffer_days": 90
+        }
+      ]
+    },
+    "restricted_policy_table": {
+      "file_id": "tbl_pol_c2",
+      "format": "csv",
+      "filename": "202609_us_restricted_policy.csv",
+      "columns": [
+        "rule_id",
+        "sku_code",
+        "market",
+        "regulation_code",
+        "sku_monthly_gmv_base",
+        "takedown_prob_rate",
+        "penalty_cap_base",
+        "policy_breach_flag"
+      ],
+      "rows": [
+        {
+          "rule_id": "RUL-US-201",
+          "sku_code": "SR-BOT-01",
+          "market": "US",
+          "regulation_code": "US-FDA-FOOD-CONTACT",
+          "sku_monthly_gmv_base": "35000.00",
+          "takedown_prob_rate": "0.1000",
+          "penalty_cap_base": "6000.00",
+          "policy_breach_flag": false
+        },
+        {
+          "rule_id": "RUL-US-202",
+          "sku_code": "SR-BOT-02",
+          "market": "US",
+          "regulation_code": "US-FTC-GREEN-GUIDES",
+          "sku_monthly_gmv_base": "22000.00",
+          "takedown_prob_rate": "0.1500",
+          "penalty_cap_base": "8000.00",
+          "policy_breach_flag": false
+        }
+      ]
+    }
+  }
+}

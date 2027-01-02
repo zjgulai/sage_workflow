@@ -1,0 +1,129 @@
+{
+  "schema_version": "listing_claim_compliance_gate.output.v1",
+  "verdict": "RESTRICTED_POLICY_LAUNCH_BLOCKED",
+  "headline_zh": "2026-10 英国站命中 2 条禁限售强制规则（下架 GMV 风险 40500.00 GBP + 法定罚金 22500.00 GBP = 总敞口 63000.00 GBP）且 1 项医疗宣称缺证逾期，触发上市阻断，闭合尾差 0.00。",
+  "status_tone": "warning",
+  "severity_grade": "MAJOR",
+  "missing_fields": [],
+  "settlement_accounting": {
+    "run_stop_state": "completed",
+    "quota_settlement_state": "captured",
+    "billable": true
+  },
+  "deterministic_outputs": {
+    "kpis": {
+      "base_currency": "GBP",
+      "total_regulated_claim_count": 2,
+      "valid_substantiated_claim_count": 1,
+      "blocked_claim_count": 1,
+      "claim_evidence_coverage_rate": "0.5000",
+      "evaluated_policy_rule_count": 2,
+      "policy_breach_count": 2,
+      "total_takedown_gmv_exposure_base": "40500.00",
+      "total_statutory_penalty_exposure_base": "22500.00",
+      "total_compliance_risk_exposure_base": "63000.00",
+      "compliance_gate_closure_delta": "0.00"
+    },
+    "compliance_risk_diff_pairs": [
+      {
+        "pair_label_zh": "受审 SKU 月度 GMV 总额 vs 下架 GMV 风险敞口",
+        "left_amount": "80000.00",
+        "right_amount": "40500.00",
+        "delta_amount": "39500.00"
+      },
+      {
+        "pair_label_zh": "合规风险总敞口 vs 潜在法定罚金上限",
+        "left_amount": "63000.00",
+        "right_amount": "22500.00",
+        "delta_amount": "40500.00"
+      }
+    ],
+    "claim_audit_rows": [
+      {
+        "claim_id": "CLM-GB-301",
+        "sku_code": "BW-LED-01",
+        "market": "GB",
+        "claim_category": "SKIN_THERAPY_MEDICAL",
+        "evidence_attached": false,
+        "launch_date": "2026-10-01",
+        "cert_expiry_date": "2026-09-15",
+        "min_buffer_days": 90,
+        "remaining_buffer_days": -16,
+        "cert_buffer_passed": false,
+        "claim_gate_status": "BLOCK",
+        "claim_gate_label_zh": "缺证或临期阻断"
+      },
+      {
+        "claim_id": "CLM-GB-302",
+        "sku_code": "BW-LED-02",
+        "market": "GB",
+        "claim_category": "UV_SAFETY_SHIELD",
+        "evidence_attached": true,
+        "launch_date": "2026-10-01",
+        "cert_expiry_date": "2027-05-01",
+        "min_buffer_days": 90,
+        "remaining_buffer_days": 212,
+        "cert_buffer_passed": true,
+        "claim_gate_status": "PASS",
+        "claim_gate_label_zh": "依据有效放行"
+      }
+    ],
+    "policy_risk_rows": [
+      {
+        "rule_id": "RUL-GB-301",
+        "sku_code": "BW-LED-01",
+        "market": "GB",
+        "regulation_code": "UK-MHRA-MEDICAL-CLAIM",
+        "sku_monthly_gmv_base": "50000.00",
+        "takedown_prob_rate": "0.6000",
+        "penalty_cap_base": "15000.00",
+        "policy_breach_flag": true,
+        "takedown_gmv_exposure_base": "30000.00",
+        "statutory_penalty_exposure_base": "15000.00",
+        "total_rule_risk_exposure_base": "45000.00",
+        "policy_status_zh": "命中禁限售阻断"
+      },
+      {
+        "rule_id": "RUL-GB-302",
+        "sku_code": "BW-LED-02",
+        "market": "GB",
+        "regulation_code": "UK-UKCA-EMC-DIRECTIVE",
+        "sku_monthly_gmv_base": "30000.00",
+        "takedown_prob_rate": "0.3500",
+        "penalty_cap_base": "7500.00",
+        "policy_breach_flag": true,
+        "takedown_gmv_exposure_base": "10500.00",
+        "statutory_penalty_exposure_base": "7500.00",
+        "total_rule_risk_exposure_base": "18000.00",
+        "policy_status_zh": "命中禁限售阻断"
+      }
+    ],
+    "action_items": [
+      {
+        "priority": "P0",
+        "summary_zh": "立即阻断 BW-LED-01 含医疗功效宣称的英国站上架，避免触发 UK-MHRA 45000.00 GBP 综合风险敞口。",
+        "owner_role_zh": "产品合规与隐私负责人",
+        "expected_impact_base": "45000.00"
+      },
+      {
+        "priority": "P0",
+        "summary_zh": "补齐 BW-LED-02 的 UKCA EMC 符合性声明并由研发与合规双席位复核后再行评估。",
+        "owner_role_zh": "产品验证负责人",
+        "expected_impact_base": "18000.00"
+      }
+    ]
+  },
+  "evidence_passport": {
+    "sample_size_summary": "核验卖点宣称 2 项（有效放行 1 项），评估禁限售合规规则 2 条（命中阻断 2 条）",
+    "period_window": "2026-10",
+    "methodology_zh": "按上市日期与检测报告到期日差值核验有效期缓冲天数与宣称依据覆盖率，按禁限售命中规则精确核算下架 GMV 风险与法定罚金敞口。",
+    "data_completeness_zh": "claim_evidence_table 与 restricted_policy_table 必填列完整，合规门禁闭合尾差 0.00。",
+    "abstention_boundaries_zh": "本报告为纯只读上市前商品卖点宣称与禁限售合规门禁（无外部写操作），不自动修改站点 Listing 文案亦不执行上下架操作。",
+    "input_snapshot_sha256": "35d6ff1f993445bb5fa721e6a55efbadaeb84139b64f16a39d610ab83b6d2159"
+  },
+  "download_files": {
+    "workbook_filename": "202610_case_03_gb_restricted_policy_blocked_listing_claim_gate.xlsx",
+    "report_filename": "202610_case_03_gb_restricted_policy_blocked_listing_claim_gate_report.md",
+    "result_json_filename": "202610_case_03_gb_restricted_policy_blocked_listing_claim_gate_result.json"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "case_id": "case_03_de_tiktok_live_compliance_hold",
+  "description_zh": "德国站 TikTok Live 触发高危合规红线（>=12.00）、2 次骤降告警且整体亏损。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-11",
+    "storefront_alias": "KlarWert DE Store",
+    "session_label": "BFCM Preview DE TikTok Live",
+    "live_slot_conversion_table": {
+      "file_id": "tbl_lv_slot_c3",
+      "format": "csv",
+      "filename": "202611_de_live_slots.csv",
+      "columns": [
+        "slot_id",
+        "sku_code",
+        "total_views",
+        "sku_gmv_base",
+        "gross_margin_rate",
+        "platform_fee_rate",
+        "paid_boost_spend_base",
+        "host_commission_base"
+      ],
+      "rows": [
+        {
+          "slot_id": "SL-DE-01",
+          "sku_code": "SKU-LV-301",
+          "total_views": 28000,
+          "sku_gmv_base": "980.00",
+          "gross_margin_rate": "0.36",
+          "platform_fee_rate": "0.09",
+          "paid_boost_spend_base": "290.00",
+          "host_commission_base": "140.00"
+        },
+        {
+          "slot_id": "SL-DE-02",
+          "sku_code": "SKU-LV-302",
+          "total_views": 22000,
+          "sku_gmv_base": "620.00",
+          "gross_margin_rate": "0.34",
+          "platform_fee_rate": "0.09",
+          "paid_boost_spend_base": "210.00",
+          "host_commission_base": "95.00"
+        }
+      ]
+    },
+    "minute_traffic_table": {
+      "file_id": "tbl_lv_trf_c3",
+      "format": "csv",
+      "filename": "202611_de_minute_traffic.csv",
+      "columns": [
+        "checkpoint_id",
+        "minute_label",
+        "curr_min_viewers",
+        "rolling_mean_viewers",
+        "rolling_std_viewers"
+      ],
+      "rows": [
+        {
+          "checkpoint_id": "CP-DE-01",
+          "minute_label": "17:20 UTC",
+          "curr_min_viewers": 410,
+          "rolling_mean_viewers": "820.00",
+          "rolling_std_viewers": "130.00"
+        },
+        {
+          "checkpoint_id": "CP-DE-02",
+          "minute_label": "17:45 UTC",
+          "curr_min_viewers": 320,
+          "rolling_mean_viewers": "760.00",
+          "rolling_std_viewers": "140.00"
+        }
+      ]
+    },
+    "compliance_event_table": {
+      "file_id": "tbl_lv_cmp_c3",
+      "format": "csv",
+      "filename": "202611_de_compliance_events.csv",
+      "columns": [
+        "event_id",
+        "risk_category",
+        "severity_weight",
+        "hit_count"
+      ],
+      "rows": [
+        {
+          "event_id": "EV-DE-01",
+          "risk_category": "unsubstantiated_medical_efficacy_claim",
+          "severity_weight": "5.00",
+          "hit_count": 2
+        },
+        {
+          "event_id": "EV-DE-02",
+          "risk_category": "misleading_countdown_scarcity",
+          "severity_weight": "3.50",
+          "hit_count": 2
+        }
+      ]
+    }
+  }
+}

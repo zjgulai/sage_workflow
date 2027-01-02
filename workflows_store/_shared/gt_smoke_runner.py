@@ -22,6 +22,10 @@ from workflows_store._shared.gt_risk_omni_assertions import (
     WF5_RISK_OMNI_SLUGS,
     verify_risk_omni_positive_math,
 )
+from workflows_store._shared.gt_batch3_e9_e10_assertions import (
+    WF6_BATCH3_E9_E10_SLUGS,
+    verify_batch3_e9_e10_positive_math,
+)
 from workflows_store._shared.schema_202012 import resolve_json_pointer, validate_instance_202012
 
 _Q2 = Decimal("0.01")
@@ -255,6 +259,8 @@ def run_gt_smoke(
                 verify_sourcing_3pl_positive_math(pack_dir.name, cid, inputs, expected, errors)
             elif pack_dir.name in WF5_RISK_OMNI_SLUGS:
                 verify_risk_omni_positive_math(pack_dir.name, cid, inputs, expected, errors)
+            elif pack_dir.name in WF6_BATCH3_E9_E10_SLUGS:
+                verify_batch3_e9_e10_positive_math(pack_dir.name, cid, inputs, expected, errors)
             else:
                 verify_domain_positive_math(pack_dir.name, cid, inputs, expected, errors)
             _eval_criteria(cid, "positive", expected, criteria, errors)

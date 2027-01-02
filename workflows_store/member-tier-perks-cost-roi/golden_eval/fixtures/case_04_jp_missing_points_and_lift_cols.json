@@ -1,0 +1,58 @@
+{
+  "case_id": "case_04_jp_missing_points_and_lift_cols",
+  "description_zh": "日本站负向样例：缺失 points_liability_base 与 matched_incremental_margin_base，零扣费拒答。",
+  "inputs": {
+    "base_currency": "JPY",
+    "analysis_period": "2026-11",
+    "program_alias": "KazeClub JP Missing Cols",
+    "storefront_alias": "KazeCraft JP",
+    "perk_issuance_recon_table": {
+      "file_id": "tbl_mb_rec_c4",
+      "format": "csv",
+      "filename": "202611_jp_perk_recon.csv",
+      "columns": [
+        "recon_id",
+        "tier_code",
+        "perk_type",
+        "entitled_value_base",
+        "issued_value_base"
+      ],
+      "rows": [
+        {
+          "recon_id": "RC-JP-01",
+          "tier_code": "GOLD",
+          "perk_type": "points_rebate",
+          "entitled_value_base": "120000.00",
+          "issued_value_base": "120000.00"
+        }
+      ]
+    },
+    "member_tier_economics_table": {
+      "file_id": "tbl_mb_eco_c4_missing",
+      "format": "csv",
+      "filename": "202611_jp_tier_economics_incomplete.csv",
+      "columns": [
+        "tier_id",
+        "tier_code",
+        "active_members",
+        "coupon_burn_base",
+        "free_ship_subsidy_base",
+        "gift_cogs_base",
+        "member_gross_margin_base",
+        "subscription_fee_rev_base"
+      ],
+      "rows": [
+        {
+          "tier_id": "TR-JP-01",
+          "tier_code": "GOLD",
+          "active_members": 400,
+          "coupon_burn_base": "85000.00",
+          "free_ship_subsidy_base": "45000.00",
+          "gift_cogs_base": "30000.00",
+          "member_gross_margin_base": "1200000.00",
+          "subscription_fee_rev_base": "160000.00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "schema_version": "workflow_public_sample.v1",
+  "slug": "mega-promo-war-room-margin-pnl",
+  "sample_id": "DEMO-ST-938-01",
+  "provenance": {
+    "kind": "synthetic_public_trial",
+    "derived_from_golden_eval": false,
+    "billing": "zero_credit_demo",
+    "note_zh": "完全合成的公开试跑样本，与评测夹具数值、标识符与行指纹严格隔离。"
+  },
+  "inputs": {
+    "base_currency": "USD",
+    "analysis_period": "2026-09",
+    "campaign_event_name": "Autumn Deal Trial US",
+    "storefront_alias": "DemoCraft Home US",
+    "promo_sku_pnl_table": {
+      "file_id": "DEMO-FILE-PM-SKU-01",
+      "format": "csv",
+      "filename": "demo_202609_us_promo_skus.csv",
+      "columns": [
+        "promo_sku_id",
+        "sku_code",
+        "min_30d_price_base",
+        "required_discount_pct",
+        "promo_price_base",
+        "unit_var_cost_base",
+        "min_unit_margin_floor_base",
+        "baseline_units",
+        "incremental_units",
+        "platform_deal_fee_base",
+        "promo_ad_spend_base"
+      ],
+      "rows": [
+        {
+          "promo_sku_id": "DEMO-PM-01",
+          "sku_code": "DEMO-SKU-PM-01",
+          "min_30d_price_base": "74.00",
+          "required_discount_pct": "0.15",
+          "promo_price_base": "62.00",
+          "unit_var_cost_base": "29.00",
+          "min_unit_margin_floor_base": "24.00",
+          "baseline_units": 240,
+          "incremental_units": 410,
+          "platform_deal_fee_base": "1150.00",
+          "promo_ad_spend_base": "3150.00"
+        },
+        {
+          "promo_sku_id": "DEMO-PM-02",
+          "sku_code": "DEMO-SKU-PM-02",
+          "min_30d_price_base": "108.00",
+          "required_discount_pct": "0.20",
+          "promo_price_base": "86.00",
+          "unit_var_cost_base": "41.00",
+          "min_unit_margin_floor_base": "32.00",
+          "baseline_units": 130,
+          "incremental_units": 270,
+          "platform_deal_fee_base": "1350.00",
+          "promo_ad_spend_base": "3450.00"
+        }
+      ]
+    },
+    "war_room_pacing_table": {
+      "file_id": "DEMO-FILE-PM-PACE-01",
+      "format": "csv",
+      "filename": "demo_202609_us_promo_pacing.csv",
+      "columns": [
+        "slot_id",
+        "channel_slot",
+        "planned_gmv_to_hour_base",
+        "actual_gmv_to_hour_base",
+        "remaining_sellable_units",
+        "trailing_hourly_velocity"
+      ],
+      "rows": [
+        {
+          "slot_id": "DEMO-WR-01",
+          "channel_slot": "Demo Deal Slot A",
+          "planned_gmv_to_hour_base": "38500.00",
+          "actual_gmv_to_hour_base": "41200.00",
+          "remaining_sellable_units": 1440,
+          "trailing_hourly_velocity": "48.00"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "mega_promo_war_room_margin_pnl.output.v1",
+    "verdict": "WAR_ROOM_PROMO_PROFITABLE_GO",
+    "headline_zh": "公开试跑样例：2026-09 美国站大促 2 款 SKU 全部达标，活动总 GMV 74700.00 USD、活动净利 30350.00 USD、净增量利润 10840.00 USD，达成指数 1.0701，瀑布闭合尾差 0.00。",
+    "status_tone": "positive",
+    "severity_grade": "NONE",
+    "missing_fields": [],
+    "settlement_accounting": {
+      "run_stop_state": "completed",
+      "quota_settlement_state": "captured",
+      "billable": true
+    },
+    "deterministic_outputs": {
+      "kpis": {
+        "base_currency": "USD",
+        "evaluated_sku_count": 2,
+        "eligible_sku_count": 2,
+        "stockout_alert_slot_count": 0,
+        "total_promo_gmv_base": "74700.00",
+        "total_var_cost_base": "35250.00",
+        "total_platform_deal_fee_base": "2500.00",
+        "total_promo_ad_spend_base": "6600.00",
+        "total_baseline_markdown_subsidy_base": "5740.00",
+        "total_promo_net_profit_base": "30350.00",
+        "total_incremental_net_profit_base": "10840.00",
+        "blended_pacing_index": "1.0701",
+        "promo_pnl_waterfall_closure_delta": "0.00"
+      },
+      "waterfall_steps": [
+        {
+          "step_label_zh": "活动总 GMV",
+          "amount_base": "74700.00",
+          "step_kind": "inflow"
+        },
+        {
+          "step_label_zh": "减：商品变动成本",
+          "amount_base": "-35250.00",
+          "step_kind": "deduction"
+        },
+        {
+          "step_label_zh": "减：平台活动位费",
+          "amount_base": "-2500.00",
+          "step_kind": "deduction"
+        },
+        {
+          "step_label_zh": "减：大促站内广告费",
+          "amount_base": "-6600.00",
+          "step_kind": "deduction"
+        },
+        {
+          "step_label_zh": "活动净利",
+          "amount_base": "30350.00",
+          "step_kind": "subtotal"
+        }
+      ],
+      "promo_economics_diff_pairs": [
+        {
+          "pair_label_zh": "活动总 GMV vs 变动成本与费用合计",
+          "left_amount": "74700.00",
+          "right_amount": "44350.00",
+          "delta_amount": "30350.00"
+        },
+        {
+          "pair_label_zh": "活动净利 vs 剔除存量折让后增量净利",
+          "left_amount": "30350.00",
+          "right_amount": "10840.00",
+          "delta_amount": "19510.00"
+        }
+      ],
+      "promo_sku_rows": [
+        {
+          "promo_sku_id": "DEMO-PM-01",
+          "sku_code": "DEMO-SKU-PM-01",
+          "min_30d_price_base": "74.00",
+          "required_discount_pct": "0.15",
+          "promo_price_base": "62.00",
+          "max_allowed_promo_price_base": "62.90",
+          "unit_var_cost_base": "29.00",
+          "unit_contrib_after_promo_base": "33.00",
+          "min_unit_margin_floor_base": "24.00",
+          "price_floor_gate_passed": true,
+          "eligibility_status_zh": "达标可入池",
+          "baseline_units": 240,
+          "incremental_units": 410,
+          "total_promo_units": 650,
+          "promo_gmv_base": "40300.00",
+          "total_var_cost_base": "18850.00",
+          "baseline_markdown_subsidy_base": "2880.00",
+          "platform_deal_fee_base": "1150.00",
+          "promo_ad_spend_base": "3150.00",
+          "promo_net_profit_base": "17150.00",
+          "incremental_net_profit_base": "6350.00"
+        },
+        {
+          "promo_sku_id": "DEMO-PM-02",
+          "sku_code": "DEMO-SKU-PM-02",
+          "min_30d_price_base": "108.00",
+          "required_discount_pct": "0.20",
+          "promo_price_base": "86.00",
+          "max_allowed_promo_price_base": "86.40",
+          "unit_var_cost_base": "41.00",
+          "unit_contrib_after_promo_base": "45.00",
+          "min_unit_margin_floor_base": "32.00",
+          "price_floor_gate_passed": true,
+          "eligibility_status_zh": "达标可入池",
+          "baseline_units": 130,
+          "incremental_units": 270,
+          "total_promo_units": 400,
+          "promo_gmv_base": "34400.00",
+          "total_var_cost_base": "16400.00",
+          "baseline_markdown_subsidy_base": "2860.00",
+          "platform_deal_fee_base": "1350.00",
+          "promo_ad_spend_base": "3450.00",
+          "promo_net_profit_base": "13200.00",
+          "incremental_net_profit_base": "4490.00"
+        }
+      ],
+      "war_room_pacing_rows": [
+        {
+          "slot_id": "DEMO-WR-01",
+          "channel_slot": "Demo Deal Slot A",
+          "planned_gmv_to_hour_base": "38500.00",
+          "actual_gmv_to_hour_base": "41200.00",
+          "pacing_index": "1.0701",
+          "remaining_sellable_units": 1440,
+          "trailing_hourly_velocity": "48.00",
+          "stockout_hours": "30.00",
+          "stockout_alert": false,
+          "pacing_status_zh": "库存充足"
+        }
+      ],
+      "action_items": [
+        {
+          "priority": "P0",
+          "summary_zh": "DEMO-SKU-PM-01 与 DEMO-SKU-PM-02 均通过历史价与单件毛利底线门禁，可交由运营人工提报。",
+          "owner_role_zh": "大促活动运营",
+          "expected_impact_base": "10840.00"
+        }
+      ]
+    },
+    "evidence_passport": {
+      "sample_size_summary": "核验大促候选 SKU 2 款（达标 2 款）、作战室坑位进度 1 路（断货预警 0 路）",
+      "period_window": "2026-09",
+      "methodology_zh": "按历史 30 天最低价折扣上限与单件毛利底线执行只读选品门禁；基于十进制精确构建活动 GMV 至活动净利瀑布恒等式，并拆解存量折让补贴、增量净利与小时级断货 ETA。",
+      "data_completeness_zh": "promo_sku_pnl_table 与 war_room_pacing_table 必填列完整，活动 GMV 至活动净利瀑布闭合尾差 0.00。",
+      "abstention_boundaries_zh": "本报告为纯只读平台大促作战室测算底稿，不自动向跨境平台提报大促商品、不执行实时改价亦不修改广告预算。",
+      "input_snapshot_sha256": "8a56ef017cbd0ad89d49916877e7c05c648d3968596aa12730b13b0439600edc"
+    },
+    "download_files": {
+      "workbook_filename": "202609_demo_st938_01_mega_promo_war_room.xlsx",
+      "report_filename": "202609_demo_st938_01_mega_promo_war_room_report.md",
+      "result_json_filename": "202609_demo_st938_01_mega_promo_war_room_result.json"
+    }
+  }
+}

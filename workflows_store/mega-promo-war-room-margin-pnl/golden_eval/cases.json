@@ -1,0 +1,38 @@
+{
+  "schema_version": "workflow_gt_cases.v1",
+  "workflow_slug": "mega-promo-war-room-margin-pnl",
+  "cases": [
+    {
+      "case_id": "case_01_us_prime_day_profitable_go",
+      "kind": "positive",
+      "expected_verdict": "WAR_ROOM_PROMO_PROFITABLE_GO",
+      "fixture_file": "fixtures/case_01_us_prime_day_profitable_go.json",
+      "expected_output_file": "expected_outputs/case_01_us_prime_day_profitable_go.json",
+      "description_zh": "美国站 Prime Day 3 款 SKU 全达标、活动净利与增量净利双正且无断货预警。"
+    },
+    {
+      "case_id": "case_02_de_bfcm_stockout_and_margin_watch",
+      "kind": "positive",
+      "expected_verdict": "WAR_ROOM_STOCKOUT_AND_MARGIN_WATCH",
+      "fixture_file": "fixtures/case_02_de_bfcm_stockout_and_margin_watch.json",
+      "expected_output_file": "expected_outputs/case_02_de_bfcm_stockout_and_margin_watch.json",
+      "description_zh": "德国站 BFCM 1 款 SKU 破历史价上限且主坑位触发 8 小时断货预警。"
+    },
+    {
+      "case_id": "case_03_gb_tiktok_subsidy_erosion_hold",
+      "kind": "positive",
+      "expected_verdict": "WAR_ROOM_SUBSIDY_EROSION_HOLD",
+      "fixture_file": "fixtures/case_03_gb_tiktok_subsidy_erosion_hold.json",
+      "expected_output_file": "expected_outputs/case_03_gb_tiktok_subsidy_erosion_hold.json",
+      "description_zh": "英国站深折补贴侵蚀毛利导致活动净利与增量净利双负，建议撤回方案。"
+    },
+    {
+      "case_id": "case_04_jp_missing_cost_and_min_price_cols",
+      "kind": "negative",
+      "expected_verdict": "INDETERMINATE_MISSING_INPUT",
+      "fixture_file": "fixtures/case_04_jp_missing_cost_and_min_price_cols.json",
+      "expected_output_file": "expected_outputs/case_04_jp_missing_cost_and_min_price_cols.json",
+      "description_zh": "日本站负向样例：缺失 min_30d_price_base 与 unit_var_cost_base，零扣费拒答。"
+    }
+  ]
+}

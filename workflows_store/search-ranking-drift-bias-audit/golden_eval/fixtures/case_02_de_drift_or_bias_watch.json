@@ -1,0 +1,96 @@
+{
+  "case_id": "case_02_de_drift_or_bias_watch",
+  "description_zh": "德国站新品时效特征中度漂移且曝光集中度偏高，GMV 小幅回落，输出关注预警。",
+  "inputs": {
+    "base_currency": "EUR",
+    "analysis_period": "2026-09",
+    "brand_alias": "NordicHome DE Store",
+    "experiment_label": "DE Autumn Recs Bias Check",
+    "feature_drift_bin_table": {
+      "file_id": "tbl_bin_c2",
+      "format": "csv",
+      "filename": "202609_de_feature_drift_bins.csv",
+      "columns": [
+        "bin_id",
+        "feature_name",
+        "expected_share",
+        "actual_share"
+      ],
+      "rows": [
+        {
+          "bin_id": "BIN-DE-01",
+          "feature_name": "freshness_0_7d",
+          "expected_share": "0.2500",
+          "actual_share": "0.1400"
+        },
+        {
+          "bin_id": "BIN-DE-02",
+          "feature_name": "freshness_8_30d",
+          "expected_share": "0.4000",
+          "actual_share": "0.3600"
+        },
+        {
+          "bin_id": "BIN-DE-03",
+          "feature_name": "freshness_31d_plus",
+          "expected_share": "0.3500",
+          "actual_share": "0.5000"
+        }
+      ]
+    },
+    "ranking_slot_perf_table": {
+      "file_id": "tbl_slot_c2",
+      "format": "csv",
+      "filename": "202609_de_ranking_slots.csv",
+      "columns": [
+        "slot_id",
+        "slot_name",
+        "impressions",
+        "ctr_t0",
+        "cvr_t0",
+        "aov_t0_base",
+        "ctr_t1",
+        "cvr_t1",
+        "aov_t1_base",
+        "gross_margin_rate"
+      ],
+      "rows": [
+        {
+          "slot_id": "SLOT-DE-01",
+          "slot_name": "Category Top Banner",
+          "impressions": 140000,
+          "ctr_t0": "0.0500",
+          "cvr_t0": "0.0450",
+          "aov_t0_base": "90.00",
+          "ctr_t1": "0.0510",
+          "cvr_t1": "0.0440",
+          "aov_t1_base": "88.00",
+          "gross_margin_rate": "0.40"
+        },
+        {
+          "slot_id": "SLOT-DE-02",
+          "slot_name": "New Arrivals Rail",
+          "impressions": 20000,
+          "ctr_t0": "0.0350",
+          "cvr_t0": "0.0400",
+          "aov_t0_base": "95.00",
+          "ctr_t1": "0.0310",
+          "cvr_t1": "0.0380",
+          "aov_t1_base": "92.00",
+          "gross_margin_rate": "0.44"
+        },
+        {
+          "slot_id": "SLOT-DE-03",
+          "slot_name": "Cart Upsell Shelf",
+          "impressions": 40000,
+          "ctr_t0": "0.0280",
+          "cvr_t0": "0.0550",
+          "aov_t0_base": "55.00",
+          "ctr_t1": "0.0290",
+          "cvr_t1": "0.0560",
+          "aov_t1_base": "56.00",
+          "gross_margin_rate": "0.46"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "pdp_video_cro_funnel_experiment.output.v1",
+  "verdict": "INDETERMINATE_MISSING_INPUT",
+  "headline_zh": "cro_experiment_hypothesis_table 缺失 baseline_cvr 与 target_cvr 2 项必填列，已中止 A/B 样本量与功效测算并零扣费释放。",
+  "status_tone": "neutral",
+  "severity_grade": "ABSTAINED",
+  "missing_fields": [
+    "cro_experiment_hypothesis_table.baseline_cvr",
+    "cro_experiment_hypothesis_table.target_cvr"
+  ],
+  "settlement_accounting": {
+    "run_stop_state": "completed_abstained",
+    "quota_settlement_state": "released_zero_credit",
+    "billable": false
+  },
+  "deterministic_outputs": null,
+  "evidence_passport": {
+    "sample_size_summary": "漏斗表 1 条、实验假设表 1 条（缺少 2 项必填列，未执行算子）",
+    "period_window": "2026-11",
+    "methodology_zh": "入口门禁校验实验基线转化率与目标转化率必填列，缺失时禁止估算 MDE 或伪造样本量。",
+    "data_completeness_zh": "cro_experiment_hypothesis_table 缺失 cro_experiment_hypothesis_table.baseline_cvr 与 cro_experiment_hypothesis_table.target_cvr。",
+    "abstention_boundaries_zh": "缺少基线或目标转化率时无法推导双侧检验样本量与实验周期，本次零扣费终止。",
+    "input_snapshot_sha256": "fc7893d0bc6282cb06eaef7770c24a629a27288f6702425766fa9001aa7fb153"
+  },
+  "download_files": {
+    "workbook_filename": "202611_missing_input_pdp_cro_template.xlsx",
+    "report_filename": "202611_missing_input_pdp_cro_abstention_report.md",
+    "result_json_filename": "202611_missing_input_pdp_cro_abstention_result.json"
+  }
+}
